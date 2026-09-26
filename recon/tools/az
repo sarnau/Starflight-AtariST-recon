@@ -1,10 +1,10 @@
 #!/bin/bash
 # Run an Aztec C 3.6a tool under vamos:   recon/tools/az cc -A foo.c      recon/tools/az as foo.asm      recon/tools/az ln ...
 # Volumes: az: = recon/aztec36 (install tree)   work: = recon/work (current directory of the emulated program)
-# Set AZ_WORK to use another work directory.  vamos chatter (orphan-memory warnings at exit) is filtered out.
+# Set AZ_WORK to use another work directory (each work directory gets its own private vamos volumes, so parallel runs are safe).  vamos chatter (orphan-memory warnings at exit) is filtered out.
 HERE="$(cd "$(dirname "$0")" && pwd)"
 RECON="$(cd "$HERE/.." && pwd)"
 WORK="${AZ_WORK:-$RECON/work}"
 TOOL="$1"; shift
 exec "$RECON/.venv/bin/python" "$HERE/vamos_run.py" -q \
-    -V "az:$RECON/aztec36" -V "work:$WORK" -a "c:az:bin" --cwd work: -- "az:bin/$TOOL" "$@" 2> >(grep -v -E "WARNING|orphan" >&2)
+    --vols-base-dir "$WORK/.vamos" -V "az:$RECON/aztec36" -V "work:$WORK" -a "c:az:bin" --cwd work: -- "az:bin/$TOOL" "$@" 2> >(grep -v -E "WARNING|orphan" >&2)

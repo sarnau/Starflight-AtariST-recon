@@ -1,0 +1,72 @@
+# ELOWAN.BTX  entries=71  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0] Hail to thee and well met are we.  Thou art welcome, friends of the Elowan.
+[1] Again we are met and haply so.  Unto thee we offer what small wisdom we have acquired.  What say you?
+[2] In friendship we greet thee, fellow travellers of eternal night.  Fear not the Elowan who seek that which thou dost also, the light of knowledge and the peace of understanding.
+[3] Hail and welcome.  'tis our request that thou identifiest thyself forthwith.  We are Elowan and would have peace between us.
+[4] Statest thou thine intentions and name thyself.  We greet thee in peace if thou greetest us in like measure.  We are Elowan, and we bear thee no malice.
+[5] Hail.  Art thou friends or foe of the Elowan?  We ask thee in friendship and would have it be thus between us.  The choice is thine.
+[6] Greetings and salutations most grand, friends of the Elowan.  We wouldst help thee in any way we can.  Pray, how might we be of service?
+[7] We offer salutations most sincere.  Thou art well met, and welcome here.
+[8] We extend unto thee the vine of friendship.  If thou wouldst have it so, we would share with thee what we know.
+[9] We are Elowan.  If thine intentions be peaceful in sooth, we greet thee.  If not, we request that thou leavest us who bear thee no ill will.
+[10] We are Elowan, and above all else do we cherish peace.  If thou art of like mind, we welcome thee.
+[11] We entreat thee from violence refrain, for nothing more do we disdain, and in so doing all that we might gain, would be forever lost, like tears in rain.
+[12] Pray forgive me, but I know little of such things.  Perhaps you might ask this of another.
+[13] What sayest thou?
+[14] I wait on thy answer.
+[15] It is with the theory of science that we are, ourselves concern'd, and such things as may be called beauty and perhaps truth.
+[16] Now but few of us remain, for the sun's flare did our second homeworld destroy, and as well are we preyed upon by the Thrynn, relentless and cold.
+[17] At a time when we doth reach an age of adolescence we are uprooted.  In so doing we are become omnivorous producers until that time when again we must root, whereupon our heads into flowers turn and we reproduce.
+[18] Mayhap one of every 300 of our number doth stay rooted within the ground, and in so doing is its head then transformed into a melon-like fruit called headfruit wherein lie the many seeds of our future.
+[19] Headfruit is of all things, to us, most dear.  Upon claiming that it dost bestow greater intelligence and increase the span of life do the sly Thrynn thieve and consume this fruit.  So have we been enemies, and so shall we always be.
+[20] No other planet is so sacred as Elan.  For there do our young abide, and in tranquillity dwell.  Not even those of us grown disturb their meditations there.  An island world, with oceans vast and splendorous, Elan revolves about the yellow sun of 148,63.
+[21] Is not violence, above all things, most base and vile?  Surely only as a final measure, and even then with reservation, can it be condoned.
+[22] The star of our birth was also that of the Thrynn.  Together there we dwelt as they do still, till we fled hither, lest they destroy us at last.
+[23] The orange star of our birth, at 129,33, was named Eleran, and by the Thrynn Thoss.  And upon the second planet did we dwell, and they upon the fourth.
+[24] As our young play often do they sing songs such as this -- 	Someday to the ground will fall, Iridani, Echt, and Gaal.  Up they'll grow with branches tall, then to Akteron they'll call.  And at last it too will fall.  The brightest seedling of them all.
+[25] Place not your trust in the Thrynn, for they are not what they would appear to be and would do thee harm should they be given chance to do so.
+[26] The culture of the Thrynn embraces the machine.  They are advanced and yet within them thou wilt great ignorance find, for they know not even that in nine-month of this year their sun shall flare, nor shall we, who bear them no great love, tell them.
+[27] Constant and fierce have been the attacks of the vile Thrynn, e'er since the Empire fell and could no longer judge them.
+[28] Know thee this, that the homeworlds of all races are well guarded and thither thou mayest not descend.  Even if thou art friends will they not suffer thee to violate that final bastion.  Well has this lesson been learn'd by all races.
+[29] Interesting indeed are the ancient Veloxi, for they are possessed of both great wisdom and great ignorance.  In matters of the Ancients their arrogance breeds false wisdom.
+[30] Meeting thee has been no small surprise, for 'twas our belief that the colony worlds of the Empire had been destroyed all heretofore.
+[31] The Spemin knoweth little and mostly do they bluster.  Upon pampering shalt thou appease them, but that which is useful shalt thou gain only by force.
+[32] Strongest of many races are the Uhlek, and as well the Gazurtoid, who have fled the wave of flaring suns.  In sooth, only those who are strongest have survived.
+[33] Longer than any other race have the Uhlek fled.  From the center of the galaxy they have come hither, and so shall they continue, for with the passage of each 100 score years they again journey outward.
+[34] The Uhlek are a race like none other.  As if cells of one large creature, autonomous yet one, they are possessed of a single mind which resides apart from them, buried deep in subterranean caverns.
+[35] So long have the Gazurtoid been travelling outward they have forgotten why they must migrate.  They know only that they are on a holy crusade.
+[36] Expect little from the Gazurtoid for they offer little.  Waste not your time in vain effort to learn from them.
+[37] The Uhlek speak only with their weapons.  'tis our thought that thou would'st not care much for what they have to say.
+[38] The wandering creatures of space have been called by many 'The Minstrels', and by some  'Delasa'alia'.  They are old beyond counting and wise in like measure.
+[39] The Minstrels, alone of all races, require no vessel in the depths of space.  Only do they wander and sing of what was.  Little do we know of that which lies within the hearts of the Delasa'alia.
+[40] The sun of the planet thou call'st Arth shall flare in the final week of your ten-month of this year, so we have ascertained.
+[41] Akteron, Gaal, Iridani, and Echt.  These are the suns of The Four Seedlings, a constellation in our demesne oft used as a landmark by our people.
+[42] Coreward does the dead-zone lie.  In this region no living thing shalt thou find, for the Crystal Planet has passed here and left naught behind.
+[43] Outward of the dead-zone lies the zone intermediate.  Here the Crystal Planet orbits, completing its task ere it moves on.
+[44] 'twas in 2770 that the Empire did discover our home system of Eleran.  Contact first was made with the wretched Thrynn.  Therefore were we not at first accepted as sentient for they spoke wrongly of us and were not questioned in their slander.
+[45] When Thrynn and Elowan first were taken into the Empire the Thrynn nurtured a profane seed.  The sale of headfruit on the black market quick became a tenacious weed that survived to the final days of the Empire.
+[46] The Ancient Ones, who are no more, are the oldest of all races.  Little do we know of them but for the songs of the Minstrels.  'twas from another galaxy, far distant, that they came, or so it is sung.
+[47] If the Minstrel songs be true the span of an Ancient One's life was measured not in years, but rather in millenia, so long-lived were they.
+[48] The Velox, in their boastful pride, lay claim to be descendants of the Ancient Ones.  Heed not such conceitful folly.
+[49] For every race that is possessed of some slight knowledge of the Ancient Ones there is another theory to explain their nature.  Perhaps only the Delasa'alia know the face of truth.
+[50] Mayhap none have known more of the Ancient Ones than the Institute of the Old Empire of Earth.  But alack, with the fall of the Empire the knowledge was lost, for none, not even we, knew the location of its final hiding place among the stars.
+[51] 'tis not known whether any Ancient Ones survive still.  Mayhap only that heinous legacy, the Crystal Planet, has been left us.  Its evil task is to destroy all that lives. Why, we know not.
+[52] Upon approaching the Crystal Planet it doth unleash a mighty force, so take care.  Only the possession of a certain device will stay this.  The nature of this device was perchance known to those of the Institute, but it is unbeknownst to us.
+[53] 'tis known to us that upon the Crystal Planet there is one place only that is vulnerable to attack.  Oft have we tried and failed, for even this nexus of control is all but impregnable.
+[54] If thou wouldst make attack upon the ancient planet of crystal firstly must thou find the nexus of control.  To do this thou wouldst require that which is lost, the cone of crystal fashioned by the Ancient Ones.
+[55] Thou art wise in thy peaceful dealings, for the path to knowledge doth lie therein.  Were that all races were minded so.
+[56] Again we are as we once were with those few of your kind, allies in the cause of truth and the search for wisdom.  This is as it should be, is it not?
+[57] Forsake us not for the terrible Thrynn.  You can but only lose for doing this.
+[58] Pray, do not listen to such things as the Thrynn might say of us. 'tis naught but empty slander.
+[59] Forsooth, we can detect the presence of Thrynn, and they us, for we are the fiercest of enemies.  Do not understand me wrongly, they alone are the aggressors.
+[60] If from thyself to store thou wouldst convert, or else of thee this I prognosticate.  Thy end is truth's and beauty's doom and date.
+[61] We ask only that you commit neither violence nor tresspass against us.  In return we offer much.
+[62] In sooth are concepts akin to organisms, for do they not require time for growth and cultivation, and do we not breed them for beauty and for productivity?  Let us exchange concepts that we may bring new vitality to our minds.
+[63] Art thou friends or allies of the Thrynn?
+[64] Hast thou or thine ever partaken of headfruit?
+[65] Art thou and the Institute of old in any way affiliated?
+[66] Was not Arth a Noah colony?
+[67] Hast thou to the dead zone been, and the ruins of old Earth seen?
+[68] We must now take our leave.  Fare thee well, friends.
+[69] We now depart.
+[70]   

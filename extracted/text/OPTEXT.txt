@@ -1,0 +1,75 @@
+# OPTEXT.BTX  entries=74  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0] 01-01-4620\
+[1]    You are about to embark on your first mission.  In your bank account you will find the amount of 12,000 Monetary Units (M.U.).  This money is to be spent training your crew, configuring your ship, and purchasing any necessary materials.\
+[2]    Of course you may wish to leave some portion of this in the bank to earn interest.  This is acceptable.  At this stage of the operation our primary goal is to gather information. Consequently, your objectives are -\
+[3]    1. Seek out and explore strange\      new worlds\
+[4]    2. Boldly go where no man has\      gone before\
+[5]    3. Establish contact with any\      sentients\
+[6]    4. Capture and bring back\      non-sentient lifeforms\
+[7]    5. Record alien lifeform data\
+[8]    6. Bring back alien artifacts\
+[9]    7. Bring back any valuable\      minerals (including endurium)\
+[10]    8. Keep from getting brutally\      killed\
+[11]    We have little information to offer concerning what you might find.  We suggest, however, that you avoid the area of space around the coordinates 135,84 since that is where we lost contact with two of our earlier ships.\
+[12]    Scout reports indicate a high density of minerals in the mountainous regions of the innermost planet of our system.\
+[13]    Further, we have found information that leads us to believe that there may be some ruins of the old empire at coordinates 17N X 162E on the second planet of the neighboring K-Class system.\
+[14]    We have also received some indication of alien activity in the system 175,94.  Good luck, and a safe return.\
+[15] 02-01-4620\
+[16]    It is necessary to give you some unpleasant news.  You may have been aware that for the last several years scientists have been observing anomalous fluctuations in the radiation levels of our sun.\
+[17]    While you have been away it has been ascertained that the stability of our sun is definitely deteriorating.  How much time we have until there is a fatally large flare, we are still not sure, but there is little doubt that this will eventually occur.\
+[18]    As yet, we have no clue as to the cause of this instability.  Therefore, we must assume that there is nothing we can do to change the situation.  In view of this the only option available to us is to get as many colonists off of Arth as we can.\
+[19]    You can be invaluable to us in this.  First we need endurium to power the ships we will build.  We will pay well for any that you can bring back.  Secondly, we need to know where to send the colonists.\
+[20]    As you may have already discovered, your ship is equipped with homing drones which you may use to log your recommendations.  This is so that we can move the colonists out as quickly as possible.\
+[21]    In addition, a sensor has been installed which will inform you of the stellar condition upon entering a system.  Your ship computer will inform you in the event that a flare is imminent.\
+[22]    We advise caution while in systems which are more than slightly unstable. Being caught in a solar flare would certainly be fatal.\
+[23]    In your manual we have outlined the criteria which will be important in your evaluation of viable colony worlds.  You will be rewarded for recommendations of valuable planets and penalized for recommendations of planets which turn out to be uninhabitable.\
+[24]    Consider carefully before logging a planet.\
+[25] 03-01-4620\
+[26]    To all captains - one of our ships was just destroyed by what reports indicate to be androids approximately 20 sectors directly coreward of Arth.  When passing through this area proceed with caution.\
+[27] 05-01-4620\
+[28]    We have received reports of an area outward and downspin of Arth about 40 sectors distant.  There is a constellation here in the shape of a cross which seems to mark a nexus of continuum fluxes.\
+[29]    We suggest, however, that unless you are properly prepared you avoid this area since we have already lost several ships in its vicinity.\
+[30] 08-01-4620\
+[31]    A big congratulations to Commander Topiphophex and her mate.  They just hatched 16 new larvae.  Way to go, Topi!\
+[32] 10-01-4620\
+[33]    One of our ships has stumbled across some ruins on the third planet of our own system.  There is evidence that there may be more.  This may be worth investigating.\
+[34] 12-01-4620\
+[35]    Xenon, where's my money?  --Borno.\
+[36] 14-01-4620\
+[37]    Scientists have theorized that the cause of the instabilities in our sun is external to the star.  The rate of the deterioration is increasing.  There is a possibility that some other race may have some clue as to the cause.\
+[38]    Our situation appears increasingly dire.\
+[39] 18-01-4620\
+[40]    We have compiled a list of some of the nearby fluxes from data that has been brought back by the exploration vessels.  This may be of use to you.  Here are some link pairs -\
+[41]       128,105  -  146,112\
+[42]       126, 87  -  173, 88\
+[43]       148,166  -  170, 93\
+[44]       104, 82  -  118,107\
+[45] 23-01-4620\
+[46]    Highly qualified female thrynn, Ihsss T'larra, seeks employment on outgoing exploration vessel.  Extensive experience as communications officer on board the ISS Intrepid and has a Class 5 navigator's rating.\
+[47] 01-02-4620\
+[48]    Borno, meet me on Regulon 7 on the 15th.  You know where.  You'll get your money.  --Xenon.\
+[49] 10-02-4620\
+[50]    One of our ships has reported that the Thrynn have offered to buy artifacts from them at inflated rates.  We urge you not to do this.\
+[51]    Inasmuch as it may further relations with them this is understandable, but we do not wish to sacrifice what we might be able to learn from these artifacts.\
+[52] 18-02-4620\
+[53]    We have just lost another of our ships.  This time it was at the coordinates 192,152.  Any ships in this area may wish to investigate, but we advise extreme caution.\
+[54] 20-02-4620\
+[55]    Due to an increased demand resulting from stepped up colonization efforts, the price of Endurium has been raised to 1500 M.U. per cubic meter.\
+[56] 06-03-4620\
+[57]    We have received to date many reports which indicate that minimal or no life exists coreward of here.  Any ships acquiring more information are instructed to report on this immediately.\
+[58] 25-03-4620\
+[59]    Used `Teleportal' matter-mitter.  Almost perfect condition.  Fine for short distance teleportation, and relatively safe for longer jumps.  13,000 or best offer.  Will consider trade for family sized neutron scooter.    See Guido.\
+[60] 15-04-4620\
+[61]    Xenon, I was there; where were you?  --Borno.\
+[62] 18-04-4620\
+[63]      To All Captains - TOP PRIORITY\
+[64]    The situation on Arth has become critical.  Our scientists are now certain that the instability in our sun is being caused by forces external to our system.\
+[65]    We urge you to commit your efforts toward discovering a solution to this crisis.  Time is running short.  Our best estimates give us until the end of this year.  Our hopes go with you.\
+[66] 06-05-4620\
+[67]    Elowan hermaphrodite seeks XB-STP W-VO for fun and companionship.  Must be well-leaved and enjoy 4-D senso-rama and moon hopping.  Send hologram.\
+[68] 15-05-4620\
+[69]    The price of Endurium has once again been raised.  It is now 2,000 M.U. per cubic meter for everyone but the Interstel corporate heads and their families.  For them there is a special reduced rate of 50 M.U. per cubic meter.\
+[70] 13-06-4620\
+[71]    Borno, gone relativistic.  See you in a hundred years.  --Xenon.\
+[72] 01-11-4661\
+[73] THE END\

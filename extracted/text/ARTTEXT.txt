@@ -1,0 +1,18 @@
+# ARTTEXT.BTX  entries=17  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0]    Analysis of this artifact has revealed very little of interest.  It has slight value as an alien curio, but otherwise is totally useless to us.\
+[1]    Our guess is this is some device of The Ancients.  Beyond that, we can't tell.\
+[2] This appears to be a bomb of some sort.  The type is unfamiliar.  To activate it, you must drop it.\
+[3]    This was found in the underground colony.  We're not sure what it does.  We think it has something to do with communication.\
+[4]    This device will project a shield around your terrain vehicle which makes it difficult for dangerous lifeforms to attack you.\
+[5]    This appears to be a device of the Old Empire that projects an enhanced laser shield around a spaceship.\
+[6]    This is a device of the Old Empire that projects a field which doubles the energy efficiency of a ship's engines.\
+[7]    This is an ancient ship navigational aid.  It will identify any nearby continuum flux.\
+[8]    This appears to be a 4-dimensional puzzle composed of many multi-colored cubes.  Its use produces an overwhelming feeling of ataraxia.\
+[9]    This artifact seems to be a cloaking device.  As far as we can tell, it should operate automatically during combat.\
+[10]    This seems to be an orbital scanner of some sort.  We're not sure what it's tuned to locate, though.\
+[11]    This is some sort of transmitter.  It is broadcasting continually on several bands.  The net effect should be that it will attract the attention of anyone in the area.\
+[12]    This seems to be a device of The Ancients, but we can't figure out what it does.  It contains a tremendous amount of energy.\
+[13]    This is crafted of endurium.  It doesn't appear to have any function other than being decorative.\
+[14]    We can't figure out exactly what this is.  It slices, it dices, it even makes julienne fries!\
+[15]    The remains of an older, inferior model terrain vehicle, doubtless left here by some prior exploration party too foolish to return to their ship before exhausting their energy.\
+[16]    This machine appears to be designed to synthesize endurium, but we'll have to get it back to Starport to figure out how to operate it.\

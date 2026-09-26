@@ -1,0 +1,476 @@
+kind,idx,data_off,a4_disp,target,ghidra,size,callers_code,callers_ovl,addr_taken,direct_callers,category,name,conf,role
+stub,0,0x0000,-32766,hunk0+0x00000,0x20028,24,0,0,0,0,CRT,ago_entry_header,V,"code[0]: bra.w to _start; 0xABCD marker at +4; slots +8 file handle, +12 overlay table, +16 hunk table (filled by LOADAGO)"
+stub,1,0x0006,-32760,hunk0+0x00018,0x20040,56,0,0,0,0,CRT,crt_start,V,"entry(fh,hunktab,freemem,basepage): _geta4, stores the 4 loader args in a4 globals, saves sp/a6, calls main(0,0), rts to loader"
+stub,2,0x000C,-32754,hunk0+0x00050,0x20078,10,1,0,0,0,CRT,exit_to_loader,V,"restores sp/a6 saved by crt_start and rts: returns to LOADAGO (""Please re-boot your system"")"
+stub,3,0x0012,-32748,hunk0+0x0005A,0x20082,28,27,0,0,0,OS,gemdos,O,"trap #1 wrapper (pops retaddr into a4 slot, preserves d2/a2, trap, restores) - same idiom as Omega _trap"
+stub,4,0x0018,-32742,hunk0+0x00076,0x2009E,28,4,0,0,0,OS,bios,O,trap #13 wrapper
+stub,5,0x001E,-32736,hunk0+0x00092,0x200BA,28,25,0,0,0,OS,xbios,O,trap #14 wrapper
+stub,6,0x0024,-32730,hunk0+0x000AE,0x200D6,18,2,3,0,0,GAME,game_000ae,G,game/unclassified code
+stub,7,0x002A,-32724,hunk0+0x000C0,0x200E8,20,0,1,0,0,GAME,game_000c0,G,game/unclassified code
+stub,8,0x0030,-32718,hunk0+0x000D4,0x200FC,36,2,2,0,0,GAME,game_000d4,G,game/unclassified code
+stub,9,0x0036,-32712,hunk0+0x000F8,0x20120,14,3,5,0,0,GAME,game_000f8,G,game/unclassified code
+stub,10,0x003C,-32706,hunk0+0x00106,0x2012E,122,11,2,0,0,GAME,game_00106,G,game/unclassified code
+stub,11,0x0042,-32700,hunk0+0x00180,0x201A8,98,0,2,0,0,GAME,game_00180,G,game/unclassified code
+stub,12,0x0048,-32694,hunk0+0x001E2,0x2020A,34,0,3,0,0,GAME,game_001e2,G,game/unclassified code
+stub,13,0x004E,-32688,hunk0+0x0029C,0x202C4,520,2,0,0,1,GAME,main,V,"game main(): sysinit, then the overlay-module dispatch loop (calls OV entries, then ovunload)"
+stub,14,0x0054,-32682,hunk0+0x004E4,0x2050C,14,0,1,0,0,GAME,game_004e4,G,game/unclassified code
+stub,15,0x005A,-32676,hunk0+0x004F2,0x2051A,12,0,1,0,0,GAME,game_004f2,G,game/unclassified code
+stub,16,0x0060,-32670,hunk0+0x00548,0x20570,2046,1,1,0,1,GAME,game_00548,G,game/unclassified code
+stub,17,0x0066,-32664,hunk0+0x00F5C,0x20F84,100,0,3,0,0,GAME,game_00f5c,G,game/unclassified code
+stub,18,0x006C,-32658,hunk0+0x00FC0,0x20FE8,84,0,1,0,1,GAME,game_00fc0,G,game/unclassified code
+stub,19,0x0072,-32652,hunk0+0x01014,0x2103C,98,0,17,0,2,GAME,game_01014,G,game/unclassified code
+stub,20,0x0078,-32646,hunk0+0x01076,0x2109E,26,0,8,0,2,GAME,game_01076,G,game/unclassified code
+stub,21,0x007E,-32640,hunk0+0x01090,0x210B8,40,2,0,0,0,GAME,game_01090,G,game/unclassified code
+stub,22,0x0084,-32634,hunk0+0x010B8,0x210E0,14,8,6,0,0,GAME,game_010b8,G,game/unclassified code
+stub,23,0x008A,-32628,hunk0+0x010C6,0x210EE,64,0,10,0,0,GAME,game_010c6,G,game/unclassified code
+stub,24,0x0090,-32622,hunk0+0x01146,0x2116E,64,1,1,0,0,GAME,game_01146,G,game/unclassified code
+stub,25,0x0096,-32616,hunk0+0x01186,0x211AE,24,2,15,0,0,GAME,game_01186,G,game/unclassified code
+stub,26,0x009C,-32610,hunk0+0x011FE,0x21226,24,2,2,0,0,GAME,game_011fe,G,game/unclassified code
+stub,27,0x00A2,-32604,hunk0+0x01216,0x2123E,140,1,1,0,1,GAME,game_01216,G,game/unclassified code
+stub,28,0x00A8,-32598,hunk0+0x012A2,0x212CA,110,5,6,0,0,GAME,game_012a2,G,game/unclassified code
+stub,29,0x00AE,-32592,hunk0+0x0132C,0x21354,114,1,1,0,0,GAME,game_0132c,G,game/unclassified code
+stub,30,0x00B4,-32586,hunk0+0x0139E,0x213C6,52,2,3,0,0,GAME,game_0139e,G,game/unclassified code
+stub,31,0x00BA,-32580,hunk0+0x013F0,0x21418,20,1,0,0,1,GAME,game_013f0,G,game/unclassified code
+stub,32,0x00C0,-32574,hunk0+0x01404,0x2142C,28,4,6,0,0,GAME,game_01404,G,game/unclassified code
+stub,33,0x00C6,-32568,hunk0+0x01420,0x21448,14,2,4,0,0,GAME,game_01420,G,game/unclassified code
+stub,34,0x00CC,-32562,hunk0+0x0142E,0x21456,14,2,6,0,0,GAME,game_0142e,G,game/unclassified code
+stub,35,0x00D2,-32556,hunk0+0x0143C,0x21464,14,4,1,0,0,GAME,game_0143c,G,game/unclassified code
+stub,36,0x00D8,-32550,hunk0+0x0144A,0x21472,30,0,12,0,0,GAME,game_0144a,G,game/unclassified code
+stub,37,0x00DE,-32544,hunk0+0x01468,0x21490,36,7,16,0,0,GAME,game_01468,G,game/unclassified code
+stub,38,0x00E4,-32538,hunk0+0x0196A,0x21992,166,9,6,0,0,GAME,game_0196a,G,game/unclassified code
+stub,39,0x00EA,-32532,hunk0+0x01A10,0x21A38,122,3,2,0,0,GAME,game_01a10,G,game/unclassified code
+stub,40,0x00F0,-32526,hunk0+0x01A8A,0x21AB2,78,4,6,0,0,GAME,game_01a8a,G,game/unclassified code
+stub,41,0x00F6,-32520,hunk0+0x01AD8,0x21B00,74,1,0,0,0,GAME,game_01ad8,G,game/unclassified code
+stub,42,0x00FC,-32514,hunk0+0x01B22,0x21B4A,8,3,4,0,0,GAME,game_01b22,G,game/unclassified code
+stub,43,0x0102,-32508,hunk0+0x01B38,0x21B60,22,5,5,0,0,GAME,game_01b38,G,game/unclassified code
+stub,44,0x0108,-32502,hunk0+0x01B4E,0x21B76,176,1,2,0,0,GAME,game_01b4e,G,game/unclassified code
+stub,45,0x010E,-32496,hunk0+0x01BFE,0x21C26,174,0,9,0,0,GAME,game_01bfe,G,game/unclassified code
+stub,46,0x0114,-32490,hunk0+0x01CAC,0x21CD4,132,7,29,0,1,GAME,game_01cac,G,game/unclassified code
+stub,47,0x011A,-32484,hunk0+0x01D30,0x21D58,102,4,4,0,0,GAME,game_01d30,G,game/unclassified code
+stub,48,0x0120,-32478,hunk0+0x01D96,0x21DBE,152,0,2,0,3,TOOLKIT,msg_puts,I,print a formatted string in the message pane
+stub,49,0x0126,-32472,hunk0+0x01EBC,0x21EE4,44,64,322,0,5,TOOLKIT,msg_printf,V,"msg_printf(fmt,...): sprintf(buf330,""%r"",fmt,args) then msg_puts; ~390 call sites"
+stub,50,0x012C,-32466,hunk0+0x01F14,0x21F3C,62,9,30,0,0,GAME,game_01f14,G,game/unclassified code
+stub,51,0x0132,-32460,hunk0+0x01F96,0x21FBE,204,0,2,0,0,GAME,game_01f96,G,game/unclassified code
+stub,52,0x0138,-32454,hunk0+0x02062,0x2208A,224,1,3,0,1,GAME,game_02062,G,game/unclassified code
+stub,53,0x013E,-32448,hunk0+0x02142,0x2216A,12,9,52,0,6,GAME,game_02142,G,game/unclassified code
+stub,54,0x0144,-32442,hunk0+0x0214E,0x22176,152,0,2,0,0,GAME,game_0214e,G,game/unclassified code
+stub,55,0x014A,-32436,hunk0+0x02680,0x226A8,40,0,2,0,0,GAME,game_02680,G,game/unclassified code
+stub,56,0x0150,-32430,hunk0+0x026A8,0x226D0,594,0,14,0,0,GAME,game_026a8,G,game/unclassified code
+stub,57,0x0156,-32424,hunk0+0x028FA,0x22922,26,1,8,0,0,GAME,game_028fa,G,game/unclassified code
+stub,58,0x015C,-32418,hunk0+0x02914,0x2293C,858,1,1,0,0,GAME,game_02914,G,game/unclassified code
+stub,59,0x0162,-32412,hunk0+0x02C6E,0x22C96,26,1,1,0,0,GAME,game_02c6e,G,game/unclassified code
+stub,60,0x0168,-32406,hunk0+0x02F06,0x22F2E,112,1,1,0,0,GAME,game_02f06,G,game/unclassified code
+stub,61,0x016E,-32400,hunk0+0x02F9E,0x22FC6,72,34,20,0,1,GAME,game_02f9e,G,game/unclassified code
+stub,62,0x0174,-32394,hunk0+0x02FE6,0x2300E,30,1,0,0,0,GAME,game_02fe6,G,game/unclassified code
+stub,63,0x017A,-32388,hunk0+0x03004,0x2302C,30,2,2,0,0,GAME,game_03004,G,game/unclassified code
+stub,64,0x0180,-32382,hunk0+0x03022,0x2304A,30,13,2,0,0,GAME,game_03022,G,game/unclassified code
+stub,65,0x0186,-32376,hunk0+0x03040,0x23068,20,8,2,0,0,GAME,game_03040,G,game/unclassified code
+stub,66,0x018C,-32370,hunk0+0x03054,0x2307C,16,31,2,0,10,GAME,game_03054,G,game/unclassified code
+stub,67,0x0192,-32364,hunk0+0x030FE,0x23126,18,19,3,0,5,GAME,game_030fe,G,game/unclassified code
+stub,68,0x0198,-32358,hunk0+0x03158,0x23180,90,16,9,0,2,GAME,game_03158,G,game/unclassified code
+stub,69,0x019E,-32352,hunk0+0x031B2,0x231DA,128,9,0,0,0,GAME,game_031b2,G,game/unclassified code
+stub,70,0x01A4,-32346,hunk0+0x032B2,0x232DA,16,23,2,0,1,GAME,game_032b2,G,game/unclassified code
+stub,71,0x01AA,-32340,hunk0+0x032C2,0x232EA,42,6,0,0,1,GAME,game_032c2,G,game/unclassified code
+stub,72,0x01B0,-32334,hunk0+0x03312,0x2333A,26,17,4,0,0,GAME,game_03312,G,game/unclassified code
+stub,73,0x01B6,-32328,hunk0+0x0332C,0x23354,136,4,5,0,2,GAME,game_0332c,G,game/unclassified code
+stub,74,0x01BC,-32322,hunk0+0x033B4,0x233DC,60,18,21,0,0,GAME,game_033b4,G,game/unclassified code
+stub,75,0x01C2,-32316,hunk0+0x0342C,0x23454,14,0,6,0,0,GAME,game_0342c,G,game/unclassified code
+stub,76,0x01C8,-32310,hunk0+0x03448,0x23470,452,19,11,0,0,GAME,game_03448,G,game/unclassified code
+stub,77,0x01CE,-32304,hunk0+0x0360C,0x23634,180,14,10,0,1,GAME,game_0360c,G,game/unclassified code
+stub,78,0x01D4,-32298,hunk0+0x036C0,0x236E8,76,6,1,0,0,GAME,game_036c0,G,game/unclassified code
+stub,79,0x01DA,-32292,hunk0+0x0370C,0x23734,286,9,0,0,0,GAME,game_0370c,G,game/unclassified code
+stub,80,0x01E0,-32286,hunk0+0x0382A,0x23852,14,0,3,0,0,GAME,game_0382a,G,game/unclassified code
+stub,81,0x01E6,-32280,hunk0+0x03854,0x2387C,48,0,2,0,1,GAME,game_03854,G,game/unclassified code
+stub,82,0x01EC,-32274,hunk0+0x05B88,0x25BB0,300,0,1,0,4,GAME,game_05b88,G,game/unclassified code
+stub,83,0x01F2,-32268,hunk0+0x05F7C,0x25FA4,548,0,1,0,1,GAME,game_05f7c,G,game/unclassified code
+stub,84,0x01F8,-32262,hunk0+0x06242,0x2626A,14,0,1,0,0,GAME,game_06242,G,game/unclassified code
+stub,85,0x01FE,-32256,hunk0+0x0625E,0x26286,14,1,1,0,1,GAME,game_0625e,G,game/unclassified code
+stub,86,0x0204,-32250,hunk0+0x0626C,0x26294,200,0,1,0,0,GAME,game_0626c,G,game/unclassified code
+stub,87,0x020A,-32244,hunk0+0x06A16,0x26A3E,114,0,1,0,0,GAME,game_06a16,G,game/unclassified code
+stub,88,0x0210,-32238,hunk0+0x06A88,0x26AB0,294,0,1,0,1,GAME,game_06a88,G,game/unclassified code
+stub,89,0x0216,-32232,hunk0+0x06D08,0x26D30,20,11,28,0,0,GAME,game_06d08,G,game/unclassified code
+stub,90,0x021C,-32226,hunk0+0x06D1C,0x26D44,56,0,2,0,0,GAME,game_06d1c,G,game/unclassified code
+stub,91,0x0222,-32220,hunk0+0x06D54,0x26D7C,22,8,35,0,2,GAME,game_06d54,G,game/unclassified code
+stub,92,0x0228,-32214,hunk0+0x06D6A,0x26D92,22,5,11,0,2,GAME,game_06d6a,G,game/unclassified code
+stub,93,0x022E,-32208,hunk0+0x06D80,0x26DA8,22,13,17,0,4,GAME,game_06d80,G,game/unclassified code
+stub,94,0x0234,-32202,hunk0+0x06D96,0x26DBE,58,5,3,0,0,GAME,game_06d96,G,game/unclassified code
+stub,95,0x023A,-32196,hunk0+0x06DD0,0x26DF8,52,5,2,0,0,GAME,game_06dd0,G,game/unclassified code
+stub,96,0x0240,-32190,hunk0+0x06E3A,0x26E62,66,0,3,0,1,GAME,game_06e3a,G,game/unclassified code
+stub,97,0x0246,-32184,hunk0+0x06E7C,0x26EA4,182,0,1,0,0,GAME,game_06e7c,G,game/unclassified code
+stub,98,0x024C,-32178,hunk0+0x06F32,0x26F5A,150,0,1,0,1,GAME,game_06f32,G,game/unclassified code
+stub,99,0x0252,-32172,hunk0+0x06FC8,0x26FF0,146,1,6,0,0,GAME,game_06fc8,G,game/unclassified code
+stub,100,0x0258,-32166,hunk0+0x0705A,0x27082,104,1,1,0,0,GAME,game_0705a,G,game/unclassified code
+stub,101,0x025E,-32160,hunk0+0x070C2,0x270EA,16,2,4,0,0,GAME,game_070c2,G,game/unclassified code
+stub,102,0x0264,-32154,hunk0+0x070D2,0x270FA,206,1,1,0,0,GAME,game_070d2,G,game/unclassified code
+stub,103,0x026A,-32148,hunk0+0x071A0,0x271C8,146,0,2,0,0,GAME,game_071a0,G,game/unclassified code
+stub,104,0x0270,-32142,hunk0+0x07232,0x2725A,124,0,1,0,0,GAME,game_07232,G,game/unclassified code
+stub,105,0x0276,-32136,hunk0+0x072AE,0x272D6,24,4,13,0,1,GAME,game_072ae,G,game/unclassified code
+stub,106,0x027C,-32130,hunk0+0x072C6,0x272EE,24,3,4,0,0,GAME,game_072c6,G,game/unclassified code
+stub,107,0x0282,-32124,hunk0+0x072DE,0x27306,20,3,0,0,0,GAME,game_072de,G,game/unclassified code
+stub,108,0x0288,-32118,hunk0+0x072F2,0x2731A,90,3,0,0,0,GAME,game_072f2,G,game/unclassified code
+stub,109,0x028E,-32112,hunk0+0x0734C,0x27374,14,1,1,0,0,GAME,game_0734c,G,game/unclassified code
+stub,110,0x0294,-32106,hunk0+0x0735A,0x27382,12,2,1,0,0,GAME,game_0735a,G,game/unclassified code
+stub,111,0x029A,-32100,hunk0+0x07366,0x2738E,202,0,1,0,1,GAME,game_07366,G,game/unclassified code
+stub,112,0x02A0,-32094,hunk0+0x07430,0x27458,260,1,1,0,0,GAME,game_07430,G,game/unclassified code
+stub,113,0x02A6,-32088,hunk0+0x07534,0x2755C,244,0,4,0,0,GAME,game_07534,G,game/unclassified code
+stub,114,0x02AC,-32082,hunk0+0x076DE,0x27706,16,3,2,0,0,GAME,game_076de,G,game/unclassified code
+stub,115,0x02B2,-32076,hunk0+0x076EE,0x27716,18,2,1,0,1,GAME,game_076ee,G,game/unclassified code
+stub,116,0x02B8,-32070,hunk0+0x07700,0x27728,114,0,6,0,0,GAME,game_07700,G,game/unclassified code
+stub,117,0x02BE,-32064,hunk0+0x07772,0x2779A,80,0,1,0,2,GAME,game_07772,G,game/unclassified code
+stub,118,0x02C4,-32058,hunk0+0x077C2,0x277EA,108,0,2,0,0,GAME,game_077c2,G,game/unclassified code
+stub,119,0x02CA,-32052,hunk0+0x0782E,0x27856,216,0,2,0,0,GAME,game_0782e,G,game/unclassified code
+stub,120,0x02D0,-32046,hunk0+0x07906,0x2792E,58,2,1,0,0,GAME,game_07906,G,game/unclassified code
+stub,121,0x02D6,-32040,hunk0+0x07940,0x27968,12,5,3,0,0,GAME,game_07940,G,game/unclassified code
+stub,122,0x02DC,-32034,hunk0+0x0794C,0x27974,16,4,4,0,0,GAME,game_0794c,G,game/unclassified code
+stub,123,0x02E2,-32028,hunk0+0x07D0C,0x27D34,172,0,3,0,1,GAME,game_07d0c,G,game/unclassified code
+stub,124,0x02E8,-32022,hunk0+0x07F00,0x27F28,52,0,1,0,0,GAME,game_07f00,G,game/unclassified code
+stub,125,0x02EE,-32016,hunk0+0x07F6A,0x27F92,60,0,1,0,0,GAME,game_07f6a,G,game/unclassified code
+stub,126,0x02F4,-32010,hunk0+0x08202,0x2822A,148,0,3,0,0,GAME,game_08202,G,game/unclassified code
+stub,127,0x02FA,-32004,hunk0+0x0834C,0x28374,158,0,8,0,0,GAME,game_0834c,G,game/unclassified code
+stub,128,0x0300,-31998,hunk0+0x084C4,0x284EC,66,0,10,0,2,GAME,game_084c4,G,game/unclassified code
+stub,129,0x0306,-31992,hunk0+0x08506,0x2852E,26,0,10,0,2,GAME,game_08506,G,game/unclassified code
+stub,130,0x030C,-31986,hunk0+0x08520,0x28548,36,0,10,0,2,GAME,game_08520,G,game/unclassified code
+stub,131,0x0312,-31980,hunk0+0x08544,0x2856C,64,3,19,0,1,GAME,game_08544,G,game/unclassified code
+stub,132,0x0318,-31974,hunk0+0x08584,0x285AC,50,2,7,0,1,GAME,game_08584,G,game/unclassified code
+stub,133,0x031E,-31968,hunk0+0x085B6,0x285DE,20,0,23,0,0,GAME,game_085b6,G,game/unclassified code
+stub,134,0x0324,-31962,hunk0+0x085CA,0x285F2,24,0,17,0,0,GAME,game_085ca,G,game/unclassified code
+stub,135,0x032A,-31956,hunk0+0x085E2,0x2860A,24,0,8,0,0,GAME,game_085e2,G,game/unclassified code
+stub,136,0x0330,-31950,hunk0+0x087CC,0x287F4,14,1,2,0,1,GAME,game_087cc,G,game/unclassified code
+stub,137,0x0336,-31944,hunk0+0x087E8,0x28810,14,0,11,0,0,GAME,game_087e8,G,game/unclassified code
+stub,138,0x033C,-31938,hunk0+0x087F6,0x2881E,12,0,16,0,0,GAME,game_087f6,G,game/unclassified code
+stub,139,0x0342,-31932,hunk0+0x08802,0x2882A,12,0,1,0,0,GAME,game_08802,G,game/unclassified code
+stub,140,0x0348,-31926,hunk0+0x08834,0x2885C,42,0,1,0,3,GAME,game_08834,G,game/unclassified code
+stub,141,0x034E,-31920,hunk0+0x0885E,0x28886,14,0,2,0,0,GAME,game_0885e,G,game/unclassified code
+stub,142,0x0354,-31914,hunk0+0x08888,0x288B0,14,0,1,0,16,GAME,game_08888,G,game/unclassified code
+stub,143,0x035A,-31908,hunk0+0x08D64,0x28D8C,164,0,1,0,3,GAME,game_08d64,G,game/unclassified code
+stub,144,0x0360,-31902,hunk0+0x08F44,0x28F6C,14,0,7,0,0,GAME,game_08f44,G,game/unclassified code
+stub,145,0x0366,-31896,hunk0+0x08F52,0x28F7A,14,0,1,0,0,GAME,game_08f52,G,game/unclassified code
+stub,146,0x036C,-31890,hunk0+0x08F60,0x28F88,38,0,2,0,0,GAME,game_08f60,G,game/unclassified code
+stub,147,0x0372,-31884,hunk0+0x08F86,0x28FAE,52,0,18,0,0,GAME,game_08f86,G,game/unclassified code
+stub,148,0x0378,-31878,hunk0+0x093FE,0x29426,36,0,1,0,0,GAME,game_093fe,G,game/unclassified code
+stub,149,0x037E,-31872,hunk0+0x09422,0x2944A,50,0,1,0,0,GAME,game_09422,G,game/unclassified code
+stub,150,0x0384,-31866,hunk0+0x09454,0x2947C,36,1,1,0,0,GAME,game_09454,G,game/unclassified code
+stub,151,0x038A,-31860,hunk0+0x0994A,0x29972,38,1,1,0,1,GAME,game_0994a,G,game/unclassified code
+stub,152,0x0390,-31854,hunk0+0x09970,0x29998,128,0,1,0,1,GAME,game_09970,G,game/unclassified code
+stub,153,0x0396,-31848,hunk0+0x0A40E,0x2A436,102,0,3,0,0,GAME,game_0a40e,G,game/unclassified code
+stub,154,0x039C,-31842,hunk0+0x0A950,0x2A978,22,0,1,0,3,GAME,game_0a950,G,game/unclassified code
+stub,155,0x03A2,-31836,hunk0+0x0A966,0x2A98E,22,0,1,0,1,GAME,game_0a966,G,game/unclassified code
+stub,156,0x03A8,-31830,hunk0+0x0B7C6,0x2B7EE,1540,1,0,0,0,GAME,game_0b7c6,G,game/unclassified code
+stub,157,0x03AE,-31824,hunk0+0x0BE18,0x2BE40,26,0,1,0,20,GAME,game_0be18,G,game/unclassified code
+stub,158,0x03B4,-31818,hunk0+0x0BE5C,0x2BE84,76,0,3,0,6,GAME,game_0be5c,G,game/unclassified code
+stub,159,0x03BA,-31812,hunk0+0x0CF76,0x2CF9E,108,0,2,0,0,GAME,game_0cf76,G,game/unclassified code
+stub,160,0x03C0,-31806,hunk0+0x0D60E,0x2D636,1646,0,4,0,0,GAME,game_0d60e,G,game/unclassified code
+stub,161,0x03C6,-31800,hunk0+0x0E1CE,0x2E1F6,96,0,11,0,0,GAME,game_0e1ce,G,game/unclassified code
+stub,162,0x03CC,-31794,hunk0+0x0E682,0x2E6AA,96,0,2,0,0,GAME,game_0e682,G,game/unclassified code
+stub,163,0x03D2,-31788,hunk0+0x0E716,0x2E73E,1650,0,2,0,0,GAME,game_0e716,G,game/unclassified code
+stub,164,0x03D8,-31782,hunk0+0x0EE7C,0x2EEA4,80,0,2,0,0,GAME,game_0ee7c,G,game/unclassified code
+stub,165,0x03DE,-31776,hunk0+0x0F648,0x2F670,54,0,9,0,0,GAME,game_0f648,G,game/unclassified code
+stub,166,0x03E4,-31770,hunk0+0x0F67E,0x2F6A6,64,0,24,0,0,GAME,game_0f67e,G,game/unclassified code
+stub,167,0x03EA,-31764,hunk0+0x0F6BE,0x2F6E6,24,0,2,0,0,GAME,game_0f6be,G,game/unclassified code
+stub,168,0x03F0,-31758,hunk0+0x0F706,0x2F72E,58,0,1,0,0,GAME,game_0f706,G,game/unclassified code
+stub,169,0x03F6,-31752,hunk0+0x10760,0x30788,42,0,7,0,1,GAME,game_10760,G,game/unclassified code
+stub,170,0x03FC,-31746,hunk0+0x1078A,0x307B2,230,1,0,0,0,GAME,game_1078a,G,game/unclassified code
+stub,171,0x0402,-31740,hunk0+0x10870,0x30898,118,1,0,0,0,GAME,game_10870,G,game/unclassified code
+stub,172,0x0408,-31734,hunk0+0x10AA2,0x30ACA,56,2,0,0,0,GAME,game_10aa2,G,game/unclassified code
+stub,173,0x040E,-31728,hunk0+0x10ADA,0x30B02,40,1,0,0,1,GAME,game_10ada,G,game/unclassified code
+stub,174,0x0414,-31722,hunk0+0x10D1C,0x30D44,166,1,0,0,0,GAME,game_10d1c,G,game/unclassified code
+stub,175,0x041A,-31716,hunk0+0x10EB6,0x30EDE,390,1,1,0,0,GAME,game_10eb6,G,game/unclassified code
+stub,176,0x0420,-31710,hunk0+0x11064,0x3108C,162,3,1,0,1,GAME,game_11064,G,game/unclassified code
+stub,177,0x0426,-31704,hunk0+0x11264,0x3128C,38,0,3,0,0,GAME,game_11264,G,game/unclassified code
+stub,178,0x042C,-31698,hunk0+0x1140A,0x31432,348,0,4,0,1,GAME,game_1140a,G,game/unclassified code
+stub,179,0x0432,-31692,hunk0+0x11566,0x3158E,28,0,5,0,0,GAME,game_11566,G,game/unclassified code
+stub,180,0x0438,-31686,hunk0+0x11582,0x315AA,68,1,0,0,0,TOOLKIT,sysinit,V,"vidinit (stack move + screen), sound init, mouse init, timer init, kbd init"
+stub,181,0x043E,-31680,hunk0+0x115C6,0x315EE,32,2,0,0,1,TOOLKIT,systerm,V,"reverses sysinit: restores screen/palette, mouse vector, VBL slot"
+stub,182,0x0444,-31674,hunk0+0x115E6,0x3160E,40,2,11,0,2,TOOLKIT,input_pending,V,key waiting or mouse click pending
+stub,183,0x044A,-31668,hunk0+0x1160E,0x31636,52,14,9,0,3,TOOLKIT,flush_input,V,drain keyboard and mouse click queue
+stub,184,0x0450,-31662,hunk0+0x11642,0x3166A,24,10,14,0,0,TOOLKIT,idle_wait,I,small idle helper (calls idle_tick)
+stub,185,0x0456,-31656,hunk0+0x1165A,0x31682,78,1,28,0,0,TOOLKIT,delay_ticks,I,timer + idle_tick delay loop
+stub,186,0x045C,-31650,hunk0+0x116A8,0x316D0,56,2,6,0,0,TOOLKIT,delay_ticks2,I,timer + idle_tick delay loop
+stub,187,0x0462,-31644,hunk0+0x116E0,0x31708,104,14,13,0,0,TOOLKIT,delay_or_key,I,timer + sound-slot + idle_tick wait
+stub,188,0x0468,-31638,hunk0+0x117DA,0x31802,92,16,193,0,0,TOOLKIT,rnd,V,"rnd(n): random in [0,n) using the long mul/div helpers (game LCG state in data)"
+stub,189,0x046E,-31632,hunk0+0x11836,0x3185E,40,1,1,0,0,GAME,game_11836,G,game/unclassified code
+stub,190,0x0474,-31626,hunk0+0x1185E,0x31886,26,8,8,0,0,TOOLKIT,txt_helper190,I,tiny text helper
+stub,191,0x047A,-31620,hunk0+0x118CC,0x318F4,32,16,2,0,2,TOOLKIT,txt_setpos,V,"txt_setpos(y,x): scalexy into the text cursor globals"
+stub,192,0x0480,-31614,hunk0+0x1196E,0x31996,48,20,2,0,1,TOOLKIT,txt_vprintf,V,"doprnt(fmt,args,putc,parsetab+4 handlers): text-window printf with extra directives"
+stub,193,0x0486,-31608,hunk0+0x1199E,0x319C6,50,69,172,0,0,TOOLKIT,txt_printf_at,V,"txt_printf_at(y,x,colour,fmt,...): colour, cursor, txt_vprintf"
+stub,194,0x048C,-31602,hunk0+0x119D0,0x319F8,198,42,35,0,0,TOOLKIT,Error,O,"Error(fmt,...): message box ""Error: %r"", wait key, q => Pterm(1) (Omega Error())"
+stub,195,0x0492,-31596,hunk0+0x11A96,0x31ABE,1080,2,2,0,1,TOOLKIT,getline_dialog,I,"large text-entry routine (keys, mouse, cursor)"
+stub,196,0x0498,-31590,hunk0+0x11F96,0x31FBE,36,2,5,0,0,TOOLKIT,rnd_seed,V,sets the RNG state from a 15-bit seed
+stub,197,0x049E,-31584,hunk0+0x11FBA,0x31FE2,50,18,67,0,0,TOOLKIT,rnd_pick,I,wrapper around rnd
+stub,198,0x04A4,-31578,hunk0+0x11FEC,0x32014,718,16,2,0,0,TOOLKIT,fileproc,O,"fileproc(disk letter,name,mode,proc): drive cycling A:/B:, retry/""insert disk"" prompt, open->proc(handle)->close; modes 0 read,1 recreate,3 delete,4 create (Omega fileact+fileproc merged)"
+stub,199,0x04AA,-31572,hunk0+0x122BA,0x322E2,20,1,0,0,0,TOOLKIT,msgwin_set,I,message-window parameters
+stub,200,0x04B0,-31566,hunk0+0x122CE,0x322F6,74,3,5,0,0,TOOLKIT,msgwin_push,I,push a message-window level (max 4)
+stub,201,0x04B6,-31560,hunk0+0x12318,0x32340,26,3,3,0,0,TOOLKIT,msgwin_setcolor,I,set top level field
+stub,202,0x04BC,-31554,hunk0+0x12340,0x32368,18,4,15,0,0,TOOLKIT,msgwin_pop,I,pop a message-window level
+stub,203,0x04C2,-31548,hunk0+0x12450,0x32478,22,0,9,0,0,TOOLKIT,txtmsg,I,print message id with args (BTX text)
+stub,204,0x04C8,-31542,hunk0+0x12466,0x3248E,32,0,12,0,4,TOOLKIT,txtmsg_wait,I,like txtmsg after setshow(-1)
+stub,205,0x04CE,-31536,hunk0+0x12688,0x326B0,46,2,2,0,2,TOOLKIT,sndstop,V,clear the 5 sound slots + snd_mute_all (Omega sndstop)
+stub,206,0x04D4,-31530,hunk0+0x126EA,0x32712,38,4,0,0,0,TOOLKIT,snd_enable,V,set sound-enabled flag; 0 => mute
+stub,207,0x04DA,-31524,hunk0+0x12710,0x32738,18,11,4,0,0,TOOLKIT,idle_tick,O,idle hook: calls idle callback pointer with the 200 Hz clock (Omega idle_tick)
+stub,208,0x04E0,-31518,hunk0+0x12876,0x3289E,74,1,0,0,0,TOOLKIT,MLoad,I,load a song/music file through fileproc (Insufficient memory in MLoad)
+stub,209,0x04E6,-31512,hunk0+0x128C0,0x328E8,52,0,1,0,0,TOOLKIT,music_select,V,"music_select(song): stop old, start new"
+stub,210,0x04EC,-31506,hunk0+0x129FA,0x32A22,106,12,2,0,1,TOOLKIT,music_start,V,"music_start(song): range check (""Song out of range""), programs the 5 voice slots"
+stub,211,0x04F2,-31500,hunk0+0x12CC6,0x32CEE,30,1,0,0,0,TOOLKIT,music_init_load,I,init + load music
+stub,212,0x04F8,-31494,hunk0+0x12CE4,0x32D0C,20,1,0,0,0,GAME,game_12ce4,G,game/unclassified code
+stub,213,0x04FE,-31488,hunk0+0x12CF8,0x32D20,68,1,0,0,0,TOOLKIT,DBInit,O,"DBInit(size): alloc tile data buffer, ""Out of memory in DBInit"""
+stub,214,0x0504,-31482,hunk0+0x12D3C,0x32D64,12,1,0,0,0,TOOLKIT,DBaddr,O,returns the tile data buffer address
+stub,215,0x050A,-31476,hunk0+0x12E68,0x32E90,30,0,1,0,0,TOOLKIT,Tclip,O,"Tclip(y0,x0,y1,x1): sets clip via scrclip"
+stub,216,0x0510,-31470,hunk0+0x12E86,0x32EAE,12,0,7,0,1,TOOLKIT,Tnoclip,O,Tnoclip
+stub,217,0x0516,-31464,hunk0+0x133A2,0x333CA,340,7,13,0,0,TOOLKIT,TLoad,O,"TLoad(disk,name,group): add .TLB, fileproc, TDecode (Omega tload/tlbread)"
+stub,218,0x051C,-31458,hunk0+0x1367C,0x336A4,22,7,11,0,0,TOOLKIT,Tfree,O,Tfree(group): marks group slot free
+stub,219,0x0522,-31452,hunk0+0x13F50,0x33F78,52,11,68,0,0,TOOLKIT,Tdim,I,tile dimension helper (scalexy)
+stub,220,0x0528,-31446,hunk0+0x14008,0x34030,860,0,17,0,0,TOOLKIT,Tdraw,I,big tile blitter (per-plane loops; 860 bytes)
+stub,221,0x052E,-31440,hunk0+0x14364,0x3438C,268,3,1,0,0,TOOLKIT,Tdraw_mask,I,masked tile draw
+stub,222,0x0534,-31434,hunk0+0x14626,0x3464E,232,12,13,0,0,TOOLKIT,Tmouse,O,"Tmouse(group,tile): tile -> mouse cursor form -> moudef (Omega tmouse.c)"
+stub,223,0x053A,-31428,hunk0+0x1470E,0x34736,156,14,10,0,0,TOOLKIT,TPallette,O,"TPallette(group,tile,set,mode): tile 64-byte colour block -> setpal (string ""Invalid TPallette call"")"
+stub,224,0x0540,-31422,hunk0+0x14BAE,0x34BD6,22,2,1,0,0,TOOLKIT,grp_release,V,group slot flag := -1
+stub,225,0x0546,-31416,hunk0+0x14CA4,0x34CCC,52,0,1,0,0,TOOLKIT,grpwrit,I,write a group to disk (fileproc)
+stub,226,0x054C,-31410,hunk0+0x14CD8,0x34D00,152,9,1,0,0,TOOLKIT,group_get_ptr,O,"validates group 0..15 (""Refrencing a non-loaded group"") returns its table"
+stub,227,0x0552,-31404,hunk0+0x14ED6,0x34EFE,90,3,0,0,1,TOOLKIT,group_copy,I,memmove-based group helper
+stub,228,0x0558,-31398,hunk0+0x15186,0x351AE,86,4,2,0,0,TOOLKIT,grpload,O,"grpload(disk,name,group): strcpy + addext + fileproc"
+stub,229,0x055E,-31392,hunk0+0x151DC,0x35204,18,3,2,0,0,TOOLKIT,grpfree,I,grpfree(group)
+stub,230,0x0564,-31386,hunk0+0x151EE,0x35216,40,0,2,0,0,TOOLKIT,group_fetch,I,group lookup + copy
+stub,231,0x056A,-31380,hunk0+0x15216,0x3523E,256,1,4,0,0,TOOLKIT,Tlocate,I,tile lookup within a group (Error on invalid)
+stub,232,0x0570,-31374,hunk0+0x168B0,0x368D8,20,1,0,0,0,TOOLKIT,dlginit,V,clears dialog flags/count
+stub,233,0x0576,-31368,hunk0+0x168C4,0x368EC,8,1,0,0,0,TOOLKIT,dlgnop,V,empty function (link/unlk/rts)
+stub,234,0x057C,-31362,hunk0+0x168CC,0x368F4,30,4,10,0,0,TOOLKIT,dlgnew,O,"start a dialog: dlgbase=items array, count=0"
+stub,235,0x0582,-31356,hunk0+0x168EA,0x36912,724,22,25,0,0,TOOLKIT,dlgadd,O,"dlgadd(tag,...): variadic builder; tags 1-8 items, 16-22 set flag, 24-30 clear, 32-44 fields; ""Too many dialog items"""
+stub,236,0x0588,-31350,hunk0+0x16BBE,0x36BE6,112,18,10,0,1,TOOLKIT,dlgdraw,O,send DM_DRAW to items
+stub,237,0x058E,-31344,hunk0+0x16C2E,0x36C56,126,4,11,0,0,TOOLKIT,dlgrun,O,"dlgrun(arg,idle): event loop over dlgpoll"
+stub,238,0x0594,-31338,hunk0+0x16EB6,0x36EDE,172,8,4,0,0,TOOLKIT,dlgmouse,I,"hit-test the mouse, set pointer shape"
+stub,239,0x059A,-31332,hunk0+0x16F62,0x36F8A,32,3,1,0,2,TOOLKIT,dlgend,O,"DM_END to all items, leave dialog"
+stub,240,0x05A0,-31326,hunk0+0x16F82,0x36FAA,128,92,83,0,0,TOOLKIT,DLItem,O,"DLItem(idx,msg,a,b): message to one item (""DLItem index %d/%d invalid"")"
+stub,241,0x05A6,-31320,hunk0+0x17002,0x3702A,78,15,16,0,3,TOOLKIT,dlgeach,O,"dlgeach(first,last,msg,a,b)"
+stub,242,0x05AC,-31314,hunk0+0x17050,0x37078,122,1,8,0,0,TOOLKIT,dlgget,O,query a dialog item flag/field
+stub,243,0x05B2,-31308,hunk0+0x170CA,0x370F2,108,17,0,0,12,TOOLKIT,fillrec_clip,I,clip rectangle to the clip window then fillrec
+stub,244,0x05B8,-31302,hunk0+0x17136,0x3715E,956,2,15,0,0,TOOLKIT,dlgproc,I,default item procedure (button/radio/check/text drawing)
+stub,245,0x05BE,-31296,hunk0+0x1764A,0x37672,42,3,7,0,2,TOOLKIT,snd_mute_all,O,"YM regs 8,9,10 := 0"
+stub,246,0x05C4,-31290,hunk0+0x17674,0x3769C,196,4,10,0,1,TOOLKIT,sndfrq,O,"sndfrq(chan,freq,vol): 0-2 tone, 3 noise; writes YM regs 0-8..10 via giaccess"
+stub,247,0x05CA,-31284,hunk0+0x17826,0x3784E,24,1,0,0,0,TOOLKIT,snd_set_enabled,I,sound enable flag; off => snd_mute_all
+stub,248,0x05D0,-31278,hunk0+0x1789A,0x378C2,32,32,58,0,0,TOOLKIT,timrd,O,(hz200 - start)*3>>3 elapsed ticks since timinit
+stub,249,0x05D6,-31272,hunk0+0x17976,0x3799E,34,4,1,0,5,TOOLKIT,mouse_restore,I,"undraw software cursor (draw count--, restore save-under)"
+stub,250,0x05DC,-31266,hunk0+0x17FD6,0x37FFE,74,16,1,0,2,TOOLKIT,mouse_show,V,draw software cursor at current position
+stub,251,0x05E2,-31260,hunk0+0x1808A,0x380B2,202,5,2,0,0,TOOLKIT,mouschk,O,"mouschk(mask,&y,&x): poll click event (left=1,right=2), returns 0/1/2"
+stub,252,0x05E8,-31254,hunk0+0x18154,0x3817C,124,2,1,0,0,TOOLKIT,mouse_release,I,button release event position
+stub,253,0x05EE,-31248,hunk0+0x181D0,0x381F8,38,4,8,0,1,TOOLKIT,mouse_pos,V,"mouse_pos(&y,&x) scaled to logical units"
+stub,254,0x05F4,-31242,hunk0+0x181F6,0x3821E,28,2,3,0,0,TOOLKIT,mouflag,O,true if either click flag unconsumed
+stub,255,0x05FA,-31236,hunk0+0x18212,0x3823A,220,3,3,0,1,TOOLKIT,moudef,O,"install cursor definition (compare, memmove, redraw)"
+stub,256,0x0600,-31230,hunk0+0x182EE,0x38316,30,1,1,0,0,TOOLKIT,mouse_default_shape,I,select built-in cursor
+stub,257,0x0606,-31224,hunk0+0x1831C,0x38344,34,8,6,0,0,TOOLKIT,kbd_stat,O,Bconstat(2) via bios
+stub,258,0x060C,-31218,hunk0+0x1833E,0x38366,364,8,5,0,0,TOOLKIT,keyget,O,"Bconin(2) folded to K_ codes (F1-F10=0x110+, cursor 0x102/104/106/108, keypad, DEL=0x10a)"
+stub,259,0x0612,-31212,hunk0+0x184D0,0x384F8,456,28,25,0,6,TOOLKIT,scalexy,O,logical -> pixel (<1000 px; 2000/4000/6000 cell bases; +8000 half cells)
+stub,260,0x0618,-31206,hunk0+0x18698,0x386C0,164,7,7,0,0,TOOLKIT,unscalexy,I,pixel delta -> cell units
+stub,261,0x061E,-31200,hunk0+0x1873C,0x38764,212,8,3,0,0,TOOLKIT,scalewh,I,logical width/height -> pixels
+stub,262,0x0624,-31194,hunk0+0x18822,0x3884A,18,3,1,0,0,TOOLKIT,bell,V,Crawio(7) console bell
+stub,263,0x062A,-31188,hunk0+0x188B2,0x388DA,148,2,3,0,0,TOOLKIT,scrclip,O,set clip rectangle (clamped to screen)
+stub,264,0x0630,-31182,hunk0+0x18946,0x3896E,32,3,11,0,0,TOOLKIT,scrnoclip,O,clip = whole screen
+stub,265,0x0636,-31176,hunk0+0x189FE,0x38A26,32,2,0,0,0,TOOLKIT,scrsvclip,O,save clip rectangle
+stub,266,0x063C,-31170,hunk0+0x18A1E,0x38A46,32,2,0,0,0,TOOLKIT,scrrsclip,O,restore clip rectangle
+stub,267,0x0642,-31164,hunk0+0x18D1E,0x38D46,66,1,0,0,0,TOOLKIT,fileproc_ext,I,"strcpy + addext + fileproc(disk,name,mode 0,callback)"
+stub,268,0x0648,-31158,hunk0+0x1918C,0x391B4,660,61,71,0,4,TOOLKIT,fillrec,O,"fillrec(y0,x0,y1,x1,colour): per-plane masked rectangle fill (fllmask/flrmask edge tables, mouse-hide around it)"
+stub,269,0x064E,-31152,hunk0+0x19552,0x3957A,566,2,3,0,0,TOOLKIT,scrscroll,I,copy/scroll a screen region + refill exposed bars
+stub,270,0x0654,-31146,hunk0+0x19792,0x397BA,14,1,1,0,0,TOOLKIT,scrflipcopy,I,scrflip then scrcopy
+stub,271,0x065A,-31140,hunk0+0x197A0,0x397C8,136,10,63,0,1,TOOLKIT,scrflip,O,"page flip: hide cursor, Setscreen(other,other,-1), swap draw/show pointers, Vsync, redraw cursor"
+stub,272,0x0660,-31134,hunk0+0x19828,0x39850,90,27,65,0,1,TOOLKIT,scrcopy,O,copy visible page onto hidden page (800 x 40-byte movem blocks)
+stub,273,0x0666,-31128,hunk0+0x19882,0x398AA,52,0,2,0,0,TOOLKIT,scrdiss,O,"dissolve transition using asm dissolv (pixel fizzle, 65536-step LCG order)"
+stub,274,0x066C,-31122,hunk0+0x198B6,0x398DE,54,70,130,0,0,TOOLKIT,setshow,O,select which page is drawn to (swap draw/alt pointers)
+stub,275,0x0672,-31116,hunk0+0x198EC,0x39914,14,24,12,0,0,TOOLKIT,getshow,O,current scrshow flag
+stub,276,0x0678,-31110,hunk0+0x199E0,0x39A08,24,11,0,0,0,TOOLKIT,scrhigh,O,screen height 200/400
+stub,277,0x067E,-31104,hunk0+0x199F8,0x39A20,24,10,0,0,0,TOOLKIT,scrwide,O,screen width 320/640
+stub,278,0x0684,-31098,hunk0+0x19A10,0x39A38,10,21,1,0,0,TOOLKIT,plane_max,I,returns 3
+stub,279,0x068A,-31092,hunk0+0x19A1A,0x39A42,30,7,1,0,1,TOOLKIT,numplan,O,"4 (low res colour), 1 (mono), 2 (medium: never reached)"
+stub,280,0x0690,-31086,hunk0+0x1A2BE,0x3A2E6,78,1,0,0,0,OS,drvavail,O,drvavail(n): Drvmap() bit test; drive B needs _nflops>=2 (Supexec reads $4A6)
+stub,281,0x0696,-31080,hunk0+0x1A898,0x3A8C0,108,1,3,0,0,LIB,atoi,V,decimal string -> int (accumulates negatively)
+stub,282,0x069C,-31074,hunk0+0x1A904,0x3A92C,82,43,13,0,0,LIB,memmove_src2dest,O,"memmove(src,dst,n) - overlap safe, byte loop (Omega name)"
+stub,283,0x06A2,-31068,hunk0+0x1A956,0x3A97E,44,18,18,0,0,LIB,memset_n,V,"memset(dst,n,byte)"
+stub,284,0x06A8,-31062,hunk0+0x1A982,0x3A9AA,48,5,2,0,0,LIB,strnchr_idx,V,index of byte in first n bytes
+stub,285,0x06AE,-31056,hunk0+0x1AF18,0x3AF40,26,9,60,0,0,LIB,abs16,V,abs
+stub,286,0x06B4,-31050,hunk0+0x1AF32,0x3AF5A,28,19,56,0,0,LIB,max16,V,max
+stub,287,0x06BA,-31044,hunk0+0x1AF4E,0x3AF76,28,34,44,0,0,LIB,min16,V,min
+stub,288,0x06C0,-31038,hunk0+0x1AFD4,0x3AFFC,50,13,1,0,0,LIB,sprintf,O,"sprintf(buf,fmt,...) via doprnt with a store-char callback"
+stub,289,0x06C6,-31032,hunk0+0x1B06E,0x3B096,34,5,63,0,0,LIB,strcat,V,strcat
+stub,290,0x06CC,-31026,hunk0+0x1B0D8,0x3B100,34,35,6,0,0,LIB,strcpy,V,strcpy
+stub,291,0x06D2,-31020,hunk0+0x1B0FA,0x3B122,34,16,24,0,0,LIB,strlen,V,strlen
+stub,292,0x06D8,-31014,hunk0+0x1B11C,0x3B144,38,7,0,0,0,LIB,strchr,V,strchr (returns pointer to terminator if absent)
+stub,293,0x06DE,-31008,hunk0+0x1B3F2,0x3B41A,78,1,0,0,0,LIB,Fsize,O,file length via Fseek(cur/end/restore)
+stub,294,0x06E4,-31002,hunk0+0x1B440,0x3B468,134,6,0,0,0,LIB,addext,O,"addext(path,ext,force)"
+stub,295,0x06EA,-30996,hunk0+0x1B61E,0x3B646,32,4,0,0,0,OS,Pterm_exit,V,"exit(rc): rc==0 first returns to loader via exit_to_loader; else Pterm(0x4C,rc)"
+stub,296,0x06F0,-30990,hunk0+0x1B63E,0x3B666,48,3,0,0,0,OS,Fopen,O,"Fopen(name,mode): copy, upper-case, GEMDOS 0x3D"
+stub,297,0x06F6,-30984,hunk0+0x1B66E,0x3B696,46,2,0,0,0,OS,Fcreate,O,GEMDOS 0x3C
+stub,298,0x06FC,-30978,hunk0+0x1B69C,0x3B6C4,36,26,6,0,0,OS,Fread,O,"GEMDOS 0x3F (handle,buf,count)"
+stub,299,0x0702,-30972,hunk0+0x1B6C0,0x3B6E8,36,5,0,0,0,OS,Fwrite,O,GEMDOS 0x40
+stub,300,0x0708,-30966,hunk0+0x1B6E4,0x3B70C,22,3,0,0,0,OS,Fclose,O,GEMDOS 0x3E
+stub,301,0x070E,-30960,hunk0+0x1B6FA,0x3B722,44,1,0,0,0,OS,Fdelete,O,GEMDOS 0x41
+stub,302,0x0714,-30954,hunk0+0x1B76C,0x3B794,32,4,0,0,0,OS,Fseek,O,"GEMDOS 0x42 (handle,offset,mode)"
+stub,303,0x071A,-30948,hunk0+0x1B7E2,0x3B80A,62,4,0,0,0,CRT,alloc,O,"bump allocator: top starts at freemem, refuses when > (a5-2040) i.e. within 2 KB of the stack; no free"
+stub,304,0x0720,-30942,hunk0+0x1B97E,0x3B9A6,1614,3,0,0,1,LIB,doprnt,O,Origin printf engine: %c %d %u %x %o %s %l[dux] %w %z %r %g plus in-place arithmetic (%+ %- %* %/ %# %& %| %^ %~ %< %> %\) and %N(..%) repeat / %[..%;..%] select
+stub,305,0x0726,-30936,hunk0+0x1BFCC,0x3BFF4,38,1,3,0,0,LIB,isalpha,V,isupper||islower
+stub,306,0x072C,-30930,hunk0+0x1BFF2,0x3C01A,30,4,6,0,0,LIB,isdigit,V,'0'..'9'
+stub,307,0x0732,-30924,hunk0+0x1C04C,0x3C074,34,6,0,0,6,LIB,tolower,V,tolower
+stub,308,0x0738,-30918,hunk0+0x1C06E,0x3C096,34,6,1,0,0,LIB,toupper,V,toupper
+stub,309,0x073E,-30912,hunk0+0x1C0FC,0x3C124,100,2,150,0,0,LIB,streqi,V,case-insensitive string equality (1/0)
+stub,310,0x0744,-30906,hunk0+0x1C264,0x3C28C,36,25,201,0,0,CRT,_lmul,V,"Lattice-style 32x32 multiply d0=d0*d1 (helper, Lattice name likely __CXM33)"
+stub,311,0x074A,-30900,hunk0+0x1C288,0x3C2B0,40,29,12,0,0,CRT,_ldiv,V,signed 32/32 divide d0/d1 -> d0 (likely __CXD33)
+stub,312,0x0750,-30894,hunk0+0x1C2B0,0x3C2D8,26,0,2,0,0,CRT,_lrem,V,signed 32-bit remainder
+stub,313,0x0756,-30888,hunk0+0x1C2D6,0x3C2FE,90,2,9,0,0,CRT,_uldiv,V,unsigned 32-bit divide
+overlay,O00_000,0x075C,-30882,O00.OVL+0x00000,,8,2,0,2,0,GAME,ov0_00000,G,"overlay function (O00.OVL); game code, not analysed here"
+overlay,O00_001,0x0764,-30874,O00.OVL+0x0071A,,64,1,0,0,0,GAME,ov0_0071a,G,"overlay function (O00.OVL); game code, not analysed here"
+overlay,O00_002,0x076C,-30866,O00.OVL+0x01B7C,,302,1,0,0,0,GAME,ov0_01b7c,G,"overlay function (O00.OVL); game code, not analysed here"
+overlay,O01_003,0x0774,-30858,O01.OVL+0x00000,,8,1,0,1,0,GAME,ov1_00000,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_004,0x077C,-30850,O01.OVL+0x00188,,14,1,0,0,0,GAME,ov1_00188,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_005,0x0784,-30842,O01.OVL+0x00196,,14,5,0,0,0,GAME,ov1_00196,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_006,0x078C,-30834,O01.OVL+0x005D8,,120,1,0,0,0,GAME,ov1_005d8,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_007,0x0794,-30826,O01.OVL+0x00650,,72,1,0,0,0,GAME,ov1_00650,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_008,0x079C,-30818,O01.OVL+0x006C0,,600,1,0,0,0,GAME,ov1_006c0,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_009,0x07A4,-30810,O01.OVL+0x01070,,50,1,0,0,0,GAME,ov1_01070,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_010,0x07AC,-30802,O01.OVL+0x0133A,,306,1,0,0,0,GAME,ov1_0133a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_011,0x07B4,-30794,O01.OVL+0x0146C,,12,2,1,0,0,GAME,ov1_0146c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_012,0x07BC,-30786,O01.OVL+0x01478,,14,2,0,0,0,GAME,ov1_01478,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_013,0x07C4,-30778,O01.OVL+0x01486,,126,1,3,0,0,GAME,ov1_01486,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_014,0x07CC,-30770,O01.OVL+0x01802,,234,1,0,0,0,GAME,ov1_01802,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_015,0x07D4,-30762,O01.OVL+0x01B1E,,192,1,0,0,0,GAME,ov1_01b1e,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_016,0x07DC,-30754,O01.OVL+0x01BDE,,336,1,0,0,0,GAME,ov1_01bde,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_017,0x07E4,-30746,O01.OVL+0x01D2E,,72,2,1,0,0,GAME,ov1_01d2e,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_018,0x07EC,-30738,O01.OVL+0x01D76,,232,0,1,0,0,GAME,ov1_01d76,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_019,0x07F4,-30730,O01.OVL+0x01F18,,324,1,0,0,0,GAME,ov1_01f18,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_020,0x07FC,-30722,O01.OVL+0x0205C,,14,1,0,0,0,GAME,ov1_0205c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_021,0x0804,-30714,O01.OVL+0x0206A,,1236,0,2,0,0,GAME,ov1_0206a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_022,0x080C,-30706,O01.OVL+0x027B8,,40,1,20,0,0,GAME,ov1_027b8,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_023,0x0814,-30698,O01.OVL+0x02C46,,12,2,0,0,0,GAME,ov1_02c46,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_024,0x081C,-30690,O01.OVL+0x02C52,,146,0,2,0,0,GAME,ov1_02c52,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_025,0x0824,-30682,O01.OVL+0x02CE4,,24,1,0,0,0,GAME,ov1_02ce4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_026,0x082C,-30674,O01.OVL+0x02CFC,,86,1,0,0,0,GAME,ov1_02cfc,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_027,0x0834,-30666,O01.OVL+0x02D52,,72,3,0,0,0,GAME,ov1_02d52,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_028,0x083C,-30658,O01.OVL+0x0324C,,408,3,0,0,0,GAME,ov1_0324c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_029,0x0844,-30650,O01.OVL+0x03410,,42,0,0,0,0,GAME,ov1_03410,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_030,0x084C,-30642,O01.OVL+0x0343A,,42,1,0,0,0,GAME,ov1_0343a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_031,0x0854,-30634,O01.OVL+0x03464,,46,0,0,0,0,GAME,ov1_03464,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_032,0x085C,-30626,O01.OVL+0x03492,,46,1,0,0,0,GAME,ov1_03492,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_033,0x0864,-30618,O01.OVL+0x034DC,,526,0,0,0,0,GAME,ov1_034dc,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_034,0x086C,-30610,O01.OVL+0x03914,,284,1,0,0,0,GAME,ov1_03914,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_035,0x0874,-30602,O01.OVL+0x03A30,,540,3,0,0,0,GAME,ov1_03a30,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_036,0x087C,-30594,O01.OVL+0x03C4C,,370,0,0,0,0,GAME,ov1_03c4c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_037,0x0884,-30586,O01.OVL+0x03DBE,,550,1,0,0,0,GAME,ov1_03dbe,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_038,0x088C,-30578,O01.OVL+0x03FE4,,556,0,0,0,0,GAME,ov1_03fe4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_039,0x0894,-30570,O01.OVL+0x04210,,422,0,0,0,0,GAME,ov1_04210,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_040,0x089C,-30562,O01.OVL+0x043C4,,112,2,0,0,0,GAME,ov1_043c4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_041,0x08A4,-30554,O01.OVL+0x04434,,34,1,0,0,0,GAME,ov1_04434,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_042,0x08AC,-30546,O01.OVL+0x04456,,44,1,2,0,0,GAME,ov1_04456,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_043,0x08B4,-30538,O01.OVL+0x04482,,36,2,3,0,0,GAME,ov1_04482,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_044,0x08BC,-30530,O01.OVL+0x044A6,,168,2,3,0,0,GAME,ov1_044a6,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_045,0x08C4,-30522,O01.OVL+0x0454E,,38,1,1,0,0,GAME,ov1_0454e,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_046,0x08CC,-30514,O01.OVL+0x04574,,104,0,2,0,0,GAME,ov1_04574,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_047,0x08D4,-30506,O01.OVL+0x045DC,,74,0,1,0,0,GAME,ov1_045dc,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_048,0x08DC,-30498,O01.OVL+0x04694,,14,3,0,0,0,GAME,ov1_04694,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_049,0x08E4,-30490,O01.OVL+0x046A2,,14,2,0,0,0,GAME,ov1_046a2,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_050,0x08EC,-30482,O01.OVL+0x04952,,54,2,1,0,0,GAME,ov1_04952,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_051,0x08F4,-30474,O01.OVL+0x04988,,110,0,6,0,0,GAME,ov1_04988,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_052,0x08FC,-30466,O01.OVL+0x04A98,,190,0,1,0,0,GAME,ov1_04a98,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_053,0x0904,-30458,O01.OVL+0x06B92,,498,1,0,0,0,GAME,ov1_06b92,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_054,0x090C,-30450,O01.OVL+0x06E6E,,266,1,0,0,0,GAME,ov1_06e6e,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_055,0x0914,-30442,O01.OVL+0x06F78,,216,3,0,0,0,GAME,ov1_06f78,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_056,0x091C,-30434,O01.OVL+0x0709C,,14,5,7,0,0,GAME,ov1_0709c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_057,0x0924,-30426,O01.OVL+0x070AA,,14,1,2,0,0,GAME,ov1_070aa,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_058,0x092C,-30418,O01.OVL+0x0711C,,12,2,0,0,0,GAME,ov1_0711c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_059,0x0934,-30410,O01.OVL+0x07128,,38,3,3,0,0,GAME,ov1_07128,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_060,0x093C,-30402,O01.OVL+0x07330,,112,5,9,0,0,GAME,ov1_07330,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_061,0x0944,-30394,O01.OVL+0x073A0,,58,8,1,0,0,GAME,ov1_073a0,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_062,0x094C,-30386,O01.OVL+0x073DA,,40,1,0,0,0,GAME,ov1_073da,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_063,0x0954,-30378,O01.OVL+0x0766C,,30,1,0,0,0,GAME,ov1_0766c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_064,0x095C,-30370,O01.OVL+0x076B0,,238,1,0,0,0,GAME,ov1_076b0,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_065,0x0964,-30362,O01.OVL+0x07806,,752,2,0,0,0,GAME,ov1_07806,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_066,0x096C,-30354,O01.OVL+0x0822A,,56,1,0,0,0,GAME,ov1_0822a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_067,0x0974,-30346,O01.OVL+0x0837A,,142,2,0,0,0,GAME,ov1_0837a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_068,0x097C,-30338,O01.OVL+0x097BE,,944,10,0,0,0,GAME,ov1_097be,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_069,0x0984,-30330,O01.OVL+0x09C32,,214,1,0,0,0,GAME,ov1_09c32,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_070,0x098C,-30322,O01.OVL+0x0AA3A,,194,3,0,0,0,GAME,ov1_0aa3a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_071,0x0994,-30314,O01.OVL+0x0AB0A,,182,3,0,0,0,GAME,ov1_0ab0a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_072,0x099C,-30306,O01.OVL+0x0B858,,270,2,0,0,0,GAME,ov1_0b858,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_073,0x09A4,-30298,O01.OVL+0x0BD3C,,148,3,1,0,0,GAME,ov1_0bd3c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_074,0x09AC,-30290,O01.OVL+0x0D836,,102,4,0,0,0,GAME,ov1_0d836,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_075,0x09B4,-30282,O01.OVL+0x0D89C,,166,3,0,0,0,GAME,ov1_0d89c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_076,0x09BC,-30274,O01.OVL+0x0D94A,,402,2,0,0,0,GAME,ov1_0d94a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_077,0x09C4,-30266,O01.OVL+0x0DADC,,252,1,0,0,0,GAME,ov1_0dadc,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_078,0x09CC,-30258,O01.OVL+0x0DBD8,,188,1,0,0,0,GAME,ov1_0dbd8,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_079,0x09D4,-30250,O01.OVL+0x0DCA2,,144,1,0,0,0,GAME,ov1_0dca2,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_080,0x09DC,-30242,O01.OVL+0x0DD32,,36,1,0,0,0,GAME,ov1_0dd32,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_081,0x09E4,-30234,O01.OVL+0x0DFAA,,200,1,0,0,0,GAME,ov1_0dfaa,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_082,0x09EC,-30226,O01.OVL+0x0E4E4,,252,1,0,0,0,GAME,ov1_0e4e4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_083,0x09F4,-30218,O01.OVL+0x0E792,,60,1,0,0,0,GAME,ov1_0e792,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_084,0x09FC,-30210,O01.OVL+0x0E87C,,116,1,0,0,0,GAME,ov1_0e87c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_085,0x0A04,-30202,O01.OVL+0x0E8F0,,82,1,0,0,0,GAME,ov1_0e8f0,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_086,0x0A0C,-30194,O01.OVL+0x0E942,,8,1,0,0,0,GAME,ov1_0e942,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_087,0x0A14,-30186,O01.OVL+0x0E94A,,94,1,0,0,0,GAME,ov1_0e94a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_088,0x0A1C,-30178,O01.OVL+0x0E9A8,,1654,3,0,0,0,GAME,ov1_0e9a8,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_089,0x0A24,-30170,O01.OVL+0x0F062,,1208,1,0,0,0,GAME,ov1_0f062,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_090,0x0A2C,-30162,O01.OVL+0x0F6A4,,12,0,2,0,0,GAME,ov1_0f6a4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_091,0x0A34,-30154,O01.OVL+0x0F87C,,612,7,0,0,0,GAME,ov1_0f87c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_092,0x0A3C,-30146,O01.OVL+0x0FAE0,,628,4,0,0,0,GAME,ov1_0fae0,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_093,0x0A44,-30138,O01.OVL+0x0FD54,,806,4,0,0,0,GAME,ov1_0fd54,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_094,0x0A4C,-30130,O01.OVL+0x1007A,,364,1,0,0,0,GAME,ov1_1007a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_095,0x0A54,-30122,O01.OVL+0x1023A,,106,0,1,0,0,GAME,ov1_1023a,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_096,0x0A5C,-30114,O01.OVL+0x102A4,,378,0,1,0,0,GAME,ov1_102a4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_097,0x0A64,-30106,O01.OVL+0x1055C,,204,0,1,0,0,GAME,ov1_1055c,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_098,0x0A6C,-30098,O01.OVL+0x10628,,134,0,1,0,0,GAME,ov1_10628,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_099,0x0A74,-30090,O01.OVL+0x10A32,,550,0,1,0,0,GAME,ov1_10a32,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_100,0x0A7C,-30082,O01.OVL+0x10DB8,,268,0,1,0,0,GAME,ov1_10db8,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_101,0x0A84,-30074,O01.OVL+0x10EC4,,548,1,0,0,0,GAME,ov1_10ec4,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_102,0x0A8C,-30066,O01.OVL+0x110E8,,526,1,0,0,0,GAME,ov1_110e8,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O01_103,0x0A94,-30058,O01.OVL+0x112F6,,82,0,1,0,0,GAME,ov1_112f6,G,"overlay function (O01.OVL); game code, not analysed here"
+overlay,O02_104,0x0A9C,-30050,O02.OVL+0x00000,,8,1,0,1,0,GAME,ov2_00000,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_105,0x0AA4,-30042,O02.OVL+0x00236,,240,0,1,0,0,GAME,ov2_00236,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_106,0x0AAC,-30034,O02.OVL+0x00388,,40,0,1,0,0,GAME,ov2_00388,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_107,0x0AB4,-30026,O02.OVL+0x00878,,566,0,1,0,0,GAME,ov2_00878,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_108,0x0ABC,-30018,O02.OVL+0x00BD0,,36,1,0,0,0,GAME,ov2_00bd0,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_109,0x0AC4,-30010,O02.OVL+0x011C8,,174,0,1,0,0,GAME,ov2_011c8,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_110,0x0ACC,-30002,O02.OVL+0x012D8,,168,1,0,0,0,GAME,ov2_012d8,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_111,0x0AD4,-29994,O02.OVL+0x01AEE,,1644,1,0,0,0,GAME,ov2_01aee,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_112,0x0ADC,-29986,O02.OVL+0x023EC,,142,0,4,0,0,GAME,ov2_023ec,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_113,0x0AE4,-29978,O02.OVL+0x02A80,,32,1,1,0,0,GAME,ov2_02a80,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_114,0x0AEC,-29970,O02.OVL+0x02AA0,,12,0,2,0,0,GAME,ov2_02aa0,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_115,0x0AF4,-29962,O02.OVL+0x02D2C,,358,2,0,0,0,GAME,ov2_02d2c,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_116,0x0AFC,-29954,O02.OVL+0x02E92,,344,2,2,0,0,GAME,ov2_02e92,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_117,0x0B04,-29946,O02.OVL+0x03752,,230,0,1,0,0,GAME,ov2_03752,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_118,0x0B0C,-29938,O02.OVL+0x03A7C,,24,0,1,0,0,GAME,ov2_03a7c,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_119,0x0B14,-29930,O02.OVL+0x03A94,,1852,0,10,0,0,GAME,ov2_03a94,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_120,0x0B1C,-29922,O02.OVL+0x041D0,,58,0,3,0,0,GAME,ov2_041d0,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_121,0x0B24,-29914,O02.OVL+0x06162,,174,1,7,0,0,GAME,ov2_06162,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_122,0x0B2C,-29906,O02.OVL+0x0A2EC,,208,0,2,0,0,GAME,ov2_0a2ec,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_123,0x0B34,-29898,O02.OVL+0x0A3BC,,716,0,1,0,0,GAME,ov2_0a3bc,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_124,0x0B3C,-29890,O02.OVL+0x0A688,,202,0,1,0,0,GAME,ov2_0a688,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_125,0x0B44,-29882,O02.OVL+0x0A752,,308,0,1,0,0,GAME,ov2_0a752,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_126,0x0B4C,-29874,O02.OVL+0x0C5B6,,204,0,1,0,0,GAME,ov2_0c5b6,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_127,0x0B54,-29866,O02.OVL+0x0C682,,42,0,1,0,0,GAME,ov2_0c682,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_128,0x0B5C,-29858,O02.OVL+0x0C6AC,,24,0,2,0,0,GAME,ov2_0c6ac,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_129,0x0B64,-29850,O02.OVL+0x0C820,,194,1,0,0,0,GAME,ov2_0c820,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_130,0x0B6C,-29842,O02.OVL+0x0C914,,108,1,2,0,0,GAME,ov2_0c914,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_131,0x0B74,-29834,O02.OVL+0x0C980,,78,0,1,0,0,GAME,ov2_0c980,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_132,0x0B7C,-29826,O02.OVL+0x0C9CE,,12,0,1,0,0,GAME,ov2_0c9ce,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_133,0x0B84,-29818,O02.OVL+0x0C9DA,,12,0,2,0,0,GAME,ov2_0c9da,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_134,0x0B8C,-29810,O02.OVL+0x0C9E6,,14,0,1,0,0,GAME,ov2_0c9e6,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_135,0x0B94,-29802,O02.OVL+0x0CA14,,20,0,1,0,0,GAME,ov2_0ca14,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_136,0x0B9C,-29794,O02.OVL+0x0CA28,,72,0,1,0,0,GAME,ov2_0ca28,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_137,0x0BA4,-29786,O02.OVL+0x0CA70,,96,0,1,0,0,GAME,ov2_0ca70,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_138,0x0BAC,-29778,O02.OVL+0x0CB42,,14,0,2,0,0,GAME,ov2_0cb42,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_139,0x0BB4,-29770,O02.OVL+0x0CB50,,22,0,2,0,0,GAME,ov2_0cb50,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_140,0x0BBC,-29762,O02.OVL+0x0CB66,,36,0,4,0,0,GAME,ov2_0cb66,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_141,0x0BC4,-29754,O02.OVL+0x0CCD8,,322,0,1,0,0,GAME,ov2_0ccd8,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_142,0x0BCC,-29746,O02.OVL+0x0CE1A,,12,0,2,0,0,GAME,ov2_0ce1a,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_143,0x0BD4,-29738,O02.OVL+0x0CE26,,14,0,2,0,0,GAME,ov2_0ce26,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_144,0x0BDC,-29730,O02.OVL+0x0CE34,,14,2,0,0,0,GAME,ov2_0ce34,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_145,0x0BE4,-29722,O02.OVL+0x0CE42,,118,0,0,1,0,GAME,ov2_0ce42,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_146,0x0BEC,-29714,O02.OVL+0x0D1B4,,58,0,2,0,0,GAME,ov2_0d1b4,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_147,0x0BF4,-29706,O02.OVL+0x0D236,,286,0,1,0,0,GAME,ov2_0d236,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_148,0x0BFC,-29698,O02.OVL+0x0D354,,196,0,1,0,0,GAME,ov2_0d354,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_149,0x0C04,-29690,O02.OVL+0x0D418,,148,0,1,0,0,GAME,ov2_0d418,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_150,0x0C0C,-29682,O02.OVL+0x0D4AC,,38,0,1,0,0,GAME,ov2_0d4ac,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_151,0x0C14,-29674,O02.OVL+0x0D4D2,,172,0,3,0,0,GAME,ov2_0d4d2,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_152,0x0C1C,-29666,O02.OVL+0x0D57E,,14,0,1,0,0,GAME,ov2_0d57e,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_153,0x0C24,-29658,O02.OVL+0x0D58C,,14,0,1,0,0,GAME,ov2_0d58c,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_154,0x0C2C,-29650,O02.OVL+0x0D59A,,14,0,5,0,0,GAME,ov2_0d59a,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_155,0x0C34,-29642,O02.OVL+0x0E2A6,,14,0,3,0,0,GAME,ov2_0e2a6,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_156,0x0C3C,-29634,O02.OVL+0x0EFB6,,214,0,1,0,0,GAME,ov2_0efb6,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_157,0x0C44,-29626,O02.OVL+0x0F21A,,252,0,4,0,0,GAME,ov2_0f21a,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_158,0x0C4C,-29618,O02.OVL+0x0F316,,380,0,9,0,0,GAME,ov2_0f316,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_159,0x0C54,-29610,O02.OVL+0x0F650,,150,0,1,0,0,GAME,ov2_0f650,G,"overlay function (O02.OVL); game code, not analysed here"
+overlay,O02_160,0x0C5C,-29602,O02.OVL+0x0F868,,196,0,3,0,0,GAME,ov2_0f868,G,"overlay function (O02.OVL); game code, not analysed here"

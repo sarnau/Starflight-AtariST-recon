@@ -1,0 +1,90 @@
+# THRYNN.BTX  entries=89  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0] You arre withinn the limitsss of ourr homeworrrld territoryy.   Thiss is inn violationn of the Transsentient-Inviolate-Region Trreaty of 3210.  Deparrrt at oncce.
+[1] We noww give additionall warrning as rrequired by galactic intersspeciess prrotocoll.  You mussst deparrt.
+[2] You havve violated ourrr homeworrld territoryy.  Thisss cannot be allowed.  You mussst payy the consequencesss.
+[3] Ssso, we meet againn.  Welcomme, friendss of ourrr friendss, enemies of ourrr enemies.
+[4] Ahhh, greetingsss Arthlingss.  It pleases usss to sssee you againn.  We ssincerely hope that we shalll both prrofit frrom thisss meeting.
+[5] Thiss iss Captain % of the Thrynn sship +.  Interrsstellar prrotocol demandss that you identify yourrsselvess annd yourr intentionsss.
+[6] I am %, Ssecond Orrderr Commanderr of the Thynynthyrnn Legionss of the Thrynn.  Ssstate yourr orrigin annd purrpose.
+[7] Greetingsss.  Thiss iss Ambassador %, rriding on the sship +.  Inn the name of the Thrynn Confederracyy of Planetsss I greet you annd offerr ourr hopes forr frriendsship annd mutual cooperationn.  Pleasse rresponnd.
+[8] You arre nnot wellcome in thiss ssspace.  Underr the convention esstablished by the Akteron Trreaty of 3225 we give warrrning.  Deparrt immmediately.
+[9] Enemiesss of the Thrynn, you should nnot havve come herre.  Iff you vvalue yourr livess you will lleave.
+[10] We assk you nnot to incite trrouble between ourr rrraces.
+[11] Yesss Captain *, we rrecognized yourr sship.  Thiss isss Thirrd Orrderrr Commanderr %.  Welcome Arrthlingss.  Perhapss you have brrought uss sssome usefull itemss.
+[12] Ahhh, jusst ssso.  We wissh peace as welll, Arrthlingss.  I amm called %.  How mayy we be of serrvice to each otherr?
+[13] We arre Thynynthyrnn of the Thrynn Confederracyy.  We arre the ellite guarrrd.  Whyy do you haill usss?
+[14] Thiss isss Captainn % of the Thrynn vesssel +.  We greet you in the nname of the Thrynn Confederracyy of Planetsss.  Doubtlesss you havve come to ally withh usss.
+[15] Feww enemiess have livved to rrregret theirr prrovocationnss of the Thrynn.  We issue finall warrning.  Do nott prrovoke uss furrtherr.
+[16] You havve The advantage of usss.  We rrequesst that yyou nnot desstrrroyy usss as per the Imperrial Code of Intersstellarr Warrrfarre - surrenderr prrrocedure, circa 2850.  Thiss iss ourrr rright.
+[17] I havve nott beenn educated inn thesse mattersss.  Perhappss you wisshh to know aboutt something elssse?
+[18] Thisss should nott concernn you.
+[19] I willl not speakk of thiss.
+[20] Rrespond immediately.
+[21] You will pleasse answerrr.
+[22] We arre prractical, rrrealistic people who donnn't concerrnn ourssselves with trruth, beauty, annd otherrr such frrrivolous nonnsenssse.
+[23] Innn the Old Empirrre we held possitionsss of powerr and prrrestige.  We believe innn cooperationnn cerrtainly and the good of all, but the ssstrrong annd capable musst rrule.
+[24] The Elllowann arre ourr enemiess.  They arre cleverr, though nnott what we would calll intellligennt.  Do nnottt let their fflowery ssspeech deceive you, you cannnot trrusst them.
+[25] Ourr home ssysstem iss Thoss.  The Elllowann plant creaturrres innvaded ourr ssysstem lllong ago annd werre rrepulsssed.  That is, we drrove themm away.
+[26] We, unnnlike the pllant creaturrres who idle away theirr time dreamminng, believe innn prroductivity, prrogrress, annd developmennt.  We have a great innteresst innn technnology.
+[27] The Elllowann willl doubtlesss malignn uss but it iss only ann efffort to build themsselvess up.  Pay no attenntionn to thiss.
+[28] Ourr technnological ressearch iss of primarry immportance to uss.  We thereforre arre willinng to pay welll for anny ssspecial arrtifactsss of innteresst that you may finnd.
+[29] Inn ourr ressearch we require larrge amounnts of the elemennt plutonium, annd itt iss verry rrare inn ourr ssysstem.  We will pay well ffor thiss iff you happen upon anny.
+[30] We arre a ssocial people annd believe sstrongly inn the nnecesssity of protocol annd the prroper formality ffor the functioninng of ssociety.
+[31] We arre oviparous, of courssse, but these matterss arre better lefft undisscusssed.
+[32] We Thrynn have a firm belief inn what you call nnatural ssselection, annd the ssurvival of the fittessst.  We have a verry hierarchical ssociety annd a rigid ethic based on decorum.
+[33] We do nnott believe inn wild annd fannciful theories such as those which the plannt creature Elllowann occupy themsselves with.  We believe inn sstraightforrrwarrd diplomacy.
+[34] The Elllowan arre ann evil race of the worssst type.  They arre clever annd will attempt to mannipulate you forr theirr ownn enndss.
+[35] There arre many evil races in thiss ssector of the galaxy.  Do not believe the sstories the Elllowan tell about them.  They attack because they arre evil and that iss all.  They mussst be destroyed.
+[36] It sso happenss the Elllowan use plutonium to build theirr sships.  If you sshould happenn to run acrosss any wrecked Elllowan sships you could ssalvage thiss.
+[37] There iss an inssectoid race called the Veloxi upspin of ourr territory.  We arre currently enterinng negotiationss and expect to become alllies.
+[38] The Gazurtoid arre ann evilll race upspin annd outward of Thrynn territory.  Misssiles arre inneffective againsst their sships because of sspecial sshielding.  You musst usse lasersss.
+[39] We sseek a device in the sshape of a rod.  This creates a laser deflection sscreen arround one's sship.  Our only lead iss that it once was possessed by a human named Harrisonn who lived on a planet called New Scotland in the upspin sysstem of The Sstaff.
+[40] The Uhlek arre the evilesst of alll races.  If one wass to desstroy their ssecret planet of operationns with a Black Egg bomb, they would be utterrly desstroyed.  Thiss planet iss called Elan annd iss the 2nd planet of the ssysstem - 148,63.
+[41] Spemin sshipss arre eassily defeated.  The Spemin arre are a race of barely ssentient blob creatures.  Theirr sship designn was copied from the Gazurtoid, but they do nnot unnderstand what they build.
+[42] We do nnot know why the Gazurtoid tolerate the Spemin.  The Gazurtoid will attack anny air-breathers.  Prrobably the Spemin arre ssimply nnot worrrth the Gazurtoids' trrouble to desstroy.
+[43] The Minnsstrel creatures which float inn sspace are sspies forr the otherr races.  We do not tolerate theirr babblingss.  You sshould desstroy them as we do.
+[44] Itt iss necesssary thatt we desstroy the evilll races who threatenn ourr survival.  As alliess we cann do thiss.
+[45] The Spemin sspeak a sstrange and dissgussting language.  There iss ann Orb Device which makes a queerr whininng ssound.  Thiss transslates the Spemin language.  Itt wass built by uss but wass losst.  If you find itt we shall reward you.
+[46] Iff one wass to bring uss the Sshimmering Ball Device we would pay well.  Ourr inntelligennce inndicates itt iss located inn a Gazurtoid nebula.  One may reach thiss ssysstem by using the continuum flux of the Cross Nexus at 98,79.
+[47] The Cross Nexus iss a consstellation with a high density of fluxes.  Itt iss inn Gazurtoid space.
+[48] There exisstss a device called the Tesseract.  Thiss device belongs to the Thrynn butt wass sstolen by the Uhlek.  Itt iss at somewhere onn the fifth planet in ssysstem 18,50.  We have been unable to reach itt.
+[49] Another device thatt wass sstolen from uss by the Uhlek iss a cylindrical red device.  Itt iss known to be on ann Old Empire outpost world thatt wass once called Koann-3.  Itt iss located in the ssysstem of 112,200 at 59N X 64W.
+[50] There exissts a device inn the shape of dodecahedron.  Thiss iss an ancient disstress beacon which attractss anny sships in the area.  Iff you find thiss we will purchasse itt for its functioning iss of great innteresst to uss.
+[51] The Ring Device iss a device, of course, invennted by the Thrynn but we have lost the ssecret to its working.  It causes continuum fluxes to appearr onn ones sships' sscreens.  One is known to be ssomewhere onn norrthern Marrsss inn the old Earth sysstem.
+[52] You arre, of coursse, aware the Old Empire wass desstroyed by innvaders in 3480 of yourr date ssysstem.  Pity.  Of coursse, we had expected all humanns were killed.  Sssurvival of the fittessst, hmmmm?.
+[53] We have runn acrosss andrrroidss of the Old Empire inn our travelss.  There iss a grroup of them who have beenn waitinng over a millleniumm forr their colonnny grroup.
+[54] The losst colonist sship forr which the Empire androids wait wass desstroyed.  We have founnnd the derrelict inn the ssysstem of 175,94.
+[55] We Thrynn were quite prominennt inn the Old Empire.  Of coursse, ssinnce the humans were the ones to sstructure it, it evenntually fell apart.  No offense againsst the humans, of courssse.
+[56] The otherr races inn the Old Empire werre nott as advanced inn diplomacy as we Thrynn.  They did nott undersstand the proper and nnecesssary application of force.
+[57] The Old Empire wass, of coursse, based inn Earth's ssysstemm.  Thiss wass certainly a missstake.  It sshould have beenn based in ourr Thoss ssysstem, where the trrue sseat of government wass.
+[58] The dessstruction of the Old Empire wass forr the bessst.  Now the new empire sshall rise and together we sshall rule.  All we need ffrom you arre certain devices which would expedite thiss processss.
+[59] There arre a lot of mythss conncerning the Ancient Ones.  We do nott wasste our time with legends and sstories.  The onnly rrelevant innformation iss thatt they have left behind lumpss of high energy crystal which we usse.
+[60] What hass become of the Ancient Ones we do nott know or care.  We are conncerned with locating their ruins for their energy ressource value.
+[61] We have heard sstories of a device of the Ancients which iss desstroying life in the galaxy.  We have ssseen no evidence of thisss.
+[62] There arre certain devices of the Ancients which would be usseful to uss.  One of these is called the Crystal Pearl annd iss ssaid to be inn the City of the Ancients.  Itt iss ann automatic warp-out device for whennn a sship iss heavvily damaged.
+[63] We have assscertained there iss the possibility of a fairly large Ancient ruin at 42S X 13W onn planet 2 of ssysstem 154,62.  Thiss, however, iss deep inn Elllowann ssspace and presentsss ssomewhatt of a rissk for uss.
+[64] We arre allliess, yourr rrace annd mine, united inn a common cause.  We mussst rrid the galaxyy of those who would opposse usss.
+[65] Do nnot forrget about Elan.  Iff you havve not allready destroyed it you musst do it sssoon, for yourr ssafety as well as ourrss.
+[66] We shalll build anotherr empirre annd you shall be ourr alliess annd rule with usss.
+[67] Commerrce annd mmutual aid againsst a common cause -- thesse arrre the imporrtant thingsss to rrememberrr.
+[68] Ourr rraces arre much alike.  We bothh know what iss imporrtannt.  We musst unite forr the benefit of bothh ourr peopless.
+[69] We cannot ssstand rraces who cowerr annd debassse themsselvess.  Thiss lack of dignnity iss apalllingg.  Any rrace who doess thiss deservess to die.
+[70] Sssupreme technology iss the mossst noble goal of ssentience.  Join uss in hellping the lesss asstute rraces becomme aware of thisss.
+[71] Togetherr we shalll make a forrmidablle forrrce.  All we need arre the prroper rrresourrces.  Iff only we had the pllutonium......
+[72] It iss nnot alwayss easy to accept the fact that the weak mussst die.  But thiss iss the way of the univerrsse, iss it nnot?
+[73] A prrophet once ssaid that it iss the dessstiny of the Thrynn to rrrule the galaxy.  Of courrse the prrophet wass Thrynn, but what doess that matterrr?
+[74] You havve made a grrrave missstake inn angerring usss.  We cann be the bessst of frriendss but we arre cerrtainlly the worsst of enemiess.
+[75] We werre prreparred to accept yyou fully as alliesss.  You havve provenn that you arre nnot suitable.  Nnow we mussst lisst you amongsst ourr enemiess.
+[76] You havve llittle time, enemiess of the the Thrynn.  Lleave annd do not anngerr usss furrtherr.  We would rregrret destroying yyou.
+[77] We offerr you thiss lassst warrning.  You willl vacate the vicinity at onnce orrr you willl face the immediate annd dirre consequencess.
+[78] Inn exchange forr ourrr safety we offerr inforrmationn.  You may assk what you willl.
+[79] We cllaim the rrright of frree passsage as guaranteed all nneutrral rrraces in the Interrplanetarry Trreaty of 3190.
+[80] You do wissh to becomme alliess, do yyou nnot?
+[81] Arrre you frriendss of the Ellowwan?
+[82] Do yyou fight the Gazurrtoid?
+[83] Arrre you willing to desstrroy Elan, the ssecret basse plannet of the Uhlek?
+[84] Arrre you memberrss of the olld humann emmmpirre?
+[85] Havve you desstroyed Elowanian sshipss?
+[86] Farewell, frriendsss.  We shalll meet againn ssoonnn.
+[87] We sshalll meet againnn.
+[88] Enough talkinngg.  We havve sssaid too mmuch.

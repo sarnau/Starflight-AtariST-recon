@@ -1,0 +1,36 @@
+# COMMOFF.BTX  entries=35  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0] Hail oh mighty ones, Masters of the Universe.  We bow to your wonderful magnificence and ask that you do not harm our insignificant selves.
+[1] Greetings, O Highest of the High, most great alien beings.  We come in peace from the planet Arth, and respectfully request that you identify your vastly superior selves.
+[2] This is Captain * of the starship &.  We humbly suggest that you may wish to identify yourselves as well.  If not, that is perfectly O.K.
+[3] Greetings.  We come in peace and wish to communicate, please identify yourselves.
+[4] This is Captain * of the &.  We are on a peaceful mission and request communications.  Please identify yourselves and your intentions.
+[5] We come in peace and bring greetings from the planet Arth.  Please respond.
+[6] This is Captain * of the starship &.  Identify yourselves immediately or be destroyed.
+[7] This is Captain * of the powerful starship &.  You will cooperate and identify yourselves immediately or be annihilated.
+[8] This is the starship &.  We are heavily armed.  We require information. Comply or be destroyed.
+[9] We are a peaceful exploration vessel from Arth.  Please do not harm us, oh most high and mighty.
+[10] I am Captain * of the vessel &.  Greetings and salutations, oh kind and merciful aliens.
+[11] This is Captain * of the starship &.  We are on a peaceful exploration mission.
+[12] Hello.  We come in peace from the planet Arth.
+[13] This is Captain * of the warship &.  We are prepared to spare you if you comply with our demands.
+[14] We have no patience for your foolishness.  You will cooperate with us or you will be destroyed.
+[15] Please do not blast us into atomic particles.  Take pity on us who are not fit to grovel in your waste products.
+[16] We can see that you are indeed the true race.  Pray enlighten us with your gems of infinite wisdom.
+[17] We truly are not worth your trouble to destroy.  We want only to bathe in your ever-spewing fountain of knowledge.
+[18] We understand that you could destroy us if you chose.  I, Captain *, beg you in the name of peace and mercy and all that is good and nice and true not to do this.
+[19] As representatives of the peoples of Arth we extend our best wishes and our hope for equitable relations in the future.
+[20] It is our hope that our respective peoples will enjoy a long and mutually beneficial relationship.
+[21] There is a lot we can learn from each other.  Please convey to your leaders our sincere wishes for peace and friendship.
+[22] Perhaps some day our young shall play and romp together in the blissful light of harmony and friendship.
+[23] Do not be afraid of us, we are on a peaceful mission.  There is no limit to what both our races can gain from mutual exchange.
+[24] Let us embrace one another and sing the songs of friendship and some day perhaps we shall look upon one another and say...'brother'.
+[25] You fools!  You risk the wrath of the people of Arth.
+[26] Prepare to die, alien scum!
+[27] Our patience wears thin.  We shall give you 3 minutes in which to cooperate.  If you do not ... Ha Ha Ha!
+[28] We have heard enough of your inane ranting.  You will tell us what we wish to know or we will destroy you.  You have little time left.
+[29] We beg you to honor our poor selves and bestow upon us a pearl of wisdom( concerning /).
+[30] We humbly suggest that we would be interested in any little thing you might wish to tell us( about /).
+[31] Do you have any information you can share with us( about /)?
+[32] We would greatly appreciate some information.  Is there anything you can tell us( about /)?
+[33] We are interested in information( concerning /).  Can you help us?
+[34] We require information.(  You will tell us about /.)

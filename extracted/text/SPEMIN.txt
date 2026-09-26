@@ -1,0 +1,100 @@
+# SPEMIN.BTX  entries=99  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0] You dare to approach the homeworld of the mighty Spemin?  Such audacity!  Such presumption!  Such gall!  Prepare to receive your final lesson in manners.
+[1] Once again you surprise us with your unsurpassed idiocy.  Perhaps you think we would not mind you approaching our homeworld.  Prepare yourself for our warm welcome.
+[2] We are the frighteningly awesome Spemin, Masters of the Galaxy, Lords of the Universe, all-powerful Beings from Another Dimension.  Tremble before us.  Identify yourselves, subcreatures.
+[3] You have come to pay your respects and grovel before your Spemin masters.  You are afraid now, and rightly so.  You will identify yourselves at once.
+[4] Halt, aliens.  Deactivate all shields and weapons immediately lest we unleash the awesome destructive force of our mighty vessels.  Respond at once to show your submission.
+[5] We are the lancing, killing pseudopod of Doom.  We offer you this choice - you will obey us or you will cease to exist.
+[6] So, we meet once again, heinous skeletoids.  This time you will pay for your foolishness.  Pray to your false gods, not even the great Blob Goddess can save you now.
+[7] Do not try to run away, inferior creatures.  Surrender to us and we shall kill you swiftly and painlessly.
+[8] Oh, most fortunate of occurences!  The return of the supreme beings.  We lay down our powerful defensive screens to show you our good intentions.
+[9] Greetings, mighty and powerful allies of the also mighty and powerful Spemin.  We are both mighty and powerful.  Is it not a good thing that we are the best of buddies who would never harm each other?
+[10] We surrender!  We surrender!  Please do not hurt us.  We will do anything.  Anything!  Do you want to know the secret location of our home planet?  It is at 82,148.  Destroy the other Spemin ships but spare us, please!
+[11] I am High Grand Master Supreme Captain %, commander extraordinaire of the deluxe interstellar hyperdrive Spemin cruise-ship +.  We are prepared to discuss the terms of your surrender.
+[12] It is useless to pretend that you are not afraid of us.  We are the death-dealing Spemin, and I am the famous formidable Captain %.  Doubtless you have heard of me.  You mask your fear well, but not well enough.
+[13] Notice how we toy mercilessly with you.  This is the fate of all who oppose the Spemin.  Prepare for our unstoppable attack.
+[14] It is too late for you to beg for mercy.  I, High Commander % of the secret Spemin Death Fleet shall ooze down and absorb you like so much food substance.
+[15] So, you wish us to identify ourselves.  Do you think us fools?  It is to our advantage to keep you guessing.  Perhaps we are Uhlek, perhaps we are Gazurtoid.  We are simply too clever for you.
+[16] So, the skeletoids beg us for mercy.  Now we see who is vastly superior and who is wretched scum.  Of course your race has no pride.
+[17] This is Captain % of the Spemin ship +.  We are on a peaceful mission.  We are bringing food to homeless, starving young skeletoids of your kind.  For their sake, please do not harm us.
+[18] We surrender!  Your race is wise and kind and good and nice.  We Spemin are sorry for all the bad things we have done.  We promise never to be bad again.
+[19] We surrender!  Do not destroy us and we will give you a wonderful gift.
+[20] You insist on testing the defenses of the Spemin homeworld?  You waste our valuable time, but since you travelled all this way, we shall oblige you with our swift and sudden attack!
+[21] You have no need to know about this.
+[22] What you wish to know is of no importance.  You waste my time.
+[23] I beg your forgiveness but I do not know about this.  Perhaps you would like to know more about us Spemin.
+[24] Well?
+[25] Hmmmmmmm?
+[26] We're waiting *.
+[27] I'm sorry but I don't think I heard your answer.
+[28] I await your answer with bated breath, Captain *.
+[29] Answer immediately or the & is no more.
+[30] It is understandable that you wish to learn about us.  All of the races in the galaxy envy and admire us as you do.
+[31] We are the chosen blobs, children of the Great Blob Goddess, Gurtblunk.  Unto us she spews her love in never ending chunks.
+[32] The Blob Goddess has ordained that we shall rule all inferior beings.  You have fewer than seven eyes.  You cannot ooze.  You lack the most rudimentary slime.  You are clearly inferior beings.
+[33] Among us there is a saying - more Spemin...good, fewer Spemin...bad.  Of course we reproduce by budding.  The first commandment of the Great Blob Goddess is - divide and multiply.
+[34] No doubt you wish to become a slave race of the Spemin.  We are a race of high morals and are against slavery, but since you feel so strongly about it we may be willing to make an exception.
+[35] Of course you stare in wonderment at our beautiful antennae.  These antennae allow us to get 32 channels with no need for cable.  In addition they pick up the cosmic vibrations that give us our god-like powers.  They also happen to be very fashionable.
+[36] There is a saying among the Spemin that sums up our whole philosophy of life.  It is - Blukbluk Durt, Smeg!  Roughly translated it means  'Quivering Particle Secretes Enzyme.'  This is just a rough translation.
+[37] Historical fact shows us that the Spemin once ruled the Old Empire.  The facts show us that the humans were our subjects.... I mean our servants.... I mean our slaves.  Yes, that's it; the facts show us that the humans were our slaves.
+[38] No other race can know the pleasures of a Spemin.  Ahh, to engulf a fresh glob of protein substance, to bounce a newly budded blobbie on one's pseudopod.  Truly the other races are deprived.
+[39] We Spemin live to the age of 600.  Some of the oldest Spemin perhaps to 1000.  In your Arth years this would equate to....uh....approximately....4.
+[40] The brain of a Spemin is the most complex thing in the universe.  In fact, it is so complex that our Spemin doctors have, as yet, been unable to determine the exact location of it in the Spemin body.
+[41] You wish to know about the mighty Spemin?  Drop your defenses and we shall teach you.
+[42] You shall soon learn more than you would care to know about the almighty Spemin.
+[43] Very well, we are the oldest race and the youngest, the wisest and the most innocent, the strongest and the weakest.  We are also the most clever.  We are, in fact, so clever that even we cannot understand what we say.
+[44] Certainly our races have been friends since ancient times.  In the war of the first wave we fought as allies against the Phlegmak and Numlox, side by side, back to back, singing our songs of friendship.
+[45] Our race worships and honors your kind.  How wonderful it must be to be stiff and upright.  We look upon you almost as gods.  No, as more than gods, as.... well, whatever is more than a god.
+[46] In the year 2675 the Old Empire discovered our homeworld and uplifted us from a state of moral, intellectual, and emotional depravity to the divine state we are in now.  We have been meaning to thank you.
+[47] We have been unjustly picked on by all of the other races.  We mean well, and only want to be liked, but all the other races in the galaxy keep misinterpreting our intentions and blowing up our ships for no reason.
+[48] We're really just a happy-go-lucky race of zany guys.  I know, call us crazy, but I guess we're pretty lovable.
+[49] Do not waste our time with unimportant questions.  Obviously ours is the only important race.
+[50] You dare ask us about other races?  Your impudence is beyond belief.
+[51] We do not know a great deal about other races.  For some strange reason they tend to stay away from us.  Of course we will gladly tell you what we know.
+[52] The Velox are an arrogant race of insects.  We have found that by pretending to worship them sometimes they will not destroy us.  Of course you must not think we are only pretending to worship you, *.  I give you the Spemin word of honor.
+[53] There is a race of machine humans.  We do not understand their behavior.  There is also the plant race and the reptile race.  These races hate and despise each other.  They fight and kill.  This we understand.
+[54] The Gazurtoid are a race of aquatic creatures who are what you might call.... insane fanatics.  They believe it is their destiny to cleanse the universe of, if we may use their term, 'blaspheming heretical low-life air-breathing scumdogs.'
+[55] As you must know, the Numlox and Phlegmak were the first races to attack from the core.  Later came the Uhlek and the Gazurtoid.  When the Old Empire spurned us, their loving and devoted children, we were forced to pretend allegiance with the Gazurtoid.
+[56] All the Gazurtoid ever do is spout their religious rhetoric.  Being diabolically clever we have managed to convince them that we are water breathers.  We have done this by sitting in pools of water whenever we communicate with them.
+[57] The Gazurtoid possess effective shielding against missiles.  It is necessary to attack them with lasers.  Our brilliant scientists are working on this puzzle.  They are just on the verge of a major breakthrough.
+[58] Of course the Gazurtoid are really no match for our warships.  In fact, they copied the design from us.  The Uhlek, on the other hand come a little closer to matching our strength.
+[59] We have tricked the Gazurtoid into telling us many things.  We happen to know all about the Uhlek.  Not many races know about the Uhlek, but of course no other race has the awesome mind of a Spemin.
+[60] The Uhlek are not many creatures, but one.  It is simply spread out in space.  The Uhlek have a central mind-ganglion.  It is a massive thing buried deep within a planet.  If it was destroyed the Uhlek would be helpless until another one developed.
+[61] To destroy an Uhlek mind-ganglion it is necessary to destroy an entire planet.  Of course we could destroy an entire planet if we chose to.  Unfortunately we have a law against destroying planets, so some other fearless, powerful race shall have to do it.
+[62] The mind-ganglion planet of the Uhlek is the life-bearing planet in the system 55,32.  Destroying it should be a trivial task.  We are almost tempted to do it ourselves.
+[63] Do not play games with us.  If you wish to know about our great Spemin race just ask.
+[64] You require information?  Here is some information.  You will die very soon.  Please let us know if you need more information.
+[65] There is a secret way into Uhlek territory.  The first jump point is at 106,139.  The second is at 64,186.  And the third is at 35,186.  Do not try to do this though.  Anyone but a master Spemin navigator would get lost.
+[66] Alright......you have forced it out of us.  We have heard of the existence of a Veloxi Focusing Stone on the first planet of the system 81,98.  We have been unable to....I mean have chosen not to find it though.
+[67] We Spemin are wise beyond imagining.  For example, we happen to know that the Ancients built a device called a Crystal Pearl which automatically warps a critically wounded ship out of danger.  This is just one of many things we know.
+[68] The Old Empire is of no importance.  Obviously what you wish to know about is our race.  Such fools.  You thought to hide this from us.
+[69] We destroyed the Old Empire because they did not obey our commands.  There is a lesson here for you to learn.
+[70] We were Once a part of the Old Empire, as were the Velox, the Thrynn, and the Elowan.  Your kind has unjustly forsaken us, we who have nothing but respect and admiration and yes, even love for your people.  For shame.
+[71] The Ancient Ones worshipped us as do all the other races.  Perhaps you would like to know more about our race.
+[72] Who are you to demand information from us?  The Ancient Ones were nothing compared to the Spemin, just as you are nothing.
+[73] There are many ruins of the Ancients in Spemin territory.  In fact, there is a great city of the Ancients in a nebula just outward of our home planet.  Of course this is secret, and any Spemin would die before he would reveal this.
+[74] It is fortunate that you recognize the vast superiority of your Spemin masters.  That is to say, us.  We shall spare you this time.  Perhaps.
+[75] So, you wish to praise us.  This is acceptable.  You may continue to do so.
+[76] So, once again the pitiful two-eyed slimeless alien monsters beg the all-powerful Spemin for mercy.  This does not surprise us.
+[77] Contrary to what the other races in the galaxy say about us Spemin, we are not gods.  Of course, it is easy to see why you think we are. 
+[78] If you have come once more to beg the mighty Spemin to protect the human empire we cannot be bothered.  In fact, we cannot be bothered with you.  Your entire race is an irritation.
+[79] So, vile and disgustingly upright creatures, it is obvious that you wish to surrender now.  You may do so, and then we will consider not destroying you.
+[80] Your race again demonstrates this insane need to annihilate itself.  In a moment we shall use our secret weapon and you shall become an example to the galaxy.
+[81] Prepare for excruciating pain, unbearable agony, the most horrible of deaths, the most unimaginable torture.  Any moment now we shall attack.
+[82] We shall give you one more chance to surrender your puny ship.
+[83] At any moment an entire fleet of elite Spemin warships shall arrive.  This probably frightens you and you wish to cooperate.
+[84] Of course we were just joking about blowing you to pieces. Smerg Smerg Smerg, isn't that a funny joke?
+[85] Pleeeaaaase don't hurt us, oh greatest of species.  Pleeeaaaaase! Think of our wives and little blobbies back home.
+[86] Oh!  Flash of inspiration!  We now see that you are right and we are wrong.  Spemin are bad, bad!  Thank goodness we have seen this in time.  Now we can be friends.
+[87] I suppose you have heard of me before, hmmmmm?
+[88] You must demonstrate your good intentions by dropping any shields and disarming any weapons.  Will you do this?
+[89] We would not hold it against you for we understand the necessities of self-defense, Captain *; we simply wish to know - have you battled Spemin ships before?
+[90] It is plain that you are terrified of us.  In fact, you wish to beg us not to harm you.  Is this not so?
+[91] You are envious of us and you have come to learn from the Spemin masters, is this not true?
+[92] What is the real reason you have come here?  Was it as spies and assassins?  To pillage and kill and destroy?
+[93] We believe that you are truly a kind and peaceful race who would not really harm us.  This is true isn't it?
+[94] We have wasted too much time.  Be gone, scum.
+[95] You may go.
+[96] We must go now but we have enjoyed chatting with you.  Drop by again sometime.
+[97] We must leave now so that we can go and spread word of your greatness among our Spemin brothers.  Farewell good friends.
+[98] Enough jabbering.  It is time for a glorious Spemin victory!

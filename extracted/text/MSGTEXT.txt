@@ -1,0 +1,60 @@
+# MSGTEXT.BTX  entries=59  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0]    Invoice - ...second shipment of iridium to arrive at 56N X 16W H.Q. on Mardan 2 no later than the third day of...\
+[1]    Log - ...people are panicking.  The solar flares are intensifying.  The best estimates give us 3 days at the outside.\   Log entry 2-28-3480  Surface temp. is at 150 degrees C; only being this far underground has kept us alive this long...\
+[2]    Cornerstone Inscription - Ben and Anna's Academy of Independent Thinking\
+[3]    Newspaper - July 1, 3476 - The Emperor of the United States announced that the Royal Family will be on hand at this year's 17th centennial celebration to be held in The Capitol at Disneyland.\
+[4]    Newspaper - Jan 28, 3478 - Scientists expect cancer cure breakthrough any day...\
+[5]    Newspaper - March 22, 3477 - New government tax hike to go into effect.  Effective this April middle income families can expect to pay 260% of their annual income in taxes.\
+[6]    Magazine - May 3, 3450 - In an interview yesterday George Schmenge, the donor for the first successful brain transplant had little to say.\
+[7]    Sign -  First Church of the Last Laugh.  Today's Sermon - So Far, So What?\
+[8]    Ancient History Textbook - ...in primitive societies it became popular for a short time to sit countless hours in front of 2-dimensional phosphor screens and live out fantasies.  Many historians believe this activity marked the downfall of civilization.\
+[9]    Newspaper - 3404 - Lovely lunar lanscapes.  Own your own home in those final years after retirement.  Live in quiet serenity by the Sea of Tranquility.  Craterside homes are now available and start at only 699,000,000 mu.  Senior citizens 200 yrs and up only.\
+[10]    Newspaper - November 20, 3450 - ...the Equal Rights Amendment for androids was finally ratified last Friday.  There is still substantial controversy, however, over the proposed Equal Rights Amendment for women.\
+[11]    Newspaper - Feb. 8, 3465 - ...the death of Johnny Beaver marked the extinction of the last animal species other than man on Earth.  The Environmental Protection Agency was forced to close down due to the lack of any environment to protect.\
+[12]    Newspaper April 1, 3465 - A representative from CMIS, Christian Missionaries In Space, reports the successful conversion of an entire planet of quasi-humanoids in the Omega sector.  `Once again we have saved a race from their native cultural depravity.'\
+[13]    Sign - Starflight Navigational Research Station\
+[14]    Letter - ...hereby request that the researchers at the Mars Polar Station be directed to look into this and ...\
+[15]    Notice - To All Personnel - Earth Base One, at 12N X 104W is temporarily quarantined due to...\
+[16]    Request - ...Mining Stations 25 through 158 on Planet 4 request immediate supplies.  We are...\
+[17]    Sign - Mardan 4 Mining Station No. 82\
+[18]    Sign - Mardan 4 Mining Station No. 17\
+[19]    Sign - Mardan 4 Mining Station No. 244\
+[20]    Some arcane and indecipherable Phlegmak writing.\
+[21]    Coordinate Listing - ... at 59N X 22E, Base 2 at 54N X 13E, domicile at...\
+[22]    Report - ... have finally located Harrison's base of operations on New Scotland, but once again he's a step ahead of us.  We believe he may have relocated at 44S X 137W on the first planet of System 81,98.  We will proceed to...\
+[23]    Orders - ...report immediately to Base 59N X 22E for new orders from Harrison.  The next...\
+[24]    Papers - Harrison has once again been successful in his latest raid.  This time the attack was on six Empire cargo ships bound for...\
+[25]    Newspaper - ... of the Empire now suspect that Harrison's base is here on New Scotland and that his troops are secreted here amongst our population...\
+[26]    Institute research report to Elowan Homeworld Base 60S X 45E - We have ascertained that the Dead Zone is coreward of the X-Coordinate 200.  We have also determined that the cause of the flares is somewhere coreward and upspin of our present location...\
+[27]    Notes - ...information has successfully pinpointed the Tesseract energy enhancer and the Red Cylinder ancient-ruin locater device at 15N X 44W on Planet 5 of System 18,50, and at 59N X 64W on Planet 3 of System 112,200, respectively...\
+[28]    Writing in a variant of Old Empire English - ...Harrison has landed and built structures at 44S X 137W.  To ensure our safety we must report him to The Empire.\
+[29]    The only thing decipherable in some alien writings are planetary coordinates 12N X 32E.\
+[30]    Amidst piles of alien books some writing from the Old empire - ...the Pythagoras Constellation at 216,87...\
+[31]    Microfilm - ...reason to believe there is a Black Egg Device in some Phlegmak ruins at 52N X 16E on the third planet of System 238,189...\
+[32]    Report - to Colony Control at 16S X 20W , Planet 4, System 118,146 - Due to the increased demand for hyper-triticale and a recent infestation of small furry creatures which have depleted our stock we...\
+[33]    Intelligence Communication - ...ship was attacked by the Gazurtoid.  All crew were killed and the new Cloaking Device was stolen.  A probe was able to track their ship's tachyon trail to the System 68,66.  Other than that we don't...\
+[34]    Reconnaissance Report - To Offensive Headquarters at 56N X 16W on Mardan 2 - Fighting between the Velox and Gazurtoid is still heated.  We have been keeping a low profile and...\
+[35] &   Captain's Log Entry - October 31, 3480 - We have managed to set up a camp of sorts here, and have enough supplies to keep us alive for several months.  We were on our way to establish the Noah 9 colony world of `Heaven' when the ship blew.\
+[36] &   The Mechans are currently in preparation phase Code Blue.  Our arrival would have initiated Code Red, and we would have taken control of the Mechans.  I believe our ship was sabotaged by the Laytonites, damn them.  Half of my crew is dead.\
+[37]    Their bomb blew out the entire aft quarter section of the ship.  I don't know how we made it down to the surface in that defective pod.  I just hope our luck holds out.  Captain out.\
+[38]    Sign - Ronald Peter Gaal Memorial Research Station.\
+[39] &   Report - Project Teleport, 1-2-3380 - ...in short we have devised a scheme to teleport an operative from a specially built starbase (which will be known as Crystal Base 1) to the surface of the Crystal Planet.\
+[40] &   Because of the problems involved with a teleportation of this distance we will not be able to retrieve the operative.  The volunteer will be sent in with a nuclear explosive.  If possible he will stay in communication with the Starbase.\
+[41] &   He will locate and destroy the control center of the Crystal Planet.  Potential problems include - teleportation reliability, insufficient explosive power, communications through the magnetic field generated by the planet, location of...\
+[42] &   Communication Transcript - Crystal Base 1 to Akteron Institute, 8-8-3382 - ...been 14 hours since Commander McConnell was sent down.  At no point have we received any communication from him.\
+[43] &   At exactly 12 hrs and 11 minutes after his departure we witnessed an explosion on the planet's surface.  We are now sending out drones to test the defenses of the Crystal Planet in an attempt to ascertain the effect of the explosion...\
+[44] &   Research Council Recommendation 5-5-3386 - ...therefore it is our finding that the only effective means of destroying the Crystal Planet is with the use of three devices.  The first of these, the Crystal Orb, is needed to nullify the defenses of the planet.\
+[45] &   This is in the possession of the Velox and is known to them as the Small Egg.  The second device is the Crystal Cone.  This is needed to identify from orbit the location of the Control Nexus, and is known to be at coordinates 29S X 55W on the first
+[46] & planet in System 20,198.  Unfortunately this is deep in Uhlek space.  The Crystal Planet is only vulnerable at the Control Nexus.\
+[47]    Lastly, a bomb of sufficient explosive power is required.  The actual force necessary is unknown but our best estimates indicate something on the order of a gigaton.\
+[48] &   Log Entry, 8-8-3382, Commander McConnell, Entry 1 - I have successfully teleported to the Crystal Planet!  I am dizzy and have experienced a profound sense of disorientaion but other than that I seem to be fine.  The Control Nexus is visible from here.\
+[49] &   Entry 2 - It would seem that the electromagnetic field around the Crystal Planet is, in fact, blocking communications since it has been an hour and I have still received no transmission from Crystal Base 1.\
+[50] &   Entry 2 cont. - I am therefore writing in this log as planned, and will attempt to find a safe place for it before the explosion.\
+[51] &   Entry 3 - I have reached the control center and have set the charges.  It appears to be a massive ruin of The Ancients.  The queer crystalline lumps of Endurium are everywhere here.\
+[52] &   Entry 4 - I have just had an astounding experience!  I can hardly believe it but I seem to have made telepathic contact with The Ancients.  They are here!  On the Crystal Planet, controlling it!\
+[53] &   Entry 4 cont. - I wish there was some way for me to communicate what I have found.  The explosion is set for T-Minus 40 minutes.  In the event that the Crystal Planet is not destroyed, I can only hope that this log is found by someone.\
+[54] &   Entry 4 cont.- I can hardly believe it!  Those weird lumps are actually intelligent life.  The Ancients are Endurium! and we have spent hundreds of years hunting them to burn for fuel in our ships.\
+[55] &   Entry 4 cont.- Their metabolism is so much slower than ours they live in an entirely different time framework.  I don't think they even know we are sentient.  I believe it was only because of a link through the Crystal Planet that contact was made at all.\
+[56]    Entry 4 cont.- This Crystal Planet was their last defense.  I can hardly blame them.  Carbon-based life must have seemed something like a virus to them.  Just the same, I hope the explosion works.  It looks like at this point like it's us or them.  McConnell out.\
+[57] &   It is with the sincerest gratitude from the people of Arth and the stockholders of Interstel that I present to you and your heroic crew the Interstel Medal of Sublime Achievement, the highest honor accorded to Interstel contractors.\
+[58]    This award includes a special bonus of 500,000 MU when you return to Starport.  Thank you for saving everything that we hold dear.\   -- Leigh V. Malone, Chairman of Interstel.\

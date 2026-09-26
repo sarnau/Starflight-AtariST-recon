@@ -1,0 +1,22 @@
+# GAZRTOID.BTX  entries=21  (raw strings; \ = paragraph terminator, other markers see 10-data-formats.md)
+[0] Yea!  And thou hast come unto the Holy Land, the planet of the Gazurtoid.  Now shall we cleanse thee in a righteous bath of holy fire!
+[1] Repent, air breathers!  Repent!  The Hour of Judgement is at hand!
+[2] I am Gazurtoid and I have come to save thee, thou who breathest not glorious liquid.  Drop thy defenses and be saved!
+[3] Yea!  And unto the Heavenly Realm I send thee.  For I am the Tentacle of Righteousness and I shall smite thee with love!
+[4] Fight us not, infidel air-breathers.  We are Gazurtoid, your Last Hope of Redemption.
+[5] And lo, unto them it was said `Ye shall go forth and cleanseth the galaxy of the accursed breathers of air.'
+[6] Reflect upon thyself and be appalled!  For art thou not the Accursed Abomination?  And so shall I raiseth my tentacle and smite thee!
+[7] Fear not, vile air-breathers, for in death shalt thou findeth Redemption, and I am thy Redeemer!
+[8] It is written `Thou who breathest not liquid but rather air shall perish in the flames of Holy Righteousness.'  Look unto me and Repent for I am the Carrier of the Flame and thy time is at hand.
+[9] Also is it written `Only to the Uhlek, thy Holy Vanguard, shalt thou show sufference.  Yea!  Suffer not other air-breathers and idolaters in thy righteous path, for thou art the Gazurtoid, the Holy Crusaders.'
+[10] And Blulbgrb begat Urgglbb who begat Glbrrgb who begat Lubrbglb who begat Bulgrb.  Thereby was the begatting begun.
+[11] Into the firey reaches went the chosen one of the Gazurtoid and there did he see that no liquid but only air was breathed.  And upon returning to the liquid realm did he then proclaim that air-breathers were truly the most vile and heinous of creatures.
+[12] And out of dark nothingness was created the water-breather, and Lo, he was bored.  Then next was the air-breather created and unto the water-breather was it commanded `Thou shalt persecute him and thereby shalt thy boredom be vanquished.'
+[13] And unto him came the Divine Revelation.  `Thou shalt buildeth a Vessel and it shall be 8 million tentacle lengths round, and thou shalt go forth into the vastness of space and so shall ye spread my word, and with love commitest mass genocide in my name.'
+[14] Captain, we're picking up a distress beacon signal.
+[15] SOS....SOS
+[16] This is a recorded message.  I am Captain Smelenuf of the Empire Colony Ship `Lasthope.'  The date is 3-10-3480.  My ship has been critically damaged.  Two thirds of the crew and colonists are dead.  We have put down on the first planet in this system...
+[17] I repeat...we have been forced to put down.  We will be at coordinates 22N X 97W.  We will survive for as long as we can.  I just hope you're not too late.  Smelenuf out.
+[18] :RESPOND:
+[19] 01110000 11001000 011 111011 1000000 11010111 01010110 011 1100 1101000
+[20] Pull over!  This is the Interstel Corporate Police.  You are under arrest.  Drop all shields and disarm all weapons.  You are in violation of Intergalactic Software Theft Law.  Do not attempt to resist.

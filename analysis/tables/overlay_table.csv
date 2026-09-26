@@ -1,0 +1,4 @@
+ovl#,file,hunk,orig_inline_file_pos,first_stub_data_off,first_stub_a4_disp,n_stubs,body_bytes
+1,O00.OVL,3,158456,0x075C,-30882,3,18760
+2,O01.OVL,4,177256,0x0774,-30858,101,70472
+3,O02.OVL,5,247768,0x0A9C,-30050,57,63788

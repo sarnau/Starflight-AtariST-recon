@@ -70,6 +70,9 @@ def main():
     # ---- place the module blobs
     blobs = model['blobs']
     tp, pp = model['true'], model['produced']
+    for b in blobs:                                                    # data modules are named after the address of their data
+        if b['module'].startswith('data_') and re.fullmatch(r'data_[0-9a-f]{4}', b['module']):
+            tp[b['module']] = [int(b['module'][5:], 16)]
     placed = []                                                        # (true position, blob)
     unplaced = []
     for b in blobs:
@@ -317,6 +320,7 @@ def emit(st):
     if cur < INIT_END:
         gaps.append((cur, INIT_END, None))
     grows = []
+    gapinfo = []
     tails = {}                                                         # module -> [(label, byte)]: odd-address bytes that end an object
     prevm = {b: m for a, b, m in spans}
     for g0, g1, nextm in gaps:
@@ -329,12 +333,14 @@ def emit(st):
             name = 'gap_%04x' % a0
             open(os.path.join(GEN, name + '.a68'), 'w').write(gap_object(a0, a1, st))
             sub = str(-2 + k) if len(parts) > 1 else '-1'
+            gapinfo.append(dict(a0=a0, a1=a1, unit=(rows[nextm]['unit'] if nextm else 'O2'), start=(rows[nextm]['start'] if nextm else '0'), sub=sub, before=nextm))
             if nextm:
                 r = rows[nextm]
                 grows.append(dict(module=name, src=name + '.a68', unit=r['unit'], start=r['start'], end=r['start'], cflags='', sub=sub, gen='1'))
             else:
                 last = order_list[-1]
                 grows.append(dict(module=name, src=name + '.a68', unit=last['unit'], start=last['end'], end=last['end'], cflags='', sub=str(1 + k), gen='1'))
+    json.dump(gapinfo, open(os.path.join(BUILD, 'gaps.json'), 'w'), indent=0)
     txt, bssnames = bss_master(st)
     open(os.path.join(GEN, 'bssmaster.a68'), 'w').write(txt)
     first = order_list[0]

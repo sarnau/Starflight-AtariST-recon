@@ -18,7 +18,7 @@ RECON = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import verify                                                        # noqa: E402
 
-BUILD = os.path.join(RECON, 'build')
+BUILD = os.environ.get('RELINK_BUILD') or os.path.join(RECON, 'build')      # RELINK_BUILD: a private build directory (parallel work)
 AZ = os.path.join(HERE, 'az')
 UNIT_SEG = {'C': None, 'O0': 1, 'O1': 2, 'O2': 3}
 
@@ -48,6 +48,11 @@ def rows():
         for r in csv.DictReader(open(extra)):
             if r['module'] in mods:
                 raise SystemExit('module %s defined twice (link_extra.csv)' % r['module'])
+            mods[r['module']] = r
+    dm = os.path.join(RECON, 'data_modules.csv')                      # data-only C modules that replace generated gap objects
+    if os.path.exists(dm) and not os.environ.get('RELINK_NODATA'):
+        for r in csv.DictReader(open(dm)):
+            r['data'] = '1'
             mods[r['module']] = r
     gen = os.path.join(BUILD, 'gen_rows.csv')
     if os.path.exists(gen) and not os.environ.get('RELINK_NOGEN'):

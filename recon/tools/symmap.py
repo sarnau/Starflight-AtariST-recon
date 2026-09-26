@@ -24,8 +24,8 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 os.environ['RELINK_NOGEN'] = '1'                                     # analyses work on the plain modules, never on generated objects
 import verify, relink                                                 # noqa: E402
+BUILD = relink.BUILD
 
-BUILD = os.path.join(RECON, 'build')
 OUT = os.path.join(BUILD, 'symmap')
 A4 = 0x7FFE
 

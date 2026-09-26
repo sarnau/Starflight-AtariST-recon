@@ -13,9 +13,9 @@ O02.OVL        63796 bytes  IDENTICAL to the original
 (about 40 s on a laptop; `recon/relink.sh quick` repeats only the last steps; results in `recon/build/out/game/`).
 
 What the identity means and what it does not: every byte of code and data of the game is produced by the toolchain from the sources in
-`recon/src/` **plus generated glue** (below). The C in `recon/src/` is the reconstruction; the glue is the part of the original that
-is not reconstructed as source yet (9.7 KB of initialised data, the names of the uninitialised variables) or that maps the workers'
-names and file splits onto the original. Nothing is copied into the output: `ln` writes every byte, and `tools/relink_diff.py`
+`recon/src/` **plus generated glue** (below). The C in `recon/src/` is the reconstruction, including the 9.7 KB of initialised data
+that no worker had defined (`recon/src/data_XXXX.c`, 28 data-only modules); the glue that is left is the names and sizes of the
+uninitialised variables and what maps the workers' names and file splits onto the original. Nothing is copied into the output: `ln` writes every byte, and `tools/relink_diff.py`
 compares the linked code per module, `tools/pack.py` the packed files.
 
 ## Steps (`recon/relink.sh`)
@@ -54,23 +54,34 @@ compares the linked code per module, `tools/pack.py` the packed files.
   (code) or offset (data); 5 names were defined twice and 2 used for both code and data (`symbol_renames.json`). Undefined-everywhere data
   gets its name from the most used name of the offset.
 
+## Data-only C modules (`recon/data_modules.csv`, `recon/src/data_XXXX.c`)
+
+The initialised data that lies between two source files of the original and that no worker's module defined (menu tables, message
+texts, the toolkit's note table, mouse shapes and font, flags) is C source now: `tools/gap2c.py` derived it from the original bytes
+(pointer words + the strings behind them → `BYTE *name[] = { ".." }`, tables of records with strings and function pointers → structs,
+text → strings, the rest → typed arrays by the workers' notes) and the compiler is the judge: `gap2c.py --check` compiles each module
+and compares its data with the original; the relink stays identical. Each module is named after its address and linked at its place
+(`data_modules.csv`: unit, the module it precedes, `sub` order). Where a module has no evident owner the variables are plain
+`BYTE data_XXXX` with a comment; the next step is to move each item into the source file that owns it.
+`prep.py` still generates an assembly gap object for any hole that is not covered (there is none at the moment).
+To regenerate: `RELINK_NODATA=1 recon/relink.sh` (state without the data modules), `gap2c.py --write`, `recon/relink.sh`.
+
 ## What is generated (the scaffolding to replace by source over time)
 
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| gap objects | `build/gen/gap_XXXX.a68`: the initialised data (tables, strings) no module defines yet, from the original bytes, with labels and symbolic pointers (`dc.l _func`) | 26 objects, 9.7 KB |
 | aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 1,374 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
-To turn the scaffolding into source: define the tables of a gap object in the C source of the module that owns them (the position
-and the label are in the gap object; the relink shows at once whether the bytes still match), declare the uninitialised variables where
-they belong, and rename the modules' identifiers to one set of names.
+To turn the rest of the scaffolding into source: move the items of the data modules into the C sources of the modules that own them
+(the relink shows at once whether the bytes still match), declare the uninitialised variables where they belong, and rename the
+modules' identifiers to one set of names.
 
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
-`prep.py` (aliases, gap objects, `bssmaster`), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+`prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

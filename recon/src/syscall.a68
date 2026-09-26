@@ -1,0 +1,39 @@
+; syscall.a68 - the GEMDOS / BIOS / XBIOS trap wrappers (Aztec library idiom, cf. Omega's _trap).
+; STARFLT.AGO hunk 0, C:0x5A..0xAE.  The caller's return address, d2 and a2 are kept in three data words while
+; the trap runs (the trap handlers clobber d2/a2 and the stack layout is arguments-on-stack only).
+; D:0C6C trapa2, D:0C70 trapd2, D:0C74 trapret (shared by the three wrappers).
+	public	_gemdos,_bios,_xbios
+trapa2	equ	-$7392
+trapd2	equ	-$738e
+trapret	equ	-$738a
+;---- C:0005A gemdos(fn, args...) = trap #1
+_gemdos
+	move.l	(sp)+,trapret(a4)
+	move.l	d2,trapd2(a4)
+	move.l	a2,trapa2(a4)
+	trap	#1
+	movea.l	trapa2(a4),a2
+	move.l	trapd2(a4),d2
+	move.l	trapret(a4),-(sp)
+	rts
+;---- C:00076 bios(fn, args...) = trap #13
+_bios
+	move.l	(sp)+,trapret(a4)
+	move.l	d2,trapd2(a4)
+	move.l	a2,trapa2(a4)
+	trap	#13
+	movea.l	trapa2(a4),a2
+	move.l	trapd2(a4),d2
+	move.l	trapret(a4),-(sp)
+	rts
+;---- C:00092 xbios(fn, args...) = trap #14
+_xbios
+	move.l	(sp)+,trapret(a4)
+	move.l	d2,trapd2(a4)
+	move.l	a2,trapa2(a4)
+	trap	#14
+	movea.l	trapa2(a4),a2
+	move.l	trapd2(a4),d2
+	move.l	trapret(a4),-(sp)
+	rts
+	end

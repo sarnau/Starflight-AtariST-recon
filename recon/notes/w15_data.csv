@@ -1,0 +1,137 @@
+name,data_offset_hex,type,elements,comment
+hyper_stars,D35C,struct hstar *,1,pointer: galaxy.dat star section (270 x 12 bytes)
+hyper_sect1,D360,BYTE *,1,pointer: galaxy.dat section 2 (0x118 bytes)
+hyper_sect2,D364,BYTE *,1,pointer: galaxy.dat section 3 (0x100 bytes)
+hyper_planets,D368,BYTE *,1,pointer: galaxy.dat planet section (66 x 12 bytes)
+ship_cloak,D36C,BYTE,1,cloaking device active
+cur_alien,D36D,BYTE,1,encounter slot the AI is working on
+shot_done,D36E,BYTE,20,shot has exploded (deleted at next draw)
+aliens,D0AA,struct alien,N,encounter ship slots (24 bytes; slot 0 = player); layout in src/w15_enc.h
+nalien,D35A,WORD,1,number of alien slots
+vtypes,D302,struct vtype,4,vessel type records of the encounter race (22 bytes); layout in src/w15_enc.h
+shots,9DFA,struct shot,21,shots in flight (20 bytes each; 20 used by the loops; memset clears 0x1a4 = 21 records)
+cur_shot,9DF8,UWORD,1,index of the shot being processed
+nshot,9DF6,UBYTE,1,highest used shot slot
+shot_count,9DF0,UBYTE,2,live shots per owner (0 alien / 1 player)
+fire_flag,9DF2,BYTE,1,alien fire state flag (AI)
+fire_time,9DF4,WORD,1,game_01186(-1) at the last shot
+laser_flag,9F9E,BYTE,1,set (-1) when the player fires; cleared every 0x24 ticks
+laser_deflect,9F9F,BYTE,1,laser partially deflected (artifact 6)
+flag_9FA0,9FA0,BYTE,1,cleared with the combat state
+target_slot,D39E,WORD,1,slot the player has locked (0 none)
+al_state,D384,BYTE,N,per alien slot: 1 laser missed (cloaked) / 2 laser hit
+alien_str,D382,WORD,1,total strength of the aliens (sum of vtype byte +8)
+player_str,9FAA,WORD,1,strength of the player (sum of component levels)
+end_code,5236,WORD,1,encounter over: 5 ship destroyed / 2 crew dead (initialised 0)
+dir_frame_tab,5238,BYTE,9,3x3 direction to frame table (initialised data)
+laser_dmg_tab,5242,WORD,6,base damage per laser class (initialised)
+missile_dmg_tab,524E,WORD,7,base damage per missile class (initialised)
+next_move_time,525C,LONG,1,enc_move_player: next allowed step
+t_laser,5260,LONG,1,enc_tick timer: laser flag reset
+t_ai,5264,LONG,1,enc_tick timer: alien AI
+t_shots,5268,LONG,1,enc_tick timer: shot movement
+t_regen,526C,LONG,1,enc_tick timer: shield regeneration
+cur_dir,AD24,BYTE,1,last player drift direction (1..8)
+flag_527A,527A,BYTE,1,alien has shields (from comm_load_alien)
+flag_527B,527B,BYTE,1,alien may fire (comm_load_alien)
+flag_527C,527C,BYTE,1,set when the player fired
+comm_flag_527d,527D,BYTE,1,set after a successful distress call
+comm_ended,527F,BYTE,1,conversation is over
+mood_range,5288,WORD,8,reply delay ranges of the moods (10 20 | 10 15 | 5 10 | 4 7) (initialised)
+crewmem,A1CC,UBYTE,N,player state / crew block used bytewise (crew record i at +i*0x16+0x22; also read as WORDs at +0x248)
+hull_hp,A1D5,UBYTE,1,hull points
+eng_hp,A1D1,UBYTE,1,engines
+shld_hp,A1D3,UBYTE,1,shield component hit points
+shield_present,A1D2,UBYTE,1,shield component present / level (shld_lvl in enc_tick)
+miss_hp,A1D7,UBYTE,1,missiles component
+missile_class,A1D6,UBYTE,1,missile weapon class (0 none)
+laser_hp,A1D9,UBYTE,1,lasers component
+laser_class,A1D8,UBYTE,1,laser weapon class (0 none)
+comm_hp,A1DB,UBYTE,1,communications component
+sens_hp,A736,UBYTE,1,sensors component
+eng_off,BC2C,BYTE,1,engines disabled
+shld_off,BC2D,BYTE,1,shields disabled
+miss_off,BC2E,BYTE,1,missiles disabled
+laser_off,BC2F,BYTE,1,lasers disabled
+comm_off,BC30,BYTE,1,communications disabled
+sens_off,BC31,BYTE,1,sensors disabled
+comm_flag_bc2a,BC2A,BYTE,1,comm_change_attitude / can_leave flag
+comm_flag_bc2b,BC2B,BYTE,1,comm_can_leave flag
+crew_nav,A418,WORD,1,offset of the navigator's crew record in crewmem
+crew_a414,A414,WORD,1,offset of the captain's crew record
+crew_a41c,A41C,WORD,1,offset of the communications officer's crew record
+shield_energy,A734,WORD,1,shield energy points
+armor,A732,WORD,1,armor points
+shields_up,AD21,BYTE,1,shields raised (flag_AD21 in comm_load_alien)
+flag_AD20,AD20,BYTE,1,weapons armed
+flag_AD22,AD22,BYTE,1,comm_finish flag
+flag_AD36,AD36,BYTE,1,cleared by a successful distress call; blocks shield absorb
+flag_AD37,AD37,BYTE,1,set by a distress call
+pearl_warned,BEAE,BYTE,1,Crystal Pearl energy surge already reported
+ship_gx,A730,UBYTE,1,ship galaxy x
+ship_gy,A731,UBYTE,1,ship galaxy y
+ship_planet,AD25,BYTE,1,written by dead game_fn_7050_o1
+ship_mode,A1CD,UBYTE,1,location code (9/10 starport; 6/7 jamming ok) (= crewmem[1])
+ship_loc,A1CC,UBYTE,1,= crewmem[0]; ==1 at home
+ship_a46a,A46A,WORD,1,distress call jam check
+ship_aec0,AEC0,WORD,1,distress call jam check
+comm_c362,C362,WORD,1,
+comm_c364,C364,WORD,1,
+comm_c366,C366,UBYTE,1,encounter race / originator id
+comm_c367,C367,BYTE,1,
+mood,C36A,WORD,1,alien mood 1 2 4 8 0x10
+comm_alien,C36C,struct arec *,1,alien communication record
+comm_c368,C368,WORD,1,now + 0x5a0
+attitude,C370,WORD,1,0..100
+comm_phase,D3AA,WORD,1,0 none / 1 hailed / 2 alien contact
+comm_d3a6,D3A6,WORD,1,
+player_word,D3A0,WORD,1,
+alien_word,D3A2,WORD,1,
+cur_word,D3B0,WORD,1,
+player_mood,5270,WORD,1,
+cur_mood,D3B2,WORD,1,
+topic_word,D3A4,WORD,1,
+comm_d3ac,D3AC,WORD,1,1 / 2
+comm_d3ae,D3AE,WORD,1,alien record byte 0
+comm_d3b4,D3B4,WORD,1,
+comm_d3b6,D3B6,WORD,1,alien reply skill
+comm_time,D3B8,WORD,1,when the next line is due
+comm_d5272,5272,WORD,1,
+comm_d5274,5274,WORD,1,aliens present
+crew_races,5276,WORD,1,bit mask of the races in the crew
+comm_9fac,9FAC,WORD,1,communications officer race
+comm_flag_9fae,9FAE,BYTE,1,
+comm_flag_9faf,9FAF,BYTE,1,
+comm_flag_d3fa,D3FA,BYTE,1,
+spk_side,D3FC,BYTE,1,-1 alien speaks / 0 player
+comm_d3f6,D3F6,BYTE,10,10-byte block cleared by comm_init_encounter: D3F6 flag / D3F7 flag / D3F8 flag / D3FA / D3FC / D3FD / D3FE / D3FF as separate bytes
+comm_flag_d3fd,D3FD,BYTE,1,
+comm_flag_d3fe,D3FE,BYTE,1,
+comm_flag_d3ff,D3FF,BYTE,1,
+comm_words1,D3C9,BYTE,N,generated alien words
+comm_words2,D3BA,BYTE,N,generated alien words
+player_name,D3D8,BYTE,15,
+player_name2,D3E7,BYTE,N,
+player_rec,D400,struct arec *,1,player's phrase record
+cur_speaker,D404,struct arec *,1,
+player_list,D408,struct plist *,1,
+alien_list,D40C,struct plist *,1,
+cur_list,D410,struct plist *,1,
+comm_rec2,D414,BYTE *,1,record whose bytes 0 / 1 are the attitude change for NO / YES
+comm_f418,D418,BYTE,1,copy of AD21
+comm_f419,D419,BYTE,1,copy of AD20
+commmem,9FA2,BYTE *,1,pointer to the 0x2ee0 byte 'commmem' block; &commmem is the pool pointer for comm_load_phrases
+commmem2,9FA6,BYTE *,1,copy of commmem (freed at the end)
+comm_desc,9FB0,struct cdesc *,1,points to enc_desc; (WORD) comm_desc is read at 9FB2
+enc_desc,5468,struct cdesc,1,12 byte encounter descriptor (initialised data)
+comm_d1d78,1D78,BYTE,N,argument block of game_0be5c
+comm_f544f,544F,BYTE,1,
+race_comm_tab,5458,BYTE,15,encounter race -> comm originator id (initialised)
+vbuf,5280,struct vrec *,1,vessels.dat read buffer (game_01404 'iapwr')
+comm_text,54BC,BYTE *,1,name of the loaded text file
+comm_names,54C0,BYTE *,N,names of the BTX text files by originator (initialised)
+comm_len,55B8,WORD,1,length of the last line
+speaker_name,5298,char *,2,TRANSMITTING / RECEIVING (initialised)
+yesno_text,52BC,char *,2,YES / NO (initialised)
+topic_result,52D0,BYTE,5,topic -> subject 7 8 10 11 9 (initialised)
+sub_mood,53B3,BYTE,3,2 8 1 (initialised)

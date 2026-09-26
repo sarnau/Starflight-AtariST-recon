@@ -1,0 +1,82 @@
+/*
+ * comm_thrynn1.c - Thrynn script: buy plutonium, sell the invulnerability device.
+ * Game code.  Original: STARFLT.AGO hunk 0, C:0xC89C..0xCA52 (438 bytes).
+ *
+ *   C:0C89C  comm_thrynn_offer_buy_plutonium   if >= 30 plutonium (item 0xf): offer 84% of the load in energy crystals (item 6)  (Ghidra: comm_thrynn_offer_buy_plutonium)
+ *   C:0C938  comm_thrynn_plutonium_answer      yes: remove the plutonium, add the crystals, refresh status     (comm_thrynn_plutonium_answer)
+ *   C:0C98E  comm_thrynn_offer_shield_device   posture 2 and no artifact 0xf yet: offer the device            (comm_thrynn_offer_shield_device)
+ *   C:0C9CA  comm_thrynn_shield_device_answer  yes: charge 300 of item 6, give artifact 0xf; else the refusal texts (comm_thrynn_shield_device_answer)
+ */
+#include "sf.h"
+#include "w11_comm.h"
+
+extern BYTE *thrynn_msg_plutonium;	/* D:2330  format with the quantity / 10 . quantity % 10 */
+extern BYTE *thrynn_msg_shield;		/* D:23BC */
+extern BYTE *thrynn_msg_too_poor;	/* D:247E */
+extern WORD comm_thrynn_plutonium_answer(), comm_thrynn_offer_buy_artifact(), comm_thrynn_shield_device_answer();
+
+VOID comm_thrynn_offer_buy_plutonium()
+{
+	LONG l;
+	WORD cnt;
+	WORD have;
+	BYTE buf[256];
+
+	if (cargo_have_at_least(30, 0xf, &have)) {
+		orbit_number = have;
+		l = (LONG) have * 84;
+		l /= 100;
+		trade_pay = cnt = min16((WORD) l, cargo_free_space() + have);
+		sprintf(buf, thrynn_msg_plutonium, cnt / 10, cnt % 10);
+		reply_no = 0;
+		reply_yes = 5;
+		comm_handler = comm_thrynn_plutonium_answer;
+		comm_script_ask(buf);
+	}
+}
+
+WORD comm_thrynn_plutonium_answer(reply)
+WORD reply;
+{
+	comm_state = 2;
+	if (reply == 1) {
+		game_03448(1, 0xf, -orbit_number);
+		game_03448(1, 6, trade_pay);
+		bridge_draw_status_values(-1);
+	} else
+		comm_state = 3;
+	comm_handler = comm_thrynn_offer_buy_artifact;
+}
+
+VOID comm_thrynn_offer_shield_device()
+{
+	if (comm_posture == 2 && !game_033b4(2, 0xf)) {
+		reply_yes = 0;
+		reply_no = 0;
+		comm_handler = comm_thrynn_shield_device_answer;
+		comm_script_ask(thrynn_msg_shield);
+	}
+}
+
+WORD comm_thrynn_shield_device_answer(reply)
+WORD reply;
+{
+	WORD have;
+
+	if (reply == 1) {
+		if (cargo_have_at_least(300, 6, &have)) {
+			game_03448(1, 6, -300);
+			game_03448(2, 0xf);
+			bridge_draw_status_values(-1);
+		} else {
+			ov1_073a0(1);
+			ov1_097be(thrynn_msg_too_poor);
+			ov1_07330(5);
+		}
+	} else {
+		ov1_073a0(1);
+		ov1_097be("Very wellll.");
+	}
+	comm_handler = 0;
+	comm_state = 3;
+}

@@ -1,0 +1,62 @@
+name,data_offset_hex,type,elements,comment
+cargo_flag1056,D:1056,BYTE,1,initial 0; if set the two pad dialog items 1..2 are disabled in the cargo screens
+cargo_wide,D:1057,BYTE,1,cargo screen layout flag: -1 transfer screen / 0 trade depot (initial 0)
+flag_1064,D:1064,BYTE,1,cleared by sys_clear_flags_1064 (initial 0)
+flag_1065,D:1065,BYTE,1,cleared by sys_clear_flags_1064 (initial 0)
+side_panel,D:1066,BYTE,1,side panel: 0 STATUS 1 doctor 2 engineer 3 ISS 4 planet map 5 sensor 6 flare (same as w11 side_panel)
+cargo_sel,D:105A,WORD,1,current cargo list pane (set to 2 in the cargo dialog)
+fuel_counter,D:105C,BYTE,1,ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe
+creature_db_ready,D:105E,BYTE,1,creature database arena allocated
+word_1068,D:1068,WORD,1,initial -1; cleared by bridge_station_comm
+word_106c,D:106C,WORD,1,initial -1; set to 4 by bridge_station_comm
+tv_inited,D:106E,BYTE,1,terrain vehicle inventories allocated
+str_106F,D:106F,BYTE,0x2A,+S string data: "initTVinven1" 106F; "initTVinven2" 107C; "finitvinven" 1089; " --- " 1095; Captain 109B; Scientist 10A3; Navigator 10AD; Engineer 10B7; Communications 10C0; Doctor 10CF
+str_10D6,D:10D6,BYTE,0xBA,+S string data of bridge_planet_destroyed_event: 10D6 tremor (1st half) 1109 (2nd half) 1130 "communications ceased" 1170 "The planet has been obliterated...\n" (ends 1193)
+cargo_action,D:BEA0,BYTE,1,cargo/trade screen mode: 0 drop 1 buy 2 sell 3 scan 4 hold<->TV 5 surface drop/take
+cargo_to_tv,D:92B0,BYTE,1,transfer direction: nonzero hold->TV / drop to surface; 0 TV->hold / take
+cargo_cols,D:92B2,WORD,1,list columns of the cargo panel
+cargo_active,D:92BA,BYTE,1,cargo screen active flag (==2 active)
+cargo_colw,D:92BE,WORD,1,list column width
+cargo_box,D:92C0,WORD,5,cargo panel rectangle words: [0] top y (92C0) [1] (92C2) [2] left x (92C4) [3] (92C6) [4] (92C8)
+egg_prompt,D:92CA,BYTE,1,Black Egg prompt flag
+egg_armed,D:92CB,BYTE,1,Black Egg armed near its target
+artifact_iter,D:92CC,struct artrec *,1,shared iterator of the artifact placement table (layout: src/w9_artrec.h)
+game_mark,D:92D0,WORD,1,game_set_mark_12d2 / game_get_mark_12d2 word
+creature_class_tab,D:92D2,UBYTE *,1,arena base = class table 6 x 28 bytes
+creature_aux_tab,D:92D6,UBYTE *,1,class aux table 6 x 12 bytes (class table + 0xA8)
+creature_species,D:92DA,UBYTE *,1,species table 79 x 182 bytes (aux + 0x48)
+box_bitmap,D:92DE,BYTE *,1,288-bit bitmap of occupied boxes (36 bytes)
+box_index,D:92E2,WORD *,1,box start index table 289 words (index[288] = record count)
+box_records,D:92E6,UBYTE *,1,creature records (6 bytes; 12 bytes for class 6)
+box_end,D:92EA,UBYTE *,1,last record of the box being iterated (set by creature_box_first)
+panel_list_kind,D:92F6,WORD,1,0 engineer repair list / 1 doctor heal list
+list_sel,D:92F8,WORD,1,selected entry of that list (ui_set_list_sel)
+list_sel2,D:92FA,WORD,1,second selection word (-1 initial)
+panel_saved,D:930A,BYTE,1,set by the engineer/doctor station button: side_panel was 0
+alien_present,D:9310,BYTE,1,enc_set_alien_present flag
+byte_1313,D:9311,BYTE,1,bridge_set_byte_1313 byte (address D:9311 = displacement 0x1313)
+tv_buf1,D:9312,UBYTE *,1,TV inventory buffer 1000 bytes (arena)
+tv_buf2,D:9316,UBYTE *,1,TV inventory buffer 200 bytes (arena)
+menu_id,D:931A,BYTE,1,current bridge command menu id 0..11
+gamestate,D:A1CC,UBYTE,0x1C00,the saved-game block (GS); accessed by offset; +0x22 crew roster 25 x 22 bytes; +0x248 six station words; +0x254 bank log
+ship_mode,D:A1CD,UBYTE,1,gamestate+1 (bridge mode; ==6 tested in cargo_screen)
+curplanet,D:A1AC,struct plrec *,1,pointer to the current planet record (layout: src/w9_planet.h)
+star_word_a1b0,D:A1B0,WORD,1,sys_get_word_21b2 (out-parameter of the star iterator: planet count)
+star_word_a1b2,D:A1B2,WORD,1,out-parameter of the star iterator (planet index)
+curplanet_rec,D:A1B4,UBYTE,12,copy of the current planet record made by sys_locate_current_star
+curstar_rec,D:A1C0,UBYTE,12,copy of the current star record made by sys_locate_current_star
+capt_slot,D:A414,WORD,1,gamestate+0x248: crew record offset of station 0 (Captain)
+sci_slot,D:A416,WORD,1,gamestate+0x24a: crew record offset of the Science Officer
+bank_count,D:A468,UBYTE,1,gamestate+0x29c: number of bank log records (max 9)
+stardate,D:A46A,WORD,1,gamestate+0x29e: current date (day count; 300-day years)
+bank_date,D:A72E,WORD,1,gamestate+0x562: date of the last interest payment
+galx,D:A730,UBYTE,1,galaxy position x (gamestate+0x564)
+galy,D:A731,UBYTE,1,galaxy position y (gamestate+0x565)
+orbit,D:AD25,UBYTE,1,orbit slot of the current planet
+stardate_ad23,D:AD23,UBYTE,1,byte printed as the day/time part of the flare date (gamestate+0xb57)
+ship_shields_up,D:AD21,UBYTE,1,shields up flag
+tv_x,D:BEA2,WORD,1,terrain vehicle map position x (0..0x47f); set by tv_set_pos
+tv_y,D:BEA4,WORD,1,terrain vehicle map position y
+tv_x2,D:BEA6,WORD,1,second map position x (compared to 0x480)
+tv_y2,D:BEA8,WORD,1,second map position y
+creature_area,D:BEAA,UBYTE *,1,arena pointer (species table + 0x382A), 500 bytes before the bitmap

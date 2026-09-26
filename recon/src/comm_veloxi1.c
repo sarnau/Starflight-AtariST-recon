@@ -1,0 +1,58 @@
+/*
+ * comm_veloxi1.c - Veloxi script: the demands for the focusing stone and the small egg.
+ * Game code.  Original: STARFLT.AGO hunk 0, C:0xC7BA..0xC89C (226 bytes).  The two demands chain into each other through
+ * comm_handler (the stone answer continues with the tribute demand of comm_veloxi2.c).
+ *
+ *   C:0C7BA  comm_veloxi_ask_focusing_stone   if artifact 0xe aboard and posture != 1: demand it       (Ghidra: comm_veloxi_ask_focusing_stone)
+ *   C:0C7FA  comm_veloxi_stone_answer         yes: take the item; then go on with the tribute          (comm_veloxi_stone_answer)
+ *   C:0C82C  comm_veloxi_ask_egg              same for artifact 1 (the small egg)                      (comm_veloxi_ask_egg)
+ *   C:0C86A  comm_veloxi_egg_answer           yes: take it; then back to the stone demand              (comm_veloxi_egg_answer)
+ */
+#include "sf.h"
+#include "w11_comm.h"
+
+extern BYTE *veloxi_msg_stone;		/* D:222A */
+extern BYTE *veloxi_msg_egg;		/* D:2298 */
+extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer(), comm_veloxi_demand_tribute(), comm_veloxi_ask_focusing_stone();
+
+WORD comm_veloxi_ask_focusing_stone()
+{
+	if (game_033b4(2, 0xe) && comm_posture != 1) {
+		comm_handler = comm_veloxi_stone_answer;
+		comm_script_ask(veloxi_msg_stone);
+		reply_no = -40;
+		reply_yes = 50;
+	}
+}
+
+WORD comm_veloxi_stone_answer(reply)
+WORD reply;
+{
+	comm_state = 2;
+	if (reply == 1)
+		comm_after_trade(0xe);
+	else
+		comm_alien_say(0L);
+	comm_handler = comm_veloxi_demand_tribute;
+}
+
+VOID comm_veloxi_ask_egg()
+{
+	if (game_033b4(2, 1) && comm_posture != 1) {
+		comm_handler = comm_veloxi_egg_answer;
+		comm_script_ask(veloxi_msg_egg);
+		reply_no = 0;
+		reply_yes = 100;
+	}
+}
+
+WORD comm_veloxi_egg_answer(reply)
+WORD reply;
+{
+	comm_state = 2;
+	if (reply == 1)
+		comm_after_trade(1);
+	else
+		comm_alien_say(0L);
+	comm_handler = comm_veloxi_ask_focusing_stone;
+}

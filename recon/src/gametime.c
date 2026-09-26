@@ -1,0 +1,201 @@
+/*
+ * gametime.c - the two software timer channels, the game date and the game clock.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x1106..0x13F0.  Ghidra names in brackets.
+ *
+ * Two channels: A (argument true) and B.  Each has a fire count, an event counter, a period (200 Hz ticks), a deadline
+ * (tick) and an event limit; poll reports -1 (and counts a fire) when the event counter reached its limit or the deadline
+ * passed (then the deadline moves on by the period).  Channel A is the game clock (one game hour per period); menu_options
+ * saves and restores its remaining time.  The date is the day count GS+0x29E: year 4620 + d/300, month (d%300)/30 + 1,
+ * day d%30 + 1.
+ *
+ *   C:01106  timers_clear     clear both channels and the "last hour / last date" memory      (lib_timers_clear)
+ *   C:01146  timers_init      same, with the period/limit of both channels                   (lib_timers_init)
+ *   C:01186  timer_fires      fire count of a channel                                        (lib_timer_fire_count)
+ *   C:0119E  timer_remaining  deadline minus now (0 if none)                                 (lib_timer_remaining)
+ *   C:011E2  timer_set_deadline                                                              (lib_timer_set_deadline)
+ *   C:011FE  timer_event      count one event                                                (lib_timer_inc_counter)
+ *   C:01216  timer_poll                                                                      (lib_timer_poll)
+ *   C:012A2  date_decode      day count (-1 current, -2 the other date) -> year, month, day  (game_date_decode)
+ *   C:01310  date_advance     add days to the current date                                   (game_advance_date)
+ *   C:0132C  clock_tick       hour tick: fuel, next day; returns -1 unless an end date lies ahead  (game_clock_tick)
+ *   C:0139E  hour_changed     hour or date moved on since the last call                      (game_clock_hour_changed)
+ *   C:013D2  day_changed      date moved on since the last call                              (game_clock_day_changed)
+ *
+ * clock_tick -> date_advance is a bsr.b (same file).
+ */
+#include "sf.h"
+
+extern LONG tmr0c92;		/* D:0C92 cleared with the timers */
+extern BYTE lasthour;		/* D:0C96 */
+extern WORD lastdate;		/* D:0C98 */
+extern WORD fireA, fireB;	/* D:914E, D:9150 */
+extern WORD cntA, cntB;		/* D:0CA2, D:0CA4 event counters */
+extern WORD periodA, periodB;	/* D:9152, D:9154 */
+extern WORD limitA, limitB;	/* D:9156, D:9158 */
+extern LONG deadA, deadB;	/* D:0C9A, D:0C9E */
+extern WORD curdate;		/* D:A46A GS+0x29E game date */
+extern WORD enddate;		/* D:AEC0 */
+extern WORD date2730;		/* D:A72E */
+extern UBYTE hour;		/* D:AD23 */
+
+LONG timrd();
+VOID gssetw(), ship_fuel_tick(), date_advance();
+WORD date735a(), ov1_02c46();
+BYTE timer_poll();
+
+VOID timers_clear()
+{
+	tmr0c92 = 0L;
+	lasthour = (BYTE) -1;
+	lastdate = -1;
+	fireA = 0;
+	cntA = 0;
+	periodA = 0;
+	deadA = 0L;
+	limitA = 0;
+	fireB = 0;
+	cntB = 0;
+	periodB = 0;
+	deadB = 0L;
+	limitB = 0;
+}
+
+VOID timers_init(pa, la, pb, lb)
+WORD pa, la, pb, lb;
+{
+	tmr0c92 = 0L;
+	lasthour = (BYTE) -1;
+	lastdate = -1;
+	fireA = 0;
+	cntA = 0;
+	periodA = pa;
+	limitA = la;
+	fireB = 0;
+	cntB = 0;
+	periodB = pb;
+	limitB = lb;
+}
+
+WORD timer_fires(ch)
+BYTE ch;
+{
+	if (ch)
+		return fireA;
+	return fireB;
+}
+
+LONG timer_remaining(ch)
+BYTE ch;
+{
+	if (ch)
+		return deadA ? deadA - timrd() : 0L;
+	return deadB ? deadB - timrd() : 0L;
+}
+
+VOID timer_set_deadline(ch, t)
+BYTE ch;
+LONG t;
+{
+	if (ch)
+		deadA = t;
+	else
+		deadB = t;
+}
+
+VOID timer_event(ch)
+BYTE ch;
+{
+	if (ch)
+		cntA++;
+	else
+		cntB++;
+}
+
+BYTE timer_poll(ch)
+BYTE ch;
+{
+	if (ch) {
+		if (cntA >= limitA) {
+			fireA++;
+			cntA = 0;
+			return -1;
+		}
+		if (timrd() >= deadA) {
+			fireA++;
+			cntA = 0;
+			deadA = timrd() + periodA;
+			return -1;
+		}
+		return 0;
+	}
+	if (cntB >= limitB) {
+		fireB++;
+		cntB = 0;
+		return -1;
+	}
+	if (timrd() >= deadB) {
+		fireB++;
+		cntB = 0;
+		deadB = timrd() + periodB;
+		return -1;
+	}
+	return 0;
+}
+
+VOID date_decode(d, py, pm, pd)
+WORD d;
+WORD *py, *pm, *pd;
+{
+	if (d < 0) {
+		if (d == -2)
+			d = date2730;
+		else
+			d = curdate;
+	}
+	*py = d / 300 + 4620;
+	d = d % 300;
+	*pm = d / 30 + 1;
+	*pd = d % 30 + 1;
+}
+
+VOID date_advance(n)
+WORD n;
+{
+	gssetw(0x29e, curdate + n);
+}
+
+WORD clock_tick(m)
+WORD m;
+{
+	if (timer_poll(0)) {
+		hour++;
+		ship_fuel_tick(m);
+		if (hour >= 24) {
+			hour = 0;
+			date_advance(1);
+		}
+	}
+	if (!(date735a() - curdate) && m != 3 && ((m != 6 && m != 7) || ov1_02c46() != 3) && enddate > curdate)
+		return 0;
+	return -1;
+}
+
+WORD hour_changed()
+{
+	if (hour > lasthour || curdate > lastdate) {
+		lasthour = hour;
+		lastdate = curdate;
+		return -1;
+	}
+	return 0;
+}
+
+WORD day_changed()
+{
+	if (curdate > lastdate) {
+		lastdate = curdate;
+		return -1;
+	}
+	return 0;
+}

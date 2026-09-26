@@ -1,0 +1,18 @@
+name,data_offset_hex,type,elements,comment
+ops_curmsg,D:9DD2,WORD,1,Operations: record number of the message being shown (-1 none); bss defined in o0_opsmsg.c
+bldg_dwell,D:9DD4,WORD,1,concourse: how long the hovered building's name has been shown; bss defined in o0_walk.c
+bldg_hover,D:9DD6,WORD,1,concourse: building under the walker at the last call (8 is stored as -1); bss defined in o0_walk.c
+pers_cur,D:9DD8,WORD,1,Personnel / Crew Assignment: crew record shown 0..24 (-1 none); bss defined in o0_pers_a.c
+pers_wide,D:9DDA,BYTE,1,record panel layout: -1 Personnel screen (race details + training) / 0 Crew Assignment; bss in o0_pers_a.c
+skillok,D:9DDC,WORD,6,[0] selected skill 1..5 (dialog variable of the training radio group); [1..5] 1 = skill cannot be trained; bss in o0_pers_a.c
+shipbuying,D:9DE8,BYTE,1,Ship Configuration part chooser: -1 Buy mode / 0 Sell mode; bss defined in o0_ship_d.c
+in_nebula,D:AD36,BYTE,1,cleared on launch from the Docking Bay (= GS+0xB6A); defined elsewhere (w10_ext.h has it)
+gsdata,D:A1CC,UBYTE,7168,"saved-game block GS (defined elsewhere); O0 fields: +1 gs_sub +2/+3 walker y/x +4..+D ship parts (class, condition) +E pods +F comm cond +10 ship name +1E credits +22 crew records 25x0x16 +248 6 post words +254 bank ring +29C ntrans +29D tvlost +2A0/+2A1 message pointers +566 armor points +568 shield energy +56A sensors cond +56B warned +B75 sun stable +B76 10 evalrec +C8E evaluated bits"
+walkpoly,D:4192,struct {WORD n; {BYTE x; BYTE y; WORD c} pt[17]},1,walkable polygon of the concourse (o0_walk.c)
+starport_bldg,D:41D8,struct {BYTE x1 y1 x2 y2; BYTE *name},8,building hotspots of the concourse (o0_walk.c); strings D:4218..4275
+banktype,D:3F90,BYTE *,7,bank transaction type names (o0_bank.c); strings D:3FAC..4024
+dockbldg,D:40A2,BYTE *,5,Docking Bay refusal: building to report to (o0_dock.c); strings D:40B6..40F1
+dockwhy,D:40F2,BYTE *,6,Docking Bay refusal: reason (o0_dock.c); strings D:410A..4150
+partprice,D:458A,WORD,25,ship part prices in hundreds of Mu [part engines/shields/armor/missiles/lasers][class-1] (o0_ship_a.c)
+classname,D:45D6,BYTE *,6,"None   " and "Class 1".."Class 5" (o0_ship_b.c); strings D:45EE..461D
+o0_data_range,D:3804..4814,-,-,the O00 modules' data (string pools and tables) in link order: opsmsg 3804 opseval 388B trade 3F4C bank 3F90 dock 40A2 walk 4192 pers_a 427F pers_b 4337 pers_c 4393 pers_d 43B3 crew 445F ship_a 450A ship_b 45D6 ship_c 465B ship_d 4704..4814 (checked by tools/w13_datacheck.py)

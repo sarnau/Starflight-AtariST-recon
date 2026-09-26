@@ -1,0 +1,9 @@
+txt_resource
+glb_read_cb
+dlgbtn
+dlgradg
+dlgradio
+dlgchk
+dlgarea
+txtitem
+kbditem

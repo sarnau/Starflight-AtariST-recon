@@ -1,0 +1,276 @@
+/*
+ * o2_desc_look.c - the Look / Scan texts for the terrain vehicle: height, analog names, object descriptions, attack messages.
+ *
+ * Original: O02.OVL (hunk 5) code offsets 0x70F2..0x775A (1640 bytes, 20 functions).  Strings in the data hunk (+S).
+ * Data: roundtbl[4] (D:7D4E, " about" ...) before creature_print_height, nichetbl[8] (D:7EA2, the niche names) before
+ * creature_print_scan_details (also used by creature_print_life_summary).
+ *
+ *   O2:070F2  creature_print_height             "HEIGHT: about 3 m. tall."
+ *   O2:07240  creature_aggression_analog_name   " daisy" .. " fireshark"
+ *   O2:0732A  creature_intelligence_analog_name " sponge" .. " ape"
+ *   O2:073F0  creature_print_scan_details       HEIGHT / NICHE / AGGRESSION ANALOG / INTELLIGENCE ANALOG lines
+ *   O2:07476  minerals_print_deposit            "%d cubic meter(s) of %s"
+ *   O2:074F6..07592  look_print_*               tv, specimen, item, ruin, ship, message, nothing
+ *   O2:075A4  tv_describe_object                by object class; 6 creature, 0x62 TV, 9 specimen, 0x63 ship, 5 ruin,
+ *                                               1 mineral, 2 item, 3/4 message
+ *   O2:07668  tv_look_describe / O2:0768A tv_scan_describe
+ *   O2:076AE  creature_msg_attacking / O2:07704 creature_msg_misses
+ */
+#include "sf.h"
+#include "w19_creature.h"
+
+extern BYTE *mineralname[];
+
+struct species *getspecies();
+WORD rand(), max16();
+VOID msg_printf(), game_02142();
+BYTE *game_02c6e(), *creature_describe_species();
+
+BYTE *roundtbl[4] = { " about", " roughly", " approximately", " around" };
+
+VOID creature_print_height(h)
+WORD h;
+{
+	UBYTE cm, m;
+
+	msg_printf("HEIGHT: ");
+	cm = h % 100;
+	m = h / 100;
+	if (rand(2) == 1) {
+		if (h < 10)
+			msg_printf(" less than 10 cm.");
+		else {
+			msg_printf("%s ", roundtbl[rand(4)]);
+			if (m > 10) {
+				m = m / 10 * 10;
+				msg_printf("%d m.", m);
+			} else if (m == 0) {
+				cm = cm / 10 * 10;
+				msg_printf("%d cm.", cm);
+			} else {
+				if (cm > 50)
+					m++;
+				msg_printf("%d m.", m);
+			}
+		}
+	} else if (h == 0)
+		msg_printf(" less than 1 cm.");
+	else if (h < 100)
+		msg_printf("%d cm.", cm);
+	else
+		msg_printf("%d m. %d cm.", m, cm);
+	msg_printf(" tall.\n");
+}
+
+BYTE *creature_aggression_analog_name(v)
+UBYTE v;
+{
+	if (v < 5)
+		return " daisy";
+	if (v < 10)
+		return " tree";
+	if (v < 15)
+		return " clam";
+	if (v < 20)
+		return " goldfish";
+	if (v < 30)
+		return " sheep";
+	if (v < 31)
+		return " emu";
+	if (v < 32)
+		return " armadillo";
+	if (v < 45)
+		return " horse";
+	if (v < 60)
+		return " bob-cat";
+	if (v < 75)
+		return " wolf";
+	if (v < 85)
+		return " rhino";
+	if (v < 90)
+		return " grizzly";
+	if (v < 95)
+		return " piranha";
+	return " fireshark";
+}
+
+BYTE *creature_intelligence_analog_name(v)
+UBYTE v;
+{
+	if (v < 4)
+		return " sponge";
+	if (v < 8)
+		return " slug";
+	if (v < 12)
+		return " ant";
+	if (v < 20)
+		return " lizard";
+	if (v < 30)
+		return " mouse";
+	if (v < 31)
+		return " emu";
+	if (v < 32)
+		return " penguin";
+	if (v < 45)
+		return " rabbit";
+	if (v < 60)
+		return " cat";
+	if (v < 75)
+		return " fox";
+	if (v < 90)
+		return " monkey";
+	return " ape";
+}
+
+BYTE *nichetbl[8] = {
+	" carpet lifeform", " producer", " herbivore", " herbivorous producer", " carnivore",
+	" carnivorous producer", " omnivore", " omnivorous producer"
+};
+
+VOID creature_print_scan_details(o)
+struct aobj *o;
+{
+	struct species *s;
+
+	s = getspecies(o->ao_kind);
+	creature_print_height(s->sp_3a);
+	msg_printf("NICHE: %s\n", nichetbl[(UBYTE) s->sp_niche >> 1]);
+	msg_printf("AGGRESSION ANALOG: %s\n", creature_aggression_analog_name(o->ao_mood));
+	msg_printf("INTELLIGENCE ANALOG: %s\n", creature_intelligence_analog_name(s->sp_35));
+}
+
+VOID minerals_print_deposit(o)
+struct aobj *o;
+{
+	UBYTE n;
+
+	n = max16(o->ao_w4 / 10, 1);
+	if (n == 1)
+		msg_printf("%d cubic meter of %s\n", n, mineralname[o->ao_kind]);
+	else
+		msg_printf("%d cubic meters of %s\n", n, mineralname[o->ao_kind]);
+}
+
+VOID look_print_tv()
+{
+	msg_printf("Your Terrain Vehicle\n");
+}
+
+VOID look_print_specimen(o)
+struct aobj *o;
+{
+	msg_printf("A Specimen\n");
+}
+
+VOID look_print_item(o)
+struct aobj *o;
+{
+	msg_printf("%s\n", game_02c6e(o->ao_kind));
+}
+
+VOID look_print_ruin(kind)
+BYTE kind;
+{
+	if (kind == 1 || kind == 3)
+		msg_printf("A Recent Ruin\n");
+	else
+		msg_printf("An Ancient Ruin\n");
+}
+
+VOID look_print_ship()
+{
+	msg_printf("Your Ship\n");
+}
+
+VOID look_print_message(o)
+struct aobj *o;
+{
+	msg_printf("A Message\n");
+}
+
+VOID look_print_nothing()
+{
+	msg_printf("There is nothing there.\n");
+}
+
+VOID tv_describe_object(type, o, scan, w)
+UBYTE type;
+struct aobj *o;
+BYTE scan;
+WORD w;
+{
+	switch (type) {
+	case 6:
+		if (scan)
+			creature_print_scan_details(o);
+		else
+			msg_printf("   %s", creature_describe_species(o, w));
+		break;
+	case 0x62:
+		look_print_tv();
+		break;
+	case 9:
+		look_print_specimen(o);
+		break;
+	case 0x63:
+		look_print_ship();
+		break;
+	case 5:
+		look_print_ruin(o->ao_kind);
+		break;
+	case 1:
+		minerals_print_deposit(o);
+		break;
+	case 2:
+		look_print_item(o);
+		break;
+	case 3:
+	case 4:
+		look_print_message(o);
+		break;
+	default:
+		look_print_nothing();
+	}
+}
+
+VOID tv_look_describe(type, o, w)
+UBYTE type;
+struct aobj *o;
+WORD w;
+{
+	tv_describe_object(type, o, 0, w);
+}
+
+VOID tv_scan_describe(type, o, w)
+UBYTE type;
+struct aobj *o;
+WORD w;
+{
+	tv_describe_object(type, o, -1, w);
+}
+
+VOID creature_msg_attacking(s, crew)
+struct species *s;
+BYTE *crew;
+{
+	game_02142();
+	msg_printf("The");
+	if (*s->sp_body)
+		msg_printf("%s", s->sp_body);
+	else
+		msg_printf("%s", s->sp_shape);
+	msg_printf(" lifeform is attacking %s!\n", crew);
+}
+
+VOID creature_msg_misses(s, crew)
+struct species *s;
+BYTE *crew;
+{
+	game_02142();
+	msg_printf("The");
+	if (*s->sp_body)
+		msg_printf("%s", s->sp_body);
+	else
+		msg_printf("%s", s->sp_shape);
+	msg_printf(" lifeform tries to attack %s, but misses.\n", crew);
+}

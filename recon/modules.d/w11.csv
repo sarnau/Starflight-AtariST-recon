@@ -1,0 +1,19 @@
+module,src,unit,start,end,cflags
+bridge_main,bridge_main.c,C,0xB7C6,0xBDCA,+x3 +S
+bridge_menu,bridge_menu.c,C,0xBDCA,0xC3F0,+x3 +S
+cargo_util,cargo_util.c,C,0xC3F0,0xC4EE,+x3 +S
+comm_msg,comm_msg.c,C,0xC4EE,0xC5B0,+x3 +S
+comm_orbit,comm_orbit.c,C,0xC5B0,0xC7BA,+x3 +S
+comm_veloxi1,comm_veloxi1.c,C,0xC7BA,0xC89C,+x3 +S
+comm_thrynn1,comm_thrynn1.c,C,0xC89C,0xCA52,+x3 +S
+comm_elowan,comm_elowan.c,C,0xCA52,0xCB38,+x3 +S
+comm_veloxi2,comm_veloxi2.c,C,0xCB38,0xCC10,+x3 +S
+comm_thrynn2,comm_thrynn2.c,C,0xCC10,0xCDDE,+x3 +S
+comm_police,comm_police.c,C,0xCDDE,0xCEBC,+x3 +S
+comm_script,comm_script.c,C,0xCEBC,0xCFE2,+x3 +S
+gfx_edge,gfx_edge.c,C,0xCFE2,0xD3E0,+x3 +S
+gfx_fill,gfx_fill.c,C,0xD3E0,0xD60E,+x3 +S
+gfx_quad,gfx_quad.c,C,0xD60E,0xDC7C,+x3 +S
+gfx_eplot,gfx_eplot.c,C,0xDC7C,0xDD84,+x3 +S
+gfx_ella,gfx_ella.c,C,0xDD84,0xE22E,+x3 +S
+gfx_ellb,gfx_ellb.c,C,0xE22E,0xE716,+x3 +S

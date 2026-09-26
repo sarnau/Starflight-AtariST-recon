@@ -1,0 +1,74 @@
+/*
+ * o1_enc_vessels.c - load the alien ship types of the encounter race from vessels.dat.
+ * Compiled with +S (string constants in the data segment).
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x7E4A..0x812E (740 bytes).
+ *
+ *   7E4A  enc_read_vessel_records_cb  disk callback: read 22-byte records until the race matches, then the next two
+ *   7EB4  enc_load_vessel_types       vessels.dat -> up to 4 ship types (vtypes[]) for the encounter race, creates the ships
+ *                                     of the alien slots, sets D:D3FE / D:D3FD flags and the alien strength D:D382
+ */
+#include "w15_enc.h"
+
+extern struct vrec *vbuf;
+extern BYTE comm_flag_d3fd, comm_flag_d3fe;
+extern WORD rnd(), ov1_027b8(), Fread();
+extern struct vrec *game_01404();
+extern VOID fileproc(), enc_get_flags(), enc_create_ship(), Error();
+
+WORD enc_read_vessel_records_cb(fh)
+WORD fh;
+{
+	WORD i;
+
+	i = 0;
+	do {
+		if (Fread(fh, vbuf, 0x16) != 0x16)
+			return 0;
+	} while (ov1_027b8() != vbuf->vr_6);
+	i++;
+	while (i <= 2) {
+		Fread(fh, vbuf + i, 0x16);
+		i++;
+	}
+	return -1;
+}
+
+VOID enc_load_vessel_types()
+{
+	WORD total;
+	struct vrec *recs[3];
+	WORD vsum, j;
+	BYTE pick, i, count, flags[4];
+
+	count = 0;
+	vbuf = game_01404(0x42, "iapwr");
+	fileproc(0x42, "vessels.dat", 0, enc_read_vessel_records_cb);
+	for (i = 0; i < 3; i++)
+		recs[i] = 0;
+	for (i = 0; i <= 2; i++)
+		if (ov1_027b8() == vbuf[i].vr_6)
+			recs[vbuf[i].vr_7 % 3] = &vbuf[i];
+	enc_get_flags(&flags[1], &flags[2], &flags[0], &flags[3]);
+	for (i = 0; i <= 3; i++)
+		if (flags[i])
+			count++;
+	if (!count)
+		Error("no ship types");
+	for (i = 0; i <= 3; i++)
+		if (recs[i % 3])
+			vtypes[i] = *(struct vtype *) recs[i % 3];
+	for (j = 0, total = 0; j < nalien; j++) {
+		pick = -1;
+		do {
+			pick = rnd(4);
+		} while (!flags[pick]);
+		pick = pick % 3;
+		enc_create_ship(j + 1, recs[pick], 0);
+		comm_flag_d3fe |= recs[pick]->vr_5;
+		vsum = recs[pick]->vr_d + recs[pick]->vr_e;
+		comm_flag_d3fd |= vsum;
+		total += recs[pick]->vr_8;
+	}
+	alien_str = total;
+}

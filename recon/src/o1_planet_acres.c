@@ -1,0 +1,47 @@
+/*
+ * o1_planet_acres.c - the memory block of the surface "acres" (tile cache of the planet surface view).
+ *
+ * Original: O01.OVL hunk 3, O1:0xDC94..0xDD56 (194 bytes, three functions, inline strings).  Worker w17.
+ *
+ *   O1:0DC94  acresready  is the block allocated (flag D:5946)                           (Ghidra: planet_acres_ready)
+ *   O1:0DCA2  acresinit   InitAcres: reset the view, work out the origin of the cache from the acre table, allocate 0x2418 bytes
+ *                                                                                        (planet_acres_init)
+ *   O1:0DD32  acresfini   Finiacres: free the block                                       (planet_acres_fini)
+ */
+#include "sf.h"
+
+struct acreorg {
+	BYTE ao_x;
+	BYTE ao_y;
+};
+
+extern struct acreorg acretab[];	/* D:9120  origin (cells) of each acre cache slot */
+extern BYTE acreflag;			/* D:5946  the block is allocated */
+extern BYTE acreview;			/* D:C37E  view/zoom mode */
+extern BYTE acrenew;			/* D:D422 */
+extern WORD acrex, acrey;		/* D:D424, D:D426 */
+extern LONG acrebuf;			/* D:C37A  the allocated block */
+extern LONG memget();
+extern VOID memput(), scalexy();
+
+WORD acresready()
+{
+	return acreflag;
+}
+
+VOID acresinit()
+{
+	acreview = 0;
+	acrenew = 0;
+	scalexy(acretab[acreview].ao_x + 0x1f40, acretab[acreview].ao_y + 0x1f40, &acrey, &acrex);
+	acrey /= 4;
+	acrex /= 4;
+	acrebuf = memget(0x2418, "InitAcres");
+	acreflag = -1;
+}
+
+VOID acresfini()
+{
+	memput(acrebuf, "Finiacres");
+	acreflag = 0;
+}

@@ -1,0 +1,57 @@
+/*
+ * comm_elowan.c - Elowan script: Elan destroyed, "Is thine need for energy dire?".
+ * Game code.  Original: STARFLT.AGO hunk 0, C:0xCA52..0xCB38 (230 bytes).
+ *
+ *   C:0CA52  comm_elowan_msg_elan_destroyed   if Elan was destroyed: say so, mark the vessel (byte 4 = 100)  (Ghidra: comm_elowan_msg_elan_destroyed)
+ *   C:0CA74  comm_elowan_ask_fuel_need        posture 2: ask whether the need for energy is dire            (comm_elowan_ask_fuel_need)
+ *   C:0CA9E  comm_elowan_fuel_answer          yes and >= 200 endurium: refuse; else give up to 150 free of charge (comm_elowan_fuel_answer)
+ */
+#include "sf.h"
+#include "w11_comm.h"
+
+extern BYTE elan_destroyed;		/* D:BC41 */
+extern BYTE *elowan_msg_elan;		/* D:24CA */
+extern BYTE *elowan_fuel_msgs[];	/* D:25DE  {refusal, gift} */
+extern WORD comm_elowan_fuel_answer();
+
+VOID comm_elowan_msg_elan_destroyed()
+{
+	if (elan_destroyed) {
+		comm_alien_say(elowan_msg_elan);
+		comm_vessel[4] = 100;
+	}
+}
+
+VOID comm_elowan_ask_fuel_need()
+{
+	if (comm_posture == 2) {
+		reply_yes = 0;
+		reply_no = 0;
+		comm_handler = comm_elowan_fuel_answer;
+		comm_script_ask("Is thine need for energy dire?");
+	}
+}
+
+WORD comm_elowan_fuel_answer(reply)
+WORD reply;
+{
+	WORD idx;
+	WORD have;
+
+	comm_state = 2;
+	if (reply == 1) {
+		if (cargo_have_at_least(200, 6, &have)) {
+			ov1_07330(8);
+			idx = 0;
+		} else {
+			comm_state = 3;
+			idx = 1;
+			game_03448(1, 6, min16(150, cargo_free_space()));
+			bridge_draw_status_values(-1);
+		}
+		ov1_073a0(1);
+		ov1_097be(elowan_fuel_msgs[idx]);
+	} else
+		comm_state = 3;
+	comm_handler = 0;
+}

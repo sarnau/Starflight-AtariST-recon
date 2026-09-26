@@ -1,0 +1,89 @@
+/*
+ * dlgitem.h - the dialog toolkit's item (32 bytes), shared by dlgproc.c, dlgbtn.c, dlgradio.c, dlglist.c and dlgpoll.c.
+ * Same structure as Omega's dialog.h (MicroMagic toolkit).  Messages, tags, flag bits and tile numbers as there.
+ */
+#ifndef DLGITEM_H
+#define DLGITEM_H
+
+#define NDLGITEM	24
+
+#define DM_INIT		0
+#define DM_DRAW		1
+#define DM_HIT		2
+#define DM_PRESS	3
+#define DM_RUN		4
+#define DM_KEY		5
+#define DM_END		6
+#define DM_HOLD		7
+
+#define DF_DISABLED	0x01
+#define DF_HIDDEN	0x02
+#define DF_ON		0x04
+#define DF_HILITE	0x08
+#define DF_EXIT		0x10
+#define DF_CLOSE	0x20
+#define DF_ALT		0x40
+#define DF_DRAWN	0x80
+
+#define DS_BASE		16
+#define DS_DISABLED	16
+#define DS_HIDDEN	17
+#define DS_ON		18
+#define DS_HILITE	19
+#define DS_EXIT		20
+#define DS_CLOSE	21
+#define DS_ALT		22
+#define DC_BASE		24
+#define DC_DISABLED	24
+#define DC_HIDDEN	25
+#define DC_ON		26
+#define DC_HILITE	27
+#define DC_ALT		30
+
+#define DA_KEY		32
+#define DA_KEY2		33
+#define DA_CALL		34
+#define DA_VAR		35
+#define DA_W		36
+#define DA_IMG		37
+#define DA_COLOR	38
+#define DA_TEXT		39
+#define DA_POS		40
+#define DA_CURSOR	41
+#define DA_H		42
+#define DA_TYPE		43
+#define DA_PROC		44
+
+#define AM_HIT		(-DM_HIT)
+#define AM_MARK		(-DM_PRESS)
+#define AM_RUN		(-DM_RUN)
+
+#define IMG_SET(i)	((i) >> 7)
+#define IMG_NUM(i)	((i) & 127)
+#define IMG_BUTTON	14
+#define IMG_RADIO	16
+#define IMG_CHECK	21
+#define IMG_ON		1
+#define IMG_DIM		2
+#define IMG_LIT		3
+
+#define TX_INVERSE	(-2)
+
+struct dlgitem {
+	WORD	(*di_proc)();		/* +0  */
+	WORD	(*di_call)();		/* +4  */
+	WORD	*di_var;		/* +8  */
+	BYTE	*di_text;		/* +12 */
+	WORD	di_y;			/* +16 */
+	WORD	di_x;			/* +18 */
+	WORD	di_cursor;		/* +20 */
+	WORD	di_h;			/* +22 */
+	WORD	di_w;			/* +24 */
+	WORD	di_img;			/* +26 */
+	BYTE	di_flag;		/* +28 */
+	BYTE	di_29;			/* +29 */
+	BYTE	di_30;			/* +30 */
+	BYTE	di_color;		/* +31 */
+};
+
+#endif

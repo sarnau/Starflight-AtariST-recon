@@ -1,0 +1,11 @@
+module,src,unit,start,end,cflags
+btxres,btxres.c,C,0x15176,0x15216,+x3
+btxtext,btxtext.c,C,0x15216,0x15316,+x3
+glbres,glbres.c,C,0x15316,0x155FA,+x3
+txtres,txtres.c,C,0x155FA,0x156A6,+x3
+msinput,msinput.c,C,0x156A6,0x1572A,+x3
+keymatch,keymatch.c,C,0x1572A,0x157D6,+x3
+dlgproc,dlgproc.c,C,0x157D6,0x15CDA,+x3
+dlgbtn,dlgbtn.c,C,0x15CDA,0x16246,+x3
+dlgradio,dlgradio.c,C,0x16246,0x167B2,+x3
+dlglist,dlglist.c,C,0x167B2,0x170CA,+x3

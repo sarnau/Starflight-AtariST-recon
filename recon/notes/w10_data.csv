@@ -1,0 +1,79 @@
+name,data_offset_hex,type,elements,comment
+flash_state,D:1060,BYTE,1,artifact flash phase toggled by planet_artifact_flash (0/1)
+want_cargo,D:1061,BYTE,1,Cargo requested from the Bridge (also w11 req_cargo)
+log_active,D:1062,BYTE,1,Ship's Log mode active
+want_options,D:1063,BYTE,1,Options requested (also w11 req_options)
+heat_level,D:1064,BYTE,1,"hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = ""computer overheated"" (Select Site / Descend refuse); w9 flag_1064"
+heat_wait,D:1065,BYTE,1,counts 0..3 between the heat messages; w9 flag_1065
+panel_kind,D:1066,BYTE,1,side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel
+comm_kind,D:1068,WORD,1,comm action selected by the conversation menu entries (4 hail/distress 8 statement.. 9 posture 10 topic 11 yes/no); w9 word_1068
+comm_pending,D:106A,WORD,1,menu to select next in bridge_idle_cb / -1 none (set to -1 by bridge_end_comm and after use)
+comm_arg,D:106C,WORD,1,argument of the comm action (menu item); w9 word_106c
+flash_shown,D:124C,BYTE,1,is flashing message already shown; DEFINED in bridge_land (initialised 0); cleared by bridge_cmd_land
+fuel_low_warned,D:1549,BYTE,1,Fuel Supply Low! already reported; DEFINED in bridge_stat (initialised 0)
+fuel_crit_warned,D:154A,BYTE,1,Fuel Supply Critical! already reported; DEFINED in bridge_stat (initialised 0)
+racename,D:164C,BYTE *,15,DEFINED in bridge_panel: pointers to VELOXI SPEMIN THRYNN ELOWAN MECHAN GAZURTOI UHLEK NOMAD MYSTERIO ENTERPRIZE MINSTREL VPROBE STARPORTS DERELICT POLICE (strings follow at D:1688..16FD); used as TLB file names
+leave_enc,D:17B4,BYTE,1,Leave Encounter? confirmed; DEFINED in bridge_enc (initialised 0)
+tick_last,D:19B2,LONG,1,timer value of the last 0.3 s tick of bridge_tick_timer; DEFINED in bridge_idle (initialised 0)
+gm_inited,D:5234,BYTE,1,gm not init %d check of bridge_switch_mode (non-zero after the galaxy map is initialised)
+want_starmap,D:92FC,BYTE,1,StarMap requested from the Bridge (w11 req_starmap)
+last_mode,D:92FE,WORD,1,last processed Bridge mode (-2 first pass; bridge_switch_mode passes it as the previous mode)
+refresh1302,D:9300,BYTE,1,per-pass refresh flag (side panel); cleared at the end of bridge_idle_cb
+refresh1303,D:9301,BYTE,1,per-pass refresh flag set every 0.3 s (bridge_tick_timer)
+refresh1304,D:9302,BYTE,1,per-pass refresh flag set every pass (bridge_tick_always)
+pad_repeat,D:9303,BYTE,1,direction pad auto-repeat active
+pad_item,D:9304,WORD,1,pad item being repeated (-1 none)
+cruise_on,D:9306,BYTE,1,cruise control engaged (w11 bridge_cruise)
+cruise_dir,D:9308,WORD,1,"cruise direction = pad item 9..16, -1 stop"
+panel_refresh,D:930A,BYTE,1,set to (mode != 5) by bridge_init and -1 by Status; w9 panel_saved
+bridge_ret,D:930C,WORD,1,Bridge return code / main state (-2 loop; 1 set by bridge_idle_cb after bridge_reset_to_home when stamp_get() != 0 and by Disembark in mode 10; 2 after the launch animation; 3 or 6 Disembark from mode 5)
+alien_race,D:930E,WORD,1,race index (0..14) of the loaded encounter tile library (TLB group 4); -1 none
+cur_menu,D:931A,BYTE,1,current command menu id (w9 menu_id)
+sensor_target,D:931B,BYTE,1,current sensor target (bridge_get/set_sensor_target)
+fuel_out,D:931C,BYTE,1,You are Out of Fuel! already reported
+enc_hyper,D:BEAE,BYTE,1,encounter started from hyperspace (1) / from a system (0)
+gm_flag_beb0,D:BEB0,WORD,1,cleared by bridge_init
+elevmap,D:BEB2,BYTE,1152,planet elevation map 48 x 24 (passed to ov1_0d89c)
+gs_mode,D:A1CC,BYTE,1,GS+0 main mode / resume target (w7 gs_mode)
+gs_sub,D:A1CD,UBYTE,1,GS+1 Bridge mode 2..10 (w9/w11 ship_mode; w7 gs_sub)
+gs_walk_x,D:A1CE,BYTE,1,GS+2 starport walker x; the Bridge stores the encounter race here (bridge_load_alien_race)
+gs_engine,D:A1D0,UBYTE,1,GS+4 engine class
+gs_engine_cond,D:A1D1,UBYTE,1,GS+5 engine condition %
+gs_shield,D:A1D2,UBYTE,1,GS+6 shield class
+gs_shield_cond,D:A1D3,UBYTE,1,GS+7 shield condition %
+gs_armor_cond,D:A1D5,UBYTE,1,GS+9 armor (hull) condition %
+gs_missile,D:A1D6,UBYTE,1,GS+0xA missile class
+gs_missile_cond,D:A1D7,UBYTE,1,GS+0xB missile condition %
+gs_laser,D:A1D8,UBYTE,1,GS+0xC laser class
+gs_laser_cond,D:A1D9,UBYTE,1,GS+0xD laser condition %
+gs_pods,D:A1DA,UBYTE,1,GS+0xE cargo pods (capacity = pods*5+5 in cargo_used_percent)
+gs_comm_cond,D:A1DB,UBYTE,1,GS+0xF communications condition %
+gs_post,D:A414,WORD,6,"GS+0x248 crew record offset per post (index 1 science, 2 navigator; skill byte = gsdata[post+0x31/0x32])"
+gs_tv_lost,D:A469,BYTE,1,GS+0x29D terrain vehicle lost flag (Disembark refuses in mode 5 when set)
+gs_date,D:A46A,WORD,1,GS+0x29E game date (w9 stardate)
+gs_armor_pts,D:A732,WORD,1,GS+0x566 armor points
+gs_shield_energy,D:A734,WORD,1,GS+0x568 shield energy (bar = *14/12500)
+gs_sensor_cond,D:A736,UBYTE,1,GS+0x56A sensors condition %
+gal_x,D:A730,UBYTE,1,galaxy position x (home 100) (w9 galx)
+gal_y,D:A731,UBYTE,1,galaxy position y (home 125) (w9 galy)
+clock_hour,D:AD23,UBYTE,1,"second field of the status date ""%02d.%02d-%02d-%04d"" (w9 stardate_ad23)"
+heading,D:AD24,UBYTE,1,ship heading 1..8
+planet_orbit,D:AD25,UBYTE,1,orbit of the current planet (home 3) (w9 orbit)
+weapons_armed,D:AD20,BYTE,1,weapons armed flag
+shields_up,D:AD21,BYTE,1,shields raised flag
+in_nebula,D:AD36,BYTE,1,ship is in a nebula (no shields; different music)
+gs_dock,D:AD37,BYTE,1,set to -1 when docking with the starport once the date is >= 1
+engine_off,D:BC2C,BYTE,1,engine disabled flag (bridge_move_step returns); w11 police_flag
+weapon_a,D:BC2E,BYTE,1,weapon flag: armed test is (!weapon_b || !weapon_a); w11 flag_bc2e
+weapon_b,D:BC2F,BYTE,1,see weapon_a; w11 flag_bc2f
+hidecoordsf,D:BC40,BYTE,1,"hide galaxy coordinates flag (w7 gamecore.c hidecoords / galcoords); when set the StarMap says ""I can't get a fix on our position"" and the step handlers call hidecoords"
+site_lon,D:BC26,WORD,1,landing site x (bridge_cmd_descend passes it to game_10eb6)
+site_lat,D:BC28,WORD,1,landing site y
+starrec,D:A17E,BYTE,12,current star record (curstar points here)
+planrec,D:A18A,BYTE,12,current planet record (curplanet points here)
+curstar,D:A1A8,BYTE *,1,pointer to the current star record
+curplanet,D:A1AC,BYTE *,1,pointer to the current planet record (w12: struct planet)
+planseed_y,D:A1B0,WORD,1,second argument of planet_generate (w9 star_word_a1b0)
+planseed_x,D:A1B2,WORD,1,first argument of planet_generate (w9 star_word_a1b2)
+planseed,D:A1B4,BYTE,12,third argument of planet_generate (w9 curplanet_rec)
+scratch12,D:A1C0,BYTE,12,source of the 12-byte copy into starrec by planet_setup_current (w9 curstar_rec)

@@ -10,7 +10,9 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 |---|---|
 | Toolchain runs on macOS (Aztec `cc`, `as`, `ln` under `vamos`) | done — `recon/setup.sh` |
 | Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
-| Reconstructed modules verified against the original | see `python3 recon/tools/verify.py --all` (rows in `modules.csv`, `modules.d/*.csv`) |
+| Reconstructed modules verified against the original | **326 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`, `modules.d/w*.csv`) + 3 assembly modules via `tools/w6_asm.py` |
+| Code coverage | resident C:0x005A–0x1C264 (all but the 90-byte loader entry stub at C:0x0000–0x005A), O00 0x0000–0x4946, O01 0x0000–0x11346, O02 0x0000–0xF92A: **complete, no gaps** (trailing 2 bytes of each overlay hunk are linker padding) |
+| Data hunk (initialised data, strings, BSS) | checked only per worker for some modules (`tools/w10_data.py`, `w13_datacheck.py`, `w14_strcheck.py`, `w18_datacheck.py`, `w19_data_check.py`, `w20_data_check.py`); data symbols per worker in `notes/w*_data.csv`, not yet merged |
 | Full relink to a byte-identical `STARFLT.AGO` | not started (needs all modules, the data hunk layout and `ln` overlay options) |
 
 ## Setup
@@ -29,6 +31,9 @@ temporary directory per run, so parallel runs never collide). `tools/vamos_run.p
 * `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see `analysis/80`). Default for every module.
 * 16-bit `int`, small code and data model, string constants in the code segment: the compiler defaults (`+L`, `+C`, `+D`, `+Q` are **not** used).
 * K&R C only (no prototypes, no `void *`, `unsigned` ok), `int` = 16 bits, `long` = 32 bits.
+* `+S` (string constants into the **data hunk**, not inline in the code; `+Q` gives identical output) for the **game code** (C:0x005A–0x11582 and
+  the overlays): its modules have no inline strings but `pea D:xxxx(a4)`, the literals sit in the data hunk in source order. The toolkit
+  (C:0x11582 and up) uses inline strings, i.e. neither flag. The switch lies somewhere in C:0x8544–0x875E (`game_vars` is the first `+S` module).
 * Other options only when a module proves it needs them; record them in the module's `cflags` column and explain in the header comment.
 
 ## How to reconstruct a module

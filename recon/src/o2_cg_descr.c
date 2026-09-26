@@ -1,0 +1,163 @@
+/*
+ * o2_cg_descr.c - creature generator: the descriptive word of every part by its kind.
+ * Strings and the word tables are in the data hunk (+Q).  struct species: w19_creature.h.  Each table lists the words for
+ * one kind of part (all words start with a blank); a part kind is a string in a species field: sp_1c float sac / wing,
+ * sp_22 tentacle / leg (limb), sp_14 tusk / beak / horn, sp_18 snout .. mouth.  The word goes to a separate field.
+ * Tables (D:6A82..77CE): cg_leg 6A82 (8), cg_tentacle 6AF8 (9), cg_wing 6B74 (19), cg_floatsac 6C88 (12), cg_horn 6D40 (16),
+ * cg_beak 6E26 (10), cg_tusk 6EAE (10), cg_snout 6F3A (9), cg_feeler 6FB6 (8), cg_shell 7024 (19), cg_projection 7144 (13),
+ * cg_crest 71FA (8), cg_ear 726E (9), cg_eye 72F2 (7), cg_flower 735A (16), cg_fruit 7464 (14), cg_leaf 7528 (32),
+ * cg_head 7714 (8), cg_mouth 7786 (5).
+ *
+ * Original: O02.OVL, O2:0x4D86..0x5174 (1006 bytes, one function).
+ *
+ *   O2:4D86  creature_gen_part_descriptors   sp_1c: " float sac" -> sp_7e = cg_floatsac[..] else cg_wing[..];  sp_22: tentacle ->
+ *            sp_96 = cg_tentacle, leg -> cg_leg;  sp_14: tusk -> sp_66 = cg_tusk, beak -> cg_beak, horn -> cg_horn;
+ *            sp_18: snout, feeler, shell, projection / protrusion, crest, ear, eye, flowers, fruits, leaves, head, mouth ->
+ *            sp_4e = the table of that kind                        (Ghidra: creature_gen_part_descriptors)
+ */
+#include "sf.h"
+#include "w19_creature.h"
+
+WORD rand(), stricmp();
+
+char *cg_leg[] = {
+	" stalk-like", " long", " multi-jointed", " jointed", " muscular", " powerful looking", " stubby",
+	" short"
+};
+
+char *cg_tentacle[] = {
+	" gelatinous", " whip-like", " sinewy", " gnarled", " spiny", " membranous", " branched", " muscular",
+	" stubby"
+};
+
+char *cg_wing[] = {
+	" bat", " butterfly", " vestigial", " fin-like", " floppy", " fan-shaped", " webbed", " sweeping",
+	" curved", " leaf-like", " feathery", " rigid", " irregularly-shaped", " membranous", " jointed",
+	" muscular", " intricate", " powerful looking", " stubby"
+};
+
+char *cg_floatsac[] = {
+	" sphere-shaped", " globular", " dome-shaped", " tear-shaped", " bulbous", " rigid",
+	" irregularly-shaped", " spiny", " membranous", " feathery", " bulging", " leaf-like"
+};
+
+char *cg_horn[] = {
+	" spiral-shaped", " spiked", " blunt", " conical", " hooked", " razor sharp", " sharp", " pronged",
+	" pointed", " intricate", " needle-shaped", " sweeping", " curved", " irregularly-shaped", " gnarled",
+	" stubby"
+};
+
+char *cg_beak[] = {
+	" blunt", " conical", " hooked", " razor-sharp", " sharp", " pointed", " curved", " gnarled",
+	" powerful-looking", " stubby"
+};
+
+char *cg_tusk[] = {
+	" protruding", " fang-like", " hooked", " pronged", " pointed", " sweeping", " curved", " gnarled",
+	" spiral-shaped", " pointed"
+};
+
+char *cg_snout[] = {
+	" protruding", " blunt", " conical", " pointed", " bulbous", " prehensile", " membranous",
+	" muscular", " stubby"
+};
+
+char *cg_feeler[] = {
+	" protruding", " blunt", " conical", " pointed", " bulbous", " prehensile", " membranous", " stubby"
+};
+
+char *cg_shell[] = {
+	" scalloped", " cuboid", " round", " octagonal", " oval", " bowl-shaped", " dish-shaped",
+	" disk-shaped", " saucer-shaped", " gnarled", " spiral-shaped", " conical", " dome-shaped",
+	" intricate", " irregularly-shaped", " spiked", " tear-shaped", " spiny", " jointed"
+};
+
+char *cg_projection[] = {
+	" globular", " bulging", " bulbous", " fin-like", " leaf-like", " feathery", " gelatinous", " spiny",
+	" membranous", " stalk-like", " gnarled", " branched", " stubby"
+};
+
+char *cg_crest[] = {
+	" finely sculpted", " armored", " spiked", " fin-like", " leaf-like", " spiny", " membranous",
+	" feathery"
+};
+
+char *cg_ear[] = {
+	" hole-like", " bowl-shaped", " cupped", " pointed", " floppy", " fan-shaped", " feathery",
+	" membranous", " protruding"
+};
+
+char *cg_eye[] = {
+	" deep set", " pupil-less", " hole-like", " oval", " protruding", " saucer-shaped", " bulging"
+};
+
+char *cg_flower[] = {
+	" heart-shaped", " hexagonal", " octagonal", " bowl-shaped", " cupped", " disk-shaped",
+	" retractable", " saucer-shaped", " spherical", " tear-shaped", " fan-shaped", " finely sculpted",
+	" membranous", " dish-shaped", " feathery", " spiral-shaped"
+};
+
+char *cg_fruit[] = {
+	" cuboid", " round", " oval", " disk-shaped", " saucer-shaped", " spherical", " globular",
+	" tear-shaped", " bulbous", " curved", " rod-shaped", " gelatinous", " gnarled", " spiny"
+};
+
+char *cg_leaf[] = {
+	" diamond-shaped", " square", " hexagonal", " circular", " triangular", " scalloped", " round",
+	" octagonal", " oval", " bowl-shaped", " cupped", " dish-shaped", " spiral-shaped", " razor sharp",
+	" spear-shaped", " rod-shaped", " pointed", " globular", " floppy", " intricate", " curved",
+	" irregularly-shaped", " spiny", " membranous", " feathery", " heart-shaped", " saucer-shaped",
+	" disk-shaped", " needle-shaped", " tear-shaped", " fan-shaped", " rigid"
+};
+
+char *cg_head[] = {
+	" triangular", " oval", " retractable", " conical", " globular", " dome-shaped", " bulbous",
+	" gnarled"
+};
+
+char *cg_mouth[] = {
+	" cavernous", " gaping", " slash-like", " circular", " triangular"
+};
+
+VOID creature_gen_part_descriptors(sp)
+struct species *sp;
+{
+	if (stricmp(sp->sp_1c, " float sac"))
+		sp->sp_7e = cg_floatsac[rand(12)];
+	else
+		sp->sp_7e = cg_wing[rand(19)];
+	if (stricmp(sp->sp_22, " tentacle"))
+		sp->sp_96 = cg_tentacle[rand(9)];
+	else if (stricmp(sp->sp_22, " leg"))
+		sp->sp_96 = cg_leg[rand(8)];
+	if (stricmp(sp->sp_14, " tusk"))
+		sp->sp_66 = cg_tusk[rand(10)];
+	else if (stricmp(sp->sp_14, " beak"))
+		sp->sp_66 = cg_beak[rand(10)];
+	else if (stricmp(sp->sp_14, " horn"))
+		sp->sp_66 = cg_horn[rand(16)];
+	if (stricmp(sp->sp_18, " snout"))
+		sp->sp_4e = cg_snout[rand(9)];
+	else if (stricmp(sp->sp_18, " feeler"))
+		sp->sp_4e = cg_feeler[rand(8)];
+	else if (stricmp(sp->sp_18, " shell"))
+		sp->sp_4e = cg_shell[rand(19)];
+	else if (stricmp(sp->sp_18, " projection") || stricmp(sp->sp_18, " protrusion"))
+		sp->sp_4e = cg_projection[rand(13)];
+	else if (stricmp(sp->sp_18, " crest"))
+		sp->sp_4e = cg_crest[rand(8)];
+	else if (stricmp(sp->sp_18, " ear"))
+		sp->sp_4e = cg_ear[rand(9)];
+	else if (stricmp(sp->sp_18, " eye"))
+		sp->sp_4e = cg_eye[rand(7)];
+	else if (stricmp(sp->sp_18, " flowers"))
+		sp->sp_4e = cg_flower[rand(16)];
+	else if (stricmp(sp->sp_18, " fruits"))
+		sp->sp_4e = cg_fruit[rand(14)];
+	else if (stricmp(sp->sp_18, " leaves"))
+		sp->sp_4e = cg_leaf[rand(32)];
+	else if (stricmp(sp->sp_18, " head"))
+		sp->sp_4e = cg_head[rand(8)];
+	else if (stricmp(sp->sp_18, " mouth"))
+		sp->sp_4e = cg_mouth[rand(5)];
+}

@@ -1,0 +1,147 @@
+/*
+ * o1_comm_phrases.c - load the phrase controller of an originator from PHRSCTRL.DAT and its text file.
+ * Compiled with +S (string constants in the data segment); owns the data D:54BC (text pointer), D:54C0 (name table),
+ * the names after it and the strings up to D:55B8.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x851C..0x88DE (962 bytes).
+ *
+ *   851C  comm_load_phrases  comm_load_phrases(id, ppool): find originator id in PHRSCTRL.DAT (group 7), build the record
+ *                            (13 header bytes, strings, phrase lists and their entries) in the memory at *ppool; returns the
+ *                            record or 0 ('Orig #%d not found!'); then loads the BTX text file of the originator
+ *   88B2  comm_free_text     free that text
+ *
+ * File layout as read: byte n, then n x (byte id, long offset); at the offset: 16 header bytes (13 name/parameter bytes,
+ * has-strings flag, number of lists, ...), 0xe0 bytes of 32 strings, then per list 6 bytes + count entries (4 bytes for kind
+ * 14, else 1 byte).
+ */
+#include "w15_comm.h"
+
+extern BYTE *comm_text, *comm_names[];
+extern VOID grpwrit(), grp_release(), grpload(), grpfree(), memmove_src2dest(), memset_n(), Error();
+extern BYTE *group_get_ptr();
+extern WORD strlen();
+
+struct arec *comm_load_phrases(id, ppool)
+UBYTE id;
+BYTE **ppool;
+{
+	struct {
+		BYTE name[13];
+		BYTE hastr;
+		UBYTE nlists;
+		BYTE b15;
+	} hdr;
+	struct arec *rec;
+	BYTE *s;
+	struct plist *lst, *prev;
+	struct psub *s2, *prevs;
+	WORD j;
+	UBYTE k, m;
+	BYTE cur;
+	UBYTE i, n;
+	LONG len;
+	UBYTE rid;
+	WORD sz;
+	BYTE buf[256];
+	BYTE *q, *p;
+
+	cur = -1;
+	grpwrit(0x42, "PHRSCTRL.DAT", 7);
+	p = group_get_ptr(7);
+	if (!p)
+		Error("FCBase==0 in loadcomm");
+	memmove_src2dest(p, buf, 0x100);
+	q = buf;
+	n = *q++;
+	i = 0;
+	len = 0;
+	for (; i < n; i++) {
+		rid = *q++;
+		memmove_src2dest(q, &len, 4);
+		q += 4;
+		if (rid == id)
+			break;
+	}
+	if (i >= n) {
+		Error("Orig #%d not found!", id);
+		return 0;
+	}
+	p += len;
+	rec = (struct arec *) *ppool;
+	*ppool += 0x56;
+	memset_n(rec, 0x56, 0);
+	memmove_src2dest(p, &hdr, 0x10);
+	memmove_src2dest(&hdr, rec, 0xd);
+	p += 0x10;
+	if (hdr.hastr) {
+		memmove_src2dest(p, buf, 0xe0);
+		j = 0;
+		s = buf;
+		for (; j < 32; j++)
+			s += strlen(s) + 1;
+		sz = s - buf;
+		if (sz & 1)
+			sz++;
+		rec->ar_e = *ppool;
+		*ppool += sz;
+		memmove_src2dest(buf, rec->ar_e, sz);
+		p += sz;
+	}
+	if (hdr.nlists) {
+		k = 0;
+		prev = 0;
+		for (; k < hdr.nlists; k++) {
+			lst = (struct plist *) *ppool;
+			*ppool += 0x12;
+			memset_n(lst, 0x12, 0);
+			memmove_src2dest(p, lst, 6);
+			p += 6;
+			if (!k)
+				rec->ar_12 = lst;
+			if (prev)
+				prev->pl_next = lst;
+			prev = lst;
+			if (lst->pl_kind != cur) {
+				cur = lst->pl_kind;
+				rec->ar_lists[cur] = lst;
+			}
+			m = 0;
+			prevs = 0;
+			for (; m < lst->pl_count; m++) {
+				s2 = (struct psub *) *ppool;
+				*ppool += 10;
+				memset_n(s2, 10, 0);
+				if (!m) {
+					lst->pl_last = s2;
+					lst->pl_first = s2;
+				}
+				if (prevs)
+					prevs->ps_next = s2;
+				prevs = s2;
+				if (lst->pl_kind == 14) {
+					sz = 4;
+					memmove_src2dest(p, s2, sz);
+				} else {
+					sz = 1;
+					memmove_src2dest(p, &s2->ps_2, 1);
+				}
+				p += sz;
+			}
+		}
+	}
+	grp_release(7);
+	if (hdr.nlists) {
+		grpload(0x42, comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
+		if (id != 0x10)
+			comm_text = comm_names[id - 1];
+	}
+	return rec;
+}
+
+VOID comm_free_text(id)
+UBYTE id;
+{
+	grpfree((id == 0x10 ? 0 : 1) + 8);
+	if (id != 0x10)
+		comm_text = 0;
+}

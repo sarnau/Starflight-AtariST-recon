@@ -1,0 +1,141 @@
+; ovlmgr.a68 - the overlay manager: segload (Manx's segment loader, adapted to ST file I/O),
+;        the ovl_load call wrapper
+; and ovl_unload.  STARFLT.AGO hunk 0, C:0x1628..0x175E.  See analysis/90-overlay-system.md.
+;
+; Registers as in Manx's segload.a68:  d3 segment number, d2 symbols in hunk, d1 hunk address,
+;        a4 loader table
+; (code base + 8), a3 segment data table node, a2 hunk data table, a1 segment jump table (the
+;        8-byte entry stubs).
+;
+;   C:01628  _segload    force a segment in from C: ovload(stub)  (no caller)   (Ghidra: no name)
+;   C:0163A  _ovmgr      target of every entry stub's bsr.w: load the overlay, patch its
+;        stubs, re-execute   (ovl_manager_entry)
+;   C:016B0  ovlcall     save d2/d3/a6/a4, call _geta4, then ovl_load(fh, filepos, hunktab,
+;        n), restore  (ovl_load_wrapper)
+;   C:016DC  _ovunload   turn the entry stubs of the overlay containing the given stub back
+;        into bsr.w   (ovl_unload)
+;
+; The absolute addresses are the load addresses of the relocated image (code base 0x10000,
+;        data hunk 0x40000); in the
+; real link they are relocations (__H0_org+8, __H1_org, ...), written here as constants
+;        because the verifier compares
+; the raw bytes of an assembly module.  _geta4 is C:0x1C25C, _ovl_load is C:0x1512.
+	public	_segload,_ovmgr,_ovunload
+_segload
+	movem.l	d0-d2/a0-a4,-(sp)
+	move.l	36(sp),a1
+	cmp.w	#$4ef9,(a1)
+	beq.s	done
+	add.w	#4,a1
+	bra.s	entry2
+_ovmgr
+	movem.l	d0-d2/a0-a4,-(sp)
+	move.l	32(sp),a0
+	move.l	a0,a1
+	sub.w	#4,a0
+	move.l	a0,32(sp)
+entry2
+	move.l	#0,d0
+	move.b	(a1),d0
+	move.l	#$10008,a4
+	move.l	4(a4),a3
+	add.w	#4,a3
+	move.l	a3,a2
+	sub.w	#1,d0
+	asl.w	#3,d0
+	add.w	d0,a3
+	movem.l	a2-a4,-(sp)
+	bsr.s	ovlcall
+	movem.l	(sp)+,a2-a4
+	move.l	#$40000,a1
+	add.w	4(a3),a1
+	add.w	6(a3),a2
+loop
+	move.w	(a2)+,d0
+	beq.s	done
+	move.w	(a2)+,d2
+	beq.s	loop
+	move.l	8(a4),a0
+	add.l	d0,d0
+	add.l	d0,d0
+	move.l	(a0,d0),d1
+l1
+	move.w	2(a1),a0
+	clr.b	4(a1)
+	move.l	4(a1),d0
+	add.l	d1,d0
+	move.w	#$4ef9,(a1)+
+	move.l	d0,(a1)+
+	move.w	a0,(a1)+
+	sub.w	#1,d2
+	bne.s	l1
+	bra.s	loop
+done
+	movem.l	(sp)+,d0-d2/a0-a4
+	rts
+ovlcall
+	movem.l	d2/d3/a6,-(sp)
+	move.l	a4,-(sp)
+	move.l	d0,-(sp)
+	move.l	8(a4),-(sp)
+	move.l	(a3),-(sp)
+	move.l	(a4),-(sp)
+	jsr	$2c25c
+	jsr	$11512
+	move.l	d0,d1
+	add.l	#$10,sp
+	move.l	(sp)+,a4
+	movem.l	(sp)+,d2/d3/a6
+	rts
+_ovunload
+	movem.l	a2/a3/a6,-(sp)
+	move.l	16(sp),a0
+	cmp.w	#$4ef9,(a0)
+	bne.s	udone
+	move.l	$1000c,a2
+	lea	$40000,a1
+	sub.l	a1,a0
+	move.l	(a2)+,d1
+	asl.l	#3,d1
+	move.l	a2,a3
+	add.l	d1,a3
+uscan
+	sub.l	#8,a3
+	cmp.l	a2,a3
+	blt.s	udone
+	tst.l	(a3)
+	beq.s	uscan
+	cmp.w	4(a3),a0
+	blt.s	uscan
+	move.l	a3,d3
+	sub.l	a2,d3
+	lsr.l	#3,d3
+	add.l	#1,d3
+	move.l	#$40000,a1
+	add.w	4(a3),a1
+	add.w	6(a3),a2
+uloop
+	move.w	(a2)+,d0
+	beq.s	udone
+	move.l	$10010,a0
+	add.l	d0,d0
+	add.l	d0,d0
+	move.l	(a0,d0),d1
+u1
+	move.w	(a2)+,d2
+	beq.s	uloop
+u2
+	move.w	6(a1),a0
+	move.l	2(a1),d0
+	sub.l	d1,d0
+	move.w	#$6100,(a1)+
+	move.w	a0,(a1)+
+	move.l	d0,(a1)+
+	move.b	d3,-4(a1)
+	sub.w	#1,d2
+	bne.s	u2
+	bra.s	uloop
+udone
+	movem.l	(sp)+,a2/a3/a6
+	rts
+	end

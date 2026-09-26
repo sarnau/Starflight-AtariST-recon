@@ -1,0 +1,246 @@
+/*
+ * sndseq.c - the song sequencer: song library loader and the idle-hook step that plays the five voice slots.
+ * Starflight specific (Omega's ST toolkit has no song files).
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x1273C..0x12CC6 (1418 bytes, eight functions, inline strings).
+ *
+ *   C:1273C  tempo2tick  n*105/(2*tim60s): song tempo code -> ticks                       (Ghidra: snd_tempo_to_ticks)
+ *   C:1275E  noteticks   length of a note code: 0x6900>>(c&7), dotted (bit 3), tuplet (bits 4-5)  (snd_note_ticks)
+ *   C:127B2  mlibread    fileproc callback: read 10-byte header, offset table, all song data (snd_mlib_read_cb)
+ *   C:12876  MLoad       MLoad(disk, name): load name.slb, install sndstep as idle hook         (snd_mload)
+ *   C:128C0  play_song   switch to song n (stop the old one) and start it if nothing plays       (snd_play_song)
+ *   C:128F4  setup_song  fill the voice slots for song n, first event due at time `when`         (snd_setup_song)
+ *   C:129FA  start_song  range check ("Song out of range (%d/%d)"), stop, setup                 (snd_start_song)
+ *   C:12A64  sndstep     sequencer step, called through idletim with the 200 Hz count           (snd_idle_step)
+ *
+ * The song library (STARFLT.SLB): 10-byte header (byte 8 = number of songs), (n+1) word offsets, the song data.  A song is
+ * { WORD tempo; BYTE vol; UBYTE nvoice; WORD voiceoff[nvoice]; } followed by the voices' event streams, two bytes per event
+ * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
+ * A voice slot (14 bytes): due time, event pointer, ticks per beat, fraction, volume, state (0 idle,1 sounding,2 tied,3 off).
+ * sndstep is guarded by the byte counter D:2AD2 against reentrancy.  The slot array and cursong/clickon/idleptr are used by
+ * sndidle.c and defined here.
+ */
+#include "sf.h"
+
+struct slot {
+	LONG when;
+	UBYTE *ptr;
+	UWORD ticks;
+	UWORD frac;
+	UBYTE vol;
+	BYTE state;
+};
+
+struct song {
+	WORD tempo;
+	BYTE vol;
+	UBYTE nvoice;
+	UWORD voiceoff[1];
+};
+
+struct hdr {
+	WORD w[4];
+	UBYTE nsongs;
+	BYTE pad;
+};
+
+struct slot sndslot[5];
+WORD cursong;
+BYTE clickon;
+LONG (*idleptr)();
+BYTE sndguard;
+BYTE *songbuf;
+struct hdr songhdr;
+UWORD songoff[1];
+
+BYTE *alloc();
+LONG rhz200();
+WORD tim60s();
+WORD Fread();
+VOID Error(), strcpy(), addext(), fileproc(), snd_note(), snd_set_voice_mode(), snd_keyclick_off(), snd_mute_all();
+BYTE sndbusy();
+VOID sndstop(), sndstep(), start_song();
+
+LONG tempo2tick(n)
+UWORD n;
+{
+	return (LONG) n * 105 / (2 * tim60s());
+}
+
+UWORD noteticks(code)
+WORD code;
+{
+	register WORD c;
+	register UWORD t;
+	WORD x;
+
+	c = code;
+	t = 0x6900;
+	t >>= c & 7;
+	if (c & 8) {
+		t >>= 1;
+		t *= 3;
+	}
+	if (c & 0x30) {
+		x = (c & 0x30) >> 3;
+		t /= x + 1;
+		t *= x;
+	}
+	return t;
+}
+
+BYTE mlibread(fh)
+WORD fh;
+{
+	Fread(fh, &songhdr, 10);
+	Fread(fh, songoff, (songhdr.nsongs + 1) * 2);
+	if (!songbuf) {
+		if (!(songbuf = alloc(songoff[songhdr.nsongs]))) {
+			Error("Insufficient memory in MLoad");
+			return 0;
+		}
+	}
+	return songoff[songhdr.nsongs] == Fread(fh, songbuf, songoff[songhdr.nsongs]);
+}
+
+VOID MLoad(disk, name)
+BYTE disk;
+BYTE *name;
+{
+	BYTE path[79];
+
+	strcpy(path, name);
+	addext(path, "slb", -1);
+	fileproc(disk, path, 0, mlibread);
+	idleptr = (LONG (*)()) sndstep;
+}
+
+VOID play_song(n)
+WORD n;
+{
+	if (n != cursong)
+		sndstop();
+	if (!sndbusy() && n >= 0)
+		start_song(n);
+	cursong = n;
+}
+
+VOID setup_song(n, when)
+WORD n;
+LONG when;
+{
+	register struct song *p;
+	register UBYTE *q;
+	WORD tk, i;
+
+	p = (struct song *) (songbuf + songoff[n]);
+	q = (UBYTE *) (songbuf + songoff[n] + 14);
+	tk = tempo2tick(p->tempo);
+	if (p->nvoice > 1)
+		snd_keyclick_off();
+	while (!when)
+		when = rhz200();
+	for (i = 0; i < p->nvoice; i++) {
+		sndslot[i].vol = p->vol;
+		sndslot[i].state = 3;
+		sndslot[i].ticks = tk;
+		sndslot[i].ptr = q + p->voiceoff[i];
+		sndslot[i].frac = 0;
+		sndslot[i].when = when;
+	}
+}
+
+VOID start_song(n)
+WORD n;
+{
+	WORD save;
+
+	save = cursong;
+	sndstop();
+	if (n >= songhdr.nsongs || n < 0)
+		Error("Song out of range (%d/%d)", n, songhdr.nsongs);
+	else
+		setup_song(n, 0L);
+	cursong = save;
+}
+
+VOID sndstep(now)
+LONG now;
+{
+	register UBYTE *ev;
+	register struct slot *s;
+	BYTE v, done;
+
+	if (--sndguard <= 0) {
+		sndguard++;
+		return;
+	}
+	done = 0;
+	for (v = 0, s = sndslot; v < 5; v++, s++) {
+		if (s->when && s->when <= now) {
+			if (s->state == 0) {
+				if (clickon)
+					snd_note(v, 0, -1);
+				s->state = 3;
+				s->when++;
+			} else {
+				ev = s->ptr;
+				while (ev[0] > 0x80 && ev[0] != 0xff) {
+					switch (ev[0]) {
+					case 0x81:
+						if (clickon && s->state < 3)
+							snd_note(v, 0, -1);
+						s->state = 3;
+						snd_set_voice_mode(v, ev[1]);
+						break;
+					case 0x84:
+						s->vol = ev[1];
+						break;
+					}
+					s->ptr += 2;
+					ev += 2;
+				}
+				if (ev[0] != 0xff) {
+					s->when += noteticks(ev[1]) / s->ticks;
+					s->frac += noteticks(ev[1]) % s->ticks;
+					if (s->frac >= s->ticks) {
+						s->when++;
+						s->frac -= s->ticks;
+					}
+					if (ev[0] == 0x80) {
+						if (clickon && s->state < 3)
+							snd_note(v, 0, -1);
+						s->state = 3;
+					} else {
+						if (s->state != 2 && clickon) {
+							if (s->state < 3)
+								snd_note(v, 0, -1);
+							snd_note(v, ev[0], s->vol);
+						}
+						if (ev[1] & 0x40)
+							s->state = 2;
+						else if (*s->ptr == s->ptr[2]) {
+							s->when--;
+							s->state = 0;
+						} else
+							s->state = 1;
+					}
+					s->ptr += 2;
+				} else {
+					s->when = 0;
+					if (clickon && s->state < 3)
+						snd_note(v, 0, -1);
+					s->state = 3;
+					done = -1;
+				}
+			}
+		}
+	}
+	if (done && !sndbusy()) {
+		if (cursong >= 0)
+			setup_song(cursong, now);
+		else
+			snd_mute_all();
+	}
+	sndguard++;
+}

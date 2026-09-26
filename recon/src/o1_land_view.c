@@ -1,0 +1,193 @@
+/*
+ * o1_land_view.c - the zooming globe view of the planet map (the "Locking in topography net" approach and the departure).
+ *
+ * Original: O01.OVL hunk 3, O1:0xD3A6..0xD94A (1444 bytes, seven functions).  Worker w17.
+ * The globe view has a position (viewx: 0x30 units per column, viewy: 0x18 units per row, 48 rows wrap around) and a zoom
+ * step 0..10 whose size comes from zoomtab[].  Zoom clamps are written as a macro that repeats its argument.
+ *
+ *   O1:0D3A6  viewwin    the window and the step sizes to go from (x,y) to the current view       (Ghidra: land_fn_d3a6_o1)
+ *   O1:0D490  zoomin     render frames while approaching the target view ("Locking in topography net.")  (land_fn_d490_o1)
+ *   O1:0D5E0  zoomstep   the step sizes of the departure                                          (land_fn_d5e0_o1)
+ *   O1:0D684  zoomout    render frames while leaving                                              (land_fn_d684_o1)
+ *   O1:0D836  rotstep    draw the globe and move the view one row                                  (land_rotate_step)
+ *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw (land_set_planet_map)
+ *   O1:0D942  nop1       empty                                                                      (land_nop)
+ */
+#include "sf.h"
+
+#define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
+
+extern VOID scrcopy(), setshow(), scrflip(), fillmain(), Tmouse(), starfield();
+extern WORD max16(), min16(), abs16(), rnd(), zoomfn();
+extern BYTE globe_draw();
+
+extern WORD viewx;		/* D:9FC8  view column (units of 0x30) */
+extern WORD viewy;		/* D:9FCA  view row (units of 0x18), 0..0x2f */
+extern WORD starseed;		/* D:9FCC  seed of the star field backdrop */
+extern UBYTE *mapptr;		/* D:9FC4  the planet map being shown */
+extern WORD zoomtab[];		/* D:57B6  globe sizes per zoom step */
+extern WORD zoomsize;		/* D:5754  zoomtab[zoomstep] */
+extern WORD zoomstep;		/* D:5756 */
+extern WORD zoomalt;		/* D:5758  the altitude the zoom step comes from */
+extern BYTE nebula;		/* D:AD36  the backdrop colour flag */
+
+VOID viewwin(x, y, px, py, pdx, pdy, pz, pw, pn)
+WORD x, y;
+WORD *px, *py, *pdx, *pdy, *pz, *pw, *pn;
+{
+	WORD n, k, dx, dy, sz;
+
+	*px = viewx * 0x30;
+	dx = x - *px;
+	*py = viewy * 0x18;
+	dy = y - *py;
+	sz = zoomtab[zoomstep];
+	k = sz - 1;
+	*pw = sz << 4;
+	n = max16(k, abs16(dy / 0x18));
+	*pn = n = CLAMP(n, 10, 20);
+	*pdx = dx / (n - 2);
+	*pdy = dy / (n - 2);
+	*pz = (k << 4) / n;
+}
+
+VOID zoomin(x, y)
+WORD x, y;
+{
+	WORD px, py, i, dx, dy, dz, ze, n, stop;
+
+	scrcopy();
+	setshow(0);
+	viewwin(x, y, &px, &py, &dx, &dy, &dz, &ze, &n);
+	stop = n - 2;
+	for (i = 0; i < n; i++) {
+		Tmouse(0, 3);
+		if (globe_draw(px / 0x30, py / 0x18, ze / 0x10))
+			scrflip();
+		else {
+			setshow(-1);
+			return;
+		}
+		ze -= dz;
+		if (i < stop) {
+			py += dy;
+			if (py >= 0x480)
+				py = 0;
+			if (py < 0)
+				py = 0x47f;
+			px += dx;
+		}
+	}
+	viewx = x / 0x30;
+	viewy = y / 0x18;
+	zoomstep = 15;
+	zoomsize = zoomtab[zoomstep];
+	if (globe_draw(x / 0x30, y / 0x18, zoomsize))
+		scrflip();
+	setshow(-1);
+}
+
+VOID zoomstep2(alt, pdx, pdz, pn)
+WORD alt;
+WORD *pdx, *pdz, *pn;
+{
+	WORD n, k, d;
+
+	d = 0x240 - alt;
+	k = zoomtab[CLAMP(zoomfn(zoomalt), 0, 10)] - 1;
+	*pn = n = CLAMP(k, 10, 20);
+	*pdx = -d / (n - 2);
+	*pdz = (k << 4) / n;
+}
+
+VOID zoomout(x, y)
+WORD x, y;
+{
+	WORD i, dx, dz, sz, n;
+
+	scrcopy();
+	setshow(0);
+	zoomstep2(x, &dx, &dz, &n);
+	sz = 0x10;
+	for (i = 0; i < n; i++) {
+		if (globe_draw(x / 0x30, y / 0x18, sz / 0x10))
+			scrflip();
+		else {
+			setshow(-1);
+			return;
+		}
+		sz = min16(sz + dz, 0xf0);
+		if (i > 2) {
+			y += 0x18;
+			if (y < 0)
+				y += 0x480;
+			x = CLAMP(x - dx, 0, 0x47f);
+			if (nebula)
+				fillmain(5);
+			else
+				fillmain(0);
+			starfield(starseed);
+		}
+	}
+	zoomstep = zoomfn(zoomalt);
+	zoomstep = CLAMP(zoomstep, 0, 10);
+	zoomsize = zoomtab[zoomstep];
+	if (nebula)
+		fillmain(5);
+	else
+		fillmain(0);
+	starfield(starseed);
+	if (globe_draw(x / 0x30, y / 0x18, zoomsize))
+		scrflip();
+	viewy = y / 0x18;
+	setshow(-1);
+}
+
+VOID rotstep(show)
+BYTE show;
+{
+	if (show) {
+		scrcopy();
+		setshow(0);
+	}
+	if (!globe_draw(viewx, viewy, zoomsize)) {
+		if (show)
+			setshow(-1);
+		return;
+	}
+	viewy--;
+	if (viewy < 0)
+		viewy = 0x2f;
+	if (show) {
+		scrflip();
+		setshow(-1);
+	}
+}
+
+VOID setmap(map, alt, redraw)
+UBYTE *map;
+WORD alt;
+BYTE redraw;
+{
+	zoomalt == alt;
+	viewx = 0xc;
+	if (viewy < 0 || viewy >= 0x30)
+		viewy = 10;
+	zoomalt = alt;
+	zoomstep = zoomfn(alt);
+	zoomstep = CLAMP(zoomstep, 0, 10);
+	zoomsize = zoomtab[zoomstep];
+	mapptr = map;
+	starseed = rnd();
+	if (redraw) {
+		if (nebula)
+			fillmain(5);
+		else
+			fillmain(0);
+		starfield(starseed);
+	}
+}
+
+VOID nop1()
+{
+}

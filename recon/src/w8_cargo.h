@@ -1,0 +1,61 @@
+/*
+ * w8_cargo.h - the cargo inventory buffers and record cursor shared by the w8 modules (cargo engine + cargo/trade UI).
+ *
+ * An inventory is a buffer: header of three words {cap, used, vol} followed by `used` words of packed, type-sorted records:
+ * the first byte of a record is its type (1 mineral, 2 artifact, 3 message, 6 creature, 8 bio data, 9 specimen), the second the item.
+ * cap = capacity in words, used = words in use, vol = the used volume (tenths of m^3).
+ * Four inventories: 0 ship hold, 1 starport depot, 2 terrain vehicle, 3 planet surface.
+ */
+#ifndef W8_CARGO_H
+#define W8_CARGO_H
+#include "sf.h"
+
+
+extern WORD *cargo_inv[];		/* D:9272 four inventory buffers: [0] cap, [1] used, [2] vol, then the records */
+extern WORD *cargo_cursor;		/* D:926A current record (WORD pointer: the code scales by 2) */
+extern WORD *cargo_end;			/* D:926E end of the current inventory's records */
+extern BYTE cargo_cur;			/* D:9282 selected inventory 0..3 */
+extern BYTE cargo_merge;		/* D:9283 flag consulted by cargo_add for types 1 (merge) */
+
+/* layout of the cargo / trade list on the screen (units of the 8000-wide coordinate space) */
+extern WORD cargo_rows;		/* D:92BC number of list rows */
+extern WORD cargo_cols;		/* D:92BE number of list columns */
+extern WORD cargo_top;		/* D:92C0 y of the first row */
+extern WORD cargo_bot;		/* D:92C2 y below the last row: rows * 4 + top */
+extern WORD cargo_left;		/* D:92C4 x of the list */
+extern WORD cargo_right;	/* D:92C6 x right of the list: cols * 4 + left */
+extern WORD cargo_y3;		/* D:92C8 y of the line under (depot) or above (transfer) the list */
+extern BYTE cargo_action;	/* D:BEA0 the cargo screen mode / button action (0..5) */
+extern BYTE cargo_dlgmode;	/* D:1057 message goes into a dialog panel instead of the bottom line */
+/* the two list panes of the cargo / trade screen; index 2 is the highlighted row's private copy (pane 2) */
+extern WORD *cargo_first[];	/* D:9290 [list] first record of list 0 / 1 */
+extern WORD *cargo_last[];	/* D:9298 [list] end position of list 0 / 1 */
+extern WORD *cargo_pcur[];	/* D:92A0 [pane 0..2] cursor of the pane's current row */
+extern BYTE cargo_listinv[];	/* D:92AC [list] inventory shown by list 0 / 1 */
+extern BYTE cargo_panelist[];	/* D:92AE [pane 0..2] which list the pane shows */
+extern WORD cargo_row;		/* D:92B2 number of visible rows */
+extern WORD cargo_nrows;		/* D:92B4 */
+extern WORD cargo_ybot;		/* D:92B6 */
+extern BYTE cargo_rowkind[];	/* D:92B8 [pane 0..2] what the pane's current row is: 0 heading, 1 type heading, 2 item, 3 end marker */
+extern BYTE cargo_show[][10];	/* D:101A [mode][record type] type is listed in this mode */
+extern WORD cargo_hilrow;	/* D:105A row of the highlighted item (0 = none) */
+extern WORD cargo_scroll;	/* D:1058 index of the first visible row */
+extern BYTE cargo_more;		/* D:1056 more rows below the visible page */
+
+/* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a creature) */
+struct crec {
+	BYTE type;		/* +0x00 */
+	BYTE item;		/* +0x01 */
+	UBYTE f2;		/* +0x02 star location y (printed second) */
+	UBYTE f3;		/* +0x03 star location x (printed first) */
+	UBYTE f4;		/* +0x04 planetary orbit */
+	UBYTE f5;		/* +0x05 low byte of the position code on the planet surface */
+	BYTE f6;		/* +0x06 latitude part, bit 7 = bit 10 of the position code */
+	BYTE f7;		/* +0x07 longitude part, bits 7-6 = bits 9-8 of the position code */
+	WORD f8;		/* +0x08 date (day count) */
+	UWORD fa;		/* +0x0A value (bio data: creature's value / 8) */
+	BYTE fc;		/* +0x0C creature type index (cargo_cur_shape) */
+	BYTE fpad;
+	WORD fe;		/* +0x0E volume (creature, specimen; not bio data) */
+};
+#endif

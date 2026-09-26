@@ -1,0 +1,29 @@
+; a4glue.a68 - the small-data base glue around interrupt/callback code.
+;
+; Original: STARFLT.AGO hunk 0, C:0x1C1D4..0x1C1EA (22 bytes), just before the startup
+; crt0 (crt0.a68).  Hand-written; it is the
+; interrupt-handler recipe of the Aztec manual: a routine that runs where a4 is not the
+; small-data base saves d2/d3/a4 and
+; loads a4 through _geta4 (crt0.a68), and leaves by restoring them.  Ghidra:
+; dos_callback_enter (0x1C1D4) and the first
+; instructions of dos_amiga_startup (0x1C1E2).  Nothing in the game calls either entry:
+; dead code.
+;
+; C:1C1D4  _a4enter   pop the return address, push d2-d3/a4, push the return address
+; again, jump to _geta4 (its rts returns)
+;   C:1C1E2  _a4leave   pop the return address, pop d2-d3/a4, jump to it
+;
+	public	_a4enter
+	public	_a4leave
+	public	_geta4
+_a4enter
+	move.l	(sp)+,a0
+	movem.l	d2-d3/a4,-(sp)
+	move.l	a0,-(sp)
+	far	code
+	jmp	_geta4
+_a4leave
+	move.l	(sp)+,a0
+	movem.l	(sp)+,d2-d3/a4
+	jmp	(a0)
+	end

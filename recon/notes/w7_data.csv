@@ -1,0 +1,85 @@
+name,data_offset_hex,type,elements,comment
+trapa2,D:0C6C,LONG,1,saved a2 of the gemdos/bios/xbios wrappers (syscall.a68)
+trapd2,D:0C70,LONG,1,saved d2 of the trap wrappers
+trapret,D:0C74,LONG,1,saved return address of the trap wrappers
+gameover,D:0C8E,WORD,1,GAME OVER cause 1..8 (0 = none); set by over_set (C:142E) shown by menu_options
+soundon,D:0C90,BYTE,1,SOUND ON flag (sndtoggle)
+menuexit,D:0C91,BYTE,1,flag: leave the slot dialog (CANCEL button)
+tmr0c92,D:0C92,LONG,1,cleared by timers_clear/timers_init (unknown use)
+lasthour,D:0C96,BYTE,1,last hour reported by hour_changed (init -1)
+lastdate,D:0C98,WORD,1,last date reported by hour_changed/day_changed (init -1)
+deadA,D:0C9A,LONG,1,timer channel A deadline (200 Hz tick); channel A = game clock
+deadB,D:0C9E,LONG,1,timer channel B deadline
+cntA,D:0CA2,WORD,1,timer channel A event counter
+cntB,D:0CA4,WORD,1,timer channel B event counter
+bridgedirty,D:0CA6,BYTE,1,Bridge state must be flushed before save/load (set by O1)
+abortflag,D:0CA7,BYTE,1,abort-by-input check enabled (abort_enable / check_abort)
+yesno,D:0CA8,BYTE,1,current answer of the Yes/No toggle (0 no / -1 yes)
+lasttick,D:0CAA,LONG,1,tick of the last scroll step in tw_newline
+racename,D:0CAE,char *,10,char *racename[5][2] = {name;type} per race (Human Velox Thrynn Elowan Android); relocated pointers into code strings
+racestat,D:0CD6,BYTE,45,BYTE racestat[5*9] per-race stat table (crew_race_stat)
+gasname,D:0D04,char *,23,atmosphere gas names (None Nitrogen ... Hydrogen)
+mineralname,D:0D60,char *,23,mineral names (Nothing Aluminum ... Zinc)
+mineralprice,D:0DBC,WORD,23,unit price per mineral (WORD [23][1]); Endurium (6) is date dependent
+artname,D:0DEA,char *,52,artifact names (Nothing ... Terrain Vehicle Debris)
+arttab,D:0EBA,UWORD,104,UWORD arttab[52][2] = {volume;value} per artifact
+creaturename,D:0F8A,char *,28,creature body shape names (Nothing......... to Anemone-like....; 16 chars each)
+ovl0stub,D:075C,BYTE,24,first overlay entry stub of overlay 0 (O00.OVL; 3 stubs of 8 bytes) - argument of ovl_unload
+ovl1stub,D:0774,BYTE,808,first entry stub of overlay 1 (O01.OVL; 101 stubs) - argument of ovl_unload
+ovl2stub,D:0A9C,BYTE,456,first entry stub of overlay 2 (O02.OVL; 57 stubs) - argument of ovl_unload
+saveslot,D:914C,WORD,1,current game slot 1..5 (6 = DON'T SAVE GAME); bound to the radio group
+fireA,D:914E,WORD,1,timer channel A fire count
+fireB,D:9150,WORD,1,timer channel B fire count
+periodA,D:9152,WORD,1,timer channel A period (ticks)
+periodB,D:9154,WORD,1,timer channel B period
+limitA,D:9156,WORD,1,timer channel A event limit
+limitB,D:9158,WORD,1,timer channel B event limit
+curstate,D:915A,WORD,1,top-level state number set by setstate (C:0204); 3 or 6 = planet surface
+arenaptr,D:915C,BYTE *,1,bump allocator pointer of the memory arena (arena_init/alloc/reset)
+ovbuf,D:9160,LONG,1,address of the overlay buffer (read by ovl_read_cb)
+twrow,D:9164,WORD,1,message window cursor row
+twcol,D:9166,WORD,1,message window cursor column
+winh0,D:9168,WORD,1,message window rows at set-up
+twmark,D:916A,WORD,1,message window set-up constant -1
+winy,D:916C,WORD,1,message window origin y (screen units)
+winx,D:916E,WORD,1,message window origin x
+winh,D:9170,WORD,1,message window rows (1 row = 4 units)
+winw,D:9172,WORD,1,message window columns (1 column = 4 units)
+wincol,D:9174,WORD,1,message window background colour
+twclr,D:9176,WORD,1,message window pen colour
+twbuf,D:9178,BYTE,1,window keeps a line buffer
+linebuf,D:917A,BYTE,234,line buffer 6 rows x 39 bytes (38 columns + terminator; first byte 1 = rule row)
+twlines,D:9264,WORD,1,lines printed since the last --more--
+prompty,D:9266,WORD,1,screen position of the Yes/No toggle (y)
+promptx,D:9268,WORD,1,screen position of the Yes/No toggle (x)
+arenaflag,D:5234,BYTE,1,cleared by arena_init (unknown use)
+menuflag5236,D:5236,WORD,1,cleared at the end of menu_options (unknown use)
+gs_mode,D:A1CC,BYTE,1,GS+0x00 main mode / resume target (1..6; 0x7F at boot)
+gs_sub,D:A1CD,BYTE,1,GS+0x01 sub-screen
+gs_walkx,D:A1CE,BYTE,1,GS+0x02 starport walker x
+gs_walky,D:A1CF,BYTE,1,GS+0x03 starport walker y
+gs_engine,D:A1D0,BYTE,1,GS+0x04 engine class
+gs_engcond,D:A1D1,BYTE,1,GS+0x05 engine condition
+gs_shield,D:A1D2,BYTE,1,GS+0x06 shield class
+gs_armor,D:A1D4,BYTE,1,GS+0x08 armor class
+gs_hullcond,D:A1D5,BYTE,1,GS+0x09 armor/hull condition
+gs_missile,D:A1D6,BYTE,1,GS+0x0A missile class
+gs_laser,D:A1D8,BYTE,1,GS+0x0C laser class
+gs_pods,D:A1DA,BYTE,1,GS+0x0E cargo pods
+gs_commcond,D:A1DB,BYTE,1,GS+0x0F communications condition
+gsblock,D:A1CC,BYTE,7168,the saved-game block GS (whole block; the gs_* symbols are its first fields)
+curdate,D:A46A,WORD,1,GS+0x29E game date in days
+gs_x2738,D:A736,BYTE,1,set to 100 by new_game (a condition byte)
+date2730,D:A72E,WORD,1,second date word (date_decode argument -2)
+galx,D:A730,BYTE,1,galaxy position x (new game 100)
+galy,D:A731,BYTE,1,galaxy position y (new game 125)
+shipsize,D:A732,WORD,1,word used by shipmass: n = (shipsize+299)/300
+hour,D:AD23,UBYTE,1,hour of the game day 0..23
+heading,D:AD24,BYTE,1,heading 1..8 (new game 8)
+orbit,D:AD25,BYTE,1,planet orbit (new game 3)
+enddate,D:AEC0,WORD,1,second date word compared with curdate in clock_tick and the Endurium price (date2ec2)
+hidecoordsf,D:BC40,BYTE,1,galcoords prints random digits when set
+encbuf,D:BDCC,BYTE,204,first 0xCC bytes of ENCNTRS.DAT
+encptr,D:BE98,LONG,1,pointer to GS+0xCF6 (encounter table) set by encread
+encw1,D:BE9C,WORD,1,set to -1 by encload
+encw2,D:BE9E,WORD,1,set to -1 by encload

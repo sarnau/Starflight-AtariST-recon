@@ -1,0 +1,158 @@
+/*
+ * o2_planet_draw.c - draw the objects of an acre as icons (or as small boxes) on the surface map.
+ * Inline strings (the two Error messages).  struct acreobj: w18_o2.h; struct species: w19_creature.h.
+ *
+ * Original: O02.OVL, O2:0x3A94..0x41D0 (1852 bytes, one function).  The map is drawn with Tdraw(y, x, 2, icon) (tile set 2 = the
+ * icon tiles) or, for mode > 1, as boxes with fillrec.  The screen position of a cell (cy, cx) is
+ *     y = (cy - y0 + 1) * dy + sy0        x = (cx - x0) * dx + sx0
+ *
+ *   O2:3A94  planet_draw_objects   ENTRY: planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode): draw the TV marker (icon
+ *                                  0x19) and every object of the acre that lies in the window [y0, y0 + hy) x [x0, x0 + wx).
+ *                                  Icon numbers: creature 0x13 dead / species icon / 0x11 / 0x12 (by mode), item 0x15 / 0x1b,
+ *                                  ruin 0x17 / 0x18, 0x16 (types 2 and 7), specimen 0x14; +0x20 when mode is non-zero.
+ *                                  (Ghidra: planet_draw_objects)
+ */
+#include "sf.h"
+#include "w18_o2.h"
+#include "w19_creature.h"
+
+VOID Error(), Tdraw(), Tnoclip(), scalexy(), fillrec(), mainview_clip(), tv_get_pos2();
+BYTE creature_box_from_xy(), creature_box_more();
+struct acreobj *creature_box_first(), *creature_record_next();
+struct species *creature_species_ptr();
+
+#define YPOS(c)		(((c) - y0 + 1) * dy + sy0)
+#define XPOS(c)		(((c) - x0) * dx + sx0)
+#define OFS		(mode ? 0x20 : 0)
+
+VOID planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode)
+WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
+{
+	register struct acreobj *p;
+	register WORD cx, cy;
+	WORD acre;
+	WORD tvacre;
+	WORD icon;
+	struct acreobj *obj;
+	struct species *sp;
+	BYTE hidden;
+	WORD tx;
+	WORD ty;
+
+	if (y0 < 0) {
+		hy += y0;
+		if (hy < 0)
+			return;
+		y0 = 0;
+	} else if (y0 >= 0x480)
+		return;
+	if (x0 < 0)
+		x0 += 0x480;
+	else if (x0 >= 0x480)
+		x0 -= 0x480;
+	if (!creature_box_from_xy(y0, x0, &acre))
+		return;
+	x0 = x0 % 48;
+	y0 = y0 % 96;
+	mainview_clip();
+	tv_get_pos2(&ty, &tx);
+	if (!creature_box_from_xy(ty, tx, &tvacre)) {
+		Tnoclip();
+		return;
+	}
+	if (tvacre == acre) {
+		tx = tx % 48;
+		ty = ty % 96;
+		if (x0 <= tx && tx < x0 + wx && ty >= y0 && ty < y0 + hy)
+			Tdraw(YPOS(ty), XPOS(tx), 2, OFS + 0x19);
+	}
+	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+		if (p->ao_type == 0) {
+			Error("BAD ICON class = 0");
+			Tnoclip();
+			return;
+		}
+		cx = tx = p->ao_x;
+		cy = ty = p->ao_y;
+		if (x0 <= cx && cx < x0 + wx && cy >= y0 && cy < y0 + hy) {
+			switch (p->ao_type) {
+			case 6:
+				obj = p;
+				sp = creature_species_ptr(obj->ao_kind);
+				if (obj->ao_hp == 0)
+					hidden = -1;
+				else
+					hidden = 0;
+				if (mode <= 1) {
+					if (hidden)
+						Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x13);
+					else {
+						switch (obj->ao_mode) {
+						case 0:
+							Tdraw(YPOS(cy), XPOS(cx), 2, (UBYTE) sp->sp_38 + OFS);
+							break;
+						case 1:
+							Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x11);
+							break;
+						case 2:
+							Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x12);
+							break;
+						default:
+							Error("error : move_mode = %d\n", obj->ao_mode);
+						}
+					}
+				} else {
+					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
+					fillrec(ty - 1, tx + 1, ty, tx + 2, 1);
+				}
+				break;
+			case 9:
+				if (mode <= 1)
+					Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x14);
+				else {
+					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
+					fillrec(ty - 1, tx, ty, tx + 1, 1);
+				}
+				break;
+			case 1:
+				if (mode <= 1) {
+					if (p->ao_kind == 6)
+						Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x1b);
+					else
+						Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x15);
+				} else {
+					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
+					if (p->ao_kind == 6)
+						fillrec(ty, tx, ty + 1, tx + 1, 3);
+					else
+						fillrec(ty, tx, ty + 1, tx + 1, 0);
+				}
+				break;
+			case 5:
+				if (p->ao_kind & 1)
+					icon = 0x17;
+				else
+					icon = 0x18;
+				Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), 2, OFS + icon);
+				break;
+			case 3:
+				break;
+			case 4:
+				break;
+			case 2:
+			case 7:
+				icon = 0x16;
+				if (mode <= 1)
+					Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), 2, OFS + icon);
+				else {
+					scalexy(YPOS(p->ao_y), XPOS(p->ao_x), &ty, &tx);
+					fillrec(ty - 1, tx, ty, tx + 1, 0);
+				}
+				break;
+			default:
+				Error("BAD ICON: %d;BOX:%d,X:%d,Y:%d", p->ao_type, acre, p->ao_x, p->ao_y);
+			}
+		}
+	}
+	Tnoclip();
+}

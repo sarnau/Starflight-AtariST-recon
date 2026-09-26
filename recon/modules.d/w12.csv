@@ -1,0 +1,15 @@
+module,src,unit,start,end,cflags
+plngen,plngen.c,C,0xEECC,0xF544,+x3
+strspan,strspan.c,C,0xED88,0xEECC,+x3
+plnpal,plnpal.c,C,0xF544,0xF740,+x3
+plnrand,plnrand.c,C,0xF740,0xF7B0,+x3
+plnfrac,plnfrac.c,C,0xF7B0,0xFC1C,+x3
+plnmap,plnmap.c,C,0xFC1C,0xFE1C,+x3
+plnacre,plnacre.c,C,0xFE1C,0x10558,+x3
+plnacre2,plnacre2.c,C,0x10558,0x1078A,+x3
+plndraw,plndraw.c,C,0x1078A,0x10B02,+x3
+plnsite,plnsite.c,C,0x10B02,0x10DC2,+x3
+gfxframe,gfxframe.c,C,0x10DC2,0x10E7A,+x3
+plncache,plncache.c,C,0x10E7A,0x11264,+x3
+plnterr,plnterr.c,C,0x11264,0x11582,+x3
+gfx_tri,gfx_tri.c,C,0xE716,0xED88,+x3

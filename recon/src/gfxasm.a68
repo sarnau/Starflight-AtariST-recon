@@ -1,0 +1,666 @@
+; gfxasm.a68 - the hand-written assembly part of the ST graphics toolkit.
+;
+; Original: STARFLT.AGO hunk 0, C:0x1A30C..0x1A898 (1420 bytes, 14 routines).  This is the
+; same code as Omega's gfxasm.s (there in
+; Alcyon syntax; names taken from it) plus two Starflight-only routines
+; (_copylines/_moustub, _bltshift).  Not compiler output:
+; link a6 frames, blanket movem saves, roxl/roxr, multiplication by repeated subtraction.
+; Here it is assembled by the Aztec `as`,
+; which shortens branches by itself (Omega's copy was assembled with -n and has word
+; branches).  C calling convention (arguments on
+; the stack, result in d0); dblbits, dblline, _sndwreg and _toplane use no frame.  a4 =
+; small-data base (_nplanes, _linewds:
+; number of planes and screen line width in words, defined by the screen module).
+;
+; Verify with:  python3 recon/tools/w6_asm.py gfxasm      (tools/verify.py cannot: no
+; `link a5` functions)
+;
+;   C:1A30C  _dblbits    (Ghidra: gfx_dblbits)      double every bit of a byte into a word
+;   C:1A320  _dblline    (gfx_dblline, dead)        dblbits over an array, unrolled
+; C:1A368  _copylines  (gfx_copy_lines)           copy n*40 bytes with movem (screen copy
+; helper)
+; C:1A392  _moustub    (inside gfx_copy_lines)    save a0, call the IKBD mouse-packet
+; handler _mousvec (0x17CA2), restore a0
+;   C:1A39C  _pixdbl4    (gfx_pixdbl4, dead)        four-plane pixel doubler
+; C:1A4CA  _blt_mask   (gfx_blt_mask)             masked word blit on one plane (and mask,
+; or data)
+;   C:1A52E  _blt_copy   (gfx_blt_copy)             word blit copy on one plane
+;   C:1A586  _boxfill    (gfx_boxfill)              and/eor fill of a plane rectangle
+; C:1A5E0  _sndwreg    (snd_sndwreg)              write a YM2149 register
+; ($ff8800/$ff8802) with interrupts off
+; C:1A5F8  _dissolv    (gfx_dissolv)              pseudo-random pixel dissolve, multiplier
+; 0x141
+;   C:1A67A  _unhuff     (lib_unhuff, dead)         Huffman decode
+;   C:1A6F2  _unrle      (lib_unrle)                byte run-length decode
+;   C:1A732  _toplane    (gfx_toplane)              chunky nibbles -> four bitplane bytes
+; C:1A7EC  _bltshift   (gfx_bltmask)              shifted masked plane blit (mask+data
+; with bit shift), used by tlb_blit
+;
+	public	_dblbits,_dblline,_copylines,_moustub,_pixdbl4,_blt_mask,_blt_copy
+	public	_boxfill,_sndwreg,_dissolv,_unhuff,_unrle,_toplane,_bltshift
+	public	_drwaddr,_mousvec,_nplanes,_linewds
+;---- C:1A30C _dblbits
+_dblbits
+	move.w	$4(sp),d1
+	moveq	#0,d0
+	moveq	#7,d2
+L1A314
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	dbra	d2,L1A314
+	rts
+;---- C:1A320 _dblline
+_dblline
+	movea.l	$4(sp),a0
+	movea.l	$8(sp),a1
+	move.w	$c(sp),d2
+	subq.w	#1,d2
+L1A32E
+	move.b	(a0)+,d1
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	asr.b	#1,d1
+	roxr.w	#1,d0
+	asr.w	#1,d0
+	move.w	d0,(a1)+
+	dbra	d2,L1A32E
+	rts
+;---- C:1A368 _copylines
+_copylines
+	movea.l	$4(sp),a0
+	movea.l	$8(sp),a1
+	moveq	#0,d0
+	move.w	$c(sp),d0
+	subq.w	#1,d0
+	moveq	#$28,d1
+	movem.l	d2-d7/a2-a5,-(sp)
+L1A37E
+	movem.l	(a0)+,d2-d7/a2-a5
+	movem.l	d2-d7/a2-a5,(a1)
+	adda.l	d1,a1
+	dbra	d0,L1A37E
+	movem.l	(sp)+,d2-d7/a2-a5
+	rts
+;---- C:1A392 _moustub
+_moustub
+	move.l	a0,-(sp)
+	jsr	_mousvec(pc)
+	movea.l	(sp)+,a0
+	rts
+;---- C:1A39C _pixdbl4
+_pixdbl4
+	link	a6,#0
+	movem.l	d3-d7/a2-a5,-(sp)
+	moveq	#0,d1
+	move.w	$e(a6),d1
+	movea.l	$a(a6),a0
+	movea.l	$10(a6),a1
+	movea.l	$14(a6),a2
+L1A3B6
+	movea.l	a0,a3
+	move.b	(a3),d2
+	adda.l	d1,a3
+	move.b	(a3),d3
+	adda.l	d1,a3
+	move.b	(a3),d4
+	adda.l	d1,a3
+	move.b	(a3),d5
+	addq.l	#1,a0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#3,d7
+	move.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$c,d7
+	or.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$30,d7
+	or.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$c0,d7
+	or.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$300,d7
+	or.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$c00,d7
+	or.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$3000,d7
+	or.w	d7,d0
+	moveq	#0,d6
+	asr.b	#1,d5
+	roxl.b	#1,d6
+	asr.b	#1,d4
+	roxl.b	#1,d6
+	asr.b	#1,d3
+	roxl.b	#1,d6
+	asr.b	#1,d2
+	roxl.b	#1,d6
+	asl.w	#1,d6
+	move.w	0(a1,d6.w),d7
+	and.w	#$c000,d7
+	or.w	d7,d0
+	move.w	d0,(a2)+
+	subq.w	#1,$8(a6)
+	bne	L1A3B6
+	movem.l	(sp)+,d3-d7/a2-a5
+	unlk	a6
+	rts
+;---- C:1A4CA _blt_mask
+_blt_mask
+	link	a6,#0
+	movem.l	d3-d6/a2,-(sp)
+	jsr	_drwaddr(pc)
+	movea.l	d0,a0
+	movea.l	$8(a6),a1
+	movea.l	$c(a6),a2
+	move.w	$10(a6),d0
+	subq.w	#1,d0
+	move.w	$12(a6),d1
+	asr.w	#1,d1
+	subq.w	#1,d1
+	moveq	#0,d2
+	move.w	$14(a6),d2
+	moveq	#0,d3
+	move.w	_nplanes,d3
+	asl.l	#1,d3
+	moveq	#0,d4
+	move.w	_linewds,d4
+	asl.l	#1,d4
+	move.w	d1,d6
+L1A506
+	sub.l	d3,d4
+	dbra	d6,L1A506
+L1A50C
+	move.w	d1,d6
+L1A50E
+	move.w	(a2)+,d5
+	and.w	(a0),d5
+	or.w	(a1)+,d5
+	move.w	d5,(a0)
+	adda.l	d3,a0
+	dbra	d6,L1A50E
+	adda.l	d2,a1
+	adda.l	d2,a2
+	adda.l	d4,a0
+	dbra	d0,L1A50C
+	movem.l	(sp)+,d3-d6/a2
+	unlk	a6
+	rts
+;---- C:1A52E _blt_copy
+_blt_copy
+	link	a6,#0
+	movem.l	d3-d5,-(sp)
+	jsr	_drwaddr(pc)
+	movea.l	d0,a0
+	movea.l	$8(a6),a1
+	move.w	$c(a6),d0
+	subq.w	#1,d0
+	move.w	$e(a6),d1
+	asr.w	#1,d1
+	subq.w	#1,d1
+	moveq	#0,d2
+	move.w	$10(a6),d2
+	moveq	#0,d3
+	move.w	_nplanes,d3
+	asl.l	#1,d3
+	moveq	#0,d4
+	move.w	_linewds,d4
+	asl.l	#1,d4
+	move.w	d1,d5
+L1A566
+	sub.l	d3,d4
+	dbra	d5,L1A566
+L1A56C
+	move.w	d1,d5
+L1A56E
+	move.w	(a1)+,(a0)
+	adda.l	d3,a0
+	dbra	d5,L1A56E
+	adda.l	d2,a1
+	adda.l	d4,a0
+	dbra	d0,L1A56C
+	movem.l	(sp)+,d3-d5
+	unlk	a6
+	rts
+;---- C:1A586 _boxfill
+_boxfill
+	link	a6,#0
+	movem.l	d3-d7,-(sp)
+	jsr	_drwaddr(pc)
+	movea.l	d0,a0
+	move.w	$8(a6),d0
+	move.w	$a(a6),d1
+	move.w	$c(a6),d2
+	subq.w	#1,d2
+	move.w	$e(a6),d3
+	asr.w	#1,d3
+	subq.w	#1,d3
+	moveq	#0,d4
+	move.w	_nplanes,d4
+	asl.l	#1,d4
+	moveq	#0,d5
+	move.w	_linewds,d5
+	asl.l	#1,d5
+	move.w	d3,d6
+L1A5BC
+	sub.l	d4,d5
+	dbra	d6,L1A5BC
+L1A5C2
+	move.w	d3,d6
+L1A5C4
+	move.w	(a0),d7
+	and.w	d1,d7
+	eor.w	d0,d7
+	move.w	d7,(a0)
+	adda.l	d4,a0
+	dbra	d6,L1A5C4
+	adda.l	d5,a0
+	dbra	d2,L1A5C2
+	movem.l	(sp)+,d3-d7
+	unlk	a6
+	rts
+;---- C:1A5E0 _sndwreg
+_sndwreg
+	move.w	sr,-(sp)
+	ori.w	#$700,sr
+	lea	$ffff8800,a0
+	move.b	$7(sp),(a0)
+	move.b	$9(sp),$2(a0)
+	move.w	(sp)+,sr
+	rts
+;---- C:1A5F8 _dissolv
+_dissolv
+	link	a6,#0
+	movem.l	a3-a4,-(sp)
+	movea.l	$8(a6),a3
+	movea.l	$c(a6),a4
+	moveq	#0,d0
+L1A60A
+	move.w	d0,d1
+	lsr.w	#4,d1
+	lsl.w	#3,d1
+	movea.w	d1,a0
+	move.w	d0,d1
+	btst	#3,d1
+	beq.s	L1A61C
+	addq.l	#1,a0
+L1A61C
+	and.w	#7,d1
+	btst	d1,0(a3,a0.w)
+	beq.s	L1A62C
+	bset	d1,0(a4,a0.w)
+	bra.s	L1A630
+L1A62C
+	bclr	d1,0(a4,a0.w)
+L1A630
+	btst	d1,$2(a3,a0.w)
+	beq.s	L1A63C
+	bset	d1,$2(a4,a0.w)
+	bra.s	L1A640
+L1A63C
+	bclr	d1,$2(a4,a0.w)
+L1A640
+	btst	d1,$4(a3,a0.w)
+	beq.s	L1A64C
+	bset	d1,$4(a4,a0.w)
+	bra.s	L1A650
+L1A64C
+	bclr	d1,$4(a4,a0.w)
+L1A650
+	btst	d1,$6(a3,a0.w)
+	beq.s	L1A65C
+	bset	d1,$6(a4,a0.w)
+	bra.s	L1A660
+L1A65C
+	bclr	d1,$6(a4,a0.w)
+L1A660
+	addq.w	#1,d0
+	mulu.w	#$141,d0
+	tst.w	d0
+	beq.s	L1A672
+	cmp.w	#$fa00,d0
+	bhi.s	L1A660
+	bra.s	L1A60A
+L1A672
+	movem.l	(sp)+,a3-a4
+	unlk	a6
+	rts
+;---- C:1A67A _unhuff
+_unhuff
+	link	a6,#0
+	movem.l	d2-d4/a2,-(sp)
+	movea.l	$8(a6),a0
+	movea.l	$c(a6),a1
+	move.w	$10(a6),d1
+	movea.l	$12(a6),a2
+	move.w	(a0)+,d2
+	moveq	#8,d3
+	moveq	#0,d4
+	subq.w	#1,d1
+L1A69A
+	move.w	d2,d0
+	lsr.w	#8,d0
+	move.b	d0,d4
+	move.b	0(a2,d4.w),d0
+	move.b	d0,(a1)+
+	add.w	#$100,d4
+	move.b	0(a2,d4.w),d0
+	bpl.s	L1A6BE
+	subq.l	#1,a1
+	add.w	#$100,d4
+	addq.w	#1,d1
+	and.w	#$f,d0
+	bra.s	L1A6C0
+L1A6BE
+	moveq	#0,d4
+L1A6C0
+	cmp.b	d3,d0
+	blt.s	L1A6D6
+	lsl.w	d3,d2
+	move.b	(a0)+,d2
+	sub.w	d3,d0
+	lsl.w	d0,d2
+	moveq	#8,d3
+	sub.w	d0,d3
+	dbra	d1,L1A69A
+	bra.s	L1A6DE
+L1A6D6
+	lsl.w	d0,d2
+	sub.w	d0,d3
+	dbra	d1,L1A69A
+L1A6DE
+	move.l	a0,d0
+	subq.l	#1,d0
+	cmp.w	#8,d3
+	bne.s	L1A6EA
+	subq.l	#1,d0
+L1A6EA
+	movem.l	(sp)+,d2-d4/a2
+	unlk	a6
+	rts
+;---- C:1A6F2 _unrle
+_unrle
+	link	a6,#0
+	movem.l	d2-d3,-(sp)
+	movea.l	$8(a6),a0
+	movea.l	$c(a6),a1
+	move.w	$10(a6),d0
+	moveq	#0,d1
+L1A708
+	move.b	(a0)+,d1
+	bpl.s	L1A71A
+	neg.b	d1
+	move.w	d1,d3
+	move.b	(a0)+,d2
+L1A712
+	move.b	d2,(a1)+
+	dbra	d3,L1A712
+	bra.s	L1A722
+L1A71A
+	move.w	d1,d3
+L1A71C
+	move.b	(a0)+,(a1)+
+	dbra	d3,L1A71C
+L1A722
+	sub.w	d1,d0
+	subq.w	#1,d0
+	bgt.s	L1A708
+	move.l	a0,d0
+	movem.l	(sp)+,d2-d3
+	unlk	a6
+	rts
+;---- C:1A732 _toplane
+_toplane
+	movea.l	$4(sp),a0
+	movea.l	$8(sp),a1
+	moveq	#0,d0
+	move.w	$c(sp),d0
+	move.w	$e(sp),d1
+	movem.l	d2-d5/a2-a4,-(sp)
+	asr.w	#2,d1
+	subq.w	#1,d1
+	movea.l	a1,a2
+	adda.l	d0,a2
+	movea.l	a2,a3
+	adda.l	d0,a3
+	movea.l	a3,a4
+	adda.l	d0,a4
+L1A758
+	move.l	(a0)+,d0
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	move.b	d2,(a1)+
+	move.b	d3,(a2)+
+	move.b	d4,(a3)+
+	move.b	d5,(a4)+
+	dbra	d1,L1A758
+	movem.l	(sp)+,d2-d5/a2-a4
+	rts
+;---- C:1A7EC _bltshift
+_bltshift
+	link	a6,#0
+	movem.l	d3-d7/a2,-(sp)
+	movea.l	$8(a6),a0
+	movea.l	$c(a6),a1
+	jsr	_drwaddr(pc)
+	movea.l	d0,a2
+	move.w	$10(a6),d3
+	move.w	$12(a6),d4
+	moveq	#0,d5
+	move.w	$14(a6),d5
+	move.w	$1a(a6),d6
+	moveq	#0,d7
+	move.w	_linewds,d7
+	asl.l	#1,d7
+	sub.w	d4,d7
+	sub.w	d4,d7
+	sub.w	d4,d7
+	sub.w	d4,d7
+	lsr.w	#1,d4
+	subq.w	#1,d3
+L1A828
+	move.w	d4,d0
+	move.w	(a0)+,d1
+	and.w	$16(a6),d1
+	move.w	(a1)+,d2
+	not.w	d2
+	and.w	$16(a6),d2
+	subq.w	#1,d0
+	bne.s	L1A84C
+	and.w	$18(a6),d1
+	and.w	$18(a6),d2
+	bra.s	L1A84C
+L1A846
+	move.w	(a0)+,d1
+	move.w	(a1)+,d2
+	not.w	d2
+L1A84C
+	swap	d1
+	eor.w	d1,d1
+	lsr.l	d6,d1
+	swap	d2
+	eor.w	d2,d2
+	lsr.l	d6,d2
+	not.l	d2
+	addq.l	#8,a2
+	and.w	(a2),d2
+	eor.w	d1,d2
+	move.w	d2,(a2)
+	swap	d1
+	swap	d2
+	subq.l	#8,a2
+	and.w	(a2),d2
+	eor.w	d1,d2
+	move.w	d2,(a2)
+	addq.l	#8,a2
+	subq.w	#1,d0
+	bgt.s	L1A846
+	bne.s	L1A886
+	move.w	(a0)+,d1
+	and.w	$18(a6),d1
+	move.w	(a1)+,d2
+	not.w	d2
+	and.w	$18(a6),d2
+	bra.s	L1A84C
+L1A886
+	adda.l	d5,a0
+	adda.l	d5,a1
+	adda.l	d7,a2
+	dbra	d3,L1A828
+	movem.l	(sp)+,d3-d7/a2
+	unlk	a6
+	rts
+	end

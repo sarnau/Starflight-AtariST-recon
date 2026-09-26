@@ -1,0 +1,15 @@
+module,src,unit,start,end,cflags
+cargo_inv,cargo_inv.c,C,0x2ECA,0x3054,+x3
+cargo_rec,cargo_rec.c,C,0x3054,0x343A,+x3
+cargo_edit,cargo_edit.c,C,0x343A,0x370C,+x3
+cargo_name,cargo_name.c,C,0x370C,0x382A,+x3
+cargo_ui1,cargo_ui1.c,C,0x382A,0x3D26,+x3
+cargo_tenths,cargo_tenths.c,C,0x3D26,0x3EA2,+x3
+cargo_row,cargo_row.c,C,0x3EA2,0x420A,+x3
+cargo_ui2,cargo_ui2.c,C,0x420A,0x478A,+x3
+cargo_ui3,cargo_ui3.c,C,0x478A,0x4998,+x3
+cargo_ui4,cargo_ui4.c,C,0x4998,0x4F84,+x3
+cargo_click,cargo_click.c,C,0x4F84,0x518A,+x3
+cargo_prompt,cargo_prompt.c,C,0x592E,0x5B88,+x3
+cargo_move,cargo_move.c,C,0x5B88,0x5CB4,+x3
+cargo_read,cargo_read.c,C,0x518A,0x592E,+x3

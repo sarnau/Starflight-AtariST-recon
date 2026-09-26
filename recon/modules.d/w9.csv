@@ -1,0 +1,13 @@
+module,src,unit,start,end,cflags
+cargo_xfer,cargo_xfer.c,C,0x5CB4,0x6234,+x3
+cargo_screen,cargo_screen.c,C,0x6234,0x6BDE,+x3
+save_state,save_state.c,C,0x6BDE,0x6E7C,+x3
+crew_bank,crew_bank.c,C,0x6E7C,0x705A,+x3
+artifact_table,artifact_table.c,C,0x705A,0x72AE,+x3
+tv_pos,tv_pos.c,C,0x72AE,0x7366,+x3
+sys_flare,sys_flare.c,C,0x7366,0x7534,+x3
+planet_sys,planet_sys.c,C,0x7534,0x795C,+x3
+sys_locate,sys_locate.c,C,0x795C,0x7A90,+x3
+crew_skill,crew_skill.c,C,0x7A90,0x7DB8,+x3
+creature_db,creature_db.c,C,0x7DB8,0x871C,+x3
+game_vars,game_vars.c,C,0x871C,0x8B30,+x3 +S

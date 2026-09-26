@@ -1,0 +1,83 @@
+name,data_offset,type,elements,comment
+bridge_ret,D:930C,WORD,1,Bridge return code / main state (-2 loop; -1 quit; 7+mode after load)
+bridge_cruise,D:9306,BYTE,1,cruise control on
+req_starmap,D:92FC,BYTE,1,StarMap requested from the Bridge
+req_cargo,D:1061,BYTE,1,Cargo requested
+req_options,D:1063,BYTE,1,Options menu requested
+ship_mode,D:A1CD,UBYTE,1,current Bridge mode 0..10 (0x21cf(a4))
+ship_savecls,D:A1CC,UBYTE,1,byte added to 7 for the return code after a load from the Bridge
+ship_row,D:A731,UBYTE,1,ship position byte (0x2733(a4)) used for the viewport height
+side_panel,D:1066,BYTE,1,side panel: 0 STATUS 1 doctor 2 engineer 3 ISS 4 planet map 5 sensor
+menu_crew,D:1B1A,struct menu,1,command menu 0 (crew list; records D:1A90)
+menu_captain,D:1BAE,struct menu,1,command menu 1 (records D:1B20)
+menu_science,D:1C04,struct menu,1,command menu 2
+menu_navigator,D:1CC4,struct menu,1,command menu 3
+menu_comm,D:1D78,struct menu,1,command menu 4
+menu_doctor,D:1E32,struct menu,1,command menu 5
+menu_engineer,D:1D24,struct menu,1,command menu 6
+menu_landing,D:1E76,struct menu,1,command menu 7
+menu_talk,D:1DD4,struct menu,1,command menu 8 (Statement/Question)
+menu_posture,D:1F3A,struct menu,1,command menu 9
+menu_topics,D:1EF4,struct menu,1,command menu 10
+menu_yesno,D:1F76,struct menu,1,command menu 11
+flag_ad36,D:AD36,BYTE,1,bridge menu 3 condition (0x2d38(a4))
+flag_ad21,D:AD21,BYTE,1,bridge menu 3 condition
+flag_ad20,D:AD20,BYTE,1,bridge menu 3 condition
+flag_a1d3,D:A1D3,BYTE,1,ship record byte (0x21d5)
+flag_a1d2,D:A1D2,BYTE,1,ship record byte (0x21d4)
+flag_a1d8,D:A1D8,BYTE,1,ship record byte (0x21da)
+flag_a1d6,D:A1D6,BYTE,1,ship record byte (0x21d8)
+flag_bc31,D:BC31,BYTE,1,0x3c33(a4)
+flag_bc30,D:BC30,BYTE,1,0x3c32(a4)
+flag_bc2f,D:BC2F,BYTE,1,0x3c31(a4)
+flag_bc2e,D:BC2E,BYTE,1,0x3c30(a4)
+talk_c362,D:C362,WORD,1,comm word 0x4364(a4)
+talk_c364,D:C364,WORD,1,comm word 0x4366(a4)
+ship_pods,D:A1DA,UBYTE,1,cargo pods (0x21dc(a4)); capacity = pods*500+500
+comm_race,D:C366,UBYTE,1,race code of the alien in contact (0x4368(a4)): 1 Elowan 3 (no-human message) 7 Thrynn 8 Veloxi 10 orbit permission 20 police
+comm_state,D:C367,BYTE,1,scripted dialogue state 0 start 1 waiting for answer 2 run 3 done (0x4369(a4))
+comm_timeout,D:C368,WORD,1,tick at which the pending question expires (0x436a(a4))
+comm_posture,D:C36A,WORD,1,posture of the alien (0x436c(a4)); 1 friendly 2 ... 4 and 8 demanding
+comm_vessel,D:C36C,BYTE *,1,pointer to the alien vessel record (byte +4 set to 100 / 0) (0x436e(a4))
+comm_c370,D:C370,WORD,1,cleared by the police security check (0x4372(a4))
+comm_handler,D:1F7C,WORD (*)(),1,pending answer handler of the scripted dialogue (0 = none); initialised 0
+reply_no,D:9322,BYTE,1,argument of ov1_07330 for answer no (0x1324(a4))
+reply_yes,D:9323,BYTE,1,argument of ov1_07330 for answer yes (0x1325(a4))
+orbit_tries,D:9324,UBYTE,1,orbit-permission tries / index of the artifact offered (0x1326(a4)); reset by comm_script_poll
+orbit_number,D:9326,WORD,1,random number asked in the orbit script; scratch quantity of the Thrynn offers (0x1328(a4))
+trade_pay,D:9328,WORD,1,payment of the Thrynn offers in energy crystals (0x132a(a4))
+orbit_denied,D:BC2B,BYTE,1,orbit permission refused flag (0x3c2d(a4))
+elan_destroyed,D:BC41,BYTE,1,Elan (Elowan planet) was destroyed (0x3c43(a4))
+crew_races,D:5277,BYTE,1,race bits of the crew aboard: 0 human 2 Thrynn 3 Elowan (-0x2d87(a4))
+ally_flags1,D:B3C0,UBYTE,1,alliance flags: bit 7 allied with the Thrynn (0x33c2(a4))
+ally_flags2,D:B3C1,UBYTE,1,alliance flags: bit 7 allied with the Elowan (0x33c3(a4))
+ship_engines,D:A1D1,BYTE,1,engines enabled (0x21d3(a4)); the police seizure clears it
+police_flag,D:BC2C,BYTE,1,set by the police seizure (0x3c2e(a4))
+flag_ad22,D:AD22,BYTE,1,cleared by the police security check (0x2d24(a4))
+clip_top,D:C372,WORD,1,clip rectangle of the game polygon/ellipse filler: top (0x4374(a4))
+clip_bottom,D:C374,WORD,1,clip bottom (0x4376(a4))
+clip_left,D:C376,WORD,1,clip left (0x4378(a4))
+clip_right,D:C378,WORD,1,clip right (0x437a(a4))
+elowan_msg_thrynn_aboard,D:1F80,BYTE *,1,initialised pointer to its text (text follows at D:1F84)
+elowan_msg_thrynn_ally,D:2006,BYTE *,1,initialised pointer to its text
+msg_no_human_aboard,D:2078,BYTE *,1,initialised pointer to its text
+thrynn_msg_elowan_aboard,D:20F2,BYTE *,1,initialised pointer to its text
+thrynn_msg_elowan_ally,D:216E,BYTE *,1,initialised pointer to its text
+veloxi_msg_stone,D:222A,BYTE *,1,initialised pointer to its text (demand for the focusing stone)
+veloxi_msg_egg,D:2298,BYTE *,1,initialised pointer to its text (demand for the small egg)
+thrynn_msg_plutonium,D:2330,BYTE *,1,initialised pointer: sprintf format of the plutonium offer (two %d)
+thrynn_msg_shield,D:23BC,BYTE *,1,initialised pointer to the shield-device offer
+thrynn_msg_too_poor,D:247E,BYTE *,1,"initialised pointer to ""You do not have enough"""
+elowan_msg_elan,D:24CA,BYTE *,1,initialised pointer to the Elan-destroyed message
+elowan_fuel_msgs,D:25DE,BYTE *,2,"{refusal text, gift text} (each pointer followed by its text region)"
+veloxi_msg_tribute,D:26B8,BYTE *,1,initialised pointer: tribute demand (one %d)
+thrynn_msg_artifact,D:2776,BYTE *,1,initialised pointer: artifact offer format (article suffix name price.frac suffix)
+thrynn_article,D:277A,BYTE *,2,"{"""" ""n""} pointers into D:2847.. "
+thrynn_price_suffix,D:2782,BYTE *,2,pointers into D:284A..
+police_msg_assets,D:284E,BYTE *,1,"initialised pointer: ""All your assets ..."""
+police_msg_code,D:2938,BYTE *,1,"initialised pointer: ""Okay buddy. Let's see your security code."""
+police_msg_ok,D:293C,BYTE *,1,initialised pointer
+script_elowan,D:29C6,WORD (*[])(),5,dialogue script list race 1 (Elowan): elan destroyed / Thrynn aboard / Thrynn ally / fuel need / NULL
+script_thrynn,D:29DA,WORD (*[])(),6,race 7 (Thrynn): Elowan aboard / Elowan ally / buy plutonium / buy artifact / shield device / NULL
+script_veloxi,D:29F2,WORD (*[])(),4,race 8 (Veloxi): egg / focusing stone / tribute / NULL
+script_police,D:2A02,WORD (*[])(),3,race 20 (police): security check / seize assets / NULL

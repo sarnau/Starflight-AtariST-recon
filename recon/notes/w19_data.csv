@@ -1,0 +1,38 @@
+name,data_offset_hex,type,elements,comment
+ncreatures,D:7A28,UBYTE,1,initialised 0: creatures spawned so far in the acre being populated (o2_crt_life; read by creature_spawned_count_get)
+ndeposits,D:7A29,UBYTE,1,initialised 0: mineral deposits created (o2_crt_life; read by minerals_deposit_count_get)
+adjtbl,D:7AE2,BYTE *,20,"initialised table of the slang adjectives "" bitchin'"" .. "" grotesque"" (its strings follow at D:7B32); defined in o2_desc_words between desc_article_upper and desc_append_count"
+roundtbl,D:7D4E,BYTE *,4,"initialised "" about"" "" roughly"" "" approximately"" "" around"" (strings at D:7D5E); defined in o2_desc_look before creature_print_height"
+nichetbl,D:7EA2,BYTE *,8,"initialised niche names "" carpet lifeform"" "" producer"" "" herbivore"" ... (strings at D:7EC2); defined in o2_desc_look before creature_print_scan_details; used by creature_print_life_summary (o2_desc_life)"
+nspecies,D:80D4,WORD,1,initialised 0: number of species generated; the low byte is stored into species bytes +0 +1 +2F +30 (defined in o2_eco_a with the six words below)
+ngroup_a,D:80D6,WORD,1,count of niche groups with the herbivore bit (eco_count_bump)
+ngroup_b,D:80D8,WORD,1,count of the other niche groups
+gsize_a,D:80DA,WORD,1,group size (species per group) for group_a
+gsize_b,D:80DC,WORD,1,group size for group_b
+gnum_b,D:80DE,WORD,1,number of groups derived from the totals +F
+gnum_a,D:80E0,WORD,1,number of groups derived from the totals +E
+tvshot,D:80E2,BYTE,1,initialised 0: a weapon shot was fired this turn (defined in o2_ai_pred)
+tvlaser,D:80E3,BYTE,1,initialised 0: the shot was the laser (0 = stunner)
+mineralname,D:0D60,BYTE *,23,resident table of mineral names (indexed by the deposit kind); extern only
+nspecial,D:A14E,WORD,1,number of planet special objects handed out so far (planet_reset_special_count clears it)
+shotr,D:A150,WORD,1,row of the last shot target (w20 shot_x)
+shotc,D:A152,WORD,1,column of the last shot target (w20 shot_y)
+tvc,D:A154,WORD,1,terrain vehicle column (game_072ae output; w20 tv_ax)
+tvr,D:A156,WORD,1,terrain vehicle row (w20 tv_ay)
+crr,D:A158,WORD,1,row of the creature being handled (w20 cell_x); cell functions take (column,row)
+crc,D:A15A,WORD,1,column of the creature being handled (w20 cell_y)
+curacre,D:A15C,WORD,1,acre number being processed (set by planet_calc_neighbour_acres from nbacre0)
+curobj,D:A15E,struct aobj *,1,the creature object being handled
+cursp,D:A162,struct species *,1,species record of curobj
+nbacre0,D:A166,WORD,1,acre of the view window's corner (col0,row0)
+nbacre1,D:A168,WORD,1,acre of (col0,row1) (w20 acre_a)
+nbacre2,D:A16A,WORD,1,acre of (col1,row0)
+nbacre3,D:A16C,WORD,1,acre of (col1,row1)
+nbval1,D:A16E,WORD,1,1 if nbacre1 is valid else -1 (w20 cnt_a)
+nbval2,D:A170,WORD,1,1 if nbacre2 is valid else -1
+nbval3,D:A172,WORD,1,1 if nbacre3 is valid else -1
+curstar,D:A1A8,struct ostar *,1,current star record (bytes +0 +1 = sector coordinates)
+curplanet,D:A1AC,struct oplan *,1,current planet record (fields used by O2 population / ecology code: w19_creature.h struct oplan)
+gsdata,D:A1CC,UBYTE,0x1C00,saved game block; crew records reached through the word table at gsdata + crew index; vitality byte at record + 0x36
+tvflag,D:A469,BYTE,1,set to -1 by tv_abandon_cargo_at_cell (GS+0x29D terrain vehicle lost flag)
+desctext,D:BEAA,BYTE *,1,pointer to the 500-byte text buffer of the creature descriptions (w9 creature_area)

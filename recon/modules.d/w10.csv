@@ -1,0 +1,10 @@
+module,src,unit,start,end,cflags
+bridge_land,bridge_land.c,C,0x8B30,0x8F44,+x3 +S
+bridge_sci,bridge_sci.c,C,0x8F44,0x9376,+x3 +S
+bridge_nav,bridge_nav.c,C,0x9376,0x9970,+x3 +S
+bridge_stat,bridge_stat.c,C,0x9970,0x9F08,+x3 +S
+bridge_panel,bridge_panel.c,C,0x9F08,0xA474,+x3 +S
+bridge_enc,bridge_enc.c,C,0xA474,0xAB3E,+x3 +S
+bridge_enter,bridge_enter.c,C,0xAB3E,0xB0F2,+x3 +S
+bridge_idle,bridge_idle.c,C,0xB0F2,0xB494,+x3 +S
+bridge_init,bridge_init.c,C,0xB494,0xB7C6,+x3 +S

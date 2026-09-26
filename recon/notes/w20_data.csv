@@ -1,0 +1,54 @@
+name,data_offset_hex,type,elements,comment
+shotr,D:A150,WORD,1,shot target position (w19 name; my first draft shot_x)
+shotc,D:A152,WORD,1,shot target position (w19 name; shot_y)
+tvc,D:A154,WORD,1,TV position as game_072ae returns it (w19 name; tv_ax)
+tvr,D:A156,WORD,1,(w19 name; tv_ay)
+crr,D:A158,WORD,1,position of the creature being handled: object +2 plus acre origin (w19 name)
+crc,D:A15A,WORD,1,object +3 plus acre origin (w19)
+curacre,D:A15C,WORD,1,acre number being processed 0..0x120 (w19)
+curobj,D:A15E,struct aobj *,1,the creature object being handled (w19_creature.h)
+cursp,D:A162,struct species *,1,species record of curobj (w19)
+nbacre1,D:A168,WORD,1,neighbouring acres of the AI pass (w19)
+nbacre2,D:A16A,WORD,1,
+nbacre3,D:A16C,WORD,1,
+nbval1,D:A16E,WORD,1,remaining AI ticks of the neighbour (w19; decremented when curacre matches)
+nbval2,D:A170,WORD,1,
+nbval3,D:A172,WORD,1,
+heal_rate,D:A176,WORD,1,heal per tick; crew_calc_heal_rate from the medic's skill byte (+0x35 of the record at ship+0x252)
+on_foot,D:A178,BYTE,1,crew is out of the TV (tv_set_on_foot / tv_crew_in_vehicle)
+tv_fuel,D:A17A,WORD,1,TV fuel level (tv_fuel_get / tv_fuel_set / consume)
+marker_color,D:A17C,BYTE,1,colour of the object marker dot 3/4 (tv_toggle_marker_color)
+curstar,D:A1A8,struct star *,1,current star record (colour letter at +2); w20 uses struct wstar (w20_creature.h)
+curplanet,D:A1AC,struct planet *,1,current planet record; w20 uses struct wplanet (w20_creature.h): +2 WORD temperature, +4 WORD seed, +13 UBYTE size, +14 WORD nspecies, +16 life zone
+ship,D:A1CC,UBYTE,0x1C00,"saved game block (name from o2_crew_vitality.c / w7 gs_*); crew record offsets at +0x248+2*i, navigator +0x24C, medic +0x252"
+tv_x,D:BEA2,WORD,1,TV map position x = the centre of the terrain view (w9 tv_x)
+tv_y,D:BEA4,WORD,1,TV map position y (0..0x47F; the map wraps at 0x480 rows)
+shipmx,D:BEA6,WORD,1,position of the LANDED SHIP on the surface map x (w9 tv_x2); tv_at_ship compares the TV position with it
+shipmy,D:BEA8,WORD,1,(w9 tv_y2)
+winbuf,D:C37A,BYTE *,1,terrain window buffer 2x2 blocks of 0x30 x 0x18 bytes (w17 acrebuf / w? acrecache)
+viewmode,D:C37E,BYTE,1,zoom level of the terrain view 0..2 (w17 acreview / curmode)
+marker_hidden,D:D422,BYTE,1,hide the centre marker (w17 acrenew: cleared by InitAcres)
+cell_px,D:D424,WORD,1,device pixels of one cell unit (scalexy of cellsize / 4; w17 acrex): line thickness of contour segments
+cell_py,D:D426,WORD,1,(w17 acrey)
+pickup_busy,D:D42C,BYTE,1,auto pickup in progress (read by the resident cargo-full messages)
+grav_mod,D:8444,WORD,6,"initialised {30,10,0,-30,-100,-100}: flying chance by gravity class (roll_flyer); defined in o2_creature_cd"
+size_mod,D:8450,WORD,5,"initialised {-50,0,20,40,50}: flying chance by planet size; o2_creature_cd"
+surface_pat,D:8798,char *,39,initialised pattern words (soft waxy downy ...); each table is followed by its strings; o2_creature_g
+skin_pat,D:896E,char *,32,initialised (o2_creature_g)
+hair_pat,D:8AE4,char *,12,initialised
+fur_pat,D:8B6E,char *,11,initialised
+feather_pat,D:8BEC,char *,13,initialised
+scales_pat,D:8C84,char *,29,initialised
+armor_pat,D:8DE0,char *,21,initialised
+exoskel_pat,D:8EDE,char *,20,initialised
+injured,D:910A,WORD,7,"initialised {-1 x6, 0}: record offsets of the injured crew (o2_crew_heal); the seventh word D:9116 is never read"
+terrain_cost,D:9118,WORD,1,initialised 50: TV fuel cost factor of the current terrain (o2_tv_fuel)
+viewdim,D:911A,BYTE,6,"initialised {15,9,30,18,60,36}: view size in cells per zoom level (w17 dims); o2_terr_cell"
+cellsize,D:9120,BYTE,6,"initialised {4,8,2,4,1,2}: pixels per cell per zoom level (w17 acretab); o2_terr_cell"
+win_x,D:9126,WORD,1,initialised 0x7FFF: origin of the loaded terrain window (resident code takes the address)
+win_y,D:9128,WORD,1,initialised 0x7FFF
+win_more,D:912A,WORD,14,initialised 0x7FFF: (with win_x / win_y 16 words = 8 x,y pairs: w17 acreorg[8]) not read by O2 code
+autopickup,D:9146,BYTE,1,initialised 0: auto mineral pickup engaged (o2_tv_pickup); defined in o2_terr_cell to keep the data order
+scan_msg,D:9147,BYTE,1,initialised -1: show "Scanning new terrain ..." while loading (o2_terr_load / scroll)
+box_x,D:9148,WORD,1,initialised -1: view cell of the cursor box drawn last (o2_terr_mark)
+box_y,D:914A,WORD,1,initialised -1

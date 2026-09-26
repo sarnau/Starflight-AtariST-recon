@@ -67,6 +67,19 @@ def symbols_from_asm(asm):
     return defined, called, other
 
 
+DIAG = []          # diagnostics of the last compile (the compiler still writes assembly after errors and drops the statement)
+
+
+def declared_functions(text):
+    """names declared as functions (`extern WORD f();`, `BYTE a(), b();`) in the K&R source: the compiler output alone cannot tell
+    a function from a variable when only its address is taken (`pea _f`), and the linker makes that pc-relative for code"""
+    names = set()
+    for line in text.splitlines():
+        if re.match(r'^\s*(extern\s+)?(BYTE|WORD|LONG|VOID|int|char|long|short|unsigned|struct\s+\w+)\b[^=(]*\(\s*\)[^{]*;\s*(/\*.*)?$', line):
+            names |= set(re.findall(r'\b(\w+)\s*\(\s*\)', line))
+    return names
+
+
 def build(row, keep=None):
     src = os.path.join(RECON, 'src', row['src'])
     work = keep or tempfile.mkdtemp(prefix='sfv_')
@@ -86,6 +99,7 @@ def build(row, keep=None):
         obj = os.path.join(work, base + '.o')
     else:
         rc, out = az(work, 'cc', *flags, '-A', row['src'])
+        DIAG[:] = [l for l in out.splitlines() if l.strip() and not l.startswith('Aztec C68K')]     # compiler errors/warnings
         asmf = os.path.join(work, base + '.asm')
         if not os.path.exists(asmf):
             raise RuntimeError('compiler produced no assembly:\n' + out)
@@ -95,8 +109,9 @@ def build(row, keep=None):
     if not os.path.exists(obj):
         raise RuntimeError('assembler failed:\n' + out)
     defined, called, other = symbols_from_asm(asm)
+    called |= {'_' + f for f in declared_functions(open(src).read())}      # `extern T f();` -> a code symbol even if only its address is taken
     undefined = sorted(s for s in other if s not in defined)
-    stubs = ['\tpublic\t_main', '_main\trts']
+    stubs = [] if '_main' in defined else ['\tpublic\t_main', '_main\trts']       # a module that defines main() brings its own
     for s in undefined:
         if s in called:
             stubs += ['\tpublic\t' + s, s, '\trts']
@@ -135,7 +150,11 @@ def module_span(work, base, defined):
     first = min(a for a, _ in mine)
     last = max(a for a, _ in mine)
     nxt = min([a for a, n in sym if a > last and n not in defined] or [len(code)])
-    return code[first:nxt], {n: a - first for a, n in mine}
+    # the module starts right after the 2-byte linker stubs, so inline data that precedes its first function (strings of a
+    # table declared first) belongs to it
+    stubs = [a for a, n in sym if a < first and n not in defined and not n.startswith('__H')]
+    begin = (max(stubs) + 2) if stubs else first
+    return code[begin:nxt], {n: a - begin for a, n in mine}
 
 
 # ------------------------------------------------------------------ comparison
@@ -150,7 +169,7 @@ def function_end(code, start, limit):
             if start <= t < limit:
                 furthest = max(furthest, t)
         off = i.address + i.size
-        if i.mnemonic == 'rts' and i.address >= furthest:
+        if (i.mnemonic == 'rts' or i.mnemonic in ('bra', 'bra.b', 'bra.w', 'bra.s')) and i.address >= furthest:   # a backward bra can end a function too
             return off
     return off
 
@@ -183,6 +202,8 @@ def norm(i, span_lo, span_hi):
 
 def compare(orig, mine, ostart):
     """-> (verdict, detail).  orig/mine: bytes of the module; positions are module-relative"""
+    if len(mine) == len(orig) + 2 and mine[-2:] == b'\0\0':      # ln pads the hunk to a longword after the module
+        mine = mine[:-2]
     if orig == mine:
         return 'BYTE-IDENTICAL', 'all %d bytes equal' % len(orig)
     if len(orig) != len(mine):
@@ -261,6 +282,8 @@ def verify(row, verbose=True):
                     print('   ... %d more' % (len(detail) - 8))
         elif verdict != 'BYTE-IDENTICAL':
             print('   ' + detail)
+        for l in DIAG[:6]:
+            print('   compiler: ' + l)
     return verdict
 
 

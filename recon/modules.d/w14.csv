@@ -1,0 +1,20 @@
+module,src,unit,start,end,cflags
+o1_scan_a,o1_scan_a.c,O1,0x0,0x212,+x3 +Q
+o1_scan_b,o1_scan_b.c,O1,0x212,0x698,+x3 +Q
+o1_scan_c,o1_scan_c.c,O1,0x698,0xA80,+x3 +Q
+o1_scan_d,o1_scan_d.c,O1,0xA80,0xD36,+x3 +Q
+o1_scan_e,o1_scan_e.c,O1,0xD36,0x133A,+x3 +Q
+o1_scan_f,o1_scan_f.c,O1,0x133A,0x1504,+x3 +Q
+o1_planet_a,o1_planet_a.c,O1,0x1504,0x1A2A,+x3 +Q
+o1_game_a,o1_game_a.c,O1,0x1A2A,0x1BDE,+x3 +Q
+o1_enc_a,o1_enc_a.c,O1,0x1BDE,0x1F18,+x3 +Q
+o1_enc_b,o1_enc_b.c,O1,0x1F18,0x205C,+x3
+o1_enc_c,o1_enc_c.c,O1,0x205C,0x253E,+x3
+o1_enc_d,o1_enc_d.c,O1,0x253E,0x28C0,+x3
+o1_enc_e,o1_enc_e.c,O1,0x28C0,0x2CE4,+x3
+o1_ship_a,o1_ship_a.c,O1,0x2CE4,0x2E7E,+x3
+o1_ship_b,o1_ship_b.c,O1,0x2E7E,0x324C,+x3
+o1_ship_c,o1_ship_c.c,O1,0x324C,0x3A30,+x3
+o1_ship_d,o1_ship_d.c,O1,0x3A30,0x3FE4,+x3
+o1_ship_e,o1_ship_e.c,O1,0x3FE4,0x43B6,+x3
+o1_hyper_gm,o1_hyper_gm.c,O1,0x43B6,0x46B0,+x3

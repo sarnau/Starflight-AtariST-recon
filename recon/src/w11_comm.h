@@ -1,0 +1,20 @@
+/* w11_comm.h - shared declarations of the special-alien dialogue scripts (comm_*.c of w11) */
+#ifndef W11_COMM_H
+#define W11_COMM_H
+extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
+extern WORD comm_timeout;		/* D:C368 */
+extern WORD comm_posture;		/* D:C36A  posture / attitude of the alien: 1 friendly, 2 ..., 4 and 8 hostile */
+extern BYTE *comm_vessel;		/* D:C36C  the alien vessel record (byte +4 = 100 when appeased) */
+extern WORD (*comm_handler)();		/* D:1F7C  answer handler of the pending question */
+extern BYTE reply_no;			/* D:9322  ov1_07330 argument for the "no" reply */
+extern BYTE reply_yes;			/* D:9323  ... for the "yes" reply */
+extern WORD orbit_number;		/* D:9326  also used as scratch quantity by the Thrynn plutonium offer */
+extern WORD trade_pay;			/* D:9328  payment of the Thrynn plutonium offer */
+
+extern VOID ov1_07128(), ov1_073a0(), ov1_097be(), ov1_07330(), ov1_0709c(), ov1_073da(), sprintf();
+extern WORD game_033b4(), min16();
+extern VOID game_03448(), bridge_draw_status_values();
+extern WORD cargo_free_space();
+extern BYTE cargo_have_at_least();
+extern VOID comm_script_ask(), comm_alien_say(), comm_after_trade();
+#endif

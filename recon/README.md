@@ -1,0 +1,89 @@
+# Reconstructing the C source of Starflight (Atari ST)
+
+Goal: recover C (and assembly) source that the **real Aztec C 3.6a toolchain** compiles back into the code of `STARFLT.AGO`
+and `O00/O01/O02.OVL`, verified against the original bytes — the method of the Omega reconstruction, with a different compiler.
+Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compiler.md`, `analysis/80-amiga-c-compilers.md`.
+
+## Status
+
+| | |
+|---|---|
+| Toolchain runs on macOS (Aztec `cc`, `as`, `ln` under `vamos`) | done — `recon/setup.sh` |
+| Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
+| Reconstructed modules verified against the original | see `python3 recon/tools/verify.py --all` (rows in `modules.csv`, `modules.d/*.csv`) |
+| Full relink to a byte-identical `STARFLT.AGO` | not started (needs all modules, the data hunk layout and `ln` overlay options) |
+
+## Setup
+
+```
+recon/setup.sh                       # venv + amitools/vamos + Aztec C 3.6a install tree (from "Amiga Compiler/*.zip") + smoke test
+recon/tools/az cc +x3 foo.c          # run an Aztec tool:  cc, as, ln, lb, arcv ...   (volumes az: = recon/aztec36, work: = recon/work)
+```
+
+`tools/az` sets `AZ_WORK` to choose the directory the emulated program sees as `work:` (default `recon/work`; `verify.py` uses a private
+temporary directory per run, so parallel runs never collide). `tools/vamos_run.py` patches one vamos behaviour (Aztec's `cc` calls
+`OpenLibrary("environment")` and expects NULL).
+
+## Compiler options that reproduce Starflight
+
+* `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see `analysis/80`). Default for every module.
+* 16-bit `int`, small code and data model, string constants in the code segment: the compiler defaults (`+L`, `+C`, `+D`, `+Q` are **not** used).
+* K&R C only (no prototypes, no `void *`, `unsigned` ok), `int` = 16 bits, `long` = 32 bits.
+* Other options only when a module proves it needs them; record them in the module's `cflags` column and explain in the header comment.
+
+## How to reconstruct a module
+
+A *module* is one original C source file: a run of consecutive functions (plus the inline string constants the compiler put after each
+function, and any data the file defines). Modules are recognised by function boundaries in the code and, for the ST toolkit, by Omega's
+module structure (see below).
+
+1. **Look at the original.** `python3 recon/tools/orig.py C 0x115E6 0x116E0` prints an annotated disassembly (function names from
+   `tools/functions.csv`, `jsr d(a4)` targets resolved through `tools/stubs.csv`, inline strings shown, `d(a4)` offsets as `D:xxxx`).
+   `orig.py --funcs C 0x11582 0x12000` lists known functions. Ghidra (project `StarflightST.rep`, hunk 0 = `0x20028 + offset`)
+   has decompilations. Names in the C source should be the *original-sounding* names where known (Omega's names for the toolkit; from the
+   strings for game code), with the Ghidra name in the header comment.
+2. **Write `recon/src/<module>.c`** (K&R C). Declare externals locally (`extern`, function return types matter: `BYTE f()` gives `tst.b d0`,
+   `WORD f()` gives `tst.w d0`, `LONG` gives `tst.l`). Put a header comment with the original address range, the functions and their
+   Ghidra names, and how you know what you know. Shared basics: `recon/include/sf.h` (`BYTE`, `WORD`, `LONG`, `VOID`, ...).
+3. **Add a row** to your manifest: `module,src,unit,start,end,cflags` — `unit` is `C` (hunk 0) or `O0`/`O1`/`O2`, `start`/`end` are
+   hex offsets in that unit covering the whole module including inline data after the last function.
+4. **Verify:** `python3 recon/tools/verify.py <module>`; `--show <module>` prints original and rebuilt disassembly side by side with the
+   first difference marked. Iterate on types, statement forms, operator order, `register` declarations, `switch` versus `if`, etc.
+
+Verdicts: **BYTE-IDENTICAL**, **IDENTICAL-MODULO-LINKER** (equal except the operands the linker decides), **MISMATCH**.
+The linker-decided operands that are masked: the target of a `jsr`/`bsr` to another module, `d(a4)` displacements (data layout and the
+`jmp` stub table), absolute addresses. Everything else — every branch, every immediate, the inline strings, the module length — must be
+identical.
+
+### What "verified" does not cover yet
+
+* **Initialized data** and BSS layout of the module (its global tables and variables): only code and inline strings are compared. Data is
+  checked in a later phase (the data hunk in link order, as Omega's `omega_data.py` does).
+* **Cross-module facts** the linker decides: which calls go through the `a4` jump table, the stub order, symbol names. These matter for the
+  final relink, not for function bodies.
+* **Function boundaries between modules.** A wrong split can still verify; it shows up at relink time.
+
+### Manifests and parallel work
+
+`verify.py` reads `recon/modules.csv` and every `recon/modules.d/*.csv`. Workers each own one file in `modules.d/` and their own
+`src/<module>.c`, so nothing collides. A module name and a source file name are unique across the project.
+
+## The ST toolkit is shared with Omega
+
+About 22 KB at the start of the toolkit region (`C:0x11582–0x170CA`, and more beyond) is MicroMagic's ST toolkit, the same source Omega
+was built from (`Omega-Origin-Systems/recon/omega/*.c`, reconstructed and byte-verified for Alcyon C). The module structure and link
+order are the same; Omega's source ports with mostly cosmetic changes (types `BYTE` vs `WORD`, constants, the names of externals).
+`python3 recon/tools/omega_map.py` prints which Omega module lines up with which Starflight address range. Starflight-specific
+differences (for example `getmous` returns `WORD`, `txtgray` is a `BYTE`) are found by the verifier.
+
+## Layout
+
+```
+recon/README.md          this file
+recon/setup.sh           one-time toolchain setup
+recon/modules.csv        manifest of verified/in-progress modules       (+ modules.d/*.csv: one manifest per worker)
+recon/src/               reconstructed source   (.c K&R C for Aztec, .a68 hand-written assembly)
+recon/include/           shared headers (sf.h)
+recon/tools/             az, vamos_run.py, verify.py, orig.py, omega_map.py, setup_aztec.py
+recon/aztec36/  .venv/  work/     generated, not committed
+```

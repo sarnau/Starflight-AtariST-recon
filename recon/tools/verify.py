@@ -1,0 +1,321 @@
+#!/usr/bin/env python3
+"""Verify a reconstructed C module against the original Starflight code.
+
+  verify.py MODULE [MODULE ...]        modules are rows of recon/modules.csv   (or: verify.py --all)
+  verify.py --list
+
+What it does for one module:
+  1. compiles recon/src/<src> with the Aztec C 3.6a `cc` (under vamos, tools/az) with the row's flags -> assembly + object,
+  2. generates stubs for every symbol the module references but does not define (functions and data),
+  3. links stubs + module with the real `ln` and reads the module's code back out of the executable (symbol table `-T`),
+  4. compares it with the original bytes [start, end) of the unit (hunk 0 of STARFLT.AGO, or O00/O01/O02.OVL),
+     instruction by instruction with capstone.  Operands the LINKER decides are masked: the target of a call (`jsr`/`bsr`
+     to another module), the displacement of `d(a4)` operands (the data layout and the a4 jump table).  A `pea`/`lea d(pc)`
+     whose target lies inside the module (an inline string) must match relative to the module start.  Everything else,
+     including every intra-function branch and all inline data, must be byte-identical.
+
+Verdicts:  BYTE-IDENTICAL  (all bytes equal, nothing masked needed)
+           IDENTICAL-MODULO-LINKER  (equal except masked linker operands; count reported)
+           MISMATCH  (first differences listed)
+"""
+import csv, os, re, shutil, subprocess, sys, tempfile
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RECON = os.path.abspath(os.path.join(HERE, '..'))
+ROOT = os.path.abspath(os.path.join(RECON, '..'))
+sys.path.insert(0, os.path.join(ROOT, 'tools'))
+from ago import relocated_image, parse_ovl                      # noqa: E402
+from capstone import Cs, CS_ARCH_M68K, CS_MODE_M68K_000          # noqa: E402
+
+AZ = os.path.join(HERE, 'az')
+md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000)
+CALLS = ('jsr', 'bsr', 'bsr.w', 'bsr.b')
+
+
+# ------------------------------------------------------------------ original bytes
+_orig = {}
+
+
+def original(unit):
+    if not _orig:
+        _, img, _ = relocated_image()
+        _orig['C'] = bytes(img[0])
+        for k in range(3):
+            _orig['O%d' % k] = parse_ovl(k)[1]
+    return _orig[unit]
+
+
+# ------------------------------------------------------------------ build
+def az(work, *args):
+    env = dict(os.environ, AZ_WORK=work)
+    r = subprocess.run([AZ] + list(args), env=env, capture_output=True, text=True)
+    return r.returncode, (r.stdout + r.stderr)
+
+
+def symbols_from_asm(asm):
+    """(defined, called, other) symbol names referenced by the compiler's assembly output"""
+    defined, called, other = set(), set(), set()
+    for line in asm.splitlines():
+        m = re.match(r'^(_?[A-Za-z][A-Za-z0-9_.]*):?', line)
+        if m and (line.rstrip().endswith(':') or re.match(r'^[A-Za-z_][A-Za-z0-9_.]*\s*(:|$)', line)):
+            defined.add(m.group(1))
+        m = re.match(r'^\s*(jsr|bsr)\s+(_[A-Za-z0-9_]+)', line)
+        if m:
+            called.add(m.group(2))
+        for s in re.findall(r'(?<![A-Za-z0-9_.])(_[A-Za-z][A-Za-z0-9_]*)', line):
+            other.add(s)
+    return defined, called, other
+
+
+def build(row, keep=None):
+    src = os.path.join(RECON, 'src', row['src'])
+    work = keep or tempfile.mkdtemp(prefix='sfv_')
+    os.makedirs(work, exist_ok=True)
+    for h in os.listdir(os.path.join(RECON, 'include')):
+        shutil.copy(os.path.join(RECON, 'include', h), work)
+    for h in os.listdir(os.path.join(RECON, 'src')):
+        if h.endswith('.h'):
+            shutil.copy(os.path.join(RECON, 'src', h), work)
+    shutil.copy(src, work)
+    base, ext = os.path.splitext(row['src'])
+    flags = row['cflags'].split()
+    if ext in ('.asm', '.a68', '.s'):                      # hand-written assembly module: no compiler pass
+        asmname = row['src']
+        asm = open(os.path.join(work, asmname)).read()
+        rc, out = az(work, 'as', *flags, asmname)
+        obj = os.path.join(work, base + '.o')
+    else:
+        rc, out = az(work, 'cc', *flags, '-A', row['src'])
+        asmf = os.path.join(work, base + '.asm')
+        if not os.path.exists(asmf):
+            raise RuntimeError('compiler produced no assembly:\n' + out)
+        asm = open(asmf).read()
+        rc, out = az(work, 'as', base + '.asm')
+        obj = os.path.join(work, base + '.o')
+    if not os.path.exists(obj):
+        raise RuntimeError('assembler failed:\n' + out)
+    defined, called, other = symbols_from_asm(asm)
+    undefined = sorted(s for s in other if s not in defined)
+    stubs = ['\tpublic\t_main', '_main\trts']
+    for s in undefined:
+        if s in called:
+            stubs += ['\tpublic\t' + s, s, '\trts']
+    stubs += ['\tdseg']
+    for s in undefined:
+        if s not in called:
+            stubs += ['\tpublic\t' + s, s, '\tds.b\t64']
+    stubs += ['\tend']
+    open(os.path.join(work, 'vstubs.asm'), 'w').write('\n'.join(stubs) + '\n')
+    rc, out = az(work, 'as', 'vstubs.asm')
+    rc, out = az(work, 'ln', '-T', '-o', 'vout', 'vstubs.o', base + '.o', 'az:lib/c.lib')
+    if not os.path.exists(os.path.join(work, 'vout')):
+        raise RuntimeError('link failed:\n' + out)
+    return work, base, defined
+
+
+def read_exe_code(path):
+    from compiler_fingerprint import hunk_codes
+    return hunk_codes(path)[0]
+
+
+def module_span(work, base, defined):
+    """(bytes of the module's code, dict function->offset in that blob) from the symbol table"""
+    code = read_exe_code(os.path.join(work, 'vout'))
+    sym = []
+    in_code = False
+    for line in open(os.path.join(work, 'vout.sym')):
+        if line.startswith('Segment'):
+            in_code = 'Hunk 000' in line                # data / bss symbols restart at 0 in their own hunks
+            continue
+        m = re.match(r'\s*([0-9a-f]{8})\s+(\S+)', line)
+        if m and in_code:
+            sym.append((int(m.group(1), 16), m.group(2)))
+    sym.sort()
+    mine = [(a, n) for a, n in sym if n in defined and n.startswith('_')]
+    first = min(a for a, _ in mine)
+    last = max(a for a, _ in mine)
+    nxt = min([a for a, n in sym if a > last and n not in defined] or [len(code)])
+    return code[first:nxt], {n: a - first for a, n in mine}
+
+
+# ------------------------------------------------------------------ comparison
+def function_end(code, start, limit):
+    """end of the code of the function at start (exclusive): first rts at/after the furthest intra-function branch target"""
+    furthest = start
+    off = start
+    for i in md.disasm(code[start:limit], start):
+        m = re.match(r'^\$([0-9a-f]+)$', i.op_str.split(',')[-1].strip()) if i.mnemonic.startswith(('b', 'db')) else None
+        if m:
+            t = int(m.group(1), 16)
+            if start <= t < limit:
+                furthest = max(furthest, t)
+        off = i.address + i.size
+        if i.mnemonic == 'rts' and i.address >= furthest:
+            return off
+    return off
+
+
+def norm(i, span_lo, span_hi):
+    """(text, masked?) of an instruction with linker-decided operands wildcarded"""
+    op = i.op_str
+    masked = False
+    if i.mnemonic in CALLS and ('(pc)' in op or '(a4)' in op or re.match(r'^\$[0-9a-f]+$', op)):
+        t = re.match(r'^\$([0-9a-f]+)', op)
+        if '(pc)' in op and t and span_lo <= int(t.group(1), 16) < span_hi:
+            return '%s <mod+%x>' % (i.mnemonic, int(t.group(1), 16) - span_lo), False
+        return i.mnemonic + ' <call>', True
+    m = re.search(r'\$([0-9a-f]+)\(pc\)', op)
+    if m and not i.mnemonic.startswith(('b', 'db')):
+        t = int(m.group(1), 16)
+        if span_lo <= t < span_hi:
+            op = op.replace(m.group(0), '<mod+%x>(pc)' % (t - span_lo))
+        else:
+            op = op.replace(m.group(0), '<ext>(pc)')
+            masked = True
+    if re.search(r'(?<![#\w])\$[0-9a-f]{5,8}\.l', op):          # absolute-long ADDRESS operand (a relocation), not an immediate
+        op = re.sub(r'(?<![#\w])\$[0-9a-f]{5,8}\.l', '<abs>', op)
+        masked = True
+    if '(a4)' in op:
+        op = re.sub(r'-?\$[0-9a-f]+\(a4\)', '<a4>', op)
+        masked = True
+    return '%s %s' % (i.mnemonic, op), masked
+
+
+def compare(orig, mine, ostart):
+    """-> (verdict, detail).  orig/mine: bytes of the module; positions are module-relative"""
+    if orig == mine:
+        return 'BYTE-IDENTICAL', 'all %d bytes equal' % len(orig)
+    if len(orig) != len(mine):
+        return 'MISMATCH', 'length differs: original %d, rebuilt %d' % (len(orig), len(mine))
+    # walk both streams in lock step at function granularity
+    pos, masked_n, diffs = 0, 0, []
+    while pos < len(orig):
+        if orig[pos:pos + 2] != b'\x4e\x55':
+            # inline data between functions: exact
+            nxt = orig.find(b'\x4e\x55', pos + 1)
+            nxt = len(orig) if nxt < 0 else nxt
+            if orig[pos:nxt] != mine[pos:nxt]:
+                diffs.append((pos, 'inline data differs', orig[pos:nxt][:16].hex(), mine[pos:nxt][:16].hex()))
+            pos = nxt
+            continue
+        end = function_end(orig, pos, len(orig))
+        io = list(md.disasm(orig[pos:end], pos))
+        im = list(md.disasm(mine[pos:end], pos))
+        if len(io) != len(im):
+            diffs.append((pos, 'instruction count differs', len(io), len(im)))
+        for a, b in zip(io, im):
+            ta, ma = norm(a, 0, len(orig))
+            tb, mb = norm(b, 0, len(orig))
+            if a.size != b.size or ta != tb:
+                diffs.append((a.address, ta, a.bytes.hex(), tb + ' / ' + b.bytes.hex()))
+            elif not (ma or mb) and a.bytes != b.bytes:
+                diffs.append((a.address, 'bytes', a.bytes.hex(), b.bytes.hex()))
+            if ma or mb:
+                masked_n += 1
+        pos = end
+        # inline strings after the function are handled by the outer loop (up to the next link a5)
+        nxt = orig.find(b'\x4e\x55', pos)
+        nxt = len(orig) if nxt < 0 else nxt
+        if orig[pos:nxt] != mine[pos:nxt]:
+            diffs.append((pos, 'inline data differs', orig[pos:nxt][:16].hex(), mine[pos:nxt][:16].hex()))
+        pos = nxt
+    if diffs:
+        return 'MISMATCH', diffs
+    return 'IDENTICAL-MODULO-LINKER', '%d instruction(s) with masked linker operands' % masked_n
+
+
+# ------------------------------------------------------------------ driver
+def load_modules():
+    """recon/modules.csv plus every recon/modules.d/*.csv (one file per worker, so parallel work never collides)"""
+    import glob
+    out = {}
+    for path in [os.path.join(RECON, 'modules.csv')] + sorted(glob.glob(os.path.join(RECON, 'modules.d', '*.csv'))):
+        with open(path) as f:
+            for r in csv.DictReader(f):
+                if r['module'] in out:
+                    raise SystemExit('module %s defined twice (%s)' % (r['module'], path))
+                out[r['module']] = r
+    return out
+
+
+def verify(row, verbose=True):
+    unit = row['unit']
+    start, end = int(row['start'], 16), int(row['end'], 16)
+    orig = original(unit)[start:end]
+    work, base, defined = build(row)
+    try:
+        mine, funcs = module_span(work, base, defined)
+    finally:
+        pass
+    verdict, detail = compare(orig, mine, start)
+    shutil.rmtree(work, ignore_errors=True)
+    if verbose:
+        print('%-14s %-8s %s:%05X..%05X (%4d B)  %s' % (row['module'], row['src'], unit, start, end, end - start, verdict))
+        if verdict == 'MISMATCH':
+            if isinstance(detail, str):
+                print('   ' + detail)
+            else:
+                for d in detail[:8]:
+                    print('   @%04X  %s | orig %s | rebuilt %s' % d)
+                if len(detail) > 8:
+                    print('   ... %d more' % (len(detail) - 8))
+        elif verdict != 'BYTE-IDENTICAL':
+            print('   ' + detail)
+    return verdict
+
+
+def show(row):
+    """side-by-side disassembly of original and rebuilt module, differing lines marked"""
+    import difflib
+    unit = row['unit']
+    start, end = int(row['start'], 16), int(row['end'], 16)
+    orig = original(unit)[start:end]
+    work, base, defined = build(row)
+    mine, funcs = module_span(work, base, defined)
+    shutil.rmtree(work, ignore_errors=True)
+
+    def lines(buf):
+        out, pos = [], 0
+        while pos < len(buf):
+            if buf[pos:pos + 2] == b'\x4e\x55':
+                e = function_end(buf, pos, len(buf))
+                for i in md.disasm(buf[pos:e], pos):
+                    out.append(('%04X  %-14s %s' % (i.address, i.bytes.hex(), norm(i, 0, len(buf))[0]), norm(i, 0, len(buf))[0]))
+                pos = e
+            else:
+                n = buf.find(b'\x4e\x55', pos + 1)
+                n = len(buf) if n < 0 else n
+                out.append(('%04X  data %s' % (pos, buf[pos:n].hex()), 'data ' + buf[pos:n].hex()))
+                pos = n
+        return out
+    lo, lm = lines(orig), lines(mine)
+    sm = difflib.SequenceMatcher(None, [x[1] for x in lo], [x[1] for x in lm], autojunk=False)
+    print('original %d B | rebuilt %d B' % (len(orig), len(mine)))
+    for tag, i1, i2, j1, j2 in sm.get_opcodes():
+        n = max(i2 - i1, j2 - j1)
+        for k in range(n):
+            a = lo[i1 + k][0] if i1 + k < i2 else ''
+            b = lm[j1 + k][0] if j1 + k < j2 else ''
+            print('%s %-52s | %s' % (' ' if tag == 'equal' else '*', a[:52], b[:52]))
+
+
+def main():
+    args = sys.argv[1:]
+    mods = load_modules()
+    if args and args[0] == '--show':
+        show(mods[args[1]])
+        return 0
+    if not args or args[0] == '--list':
+        for n, r in mods.items():
+            print('%-14s %-14s %s %s..%s  %s' % (n, r['src'], r['unit'], r['start'], r['end'], r['cflags']))
+        return 0
+    names = list(mods) if args[0] == '--all' else args
+    bad = 0
+    for n in names:
+        if verify(mods[n]) == 'MISMATCH':
+            bad += 1
+    return 1 if bad else 0
+
+
+if __name__ == '__main__':
+    sys.exit(main())

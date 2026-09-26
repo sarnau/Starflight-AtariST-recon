@@ -77,17 +77,17 @@ The Aztec manual's description of segmentation matches Starflight's design point
 (the game's `ovunload`, called only from `main`), and library routines `segload()`/`freeseg()` exist (`lib/segload.o` is on the 3.6a disks). MicroMagic replaced the load step (whole `O%02d.OVL` files through the ST file layer, stubs rewritten in place); the header and the stub idea come from the linker. That the `HUNK_OVERLAY` block layout decoded in `60-code-tables.md`
 (`{file position, stub area, descriptor}`, 8-byte `bsr.w` stubs) is also Aztec's segment table is likely but not verified here: Blink's own overlay table has 32-byte entries, which Starflight's does not, and `ln`'s table-writing code was not disassembled.
 
-### Lattice packages examined (negative result; all from user-supplied zips or `archive.org`, nothing executed, kept outside the repository except the user-supplied zips in the repo root, untracked)
+### Lattice packages examined (negative result; all from user-supplied zips or `archive.org`, nothing executed; the user-supplied zips are in the repository folder `Amiga Compiler/`, the archive.org downloads were kept outside the repository)
 
 | Package | Source | Files / SHA-256 | Used for |
 |---|---|---|---|
 | SAS/C 5.1 (5.10) compiler, 6 ADFs | archive.org item `sas-c-compiler` | `SAS_C_Compiler.zip`, `c4378cb70d9c93b0e8728cae1fe4854dc1205c28ee862fd0a5b66423c8bd4ed1` | libs, `c.a`, `ovs.a` |
-| Lattice C v5.0 (1988-11-07), disks 1–5 | user (zips in repo root) | disk 1 `6d1e566a…80e0`, 2 `8bc8de7b…00f6`, 3 `56449014…8b`, 4 `2c097467…3f`, 5 `5616339a…c7e` (full digests: `shasum -a 256` of the zips) | libs, `c.a`, compiler binaries |
-| Lattice C v5.02 (1989), disks 1–5 | user | disk 1 `705cfb07…6e4`, 2 `87f85480…ff`, 3 `85783943…cd`, 4 `c7ec8e8c…3e`, 5 `a6fda874…3a` | same |
-| Lattice C v5.04 update disk (patch for 5.02) | user (Amiga City) | `6df4d359a24faaf5532532fb3f4b0ec4bc8b9978c4aca284f6a12bebcb96bb17` | `readme.504`, replacement modules |
-| **Aztec C v3.6a (1987)**, 4 ADFs (`cc`, `as`, `ln`, `lb`, `c.lib`/`c32.lib`, `crt0.o`, `segload.o`, utilities) | user (`Aztec C v3.6a (1987)(Aztec)(Disk n of 4).zip`, repo root, untracked) | disk 1 `a776d129…cf77`, 2 `a9e69bb0…f37e`, 3 `5ea15614…78df`, 4 `61315a8a…538fb4` (`shasum -a 256` of the zips) | **the identified compiler**: registers, scheduling, `ln` header |
+| Lattice C v5.0 (1988-11-07), disks 1–5 | user (`Amiga Compiler/`) | disk 1 `6d1e566a…80e0`, 2 `8bc8de7b…00f6`, 3 `56449014…8b`, 4 `2c097467…3f`, 5 `5616339a…c7e` (full digests: `shasum -a 256` of the zips) | libs, `c.a`, compiler binaries |
+| Lattice C v5.02 (1989), disks 1–5 | user (`Amiga Compiler/`) | disk 1 `705cfb07…6e4`, 2 `87f85480…ff`, 3 `85783943…cd`, 4 `c7ec8e8c…3e`, 5 `a6fda874…3a` | same |
+| Lattice C v5.04 update disk (patch for 5.02) | user (Amiga City; `Amiga Compiler/`) | `6df4d359a24faaf5532532fb3f4b0ec4bc8b9978c4aca284f6a12bebcb96bb17` | `readme.504`, replacement modules |
+| **Aztec C v3.6a (1987)**, 4 ADFs (`cc`, `as`, `ln`, `lb`, `c.lib`/`c32.lib`, `crt0.o`, `segload.o`, utilities) | user (`Amiga Compiler/Aztec C v3.6a (1987)(Aztec)(Disk n of 4).zip`) | disk 1 `a776d129…cf77`, 2 `a9e69bb0…f37e`, 3 `5ea15614…78df`, 4 `61315a8a…538fb4` (`shasum -a 256` of the zips) | **the identified compiler**: registers, scheduling, `ln` header |
 | **Aztec C 3.4**, disk 3 (18 utilities + math libs), 1 ADF | archive.org `amiga-floppy-aztec-c-34-sys3` | `dad3094d5b9a9e731d42737bb01cbe265e0f33e263b188f05b1dcc6c9d76a3e5` | paired comparison |
-| **Aztec C 5.0a**, 4 ADFs (`AztecCv50a1..4.adf`) | user (`aztecc50a.zip` in the repo root, untracked; its `Kick30.rom` was not used) | `983d0e6db077fce59aa74f7b1c608ec400da101c8ca56fafe95e72de1e5dfeb7` | positive match: runtime, switch idiom |
+| **Aztec C 5.0a**, 4 ADFs (`AztecCv50a1..4.adf`) | user (`Amiga Compiler/aztecc50a.zip`; its `Kick30.rom` was not used) | `983d0e6db077fce59aa74f7b1c608ec400da101c8ca56fafe95e72de1e5dfeb7` | positive match: runtime, switch idiom |
 | Lattice manuals v3 (1986), v4 (1987), v5.00 Vol. 1 (1988), v5.10 Vol. 1 (1990); Manx Aztec C manual (Amiga, 3.4a) | archive.org OCR text | — | conventions, version history |
 
 Tools: `tools/adf.py` (read-only ADF reader), `tools/lclib_modules.py` (split an Amiga `HUNK_LIB`), `tools/compiler_fingerprint.py`, `tools/pair_compare.py`. The cross-compiler comparison document is `80-amiga-c-compilers.md`.

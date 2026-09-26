@@ -8,7 +8,7 @@
  *   C:147AA  lmin      smaller of two longs (register params)                 (Ghidra: lib_lmin)
  *   C:147CC  lmax      larger of two longs                                    (lib_lmax)
  *   C:147EE  lalloc    allocate a long size in chunks of 32766 bytes          (mem_lalloc)
- *   C:14848  grpsetup  set up group memory: `pages' K, clamped between what is free and 600000  (mem_grp_setup)
+ *   C:14848  grpsetup  set up group memory: `pages' K, clamped between what is free and 400000  (mem_grp_setup)
  *   C:14902  grpclear  grpdrop(0)                                              (mem_grp_clear)
  *   C:14912  grpresrv  reserve a group slot for a file; true if it is already loaded   (mem_grp_reserve)
  *   C:14AC4  group_add_to_group_memory(buf, n)  append n bytes to the group being loaded   (mem_grp_append)
@@ -96,7 +96,7 @@ WORD pages;
 	grpnum = 0;
 	memset_n(grpslot, sizeof(grpslot), -1);
 	memset_n(grpname, sizeof(grpname), 0);
-	size = lmin(lmax((LONG) pages << 10, (LONG) &size - (LONG) alloc(0) - 6144), 600000L);
+	size = lmin(lmax((LONG) pages << 10, (LONG) &size - (LONG) alloc(0) - 6144), 400000L);
 	base = lalloc(size);
 	grpend = base + size;
 	grpaddr[0] = base;

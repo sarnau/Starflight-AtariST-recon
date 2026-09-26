@@ -7,7 +7,7 @@ stdio,stdio.c,C,1AFA2,1B06E,+x3
 string,string.c,C,1B06E,1B152,+x3
 console,console.c,C,1B152,1B2B6,+x3
 fileio,fileio.c,C,1B2B6,1B50E,+x3
-startup,startup.c,C,1B50E,1B61E,+x3 -Dmain=umain -D_main=parsecmd
+startup,startup.c,C,1B50E,1B61E,+x3
 gemdos,gemdos.c,C,1B61E,1B820,+x3
 doprnt,doprnt.c,C,1B820,1BFCC,+x3
 ctype,ctype.c,C,1BFCC,1C1D4,+x3

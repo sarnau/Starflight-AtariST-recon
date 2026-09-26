@@ -47,7 +47,7 @@ BYTE inpanel, ask_all;
 		col = 12;
 	}
 	if (!ask_all || !ui_confirm_at(y, col, "ALL?     ")) {
-		avail = gsgetl(30) / (cargo_cur_value() / 10);
+		avail = gsgetl(30) / (LONG) (cargo_cur_value() / 10);
 		avail = avail > (LONG) cargo_free_ship_hold() ? (LONG) cargo_free_ship_hold() : avail;
 		if (!ask_all && !inpanel)
 			format_tenths((WORD) avail, buf);

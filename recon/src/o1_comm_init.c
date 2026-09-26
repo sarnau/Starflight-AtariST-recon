@@ -20,7 +20,7 @@
 
 extern UBYTE crewmem[];
 extern WORD crew_a414, player_str, comm_d3ac, comm_d5274, comm_d3ae, comm_d3a6;
-extern BYTE comm_f544f, comm_c367, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
+extern BYTE comm_c367, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
 extern UBYTE ship_gx, ship_gy;
 extern BYTE *commmem, *commmem2;
 extern BYTE comm_d3f6[], comm_d1d78[];
@@ -46,6 +46,8 @@ VOID comm_fn_812e_o1()
 	player_str = s;
 }
 
+BYTE comm_f544f = 0;		/* D:544F, initialised (defined here in the original, before its setter) */
+
 VOID comm_fn_81ce_o1(v)
 BYTE v;
 {
@@ -65,6 +67,9 @@ VOID comm_mem_init()
 }
 
 BYTE race_comm_tab[] = { 8, 6, 7, 1, 3, 2, 9, 5, 4, 0x12, 0x0b, 0x0a, 0x13, 0x13, 0x14 };
+
+struct cdesc enc_desc = { 0, 8, 0x70, 0x86, 1 };	/* D:5468, initialised: 30 bytes together with the 18 that follow */
+BYTE enc_desc_pad[18] = { 0 };
 
 WORD enc_race_comm_id(race)
 WORD race;

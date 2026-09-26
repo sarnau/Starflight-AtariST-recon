@@ -6,6 +6,7 @@
 ;        a4 loader table
 ; (code base + 8), a3 segment data table node, a2 hunk data table, a1 segment jump table (the
 ;        8-byte entry stubs).
+; w6-mask: 26 44 f0
 ;
 ;   C:01628  _segload    force a segment in from C: ovload(stub)  (no caller)   (Ghidra: no name)
 ;   C:0163A  _ovmgr      target of every entry stub's bsr.w: load the overlay, patch its
@@ -20,7 +21,10 @@
 ; real link they are relocations (__H0_org+8, __H1_org, ...), written here as constants
 ;        because the verifier compares
 ; the raw bytes of an assembly module.  _geta4 is C:0x1C25C, _ovl_load is C:0x1512.
-	public	_segload,_ovmgr,_ovunload
+	public	_segload,_ovmgr,_ovunload,.segload
+	public	__H0_org,__H1_org,_geta4,_ovl_load
+	far	code
+	far	data
 _segload
 	movem.l	d0-d2/a0-a4,-(sp)
 	move.l	36(sp),a1
@@ -29,6 +33,7 @@ _segload
 	add.w	#4,a1
 	bra.s	entry2
 _ovmgr
+.segload
 	movem.l	d0-d2/a0-a4,-(sp)
 	move.l	32(sp),a0
 	move.l	a0,a1
@@ -37,7 +42,7 @@ _ovmgr
 entry2
 	move.l	#0,d0
 	move.b	(a1),d0
-	move.l	#$10008,a4
+	move.l	#__H0_org#+8,a4
 	move.l	4(a4),a3
 	add.w	#4,a3
 	move.l	a3,a2
@@ -47,7 +52,7 @@ entry2
 	movem.l	a2-a4,-(sp)
 	bsr.s	ovlcall
 	movem.l	(sp)+,a2-a4
-	move.l	#$40000,a1
+	move.l	#__H1_org#,a1
 	add.w	4(a3),a1
 	add.w	6(a3),a2
 loop
@@ -80,8 +85,8 @@ ovlcall
 	move.l	8(a4),-(sp)
 	move.l	(a3),-(sp)
 	move.l	(a4),-(sp)
-	jsr	$2c25c
-	jsr	$11512
+	jsr	_geta4
+	jsr	_ovl_load
 	move.l	d0,d1
 	add.l	#$10,sp
 	move.l	(sp)+,a4
@@ -92,8 +97,8 @@ _ovunload
 	move.l	16(sp),a0
 	cmp.w	#$4ef9,(a0)
 	bne.s	udone
-	move.l	$1000c,a2
-	lea	$40000,a1
+	move.l	__H0_org#+12,a2
+	lea	__H1_org#,a1
 	sub.l	a1,a0
 	move.l	(a2)+,d1
 	asl.l	#3,d1
@@ -111,13 +116,13 @@ uscan
 	sub.l	a2,d3
 	lsr.l	#3,d3
 	add.l	#1,d3
-	move.l	#$40000,a1
+	move.l	#__H1_org#,a1
 	add.w	4(a3),a1
 	add.w	6(a3),a2
 uloop
 	move.w	(a2)+,d0
 	beq.s	udone
-	move.l	$10010,a0
+	move.l	__H0_org#+16,a0
 	add.l	d0,d0
 	add.l	d0,d0
 	move.l	(a0,d0),d1

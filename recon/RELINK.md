@@ -1,0 +1,76 @@
+# The relink: the reconstructed sources link to the original files
+
+`recon/relink.sh` builds every reconstructed module with the real Aztec C 3.6a (`cc`, `as`, `ln` under vamos), links them the way
+the original was linked and packs the result into the four files of the game. The result is **byte-identical** to the originals:
+
+```
+STARFLT.AGO   158464 bytes  IDENTICAL to the original
+O00.OVL        18768 bytes  IDENTICAL to the original
+O01.OVL        70480 bytes  IDENTICAL to the original
+O02.OVL        63796 bytes  IDENTICAL to the original
+```
+
+(about 40 s on a laptop; `recon/relink.sh quick` repeats only the last steps; results in `recon/build/out/game/`).
+
+What the identity means and what it does not: every byte of code and data of the game is produced by the toolchain from the sources in
+`recon/src/` **plus generated glue** (below). The C in `recon/src/` is the reconstruction; the glue is the part of the original that
+is not reconstructed as source yet (9.7 KB of initialised data, the names of the uninitialised variables) or that maps the workers'
+names and file splits onto the original. Nothing is copied into the output: `ln` writes every byte, and `tools/relink_diff.py`
+compares the linked code per module, `tools/pack.py` the packed files.
+
+## Steps (`recon/relink.sh`)
+
+| step | tool | result |
+|---|---|---|
+| 1 | `relink.py build0` | every module: `cc +x3 [+S/+Q] -A`, `as` → `build/asm0`, `build/obj0` (no rewriting) |
+| 2 | `symmap.py obd`, `extract` | the relocations of every object (`obd` dump) resolved with the ORIGINAL bytes: every call / data reference of every module is paired with the place it really points to (`build/symmap/refs.json`, 15,187 references) |
+| 3 | `relink.py dummies` | a probe link with dummy definitions for everything still undefined, only to learn where the functions and the data blocks of the modules land |
+| 4 | `prep.py` | symbol aliases, `bssmaster`, gap objects, source-file groups (below) |
+| 5 | `relink.py build1` | the compiler assembly with the aliases applied, assembled; the objects of a source-file group merged into one; exact data sizes patched into the object headers |
+| 6 | `relink.py link` | `ln -o STARFLT.AGO  bssmaster init syscall … +o1 <O00 modules> +o2 <O01> +o3 <O02>` with `c.lib` for the root |
+| 7 | `relink_diff.py`, `stubcmp.py`, `pack.py` | per-module comparison of the linked code, comparison of the jump table, packing into `STARFLT.AGO` + `O0n.OVL` |
+
+## Discoveries about the original build (all verified by the identical result)
+
+* **The link.** `ln -o … obj1.o obj2.o … +o1 … +o2 … +o3 …`: objects in address order, the overlays are the linker's segments 1..3
+  (`+o1` = O00 …), `c.lib` in the root. The 24-byte header (`bra.w`, `$ABCD`, slots for LOADAGO) is written by `ln` in front of the
+  code of a program with overlays; no `jmp .begin` is inserted because the first object (`init.a68`, the ST entry) defines `.begin`
+  at its start; Manx's `crt0` is linked but dead (only `_geta4` is used; its entry directive is dropped).
+* **Jump table.** `ln` gives a function a stub in the jump table when a caller is out of reach and then routes every external caller
+  through it. "Out of reach" is measured **from the start or end of the calling object file**, not from the call site. That is what
+  reveals the true source files: a plain `jsr d(pc)` between two of the workers' modules although the callee has a stub means both
+  modules are one file. 24 groups (145 modules) result (`file_groups.json`, made by `tools/filegroups.py`), e.g. `main…arena`,
+  the whole `bridge_*` block, the four `txtwin` modules, the mouse code. With them the jump table (314 entries) and the 161 overlay
+  entry stubs are exactly the original's. Overlay entries are created for functions of an overlay that are called from another
+  segment; the overlay manager `.segload` gets one `jmp` entry (the manager is one symbol, `.segload` = `_ovmgr`).
+* **Data.** The data hunk is the stubs (`ln`), then the data of the objects in link order, then the uninitialised globals. The
+  compiler emits an uninitialised global as `global _x,n`; `ln` allocates them in order of first appearance, size = the largest
+  declaration, `n >= 2` aligned to an even address. `+S`/`+Q` (strings in the data hunk) is used for the game code, the toolkit keeps
+  strings inline. **The objects of the original have odd sizes; the linker does not align objects** (our assembler rounds the data
+  size up to even in the object header; the relink writes the exact size, `patch_data_size`). **`ds 0` (alignment) was absolute in
+  the original's assembler** (even *address*), relative to the object in ours: an object (group) whose data starts at an odd address and uses
+  `ds 0` starts one byte earlier here; that byte is the last of the object in front, which loses it (`prepend`/`trim`).
+* **Names.** The workers named things independently. Every reference is mapped to the name of the definition at the same address
+  (code) or offset (data); 5 names were defined twice and 2 used for both code and data (`symbol_renames.json`). Undefined-everywhere data
+  gets its name from the most used name of the offset.
+
+## What is generated (the scaffolding to replace by source over time)
+
+| what | where | size |
+|---|---|---|
+| `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
+| gap objects | `build/gen/gap_XXXX.a68`: the initialised data (tables, strings) no module defines yet, from the original bytes, with labels and symbolic pointers (`dc.l _func`) | 26 objects, 9.7 KB |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 1,374 |
+| file groups | `file_groups.json` | 24 groups |
+| the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
+
+To turn the scaffolding into source: define the tables of a gap object in the C source of the module that owns them (the position
+and the label are in the gap object; the relink shows at once whether the bytes still match), declare the uninitialised variables where
+they belong, and rename the modules' identifiers to one set of names.
+
+## Tools (all under `recon/tools/`)
+
+`relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
+`prep.py` (aliases, gap objects, `bssmaster`), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
+`RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

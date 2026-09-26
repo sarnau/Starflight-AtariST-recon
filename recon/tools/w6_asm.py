@@ -93,7 +93,7 @@ def stream(buf, wild=()):
         if got:
             i = got[0]
             t, m = norm(i, 0, len(buf))
-            if i.mnemonic.split('.')[0] in ('jmp', 'jsr', 'lea', 'pea') and re.search(r'(?<![#\w])\$[0-9a-f]+\.l', i.op_str):
+            if i.mnemonic.split('.')[0] in ('jmp', 'jsr', 'lea', 'pea', 'move', 'movea') and re.search(r'(?<![#\w])\$[0-9a-f]+\.l', i.op_str):
                 t, m = i.mnemonic + ' ' + re.sub(r'(?<![#\w])\$[0-9a-f]+\.l', '<abs>', i.op_str), True
             if pos in wild:
                 t, m = i.mnemonic + ' ' + re.sub(r'#\$[0-9a-f]+', '#<linker>', i.op_str), True
@@ -167,6 +167,7 @@ ASM_ROWS = """module,src,unit,start,end,cflags
 gfxasm,gfxasm.a68,C,1A30C,1A898,
 a4glue,a4glue.a68,C,1C1D4,1C1EA,
 crt0,crt0.a68,C,1C1EA,1C264,
+ovlmgr,ovlmgr.a68,C,1628,175E,
 """
 
 

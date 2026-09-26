@@ -73,7 +73,7 @@ BYTE cargo_tv_inited()
 
 VOID cargo_tv_init()
 {
-	tv_buf1 = mem_arena_alloc(1000, "initTVinven1");
+	tv_buf1 = mem_arena_alloc(1000, "inittvinven1");
 	tv_buf2 = mem_arena_alloc(200, "initTVinven2");
 	cargo_init_buffers(tv_buf1, 1000, tv_buf2, 200);
 	tv_inited = -1;

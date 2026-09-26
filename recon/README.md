@@ -10,10 +10,10 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 |---|---|
 | Toolchain runs on macOS (Aztec `cc`, `as`, `ln` under `vamos`) | done — `recon/setup.sh` |
 | Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
-| Reconstructed modules verified against the original | **326 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`, `modules.d/w*.csv`) + 3 assembly modules via `tools/w6_asm.py` |
-| Code coverage | resident C:0x005A–0x1C264 (all but the 90-byte loader entry stub at C:0x0000–0x005A), O00 0x0000–0x4946, O01 0x0000–0x11346, O02 0x0000–0xF92A: **complete, no gaps** (trailing 2 bytes of each overlay hunk are linker padding) |
-| Data hunk (initialised data, strings, BSS) | checked only per worker for some modules (`tools/w10_data.py`, `w13_datacheck.py`, `w14_strcheck.py`, `w18_datacheck.py`, `w19_data_check.py`, `w20_data_check.py`); data symbols per worker in `notes/w*_data.csv`, not yet merged |
-| Full relink to a byte-identical `STARFLT.AGO` | not started (needs all modules, the data hunk layout and `ln` overlay options) |
+| Reconstructed modules verified against the original | **325 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`, `modules.d/w*.csv`) + 4 assembly modules via `tools/w6_asm.py`; and the whole program by the relink below |
+| Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
+| Data hunk (initialised data, strings, BSS) | reproduced byte for byte; part of it (9.7 KB of tables, the names of the uninitialised variables) is still generated glue, see `RELINK.md` |
+| **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
 
 ## Setup
 

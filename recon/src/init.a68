@@ -1,0 +1,39 @@
+; init.a68 - the program entry of the ST version, C:0x0018..0x005A (66 bytes), the first object of the link.
+;
+; The 24 bytes before it (bra.w to this code, $ABCD marker, the slots LOADAGO fills: file handle, overlay table, hunk
+; table) are written by the linker `ln` in front of the first code of a program with overlays; because `.begin` is
+; defined at the very start of the first object, ln inserts no `jmp .begin` here.  The Manx startup crt0.o (which also
+; defines `.begin`) is pulled from c.lib only for `_geta4`; its `.begin` is overridden by this one, its code is dead.
+;
+; LOADAGO calls the entry with  4(sp) file handle (word), 6(sp) hunk table, 10(sp) first free memory, 14(sp) basepage.
+; C:0018  .begin       sets a4 through _geta4, saves the four loader arguments and sp/a6 in globals, calls main(0, 0)
+; C:0050  _ldr_return  reloads sp/a6 saved above and returns to the loader (fast exit)
+;
+	public	.begin
+	public	_ldr_return
+	public	_geta4
+	public	_main
+	dseg
+	public	_ldr_sp,_ldr_a6,_ldr_basepage,_ldr_freemem,_ldr_hunktab,_ldr_fh
+	cseg
+	far	code
+.begin
+	jsr	_geta4
+	move.w	4(sp),_ldr_fh
+	move.l	6(sp),_ldr_hunktab
+	move.l	10(sp),_ldr_freemem
+	move.l	14(sp),_ldr_basepage
+	moveq	#0,d0
+	move.l	sp,_ldr_sp
+	move.l	a6,_ldr_a6
+	move.l	d0,-(sp)
+	move.w	d0,-(sp)
+	jsr	_main
+	move.w	(sp)+,d1
+	move.l	(sp)+,d1
+	rts
+_ldr_return
+	move.l	_ldr_sp,sp
+	move.l	_ldr_a6,a6
+	rts
+	end

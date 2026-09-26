@@ -56,13 +56,13 @@ def symbols_from_asm(asm):
     """(defined, called, other) symbol names referenced by the compiler's assembly output"""
     defined, called, other = set(), set(), set()
     for line in asm.splitlines():
-        m = re.match(r'^(_?[A-Za-z][A-Za-z0-9_.]*):?', line)
+        m = re.match(r'^(_{0,2}[A-Za-z][A-Za-z0-9_.]*):?', line)
         if m and (line.rstrip().endswith(':') or re.match(r'^[A-Za-z_][A-Za-z0-9_.]*\s*(:|$)', line)):
             defined.add(m.group(1))
         m = re.match(r'^\s*(jsr|bsr)\s+(_[A-Za-z0-9_]+)', line)
         if m:
             called.add(m.group(2))
-        for s in re.findall(r'(?<![A-Za-z0-9_.])(_[A-Za-z][A-Za-z0-9_]*)', line):
+        for s in re.findall(r'(?<![A-Za-z0-9_.])(_{1,2}[A-Za-z][A-Za-z0-9_]*)', line):
             other.add(s)
     return defined, called, other
 
@@ -111,7 +111,7 @@ def build(row, keep=None):
     defined, called, other = symbols_from_asm(asm)
     called |= {'_' + f for f in declared_functions(open(src).read())}      # `extern T f();` -> a code symbol even if only its address is taken
     undefined = sorted(s for s in other if s not in defined)
-    stubs = [] if '_main' in defined else ['\tpublic\t_main', '_main\trts']       # a module that defines main() brings its own
+    stubs = [] if ('_main' in defined or '_main' in undefined) else ['\tpublic\t_main', '_main\trts']   # ln needs a main
     for s in undefined:
         if s in called:
             stubs += ['\tpublic\t' + s, s, '\trts']

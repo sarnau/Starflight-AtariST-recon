@@ -42,7 +42,7 @@ extern VOID starfirst(), starnext(), planfirst(), sysparam(), memset_n(), Error(
 extern BYTE starmore();
 extern WORD startileof(), plantile(), rnd(), dice(), isqrt();
 extern VOID encinit(), scrcopy(), setshow(), scrflip(), scrclip(), scrnoclip(), fillrec(), fillmain(), vidclear(), drawtile();
-extern VOID drawring(), Tdim(), scalexy(), rand2seed(), msgshow(), encstart(), encmode(), setvar();
+extern VOID drawring(), Tdim(), scalexy(), rand2seed(), msgshow(), encstart(), encmode(), setvar(), game_set_var_1066();
 extern WORD numplan(), plane_max(), rand2();
 extern BYTE encdue(), encounter();
 
@@ -192,7 +192,7 @@ BYTE full, show;
 		scrflip();
 		setshow(-1);
 	}
-	setvar(3);
+	game_set_var_1066(3);
 }
 
 VOID systick(full, show)

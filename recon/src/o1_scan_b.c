@@ -2,7 +2,8 @@
  * o1_scan_b.c - sensor scan, part 2: the planet and star report lines.
  *
  * Original: O01.OVL (unit O1), 0x0212..0x0698.  Strings and the name tables are in the data hunk (+Q).
- * The tables (surface, density, temperature, weather names) are initialised pointer arrays defined here.
+ * The tables (surface, density, temperature, weather names) are initialised pointer arrays defined here, each right in front
+ * of its function: the data hunk holds table, table strings, then the strings of the function (checked by the relink).
  *
  *   O1:0212  scan_print_surface        PREDOMINANT SURFACE line
  *   O1:0256  scan_print_atm_density    ATMOSPHERIC DENSITY line
@@ -26,9 +27,6 @@ extern BYTE game_08f86();
 extern WORD game_0735a(), ov1_0f6a4();
 
 BYTE *surfname[] = { "crystalline", "gas", "liquid", "frozen", "molten", "rock" };
-BYTE *densname[] = { "none", "very thin", "thin", "moderate", "thick", "very thick" };
-BYTE *tempname[] = { "sub-arctic", "arctic", "temperate", "tropical", "searing", "inferno" };
-BYTE *wethname[] = { "none", "calm", "moderate", "violent", "extremely violent" };
 
 VOID scan_print_surface()
 {
@@ -39,6 +37,8 @@ VOID scan_print_surface()
 		msg_printf("Not Certain\n");
 }
 
+BYTE *densname[] = { "none", "very thin", "thin", "moderate", "thick", "very thick" };
+
 VOID scan_print_atm_density()
 {
 	msg_printf("ATMOSPHERIC DENSITY: ");
@@ -47,6 +47,8 @@ VOID scan_print_atm_density()
 	else
 		msg_printf("Not Certain\n");
 }
+
+BYTE *tempname[] = { "sub-arctic", "arctic", "temperate", "tropical", "searing", "inferno" };
 
 VOID scan_print_temperature()
 {
@@ -60,6 +62,8 @@ VOID scan_print_temperature()
 	} else
 		msg_printf("Not Certain\n");
 }
+
+BYTE *wethname[] = { "none", "calm", "moderate", "violent", "extremely violent" };
 
 VOID scan_print_weather()
 {

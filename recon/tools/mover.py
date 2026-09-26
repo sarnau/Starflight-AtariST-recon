@@ -1,0 +1,505 @@
+#!/usr/bin/env python3
+"""Move the items of the data-only modules (recon/src/data_*.c) into the C sources of the modules that own them.
+
+  mover.py --plan     print the owner of every item
+  mover.py --apply    edit the sources, drop the emptied data modules from recon/data_modules.csv, delete their files
+
+Owner rule: an item of a data module lies between the data of two neighbouring objects; it can only belong to a module between them
+in link order (the data of an object is contiguous, in link order).  Along the data offsets the owner never goes backwards; among the
+possibilities the owners are chosen so that as many items as possible are defined in a module that references them (dynamic programming).
+Items go to the top of the owner's file if the owner is the module behind the gap, else to its end.
+"""
+import csv, json, os, re, sys
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+import relink, owners, symmap                                          # noqa: E402
+ORIG = symmap.original_data()
+
+RECON = relink.RECON
+SRC = os.path.join(RECON, 'src')
+
+
+def parse_module(path):
+    """-> (externs, structs, blocks): blocks = [(D, size, comment line, definition text)]"""
+    text = open(path).read()
+    body = text.split('#include "sf.h"', 1)[1]
+    paras = [p for p in re.split(r'\n\s*\n', body) if p.strip()]
+    externs, structs, blocks = [], {}, []
+    for p in paras:
+        lines = p.strip('\n').split('\n')
+        if lines[0].startswith('/* D:'):
+            m = re.match(r'/\* D:([0-9A-F]{4}) (\d+) bytes', lines[0])
+            blocks.append((int(m.group(1), 16), int(m.group(2)), lines[0], '\n'.join(lines[1:])))
+        else:
+            for l in lines:
+                if l.startswith('struct rec_'):
+                    structs[re.match(r'struct (rec_\w+)', l).group(1)] = l
+                elif l.startswith('extern'):
+                    externs.append(l)
+    return externs, structs, blocks
+
+
+def choose(items, cand, refs, ok=None):
+    """DP: owners[i] in cand, nondecreasing; cost 1 when the owner does not reference the item"""
+    INF = 10 ** 9
+    n, k = len(items), len(cand)
+    best = [[INF] * k for _ in range(n)]
+    back = [[0] * k for _ in range(n)]
+    for i, (D, size) in enumerate(items):
+        rs = set()
+        for d in range(D, D + size):
+            rs |= set(refs.get(d, ()))
+        for j in range(k):
+            c = 0 if (not rs or cand[j] in rs) else 1
+            if ok and not ok(i, cand[j]):
+                c += 1000                                              # not possible (strings need +S)
+            if i == 0:
+                best[i][j] = c
+                continue
+            for jj in range(j + 1):
+                v = best[i - 1][jj] + c + (0.001 if jj != j else 0)
+                if v < best[i][j]:
+                    best[i][j], back[i][j] = v, jj
+    j = min(range(k), key=lambda t: best[-1][t])
+    out = [0] * n
+    for i in range(n - 1, -1, -1):
+        out[i] = j
+        j = back[i][j]
+    return [cand[j] for j in out]
+
+
+def plan():
+    info, st = owners.analyse()
+    res = {}
+    for dm, d in sorted(info.items()):
+        path = os.path.join(SRC, dm + '.c')
+        externs, structs, blocks = parse_module(path)
+        cand = d['cand']
+        flags = {r['module']: r['cflags'] for r in relink.rows().values()}
+        strs = [('"' in t) for D, s, c, t in blocks]
+        good = lambda i, m: (not strs[i]) or re.search(r'\+[SsQq]\b', flags.get(m, '')) is not None
+        own = choose([(D, s) for D, s, c, t in blocks], cand, {D: ms for D, ms in d['refs'].items()}, good)
+        own = [o if good(i, o) else 'ASM:none' for i, o in enumerate(own)]                  # left in the data module (compiled with +S)
+        res[dm] = dict(externs=externs, structs=structs, blocks=blocks, owners=own, prev=d['prev'], next=d['next'], refs=d['refs'],
+                       hasblob=set(st['blobs']) - {m for m in st['blobs'] if m.startswith('data_')})
+    return res
+
+
+def show(res):
+    for dm, r in res.items():
+        print(dm, 'after', r['prev'], 'before', r['next'])
+        for (D, s, c, t), o in zip(r['blocks'], r['owners']):
+            first = t.split('\n')[0][:60]
+            print('   D:%04X %4d  -> %-14s %s' % (D, s, o, first))
+
+
+def header_decl(text):
+    """`extern` declaration of the object a block defines (arrays without size); (declaration, struct name or None)"""
+    head = text.split('\n')[0]
+    m = re.match(r'^(struct (rec_\w+) )?(.*?)( = .*|;)$', head)
+    if not m:
+        return None, None
+    core = m.group(3) if not m.group(1) else m.group(1) + m.group(3)
+    core = re.sub(r'\[\d+\]', '[]', core)
+    return 'extern ' + core + ';', m.group(2)
+
+
+def include_end(lines):
+    """index after the leading comment and #include lines"""
+    i = 0
+    last = 0
+    while i < len(lines):
+        l = lines[i].strip()
+        if l.startswith('#include') or l.startswith('#define'):
+            last = i + 1
+        elif l.startswith('/*') and not l.endswith('*/'):
+            while i < len(lines) and '*/' not in lines[i]:
+                i += 1
+        elif l == '' or l.startswith('/*') or l.startswith('//'):
+            pass
+        elif l.startswith('extern') or l.startswith('struct') or l.startswith('typedef'):
+            break
+        else:
+            break
+        i += 1
+    return last
+
+
+EXCLUDE = set()
+SCALAR = {'BYTE': 1, 'UBYTE': 1, 'WORD': 2, 'UWORD': 2, 'LONG': 4, 'ULONG': 4}
+_texts = {}
+
+
+def source_texts(owner_src):
+    """the owner's source plus the local headers it includes, without comments"""
+    if owner_src in _texts:
+        return _texts[owner_src]
+    seen, out = set(), []
+
+    def rd(fn):
+        for d in (SRC, os.path.join(RECON, 'include')):
+            p = os.path.join(d, fn)
+            if os.path.exists(p) and fn not in seen:
+                seen.add(fn)
+                t = open(p).read()
+                out.append(re.sub(r'/\*.*?\*/', '', t, flags=re.S))
+                for inc in re.findall(r'#include\s+"([^"]+)"', t):
+                    rd(inc)
+    rd(owner_src)
+    _texts[owner_src] = '\n'.join(out)
+    return _texts[owner_src]
+
+
+def decl_of(name, text):
+    """(base type, pointer count, array dims or None) of the extern declaration of `name`, or None"""
+    stmts = [m.group(1) for m in re.finditer(r'\bextern\s+([^;{}]*);', text)]
+    stmts += [m.group(1) for m in re.finditer(r'(?m)^(?!extern|typedef|return|#)([A-Za-z_][\w ]*[\w*\]][^;{}=()]*);', text)]
+    for stmt in stmts:
+        mm = re.match(r'\s*(struct\s+\w+|\w+)\s+(.*)$', stmt, re.S)
+        if not mm:
+            continue
+        base, rest = mm.group(1), mm.group(2)
+        depth, cur, decls = 0, '', []
+        for ch in rest:
+            if ch in '([':
+                depth += 1
+            elif ch in ')]':
+                depth -= 1
+            if ch == ',' and depth == 0:
+                decls.append(cur)
+                cur = ''
+            else:
+                cur += ch
+        decls.append(cur)
+        for d in decls:
+            d = d.strip()
+            if '(' in d:
+                continue
+            m2 = re.fullmatch(r'(\**)\s*(\w+)\s*(\[\s*(\w*)\s*\])?', d)
+            if m2 and m2.group(2) == name:
+                dim = m2.group(4) if m2.group(3) else None
+                return base, len(m2.group(1)), (dim if dim is not None else None) if m2.group(3) else None
+    return None
+
+
+def typed(name, x, decl, o, size):
+    """definition text for `name` at data offset x with the declared type, from the original bytes; (text, bytes covered) or None"""
+    base, nptr, dim = decl
+    if nptr or base not in SCALAR:
+        return None
+    w = SCALAR[base]
+    if dim is None:
+        count = 1
+    elif dim == '':
+        count = size // w
+    elif dim.isdigit():
+        count = int(dim)
+    else:
+        return None
+    total = w * count
+    if total > size:
+        return None
+    vals = []
+    for i in range(count):
+        v = int.from_bytes(o[x + i * w:x + (i + 1) * w], 'big')
+        if base in ('BYTE', 'WORD', 'LONG') and v >= 1 << (8 * w - 1):
+            v -= 1 << (8 * w)
+        vals.append(v)
+    if dim is None:
+        return '%s %s = %d;' % (base, name, vals[0]), total
+    return '%s %s[%s] = { %s };' % (base, name, ('%d' % count) if dim != '' else '', ', '.join(str(v) for v in vals)), total
+
+
+def retype(D, size, comment, text, owner_src, o):
+    """[(D, size, comment, text)] for a block in the owner, typed like the owner declares the variable; [] means: cannot"""
+    name = defname(text)
+    decl = decl_of(name, source_texts(owner_src)) if name else None
+    if not decl:
+        return [(D, size, comment, text)]
+    t = typed(name, D, decl, o, size)
+    if t is None:
+        return []
+    txt, total = t
+    out = [(D, total, comment, txt)]
+    if total < size:                                                   # the rest of the item: another variable or padding
+        rest = o[D + total:D + size]
+        if not (len(rest) == 1 and rest[0] == 0 and not (D + total) & 1):
+            out.append((D + total, size - total, '/* D:%04X %d bytes */' % (D + total, size - total),
+                        'BYTE data_%04x[%d] = { %s };' % (D + total, size - total, ', '.join(str(b) for b in rest)) if size - total > 1
+                        else 'BYTE data_%04x = %d;' % (D + total, rest[0])))
+    return out
+
+
+def defname(text):
+    m = re.match(r'\s*VOID \(\*(\w+)', text)
+    if m:
+        return m.group(1)
+    m = re.search(r'\b(\w+)(\[\d*\])?( =|;)', text.split('\n')[0])
+    return m.group(1) if m else None
+
+
+def apply(res, only=None):
+    srcof = {r['module']: r['src'] for r in relink.rows().values()}
+    place = {}                                                         # owner -> {'top': [...], 'bottom': [...]}
+    left = {}
+    for dm, r in res.items():
+        blocks = r['blocks']
+        n = len(blocks)
+        for i, ((D, size, comment, text), owner) in enumerate(zip(blocks, r['owners'])):
+            src = srcof.get(owner, '')
+            if not src.endswith('.c') or defname(text) in EXCLUDE:
+                left.setdefault(dm, []).append((D, size, comment, text))
+                continue
+            newb = retype(D, size, comment, text, src, ORIG)
+            if not newb:
+                left.setdefault(dm, []).append((D, size, comment, text))
+                continue
+            if len(newb) > 1 or newb[0][3] != text:
+                for nb in newb[1:]:
+                    side = 'top' if owner == r['next'] else 'bottom'
+                    place.setdefault(owner, {'top': [], 'bottom': [], 'before-use': []})[side].append((dm, nb[0], nb[1], nb[2], nb[3], r))
+                D, size, comment, text = newb[0]
+            # an explicit alignment pad in front of a word-aligned item is produced by the compiler itself
+            nxt = blocks[i + 1][3] if i + 1 < n else ''
+            if size == 1 and D & 1 and text.strip().endswith('= 0;') and re.match(r'^(WORD|UWORD|LONG|ULONG|struct|BYTE \*|VOID \()', nxt):
+                continue
+            side = 'top' if (owner == r['next'] or owner not in r['hasblob']) else 'bottom'
+            used = any(owner in r['refs'].get(d, ()) for d in range(D, D + size))
+            if side == 'bottom' and used:
+                # the code of the owner uses it, so the definition has to come before the first use, but its data follows the data
+                # of the owner: only possible when nothing after that point produces data (no string literals)
+                src_text = open(os.path.join(SRC, src)).read()
+                nm = defname(text)
+                m = re.search(r'\b%s\b' % re.escape(nm), re.sub(r'(?m)^extern[^\n]*\n', '', src_text)) if nm else None
+                tail = src_text[m.start():] if m else ''
+                if '"' in tail:
+                    left.setdefault(dm, []).append((D, size, comment, text))
+                    continue
+                side = 'before-use'
+            place.setdefault(owner, {'top': [], 'bottom': [], 'before-use': []})[side].append((dm, D, size, comment, text, r))
+    return place, left
+
+
+def insertion(owner, entries, alldefs, owner_text, seen_structs):
+    """the C text for one side of one owner"""
+    entries = sorted(entries, key=lambda e: e[1])
+    structs, externs, body = {}, [], []
+    defined = set()
+    ren = {}
+    for dm, D, size, comment, text, r in entries:
+        for sn, sl in r['structs'].items():
+            if re.search(r'\b%s\b' % sn, text):
+                fields = re.search(r'\{(.*)\};', sl).group(1).strip()
+                key = fields
+                if key not in seen_structs and key not in structs:
+                    structs[key] = sn
+                ren[sn] = seen_structs.get(key) or structs[key]
+        for name in re.findall(r'\b([A-Za-z_]\w*)\b', text):
+            pass
+    for dm, D, size, comment, text, r in entries:
+        t = text
+        for a, b in ren.items():
+            t = re.sub(r'\b%s\b' % a, b, t)
+        # function names used
+        for ex in r['externs']:
+            for fn in re.findall(r'(\w+)\(\)', ex):
+                if re.search(r'\b%s\b' % fn, t) and not re.search(r'\b%s\s*\(' % fn, owner_text) and 'extern VOID %s();' % fn not in externs:
+                    externs.append('extern VOID %s();' % fn)
+        # pointer targets in other objects / later
+        for tg in re.findall(r'\(BYTE \*\) (\w+)', t):
+            if tg not in defined and tg in alldefs:
+                d = alldefs[tg]
+                ex = d[0]
+                if ex not in externs:
+                    externs.append(ex)
+                    if d[1] and d[1] in r['structs']:
+                        sl = r['structs'][d[1]]
+                        fields = re.search(r'\{(.*)\};', sl).group(1).strip()
+                        if fields not in seen_structs and fields not in structs:
+                            structs[fields] = d[1]
+        name = re.search(r'\b(\w+)(\[\d*\])?( =|;)', t.split('\n')[0])
+        if name:
+            defined.add(name.group(1))
+        body.append(comment + '\n' + t)
+    sdefs = ['struct %s { %s };' % (sn, f) for f, sn in structs.items()]
+    parts = sdefs + externs
+    txt = '\n'.join(parts) + ('\n\n' if parts else '') + '\n\n'.join(body) + '\n'
+    for f, sn in structs.items():
+        seen_structs[f] = sn
+    return txt
+
+
+def drop_tentative(text, names):
+    """remove the owner's own uninitialised definitions (`BYTE x;`, also as one declarator of a list) of names that are defined with data now"""
+    out = []
+    for line in text.split('\n'):
+        m = re.match(r'^(?!extern|return|typedef|struct\s+\w+\s*\{)([A-Za-z_][\w ]*?(?:\s\*+|\s))([^;(){}=]*);\s*(/\*.*\*/)?\s*$', line)
+        if m and not line.startswith(('\t', ' ')):
+            decls = [d.strip() for d in m.group(2).split(',')]
+            keep = [d for d in decls if not any(re.fullmatch(r'\**\s*%s(\[[^\]]*\])?' % re.escape(n), d) for n in names)]
+            if len(keep) != len(decls):
+                gone = [d for d in decls if d not in keep]
+                out.append('extern %s%s;%s' % (m.group(1), ', '.join(gone), (' ' + m.group(3)) if m.group(3) else ''))       # still a declaration for the code above the moved definition
+                if keep:
+                    out.append('%s%s;%s' % (m.group(1), ', '.join(keep), (' ' + m.group(3)) if m.group(3) else ''))
+                continue
+        out.append(line)
+    return '\n'.join(out)
+
+
+def write_all(res):
+    place, left = apply(res)
+    alldefs = {}
+    for dm, r in res.items():
+        for D, size, comment, text in r['blocks']:
+            m = re.search(r'\b(\w+)(\[\d*\])?( =|;)', text.split('\n')[0])
+            if m:
+                alldefs[m.group(1)] = header_decl(text)
+    srcof = {r['module']: r['src'] for r in relink.rows().values()}
+    for owner, sides in sorted(place.items()):
+        path = os.path.join(SRC, srcof[owner])
+        text = open(path).read()
+        seen = {}
+        moved = [m.group(1) for e in sum(sides.values(), []) for m in [re.search(r'\b(\w+)(\[\d*\])?( =|;)', e[4].split('\n')[0])] if m]
+        text = drop_tentative(text, moved)
+        # definitions the code of the owner uses go in front of the function that uses them first (the assembler must know a
+        # data label before the first reference to it)
+        for e in sorted(sides.get('before-use', []), key=lambda e: e[1], reverse=True):
+            blk = insertion(owner, [e], alldefs, text, seen)
+            nm = defname(e[4])
+            stripped = re.sub(r'(?m)^extern[^\n]*$', lambda mm: ' ' * len(mm.group(0)), re.sub(r'/\*.*?\*/', lambda mm: ' ' * len(mm.group(0)), text, flags=re.S))
+            mm = re.search(r'\b%s\b' % re.escape(nm), stripped)
+            pos = text.rfind('\n}\n', 0, mm.start()) + 3 if mm and text.rfind('\n}\n', 0, mm.start()) >= 0 else None
+            if pos is None:
+                sides['top'].append(e)
+                continue
+            text = text[:pos] + '\n/* data moved here from the data-only modules of the relink */\n' + blk + text[pos:]
+        lines = text.split('\n')
+        k = include_end(lines)
+        top = insertion(owner, sides['top'], alldefs, text, seen) if sides['top'] else ''
+        bot = insertion(owner, sides['bottom'], alldefs, text, seen) if sides['bottom'] else ''
+        if top:
+            lines[k:k] = ['', '/* data moved here from the data-only modules of the relink */', top.rstrip('\n')]
+        text = '\n'.join(lines)
+        if bot:
+            text = text.rstrip('\n') + '\n\n/* data moved here from the data-only modules of the relink (it follows the data of this file) */\n' + bot
+        open(path, 'w').write(text)
+    return place, left
+
+
+if __name__ == '__main__':
+    res = plan()
+    if '--plan' in sys.argv:
+        show(res)
+def do_apply(res):
+    """edit the sources for the data modules in `res`; returns (place, left)"""
+    global EXCLUDE
+    import shutil
+    keep_files = {f: open(os.path.join(SRC, f)).read() for f in os.listdir(SRC) if f.endswith('.c')}
+    keep_csv = open(os.path.join(RECON, 'data_modules.csv')).read()
+    baseline = {}
+    rows0 = relink.rows()
+    for owner in ({o for r in res.values() for o in r['owners']} & set(rows0)):
+        if rows0[owner]['src'].endswith('.c'):
+            mod, err = relink.stage0_one(rows0[owner], strict=True)
+            if err:
+                baseline[owner] = {re.sub(r'^\S+:\d+: ', '', l) for l in err.splitlines()}
+    EXCLUDE = set()
+    for attempt in range(8):
+        for f, t in keep_files.items():
+            open(os.path.join(SRC, f), 'w').write(t)
+        open(os.path.join(RECON, 'data_modules.csv'), 'w').write(keep_csv)
+        place, left = write_all(res)
+        rows = relink.rows()
+        bad = {}
+        for owner in place:
+            mod, err = relink.stage0_one(rows[owner], strict=True)
+            if err and owner in baseline:
+                err = '\n'.join(l for l in err.splitlines() if re.sub(r'^\S+:\d+: ', '', l) not in baseline[owner]) or None
+            if err:
+                bad[owner] = err
+        names = set()
+        for owner, err in bad.items():
+            for l in err.splitlines():
+                m = re.search(r'ERROR (49|90): (?:multiply defined symbol|symbol redeclared): (\w+)', l)
+                if m:
+                    names.add(m.group(2))
+        print('  attempt %d: %d owners with compiler errors, conflicting names: %s' % (attempt, len(bad), sorted(names)))
+        if not bad:
+            break
+        if not names - EXCLUDE:
+            print('  unresolved errors:', {o: e[:200] for o, e in bad.items()})
+            for f, t in keep_files.items():
+                open(os.path.join(SRC, f), 'w').write(t)
+            open(os.path.join(RECON, 'data_modules.csv'), 'w').write(keep_csv)
+            return None, None
+        EXCLUDE |= names
+    rows = list(csv.DictReader(open(os.path.join(RECON, 'data_modules.csv'))))
+    keep = []
+    for r in rows:
+        dm = r['module']
+        if dm in left:
+            externs, structs, blocks = parse_module(os.path.join(SRC, dm + '.c'))
+            keepblocks = left[dm]
+            body = '\n\n'.join(c + '\n' + t for D, sz, c, t in keepblocks)
+            head = open(os.path.join(SRC, dm + '.c')).read().split('#include "sf.h"')[0]
+            fn = [e for e in externs if any(re.search(r'\b%s\b' % f, body) for f in re.findall(r'(\w+)\(\)', e))]
+            open(os.path.join(SRC, dm + '.c'), 'w').write(head + '#include "sf.h"\n\n' + '\n'.join(fn) + ('\n\n' if fn else '') + body + '\n')
+            keep.append(r)
+        elif dm in res:
+            os.remove(os.path.join(SRC, dm + '.c'))
+        else:
+            keep.append(r)
+    with open(os.path.join(RECON, 'data_modules.csv'), 'w', newline='') as f:
+        w = csv.DictWriter(f, ['module', 'src', 'unit', 'start', 'end', 'cflags', 'sub'])
+        w.writeheader()
+        w.writerows(keep)
+    return place, left
+
+
+def snapshot():
+    return ({f: open(os.path.join(SRC, f)).read() for f in os.listdir(SRC) if f.endswith('.c')}, open(os.path.join(RECON, 'data_modules.csv')).read())
+
+
+def restore(snap):
+    files, csvtxt = snap
+    for f in os.listdir(SRC):
+        if f.endswith('.c') and f not in files:
+            os.remove(os.path.join(SRC, f))
+    for f, t in files.items():
+        open(os.path.join(SRC, f), 'w').write(t)
+    open(os.path.join(RECON, 'data_modules.csv'), 'w').write(csv.reader and csvtxt)
+
+
+def relink_ok():
+    import subprocess
+    r = subprocess.run(['sh', os.path.join(RECON, 'relink.sh')], capture_output=True, text=True)
+    return 'IDENTICAL to the original' in r.stdout and r.stdout.count('IDENTICAL to the original') == 4 and 'differ' not in r.stdout.split('total differing')[-1], r.stdout
+
+
+if __name__ == '__main__':
+    res = plan()
+    if '--plan' in sys.argv:
+        show(res)
+    if '--apply' in sys.argv:
+        place, left = do_apply(res)
+        print('owners edited:', len(place or {}), ' items left in data modules:', sum(len(v) for v in (left or {}).values()))
+    if '--auto' in sys.argv:
+        log = []
+        for dm in sorted(res):
+            print(dm)
+            snap = snapshot()
+            place, left = do_apply({dm: res[dm]})
+            if place is None:
+                log.append((dm, 'compile conflicts')); restore(snap); continue
+            ok, out = relink_ok()
+            nleft = len((left or {}).get(dm, []))
+            if ok:
+                print('  OK: %d owners, %d items left in the data module' % (len(place), nleft))
+                log.append((dm, 'moved %d owners, %d left' % (len(place), nleft)))
+            else:
+                print('  relink differs -> reverted')
+                restore(snap)
+                log.append((dm, 'reverted'))
+                relink_ok()
+        print(log)

@@ -86,7 +86,7 @@ def rename_symbols(module, asm, table):
     return pat.sub(lambda x: m[x.group(1)], asm)
 
 
-def stage0_one(row):
+def stage0_one(row, strict=False):
     """cc/as one module WITHOUT any rewriting -> build/asm0, build/obj0 (input of the symbol analysis)"""
     if row.get('gen'):
         return gen_one(row)
@@ -104,7 +104,9 @@ def stage0_one(row):
         if ext in ('.asm', '.a68', '.s'):
             asmname = row['src']
         else:
-            subprocess.run([AZ, 'cc'] + flags + ['-A', row['src']], env=env, capture_output=True, text=True)
+            cc = subprocess.run([AZ, 'cc'] + flags + ['-A', row['src']], env=env, capture_output=True, text=True)
+            if strict and re.search(r'\bERROR \d+', cc.stdout + cc.stderr):
+                return row['module'], 'compiler errors:\n' + '\n'.join(l for l in (cc.stdout + cc.stderr).splitlines() if 'ERROR' in l)
             asmname = base + '.asm'
         import json
         asm = rename_symbols(row['module'], open(os.path.join(work, asmname)).read(), json.load(open(os.path.join(RECON, 'symbol_renames.json'))))

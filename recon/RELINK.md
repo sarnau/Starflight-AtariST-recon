@@ -62,7 +62,16 @@ texts, the toolkit's note table, mouse shapes and font, flags) is C source now: 
 text → strings, the rest → typed arrays by the workers' notes) and the compiler is the judge: `gap2c.py --check` compiles each module
 and compares its data with the original; the relink stays identical. Each module is named after its address and linked at its place
 (`data_modules.csv`: unit, the module it precedes, `sub` order). Where a module has no evident owner the variables are plain
-`BYTE data_XXXX` with a comment; the next step is to move each item into the source file that owns it.
+`BYTE data_XXXX` with a comment.
+
+**Moving the items into the owning sources (attempted, not adopted).** `tools/owners.py` finds for every data module the modules
+that may own its items (between the neighbouring data-bearing modules in link order, never going backwards along the data offsets)
+and the ones that reference them; `tools/mover.py --plan|--apply|--auto` moves the items into the C source of the owner (adopting
+its declared types, turning tentative definitions into `extern`s, placing a definition before its first use and strings only in
+`+S/+Q` owners) and keeps the result only if the relink stays identical. All 28 modules were tried one at a time and every one was
+reverted: the relink differs afterwards, because the data of an object is laid out in the order of its definitions and the workers'
+sources define and declare the same items in another order than the original object did. So the data modules stay as they are
+(separate files linked at their place); the mover is kept for a later attempt after the owners' data order is reconstructed.
 `prep.py` still generates an assembly gap object for any hole that is not covered (there is none at the moment).
 To regenerate: `RELINK_NODATA=1 recon/relink.sh` (state without the data modules), `gap2c.py --write`, `recon/relink.sh`.
 

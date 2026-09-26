@@ -19,6 +19,16 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5218 14 bytes */
+WORD comp_item[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
+
+/* D:5226 4 bytes */
+LONG repair_next = 0;
+
+/* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
+BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
+
 extern UBYTE gs[];			/* D:A1CC */
 extern WORD comp_item[];		/* D:5218 */
 extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */

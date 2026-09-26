@@ -100,3 +100,7 @@ WORD item;
 	}
 	DLItem(1, ok ? 0x18 : 0x10);
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:45D5 1 bytes */
+BYTE data_45d5 = 0;

@@ -80,3 +80,7 @@ WORD sel;
 	scrcopy();
 	Tfree(4);
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:4D85 1 bytes */
+BYTE data_4d85 = 0;

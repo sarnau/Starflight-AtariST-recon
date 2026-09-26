@@ -80,3 +80,7 @@ WORD reply;
 	comm_handler = 0;
 	comm_state = 3;
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:24C9 1 bytes */
+BYTE data_24c9 = 0;

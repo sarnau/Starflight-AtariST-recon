@@ -55,3 +55,7 @@ WORD reply;
 		comm_state = 3;
 	comm_handler = 0;
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:25DD 1 bytes */
+BYTE data_25dd = 0;

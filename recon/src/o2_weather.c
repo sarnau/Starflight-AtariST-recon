@@ -292,3 +292,7 @@ WORD weather_get_efficiency()
 {
 	return wintensity;
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:6669 1 bytes */
+BYTE data_6669 = 0;

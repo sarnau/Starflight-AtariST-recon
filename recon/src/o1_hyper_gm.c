@@ -15,6 +15,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5234 2 bytes - cleared by arena_init (unknown use) */
+BYTE arenaflag[2] = { 0, 0 };
+
 struct hstar {
 	BYTE hs_x, hs_y, hs_class;
 	UBYTE hs_orbits;

@@ -145,3 +145,7 @@ UBYTE id;
 	if (id != 0x10)
 		comm_text = 0;
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:55B7 1 bytes */
+BYTE data_55b7 = 0;

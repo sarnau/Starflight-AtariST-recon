@@ -12,6 +12,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5230 4 bytes */
+LONG heal_next = 0;
+
 extern UBYTE gs[];			/* D:A1CC */
 extern WORD heal_target;		/* D:5216 */
 extern LONG heal_next;			/* D:5230 */

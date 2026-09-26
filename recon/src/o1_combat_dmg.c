@@ -14,6 +14,19 @@
  */
 #include "w15_enc.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5236 2 bytes - cleared at the end of menu_options (unknown use) */
+WORD end_code = 0;
+
+/* D:5238 10 bytes - 3x3 direction to frame table (initialised data) */
+BYTE dir_frame_tab[10] = { 6, 5, 4, 7, 0, 3, 0, 1, 2, 0 };
+
+/* D:5242 12 bytes - base damage per laser class (initialised) */
+WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
+
+/* D:524E 14 bytes - base damage per missile class (initialised) */
+WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
+
 extern UBYTE hull_hp, eng_hp, shld_hp, miss_hp, laser_hp, comm_hp, sens_hp;
 extern BYTE eng_off, shld_off, miss_off, laser_off, comm_off, sens_off;
 extern UBYTE crewmem[];

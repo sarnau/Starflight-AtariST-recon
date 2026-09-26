@@ -23,6 +23,43 @@
  */
 #include "w15_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5270 2 bytes */
+WORD player_mood = 0;
+
+/* D:5272 2 bytes */
+WORD cm_seen_b = 0;
+
+/* D:5274 2 bytes - aliased: cm_ships (w16) */
+WORD comm_d5274 = 1;
+
+/* D:5276 1 bytes - bit mask of the races in the crew */
+BYTE crew_races = 0;
+
+/* D:5277 3 bytes */
+BYTE crew_races_5277[3] = { 0, 0, 0 };
+
+/* D:527A 1 bytes */
+BYTE cm_ann_a = 0;
+
+/* D:527B 1 bytes */
+BYTE cm_ann_b = 0;
+
+/* D:527C 1 bytes - set when the player fired */
+BYTE flag = 0;
+
+/* D:527D 2 bytes - set after a successful distress call */
+BYTE comm_flag_527d = 0;
+
+/* D:527F 1 bytes - conversation is over */
+BYTE comm_ended = 0;
+
+/* D:5280 8 bytes - vessels.dat read buffer (game_01404 'iapwr') */
+BYTE vbuf[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
+
+/* D:5288 16 bytes - reply delay ranges of the moods (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
+WORD mood_range[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
+
 extern BYTE comm_flag_d3f6, comm_flag_d3f7, comm_flag_d3f8, comm_flag_d3fa, comm_flag_527d, flag_AD36, flag_AD37;
 extern WORD topic_word, comm_d5274, ship_a46a, ship_aec0;
 extern UBYTE ship_gx, ship_gy, ship_loc, ship_mode;

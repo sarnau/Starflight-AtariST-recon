@@ -9,6 +9,19 @@
  */
 #include "w15_enc.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5260 4 bytes - enc_tick timer: laser flag reset */
+LONG t_laser = 0;
+
+/* D:5264 4 bytes - enc_tick timer: alien AI */
+LONG t_ai = 0;
+
+/* D:5268 4 bytes - enc_tick timer: shot movement */
+LONG t_shots = 0;
+
+/* D:526C 4 bytes - enc_tick timer: shield regeneration */
+LONG t_regen = 0;
+
 extern UBYTE shld_lvl;
 extern WORD shield_energy;
 extern BYTE pearl_warned;

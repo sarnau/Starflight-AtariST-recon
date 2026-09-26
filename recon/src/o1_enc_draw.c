@@ -17,6 +17,10 @@
 #include "sf.h"
 #include "o1_enc.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5E58 2 bytes */
+BYTE blinktog = -1;
+
 extern BYTE blinktog;		/* D:5E58 */
 extern BYTE shipblinks;		/* D:D36C */
 extern BYTE hitflag[];		/* D:D384  per ship: 1 = it fires at the player (jittered beam), 2 = beam without jitter */
@@ -187,3 +191,7 @@ VOID beams()
 		}
 	}
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:5E59 1 bytes */
+BYTE data_5e59 = 0;

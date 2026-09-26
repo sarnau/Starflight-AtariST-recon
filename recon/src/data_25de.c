@@ -10,14 +10,8 @@ BYTE *elowan_fuel_msgs[] = {
 	"We give unto thee, friends of the Elowan, 15 Arth units of fuel."
 };
 
-/* D:26B7 1 bytes */
-BYTE data_26b7 = 0;
-
 /* D:26B8 189 bytes */
 BYTE *veloxi_msg_tribute = "The you aliens trespassing in ours the space. Most gracious grossness of august Queen perhaps forgiving if you are pay tribute of %d Arth energy crystals right away, by Jove. Agreeing?";
-
-/* D:2775 1 bytes */
-BYTE data_2775 = 0;
 
 /* D:2776 215 bytes */
 BYTE *thrynn_msg_artifact[] = {
@@ -27,9 +21,6 @@ BYTE *thrynn_msg_artifact[] = {
 	"",
 	"s"
 };
-
-/* D:284D 1 bytes */
-BYTE data_284d = 0;
 
 /* D:284E 208 bytes */
 BYTE *police_msg_assets = "All your assets at starport have been seized. Your ship will be impounded. We have remotely disabled your engines. Any attempt at resistance will be met with force. Do you agree to come along peacefully?";

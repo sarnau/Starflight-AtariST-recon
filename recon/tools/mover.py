@@ -473,7 +473,8 @@ def restore(snap):
 
 def relink_ok():
     import subprocess
-    r = subprocess.run(['sh', os.path.join(RECON, 'relink.sh')], capture_output=True, text=True)
+    env = {k: v for k, v in os.environ.items() if k not in ('RELINK_NOGEN', 'RELINK_NODATA')}   # the analysis modules set them in-process
+    r = subprocess.run(['sh', os.path.join(RECON, 'relink.sh')], capture_output=True, text=True, env=env)
     return 'IDENTICAL to the original' in r.stdout and r.stdout.count('IDENTICAL to the original') == 4 and 'differ' not in r.stdout.split('total differing')[-1], r.stdout
 
 

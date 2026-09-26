@@ -104,3 +104,7 @@ VOID tick()
 	for (i = 0; i < 10000; i++)
 		;
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:37F3 1 bytes */
+BYTE data_37f3 = 0;

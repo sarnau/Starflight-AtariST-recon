@@ -14,6 +14,13 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5214 2 bytes */
+WORD repair_target = 0;
+
+/* D:5216 2 bytes */
+WORD heal_target = 0;
+
 extern UBYTE gs[];			/* D:A1CC ship game-state record */
 extern WORD repair_target;		/* D:5214 */
 extern WORD heal_target;		/* D:5216 */

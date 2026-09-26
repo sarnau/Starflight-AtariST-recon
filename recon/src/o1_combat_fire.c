@@ -13,6 +13,10 @@
  */
 #include "w15_enc.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:525C 4 bytes - enc_move_player: next allowed step */
+LONG next_move_time = 0;
+
 extern BYTE flag_527C, flag_AD20, laser_deflect, flag_9FA0;
 extern UBYTE missile_class;
 extern BYTE miss_off, laser_off;

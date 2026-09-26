@@ -16,6 +16,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5E54 4 bytes */
+LONG padtime = 0;
+
 extern BYTE (*notepad)[39];	/* D:A0C6 */
 extern WORD padrow;		/* D:A0CA */
 extern WORD padcol;		/* D:A0CC */

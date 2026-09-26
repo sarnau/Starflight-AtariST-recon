@@ -264,4 +264,4 @@ Output of that run (the tables in section 4.2 are taken from it):
 
 Sources (archive.org identifiers): `lattice_c_amiga_compiler_version_3_1986`, `lattice_c_amiga_compiler_version_4_1987`, `lattice-amiga-c-compiler-v-5.00-vol-1`,
 `Lattice_C_v5.10_Volume_1_1990_SAS_Institute`, `Manx_Aztec_C_Compiler_1986_Manx_Software_Systems` (manuals, OCR text); `sas-c-compiler` (SAS/C 5.10 disks);
-`amiga-floppy-aztec-c-34-sys3` (Aztec 3.4 disk 3). The Lattice 5.00/5.02/5.04 and Aztec 3.6a/5.0a disks were supplied by the user.
+`amiga-floppy-aztec-c-34-sys3` (Aztec 3.4 disk 3). The Lattice 5.00/5.02/5.04 and Aztec 3.6a/5.0a disks were supplied by the user. All disk images are in the repository folder `Amiga Compiler/`; the manuals (OCR text) are not.

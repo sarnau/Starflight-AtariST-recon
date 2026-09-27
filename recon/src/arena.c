@@ -27,7 +27,7 @@ BYTE *tag;
 	arenaptr = DBaddr();
 }
 
-BYTE *arena_alloc(n, tag)
+VOID *arena_alloc(n, tag)
 WORD n;
 BYTE *tag;
 {

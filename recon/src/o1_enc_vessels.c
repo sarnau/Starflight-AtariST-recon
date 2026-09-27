@@ -13,7 +13,7 @@
 extern struct vrec *vbuf;
 extern BYTE comm_flag_d3fd, comm_flag_d3fe;
 extern WORD rand(), enc_get_race(), Fread();
-extern struct vrec *arena_alloc();
+extern VOID *arena_alloc();
 extern VOID fileproc(), enc_get_flags(), enc_create_ship(), Error();
 
 WORD enc_read_vessel_records_cb(fh)

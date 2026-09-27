@@ -25,7 +25,7 @@ extern BYTE *commmem, *commmem2;
 extern BYTE cm_d3f6[];
 extern struct menu menu_comm;
 extern BYTE enc_row_flag_800(), enc_ship_count(), comm_load_alien(), comm_init_player();
-extern BYTE *arena_alloc();
+extern VOID *arena_alloc();
 extern VOID memset(), bridge_menu_item_pair(), enc_set_alien_present(), cm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
 extern VOID comm_fn_7d5e_o1(), comm_fn_81ce_o1(), comm_fn_8262_o1();
 

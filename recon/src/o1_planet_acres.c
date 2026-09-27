@@ -23,7 +23,7 @@ extern BYTE viewmode;			/* D:C37E  view/zoom mode */
 extern BYTE marker_hidden;			/* D:D422 */
 extern WORD acrex, acrey;		/* D:D424, D:D426 */
 extern BYTE *acrecache;			/* D:C37A  the allocated block */
-extern BYTE *arena_alloc();
+extern VOID *arena_alloc();
 extern VOID arena_reset(), scalexy();
 
 WORD acresready()

@@ -32,7 +32,7 @@ temporary directory per run, so parallel runs never collide). `tools/vamos_run.p
 
 * `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see `analysis/80`). Default for every module.
 * 16-bit `int`, small code and data model, string constants in the code segment: the compiler defaults (`+L`, `+C`, `+D`, `+Q` are **not** used).
-* K&R C only (no prototypes, no `void *`, `unsigned` ok), `int` = 16 bits, `long` = 32 bits.
+* K&R C only (no prototypes; `void *` and `unsigned` are fine), `int` = 16 bits, `long` = 32 bits.
 * `+S` (string constants into the **data hunk**, not inline in the code; `+Q` gives identical output) for the **game code** (C:0x005A–0x11582 and
   the overlays): its modules have no inline strings but `pea D:xxxx(a4)`, the literals sit in the data hunk in source order. The toolkit
   (C:0x11582 and up) uses inline strings, i.e. neither flag. The switch lies somewhere in C:0x8544–0x875E (`game_vars` is the first `+S` module).

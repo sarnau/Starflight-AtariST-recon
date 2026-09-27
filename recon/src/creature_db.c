@@ -42,7 +42,7 @@ extern UBYTE *box_records;		/* D:92E6 */
 extern UBYTE *box_end;			/* D:92EA */
 extern BYTE creature_db_ready;		/* D:105E */
 
-extern UBYTE *arena_alloc();
+extern VOID *arena_alloc();
 extern VOID arena_reset(), lmove(), memset(), memmove_src2dest(), tv_get_pos(), tv_get_pos2(), Error(), tw_reset_line_count(), tw_printf();
 extern WORD abs(), min();
 extern BYTE confirm();

@@ -64,7 +64,7 @@ extern UBYTE *tv_buf2;		/* D:9316 */
 extern UBYTE gsdata[];	/* D:A1CC */
 extern UBYTE gal_x, gal_y, planet_orbit;	/* D:A730, D:A731, D:AD25 */
 
-extern UBYTE *arena_alloc();
+extern VOID *arena_alloc();
 extern VOID arena_reset(), cargo_init_buffers(), dlgeach(), memmove_src2dest(), tw_printf(), tw_reset_line_count();
 extern VOID bridge_set_station_title(), bridge_set_menu(), ship_repair_screen(), ship_repair_select_next(), ship_heal_screen(), ship_heal_select_next();
 extern VOID enc_clear_race(), sysinit_o1(), game_state_set_word(), kbtime();

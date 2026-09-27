@@ -51,8 +51,12 @@ compares the linked code per module, `tools/pack.py` the packed files.
   the original's assembler** (even *address*), relative to the object in ours: an object (group) whose data starts at an odd address and uses
   `ds 0` starts one byte earlier here; that byte is the last of the object in front, which loses it (`prepend`/`trim`).
 * **Names.** The workers named things independently. Every reference is mapped to the name of the definition at the same address
-  (code) or offset (data); 5 names were defined twice and 2 used for both code and data (`symbol_renames.json`). Undefined-everywhere data
-  gets its name from the most used name of the offset.
+  (code) or offset (data); 5 names were defined twice and 2 used for both code and data (`symbol_renames.json`, which renamed
+  them in the later module's compiler output). All of those are resolved in the source now -- the module that was renamed says
+  the name the build gave it -- except crt0's `.begin`: the original took Manx's crt0.o from c.lib, where init.a68's `.begin`
+  overrides it silently; linked as an object, crt0 needs the rename (as a one-module library, tried, `ln` still reports `.begin
+  multiply defined` once it links the member for `_geta4`). Undefined-everywhere data gets its name from the most used name of
+  the offset.
 
 ## The initialised data is C source in the files that own it
 
@@ -306,6 +310,9 @@ its assembly stayed the same (`asmcheck.py`, which gained a `renamed` verdict fo
   disagree which word is x; both readings are in the comment, the step sizes agree);
 * `racename` was two tables with one name (`txtwin3.c`'s race names, `bridge_panel.c`'s alien tile library names, kept apart by
   symbol_renames.json): the second is `racetlb` now, and its symbol_renames.json entry is gone.
+* `arena_alloc()` returns `VOID *` (tested: Aztec 3.6a takes `void *` and assigns it to any pointer without a cast or a warning,
+  compiling exactly like the explicit casts), instead of the `BYTE *` / `UBYTE *` / `LONG` / `struct vrec *` each caller had
+  declared; `o1_enc_debris.c`'s `debrisbuf` is the buffer pointer it is.
 Verified: every module's assembly unchanged but for the intended renames (and `o2_terr_cell.c`'s table, now one label over the same
 16 words); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; compiler diagnostics unchanged.
 

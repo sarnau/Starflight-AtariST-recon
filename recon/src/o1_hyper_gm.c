@@ -25,7 +25,7 @@ extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
 extern BYTE ship_cloak;			/* D:D36C */
 extern WORD Fread();
 extern VOID fileproc(), arena_reset();
-extern BYTE *arena_alloc();
+extern VOID *arena_alloc();
 extern WORD hyper_gm_read_cb();
 extern VOID hyper_star_next_planet();
 
@@ -36,7 +36,7 @@ BYTE hyper_gm_is_loaded()
 
 VOID hyper_gm_init()
 {
-	hy_stars = (struct star *) arena_alloc(0x11d8, "GMInit");
+	hy_stars = arena_alloc(0x11d8, "GMInit");
 	hy_neb = (struct nebula *) ((BYTE *) hy_stars + 0xca8);
 	hy_flux = (struct flux *) ((BYTE *) hy_neb + 0x118);
 	hyper_planets = (BYTE *) hy_flux + 0x100;

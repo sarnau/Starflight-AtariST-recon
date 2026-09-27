@@ -21,7 +21,7 @@ extern BYTE grplru[16];
 extern WORD grpnum;
 
 VOID memmove_src2dest(), strcpy();
-WORD rnd(), memchr();
+WORD rand(), memchr();
 VOID grpdel();
 
 VOID lmove(src, dst, len)
@@ -75,7 +75,7 @@ BYTE grppurg()
 {
 	WORD i;
 
-	if (rnd(3)) {
+	if (rand(3)) {
 		for (i = grpnum - 1; i >= 0; i--)
 			if (memchr(grpslot, 16, i) >= 16) {
 				grpdel(i);

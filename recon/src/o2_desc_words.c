@@ -19,13 +19,13 @@
  */
 #include "sf.h"
 
-WORD streqi(), strlen(), sprintf();
+WORD stricmp(), strlen(), sprintf();
 VOID strcat();
 
 BYTE creature_pick_weapon_part(w)
 BYTE *w;
 {
-	if (streqi(w, " thorns") || streqi(w, " teeth") || streqi(w, " claws") || streqi(w, " quills"))
+	if (stricmp(w, " thorns") || stricmp(w, " teeth") || stricmp(w, " claws") || stricmp(w, " quills"))
 		return -1;
 	return 0;
 }
@@ -33,9 +33,9 @@ BYTE *w;
 BYTE creature_pick_body_part(w)
 BYTE *w;
 {
-	if (streqi(w, " mane") || streqi(w, " crest") || streqi(w, " shell") || streqi(" head") ||
-	    streqi(w, " snout") || streqi(w, " bazwango") || streqi(w, " tail") || streqi(w, " stem") ||
-	    streqi(w, " head"))
+	if (stricmp(w, " mane") || stricmp(w, " crest") || stricmp(w, " shell") || stricmp(" head") ||
+	    stricmp(w, " snout") || stricmp(w, " bazwango") || stricmp(w, " tail") || stricmp(w, " stem") ||
+	    stricmp(w, " head"))
 		return -1;
 	return 0;
 }
@@ -43,7 +43,7 @@ BYTE *w;
 BYTE creature_part_is_plural(w)
 BYTE *w;
 {
-	if (streqi(" teeth", w) || streqi(" cilia", w) || streqi(" feet", w))
+	if (stricmp(" teeth", w) || stricmp(" cilia", w) || stricmp(" feet", w))
 		return -1;
 	return 0;
 }
@@ -51,7 +51,7 @@ BYTE *w;
 BYTE creature_pick_skin(w)
 BYTE *w;
 {
-	if (streqi(" skin", w) || streqi(" armor", w) || streqi(" fur", w) || streqi(" hair", w))
+	if (stricmp(" skin", w) || stricmp(" armor", w) || stricmp(" fur", w) || stricmp(" hair", w))
 		return -1;
 	return 0;
 }

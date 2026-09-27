@@ -34,7 +34,7 @@ VOID combat_fire_laser()
 	combat_apply_hit(0, target_slot);
 	laser_flag = -1;
 	ship_burn_fuel(1);
-	fire_time = game_01186(-1);
+	fire_time = timer_fires(-1);
 	flag = -1;
 }
 
@@ -73,7 +73,7 @@ VOID combat_player_fire()
 					ty = aliens[target_slot].al_y + combat_aim_error();
 					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, 1, gs_missile);
 					target_slot = -1;
-					fire_time = game_01186(-1);
+					fire_time = timer_fires(-1);
 				} else if (las)
 					combat_fire_laser();
 				else
@@ -116,7 +116,7 @@ VOID enc_clear_combat_state()
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;
-	fire_time = game_01186(-1);
+	fire_time = timer_fires(-1);
 	flag_9FA0 = 0;
 	target_slot = 0;
 }
@@ -129,7 +129,7 @@ VOID enc_init_combat()
 	shot_count[0] = 0;
 	flag_9FA0 = 0;
 	fire_flag = 0;
-	fire_time = game_01186(-1);
+	fire_time = timer_fires(-1);
 	laser_deflect = cargo_hold_amount(2, 6);
 	ship_cloak = cargo_hold_amount(2, 10) && weapons_armed;
 	if (ship_cloak)

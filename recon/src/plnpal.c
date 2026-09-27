@@ -21,7 +21,7 @@ extern BYTE paltab[];		/* D:2A66 */
 BYTE *palrow;			/* D:9330 */
 extern WORD game_time;		/* D:A46A */
 
-WORD rand2(), plclass(), getmark();
+WORD rand2(), planet_get_class(), game_get_mark_12d2();
 BYTE pg_mass();
 WORD pg_temperature();
 VOID rand2seed(), memmove_src2dest(), pg_finish();
@@ -35,7 +35,7 @@ struct planet *src;
 	if (curplanet->pl_type >= 0x12) {
 		memmove_src2dest(src, curplanet, 12);
 		rand2seed(curplanet->pl_seed);
-		if (getmark() - game_time <= 0)
+		if (game_get_mark_12d2() - game_time <= 0)
 			curplanet->pl_moon = 0;
 	} else {
 		curplanet->pl_seed = (curstar->st_x << 7) + curstar->st_x + (slot << 4);
@@ -92,7 +92,7 @@ VOID select_palette()
 {
 	WORD c;
 
-	c = plclass();
+	c = planet_get_class();
 	if (!c)
 		c = 6;
 	palrow = paltab + (c - 1) * 8L;
@@ -103,7 +103,7 @@ WORD i;
 {
 	WORD c;
 
-	c = plclass();
+	c = planet_get_class();
 	if (!c)
 		c = 6;
 	return paltab[(c - 1) * 8L + i];

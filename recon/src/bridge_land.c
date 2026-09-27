@@ -23,30 +23,30 @@
 
 VOID bridge_black_egg_blast()
 {
-	if (ov1_01b1e()) {
+	if (game_black_egg_sequence()) {
 		bridge_planet_destroyed_event();
 		scrcopy();
 		setshow(0);
 		panel_kind = 3;
-		ov1_0fae0(-1, 0);
+		sysdraw(-1, 0);
 		gs_sub = 2;
 		bridge_draw_status_panel(0);
-		ov1_0fd54(-1, 0);
+		systick(-1, 0);
 		TPallette(0, 0, -1, 0);
 		setshow(-1);
 	} else {
 		mainview_fill(in_nebula ? 5 : 0);
-		ov1_0bd3c(rnd());
-		msg_printf("Crystal Planet damaged, but not destroyed.\n");
+		land_starfield(rand());
+		tw_printf("Crystal Planet damaged, but not destroyed.\n");
 	}
-	game_0625e(0);
+	artifact_set_egg_prompt(0);
 	scrcopy();
 }
 
 VOID land_enter_surface_data()
 {
-	ov1_04434();
-	ov1_0dca2();
+	hyper_gm_fini();
+	acresinit();
 	creature_db_init();
 	cargo_tv_init();
 }
@@ -55,8 +55,8 @@ VOID land_leave_surface_data()
 {
 	cargo_tv_free();
 	creature_db_fini();
-	ov1_0dd32();
-	ov1_043c4();
+	acresfini();
+	hyper_gm_init();
 }
 
 VOID bridge_cmd_launch()
@@ -66,47 +66,47 @@ VOID bridge_cmd_launch()
 	if (gs_sub == 5) {
 		viewport = confirm("Open Viewport?");
 		if (!confirm("Confirm Launch?")) {
-			msg_printf("Launch Cancelled.\n");
+			tw_printf("Launch Cancelled.\n");
 			return;
 		}
 		pad_repeat = 0;
 		DLItem(8, 0x10);
-		ov1_0d89c(elevmap, planet_get_gravity_raw(), 0, 0);
+		setmap(elevmap, planet_get_gravity_raw(), 0, 0);
 		if (viewport)
-			ov1_0dadc();
+			leavesurf();
 		else {
 			scrcopy();
 			setshow(0);
 			mainview_fill(in_nebula ? 5 : 0);
-			ov1_0bd3c(rnd());
+			land_starfield(rand());
 			scrflip();
 			setshow(-1);
 		}
 		gs_sub = 4;
 		land_leave_surface_data();
 		abort_enable(0);
-		ov1_0d836(-1);
+		rotstep(-1);
 		abort_enable(-1);
-		flush_input();
+		abtwait();
 		DLItem(8, 0x18);
 		bridge_set_menu(1);
 		tw_clear();
-		msg_printf("Launch completed, Captain.\n");
+		tw_printf("Launch completed, Captain.\n");
 		if (artifact_get_egg_prompt())
 			bridge_black_egg_blast();
-		flush_input();
+		abtwait();
 		if (bridge_get_byte_1313()) {
 			scrcopy();
 			bridge_ret = 2;
 		}
 	} else {
 		if (!confirm("Confirm Launch?")) {
-			msg_printf("Launch Cancelled.\n");
+			tw_printf("Launch Cancelled.\n");
 			return;
 		}
 		dlgeach(1, 5, 0x10);
 		DLItem(8, 0x10);
-		ov1_0e87c();
+		dock_launch();
 		DLItem(8, 0x18);
 		gs_mode = 2;
 		gs_sub = 9;
@@ -126,8 +126,8 @@ VOID land_draw_latlong()
 	lat = site_lat;
 	lon = site_lon;
 	latlong(&lat, &lon, &lat_n, &lon_w);
-	txt_printf_at(0x1f5d, 0x2eec, -2, "Lat.   Long.");
-	txt_printf_at(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat,
+	prntat(0x1f5d, 0x2eec, -2, "Lat.   Long.");
+	prntat(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat,
 	    lat == 0 ? ' ' : (lat_n ? 'N' : 'S'), lon,
 	    lon == 0 ? ' ' : (lon_w ? 'W' : 'E'));
 }
@@ -149,7 +149,7 @@ VOID bridge_cmd_land()
 	}
 	flash_shown = 0;
 	bridge_set_menu(7);
-	flush_input();
+	abtwait();
 }
 
 VOID bridge_cmd_disembark()
@@ -157,8 +157,8 @@ VOID bridge_cmd_disembark()
 	WORD y, x;
 
 	if (gs_sub == 5 && gs_tv_lost) {
-		msg_printf("Your Ship is no longer equipped with a\n");
-		msg_printf("terrain vehicle.\n");
+		tw_printf("Your Ship is no longer equipped with a\n");
+		tw_printf("terrain vehicle.\n");
 	} else
 		switch (gs_sub) {
 		case 5:
@@ -179,14 +179,14 @@ VOID bridge_cmd_cargo()
 
 VOID bridge_cmd_log_planet()
 {
-	ov1_01802();
+	planet_log_colonization();
 }
 
 VOID bridge_cmd_bridge()
 {
 	if (gs_sub == 2) {
 		if (panel_kind != 3) {
-			ov1_0fae0(-1, -1);
+			sysdraw(-1, -1);
 			panel_kind = 3;
 		}
 	} else if (panel_kind)

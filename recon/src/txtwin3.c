@@ -32,7 +32,7 @@ extern BYTE linebuf[];		/* D:917A 6 x 39 */
 extern WORD twlines;		/* D:9264 */
 extern LONG lasttick;		/* D:0CAA */
 
-BYTE getshow();
+BYTE scrback();
 VOID setshow(), fillrec(), prntat(), memset(), memmove_src2dest(), tw_more(), tw_newline(), tw_check_more();
 VOID tw_redraw_line(), tw_buf_clear_from(), scrlrec(), idle_tick();
 LONG timrd();
@@ -48,7 +48,7 @@ VOID tw_rule()
 	WORD y;
 	BYTE shown;
 
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
 	if (twcol)
 		tw_newline(-1);
@@ -117,7 +117,7 @@ BYTE hide;
 	if (twrow < winh)
 		return;
 	if (hide) {
-		shown = getshow();
+		shown = scrback();
 		setshow(-1);
 	}
 	if (twbuf) {
@@ -176,7 +176,7 @@ WORD mode;
 {
 	WORD saved, i;
 
-	saved = getshow();
+	saved = scrback();
 	setshow(mode);
 	for (i = 0; i < winh; i++)
 		tw_redraw_line(i);

@@ -38,7 +38,7 @@ WORD *psub;
 		if (comm_get_ended()) {
 			*psub = -1;
 			if (comm_c362) {
-				msg_printf("Communications have been terminated.\n");
+				tw_printf("Communications have been terminated.\n");
 				return 0;
 			}
 			return -1;

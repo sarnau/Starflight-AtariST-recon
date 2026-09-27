@@ -60,7 +60,7 @@ VOID bridge_draw_shield_bar()
 		t = (LONG) gs_shield_energy * 14;
 		t = t / 12500;
 		n = t;
-		n = min16(n, 14);
+		n = min(n, 14);
 	} else
 		n = 0;
 	fillrec(0x1f51, 0x2ee9, 0x1f5f, 0x2eeb, 1);
@@ -72,7 +72,7 @@ VOID bridge_draw_power_bar()
 	WORD n;
 
 	n = (gs_armor_cond * 2 * 14 + gs_armor_pts * 14) / 0x6a4;
-	n = min16(n, 14);
+	n = min(n, 14);
 	fillrec(0x1f51, 0x2ef4, 0x1f5f, 0x2ef6, 1);
 	fillrec(0x1f5d - n + 2, 0x2ef4, 0x1f5f, 0x2ef6, 2);
 }
@@ -104,17 +104,17 @@ WORD y, x;
 		colour = -2;
 	if (fuel) {
 		fuel_out = 0;
-		txt_printf_at(y, x, colour, "%3d.%1d", fuel / 10, fuel % 10);
+		prntat(y, x, colour, "%3d.%1d", fuel / 10, fuel % 10);
 		fuel2 = cargo_hold_amount(1, 6);
 		if (!fuel_low_warned && fuel2 < cap * 19) {
-			delay_or_key();
+			bonk();
 			fuel_low_warned = -1;
-			msg_printf("Fuel Supply Low!\n");
+			tw_printf("Fuel Supply Low!\n");
 			tw_redraw_buffer();
 		} else if (!fuel_crit_warned && fuel2 < cap * 9) {
-			delay_or_key();
+			bonk();
 			fuel_crit_warned = -1;
-			msg_printf("Fuel Supply Critical!\n");
+			tw_printf("Fuel Supply Critical!\n");
 			tw_redraw_buffer();
 		} else {
 			if (fuel2 > cap * 19)
@@ -123,9 +123,9 @@ WORD y, x;
 				fuel_crit_warned = 0;
 		}
 	} else {
-		txt_printf_at(y, x, colour, "NONE ");
+		prntat(y, x, colour, "NONE ");
 		if (!fuel_out) {
-			msg_printf("You are Out of Fuel!\n");
+			tw_printf("You are Out of Fuel!\n");
 			tw_redraw_buffer();
 			fuel_out = -1;
 		}
@@ -142,24 +142,24 @@ BYTE flip;
 		setshow(0);
 	}
 	date_decode(-1, &year, &month, &day);
-	txt_printf_at(0x1f4a, 0x2ef8, -2, "%02d.%02d-%02d-%04d", day, clock_hour, month, year);
-	txt_printf_at(0x1f50, 0x2f18, -2, "%3d%%", ship_damage_percent());
-	txt_printf_at(0x1f54, 0x2f18, -2, "%3d%%", cargo_used_percent());
+	prntat(0x1f4a, 0x2ef8, -2, "%02d.%02d-%02d-%04d", day, clock_hour, month, year);
+	prntat(0x1f50, 0x2f18, -2, "%3d%%", ship_damage_percent());
+	prntat(0x1f54, 0x2f18, -2, "%3d%%", cargo_used_percent());
 	bridge_draw_energy_line(0x1f58, 0x2f18);
 	if (gs_shield) {
 		if (bridge_shields_up())
-			txt_printf_at(0x1f5c, 0x2f1c, -2, "UP  ");
+			prntat(0x1f5c, 0x2f1c, -2, "UP  ");
 		else
-			txt_printf_at(0x1f5c, 0x2f1c, -2, "DOWN");
+			prntat(0x1f5c, 0x2f1c, -2, "DOWN");
 	} else
-		txt_printf_at(0x1f5c, 0x2f1c, -2, "NONE");
+		prntat(0x1f5c, 0x2f1c, -2, "NONE");
 	if ((gs_laser && !weapon_b) || (gs_missile && !weapon_a)) {
 		if (bridge_weapons_armed())
-			txt_printf_at(0x1f60, 0x2f10, -2, "ARMED  ");
+			prntat(0x1f60, 0x2f10, -2, "ARMED  ");
 		else
-			txt_printf_at(0x1f60, 0x2f10, -2, "UNARMED");
+			prntat(0x1f60, 0x2f10, -2, "UNARMED");
 	} else
-		txt_printf_at(0x1f60, 0x2f10, -2, "NONE");
+		prntat(0x1f60, 0x2f10, -2, "NONE");
 	bridge_draw_shield_bar();
 	bridge_draw_power_bar();
 	if (flip) {
@@ -176,14 +176,14 @@ BYTE flip;
 		setshow(0);
 	}
 	fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, 1);
-	Tdim(0x1f42, 0x2ee2, 1, 14);
-	txt_printf_at(0x1f44, 0x2efc, -2, "STATUS");
-	txt_printf_at(0x1f4a, 0x2ee4, -2, "DATE:");
-	txt_printf_at(0x1f50, 0x2efc, -2, "DAMAGE:");
-	txt_printf_at(0x1f54, 0x2efc, -2, "CARGO:");
-	txt_printf_at(0x1f58, 0x2efc, -2, "ENERGY:");
-	txt_printf_at(0x1f5c, 0x2efc, -2, "SHIELDS:");
-	txt_printf_at(0x1f60, 0x2efc, -2, "WEAP:");
+	Tdraw(0x1f42, 0x2ee2, 1, 14);
+	prntat(0x1f44, 0x2efc, -2, "STATUS");
+	prntat(0x1f4a, 0x2ee4, -2, "DATE:");
+	prntat(0x1f50, 0x2efc, -2, "DAMAGE:");
+	prntat(0x1f54, 0x2efc, -2, "CARGO:");
+	prntat(0x1f58, 0x2efc, -2, "ENERGY:");
+	prntat(0x1f5c, 0x2efc, -2, "SHIELDS:");
+	prntat(0x1f60, 0x2efc, -2, "WEAP:");
 	bridge_draw_status_values(0);
 	if (flip) {
 		scrflip();

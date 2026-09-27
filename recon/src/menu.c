@@ -39,13 +39,13 @@ extern WORD end_code;	/* D:5236 */
 extern BYTE gs_sensor_cond;		/* D:A736 */
 extern BYTE gal_x, gal_y, planet_orbit, heading;
 
-VOID snd_set_enabled(), ov1_01d2e(), ov1_02ce4();
+VOID snd_enable(), enc_end(), ship_repair_heal_reset();
 LONG timer_remaining(), timrd();
 VOID screen_title(), dlgnew(), dlgadd(), DLItem(), dlgeach(), dlgdraw(), palette_reset(), dlgend(), setshow();
-VOID prntat(), timer_set_deadline(), tw_init(), tw_setcursor(), tw_clear(), ui_noop();
+VOID prntat(), timer_set_deadline(), tw_init(), tw_setcursor(), tw_clear(), tw_noop();
 VOID save_save_game(), save_load_game(), save_clear_state(), cargo_init_holds(), cargo_select(), cargo_add(), fileproc();
-VOID start_song(), gssetl(), gssetw(), gsbitset(), bank_log(), hook_2f76(), hook_6bf6();
-LONG dlgrun(), gsptr();
+VOID start_song(), game_state_set_long(), game_state_set_word(), game_state_bit_set(), bank_log_transaction(), game_noop_hook(), game_noop_hook_6bf6();
+LONG dlgrun(), game_state_ptr();
 BYTE confirm();
 VOID new_game();
 WORD Fread();
@@ -54,7 +54,7 @@ LONG Fseek();
 VOID sndtoggle()
 {
 	soundon = !soundon;
-	snd_set_enabled(soundon);
+	snd_enable(soundon);
 }
 
 VOID menuexit_set()
@@ -84,8 +84,8 @@ VOID flushbridge()
 	m = (UBYTE) gs_mode;
 	if (m != 1 && m != 4 && m != 3 && m != 6 && m != 0x7f) {
 		if (bridgedirty)
-			ov1_01d2e();
-		ov1_02ce4();
+			enc_end();
+		ship_repair_heal_reset();
 	}
 	bridgedirty_clear();
 }
@@ -216,7 +216,7 @@ BYTE flag;
 					else
 						done = 0;
 					tw_clear();
-					ui_noop();
+					tw_noop();
 					break;
 				case 4:
 					if (saveslot <= 5)
@@ -245,7 +245,7 @@ BYTE flag;
 BYTE artifax_cb(fh)
 WORD fh;
 {
-	return Fread(fh, gsptr(0x2a2), 0x290) == 0x290;
+	return Fread(fh, game_state_ptr(0x2a2), 0x290) == 0x290;
 }
 
 WORD encntrs_cb(fh)
@@ -253,7 +253,7 @@ WORD fh;
 {
 	if (Fseek(fh, 0xccL, 0) < 0)
 		return 0;
-	if (Fread(fh, gsptr(0xcf6), 0x4f8) != 0x4f8)
+	if (Fread(fh, game_state_ptr(0xcf6), 0x4f8) != 0x4f8)
 		return 0;
 	return -1;
 }
@@ -274,26 +274,26 @@ WORD slot;
 	gs_hullcond = 100;
 	gs_commcond = 100;
 	gs_sensor_cond = 100;
-	gssetl(0x1e, 12000L);
-	bank_log(2, -200L);
+	game_state_set_long(0x1e, 12000L);
+	bank_log_transaction(2, -200L);
 	for (i = 0x248; i <= 0x252; i += 2)
-		gssetw(i, -1);
-	gsbitset(0x55b, 4);
-	gsbitset(0x55b, 5);
-	gsbitset(0x55b, 50);
-	gsbitset(0x55b, 51);
+		game_state_set_word(i, -1);
+	game_state_bit_set(0x55b, 4);
+	game_state_bit_set(0x55b, 5);
+	game_state_bit_set(0x55b, 50);
+	game_state_bit_set(0x55b, 51);
 	gal_x = 100;
 	gal_y = 125;
 	planet_orbit = 3;
 	heading = 8;
-	gssetw(0xcf4, 0x7fff);
+	game_state_set_word(0xcf4, 0x7fff);
 	fileproc('A', "artifax.dat", 0, artifax_cb);
-	gssetw(0x56c, 61);
-	gssetw(0x56e, 0);
-	gssetw(0x570, 0);
-	gssetw(0x5ec, 0x2b1);
-	gssetw(0x5ee, 0);
-	gssetw(0x5f0, 0);
+	game_state_set_word(0x56c, 61);
+	game_state_set_word(0x56e, 0);
+	game_state_set_word(0x570, 0);
+	game_state_set_word(0x5ec, 0x2b1);
+	game_state_set_word(0x5ee, 0);
+	game_state_set_word(0x5f0, 0);
 	cargo_select(0);
 	cargo_add(1, 6, 200);
 	cargo_select(1);
@@ -301,6 +301,6 @@ WORD slot;
 	cargo_add(2, 5);
 	fileproc('A', "encntrs.dat", 0, encntrs_cb);
 	save_save_game(slot);
-	hook_2f76();
-	hook_6bf6();
+	game_noop_hook();
+	game_noop_hook_6bf6();
 }

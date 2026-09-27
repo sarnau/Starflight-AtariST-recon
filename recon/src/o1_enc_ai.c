@@ -45,7 +45,7 @@ VOID enc_alien_ai_step()
 	if (mood >= 8 && ((b1 && !b7) || (b2 && !b6)))
 		action = 3;
 	if (b8 || (mood == 1 && !comm_alien->ar_5) || (comm_get_ended() && mood == 2) ||
-	    (game_01186(-1) > fire_time + 200 && enc_get_race() != 15))
+	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != 15))
 		action = 2;
 	switch (action) {
 	case 0:

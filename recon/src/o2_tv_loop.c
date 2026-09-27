@@ -32,7 +32,7 @@ BYTE creature_ai_tick_neighbourhood(), tv_at_ship(), tv_move_step();
 VOID tw_reset_line_count(), sys_star_flare_kills_ship(), tv_get_pos(), tv_get_pos2();
 VOID planet_calc_neighbour_acres(), tv_resolve_shot_at_target(), tv_flash_special_objects(), planet_dir_vector();
 BYTE tv_is_targeting_mode(), tv_draw_status_values();
-VOID tv_out_of_fuel(), tv_update_embark_button(), tv_cursor_update(), nullproc(), weather_tick();
+VOID tv_out_of_fuel(), tv_update_embark_button(), tv_cursor_update(), nullproc_o2(), weather_tick();
 
 VOID tv_click_to_direction()
 {
@@ -168,7 +168,7 @@ WORD tv_idle_callback()
 			tvexit = 0;
 			return 0;
 		}
-		nullproc();
+		nullproc_o2();
 	} while (tvwalking && tvexit == -2);
 	return -1;
 }

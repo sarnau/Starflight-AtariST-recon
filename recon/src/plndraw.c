@@ -24,8 +24,8 @@ extern WORD kbdx;		/* D:2A52 cursor key offset, columns */
 extern WORD kbdy;		/* D:2A54 cursor key offset, rows */
 LONG curtime;			/* D:9338 */
 
-VOID select_palette(), fillrec(), gfx_frame_v(), mouse_pos();
-WORD min16(), max16();
+VOID select_palette(), fillrec(), frame_v(), moupos();
+WORD min(), max();
 LONG timrd();
 LONG _lmul(), _ldiv();
 
@@ -41,7 +41,7 @@ VOID drawmap()
 			fillrec(row + 0x1f44, col + 0x2eea, row + 0x1f45, col + 0x2eeb, v);
 		}
 	}
-	gfx_frame_v(0x1f44, 0x2eea, 0x1f5c, 0x2f1a, 0);
+	frame_v(0x1f44, 0x2eea, 0x1f5c, 0x2f1a, 0);
 }
 
 VOID drawlegend()
@@ -50,7 +50,7 @@ VOID drawlegend()
 
 	select_palette();
 	y = 0x1f44;
-	gfx_frame_v(0x1f44, 0x2f22, 0x1f5c, 0x2f2a, 0);
+	frame_v(0x1f44, 0x2f22, 0x1f5c, 0x2f2a, 0);
 	for (i = 0; i < 8; i++, y += 3) {
 		v = *(palrow + 7 - i);
 		fillrec(y, 0x2f22, y + 3, 0x2f2a, v);
@@ -85,10 +85,10 @@ WORD *py, *px;
 	WORD my, mx;
 	LONG ly, lx;
 
-	mouse_pos(&my, &mx);
+	moupos(&my, &mx);
 	ly = my;
 	lx = mx;
-	mx = min16((WORD) (lx * 0x480 / scaleb), 0x47f);
+	mx = min((WORD) (lx * 0x480 / scaleb), 0x47f);
 	my = ly * 0x480 / scalea;
 	mx += kbdx * 3;
 	my += kbdy * 6;
@@ -96,8 +96,8 @@ WORD *py, *px;
 		my += 7;
 	if (mx > 0x240)
 		mx += 3;
-	*py = max16(0, min16(my, 0x47f));
-	*px = max16(0, min16(mx, 0x47f));
+	*py = max(0, min(my, 0x47f));
+	*px = max(0, min(mx, 0x47f));
 }
 
 VOID coordmap(y, x, oy, ox)

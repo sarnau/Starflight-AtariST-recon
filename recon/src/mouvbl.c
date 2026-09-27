@@ -16,7 +16,7 @@
 extern WORD gmousex, gmousey, gmsavey, gmsavex, gmdrawn, gmhide;
 extern BYTE gmouse[516];
 extern BYTE vblidle, ismono, iscolor;
-VOID cbenter(), cbleave(), mourest(), moudraw(), idletim();
+VOID a4enter(), a4leave(), mourest(), moudraw(), idletim();
 LONG shz200();
 WORD mouscrx(), mouscry();
 
@@ -37,13 +37,13 @@ VOID mouupd()
 
 VOID mouvbl()
 {
-	cbenter();
+	a4enter();
 	if (!gmhide)
 		mouupd();
 	vblidle = -1;
 	idletim(shz200());
 	vblidle = 0;
-	cbleave();
+	a4leave();
 }
 
 WORD mouscrx(x)

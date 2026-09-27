@@ -17,7 +17,7 @@ BYTE stkdone = 0;
 extern BYTE scrgem;
 extern BYTE stkdone;
 LONG xbios();
-VOID chkorig(), scrinit(), gamemain(), Pterm_exit();	/* gamemain is main(): renamed only because verify.py's link stubs define _main themselves */
+VOID chkorig(), scrinit(), main(), Pterm();	/* gamemain is main(): renamed only because verify.py's link stubs define _main themselves */
 
 VOID stkmain(stklim, argc, argv)
 BYTE *stklim;
@@ -29,8 +29,8 @@ BYTE **argv;
 	if ((BYTE *) &stklim > stklim)
 		stkmain(stklim, argc, argv);
 	else
-		gamemain(argc, argv);
-	Pterm_exit(0);
+		main(argc, argv);
+	Pterm(0);
 }
 
 VOID vidinit(argc, argv)

@@ -44,7 +44,7 @@ BYTE div;
 		cls = vtypes[aliens[cur_alien].al_type].vt_13;
 		dmg = (60 - combat_dist_to_player(cur_alien)) * combat_laser_damage(cls) / 60 + combat_laser_damage(cls) / 2;
 		dmg = dmg / (laser_deflect ? 4 : 1);
-		dmg = max16(dmg, 0);
+		dmg = max(dmg, 0);
 		tw_reset_line_count();
 		tw_printf("Class %d laser hit!\n", cls);
 		if (laser_deflect)

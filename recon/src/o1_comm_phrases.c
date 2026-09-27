@@ -45,7 +45,7 @@ BYTE *comm_names[] = {
 };
 
 extern BYTE *comm_text, *comm_names[];
-extern VOID grpwrit(), grp_release(), btx_load(), btx_release(), memmove_src2dest(), memset(), Error();
+extern VOID grpload(), grpfree(), btx_load(), btx_release(), memmove_src2dest(), memset(), Error();
 extern BYTE *group_get_ptr();
 extern WORD strlen();
 
@@ -74,7 +74,7 @@ BYTE **ppool;
 	BYTE *q, *p;
 
 	cur = -1;
-	grpwrit(0x42, "PHRSCTRL.DAT", 7);
+	grpload(0x42, "PHRSCTRL.DAT", 7);
 	p = group_get_ptr(7);
 	if (!p)
 		Error("FCBase==0 in loadcomm");
@@ -157,7 +157,7 @@ BYTE **ppool;
 			}
 		}
 	}
-	grp_release(7);
+	grpfree(7);
 	if (hdr.nlists) {
 		btx_load(0x42, comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
 		if (id != 0x10)

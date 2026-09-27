@@ -21,40 +21,40 @@
 
 VOID bridge_leave_encounter()
 {
-	msg_printf("Leaving Encounter...\n");
-	if (ov1_046a2()) {
-		msg_printf("Cloaking device now inactive.\n");
-		ov1_04694(0);
+	tw_printf("Leaving Encounter...\n");
+	if (ship_get_cloak()) {
+		tw_printf("Cloaking device now inactive.\n");
+		ship_set_cloak(0);
 	}
 	if (enc_hyper) {
-		gal_y = rnd(250);
-		gal_x = rnd(220);
+		gal_y = rand(250);
+		gal_x = rand(220);
 		gs_sub = 3;
-		ov1_0aa3a();
+		hyper_view_origin();
 		refresh1303 = -1;
 	} else
-		gs_sub = ov1_02c46();
+		gs_sub = enc_get_saved_mode();
 	if (bridge_get_menu_id() == 4 || bridge_get_menu_id() >= 8)
 		bridge_set_menu(0);
 	if (gs_sub == 4) {
-		if (ov1_0837a()) {
+		if (comm_can_leave()) {
 			if (cruise_on)
 				DLItem(0x12, 4);
 			bridge_set_menu(0);
-			msg_printf("Initiating Orbital Maneuver...\n");
+			tw_printf("Initiating Orbital Maneuver...\n");
 		} else if (gs_sub == 4)
 			gs_sub = 2;
 	}
-	ov1_00196(0);
+	scan_set_reading_valid(0);
 	scrcopy();
 	setshow(0);
 	switch (gs_sub) {
 	case 2:
-		ov1_0fd54(-1, 0);
+		systick(-1, 0);
 		TPallette(0, 0, -1, 0);
 		break;
 	case 3:
-		ov1_0ab0a(-1, refresh1304, 0);
+		hyper_step_check(-1, refresh1304, 0);
 		TPallette(2, 0, -1, 0);
 		break;
 	}
@@ -66,19 +66,19 @@ VOID ship_hull_heat_damage()
 {
 	if (!heat_wait) {
 		heat_level++;
-		msg_printf("The Hull ");
+		tw_printf("The Hull ");
 		switch (heat_level) {
 		case 1:
-			msg_printf("temperature is increasing!\n");
+			tw_printf("temperature is increasing!\n");
 			break;
 		case 2:
-			msg_printf("is glowing red!\n");
+			tw_printf("is glowing red!\n");
 			break;
 		case 3:
-			msg_printf("is melting!\n");
+			tw_printf("is melting!\n");
 			break;
 		default:
-			msg_printf("ahhhhh!!!!!\n");
+			tw_printf("ahhhhh!!!!!\n");
 			over_set(4);
 			DLItem(8, 4);
 			break;
@@ -97,13 +97,13 @@ WORD mode;
 	BYTE alien;
 
 	setshow(-1);
-	dlgmouse();
+	dlghit();
 	switch (mode) {
 	case 2:
-		ov1_0fd54(refresh1302, -1);
+		systick(refresh1302, -1);
 		break;
 	case 4:
-		ov1_0d836(-1);
+		rotstep(-1);
 		if (sys_get_word_21b2() == 0x17) {
 			cargo_select(0);
 			if (!cargo_hold_amount(2, 1))
@@ -112,28 +112,28 @@ WORD mode;
 		break;
 	case 3:
 		if (enc_hyper) {
-			ov1_0b858(heading + 8);
+			hyper_travel_step(heading + 8);
 			enc_hyper = 0;
 		}
-		ov1_0ab0a(refresh1303, refresh1304, -1);
+		hyper_step_check(refresh1303, refresh1304, -1);
 		galcoords();
 		break;
 	case 6:
-		alien = ov1_02d52();
-		if (ov1_04952())
-			comm_pending = ov1_07806(comm_kind, &comm_arg);
-		if (ov1_06f78() && !leave_enc)
+		alien = ship_any_component_damaged();
+		if (enc_any_alien_alive())
+			comm_pending = comm_poll(comm_kind, &comm_arg);
+		if (enc_tick() && !leave_enc)
 			bridge_start_comm();
 		else {
-			ov1_01d2e();
-			ov1_0205c(3);
+			enc_end();
+			enc_set_move_delay(3);
 			leave_enc = 0;
 			if (over_get())
 				DLItem(8, 4);
 			else
 				bridge_leave_encounter();
 		}
-		if (!alien && ov1_02d52() && bridge_get_menu_id() == 6)
+		if (!alien && ship_any_component_damaged() && bridge_get_menu_id() == 6)
 			bridge_menu_select(-1, -1, 6);
 		break;
 	case 1:
@@ -142,10 +142,10 @@ WORD mode;
 	case 10:
 		break;
 	case 7:
-		comm_pending = ov1_07806(comm_kind, &comm_arg);
-		if (ov1_070aa()) {
+		comm_pending = comm_poll(comm_kind, &comm_arg);
+		if (comm_get_ended()) {
 			bridge_end_comm();
-			if (ov1_0837a()) {
+			if (comm_can_leave()) {
 				pad_repeat = 0;
 				if (confirm("Leave Encounter?"))
 					leave_enc = -1;
@@ -166,12 +166,12 @@ WORD dir;
 {
 	WORD res;
 
-	res = ov1_1007a(dir - 8);
+	res = sysmove(dir - 8);
 	switch (res) {
 	case 0:
 		break;
 	case -1:
-		msg_printf("Leaving system...\n");
+		tw_printf("Leaving system...\n");
 		tw_redraw_buffer();
 		gs_sub = 3;
 		break;
@@ -181,7 +181,7 @@ WORD dir;
 		bridge_poll_mode(2);
 		refresh1302 = 0;
 		planet_orbit = res;
-		if (gal_x == 100 && gal_y == 125 && res == 3 && ov1_0766c()) {
+		if (gal_x == 100 && gal_y == 125 && res == 3 && comm_fn_766c_o1()) {
 			tw_reset_line_count();
 			pad_repeat = 0;
 			if (confirm("Dock With Starport?")) {
@@ -191,7 +191,7 @@ WORD dir;
 					DLItem(0x12, 4);
 				bridge_draw_status_panel(-1);
 				scrcopy();
-				ov1_0e4e4();
+				dockanim();
 				gs_sub = 10;
 				if (bridge_get_menu_id())
 					bridge_cmd_bridge();
@@ -201,12 +201,12 @@ WORD dir;
 			pad_repeat = 0;
 			if (confirm("Orbit Planet?")) {
 				gs_sub = 4;
-				if (!ov1_01f18()) {
+				if (!enc_check_fixed()) {
 					if (cruise_on)
 						DLItem(0x12, 4);
 					if (bridge_get_menu_id())
 						bridge_cmd_bridge();
-					msg_printf("Initiating Orbital Maneuver...\n");
+					tw_printf("Initiating Orbital Maneuver...\n");
 					scrcopy();
 				}
 			}
@@ -234,28 +234,28 @@ WORD dir;
 		return;
 	if (!cargo_hold_amount(1, 6)) {
 		if (dir)
-			msg_printf("You are Out of Fuel!\n");
+			tw_printf("You are Out of Fuel!\n");
 		return;
 	}
 	switch (gs_sub) {
 	case 2:
 		sys_step_result(dir);
 		if (hidecoordsf)
-			hidecoords(gsdata[gs_post[2] + 0x32] / 10 <= rnd(100));
+			hidecoords(gsdata[gs_post[2] + 0x32] / 10 <= rand(100));
 		if (panel_kind == 3)
-			ov1_0fae0(0, -1);
+			sysdraw(0, -1);
 		galcoords();
 		break;
 	case 3:
 		if (hidecoordsf)
-			hidecoords(gsdata[gs_post[2] + 0x32] / 10 <= rnd(100));
-		ov1_0b858(dir);
+			hidecoords(gsdata[gs_post[2] + 0x32] / 10 <= rand(100));
+		hyper_travel_step(dir);
 		galcoords();
 		break;
 	case 7:
 		break;
 	case 6:
-		ov1_06e6e(dir - 8);
+		enc_move_player(dir - 8);
 		break;
 	default:
 		break;

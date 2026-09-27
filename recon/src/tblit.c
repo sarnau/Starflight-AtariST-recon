@@ -26,9 +26,9 @@ extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern WORD lftmask[], rgtmask[];
 
 BYTE *Tlocate();
-VOID scalexy(), ui_mouse_hide_rect(), gfx_setdraw(), gfx_setplane(), gfx_bltmask(), gfx_bltcopy_stub(), mouse_show();
-BYTE gfx_blthit_stub(), getshow();
-WORD plane_max(), numplan(), pixfrac();
+VOID scalexy(), mouhide(), drwmove(), setplan(), bltshift(), bltcopy(), moudraw();
+BYTE blthit(), scrback();
+WORD pixshft(), numplan(), pixfrac();
 
 BYTE Tblit(y, x, group, tile, mode)
 WORD y, x, group, tile;
@@ -57,7 +57,7 @@ BYTE mode;
 	y -= hdr.th_y;
 	w = hdr.th_width;
 	if (y >= clipbot || y + hdr.th_rows <= cliptop || x >= cliprgt ||
-	    x + (w << plane_max()) <= cliplft)
+	    x + (w << pixshft()) <= cliplft)
 		return 0;
 	nplanes = (hdr.th_type & 0x80) ? 1 : numplan();
 	if ((hdr.th_type & 15) > 3)
@@ -70,16 +70,16 @@ BYTE mode;
 	if (y + hdr.th_rows > clipbot)
 		hdr.th_rows = clipbot - y;
 	if (x < cliplft) {
-		lskip = ((cliplft - x) >> plane_max()) & ~1;
+		lskip = ((cliplft - x) >> pixshft()) & ~1;
 		lmask = lftmask[pixfrac(cliplft - x)];
-		x += lskip << plane_max();
+		x += lskip << pixshft();
 	} else {
 		lskip = 0;
 		lmask = -1;
 	}
-	if (x + (w << plane_max()) > cliprgt) {
-		over = x + (w << plane_max()) - cliprgt;
-		rskip = (over >> plane_max()) & ~1;
+	if (x + (w << pixshft()) > cliprgt) {
+		over = x + (w << pixshft()) - cliprgt;
+		rskip = (over >> pixshft()) & ~1;
 		rmask = rgtmask[pixfrac(over)];
 	} else {
 		rskip = 0;
@@ -91,32 +91,32 @@ BYTE mode;
 	w -= rskip;
 	hdr.th_rows -= top;
 	if (hdr.th_rows > 0 && w > 0) {
-		if (getshow())
-			ui_mouse_hide_rect(y, x, y + hdr.th_rows, x + (w << plane_max()));
+		if (scrback())
+			mouhide(y, x, y + hdr.th_rows, x + (w << pixshft()));
 		bitoff = pixfrac(x);
 		hit = 0;
 		if (mode && mode != 2) {
-			gfx_setdraw(y, x);
+			drwmove(y, x);
 			for (plane = 0; plane < numplan(); plane++) {
-				gfx_setplane(plane);
-				hit |= gfx_blthit_stub(data, hdr.th_rows, w, rskip, lmask, rmask, bitoff);
+				setplan(plane);
+				hit |= blthit(data, hdr.th_rows, w, rskip, lmask, rmask, bitoff);
 			}
 		} else {
-			gfx_setdraw(y, x);
+			drwmove(y, x);
 			mask = data;
 			if (hdr.th_type & 2)
 				data += rowsz;
 			for (plane = 0; plane < nplanes; plane++) {
-				gfx_setplane(plane);
+				setplan(plane);
 				if (mode)
-					gfx_bltmask(data, mask, hdr.th_rows, w, rskip, lmask, rmask, bitoff);
+					bltshift(data, mask, hdr.th_rows, w, rskip, lmask, rmask, bitoff);
 				else
-					gfx_bltcopy_stub(data, hdr.th_rows, w, rskip, lmask, rmask, bitoff);
+					bltcopy(data, hdr.th_rows, w, rskip, lmask, rmask, bitoff);
 				data += rowsz;
 			}
 		}
-		if (getshow())
-			mouse_show();
+		if (scrback())
+			moudraw();
 	}
 	return hit;
 }

@@ -30,8 +30,8 @@ extern WORD txtclr, txtx, txty;
 extern BYTE txtgray;
 
 WORD drwchar(), keyget();
-BYTE getshow(), kbchk(), kbd_stat();
-VOID scalexy(), doprnt(), setshow(), fillrec(), bell(), abtwait(), systerm(), Pterm_exit();
+BYTE scrback(), kbchk(), kbd_stat();
+VOID scalexy(), doprnt(), setshow(), fillrec(), Bell(), abtwait(), systerm(), Pterm();
 
 VOID txtcolr(c)
 WORD c;
@@ -108,20 +108,20 @@ WORD args;
 {
 	BYTE back;
 
-	back = getshow();
+	back = scrback();
 	setshow(-1);
 	fillrec(0xf9e, 0x7d0, 0xfa0, 0xfa0, 1);
 	txtcolr(-2);
 	txtpos(0xf9e, 0x7d0);
 	txtprnt("Error: %r", fmt, &args);
-	bell();
+	Bell();
 	abtwait();
 	while (!kbchk())
 		;
 	if (kbd_stat()) {
 		if (keyget() == 'q') {
 			systerm();
-			Pterm_exit(1);
+			Pterm(1);
 		}
 	}
 	abtwait();

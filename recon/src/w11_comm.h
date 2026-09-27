@@ -11,9 +11,9 @@ extern BYTE reply_yes;			/* D:9323  ... for the "yes" reply */
 extern WORD orbit_number;		/* D:9326  also used as scratch quantity by the Thrynn plutonium offer */
 extern WORD trade_pay;			/* D:9328  payment of the Thrynn plutonium offer */
 
-extern VOID ov1_07128(), ov1_073a0(), ov1_097be(), ov1_07330(), ov1_0709c(), ov1_073da(), sprintf();
-extern WORD game_033b4(), min16();
-extern VOID game_03448(), bridge_draw_status_values();
+extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), ov1_073da(), sprintf();
+extern WORD cargo_hold_amount(), min();
+extern VOID cargo_add(), bridge_draw_status_values();
 extern WORD cargo_free_space();
 extern BYTE cargo_have_at_least();
 extern VOID comm_script_ask(), comm_alien_say(), comm_after_trade();

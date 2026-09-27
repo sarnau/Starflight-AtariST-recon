@@ -15,10 +15,10 @@
 extern WORD tvc, tvr, curacre;
 extern WORD nbacre0, nbacre1, nbacre2, nbacre3, nbval1, nbval2, nbval3;
 
-VOID game_072ae(), scrcopy(), scrflip(), setshow(), game_08584(), tv_toggle_marker_color(), tv_draw_object_marker();
-BYTE game_08544(), game_08506(), game_010c6(), planet_cell_out_of_view(), tv_next_marker_icon();
-struct aobj *game_084c4(), *game_08520();
-WORD ov2_0d59a();
+VOID tv_get_pos(), scrcopy(), scrflip(), setshow(), creature_box_to_xy(), tv_toggle_marker_color(), tv_draw_object_marker();
+BYTE creature_box_from_xy(), creature_box_more(), check_abort(), planet_cell_out_of_view(), tv_next_marker_icon();
+struct aobj *creature_box_first(), *creature_record_next();
+WORD tv_get_view_mode();
 
 VOID planet_calc_neighbour_acres()
 {
@@ -27,7 +27,7 @@ VOID planet_calc_neighbour_acres()
 	nbval3 = -1;
 	nbval2 = -1;
 	nbval1 = -1;
-	game_072ae(&tvc, &tvr);
+	tv_get_pos(&tvc, &tvr);
 	c0 = tvc - 0x12;
 	c1 = tvc + 0x12;
 	r0 = tvr - 0xc;
@@ -38,12 +38,12 @@ VOID planet_calc_neighbour_acres()
 		r0 += 0x480;
 	else if (r1 >= 0x480)
 		r1 -= 0x480;
-	if (game_08544(c0, r0, &nbacre0)) {
-		if (game_08544(c0, r1, &nbacre1))
+	if (creature_box_from_xy(c0, r0, &nbacre0)) {
+		if (creature_box_from_xy(c0, r1, &nbacre1))
 			nbval1 = 1;
-		if (game_08544(c1, r0, &nbacre2))
+		if (creature_box_from_xy(c1, r0, &nbacre2))
 			nbval2 = 1;
-		if (game_08544(c1, r1, &nbacre3))
+		if (creature_box_from_xy(c1, r1, &nbacre3))
 			nbval3 = 1;
 		curacre = nbacre0;
 	}
@@ -60,7 +60,7 @@ VOID tv_flash_special_objects()
 	BYTE ia, ib, cnt;
 
 	cnt = 0;
-	game_072ae(&tvc, &tvr);
+	tv_get_pos(&tvc, &tvr);
 	c0 = tvc - 0x12;
 	c1 = tvc + 0x12;
 	r0 = tvr - 0xc;
@@ -74,12 +74,12 @@ VOID tv_flash_special_objects()
 	f3 = -1;
 	f2 = -1;
 	f1 = -1;
-	if (game_08544(c0, r0, &a0)) {
-		if (game_08544(c0, r1, &a1))
+	if (creature_box_from_xy(c0, r0, &a0)) {
+		if (creature_box_from_xy(c0, r1, &a1))
 			f1 = 1;
-		if (game_08544(c1, r0, &a2))
+		if (creature_box_from_xy(c1, r0, &a2))
 			f2 = 1;
-		if (game_08544(c1, r1, &a3))
+		if (creature_box_from_xy(c1, r1, &a3))
 			f3 = 1;
 	} else
 		return;
@@ -88,16 +88,16 @@ VOID tv_flash_special_objects()
 	ia = tv_next_marker_icon(-1);
 	ib = tv_next_marker_icon(0);
 	tv_toggle_marker_color();
-	phase = ov2_0d59a();
+	phase = tv_get_view_mode();
 	cur = a0;
 	while (f1 > 0 || f2 > 0 || f3 > 0) {
 		if (cur <= 0x120 && cur >= 0) {
-			game_08584(cur, &co, &ro);
-			for (o = game_084c4(cur); game_08506(o); o = game_08520(o)) {
+			creature_box_to_xy(cur, &co, &ro);
+			for (o = creature_box_first(cur); creature_box_more(o); o = creature_record_next(o)) {
 				cnt++;
 				if (cnt > 40) {
 					cnt = 0;
-					if (game_010c6(3)) {
+					if (check_abort(3)) {
 						scrflip();
 						setshow(-1);
 						return;

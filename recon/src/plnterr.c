@@ -27,7 +27,7 @@ extern struct win_x win_x[];	/* D:9126 */
 extern BYTE *acrecache;			/* D:C37A */
 extern WORD nextcnt; /* D:2AA8 */
 
-WORD game_0794c(), cmp3();
+WORD planet_get_word6(), cmp3();
 VOID Error(), acreblock();
 BYTE slotin();
 BYTE *blockptr(), *slotptr(), *loadslot();
@@ -62,7 +62,7 @@ WORD py, px;
 	WORD slot;
 
 	slot = nextslot();
-	acreblock(game_0794c(), py, px, slot);
+	acreblock(planet_get_word6(), py, px, slot);
 	if (px < 0)
 		px += 0x480;
 	if (px >= 0x480)

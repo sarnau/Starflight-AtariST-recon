@@ -30,7 +30,7 @@ extern WORD wincol, twclr;	/* D:9174, D:9176 */
 extern BYTE twbuf;		/* D:9178 */
 extern WORD twlines;		/* D:9264 */
 
-BYTE getshow();
+BYTE scrback();
 VOID setshow(), fillrec(), tw_buf_clear_from(), tw_redraw_all(), tw_newline(), tw_check_more(), tw_reset_line_count();
 VOID tw_print_chars(), tw_clear();
 BYTE tw_wrap_scan();
@@ -143,7 +143,7 @@ VOID tw_clear()
 	WORD i;
 	BYTE shown;
 
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
 	fillrec(winy, winx, winh * 4 + winy, winw * 4 + winx, wincol);
 	if (twbuf)

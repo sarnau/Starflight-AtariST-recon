@@ -17,7 +17,7 @@
 extern UBYTE elevmap[];		/* D:BEB2, 48 x 24 */
 extern WORD planseed;		/* D:932A */
 
-VOID lsrand(), select_palette(), memset_n(), fileproc(), fractal();
+VOID lsrand(), select_palette(), memset(), fileproc(), fractal();
 UWORD lrand();
 WORD lrange(), Fread();
 UBYTE midcell(), setcell();
@@ -34,7 +34,7 @@ WORD seed;
 	WORD c0, c1, c2, c3, mid;
 
 	lsrand(seed);
-	memset_n(elevmap, 0x480, 0);
+	memset(elevmap, 0x480, 0);
 	if (seed) {
 		c0 = elevmap[0] = lrange(0x3f, 0xf0);
 		c1 = c0;

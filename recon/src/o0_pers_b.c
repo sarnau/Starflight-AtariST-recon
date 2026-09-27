@@ -22,7 +22,7 @@ extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */
 extern WORD skillok[];		/* D:9DDC */
 
-WORD crew_race_stat(), strlen(), dlgget();
+WORD crew_race_stat(), strlen(), DLGet();
 LONG game_state_get_long();
 BYTE *game_state_ptr(), *crew_race_string();
 VOID prntat(), fillrec(), Tdraw(), DLItem();
@@ -97,7 +97,7 @@ BYTE flag;
 			k = 0x31;
 			do {
 				if (gsdata[k + off] < pers_skill_cap(race, k - 0x31)) {
-					if (flag && dlgget(1, 0x10)) {
+					if (flag && DLGet(1, 0x10)) {
 						DLItem(1, 0x18);
 						skillok[0] = k - 0x30;
 					}

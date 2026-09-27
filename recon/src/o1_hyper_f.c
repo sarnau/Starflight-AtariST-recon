@@ -11,7 +11,7 @@
 #include "sf.h"
 #include "w16_hyper.h"
 
-extern WORD rand(), max16(), abs();
+extern WORD rand(), max(), abs();
 extern UWORD lib_isqrt_long();
 extern BYTE hyper_star_reached(), hyper_flux_entered(), hyper_in_nebula();
 extern WORD hyper_move_ship();

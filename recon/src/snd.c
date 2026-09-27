@@ -49,7 +49,7 @@ WORD notefrq[12] = { 478, 451, 426, 402, 379, 358, 338, 319, 301, 284, 268, 253 
 extern BYTE vblidle;
 VOID snd_mute_all();
 extern WORD notefrq[12];
-VOID snd_sndwreg();
+VOID sndwreg();
 LONG xbios();
 WORD max(), min();
 
@@ -82,7 +82,7 @@ BYTE data;
 BYTE regno;
 {
 	if (vblidle || (ULONG) &data < (ULONG) snd_set_register)
-		snd_sndwreg(regno & 15, data);
+		sndwreg(regno & 15, data);
 	else
 		xbios(0x1c, data, regno);
 }

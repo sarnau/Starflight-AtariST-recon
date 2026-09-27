@@ -41,7 +41,7 @@ VOID comm_update_mood()
 		range = &mood_range[4];
 		break;
 	case 2:
-		if (rnd(100) < 3) {
+		if (rand(100) < 3) {
 			mood = 16;
 			comm_d3a6 = 0;
 			comm_c364 = 0;
@@ -65,7 +65,7 @@ VOID comm_update_mood()
 		range = &mood_range[0];
 		hidecoords(0);
 	}
-	cm_d3a8 = range ? rnd(range[1] - range[0]) + range[0] : 0;
+	cm_d3a8 = range ? rand(range[1] - range[0]) + range[0] : 0;
 	if (mood == 16)
 		for (cur_alien = 1; cur_alien <= 15; cur_alien++)
 			enc_fn_4d6c_o1();
@@ -74,7 +74,7 @@ VOID comm_update_mood()
 VOID comm_change_attitude(delta)
 WORD delta;
 {
-	attitude = min16(max16(attitude + delta, 0), 100);
+	attitude = min(max(attitude + delta, 0), 100);
 	comm_update_mood();
 	if (comm_c366 == 3) {
 		if (mood == 2) {

@@ -72,7 +72,7 @@ WORD comm_thrynn_offer_buy_artifact()
 	if (orbit_tries == count) {
 		orbit_number = cargo_cur_item();
 		name = cargo_cur_name();
-		trade_pay = price = min16(max(cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
+		trade_pay = price = min(max(cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
 		sprintf(buf, thrynn_msg_artifact.fmt, thrynn_msg_artifact.article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
 		    thrynn_msg_artifact.price_suffix[price > 10 ? 1 : 0]);
 		reply_no = 0;
@@ -89,8 +89,8 @@ WORD comm_thrynn_artifact_answer(reply)
 WORD reply;
 {
 	if (reply == 1) {
-		game_03448(1, 6, trade_pay);
-		if (game_033b4(2, orbit_number))
+		cargo_add(1, 6, trade_pay);
+		if (cargo_hold_amount(2, orbit_number))
 			cargo_remove_cur();
 		bridge_draw_status_values(-1);
 	} else

@@ -19,7 +19,7 @@ extern BYTE pers_wide;		/* D:9DDA */
 extern WORD skillok[];		/* D:9DDC */
 
 BYTE inpline();
-WORD dlgrun(), ui_confirm_at();
+WORD dlgrun(), confirm_at();
 LONG game_state_get_long();
 VOID screen_title(), pers_draw_frame(), pers_clear_panel(), dlgnew(), dlgadd(), DLItem(), pers_show_record(), dlgdraw();
 VOID palette_reset(), setshow(), msgopen(), msgcolr(), game_state_set_string(), pers_init_new_crew(), prntat();
@@ -129,7 +129,7 @@ WORD personnel_screen()
 			pers_clear_panel();
 			msgopen(0x2708, 4);
 			msgcolr(-2);
-			if (ui_confirm_at(0x2708, 0x1f48, "Delete this crew member?")) {
+			if (confirm_at(0x2708, 0x1f48, "Delete this crew member?")) {
 				crew_delete_record(pers_cur);
 				if (!gsdata[pers_cur * CR_SIZE + GS_CREW])
 					pers_cur--;

@@ -22,7 +22,7 @@ BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"
 };
 
-WORD dlgget(), strlen(), shipmass(), shipaccel(), cargo_hold_amount();
+WORD DLGet(), strlen(), shipmass(), shipaccel(), cargo_hold_amount();
 LONG game_state_get_long();
 BYTE *game_state_ptr();
 VOID game_state_set_long(), game_state_byte_add(), game_state_set_word(), ship_show_prices(), scrcopy(), setshow();
@@ -35,8 +35,8 @@ WORD item;
 	LONG price;
 	WORD part, cls;
 
-	part = dlgget(2, 0x24);
-	cls = dlgget(9, 0x24);
+	part = DLGet(2, 0x24);
+	cls = DLGet(9, 0x24);
 	if (part <= 1)
 		price = 500;
 	else if (shipbuying)

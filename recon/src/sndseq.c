@@ -64,7 +64,7 @@ BYTE *alloc();
 LONG rhz200();
 WORD tim60s();
 WORD Fread();
-VOID Error(), strcpy(), addext(), fileproc(), snd_note(), snd_set_voice_mode(), snd_keyclick_off(), snd_mute_all();
+VOID Error(), strcpy(), addext(), fileproc(), sndnote(), snd_set_voice_mode(), snd_keyclick_off(), snd_mute_all();
 BYTE sndbusy();
 VOID sndstop(), sndstep(), start_song();
 
@@ -187,7 +187,7 @@ LONG now;
 		if (s->when && s->when <= now) {
 			if (s->state == 0) {
 				if (clickon)
-					snd_note(v, 0, -1);
+					sndnote(v, 0, -1);
 				s->state = 3;
 				s->when++;
 			} else {
@@ -196,7 +196,7 @@ LONG now;
 					switch (ev[0]) {
 					case 0x81:
 						if (clickon && s->state < 3)
-							snd_note(v, 0, -1);
+							sndnote(v, 0, -1);
 						s->state = 3;
 						snd_set_voice_mode(v, ev[1]);
 						break;
@@ -216,13 +216,13 @@ LONG now;
 					}
 					if (ev[0] == 0x80) {
 						if (clickon && s->state < 3)
-							snd_note(v, 0, -1);
+							sndnote(v, 0, -1);
 						s->state = 3;
 					} else {
 						if (s->state != 2 && clickon) {
 							if (s->state < 3)
-								snd_note(v, 0, -1);
-							snd_note(v, ev[0], s->vol);
+								sndnote(v, 0, -1);
+							sndnote(v, ev[0], s->vol);
 						}
 						if (ev[1] & 0x40)
 							s->state = 2;
@@ -236,7 +236,7 @@ LONG now;
 				} else {
 					s->when = 0;
 					if (clickon && s->state < 3)
-						snd_note(v, 0, -1);
+						sndnote(v, 0, -1);
 					s->state = 3;
 					done = -1;
 				}

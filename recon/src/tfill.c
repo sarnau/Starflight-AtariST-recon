@@ -20,9 +20,9 @@ struct tilehdr {
 };
 
 BYTE *Tlocate();
-VOID scalexy(), ui_mouse_hide_rect(), gfx_setplane(), gfx_setdraw(), gfx_patfill(), mouse_show();
-WORD plane_max(), numplan(), min16();
-BYTE getshow();
+VOID scalexy(), mouhide(), setplan(), drwmove(), drwpat(), moudraw();
+WORD pixshft(), numplan(), min();
+BYTE scrback();
 
 VOID Tfill(y1, x1, y2, x2, group, tile)
 WORD y1;
@@ -45,24 +45,24 @@ WORD tile;
 		return;
 	x2 -= x1;
 	y2 -= y1;
-	if (getshow())
-		ui_mouse_hide_rect(y1, x1, y2, x2);
+	if (scrback())
+		mouhide(y1, x1, y2, x2);
 	if (hdr.th_rows > 16) {
-		rows = min16(hdr.th_rows - 16, 16);
+		rows = min(hdr.th_rows - 16, 16);
 		for (plane = 0; plane < numplan(); plane++) {
-			gfx_setplane(plane);
-			gfx_setdraw(y1, x1);
-			gfx_patfill(rows, x2 >> plane_max(), pat + plane * hdr.th_rows * 2, 0);
+			setplan(plane);
+			drwmove(y1, x1);
+			drwpat(rows, x2 >> pixshft(), pat + plane * hdr.th_rows * 2, 0);
 			if (y2 > rows)
-				gfx_patfill(y2 - rows, x2 >> plane_max(), pat + plane * hdr.th_rows * 2 + rows * 2, 0);
+				drwpat(y2 - rows, x2 >> pixshft(), pat + plane * hdr.th_rows * 2 + rows * 2, 0);
 		}
 	} else {
 		for (plane = 0; plane < numplan(); plane++) {
-			gfx_setplane(plane);
-			gfx_setdraw(y1, x1);
-			gfx_patfill(y2, x2 >> plane_max(), pat + plane * 32, 0);
+			setplan(plane);
+			drwmove(y1, x1);
+			drwpat(y2, x2 >> pixshft(), pat + plane * 32, 0);
 		}
 	}
-	if (getshow())
-		mouse_show();
+	if (scrback())
+		moudraw();
 }

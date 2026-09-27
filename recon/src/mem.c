@@ -38,8 +38,8 @@ WORD grpnum;
 BYTE *grpend;
 
 BYTE *alloc();
-VOID Error(), getfilename(), strcpy(), memmove_src2dest(), memset_n(), fileproc();
-WORD streqi(), memchr();
+VOID Error(), getfilename(), strcpy(), memmove_src2dest(), memset(), fileproc();
+WORD stricmp(), memchr();
 WORD Fread();
 BYTE grppurg();
 VOID grpdel(), grpdrop();
@@ -94,8 +94,8 @@ WORD pages;
 	LONG size;
 
 	grpnum = 0;
-	memset_n(grpslot, sizeof(grpslot), -1);
-	memset_n(grpname, sizeof(grpname), 0);
+	memset(grpslot, sizeof(grpslot), -1);
+	memset(grpname, sizeof(grpname), 0);
 	size = lmin(lmax((LONG) pages << 10, (LONG) &size - (LONG) alloc(0) - 6144), 400000L);
 	base = lalloc(size);
 	grpend = base + size;
@@ -123,7 +123,7 @@ WORD group;
 	if (grpslot[group] >= 0)
 		Error("Group %d in use for '%s'", group, grpname[grpslot[group]]);
 	for (i = 0; i < grpnum; i++) {
-		if (streqi(grpname[i], fname)) {
+		if (stricmp(grpname[i], fname)) {
 			grpslot[group] = i;
 			memmove_src2dest(grplru, grplru + 1, memchr(grplru, grpnum, i));
 			grplru[0] = i;
@@ -193,12 +193,12 @@ BYTE *name;
 
 	if (!name) {
 		grpnum = 0;
-		memset_n(grpslot, 16, -1);
+		memset(grpslot, 16, -1);
 	} else {
 		getfilename(name, fname);
 		fname[13] = 0;
 		for (i = 0; i < grpnum; i++)
-			if (streqi(grpname[i], fname))
+			if (stricmp(grpname[i], fname))
 				grpdel(i--);
 	}
 }

@@ -10,31 +10,31 @@
 #include "sf.h"
 #include "w19_creature.h"
 
-WORD streqi();
+WORD stricmp();
 
 BYTE *creature_animal_covering(s, n)
 struct species *s;
 BYTE n;
 {
-	if (streqi(s->sp_cover, " scales")) {
+	if (stricmp(s->sp_cover, " scales")) {
 		if (s->sp_size > 3)
 			return " dinosaur-like";
-		if (streqi(s->sp_18, " shell"))
+		if (stricmp(s->sp_18, " shell"))
 			return " turtle-like";
 		return " reptilian";
 	}
-	if (streqi(s->sp_cover, " feathery") && streqi(s->sp_1c, " wing"))
+	if (stricmp(s->sp_cover, " feathery") && stricmp(s->sp_1c, " wing"))
 		return " bird-like";
-	if (streqi(s->sp_10, " mucousy")) {
-		if (streqi(s->sp_18, " shell"))
+	if (stricmp(s->sp_10, " mucousy")) {
+		if (stricmp(s->sp_18, " shell"))
 			return " snail-like";
 		return " slug-like";
 	}
-	if (streqi(s->sp_cover, " fur")) {
+	if (stricmp(s->sp_cover, " fur")) {
 		if (s->sp_size < 3)
 			return " rodent-like";
-		if (streqi(s->sp_22, " leg") && (s->sp_2e == 3 || s->sp_2e == 4)) {
-			if (streqi(s->sp_3e, " thick") || streqi(s->sp_3e, " squat"))
+		if (stricmp(s->sp_22, " leg") && (s->sp_2e == 3 || s->sp_2e == 4)) {
+			if (stricmp(s->sp_3e, " thick") || stricmp(s->sp_3e, " squat"))
 				return " bear-like";
 			if (n > 8)
 				return " antelope-like";

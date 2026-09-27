@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 480 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 71 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -128,7 +128,11 @@ compiled size of otherwise-untouched files silently changed. Restricting to same
 cross-file inconsistency, at the cost of leaving header-declared names aliased (240 of the ~1,380 entries moved to source this
 way; `bssnames.py --plan` lists what is left and why).
 
-**Header-declared names (retried properly, still unsafe).** `bssnames.py --auto-headers` revisits the ones left aliased: for each
+**Header-declared names (RETRACTED — the verification was broken, see "The sweep" below).** What follows is kept as the record
+of what was believed, but its result is an artifact: `bssnames.relink_ok()` ran `relink.sh` with `RELINK_NOGEN=1` inherited
+from this very process (`prep.py`/`symmap.py` set it on import), which leaves `bssmaster` out of the link, so no candidate could
+ever come out identical. The `dummies()` explanation below was a rationalisation of that false negative. The earlier
+array/scalar observation above was made with the same tool and is unconfirmed for the same reason. `bssnames.py --auto-headers` revisits the ones left aliased: for each
 name a shared header declares, it requires every module that needs a rename to want the same target, cross-checks every *other*
 includer's own compiled references against `refs.json` (not just textual presence, so a module that never needed an alias but
 uses the identical spelling for a genuinely different address is caught too) — and even then does not trust the analysis: it
@@ -199,25 +203,30 @@ both aliases disappear — no union needed. Confirmed byte-identical; `aliases.j
 (`o1_enc_vessels.c` still declares `vbuf` as `struct vrec *` against `o1_comm_talk.c`'s `BYTE vbuf[8]` — a type
 difference across two files' declarations of the same address, harmless to the linker, not an alias.)
 
-**Header-declared function names (retried properly, still unsafe).** `codenames.py --auto-headers` reuses `bssnames.py`'s
-`verify_header_renames()` unchanged (it is generic over what "declared" and "canonical" mean) with the function-name equivalent
-of the earlier static checks: a candidate needs `extern TYPE name();` for the same spelling in a shared header, every module
-wanting a rename for it agreeing on the same target function, and every *other* includer's own compiled calls under that literal
-name (checked against `refs.json`, not just textual presence) already resolving to that same function. 86 candidates passed every
-static check — none of them the `gs_post`/`capt_slot` array-vs-scalar shape (that was specific to data); the concern here was
-purely the `relink.py dummies` placeholder-merging failure mode already root-caused for BSS names, which applies just the same to
-an undefined function name (`bsr` to a still-unresolved symbol gets exactly the same one-placeholder-per-distinct-name treatment
-as an unresolved data reference). Run against the tree, verifying each with a full relink exactly as before: of the 86, **52 were
-tried before the run was stopped by request, all 52 reverted, 0 kept** — the same failure, every time, as the 39/39 for BSS names.
-The remaining 34 were not tried, but there is no reason to expect a different outcome: nothing distinguishes them from the 52
-already checked, and the mechanism that keeps failing (a header-shared spelling is, by definition, independently referenced by
-more than one module, which is exactly what triggers the dummy-merge) applies equally to all 86. Header-declared names — data or
-function — are being left aliased; `codenames.py --plan-headers` still lists the candidates for reference.
+**The sweep: every function alias is gone (done).** `codenames.py --auto-headers` had "shown" header-declared function names
+unsafe too (0 of 52 tried) — the same broken verification as above, it reuses `bssnames.relink_ok()`. `tools/funcsweep.py`
+redoes it properly: each old function name is renamed consistently in EVERY file the build sees (all of `src/*.c`, `src/*.h`,
+`include/*.h`; not inside comments or string literals), which is simply what the source would say had the worker known the
+right name. A candidate needs one canonical target, the old name defined by no module, and every compiled reference under it
+(`refs.json`, all modules) resolving to that target. Batches of 12 are applied to the tree and kept only if a full `relink.sh`
+— run with a scrubbed environment — gives all four files IDENTICAL, 0 build failures, 0 differing bytes, 0 undefined symbols;
+a failing batch is reverted and bisected. **207 of 207 names kept, 0 failed.** The 7 whose old name IS defined by some module
+(a caller using the wrong existing function: `Tdim` for `Tdraw` in three bridge modules, `Tlocate`/`grpload`/`grpfree` for the
+`btx_*` functions in `o0_opsmsg`, `grpwrit` for `grpload`, `nullproc` for the overlay's `nullproc_o2`, `ov1_0f87c` for
+`sysinit_o1`) were renamed only in their callers (and `w10_ext.h`), also byte-identical. `aliases.json`: 480 → 71, all data;
+the probe link's placeholders for undefined names: 646 → 439 — a merge of two undefined names into one changes nothing.
+Two things surfaced: `main.c` had called the overlay entry `ov0_start()` but passed it to `ovl_unload` as data (`ovl0stub[]`),
+two spellings of one symbol; one spelling means one declaration, the function, and `ovunload(ovl0_load_trigger)` compiles to
+`pea f(pc)`, which `ln` rewrites to the jump-table stub `pea d(a4)` exactly as it does a cross-segment `jsr` — the original
+passed the function. `verify.py`, linking a module on its own with every external in one segment, now masks that `pea`/`lea`
+of an external function like it masks a call. `verify.py --all`: 325 modules, 0 mismatches; no new compiler diagnostics.
+The 71 data aliases are header-declared data names: not yet retried with the fixed verification.
 
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
 `prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
-`bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+`bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `funcsweep.py` (every
+function name, verified batch by batch), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

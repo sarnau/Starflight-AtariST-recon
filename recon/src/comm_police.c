@@ -44,8 +44,8 @@ WORD reply;
 {
 	if (reply == 1) {
 		tw_clear();
-		ov1_097be("CREW ARRESTED.");
-		ov1_097be("GAME OVER.");
+		cm_expand("CREW ARRESTED.");
+		cm_expand("GAME OVER.");
 		bridge_request_options();
 	}
 	comm_alien_say(0L);
@@ -55,17 +55,17 @@ WORD reply;
 
 VOID comm_police_security_check()
 {
-	ov1_07128();
-	ov1_073a0(1);
-	ov1_097be(police_msg_code.challenge);
+	comm_select_alien_side();
+	comm_print_speaker_header(1);
+	cm_expand(police_msg_code.challenge);
 	ticwait(25);
 	comm_state = 2;
 	if (seccheck()) {
-		ov1_073a0(1);
-		ov1_097be(police_msg_code.ok);
+		comm_print_speaker_header(1);
+		cm_expand(police_msg_code.ok);
 		ticwait(25);
 		comm_state = 3;
-		ov1_0709c(-1);
+		comm_set_ended(-1);
 		attitude = 0;
 		comm_vessel[4] = 0;
 		comm_posture = 2;

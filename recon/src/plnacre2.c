@@ -18,7 +18,7 @@ extern UBYTE *acregrid;		/* D:932C */
 extern UBYTE elevmap[];		/* D:BEB2 */
 extern WORD planseed;		/* D:932A */
 
-VOID lsrand(), memset_n(), seedacre(), acreedges(), acrefill(), acrestore(), pos_to_acre();
+VOID lsrand(), memset(), seedacre(), acreedges(), acrefill(), acrestore(), posacre();
 VOID acregenerate(), acreblock();
 
 VOID acregenerate(buf, py, px)
@@ -28,7 +28,7 @@ WORD py, px;
 	WORD c0, c1, c2, c3, row, col, col2, row2;
 
 	acregrid = buf;
-	pos_to_acre(py, px, &row, &col);
+	posacre(py, px, &row, &col);
 	row2 = row + 1;
 	if (row < 0) {
 		row = 0;
@@ -64,7 +64,7 @@ WORD seed, py, px, slot;
 	lsrand(seed);
 	px = px / 0x18 * 0x18;
 	py = py / 0x30 * 0x30;
-	memset_n(buf, 0x4c9, 0);
+	memset(buf, 0x4c9, 0);
 	acregenerate(buf, py, px);
 	acrestore(buf, slot);
 }

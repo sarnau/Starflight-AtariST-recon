@@ -22,7 +22,7 @@ WORD stricmp();
 VOID Error();
 struct species *creature_species_ptr();
 WORD hyper_dist_from_origin();
-BYTE eco_niche_test_a886();
+BYTE niche_test();
 
 WORD creature_shape_to_index(s)
 BYTE *s;
@@ -95,7 +95,7 @@ WORD i;
 
 	sp = creature_species_ptr(i);
 	if (!sp->sp_body || !*sp->sp_body) {
-		if (!(stricmp(sp->sp_shape, " bilateral") && eco_niche_test_a886((UBYTE) sp->sp_niche)))
+		if (!(stricmp(sp->sp_shape, " bilateral") && niche_test((UBYTE) sp->sp_niche)))
 			return creature_shape_to_index(sp->sp_shape);
 		return 14;
 	}

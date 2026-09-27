@@ -12,14 +12,13 @@
 #include "w7_gs.h"
 
 extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
-extern BYTE ovl0stub[], ovl1stub[], ovl2stub[];	/* D:075C, D:0774, D:0A9C: first overlay entry stub of each overlay */
 
 VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), abtwait(), TLoad(), Tfree(), msgcur(), Tmouse(), moudraw();
-VOID sndstop(), systerm(), Pterm_exit(), dlgnop(), gamedone();
-VOID ov0_start(), ov0_intro(), ov1_start(), ov2_start();
-VOID arena_init(), ovl_unload(), save_clear_state(), timers_clear(), cargo_init_holds(), encload(), setstate();
-VOID hook_2f76(), hook_6bf6();
-WORD menu_options(), ov0_starport(), bridge_main(), tv_handler();
+VOID sndstop(), systerm(), Pterm(), dlgterm(), grpterm();
+VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
+VOID arena_init(), ovunload(), save_clear_state(), timers_clear(), cargo_init_holds(), encload(), setstate();
+VOID game_noop_hook(), game_noop_hook_6bf6();
+WORD menu_options(), starport_main_loop(), bridge_main(), tv_handler();
 
 main(argc, argv)
 WORD argc;
@@ -34,10 +33,10 @@ BYTE **argv;
 	grpinit(58);
 	dlginit();
 	arena_init("main");
-	ov0_start();
-	ov0_intro();
+	ovl0_load_trigger();
+	intro_screens();
 	abtwait();
-	ovl_unload(ovl0stub);
+	ovunload(ovl0_load_trigger);
 	TLoad('A', "always", 0);
 	save_clear_state();
 	timers_clear();
@@ -61,17 +60,17 @@ BYTE **argv;
 			break;
 		case 1:
 		case 4:
-			ov0_start();
-			next = ov0_starport(prev, state);
-			ovl_unload(ovl0stub);
+			ovl0_load_trigger();
+			next = starport_main_loop(prev, state);
+			ovunload(ovl0_load_trigger);
 			state = 1;
 			break;
 		case 2:
 		case 5:
 			gs_mode = 2;
-			ov1_start();
+			ovl1_load_trigger();
 			next = bridge_main(prev, state == 5);
-			ovl_unload(ovl1stub);
+			ovunload(ovl1_load_trigger);
 			if (next > 7) {
 				state = 0;
 				next -= 7;
@@ -80,9 +79,9 @@ BYTE **argv;
 		case 3:
 		case 6:
 			gs_mode = 3;
-			ov2_start();
+			ovl2();
 			next = tv_handler(prev, state == 6);
-			ovl_unload(ovl2stub);
+			ovunload(ovl2);
 			if (next > 7) {
 				state = 0;
 				next -= 7;
@@ -93,11 +92,11 @@ BYTE **argv;
 		state = next;
 	} while (state >= 0);
 	Tfree(0);
-	hook_2f76();
-	hook_6bf6();
-	dlgnop();
-	gamedone();
+	game_noop_hook();
+	game_noop_hook_6bf6();
+	dlgterm();
+	grpterm();
 	sndstop();
 	systerm();
-	Pterm_exit(0);
+	Pterm(0);
 }

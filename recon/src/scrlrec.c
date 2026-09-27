@@ -14,7 +14,7 @@
 
 extern WORD linewds;
 extern char *drawadr;
-VOID scalexy(), scalewh(), setplane(), setdraw(), mouhide(), moudraw(), cpyrect(), fillrec();
+VOID scalexy(), scalrel(), setplan(), drwmove(), mouhide(), moudraw(), cpyrect(), fillrec();
 
 VOID scrlrec(y1, x1, y2, x2, dy, dx, color)
 WORD y1;
@@ -34,7 +34,7 @@ WORD color;
 
 	scalexy(y1, x1, &y1, &x1);
 	scalexy(y2, x2, &y2, &x2);
-	scalewh(y1, x1, dy, dx, &dy, &dx);
+	scalrel(y1, x1, dy, dx, &dy, &dx);
 	dy -= y1;
 	dx -= x1;
 	x1 &= ~7;
@@ -48,21 +48,21 @@ WORD color;
 		dstx = x1 - dx;
 		wds = (x2 - dstx) >> 3;
 	}
-	setplane(0);
+	setplan(0);
 	mouhide(y1, x1, y2, x2);
 	if (dy > 0) {
 		sy = y1 + dy;
 		dsty = y1;
-		setdraw(sy, sx);
+		drwmove(sy, sx);
 		src = drawadr;
-		setdraw(dsty, dstx);
+		drwmove(dsty, dstx);
 		cpyrect(src, drawadr, y2 - sy, wds, linewds);
 	} else {
 		sy = y2 + dy - 1;
 		dsty = y2 - 1;
-		setdraw(sy, sx);
+		drwmove(sy, sx);
 		src = drawadr;
-		setdraw(dsty, dstx);
+		drwmove(dsty, dstx);
 		cpyrect(src, drawadr, sy - y1 + 1, wds, -linewds);
 	}
 	moudraw();

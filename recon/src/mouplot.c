@@ -21,7 +21,7 @@ extern WORD gmsavey, gmsavex, gmdrawn, gmsvcnt;
 extern UWORD gmsvofs;
 extern BYTE gmouse[516];
 extern BYTE gmimage[256];
-BYTE getshow();
+BYTE scrback();
 WORD scrhigh(), scrwide();
 
 VOID moudsp(front, src)
@@ -32,7 +32,7 @@ register LONG *src;
 	register LONG *dp;
 	register WORD n;
 
-	if (getshow())
+	if (scrback())
 		base = front ? scrdraw : scralt;
 	else
 		base = front ? scralt : scrdraw;
@@ -108,7 +108,7 @@ BYTE front;
 		lmask = 0;
 	else
 		lmask = -1;
-	if (getshow())
+	if (scrback())
 		sv = front ? scrdraw : scralt;
 	else
 		sv = front ? scralt : scrdraw;

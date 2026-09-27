@@ -61,6 +61,6 @@ extern struct arec *player_rec;	/* D:D400 */
 extern struct arec *cur_speaker;	/* D:D404 */
 extern struct plist *player_list, *alien_list, *cur_list;	/* D:D408, D:D40C, D:D410 */
 extern WORD end_code;		/* D:5236 */
-extern WORD rnd(), max16(), min16();
-extern VOID msg_printf();
+extern WORD rand(), max(), min();
+extern VOID tw_printf();
 #endif

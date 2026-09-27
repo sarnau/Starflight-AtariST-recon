@@ -27,8 +27,8 @@ extern WORD winy, winx;		/* D:916C, D:916E window origin (in 4-unit steps) */
 extern WORD prompty, promptx;	/* D:9266, D:9268 */
 extern BYTE yesno;		/* D:0CA8 last answer */
 
-VOID setshow(), abtwait(), Tmouse(), bonk(), unscale(), prntat(), txt_printf(), txt_reset_line_count(), msgclose();
-BYTE kbd_stat(), mouschk(), getshow();
+VOID setshow(), abtwait(), Tmouse(), bonk(), unscale(), prntat(), tw_printf(), tw_reset_line_count(), msgclose();
+BYTE kbd_stat(), mouschk(), scrback();
 WORD keyget(), tolower(), strlen();
 
 VOID tw_setcursor(r, c)
@@ -113,18 +113,18 @@ WORD args;
 {
 	BYTE shown, r;
 
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
 	if (fmt)
-		txt_printf("%r", fmt, &args);
-	txt_reset_line_count();
+		tw_printf("%r", fmt, &args);
+	tw_reset_line_count();
 	prompt_pos(twrow * 4 + winy, twcol * 4 + winx);
 	r = yesno_input(0L);
 	if (r)
-		txt_printf(" Yes\n");
+		tw_printf(" Yes\n");
 	else
-		txt_printf(" No\n");
-	txt_reset_line_count();
+		tw_printf(" No\n");
+	tw_reset_line_count();
 	msgclose();
 	setshow(shown);
 	return r;
@@ -136,7 +136,7 @@ BYTE *s;
 {
 	BYTE shown, r;
 
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
 	if (s)
 		prntat(y, x, -2, "%s", s);

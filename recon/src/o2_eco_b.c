@@ -20,10 +20,10 @@
 
 extern WORD ngroup_a, ngroup_b, gsize_a, gsize_b, gnum_b, gnum_a;
 
-struct zlife *getzlife();
-struct zenv *getzenv();
-WORD rand2(), max16(), min16();
-BYTE eco_niche_test_a886();
+struct zlife *creature_class_ptr();
+struct zenv *creature_class_aux_ptr();
+WORD rand2(), max(), min();
+BYTE niche_test();
 VOID eco_seed_capacity(), eco_roll_flags_all(), eco_assign_all_levels();
 
 WORD eco_sum_capacity(n)
@@ -35,8 +35,8 @@ BYTE n;
 
 	sum = 0;
 	for (i = 0; i < n; i++) {
-		a = getzenv(i);
-		sum = max16(sum, a->ze_cap);
+		a = creature_class_aux_ptr(i);
+		sum = max(sum, a->ze_cap);
 	}
 	return sum;
 }
@@ -48,13 +48,13 @@ WORD total;
 		if (total > 80)
 			gsize_a = rand2(3) + 2;
 		else
-			gsize_a = rand2(max16(total / 15, 1)) + 2;
+			gsize_a = rand2(max(total / 15, 1)) + 2;
 	}
 	if (ngroup_b) {
 		if (total > 80)
 			gsize_b = rand2(3) + 2;
 		else
-			gsize_b = rand2(max16(total / 15, 1)) + 2;
+			gsize_b = rand2(max(total / 15, 1)) + 2;
 	}
 }
 
@@ -75,13 +75,13 @@ BYTE n;
 	struct zenv *a;
 
 	for (i = 0; i < n; i++) {
-		a = getzenv(i);
-		z = getzlife(i);
+		a = creature_class_aux_ptr(i);
+		z = creature_class_ptr(i);
 		if (z->zl_pop > 0) {
 			for (j = 0; j <= 7; j++) {
 				bits = z->zl_slot[j];
 				if (bits & 0xe) {
-					m = min16(a->ze_cap / 10, 5);
+					m = min(a->ze_cap / 10, 5);
 					z->zl_cnt[j] = rand2(m) + 1;
 				} else
 					z->zl_cnt[j] = 0;
@@ -110,14 +110,14 @@ BYTE n;
 	struct zenv *a;
 
 	for (i = 0; i < n; i++) {
-		a = getzenv(i);
-		b = getzlife(i);
+		a = creature_class_aux_ptr(i);
+		b = creature_class_ptr(i);
 		if (b->zl_pop > 0) {
 			cnt = eco_sum_slot_counts(b);
 			if (cnt == 0)
 				b->zl_nspec = 0;
 			else {
-				m = min16(a->ze_cap, 40);
+				m = min(a->ze_cap, 40);
 				if (cnt >= m)
 					t = cnt;
 				else
@@ -135,13 +135,13 @@ BYTE n;
 	struct zlife *z;
 
 	for (lev = 0; lev < n; lev++) {
-		z = getzlife(lev);
+		z = creature_class_ptr(lev);
 		if (z->zl_pop > 0) {
 			z->zl_fa = 0;
 			for (j = 0; j <= 7; j++) {
 				bits = z->zl_slot[j] & 0xe;
 				if (bits) {
-					if (eco_niche_test_a886(bits)) {
+					if (niche_test(bits)) {
 						z->zl_tot10 += z->zl_cnt[j];
 						z->zl_tote += z->zl_cnt[j];
 					} else {
@@ -176,7 +176,7 @@ BYTE n;
 	se = 0;
 	sf = 0;
 	for (i = 0; i < n; i++) {
-		z = getzlife(i);
+		z = creature_class_ptr(i);
 		sf += z->zl_totf;
 		se += z->zl_tote;
 	}
@@ -222,7 +222,7 @@ BYTE nz;
 
 	do {
 		zone = rand2(nz);
-		z = getzlife(zone);
+		z = creature_class_ptr(zone);
 		if (flag) {
 			if (z->zl_tot11)
 				slot = eco_pick_slot(flag, z);

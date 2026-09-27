@@ -20,13 +20,13 @@
 
 WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
-BYTE *Tlocate();
-WORD group_fetch(), isdigit(), atoi(), dlgget(), dlgrun();
+BYTE *btx_text();
+WORD btx_size(), isdigit(), atoi(), DLGet(), dlgrun();
 BYTE kbchk(), kbd_stat();
 WORD keyget();
-VOID DLItem(), dlgeach(), dlgdraw(), dlgnew(), dlgadd(), Tmouse(), msg_puts(), msg_printf(), kbtime();
-VOID txt_mark_line(), txt_reset_line_count(), abtwait(), date_decode(), screen_title(), palette_reset();
-VOID txt_window_init(), grpload(), grpfree(), msgclose(), ui_noop(), setshow(), prntat();
+VOID DLItem(), dlgeach(), dlgdraw(), dlgnew(), dlgadd(), Tmouse(), tw_puts(), tw_printf(), kbtime();
+VOID tw_rule(), tw_reset_line_count(), abtwait(), date_decode(), screen_title(), palette_reset();
+VOID tw_init(), btx_load(), btx_release(), msgclose(), tw_noop(), setshow(), prntat();
 
 WORD ops_find_prev_header();
 WORD ops_print_message();
@@ -46,7 +46,7 @@ WORD n;
 
 	while (n > 0) {
 		n--;
-		Tlocate(8, n, buf);
+		btx_text(8, n, buf);
 		if (isdigit(buf[0]))
 			break;
 	}
@@ -61,34 +61,34 @@ WORD n;
 	BYTE key;
 	BYTE more;
 
-	held = dlgget(3, 0x10);
+	held = DLGet(3, 0x10);
 	dlgeach(1, 4, 0x10);
 	Tmouse(0, 3);
 	if (ops_curmsg < 0 || held)
-		txt_mark_line();
+		tw_rule();
 	ops_curmsg = n;
 	more = -1;
-	while (n < group_fetch(8)) {
-		Tlocate(8, n, buf);
+	while (n < btx_size(8)) {
+		btx_text(8, n, buf);
 		if (n != ops_curmsg && isdigit(buf[0]))
 			break;
 		if (more) {
-			msg_puts(buf);
+			tw_puts(buf);
 			kbtime(5);
 		}
 		if (kbchk()) {
-			txt_reset_line_count();
+			tw_reset_line_count();
 			if (kbd_stat()) {
 				if ((key = keyget()) == 0x1b) {
 					more = 0;
-					msg_printf("   *** Cancelled ***\n");
+					tw_printf("   *** Cancelled ***\n");
 				}
 			}
 		}
 		abtwait();
 		n++;
 	}
-	txt_mark_line();
+	tw_rule();
 	return n;
 }
 
@@ -127,8 +127,8 @@ VOID ops_update_buttons()
 	ops_set_item_disabled(1, flag);
 	flag = (ops_curmsg < 0) ? 1 : 0;
 	ops_set_item_disabled(2, flag);
-	if (idx < group_fetch(8)) {
-		Tlocate(8, idx, buf);
+	if (idx < btx_size(8)) {
+		btx_text(8, idx, buf);
 		buf[2] = 0;
 		buf[5] = 0;
 		buf[10] = 0;
@@ -145,8 +145,8 @@ VOID ops_update_buttons()
 	ops_set_item_disabled(3, flag);
 	ops_set_item_disabled(4, 0);
 	if (flag && ops_curmsg >= 0)
-		msg_printf("   *** End of Messages ***\n");
-	txt_reset_line_count();
+		tw_printf("   *** End of Messages ***\n");
+	tw_reset_line_count();
 }
 
 WORD ops_messages_screen()
@@ -157,8 +157,8 @@ WORD ops_messages_screen()
 	date_decode(-1, &y, &m, &d);
 	prntat(0x1f41, 0x2ee4, 0x60, "%02d-%02d-%04d", d, m, y);
 	palette_reset();
-	txt_window_init(0x1f4e, 0x1f44, 0x12, 0x26, 1, 0);
-	grpload(0x41, "optext", 8);
+	tw_init(0x1f4e, 0x1f44, 0x12, 0x26, 1, 0);
+	btx_load(0x41, "optext", 8);
 	dlgnew();
 	dlgadd(DI_BUTTON, 0x1f48, 0x2e90, (BYTE *) 0,
 	    DA_IMG, 0x34, DA_KEY, '#', DS_EXIT, DS_CLOSE,
@@ -169,8 +169,8 @@ WORD ops_messages_screen()
 	    0);
 	ops_curmsg = -1;
 	ops_update_buttons();
-	if (dlgget(3, 0x10))
-		msg_printf("   There are no new messages.\n");
+	if (DLGet(3, 0x10))
+		tw_printf("   There are no new messages.\n");
 	else {
 		setshow(-1);
 		dlgeach(1, 4, 0x10);
@@ -178,8 +178,8 @@ WORD ops_messages_screen()
 		ops_next_cb();
 	}
 	r = dlgrun(0L, 0L);
-	grpfree(8);
-	ui_noop();
+	btx_release(8);
+	tw_noop();
 	msgclose();
 	return r;
 }

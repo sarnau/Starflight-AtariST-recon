@@ -28,7 +28,7 @@ BYTE *group_get_ptr();
 LONG Fsize();
 WORD Fread();
 VOID Error(), fileproc(), memmove_src2dest();
-VOID scrclip(), scrnoclip(), scrsvclip(), scrrect(), scrrsclip();
+VOID setclip(), scrfull(), savrect(), scrrect(), resrect();
 
 extern LONG toffset[8][97];
 
@@ -119,24 +119,24 @@ VOID Ttable()
 VOID Tclip(a, b, c, d)
 WORD a, b, c, d;
 {
-	scrclip(a, b, c, d);
+	setclip(a, b, c, d);
 }
 
 VOID Tnoclip()
 {
-	scrnoclip();
+	scrfull();
 }
 
 VOID Tsvclip(a, b, c, d)
 WORD a, b, c, d;
 {
-	scrsvclip();
+	savrect();
 	scrrect(a, b, c, d);
 }
 
 VOID Trsclip()
 {
-	scrrsclip();
+	resrect();
 }
 
 VOID Tsetmap(map)

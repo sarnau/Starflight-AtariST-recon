@@ -20,8 +20,8 @@ struct pt {
 
 extern WORD clipbot;	/* D:C374 */
 
-VOID scalexy(), order_pair(), gfx_edge_trace(), drwline();
-WORD gfx_fill_scanlines(), min16(), max16();
+VOID scalexy(), lib_order_pair(), gfx_edge_trace(), drwline();
+WORD gfx_fill_scanlines(), min(), max();
 
 VOID filltri(y0, x0, y1, x1, y2, x2, colour)
 WORD y0, x0, y1, x1, y2, x2, colour;
@@ -45,30 +45,30 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 	if (y0 < y1) {
 		if (y0 < y2) {
 			a = 0;
-			order_pair(x1, x2, 1, 2, &c, &b);
+			lib_order_pair(x1, x2, 1, 2, &c, &b);
 		} else if (y2 < y0) {
 			a = 2;
-			order_pair(x0, x1, 0, 1, &c, &b);
+			lib_order_pair(x0, x1, 0, 1, &c, &b);
 		} else {
-			order_pair(y0, y2, 0, 2, &a, &b);
+			lib_order_pair(y0, y2, 0, 2, &a, &b);
 			c = 1;
 		}
 	} else if (y1 < y0) {
 		if (y1 < y2) {
 			a = 1;
-			order_pair(x0, x2, 0, 2, &c, &b);
+			lib_order_pair(x0, x2, 0, 2, &c, &b);
 		} else if (y2 < y1) {
 			a = 2;
-			order_pair(x0, x1, 0, 1, &c, &b);
+			lib_order_pair(x0, x1, 0, 1, &c, &b);
 		} else {
-			order_pair(y2, y1, 2, 1, &a, &b);
+			lib_order_pair(y2, y1, 2, 1, &a, &b);
 			c = 0;
 		}
 	} else if (y2 < y0) {
 		a = 2;
-		order_pair(y1, y0, 1, 0, &b, &c);
+		lib_order_pair(y1, y0, 1, 0, &b, &c);
 	} else {
-		order_pair(y1, y0, 1, 0, &a, &b);
+		lib_order_pair(y1, y0, 1, 0, &a, &b);
 		c = 2;
 	}
 	if (p[a].y != p[b].y) {
@@ -111,7 +111,7 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 		pc = p + c;
 		if (ya == yb) {
 			if (yb == yc) {
-				drwline(ya, min16(min16(x0, x1), x2), ya, max16(max16(x0, x1), x2), colour);
+				drwline(ya, min(min(x0, x1), x2), ya, max(max(x0, x1), x2), colour);
 			} else {
 				gfx_edge_trace(-1, left, pa, pc, -1);
 				gfx_edge_trace(0, right, pb, pc, -1);

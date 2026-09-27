@@ -32,7 +32,7 @@ BYTE slot;
 	py = aliens[0].al_y;
 	x = aliens[slot].al_x;
 	y = aliens[slot].al_y;
-	return max16(abs16(x - px), abs16(y - py));
+	return max(abs(x - px), abs(y - py));
 }
 
 WORD combat_cmp_sign(a, b)
@@ -75,21 +75,21 @@ VOID combat_shot_step_vector()
 
 	dx = shots[cur_shot].sh_tx - shots[cur_shot].sh_x;
 	dy = shots[cur_shot].sh_ty - shots[cur_shot].sh_y;
-	if (abs16(dx) > abs16(dy * 2)) {
-		sx = dx / abs16(dx);
+	if (abs(dx) > abs(dy * 2)) {
+		sx = dx / abs(dx);
 		sy = 0;
-	} else if (abs16(dy) > abs16(dx * 2)) {
+	} else if (abs(dy) > abs(dx * 2)) {
 		sx = 0;
-		sy = dy / abs16(dy);
+		sy = dy / abs(dy);
 	} else {
-		sx = dx ? dx / abs16(dx) : 0;
-		sy = dy ? dy / abs16(dy) : 0;
+		sx = dx ? dx / abs(dx) : 0;
+		sy = dy ? dy / abs(dy) : 0;
 	}
 	sx = shots[cur_shot].sh_speed * sx / 3;
 	sy = shots[cur_shot].sh_speed * sy / 3;
-	if (abs16(dx) <= shots[cur_shot].sh_speed / 3)
+	if (abs(dx) <= shots[cur_shot].sh_speed / 3)
 		sx = dx;
-	if (abs16(dy) <= shots[cur_shot].sh_speed / 3)
+	if (abs(dy) <= shots[cur_shot].sh_speed / 3)
 		sy = dy;
 	shots[cur_shot].sh_sx = sx;
 	shots[cur_shot].sh_sy = sy;
@@ -158,7 +158,7 @@ VOID combat_delete_projectile()
 WORD combat_dist(x1, y1, x2, y2)
 WORD x1, y1, x2, y2;
 {
-	return max16(abs16(x2 - x1), abs16(y2 - y1));
+	return max(abs(x2 - x1), abs(y2 - y1));
 }
 
 VOID combat_shot_explode()

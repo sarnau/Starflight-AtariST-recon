@@ -31,13 +31,13 @@ BYTE creature_stamina_depleted(), creature_obj_is_idle(), creature_species_can_f
 BYTE creature_species_niche_bit1(), creature_roll_move(), creature_roll_move_b(), creature_roll_flee(), creature_roll_10pct();
 BYTE creature_roll_10pct_b(), creature_notices_tv(), creature_within3_of_tv(), creature_adjacent_to_tv();
 BYTE creature_species_aggressive(), tv_shot_is_laser(), creature_obj_flag_bit0(), creature_obj_flag_bit1(), creature_obj_flag_bit4();
-BYTE creature_at_map_edge(), planet_cell_is_land(), game_010c6(), game_026a8();
-BYTE *game_06d08();
-WORD creature_attack_rounds(), creature_attack_strength(), ov2_0c6ac(), abs16(), min16(), max16();
+BYTE creature_at_map_edge(), planet_cell_is_land(), check_abort(), crew_race_stat();
+BYTE *game_state_ptr();
+WORD creature_attack_rounds(), creature_attack_strength(), crew_random_slot_offset(), abs(), min(), max();
 VOID creature_msg_attacking(), creature_msg_misses(), creature_kill(), creature_hp_decrease(), creature_stamina_decrease();
 VOID creature_stamina_regen(), creature_mood_increase(), creature_mood_decrease(), creature_approach_step();
 VOID creature_flee_step(), creature_wander_step(), creature_set_mode0(), creature_set_mode1(), creature_set_mode2();
-VOID creature_obj_clear_busy(), msg_printf(), game_07d0c(), ov2_0c914();
+VOID creature_obj_clear_busy(), tw_printf(), crew_fill_vacant_posts(), crew_check_all_dead();
 VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wake(), creature_ai_set_mode();
 BYTE creature_ai_aggressive(), creature_attack_hit_test();
 VOID creature_kill_if_hp_zero();
@@ -57,26 +57,26 @@ VOID creature_attack_crew()
 	if (planet_cell_is_land(crc, crr))
 		creature_set_mode0();
 	rounds = creature_attack_rounds();
-	for (k = 1; k <= rounds && !game_010c6(3); k++) {
-		crew = ov2_0c6ac();
+	for (k = 1; k <= rounds && !check_abort(3); k++) {
+		crew = crew_random_slot_offset();
 		if (creature_attack_hit_test()) {
 			if (!attacked) {
-				creature_msg_attacking(cursp, game_06d08(*(WORD *) (gsdata + crew) + 0x22));
+				creature_msg_attacking(cursp, game_state_ptr(*(WORD *) (gsdata + crew) + 0x22));
 				attacked = -1;
 			}
-			dmg = game_026a8(crew, 7);
+			dmg = crew_race_stat(crew, 7);
 			dmg = gsdata[*(WORD *) (gsdata + crew) + 0x36] - creature_attack_strength() / dmg;
-			gsdata[*(WORD *) (gsdata + crew) + 0x36] = max16(0, min16(dmg, 100));
+			gsdata[*(WORD *) (gsdata + crew) + 0x36] = max(0, min(dmg, 100));
 			hurt = -1;
 		} else if (!missed) {
-			creature_msg_misses(cursp, game_06d08(*(WORD *) (gsdata + crew) + 0x22));
+			creature_msg_misses(cursp, game_state_ptr(*(WORD *) (gsdata + crew) + 0x22));
 			missed = -1;
 		}
 	}
 	creature_obj_clear_busy();
 	if (hurt) {
-		game_07d0c();
-		ov2_0c914();
+		crew_fill_vacant_posts();
+		crew_check_all_dead();
 	}
 }
 
@@ -152,11 +152,11 @@ VOID creature_apply_weapon_effects()
 		if (creature_has_stamina()) {
 			creature_stamina_decrease();
 			if (creature_stamina_depleted()) {
-				msg_printf("You have stunned the creature.\n");
+				tw_printf("You have stunned the creature.\n");
 				if (!creature_obj_is_idle())
 					creature_set_mode0();
 			} else
-				msg_printf("You have not stunned the creature.\n");
+				tw_printf("You have not stunned the creature.\n");
 		}
 		if (creature_mood_high())
 			creature_mood_increase();
@@ -170,7 +170,7 @@ VOID creature_apply_weapon_effects()
 	}
 	if (creature_mood_low() && creature_species_speed() && !creature_stamina_depleted()) {
 		creature_approach_step(-1);
-		msg_printf("You have scared a creature.\n");
+		tw_printf("You have scared a creature.\n");
 	}
 }
 
@@ -181,12 +181,12 @@ VOID creature_apply_weapon_effects_alt()
 	else if (creature_hit_by_stunner() && creature_has_stamina()) {
 		creature_stamina_decrease();
 		if (creature_stamina_depleted())
-			msg_printf("You have stunned the creature.\n");
+			tw_printf("You have stunned the creature.\n");
 		else
-			msg_printf("You have not stunned the creature.\n");
+			tw_printf("You have not stunned the creature.\n");
 	} else if (creature_mood_low() && creature_species_speed() && !creature_stamina_depleted()) {
 		creature_approach_step(-1);
-		msg_printf("You have scared a creature.\n");
+		tw_printf("You have scared a creature.\n");
 	}
 }
 
@@ -238,5 +238,5 @@ BYTE creature_in_active_range()
 		curobj->ao_flags = curobj->ao_flags | 4;
 		return 0;
 	}
-	return (abs16(tvr - crr) <= 12 && abs16(tvc - crc) <= 18);
+	return (abs(tvr - crr) <= 12 && abs(tvc - crc) <= 18);
 }

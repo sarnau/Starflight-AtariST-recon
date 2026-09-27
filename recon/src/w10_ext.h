@@ -10,15 +10,15 @@
 #include "sf.h"
 
 /* ---------------------------------------------------------------- toolkit */
-extern VOID msg_printf();			/* C:1EBC message strip, printf style */
-extern VOID DLItem(), dlgeach(), dlgdraw(), Tmouse(), TPallette(), TLoad(), Tfree(), Tdim();
-extern WORD dlgget(), dlgmouse();
-extern VOID scrcopy(), scrflip(), setshow(), fillrec(), flush_input(), delay_or_key();
-extern BYTE getshow();
-extern VOID mouse_pos(), unscalexy();
-extern BYTE mouse_default_shape(), mouse_release(), kbd_stat();
-extern WORD keyget(), rnd(), min16();
-extern VOID txt_printf_at(), Error(), music_start(), sndstop(), memmove_src2dest();
+extern VOID tw_printf();			/* C:1EBC message strip, printf style */
+extern VOID DLItem(), dlgeach(), dlgdraw(), Tmouse(), TPallette(), TLoad(), Tfree(), Tdraw();
+extern WORD DLGet(), dlghit();
+extern VOID scrcopy(), scrflip(), setshow(), fillrec(), abtwait(), bonk();
+extern BYTE scrback();
+extern VOID moupos(), unscale();
+extern BYTE moubutn(), mouclik(), kbd_stat();
+extern WORD keyget(), rand(), min();
+extern VOID prntat(), Error(), start_song(), sndstop(), memmove_src2dest();
 extern LONG timrd();
 
 /* ---------------------------------------------------------------- resident game code of other modules */
@@ -34,7 +34,7 @@ extern WORD sys_get_word_21b2(), artifact_table_find(), stamp_get();
 extern BYTE over_get(), underway(), clock_tick(), curidle();
 extern VOID panelfill(), hidecoords(), galcoords(), abort_enable(), timer_event(), timer_poll(), date_decode(), hour_changed();
 extern VOID arena_init(), mainview_fill(), tw_setup(), tw_redraw_buffer(), tw_clear(), tw_clear_nh(), tw_printf_sel(), tw_reset_line_count();
-extern VOID cargo_select(), game_0625e(), game_06d80(), artifact_table_rewind(), tv_get_pos2(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
+extern VOID cargo_select(), artifact_set_egg_prompt(), game_state_set_word(), artifact_table_rewind(), tv_get_pos2(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
 extern VOID sys_set_star_palette(), creature_box_to_xy(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock(), latlong();
 extern VOID over_set(), game_set_var_1066();
 extern VOID land_enter_surface_data(), land_leave_surface_data(), creature_db_init(), creature_db_fini();
@@ -48,14 +48,14 @@ extern VOID land_store_site(), land_draw_latlong(), planet_artifact_flash(), pla
 extern BYTE bridge_shields_up(), bridge_weapons_armed(), bridge_tick_always(), bridge_tick_timer();
 
 /* ---------------------------------------------------------------- overlay 1 entries */
-extern BYTE ov1_00188(), ov1_01b1e(), ov1_02c46(), ov1_02d52(), ov1_046a2(), ov1_04952(), ov1_06f78(), ov1_070aa(), ov1_0711c();
-extern BYTE ov1_0766c(), ov1_0837a(), ov1_01f18(), ov1_0d94a();
-extern WORD ov1_0146c(), ov1_027b8(), ov1_07806(), ov1_1007a();
-extern VOID ov1_00196(), ov1_005d8(), ov1_00650(), ov1_006c0(), ov1_01070(), ov1_0133a(), ov1_01478(), ov1_01802(), ov1_01d2e();
-extern VOID ov1_0205c(), ov1_0324c(), ov1_03a30(), ov1_043c4(), ov1_04434(), ov1_04694(), ov1_06b92(), ov1_06e6e(), ov1_076b0();
-extern VOID ov1_0822a(), ov1_09c32(), ov1_0aa3a(), ov1_0ab0a(), ov1_0b858(), ov1_0bd3c(), ov1_0d836(), ov1_0d89c(), ov1_0dadc();
-extern VOID ov1_0dca2(), ov1_0dd32(), ov1_0e4e4(), ov1_0e87c(), ov1_0e8f0(), ov1_0e942(), ov1_0e94a(), ov1_0e9a8(), ov1_0f062();
-extern VOID ov1_0f87c(), ov1_0fae0(), ov1_0fd54();
+extern BYTE scan_get_reading_valid(), game_black_egg_sequence(), enc_get_saved_mode(), ship_any_component_damaged(), ship_get_cloak(), enc_any_alien_alive(), enc_tick(), comm_get_ended(), comm_fn_711c_o1();
+extern BYTE comm_fn_766c_o1(), comm_can_leave(), enc_check_fixed(), landsurf();
+extern WORD ship_get_fuel_burn(), enc_get_race(), comm_poll(), sysmove();
+extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization(), enc_end();
+extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(), ship_set_cloak(), combat_player_fire(), enc_move_player(), comm_distress_call();
+extern VOID comm_reset_state(), hyper_show_map(), hyper_view_origin(), hyper_step_check(), hyper_travel_step(), land_starfield(), rotstep(), setmap(), leavesurf();
+extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
+extern VOID sysinit_o1(), sysdraw(), systick();
 
 /* ---------------------------------------------------------------- globals: Bridge state */
 extern BYTE flash_state;		/* D:1060 artifact flash phase */

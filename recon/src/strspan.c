@@ -14,7 +14,7 @@
  */
 #include "sf.h"
 
-WORD strnchr_idx(), tolower();
+WORD memchr(), tolower();
 BYTE *strchr();
 
 LONG spanout(p, n, set, len)
@@ -26,7 +26,7 @@ WORD len;
 	BYTE *start;
 
 	start = p;
-	while (n-- > 0 && strnchr_idx(set, len, *p) == len)
+	while (n-- > 0 && memchr(set, len, *p) == len)
 		p++;
 	return p - start;
 }
@@ -40,7 +40,7 @@ WORD len;
 	BYTE *start;
 
 	start = p;
-	while (n-- > 0 && strnchr_idx(set, len, *p) < len)
+	while (n-- > 0 && memchr(set, len, *p) < len)
 		p++;
 	return p - start;
 }

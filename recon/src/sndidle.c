@@ -26,14 +26,14 @@ extern BYTE clickon;
 extern LONG (*idleptr)();
 
 VOID sndstop(), idletim();
-VOID snd_hw_init(), snd_all_off(), snd_mute_all(), snd_keyclick_off();
+VOID sndreset(), snd_all_off(), snd_mute_all(), snd_keyclick_off();
 LONG rhz200();
 
 VOID sndinit()
 {
 	register WORD i;
 
-	snd_hw_init();
+	sndreset();
 	for (i = 0; i < 5; i++)
 		sndslot[i].size = 0L;
 	cursong = -1;

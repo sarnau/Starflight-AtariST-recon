@@ -15,10 +15,10 @@
 extern BYTE *desctext;
 extern BYTE *adjtbl[];
 
-struct species *getspecies();
-BYTE eco_niche_test_a886(), planet_cell_is_land();
-WORD streqi(), strlen(), rand();
-VOID strcpy(), strcat(), memset_n(), Error(), msg_printf(), acre_origin();
+struct species *creature_species_ptr();
+BYTE niche_test(), planet_cell_is_land();
+WORD stricmp(), strlen(), rand();
+VOID strcpy(), strcat(), memset(), Error(), tw_printf(), creature_box_to_xy();
 VOID desc_article_upper(), desc_article_lower(), desc_append_separator(), desc_append_part(), desc_append_plural_s();
 VOID desc_append_count();
 BYTE creature_part_needs_no_s(), creature_pick_skin();
@@ -32,7 +32,7 @@ WORD w;
 	WORD xoff, yoff;
 	BYTE hasparts;
 
-	s = getspecies(o->ao_kind);
+	s = creature_species_ptr(o->ao_kind);
 	strcpy(desctext, "");
 	desc_article_upper(desctext, s->sp_name);
 	strcat(desctext, s->sp_name);
@@ -42,17 +42,17 @@ WORD w;
 	}
 	desc_append_separator(desctext);
 	if (!s->sp_body || !*s->sp_body) {
-		if (!(streqi(s->sp_shape, " bilateral") && eco_niche_test_a886(s->sp_niche)))
+		if (!(stricmp(s->sp_shape, " bilateral") && niche_test(s->sp_niche)))
 			strcat(desctext, s->sp_shape);
 	} else
 		strcat(desctext, s->sp_body);
-	if (eco_niche_test_a886(s->sp_niche))
+	if (niche_test(s->sp_niche))
 		strcat(desctext, " lifeform");
 	else
 		strcat(desctext, " creature");
 	if (s->sp_cover && *s->sp_cover) {
 		strcat(desctext, ", with");
-		memset_n(buf, 400, 0);
+		memset(buf, 400, 0);
 		if (s->sp_10 && *s->sp_10) {
 			desc_append_separator(buf);
 			strcat(buf, s->sp_10);
@@ -76,7 +76,7 @@ WORD w;
 	hasparts = (s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c) || (s->sp_18 && *s->sp_18) || (s->sp_14 && *s->sp_14);
 	if (hasparts)
 		desc_append_part(desctext, "  It has");
-	memset_n(buf, 400, 0);
+	memset(buf, 400, 0);
 	if (s->sp_22 && *s->sp_22) {
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
@@ -87,7 +87,7 @@ WORD w;
 			desc_append_part(buf, s->sp_8a);
 		}
 		desc_append_part(buf, s->sp_96);
-		if (!streqi(s->sp_22, " feet") && !streqi(s->sp_22, " cilia"))
+		if (!stricmp(s->sp_22, " feet") && !stricmp(s->sp_22, " cilia"))
 			desc_append_plural_s(s->sp_22, s->sp_2e);
 		if (!buf[0])
 			desc_append_count(s->sp_2e, desctext, s->sp_22);
@@ -104,7 +104,7 @@ WORD w;
 			else
 				strcat(desctext, ", and");
 		}
-		memset_n(buf, 400, 0);
+		memset(buf, 400, 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_86);
@@ -130,7 +130,7 @@ WORD w;
 			else
 				strcat(desctext, ", and");
 		}
-		memset_n(buf, 400, 0);
+		memset(buf, 400, 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_56);
@@ -140,7 +140,7 @@ WORD w;
 			desc_append_part(buf, s->sp_42);
 		}
 		desc_append_part(buf, s->sp_4e);
-		if (!streqi(s->sp_18, " bark")) {
+		if (!stricmp(s->sp_18, " bark")) {
 			desc_append_plural_s(s->sp_18, s->sp_20);
 			if (!buf[0])
 				desc_append_count(s->sp_20, desctext, s->sp_18);
@@ -155,7 +155,7 @@ WORD w;
 	if (s->sp_14 && *s->sp_14) {
 		if ((s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c) || (s->sp_18 && *s->sp_18))
 			desc_append_part(desctext, ", and");
-		memset_n(buf, 400, 0);
+		memset(buf, 400, 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_6e);
@@ -186,7 +186,7 @@ WORD w;
 	else if (o->ao_stamina <= 0)
 		strcat(desctext, " stunned");
 	else {
-		acre_origin(w, &xoff, &yoff);
+		creature_box_to_xy(w, &xoff, &yoff);
 		if (o->ao_flags & 1)
 			strcat(desctext, " attacking");
 		else {
@@ -207,7 +207,7 @@ WORD w;
 				strcat(desctext, " floating");
 				break;
 			default:
-				msg_printf("ERROR: ILLEGAL MOVE_MODE\n");
+				tw_printf("ERROR: ILLEGAL MOVE_MODE\n");
 			}
 		}
 	}

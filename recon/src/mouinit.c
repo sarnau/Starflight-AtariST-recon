@@ -25,7 +25,7 @@ extern LONG *kbdvbas;
 extern LONG oldmvec;
 LONG xbios();
 WORD setvbl();
-VOID moudef(), mousint(), mouvbl();
+VOID moudef(), moustub(), mouvbl();
 
 VOID mouinst()
 {
@@ -38,7 +38,7 @@ VOID mouinst()
 	gmdrawn = 0;
 	gmhide = 0;
 	moudef(0L);
-	kbdvbas[4] = (LONG) mousint;
+	kbdvbas[4] = (LONG) moustub;
 	mvsaved = setvbl(-2, mouvbl);
 	gmouok = (BYTE) -1;
 }

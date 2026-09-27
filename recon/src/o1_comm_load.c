@@ -110,5 +110,5 @@ VOID comm_fn_7d5e_o1()
 	}
 	b = ((((1 << r) & crew_races) > 0) + (comm_9fac == r)) * 50;
 	b += (comm_c366 == 6 && cargo_hold_amount(2, 4)) * 250;
-	cm_d3b6 = min16(250, lib_isqrt_word(b + cm_d3b6) * 167 / 10);
+	cm_d3b6 = min(250, lib_isqrt_word(b + cm_d3b6) * 167 / 10);
 }

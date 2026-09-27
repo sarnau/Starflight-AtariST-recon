@@ -10,8 +10,10 @@ What it does for one module:
   3. links stubs + module with the real `ln` and reads the module's code back out of the executable (symbol table `-T`),
   4. compares it with the original bytes [start, end) of the unit (hunk 0 of STARFLT.AGO, or O00/O01/O02.OVL),
      instruction by instruction with capstone.  Operands the LINKER decides are masked: the target of a call (`jsr`/`bsr`
-     to another module), the displacement of `d(a4)` operands (the data layout and the a4 jump table).  A `pea`/`lea d(pc)`
-     whose target lies inside the module (an inline string) must match relative to the module start.  Everything else,
+     to another module), the displacement of `d(a4)` operands (the data layout and the a4 jump table), and the address of a
+     function in another module (`pea`/`lea d(pc)` here, `d(a4)` -- the jump-table stub -- when ln finds the function in
+     another segment).  A `pea`/`lea d(pc)` whose target lies inside the module (an inline string) must match relative to
+     the module start.  Everything else,
      including every intra-function branch and all inline data, must be byte-identical.
 
 Verdicts:  BYTE-IDENTICAL  (all bytes equal, nothing masked needed)
@@ -191,6 +193,11 @@ def norm(i, span_lo, span_hi):
         else:
             op = op.replace(m.group(0), '<ext>(pc)')
             masked = True
+            if i.mnemonic in ('pea', 'pea.l', 'lea', 'lea.l'):
+                # the ADDRESS of a function in another module: pc-relative here (every stub sits in this one segment), but
+                # when the function lives in another segment ln turns it into the a4 jump-table stub, `pea d(a4)`, just as it
+                # does for a call -- the same linker decision `<call>` masks (main passes the overlay entry to ovunload)
+                op = op.replace('<ext>(pc)', '<a4>')
     if re.search(r'(?<![#\w])\$[0-9a-f]{5,8}\.l', op):          # absolute-long ADDRESS operand (a relocation), not an immediate
         op = re.sub(r'(?<![#\w])\$[0-9a-f]{5,8}\.l', '<abs>', op)
         masked = True

@@ -27,7 +27,7 @@ extern BYTE tmmask[256];
 extern BYTE tmplane[4][64];
 
 BYTE *Tlocate();
-VOID memmove_src2dest(), memset_n(), moudef(), Error(), gfx_newpal(), gfx_setpal();
+VOID memmove_src2dest(), memset(), moudef(), Error(), newpal(), setpal();
 WORD numplan();
 
 VOID Tmouse(group, tile)
@@ -53,7 +53,7 @@ WORD tile;
 		if (i == 0 || !(hdr.th_type & 0x80))
 			memmove_src2dest(p, tmplane[i], n);
 		else
-			memset_n(tmplane[i], n, 0);
+			memset(tmplane[i], n, 0);
 		p += size;
 	}
 	moudef(tmform);
@@ -77,7 +77,7 @@ BYTE mode;
 	}
 	memmove_src2dest(p, pal, 64);
 	if (set)
-		gfx_newpal(pal, mode);
+		newpal(pal, mode);
 	else
-		gfx_setpal(pal);
+		setpal(pal);
 }

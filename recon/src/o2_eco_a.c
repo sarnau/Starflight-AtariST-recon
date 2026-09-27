@@ -33,8 +33,8 @@ WORD gsize_b = 0;
 WORD gnum_b = 0;
 WORD gnum_a = 0;
 
-struct zlife *getzlife();
-struct zenv *getzenv();
+struct zlife *creature_class_ptr();
+struct zenv *creature_class_aux_ptr();
 WORD rand2();
 VOID Error();
 
@@ -44,7 +44,7 @@ VOID eco_reset_levels()
 	struct zlife *z;
 
 	for (lev = 0; lev <= 5; lev++) {
-		z = getzlife(lev);
+		z = creature_class_ptr(lev);
 		z->zl_fa = 0;
 		for (i = 0; i <= 7; i++) {
 			z->zl_slot[i] = 0;
@@ -67,8 +67,8 @@ BYTE n;
 	struct zlife *b;
 
 	for (i = 0; i < n; i++) {
-		a = getzenv(i);
-		b = getzlife(i);
+		a = creature_class_aux_ptr(i);
+		b = creature_class_ptr(i);
 		if (b->zl_pop > 0) {
 			v = (curplanet->op_08 + b->zl_pop) >> 2;
 			v = rand2(v * 3);
@@ -137,8 +137,8 @@ BYTE n;
 	struct zenv *a;
 
 	for (i = 0; i < n; i++) {
-		a = getzenv(i);
-		b = getzlife(i);
+		a = creature_class_aux_ptr(i);
+		b = creature_class_ptr(i);
 		if (b->zl_pop > 0) {
 			eco_roll_flags_ab(a, b);
 			if (eco_roll_flag_c(a, b))
@@ -296,7 +296,7 @@ BYTE n;
 	struct zlife *z;
 
 	for (i = 0; i < n; i++) {
-		z = getzlife(i);
+		z = creature_class_ptr(i);
 		if (z->zl_pop > 0)
 			eco_assign_level_niches(eco_level_flag_summary(z), z);
 	}

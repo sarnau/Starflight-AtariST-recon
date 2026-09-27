@@ -193,7 +193,10 @@ def restore(snap):
 
 
 def relink_ok():
-    r = subprocess.run(['sh', os.path.join(relink.RECON, 'relink.sh')], capture_output=True, text=True)
+    # prep.py / symmap.py set RELINK_NOGEN when imported: inherited by relink.sh it drops bssmaster, and NOTHING can come out
+    # identical -- which is what made every --auto-headers candidate look unsafe before this was fixed (RELINK.md)
+    env = {k: v for k, v in os.environ.items() if not k.startswith('RELINK_')}
+    r = subprocess.run(['sh', os.path.join(relink.RECON, 'relink.sh')], capture_output=True, text=True, env=env)
     out = r.stdout + r.stderr
     return out.count('IDENTICAL to the original') == 4 and 'differ' not in out.split('total differing')[-1], out
 

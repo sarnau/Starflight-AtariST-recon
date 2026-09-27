@@ -63,7 +63,7 @@ extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
 extern UBYTE shot_count[];	/* D:9DF0 live shots per owner */
 extern BYTE shot_done[];	/* D:D36E [20] shot has exploded */
 extern BYTE laser_flag;		/* D:9F9E */
-WORD abs16(), max16();
+WORD abs(), max();
 extern BYTE ship_cloak;		/* D:D36C */
 extern BYTE al_state[];		/* D:D384 per slot: 1 fired laser (cloaked miss), 2 laser hit */
 extern BYTE fire_flag;		/* D:9DF2 */
@@ -71,7 +71,7 @@ extern WORD fire_time;		/* D:9DF4 */
 extern WORD alien_str;		/* D:D382 total strength of the aliens */
 extern WORD end_code;		/* D:5236 non-zero: the encounter is over (5 ship destroyed, 2 crew dead) */
 extern VOID combat_spawn_projectile(), enc_alien_face_player();
-extern WORD game_01186();
+extern WORD timer_fires();
 extern WORD target_slot;	/* D:D39E slot the player has locked, 0 none */
 WORD combat_dist_to_player(), combat_laser_damage(), combat_missile_damage();
 BYTE enc_slot_alive(), enc_any_alien_alive();

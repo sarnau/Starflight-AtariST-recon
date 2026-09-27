@@ -82,7 +82,7 @@ BYTE who;
 {
 	tw_reset_line_count();
 	setshow(-1);
-	msg_printf("%s:\n", speaker_name[who]);
+	tw_printf("%s:\n", speaker_name[who]);
 	ticwait(5);
 }
 
@@ -92,7 +92,7 @@ VOID comm_print_yes_no(v)
 WORD v;
 {
 	comm_print_speaker_header(0);
-	msg_printf("%s.\n", yesno_text[v]);
+	tw_printf("%s.\n", yesno_text[v]);
 }
 
 VOID comm_distress_fee()
@@ -238,19 +238,19 @@ WORD comm_distress_call()
 	r = -1;
 	if (comm_at_home()) {
 		tw_clear();
-		msg_printf("We're already home!\n");
-		msg_printf("Call Cancelled.\n");
+		tw_printf("We're already home!\n");
+		tw_printf("Call Cancelled.\n");
 	} else if (confirm("Confirm Transmission of Emergency Distress Call?")) {
 		if (comm_fn_766c_o1()) {
 			if ((gs_sub == 6 || gs_sub == 7) && comm_d5274 > 0 && !cm_d3f8)
-				msg_printf("Transmission is being jammed!\n");
+				tw_printf("Transmission is being jammed!\n");
 			else {
-				msg_printf("Initiating Cryogenic Stasis\n");
+				tw_printf("Initiating Cryogenic Stasis\n");
 				comm_distress_fee();
 				ticwait(0x19);
 				if (gs_sub == 6 || gs_sub == 7)
 					enc_end();
-				msg_printf("Retrieval complete, crew revived.\n");
+				tw_printf("Retrieval complete, crew revived.\n");
 				if (!gs_dock && game_time >= 1)
 					gs_dock = -1;
 				comm_set_ended(-1);
@@ -259,10 +259,10 @@ WORD comm_distress_call()
 				r = 0;
 			}
 		} else
-			msg_printf("There is no response.\n");
+			tw_printf("There is no response.\n");
 	} else {
 		tw_clear();
-		msg_printf("Call Cancelled.\n");
+		tw_printf("Call Cancelled.\n");
 	}
 	return r;
 }

@@ -35,7 +35,7 @@ WORD splitrows;
 
 BYTE *Tlocate();
 VOID Trender(), memmove_src2dest(), scalexy();
-WORD plane_max(), numplan();
+WORD pixshft(), numplan();
 VOID Tdrawp();
 
 VOID Tdrawn(y, x, h, data, group)
@@ -150,5 +150,5 @@ WORD n;
 WORD pixfrac(n)
 WORD n;
 {
-	return ((pixmask[plane_max()] & n) << (3 - plane_max()));
+	return ((pixmask[pixshft()] & n) << (3 - pixshft()));
 }

@@ -23,9 +23,9 @@ extern struct aobj *curobj;
 extern struct species *cursp;
 extern WORD tvc, tvr, crr, crc, shotr, shotc, curacre;
 
-BYTE planet_cell_is_land(), game_08544(), creature_obj_is_idle(), creature_adjacent_to_tv(), creature_mood_high();
-WORD rand(), max16(), min16(), game_033b4();
-VOID ov2_0f316(), ov2_023ec(), game_02f9e(), creature_obj_set_busy(), creature_obj_clear_busy();
+BYTE planet_cell_is_land(), creature_box_from_xy(), creature_obj_is_idle(), creature_adjacent_to_tv(), creature_mood_high();
+WORD rand(), max(), min(), cargo_hold_amount();
+VOID planet_redraw_cell_at(), planet_dir_vector(), cargo_select(), creature_obj_set_busy(), creature_obj_clear_busy();
 
 VOID creature_pick_step(x, y, pa, pb)
 WORD x, y;
@@ -80,16 +80,16 @@ WORD x, y;
 	WORD acre;
 	BYTE unused[12];
 
-	if (!game_08544(x, y, &acre))
+	if (!creature_box_from_xy(x, y, &acre))
 		return;
 	if (acre != curacre)
 		return;
 	curobj->ao_y = y % 0x30;
 	curobj->ao_x = x % 0x60;
-	ov2_0f316(crc, crr);
+	planet_redraw_cell_at(crc, crr);
 	crr = y;
 	crc = x;
-	ov2_0f316(crc, crr);
+	planet_redraw_cell_at(crc, crr);
 }
 
 VOID creature_step(dir, tgt)
@@ -98,9 +98,9 @@ BYTE dir, tgt;
 	WORD dr, dc, r, c;
 
 	if (tgt)
-		ov2_023ec(crr, crc, shotr, shotc, &dr, &dc);
+		planet_dir_vector(crr, crc, shotr, shotc, &dr, &dc);
 	else
-		ov2_023ec(crr, crc, tvr, tvc, &dr, &dc);
+		planet_dir_vector(crr, crc, tvr, tvc, &dr, &dc);
 	if (!dir) {
 		dr *= -1;
 		dc *= -1;
@@ -167,7 +167,7 @@ VOID creature_wander_step()
 
 VOID creature_hp_decrease()
 {
-	curobj->ao_hp = max16(0, curobj->ao_hp - (rand(0x1f) + 10));
+	curobj->ao_hp = max(0, curobj->ao_hp - (rand(0x1f) + 10));
 }
 
 VOID creature_stamina_decrease()
@@ -177,7 +177,7 @@ VOID creature_stamina_decrease()
 
 VOID creature_stamina_regen()
 {
-	curobj->ao_stamina = min16(cursp->sp_33, curobj->ao_stamina + 1);
+	curobj->ao_stamina = min(cursp->sp_33, curobj->ao_stamina + 1);
 }
 
 WORD creature_attack_rounds()
@@ -199,8 +199,8 @@ BYTE creature_attack_hit_test()
 	WORD r;
 
 	r = rand(100);
-	game_02f9e(2);
-	if (game_033b4(2, 5))
+	cargo_select(2);
+	if (cargo_hold_amount(2, 5))
 		r = r * 10;
 	return ((WORD) (cursp->sp_36 + cursp->sp_35) >> 1) > r;
 }

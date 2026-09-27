@@ -16,12 +16,12 @@
  */
 #include "sf.h"
 
-BYTE getshow();
-WORD plane_max();
-VOID ui_mouse_hide_rect(), gfx_setplane(), gfx_setdraw(), gfx_blt_copy(), gfx_blt_mask(), gfx_bltbcpy(), gfx_bltbmsk();
-VOID mouse_show();
-BYTE *lib_unrle();
-VOID gfx_toplane();
+BYTE scrback();
+WORD pixshft();
+VOID mouhide(), setplan(), drwmove(), blt_copy(), blt_mask(), bltbcpy(), bltbmsk();
+VOID moudraw();
+BYTE *unrle();
+VOID toplane();
 
 VOID Tplane(data, y, x, rowsz, rows, w, nplane, skip, mode)
 BYTE *data;
@@ -37,24 +37,24 @@ UBYTE mode;
 	BYTE *mask;
 	WORD plane;
 
-	if (getshow())
-		ui_mouse_hide_rect(y, x, y + rows, x + (w << plane_max()));
+	if (scrback())
+		mouhide(y, x, y + rows, x + (w << pixshft()));
 	switch (mode) {
 	case 0:
 		if (!(w & 1)) {
 			for (plane = 0; plane < nplane; plane++) {
-				gfx_setplane(plane);
-				gfx_setdraw(y, x);
-				gfx_blt_copy(data, rows, w, skip);
+				setplan(plane);
+				drwmove(y, x);
+				blt_copy(data, rows, w, skip);
 				data += rowsz;
 			}
 			break;
 		}
 	case 1:
 		for (plane = 0; plane < nplane; plane++) {
-			gfx_setplane(plane);
-			gfx_setdraw(y, x);
-			gfx_bltbcpy(data, rows, w, skip);
+			setplan(plane);
+			drwmove(y, x);
+			bltbcpy(data, rows, w, skip);
 			data += rowsz;
 		}
 		break;
@@ -63,9 +63,9 @@ UBYTE mode;
 			mask = data;
 			for (plane = 0; plane < nplane; plane++) {
 				data += rowsz;
-				gfx_setplane(plane);
-				gfx_setdraw(y, x);
-				gfx_blt_mask(data, mask, rows, w, skip);
+				setplan(plane);
+				drwmove(y, x);
+				blt_mask(data, mask, rows, w, skip);
 			}
 			break;
 		}
@@ -73,14 +73,14 @@ UBYTE mode;
 		mask = data;
 		for (plane = 0; plane < nplane; plane++) {
 			data += rowsz;
-			gfx_setplane(plane);
-			gfx_setdraw(y, x);
-			gfx_bltbmsk(data, mask, rows, w, skip);
+			setplan(plane);
+			drwmove(y, x);
+			bltbmsk(data, mask, rows, w, skip);
 		}
 		break;
 	}
-	if (getshow())
-		mouse_show();
+	if (scrback())
+		moudraw();
 }
 
 VOID Trle(y, x, rows, w, nplane, top, lskip, rskip, data)
@@ -103,19 +103,19 @@ BYTE *data;
 	n = w * nplane;
 	wide = w - lskip - rskip;
 	while (--top >= 0)
-		data = lib_unrle(data, row, n);
-	if (getshow())
-		ui_mouse_hide_rect(y, x, y + rows, x + (wide << plane_max()));
+		data = unrle(data, row, n);
+	if (scrback())
+		mouhide(y, x, y + rows, x + (wide << pixshft()));
 	while (--rows >= 0) {
-		data = lib_unrle(data, row, n);
-		gfx_setdraw(y, x);
-		gfx_toplane(row, planes, 40, n);
+		data = unrle(data, row, n);
+		drwmove(y, x);
+		toplane(row, planes, 40, n);
 		for (plane = 0; plane < nplane; plane++) {
-			gfx_setplane(plane);
-			gfx_bltbcpy(&planes[plane][lskip], 1, wide, 0);
+			setplan(plane);
+			bltbcpy(&planes[plane][lskip], 1, wide, 0);
 		}
 		y++;
 	}
-	if (getshow())
-		mouse_show();
+	if (scrback())
+		moudraw();
 }

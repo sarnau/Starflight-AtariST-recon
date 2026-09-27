@@ -51,7 +51,7 @@ WORD msgtile;
 
 BYTE kbd_stat(), mouschk();
 WORD keyget(), tolower(), strlen();
-VOID setshow(), scalewh(), fillrec(), sprintf(), prntat(), bonk(), kbwait(), Tmouse(), abtwait(), unscalexy();
+VOID setshow(), scalrel(), fillrec(), sprintf(), prntat(), bonk(), kbwait(), Tmouse(), abtwait(), unscale();
 
 VOID msgcur(g, t)
 WORD g, t;
@@ -95,7 +95,7 @@ BYTE *argp;
 	WORD w, h;
 	BYTE buf[80];
 
-	scalewh(msgy[msgdepth], 0x1798 - msgx[msgdepth], 0x7d2, 0, &w, &h);
+	scalrel(msgy[msgdepth], 0x1798 - msgx[msgdepth], 0x7d2, 0, &w, &h);
 	fillrec(msgy[msgdepth], msgx[msgdepth] + 0x1748, w, h, msgclr[msgdepth] == -1 ? 0 : 1);
 	sprintf(buf, "%r", fmt, argp);
 	buf[0x28 - msgx[msgdepth]] = 0;
@@ -159,7 +159,7 @@ WORD args;
 			bonk();
 		}
 		clicked = mouschk(7, &y, &x);
-		unscalexy(msgy[msgdepth], msgx[msgdepth] + 0x1748, y, x, &y, &x);
+		unscale(msgy[msgdepth], msgx[msgdepth] + 0x1748, y, x, &y, &x);
 		inside = y >= 0 && y < 4 && x >= 0 && x < 0x50 - 2 * msgx[msgdepth];
 		if (clicked) {
 			key = inside;

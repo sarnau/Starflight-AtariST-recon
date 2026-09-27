@@ -15,7 +15,7 @@
 BYTE shipbuying;		/* D:9DE8 the part chooser is in Buy mode (-1) or Sell mode (0) */
 
 BYTE inpline();
-WORD dlgrun(), ui_confirm_at();
+WORD dlgrun(), confirm_at();
 LONG game_state_get_long(), ship_repair_cost();
 VOID screen_title(), fillrec(), prntat(), ship_draw_stats(), dlgnew(), dlgadd(), DLItem(), dlgdraw(), TPallette(), setshow();
 VOID ship_parts_dialog(), ship_show_prices(), ship_show_repairs(), msgfront(), kbwait(), msg(), game_state_set_long();
@@ -86,7 +86,7 @@ WORD shipcfg_screen()
 				kbwait();
 			} else {
 				msg("");
-				if (ui_confirm_at(0x2709, 0x1f44, "Repair the entire ship?")) {
+				if (confirm_at(0x2709, 0x1f44, "Repair the entire ship?")) {
 					game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - cost);
 					for (k = 4; k <= 12; k += 2)
 						gsdata[k + 1] = 100;

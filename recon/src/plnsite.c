@@ -52,8 +52,8 @@ extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */
 extern WORD scalea, scaleb;	/* D:9334, D:9336 */
 
-VOID mouse_restore(), setshow(), curcross(), curbox(), curmouse(), pos_to_latlong(), txt_printf_at(), scrcopy(), scrflip(),
-	mouschk(), mouse_show(), bonk(), planet_artifact_flash(), txt_window_clear(), msg_printf(), tv_set_pos2(), tv_set_pos();
+VOID mourest(), setshow(), curcross(), curbox(), curmouse(), latlong(), prntat(), scrcopy(), scrflip(),
+	mouschk(), moudraw(), bonk(), planet_artifact_flash(), tw_clear(), tw_printf(), tv_set_pos2(), tv_set_pos();
 BYTE mouflag(), kbd_stat(), curidle();
 WORD keyget(), scrhigh(), scrwide();
 
@@ -69,7 +69,7 @@ WORD *ppy, *ppx;
 	kbdx = 0;
 	kbdy = 0;
 	key = 0;
-	mouse_restore();
+	mourest();
 	scalea = scrhigh();
 	scaleb = scrwide();
 	setshow(-1);
@@ -107,8 +107,8 @@ WORD *ppy, *ppx;
 		}
 		lat = a;
 		lon = b;
-		pos_to_latlong(&lat, &lon, &ns, &ew);
-		txt_printf_at(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
+		latlong(&lat, &lon, &ns, &ew);
+		prntat(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
 		    lon, lon == 0 ? ' ' : (ew ? 'W' : 'E'));
 		newy = (a + 0x17) / 0x30;
 		newx = (b + 0xb) / 0x18;
@@ -126,7 +126,7 @@ WORD *ppy, *ppx;
 	}
 	curcross(oldy, oldx);
 	mouschk(7, &t, &t);
-	mouse_show();
+	moudraw();
 	*ppy = a;
 	*ppx = b;
 }
@@ -138,9 +138,9 @@ WORD *ppy, *ppx;
 
 	b = 0x240;
 	a = 0x240;
-	txt_window_clear();
-	msg_printf("Move mouse to choose site,\n");
-	msg_printf("then press any mouse button.\n");
+	tw_clear();
+	tw_printf("Move mouse to choose site,\n");
+	tw_printf("then press any mouse button.\n");
 	scrcopy();
 	cursel(&a, &b);
 	setshow(-1);

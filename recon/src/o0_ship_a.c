@@ -20,7 +20,7 @@
 
 extern BYTE shipbuying;		/* D:9DE8 */
 
-WORD dlgget(), cargo_free_ship_hold();
+WORD DLGet(), cargo_free_ship_hold();
 LONG game_state_get_long();
 VOID dlgnew(), dlgadd(), prntat(), fillrec(), DLItem();
 VOID ship_show_prices(), ship_transaction();
@@ -64,7 +64,7 @@ WORD item;
 	WORD part, k, price;
 	BYTE ok;
 
-	part = dlgget(2, 0x24);
+	part = DLGet(2, 0x24);
 	if (part <= 1) {
 		if (shipbuying)
 			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= 500) ? 1 : 0;

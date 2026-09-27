@@ -23,12 +23,12 @@ BYTE drvmap[] = { 0, 0, 0, 0 };
 
 extern BYTE drvmap[];
 
-BYTE getshow();
-WORD toupper(), min16(), max16(), keyget(), drvavail();
+BYTE scrback();
+WORD toupper(), min(), max(), keyget(), drvavail();
 BYTE kbd_stat(), kbchk();
 WORD Fopen(), Fcreate(), Fclose(), Fdelete();
-VOID setshow(), strcpy(), msgfront(), bonk(), kbwait(), mouse_restore(), scrcopy(), abtwait(),
-	idle_tick(), scrflipcopy(), mouse_show(), systerm(), Pterm_exit(), Error();
+VOID setshow(), strcpy(), msgfront(), bonk(), kbwait(), mourest(), scrcopy(), abtwait(),
+	idle_tick(), scrfcpy(), moudraw(), systerm(), Pterm(), Error();
 
 VOID fileproc(disk, name, mode, proc)
 BYTE disk;
@@ -42,8 +42,8 @@ BYTE (*proc)();
 	WORD i;
 
 	tries = 0;
-	show = getshow();
-	i = max16(0, min16(3, toupper(disk) - 'A'));
+	show = scrback();
+	i = max(0, min(3, toupper(disk) - 'A'));
 	for (;;) {
 		if (drvmap[i]) {
 			path[0] = drvmap[i] + '@';
@@ -77,7 +77,7 @@ BYTE (*proc)();
 		kbwait();
 fail:
 		if (tries >= 2) {
-			mouse_restore();
+			mourest();
 			scrcopy();
 			msgfront("Please put disk %c in the drive", disk);
 			bonk();
@@ -90,11 +90,11 @@ fail:
 			else
 				abtwait();
 			msgfront("");
-			scrflipcopy();
-			mouse_show();
+			scrfcpy();
+			moudraw();
 			if (key == 'Q') {
 				systerm();
-				Pterm_exit(1);
+				Pterm(1);
 			} else if (key == 'C') {
 				setshow(show);
 				return;

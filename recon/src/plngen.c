@@ -63,7 +63,7 @@ extern BYTE pick_a0[], pick_a5[], pick_a7[];
 extern BYTE pick_b0[], pick_b5[], pick_b7[];
 
 WORD rand2(), rand();
-WORD min16(), max16();
+WORD min(), max();
 VOID Error();
 BYTE pg_material(), pg_zone_average(), star_color_index();
 BYTE pg_pick_a(), pg_pick_b();
@@ -157,24 +157,24 @@ VOID pg_size()
 {
 	BYTE v;
 
-	v = min16(curplanet->pl_temp / 70, 5);
+	v = min(curplanet->pl_temp / 70, 5);
 	if (v >= 0 && rand2(100) < 50)
 		v++;
 	if (v >= 2 && rand2(100) < 50)
 		v--;
 	if (curplanet->pl_moon)
-		v = max16(v, 1);
-	curplanet->pl_size = min16(v, 5);
+		v = max(v, 1);
+	curplanet->pl_size = min(v, 5);
 }
 
 VOID pg_density()
 {
 	BYTE v;
 
-	v = min16(4, curplanet->pl_size);
+	v = min(4, curplanet->pl_size);
 	if (rand2(100) < 50)
 		v--;
-	curplanet->pl_dens = max16(0, v);
+	curplanet->pl_dens = max(0, v);
 }
 
 BYTE pg_clamp_class(v)

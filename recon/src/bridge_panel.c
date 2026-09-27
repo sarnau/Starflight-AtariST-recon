@@ -29,7 +29,7 @@ VOID planet_artifact_flash()
 		coordmap(0x113, 0x2d0, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
 		if (!flash_shown) {
-			msg_printf("The Crystal Orb is flashing.\n");
+			tw_printf("The Crystal Orb is flashing.\n");
 			flash_shown = -1;
 		}
 	}
@@ -42,7 +42,7 @@ VOID planet_artifact_flash()
 					coordmap(oc + y, oa + x, &y, &x);
 					fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
 					if (!flash_shown) {
-						msg_printf("The Red Cylinder is flashing.\n");
+						tw_printf("The Red Cylinder is flashing.\n");
 						flash_shown = -1;
 					}
 				}
@@ -63,10 +63,10 @@ WORD mode;
 			bridge_draw_status_values(-1);
 			break;
 		case 1:
-			ov1_03a30();
+			ship_heal_screen();
 			break;
 		case 2:
-			ov1_0324c();
+			ship_repair_screen();
 			break;
 		case 3:
 			break;
@@ -89,10 +89,10 @@ WORD mode;
 			bridge_draw_status_values(-1);
 			break;
 		case 1:
-			ov1_03a30();
+			ship_heal_screen();
 			break;
 		case 2:
-			ov1_0324c();
+			ship_repair_screen();
 			break;
 		default:
 			break;
@@ -110,15 +110,15 @@ BYTE *racename[] = {		/* D:164C */
 
 VOID bridge_reload_alien_tiles()
 {
-	flush_input();
+	abtwait();
 	if (alien_race >= 0) {
 		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racename[alien_race], 4);
-		Tdim(0x1f46, 0x1f44, 4, 1);
+		Tdraw(0x1f46, 0x1f44, 4, 1);
 		TPallette(4, 0, -1, 0);
 		Tfree(4);
 	} else {
 		scrflip();
-		ov1_06f78();
+		enc_tick();
 	}
 }
 
@@ -126,7 +126,7 @@ VOID bridge_load_alien_race()
 {
 	WORD race;
 
-	race = ov1_027b8() - 1;
+	race = enc_get_race() - 1;
 	if (race == 6 || race == 9 || race == 12 || race == 13) {
 		alien_race = -1;
 		gs_walk_x = -1;
@@ -135,7 +135,7 @@ VOID bridge_load_alien_race()
 		TLoad(race == 8 || race == 14 ? 'A' : 'B', racename[race], 4);
 		scrcopy();
 		setshow(0);
-		Tdim(0x1f46, 0x1f44, 4, 1);
+		Tdraw(0x1f46, 0x1f44, 4, 1);
 		TPallette(4, 0, -1, 0);
 		setshow(-1);
 		Tfree(4);
@@ -143,45 +143,45 @@ VOID bridge_load_alien_race()
 	}
 	switch (race) {
 	case 0:
-		music_start(8);
+		start_song(8);
 		break;
 	case 1:
-		music_start(13);
+		start_song(13);
 		break;
 	case 2:
-		music_start(7);
+		start_song(7);
 		break;
 	case 3:
-		music_start(10);
+		start_song(10);
 		break;
 	case 4:
-		music_start(12);
+		start_song(12);
 		break;
 	case 5:
-		music_start(11);
+		start_song(11);
 		break;
 	case 6:
 		break;
 	case 7:
-		music_start(4);
+		start_song(4);
 		break;
 	case 8:
-		music_start(9);
+		start_song(9);
 		break;
 	case 9:
 		break;
 	case 10:
-		music_start(2);
+		start_song(2);
 		break;
 	case 11:
-		music_start(5);
+		start_song(5);
 		break;
 	case 12:
 		break;
 	case 13:
 		break;
 	case 14:
-		music_start(3);
+		start_song(3);
 		break;
 	default:
 		Error("no music for %d", race);
@@ -191,7 +191,7 @@ VOID bridge_load_alien_race()
 
 VOID bridge_start_comm()
 {
-	if (ov1_0711c()) {
+	if (comm_fn_711c_o1()) {
 		gs_sub = 7;
 		bridge_load_alien_race();
 		bridge_hide_pad();
@@ -201,14 +201,14 @@ VOID bridge_start_comm()
 VOID bridge_end_comm()
 {
 	sndstop();
-	ov1_0822a();
+	comm_reset_state();
 	if (alien_race >= 0) {
 		scrcopy();
 		setshow(0);
 		mainview_fill(in_nebula ? 5 : 0);
 		TPallette(2, 0, -1, 0);
 	}
-	ov1_06f78();
+	enc_tick();
 	bridge_show_pad();
 	setshow(-1);
 	comm_pending = -1;

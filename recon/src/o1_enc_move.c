@@ -24,7 +24,7 @@ VOID combat_alien_fire_missile()
 	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
 	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
 	fire_flag = -1;
-	fire_time = game_01186(-1);
+	fire_time = timer_fires(-1);
 }
 
 VOID combat_alien_fire_laser()
@@ -37,7 +37,7 @@ VOID combat_alien_fire_laser()
 		combat_apply_hit(0, 0);
 	enc_fn_4d6c_o1();
 	fire_flag = -1;
-	fire_time = game_01186(-1);
+	fire_time = timer_fires(-1);
 }
 
 VOID enc_alien_approach()
@@ -64,8 +64,8 @@ VOID enc_alien_retreat()
 
 	ax = aliens[cur_alien].al_x;
 	ay = aliens[cur_alien].al_y;
-	adx = max16(1, abs16(aliens[0].al_x - ax));
-	ady = max16(1, abs16(aliens[0].al_y - ay));
+	adx = max(1, abs(aliens[0].al_x - ax));
+	ady = max(1, abs(aliens[0].al_y - ay));
 	sx = combat_cmp_sign(aliens[0].al_x, ax);
 	sy = combat_cmp_sign(aliens[0].al_y, ay);
 	if (adx * 3 <= ady)

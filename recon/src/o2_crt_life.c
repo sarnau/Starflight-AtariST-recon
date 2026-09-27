@@ -24,15 +24,15 @@ extern struct oplan *curplanet;
 
 BYTE creature_gen_size_class(), creature_gen_default_name(), creature_gen_aggression(), creature_gen_stat_34();
 BYTE creature_gen_stat_33(), creature_gen_float_rating(), creature_gen_icon(), creature_gen_height();
-BYTE creature_gen_intelligence(), creature_gen_part_descriptors(), creature_gen_part_sizes();
-BYTE creature_gen_body_colour(), creature_gen_part_colours(), creature_gen_part_textures();
+BYTE creature_gen_intelligence(), creature_gen_part_descriptors(), creature_gen_part_builds();
+BYTE creature_gen_body_colour(), creature_gen_part_colours(), creature_gen_part_size_words();
 BYTE *creature_pick_plant_body(), *creature_pick_hard_surface(), *creature_animal_covering();
 BYTE planet_cell_is_midland();
-struct species *getspecies();
-struct aobj *acre_obj_new();
-UBYTE *life_record();
+struct species *creature_species_ptr();
+struct aobj *creature_record_alloc();
+UBYTE *creature_class_ptr();
 WORD rand2(), planet_lat_zone();
-VOID setshow(), acre_origin();
+VOID setshow(), creature_box_to_xy();
 
 UBYTE ncreatures = 0;			/* D:7A28 */
 UBYTE ndeposits = 0;			/* D:7A29 */
@@ -96,10 +96,10 @@ struct species *s;
 	creature_gen_intelligence(s);
 	creature_gen_part_descriptors(s);
 	creature_gen_body_words(s, size);
-	creature_gen_part_sizes(s);
+	creature_gen_part_builds(s);
 	creature_gen_body_colour(s);
 	creature_gen_part_colours(s);
-	creature_gen_part_textures(s);
+	creature_gen_part_size_words(s);
 }
 
 UBYTE creature_spawned_count_get()
@@ -117,10 +117,10 @@ WORD i;
 {
 	struct species *s;
 
-	s = getspecies(i);
+	s = creature_species_ptr(i);
 	while (s->sp_30 == 0) {
 		i--;
-		s = getspecies(i);
+		s = creature_species_ptr(i);
 	}
 	return s;
 }
@@ -175,12 +175,12 @@ WORD i, acre, xoff, yoff;
 	y = rand2(0x30);
 	x = rand2(0x60);
 	if (planet_cell_is_midland(x + xoff, y + yoff)) {
-		o = acre_obj_new(acre, -1);
+		o = creature_record_alloc(acre, -1);
 		o->ao_type = 6;
 		o->ao_kind = i;
 		o->ao_y = y;
 		o->ao_x = x;
-		s = getspecies(i);
+		s = creature_species_ptr(i);
 		creature_obj_init(o, s);
 		ncreatures++;
 	}
@@ -195,10 +195,10 @@ WORD acre;
 	WORD xoff, yoff, n;
 
 	zone = planet_lat_zone();
-	life = life_record(zone);
-	acre_origin(acre, &xoff, &yoff);
+	life = creature_class_ptr(zone);
+	creature_box_to_xy(acre, &xoff, &yoff);
 	for (i = 0; i < curplanet->op_nspecies; i++) {
-		s = getspecies(i);
+		s = creature_species_ptr(i);
 		if (s->sp_zone == zone) {
 			n = life[0x1a] * 3 + 1;
 			cnt = rand2(n);

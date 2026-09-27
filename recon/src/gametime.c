@@ -71,8 +71,8 @@ extern WORD bank_date;		/* D:A72E */
 extern UBYTE clock_hour;		/* D:AD23 */
 
 LONG timrd();
-VOID gssetw(), ship_fuel_tick(), date_advance();
-WORD date735a(), ov1_02c46();
+VOID game_state_set_word(), ship_fuel_tick(), date_advance();
+WORD game_get_mark_12d2(), enc_get_saved_mode();
 BYTE timer_poll();
 
 VOID timers_clear()
@@ -193,7 +193,7 @@ WORD *py, *pm, *pd;
 VOID date_advance(n)
 WORD n;
 {
-	gssetw(0x29e, game_time + n);
+	game_state_set_word(0x29e, game_time + n);
 }
 
 WORD clock_tick(m)
@@ -207,7 +207,7 @@ WORD m;
 			date_advance(1);
 		}
 	}
-	if (!(date735a() - game_time) && m != 3 && ((m != 6 && m != 7) || ov1_02c46() != 3) && enddate > game_time)
+	if (!(game_get_mark_12d2() - game_time) && m != 3 && ((m != 6 && m != 7) || enc_get_saved_mode() != 3) && enddate > game_time)
 		return 0;
 	return -1;
 }

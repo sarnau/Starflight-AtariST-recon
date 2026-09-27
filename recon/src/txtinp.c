@@ -20,9 +20,9 @@ extern WORD msgdepth;
 extern WORD msgy[], msgx[], msgclr[];
 
 BYTE kbd_stat();
-WORD keyget(), mouschk(), strlen(), abs16(), atoi();
+WORD keyget(), mouschk(), strlen(), abs(), atoi();
 LONG timrd();
-VOID mouse_restore(), mouse_show(), setshow(), scalewh(), fillrec(), prntat(), bonk(), sprintf();
+VOID mourest(), moudraw(), setshow(), scalrel(), fillrec(), prntat(), bonk(), sprintf();
 
 BYTE inpline(prompt, buf, max, xoff)
 BYTE *prompt;
@@ -34,12 +34,12 @@ WORD max, xoff;
 	BYTE *p;
 	BYTE key, run, ret, first;
 
-	mouse_restore();
+	mourest();
 	first = *buf && buf[strlen(buf) + 1] == 1;
 	p = buf;
 	n = 0;
 	setshow(-1);
-	scalewh(msgy[msgdepth], 0x1798 - msgx[msgdepth], 0x7d2, 0, &a, &c);
+	scalrel(msgy[msgdepth], 0x1798 - msgx[msgdepth], 0x7d2, 0, &a, &c);
 	if (prompt) {
 		fillrec(msgy[msgdepth], msgx[msgdepth] + 0x1748, a, c, msgclr[msgdepth] == -1 ? 0 : 1);
 		prntat(msgy[msgdepth], msgx[msgdepth] + 0x1748, msgclr[msgdepth], "%s", prompt);
@@ -64,7 +64,7 @@ WORD max, xoff;
 			switch (key = keyget()) {
 			case 27:
 			case '`':
-				mouse_show();
+				moudraw();
 				ret = 0;
 				run = 0;
 				break;
@@ -75,7 +75,7 @@ WORD max, xoff;
 					first = 0;
 				}
 				if (n) {
-					mouse_show();
+					moudraw();
 					run = 0;
 					ret = -1;
 				} else
@@ -129,7 +129,7 @@ WORD args;
 		w = 2;
 	else
 		w = 1;
-	for (v = -abs16(max); v <= -10; v /= 10)
+	for (v = -abs(max); v <= -10; v /= 10)
 		w++;
 	if (fmt)
 		sprintf(pbuf, "%r", fmt, &args);

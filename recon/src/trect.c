@@ -25,7 +25,7 @@ extern WORD cliptop, clipbot, cliplft, cliprgt;
 
 BYTE *Tlocate();
 VOID scalexy();
-WORD plane_max(), max16(), min16();
+WORD pixshft(), max(), min();
 
 VOID Trect(y, x, group, tile, y1, x1, y2, x2)
 WORD y;
@@ -50,11 +50,11 @@ WORD *x2;
 	else
 		y -= th.th_y;
 	ye = y + th.th_rows;
-	xe = x + (th.th_width << plane_max());
-	*y1 = max16(y, cliptop);
-	*x1 = max16(x, cliplft);
-	*y2 = min16(ye, clipbot);
-	*x2 = min16(xe, cliprgt);
+	xe = x + (th.th_width << pixshft());
+	*y1 = max(y, cliptop);
+	*x1 = max(x, cliplft);
+	*y2 = min(ye, clipbot);
+	*x2 = min(xe, cliprgt);
 	if (*y1 >= *y2 || *x1 >= *x2)
 		*y1 = *y2 = *x1 = *x2 = 0;
 }

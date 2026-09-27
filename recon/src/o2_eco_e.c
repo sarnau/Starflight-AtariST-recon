@@ -14,10 +14,10 @@
 extern struct oplan *curplanet;
 extern WORD nspecies;
 
-struct zlife *getzlife();
-struct zenv *getzenv();
-struct species *getspecies();
-WORD max16();
+struct zlife *creature_class_ptr();
+struct zenv *creature_class_aux_ptr();
+struct species *creature_species_ptr();
+WORD max();
 VOID eco_reset_levels(), eco_build_food_web(), eco_generate_species();
 
 VOID creature_copy_niche_to_variants(n)
@@ -29,13 +29,13 @@ WORD n;
 
 	i = 0;
 	while (i < n) {
-		sp = getspecies(i);
+		sp = creature_species_ptr(i);
 		niche = sp->sp_niche;
 		zone = sp->sp_zone;
 		last = sp->sp_30;
 		i++;
 		while (i <= last) {
-			sp = getspecies(i++);
+			sp = creature_species_ptr(i++);
 			sp->sp_niche = niche;
 			sp->sp_zone = zone;
 		}
@@ -50,11 +50,11 @@ WORD k;
 	BYTE lev;
 
 	for (lev = 0; lev <= 5; lev++) {
-		a = getzenv(lev);
-		b = getzlife(lev);
+		a = creature_class_aux_ptr(lev);
+		b = creature_class_ptr(lev);
 		if (a) {
 			if (a->ze_cap)
-				b->zl_nspec = max16(a->ze_cap / (k + 10), 2);
+				b->zl_nspec = max(a->ze_cap / (k + 10), 2);
 			else
 				b->zl_nspec = 0;
 		}
@@ -70,8 +70,8 @@ BYTE lo, hi;
 
 	n = hi - lo + 1;
 	for (i = 0; i < n; i++) {
-		a = getzenv(i);
-		b = getzlife(i);
+		a = creature_class_aux_ptr(i);
+		b = creature_class_ptr(i);
 		switch (hi - i) {
 		case 0:
 			a->ze_id = 0;

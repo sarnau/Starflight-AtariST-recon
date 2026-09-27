@@ -21,10 +21,10 @@
 
 extern BYTE *mineralname[];
 
-struct species *getspecies();
-WORD rand(), max16();
-VOID msg_printf(), game_02142();
-BYTE *game_02c6e(), *creature_describe_species();
+struct species *creature_species_ptr();
+WORD rand(), max();
+VOID tw_printf(), tw_reset_line_count();
+BYTE *artifact_name(), *creature_describe_species();
 
 BYTE *roundtbl[4] = { " about", " roughly", " approximately", " around" };
 
@@ -33,33 +33,33 @@ WORD h;
 {
 	UBYTE cm, m;
 
-	msg_printf("HEIGHT: ");
+	tw_printf("HEIGHT: ");
 	cm = h % 100;
 	m = h / 100;
 	if (rand(2) == 1) {
 		if (h < 10)
-			msg_printf(" less than 10 cm.");
+			tw_printf(" less than 10 cm.");
 		else {
-			msg_printf("%s ", roundtbl[rand(4)]);
+			tw_printf("%s ", roundtbl[rand(4)]);
 			if (m > 10) {
 				m = m / 10 * 10;
-				msg_printf("%d m.", m);
+				tw_printf("%d m.", m);
 			} else if (m == 0) {
 				cm = cm / 10 * 10;
-				msg_printf("%d cm.", cm);
+				tw_printf("%d cm.", cm);
 			} else {
 				if (cm > 50)
 					m++;
-				msg_printf("%d m.", m);
+				tw_printf("%d m.", m);
 			}
 		}
 	} else if (h == 0)
-		msg_printf(" less than 1 cm.");
+		tw_printf(" less than 1 cm.");
 	else if (h < 100)
-		msg_printf("%d cm.", cm);
+		tw_printf("%d cm.", cm);
 	else
-		msg_printf("%d m. %d cm.", m, cm);
-	msg_printf(" tall.\n");
+		tw_printf("%d m. %d cm.", m, cm);
+	tw_printf(" tall.\n");
 }
 
 BYTE *creature_aggression_analog_name(v)
@@ -132,11 +132,11 @@ struct aobj *o;
 {
 	struct species *s;
 
-	s = getspecies(o->ao_kind);
+	s = creature_species_ptr(o->ao_kind);
 	creature_print_height(s->sp_3a);
-	msg_printf("NICHE: %s\n", nichetbl[(UBYTE) s->sp_niche >> 1]);
-	msg_printf("AGGRESSION ANALOG: %s\n", creature_aggression_analog_name(o->ao_mood));
-	msg_printf("INTELLIGENCE ANALOG: %s\n", creature_intelligence_analog_name(s->sp_35));
+	tw_printf("NICHE: %s\n", nichetbl[(UBYTE) s->sp_niche >> 1]);
+	tw_printf("AGGRESSION ANALOG: %s\n", creature_aggression_analog_name(o->ao_mood));
+	tw_printf("INTELLIGENCE ANALOG: %s\n", creature_intelligence_analog_name(s->sp_35));
 }
 
 VOID minerals_print_deposit(o)
@@ -144,53 +144,53 @@ struct aobj *o;
 {
 	UBYTE n;
 
-	n = max16(o->ao_w4 / 10, 1);
+	n = max(o->ao_w4 / 10, 1);
 	if (n == 1)
-		msg_printf("%d cubic meter of %s\n", n, mineralname[o->ao_kind]);
+		tw_printf("%d cubic meter of %s\n", n, mineralname[o->ao_kind]);
 	else
-		msg_printf("%d cubic meters of %s\n", n, mineralname[o->ao_kind]);
+		tw_printf("%d cubic meters of %s\n", n, mineralname[o->ao_kind]);
 }
 
 VOID look_print_tv()
 {
-	msg_printf("Your Terrain Vehicle\n");
+	tw_printf("Your Terrain Vehicle\n");
 }
 
 VOID look_print_specimen(o)
 struct aobj *o;
 {
-	msg_printf("A Specimen\n");
+	tw_printf("A Specimen\n");
 }
 
 VOID look_print_item(o)
 struct aobj *o;
 {
-	msg_printf("%s\n", game_02c6e(o->ao_kind));
+	tw_printf("%s\n", artifact_name(o->ao_kind));
 }
 
 VOID look_print_ruin(kind)
 BYTE kind;
 {
 	if (kind == 1 || kind == 3)
-		msg_printf("A Recent Ruin\n");
+		tw_printf("A Recent Ruin\n");
 	else
-		msg_printf("An Ancient Ruin\n");
+		tw_printf("An Ancient Ruin\n");
 }
 
 VOID look_print_ship()
 {
-	msg_printf("Your Ship\n");
+	tw_printf("Your Ship\n");
 }
 
 VOID look_print_message(o)
 struct aobj *o;
 {
-	msg_printf("A Message\n");
+	tw_printf("A Message\n");
 }
 
 VOID look_print_nothing()
 {
-	msg_printf("There is nothing there.\n");
+	tw_printf("There is nothing there.\n");
 }
 
 VOID tv_describe_object(type, o, scan, w)
@@ -204,7 +204,7 @@ WORD w;
 		if (scan)
 			creature_print_scan_details(o);
 		else
-			msg_printf("   %s", creature_describe_species(o, w));
+			tw_printf("   %s", creature_describe_species(o, w));
 		break;
 	case 0x62:
 		look_print_tv();
@@ -253,24 +253,24 @@ VOID creature_msg_attacking(s, crew)
 struct species *s;
 BYTE *crew;
 {
-	game_02142();
-	msg_printf("The");
+	tw_reset_line_count();
+	tw_printf("The");
 	if (*s->sp_body)
-		msg_printf("%s", s->sp_body);
+		tw_printf("%s", s->sp_body);
 	else
-		msg_printf("%s", s->sp_shape);
-	msg_printf(" lifeform is attacking %s!\n", crew);
+		tw_printf("%s", s->sp_shape);
+	tw_printf(" lifeform is attacking %s!\n", crew);
 }
 
 VOID creature_msg_misses(s, crew)
 struct species *s;
 BYTE *crew;
 {
-	game_02142();
-	msg_printf("The");
+	tw_reset_line_count();
+	tw_printf("The");
 	if (*s->sp_body)
-		msg_printf("%s", s->sp_body);
+		tw_printf("%s", s->sp_body);
 	else
-		msg_printf("%s", s->sp_shape);
-	msg_printf(" lifeform tries to attack %s, but misses.\n", crew);
+		tw_printf("%s", s->sp_shape);
+	tw_printf(" lifeform tries to attack %s, but misses.\n", crew);
 }

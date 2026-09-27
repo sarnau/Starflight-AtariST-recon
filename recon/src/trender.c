@@ -23,9 +23,9 @@
 extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern WORD splitrows;
 
-WORD plane_max(), numplan(), max16();
-BYTE getshow();
-VOID ui_mouse_hide_rect(), mouse_show(), gfx_setplane(), gfx_setdraw(), gfx_rleplot();
+WORD pixshft(), numplan(), max();
+BYTE scrback();
+VOID mouhide(), moudraw(), setplan(), drwmove(), rleplot();
 VOID Tplane(), Trle();
 BYTE *Tdim();
 
@@ -47,7 +47,7 @@ UBYTE type;
 	UWORD hdr;
 
 	if (y >= clipbot || y + rows <= cliptop || x >= cliprgt ||
-	    x + (width << plane_max()) <= cliplft)
+	    x + (width << pixshft()) <= cliplft)
 		return;
 	planes = (type & 0x80) ? 1 : numplan();
 	type &= 15;
@@ -82,29 +82,29 @@ UBYTE type;
 	if (y + rows > clipbot)
 		rows = clipbot - y;
 	if (x < cliplft)
-		skipl = (cliplft - x) >> plane_max();
+		skipl = (cliplft - x) >> pixshft();
 	else
 		skipl = 0;
-	if (x + (width << plane_max()) > cliprgt)
-		skipr = (x + (width << plane_max()) - cliprgt) >> plane_max();
+	if (x + (width << pixshft()) > cliprgt)
+		skipr = (x + (width << pixshft()) - cliprgt) >> pixshft();
 	else
 		skipr = 0;
 	y += top;
-	x = max16(x, cliplft);
+	x = max(x, cliplft);
 	rows -= top;
 	if (type == 7) {
 		rle = Tdim(data, &hdr, &size);
 		data = rle + hdr;
-		if (getshow())
-			ui_mouse_hide_rect(y, x, y + rows, x + ((width - skipl - skipr) << plane_max()));
+		if (scrback())
+			mouhide(y, x, y + rows, x + ((width - skipl - skipr) << pixshft()));
 		for (i = 0; i < planes; i++) {
-			gfx_setplane(i);
-			gfx_setdraw(y, x);
-			gfx_rleplot(top, rows, skipl, width - skipl - skipr, rle, data);
+			setplan(i);
+			drwmove(y, x);
+			rleplot(top, rows, skipl, width - skipl - skipr, rle, data);
 			data += size;
 		}
-		if (getshow())
-			mouse_show();
+		if (scrback())
+			moudraw();
 		return;
 	}
 	if (type == 5) {

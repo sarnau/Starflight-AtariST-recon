@@ -31,8 +31,8 @@ extern struct dim viewdim[];		/* D:911A, per mode: acre extent */
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE *acrecache;			/* D:C37A */
 
-VOID Error(), acreblockw(), ov2_06162();
-WORD min16();
+VOID Error(), acreblockw(), planet_populate_box();
+WORD min();
 
 VOID cachereset()
 {
@@ -84,7 +84,7 @@ BYTE flag;
 	for (i = 0; i < 2; i++) {
 		x0 = px;
 		for (j = 0; j < 2; j++) {
-			ov2_06162(y0, x0);
+			planet_populate_box(y0, x0);
 			x0 += 0x18;
 			if (x0 >= 0x480)
 				x0 -= 0x480;
@@ -117,8 +117,8 @@ WORD *pa, *pb, *pns, *pew;
 		t2 = -t2;
 	else
 		t2++;
-	*pa = min16(0x5a, t1 * 5 / 0x20);
-	*pb = min16(0xb4, t2 * 5 / 0x10);
+	*pa = min(0x5a, t1 * 5 / 0x20);
+	*pb = min(0xb4, t2 * 5 / 0x10);
 }
 
 BYTE *blockptr(flags, y, x)

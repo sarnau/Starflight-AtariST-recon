@@ -22,8 +22,8 @@ WORD prev;
 	mainview_fill(in_nebula ? 5 : 0);
 	switch (prev) {
 	case -1:
-		dlgmouse();
-		ov1_0f87c(11);
+		dlghit();
+		sysinit_o1(11);
 	case 4:
 	case 9:
 		bridge_enable_cruise_btn();
@@ -33,7 +33,7 @@ WORD prev;
 		h = (h + 4) % 8;
 		if (!h)
 			h = 8;
-		ov1_0f87c(h);
+		sysinit_o1(h);
 		break;
 	case -2:
 	case 12:		/* a 7th label is needed for the compiler to build a jump table; its value is a guess */
@@ -41,19 +41,19 @@ WORD prev;
 	default:
 		break;
 	}
-	ov1_0fd54(-1, 0);
+	systick(-1, 0);
 	galcoords();
 	if (prev != -2 && prev != 13) {
 		tw_printf_sel(0, "Commencing system travel...\n");
 		if (prev == 4)
 			tw_printf_sel(0, "Outside Orbital Range.\n");
-		ov1_005d8(0);
+		scan_stellar_parameters(0);
 	}
 	bridge_show_pad();
 	DLItem(0x12, 0x18);
 	refresh1302 = -1;
 	if (panel_kind != 1 && panel_kind != 2) {
-		ov1_0fae0(-1, 0);
+		sysdraw(-1, 0);
 		panel_kind = 3;
 	}
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
@@ -79,24 +79,24 @@ WORD prev;
 		sys_locate_current_star();
 		planet_setup_current();
 		mapbuild(planet_get_word6());
-		ov1_0d89c(elevmap, planet_get_gravity_raw(), -1);
+		setmap(elevmap, planet_get_gravity_raw(), -1);
 		abort_enable(0);
-		ov1_0d836(0);
+		rotstep(0);
 		abort_enable(-1);
-		flush_input();
+		abtwait();
 		break;
 	case -1:
 		sys_locate_current_star();
-		ov1_0f87c(10);
+		sysinit_o1(10);
 		planet_setup_current();
 		mapbuild(planet_get_word6());
 	case -2:
-		dlgmouse();
-		ov1_0d89c(elevmap, planet_get_gravity_raw(), -1);
+		dlghit();
+		setmap(elevmap, planet_get_gravity_raw(), -1);
 		abort_enable(0);
-		ov1_0d836(0);
+		rotstep(0);
 		abort_enable(-1);
-		flush_input();
+		abtwait();
 		galcoords();
 		if (panel_kind == 4)
 			land_draw_latlong();
@@ -107,7 +107,7 @@ WORD prev;
 	case 13:
 		break;
 	case 5:
-		ov1_0f87c(10);
+		sysinit_o1(10);
 		break;
 	default:
 		Error("illegal mode in switchmode");
@@ -116,10 +116,10 @@ WORD prev;
 	bridge_hide_pad();
 	refresh1302 = -1;
 	dlgdraw(-1);
-	flush_input();
+	abtwait();
 	sys_set_star_palette();
 	if (prev == 2 || prev == 6)
-		msg_printf("...Orbit Established.\n");
+		tw_printf("...Orbit Established.\n");
 }
 
 VOID bridge_enter_landed_mode(prev)
@@ -131,7 +131,7 @@ WORD prev;
 		Error("bad surf mode %d", prev);
 	if (prev != 13) {
 		land_draw_latlong();
-		ov1_0dbd8(0);
+		orbitdraw(0);
 		bridge_draw_status_panel(0);
 		galcoords();
 		if (prev == 4) {
@@ -161,7 +161,7 @@ WORD prev;
 	switch (prev) {
 	case -2:
 	case -1:
-		dlgmouse();
+		dlghit();
 		bridge_draw_status_panel(0);
 		galcoords();
 		break;
@@ -169,11 +169,11 @@ WORD prev;
 		break;
 	}
 	if (prev != 6)
-		ov1_0aa3a();
+		hyper_view_origin();
 	refresh1303 = -1;
 	if (panel_kind != 1 && panel_kind != 2)
 		bridge_draw_status_panel(0);
-	ov1_0ab0a(refresh1303, refresh1304, 0);
+	hyper_step_check(refresh1303, refresh1304, 0);
 	if (prev != -2 && prev != 13)
 		tw_printf_sel(0, "Commencing inter-stellar travel\n");
 	bridge_show_pad();
@@ -189,13 +189,13 @@ WORD prev;
 	bridge_hide_pad();
 	heading = 4;
 	if (prev == -1)
-		ov1_0f87c(10);
+		sysinit_o1(10);
 	if (prev == -1 || prev == -2) {
-		dlgmouse();
+		dlghit();
 		bridge_draw_status_panel(0);
 		galcoords();
 		mainview_fill(0);
-		ov1_0bd3c(rnd());
+		land_starfield(rand());
 	}
 	dlgdraw(-1);
 	TPallette(0, 0, -1, 0);
@@ -206,11 +206,11 @@ WORD prev;
 {
 	bridge_hide_pad();
 	if (prev != 2) {
-		ov1_0f87c(10);
-		ov1_0aa3a();
+		sysinit_o1(10);
+		hyper_view_origin();
 		galcoords();
 		TLoad('B', "launch", 3);
-		ov1_0e792();
+		doorsclosed();
 		Tfree(3);
 		bridge_draw_status_panel(0);
 		tw_clear_nh();

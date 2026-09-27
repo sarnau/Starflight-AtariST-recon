@@ -58,16 +58,16 @@ WORD reply;
 	comm_state = 2;
 	if (reply == 1) {
 		if (cargo_have_at_least(200, 6, &have)) {
-			ov1_07330(8);
+			comm_change_attitude(8);
 			idx = 0;
 		} else {
 			comm_state = 3;
 			idx = 1;
-			game_03448(1, 6, min16(150, cargo_free_space()));
+			cargo_add(1, 6, min(150, cargo_free_space()));
 			bridge_draw_status_values(-1);
 		}
-		ov1_073a0(1);
-		ov1_097be(elowan_fuel_msgs[idx]);
+		comm_print_speaker_header(1);
+		cm_expand(elowan_fuel_msgs[idx]);
 	} else
 		comm_state = 3;
 	comm_handler = 0;

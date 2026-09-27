@@ -20,7 +20,7 @@ LONG timrd();
 VOID sndclik(), idle_tick(), sndfrq(), Tdraw(), setshow(), clrscrn(), msgopen(), msgcolr(), TPallette();
 VOID savrect(), scrfull(), dlghit(), resrect();
 WORD isalpha(), toupper();
-BYTE kbchk(), ov2_00bd0();
+BYTE kbchk(), tv_is_busy();
 
 VOID tickbeep()
 {
@@ -82,7 +82,7 @@ WORD n;
 	dlghit();
 	resrect();
 	if (abortflag) {
-		if (kbchk() || (n == 3 && ov2_00bd0()))
+		if (kbchk() || (n == 3 && tv_is_busy()))
 			return -1;
 		return 0;
 	}

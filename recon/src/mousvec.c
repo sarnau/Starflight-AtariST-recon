@@ -17,14 +17,14 @@ extern WORD gmousex, gmousey;
 extern WORD gmlpx, gmlpy, gmlrx, gmlry, gmldx, gmldy;
 extern WORD gmrpx, gmrpy, gmrrx, gmrry, gmrdx, gmrdy;
 extern BYTE gmbutn, gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl;
-VOID cbenter(), cbleave();
+VOID a4enter(), a4leave();
 
 VOID mousvec(p)
 BYTE *p;
 {
 	BYTE b;
 
-	cbenter();
+	a4enter();
 	b = *p++;
 	gmousex += *p++;
 	if (gmousex < 0)
@@ -67,5 +67,5 @@ BYTE *p;
 		}
 	}
 	gmbutn = b;
-	cbleave();
+	a4leave();
 }

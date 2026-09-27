@@ -34,7 +34,7 @@ WORD prev;
 			panel_kind = 0;
 		else
 			panel_kind = 3;
-		ov1_00196(0);
+		scan_set_reading_valid(0);
 		break;
 	case 5:
 		last_mode = 12;
@@ -63,11 +63,11 @@ WORD prev;
 		cruise_on = 0;
 	if (gs_sub != 5) {
 		arena_init("initbridge");
-		ov1_043c4();
+		hyper_gm_init();
 	}
 	if (prev != 5 && prev != 7) {
-		Tdim(0x1f40, 0x1f40, 1, 0);
-		Tdim(0x1f42, 0x2ee0, 1, 3);
+		Tdraw(0x1f40, 0x1f40, 1, 0);
+		Tdraw(0x1f42, 0x2ee0, 1, 3);
 	}
 	if (last_mode == -1) {
 		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
@@ -110,10 +110,10 @@ WORD prev;
 		tw_clear_nh();
 		alien_race = -1;
 		gs_walk_x = -1;
-		ov1_01478(7 - gs_engine);
+		ship_set_fuel_burn(7 - gs_engine);
 		cargo_select(0);
 		if (cargo_hold_amount(2, 7))
-			ov1_01478(ov1_0146c() / 2);
+			ship_set_fuel_burn(ship_get_fuel_burn() / 2);
 	}
 	bridge_switch_mode(gs_sub);
 	pad_repeat = 0;

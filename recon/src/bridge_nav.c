@@ -18,23 +18,23 @@
 VOID bridge_cmd_raise_shield()
 {
 	if (in_nebula) {
-		msg_printf("Captain, we can't raise the shields in a nebula.\n");
+		tw_printf("Captain, we can't raise the shields in a nebula.\n");
 		return;
 	}
 	if (gs_shield) {
 		shields_up = 1;
-		msg_printf("Shields raised.\n");
+		tw_printf("Shields raised.\n");
 		bridge_menu_select(-1, -1, 3);
 	} else if (gs_shield_cond)
-		msg_printf("Shields destroyed.\n");
+		tw_printf("Shields destroyed.\n");
 	else
-		msg_printf("Ship doesn't have shields.\n");
+		tw_printf("Ship doesn't have shields.\n");
 }
 
 VOID bridge_cmd_lower_shield()
 {
 	shields_up = 0;
-	msg_printf("Shields lowered.\n");
+	tw_printf("Shields lowered.\n");
 	bridge_menu_select(-1, -1, 3);
 }
 
@@ -47,7 +47,7 @@ VOID bridge_refresh_nav_menu()
 VOID bridge_shields_drop_magnetic()
 {
 	shields_up = 0;
-	msg_printf("Shields have gone down due to magnetic disturbance.\n");
+	tw_printf("Shields have gone down due to magnetic disturbance.\n");
 	if (bridge_get_menu_id() == 3)
 		bridge_menu_select(-1, -1, 3);
 }
@@ -62,25 +62,25 @@ VOID bridge_cmd_arm_weapon()
 {
 	if (!weapon_b || !weapon_a) {
 		weapons_armed = 1;
-		msg_printf("Weapons armed.\n");
+		tw_printf("Weapons armed.\n");
 		if (cargo_hold_amount(2, 10) && gs_sub == 6) {
-			ov1_04694(-1);
-			msg_printf("Cloaking device now active.\n");
+			ship_set_cloak(-1);
+			tw_printf("Cloaking device now active.\n");
 		}
 		bridge_menu_select(-1, -1, 3);
 	} else if (gs_laser_cond || gs_missile_cond)
-		msg_printf("Weapons destroyed.\n");
+		tw_printf("Weapons destroyed.\n");
 	else
-		msg_printf("Captain, we have no weapons!\n");
+		tw_printf("Captain, we have no weapons!\n");
 }
 
 VOID bridge_cmd_disarm_weapon()
 {
 	weapons_armed = 0;
-	msg_printf("Weapons disarmed.\n");
-	if (ov1_046a2()) {
-		msg_printf("Cloaking device now inactive.\n");
-		ov1_04694(0);
+	tw_printf("Weapons disarmed.\n");
+	if (ship_get_cloak()) {
+		tw_printf("Cloaking device now inactive.\n");
+		ship_set_cloak(0);
 	}
 	bridge_menu_select(-1, -1, 3);
 }
@@ -88,9 +88,9 @@ VOID bridge_cmd_disarm_weapon()
 VOID bridge_cmd_fire_weapon()
 {
 	if (!cargo_hold_amount(1, 6))
-		msg_printf("You are Out of Fuel!\n");
+		tw_printf("You are Out of Fuel!\n");
 	else
-		ov1_06b92();
+		combat_player_fire();
 }
 
 VOID comm_cmd_hail()
@@ -107,18 +107,18 @@ VOID comm_cmd_respond()
 
 VOID comm_cmd_distress()
 {
-	if ((gs_sub == 6 || gs_sub == 7) && ov1_04952()) {
+	if ((gs_sub == 6 || gs_sub == 7) && enc_any_alien_alive()) {
 		comm_kind = 4;
 		comm_arg = 1;
 	} else
-		ov1_076b0();
+		comm_distress_call();
 }
 
 VOID land_store_site(a, b)
 WORD a, b;
 {
-	game_06d80(0x1a5c, a);
-	game_06d80(0x1a5a, b);
+	game_state_set_word(0x1a5c, a);
+	game_state_set_word(0x1a5a, b);
 }
 
 VOID bridge_cmd_select_site()
@@ -126,7 +126,7 @@ VOID bridge_cmd_select_site()
 	WORD y, x;
 
 	if (heat_level)
-		msg_printf("Captain, the computer seems to be overheated; I can't select a landing site.\n");
+		tw_printf("Captain, the computer seems to be overheated; I can't select a landing site.\n");
 	else {
 		DLItem(1, 0x10);
 		DLItem(2, 0x10);
@@ -146,7 +146,7 @@ VOID bridge_cmd_descend()
 	WORD lat, lon;
 
 	if (heat_level)
-		msg_printf("Captain, the computer seems to be overheated; we can't land.\n");
+		tw_printf("Captain, the computer seems to be overheated; we can't land.\n");
 	else {
 		DLItem(0, 0x10);
 		DLItem(1, 0x10);
@@ -161,7 +161,7 @@ VOID bridge_cmd_descend()
 		lon = site_lon;
 		loadblock(planet_get_word6(), lat, lon, 0);
 		if (confirm("Open Viewport?")) {
-			if (ov1_0d94a(0))
+			if (landsurf(0))
 				gs_sub = 5;
 			else {
 				DLItem(8, 0x18);
@@ -172,7 +172,7 @@ VOID bridge_cmd_descend()
 				land_leave_surface_data();
 			}
 		} else {
-			if (ov1_0d94a(-1)) {
+			if (landsurf(-1)) {
 				gs_sub = 5;
 				Tmouse(0, 3);
 			} else {
@@ -294,10 +294,10 @@ VOID bridge_cmd_cruise_toggle()
 		cruise_on = -1;
 		cruise_dir = -1;
 		tw_reset_line_count();
-		msg_printf("Cruise Control Engaged\nUse Mouse to Select Direction\n");
+		tw_printf("Cruise Control Engaged\nUse Mouse to Select Direction\n");
 	} else {
 		cruise_on = 0;
-		msg_printf("Cruise Control Disengaged\n");
+		tw_printf("Cruise Control Disengaged\n");
 	}
 }
 

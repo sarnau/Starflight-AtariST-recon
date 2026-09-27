@@ -25,14 +25,14 @@ extern LONG ldr_freemem;
 extern BYTE *allocTop;
 
 LONG gemdos();
-VOID strcpy(), strupper(), init_return_to_loader();
+VOID strcpy(), strupper(), ldr_return();
 BYTE *get_BSS_top();
 
 VOID Pterm(retcode)
 WORD retcode;
 {
 	if (!retcode)
-		init_return_to_loader();
+		ldr_return();
 	gemdos(0x4c, retcode);
 }
 

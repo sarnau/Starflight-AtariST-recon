@@ -16,8 +16,8 @@
 
 extern WORD nspecies, ngroup_a, ngroup_b, gsize_a, gsize_b, gnum_b, gnum_a;
 
-struct zlife *getzlife();
-struct species *getspecies();
+struct zlife *creature_class_ptr();
+struct species *creature_species_ptr();
 VOID creature_species_record_clear(), eco_summarize_levels(), eco_assign_species_slot();
 
 BYTE eco_count_slots(flag, n)
@@ -29,13 +29,13 @@ BYTE flag, n;
 	sum = 0;
 	if (flag) {
 		for (i = 0; i < n; i++) {
-			z = getzlife(i);
+			z = creature_class_ptr(i);
 			if (z->zl_pop > 0)
 				sum += z->zl_tot11;
 		}
 	} else {
 		for (i = 0; i < n; i++) {
-			z = getzlife(i);
+			z = creature_class_ptr(i);
 			if (z->zl_pop > 0)
 				sum += z->zl_tot10;
 		}
@@ -52,11 +52,11 @@ struct species *sp;
 
 	sp->sp_2f = nspecies;
 	first = sp;
-	z = getzlife(sp->sp_zone);
+	z = creature_class_ptr(sp->sp_zone);
 	for (k = 1; k <= z->zl_nspec && nspecies < 0x4f; k++) {
 		if (k > 1) {
 			nspecies++;
-			sp = getspecies(nspecies);
+			sp = creature_species_ptr(nspecies);
 			creature_species_record_clear(sp);
 		}
 	}
@@ -74,7 +74,7 @@ BYTE cnt, n;
 		if (eco_count_slots(flag, n)) {
 			if (k > 1) {
 				nspecies++;
-				sp = getspecies(nspecies);
+				sp = creature_species_ptr(nspecies);
 				creature_species_record_clear(sp);
 			}
 			eco_assign_species_slot(flag, sp, n);
@@ -106,14 +106,14 @@ BYTE n;
 	BYTE k;
 
 	eco_summarize_levels(n);
-	sp = getspecies(nspecies);
+	sp = creature_species_ptr(nspecies);
 	creature_species_clear_range(sp);
 	creature_species_clear_flag(sp);
 	for (k = 1; k <= gsize_b && nspecies < 0x4f; k++) {
 		if (eco_count_slots(-1, n)) {
 			if (k > 1)
 				nspecies++;
-			sp = getspecies(nspecies);
+			sp = creature_species_ptr(nspecies);
 			creature_species_record_clear(sp);
 			sp->sp_00 = nspecies;
 			first = sp;
@@ -124,7 +124,7 @@ BYTE n;
 	}
 	if (nspecies && gsize_a && nspecies < 0x4f) {
 		nspecies++;
-		sp = getspecies(nspecies);
+		sp = creature_species_ptr(nspecies);
 		creature_species_clear_range(sp);
 		creature_species_clear_flag(sp);
 	}
@@ -132,7 +132,7 @@ BYTE n;
 		if (eco_count_slots(0, n)) {
 			if (k > 1)
 				nspecies++;
-			sp = getspecies(nspecies);
+			sp = creature_species_ptr(nspecies);
 			creature_species_record_clear(sp);
 			sp->sp_00 = nspecies;
 			first = sp;

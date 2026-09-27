@@ -26,8 +26,8 @@ extern WORD nspecies;
 BYTE tvshot = 0;			/* D:80E2 a shot was fired */
 BYTE tvlaser = 0;			/* D:80E3 it was the laser (else the stunner) */
 
-WORD rand(), abs16(), max16(), min16(), streqi();
-VOID msg_printf(), ov2_0f316();
+WORD rand(), abs(), max(), min(), stricmp();
+VOID tw_printf(), planet_redraw_cell_at();
 
 WORD creature_species_count_get()
 {
@@ -74,19 +74,19 @@ VOID creature_obj_clear_busy()
 VOID creature_set_mode1()
 {
 	curobj->ao_mode = 1;
-	ov2_0f316(crc, crr);
+	planet_redraw_cell_at(crc, crr);
 }
 
 VOID creature_set_mode2()
 {
 	curobj->ao_mode = 2;
-	ov2_0f316(crc, crr);
+	planet_redraw_cell_at(crc, crr);
 }
 
 VOID creature_set_mode0()
 {
 	curobj->ao_mode = 0;
-	ov2_0f316(crc, crr);
+	planet_redraw_cell_at(crc, crr);
 }
 
 VOID creature_kill()
@@ -95,8 +95,8 @@ VOID creature_kill()
 	curobj->ao_hp = 0;
 	curobj->ao_stamina = 0;
 	curobj->ao_mode = 0;
-	msg_printf("You have killed the creature.\n");
-	ov2_0f316(crc, crr);
+	tw_printf("You have killed the creature.\n");
+	planet_redraw_cell_at(crc, crr);
 }
 
 BYTE creature_obj_is_idle()
@@ -106,7 +106,7 @@ BYTE creature_obj_is_idle()
 
 BYTE creature_within3_of_tv()
 {
-	return (abs16(tvr - crr) < 3 && abs16(tvc - crc) < 3);
+	return (abs(tvr - crr) < 3 && abs(tvc - crc) < 3);
 }
 
 BYTE tv_shot_is_laser()
@@ -196,19 +196,19 @@ BYTE creature_species_speed()
 
 BYTE creature_at_target()
 {
-	return (abs16(shotr - crr) < 2 && abs16(shotc - crc) < 2);
+	return (abs(shotr - crr) < 2 && abs(shotc - crc) < 2);
 }
 
 BYTE creature_adjacent_to_tv()
 {
-	return (abs16(tvr - crr) < 2 && abs16(tvc - crc) < 2);
+	return (abs(tvr - crr) < 2 && abs(tvc - crc) < 2);
 }
 
 BYTE creature_near_tv()
 {
 	if (creature_obj_is_idle())
-		return (abs16(tvr - crr) <= 5 && abs16(tvc - crc) <= 5);
-	return (abs16(tvr - crr) <= 8 && abs16(tvc - crc) <= 8);
+		return (abs(tvr - crr) <= 5 && abs(tvc - crc) <= 5);
+	return (abs(tvr - crr) <= 8 && abs(tvc - crc) <= 8);
 }
 
 BYTE creature_notices_tv()
@@ -271,12 +271,12 @@ BYTE creature_obj_flag_bit4()
 
 BYTE creature_species_can_fly()
 {
-	return streqi(cursp->sp_2a, " flying");
+	return stricmp(cursp->sp_2a, " flying");
 }
 
 BYTE creature_species_can_float()
 {
-	return streqi(cursp->sp_2a, " floating");
+	return stricmp(cursp->sp_2a, " floating");
 }
 
 BYTE creature_roll_move()
@@ -301,10 +301,10 @@ BYTE creature_obj_flag_bit1()
 
 VOID creature_mood_decrease()
 {
-	curobj->ao_mood = max16(0, curobj->ao_mood - (rand(0x1f) + 1));
+	curobj->ao_mood = max(0, curobj->ao_mood - (rand(0x1f) + 1));
 }
 
 VOID creature_mood_increase()
 {
-	curobj->ao_mood = min16(100, rand(0x15) + cursp->sp_36 + 1);
+	curobj->ao_mood = min(100, rand(0x15) + cursp->sp_36 + 1);
 }

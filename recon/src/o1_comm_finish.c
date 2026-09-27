@@ -23,8 +23,8 @@ VOID comm_finish()
 	t = gsdata[enc_get_race() + 0x11f1];
 	if (t & 0x80)
 		t -= 0x100;
-	u = max16(0, comm_alien->ar_4 + t);
-	u = min16(100, u);
+	u = max(0, comm_alien->ar_4 + t);
+	u = min(100, u);
 	u = attitude - u;
 	u = u / 2;
 	u += t;

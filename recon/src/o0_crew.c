@@ -18,7 +18,7 @@ extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */
 
 BYTE *game_state_ptr();
-WORD dlgget(), strlen(), dlgrun();
+WORD DLGet(), strlen(), dlgrun();
 VOID prntat(), pers_show_record(), pers_next_record(), game_state_set_word(), DLItem(), screen_title(), pers_draw_frame();
 VOID dlgnew(), dlgadd(), dlgdraw(), palette_reset(), setshow(), msgopen(), msgcolr(), msg(), msgclose(), kbwait();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected(), pers_prev_record();
@@ -42,7 +42,7 @@ WORD item;
 {
 	WORD k;
 
-	k = dlgget(0, 0x24) - 1;
+	k = DLGet(0, 0x24) - 1;
 	k = *(WORD *) &gsdata[k + k + GS_POSTS];
 	if (k >= 0) {
 		pers_cur = k / CR_SIZE;
@@ -56,7 +56,7 @@ WORD item;
 {
 	WORD k;
 
-	k = dlgget(0, 0x24) - 1;
+	k = DLGet(0, 0x24) - 1;
 	game_state_set_word(k + k + GS_POSTS, pers_cur * CR_SIZE);
 	crew_show_assignments();
 	DLItem(k < 5 ? k + 2 : 1, 4);

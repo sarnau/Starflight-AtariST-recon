@@ -15,8 +15,8 @@
 #include "sf.h"
 #include "w13_gs.h"
 
-VOID screen_title(), date_decode(), prntat(), palette_reset(), setshow(), txt_window_init(), msgclose(), ui_noop();
-VOID msg_printf(), msgfront(), kbwait(), txt_window_clear(), start_song(), game_state_set_long(), game_state_bit_set();
+VOID screen_title(), date_decode(), prntat(), palette_reset(), setshow(), tw_init(), msgclose(), tw_noop();
+VOID tw_printf(), msgfront(), kbwait(), tw_clear(), start_song(), game_state_set_long(), game_state_bit_set();
 VOID stamp_clear(), bank_log_transaction(), sndstop(), fillrec(), tiletext(), Tdraw(), TPallette();
 LONG game_state_get_long(), stamp_get();
 BYTE *game_state_ptr();
@@ -31,13 +31,13 @@ VOID ops_evaluations_header()
 	prntat(0x1f41, 0x2ef8, 0x60, "%02d-%02d-%04d", d, m, y);
 	palette_reset();
 	setshow(-1);
-	txt_window_init(0x1f4e, 0x1f44, 0x12, 0x26, 1, 0);
+	tw_init(0x1f4e, 0x1f44, 0x12, 0x26, 1, 0);
 }
 
 VOID ops_pop_message_window()
 {
 	msgclose();
-	ui_noop();
+	tw_noop();
 }
 
 VOID ops_evaluations_report()
@@ -58,70 +58,70 @@ VOID ops_evaluations_report()
 		else {
 			msgfront("Click mouse to continue");
 			kbwait();
-			txt_window_clear();
+			tw_clear();
 		}
 		pages++;
 		date_decode(rec->er_date, &y, &m, &d);
-		msg_printf("RECOMMENDATION: %d\n", pages);
-		msg_printf("DATE: %02d-%02d-%04d\n", d, m, y);
-		msg_printf("SYSTEM: %d %d\n", rec->er_x, rec->er_y);
-		msg_printf("ORBIT: %d\n", rec->er_orbit);
-		msg_printf("NAME: %s\n", rec->er_name);
-		msg_printf("EVALUATION: ");
+		tw_printf("RECOMMENDATION: %d\n", pages);
+		tw_printf("DATE: %02d-%02d-%04d\n", d, m, y);
+		tw_printf("SYSTEM: %d %d\n", rec->er_x, rec->er_y);
+		tw_printf("ORBIT: %d\n", rec->er_orbit);
+		tw_printf("NAME: %s\n", rec->er_name);
+		tw_printf("EVALUATION: ");
 		if (rec->er_hazard == 0) {
 			if (rec->er_rating <= 8)
-				msg_printf("This planet proved to be suitable for colonization.\n");
+				tw_printf("This planet proved to be suitable for colonization.\n");
 			else {
-				msg_printf("Good Work!  You have located an optimal planet.\n");
+				tw_printf("Good Work!  You have located an optimal planet.\n");
 				start_song(5);
 			}
 			amt = (LONG) rec->er_rating * 5000;
-			msg_printf("You have earned a bonus of %l MU's for this recommendation.\n", amt);
+			tw_printf("You have earned a bonus of %l MU's for this recommendation.\n", amt);
 		} else {
-			msg_printf("Due to ");
+			tw_printf("Due to ");
 			nreason = 0;
 			if (rec->er_hazard & 1) {
-				msg_printf("extreme heat ");
+				tw_printf("extreme heat ");
 				nreason++;
 			}
 			if (rec->er_hazard & 2) {
 				if (nreason)
-					msg_printf("and ");
-				msg_printf("extreme cold ");
+					tw_printf("and ");
+				tw_printf("extreme cold ");
 				nreason++;
 			}
 			if (rec->er_hazard & 4) {
 				if (nreason)
-					msg_printf("and ");
-				msg_printf("crushing gravity ");
+					tw_printf("and ");
+				tw_printf("crushing gravity ");
 				nreason++;
 			}
 			if (rec->er_hazard & 8) {
 				if (nreason)
-					msg_printf("and ");
-				msg_printf("violent storms ");
+					tw_printf("and ");
+				tw_printf("violent storms ");
 				nreason++;
 			}
 			if (rec->er_hazard & 0x10) {
 				if (nreason)
-					msg_printf("and ");
-				msg_printf("lack of oxygen ");
+					tw_printf("and ");
+				tw_printf("lack of oxygen ");
 				nreason++;
 			}
 			if (rec->er_hazard & 0x20) {
 				if (nreason)
-					msg_printf("and ");
-				msg_printf("lack of water ");
+					tw_printf("and ");
+				tw_printf("lack of water ");
 				nreason++;
 			}
-			msg_printf("this planet proved unsuitable for colonization.\n");
+			tw_printf("this planet proved unsuitable for colonization.\n");
 			if (!gs_warned) {
 				fined = -1;
-				msg_printf("You have been fined 100 MU's.  ");
-				msg_printf("This is only a warning; your next fine will be heavy!\n");
+				tw_printf("You have been fined 100 MU's.  ");
+				tw_printf("This is only a warning; your next fine will be heavy!\n");
 			} else {
 				amt = (LONG) nreason * 10000;
-				msg_printf("You have been fined %l MU's.\n", amt);
+				tw_printf("You have been fined %l MU's.\n", amt);
 			}
 		}
 		game_state_bit_set(GS_EVALDONE, rec->er_index);
@@ -130,50 +130,50 @@ VOID ops_evaluations_report()
 	if (pages) {
 		msgfront("Click mouse to continue");
 		kbwait();
-		txt_window_clear();
+		tw_clear();
 	} else if (gs_tvlost)
 		ops_evaluations_header();
 	if (gs_tvlost) {
-		msg_printf("SUPPLEMENTAL EVALUATION\n");
-		msg_printf("SUBJECT: Loss of Terrain Vehicle\n");
-		msg_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
-		msg_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
+		tw_printf("SUPPLEMENTAL EVALUATION\n");
+		tw_printf("SUBJECT: Loss of Terrain Vehicle\n");
+		tw_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
+		tw_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
 		game_state_set_long(0x1e, game_state_get_long(0x1e) - 10000);
 		gs_tvlost = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
-		txt_window_clear();
+		tw_clear();
 		pages++;
 	}
 	if (stamp_get()) {
 		if (pages == 0)
 			ops_evaluations_header();
-		msg_printf("SUPPLEMENTAL EVALUATION\n");
-		msg_printf("SUBJECT: Towing Charges\n");
-		msg_printf("I.S. Corp. Reg. 12A-7312 Emergency Distress Calls:\n");
-		msg_printf("Captain and crew of any vessel invoking emergency distress call shall be liable ");
-		msg_printf("for all costs incurred by Interstel Corp. as a result of rescue operation initiated on behalf of said crew.\n");
-		msg_printf("You have been fined %l MU.\n", stamp_get());
+		tw_printf("SUPPLEMENTAL EVALUATION\n");
+		tw_printf("SUBJECT: Towing Charges\n");
+		tw_printf("I.S. Corp. Reg. 12A-7312 Emergency Distress Calls:\n");
+		tw_printf("Captain and crew of any vessel invoking emergency distress call shall be liable ");
+		tw_printf("for all costs incurred by Interstel Corp. as a result of rescue operation initiated on behalf of said crew.\n");
+		tw_printf("You have been fined %l MU.\n", stamp_get());
 		stamp_clear(0);
 		kbwait();
 		msgfront("Click mouse to continue");
-		txt_window_clear();
+		tw_clear();
 		pages++;
 	}
 	if (gs_sunstable) {
 		if (pages == 0)
 			ops_evaluations_header();
-		msg_printf("Congratulations!  As a result of your efforts, our sun is once again stable.  ");
-		msg_printf("All of Arth, and indeed the entire galaxy owes you a debt which can never be fully repaid.  ");
-		msg_printf("Your heroic exploits will surely become inter-galactic legend.\n");
-		msg_printf("Our token bonus of 500,000 MU will allow you to live in luxury here on Arth for many years ");
-		msg_printf("to come, although we\tsuspect that you may use it to further your explorations.\n");
-		msg_printf("Once again, thank you!\n");
+		tw_printf("Congratulations!  As a result of your efforts, our sun is once again stable.  ");
+		tw_printf("All of Arth, and indeed the entire galaxy owes you a debt which can never be fully repaid.  ");
+		tw_printf("Your heroic exploits will surely become inter-galactic legend.\n");
+		tw_printf("Our token bonus of 500,000 MU will allow you to live in luxury here on Arth for many years ");
+		tw_printf("to come, although we\tsuspect that you may use it to further your explorations.\n");
+		tw_printf("Once again, thank you!\n");
 		game_state_set_long(0x1e, game_state_get_long(0x1e) + 500000L);
 		gs_sunstable = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
-		txt_window_clear();
+		tw_clear();
 	}
 	if (pages)
 		ops_pop_message_window();

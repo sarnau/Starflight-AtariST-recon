@@ -39,10 +39,10 @@ WORD reply;
 {
 	WORD have;
 
-	have = game_033b4(1, 6);
+	have = cargo_hold_amount(1, 6);
 	comm_state = 2;
 	if (reply == 1) {
-		game_03448(1, 6, -min16(have, comm_posture == 8 ? 90 : 30));
+		cargo_add(1, 6, -min(have, comm_posture == 8 ? 90 : 30));
 		bridge_draw_status_values(-1);
 	} else
 		comm_alien_say(0L);

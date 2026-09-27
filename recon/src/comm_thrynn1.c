@@ -36,7 +36,7 @@ VOID comm_thrynn_offer_buy_plutonium()
 		orbit_number = have;
 		l = (LONG) have * 84;
 		l /= 100;
-		trade_pay = cnt = min16((WORD) l, cargo_free_space() + have);
+		trade_pay = cnt = min((WORD) l, cargo_free_space() + have);
 		sprintf(buf, thrynn_msg_plutonium, cnt / 10, cnt % 10);
 		reply_no = 0;
 		reply_yes = 5;
@@ -50,8 +50,8 @@ WORD reply;
 {
 	comm_state = 2;
 	if (reply == 1) {
-		game_03448(1, 0xf, -orbit_number);
-		game_03448(1, 6, trade_pay);
+		cargo_add(1, 0xf, -orbit_number);
+		cargo_add(1, 6, trade_pay);
 		bridge_draw_status_values(-1);
 	} else
 		comm_state = 3;
@@ -60,7 +60,7 @@ WORD reply;
 
 VOID comm_thrynn_offer_shield_device()
 {
-	if (comm_posture == 2 && !game_033b4(2, 0xf)) {
+	if (comm_posture == 2 && !cargo_hold_amount(2, 0xf)) {
 		reply_yes = 0;
 		reply_no = 0;
 		comm_handler = comm_thrynn_shield_device_answer;
@@ -75,17 +75,17 @@ WORD reply;
 
 	if (reply == 1) {
 		if (cargo_have_at_least(300, 6, &have)) {
-			game_03448(1, 6, -300);
-			game_03448(2, 0xf);
+			cargo_add(1, 6, -300);
+			cargo_add(2, 0xf);
 			bridge_draw_status_values(-1);
 		} else {
-			ov1_073a0(1);
-			ov1_097be(thrynn_msg_too_poor);
-			ov1_07330(5);
+			comm_print_speaker_header(1);
+			cm_expand(thrynn_msg_too_poor);
+			comm_change_attitude(5);
 		}
 	} else {
-		ov1_073a0(1);
-		ov1_097be("Very wellll.");
+		comm_print_speaker_header(1);
+		cm_expand("Very wellll.");
 	}
 	comm_handler = 0;
 	comm_state = 3;

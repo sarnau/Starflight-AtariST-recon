@@ -32,7 +32,7 @@ WORD crew_sci_skill_high()
 
 BYTE crew_sci_skill_roll()
 {
-	return gsdata[gs_post[1] + 0x31] > rnd(200);
+	return gsdata[gs_post[1] + 0x31] > rand(200);
 }
 
 VOID bridge_cmd_sensors()
@@ -41,14 +41,14 @@ VOID bridge_cmd_sensors()
 
 	m = gs_sub;
 	if (m != 4 && m != 5 && m != 6) {
-		msg_printf("There's nothing to scan\n");
-		ov1_00196(0);
+		tw_printf("There's nothing to scan\n");
+		scan_set_reading_valid(0);
 	} else {
-		ov1_00196(-1);
+		scan_set_reading_valid(-1);
 		if (m == 4 || m == 5)
-			ov1_01070();
+			scan_planet();
 		else
-			ov1_0133a();
+			scan_select_target();
 		panel_kind = 5;
 		bridge_set_menu(2);
 	}
@@ -56,13 +56,13 @@ VOID bridge_cmd_sensors()
 
 VOID bridge_cmd_analysis()
 {
-	if (ov1_00188()) {
+	if (scan_get_reading_valid()) {
 		if (gs_sub == 4 || gs_sub == 5)
-			ov1_00650();
+			scan_planet_analysis();
 		else
-			ov1_006c0();
+			scan_encounter_analysis();
 	} else
-		msg_printf("I need a current sensor reading.\n");
+		tw_printf("I need a current sensor reading.\n");
 }
 
 VOID bridge_cmd_status()
@@ -93,14 +93,14 @@ VOID bridge_cmd_leave_orbit()
 {
 	switch (gs_sub) {
 	case 4:
-		msg_printf("Leaving Orbit...\n");
+		tw_printf("Leaving Orbit...\n");
 		break;
 	case 9:
 		break;
 	}
 	gs_sub = 2;
 	bridge_set_menu(3);
-	ov1_00196(0);
+	scan_set_reading_valid(0);
 }
 
 VOID bridge_cmd_starmap()
@@ -111,9 +111,9 @@ VOID bridge_cmd_starmap()
 VOID bridge_show_starmap()
 {
 	if (!hidecoordsf)
-		ov1_09c32(gal_x, gal_y, -1);
+		hyper_show_map(gal_x, gal_y, -1);
 	else
-		msg_printf("I can't get a fix on our position.\n");
+		tw_printf("I can't get a fix on our position.\n");
 	last_mode = -2;
 }
 
@@ -129,7 +129,7 @@ VOID bridge_log_clear_panel()
 VOID bridge_cmd_ships_log()
 {
 	log_active = -1;
-	flush_input();
+	abtwait();
 	bridge_log_clear_panel();
 	dlgeach(0, 8, 0x10);
 	dlgeach(9, 0x11, 0x11);
@@ -138,15 +138,15 @@ VOID bridge_cmd_ships_log()
 	DLItem(0x15, 0x19);
 	DLItem(6, 0x11);
 	DLItem(7, 0x11);
-	ov1_0e8f0();
-	ov1_0e94a();
+	padinit();
+	padopen();
 }
 
 VOID bridge_log_exit()
 {
 	log_active = 0;
-	ov1_0e942();
-	ov1_0f062();
+	padnop();
+	ataraxia();
 	scrcopy();
 	setshow(0);
 	fillrec(0x2ef1, 0x1f54, 0x2ef9, 0x1f8c, 6);
@@ -168,23 +168,23 @@ VOID bridge_log_click()
 {
 	WORD y, x;
 
-	mouse_pos(&y, &x);
-	unscalexy(0x2efa, 0x1f44, y, x, &y, &x);
+	moupos(&y, &x);
+	unscale(0x2efa, 0x1f44, y, x, &y, &x);
 	if (y >= 0 && y < 0x18 && x >= 0 && x < 0x98)
-		ov1_0e9a8(0, y, x);
+		padkey(0, y, x);
 	else
-		delay_or_key();
+		bonk();
 }
 
 WORD bridge_log_key(item, key)
 WORD item, key;
 {
-	if (dlgget(0x14, 0x11))
+	if (DLGet(0x14, 0x11))
 		return 0;
 	if (key == 0x1b) {
 		DLItem(0x13, 4);
 		return -1;
 	}
-	ov1_0e9a8(key, 0, 0);
+	padkey(key, 0, 0);
 	return -1;
 }

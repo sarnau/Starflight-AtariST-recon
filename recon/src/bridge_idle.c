@@ -19,12 +19,12 @@ WORD mode;
 {
 	if (!gm_inited && mode != 5)
 		Error("gm not init %d", mode);
-	if (getshow()) {
+	if (scrback()) {
 		scrcopy();
 		setshow(0);
 	}
 	tw_redraw_buffer();
-	dlgmouse();
+	dlghit();
 	switch (mode) {
 	case 2:
 		bridge_enter_system_mode(last_mode);
@@ -108,7 +108,7 @@ WORD bridge_idle_cb()
 		if (mode != last_mode)
 			bridge_switch_mode(mode);
 		else if (log_active)
-			ov1_0e9a8(-1, 0, 0);
+			padkey(-1, 0, 0);
 		else {
 			if (underway() && !clock_tick(mode)) {
 				sys_star_flare_kills_ship();
@@ -117,8 +117,8 @@ WORD bridge_idle_cb()
 			timer_poll(-1);
 			if (cruise_on && cruise_dir != -1)
 				bridge_move_step(cruise_dir);
-			if (pad_repeat && mouse_default_shape() && !mouse_release(&x, &y)) {
-				x = dlgmouse();
+			if (pad_repeat && moubutn() && !mouclik(&x, &y)) {
+				x = dlghit();
 				if (x >= 9 && x <= 16)
 					pad_item = x;
 				else if (x == 17)

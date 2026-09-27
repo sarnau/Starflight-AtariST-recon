@@ -20,7 +20,7 @@ extern WORD winh, winw;		/* D:9170, D:9172 */
 extern WORD wincol;		/* D:9174 */
 extern WORD twlines;		/* D:9264 */
 
-BYTE getshow(), inpline();
+BYTE scrback(), inpline();
 VOID setshow(), sprintf(), tw_puts(), tw_puts_nh(), btx_text(), tw_newline(), msgopen(), msgcolr(), msgclose();
 VOID tw_reset_line_count(), Tmouse(), kbwait(), timer_set_deadline(), tw_buf_clear_from(), fillrec();
 LONG timer_remaining(), timrd();
@@ -77,7 +77,7 @@ WORD maxlen;
 {
 	BYTE shown, r;
 
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
 	tw_printf("%s", prompt);
 	if (maxlen >= winw)
@@ -101,7 +101,7 @@ VOID tw_more()
 	LONG t;
 
 	t = timer_remaining(0);
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
 	twlines = 0;
 	if (twcol >= winw - 8) {

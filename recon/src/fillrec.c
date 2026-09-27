@@ -16,7 +16,7 @@ extern WORD fllmask[], flrmask[];
 extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern BYTE ismono, iscolor, scrshow;
 WORD numplan();
-VOID scalexy(), mouhide(), moudraw(), setplane(), setdraw(), boxfill(), blkclr(), wrdfill();
+VOID scalexy(), mouhide(), moudraw(), setplan(), drwmove(), boxfill(), blkclr(), wrdfill();
 
 VOID fillrec(y1, x1, y2, x2, colour)
 WORD y1;
@@ -70,12 +70,12 @@ BYTE colour;
 		mouhide(y1, x1, y2 + y1, x2);
 	for (plane = 0; plane < numplan(); plane++) {
 		bits = (colour >> plane) & 1 ? -1 : 0;
-		setplane(plane);
-		setdraw(y1, x1);
+		setplan(plane);
+		drwmove(y1, x1);
 		if (xoff)
 			boxfill(bits & lmask, (colour & 0x80) ? -1 : ~lmask, y2, 2);
 		if (nwords > 0) {
-			setdraw(y1, x1 + xoff);
+			drwmove(y1, x1 + xoff);
 			if (colour & 0x80)
 				boxfill(bits, -1, y2, nwords + nwords);
 			else if (colour == 0) {
@@ -85,7 +85,7 @@ BYTE colour;
 				wrdfill(y2, nwords + nwords, bits);
 		}
 		if (rmask) {
-			setdraw(y1, x2);
+			drwmove(y1, x2);
 			boxfill(bits & rmask, (colour & 0x80) ? -1 : ~rmask, y2, 2);
 		}
 	}

@@ -32,13 +32,13 @@ extern WORD nspecial;
 extern BYTE gs_tv_lost;
 extern UBYTE ndeposits;
 
-BYTE planet_cell_is_low(), planet_cell_is_land();
-struct aobj *acre_obj_new(), *acre_first(), *acre_next();
-BYTE acre_more(), getshow();
-WORD rand2(), game_07940();
-BYTE game_07232(), game_07f6a(), game_08544(), game_03312(), game_03054(), game_030fe();
-VOID setshow(), acre_origin(), Error(), game_070c2(), game_07f00(), game_02f9e(), game_0360c(), ov2_02e92();
-WORD game_03158(), game_070d2();
+BYTE planet_cell_is_high(), planet_cell_is_land();
+struct aobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
+BYTE creature_box_more(), scrback();
+WORD rand2(), sys_get_word_21b2();
+BYTE artifact_table_find_simple(), creature_box_is_marked(), creature_box_from_xy(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
+VOID setshow(), creature_box_to_xy(), Error(), artifact_table_rewind(), creature_box_mark(), cargo_select(), cargo_remove_cur(), planet_add_object();
+WORD cargo_cur_volume(), artifact_table_find();
 VOID creature_spawn_for_acre();
 
 WORD minerals_random_kind()
@@ -73,7 +73,7 @@ WORD kind, y, x, acre;
 {
 	struct aobj *o;
 
-	o = acre_obj_new(acre, 0);
+	o = creature_record_alloc(acre, 0);
 	o->ao_type = 1;
 	o->ao_kind = kind;
 	o->ao_y = y;
@@ -119,11 +119,11 @@ WORD acre;
 
 	if (curplanet->op_minerals) {
 		n = rand2((curplanet->op_minerals * 3 + 5) / 10);
-		acre_origin(acre, &xoff, &yoff);
+		creature_box_to_xy(acre, &xoff, &yoff);
 		for (i = 0; i < n; i++) {
 			y = rand2(0x30);
 			x = rand2(0x60);
-			if (planet_cell_is_low(x + xoff, y + yoff) || game_07940() == 0x17)
+			if (planet_cell_is_high(x + xoff, y + yoff) || sys_get_word_21b2() == 0x17)
 				minerals_create_deposit(minerals_pick_kind(), y, x, acre);
 		}
 	}
@@ -135,7 +135,7 @@ UBYTE x, y;
 {
 	register struct aobj *o;
 
-	for (o = acre_first(acre); acre_more(o); o = acre_next(o)) {
+	for (o = creature_box_first(acre); creature_box_more(o); o = creature_record_next(o)) {
 		if (o->ao_type == 5 && o->ao_y == y && o->ao_x == x)
 			return -1;
 	}
@@ -159,7 +159,7 @@ BYTE y, x;
 	struct aobj *o;
 
 	if (rand2(100) < 30) {
-		o = acre_obj_new(acre, 0);
+		o = creature_record_alloc(acre, 0);
 		o->ao_type = 2;
 		o->ao_kind = artifact_random_id();
 		o->ao_y = y;
@@ -177,10 +177,10 @@ WORD acre;
 
 	*py = rand2(0x30);
 	*px = rand2(0x60);
-	acre_origin(acre, &xoff, &yoff);
+	creature_box_to_xy(acre, &xoff, &yoff);
 	if (planet_cell_is_land(*px + xoff, *py + yoff)) {
 		artifact_maybe_place(acre, *py, *px);
-		o = acre_obj_new(acre, 0);
+		o = creature_record_alloc(acre, 0);
 		o->ao_type = 5;
 		o->ao_kind = kind;
 		o->ao_y = *py;
@@ -201,8 +201,8 @@ WORD *out;
 	WORD i, id;
 	BYTE ok;
 
-	game_070c2();
-	for (i = 0; i <= nspecial && (ok = game_07232(curstar->os_x, curstar->os_y, curplanet->op_orbit, 4, &id)); i++)
+	artifact_table_rewind();
+	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->os_x, curstar->os_y, curplanet->op_orbit, 4, &id)); i++)
 		;
 	if (ok) {
 		if (rand2(2)) {
@@ -222,7 +222,7 @@ BYTE y, x;
 	struct aobj *o;
 
 	if (planet_next_special_object(&id)) {
-		o = acre_obj_new(acre, 0);
+		o = creature_record_alloc(acre, 0);
 		o->ao_type = 4;
 		o->ao_kind = id;
 		o->ao_y = y;
@@ -265,7 +265,7 @@ BYTE x, y;
 {
 	struct aobj *o;
 
-	o = acre_obj_new(acre, 0);
+	o = creature_record_alloc(acre, 0);
 	o->ao_type = 5;
 	o->ao_kind = 3;
 	o->ao_y = y;
@@ -277,15 +277,15 @@ WORD acre, y, x;
 {
 	WORD what, id;
 
-	ov2_02e92(acre, y, x, 2, 0x33, 2000, 0);
+	planet_add_object(acre, y, x, 2, 0x33, 2000, 0);
 	gs_tv_lost = -1;
-	game_02f9e(2);
-	while (game_03312()) {
-		what = game_03054();
-		id = game_030fe();
+	cargo_select(2);
+	while (cargo_has_more()) {
+		what = cargo_cur_type();
+		id = cargo_cur_item();
 		if (what == 2 && id <= 0xf)
-			ov2_02e92(acre, y, x, 2, id, game_03158(), 0);
-		game_0360c();
+			planet_add_object(acre, y, x, 2, id, cargo_cur_volume(), 0);
+		cargo_remove_cur();
 	}
 }
 
@@ -296,10 +296,10 @@ WORD acre;
 	BYTE *rec;
 	struct aobj *o;
 
-	for (game_070c2(); game_070d2(curstar->os_x, curstar->os_y, curplanet->op_orbit, acre, &type, &rec, &x, &y);) {
+	for (artifact_table_rewind(); artifact_table_find(curstar->os_x, curstar->os_y, curplanet->op_orbit, acre, &type, &rec, &x, &y);) {
 		if (type == 4)
 			continue;
-		o = acre_obj_new(acre, 0);
+		o = creature_record_alloc(acre, 0);
 		o->ao_type = type;
 		o->ao_kind = *rec;
 		o->ao_y = y;
@@ -333,16 +333,16 @@ WORD bx, by;
 	BYTE old;
 	WORD acre;
 
-	old = getshow();
+	old = scrback();
 	setshow(-1);
 	if (bx >= 0 && bx < 0x480) {
 		if (by < 0)
 			by += 0x480;
 		else if (by >= 0x480)
 			by -= 0x480;
-		if (game_08544(bx, by, &acre)) {
-			if (!game_07f6a(acre)) {
-				game_07f00(acre);
+		if (creature_box_from_xy(bx, by, &acre)) {
+			if (!creature_box_is_marked(acre)) {
+				creature_box_mark(acre);
 				planet_populate_acre(acre);
 			}
 		} else

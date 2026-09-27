@@ -80,9 +80,42 @@ def plan():
         good = lambda i, m: (not strs[i]) or re.search(r'\+[SsQq]\b', flags.get(m, '')) is not None
         own = choose([(D, s) for D, s, c, t in blocks], cand, {D: ms for D, ms in d['refs'].items()}, good)
         own = [o if good(i, o) else 'ASM:none' for i, o in enumerate(own)]                  # left in the data module (compiled with +S)
+        blocks, own = merge_menus(blocks, own, flags, d)
         res[dm] = dict(externs=externs, structs=structs, blocks=blocks, owners=own, prev=d['prev'], next=d['next'], refs=d['refs'], hole=d['hole'],
                        hasblob=set(st['blobs']) - {m for m in st['blobs'] if m.startswith('data_')})
     return res
+
+
+def merge_menus(blocks, own, flags, d):
+    """`struct menu { BYTE count; BYTE pad; struct menurec *rec; }` (6 bytes) was found as a 2-byte item and a 4-byte pointer: one item"""
+    srcof = {r['module']: r['src'] for r in relink.rows().values()}
+    out, oo = [], []
+    i = 0
+    while i < len(blocks):
+        D, size, c, t = blocks[i]
+        nm = defname(t)
+        src = srcof.get(own[i], '')
+        m = None
+        if i + 1 < len(blocks) and size == 2 and src.endswith('.c') and nm:
+            m = re.match(r'BYTE \*(\w+) = \(BYTE \*\) (\w+);', blocks[i + 1][3])
+        decl = decl_of(nm, source_texts(src)) if m else None
+        if m and not decl:                                             # the workers' name is not the one the owner uses: take a `struct menu` name it declares but nobody defines yet
+            text = source_texts(src)
+            declared = [n for mm in re.finditer(r'\bextern\s+struct menu\s+([^;]*);', text) for n in re.findall(r'\w+', mm.group(1))]
+            taken = {defname(b[3]) for b in blocks}
+            free = [n for n in declared if n not in taken]
+            if len(free) == 1:
+                nm, decl = free[0], ('struct menu', 0, None, ())
+        if m and blocks[i + 1][0] == D + 4 - 2 and blocks[i + 1][1] == 4 and decl and decl[0] == 'struct menu' and not decl[1] and decl[2] is None:
+            b0, b1 = ORIG[D], ORIG[D + 1]
+            out.append((D, 6, c, 'struct menu %s = { %d, %d, (struct menurec *) %s };' % (nm, b0, b1, m.group(2))))
+            oo.append(own[i])
+            i += 2
+            continue
+        out.append(blocks[i])
+        oo.append(own[i])
+        i += 1
+    return out, oo
 
 
 def show(res):

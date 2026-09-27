@@ -14,6 +14,22 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:1F80 133 bytes */
+BYTE *elowan_msg_thrynn_aboard = "We dost detect the presence of accursed Thrynn aboard thy vessel. We wouldst have no dealings with thee, friends of our enemies.";
+
+/* D:2006 114 bytes */
+BYTE *elowan_msg_thrynn_ally = "Our investigations reveal that thou art friends of the evil Thrynn. Therefore art thou enemies of the Elowan.";
+
+/* D:2078 122 bytes */
+BYTE *msg_no_human_aboard = "We do not detect the presence of any human lifeforms aboard your vessel. We therefore conclude you cannot be group 9.";
+
+/* D:20F2 123 bytes */
+BYTE *thrynn_msg_elowan_aboard = "Ssso you arrre friendss withh the Elllowann. Ourr scannersss sshow they arre aboarrd yourr sship. Mossst rregrretable.";
+
+/* D:216E 144 bytes */
+BYTE *thrynn_msg_elowan_ally = "Our inntelligenccce inndicatess that you havve allied with the Ellowannn. Unlesss you change your minnd we mussst conssider you our ennemy.";
+
 extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
 extern BYTE crew_races;			/* D:5277  race bits of the crew aboard: 0 human, 2 Thrynn, 3 Elowan */
 extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */

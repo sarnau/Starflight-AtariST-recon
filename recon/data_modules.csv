@@ -1,5 +1,4 @@
 module,src,unit,start,end,cflags,sub
 data_0c6c,data_0c6c.c,C,0x175E,0x175E,+x3 +S,-1
-data_1a90,data_1a90.c,C,0xC5B0,0xC5B0,+x3 +S,-1
 data_25de,data_25de.c,C,0xCDDE,0xCDDE,+x3 +S,-1
 data_2938,data_2938.c,C,0x12CC6,0x12CC6,+x3 +S,-1

@@ -69,7 +69,7 @@ def ref_of(header, cont, names=None):
     wrel = header.startswith('WREL')
     base, add = None, 0
     for t in toks:
-        m = re.search(r'GBLSYM (\d+), (\S+)', t)
+        m = re.search(r'GBLSYM (\d+),\s*(\S*)', t)
         if m:
             base = ('G', names[int(m.group(1))] if names and int(m.group(1)) < len(names) else m.group(2))
         m = re.search(r'LCLSYM (\S+)', t)

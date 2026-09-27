@@ -26,14 +26,14 @@ extern LONG timrd();
 
 /* ---------------------------------------------------------------- resident game code of other modules */
 extern BYTE confirm();				/* C:196A "Open Viewport?" style yes/no question (game_0196a) */
-extern BYTE bridge_get_byte_1313(), bridge_get_menu_id(), enc_get_alien_present(), artifact_get_egg_prompt();
+extern BYTE bridge_get_from_surface(), bridge_get_menu_id(), enc_get_alien_present(), artifact_get_egg_prompt();
 extern BYTE *bridge_ship_name(), *bridge_crew_name();
 extern VOID bridge_planet_destroyed_event(), bridge_set_menu(), bridge_menu_select(), bridge_set_station_title();
 extern VOID bridge_hide_pad(), bridge_show_pad();
 extern WORD planet_get_gravity_raw();			/* C:76DE planet_get_gravity_raw: no arguments, word +2 of the current planet */
 extern WORD planet_get_word6();			/* C:794C: no arguments, word +6 of the current planet */
 extern WORD cargo_hold_amount();			/* C:33B4 (inventory, item) count */
-extern WORD sys_get_word_21b2(), artifact_table_find();
+extern WORD sys_get_planet_num(), artifact_table_find();
 extern LONG stamp_get();
 extern BYTE over_get(), underway(), curidle();
 extern WORD clock_tick();
@@ -43,9 +43,9 @@ extern WORD hour_changed();
 extern VOID arena_init(), mainview_fill(), tw_setup(), tw_redraw_buffer(), tw_clear(), tw_clear_nh(), tw_printf_sel(), tw_reset_line_count();
 extern VOID cargo_select(), artifact_set_egg_prompt(), game_state_set_word(), artifact_table_rewind(), tv_get_pos2(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
 extern VOID sys_set_star_palette(), creature_box_to_xy(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock(), latlong();
-extern VOID over_set(), game_set_var_1066();
+extern VOID over_set(), bridge_set_panel_kind();
 extern VOID land_enter_surface_data(), land_leave_surface_data(), creature_db_init(), creature_db_fini();
-extern VOID cargo_tv_init(), cargo_tv_free(), sys_clear_flags_1064(), sys_locate_current_star(), mapbuild(), planet_generate();
+extern VOID cargo_tv_init(), cargo_tv_free(), ship_heat_reset(), sys_locate_current_star(), mapbuild(), planet_generate();
 extern VOID bridge_disable_cruise_btn(), bridge_enable_cruise_btn(), bridge_cmd_bridge(), bridge_draw_status_panel();
 extern VOID bridge_draw_status_values(), bridge_reload_alien_tiles(), bridge_start_comm(), bridge_end_comm(), bridge_load_alien_race();
 extern VOID bridge_enter_system_mode(), bridge_enter_orbit_mode(), bridge_enter_hyper_mode(), bridge_enter_homeorbit_mode();
@@ -59,8 +59,8 @@ extern BYTE scan_get_reading_valid(), game_black_egg_sequence(), ship_any_compon
 extern WORD ship_get_cloak();
 extern WORD enc_tick();
 extern WORD enc_get_saved_mode();
-extern WORD comm_fn_711c_o1();
-extern BYTE comm_fn_766c_o1(), comm_can_leave(), enc_check_fixed();
+extern WORD comm_bridge_link_active();
+extern BYTE comm_starport_reachable(), comm_can_leave(), enc_check_fixed();
 extern WORD landsurf();
 extern WORD ship_get_fuel_burn(), enc_get_race(), comm_poll(), sysmove();
 extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization(), enc_end();
@@ -118,10 +118,10 @@ extern BYTE *racetlb[];		/* D:164C race name table = TLB file names (defined in 
 extern UBYTE elevmap[];			/* D:BEB2 planet elevation map 48x24 */
 
 /* ---------------------------------------------------------------- globals: ship and galaxy (outside the saved-game block) */
-extern WORD gm_flag_beb0;		/* D:BEB0 */
+extern WORD bridge_unused_word;		/* D:BEB0 */
 extern BYTE starrec[], planrec[];	/* D:A17E D:A18A */
 extern UBYTE curstar_rec[], curplanet_rec[];	/* D:A1C0 D:A1B4 */
 extern struct star *curstar;		/* D:A1A8 */
 extern struct planet *curplanet;	/* D:A1AC */
-extern WORD star_word_a1b0, planseed_x;	/* D:A1B0 D:A1B2 */
+extern WORD cur_planet_num, planseed_x;	/* D:A1B0 D:A1B2 */
 #endif

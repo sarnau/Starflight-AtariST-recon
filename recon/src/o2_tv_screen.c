@@ -17,7 +17,7 @@ extern WORD tvexit;			/* D:A13A */
 extern BYTE cruiseon;			/* D:613E */
 extern BYTE tvatship;			/* D:613B */
 extern BYTE tvbusy;			/* D:613A */
-extern BYTE tvflag_a136;		/* D:A136 */
+extern BYTE tv_unused_flag;		/* D:A136 */
 
 VOID DLItem(), dlgeach(), fillrec(), Tdraw(), setshow(), abtwait(), moudef(), Error();
 WORD tv_get_view_mode(), cargo_hold_amount(), cargo_cur_volume();
@@ -26,7 +26,7 @@ VOID tw_set_rows_nh(), abort_enable(), tv_get_pos(), cargo_select(), cargo_remov
 BYTE cargo_add();
 VOID tv_autopickup_clear(), crew_calc_heal_rate(), tv_set_view_mode_clamped(), planet_calc_neighbour_acres(), planet_set_scan_msg_flag(), tv_draw_coordinates(), planet_redraw_view(), tv_draw_center_marker();
 VOID tv_ui_update_cruise_buttons(), tv_cruise_resume(), tv_cruise_suspend(), tv_cursor_erase();
-VOID tv_ui_enable_direction_buttons(), tv_ui_group_0506(), tv_ui_group_0520(), tv_ui_group_056e();
+VOID tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(), tv_ui_show_direction_pad(), tv_ui_show_action_buttons();
 VOID tv_ui_disable_buttons_2_4();
 VOID crew_draw_vitality_panel(), tv_draw_status_panel(), weather_init();
 VOID tv_redraw_screen(), tv_update_buttons(), tv_zoom_button_states();
@@ -69,7 +69,7 @@ BYTE erase;
 				fillrec(0x2f0a, 0x1f44, 0x2f12, 0x1fdc, 1);
 			}
 		} else if (tvmode == 4)
-			tv_ui_group_0520();
+			tv_ui_show_direction_pad();
 		if (tvmode != 6)
 			tvmode = 0;
 		if (tv_get_view_mode() == 2) {
@@ -77,11 +77,11 @@ BYTE erase;
 			DLItem(17, DS_DISABLED);
 			DLItem(15, DS_DISABLED);
 			DLItem(14, DS_DISABLED);
-			tv_ui_group_0506();
+			tv_ui_hide_direction_pad();
 			if (cruiseon)
 				tv_cruise_suspend(0);
 		} else {
-			tv_ui_group_056e();
+			tv_ui_show_action_buttons();
 			tv_zoom_button_states();
 		}
 	} else {
@@ -148,7 +148,7 @@ WORD mode;
 		weather_init();
 		tv_set_view_mode_clamped(0);
 		planet_calc_neighbour_acres();
-		tvflag_a136 = 0;
+		tv_unused_flag = 0;
 		tvatship = 0;
 		planet_set_scan_msg_flag(0);
 		tv_redraw_screen(mode);

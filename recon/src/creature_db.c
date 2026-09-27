@@ -30,7 +30,7 @@
 BYTE creature_db_ready = 0;
 
 /* D:105F 1 bytes */
-BYTE data_105f = 0;
+BYTE creature_db_pad = 0;
 
 extern UBYTE *creature_class_tab;	/* D:92D2 */
 extern UBYTE *creature_aux_tab;		/* D:92D6 */

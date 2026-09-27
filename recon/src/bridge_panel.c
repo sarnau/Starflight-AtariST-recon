@@ -26,7 +26,7 @@ VOID planet_artifact_flash()
 
 	flash_state = !flash_state;
 	cargo_select(0);
-	if (sys_get_word_21b2() == 0x17 && cargo_hold_amount(2, 2)) {
+	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(2, 2)) {
 		coordmap(0x113, 0x2d0, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
 		if (!flash_shown) {
@@ -34,7 +34,7 @@ VOID planet_artifact_flash()
 			flash_shown = -1;
 		}
 	}
-	if (cargo_hold_amount(2, 11) && sys_get_word_21b2() != 0x17) {
+	if (cargo_hold_amount(2, 11) && sys_get_planet_num() != 0x17) {
 		for (idx = 0; idx < 0x120; idx++) {
 			artifact_table_rewind();
 			for (; artifact_table_find(gal_x, gal_y, planet_orbit, idx, &kind, &aux, &y, &x);) {
@@ -192,7 +192,7 @@ VOID bridge_load_alien_race()
 
 VOID bridge_start_comm()
 {
-	if ((BYTE) comm_fn_711c_o1()) {
+	if ((BYTE) comm_bridge_link_active()) {
 		gs_sub = 7;
 		bridge_load_alien_race();
 		bridge_hide_pad();

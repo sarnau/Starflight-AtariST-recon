@@ -110,4 +110,4 @@ BYTE *path;
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:37F5 1 bytes */
-BYTE data_37f5 = 0;
+BYTE fileio_pad = 0;

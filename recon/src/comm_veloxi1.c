@@ -19,7 +19,7 @@ BYTE *veloxi_msg_stone = "Our scanner are show you is have focusing stone of Vel
 BYTE *veloxi_msg_egg = "Our scanner is show you are have most precious small egg of Veloxi Grand Lovely. You are return immediately, or Veloxi is declaring war. Agreeing?";
 
 /* D:232F 1 bytes - ends the data of this file (alignment of the next pointer) */
-BYTE data_232f = 0;
+BYTE comm_veloxi1_pad = 0;
 
 extern BYTE *veloxi_msg_stone;		/* D:222A */
 extern BYTE *veloxi_msg_egg;		/* D:2298 */

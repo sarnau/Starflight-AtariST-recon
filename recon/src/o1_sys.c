@@ -38,11 +38,11 @@ extern WORD visit1, visit2, visit3;	/* D:AD38, D:AD3A, D:AD3C */
 extern UBYTE visplan1, visplan2, visplan3;	/* D:AD3E, D:AD3F, D:AD40 */
 extern BYTE in_nebula;		/* D:AD36 */
 
-extern VOID hyper_star_iter_first(), hyper_star_iter_next(), hyper_star_next_planet(), game_set_mark_12d2(), memset(), Error();
+extern VOID hyper_star_iter_first(), hyper_star_iter_next(), hyper_star_next_planet(), sys_set_flare_date(), memset(), Error();
 extern BYTE hyper_star_iter_valid();
 extern WORD hyper_star_tile(), sys_planet_tile(), rand(), cargo_hold_amount(), lib_isqrt_long();
 extern VOID enc_scatter_at_star(), scrcopy(), setshow(), scrflip(), setclip(), scrfull(), fillrec(), mainview_fill(), mainview_clip(), gfx_ellipse_v();
-extern VOID gfx_ellipse_v2(), Tdraw(), scalexy(), rand2seed(), tw_printf_sel(), enc_begin(), bridge_refresh_panel_and_menu(), game_state_set_word(), game_set_var_1066();
+extern VOID gfx_ellipse_v2(), Tdraw(), scalexy(), rand2seed(), tw_printf_sel(), enc_begin(), bridge_refresh_panel_and_menu(), game_state_set_word(), bridge_set_panel_kind();
 extern WORD numplan(), pixshft(), rand2();
 extern BYTE enc_move_and_detect();
 extern WORD hour_changed();
@@ -79,7 +79,7 @@ VOID sysload()
 		planets[visplan2 - 1] = 0;
 	if (key == visit3)
 		planets[visplan3 - 1] = 0;
-	game_set_mark_12d2(0x320 - (gal_y << 2));
+	sys_set_flare_date(0x320 - (gal_y << 2));
 }
 
 VOID sysinit_o1(dir)
@@ -193,7 +193,7 @@ BYTE full, show;
 		scrflip();
 		setshow(-1);
 	}
-	game_set_var_1066(3);
+	bridge_set_panel_kind(3);
 }
 
 VOID systick(full, show)

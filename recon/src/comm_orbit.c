@@ -15,14 +15,14 @@
 #include "sf.h"
 
 extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
-extern WORD comm_c368;		/* D:C368  time at which the pending question expires */
+extern WORD comm_reply_deadline;		/* D:C368  time at which the pending question expires */
 extern WORD (*comm_handler)();		/* D:1F7C  answer handler of the pending question */
 extern UBYTE comm_race;			/* D:C366 */
 extern BYTE reply_no;			/* D:9322 */
 extern BYTE reply_yes;			/* D:9323 */
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD orbit_number;		/* D:9326 */
-extern BYTE comm_flag_bc2b;		/* D:BC2B */
+extern BYTE comm_orbit_granted;		/* D:BC2B */
 
 extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), comm_print_yes_no();
 extern WORD sprintf();
@@ -37,7 +37,7 @@ BYTE *text;
 	comm_select_alien_side();
 	comm_print_speaker_header(1);
 	cm_expand(text);
-	comm_c368 = timer_fires(-1) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
+	comm_reply_deadline = timer_fires(-1) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
 	comm_state = 1;
 }
 
@@ -47,7 +47,7 @@ WORD ans;
 	WORD r;
 
 	if (ans < 0)
-		r = timer_fires(-1) > comm_c368 ? 2 : -1;
+		r = timer_fires(-1) > comm_reply_deadline ? 2 : -1;
 	else {
 		r = ans == 0 ? 1 : 0;
 		if (ans >= 2) {
@@ -97,10 +97,10 @@ WORD reply;
 		cm_expand(buf);
 		comm_set_ended(-1);
 		if (!deny) {
-			comm_flag_bc2b = -1;
+			comm_orbit_granted = -1;
 			comm_set_ended(-1);
 		} else {
-			comm_flag_bc2b = 0;
+			comm_orbit_granted = 0;
 			comm_change_attitude(100);
 		}
 	} else {

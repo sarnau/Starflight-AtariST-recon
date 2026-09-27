@@ -28,7 +28,7 @@ WORD zoomstep = 0;
 WORD zoomalt = -9;
 
 /* D:575A 2 bytes */
-BYTE data_575a[2] = { 0, 0 };
+BYTE land_view_spare[2] = { 0, 0 };
 
 /* D:575C 81 bytes - 9x9 projected corner table of a surface patch */
 BYTE land_tab9[81] = { 0, 25, 74, 119, 159, 193, 217, 233, 238, 0, 24, 73, 118, 158, 192, 217, 232, 238, 0, 22, 69, 112, 150, 183, 206, 221, 227, 0, 19, 61, 100, 134, 164, 185, 198, 204, 0, 15, 51, 84, 113, 138, 156, 167, 172, 0, 11, 40, 67, 90, 110, 124, 133, 136, 0, 7, 28, 46, 63, 76, 86, 92, 95, 0, 4, 15, 27, 36, 44, 49, 53, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
@@ -48,7 +48,7 @@ extern WORD land_globe();
 
 extern WORD viewx;		/* D:9FC8  view column (units of 0x30) */
 extern WORD viewy;		/* D:9FCA  view row (units of 0x18), 0..0x2f */
-extern WORD land_9fcc;		/* D:9FCC  seed of the star field backdrop */
+extern WORD land_starfield_seed;		/* D:9FCC  seed of the star field backdrop */
 extern UBYTE *mapptr;		/* D:9FC4  the planet map being shown */
 extern WORD zoomtab[];		/* D:57B6  globe sizes per zoom step */
 extern WORD zoomsize;		/* D:5754  zoomtab[zoomstep] */
@@ -151,7 +151,7 @@ WORD x, y;
 				mainview_fill(5);
 			else
 				mainview_fill(0);
-			land_starfield(land_9fcc);
+			land_starfield(land_starfield_seed);
 		}
 	}
 	zoomstep = land_zoom(zoomalt);
@@ -161,7 +161,7 @@ WORD x, y;
 		mainview_fill(5);
 	else
 		mainview_fill(0);
-	land_starfield(land_9fcc);
+	land_starfield(land_starfield_seed);
 	if ((BYTE) land_globe(x / 0x30, y / 0x18, zoomsize))
 		scrflip();
 	viewy = y / 0x18;
@@ -203,13 +203,13 @@ BYTE redraw;
 	zoomstep = CLAMP(zoomstep, 0, 10);
 	zoomsize = zoomtab[zoomstep];
 	mapptr = map;
-	land_9fcc = rand();
+	land_starfield_seed = rand();
 	if (redraw) {
 		if (in_nebula)
 			mainview_fill(5);
 		else
 			mainview_fill(0);
-		land_starfield(land_9fcc);
+		land_starfield(land_starfield_seed);
 	}
 }
 

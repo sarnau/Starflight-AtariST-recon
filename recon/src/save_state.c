@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x6BDE..0x6E7C (670 bytes, 13 functions, inline strings).  Starflight game code.
  *
  *   C:06BDE  save_clear_state      zero the state block                                             (Ghidra: save_clear_state)
- *   C:06BF6  game_noop_hook_6bf6        empty                                                            (game_noop_hook_6bf6)
+ *   C:06BF6  save_noop_hook        empty                                                            (game_noop_hook_6bf6)
  *   C:06BFE  save_read_state_cb   fileproc callback: read the block, true when complete            (save_read_state_cb)
  *   C:06C26  save_load_game      slot 0 = "game.dat", n = "gameN.dat"                              (save_load_game)
  *   C:06C82  save_write_state_cb  fileproc callback: write the block                                (save_write_state_cb)
@@ -30,7 +30,7 @@ VOID save_clear_state()
 	memset(gsdata, 0x1c00, 0);
 }
 
-VOID game_noop_hook_6bf6()
+VOID save_noop_hook()
 {
 }
 

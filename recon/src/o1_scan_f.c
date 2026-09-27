@@ -102,4 +102,4 @@ WORD n;
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:4F33 1 bytes */
-BYTE data_4f33 = 0;
+BYTE scan_f_pad = 0;

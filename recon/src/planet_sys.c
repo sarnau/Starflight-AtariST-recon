@@ -14,7 +14,7 @@
  *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 3.2 G only the
  *                                  square root of the excess is shown (x10)                                (planet_print_gravity)
  *   C:07906  sys_set_star_palette  TPallette(1, 4 + class - 1, -1, -1)                                     (sys_set_star_palette)
- *   C:07940  sys_get_word_21b2     D:A1B0                                                                  (sys_get_word_21b2)
+ *   C:07940  sys_get_planet_num     D:A1B0                                                                  (sys_get_word_21b2)
  */
 #include "sf.h"
 #include "planet.h"
@@ -24,13 +24,13 @@
 BYTE fuel_counter = 0;
 
 /* D:105D 1 bytes */
-BYTE data_105d = 0;
+BYTE planet_sys_pad = 0;
 
 extern struct planet *curplanet;		/* D:A1AC */
 extern BYTE shields_up;		/* D:AD21 */
 extern BYTE fuel_counter;		/* D:105C */
 extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
-extern WORD star_word_a1b0;		/* D:A1B0 */
+extern WORD cur_planet_num;		/* D:A1B0 */
 extern UBYTE gsdata[];		/* D:A1CC */
 
 extern WORD min(), max(), rand();
@@ -184,9 +184,9 @@ VOID sys_set_star_palette()
 	TPallette(1, c + 4, -1, -1);
 }
 
-WORD sys_get_word_21b2()
+WORD sys_get_planet_num()
 {
-	return star_word_a1b0;
+	return cur_planet_num;
 }
 
 WORD planet_get_word6()

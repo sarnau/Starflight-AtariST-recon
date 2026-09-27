@@ -11,12 +11,12 @@
 
 extern WORD player_str, alien_str;
 extern WORD mood_range[];
-extern WORD cm_d3a8;
-extern BYTE cur_alien, comm_flag_bc2a;
+extern WORD comm_alien_line_limit;
+extern BYTE cur_alien, comm_mechan_pacified;
 extern UBYTE gsdata[];
 extern WORD comm_time;
 extern WORD enc_get_race(), timer_fires();
-extern VOID hidecoords(), enc_fn_4d6c_o1();
+extern VOID hidecoords(), enc_delay_next_action();
 
 VOID comm_update_mood()
 {
@@ -43,9 +43,9 @@ VOID comm_update_mood()
 	case 2:
 		if (rand(100) < 3) {
 			mood = 16;
-			comm_d3a6 = 0;
-			comm_c364 = 0;
-			comm_c362 = 0;
+			comm_player_spoke = 0;
+			comm_unanswered_calls = 0;
+			comm_alien_lines = 0;
 			range = 0;
 		} else {
 			mood = 8;
@@ -54,9 +54,9 @@ VOID comm_update_mood()
 		break;
 	case 3:
 		mood = 16;
-		comm_d3a6 = 0;
-		comm_c364 = 0;
-		comm_c362 = 0;
+		comm_player_spoke = 0;
+		comm_unanswered_calls = 0;
+		comm_alien_lines = 0;
 		range = 0;
 		comm_set_ended(-1);
 		break;
@@ -65,10 +65,10 @@ VOID comm_update_mood()
 		range = &mood_range[0];
 		hidecoords(0);
 	}
-	cm_d3a8 = range ? rand(range[1] - range[0]) + range[0] : 0;
+	comm_alien_line_limit = range ? rand(range[1] - range[0]) + range[0] : 0;
 	if (mood == 16)
 		for (cur_alien = 1; cur_alien <= 15; cur_alien++)
-			enc_fn_4d6c_o1();
+			enc_delay_next_action();
 }
 
 VOID comm_change_attitude(delta)
@@ -76,13 +76,13 @@ WORD delta;
 {
 	attitude = min(max(attitude + delta, 0), 100);
 	comm_update_mood();
-	if (comm_c366 == 3) {
+	if (comm_race_id == 3) {
 		if (mood == 2) {
 			attitude = 1;
 			gsdata[enc_get_race() + 0x11f1] = 0xd1;
 			comm_time = timer_fires(-1);
-			comm_flag_bc2a = -1;
+			comm_mechan_pacified = -1;
 		} else
-			comm_flag_bc2a = 0;
+			comm_mechan_pacified = 0;
 	}
 }

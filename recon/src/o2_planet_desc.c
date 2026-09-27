@@ -170,4 +170,4 @@ VOID planet_describe()
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:6435 1 bytes */
-BYTE data_6435 = 0;
+BYTE planet_desc_pad = 0;

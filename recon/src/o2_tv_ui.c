@@ -6,12 +6,12 @@
  *
  *   O2:0446  tv_ui_enable_direction_buttons   items 5..13: DA_CURSOR = next item (the nine direction pad buttons form a ring)
  *   O2:04E2  tv_draw_weapon_frame             frame rectangle round the weapon panel
- *   O2:0506  tv_ui_group_0506                 hide items 5..13
- *   O2:0520  tv_ui_group_0520                 show items 5..13
- *   O2:053A  tv_ui_group_053a                 hide items 1..20 (unreferenced)
- *   O2:0554  tv_ui_group_0554                 show items 1..20 (unreferenced)
- *   O2:056E  tv_ui_group_056e                 show items 14..17
- *   O2:0588  tv_ui_group_0588                 hide items 14..17
+ *   O2:0506  tv_ui_hide_direction_pad                 hide items 5..13
+ *   O2:0520  tv_ui_show_direction_pad                 show items 5..13
+ *   O2:053A  tv_ui_hide_all_buttons                 hide items 1..20 (unreferenced)
+ *   O2:0554  tv_ui_show_all_buttons                 show items 1..20 (unreferenced)
+ *   O2:056E  tv_ui_show_action_buttons                 show items 14..17
+ *   O2:0588  tv_ui_hide_action_buttons                 hide items 14..17
  *   O2:05A2  tv_ui_disable_buttons_2_4        disable items 2 and 4
  *   O2:05C4  tv_ui_disable_buttons_15_16      disable items 21 and 22 (cruise pair)
  *   O2:05E6  tv_ui_update_cruise_buttons      enable 21, 22; set them ON from the cruise flag / cruise state
@@ -49,32 +49,32 @@ VOID tv_draw_weapon_frame()
 	fillrec(0x2f0a, 0x1f44, 0x2f12, 0x1fdc, 1);
 }
 
-VOID tv_ui_group_0506()
+VOID tv_ui_hide_direction_pad()
 {
 	dlgeach(5, 13, DS_HIDDEN);
 }
 
-VOID tv_ui_group_0520()
+VOID tv_ui_show_direction_pad()
 {
 	dlgeach(5, 13, DC_HIDDEN);
 }
 
-VOID tv_ui_group_053a()
+VOID tv_ui_hide_all_buttons()
 {
 	dlgeach(1, 20, DS_HIDDEN);
 }
 
-VOID tv_ui_group_0554()
+VOID tv_ui_show_all_buttons()
 {
 	dlgeach(1, 20, DC_HIDDEN);
 }
 
-VOID tv_ui_group_056e()
+VOID tv_ui_show_action_buttons()
 {
 	dlgeach(14, 17, DC_HIDDEN);
 }
 
-VOID tv_ui_group_0588()
+VOID tv_ui_hide_action_buttons()
 {
 	dlgeach(14, 17, DS_HIDDEN);
 }
@@ -115,7 +115,7 @@ VOID tv_look_mode_enter()
 	tw_set_rows_nh(6);
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
-	tv_ui_group_0588();
+	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_buttons_15_16();
 	DLItem(1, DA_TEXT, "Exit Look");
@@ -138,7 +138,7 @@ VOID tv_scan_mode_enter()
 	tw_set_rows_nh(6);
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
-	tv_ui_group_0588();
+	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_buttons_15_16();
 	DLItem(1, DA_TEXT, "Exit Scan");
@@ -162,7 +162,7 @@ VOID tv_weapon_mode_enter()
 	tw_set_rows_nh(4);
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
-	tv_ui_group_0588();
+	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_buttons_15_16();
 	DLItem(18, DC_HIDDEN);

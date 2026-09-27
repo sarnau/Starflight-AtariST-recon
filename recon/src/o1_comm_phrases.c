@@ -176,11 +176,11 @@ UBYTE id;
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:55B7 1 bytes */
-BYTE data_55b7 = 0;
+BYTE comm_phrases_pad = 0;
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:55B8 2 bytes - length of the last line */
-WORD cm_d55b8 = 0;
+WORD comm_line_len = 0;
 
 /* D:55BA 16 bytes - mood table: alien strength numerator */
 WORD cm_tbl_a[8] = { 2, 3, 3, 1, 1, 1, 5, 2 };

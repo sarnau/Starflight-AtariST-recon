@@ -24,8 +24,8 @@ BYTE cruiseon = 0;			/* D:613E  cruise control engaged */
 WORD tvweapon = 2;			/* D:6140  selected weapon (radio group): 1 = Laser, 2 = Stunner (default 2) */
 BYTE tvshot = 0;			/* D:6142  a shot was fired, resolve it in the idle callback */
 BYTE gaugelow = 0;			/* D:6143  set once the low-fuel warning beeped */
-BYTE tvflag_a136;			/* D:A136  cleared when a surface mode is entered */
-WORD tv_a138;				/* D:A138  not referenced by the overlay */
+BYTE tv_unused_flag;			/* D:A136  cleared when a surface mode is entered */
+WORD tv_unused_word;				/* D:A138  not referenced by the overlay */
 WORD tvexit;				/* D:A13A  exit code of the terrain vehicle dialog loop: -2 keep going, -3 options, -4 cargo, 5 embark, 2 leave */
 WORD tvmode;				/* D:A13C  0 idle, 1 weapon, 2 scan, 3 look, 4, 6 moving */
 BYTE tvwalking;				/* D:A13E  the TV is out of fuel, the crew walks (mouse steers) */

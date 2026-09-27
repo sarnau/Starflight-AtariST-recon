@@ -34,7 +34,7 @@ LONG tmr0c92 = 0;
 BYTE lasthour = -1;
 
 /* D:0C97 1 bytes */
-BYTE data_0c97 = 0;
+BYTE gametime_pad = 0;
 
 /* D:0C98 2 bytes - last date reported by hour_changed/day_changed (init -1) */
 WORD lastdate = -1;
@@ -72,7 +72,7 @@ extern UBYTE clock_hour;		/* D:AD23 */
 
 LONG timrd();
 VOID game_state_set_word(), ship_fuel_tick(), date_advance();
-WORD game_get_mark_12d2(), enc_get_saved_mode();
+WORD sys_get_flare_date(), enc_get_saved_mode();
 BYTE timer_poll();
 
 VOID timers_clear()
@@ -207,7 +207,7 @@ WORD m;
 			date_advance(1);
 		}
 	}
-	if (!(game_get_mark_12d2() - game_time) && m != 3 && ((m != 6 && m != 7) || enc_get_saved_mode() != 3) && enddate > game_time)
+	if (!(sys_get_flare_date() - game_time) && m != 3 && ((m != 6 && m != 7) || enc_get_saved_mode() != 3) && enddate > game_time)
 		return 0;
 	return -1;
 }

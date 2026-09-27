@@ -249,10 +249,10 @@ BYTE cargo_prev()
 	return 0;
 }
 
-VOID cargo_set_flag_1285(v)
+VOID cargo_set_no_merge(v)
 BYTE v;
 {
-	cargo_merge = v;
+	cargo_no_merge = v;
 }
 
 
@@ -263,9 +263,9 @@ extern BYTE cargo_find();
 extern WORD *cargo_record_end();
 extern VOID cargo_get_cursor(), memmove_src2dest();
 
-BYTE cargo_get_flag_1285()
+BYTE cargo_get_no_merge()
 {
-	return cargo_merge;
+	return cargo_no_merge;
 }
 
 BYTE cargo_add(type, item, qty)
@@ -277,7 +277,7 @@ WORD qty;
 	if (type == 1 && qty == 0 && cargo_cur != 1)
 		return 0;
 	vol = 0;
-	if (!cargo_find(type, item) || (type != 1 && type != 3) || (type == 1 && cargo_get_flag_1285())) {
+	if (!cargo_find(type, item) || (type != 1 && type != 3) || (type == 1 && cargo_get_no_merge())) {
 		n = cargo_record_end(type) - cargo_cursor;
 		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
 			return 0;

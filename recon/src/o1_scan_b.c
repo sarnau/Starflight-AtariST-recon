@@ -24,7 +24,7 @@ extern WORD enddate;		/* D:AEC0 */
 extern BYTE gs_dock;			/* D:AD37 */
 extern VOID tw_clear(), tw_printf(), tw_printf_sel(), tw_reset_line_count(), tw_more(), planet_print_gravity();
 extern BYTE crew_sci_skill_roll();
-extern WORD game_get_mark_12d2(), startileget();
+extern WORD sys_get_flare_date(), startileget();
 
 BYTE *surfname[] = { "crystalline", "gas", "liquid", "frozen", "molten", "rock" };
 
@@ -141,7 +141,7 @@ BYTE color;
 {
 	WORD now, left;
 
-	left = (now = game_get_mark_12d2()) - game_time;
+	left = (now = sys_get_flare_date()) - game_time;
 	if (now > enddate)
 		tw_printf_sel(color, "\tState:\tStable\n");
 	else if (left <= 0)

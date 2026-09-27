@@ -6,18 +6,18 @@
  *
  *   7AF6  comm_load_alien     load the alien's phrase record (comm_load_phrases), initial mood and attitude; 0 on failure
  *   7C8C  comm_init_player    the player's side: names, the crew's races, the player's phrase record (originator 0x10)
- *   7D5E  comm_fn_7d5e_o1     the alien's reply skill @D3B6 from the communications officer
+ *   7D5E  comm_calc_translate_skill     the alien's reply skill @D3B6 from the communications officer
  */
 #include "comm.h"
 
 extern UBYTE gsdata[];
-extern WORD capt_slot[], crew_a41c;
+extern WORD capt_slot[], comm_officer_slot;
 extern BYTE *commmem;
 
 extern BYTE shields_up, weapons_armed, cm_shield_warned, cm_weapon_warned;
-extern BYTE comm_c367, comm_flag_9faf, comm_flag_d3fd, comm_flag_d3fe, cm_d3ff, cm_ann_a, cm_ann_b, flag;
-extern WORD comm_time, comm_9fac, cm_d3b6, cm_d3a4, cm_seen_b, crew_races;
-extern BYTE cm_d3d8[], cm_d3e7[], cm_d3c9[], cm_d3ba[];
+extern BYTE comm_awaiting_statement, comm_aliens_armed, comm_aliens_shielded, comm_alien_has_syllables, cm_ann_a, cm_ann_b, flag;
+extern WORD comm_time, comm_officer_race, comm_translate_skill, comm_asked_topic, cm_seen_b, crew_races;
+extern BYTE comm_captain_name[], comm_ship_name[], comm_alien_ship_name[], comm_alien_name[];
 extern struct commrec *comm_load_phrases();
 extern WORD enc_get_race(), timer_fires(), lib_isqrt_word();
 extern BYTE *game_state_ptr();
@@ -28,7 +28,7 @@ WORD comm_load_alien()
 {
 	WORD x, seed, tmp;
 
-	if (!(comm_alien = comm_load_phrases(comm_c366, &commmem))) {
+	if (!(comm_alien = comm_load_phrases(comm_race_id, &commmem))) {
 		Error("can't load alien stuff");
 		return 0;
 	}
@@ -36,8 +36,8 @@ WORD comm_load_alien()
 	alien_word = 14;
 	comm_time = timer_fires(-1);
 	comm_set_ended(0);
-	comm_c364 = 0;
-	comm_c362 = 0;
+	comm_unanswered_calls = 0;
+	comm_alien_lines = 0;
 	cm_pct = comm_alien->cr_str;
 	attitude = comm_alien->cr_attitude;
 	tmp = gsdata[enc_get_race() + 0x11f1];
@@ -51,16 +51,16 @@ WORD comm_load_alien()
 	comm_update_mood();
 	comm_select_alien_side();
 	if (comm_alien->cr_first || comm_alien->cr_text) {
-		cm_d3ff = comm_alien->cr_text ? 1 : 0;
-		if (cm_d3ff) {
+		comm_alien_has_syllables = comm_alien->cr_text ? 1 : 0;
+		if (comm_alien_has_syllables) {
 			seed = (WORD) (LONG) comm_desc;
-			cm_babble(seed, cm_d3c9, 2, 14);
-			cm_babble(seed + 1, cm_d3ba, 2, 14);
+			cm_babble(seed, comm_alien_ship_name, 2, 14);
+			cm_babble(seed + 1, comm_alien_name, 2, 14);
 		}
 	} else
 		comm_set_ended(-1);
-	cm_ann_b = (x = mood == 8 || mood == 16) && comm_flag_d3fd;
-	cm_ann_a = (x || mood == 4) && comm_c366 != 6 && comm_flag_d3fe;
+	cm_ann_b = (x = mood == 8 || mood == 16) && comm_aliens_armed;
+	cm_ann_a = (x || mood == 4) && comm_race_id != 6 && comm_aliens_shielded;
 	return -1;
 }
 
@@ -68,34 +68,34 @@ WORD comm_init_player()
 {
 	WORD i;
 
-	comm_9fac = 0;
+	comm_officer_race = 0;
 	crew_races = 0;
-	comm_d3a6 = 0;
+	comm_player_spoke = 0;
 	cm_bits = cm_seen_b = flag = 0;
-	cm_d3a4 = 0;
+	comm_asked_topic = 0;
 	player_word = 0;
 	comm_phase = 0;
 	player_mood = 0;
-	strcpy(cm_d3d8, game_state_ptr(capt_slot[0] + 0x22));
+	strcpy(comm_captain_name, game_state_ptr(capt_slot[0] + 0x22));
 	for (i = 0; i < 6; i++)
 		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + 0x248] + 0x37];
-	strcpy(cm_d3e7, game_state_ptr(0x10));
+	strcpy(comm_ship_name, game_state_ptr(0x10));
 	if (!(player_rec = comm_load_phrases(0x10, &commmem))) {
 		Error("initpcomm returning FALSE");
 		return 0;
 	}
 	player_list = player_rec->cr_first;
-	comm_flag_9faf = 0;
+	comm_awaiting_statement = 0;
 	return -1;
 }
 
-VOID comm_fn_7d5e_o1()
+VOID comm_calc_translate_skill()
 {
 	WORD r, b;
 
-	cm_d3b6 = gsdata[crew_a41c + 0x34];
-	comm_9fac = gsdata[crew_a41c + 0x37];
-	switch (comm_c366) {
+	comm_translate_skill = gsdata[comm_officer_slot + 0x34];
+	comm_officer_race = gsdata[comm_officer_slot + 0x37];
+	switch (comm_race_id) {
 	case 8:
 		r = 1;
 		break;
@@ -108,7 +108,7 @@ VOID comm_fn_7d5e_o1()
 	default:
 		r = -1;
 	}
-	b = ((((1 << r) & crew_races) > 0) + (comm_9fac == r)) * 50;
-	b += (comm_c366 == 6 && cargo_hold_amount(2, 4)) * 250;
-	cm_d3b6 = min(250, lib_isqrt_word(b + cm_d3b6) * 167 / 10);
+	b = ((((1 << r) & crew_races) > 0) + (comm_officer_race == r)) * 50;
+	b += (comm_race_id == 6 && cargo_hold_amount(2, 4)) * 250;
+	comm_translate_skill = min(250, lib_isqrt_word(b + comm_translate_skill) * 167 / 10);
 }

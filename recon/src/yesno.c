@@ -20,7 +20,7 @@
 BYTE yesno = 0;
 
 /* D:0CA9 1 bytes */
-BYTE data_0ca9 = 0;
+BYTE yesno_pad = 0;
 
 extern WORD twrow, twcol;	/* D:9164, D:9166 message window cursor */
 extern WORD winy, winx;		/* D:916C, D:916E window origin (in 4-unit steps) */

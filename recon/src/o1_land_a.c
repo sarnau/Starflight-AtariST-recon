@@ -5,7 +5,7 @@
  *
  *   O1:B966  land_atmosphere_color  colour by the planet's life field: 0 -> 0, 7/12/19 -> 4, else 7   (land_atmosphere_color)
  *   O1:B99A  land_nebula_color      5 inside a nebula, else 0                                           (land_nebula_color)
- *   O1:B9AE  land_b9ae              returns the word at D:9FCC                                          (land_fn_b9ae_o1)
+ *   O1:B9AE  land_get_starfield_seed              returns the word at D:9FCC                                          (land_fn_b9ae_o1)
  *   O1:B9BA  land_computers_ok      always 0: "computers not responding" check, disabled                (land_computers_ok)
  *   O1:B9C4  land_crash_message     1: the emergency locator transmission after a crash, repeated until a key;
  *                                   else: crushed by extreme gravity                                     (land_crash_message)
@@ -19,7 +19,7 @@
 
 extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE in_nebula;		/* D:AD36 */
-extern WORD land_9fcc;			/* D:9FCC */
+extern WORD land_starfield_seed;			/* D:9FCC */
 extern UBYTE planet_orbit;			/* D:AD25 */
 extern UBYTE gal_x, gal_y;		/* D:A730, D:A731 the ship's cell / system */
 
@@ -50,9 +50,9 @@ WORD land_nebula_color()
 	return 5;
 }
 
-WORD land_b9ae()
+WORD land_get_starfield_seed()
 {
-	return land_9fcc;
+	return land_starfield_seed;
 }
 
 BYTE land_computers_ok()

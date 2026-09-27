@@ -67,7 +67,7 @@ VOID bridge_enter_orbit_mode(prev)
 WORD prev;
 {
 	if (prev != -2)
-		sys_clear_flags_1064();
+		ship_heat_reset();
 	bridge_disable_cruise_btn();
 	bridge_hide_pad();
 	if (prev == 2 || prev == 6)

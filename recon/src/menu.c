@@ -43,7 +43,7 @@ VOID screen_title(), dlgnew(), dlgadd(), DLItem(), dlgeach(), dlgdraw(), palette
 VOID prntat(), timer_set_deadline(), tw_init(), tw_setcursor(), tw_clear(), tw_noop();
 VOID save_save_game(), save_load_game(), save_clear_state(), cargo_init_holds(), cargo_select(), fileproc();
 BYTE cargo_add();
-VOID start_song(), game_state_set_long(), game_state_set_word(), game_state_bit_set(), bank_log_transaction(), game_noop_hook(), game_noop_hook_6bf6();
+VOID start_song(), game_state_set_long(), game_state_set_word(), game_state_bit_set(), bank_log_transaction(), game_noop_hook(), save_noop_hook();
 LONG dlgrun();
 BYTE *game_state_ptr();
 BYTE confirm();
@@ -302,5 +302,5 @@ WORD slot;
 	fileproc('A', "encntrs.dat", 0, encntrs_cb);
 	save_save_game(slot);
 	game_noop_hook();
-	game_noop_hook_6bf6();
+	save_noop_hook();
 }

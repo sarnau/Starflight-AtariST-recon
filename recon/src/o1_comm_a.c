@@ -16,7 +16,7 @@
 #include "bridge.h"			/* struct menu (menu_comm) */
 
 extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak();
-extern VOID bridge_menu_item_pair(), comm_fn_88de_o1(), comm_fn_891a_o1();
+extern VOID bridge_menu_item_pair(), comm_schedule_next_line(), comm_start_patience_timer();
 
 extern struct menu menu_comm;
 
@@ -44,37 +44,37 @@ VOID cm_greet()
 	comm_set_ended(0);
 	tw_clear();
 	cm_say(1);
-	comm_c364++;
-	comm_fn_891a_o1();
-	comm_fn_88de_o1();
+	comm_unanswered_calls++;
+	comm_start_patience_timer();
+	comm_schedule_next_line();
 	if (comm_phase != 1)
 		comm_phase = 2;
 	bridge_menu_item_pair(&menu_comm, 0, 1, 0);
 	if (bridge_get_menu_id() == 4)
 		bridge_set_menu(4);
-	if (comm_c364 >= 2 && comm_c364 <= 4)
-		comm_change_attitude(comm_c364 * comm_c364);
+	if (comm_unanswered_calls >= 2 && comm_unanswered_calls <= 4)
+		comm_change_attitude(comm_unanswered_calls * comm_unanswered_calls);
 }
 
 VOID cm_regreet()
 {
 	comm_set_ended(0);
 	cm_say(2);
-	comm_c362++;
-	comm_fn_88de_o1();
+	comm_alien_lines++;
+	comm_schedule_next_line();
 }
 
 WORD cm_talkative()
 {
-	return (comm_c366 == 1 || comm_c366 == 2 || comm_c366 == 3 || comm_c366 == 6 ||
-	    comm_c366 == 7 || comm_c366 == 8 || comm_c366 == 9 || comm_c366 == 20);
+	return (comm_race_id == 1 || comm_race_id == 2 || comm_race_id == 3 || comm_race_id == 6 ||
+	    comm_race_id == 7 || comm_race_id == 8 || comm_race_id == 9 || comm_race_id == 20);
 }
 
 WORD cm_random_mood()
 {
 	WORD p;
 
-	p = (comm_c366 == 3) ? 70 : 30;
+	p = (comm_race_id == 3) ? 70 : 30;
 	alien_word = (rand(100) < p) ? 14 : 13;
 	comm_select_alien_side();
 	cm_pick_phrase();
@@ -83,5 +83,5 @@ WORD cm_random_mood()
 
 WORD cm_flagged()
 {
-	return (cm_d3ac == 1 && comm_alien->cr_flag) ? 1 : 0;
+	return (comm_phrase_mask == 1 && comm_alien->cr_flag) ? 1 : 0;
 }

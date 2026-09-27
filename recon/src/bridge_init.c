@@ -103,7 +103,7 @@ WORD prev;
 			break;
 		}
 	}
-	gm_flag_beb0 = 0;
+	bridge_unused_word = 0;
 	bridge_ret = -2;
 	if (prev != -2 && prev != 5) {
 		tw_setup(0x2efa, 0x1f44, 6, 0x26, 1, -1);

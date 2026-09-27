@@ -9,9 +9,9 @@
  *   4A98  combat_draw_projectiles  draw / erase-and-delete every shot
  *   4B56  combat_shot_step_vector  per-tick step of the current shot
  *   4D20  combat_shot_advance
- *   4D6C  enc_fn_4d6c_o1         next action time of the current slot
+ *   4D6C  enc_delay_next_action         next action time of the current slot
  *   4DD0  combat_spawn_projectile
- *   4F66  combat_fn_4f66_o1      end point = start + delta
+ *   4F66  combat_shot_extend_target      end point = start + delta
  *   4FCE  combat_delete_projectile
  *   502C  combat_dist
  *   505E  combat_shot_explode    hit everything within 9 (full) / 15 (partial)
@@ -102,7 +102,7 @@ VOID combat_shot_advance()
 	shots[cur_shot].sh_y += shots[cur_shot].sh_sy;
 }
 
-VOID enc_fn_4d6c_o1()
+VOID enc_delay_next_action()
 {
 	aliens[cur_alien].al_time = timrd() + vtypes[aliens[cur_alien].al_type].vs_delay * 0x24;
 }
@@ -121,7 +121,7 @@ BYTE owner, class;
 			laser_flag = -1;
 			ship_burn_fuel(5);
 		} else
-			enc_fn_4d6c_o1();
+			enc_delay_next_action();
 		shots[i].sh_owner = owner;
 		shots[i].sh_class = class;
 		shots[i].sh_tx = tx;
@@ -140,7 +140,7 @@ BYTE owner, class;
 	}
 }
 
-VOID combat_fn_4f66_o1()
+VOID combat_shot_extend_target()
 {
 	shots[cur_shot].sh_tx = shots[cur_shot].sh_x + shots[cur_shot].sh_dx;
 	shots[cur_shot].sh_ty = shots[cur_shot].sh_y + shots[cur_shot].sh_dy;

@@ -12,7 +12,7 @@
 #include "sf.h"
 
 extern UBYTE gs_pods;			/* D:A1DA  cargo pods */
-extern UBYTE comm_c366;			/* D:C366  race code of the alien in contact */
+extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
 extern WORD toupper(), cargo_used_volume(), cargo_hold_amount();
 extern VOID cargo_remove_cur(), artifact_table_rewind(), artifact_table_add(), bridge_draw_status_values();
@@ -44,7 +44,7 @@ WORD item;
 	cargo_hold_amount(2, item);
 	cargo_remove_cur();
 	bridge_draw_status_values(-1);
-	if (comm_c366 == 8 && item == 1) {
+	if (comm_race_id == 8 && item == 1) {
 		artifact_table_rewind();
 		artifact_table_add(0xa5, 0x84, 1, 0x3c, 0x5a, 0x2f, 2, 1);
 	}

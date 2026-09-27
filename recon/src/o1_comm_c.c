@@ -12,17 +12,17 @@
 #include "comm.h"
 
 extern WORD timer_fires();
-extern BYTE comm_fn_70b8_o1(), cm_8934(), enc_spawn_ships();
+extern BYTE comm_link_active(), enc_spawn_ships();
 extern WORD cm_flagged(), cm_talkative(), cm_random_mood();
-extern VOID cm_choose(), cm_speak(), cm_say(), cm_greet(), cm_regreet(), cm_react(), comm_fn_891a_o1(), comm_fn_88de_o1();
+extern VOID cm_choose(), cm_speak(), cm_say(), cm_greet(), cm_regreet(), cm_react(), comm_start_patience_timer(), comm_schedule_next_line();
 extern VOID scrcopy(), strcpy(), strcat(), tw_redraw_buffer();
 
-extern BYTE cm_d3fb, comm_flag_d3fe, comm_flag_d3fd, cm_d3f8, cm_d3f9, comm_flag_d3fa;
+extern BYTE comm_flagged_mood1_latch, comm_aliens_shielded, comm_aliens_armed, comm_alien_distress, comm_scan_announced, comm_awaiting_answer;
 extern BYTE cm_ann_a, cm_ann_b;		/* D:527A, D:527B */
-extern WORD comm_d5274;			/* D:5274 */
-extern WORD cm_d3a4, cm_d3a8, comm_time, comm_c368;
-extern BYTE *cm_d414;
-extern struct phrase *cm_9fb4;
+extern WORD comm_alien_ships;			/* D:5274 */
+extern WORD comm_asked_topic, comm_alien_line_limit, comm_time, comm_reply_deadline;
+extern BYTE *comm_question_alt;
+extern struct phrase *comm_last_spoken_alt;
 extern BYTE cm_att_shown;		/* D:56C4 */
 extern BYTE cm_ann_pre[], cm_ann_pre2[], cm_ann_post[];	/* D:56AF, D:56B9, D:56C2 */
 extern BYTE *cm_ann_txt[];		/* D:55DA */
@@ -34,37 +34,37 @@ VOID cm_announce()
 	BYTE buf[60];
 
 	ev = 0;
-	if ((comm_fn_70b8_o1() && cm_flagged() && mood == 1) || cm_d3fb)
+	if ((comm_link_active() && cm_flagged() && mood == 1) || comm_flagged_mood1_latch)
 		flag = 1;
 	else
 		flag = 0;
-	if (comm_flag_d3fe && !cm_ann_a && mood != 2 && !flag && comm_c366 != 6) {
+	if (comm_aliens_shielded && !cm_ann_a && mood != 2 && !flag && comm_race_id != 6) {
 		cm_ann_a = -1;
 		ev = 1;
 	} else if (cm_ann_a && (mood == 2 || flag)) {
 		cm_ann_a = 0;
 		ev = 2;
-	} else if (comm_flag_d3fd && !cm_ann_b && mood != 2 && mood != 4 && mood != 1 && !flag) {
+	} else if (comm_aliens_armed && !cm_ann_b && mood != 2 && mood != 4 && mood != 1 && !flag) {
 		cm_ann_b = -1;
 		ev = 3;
 	} else if (cm_ann_b && (flag || mood == 2 || mood == 4)) {
 		cm_ann_b = 0;
 		ev = 4;
-	} else if ((!rand(1500) || cm_d3ac == 2) && comm_d5274 > 0 && !cm_d3f8 && cm_talkative()
-	    && comm_d5274 < 3 && (mood == 16 || mood == 8) && !flag) {
-		cm_d3f8 = -1;
+	} else if ((!rand(1500) || comm_phrase_mask == 2) && comm_alien_ships > 0 && !comm_alien_distress && cm_talkative()
+	    && comm_alien_ships < 3 && (mood == 16 || mood == 8) && !flag) {
+		comm_alien_distress = -1;
 		ev = 5;
-	} else if (cm_d3f8 && !rand(50 / (comm_d5274 * 2 + 1))) {
+	} else if (comm_alien_distress && !rand(50 / (comm_alien_ships * 2 + 1))) {
 		if (enc_spawn_ships())
 			ev = 6;
-		cm_d3f8 = 0;
+		comm_alien_distress = 0;
 	} else if (comm_time < timer_fires(-1)) {
-		if (cm_talkative() && !rand(100) && comm_d5274 > 0 && !cm_d3f9) {
-			cm_d3f9 = -1;
+		if (cm_talkative() && !rand(100) && comm_alien_ships > 0 && !comm_scan_announced) {
+			comm_scan_announced = -1;
 			ev = 7;
 		}
-	} else if (!cm_d3fb && flag) {
-		cm_d3fb = -1;
+	} else if (!comm_flagged_mood1_latch && flag) {
+		comm_flagged_mood1_latch = -1;
 		comm_set_ended(0);
 	}
 	if (ev) {
@@ -90,15 +90,15 @@ VOID cm_timers()
 		a = 0;
 	a &= comm_alien->cr_first ? 1 : 0;
 	a |= (mood == 1) ? 1 : 0;
-	a &= (comm_d5274 > 0) ? 1 : 0;
+	a &= (comm_alien_ships > 0) ? 1 : 0;
 	b = (comm_time <= (v = timer_fires(-1)));
 	if (!a)
 		comm_time = max(timer_fires(-1) + 1, comm_time);
-	c = (comm_c368 < v);
-	d = (comm_c362 >= cm_d3a8);
-	e = (comm_c364 < 3);
-	if (!comm_fn_70b8_o1()) {
-		if (b && a && !cm_d3fb && (mood != 1 || cm_flagged())) {
+	c = (comm_reply_deadline < v);
+	d = (comm_alien_lines >= comm_alien_line_limit);
+	e = (comm_unanswered_calls < 3);
+	if (!comm_link_active()) {
+		if (b && a && !comm_flagged_mood1_latch && (mood != 1 || cm_flagged())) {
 			if (comm_phase == 0)
 				ev = 1;
 			else if (comm_phase == 1)
@@ -107,39 +107,39 @@ VOID cm_timers()
 				ev = 1;
 		}
 	} else {
-		if (b && !cm_d3a4 && a && !comm_flag_d3fa && !d) {
-			comm_c362++;
+		if (b && !comm_asked_topic && a && !comm_awaiting_answer && !d) {
+			comm_alien_lines++;
 			if (cm_random_mood()) {
 				cm_speak();
 				scrcopy();
 				if (cm_cur) {
-					comm_fn_891a_o1();
-					comm_fn_88de_o1();
-					comm_flag_d3fa = 0;
+					comm_start_patience_timer();
+					comm_schedule_next_line();
+					comm_awaiting_answer = 0;
 				}
 			} else {
 				cm_speak();
 				scrcopy();
 				if (cm_cur) {
-					cm_d414 = (BYTE *) cm_9fb4;
-					comm_fn_891a_o1();
-					comm_fn_88de_o1();
-					comm_flag_d3fa = -1;
-					comm_c364 = 1;
+					comm_question_alt = (BYTE *) comm_last_spoken_alt;
+					comm_start_patience_timer();
+					comm_schedule_next_line();
+					comm_awaiting_answer = -1;
+					comm_unanswered_calls = 1;
 				}
 			}
 		} else if (b) {
-			if (comm_flag_d3fa && c && e) {
+			if (comm_awaiting_answer && c && e) {
 				cm_say(6);
-				comm_fn_891a_o1();
-				comm_fn_88de_o1();
-				comm_c364++;
-			} else if (cm_d3a4 && !d) {
-				cm_say(cm_d3a4);
-				comm_c362++;
-				comm_fn_88de_o1();
-				cm_d3a4 = 0;
-			} else if (d && !comm_flag_d3fa) {
+				comm_start_patience_timer();
+				comm_schedule_next_line();
+				comm_unanswered_calls++;
+			} else if (comm_asked_topic && !d) {
+				cm_say(comm_asked_topic);
+				comm_alien_lines++;
+				comm_schedule_next_line();
+				comm_asked_topic = 0;
+			} else if (d && !comm_awaiting_answer) {
 				cm_say(15);
 				comm_set_ended(-1);
 			}
@@ -155,7 +155,7 @@ VOID cm_timers()
 
 VOID cm_watch()
 {
-	if (cm_d3f8 || comm_d5274) {
+	if (comm_alien_distress || comm_alien_ships) {
 		cm_announce();
 		cm_react();
 	}
@@ -163,12 +163,12 @@ VOID cm_watch()
 
 VOID cm_update()
 {
-	if (cm_d3f8 || comm_d5274) {
+	if (comm_alien_distress || comm_alien_ships) {
 		cm_watch();
 		cm_choose();
 		cm_timers();
 	}
 	if (cm_att_shown != attitude)
 		cm_att_shown = attitude;
-	cm_d3fc = 0;
+	comm_alien_speaking = 0;
 }

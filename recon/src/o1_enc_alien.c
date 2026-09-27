@@ -3,7 +3,7 @@
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x46B0..0x4988 (728 bytes).  bsr.b from enc_any_alien_alive to enc_slot_alive.
  *
- *   46B0  enc_fn_46b0_o1          next-action time of every alien slot = now + slot * 0x24 + type delay * 0x24 + 0x90
+ *   46B0  enc_stagger_alien_actions          next-action time of every alien slot = now + slot * 0x24 + type delay * 0x24 + 0x90
  *   473C  enc_alien_size          size word of the slot's vessel type
  *   476E  scan_alien_cargo        the four cargo element ids of a ship slot (6 = fuel)
  *   4854  enc_alien_type_name     SCOUT / WARSHIP / TRANSPORT / UNKNOWN
@@ -14,7 +14,7 @@
  */
 #include "enc.h"
 
-VOID enc_fn_46b0_o1()
+VOID enc_stagger_alien_actions()
 {
 	BYTE i;
 

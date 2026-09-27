@@ -55,7 +55,7 @@ struct phrase *p;
 	struct phrase *q;
 
 	for (q = p; q && q->ph_subj == cm_subject; q = q->ph_next)
-		if ((q->ph_m1 & cm_d3ac) && (q->ph_m2 & cur_mood))
+		if ((q->ph_m1 & comm_phrase_mask) && (q->ph_m2 & cur_mood))
 			break;
 	if (!q || q->ph_subj != cm_subject)
 		return 0;
@@ -68,7 +68,7 @@ struct phrase *alt;
 	WORD n;
 
 	n = alt->ph_m2;
-	switch (comm_c366) {
+	switch (comm_race_id) {
 	case 1:
 		n += 0;
 		break;
@@ -113,7 +113,7 @@ struct phrase *alt;
 	WORD n;
 
 	n = alt->ph_m2;
-	switch (comm_c366) {
+	switch (comm_race_id) {
 	case 1:
 		n += 0;
 		break;
@@ -196,7 +196,7 @@ BYTE cm_pick_used()
 		cm_use(cm_cur->ph_cur);
 	} else
 		cm_cur = 0;
-	if (cm_d3fc)
+	if (comm_alien_speaking)
 		alien_list = cm_cur;
 	else
 		player_list = cm_cur;
@@ -215,9 +215,9 @@ VOID cm_prep()
 		x = 1;
 	else
 		x = 0;
-	if (cm_d3fc && cm_d3ac == 2)
+	if (comm_alien_speaking && comm_phrase_mask == 2)
 		x |= (cm_subject != 1 && cm_subject != 2 && cm_subject != 5) ? 1 : 0;
-	if (cm_d3fc && x)
+	if (comm_alien_speaking && x)
 		cm_subject = 5;
 }
 

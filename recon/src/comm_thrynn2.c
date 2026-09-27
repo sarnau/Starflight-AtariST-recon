@@ -27,7 +27,7 @@ struct {
 };
 
 /* D:284D 1 bytes - alignment */
-BYTE data_284d = 0;
+BYTE comm_thrynn2_pad = 0;
 
 extern UBYTE orbit_tries;		/* D:9324  also the index of the artifact offered */
 

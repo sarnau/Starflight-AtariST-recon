@@ -17,7 +17,7 @@ extern UBYTE clock_hour;	/* D:AD23 (printed as the day/time part of the date) */
 
 extern BYTE scrback();
 extern LONG timrd();
-extern VOID setshow(), mainview_fill(), panelfill(), game_set_var_1066(), tw_printf(), date_decode();
+extern VOID setshow(), mainview_fill(), panelfill(), bridge_set_panel_kind(), tw_printf(), date_decode();
 extern VOID tw_more(), over_set();
 extern BYTE *game_state_ptr();
 
@@ -70,7 +70,7 @@ VOID sys_star_flare_kills_ship()
 	mainview_fill(0);
 	panelfill(0);
 	if (gs_sub == 2 || gs_sub == 4)
-		game_set_var_1066(6);
+		bridge_set_panel_kind(6);
 	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
 	date_decode(-1, &x, &y, &z);
 	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);

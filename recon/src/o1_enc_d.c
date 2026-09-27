@@ -12,7 +12,7 @@
  *   O1:2754  enc_ship_count           number of ships still to spawn for the current encounter
  *   O1:27B8  enc_get_race             race nibble of the current encounter type (0 if none)
  *   O1:27E0  enc_get_flags            the four kind flag bits of the current type
- *   O1:2858  enc_row_flag_800         bit 0x800 of the current type row (0 or 8)
+ *   O1:2858  enc_type_special_flag         bit 0x800 of the current type row (0 or 8)
  *   O1:2884  enc_print_motion_detected  "Motion detected at %dX, %dY."
  */
 #include "sf.h"
@@ -22,7 +22,7 @@ extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
-extern WORD comm_d5274;		/* D:5274 */
+extern WORD comm_alien_ships;		/* D:5274 */
 extern VOID enc_size_class_range(), enc_create_ship(), tw_reset_line_count(), tw_printf(), enc_get_flags();
 extern WORD min();
 
@@ -38,8 +38,8 @@ BYTE enc_spawn_ships()
 	w = encinst[enc_cur_inst].ei_flags;
 	pop = (w & 0x7800) >> 11;
 	enc_size_class_range(&mn, &max);
-	save = comm_d5274;
-	comm_d5274 = min(max, mn - pop);
+	save = comm_alien_ships;
+	comm_alien_ships = min(max, mn - pop);
 	enc_get_flags(&f80, &f40, &f20, &f10);
 	if (f10)
 		tbl = &vtypes[3];
@@ -49,9 +49,9 @@ BYTE enc_spawn_ships()
 		tbl = &vtypes[1];
 	else
 		tbl = &vtypes[0];
-	for (s = nalien + 1; s <= nalien + comm_d5274 - save && s < 25; s++)
+	for (s = nalien + 1; s <= nalien + comm_alien_ships - save && s < 25; s++)
 		enc_create_ship(s, tbl, -1);
-	nalien += comm_d5274 - save;
+	nalien += comm_alien_ships - save;
 	if (s >= 25) {
 		s = 1;
 		n = 1;
@@ -63,7 +63,7 @@ BYTE enc_spawn_ships()
 		}
 		nalien = 24;
 	}
-	return (comm_d5274 > save) ? 1 : 0;
+	return (comm_alien_ships > save) ? 1 : 0;
 }
 
 BYTE enc_reduce_population(n)
@@ -80,7 +80,7 @@ WORD n;
 	pop = (p->ei_flags & 0x7800) >> 11;
 	enc_size_class_range(&min, &max);
 	pop += n;
-	comm_d5274 -= n;
+	comm_alien_ships -= n;
 	if (pop >= min)
 		dead = -1;
 	else if (pop >= max && min == 0x7fff)
@@ -125,7 +125,7 @@ BYTE *p80, *p40, *p20, *p10;
 	*p10 = enctypes[enc_cur_type].et_flags & 0x10;
 }
 
-BYTE enc_row_flag_800()
+BYTE enc_type_special_flag()
 {
 	if (enc_cur_type < 0)
 		return 0;

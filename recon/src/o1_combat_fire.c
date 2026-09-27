@@ -6,7 +6,7 @@
  *   6AFA  combat_fire_laser        instant laser hit on the locked target
  *   6B2E  combat_aim_error         random signed aim error, better with a good navigator
  *   6B92  combat_player_fire       fire command: weapon available / target / armed / fuel; laser or missile
- *   6D84  comm_fn_6d84_o1          alien comm reactions when aliens are alive
+ *   6D84  comm_react_if_aliens_alive          alien comm reactions when aliens are alive
  *   6D9C  enc_clear_combat_state   clear the shot table and counters
  *   6DD6  enc_init_combat          set-up for a new encounter: laser deflection, cloak
  *   6E6E  enc_move_player          one drift step of the player's slot in direction 0..8, at most every 0x24 ticks
@@ -17,7 +17,7 @@
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 
-extern BYTE flag, weapons_armed, laser_deflect, flag_9FA0;
+extern BYTE flag, weapons_armed, laser_deflect, combat_flag_unused;
 extern UBYTE gs_missile;
 extern BYTE miss_off, laser_off;
 extern UBYTE laser_class;
@@ -101,7 +101,7 @@ VOID combat_player_fire()
 	}
 }
 
-VOID comm_fn_6d84_o1()
+VOID comm_react_if_aliens_alive()
 {
 	if (enc_any_alien_alive()) {
 		cm_announce();
@@ -116,7 +116,7 @@ VOID enc_clear_combat_state()
 	shot_count[1] = 0;
 	shot_count[0] = 0;
 	fire_time = timer_fires(-1);
-	flag_9FA0 = 0;
+	combat_flag_unused = 0;
 	target_slot = 0;
 }
 
@@ -126,7 +126,7 @@ VOID enc_init_combat()
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;
-	flag_9FA0 = 0;
+	combat_flag_unused = 0;
 	fire_flag = 0;
 	fire_time = timer_fires(-1);
 	laser_deflect = cargo_hold_amount(2, 6);

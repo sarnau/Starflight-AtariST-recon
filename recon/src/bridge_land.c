@@ -95,7 +95,7 @@ VOID bridge_cmd_launch()
 		if (artifact_get_egg_prompt())
 			bridge_black_egg_blast();
 		abtwait();
-		if (bridge_get_byte_1313()) {
+		if (bridge_get_from_surface()) {
 			scrcopy();
 			bridge_ret = 2;
 		}
@@ -119,7 +119,7 @@ VOID land_draw_latlong()
 {
 	WORD lon, lat, lat_n, lon_w;
 
-	game_set_var_1066(4);
+	bridge_set_panel_kind(4);
 	panelfill(1);
 	drawlegend();
 	drawmap();
@@ -164,7 +164,7 @@ VOID bridge_cmd_disembark()
 		case 5:
 			tv_get_pos2(&y, &x);
 			tv_set_pos(y, x);
-			bridge_ret = bridge_get_byte_1313() ? 6 : 3;
+			bridge_ret = bridge_get_from_surface() ? 6 : 3;
 			break;
 		case 10:
 			bridge_ret = 1;

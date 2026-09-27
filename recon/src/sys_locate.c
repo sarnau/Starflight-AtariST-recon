@@ -12,7 +12,7 @@
 extern UBYTE gal_x;		/* D:A730 */
 extern UBYTE gal_y;		/* D:A731 */
 extern UBYTE planet_orbit;		/* D:AD25 */
-extern WORD star_word_a1b0;	/* D:A1B0 */
+extern WORD cur_planet_num;	/* D:A1B0 */
 extern WORD planseed_x;	/* D:A1B2 */
 extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
 extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
@@ -28,14 +28,14 @@ VOID sys_locate_current_star()
 	x = gal_x;
 	y = gal_y;
 	orb = planet_orbit;
-	for (hyper_star_iter_first(&pa, &pb, &star_word_a1b0, &planseed_x);
-	    hyper_star_iter_valid(&pa, &pb, &star_word_a1b0, &planseed_x) && (pa[0] != x || pa[1] != y);
-	    hyper_star_iter_next(&pa, &pb, &star_word_a1b0, &planseed_x))
+	for (hyper_star_iter_first(&pa, &pb, &cur_planet_num, &planseed_x);
+	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &planseed_x) && (pa[0] != x || pa[1] != y);
+	    hyper_star_iter_next(&pa, &pb, &cur_planet_num, &planseed_x))
 		;
 	if (planseed_x < 1)
-		hyper_star_next_planet(&pa, &pb, &star_word_a1b0, &planseed_x);
-	for (; hyper_star_iter_valid(&pa, &pb, &star_word_a1b0, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
-	    hyper_star_next_planet(&pa, &pb, &star_word_a1b0, &planseed_x))
+		hyper_star_next_planet(&pa, &pb, &cur_planet_num, &planseed_x);
+	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
+	    hyper_star_next_planet(&pa, &pb, &cur_planet_num, &planseed_x))
 		;
 	memmove_src2dest(pb, curplanet_rec, 12);
 	memmove_src2dest(pa, curstar_rec, 12);

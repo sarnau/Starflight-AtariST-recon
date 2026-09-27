@@ -103,4 +103,4 @@ WORD item;
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:45D5 1 bytes */
-BYTE data_45d5 = 0;
+BYTE ship_a_pad = 0;

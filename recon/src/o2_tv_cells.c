@@ -3,7 +3,7 @@
  * struct acreobj: planet.h.  struct crec (the cargo record of a creature / specimen): cargo.h.  No strings.
  *
  * Original: O02.OVL, O2:0x3518..0x3A94 (1404 bytes).
- * Cargo engine calls (resident): cargo_select(n) select inventory n (3 = planet surface list), cargo_set_flag_1285(f) merge flag,
+ * Cargo engine calls (resident): cargo_select(n) select inventory n (3 = planet surface list), cargo_set_no_merge(f) merge flag,
  * cargo_add(type, item, qty) add, cargo_get_cursor(&rec) get the record just added.
  *
  *   O2:3518  tv_pickup_objects_at_cell    pick up everything at a cell into the surface list (creatures as cargo
@@ -30,7 +30,7 @@ WORD cury;				/* D:A146 */
 WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
 WORD prevy;				/* D:A14A */
 
-VOID cargo_select(), cargo_set_flag_1285(), cargo_get_cursor(), tw_reset_line_count(), setshow(), moupos();
+VOID cargo_select(), cargo_set_no_merge(), cargo_get_cursor(), tw_reset_line_count(), setshow(), moupos();
 BYTE cargo_add();
 BYTE creature_box_more(), scrback();
 WORD creature_box_from_xy();
@@ -54,7 +54,7 @@ WORD y, x;
 	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return;
 	cargo_select(3);
-	cargo_set_flag_1285(-1);
+	cargo_set_no_merge(-1);
 	x = x % 48;
 	y = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
@@ -90,7 +90,7 @@ WORD y, x;
 			}
 		}
 	}
-	cargo_set_flag_1285(0);
+	cargo_set_no_merge(0);
 }
 
 WORD minerals_pickup_at_cell(y, x)
@@ -104,7 +104,7 @@ WORD y, x;
 	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return 0;
 	cargo_select(3);
-	cargo_set_flag_1285(-1);
+	cargo_set_no_merge(-1);
 	x = x % 48;
 	y = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
@@ -113,7 +113,7 @@ WORD y, x;
 			kind = p->ao_kind;
 		}
 	}
-	cargo_set_flag_1285(0);
+	cargo_set_no_merge(0);
 	return kind;
 }
 

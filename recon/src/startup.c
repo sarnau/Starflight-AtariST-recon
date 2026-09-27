@@ -55,4 +55,4 @@ WORD len;
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:37FA 10 bytes */
-BYTE data_37fa[10] = { 0, 20, 0, 0, 0, 0, 0, 0, 0, 0 };
+BYTE startup_data_tail[10] = { 0, 20, 0, 0, 0, 0, 0, 0, 0, 0 };

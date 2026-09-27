@@ -10,19 +10,19 @@
 #include "sf.h"
 #include "comm.h"
 
-extern BYTE comm_fn_70b8_o1(), comm_get_ended();
-extern BYTE comm_fn_8934_o1();
+extern BYTE comm_link_active(), comm_get_ended();
+extern BYTE comm_posture_att_change();
 extern WORD cm_flagged();
-extern VOID cm_pct_calc(), enc_fn_46b0_o1();
+extern VOID cm_pct_calc(), enc_stagger_alien_actions();
 
 extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */
 extern BYTE shields_up;	/* D:AD21 */
 extern BYTE weapons_armed;	/* D:AD20 */
 extern WORD cm_seen_b;		/* D:5272 */
-extern WORD cm_d3a4;
-extern WORD cm_d3a8;
-extern BYTE cm_d3f6[], cm_d3f7, cm_d3fb;
+extern WORD comm_asked_topic;
+extern WORD comm_alien_line_limit;
+extern BYTE comm_question_react[], comm_statement_react, comm_flagged_mood1_latch;
 extern BYTE flag;
 extern WORD cm_tbl_a[], cm_tbl_b[];	/* D:55BA, D:55CA */
 
@@ -36,19 +36,19 @@ VOID cm_react()
 		comm_change_attitude(10);
 		cm_weapon_warned = -1;
 	} else if (comm_phase == 1 && !(player_mood & cm_seen_b) && player_mood) {
-		comm_change_attitude(comm_fn_8934_o1());
+		comm_change_attitude(comm_posture_att_change());
 		cm_seen_b |= player_mood;
 	} else if (player_word == 13) {
-		comm_change_attitude(comm_fn_8934_o1() / (BYTE) comm_d3a6);
+		comm_change_attitude(comm_posture_att_change() / (BYTE) comm_player_spoke);
 		player_word = 0;
-	} else if (cm_d3a4 && cm_d3f6[0] == -1) {
-		comm_change_attitude(comm_fn_8934_o1() / comm_d3a6 / 2);
-		cm_d3f6[0] = 0;
-	} else if (cm_d3f7) {
-		comm_change_attitude(comm_fn_8934_o1());
-		cm_d3f7 = 0;
+	} else if (comm_asked_topic && comm_question_react[0] == -1) {
+		comm_change_attitude(comm_posture_att_change() / comm_player_spoke / 2);
+		comm_question_react[0] = 0;
+	} else if (comm_statement_react) {
+		comm_change_attitude(comm_posture_att_change());
+		comm_statement_react = 0;
 	} else if (flag && mood != 16 && attitude != 100) {
-		enc_fn_46b0_o1();
+		enc_stagger_alien_actions();
 		comm_change_attitude(100);
 	}
 }
@@ -58,7 +58,7 @@ VOID cm_choose()
 	WORD t;
 
 	t = -1;
-	if (!comm_fn_70b8_o1()) {
+	if (!comm_link_active()) {
 		if (!comm_get_ended()) {
 			switch (mood) {
 			case 2:
@@ -80,13 +80,13 @@ VOID cm_choose()
 		} else {
 			if (mood != 1 || !cm_flagged())
 				cm_pct = 0;
-			else if (mood == 1 && cm_flagged() && !cm_d3fb) {
+			else if (mood == 1 && cm_flagged() && !comm_flagged_mood1_latch) {
 				cm_pct = 100;
 				comm_set_ended(0);
 			}
 		}
 	} else {
-		if (comm_c362 >= cm_d3a8)
+		if (comm_alien_lines >= comm_alien_line_limit)
 			cm_pct = 0;
 		else if (cm_flagged() || mood != 1)
 			cm_pct = 70;

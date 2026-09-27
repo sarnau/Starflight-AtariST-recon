@@ -17,7 +17,7 @@
 BYTE gmouok = 0;
 
 /* D:2B53 1 bytes */
-BYTE data_2b53 = 0;
+BYTE mouinit_pad = 0;
 
 extern WORD gmousex, gmousey, gmdrawn, gmhide, mvsaved;
 extern BYTE gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl, gmclick, gmouok;

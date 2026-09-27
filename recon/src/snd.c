@@ -41,7 +41,7 @@
 BYTE vblidle = 0;
 
 /* D:2B39 1 bytes */
-BYTE data_2b39 = 0;
+BYTE snd_pad = 0;
 
 /* D:2B3A 24 bytes */
 WORD notefrq[12] = { 478, 451, 426, 402, 379, 358, 338, 319, 301, 284, 268, 253 };

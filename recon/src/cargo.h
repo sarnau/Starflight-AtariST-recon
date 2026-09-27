@@ -16,7 +16,7 @@ extern WORD *cargo_inv[];		/* D:9272 four inventory buffers: [0] cap, [1] used, 
 extern WORD *cargo_cursor;		/* D:926A current record (WORD pointer: the code scales by 2) */
 extern WORD *cargo_end;			/* D:926E end of the current inventory's records */
 extern BYTE cargo_cur;			/* D:9282 selected inventory 0..3 */
-extern BYTE cargo_merge;		/* D:9283 flag consulted by cargo_add for types 1 (merge) */
+extern BYTE cargo_no_merge;		/* D:9283 flag consulted by cargo_add for types 1 (merge) */
 
 /* layout of the cargo / trade list on the screen (units of the 8000-wide coordinate space) */
 extern WORD cargo_rows;		/* D:92BC number of list rows */

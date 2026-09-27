@@ -40,7 +40,7 @@ WORD creature_box_from_xy();
 VOID tv_set_on_foot(), planet_set_scan_msg_flag();
 BYTE tv_change_zoom();
 BYTE tv_is_targeting_mode();
-VOID tv_ui_group_0506(), tv_ui_group_0520(), tv_ui_disable_buttons_2_4(), tv_ui_enable_direction_buttons();
+VOID tv_ui_hide_direction_pad(), tv_ui_show_direction_pad(), tv_ui_disable_buttons_2_4(), tv_ui_enable_direction_buttons();
 VOID tv_abandon_cargo_at_cell(), tv_show_icon_key_screen(), tv_redraw_screen(), tv_update_buttons();
 VOID cargo_unload_tv_to_ship();
 VOID tv_cruise_suspend(), tv_cruise_resume();
@@ -92,7 +92,7 @@ VOID tv_out_of_fuel()
 		tv_embark_button();
 		kbtime(20);
 	}
-	tv_ui_group_0506();
+	tv_ui_hide_direction_pad();
 	dlgeach(14, 17, DS_DISABLED);
 	tv_ui_disable_buttons_2_4();
 	DLItem(3, DS_DISABLED);
@@ -176,7 +176,7 @@ VOID tv_zoom_in()
 		DLItem(17, DS_DISABLED);
 		DLItem(15, DS_DISABLED);
 		DLItem(14, DS_DISABLED);
-		tv_ui_group_0506();
+		tv_ui_hide_direction_pad();
 		if (cruiseon)
 			tv_cruise_suspend(-1);
 	} else
@@ -194,7 +194,7 @@ VOID tv_zoom_out()
 		DLItem(17, DC_DISABLED);
 		DLItem(15, DC_DISABLED);
 		DLItem(14, DC_DISABLED);
-		tv_ui_group_0520();
+		tv_ui_show_direction_pad();
 		if (cruiseon)
 			tv_cruise_resume(-1);
 		tv_ui_enable_direction_buttons();

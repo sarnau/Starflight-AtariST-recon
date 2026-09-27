@@ -75,7 +75,7 @@ BYTE *placename[] = {
 
 /* data moved here from the data-only modules of the relink */
 /* D:5C6C 117 bytes */
-BYTE *racename_5C6C[] = {
+BYTE *code_racename[] = {
 	" Velox",
 	" Thrynn",
 	" Elowan",
@@ -125,7 +125,7 @@ WORD a, b, c;
 	tw_printf(" Security Code for:\n");
 	tw_printf("%s\n", placename[a]);
 	tw_printf("%s\n", artiname[b]);
-	tw_printf("%s\n", racename_5C6C[c]);
+	tw_printf("%s\n", code_racename[c]);
 }
 
 BYTE codeconf(a, b, c, code)

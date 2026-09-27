@@ -6,9 +6,9 @@
  *   7086  comm_ship_comm_ok        the ship's communications are not disabled
  *   709C  comm_set_ended           conversation-ended flag
  *   70AA  comm_get_ended
- *   70B8  comm_fn_70b8_o1          a conversation is going on (state predicate), not ended
- *   70EA  comm_fn_70ea_o1          same, but ended
- *   711C  comm_fn_711c_o1          wrapper of 70B8 (bsr.b: same source file)
+ *   70B8  comm_link_active          a conversation is going on (state predicate), not ended
+ *   70EA  comm_link_ended          same, but ended
+ *   711C  comm_bridge_link_active          wrapper of 70B8 (bsr.b: same source file)
  *   7128  comm_select_alien_side   the alien is the speaker
  *   714E  comm_select_player_side  the player is the speaker
  */
@@ -30,19 +30,19 @@ BYTE comm_get_ended()
 	return comm_ended;
 }
 
-BYTE comm_fn_70b8_o1()
+BYTE comm_link_active()
 {
-	return (comm_c362 || comm_phase == 2) && (comm_d3a6 || comm_phase == 1) && !comm_ended;
+	return (comm_alien_lines || comm_phase == 2) && (comm_player_spoke || comm_phase == 1) && !comm_ended;
 }
 
-BYTE comm_fn_70ea_o1()
+BYTE comm_link_ended()
 {
-	return (comm_c362 || comm_phase == 2) && (comm_d3a6 || comm_phase == 1) && comm_ended;
+	return (comm_alien_lines || comm_phase == 2) && (comm_player_spoke || comm_phase == 1) && comm_ended;
 }
 
-WORD comm_fn_711c_o1()
+WORD comm_bridge_link_active()
 {
-	return comm_fn_70b8_o1();
+	return comm_link_active();
 }
 
 VOID comm_select_alien_side()
@@ -50,7 +50,7 @@ VOID comm_select_alien_side()
 	cm_tab = comm_alien;
 	cur_mood = mood;
 	cm_subject = alien_word;
-	cm_d3fc = -1;
+	comm_alien_speaking = -1;
 	cm_cur = alien_list;
 }
 
@@ -59,6 +59,6 @@ VOID comm_select_player_side()
 	cm_tab = player_rec;
 	cur_mood = player_mood;
 	cm_subject = player_word;
-	cm_d3fc = 0;
+	comm_alien_speaking = 0;
 	cm_cur = player_list;
 }

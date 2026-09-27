@@ -8,7 +8,7 @@
  *   C:072DE  tv_set_pos2     (x, y)                                                                (tv_set_pos2)
  *   C:072F2  tv_set_pos      (x, y) clamped to 0..0x47f (the map is 0x480 units); x is then moved by one
  *                            depending on whether pos2.x is 0x480                                  (tv_set_pos)
- *   C:0734C  game_set_mark_12d2 / C:0735A game_get_mark_12d2   a word (bridge entry: 0x320 - 4 * galaxy y)
+ *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 0x320 - 4 * galaxy y)
  */
 #include "sf.h"
 
@@ -16,7 +16,7 @@ extern WORD tv_x;	/* D:BEA2 */
 extern WORD tv_y;	/* D:BEA4 */
 extern WORD shipmx;	/* D:BEA6 */
 extern WORD shipmy;	/* D:BEA8 */
-extern WORD game_mark;	/* D:92D0 */
+extern WORD flare_date;	/* D:92D0 */
 
 VOID tv_get_pos(px, py)
 WORD *px, *py;
@@ -50,13 +50,13 @@ WORD x, y;
 		tv_x--;
 }
 
-VOID game_set_mark_12d2(v)
+VOID sys_set_flare_date(v)
 WORD v;
 {
-	game_mark = v;
+	flare_date = v;
 }
 
-WORD game_get_mark_12d2()
+WORD sys_get_flare_date()
 {
-	return game_mark;
+	return flare_date;
 }

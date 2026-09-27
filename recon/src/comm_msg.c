@@ -31,7 +31,7 @@ BYTE *thrynn_msg_elowan_aboard = "Ssso you arrre friendss withh the Elllowann. O
 BYTE *thrynn_msg_elowan_ally = "Our inntelligenccce inndicatess that you havve allied with the Ellowannn. Unlesss you change your minnd we mussst conssider you our ennemy.";
 
 extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
-extern BYTE crew_races_5277;			/* D:5277  race bits of the crew aboard: 0 human, 2 Thrynn, 3 Elowan */
+extern BYTE crew_races_low;			/* D:5277  race bits of the crew aboard: 0 human, 2 Thrynn, 3 Elowan */
 extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */
 extern UBYTE ally_flags2;		/* D:B3C1  bit 7 Elowan ally */
 extern BYTE *elowan_msg_thrynn_aboard;	/* D:1F80 */
@@ -58,7 +58,7 @@ BYTE *msg;
 
 WORD comm_elowan_msg_thrynn_aboard()
 {
-	if (crew_races_5277 & 4)
+	if (crew_races_low & 4)
 		comm_alien_say(elowan_msg_thrynn_aboard);
 }
 
@@ -70,13 +70,13 @@ WORD comm_elowan_msg_thrynn_ally()
 
 VOID comm_msg_no_human_aboard()
 {
-	if (!(crew_races_5277 & 1))
+	if (!(crew_races_low & 1))
 		comm_alien_say(msg_no_human_aboard);
 }
 
 WORD comm_thrynn_msg_elowan_aboard()
 {
-	if (crew_races_5277 & 8)
+	if (crew_races_low & 8)
 		comm_alien_say(thrynn_msg_elowan_aboard);
 }
 

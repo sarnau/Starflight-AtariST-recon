@@ -39,7 +39,7 @@ WORD msgclr[5] = { -1, 0, 0, 0, 0 };
 BYTE msgbeepf = -1;
 
 /* D:2AD1 1 bytes */
-BYTE data_2ad1 = 0;
+BYTE msg_pad = 0;
 
 extern WORD msgdepth;
 extern WORD msggrp;

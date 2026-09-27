@@ -19,12 +19,12 @@ extern WORD strlen(), memchr(), isalpha(), isdigit(), abs(), enc_get_race();
 extern VOID memset(), strcpy(), strcat(), memmove_src2dest(), setshow(), tw_puts(), tw_redraw_buffer();
 extern VOID cm_babble(), btx_text();
 
-extern BYTE cm_d3ff;
+extern BYTE comm_alien_has_syllables;
 extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
-extern BYTE cm_s5748[], cm_d3e7[], cm_d3d8[], cm_d3ba[], cm_d3c9[], cm_s574d[];
+extern BYTE cm_s5748[], comm_ship_name[], comm_captain_name[], comm_alien_name[], comm_alien_ship_name[], cm_s574d[];
 extern BYTE *cm_topic_names[];		/* D:5706 */
-extern WORD cm_d3a4, cm_d3b6, cm_d55b8;
-extern struct phrase *cm_9fb4;
+extern WORD comm_asked_topic, comm_translate_skill, comm_line_len;
+extern struct phrase *comm_last_spoken_alt;
 
 VOID cm_expand(text)
 BYTE *text;
@@ -38,7 +38,7 @@ BYTE *text;
 	BYTE *out;
 	WORD len, idx, w, t, sum;
 
-	garble = (cm_d3ff && cm_d3fc && (enc_get_race() != 2 || !cargo_hold_amount(2, 4))) ? 1 : 0;
+	garble = (comm_alien_has_syllables && comm_alien_speaking && (enc_get_race() != 2 || !cargo_hold_amount(2, 4))) ? 1 : 0;
 	memset(buf, 420, 0);
 	out = buf;
 	p = text;
@@ -50,34 +50,34 @@ BYTE *text;
 		idx = memchr(cm_esc, 7, *p);
 		switch (idx) {
 		case 0:
-			rep = cm_d3d8;
+			rep = comm_captain_name;
 			break;
 		case 1:
 			strcpy(word, cm_s5748);
-			strcat(word, cm_d3e7);
+			strcat(word, comm_ship_name);
 			rep = word;
 			break;
 		case 2:
-			rep = cm_d3ba;
+			rep = comm_alien_name;
 			break;
 		case 3:
-			rep = cm_d3c9;
+			rep = comm_alien_ship_name;
 			break;
 		case 4:
 			w = -1;
-			if (cm_d3a4 == 7)
+			if (comm_asked_topic == 7)
 				w = 0;
-			else if (cm_d3a4 == 8)
+			else if (comm_asked_topic == 8)
 				w = 1;
-			else if (cm_d3a4 == 10)
+			else if (comm_asked_topic == 10)
 				w = 2;
-			else if (cm_d3a4 == 11)
+			else if (comm_asked_topic == 11)
 				w = 3;
 			if (w >= 0)
 				rep = cm_topic_names[w];
 			break;
 		case 5:
-			if (cm_d3a4 == 9) {
+			if (comm_asked_topic == 9) {
 				while (*p != ')' && *p)
 					p++;
 				if (*p)
@@ -103,7 +103,7 @@ BYTE *text;
 			len = p - start;
 			t = (WORD) (LONG) start;
 			if (garble) {
-				if (abs(t * len) % 250 > cm_d3b6) {
+				if (abs(t * len) % 250 > comm_translate_skill) {
 					sum = 0;
 					for (idx = 0; idx < len; idx++)
 						sum += start[idx];
@@ -120,10 +120,10 @@ BYTE *text;
 	}
 	strcat(buf, cm_s574d);
 	setshow(-1);
-	cm_d55b8 = strlen(buf);
+	comm_line_len = strlen(buf);
 	tw_puts(buf);
 	tw_redraw_buffer();
-	cm_d55b8 = strlen(buf);
+	comm_line_len = strlen(buf);
 }
 
 VOID cm_speak()
@@ -132,11 +132,11 @@ VOID cm_speak()
 	WORD x;
 
 	if (cm_cur) {
-		x = cm_d3fc ? 1 : 0;
-		comm_print_speaker_header(cm_d3fc ? 1 : 0);
+		x = comm_alien_speaking ? 1 : 0;
+		comm_print_speaker_header(comm_alien_speaking ? 1 : 0);
 		btx_text(x + 8, cm_cur->ph_cur->ph_m2 - 1, buf);
 		cm_expand(buf);
-		cm_9fb4 = cm_cur->ph_cur;
+		comm_last_spoken_alt = cm_cur->ph_cur;
 		if (!(cm_cur->ph_cur = cm_cur->ph_cur->ph_alt))
 			cm_cur->ph_cur = cm_cur->ph_alt;
 		switch (cm_cur->ph_eff) {

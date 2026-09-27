@@ -11,7 +11,7 @@
 #include "enc.h"
 
 extern struct vrec *vbuf;
-extern BYTE comm_flag_d3fd, comm_flag_d3fe;
+extern BYTE comm_aliens_armed, comm_aliens_shielded;
 extern WORD rand(), enc_get_race(), Fread();
 extern VOID *arena_alloc();
 extern VOID fileproc(), enc_get_flags(), enc_create_ship(), Error();
@@ -65,9 +65,9 @@ VOID enc_load_vessel_types()
 		} while (!flags[pick]);
 		pick = pick % 3;
 		enc_create_ship(j + 1, recs[pick], 0);
-		comm_flag_d3fe |= recs[pick]->vr_5;
+		comm_aliens_shielded |= recs[pick]->vr_5;
 		vsum = recs[pick]->vr_d + recs[pick]->vr_e;
-		comm_flag_d3fd |= vsum;
+		comm_aliens_armed |= vsum;
 		total += recs[pick]->vr_8;
 	}
 	alien_str = total;

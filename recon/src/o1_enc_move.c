@@ -36,7 +36,7 @@ VOID combat_alien_fire_laser()
 		al_state[cur_alien] = 2;
 	if (al_state[cur_alien] == 2)
 		combat_apply_hit(0, 0);
-	enc_fn_4d6c_o1();
+	enc_delay_next_action();
 	fire_flag = -1;
 	fire_time = timer_fires(-1);
 }

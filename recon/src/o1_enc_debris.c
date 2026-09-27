@@ -18,7 +18,7 @@ extern UBYTE *debrisbuf;		/* D:A132 */
 extern BYTE in_nebula;		/* D:AD36 */
 
 extern VOID *arena_alloc();
-extern VOID arena_reset(), cargo_init_buffers(), cargo_select(), cargo_set_flag_1285(), scrcopy(), setshow(), mainview_fill(), mainview_clip(), scrfull(), scrflip();
+extern VOID arena_reset(), cargo_init_buffers(), cargo_select(), cargo_set_no_merge(), scrcopy(), setshow(), mainview_fill(), mainview_clip(), scrfull(), scrflip();
 extern BYTE cargo_add();
 extern VOID drawships(), combat_draw_projectiles(), beams(), cargo_remove_cur();
 extern WORD cargo_cur_volume();
@@ -32,7 +32,7 @@ BYTE debristo()
 	debrisbuf = arena_alloc(0xc8, "neardebr");
 	cargo_init_buffers(debrisbuf, 0xc8, arena_alloc(0, "neardeb2"), 0);
 	cargo_select(2);
-	cargo_set_flag_1285(-1);
+	cargo_set_no_merge(-1);
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (arena[i].ar_cash)
@@ -54,7 +54,7 @@ BYTE debristo()
 			}
 		}
 	}
-	cargo_set_flag_1285(0);
+	cargo_set_no_merge(0);
 	return any;
 }
 

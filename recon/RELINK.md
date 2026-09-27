@@ -167,7 +167,7 @@ none needed it), the relink stays byte-identical; `aliases.json` was down to 496
 A handful of the 496 were not even header-declared — the module's own `.c` file DOES `extern` the name — but the rename was
 skipped because the canonical spelling was already its own, unrelated identifier in that same file: renaming would collide, not
 unify. This isn't a `dummies()`-safety question, just a manual merge of two declarations into one, not yet done automatically.
-`game_vars.c` was the biggest case: it separately defined `heat_level`, `heat_wait`, `panel_kind`, `data_106e`, `comm_kind` and
+`game_vars.c` was the biggest case: it separately defined `heat_level`, `heat_wait`, `panel_kind`, `data_106e` (now `cargo_tv_ready`), `comm_kind` and
 `comm_arg`, then redundantly `extern`-declared and used the OLD guessed spellings for the very same storage in its own function
 bodies (`flag_1064`, `flag_1065`, `side_panel`, `tv_inited`, `word_1068`, `word_106c`) — self-aliasing, not a cross-module
 question. Merged by hand (dropping the redundant `extern`s, and `side_panel` → `panel_kind[0]` since `panel_kind` is declared
@@ -175,7 +175,7 @@ question. Merged by hand (dropping the redundant `extern`s, and `side_panel` →
 `extern BYTE side_panel;` only ever needed the first byte); `cargo_tv_inited`'s storage turned out to be misdocumented as
 "alignment" rather than the TV-buffers-allocated flag it actually is, fixed in the comment. Confirmed byte-identical; `aliases.json`
 was down to 490. The remaining five one-offs of the same shape are merged too: `max16 → max` (`save_state.c`) and
-`racename → racename_5C6C` (`o1_dock_code.c`) were plain textual collisions — the flagged spelling only clashed with an
+`racename → racename_5C6C` (`o1_dock_code.c`, now `code_racename`) were plain textual collisions — the flagged spelling only clashed with an
 unrelated declaration elsewhere in the file, nothing in the same function — so a direct substitution was enough.
 `gm_loaded → arenaflag` (`o1_hyper_gm.c`) was the same self-aliasing pattern as `game_vars.c`: `arenaflag[2]` is the real
 definition, `gm_loaded` a redundant scalar `extern` for the same D:5234, so it became `arenaflag[0]` (the second byte is
@@ -200,10 +200,10 @@ array-in-struct initializer and lays it out flat, offset 0/4/12, exactly as hope
 `comm_ended → _vbuf`), first looked like three files reusing the same bytes under incompatible types and was written up here
 as unfoldable — wrong. Listing every reference into D:527A..528A shows no overlap at all: `o1_comm_state` uses D:527F as
 `comm_ended`, `o1_enc_vessels` uses D:5280 as `vbuf`, both exactly the names and addresses `o1_comm_talk.c` documents. The
-aliases came from `o1_comm_talk.c` itself declaring `comm_flag_527d` as ONE byte where its own comment said two: every label
+aliases came from `o1_comm_talk.c` itself declaring `comm_flag_527d` (now `comm_distress_rescued`) as ONE byte where its own comment said two: every label
 after it sat one byte early in our object (`_comm_ended` at 527E, `_vbuf` at 527F), and the `ds 0` in front of `mood_range`
 absorbed the missing byte as padding, so the data (all zeros) still matched and the alias table silently compensated (true
-527F = our `_vbuf`, true 5280 = `_vbuf+1`). Declaring the missing byte (`data_527e`) puts both labels where they belong and
+527F = our `_vbuf`, true 5280 = `_vbuf+1`). Declaring the missing byte (`data_527e`, now `comm_talk_pad`) puts both labels where they belong and
 both aliases disappear — no union needed. Confirmed byte-identical; `aliases.json` is down to 480, all header-declared.
 (`o1_enc_vessels.c` still declares `vbuf` as `struct vrec *` against `o1_comm_talk.c`'s `BYTE vbuf[8]` — a type
 difference across two files' declarations of the same address, harmless to the linker, not an alias.)
@@ -297,9 +297,9 @@ definition's or the one its best-informed users agree on; every other file was c
 its assembly stayed the same (`asmcheck.py`, which gained a `renamed` verdict for a symbol that is meant to change its name):
 * signedness only (`gal_x` / `gal_y`, `gs_sub`, `eng_hp`, `shields_up`, `linewds` / `nplanes` ...): the minority's uses were stores,
   tests or already-cast reads, so only the declarations changed; `BYTE` / `char` spellings of one type were made one;
-* a scalar view of an array (`capt_slot`, `cm_d3f6`, `gsdata`): the scalar users say `x[0]`; `cargo_screen.c`'s `cargo_top[0..4]`
+* a scalar view of an array (`capt_slot`, `comm_question_react`, `gsdata`): the scalar users say `x[0]`; `cargo_screen.c`'s `cargo_top[0..4]`
   were the five coordinate words `cargo_top`, `cargo_bot`, `cargo_left`, `cargo_right`, `cargo_y3` of cargo.h and say so;
-* `LONG` for a pointer (`acrecache`, `drawadr`, `encinst`, `cm_9fb4` / `cm_d414`): the pointer type, with casts where the code does
+* `LONG` for a pointer (`acrecache`, `drawadr`, `encinst`, `comm_last_spoken_alt` / `comm_question_alt`): the pointer type, with casts where the code does
   integer arithmetic on the address; `arena_alloc()` / `game_state_ptr()` declared with the pointer they return (a cast of a `LONG`
   result to a pointer costs a "ptr/int conversion" warning);
 * a byte array for a record (`curplanet`, `curstar`, `enctypes`, `hy_neb` / `hy_flux`, `menu_comm`): the struct (planet.h, enc.h,
@@ -360,6 +360,33 @@ build had these warnings too. All 324 other C sources compile without a diagnost
 Every function a C source calls is declared in it or its headers: the last four calls without one (`orbitdraw()` in
 `bridge_enter.c`, `combat_apply_hit()` in `o1_enc_move.c` and `o1_combat_fire.c`, `cargo_select()` in `cargo_rec.c`) were
 statement calls, so the implicit `int` never reached the code; they are `extern VOID` declarations now.
+
+**Address-named globals and functions (done).** 143 names still said only where they lived (`cm_d3f6`, `comm_fn_70b8_o1`,
+`data_1a90`, `tv_ui_group_0506` ...). Each was read at every use and named for what the code does with it; 138 were renamed and
+5 were unused second declarations of names that already exist, so they went instead (`cm_8934`, `comm_c367`, `ov1_073da`,
+`game_08f60`, `game_0a40e`; also `enc_landed`, an unused second name of D:BC2A, and comm.h's `comm_timeout` became the one name
+of D:C368). The groups:
+* conversation state (D:C362.., D:D3A4.., O1 data): the talk counters and deadlines (`comm_alien_lines`, `comm_alien_line_limit`,
+  `comm_unanswered_calls`, `comm_reply_deadline`), the four text escapes' names (`comm_alien_name` %, `comm_alien_ship_name` +,
+  `comm_captain_name` *, `comm_ship_name` &), `comm_translate_skill`, `comm_race_id`, `comm_alien_ships`, the pending
+  question (`comm_awaiting_answer`, `comm_question_alt`) and the announcement latches (`comm_aliens_armed`, `comm_aliens_shielded`,
+  `comm_alien_distress`, `comm_scan_announced`);
+* O1 functions: `comm_link_active` / `comm_link_ended`, `comm_schedule_next_line`, `comm_start_patience_timer`,
+  `comm_calc_translate_skill`, `comm_calc_player_strength`, `enc_delay_next_action`, `enc_stagger_alien_actions` ...;
+* resident state: `bridge_from_surface` (with its getter/setter), the star flare day `flare_date` (was `game_mark`) with
+  `sys_get_flare_date` / `sys_set_flare_date`, `bridge_get_panel_kind` / `bridge_set_panel_kind`, `ship_heat_reset`,
+  `cur_planet_num` / `sys_get_planet_num`, and `cargo_no_merge` (was `cargo_merge`: set, it keeps a new mineral record instead
+  of merging) with `cargo_get_no_merge` / `cargo_set_no_merge`; the bridge menus' item tables are `menu_crew_items` ..
+  `menu_yesno_items`, the TV dialog groups `tv_ui_hide_direction_pad` ...;
+* 36 `data_XXXX` blocks: 30 are one-byte alignment pads, named `<module>_pad`; `comm_script_elowan_end` .. `_police_end` are the
+  NULL ends of the four conversation scripts; `cargo_tv_ready` is the flag behind `cargo_tv_inited()`; `hy_spare`,
+  `land_view_spare` and `startup_data_tail` are unreferenced words / bytes whose purpose is unknown.
+Some names rest on how the code uses them, not on a known game rule: `comm_phrase_mask` and `enc_type_special_flag` (encounter
+flag 0x800), `comm_flagged_mood1_latch`, `comm_starport_reachable` (the day-300 test); written-only variables are named so
+(`bridge_unused_word`, `tv_unused_word`, `tv_unused_flag`, `combat_flag_unused`). Comments were renamed along, except the Ghidra
+column of the file headers, which keeps the Ghidra name. Verified: every module's assembly the same with the old symbol read as
+the new one; relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+Still named by offset: 43 struct fields (`sp_30`, `zl_tot10`, `di_29` ...), which never reach the assembly.
 
 ## Tools (all under `recon/tools/`)
 

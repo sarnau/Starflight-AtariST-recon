@@ -104,7 +104,7 @@ WORD mode;
 		break;
 	case 4:
 		rotstep(-1);
-		if (sys_get_word_21b2() == 0x17) {
+		if (sys_get_planet_num() == 0x17) {
 			cargo_select(0);
 			if (!cargo_hold_amount(2, 1))
 				ship_hull_heat_damage();
@@ -181,7 +181,7 @@ WORD dir;
 		bridge_poll_mode(2);
 		refresh1302 = 0;
 		planet_orbit = res;
-		if (gal_x == 100 && gal_y == 125 && res == 3 && comm_fn_766c_o1()) {
+		if (gal_x == 100 && gal_y == 125 && res == 3 && comm_starport_reachable()) {
 			tw_reset_line_count();
 			pad_repeat = 0;
 			if (confirm("Dock With Starport?")) {
@@ -283,5 +283,5 @@ VOID planet_setup_current()
 	memmove_src2dest(curstar_rec, starrec, 12);
 	curstar = (struct star *) starrec;
 	curplanet = (struct planet *) planrec;
-	planet_generate(planseed_x, star_word_a1b0, curplanet_rec);
+	planet_generate(planseed_x, cur_planet_num, curplanet_rec);
 }

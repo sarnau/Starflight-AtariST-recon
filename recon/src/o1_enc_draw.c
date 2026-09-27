@@ -192,4 +192,4 @@ VOID beams()
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:5E59 1 bytes */
-BYTE data_5e59 = 0;
+BYTE enc_draw_pad = 0;

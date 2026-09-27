@@ -17,7 +17,7 @@ VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), abtwait(), TL
 VOID sndstop(), systerm(), Pterm(), dlgterm(), grpterm();
 VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
 VOID arena_init(), ovunload(), save_clear_state(), timers_clear(), cargo_init_holds(), encload(), setstate();
-VOID game_noop_hook(), game_noop_hook_6bf6();
+VOID game_noop_hook(), save_noop_hook();
 WORD menu_options(), starport_main_loop(), bridge_main(), tv_handler();
 
 WORD main(argc, argv)
@@ -93,7 +93,7 @@ BYTE **argv;
 	} while (state >= 0);
 	Tfree(0);
 	game_noop_hook();
-	game_noop_hook_6bf6();
+	save_noop_hook();
 	dlgterm();
 	grpterm();
 	sndstop();

@@ -31,25 +31,25 @@ extern WORD comm_police_seize_assets();
 WORD (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };
 
 /* D:29D6 4 bytes */
-BYTE data_29d6[4] = { 0, 0, 0, 0 };
+BYTE comm_script_elowan_end[4] = { 0, 0, 0, 0 };
 
 /* D:29DA 20 bytes */
 WORD (*script_thrynn[])() = { comm_thrynn_msg_elowan_aboard, comm_thrynn_msg_elowan_ally, comm_thrynn_offer_buy_plutonium, comm_thrynn_offer_buy_artifact, comm_thrynn_offer_shield_device };
 
 /* D:29EE 4 bytes */
-BYTE data_29ee[4] = { 0, 0, 0, 0 };
+BYTE comm_script_thrynn_end[4] = { 0, 0, 0, 0 };
 
 /* D:29F2 12 bytes */
 WORD (*script_veloxi[])() = { comm_veloxi_ask_egg, comm_veloxi_ask_focusing_stone, comm_veloxi_demand_tribute };
 
 /* D:29FE 4 bytes */
-BYTE data_29fe[4] = { 0, 0, 0, 0 };
+BYTE comm_script_veloxi_end[4] = { 0, 0, 0, 0 };
 
 /* D:2A02 8 bytes */
 WORD (*script_police[])() = { comm_police_security_check, comm_police_seize_assets };
 
 /* D:2A0A 4 bytes */
-BYTE data_2a0a[4] = { 0, 0, 0, 0 };
+BYTE comm_script_police_end[4] = { 0, 0, 0, 0 };
 
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD (*script_elowan[])();	/* D:29C6  race 1: Elowan */
@@ -68,7 +68,7 @@ VOID comm_script_dispatch()
 	WORD (**p)();
 
 	list = 0;
-	switch (comm_c366) {
+	switch (comm_race_id) {
 	case 1:
 		list = script_elowan;
 		break;

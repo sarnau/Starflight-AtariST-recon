@@ -54,4 +54,4 @@ WORD bank_screen()
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:40A1 1 bytes */
-BYTE data_40a1 = 0;
+BYTE bank_pad = 0;

@@ -5,7 +5,7 @@
  *
  *   6F78  enc_tick        shield regeneration every 0x2d0 ticks, laser flag reset, alien AI and shot movement every 0x24
  *                         ticks; returns 0 when the encounter is over, -1 to go on
- *   7050  game_fn_7050_o1 dead code: put the ship at the home star, sub mode 1 (no callers)
+ *   7050  game_return_to_starport dead code: put the ship at the home star, sub mode 1 (no callers)
  */
 #include "enc.h"
 
@@ -28,7 +28,7 @@ extern BYTE enc_hyper;
 extern LONG t_regen, t_laser, t_ai, t_shots;
 extern UBYTE gal_y, gal_x, planet_orbit, gs_sub;
 extern BYTE calczoom();
-extern VOID over_set(), game_state_set_word(), encredraw(), tw_noop(), Tfree(), comm_fn_6d84_o1(), enc_alien_ai_all(), combat_step_projectiles();
+extern VOID over_set(), game_state_set_word(), encredraw(), tw_noop(), Tfree(), comm_react_if_aliens_alive(), enc_alien_ai_all(), combat_step_projectiles();
 
 WORD enc_tick()
 {
@@ -40,7 +40,7 @@ WORD enc_tick()
 		return 0;
 	if (enc_hyper)
 		return 0;
-	comm_fn_6d84_o1();
+	comm_react_if_aliens_alive();
 	if (timrd() > t_regen) {
 		if (shield_energy < gs_shield * gs_shield * 500)
 			game_state_set_word(0x568, shield_energy + 20);
@@ -62,7 +62,7 @@ WORD enc_tick()
 	return -1;
 }
 
-VOID game_fn_7050_o1()
+VOID game_return_to_starport()
 {
 	tw_noop();
 	Tfree(2);

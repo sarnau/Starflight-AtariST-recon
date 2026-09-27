@@ -18,7 +18,7 @@
 BYTE scrgem = 1;
 
 /* D:2F9D 1 bytes */
-BYTE data_2f9d = 0;
+BYTE scrinit_pad = 0;
 
 /* D:2F9E 32 bytes */
 WORD scrpal[16] = { 0, 1911, 305, 83, 865, 6, 839, 1792, 1856, 1889, 819, 1365, 801, 1330, 1285, 1603 };

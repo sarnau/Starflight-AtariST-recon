@@ -75,4 +75,4 @@ VOID tv_show_icon_key_screen()
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:6139 1 bytes */
-BYTE data_6139 = 0;
+BYTE tv_iconkey_pad = 0;

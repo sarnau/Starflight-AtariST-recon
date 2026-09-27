@@ -80,4 +80,4 @@ struct police_msg police_msg_code = {
 };
 
 /* D:29C5 1 bytes */
-BYTE data_29c5 = 0;
+BYTE comm_police_pad = 0;

@@ -15,7 +15,7 @@ extern BYTE egg_fired;			/* D:BC41 */
 extern VOID bonk(), kbtime(), abtwait(), scrcopy(), setshow(), start_song(), TLoad(), Tfree(), Tdraw(), TPallette();
 extern VOID tw_printf(), tw_reset_line_count(), tw_more(), tw_clear(), tw_redraw_buffer(), game_state_set_word(), sys_flare_flash();
 extern BYTE kbchk(), artifact_get_egg_armed();
-extern WORD sys_get_word_21b2();
+extern WORD sys_get_planet_num();
 extern LONG timrd();
 
 VOID game_victory_message()
@@ -74,7 +74,7 @@ BYTE game_black_egg_sequence()
 		tw_clear();
 	}
 	sys_flare_flash();
-	if (sys_get_word_21b2() == 0x17) {
+	if (sys_get_planet_num() == 0x17) {
 		if (artifact_get_egg_armed()) {
 			res = -1;
 			game_victory_message();
@@ -82,7 +82,7 @@ BYTE game_black_egg_sequence()
 			res = 0;
 	} else
 		res = -1;
-	if (sys_get_word_21b2() == 0x25)
+	if (sys_get_planet_num() == 0x25)
 		egg_fired = -1;
 	return res;
 }

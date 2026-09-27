@@ -119,6 +119,6 @@ WORD combat_dist_to_player(), combat_laser_damage(), combat_missile_damage();
 BYTE enc_slot_alive(), enc_any_alien_alive();
 BYTE combat_dir_frame();
 WORD combat_cmp_sign();
-VOID combat_delete_projectile(), combat_fn_4f66_o1(), combat_shot_advance();
+VOID combat_delete_projectile(), combat_shot_extend_target(), combat_shot_advance();
 LONG timrd();
 #endif

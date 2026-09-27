@@ -35,7 +35,7 @@ extern UBYTE ndeposits;
 BYTE planet_cell_is_high(), planet_cell_is_land();
 struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
 BYTE creature_box_more(), scrback();
-WORD rand2(), sys_get_word_21b2();
+WORD rand2(), sys_get_planet_num();
 BYTE artifact_table_find_simple(), creature_box_is_marked(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
 WORD creature_box_from_xy();
 VOID setshow(), creature_box_to_xy(), Error(), artifact_table_rewind(), creature_box_mark(), cargo_select(), cargo_remove_cur(), planet_add_object();
@@ -124,7 +124,7 @@ WORD acre;
 		for (i = 0; i < n; i++) {
 			y = rand2(0x30);
 			x = rand2(0x60);
-			if (planet_cell_is_high(x + xoff, y + yoff) || sys_get_word_21b2() == 0x17)
+			if (planet_cell_is_high(x + xoff, y + yoff) || sys_get_planet_num() == 0x17)
 				minerals_create_deposit(minerals_pick_kind(), y, x, acre);
 		}
 	}

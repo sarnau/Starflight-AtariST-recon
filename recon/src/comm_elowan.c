@@ -38,7 +38,7 @@ WORD comm_elowan_ask_fuel_need()
 
 /* data moved here from the data-only modules of the relink */
 /* D:25DD 1 bytes */
-BYTE data_25dd = 0;
+BYTE comm_elowan_pad = 0;
 
 /* D:25DE 217 bytes */
 BYTE *elowan_fuel_msgs[] = {
@@ -47,7 +47,7 @@ BYTE *elowan_fuel_msgs[] = {
 };
 
 /* D:26B7 1 bytes - alignment */
-BYTE data_26b7 = 0;
+BYTE comm_elowan_msgs_pad = 0;
 
 WORD comm_elowan_fuel_answer(reply)
 WORD reply;

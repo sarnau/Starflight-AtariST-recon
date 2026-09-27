@@ -4,13 +4,13 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x343A..0x370C.
  *
- *   C:0343A  cargo_get_flag_1285  the flag cargo_add consults for minerals (whether a new mineral record is made instead of merging)  (Ghidra: same)
+ *   C:0343A  cargo_get_no_merge  the flag cargo_add consults for minerals (whether a new mineral record is made instead of merging)  (Ghidra: same)
  *   C:03448  cargo_add            add (type, item, qty) to the current inventory: merge into an existing mineral record or insert
  *                                 a new one in sorted place; fails (0) when the buffer is full; returns -1                          (cargo_add)
  *   C:0360C  cargo_remove_cur     delete the current record, close the gap, subtract its volume                                      (cargo_remove_cur)
  *   C:036C0  cargo_remove_volume  take a volume from the current mineral record; the record goes when all is taken                   (cargo_remove_volume)
  *
- * cargo_add -> cargo_get_flag_1285 is a `bsr.b` (same file as its caller).
+ * cargo_add -> cargo_get_no_merge is a `bsr.b` (same file as its caller).
  */
 #include "sf.h"
 #include "cargo.h"
@@ -22,9 +22,9 @@ extern BYTE cargo_find();
 extern WORD *cargo_record_end();
 extern VOID cargo_get_cursor(), memmove_src2dest();
 
-BYTE cargo_get_flag_1285()
+BYTE cargo_get_no_merge()
 {
-	return cargo_merge;
+	return cargo_no_merge;
 }
 
 BYTE cargo_add(type, item, qty)
@@ -36,7 +36,7 @@ WORD qty;
 	if (type == 1 && qty == 0 && cargo_cur != 1)
 		return 0;
 	vol = 0;
-	if (!cargo_find(type, item) || (type != 1 && type != 3) || (type == 1 && cargo_get_flag_1285())) {
+	if (!cargo_find(type, item) || (type != 1 && type != 3) || (type == 1 && cargo_get_no_merge())) {
 		n = cargo_record_end(type) - cargo_cursor;
 		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
 			return 0;

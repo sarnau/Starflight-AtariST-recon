@@ -15,7 +15,7 @@
 BYTE acreflag = 0;
 
 /* D:5947 1 bytes */
-BYTE data_5947 = 0;
+BYTE planet_acres_pad = 0;
 
 extern BYTE cellsize[3][2];	/* D:9120  origin (cells) of each acre cache slot */
 extern BYTE acreflag;			/* D:5946  the block is allocated */

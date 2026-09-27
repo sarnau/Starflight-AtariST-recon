@@ -24,8 +24,8 @@ extern UBYTE gal_y;			/* D:A731 */
 
 extern VOID abtwait(), TLoad(), Tfree(), setshow(), dlgnew(), dlgadd(), dlgend(), DLItem(), Error();
 extern WORD dlgrun();
-extern VOID bridge_set_byte_1313(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
-extern VOID game_set_mark_12d2(), timers_init(), tw_init(), tw_noop();
+extern VOID bridge_set_from_surface(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
+extern VOID sys_set_flare_date(), timers_init(), tw_init(), tw_noop();
 extern WORD menu_options();
 extern BYTE *game_state_ptr();
 extern WORD bridge_idle_cb();
@@ -53,8 +53,8 @@ BYTE from_planet;
 	abtwait();
 	TLoad('B', "stars", 2);
 	TLoad('B', "ship", 1);
-	bridge_set_byte_1313(from_planet);
-	game_set_mark_12d2(800 - (gal_y << 2));
+	bridge_set_from_surface(from_planet);
+	sys_set_flare_date(800 - (gal_y << 2));
 	timers_init(5, 1, 720, 1000);
 	do {
 		setshow(0);

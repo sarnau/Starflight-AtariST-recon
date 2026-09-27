@@ -133,7 +133,7 @@ VOID combat_step_projectiles()
 					i = 6;
 				}
 				if (shots[cur_shot].sh_x == shots[cur_shot].sh_tx && shots[cur_shot].sh_y == shots[cur_shot].sh_ty)
-					combat_fn_4f66_o1();
+					combat_shot_extend_target();
 				combat_shot_advance();
 			}
 		}

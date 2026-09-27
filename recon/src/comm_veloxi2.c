@@ -13,7 +13,7 @@
 BYTE *veloxi_msg_tribute = "The you aliens trespassing in ours the space. Most gracious grossness of august Queen perhaps forgiving if you are pay tribute of %d Arth energy crystals right away, by Jove. Agreeing?";
 
 /* D:2775 1 bytes - alignment */
-BYTE data_2775 = 0;
+BYTE comm_veloxi2_pad = 0;
 
 extern BYTE *veloxi_msg_tribute;	/* D:26B8 */
 extern WORD comm_veloxi_tribute_answer();

@@ -5,8 +5,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x871C..0x8B30 (1044 bytes, 36 functions).  Starflight game code.  Whether all of these
  * belong to one source file is not provable (the first function that uses a string constant is cargo_tv_init).
  *
- *   C:0871C  sys_clear_flags_1064 / C:0872C game_var_1066_is_zero / C:087CC game_set_var_1066 / C:087DA game_get_var_1066
- *   C:08742  bridge_set_byte_1313 / bridge_get_byte_1313, C:0885E enc_set/get_alien_present, C:0887A bridge_set/get_menu_id
+ *   C:0871C  ship_heat_reset / C:0872C game_var_1066_is_zero / C:087CC bridge_set_panel_kind / C:087DA bridge_get_panel_kind
+ *   C:08742  bridge_set_from_surface / bridge_get_from_surface, C:0885E enc_set/get_alien_present, C:0887A bridge_set/get_menu_id
  *   C:0875E  cargo_tv_inited / C:0876C cargo_tv_init (1000 and 200 byte buffers from the arena) / C:087B2 cargo_tv_free
  *   C:087E8  ui_set_list_sel / ui_get_list_sel / C:08802 bridge_get_panel_list_kind
  *   C:0880E  bridge_crew_name(slot)     name of the crew member of a station (state block word 0x248 + 2 * slot, + 0x22)
@@ -50,10 +50,10 @@ WORD comm_pending = -1;
 WORD comm_arg = -1;
 
 /* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free); w9 tv_inited */
-BYTE data_106e = 0;
+BYTE cargo_tv_ready = 0;
 
 extern BYTE alien_present;	/* D:9310 */
-extern BYTE byte_1313;		/* D:9311 */
+extern BYTE bridge_from_surface;		/* D:9311 */
 extern BYTE cur_menu;		/* D:931A */
 extern BYTE panel_refresh;	/* D:930A */
 extern WORD panel_list_kind;	/* D:92F6 */
@@ -68,11 +68,11 @@ extern VOID *arena_alloc();
 extern VOID arena_reset(), cargo_init_buffers(), dlgeach(), memmove_src2dest(), tw_printf(), tw_reset_line_count();
 extern VOID bridge_set_station_title(), bridge_set_menu(), ship_repair_screen(), ship_repair_select_next(), ship_heal_screen(), ship_heal_select_next();
 extern VOID enc_clear_race(), sysinit_o1(), game_state_set_word(), kbtime();
-extern WORD comm_fn_711c_o1();
-extern WORD sys_get_word_21b2(), strlen();
+extern WORD comm_bridge_link_active();
+extern WORD sys_get_planet_num(), strlen();
 extern BYTE *game_state_ptr();
 
-VOID sys_clear_flags_1064()
+VOID ship_heat_reset()
 {
 	heat_level = 0;
 	heat_wait = 0;
@@ -83,20 +83,20 @@ BYTE game_var_1066_is_zero()
 	return panel_kind[0] == 0;
 }
 
-VOID bridge_set_byte_1313(v)
+VOID bridge_set_from_surface(v)
 BYTE v;
 {
-	byte_1313 = v;
+	bridge_from_surface = v;
 }
 
-BYTE bridge_get_byte_1313()
+BYTE bridge_get_from_surface()
 {
-	return byte_1313;
+	return bridge_from_surface;
 }
 
 BYTE cargo_tv_inited()
 {
-	return data_106e;
+	return cargo_tv_ready;
 }
 
 VOID cargo_tv_init()
@@ -104,22 +104,22 @@ VOID cargo_tv_init()
 	tv_buf1 = arena_alloc(1000, "inittvinven1");
 	tv_buf2 = arena_alloc(200, "initTVinven2");
 	cargo_init_buffers(tv_buf1, 1000, tv_buf2, 200);
-	data_106e = -1;
+	cargo_tv_ready = -1;
 }
 
 VOID cargo_tv_free()
 {
 	arena_reset(tv_buf1, "finitvinven");
-	data_106e = 0;
+	cargo_tv_ready = 0;
 }
 
-VOID game_set_var_1066(v)
+VOID bridge_set_panel_kind(v)
 BYTE v;
 {
 	panel_kind[0] = v;
 }
 
-BYTE game_get_var_1066()
+BYTE bridge_get_panel_kind()
 {
 	return panel_kind[0];
 }
@@ -237,7 +237,7 @@ VOID bridge_station_comm()
 	bridge_set_station_title("Communications", bridge_crew_name(4));
 	comm_kind = 0;
 	comm_arg = 4;
-	if ((BYTE) comm_fn_711c_o1())
+	if ((BYTE) comm_bridge_link_active())
 		bridge_set_menu(8);
 	else
 		bridge_set_menu(4);
@@ -260,9 +260,9 @@ VOID bridge_planet_destroyed_event()
 {
 	WORD n;
 
-	enc_clear_race(sys_get_word_21b2());
+	enc_clear_race(sys_get_planet_num());
 	tw_reset_line_count();
-	switch (sys_get_word_21b2()) {
+	switch (sys_get_planet_num()) {
 	case 0x27:
 		break;
 	case 0x25:

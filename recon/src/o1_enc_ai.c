@@ -6,7 +6,7 @@
  *   677C  enc_alien_ai_step      decide for cur_alien: 0 fire missile, 1 laser, 2 approach, 3 retreat, else wander
  *   69E8  enc_alien_ai_all       run it for every live alien slot
  *   6A9A  combat_acquire_target  target_slot = nearest alien in the firing arc
- *   6AB0  combat_fn_6ab0_o1      random signed aim error scaled by the navigator's skill
+ *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill
  */
 #include "enc.h"
 #include "comm.h"
@@ -78,7 +78,7 @@ VOID combat_acquire_target()
 	target_slot = nearest(-1);
 }
 
-WORD combat_fn_6ab0_o1()
+WORD combat_aim_error_fine()
 {
 	return rand(250 - gsdata[crew_nav + 0x32]) / 50 * (rand(2) ? -1 : 1);
 }

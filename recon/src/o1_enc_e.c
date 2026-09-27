@@ -16,7 +16,7 @@
 
 extern struct enctype enctypes[];	/* D:BDCC */
 extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD comm_d5274;		/* D:5274 */
+extern WORD comm_alien_ships;		/* D:5274 */
 extern WORD saved_mode;			/* D:9DEE */
 extern UBYTE gs_sub;			/* D:A1CD */
 extern BYTE in_nebula;			/* D:AD36 */
@@ -117,7 +117,7 @@ VOID enc_begin()
 	gs_sub = 6;
 	enc_size_class_range(&min, &max);
 	nalien = enc_ship_count();
-	comm_d5274 = nalien;
+	comm_alien_ships = nalien;
 	aliens[0].al_x = 0;
 	aliens[0].al_y = 0;
 	comm_init_encounter();

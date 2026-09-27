@@ -27,7 +27,7 @@
 BYTE sndguard = 2;
 
 /* D:2AD3 1 bytes */
-BYTE data_2ad3 = 0;
+BYTE sndseq_pad = 0;
 
 struct slot {
 	LONG when;

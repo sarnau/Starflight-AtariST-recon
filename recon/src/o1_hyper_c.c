@@ -17,10 +17,10 @@
 BYTE hy_blink = 0;
 
 /* D:5751 3 bytes - set to -1 at every ship move */
-BYTE hy_d5751 = 0;
+BYTE hy_step_started = 0;
 
 /* D:5752 2 bytes */
-BYTE data_5752[2] = { 0, 0 };
+BYTE hy_spare[2] = { 0, 0 };
 
 extern WORD cargo_hold_amount();
 extern BYTE enc_move_and_detect(), hyper_star_reached(), hyper_flux_entered();
@@ -30,7 +30,7 @@ extern VOID mainview_fill(), ship_burn_fuel(), enc_begin(), bridge_refresh_panel
 extern WORD ship_get_fuel_burn();
 extern VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates(), hyper_local_view();
 
-extern BYTE hy_d5751;		/* D:5751 */
+extern BYTE hy_step_started;		/* D:5751 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
 
 VOID hyper_local_view(all, flip)
@@ -141,7 +141,7 @@ WORD dir;
 {
 	WORD unused;
 
-	hy_d5751 = -1;
+	hy_step_started = -1;
 	switch (dir) {
 	case 1:
 		if (hy_cx == 0xdb && hy_sx == 0x1b)

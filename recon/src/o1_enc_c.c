@@ -26,11 +26,10 @@ extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
 extern UBYTE star_x;			/* D:A730 */
 extern UBYTE star_y;			/* D:A731 */
-extern BYTE enc_landed;			/* D:BC2A */
 extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
 extern BYTE enc_visible;		/* D:AD22 */
-extern VOID tw_printf(), enc_begin(), game_0a40e(), scrcopy(), enc_print_motion_detected();
+extern VOID tw_printf(), enc_begin(), scrcopy(), enc_print_motion_detected();
 extern WORD enc_get_race(), rand();
 extern WORD crew_sci_skill_high();
 extern BYTE enc_fixed_row_orbit_match();

@@ -16,7 +16,7 @@ extern BYTE *commmem;
 
 extern BYTE shields_up, weapons_armed, cm_shield_warned, cm_weapon_warned;
 extern BYTE comm_c367, comm_flag_9faf, comm_flag_d3fd, comm_flag_d3fe, cm_d3ff, cm_ann_a, cm_ann_b, flag;
-extern WORD comm_time, cm_pct, comm_9fac, cm_d3b6, cm_bits, cm_d3a4, cm_seen_b, crew_races;
+extern WORD comm_time, comm_9fac, cm_d3b6, cm_d3a4, cm_seen_b, crew_races;
 extern BYTE cm_d3d8[], cm_d3e7[], cm_d3c9[], cm_d3ba[];
 extern struct commrec *comm_load_phrases();
 extern WORD enc_get_race(), timer_fires(), cargo_hold_amount(), lib_isqrt_word();

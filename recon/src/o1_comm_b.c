@@ -19,11 +19,8 @@ extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */
 extern BYTE shields_up;	/* D:AD21 */
 extern BYTE weapons_armed;	/* D:AD20 */
-extern WORD player_mood;		/* D:5270 */
 extern WORD cm_seen_b;		/* D:5272 */
-extern WORD player_word;
 extern WORD cm_d3a4;
-extern WORD comm_d3a6;
 extern WORD cm_d3a8;
 extern BYTE cm_d3f6, cm_d3f7, cm_d3fb;
 extern BYTE flag;

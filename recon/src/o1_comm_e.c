@@ -19,7 +19,7 @@ extern WORD strlen(), memchr(), isalpha(), isdigit(), abs(), cargo_hold_amount()
 extern VOID memset(), strcpy(), strcat(), memmove_src2dest(), setshow(), tw_puts(), tw_redraw_buffer();
 extern VOID cm_babble(), comm_set_ended(), comm_change_attitude(), comm_print_speaker_header(), btx_text();
 
-extern BYTE cm_d3ff, cm_d3fc;
+extern BYTE cm_d3ff;
 extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
 extern BYTE cm_s5748[], cm_d3e7[], cm_d3d8[], cm_d3ba[], cm_d3c9[], cm_s574d[];
 extern BYTE *cm_topic_names[];		/* D:5706 */

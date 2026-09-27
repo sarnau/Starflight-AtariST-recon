@@ -19,7 +19,7 @@
 #include "comm.h"
 
 extern UBYTE gsdata[];
-extern WORD capt_slot, player_str, cm_d3ac, comm_d5274, cm_pct, comm_d3a6;
+extern WORD capt_slot, player_str, comm_d5274;
 extern BYTE comm_state, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
 extern UBYTE gal_x, gal_y;
 extern BYTE *commmem, *commmem2;

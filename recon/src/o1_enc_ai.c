@@ -12,12 +12,9 @@
 #include "comm.h"
 
 extern BYTE cm_ann_b, flag;
-extern WORD mood;
-extern struct commrec *comm_alien;
-extern WORD end_code;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
-extern WORD rand(), enc_get_race(), nearest();
+extern WORD enc_get_race(), nearest();
 extern BYTE comm_get_ended();
 extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_approach(), enc_alien_retreat(), enc_alien_wander();
 

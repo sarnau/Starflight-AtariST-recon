@@ -14,13 +14,11 @@
 #include "sf.h"
 #include "comm.h"
 
-extern WORD rand();
 extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak(), scrcopy();
 extern VOID comm_set_ended(), bridge_menu_item_pair(), bridge_set_menu(), comm_change_attitude(), comm_select_alien_side(), comm_fn_88de_o1(), comm_fn_891a_o1();
 extern BYTE bridge_get_menu_id();
 
 extern UBYTE comm_hp;	/* D:A1DB communications component hit points */
-extern BYTE comm_off;	/* D:BC30 communications disabled */
 extern BYTE menu_comm[];
 extern VOID tw_clear();
 

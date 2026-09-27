@@ -11,7 +11,7 @@
 
 extern WORD player_str, alien_str;
 extern WORD mood_range[];
-extern WORD comm_d3a6, cm_d3a8;
+extern WORD cm_d3a8;
 extern BYTE cur_alien, comm_flag_bc2a;
 extern UBYTE gsdata[];
 extern WORD comm_time;

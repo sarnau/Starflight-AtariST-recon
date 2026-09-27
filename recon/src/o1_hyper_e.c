@@ -12,7 +12,7 @@
 
 extern VOID scalexy(), fillrec(), cargo_select();
 extern WORD rand(), max(), abs(), cargo_hold_amount(), game_state_bit_test();
-extern UWORD lib_isqrt_long();
+extern WORD lib_isqrt_long();
 extern WORD crew_nav;		/* D:A418 */
 
 VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)
@@ -100,7 +100,7 @@ WORD hyper_in_nebula()
 		rad *= 0x1c;
 		dx = abs((r->nb_x - hy_cx) * 0x1c + 0xe - hy_sx);
 		dy = abs((r->nb_y - hy_cy) * 0x1c + 0xe - hy_sy);
-		if (lib_isqrt_long(dx * dx + dy * dy) < rad)
+		if ((UWORD) lib_isqrt_long(dx * dx + dy * dy) < rad)
 			return -1;
 	}
 	return 0;

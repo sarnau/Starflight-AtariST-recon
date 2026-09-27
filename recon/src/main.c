@@ -20,7 +20,7 @@ VOID arena_init(), ovunload(), save_clear_state(), timers_clear(), cargo_init_ho
 VOID game_noop_hook(), game_noop_hook_6bf6();
 WORD menu_options(), starport_main_loop(), bridge_main(), tv_handler();
 
-main(argc, argv)
+WORD main(argc, argv)
 WORD argc;
 BYTE **argv;
 {

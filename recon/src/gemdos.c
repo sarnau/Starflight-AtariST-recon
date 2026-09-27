@@ -134,7 +134,7 @@ BYTE *stackprobe()
 	return (&here);
 }
 
-BYTE *alloc(size)
+VOID *alloc(size)
 WORD size;
 {
 	BYTE *p;

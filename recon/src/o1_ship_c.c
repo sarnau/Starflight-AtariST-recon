@@ -37,7 +37,8 @@ extern LONG repair_next;		/* D:5226 */
 extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
 extern LONG timrd();
 extern VOID scrcopy(), setshow(), scrflip(), Tdraw(), txtfgbg(), txtpos(), txtprnt(), prntat(), fillrec(), tw_printf();
-extern VOID tw_clear(), game_set_var_1066(), ui_set_list_sel(), cargo_find(), cargo_remove_volume();
+extern VOID tw_clear(), game_set_var_1066(), ui_set_list_sel(), cargo_remove_volume();
+extern BYTE cargo_find();
 extern WORD ui_get_list_sel(), bridge_get_panel_list_kind(), cargo_hold_amount(), strlen(), rand(), max();
 extern BYTE confirm();
 extern BYTE *mineral_name();

@@ -41,9 +41,11 @@ VOID snd_enable(), enc_end(), ship_repair_heal_reset();
 LONG timer_remaining(), timrd();
 VOID screen_title(), dlgnew(), dlgadd(), DLItem(), dlgeach(), dlgdraw(), palette_reset(), dlgend(), setshow();
 VOID prntat(), timer_set_deadline(), tw_init(), tw_setcursor(), tw_clear(), tw_noop();
-VOID save_save_game(), save_load_game(), save_clear_state(), cargo_init_holds(), cargo_select(), cargo_add(), fileproc();
+VOID save_save_game(), save_load_game(), save_clear_state(), cargo_init_holds(), cargo_select(), fileproc();
+BYTE cargo_add();
 VOID start_song(), game_state_set_long(), game_state_set_word(), game_state_bit_set(), bank_log_transaction(), game_noop_hook(), game_noop_hook_6bf6();
-LONG dlgrun(), game_state_ptr();
+LONG dlgrun();
+BYTE *game_state_ptr();
 BYTE confirm();
 VOID new_game();
 WORD Fread();
@@ -243,7 +245,7 @@ BYTE flag;
 BYTE artifax_cb(fh)
 WORD fh;
 {
-	return Fread(fh, game_state_ptr(0x2a2), 0x290) == 0x290;
+	return Fread(fh, (LONG) game_state_ptr(0x2a2), 0x290) == 0x290;
 }
 
 WORD encntrs_cb(fh)
@@ -251,7 +253,7 @@ WORD fh;
 {
 	if (Fseek(fh, 0xccL, 0) < 0)
 		return 0;
-	if (Fread(fh, game_state_ptr(0xcf6), 0x4f8) != 0x4f8)
+	if (Fread(fh, (LONG) game_state_ptr(0xcf6), 0x4f8) != 0x4f8)
 		return 0;
 	return -1;
 }

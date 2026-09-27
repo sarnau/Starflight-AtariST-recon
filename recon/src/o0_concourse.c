@@ -31,7 +31,8 @@ BYTE kbchk();
 LONG timrd();
 BYTE polygon_test();
 WORD mouschk(), max(), min(), walk_direction(), building_at(), key_to_building();
-VOID setshow(), Tdraw(), TPallette(), moudef(), msgopen(), scrcopy(), moupos(), unscale(), Tclip(), Tnoclip(), Trect(), Tblit();
+VOID setshow(), Tdraw(), TPallette(), moudef(), msgopen(), scrcopy(), moupos(), unscale(), Tclip(), Tnoclip(), Trect();
+BYTE Tblit();
 VOID scrflip(), tickbeep(), msgclose();
 
 WORD starport_concourse(arg)

@@ -28,9 +28,10 @@ extern UBYTE planet_orbit;			/* D:AD25 */
 extern BYTE colony_free;		/* D:A737 */
 extern WORD game_time;			/* D:A46A */
 extern BYTE *game_state_ptr();
-extern BYTE *game_state_get_long();
+extern LONG game_state_get_long();
 extern WORD game_state_bit_test();
-extern VOID game_state_set_long(), bank_log_transaction(), tw_clear(), tw_input(), tw_printf();
+extern VOID game_state_set_long(), bank_log_transaction(), tw_clear(), tw_printf();
+extern BYTE tw_input();
 extern VOID hyper_star_iter_first(), hyper_star_next_planet();
 extern BYTE hyper_star_iter_valid(), confirm();
 extern VOID planet_rate_colonization();
@@ -100,7 +101,7 @@ struct plog *e;
 	WORD n;
 	LONG v;
 
-	old = (LONG) game_state_get_long(0x1e);
+	old = game_state_get_long(0x1e);
 	if (e->pg_flags == 0) {
 		v = (LONG) e->pg_score * 5000;
 		game_state_set_long(0x1e, game_state_get_long(0x1e) + v);

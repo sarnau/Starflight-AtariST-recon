@@ -110,14 +110,14 @@ WORD bridge_idle_cb()
 		else if (log_active)
 			padkey(-1, 0, 0);
 		else {
-			if (underway() && !clock_tick(mode)) {
+			if (underway() && !(BYTE) clock_tick(mode)) {
 				sys_star_flare_kills_ship();
 				DLItem(8, 4);
 			}
 			timer_poll(-1);
 			if (cruise_on && cruise_dir != -1)
 				bridge_move_step(cruise_dir);
-			if (pad_repeat && moubutn() && !mouclik(&x, &y)) {
+			if (pad_repeat && (BYTE) moubutn() && !mouclik(&x, &y)) {
 				x = dlghit();
 				if (x >= 9 && x <= 16)
 					pad_item = x;
@@ -134,7 +134,7 @@ WORD bridge_idle_cb()
 			if (bridge_tick_timer())
 				refresh1303 = -1;
 			bridge_update_side_panel(mode);
-			if (!stamp_get())
+			if (!(WORD) stamp_get())
 				bridge_poll_mode(mode);
 			if (refresh1302)
 				refresh1302 = 0;
@@ -147,7 +147,7 @@ WORD bridge_idle_cb()
 				bridge_set_menu(comm_pending);
 				comm_pending = -1;
 			}
-			if (stamp_get()) {
+			if ((WORD) stamp_get()) {
 				bridge_reset_to_home();
 				bridge_ret = 1;
 			}

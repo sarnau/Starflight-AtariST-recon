@@ -85,9 +85,11 @@ extern WORD rand(), max(), min();
 extern VOID tw_printf();
 
 /* used by the dialogue scripts */
-extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), ov1_073da(), sprintf();
+extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), ov1_073da();
+extern WORD sprintf();
 extern WORD cargo_hold_amount();
-extern VOID cargo_add(), bridge_draw_status_values();
+extern VOID bridge_draw_status_values();
+extern BYTE cargo_add();
 extern WORD cargo_free_space();
 extern BYTE cargo_have_at_least();
 extern VOID comm_script_ask(), comm_alien_say(), comm_after_trade();

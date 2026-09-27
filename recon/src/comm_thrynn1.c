@@ -25,7 +25,7 @@ extern BYTE *thrynn_msg_shield;		/* D:23BC */
 extern BYTE *thrynn_msg_too_poor;	/* D:247E */
 extern WORD comm_thrynn_plutonium_answer(), comm_thrynn_offer_buy_artifact(), comm_thrynn_shield_device_answer();
 
-VOID comm_thrynn_offer_buy_plutonium()
+WORD comm_thrynn_offer_buy_plutonium()
 {
 	LONG l;
 	WORD cnt;
@@ -58,7 +58,7 @@ WORD reply;
 	comm_handler = comm_thrynn_offer_buy_artifact;
 }
 
-VOID comm_thrynn_offer_shield_device()
+WORD comm_thrynn_offer_shield_device()
 {
 	if (mood == 2 && !cargo_hold_amount(2, 0xf)) {
 		reply_yes = 0;

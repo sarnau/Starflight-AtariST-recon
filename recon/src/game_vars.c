@@ -68,7 +68,7 @@ extern VOID *arena_alloc();
 extern VOID arena_reset(), cargo_init_buffers(), dlgeach(), memmove_src2dest(), tw_printf(), tw_reset_line_count();
 extern VOID bridge_set_station_title(), bridge_set_menu(), ship_repair_screen(), ship_repair_select_next(), ship_heal_screen(), ship_heal_select_next();
 extern VOID enc_clear_race(), sysinit_o1(), game_state_set_word(), kbtime();
-extern BYTE comm_fn_711c_o1();
+extern WORD comm_fn_711c_o1();
 extern WORD sys_get_word_21b2(), strlen();
 extern BYTE *game_state_ptr();
 
@@ -237,7 +237,7 @@ VOID bridge_station_comm()
 	bridge_set_station_title("Communications", bridge_crew_name(4));
 	comm_kind = 0;
 	comm_arg = 4;
-	if (comm_fn_711c_o1())
+	if ((BYTE) comm_fn_711c_o1())
 		bridge_set_menu(8);
 	else
 		bridge_set_menu(4);

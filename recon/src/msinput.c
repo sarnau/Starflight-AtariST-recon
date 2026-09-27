@@ -15,7 +15,8 @@
 #include "sf.h"
 
 extern WORD mouschk();
-extern BYTE mouclik(), mouflag(), kbd_stat(), stubc();
+extern BYTE mouclik(), mouflag(), kbd_stat();
+extern WORD stubc();
 extern VOID moupos();
 extern WORD keyget();
 
@@ -58,5 +59,5 @@ WORD kbget()
 
 BYTE joychk()
 {
-	return (stubc());
+	return ((BYTE) stubc());
 }

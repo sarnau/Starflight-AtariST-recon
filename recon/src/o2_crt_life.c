@@ -22,15 +22,25 @@
 
 extern struct planet *curplanet;
 
-BYTE creature_gen_size_class(), creature_gen_default_name(), creature_gen_aggression(), creature_gen_stat_34();
-BYTE creature_gen_stat_33(), creature_gen_float_rating(), creature_gen_icon(), creature_gen_height();
-BYTE creature_gen_intelligence(), creature_gen_part_descriptors(), creature_gen_part_builds();
-BYTE creature_gen_body_colour(), creature_gen_part_colours(), creature_gen_part_size_words();
+BYTE creature_gen_size_class();
+VOID creature_gen_stat_34();
+VOID creature_gen_default_name();
+VOID creature_gen_aggression();
+VOID creature_gen_stat_33();
+VOID creature_gen_icon();
+VOID creature_gen_height();
+VOID creature_gen_float_rating();
+VOID creature_gen_part_descriptors();
+VOID creature_gen_part_builds();
+VOID creature_gen_intelligence();
+VOID creature_gen_part_size_words();
+VOID creature_gen_part_colours();
+VOID creature_gen_body_colour();
 BYTE *creature_pick_plant_body(), *creature_pick_hard_surface(), *creature_animal_covering();
 BYTE planet_cell_is_midland();
 struct species *creature_species_ptr();
 struct acreobj *creature_record_alloc();
-UBYTE *creature_class_ptr();
+struct zlife *creature_class_ptr();
 WORD rand2(), planet_lat_zone();
 VOID setshow(), creature_box_to_xy();
 
@@ -191,7 +201,7 @@ WORD acre;
 {
 	WORD zone, j, i, cnt;
 	struct species *s, *base;
-	UBYTE *life;
+	struct zlife *life;
 	WORD xoff, yoff, n;
 
 	zone = planet_lat_zone();
@@ -200,7 +210,7 @@ WORD acre;
 	for (i = 0; i < curplanet->pl_nspecies; i++) {
 		s = creature_species_ptr(i);
 		if (s->sp_zone == zone) {
-			n = life[0x1a] * 3 + 1;
+			n = life->zl_nspec * 3 + 1;
 			cnt = rand2(n);
 			if (cnt) {
 				base = creature_base_species(i);

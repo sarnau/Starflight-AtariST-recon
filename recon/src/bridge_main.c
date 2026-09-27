@@ -29,9 +29,19 @@ extern VOID game_set_mark_12d2(), timers_init(), tw_init(), tw_noop();
 extern WORD menu_options();
 extern BYTE *game_state_ptr();
 extern WORD bridge_idle_cb();
-extern WORD bridge_station_captain(), bridge_station_science(), bridge_station_navigator(), bridge_station_engineer();
-extern WORD bridge_station_comm(), bridge_station_doctor(), bridge_request_options(), bridge_pad_button_cb(), bridge_pad_center();
-extern WORD bridge_cmd_cruise_toggle(), bridge_log_exit(), bridge_log_key(), bridge_log_click();
+extern VOID bridge_station_science();
+extern VOID bridge_station_navigator();
+extern VOID bridge_station_engineer();
+extern VOID bridge_station_captain();
+extern VOID bridge_station_doctor();
+extern VOID bridge_station_comm();
+extern VOID bridge_request_options();
+extern VOID bridge_pad_center();
+extern VOID bridge_pad_button_cb();
+extern WORD bridge_log_key();
+extern VOID bridge_log_exit();
+extern VOID bridge_log_click();
+extern VOID bridge_cmd_cruise_toggle();
 
 WORD bridge_main(prev, from_planet)
 WORD prev;

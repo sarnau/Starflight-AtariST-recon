@@ -18,7 +18,7 @@ BYTE data_2775 = 0;
 extern BYTE *veloxi_msg_tribute;	/* D:26B8 */
 extern WORD comm_veloxi_tribute_answer();
 
-VOID comm_veloxi_demand_tribute()
+WORD comm_veloxi_demand_tribute()
 {
 	WORD have;
 	BYTE buf[256];

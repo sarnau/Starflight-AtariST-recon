@@ -20,7 +20,7 @@
 
 WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
-BYTE *btx_text();
+VOID btx_text();
 WORD btx_size(), isdigit(), atoi(), DLGet(), dlgrun();
 BYTE kbchk(), kbd_stat();
 WORD keyget();

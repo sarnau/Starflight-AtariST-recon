@@ -19,7 +19,8 @@ extern UBYTE gal_y;			/* D:A731 */
 extern UBYTE planet_orbit;			/* D:AD25 */
 
 VOID Error(), creature_record_delete(), artifact_table_rewind(), artifact_table_remove(), artifact_set_egg_prompt(), artifact_table_add(), artifact_black_egg_arm(), planet_redraw_cell_at();
-BYTE creature_box_from_xy(), creature_box_more();
+BYTE creature_box_more();
+WORD creature_box_from_xy();
 struct acreobj *creature_box_first(), *creature_record_next(), *creature_record_alloc();
 WORD min();
 BYTE tv_crew_in_vehicle();
@@ -32,7 +33,7 @@ WORD y, x, kind, qty;
 	WORD cx;
 	WORD cy;
 
-	if (!creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return 0;
 	cx = x % 48;
 	cy = y % 96;
@@ -54,7 +55,7 @@ WORD y, x, type, kind, qty;
 	WORD cx;
 	WORD cy;
 
-	if (!creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return 0;
 	cx = x % 48;
 	cy = y % 96;

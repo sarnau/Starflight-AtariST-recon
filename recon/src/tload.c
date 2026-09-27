@@ -22,7 +22,7 @@ extern LONG toffset[8][97];
 extern WORD tcurgrp;
 
 BYTE grpresrv();
-BYTE *group_get_ptr();
+VOID *group_get_ptr();
 VOID fileproc(), addext(), strcpy(), memmove_src2dest();
 VOID Tconvgrp();
 BYTE Tlbread();

@@ -9,7 +9,7 @@
 #include "sf.h"
 
 extern BYTE ismono;
-WORD xbios();
+LONG xbios();
 VOID setpal(), scrflip();
 
 VOID newpal(pal, speed)

@@ -17,7 +17,8 @@
 #include "creature.h"
 
 VOID Error(), Tdraw(), Tnoclip(), scalexy(), fillrec(), mainview_clip(), tv_get_pos2();
-BYTE creature_box_from_xy(), creature_box_more();
+BYTE creature_box_more();
+WORD creature_box_from_xy();
 struct acreobj *creature_box_first(), *creature_record_next();
 struct species *creature_species_ptr();
 
@@ -50,13 +51,13 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		x0 += 0x480;
 	else if (x0 >= 0x480)
 		x0 -= 0x480;
-	if (!creature_box_from_xy(y0, x0, &acre))
+	if (!(BYTE) creature_box_from_xy(y0, x0, &acre))
 		return;
 	x0 = x0 % 48;
 	y0 = y0 % 96;
 	mainview_clip();
 	tv_get_pos2(&ty, &tx);
-	if (!creature_box_from_xy(ty, tx, &tvacre)) {
+	if (!(BYTE) creature_box_from_xy(ty, tx, &tvacre)) {
 		Tnoclip();
 		return;
 	}

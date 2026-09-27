@@ -12,8 +12,9 @@
 #include "hyper.h"
 
 extern WORD rand(), max(), abs();
-extern UWORD lib_isqrt_long();
-extern BYTE hyper_star_reached(), hyper_flux_entered(), hyper_in_nebula();
+extern WORD lib_isqrt_long();
+extern BYTE hyper_star_reached(), hyper_flux_entered();
+extern WORD hyper_in_nebula();
 extern WORD hyper_move_ship();
 extern VOID hyper_view_origin();
 extern VOID game_state_bit_set(), bridge_disable_cruise_btn(), Tmouse(), scrcopy(), streakview(), warpfx(), bridge_enable_cruise_btn(), hidecoords();
@@ -43,7 +44,7 @@ BYTE hyper_star_reached()
 			continue;
 		dx = abs((q->st_x - hy_cx) * 0x1c + 0xe - hy_sx);
 		dy = abs((q->st_y - hy_cy) * 0x1c + 0xe - hy_sy);
-		if (lib_isqrt_long(dx * dx + dy * dy) < 12)
+		if ((UWORD) lib_isqrt_long(dx * dx + dy * dy) < 12)
 			return -1;
 	}
 	return 0;
@@ -107,7 +108,7 @@ WORD dir;
 			hidecoords(0);
 		break;
 	}
-	in_nebula = hyper_in_nebula();
+	in_nebula = (BYTE) hyper_in_nebula();
 	if (in_nebula != hy_prev_neb) {
 		hy_prev_neb = in_nebula;
 		if (hy_prev_neb) {

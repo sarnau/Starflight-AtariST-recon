@@ -36,7 +36,8 @@ BYTE planet_cell_is_high(), planet_cell_is_land();
 struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
 BYTE creature_box_more(), scrback();
 WORD rand2(), sys_get_word_21b2();
-BYTE artifact_table_find_simple(), creature_box_is_marked(), creature_box_from_xy(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
+BYTE artifact_table_find_simple(), creature_box_is_marked(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
+WORD creature_box_from_xy();
 VOID setshow(), creature_box_to_xy(), Error(), artifact_table_rewind(), creature_box_mark(), cargo_select(), cargo_remove_cur(), planet_add_object();
 WORD cargo_cur_volume(), artifact_table_find();
 VOID creature_spawn_for_acre();
@@ -340,7 +341,7 @@ WORD bx, by;
 			by += 0x480;
 		else if (by >= 0x480)
 			by -= 0x480;
-		if (creature_box_from_xy(bx, by, &acre)) {
+		if ((BYTE) creature_box_from_xy(bx, by, &acre)) {
 			if (!creature_box_is_marked(acre)) {
 				creature_box_mark(acre);
 				planet_populate_acre(acre);

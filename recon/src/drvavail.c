@@ -13,7 +13,7 @@
 
 WORD nflops;
 LONG bios();
-WORD xbios();
+LONG xbios();
 
 VOID get_nflops()
 {

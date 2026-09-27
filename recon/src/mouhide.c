@@ -16,7 +16,8 @@ extern WORD gmdrawn, gmhide, gmsavey, gmsavex, mvsaved;
 extern BYTE gmouok, ismono;
 extern LONG *kbdvbas;
 extern LONG oldmvec;
-VOID mourest(), setvbl();
+VOID mourest();
+WORD setvbl();
 
 VOID mouexit()
 {

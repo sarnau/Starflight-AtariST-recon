@@ -19,7 +19,7 @@ typedef struct {
 } TEXTHDR;
 
 extern VOID Error(), memmove_src2dest();
-extern BYTE *group_get_ptr();
+extern VOID *group_get_ptr();
 
 VOID btx_text(group, id, buf)
 WORD group;
@@ -46,6 +46,6 @@ BYTE *buf;
 		memmove_src2dest(p + 4, &next, 4);
 		len = next - start;
 	}
-	memmove_src2dest(group_get_ptr(group) + start, buf, len);
+	memmove_src2dest((BYTE *) group_get_ptr(group) + start, buf, len);
 	buf[len] = 0;
 }

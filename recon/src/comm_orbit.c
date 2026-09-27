@@ -24,7 +24,8 @@ extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD orbit_number;		/* D:9326 */
 extern BYTE comm_flag_bc2b;		/* D:BC2B */
 
-extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), comm_print_yes_no(), sprintf();
+extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), comm_print_yes_no();
+extern WORD sprintf();
 extern WORD timer_fires(), rand();
 extern WORD comm_orbit_permission_step();
 extern WORD comm_orbit_permission_ask();

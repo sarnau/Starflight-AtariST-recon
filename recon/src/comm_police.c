@@ -28,7 +28,7 @@ extern VOID tw_clear(), bridge_request_options(), ticwait();
 extern BYTE seccheck();
 extern WORD comm_police_arrest_answer();
 
-VOID comm_police_seize_assets()
+WORD comm_police_seize_assets()
 {
 	reply_no = 0;
 	reply_yes = 100;
@@ -52,7 +52,7 @@ WORD reply;
 	comm_state = 3;
 }
 
-VOID comm_police_security_check()
+WORD comm_police_security_check()
 {
 	comm_select_alien_side();
 	comm_print_speaker_header(1);

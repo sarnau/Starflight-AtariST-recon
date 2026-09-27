@@ -78,7 +78,7 @@ struct species {
 	BYTE *sp_name;		/* +B2 species name */
 };
 
-/* per latitude zone ("level") record of the ecology, game_085ca(i), 0x1C bytes */
+/* per latitude zone ("level") record of the ecology, creature_class_ptr(i), 0x1C bytes */
 struct zlife {
 	WORD zl_pop;		/* +00 base niche quality of the zone (> 0: the zone is inhabited) */
 	BYTE zl_slot[8];	/* +02 niche id of each slot (0 = free) */
@@ -94,7 +94,7 @@ struct zlife {
 	UBYTE zl_nspec;		/* +1A number of individuals scale of the zone */
 };
 
-/* per zone capacity record, game_085e2(i) */
+/* per zone capacity record, creature_class_aux_ptr(i) */
 struct zenv {
 	BYTE ze_00[8];
 	WORD ze_cap;		/* +08 population capacity */

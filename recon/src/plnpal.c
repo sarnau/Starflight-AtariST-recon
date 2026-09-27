@@ -54,7 +54,7 @@ struct planet *src;
 	pg_finish();
 }
 
-BYTE elev_color(e)
+WORD elev_color(e)
 UBYTE e;
 {
 	register WORD v;
@@ -82,7 +82,7 @@ UBYTE e;
 	return v;
 }
 
-BYTE level_color(level)
+WORD level_color(level)
 WORD level;
 {
 	return palrow[level];
@@ -98,7 +98,7 @@ VOID select_palette()
 	palrow = paltab + (c - 1) * 8L;
 }
 
-BYTE palette_entry(i)
+WORD palette_entry(i)
 WORD i;
 {
 	WORD c;

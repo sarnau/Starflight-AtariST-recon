@@ -15,7 +15,7 @@
 
 extern BYTE *scrdraw, *scralt;
 extern BYTE scrshow;
-WORD xbios();
+LONG xbios();
 VOID mouhide(), mousave(), mourimg(), moudraw(), scrcopy();
 
 VOID scrflip();

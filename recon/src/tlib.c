@@ -22,9 +22,9 @@
  */
 #include "sf.h"
 
-LONG lalloc();
-BYTE *alloc();
-BYTE *group_get_ptr();
+VOID *lalloc();
+VOID *alloc();
+VOID *group_get_ptr();
 LONG Fsize();
 WORD Fread();
 VOID Error(), fileproc(), memmove_src2dest();
@@ -60,7 +60,7 @@ BYTE tmplane[4][64];
 VOID DBInit(size)
 LONG size;
 {
-	dbbase = (BYTE *) lalloc(size);
+	dbbase = lalloc(size);
 	if (!dbbase)
 		Error("Out of memory in DBInit");
 	dbsize = size;
@@ -78,7 +78,7 @@ BYTE *hdr;
 {
 	BYTE *p;
 
-	p = group_get_ptr(group) + toffset[group][tile];
+	p = (BYTE *) group_get_ptr(group) + toffset[group][tile];
 	memmove_src2dest(p, hdr, 8);
 	return (p + 8);
 }

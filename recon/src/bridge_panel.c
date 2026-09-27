@@ -192,7 +192,7 @@ VOID bridge_load_alien_race()
 
 VOID bridge_start_comm()
 {
-	if (comm_fn_711c_o1()) {
+	if ((BYTE) comm_fn_711c_o1()) {
 		gs_sub = 7;
 		bridge_load_alien_race();
 		bridge_hide_pad();

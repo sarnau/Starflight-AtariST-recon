@@ -46,7 +46,7 @@ BYTE *comm_names[] = {
 
 extern BYTE *comm_text, *comm_names[];
 extern VOID grpload(), grpfree(), btx_load(), btx_release(), memmove_src2dest(), memset(), Error();
-extern BYTE *group_get_ptr();
+extern VOID *group_get_ptr();
 extern WORD strlen();
 
 struct commrec *comm_load_phrases(id, ppool)

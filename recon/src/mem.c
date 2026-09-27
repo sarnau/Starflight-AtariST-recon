@@ -37,7 +37,7 @@ BYTE grplru[16];
 WORD grpnum;
 BYTE *grpend;
 
-BYTE *alloc();
+VOID *alloc();
 VOID Error(), getfilename(), strcpy(), memmove_src2dest(), memset(), fileproc();
 WORD stricmp(), memchr();
 WORD Fread();
@@ -65,7 +65,7 @@ register LONG b;
 		return (b);
 }
 
-BYTE *lalloc(size)
+VOID *lalloc(size)
 LONG size;
 {
 	WORD chunk;
@@ -235,7 +235,7 @@ WORD group;
 		fileproc(disk, name, 0, grpappf);
 }
 
-BYTE *group_get_ptr(group)
+VOID *group_get_ptr(group)
 WORD group;
 {
 	if (group < 0 || group >= 16)

@@ -23,7 +23,8 @@ BYTE hy_d5751 = 0;
 BYTE data_5752[2] = { 0, 0 };
 
 extern WORD cargo_hold_amount();
-extern BYTE hour_changed(), enc_move_and_detect(), hyper_star_reached(), hyper_flux_entered();
+extern BYTE enc_move_and_detect(), hyper_star_reached(), hyper_flux_entered();
+extern WORD hour_changed();
 extern VOID scrcopy(), scrflip(), setshow(), tw_printf(), Tdraw();
 extern VOID mainview_fill(), ship_burn_fuel(), enc_begin(), bridge_refresh_panel_and_menu();
 extern WORD ship_get_fuel_burn();
@@ -126,7 +127,7 @@ VOID hyper_step_check(a, unused, b)
 BYTE a, unused, b;
 {
 	hyper_local_view(a, b);
-	if (hour_changed()) {
+	if ((BYTE) hour_changed()) {
 		if (enc_move_and_detect(hy_cx, hy_cy, hy_sx * 10 / 35, hy_sy * 10 / 35, 0, cargo_hold_amount(2, 12))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
 			enc_begin();

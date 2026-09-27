@@ -10,7 +10,7 @@
 #include "sf.h"
 
 extern VOID land_patch(), gfx_fill_quad_v();
-extern BYTE check_abort();
+extern WORD check_abort();
 extern UBYTE land_tab9[9][9];	/* D:575C 9 x 9 projected corner table */
 extern UBYTE land_row9[];	/* D:57AD 9 projected row positions */
 
@@ -29,7 +29,7 @@ WORD flags, row, col;
 	if (flags & 1) {
 		if (flags & 2) {
 			for (i = 0; i < 8; i++) {
-				if (check_abort(2))
+				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
@@ -43,7 +43,7 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < 8; i++) {
-				if (check_abort(2))
+				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
@@ -59,7 +59,7 @@ WORD flags, row, col;
 	} else {
 		if (flags & 2) {
 			for (i = 0; i < 8; i++) {
-				if (check_abort(2))
+				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
@@ -73,7 +73,7 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < 8; i++) {
-				if (check_abort(2))
+				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {

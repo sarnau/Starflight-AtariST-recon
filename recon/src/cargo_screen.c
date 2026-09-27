@@ -32,12 +32,13 @@ extern WORD cargo_hilrow;		/* D:105A */
 extern UBYTE gs_sub;		/* D:A1CD */
 
 extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_has_more(), debristo();
-extern UWORD cargo_cur_value();
+extern WORD cargo_cur_value();
 extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), abs(), confirm_at();
 extern LONG game_state_get_long();
 extern WORD game_state_bit_test();
 extern BYTE cargo_ui_run_dialog();
-extern VOID cargo_select(), cargo_add(), cargo_remove_cur(), cargo_remove_volume(), cargo_msg_no_room_hold();
+extern VOID cargo_select(), cargo_remove_cur(), cargo_remove_volume(), cargo_msg_no_room_hold();
+extern BYTE cargo_add();
 extern VOID cargo_ui_select_pane(), cargo_ui_redraw(), cargo_ui_read_item(), cargo_ui_click(), cargo_ui_page(), cargo_ui_action();
 extern VOID cargo_ui_unhilite(), cargo_ui_draw_buttons(), cargo_ui_set_mode();
 extern VOID cargo_ui_layout_depot(), cargo_ui_layout_columns(), cargo_ui_layout_transfer();
@@ -99,7 +100,7 @@ VOID trade_buy()
 	cargo_ui_select_pane(2);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
-	price = cargo_cur_value();
+	price = (UWORD) cargo_cur_value();
 	funds = game_state_get_long(0x1e);
 	if (funds <= 0)
 		return;
@@ -150,7 +151,7 @@ VOID trade_sell()
 		fillrec(0x2708, 0x1f44, 0x270d, 0x270c, 1);
 		return;
 	}
-	price = cargo_cur_value();
+	price = (UWORD) cargo_cur_value();
 	if (type == 1) {
 		vol = cargo_prompt_volume(0, -1);
 		cargo_remove_volume(vol);
@@ -159,9 +160,9 @@ VOID trade_sell()
 			price /= 2;
 	} else {
 		if (type == 2)
-			price = (LONG) cargo_cur_value() / 2;
+			price = (LONG) (UWORD) cargo_cur_value() / 2;
 		else
-			price = cargo_cur_value();
+			price = (UWORD) cargo_cur_value();
 		cargo_remove_cur();
 		if (type == 2) {
 			price /= 2;

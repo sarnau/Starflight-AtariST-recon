@@ -30,11 +30,15 @@ WORD cury;				/* D:A146 */
 WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
 WORD prevy;				/* D:A14A */
 
-VOID cargo_select(), cargo_set_flag_1285(), cargo_add(), cargo_get_cursor(), tw_reset_line_count(), setshow(), moupos();
-BYTE creature_box_from_xy(), creature_box_more(), scrback();
+VOID cargo_select(), cargo_set_flag_1285(), cargo_get_cursor(), tw_reset_line_count(), setshow(), moupos();
+BYTE cargo_add();
+BYTE creature_box_more(), scrback();
+WORD creature_box_from_xy();
 struct acreobj *creature_box_first(), *creature_record_next();
-VOID tv_get_pos(), tv_get_pos2(), planet_pixel_to_map_cell(), tv_update_cursor_box();
-BYTE creature_obj_mode_zero(), creature_obj_collectable();
+VOID tv_get_pos(), tv_get_pos2(), tv_update_cursor_box();
+BYTE planet_pixel_to_map_cell();
+BYTE creature_obj_mode_zero();
+WORD creature_obj_collectable();
 WORD creature_specimen_mass(), creature_species_kind_index();
 VOID tv_scan_describe(), tv_look_describe();
 
@@ -47,7 +51,7 @@ WORD y, x;
 	WORD acre;
 	WORD t;
 
-	if (!creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return;
 	cargo_select(3);
 	cargo_set_flag_1285(-1);
@@ -68,7 +72,7 @@ WORD y, x;
 					q->f6 = ((acre & 0x400) >> 3) | y;
 					q->fa = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
 					q->fe = p->ao_w4;
-					q->fpad = creature_obj_collectable(p);
+					q->fpad = (BYTE) creature_obj_collectable(p);
 					q->fc = creature_species_kind_index(p->ao_kind);
 				}
 			} else {
@@ -97,7 +101,7 @@ WORD y, x;
 	WORD kind;
 
 	kind = 0;
-	if (!creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return 0;
 	cargo_select(3);
 	cargo_set_flag_1285(-1);
@@ -136,7 +140,7 @@ WORD y, x;
 	WORD acre;
 
 	planet_pixel_to_map_cell(&y, &x);
-	if (!creature_box_from_xy(y, x, &acre)) {
+	if (!(BYTE) creature_box_from_xy(y, x, &acre)) {
 		tv_look_describe(0, 0L, acre);
 		return;
 	}

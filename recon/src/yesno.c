@@ -28,7 +28,8 @@ extern WORD prompty, promptx;	/* D:9266, D:9268 */
 extern BYTE yesno;		/* D:0CA8 last answer */
 
 VOID setshow(), abtwait(), Tmouse(), bonk(), unscale(), prntat(), tw_printf(), tw_reset_line_count(), msgclose();
-BYTE kbd_stat(), mouschk(), scrback();
+BYTE kbd_stat(), scrback();
+WORD mouschk();
 WORD keyget(), tolower(), strlen();
 
 VOID tw_setcursor(r, c)
@@ -76,7 +77,7 @@ LONG unused;
 				bonk();
 		}
 		if (!done) {
-			done = mouschk(7, &x, &y);
+			done = (BYTE) mouschk(7, &x, &y);
 			unscale(0x1f40, 0x1f40, x, y, &x, &y);
 			ry = y % 14;
 			rx = x % 14;
@@ -130,7 +131,7 @@ WORD args;
 	return r;
 }
 
-BYTE confirm_at(y, x, s)
+WORD confirm_at(y, x, s)
 WORD y, x;
 BYTE *s;
 {

@@ -21,9 +21,11 @@ extern BYTE tvatship;			/* D:613B */
 extern BYTE tvshot;			/* D:6142 */
 extern WORD tvweapon;			/* D:6140 */
 
-VOID DLItem(), dlgdraw(), keyget(), moupos();
+VOID DLItem(), dlgdraw(), moupos();
+WORD keyget();
 BYTE kbd_stat(), tv_at_ship();
-VOID tw_reset_line_count(), tv_get_pos(), tv_move_step();
+VOID tw_reset_line_count(), tv_get_pos();
+BYTE tv_move_step();
 VOID tv_cruise_clear_direction(), tv_ui_group_0588(), tv_ui_disable_buttons_2_4(), tv_ui_disable_buttons_15_16();
 VOID tv_fire_weapon_beam(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell();
 

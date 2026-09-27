@@ -22,7 +22,7 @@ typedef struct {
 extern VOID fileproc();
 extern BYTE grpresrv(), txt_resource();
 extern VOID grpfree(), addext(), strcpy(), memmove_src2dest();
-extern BYTE *group_get_ptr();
+extern VOID *group_get_ptr();
 
 VOID stub1()
 {

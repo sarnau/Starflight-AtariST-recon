@@ -22,7 +22,8 @@ extern WORD warpspread, warplimit, warprange, wleft, wright, wtop, wbot, wcx, wc
 extern BYTE enc_visible;		/* D:AD22 */
 
 extern VOID TLoad(), TPallette(), Tdraw(), Tnoclip(), Tfree(), scalexy(), tw_printf(), tw_clear(), setshow(), scrcopy(), scrflip();
-extern VOID scrfull(), mainview_fill(), land_starfield(), sndfrq(), snd_mute_all(), idle_tick(), kbtime(), dlghit(), mainview_clip();
+extern VOID scrfull(), mainview_fill(), land_starfield(), sndfrq(), snd_mute_all(), idle_tick(), kbtime(), mainview_clip();
+extern WORD dlghit();
 extern VOID streakinitb(), streakstep(), pulses(), warpfx();
 extern LONG timrd();
 extern WORD rand();

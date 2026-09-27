@@ -90,7 +90,8 @@ BYTE *racename_5C6C[] = {
 extern BYTE *placename[];		/* D:5B02 */
 extern BYTE *artiname[];		/* D:5948 */
 
-extern VOID tw_printf(), tw_reset_line_count(), tw_clear(), kbtime(), tw_input();
+extern VOID tw_printf(), tw_reset_line_count(), tw_clear(), kbtime();
+extern BYTE tw_input();
 extern BYTE confirm();
 extern WORD rand();
 

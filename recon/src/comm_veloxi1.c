@@ -46,7 +46,7 @@ WORD reply;
 	comm_handler = comm_veloxi_demand_tribute;
 }
 
-VOID comm_veloxi_ask_egg()
+WORD comm_veloxi_ask_egg()
 {
 	if (cargo_hold_amount(2, 1) && mood != 1) {
 		comm_handler = comm_veloxi_egg_answer;

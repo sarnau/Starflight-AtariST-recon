@@ -12,7 +12,7 @@
  * here.  The names blthit/bltcopy are Omega's; the game code passes them full argument lists that nothing reads.
  */#include "sf.h"
 
-VOID blthit()
+BYTE blthit()
 {
 }
 

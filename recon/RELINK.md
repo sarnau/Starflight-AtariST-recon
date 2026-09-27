@@ -316,6 +316,34 @@ its assembly stayed the same (`asmcheck.py`, which gained a `renamed` verdict fo
 Verified: every module's assembly unchanged but for the intended renames (and `o2_terr_cell.c`'s table, now one label over the same
 16 words); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; compiler diagnostics unchanged.
 
+**Cross-file function return types (done, 5 left that the original has).** Each worker declared the functions it called with the
+type it saw at the call, so over 120 functions had different return types in different files, or a definition that disagreed
+with its callers. The method, tested on the compiler: a cast to a *narrower* type at a call compiles exactly like the narrower
+declaration (`(BYTE) f()` of a `WORD f()` is `tst.b d0` like `BYTE f()`; `(WORD)` of `LONG`, `(UWORD)` of `WORD` likewise), and a
+call whose value is not used compiles the same under any type. So f gets one type everywhere (the definition's, else the most
+common declaration), and each file that had declared it narrower wraps the calls whose value it uses in that cast. A script (the
+scratch `fnunify.py`) did 93 of them this way (41 `WORD`, 36 `VOID`, 14 `BYTE`, 2 `LONG`), keeping a candidate only when every
+affected module compiled to the same code with the same diagnostics. The rest were done by hand:
+* the 14 conversation handlers (`comm_elowan.c`, `comm_msg.c`, `comm_police.c`, `comm_thrynn1.c`, `comm_veloxi1.c`,
+  `comm_veloxi2.c`) are `WORD`: they go into comm_script.c's `WORD (*)()` table, and its 14 "invalid ptr/ptr assignment" warnings
+  are gone; `check_abort`, `confirm_at` (yesno.c), `btx_text`, `main` (`WORD` in main.c, startup.c, vidinit.c) and `dlgrun` in
+  `o1_hyper_b.c` (a statement call) too;
+* `lalloc()`, `alloc()` and `group_get_ptr()` return `VOID *` like `arena_alloc()` (a `(BYTE *)` where a caller adds an offset);
+  tlib.c's `LONG lalloc()` and its "ptr/int conversion" warning went; `game_state_ptr()` is `BYTE *`, `game_state_get_long()` `LONG`;
+* the record accessors of `creature_db.c` return the records of creature.h: `creature_species_ptr()` a `struct species *`,
+  `creature_class_ptr()` a `struct zlife *`, `creature_class_aux_ptr()` a `struct zenv *`, `creature_box_first()` /
+  `creature_record_next()` / `creature_record_alloc()` a `struct acreobj *` (creature_db.c itself walks the records as bytes,
+  through casts). `o2_planet_desc.c` reads `rec->ze_id` for `rec[10]`, `o2_crt_life.c` `life->zl_nspec` for `life[0x1a]`, and
+  `o2_planet_life.c`'s own `struct creature_class_ptr` and undefined `struct creature_species_ptr` became `struct zlife` /
+  `struct species` (one `(UBYTE)` keeps the zero extension of a slot byte): its 30 warnings are gone.
+
+Left as they are, because the original has them: a caller declared the function *wider* than its definition and reads the whole
+register (`tst.w d0` after a `BYTE` function), which neither a narrower type nor a cast can express (a widening cast adds an `ext`):
+`stricmp` (a `BYTE` in ctype.c, `WORD` in its 15 callers), `artifact_table_find` (`BYTE`; `WORD` in bridge.h and o2_pln_pop.c),
+`nearest` (`BYTE`; `WORD` in o1_enc_ai.c), `starport_main_loop` (`BYTE`; `WORD` in main.c) and `dlgrun` (`WORD`; `LONG` in menu.c).
+Verified: every module's assembly unchanged (271 identical, 50 differ only in the order of their `public` lines); relink from an
+empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics changed only by the 45 warnings removed.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

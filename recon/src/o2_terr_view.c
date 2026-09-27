@@ -132,7 +132,7 @@ BYTE h;
 	marker_hidden = h;
 }
 
-BYTE tv_get_view_mode()
+WORD tv_get_view_mode()
 {
 	return viewmode;
 }

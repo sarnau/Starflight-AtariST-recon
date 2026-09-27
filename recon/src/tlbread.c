@@ -24,10 +24,11 @@ LONG toffset[8][97];		/* D:C424 */
 extern WORD tcurgrp;
 
 WORD Fread();
-VOID Error(), grpskip(), memmove_src2dest();
+VOID Error(), memmove_src2dest();
+BYTE grpskip();
 WORD Thuffrd();
 BYTE grpappf();
-BYTE *group_get_ptr();
+VOID *group_get_ptr();
 
 BYTE Tlbread(fd)
 WORD fd;

@@ -78,7 +78,7 @@ VOID bridge_cmd_disarm_weapon()
 {
 	weapons_armed = 0;
 	tw_printf("Weapons disarmed.\n");
-	if (ship_get_cloak()) {
+	if ((BYTE) ship_get_cloak()) {
 		tw_printf("Cloaking device now inactive.\n");
 		ship_set_cloak(0);
 	}
@@ -161,7 +161,7 @@ VOID bridge_cmd_descend()
 		lon = site_lon;
 		loadblock(planet_get_word6(), lat, lon, 0);
 		if (confirm("Open Viewport?")) {
-			if (landsurf(0))
+			if ((BYTE) landsurf(0))
 				gs_sub = 5;
 			else {
 				DLItem(8, 0x18);
@@ -172,7 +172,7 @@ VOID bridge_cmd_descend()
 				land_leave_surface_data();
 			}
 		} else {
-			if (landsurf(-1)) {
+			if ((BYTE) landsurf(-1)) {
 				gs_sub = 5;
 				Tmouse(0, 3);
 			} else {

@@ -12,7 +12,7 @@ extern BYTE *scrdraw, *scralt;
 extern WORD scrpal[];
 extern WORD scrrez;
 extern BYTE scrgem;
-WORD xbios();
+LONG xbios();
 VOID memset();
 
 VOID screxit()
@@ -22,7 +22,7 @@ VOID screxit()
 	memset(scrdraw, 32000, 0);
 	memset(scralt, 32000, 0);
 	for (i = 0; i < 16; i++)
-		scrpal[i] = xbios(7, i, scrpal[i]);
+		scrpal[i] = (WORD) xbios(7, i, scrpal[i]);
 	if (scrdraw < scralt)
 		xbios(5, scralt, scralt, scrrez);
 	else

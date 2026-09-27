@@ -20,7 +20,7 @@ ULONG snd_size;
 char *snd_data;
 BYTE snd_period;
 extern char sndtab[];
-WORD xbios();
+LONG xbios();
 
 VOID snd_playback()
 {

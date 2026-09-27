@@ -51,7 +51,7 @@ WORD who, n;
 	return racename[crew_race_of(who)][n];
 }
 
-BYTE crew_race_stat(who, n)
+WORD crew_race_stat(who, n)
 WORD who, n;
 {
 	return racestat[(LONG) crew_race_of(who) * 9 + n];

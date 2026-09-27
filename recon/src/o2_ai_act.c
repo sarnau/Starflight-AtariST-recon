@@ -31,13 +31,16 @@ BYTE creature_stamina_depleted(), creature_obj_is_idle(), creature_species_can_f
 BYTE creature_species_niche_bit1(), creature_roll_move(), creature_roll_move_b(), creature_roll_flee(), creature_roll_10pct();
 BYTE creature_roll_10pct_b(), creature_notices_tv(), creature_within3_of_tv(), creature_adjacent_to_tv();
 BYTE creature_species_aggressive(), tv_shot_is_laser(), creature_obj_flag_bit0(), creature_obj_flag_bit1(), creature_obj_flag_bit4();
-BYTE creature_at_map_edge(), planet_cell_is_land(), check_abort(), crew_race_stat();
+BYTE creature_at_map_edge(), planet_cell_is_land();
+WORD crew_race_stat();
+WORD check_abort();
 BYTE *game_state_ptr();
 WORD creature_attack_rounds(), creature_attack_strength(), crew_random_slot_offset(), abs(), min(), max();
 VOID creature_msg_attacking(), creature_msg_misses(), creature_kill(), creature_hp_decrease(), creature_stamina_decrease();
 VOID creature_stamina_regen(), creature_mood_increase(), creature_mood_decrease(), creature_approach_step();
 VOID creature_flee_step(), creature_wander_step(), creature_set_mode0(), creature_set_mode1(), creature_set_mode2();
-VOID creature_obj_clear_busy(), tw_printf(), crew_fill_vacant_posts(), crew_check_all_dead();
+VOID creature_obj_clear_busy(), tw_printf(), crew_check_all_dead();
+BYTE crew_fill_vacant_posts();
 VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wake(), creature_ai_set_mode();
 BYTE creature_ai_aggressive(), creature_attack_hit_test();
 VOID creature_kill_if_hp_zero();
@@ -57,14 +60,14 @@ VOID creature_attack_crew()
 	if (planet_cell_is_land(crc, crr))
 		creature_set_mode0();
 	rounds = creature_attack_rounds();
-	for (k = 1; k <= rounds && !check_abort(3); k++) {
+	for (k = 1; k <= rounds && !(BYTE) check_abort(3); k++) {
 		crew = crew_random_slot_offset();
 		if (creature_attack_hit_test()) {
 			if (!attacked) {
 				creature_msg_attacking(cursp, game_state_ptr(*(WORD *) (gsdata + crew) + 0x22));
 				attacked = -1;
 			}
-			dmg = crew_race_stat(crew, 7);
+			dmg = (BYTE) crew_race_stat(crew, 7);
 			dmg = gsdata[*(WORD *) (gsdata + crew) + 0x36] - creature_attack_strength() / dmg;
 			gsdata[*(WORD *) (gsdata + crew) + 0x36] = max(0, min(dmg, 100));
 			hurt = -1;

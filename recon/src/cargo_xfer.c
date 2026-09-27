@@ -21,9 +21,11 @@ extern WORD game_time;		/* D:A46A  the date (gamestate+0x29e); the "quantity" of
 
 extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_tv_has_specimen(), game_var_1066_is_zero();
 extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_cur_shape(), cargo_cur_value();
-extern VOID cargo_remove_cur(), cargo_remove_volume(), cargo_select(), cargo_add(), cargo_move_record(), cargo_msg_no_room_hold();
+extern VOID cargo_remove_cur(), cargo_remove_volume(), cargo_select(), cargo_move_record(), cargo_msg_no_room_hold();
+extern BYTE cargo_add();
 extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_capture_failed(), cargo_get_cursor();
-extern VOID tv_get_pos(), creature_box_from_xy(), planet_add_object(), planet_del_object(), Error();
+extern VOID tv_get_pos(), planet_add_object(), planet_del_object(), Error();
+extern WORD creature_box_from_xy();
 extern VOID cargo_ui_select_pane(), cargo_ui_drop_item(), bridge_draw_status_values(), cargo_tv_print_percent_full(), cargo_ui_redraw();
 
 VOID cargo_xfer_to_inv2()

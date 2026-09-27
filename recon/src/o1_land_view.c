@@ -44,7 +44,7 @@ LONG sintab[91] = { 0, 4, 9, 13, 18, 22, 27, 31, 36, 40, 44, 49, 53, 58, 62, 66,
 
 extern VOID scrcopy(), setshow(), scrflip(), mainview_fill(), Tmouse(), land_starfield();
 extern WORD max(), min(), abs(), rand(), land_zoom();
-extern BYTE land_globe();
+extern WORD land_globe();
 
 extern WORD viewx;		/* D:9FC8  view column (units of 0x30) */
 extern WORD viewy;		/* D:9FCA  view row (units of 0x18), 0..0x2f */
@@ -87,7 +87,7 @@ WORD x, y;
 	stop = n - 2;
 	for (i = 0; i < n; i++) {
 		Tmouse(0, 3);
-		if (land_globe(px / 0x30, py / 0x18, ze / 0x10))
+		if ((BYTE) land_globe(px / 0x30, py / 0x18, ze / 0x10))
 			scrflip();
 		else {
 			setshow(-1);
@@ -107,7 +107,7 @@ WORD x, y;
 	viewy = y / 0x18;
 	zoomstep = 15;
 	zoomsize = zoomtab[zoomstep];
-	if (land_globe(x / 0x30, y / 0x18, zoomsize))
+	if ((BYTE) land_globe(x / 0x30, y / 0x18, zoomsize))
 		scrflip();
 	setshow(-1);
 }
@@ -135,7 +135,7 @@ WORD x, y;
 	zoomstep2(x, &dx, &dz, &n);
 	sz = 0x10;
 	for (i = 0; i < n; i++) {
-		if (land_globe(x / 0x30, y / 0x18, sz / 0x10))
+		if ((BYTE) land_globe(x / 0x30, y / 0x18, sz / 0x10))
 			scrflip();
 		else {
 			setshow(-1);
@@ -162,7 +162,7 @@ WORD x, y;
 	else
 		mainview_fill(0);
 	land_starfield(land_9fcc);
-	if (land_globe(x / 0x30, y / 0x18, zoomsize))
+	if ((BYTE) land_globe(x / 0x30, y / 0x18, zoomsize))
 		scrflip();
 	viewy = y / 0x18;
 	setshow(-1);
@@ -175,7 +175,7 @@ BYTE show;
 		scrcopy();
 		setshow(0);
 	}
-	if (!land_globe(viewx, viewy, zoomsize)) {
+	if (!(BYTE) land_globe(viewx, viewy, zoomsize)) {
 		if (show)
 			setshow(-1);
 		return;

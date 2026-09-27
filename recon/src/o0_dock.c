@@ -21,7 +21,8 @@ BYTE *dockwhy[] = {
 	"for evaluation", "", "to christen ship", "to purchase engines", "to purchase fuel", ""
 };
 
-VOID screen_title(), prntat(), palette_reset(), kbwait(), msgclose(), msgopen(), setshow(), Tdraw(), Tblit(), msg();
+VOID screen_title(), prntat(), palette_reset(), kbwait(), msgclose(), msgopen(), setshow(), Tdraw(), msg();
+BYTE Tblit();
 VOID scrflip(), scrcopy(), kbtime(), mourest(), moudraw(), scrdiss(), sndfrq();
 WORD strlen(), rand(), cargo_hold_amount();
 LONG timrd(), stamp_get();

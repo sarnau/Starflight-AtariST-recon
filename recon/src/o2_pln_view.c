@@ -16,7 +16,10 @@ extern WORD tvc, tvr, curacre;
 extern WORD nbacre0, nbacre1, nbacre2, nbacre3, nbval1, nbval2, nbval3;
 
 VOID tv_get_pos(), scrcopy(), scrflip(), setshow(), creature_box_to_xy(), tv_toggle_marker_color(), tv_draw_object_marker();
-BYTE creature_box_from_xy(), creature_box_more(), check_abort(), planet_cell_out_of_view(), tv_next_marker_icon();
+BYTE creature_box_more(), planet_cell_out_of_view();
+WORD tv_next_marker_icon();
+WORD creature_box_from_xy();
+WORD check_abort();
 struct acreobj *creature_box_first(), *creature_record_next();
 WORD tv_get_view_mode();
 
@@ -38,12 +41,12 @@ VOID planet_calc_neighbour_acres()
 		r0 += 0x480;
 	else if (r1 >= 0x480)
 		r1 -= 0x480;
-	if (creature_box_from_xy(c0, r0, &nbacre0)) {
-		if (creature_box_from_xy(c0, r1, &nbacre1))
+	if ((BYTE) creature_box_from_xy(c0, r0, &nbacre0)) {
+		if ((BYTE) creature_box_from_xy(c0, r1, &nbacre1))
 			nbval1 = 1;
-		if (creature_box_from_xy(c1, r0, &nbacre2))
+		if ((BYTE) creature_box_from_xy(c1, r0, &nbacre2))
 			nbval2 = 1;
-		if (creature_box_from_xy(c1, r1, &nbacre3))
+		if ((BYTE) creature_box_from_xy(c1, r1, &nbacre3))
 			nbval3 = 1;
 		curacre = nbacre0;
 	}
@@ -74,19 +77,19 @@ VOID tv_flash_special_objects()
 	f3 = -1;
 	f2 = -1;
 	f1 = -1;
-	if (creature_box_from_xy(c0, r0, &a0)) {
-		if (creature_box_from_xy(c0, r1, &a1))
+	if ((BYTE) creature_box_from_xy(c0, r0, &a0)) {
+		if ((BYTE) creature_box_from_xy(c0, r1, &a1))
 			f1 = 1;
-		if (creature_box_from_xy(c1, r0, &a2))
+		if ((BYTE) creature_box_from_xy(c1, r0, &a2))
 			f2 = 1;
-		if (creature_box_from_xy(c1, r1, &a3))
+		if ((BYTE) creature_box_from_xy(c1, r1, &a3))
 			f3 = 1;
 	} else
 		return;
 	scrcopy();
 	setshow(0);
-	ia = tv_next_marker_icon(-1);
-	ib = tv_next_marker_icon(0);
+	ia = (BYTE) tv_next_marker_icon(-1);
+	ib = (BYTE) tv_next_marker_icon(0);
 	tv_toggle_marker_color();
 	phase = tv_get_view_mode();
 	cur = a0;
@@ -97,7 +100,7 @@ VOID tv_flash_special_objects()
 				cnt++;
 				if (cnt > 40) {
 					cnt = 0;
-					if (check_abort(3)) {
+					if ((BYTE) check_abort(3)) {
 						scrflip();
 						setshow(-1);
 						return;

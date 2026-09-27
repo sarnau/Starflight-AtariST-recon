@@ -18,7 +18,8 @@ extern UBYTE *debrisbuf;		/* D:A132 */
 extern BYTE in_nebula;		/* D:AD36 */
 
 extern VOID *arena_alloc();
-extern VOID arena_reset(), cargo_init_buffers(), cargo_select(), cargo_set_flag_1285(), cargo_add(), scrcopy(), setshow(), mainview_fill(), mainview_clip(), scrfull(), scrflip();
+extern VOID arena_reset(), cargo_init_buffers(), cargo_select(), cargo_set_flag_1285(), scrcopy(), setshow(), mainview_fill(), mainview_clip(), scrfull(), scrflip();
+extern BYTE cargo_add();
 extern VOID drawships(), combat_draw_projectiles(), beams(), cargo_remove_cur();
 extern WORD cargo_cur_volume();
 extern BYTE cargo_find();

@@ -23,7 +23,8 @@ BYTE blinktog = -1;
 
 extern BYTE blinktog;		/* D:5E58 */
 
-extern VOID Tblit(), scalexy(), fillrec(), drwline();
+extern VOID scalexy(), fillrec(), drwline();
+extern BYTE Tblit();
 extern WORD rand();
 extern VOID enc2scr(), stepdir(), alienspr(), shipblink();
 

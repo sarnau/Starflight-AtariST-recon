@@ -23,7 +23,7 @@ extern WORD nbacre1, nbacre2, nbacre3;	/* D:A168 A16A A16C */
 extern WORD nbval1, nbval2, nbval3;	/* D:A16E A170 A172 */
 
 extern VOID tv_get_pos();
-extern BYTE creature_box_from_xy();
+extern WORD creature_box_from_xy();
 extern VOID creature_box_to_xy();
 extern struct acreobj *creature_box_first(), *creature_record_next();
 extern BYTE creature_box_more();
@@ -40,7 +40,7 @@ VOID tv_resolve_shot_at_target()
 	WORD acre;
 
 	tv_get_pos(&tvc, &tvr);
-	if (creature_box_from_xy(shotc, shotr, &acre)) {
+	if ((BYTE) creature_box_from_xy(shotc, shotr, &acre)) {
 		creature_box_to_xy(acre, &co, &ro);
 		for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 			if (p->ao_type == 6) {

@@ -18,7 +18,7 @@ extern BYTE *elowan_msg_elan;		/* D:24CA */
 extern BYTE *elowan_fuel_msgs[];	/* D:25DE  {refusal, gift} */
 extern WORD comm_elowan_fuel_answer();
 
-VOID comm_elowan_msg_elan_destroyed()
+WORD comm_elowan_msg_elan_destroyed()
 {
 	if (egg_fired) {
 		comm_alien_say(elowan_msg_elan);
@@ -26,7 +26,7 @@ VOID comm_elowan_msg_elan_destroyed()
 	}
 }
 
-VOID comm_elowan_ask_fuel_need()
+WORD comm_elowan_ask_fuel_need()
 {
 	if (mood == 2) {
 		reply_yes = 0;

@@ -21,7 +21,8 @@ extern WORD saved_mode;			/* D:9DEE */
 extern UBYTE gs_sub;			/* D:A1CD */
 extern BYTE in_nebula;			/* D:AD36 */
 extern VOID bonk(), kbtime(), scrcopy(), setshow(), scrflip(), mainview_fill(), bridgedirty_set();
-extern VOID comm_init_encounter(), enc_init_combat();
+extern VOID enc_init_combat();
+extern BYTE comm_init_encounter();
 extern WORD enc_ship_count(), rand();
 
 VOID enc_size_class_range(pmin, pmax)

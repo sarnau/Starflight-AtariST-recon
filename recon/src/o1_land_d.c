@@ -13,7 +13,8 @@
 #define CLAMP(x, lo, hi)	((x) <= (lo) ? (lo) : (x) >= (hi) ? (hi) : (x))
 
 extern VOID gfx_ellipse_v2(), scalexy(), land_cursor_hide();
-extern BYTE check_abort(), land_draw_patch();
+extern WORD land_draw_patch();
+extern WORD check_abort();
 extern WORD land_nebula_color();
 extern VOID land_seg();
 extern UBYTE land_tab9[9][9];	/* D:575C */
@@ -48,7 +49,7 @@ WORD lat, lon, zoom;
 	lat -= 11;
 	land_cursor_hide(-1);
 	for (k = 0; k < 4; k++) {
-		if (check_abort(2) || !land_draw_patch(base, zoom, k, lat, lon)) {
+		if ((BYTE) check_abort(2) || !(BYTE) land_draw_patch(base, zoom, k, lat, lon)) {
 			land_cursor_hide(0);
 			return 0;
 		}
@@ -60,19 +61,19 @@ WORD lat, lon, zoom;
 		h -= y;
 		land_seg(x, y, k, h, zoom);
 		land_seg(x, y + 1, k, h, zoom);
-		if (check_abort()) {
+		if ((BYTE) check_abort()) {
 			land_cursor_hide(0);
 			return 0;
 		}
 		land_seg(x, y + 2, k, h, zoom);
 		land_seg(x + 1, y, k, h, zoom);
-		if (check_abort()) {
+		if ((BYTE) check_abort()) {
 			land_cursor_hide(0);
 			return 0;
 		}
 		land_seg(x, y - 1, k, h, zoom);
 		land_seg(x, y - 2, k, h, zoom);
-		if (check_abort()) {
+		if ((BYTE) check_abort()) {
 			land_cursor_hide(0);
 			return 0;
 		}

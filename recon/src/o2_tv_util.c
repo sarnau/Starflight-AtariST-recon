@@ -33,7 +33,8 @@ WORD tvdir;				/* D:A140  direction of the walk */
 WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
 
 VOID prntat(), tw_printf(), kbwait();
-VOID date_decode(), cargo_ui_set_view(), cargo_select(), cargo_add(), cargo_remove_cur(), cargo_move_record();
+VOID date_decode(), cargo_ui_set_view(), cargo_select(), cargo_remove_cur(), cargo_move_record();
+BYTE cargo_add();
 VOID tv_fuel_set(), tv_set_view_mode(), tv_set_marker_hidden(), tv_set_on_foot();
 WORD tv_fuel_get();
 BYTE cargo_has_more(), cargo_cur_type(), cargo_cur_item();

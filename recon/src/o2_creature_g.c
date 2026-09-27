@@ -11,14 +11,14 @@
 #include "creature.h"
 
 extern WORD rand2(), stricmp();
-extern BYTE pick_symmetry();
+extern WORD pick_symmetry();
 
 VOID gen_feet_cilia(sp)
 struct species *sp;
 {
 	if (*sp->sp_limb) {
 		if (!stricmp(" feet", sp->sp_limb) && !stricmp(" cilia", sp->sp_limb))
-			sp->sp_feet = pick_symmetry(sp->sp_shape);
+			sp->sp_feet = (BYTE) pick_symmetry(sp->sp_shape);
 		else
 			sp->sp_feet = -1;
 		if (!sp->sp_feet) {

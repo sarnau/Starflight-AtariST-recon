@@ -49,9 +49,11 @@ extern WORD msgclr[5];
 extern BYTE msgbeepf;
 WORD msgtile;
 
-BYTE kbd_stat(), mouschk();
+BYTE kbd_stat();
+WORD mouschk();
 WORD keyget(), tolower(), strlen();
-VOID setshow(), scalrel(), fillrec(), sprintf(), prntat(), bonk(), kbwait(), Tmouse(), abtwait(), unscale();
+VOID setshow(), scalrel(), fillrec(), prntat(), bonk(), kbwait(), Tmouse(), abtwait(), unscale();
+WORD sprintf();
 
 VOID msgcur(g, t)
 WORD g, t;
@@ -158,7 +160,7 @@ WORD args;
 			}
 			bonk();
 		}
-		clicked = mouschk(7, &y, &x);
+		clicked = (BYTE) mouschk(7, &y, &x);
 		unscale(msgy[msgdepth], msgx[msgdepth] + 0x1748, y, x, &y, &x);
 		inside = y >= 0 && y < 4 && x >= 0 && x < 0x50 - 2 * msgx[msgdepth];
 		if (clicked) {

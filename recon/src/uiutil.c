@@ -18,9 +18,11 @@ extern BYTE abortflag;		/* D:0CA7 */
 
 LONG timrd();
 VOID sndclik(), idle_tick(), sndfrq(), Tdraw(), setshow(), clrscrn(), msgopen(), msgcolr(), TPallette();
-VOID savrect(), scrfull(), dlghit(), resrect();
+VOID savrect(), scrfull(), resrect();
+WORD dlghit();
 WORD isalpha(), toupper();
-BYTE kbchk(), tv_is_busy();
+BYTE kbchk();
+WORD tv_is_busy();
 
 VOID tickbeep()
 {
@@ -82,7 +84,7 @@ WORD n;
 	dlghit();
 	resrect();
 	if (abortflag) {
-		if (kbchk() || (n == 3 && tv_is_busy()))
+		if (kbchk() || (n == 3 && (BYTE) tv_is_busy()))
 			return -1;
 		return 0;
 	}

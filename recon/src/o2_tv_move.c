@@ -25,7 +25,8 @@ extern WORD minerals_pickup_at_cell(), cargo_xfer_take_surface(), cargo_free_tv(
 extern char *mineral_name();
 extern VOID tw_printf(), cargo_select(), cargo_tv_print_percent_full(), cargo_remove_cur();
 extern VOID scrcopy(), setshow(), scrflip(), timer_event();
-extern VOID planet_draw_view_rect(), planet_move_center(), planet_redraw_after_scroll(), tv_draw_center_marker();
+extern VOID planet_draw_view_rect(), planet_redraw_after_scroll(), tv_draw_center_marker();
+extern BYTE planet_move_center();
 extern VOID tv_draw_coordinates(), tv_fuel_consume_move(), tv_calc_terrain_cost(), tv_out_of_fuel();
 extern BYTE planet_dir_to_delta();
 extern VOID minerals_autopickup_run();

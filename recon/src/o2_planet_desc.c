@@ -25,13 +25,13 @@
  *   O2:239C  planet_describe             ENTRY: the whole text                                   (planet_describe)
  */
 #include "sf.h"
-#include "planet.h"
+#include "creature.h"
 
 extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE *gasname[];		/* D:0D04 */
 
 VOID tw_printf(), planet_print_gravity();
-BYTE *creature_class_aux_ptr();
+struct zenv *creature_class_aux_ptr();
 WORD planet_lat_zone();
 VOID weather_print_conditions();
 
@@ -117,10 +117,10 @@ char *tempname_planet[] = { "subfreezing", "arctic", "temperate", "tropical", "s
 
 VOID planet_desc_temperature()
 {
-	BYTE *rec;
+	struct zenv *rec;
 
 	rec = creature_class_aux_ptr(planet_lat_zone());
-	tw_printf("TEMPERATURE: %s\n", tempname_planet[rec[10]]);
+	tw_printf("TEMPERATURE: %s\n", tempname_planet[rec->ze_id]);
 }
 
 VOID planet_desc_gravity()

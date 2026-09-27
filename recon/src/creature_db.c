@@ -23,7 +23,7 @@
  *   C:085B6  creature_species_ptr / C:085CA creature_class_ptr / C:085E2 creature_class_aux_ptr
  *   C:085FA  creature_box_dump     debug dump with "More?" prompt
  */
-#include "sf.h"
+#include "creature.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:105E 2 bytes - creature database arena allocated */
@@ -47,7 +47,7 @@ extern VOID arena_reset(), lmove(), memset(), memmove_src2dest(), tv_get_pos(), 
 extern WORD abs(), min();
 extern BYTE confirm();
 
-UBYTE *creature_box_first(), *creature_record_next(), *creature_record_alloc();
+struct acreobj *creature_box_first(), *creature_record_next(), *creature_record_alloc();
 BYTE creature_box_more();
 WORD creature_box_from_xy();
 VOID creature_record_delete(), creature_box_clear(), creature_box_purge(), creature_box_unmark(), creature_index_shift();
@@ -193,7 +193,7 @@ WORD box;
 	tv_get_pos(&x, &y);
 	n = 0;
 	do {
-		for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
+		for (p = (UBYTE *) creature_box_first(box); creature_box_more(p); p = (UBYTE *) creature_record_next(p)) {
 			if (*p == 6) {
 				creature_record_delete(box, p);
 				break;
@@ -239,7 +239,7 @@ WORD box;
 	creature_box_unmark(box);
 }
 
-UBYTE *creature_record_alloc(box, big)
+struct acreobj *creature_record_alloc(box, big)
 WORD box;
 BYTE big;
 {
@@ -257,7 +257,7 @@ BYTE big;
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
 	creature_index_shift(box, big, -1);
-	return box_records + (LONG) pos * 6;
+	return (struct acreobj *) (box_records + (LONG) pos * 6);
 }
 
 VOID creature_record_add(box, src, big)
@@ -283,11 +283,11 @@ BYTE big;
 	memmove_src2dest(src, box_records + (LONG) pos * 6, big ? 12 : 6);
 }
 
-UBYTE *creature_box_first(box)
+struct acreobj *creature_box_first(box)
 WORD box;
 {
 	box_end = box_records + (LONG) box_index[box + 1] * 6 - 6;
-	return box_records + (LONG) box_index[box] * 6;
+	return (struct acreobj *) (box_records + (LONG) box_index[box] * 6);
 }
 
 BYTE creature_box_more(p)
@@ -296,12 +296,12 @@ UBYTE *p;
 	return p <= box_end;
 }
 
-UBYTE *creature_record_next(p)
+struct acreobj *creature_record_next(p)
 register UBYTE *p;
 {
 	if (*p == 6)
-		return p + 12;
-	return p + 6;
+		return (struct acreobj *) (p + 12);
+	return (struct acreobj *) (p + 6);
 }
 
 WORD creature_box_from_xy(x, y, pbox)
@@ -322,22 +322,22 @@ WORD *px, *py;
 	*py = idx % 24 * 48;
 }
 
-UBYTE *creature_species_ptr(i)
+struct species *creature_species_ptr(i)
 WORD i;
 {
-	return creature_species + (LONG) i * 182;
+	return (struct species *) (creature_species + (LONG) i * 182);
 }
 
-UBYTE *creature_class_ptr(i)
+struct zlife *creature_class_ptr(i)
 UBYTE i;
 {
-	return creature_class_tab + i * 28L;
+	return (struct zlife *) (creature_class_tab + i * 28L);
 }
 
-UBYTE *creature_class_aux_ptr(i)
+struct zenv *creature_class_aux_ptr(i)
 UBYTE i;
 {
-	return creature_aux_tab + i * 12L;
+	return (struct zenv *) (creature_aux_tab + i * 12L);
 }
 
 VOID creature_box_dump(box)
@@ -349,7 +349,7 @@ WORD box;
 	creature_box_to_xy(box, &x, &y);
 	tw_reset_line_count();
 	tw_printf("\t\tBox %d (%d,%d)\tContains: %d chunks\n", box, x, y, box_index[box + 1] - box_index[box]);
-	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = (UBYTE *) creature_box_first(box); creature_box_more(p); p = (UBYTE *) creature_record_next(p)) {
 		tw_printf("Class:  %d\t\tSpecies: %d\n", p[0], p[1]);
 		tw_printf("Y: %d\tX: %d\n", p[3], p[2]);
 		if (!confirm("More?"))

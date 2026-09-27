@@ -16,7 +16,7 @@
 extern VOID land_rotation(), land_grid(), land_mesh();
 extern VOID scrcopy(), setshow(), scrflip(), scrfcpy(), galcoords(), fillrec(), mainview_fill();
 extern WORD max(), elev_color(), land_atmosphere_color();
-extern UBYTE terrainat();
+extern WORD terrainat();
 
 extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
 
@@ -81,7 +81,7 @@ WORD *pmin, *pmax;
 	lo = 2000;
 	for (i = 0; i < 11; i++)
 		for (j = 0; j < 11; j++) {
-			v = terrainat(px + i, py + j);
+			v = (UBYTE) terrainat(px + i, py + j);
 			*grid++ = v = max(0x7d, v);
 			if (v < lo)
 				lo = v;

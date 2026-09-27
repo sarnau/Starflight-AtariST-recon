@@ -52,8 +52,8 @@ extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */
 extern WORD scalea, scaleb;	/* D:9334, D:9336 */
 
-VOID mourest(), setshow(), curcross(), curbox(), curmouse(), latlong(), prntat(), scrcopy(), scrflip(),
-	mouschk(), moudraw(), bonk(), planet_artifact_flash(), tw_clear(), tw_printf(), tv_set_pos2(), tv_set_pos();
+VOID mourest(), setshow(), curcross(), curbox(), curmouse(), latlong(), prntat(), scrcopy(), scrflip(), moudraw(), bonk(), planet_artifact_flash(), tw_clear(), tw_printf(), tv_set_pos2(), tv_set_pos();
+WORD mouschk();
 BYTE mouflag(), kbd_stat(), curidle();
 WORD keyget(), scrhigh(), scrwide();
 

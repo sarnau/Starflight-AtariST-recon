@@ -12,20 +12,20 @@
 #include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
-extern VOID comm_elowan_ask_fuel_need();
-extern VOID comm_elowan_msg_elan_destroyed();
-extern VOID comm_elowan_msg_thrynn_aboard();
-extern VOID comm_elowan_msg_thrynn_ally();
-extern VOID comm_thrynn_msg_elowan_aboard();
-extern VOID comm_thrynn_msg_elowan_ally();
-extern VOID comm_thrynn_offer_buy_artifact();
-extern VOID comm_thrynn_offer_buy_plutonium();
-extern VOID comm_thrynn_offer_shield_device();
-extern VOID comm_veloxi_ask_egg();
-extern VOID comm_veloxi_ask_focusing_stone();
-extern VOID comm_veloxi_demand_tribute();
-extern VOID comm_police_security_check();
-extern VOID comm_police_seize_assets();
+extern WORD comm_elowan_ask_fuel_need();
+extern WORD comm_elowan_msg_elan_destroyed();
+extern WORD comm_elowan_msg_thrynn_aboard();
+extern WORD comm_elowan_msg_thrynn_ally();
+extern WORD comm_thrynn_msg_elowan_aboard();
+extern WORD comm_thrynn_msg_elowan_ally();
+extern WORD comm_thrynn_offer_buy_artifact();
+extern WORD comm_thrynn_offer_buy_plutonium();
+extern WORD comm_thrynn_offer_shield_device();
+extern WORD comm_veloxi_ask_egg();
+extern WORD comm_veloxi_ask_focusing_stone();
+extern WORD comm_veloxi_demand_tribute();
+extern WORD comm_police_security_check();
+extern WORD comm_police_seize_assets();
 
 /* D:29C6 16 bytes */
 WORD (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };
@@ -57,7 +57,8 @@ extern WORD (*script_thrynn[])();	/* D:29DA  race 7: Thrynn */
 extern WORD (*script_veloxi[])();	/* D:29F2  race 8: Veloxi */
 extern WORD (*script_police[])();	/* D:2A02  race 20: police */
 
-extern VOID cargo_select(), comm_msg_no_human_aboard(), comm_orbit_permission_ask();
+extern VOID cargo_select(), comm_msg_no_human_aboard();
+extern WORD comm_orbit_permission_ask();
 extern WORD comm_script_poll_answer();
 extern VOID comm_script_dispatch();
 

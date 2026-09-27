@@ -112,7 +112,7 @@ WORD py, px;
 	return (UBYTE *) ptr;
 }
 
-UBYTE terrainat(py, px)
+WORD terrainat(py, px)
 WORD py, px;
 {
 	return *terrainptr(py, px);

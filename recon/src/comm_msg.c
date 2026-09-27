@@ -56,13 +56,13 @@ BYTE *msg;
 	}
 }
 
-VOID comm_elowan_msg_thrynn_aboard()
+WORD comm_elowan_msg_thrynn_aboard()
 {
 	if (crew_races_5277 & 4)
 		comm_alien_say(elowan_msg_thrynn_aboard);
 }
 
-VOID comm_elowan_msg_thrynn_ally()
+WORD comm_elowan_msg_thrynn_ally()
 {
 	if (ally_flags1 & 0x80)
 		comm_alien_say(elowan_msg_thrynn_ally);
@@ -74,13 +74,13 @@ VOID comm_msg_no_human_aboard()
 		comm_alien_say(msg_no_human_aboard);
 }
 
-VOID comm_thrynn_msg_elowan_aboard()
+WORD comm_thrynn_msg_elowan_aboard()
 {
 	if (crew_races_5277 & 8)
 		comm_alien_say(thrynn_msg_elowan_aboard);
 }
 
-VOID comm_thrynn_msg_elowan_ally()
+WORD comm_thrynn_msg_elowan_ally()
 {
 	if (ally_flags2 & 0x80)
 		comm_alien_say(thrynn_msg_elowan_ally);

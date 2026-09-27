@@ -37,7 +37,8 @@ extern BYTE *game_state_ptr();
 extern UBYTE laser_class;
 extern BYTE cm_ann_a, in_nebula;
 extern WORD min();
-extern VOID enc_reduce_population(), comm_update_mood(), setshow();
+extern VOID comm_update_mood(), setshow();
+extern BYTE enc_reduce_population();
 extern VOID tw_printf(), over_set(), bridge_request_options(), tw_reset_line_count();
 
 VOID combat_damage_hull(pdmg)

@@ -29,9 +29,18 @@ VOID sys_set_star_palette(), cargo_screen(), tw_init(), tw_set_rows(), tw_noop()
 WORD menu_options(), dlgrun(), planet_get_word6();
 LONG timrd();
 VOID tv_activate(), cargo_transfer_specimens(), tv_select_default_weapon(), tv_enter_mode(), tv_update_embark_button();
-WORD tv_zoom_in(), tv_embark_button(), tv_request_options_menu(), tv_zoom_out(), tv_icon_key_button();
-WORD tv_direction_command(), tv_look_mode_enter(), tv_scan_mode_enter(), tv_cargo_button(), tv_weapon_mode_enter();
-WORD tv_cruise_toggle(), tv_idle_callback();
+VOID tv_zoom_out();
+VOID tv_zoom_in();
+VOID tv_request_options_menu();
+VOID tv_icon_key_button();
+VOID tv_embark_button();
+VOID tv_weapon_mode_enter();
+VOID tv_scan_mode_enter();
+VOID tv_look_mode_enter();
+VOID tv_direction_command();
+VOID tv_cargo_button();
+WORD tv_idle_callback();
+VOID tv_cruise_toggle();
 
 WORD tv_handler(prev, land)
 WORD prev;

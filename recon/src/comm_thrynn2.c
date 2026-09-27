@@ -34,7 +34,7 @@ extern UBYTE orbit_tries;		/* D:9324  also the index of the artifact offered */
 extern VOID cargo_select(), cargo_remove_cur();
 extern BYTE cargo_cur_type(), cargo_has_more(), cargo_cur_item(), cargo_next();
 extern BYTE *cargo_cur_name();
-extern UWORD cargo_cur_value();
+extern WORD cargo_cur_value();
 extern WORD cargo_cur_volume();
 extern BYTE txt_is_vowel();
 extern WORD comm_thrynn_artifact_answer(), comm_thrynn_offer_buy_artifact();
@@ -71,7 +71,7 @@ WORD comm_thrynn_offer_buy_artifact()
 	if (orbit_tries == count) {
 		orbit_number = cargo_cur_item();
 		name = cargo_cur_name();
-		trade_pay = price = min(max(cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
+		trade_pay = price = min(max((UWORD) cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
 		sprintf(buf, thrynn_msg_artifact.fmt, thrynn_msg_artifact.article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
 		    thrynn_msg_artifact.price_suffix[price > 10 ? 1 : 0]);
 		reply_no = 0;

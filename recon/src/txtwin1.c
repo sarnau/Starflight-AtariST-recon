@@ -33,7 +33,7 @@ extern WORD twlines;		/* D:9264 */
 BYTE scrback();
 VOID setshow(), fillrec(), tw_buf_clear_from(), tw_redraw_all(), tw_newline(), tw_check_more(), tw_reset_line_count();
 VOID tw_print_chars(), tw_clear();
-BYTE tw_wrap_scan();
+WORD tw_wrap_scan();
 WORD strlen();
 
 VOID tw_init(y0, x0, rows, cols, colour, buffered)
@@ -177,7 +177,7 @@ BYTE *s;
 	setshow(-1);
 	while (n > 0) {
 		tw_check_more();
-		brk = tw_wrap_scan(s, &len);
+		brk = (BYTE) tw_wrap_scan(s, &len);
 		tw_print_chars(s, len);
 		if (brk) {
 			tw_newline(-1);
@@ -201,7 +201,7 @@ BYTE *s;
 	n = strlen(s);
 	while (n > 0) {
 		tw_check_more();
-		brk = tw_wrap_scan(s, &len);
+		brk = (BYTE) tw_wrap_scan(s, &len);
 		tw_print_chars(s, len);
 		if (brk) {
 			tw_newline(0);

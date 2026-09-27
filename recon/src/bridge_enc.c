@@ -22,7 +22,7 @@
 VOID bridge_leave_encounter()
 {
 	tw_printf("Leaving Encounter...\n");
-	if (ship_get_cloak()) {
+	if ((BYTE) ship_get_cloak()) {
 		tw_printf("Cloaking device now inactive.\n");
 		ship_set_cloak(0);
 	}
@@ -33,7 +33,7 @@ VOID bridge_leave_encounter()
 		hyper_view_origin();
 		refresh1303 = -1;
 	} else
-		gs_sub = enc_get_saved_mode();
+		gs_sub = (BYTE) enc_get_saved_mode();
 	if (bridge_get_menu_id() == 4 || bridge_get_menu_id() >= 8)
 		bridge_set_menu(0);
 	if (gs_sub == 4) {
@@ -122,7 +122,7 @@ WORD mode;
 		alien = ship_any_component_damaged();
 		if (enc_any_alien_alive())
 			comm_pending = comm_poll(comm_kind, &comm_arg);
-		if (enc_tick() && !leave_enc)
+		if ((BYTE) enc_tick() && !leave_enc)
 			bridge_start_comm();
 		else {
 			enc_end();

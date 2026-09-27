@@ -22,7 +22,8 @@ extern BYTE tvflag_a136;		/* D:A136 */
 VOID DLItem(), dlgeach(), fillrec(), Tdraw(), setshow(), abtwait(), moudef(), Error();
 WORD tv_get_view_mode(), cargo_hold_amount(), cargo_cur_volume();
 BYTE tv_at_ship();
-VOID tw_set_rows_nh(), abort_enable(), tv_get_pos(), cargo_select(), cargo_add(), cargo_remove_cur();
+VOID tw_set_rows_nh(), abort_enable(), tv_get_pos(), cargo_select(), cargo_remove_cur();
+BYTE cargo_add();
 VOID tv_autopickup_clear(), crew_calc_heal_rate(), tv_set_view_mode_clamped(), planet_calc_neighbour_acres(), planet_set_scan_msg_flag(), tv_draw_coordinates(), planet_redraw_view(), tv_draw_center_marker();
 VOID tv_ui_update_cruise_buttons(), tv_cruise_resume(), tv_cruise_suspend(), tv_cursor_erase();
 VOID tv_ui_enable_direction_buttons(), tv_ui_group_0506(), tv_ui_group_0520(), tv_ui_group_056e();

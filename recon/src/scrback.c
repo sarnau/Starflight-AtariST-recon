@@ -9,7 +9,7 @@
 #include "sf.h"
 
 extern BYTE scrshow;
-WORD xbios();
+LONG xbios();
 
 BYTE scrback()
 {

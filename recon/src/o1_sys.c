@@ -44,7 +44,8 @@ extern WORD hyper_star_tile(), sys_planet_tile(), rand(), cargo_hold_amount(), l
 extern VOID enc_scatter_at_star(), scrcopy(), setshow(), scrflip(), setclip(), scrfull(), fillrec(), mainview_fill(), mainview_clip(), gfx_ellipse_v();
 extern VOID gfx_ellipse_v2(), Tdraw(), scalexy(), rand2seed(), tw_printf_sel(), enc_begin(), bridge_refresh_panel_and_menu(), game_state_set_word(), game_set_var_1066();
 extern WORD numplan(), pixshft(), rand2();
-extern BYTE hour_changed(), enc_move_and_detect();
+extern BYTE enc_move_and_detect();
+extern WORD hour_changed();
 
 WORD startileget()
 {
@@ -204,7 +205,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if (hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(2, 12))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(2, 12))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);

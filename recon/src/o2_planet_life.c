@@ -16,16 +16,10 @@
  */
 #include "creature.h"
 
-/* the latitude record behind creature_class_ptr(n): first word = number of species (or 0), then the level slot bytes */
-struct creature_class_ptr {
-	WORD lr_count;
-	UBYTE lr_level[8];
-};
-
 extern struct planet *curplanet;
 extern WORD rand2(), planet_lat_zone();
-extern struct creature_class_ptr *creature_class_ptr();
-extern struct creature_species_ptr *creature_species_ptr();
+extern struct zlife *creature_class_ptr();
+extern struct species *creature_species_ptr();
 extern WORD eco_generate_planet_life();
 extern VOID tw_printf(), rand2seed(), planet_reset_special_count(), creature_print_life_summary();
 extern VOID tw_more(), tw_clear(), tw_reset_line_count();
@@ -41,13 +35,13 @@ BYTE any_level_flag()
 	BYTE flag;
 	WORD n;
 	WORD i;
-	struct creature_class_ptr *p;
+	struct zlife *p;
 
 	flag = 0;
 	n = planet_lat_zone();
 	p = creature_class_ptr(n);
 	for (i = 0; i < 8; i++)
-		flag = (p->lr_level[i] & 1) | flag;
+		flag = ((UBYTE) p->zl_slot[i] & 1) | flag;
 	return flag;
 }
 
@@ -60,7 +54,7 @@ VOID set_life_zone()
 }
 
 VOID gen_species_parts(sp)
-struct creature_species_ptr *sp;
+struct species *sp;
 {
 	gen_size_class(sp);
 	gen_colour_range(sp);
@@ -78,7 +72,7 @@ struct creature_species_ptr *sp;
 VOID gen_all_species(n)
 WORD n;
 {
-	struct creature_species_ptr *sp;
+	struct species *sp;
 	WORD save;
 	WORD i;
 
@@ -96,7 +90,7 @@ WORD n;
 VOID gen_shapes_covering(n)
 WORD n;
 {
-	struct creature_species_ptr *sp;
+	struct species *sp;
 	char *shape;
 	char *cover;
 	WORD i;
@@ -138,14 +132,14 @@ VOID generate_life()
 VOID list_life_at_latitude(lat)
 WORD lat;
 {
-	struct creature_species_ptr *sp;
-	struct creature_class_ptr *p;
+	struct species *sp;
+	struct zlife *p;
 	WORD i;
 	BYTE shown;
 	WORD col;
 
 	p = creature_class_ptr(lat);
-	if (p->lr_count > 0) {
+	if (p->zl_pop > 0) {
 		shown = 0;
 		i = 0;
 		col = 0;

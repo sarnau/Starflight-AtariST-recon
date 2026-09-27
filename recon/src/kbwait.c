@@ -14,7 +14,7 @@
 
 BYTE kbstat(), mouchk(), joychk(), sndbusy();
 WORD getmous();
-VOID kbget();
+WORD kbget();
 VOID idle_tick();
 LONG timrd();
 

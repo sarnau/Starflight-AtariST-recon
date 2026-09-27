@@ -18,7 +18,8 @@
 
 extern WORD max(), min(), abs(), cargo_hold_amount(), lib_isqrt_long();
 extern LONG _lmul();
-extern VOID scrcopy(), scrflip(), setshow(), prntat(), dlgnew(), dlgadd(), dlgrun(), moupos(), unscale();
+extern VOID scrcopy(), scrflip(), setshow(), prntat(), dlgnew(), dlgadd(), moupos(), unscale();
+extern WORD dlgrun();
 extern VOID hyper_map_view();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
 extern WORD hyper_map_click_cb();

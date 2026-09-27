@@ -24,7 +24,10 @@ extern BYTE comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
 extern BYTE *commmem, *commmem2;
 extern BYTE cm_d3f6[];
 extern struct menu menu_comm;
-extern BYTE enc_row_flag_800(), enc_ship_count(), comm_load_alien(), comm_init_player();
+extern BYTE enc_row_flag_800();
+extern WORD enc_ship_count();
+extern WORD comm_load_alien();
+extern WORD comm_init_player();
 extern VOID *arena_alloc();
 extern VOID memset(), bridge_menu_item_pair(), enc_set_alien_present(), cm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
 extern VOID comm_fn_7d5e_o1(), comm_fn_81ce_o1(), comm_fn_8262_o1();
@@ -106,7 +109,7 @@ BYTE comm_init_encounter()
 	comm_fn_8262_o1();
 	enc_desc.cd_0 = enc_row_flag_800();
 	enc_desc.cd_1 = enc_race_comm_id(enc_get_race());
-	enc_desc.cd_7 = enc_ship_count();
+	enc_desc.cd_7 = (BYTE) enc_ship_count();
 	enc_desc.cd_gy = gal_y;
 	enc_desc.cd_gx = gal_x;
 	enc_desc.cd_6 = 0;
@@ -121,8 +124,8 @@ BYTE comm_init_encounter()
 	comm_flag_d3fd = 0;
 	enc_load_vessel_types();
 	comm_fn_812e_o1();
-	if (ok = comm_load_alien()) {
-		if (ok = comm_init_player()) {
+	if (ok = (BYTE) comm_load_alien()) {
+		if (ok = (BYTE) comm_init_player()) {
 			comm_fn_7d5e_o1();
 			comm_fn_891a_o1();
 			comm_fn_88de_o1();

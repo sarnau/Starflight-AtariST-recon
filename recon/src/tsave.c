@@ -27,7 +27,7 @@ extern LONG toffset[8][97];
 extern WORD tsavgrp;
 
 WORD Fwrite();
-BYTE *group_get_ptr();
+VOID *group_get_ptr();
 VOID Error(), fileproc(), addext(), strcpy(), grpfree(), grpdrop();
 
 WORD Twrite(fd)

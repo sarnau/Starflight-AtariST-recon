@@ -30,7 +30,7 @@ WORD glbsize;			/* D:9704  size of that part; the bss run ends right before dlgb
 extern WORD Fread();
 extern LONG Fseek();
 extern VOID Error(), addext(), strcpy(), fileproc(), memmove_src2dest();
-extern BYTE *group_get_ptr();
+extern VOID *group_get_ptr();
 
 BYTE glb_read_cb(fd)
 WORD fd;
@@ -121,6 +121,6 @@ WORD *sizep;
 	}
 	off += (UWORD) (12 + (hdr.gh_count << 1));
 	*sizep = tbl[idx];
-	p = group_get_ptr(group) + off;
+	p = (BYTE *) group_get_ptr(group) + off;
 	return (p);
 }

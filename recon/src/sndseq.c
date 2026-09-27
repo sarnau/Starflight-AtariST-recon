@@ -60,7 +60,7 @@ BYTE *songbuf;
 struct hdr songhdr;
 UWORD songoff[1];
 
-BYTE *alloc();
+VOID *alloc();
 LONG rhz200();
 WORD tim60s();
 WORD Fread();

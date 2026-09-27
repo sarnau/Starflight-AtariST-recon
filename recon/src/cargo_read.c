@@ -16,7 +16,8 @@
 
 extern VOID cargo_ui_select_pane(), dlgeach(), DLItem(), dlgdraw(), txtpos(), txtprnt(), prntat(), fillrec(), cargo_ui_draw_row();
 extern VOID btx_release(), btx_load(), tw_printf(), tw_init(), tw_btx(), kbwait();
-extern VOID cargo_get_cursor(), cargo_select(), cargo_ui_redraw(), date_decode(), tv_get_pos(), creature_box_from_xy();
+extern VOID cargo_get_cursor(), cargo_select(), cargo_ui_redraw(), date_decode(), tv_get_pos();
+extern WORD creature_box_from_xy();
 extern VOID creature_box_to_xy(), latlong(), tw_noop();
 extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_tv_has_biodata(), cargo_add();
 extern WORD game_state_bit_test(), artifact_attr();

@@ -59,7 +59,8 @@ struct bldg starport_bldg[] = {
 WORD bldg_dwell;		/* D:9DD4 how long the hovered building's name has been shown */
 WORD bldg_hover;		/* D:9DD6 building under the pointer at the last call */
 
-BYTE kbd_stat(), toupper();
+BYTE kbd_stat();
+WORD toupper();
 WORD keyget(), personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
 WORD bank_screen(), ops_screen(), dock_docking_bay_screen(), starport_concourse();
 VOID msg(), TLoad(), Tmouse(), Tfree();
@@ -168,7 +169,7 @@ WORD key_to_building()
 
 	while (kbd_stat()) {
 		key = keyget();
-		key = toupper(key);
+		key = (BYTE) toupper(key);
 		if (key == 0x1b)
 			return -1;
 		for (p = starport_bldg, i = 1; i <= 8; i++, p++) {

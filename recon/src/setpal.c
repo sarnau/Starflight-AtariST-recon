@@ -10,7 +10,7 @@
 #include "sf.h"
 
 extern WORD stpal[];
-WORD xbios();
+LONG xbios();
 
 VOID setpal(p)
 UBYTE *p;

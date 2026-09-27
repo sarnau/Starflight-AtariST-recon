@@ -26,12 +26,13 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD txtclr, txtx, txty;
 extern BYTE txtgray;
 
-WORD drwchar(), keyget();
-BYTE scrback(), kbchk(), kbd_stat();
-VOID scalexy(), doprnt(), setshow(), fillrec(), Bell(), abtwait(), systerm(), Pterm();
+WORD drwchar();
 
 VOID txtcolr(c)
 WORD c;

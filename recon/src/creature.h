@@ -106,4 +106,23 @@ struct zenv {
 
 /* globals of the creature / TV shot state (data hunk); see notes/w19_data.csv */
 
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* creature_db.c */
+extern VOID creature_record_delete(), creature_box_to_xy();
+extern struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
+extern BYTE creature_box_more();
+extern WORD creature_box_from_xy();
+extern struct species *creature_species_ptr();
+extern struct zlife *creature_class_ptr();
+extern struct zenv *creature_class_aux_ptr();
+/* o2_ai_pred.c */
+extern VOID creature_obj_clear_busy();
+extern BYTE creature_obj_is_idle(), creature_mood_high(), creature_adjacent_to_tv(), creature_has_hp();
+/* o2_creature_a.c */
+extern BYTE niche_test();
+/* o2_desc_words.c */
+extern BYTE creature_part_needs_no_s();
+extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count();
+
 #endif

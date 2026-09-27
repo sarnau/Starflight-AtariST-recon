@@ -10,8 +10,7 @@
  */
 #include "sf.h"
 
-extern WORD isdigit();
-extern VOID strcpy();
+#include "sys.h"
 
 LONG parse_tenths(s)
 BYTE *s;

@@ -8,10 +8,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern WORD gmousex, gmousey, gmldx, gmldy, gmrdx, gmrdy;
 extern BYTE gmclick, gmldbl, gmrdbl;
-WORD mouscrx(), mouscry();
-VOID moupos();
 
 BYTE mouclik(yp, xp)
 WORD *yp;

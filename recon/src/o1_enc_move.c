@@ -12,8 +12,8 @@
  */
 #include "enc.h"
 
-extern WORD rand();
-extern VOID combat_apply_hit();
+#include "sys.h"
+#include "gs.h"
 
 VOID combat_alien_fire_missile()
 {

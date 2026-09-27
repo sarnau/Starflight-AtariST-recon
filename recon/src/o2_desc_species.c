@@ -12,16 +12,14 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern BYTE *desctext;
 extern BYTE *adjtbl[];
 
-struct species *creature_species_ptr();
-BYTE niche_test(), planet_cell_is_land();
-WORD stricmp(), strlen(), rand();
-VOID strcpy(), strcat(), memset(), Error(), tw_printf(), creature_box_to_xy();
-VOID desc_article_upper(), desc_article_lower(), desc_append_separator(), desc_append_part(), desc_append_plural_s();
-VOID desc_append_count();
-BYTE creature_part_needs_no_s(), creature_pick_skin();
+WORD stricmp();
+VOID desc_article_upper(), desc_article_lower();
+BYTE creature_pick_skin();
 
 BYTE *creature_describe_species(o, w)
 struct acreobj *o;

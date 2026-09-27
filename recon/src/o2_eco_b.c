@@ -18,12 +18,9 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "sys.h"
 extern WORD eco_producer_niches, eco_consumer_niches, eco_producer_groups, eco_consumer_groups, eco_consumer_group_size, eco_producer_group_size;
 
-struct zlife *creature_class_ptr();
-struct zenv *creature_class_aux_ptr();
-WORD rand2(), max(), min();
-BYTE niche_test();
 VOID eco_seed_capacity(), eco_roll_flags_all(), eco_assign_all_levels();
 
 WORD eco_sum_capacity(n)

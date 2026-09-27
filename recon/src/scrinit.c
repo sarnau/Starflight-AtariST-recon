@@ -13,6 +13,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2F9C 2 bytes */
 BYTE scrgem = 1;
@@ -28,8 +30,6 @@ extern WORD scrrez, scrpal[16], curplan;
 extern UWORD nplanes, linewds;
 extern BYTE *scrdraw, *scralt;
 extern BYTE *drawadr;
-LONG xbios();
-VOID memset(), scrfull();
 
 VOID scrinit()
 {

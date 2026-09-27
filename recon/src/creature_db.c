@@ -25,6 +25,9 @@
  */
 #include "creature.h"
 
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:105E 2 bytes - creature database arena allocated */
 BYTE creature_db_ready = 0;
@@ -42,15 +45,9 @@ extern UBYTE *box_records;		/* D:92E6 */
 extern UBYTE *box_end;			/* D:92EA */
 extern BYTE creature_db_ready;		/* D:105E */
 
-extern VOID *arena_alloc();
-extern VOID arena_reset(), lmove(), memset(), memmove_src2dest(), tv_get_pos(), tv_get_pos2(), Error(), tw_reset_line_count(), tw_printf();
-extern WORD abs(), min();
-extern BYTE confirm();
+extern VOID lmove();
 
-struct acreobj *creature_box_first(), *creature_record_next(), *creature_record_alloc();
-BYTE creature_box_more();
-WORD creature_box_from_xy();
-VOID creature_record_delete(), creature_box_clear(), creature_box_purge(), creature_box_unmark(), creature_index_shift();
+VOID creature_box_clear(), creature_box_purge(), creature_box_unmark(), creature_index_shift();
 WORD creature_box_pick_victim();
 
 BYTE creature_db_get_ready()

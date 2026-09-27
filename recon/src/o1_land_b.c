@@ -11,8 +11,10 @@
  */
 #include "sf.h"
 
-extern VOID fillrec(), rand2seed(), scalexy(), mainview_clip(), scrfull();
-extern WORD rand2(), max(), elev_color();
+#include "gfx.h"
+#include "planet.h"
+#include "sys.h"
+#include "txt.h"
 extern VOID land_dot2();
 
 VOID land_dot2(x, y, c)

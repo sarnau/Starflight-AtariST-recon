@@ -12,4 +12,9 @@ struct artrec {
 	BYTE ar_type;		/* +6  */
 	BYTE ar_obj_kind;		/* +7  */
 };
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* artifact_table.c */
+extern VOID artifact_table_add(), artifact_table_rewind();
+
 #endif

@@ -12,8 +12,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern LONG pseudo_angle();
-extern VOID drwline();
 extern VOID tri_angles(), tri_rotate(), tri_sort();
 
 VOID tri_angles(xs, ys, out)

@@ -14,14 +14,16 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct pt {
 	WORD x, y;
 };
 
 extern WORD clipbot;	/* D:C374 */
 
-VOID scalexy(), lib_order_pair(), gfx_edge_trace(), drwline();
-WORD gfx_fill_scanlines(), min(), max();
+VOID lib_order_pair();
 
 VOID filltri(y0, x0, y1, x1, y2, x2, colour)
 WORD y0, x0, y1, x1, y2, x2, colour;

@@ -18,6 +18,14 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "artifact.h"
+#include "cargo.h"
+#include "creature.h"
+#include "enc.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 
 VOID planet_artifact_flash()
 {

@@ -9,16 +9,13 @@
  */
 #include "sf.h"
 
-extern UBYTE gal_x;		/* D:A730 */
-extern UBYTE gal_y;		/* D:A731 */
-extern UBYTE planet_orbit;		/* D:AD25 */
+#include "hyper.h"
+#include "sys.h"
 extern WORD cur_planet_num;	/* D:A1B0 */
 extern WORD planseed_x;	/* D:A1B2 */
 extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
 extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
 
-extern BYTE hyper_star_iter_valid();
-extern VOID hyper_star_iter_first(), hyper_star_iter_next(), hyper_star_next_planet(), memmove_src2dest();
 
 VOID sys_locate_current_star()
 {

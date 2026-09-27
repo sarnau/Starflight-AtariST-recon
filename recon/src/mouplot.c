@@ -15,14 +15,13 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern BYTE ismono, iscolor;
 extern BYTE *scrdraw, *scralt;
 extern WORD gmsavey, gmsavex, gmdrawn, gmsvcnt;
 extern UWORD gmsvofs;
 extern BYTE gmouse[516];
 extern BYTE gmimage[256];
-BYTE scrback();
-WORD scrhigh(), scrwide();
 
 VOID moudsp(front, src)
 BYTE front;

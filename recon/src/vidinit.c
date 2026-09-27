@@ -10,15 +10,14 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2FBE 1 bytes */
 BYTE stkdone = 0;
 
 extern BYTE scrgem;
 extern BYTE stkdone;
-LONG xbios();
-VOID chkorig(), scrinit(), Pterm();
-WORD main();	/* gamemain is main(): renamed only because verify.py's link stubs define _main themselves */
+VOID chkorig(), scrinit();
 
 VOID stkmain(stklim, argc, argv)
 BYTE *stklim;

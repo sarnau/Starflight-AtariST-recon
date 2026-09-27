@@ -13,12 +13,12 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 extern BYTE *grpaddr[17];
 extern BYTE grpslot[16];
 WORD wrslot;
 
-WORD Fwrite();
-VOID Error(), memmove_src2dest(), fileproc();
 
 BYTE grpwcb(fh)
 WORD fh;

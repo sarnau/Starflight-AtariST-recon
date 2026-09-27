@@ -22,6 +22,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;
@@ -33,9 +36,7 @@ struct tilehdr {
 extern BYTE pixmask[];
 WORD splitrows;
 
-BYTE *Tlocate();
-VOID Trender(), memmove_src2dest(), scalexy();
-WORD pixshft(), numplan();
+VOID Trender();
 VOID Tdrawp();
 
 VOID Tdrawn(y, x, h, data, group)

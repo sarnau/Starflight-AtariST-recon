@@ -21,6 +21,10 @@
 #include "planet.h"
 #include "cargo.h"
 
+#include "creature.h"
+#include "gfx.h"
+#include "tv.h"
+#include "txt.h"
 extern UBYTE gal_x;			/* D:A730 */
 extern UBYTE gal_y;			/* D:A731 */
 extern UBYTE planet_orbit;			/* D:AD25 */
@@ -30,13 +34,6 @@ WORD cury;				/* D:A146 */
 WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
 WORD prevy;				/* D:A14A */
 
-VOID cargo_select(), cargo_set_no_merge(), cargo_get_cursor(), tw_reset_line_count(), setshow(), moupos();
-BYTE cargo_add();
-BYTE creature_box_more(), scrback();
-WORD creature_box_from_xy();
-struct acreobj *creature_box_first(), *creature_record_next();
-VOID tv_get_pos(), tv_get_pos2(), tv_update_cursor_box();
-BYTE planet_pixel_to_map_cell();
 BYTE creature_obj_mode_zero();
 WORD creature_obj_collectable();
 WORD creature_specimen_mass(), creature_species_kind_index();

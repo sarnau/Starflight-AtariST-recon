@@ -10,12 +10,9 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern BYTE fs_sep;
 
-LONG gemdos();
-BYTE *strchr();
-WORD strlen(), toupper();
-VOID memmove_src2dest(), strcpy();
 
 VOID getcwd(dest)
 BYTE *dest;

@@ -12,6 +12,12 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "cargo.h"
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tvmode;			/* D:A13C */
 extern WORD tvexit;			/* D:A13A */
 extern BYTE cruiseon;			/* D:613E */
@@ -19,17 +25,11 @@ extern BYTE tvatship;			/* D:613B */
 extern BYTE tvbusy;			/* D:613A */
 extern BYTE tv_unused_flag;		/* D:A136 */
 
-VOID DLItem(), dlgeach(), fillrec(), Tdraw(), setshow(), abtwait(), moudef(), Error();
-WORD tv_get_view_mode(), cargo_hold_amount(), cargo_cur_volume();
-BYTE tv_at_ship();
-VOID tw_set_rows_nh(), abort_enable(), tv_get_pos(), cargo_select(), cargo_remove_cur();
-BYTE cargo_add();
-VOID tv_autopickup_clear(), crew_calc_heal_rate(), tv_set_view_mode_clamped(), planet_calc_neighbour_acres(), planet_set_scan_msg_flag(), tv_draw_coordinates(), planet_redraw_view(), tv_draw_center_marker();
-VOID tv_ui_update_cruise_buttons(), tv_cruise_resume(), tv_cruise_suspend(), tv_cursor_erase();
-VOID tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(), tv_ui_show_direction_pad(), tv_ui_show_action_buttons();
-VOID tv_ui_disable_buttons_2_4();
-VOID crew_draw_vitality_panel(), tv_draw_status_panel(), weather_init();
-VOID tv_redraw_screen(), tv_update_buttons(), tv_zoom_button_states();
+VOID tv_autopickup_clear(), crew_calc_heal_rate(), tv_set_view_mode_clamped();
+VOID tv_ui_update_cruise_buttons(), tv_cursor_erase();
+VOID tv_ui_show_action_buttons();
+VOID tv_draw_status_panel(), weather_init();
+VOID tv_zoom_button_states();
 
 VOID tv_zoom_button_states()
 {

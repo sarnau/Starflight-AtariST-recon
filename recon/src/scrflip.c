@@ -13,12 +13,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
 extern BYTE *scrdraw, *scralt;
 extern BYTE scrshow;
-LONG xbios();
-VOID mouhide(), mousave(), mourimg(), moudraw(), scrcopy();
+VOID mousave();
 
-VOID scrflip();
 
 VOID scrswap()
 {

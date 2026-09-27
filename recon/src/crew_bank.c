@@ -16,14 +16,11 @@
  */
 #include "sf.h"
 
-extern UBYTE gsdata[];	/* D:A1CC */
-extern WORD game_time;		/* D:A46A = gamestate+0x29e */
+#include "gs.h"
+#include "sys.h"
 extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
 extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
-extern VOID memmove_src2dest(), memset(), game_state_set_word(), game_state_set_long(), game_state_byte_add();
-extern LONG game_state_get_long();
-VOID bank_log_transaction();
 
 VOID crew_delete_record(idx)
 WORD idx;

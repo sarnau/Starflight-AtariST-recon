@@ -12,9 +12,11 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "txt.h"
 extern UWORD linewds;
 extern BYTE *drawadr;
-VOID scalexy(), scalrel(), setplan(), drwmove(), mouhide(), moudraw(), cpyrect(), fillrec();
+VOID cpyrect();
 
 VOID scrlrec(y1, x1, y2, x2, dy, dx, color)
 WORD y1;

@@ -14,8 +14,8 @@
  */
 #include "sf.h"
 
-LONG gemdos();
-VOID doprnt(), putchar(), putc_cb(), sprintf_putc();
+#include "sys.h"
+VOID putc_cb(), sprintf_putc();
 
 BYTE *_sbufp;
 

@@ -15,6 +15,11 @@
 #include "sf.h"
 #include "cargo.h"
 
+#include "dlgitem.h"
+#include "gfx.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:101A 60 bytes */
 BYTE cargo_show[][10] = {
@@ -38,13 +43,9 @@ WORD cargo_scroll = 0;
 /* D:105A 2 bytes - current cargo list pane (set to 2 in the cargo dialog) */
 WORD cargo_hilrow = 0;
 
-extern VOID cargo_select(), cargo_get_cursor(), cargo_set_cursor(), cargo_ui_next_item(), cargo_ui_scroll_button();
-extern VOID trade_sync_depot_stock(), cargo_ui_draw_row(), cargo_ui_click(), trade_show_balance(), cargo_ui_unhilite();
-extern VOID txtfgbg(), txtpos(), txtprnt(), fillrec(), DLItem();
-extern BYTE cargo_next(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
-extern WORD game_state_bit_test();
+extern VOID cargo_ui_scroll_button();
+extern VOID trade_sync_depot_stock(), trade_show_balance();
 
-VOID cargo_ui_draw_buttons();
 
 VOID cargo_ui_redraw()
 {

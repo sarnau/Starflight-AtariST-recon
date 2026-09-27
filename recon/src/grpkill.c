@@ -14,15 +14,13 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern BYTE *grpaddr[17];
 extern BYTE grpname[16][14];
 extern BYTE grpslot[16];
 extern BYTE grplru[16];
 extern WORD grpnum;
 
-VOID memmove_src2dest(), strcpy();
-WORD rand(), memchr();
-VOID grpdel();
 
 VOID lmove(src, dst, len)
 LONG src;

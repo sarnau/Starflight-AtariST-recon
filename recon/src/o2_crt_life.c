@@ -20,6 +20,8 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "gfx.h"
+#include "sys.h"
 extern struct planet *curplanet;
 
 BYTE creature_gen_size_class();
@@ -38,11 +40,6 @@ VOID creature_gen_part_colours();
 VOID creature_gen_body_colour();
 BYTE *creature_pick_plant_body(), *creature_pick_hard_surface(), *creature_animal_covering();
 BYTE planet_cell_is_midland();
-struct species *creature_species_ptr();
-struct acreobj *creature_record_alloc();
-struct zlife *creature_class_ptr();
-WORD rand2(), planet_lat_zone();
-VOID setshow(), creature_box_to_xy();
 
 UBYTE ncreatures = 0;			/* D:7A28 */
 UBYTE ndeposits = 0;			/* D:7A29 */

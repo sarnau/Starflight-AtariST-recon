@@ -20,6 +20,12 @@
 #include "gs.h"
 #include "dlgitem.h"
 
+#include "cargo.h"
+#include "enc.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:0C8E 2 bytes - GAME OVER cause 1..8 (0 = none); set by over_set (C:142E) shown by menu_options */
 WORD gameover = 0;
@@ -35,21 +41,12 @@ extern BYTE menuexit;		/* D:0C91 */
 extern BYTE bridgedirty;	/* D:0CA6 */
 extern WORD gameover;		/* D:0C8E GAME OVER cause 1..8 (0 = none) */
 extern WORD saveslot;		/* D:914C current game slot 1..5 (6 = DON'T SAVE) */
-extern WORD end_code;	/* D:5236 */
 
-VOID snd_enable(), enc_end(), ship_repair_heal_reset();
-LONG timer_remaining(), timrd();
-VOID screen_title(), dlgnew(), dlgadd(), DLItem(), dlgeach(), dlgdraw(), palette_reset(), dlgend(), setshow();
-VOID prntat(), timer_set_deadline(), tw_init(), tw_setcursor(), tw_clear(), tw_noop();
-VOID save_save_game(), save_load_game(), save_clear_state(), cargo_init_holds(), cargo_select(), fileproc();
-BYTE cargo_add();
-VOID start_song(), game_state_set_long(), game_state_set_word(), game_state_bit_set(), bank_log_transaction(), game_noop_hook(), save_noop_hook();
+VOID snd_enable(), ship_repair_heal_reset();
+VOID tw_setcursor();
+VOID save_save_game(), save_load_game();
 LONG dlgrun();
-BYTE *game_state_ptr();
-BYTE confirm();
 VOID new_game();
-WORD Fread();
-LONG Fseek();
 
 VOID sndtoggle()
 {

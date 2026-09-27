@@ -10,12 +10,13 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD mvslot;
 extern LONG mvfunc;
 extern WORD cliptop, cliplft, clipbot, cliprgt;
-LONG xbios();
-WORD svblvec(), scrhigh(), scrwide();
-VOID scalexy();
+WORD svblvec();
 
 WORD setvbl(slot, fn)
 WORD slot;

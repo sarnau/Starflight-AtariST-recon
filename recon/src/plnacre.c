@@ -18,13 +18,14 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "sys.h"
 extern UBYTE *acregrid;		/* D:932C, the 25 x 25 grid being generated */
 extern BYTE *acrecache;		/* D:C37A, 8 slots of 48 x 24 bytes */
 extern BYTE acrespread[];	/* D:2AA0 */
 
 WORD acremid();
 UBYTE acreset();
-VOID seedacre(), memmove_src2dest();
 VOID edgerow(), edgecol();
 
 VOID acrefrac(y, x, h, w, c0, c1, c2, c3, depth)

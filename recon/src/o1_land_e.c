@@ -10,8 +10,8 @@
  */
 #include "sf.h"
 
-extern WORD max(), abs();
-extern LONG sin_deg();
+#include "planet.h"
+#include "sys.h"
 extern LONG sintab[];		/* D:57DA sine of 0..90 degrees */
 
 LONG sin_deg(a)

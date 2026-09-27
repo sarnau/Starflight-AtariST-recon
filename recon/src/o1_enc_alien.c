@@ -13,6 +13,7 @@
  *   4952  enc_any_alien_alive     any alien slot 1..nalien alive
  */
 #include "enc.h"
+#include "snd.h"
 
 VOID enc_stagger_alien_actions()
 {

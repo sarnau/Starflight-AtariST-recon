@@ -13,7 +13,7 @@
  */
 #include "sf.h"
 
-extern VOID clprec();
+#include "gfx.h"
 
 VOID gfx_ellipse_plot4_a(x, y, cx, cy, yr, yl, xl, xr, top, bot, color)
 WORD x;

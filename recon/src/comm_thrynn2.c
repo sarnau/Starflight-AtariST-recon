@@ -12,6 +12,9 @@
 #include "sf.h"
 #include "comm.h"
 
+#include "cargo.h"
+#include "bridge.h"
+#include "sys.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2776 20 bytes (the format string, the "a"/"an" article and the "unit"/"units" plural suffix are one array in the
  * original, not three separate ones -- what used to be called thrynn_article and thrynn_price_suffix is just the tail
@@ -31,13 +34,8 @@ BYTE comm_thrynn2_pad = 0;
 
 extern UBYTE orbit_tries;		/* D:9324  also the index of the artifact offered */
 
-extern VOID cargo_select(), cargo_remove_cur();
-extern BYTE cargo_cur_type(), cargo_has_more(), cargo_cur_item(), cargo_next();
-extern BYTE *cargo_cur_name();
-extern WORD cargo_cur_value();
-extern WORD cargo_cur_volume();
 extern BYTE txt_is_vowel();
-extern WORD comm_thrynn_artifact_answer(), comm_thrynn_offer_buy_artifact();
+extern WORD comm_thrynn_artifact_answer();
 
 WORD comm_thrynn_offer_buy_artifact()
 {

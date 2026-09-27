@@ -10,14 +10,15 @@
  */
 #include "enc.h"
 
+#include "cargo.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 extern BYTE laser_deflect, enc_hyper;
-extern UBYTE gs_shield;
-extern BYTE shields_up, shield_off, in_nebula;
-extern WORD shield_energy, armor, crew_nav;
-extern UBYTE gsdata[];
-extern WORD rand(), cargo_hold_amount(), ship_damage_percent();
+extern BYTE shield_off;
+extern WORD crew_nav;
+extern WORD ship_damage_percent();
 extern BYTE inview();
-extern VOID tw_printf(), tw_reset_line_count(), game_state_set_word(), hidecoords();
 extern VOID combat_damage_hull(), combat_damage_engines(), combat_damage_sensors(), combat_damage_comm();
 extern VOID combat_damage_missile(), combat_damage_laser(), combat_damage_crew(), combat_damage_shield();
 extern VOID combat_hit_alien();

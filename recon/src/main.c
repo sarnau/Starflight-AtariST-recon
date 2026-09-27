@@ -11,14 +11,18 @@
  */
 #include "gs.h"
 
+#include "cargo.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
 
-VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), abtwait(), TLoad(), Tfree(), msgcur(), Tmouse(), moudraw();
-VOID sndstop(), systerm(), Pterm(), dlgterm(), grpterm();
+VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), msgcur();
+VOID dlgterm(), grpterm();
 VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
-VOID arena_init(), ovunload(), save_clear_state(), timers_clear(), cargo_init_holds(), encload(), setstate();
-VOID game_noop_hook(), save_noop_hook();
-WORD menu_options(), starport_main_loop(), bridge_main(), tv_handler();
+VOID arena_init(), ovunload(), timers_clear(), encload(), setstate();
+WORD starport_main_loop(), bridge_main(), tv_handler();
 
 WORD main(argc, argv)
 WORD argc;

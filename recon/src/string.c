@@ -13,7 +13,7 @@
  */
 #include "sf.h"
 
-VOID strcpy();
+#include "sys.h"
 
 VOID strcat(dst, src)
 BYTE *dst;

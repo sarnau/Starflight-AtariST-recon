@@ -19,6 +19,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2AAE 2 bytes */
 WORD msgdepth = 0;
@@ -49,11 +52,6 @@ extern WORD msgclr[5];
 extern BYTE msgbeepf;
 WORD msgtile;
 
-BYTE kbd_stat();
-WORD mouschk();
-WORD keyget(), tolower(), strlen();
-VOID setshow(), scalrel(), fillrec(), prntat(), bonk(), kbwait(), Tmouse(), abtwait(), unscale();
-WORD sprintf();
 
 VOID msgcur(g, t)
 WORD g, t;

@@ -17,23 +17,27 @@
  */
 #include "sf.h"
 
+#include "cargo.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "snd.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tvexit;			/* D:A13A */
 extern BYTE tvwalking;			/* D:A13E */
 extern WORD tvweapon;			/* D:6140 */
-extern UBYTE gsdata[];			/* D:A1CC */
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
-VOID timers_init(), TLoad(), Tfree(), Tmouse(), cargo_ui_set_view(), tv_get_pos(), setshow(), tw_printf(), loadblock();
-VOID tw_reset_line_count(), scrcopy(), abtwait(), dlgnew(), dlgadd(), dlgend(), dlgdraw(), tw_clear_nh(), fillrec();
-VOID sys_set_star_palette(), cargo_screen(), tw_init(), tw_set_rows(), tw_noop(), abort_enable(), planet_scan_init(), planet_set_scan_msg_flag();
-WORD menu_options(), dlgrun(), planet_get_word6();
-LONG timrd();
-VOID tv_activate(), cargo_transfer_specimens(), tv_select_default_weapon(), tv_enter_mode(), tv_update_embark_button();
+VOID loadblock();
+VOID sys_set_star_palette(), cargo_screen(), planet_scan_init();
+WORD dlgrun();
+VOID tv_activate(), cargo_transfer_specimens(), tv_select_default_weapon(), tv_enter_mode();
 VOID tv_zoom_out();
 VOID tv_zoom_in();
 VOID tv_request_options_menu();
 VOID tv_icon_key_button();
-VOID tv_embark_button();
 VOID tv_weapon_mode_enter();
 VOID tv_scan_mode_enter();
 VOID tv_look_mode_enter();

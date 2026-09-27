@@ -13,6 +13,10 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "snd.h"
+#include "txt.h"
 
 VOID bridge_switch_mode(mode)
 WORD mode;

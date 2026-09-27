@@ -13,10 +13,11 @@
  */
 #include "sf.h"
 
-extern LONG sin_deg(), cos_deg();
+#include "planet.h"
+#include "sys.h"
+extern LONG cos_deg();
 extern BYTE tri_front();
-extern WORD elev_color(), elev_level(), level_color(), max();
-extern VOID filltri(), line_pair(), land_cursor_hide(), land_project(), land_quad();
+extern VOID filltri(), line_pair(), land_project(), land_quad();
 
 extern LONG land_rot_hx, land_rot_hy, land_rot_vz, land_rot_dz, land_rot_vx, land_rot_dx, land_rot_vy, land_rot_dy, land_eye_dist;	/* D:9FD0 .. D:9FF0 */
 

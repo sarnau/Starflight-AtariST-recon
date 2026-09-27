@@ -12,11 +12,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "txt.h"
 extern WORD fllmask[], flrmask[];
 extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern BYTE ismono, iscolor, scrshow;
-WORD numplan();
-VOID scalexy(), mouhide(), moudraw(), setplan(), drwmove(), boxfill(), blkclr(), wrdfill();
+VOID boxfill(), blkclr(), wrdfill();
 
 VOID fillrec(y1, x1, y2, x2, colour)
 WORD y1;

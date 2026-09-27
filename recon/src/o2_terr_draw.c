@@ -8,12 +8,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE cellsize[3][2];		/* D:9120 */
 
-extern VOID setshow(), gfx_fill_cell(), planet_draw_block_borders(), planet_draw_objects(), planet_view_to_map();
-extern UBYTE *terrainptr();
-extern WORD elev_color();
+extern VOID planet_draw_block_borders();
 
 VOID planet_draw_view_rect(x, y, mx, my)
 WORD x, y;

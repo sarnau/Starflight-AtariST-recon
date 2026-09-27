@@ -22,6 +22,9 @@
  */
 #include "sf.h"
 
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2AD2 2 bytes */
 BYTE sndguard = 2;
@@ -60,13 +63,9 @@ BYTE *songbuf;
 struct hdr songhdr;
 UWORD songoff[1];
 
-VOID *alloc();
-LONG rhz200();
 WORD tim60s();
-WORD Fread();
-VOID Error(), strcpy(), addext(), fileproc(), sndnote(), snd_set_voice_mode(), snd_keyclick_off(), snd_mute_all();
-BYTE sndbusy();
-VOID sndstop(), sndstep(), start_song();
+VOID sndnote(), snd_set_voice_mode();
+VOID sndstep();
 
 LONG tempo2tick(n)
 UWORD n;

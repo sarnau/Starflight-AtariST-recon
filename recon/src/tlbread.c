@@ -13,6 +13,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 struct tlbh {
 	LONG tl_magic;
 	LONG tl_len;
@@ -23,12 +25,7 @@ struct tlbh tlbhdr[8];		/* D:C3D4 */
 LONG toffset[8][97];		/* D:C424 */
 extern WORD tcurgrp;
 
-WORD Fread();
-VOID Error(), memmove_src2dest();
-BYTE grpskip();
 WORD Thuffrd();
-BYTE grpappf();
-VOID *group_get_ptr();
 
 BYTE Tlbread(fd)
 WORD fd;

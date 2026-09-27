@@ -16,11 +16,10 @@
 #include "planet.h"
 #include "creature.h"
 
-VOID Error(), Tdraw(), Tnoclip(), scalexy(), fillrec(), mainview_clip(), tv_get_pos2();
-BYTE creature_box_more();
-WORD creature_box_from_xy();
-struct acreobj *creature_box_first(), *creature_record_next();
-struct species *creature_species_ptr();
+#include "gfx.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 
 #define YPOS(c)		(((c) - y0 + 1) * dy + sy0)
 #define XPOS(c)		(((c) - x0) * dx + sx0)

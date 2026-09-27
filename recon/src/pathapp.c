@@ -11,8 +11,7 @@
  */
 #include "sf.h"
 
-WORD strlen();
-VOID strcpy();
+#include "sys.h"
 
 VOID pathapp(dir, name)
 register char *dir;

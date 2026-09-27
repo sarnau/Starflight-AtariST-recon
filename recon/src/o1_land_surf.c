@@ -14,11 +14,13 @@
 #include "sf.h"
 #include "planet.h"
 
-extern VOID tw_printf(), scrcopy(), setshow(), scrflip(), Tmouse();
-extern VOID abort_enable(), tv_get_pos(), land_draw_latlong(), tw_clear(), tw_reset_line_count(), globedraw(), skyband(), altrange(), zoomin(), zoomout();
+#include "gfx.h"
+#include "snd.h"
+#include "tv.h"
+#include "txt.h"
+extern VOID land_draw_latlong(), globedraw(), skyband(), altrange(), zoomin(), zoomout();
 extern VOID descend(), ascend(), land_crash_message();
 extern BYTE land_check();
-extern LONG timrd();
 
 extern UBYTE *mapptr;			/* D:9FC4 */
 extern WORD backdrop;			/* D:9FCE */

@@ -112,13 +112,29 @@ extern BYTE al_state[];		/* D:D384 per slot: 1 fired its laser at the player, a 
 				   2 laser hit (drawn without jitter) */
 extern WORD target_slot;	/* D:D39E slot the player has locked, 0 none */
 
-WORD abs(), max();
 extern VOID combat_spawn_projectile(), enc_alien_face_player();
-extern WORD timer_fires();
 WORD combat_dist_to_player(), combat_laser_damage(), combat_missile_damage();
 BYTE enc_slot_alive(), enc_any_alien_alive();
 BYTE combat_dir_frame();
 WORD combat_cmp_sign();
 VOID combat_delete_projectile(), combat_shot_extend_target(), combat_shot_advance();
-LONG timrd();
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* o1_combat_hit.c */
+extern VOID combat_apply_hit();
+/* o1_enc_a.c */
+extern VOID enc_end();
+extern BYTE enc_fixed_row_orbit_match();
+/* o1_enc_alien.c */
+extern WORD enc_alien_size();
+/* o1_enc_c.c */
+extern BYTE enc_move_and_detect();
+/* o1_enc_d.c */
+extern WORD enc_ship_count(), enc_get_race();
+extern VOID enc_get_flags(), enc_print_motion_detected();
+/* o1_enc_e.c */
+extern VOID enc_create_ship(), enc_begin();
+/* o1_enc_view.c */
+extern VOID enc2scr();
+
 #endif

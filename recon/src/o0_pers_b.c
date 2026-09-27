@@ -18,16 +18,16 @@
 #include "sf.h"
 #include "gs.h"
 
+#include "dlgitem.h"
+#include "gfx.h"
+#include "port.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */
 extern WORD skillok[];		/* D:9DDC */
 
-WORD crew_race_stat(), strlen(), DLGet();
-LONG game_state_get_long();
-BYTE *game_state_ptr(), *crew_race_string();
-VOID prntat(), fillrec(), Tdraw(), DLItem();
-WORD pers_skill_cap();
-VOID pers_show_record();
+BYTE *crew_race_string();
 
 VOID pers_init_new_crew(item)
 WORD item;

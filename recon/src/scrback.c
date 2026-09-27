@@ -8,8 +8,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern BYTE scrshow;
-LONG xbios();
 
 BYTE scrback()
 {

@@ -18,6 +18,13 @@
  */
 #include "sf.h"
 
+#include "bridge.h"
+#include "cargo.h"
+#include "dlgitem.h"
+#include "gs.h"
+#include "planet.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
 BYTE flash_state = 0;
@@ -37,8 +44,11 @@ BYTE heat_level = 0;
 /* D:1065 1 bytes - counts 0..3 between the heat messages; w9 flag_1065 */
 BYTE heat_wait = 0;
 
-/* D:1066 2 bytes - side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel */
-BYTE panel_kind[2] = { 0, 0 };
+/* D:1066 1 byte - side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel */
+BYTE panel_kind = 0;
+
+/* D:1067 1 byte - alignment, never referenced */
+BYTE panel_kind_pad = 0;
 
 /* D:1068 2 bytes - comm action selected by the conversation menu entries (4 hail/distress 8 statement.. 9 posture 10 topic 11 yes/no); w9 word_1068 */
 WORD comm_kind = -1;
@@ -54,23 +64,13 @@ BYTE cargo_tv_ready = 0;
 
 extern BYTE alien_present;	/* D:9310 */
 extern BYTE bridge_from_surface;		/* D:9311 */
-extern BYTE cur_menu;		/* D:931A */
-extern BYTE panel_refresh;	/* D:930A */
 extern WORD panel_list_kind;	/* D:92F6 */
 extern WORD list_sel;		/* D:92F8 */
 extern WORD list_sel2;		/* D:92FA */
 extern UBYTE *tv_buf1;		/* D:9312 */
 extern UBYTE *tv_buf2;		/* D:9316 */
-extern UBYTE gsdata[];	/* D:A1CC */
-extern UBYTE gal_x, gal_y, planet_orbit;	/* D:A730, D:A731, D:AD25 */
 
-extern VOID *arena_alloc();
-extern VOID arena_reset(), cargo_init_buffers(), dlgeach(), memmove_src2dest(), tw_printf(), tw_reset_line_count();
-extern VOID bridge_set_station_title(), bridge_set_menu(), ship_repair_screen(), ship_repair_select_next(), ship_heal_screen(), ship_heal_select_next();
-extern VOID enc_clear_race(), sysinit_o1(), game_state_set_word(), kbtime();
-extern WORD comm_bridge_link_active();
-extern WORD sys_get_planet_num(), strlen();
-extern BYTE *game_state_ptr();
+extern VOID enc_clear_race();
 
 VOID ship_heat_reset()
 {
@@ -80,7 +80,7 @@ VOID ship_heat_reset()
 
 BYTE game_var_1066_is_zero()
 {
-	return panel_kind[0] == 0;
+	return panel_kind == 0;
 }
 
 VOID bridge_set_from_surface(v)
@@ -116,12 +116,12 @@ VOID cargo_tv_free()
 VOID bridge_set_panel_kind(v)
 BYTE v;
 {
-	panel_kind[0] = v;
+	panel_kind = v;
 }
 
 BYTE bridge_get_panel_kind()
 {
-	return panel_kind[0];
+	return panel_kind;
 }
 
 VOID ui_set_list_sel(v)
@@ -223,8 +223,8 @@ VOID bridge_station_engineer()
 {
 	bridge_set_station_title("Engineer", bridge_crew_name(3));
 	bridge_set_menu(6);
-	panel_refresh = panel_kind[0] == 0;
-	panel_kind[0] = 2;
+	panel_refresh = panel_kind == 0;
+	panel_kind = 2;
 	ship_repair_screen();
 	panel_list_kind = 0;
 	list_sel = -1;
@@ -247,8 +247,8 @@ VOID bridge_station_doctor()
 {
 	bridge_set_station_title("Doctor", bridge_crew_name(5));
 	bridge_set_menu(5);
-	panel_refresh = panel_kind[0] == 0;
-	panel_kind[0] = 1;
+	panel_refresh = panel_kind == 0;
+	panel_kind = 1;
 	ship_heal_screen();
 	panel_list_kind = 1;
 	list_sel = 0;

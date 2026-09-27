@@ -13,10 +13,11 @@
  */
 #include "sf.h"
 
-BYTE kbchk();
-LONG timrd();
-VOID play_song(), setshow(), Tdraw(), TPallette(), kbtime(), scrflip(), scrcopy(), idle_tick();
-VOID clrscrn(), prntat(), sndstop(), abtwait(), TLoad(), Tfree();
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
+VOID play_song();
 
 VOID ovl0_load_trigger()
 {

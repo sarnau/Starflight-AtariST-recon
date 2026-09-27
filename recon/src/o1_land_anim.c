@@ -13,10 +13,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "sys.h"
 extern VOID land_rotation(), land_grid(), land_mesh();
-extern VOID scrcopy(), setshow(), scrflip(), scrfcpy(), galcoords(), fillrec(), mainview_fill();
-extern WORD max(), elev_color(), land_atmosphere_color();
-extern WORD terrainat();
+extern VOID galcoords();
+extern WORD land_atmosphere_color();
 
 extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
 

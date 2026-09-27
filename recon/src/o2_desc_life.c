@@ -8,13 +8,12 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern BYTE *desctext;
 extern BYTE *nichetbl[];
 
-BYTE niche_test();
 WORD stricmp();
-VOID strcpy(), strcat(), memset(), tw_printf();
-VOID desc_append_separator(), desc_append_part(), desc_append_plural_s(), desc_append_count();
 
 VOID creature_print_life_summary(s)
 struct species *s;

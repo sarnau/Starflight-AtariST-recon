@@ -19,6 +19,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "sys.h"
 extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
 extern WORD acrewin[][2];		/* D:9126 9128 */
 extern BYTE scan_msg;			/* D:9147 */
@@ -27,12 +30,8 @@ extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE cellsize[3][2];		/* D:9120 */
 extern BYTE *acrecache;			/* D:C37A */
 
-extern WORD cmp3(), min();
-extern UBYTE *terrainptr();
 extern VOID planet_scanning_msg(), planet_load_diagonal(), planet_load_horizontal(), planet_load_vertical();
-extern VOID gfx_fill_cell(), planet_draw_objects(), setshow(), scrlrec();
 extern VOID planet_contour_vertical(), planet_contour_horizontal();
-extern WORD elev_color();
 
 VOID planet_scroll_window(dx, dy)
 WORD dx, dy;

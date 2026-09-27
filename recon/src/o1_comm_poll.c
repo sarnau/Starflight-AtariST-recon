@@ -9,12 +9,13 @@
  */
 #include "comm.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "txt.h"
 extern BYTE comm_just_hailed, comm_awaiting_statement, comm_awaiting_answer;
-extern WORD comm_reply_deadline;
-extern BYTE comm_link_ended(), comm_link_active(), comm_get_ended();
-extern WORD comm_hail(), comm_distress_call(), comm_send_hail(), comm_talk_menu_select(), comm_end(), timer_fires();
-extern VOID cm_update(), comm_end_if_comm_off(), comm_script_poll(), tickbeep(), comm_select_player_side(), comm_player_topic(), comm_player_answer();
-extern VOID Error();
+extern BYTE comm_link_ended();
+extern WORD comm_hail(), comm_distress_call(), comm_send_hail(), comm_talk_menu_select(), comm_end();
+extern VOID comm_script_poll(), comm_player_topic(), comm_player_answer();
 
 BYTE sub_mood[] = { 2, 8, 1 };
 

@@ -18,13 +18,14 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD acrewin[][2];	/* D:9126 */
 extern BYTE viewdim[3][2];		/* D:911A, per mode: acre extent */
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE *acrecache;			/* D:C37A */
 
-VOID Error(), acreblockw(), planet_populate_box();
-WORD min();
 
 VOID cachereset()
 {

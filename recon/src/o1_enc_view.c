@@ -11,7 +11,7 @@
 #include "sf.h"
 #include "enc.h"
 
-extern WORD min();
+#include "sys.h"
 
 VOID enc2scr(px, py)
 WORD *px, *py;

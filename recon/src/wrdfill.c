@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern UWORD nplanes, linewds;
-WORD *drwaddr();
 
 VOID wrdfill(ht, wide, word)
 register WORD ht;

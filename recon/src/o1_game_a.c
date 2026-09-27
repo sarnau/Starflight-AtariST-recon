@@ -9,14 +9,16 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern BYTE game_won;			/* D:AD41 */
-extern WORD game_time;			/* D:A46A */
 extern BYTE egg_fired;			/* D:BC41 */
-extern VOID bonk(), kbtime(), abtwait(), scrcopy(), setshow(), start_song(), TLoad(), Tfree(), Tdraw(), TPallette();
-extern VOID tw_printf(), tw_reset_line_count(), tw_more(), tw_clear(), tw_redraw_buffer(), game_state_set_word(), sys_flare_flash();
-extern BYTE kbchk(), artifact_get_egg_armed();
-extern WORD sys_get_planet_num();
-extern LONG timrd();
+extern VOID sys_flare_flash();
+extern BYTE artifact_get_egg_armed();
 
 VOID game_victory_message()
 {

@@ -19,11 +19,9 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern UBYTE gsdata[];	/* D:A1CC, 0x1C00 bytes */
 
-extern WORD Fread(), Fwrite(), min(), max();
-extern VOID memset(), memmove_src2dest(), strcpy(), fileproc();
-extern WORD sprintf();
 
 VOID save_clear_state()
 {

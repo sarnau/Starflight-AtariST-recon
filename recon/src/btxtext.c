@@ -11,6 +11,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 typedef struct {
 	LONG th_magic;
 	LONG th_reserved;
@@ -18,8 +20,6 @@ typedef struct {
 	WORD th_count;
 } TEXTHDR;
 
-extern VOID Error(), memmove_src2dest();
-extern VOID *group_get_ptr();
 
 VOID btx_text(group, id, buf)
 WORD group;

@@ -21,17 +21,16 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "sys.h"
+#include "txt.h"
 extern UBYTE gsdata[];			/* D:A1CC */
 WORD terrain_cost = 50;			/* D:9118 (initialised) */
 extern WORD tv_fuel;			/* D:A17A */
 extern BYTE on_foot;			/* D:A178 */
 extern WORD tv_x, tv_y, shipmx, shipmy;	/* D:BEA2 BEA4 BEA6 BEA8 */
 
-extern WORD weather_get_efficiency(), terrainat(), min(), max(), abs();
-extern BYTE weather_is_calm();
-extern LONG _lmul();
-extern WORD lib_isqrt_long();
-extern VOID prntat();
+extern WORD weather_get_efficiency();
 
 WORD tv_fuel_get()
 {

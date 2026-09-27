@@ -16,18 +16,14 @@
 #include "sf.h"
 #include "enc.h"
 
+#include "gs.h"
+#include "sys.h"
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
-extern UBYTE gal_x;			/* D:A730 */
-extern UBYTE gal_y;			/* D:A731 */
-extern UBYTE planet_orbit;			/* D:AD25 */
-extern UBYTE gs_shield;		/* D:A1D2 */
-extern WORD shield_energy;		/* D:A734 */
 extern BYTE shield_off;		/* D:BC2D */
-extern VOID comm_finish(), enc_clear_combat_state(), bridgedirty_clear(), game_state_set_word();
-extern WORD enc_get_race(), rand();
+extern VOID comm_finish(), enc_clear_combat_state(), bridgedirty_clear();
 
 VOID enc_clear_race(what)
 WORD what;

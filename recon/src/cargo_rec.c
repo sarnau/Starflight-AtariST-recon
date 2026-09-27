@@ -24,9 +24,7 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern WORD artifact_attr();	/* item, attribute */
-extern WORD mineral_price();	/* item, 0 (C:2914) */
-extern VOID cargo_select();
+#include "gs.h"
 
 BYTE cargo_cur_type()
 {

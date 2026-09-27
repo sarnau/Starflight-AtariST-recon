@@ -11,8 +11,9 @@
 #include "sf.h"
 #include "gs.h"
 
-VOID bank_apply_interest(), screen_title(), prntat(), fillrec(), date_decode(), palette_reset(), msgfront(), kbwait(), msgclose();
-LONG game_state_get_long();
+#include "gfx.h"
+#include "txt.h"
+VOID bank_apply_interest();
 
 BYTE *banktype[] = {
 	"", "Personnel..........", "Game Purchase......", "Ship Configuration.",

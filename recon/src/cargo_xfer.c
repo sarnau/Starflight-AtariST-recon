@@ -14,19 +14,19 @@
  */
 #include "sf.h"
 
+#include "bridge.h"
+#include "cargo.h"
+#include "creature.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
 extern BYTE cargo_active;	/* D:92BA  cargo screen open (==2) */
 extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
-extern BYTE cargo_action;	/* D:BEA0  the button action code */
-extern WORD game_time;		/* D:A46A  the date (gamestate+0x29e); the "quantity" of a message record */
 
-extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_tv_has_specimen(), game_var_1066_is_zero();
-extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_cur_shape(), cargo_cur_value();
-extern VOID cargo_remove_cur(), cargo_remove_volume(), cargo_select(), cargo_move_record(), cargo_msg_no_room_hold();
-extern BYTE cargo_add();
-extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_capture_failed(), cargo_get_cursor();
-extern VOID tv_get_pos(), planet_add_object(), planet_del_object(), Error();
-extern WORD creature_box_from_xy();
-extern VOID cargo_ui_select_pane(), cargo_ui_drop_item(), bridge_draw_status_values(), cargo_tv_print_percent_full(), cargo_ui_redraw();
+extern BYTE cargo_tv_has_specimen(), game_var_1066_is_zero();
+extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_capture_failed();
+extern VOID planet_del_object();
+extern VOID cargo_ui_drop_item();
 
 VOID cargo_xfer_to_inv2()
 {

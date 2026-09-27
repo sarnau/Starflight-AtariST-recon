@@ -19,6 +19,13 @@
  */
 #include "sf.h"
 
+#include "bridge.h"
+#include "cargo.h"
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5218 14 bytes */
 WORD comp_item[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
@@ -29,23 +36,13 @@ LONG repair_next = 0;
 /* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
 BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
 
-extern UBYTE gsdata[];			/* D:A1CC */
 extern WORD comp_item[];		/* D:5218 */
 extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */
 extern WORD repair_target;		/* D:5214 */
 extern LONG repair_next;		/* D:5226 */
 extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
-extern LONG timrd();
-extern VOID scrcopy(), setshow(), scrflip(), Tdraw(), txtfgbg(), txtpos(), txtprnt(), prntat(), fillrec(), tw_printf();
-extern VOID tw_clear(), bridge_set_panel_kind(), ui_set_list_sel(), cargo_remove_volume();
-extern BYTE cargo_find();
-extern WORD ui_get_list_sel(), bridge_get_panel_list_kind(), cargo_hold_amount(), strlen(), rand(), max();
-extern BYTE confirm();
-extern BYTE *mineral_name();
-extern VOID ship_print_component_status(), ship_print_crew_status();
-extern BYTE ship_any_component_damaged();
-extern BYTE *ship_component_name();
-extern WORD ship_component_eff_offset(), ship_engineer_skill();
+extern WORD bridge_get_panel_list_kind();
+extern WORD ship_engineer_skill();
 extern BYTE ship_repair_use_material();
 
 VOID ship_repair_screen()

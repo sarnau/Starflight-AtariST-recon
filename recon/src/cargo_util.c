@@ -11,11 +11,12 @@
  */
 #include "sf.h"
 
-extern UBYTE gs_pods;			/* D:A1DA  cargo pods */
+#include "artifact.h"
+#include "bridge.h"
+#include "cargo.h"
+#include "sys.h"
 extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
-extern WORD toupper(), cargo_used_volume(), cargo_hold_amount();
-extern VOID cargo_remove_cur(), artifact_table_rewind(), artifact_table_add(), bridge_draw_status_values();
 
 WORD cargo_free_space()
 {

@@ -16,9 +16,10 @@
  */
 #include "creature.h"
 
+#include "sys.h"
 extern struct planet *curplanet;
-extern WORD rand2(), stricmp(), min(), max();
-extern BYTE niche_test(), creature_pick_weapon_part(), creature_pick_body_part(), creature_part_needs_no_s();
+extern WORD stricmp();
+extern BYTE creature_pick_weapon_part(), creature_pick_body_part();
 
 VOID pick_weapon_organ(sp)
 struct species *sp;

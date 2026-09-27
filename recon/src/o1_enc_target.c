@@ -14,9 +14,9 @@
 #include "sf.h"
 #include "enc.h"
 
-extern VOID mainview_clip(), fillrec(), scrfull(), moudef(), enc2scr(), unscale(), abtwait();
-extern BYTE kbd_stat();
-extern WORD keyget(), mouschk();
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern VOID cross();
 
 WORD square(n)

@@ -10,8 +10,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern UWORD nplanes, linewds;
-BYTE *drwbyte();
 
 VOID bltbmsk(image, mask, high, wide, skip)
 register char *image;

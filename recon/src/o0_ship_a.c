@@ -18,12 +18,13 @@
 #include "dlgitem.h"
 #include "gs.h"
 
+#include "cargo.h"
+#include "gfx.h"
+#include "port.h"
+#include "txt.h"
 extern BYTE shipbuying;		/* D:9DE8 */
 
-WORD DLGet(), cargo_free_ship_hold();
-LONG game_state_get_long();
-VOID dlgnew(), dlgadd(), prntat(), fillrec(), DLItem();
-VOID ship_show_prices(), ship_transaction();
+VOID ship_transaction();
 
 VOID ship_parts_dialog(label)
 BYTE *label;

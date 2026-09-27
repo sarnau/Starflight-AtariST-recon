@@ -10,9 +10,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern BYTE *scrdraw, *scralt;
 extern BYTE scrshow;
-VOID mouhide(), mourimg(), moudraw(), copylines();
+VOID copylines();
 
 VOID scrcopy()
 {

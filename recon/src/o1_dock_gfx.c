@@ -15,6 +15,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD st[];		/* D:9FF4 the streak table */
 extern WORD warpspread;		/* D:A0B4 */
 extern WORD warplimit;		/* D:A0B6 */
@@ -24,10 +28,6 @@ extern WORD wtop, wbot;		/* D:A0BE, D:A0C0 */
 extern WORD wcx, wcy;		/* D:A0C2, D:A0C4  its centre */
 extern BYTE in_nebula;		/* D:AD36 */
 
-extern WORD rand();
-extern LONG timrd();
-extern VOID scrcopy(), setshow(), scrflip(), scrfull(), fillrec(), mainview_fill(), sndfrq(), snd_mute_all(), Tdraw(), Tmouse(), ticwait();
-extern VOID mainview_clip();
 
 VOID streakinit(i)
 WORD i;

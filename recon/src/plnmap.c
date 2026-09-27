@@ -14,13 +14,13 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "sys.h"
 extern UBYTE elevmap[];		/* D:BEB2, 48 x 24 */
 extern WORD planseed;		/* D:932A */
 
-VOID lsrand(), select_palette(), memset(), fileproc(), fractal();
-UWORD lrand();
-WORD lrange(), Fread();
-UBYTE midcell(), setcell();
+VOID fractal();
+UBYTE setcell();
 
 BYTE earthchk(fh)
 WORD fh;

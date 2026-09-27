@@ -12,11 +12,9 @@
  */
 #include "sf.h"
 
-BYTE kbstat(), mouchk(), joychk(), sndbusy();
-WORD getmous();
-WORD kbget();
-VOID idle_tick();
-LONG timrd();
+#include "gfx.h"
+#include "snd.h"
+BYTE mouchk(), joychk();
 
 BYTE kbchk()
 {

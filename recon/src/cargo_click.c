@@ -14,10 +14,10 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID cargo_select(), cargo_get_cursor(), cargo_set_cursor(), cargo_ui_next_item(), cargo_ui_draw_row(), cargo_ui_unhilite();
-extern VOID cargo_ui_draw_buttons(), cargo_ui_action(), trade_buy(), trade_sell(), trade_scan_artifact();
-extern VOID moupos(), unscale(), txtpos(), DLItem();
-extern BYTE cargo_find(), cargo_cur_item();
+#include "dlgitem.h"
+#include "gfx.h"
+#include "txt.h"
+extern VOID trade_buy(), trade_sell(), trade_scan_artifact();
 
 VOID cargo_ui_click(dbl)
 BYTE dbl;

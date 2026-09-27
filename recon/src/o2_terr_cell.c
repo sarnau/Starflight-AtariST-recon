@@ -22,6 +22,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
 extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
 extern BYTE viewmode;			/* D:C37E zoom level 0..2 */
 extern BYTE marker_hidden;		/* D:D422 */
@@ -38,8 +40,6 @@ BYTE scan_msg = -1;			/* D:9147 show "Scanning new terrain ..." (used by o2_terr
 WORD box_x = -1;			/* D:9148 view cell of the cursor box drawn last, -1 = none (o2_terr_mark) */
 WORD box_y = -1;			/* D:914A */
 
-extern WORD terrainat();
-extern VOID unscale();
 
 BYTE planet_cell_is_land(x, y)
 WORD x, y;

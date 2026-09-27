@@ -19,15 +19,14 @@
  */
 #include "sf.h"
 
-extern UBYTE gsdata[];			/* D:A1CC */
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD heal_rate;			/* D:A176 */
 
 WORD injured[7] = { -1, -1, -1, -1, -1, -1 };	/* D:910A; the seventh word (D:9116) is 0 and never used */
 
-extern WORD rand(), max();
-extern BYTE *game_state_ptr();
 extern WORD crew_draw_vitality_value();
-extern VOID tw_reset_line_count(), tw_printf(), over_set();
 
 WORD crew_random_slot_offset()
 {

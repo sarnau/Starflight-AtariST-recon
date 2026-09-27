@@ -20,12 +20,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
 extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern WORD splitrows;
 
-WORD pixshft(), numplan(), max();
-BYTE scrback();
-VOID mouhide(), moudraw(), setplan(), drwmove(), rleplot();
+VOID rleplot();
 VOID Tplane(), Trle();
 BYTE *Tdim();
 

@@ -13,6 +13,12 @@
  */
 #include "sf.h"
 
+#include "cargo.h"
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
 extern BYTE on_foot;			/* D:A178 */
 extern BYTE viewmode;			/* D:C37E */
@@ -20,16 +26,11 @@ extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE marker_hidden;		/* D:D422 */
 extern BYTE pickup_busy;		/* D:D42C */
 
-extern BYTE tv_autopickup_get(), cargo_cur_item(), cargo_has_more(), tv_draw_energy_gauge();
-extern WORD minerals_pickup_at_cell(), cargo_xfer_take_surface(), cargo_free_tv(), cargo_free_ship_hold();
-extern char *mineral_name();
-extern VOID tw_printf(), cargo_select(), cargo_tv_print_percent_full(), cargo_remove_cur();
-extern VOID scrcopy(), setshow(), scrflip(), timer_event();
-extern VOID planet_draw_view_rect(), planet_redraw_after_scroll(), tv_draw_center_marker();
+extern WORD minerals_pickup_at_cell(), cargo_xfer_take_surface();
+extern VOID planet_redraw_after_scroll();
 extern BYTE planet_move_center();
-extern VOID tv_draw_coordinates(), tv_fuel_consume_move(), tv_calc_terrain_cost(), tv_out_of_fuel();
+extern VOID tv_fuel_consume_move();
 extern BYTE planet_dir_to_delta();
-extern VOID minerals_autopickup_run();
 
 BYTE planet_dir_to_delta(cmd, pdx, pdy)
 WORD cmd;

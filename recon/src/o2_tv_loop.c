@@ -13,6 +13,12 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "snd.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tvmode;			/* D:A13C */
 extern WORD tvexit;			/* D:A13A */
 extern BYTE tvwalking;			/* D:A13E */
@@ -23,20 +29,14 @@ extern BYTE tvatship;			/* D:613B */
 extern BYTE tvshot;			/* D:6142 */
 extern LONG tmr0c92;			/* D:0C92  (timers, resident) */
 
-LONG timrd();
-VOID DLItem(), dlgeach(), setshow();
-WORD dlghit();
-BYTE mouclik();
 WORD moubutn();
-BYTE timer_poll(), over_get();
-WORD hour_changed();
+BYTE over_get();
 WORD clock_tick();
-BYTE tv_at_ship(), tv_move_step();
 WORD creature_ai_tick_neighbourhood();
-VOID tw_reset_line_count(), sys_star_flare_kills_ship(), tv_get_pos(), tv_get_pos2();
-VOID planet_calc_neighbour_acres(), tv_resolve_shot_at_target(), tv_flash_special_objects(), planet_dir_vector();
-BYTE tv_is_targeting_mode(), tv_draw_status_values();
-VOID tv_out_of_fuel(), tv_update_embark_button(), tv_cursor_update(), nullproc_o2(), weather_tick();
+VOID sys_star_flare_kills_ship();
+VOID tv_resolve_shot_at_target(), tv_flash_special_objects();
+BYTE tv_draw_status_values();
+VOID tv_cursor_update(), nullproc_o2(), weather_tick();
 
 VOID tv_click_to_direction()
 {

@@ -12,7 +12,7 @@
  */
 #include "sf.h"
 
-extern WORD abs();
+#include "sys.h"
 
 VOID gfx_edge_trace(side, span, p1, p2, first)
 BYTE side;

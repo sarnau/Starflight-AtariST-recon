@@ -16,8 +16,8 @@
  */
 #include "sf.h"
 
-VOID strcpy(), strcat(), appendsep();
-BYTE *strchr(), *basename(), haspath();
+#include "sys.h"
+BYTE *basename(), haspath();
 
 VOID getdir(path, dest)
 BYTE *path;

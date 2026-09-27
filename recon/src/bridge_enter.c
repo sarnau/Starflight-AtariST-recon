@@ -12,6 +12,10 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 
 extern VOID orbitdraw();
 

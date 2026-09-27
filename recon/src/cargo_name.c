@@ -10,13 +10,9 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern BYTE *mineral_name();	/* C:28FA */
-extern BYTE *artifact_name();	/* C:2C6E */
-extern VOID date_decode();	/* C:12A2 game_date_decode: day number -> year, month, day */
-extern BYTE cargo_cur_type(), cargo_cur_item();
-extern WORD cargo_cur_shape();
+#include "gs.h"
+#include "sys.h"
 extern BYTE *creature_type_name();
-extern WORD sprintf();
 extern BYTE cargo_datebuf[];	/* D:9284 */
 
 BYTE *cargo_cur_name()

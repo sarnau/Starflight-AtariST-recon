@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern VOID land_patch(), gfx_fill_quad_v();
-extern WORD check_abort();
 extern UBYTE land_tab9[9][9];	/* D:575C 9 x 9 projected corner table */
 extern UBYTE land_row9[];	/* D:57AD 9 projected row positions */
 

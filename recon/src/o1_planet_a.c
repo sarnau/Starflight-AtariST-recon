@@ -17,23 +17,15 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "gs.h"
+#include "hyper.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:4F34 2 bytes */
 WORD fuel_tenths = 0;
 
 extern struct planet *curplanet;	/* D:A1AC */
-extern UBYTE gal_x;			/* D:A730 */
-extern UBYTE gal_y;			/* D:A731 */
-extern UBYTE planet_orbit;			/* D:AD25 */
 extern BYTE colony_free;		/* D:A737 */
-extern WORD game_time;			/* D:A46A */
-extern BYTE *game_state_ptr();
-extern LONG game_state_get_long();
-extern WORD game_state_bit_test();
-extern VOID game_state_set_long(), bank_log_transaction(), tw_clear(), tw_printf();
-extern BYTE tw_input();
-extern VOID hyper_star_iter_first(), hyper_star_next_planet();
-extern BYTE hyper_star_iter_valid(), confirm();
 extern VOID planet_rate_colonization();
 
 WORD planet_global_index(a, b, c)

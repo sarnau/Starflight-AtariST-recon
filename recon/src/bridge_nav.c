@@ -14,6 +14,11 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "cargo.h"
+#include "dlgitem.h"
+#include "enc.h"
+#include "gfx.h"
+#include "txt.h"
 
 VOID bridge_cmd_raise_shield()
 {

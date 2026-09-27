@@ -11,10 +11,9 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern char fontdat[];
 extern BYTE fontext;
-WORD Fread();
-VOID strcpy(), addext(), fileproc();
 
 BYTE rdfont(fhandle)
 WORD fhandle;

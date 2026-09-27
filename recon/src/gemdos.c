@@ -21,11 +21,11 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern LONG ldr_freemem;
 extern BYTE *allocTop;
 
-LONG gemdos();
-VOID strcpy(), strupper(), ldr_return();
+VOID strupper(), ldr_return();
 BYTE *get_BSS_top();
 
 VOID Pterm(retcode)

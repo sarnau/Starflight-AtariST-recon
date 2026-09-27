@@ -8,12 +8,11 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern BYTE *scrdraw, *scralt;
 extern WORD scrpal[];
 extern WORD scrrez;
 extern BYTE scrgem;
-LONG xbios();
-VOID memset();
 
 VOID screxit()
 {

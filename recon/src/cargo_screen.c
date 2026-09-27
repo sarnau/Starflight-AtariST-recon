@@ -19,34 +19,24 @@
  */
 #include "sf.h"
 
+#include "cargo.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
 extern BYTE cargo_active;	/* D:92BA */
-extern BYTE cargo_action;	/* D:BEA0 */
-extern WORD cargo_top, cargo_bot, cargo_left, cargo_right, cargo_y3;	/* D:92C0.. */
-extern WORD cargo_row;		/* D:92B2 */
-extern WORD cargo_cols;		/* D:92BE */
-extern BYTE cargo_dlgmode;		/* D:1057 */
-extern BYTE cargo_flag1056;	/* D:1056 */
-extern WORD cargo_hilrow;		/* D:105A */
-extern UBYTE gs_sub;		/* D:A1CD */
 
-extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_has_more(), debristo();
-extern WORD cargo_cur_value();
-extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), abs(), confirm_at();
-extern LONG game_state_get_long();
-extern WORD game_state_bit_test();
+extern BYTE debristo();
 extern BYTE cargo_ui_run_dialog();
-extern VOID cargo_select(), cargo_remove_cur(), cargo_remove_volume(), cargo_msg_no_room_hold();
-extern BYTE cargo_add();
-extern VOID cargo_ui_select_pane(), cargo_ui_redraw(), cargo_ui_read_item(), cargo_ui_click(), cargo_ui_page(), cargo_ui_action();
-extern VOID cargo_ui_unhilite(), cargo_ui_draw_buttons(), cargo_ui_set_mode();
+extern VOID cargo_ui_read_item(), cargo_ui_page();
+extern VOID cargo_ui_set_mode();
 extern VOID cargo_ui_layout_depot(), cargo_ui_layout_columns(), cargo_ui_layout_transfer();
-extern VOID trade_msg_insufficient_funds(), game_state_set_long(), game_state_bit_set();
-extern VOID setshow(), txtpos(), fillrec(), prntat(), kbwait(), txtfgbg(), scrflip(), scrcopy(), Tdraw(), msgclose();
-extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach();
+extern VOID trade_msg_insufficient_funds();
 extern WORD dlgrun();
-extern VOID tw_set_rows(), tw_clear(), tw_clear_nh(), debrisfrom();
+extern VOID debrisfrom();
 
 VOID artifact_set_egg_armed(v)
 BYTE v;

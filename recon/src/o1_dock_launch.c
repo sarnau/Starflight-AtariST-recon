@@ -18,16 +18,17 @@
  */
 #include "sf.h"
 
+#include "dlgitem.h"
+#include "gfx.h"
+#include "planet.h"
+#include "port.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD warpspread, warplimit, warprange, wleft, wright, wtop, wbot, wcx, wcy;
 extern BYTE enc_visible;		/* D:AD22 */
 
-extern VOID TLoad(), TPallette(), Tdraw(), Tnoclip(), Tfree(), scalexy(), tw_printf(), tw_clear(), setshow(), scrcopy(), scrflip();
-extern VOID scrfull(), mainview_fill(), land_starfield(), sndfrq(), snd_mute_all(), idle_tick(), kbtime(), mainview_clip();
-extern WORD dlghit();
-extern VOID streakinitb(), streakstep(), pulses(), warpfx();
-extern LONG timrd();
-extern WORD rand();
-extern BYTE seccheck();
+extern VOID streakinitb(), streakstep(), pulses();
 extern VOID streakview2(), doorsclosed();
 
 VOID dockanim()

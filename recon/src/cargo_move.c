@@ -12,8 +12,6 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID cargo_get_cursor(), cargo_set_cursor(), cargo_select(), cargo_remove_cur();
-extern BYTE cargo_add();
 
 VOID cargo_move_record(from, to, type, item)
 BYTE from, to, type, item;

@@ -16,11 +16,11 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 ULONG snd_size;
 char *snd_data;
 BYTE snd_period;
 extern char sndtab[];
-LONG xbios();
 
 VOID snd_playback()
 {

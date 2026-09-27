@@ -19,6 +19,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:0CAA 4 bytes - tick of the last scroll step in tw_newline */
 LONG lasttick = 0;
@@ -32,11 +36,7 @@ extern BYTE linebuf[];		/* D:917A 6 x 39 */
 extern WORD twlines;		/* D:9264 */
 extern LONG lasttick;		/* D:0CAA */
 
-BYTE scrback();
-VOID setshow(), fillrec(), prntat(), memset(), memmove_src2dest(), tw_more(), tw_newline(), tw_check_more();
-VOID tw_redraw_line(), tw_buf_clear_from(), scrlrec(), idle_tick();
-LONG timrd();
-WORD min();
+VOID tw_redraw_line();
 
 VOID tw_reset_line_count()
 {

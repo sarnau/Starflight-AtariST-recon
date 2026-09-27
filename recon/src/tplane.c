@@ -16,10 +16,8 @@
  */
 #include "sf.h"
 
-BYTE scrback();
-WORD pixshft();
-VOID mouhide(), setplan(), drwmove(), blt_copy(), blt_mask(), bltbcpy(), bltbmsk();
-VOID moudraw();
+#include "gfx.h"
+VOID blt_copy(), blt_mask(), bltbcpy(), bltbmsk();
 BYTE *unrle();
 VOID toplane();
 

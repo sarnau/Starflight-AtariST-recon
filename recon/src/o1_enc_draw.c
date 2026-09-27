@@ -17,16 +17,16 @@
 #include "sf.h"
 #include "enc.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */
 BYTE blinktog = -1;
 
 extern BYTE blinktog;		/* D:5E58 */
 
-extern VOID scalexy(), fillrec(), drwline();
-extern BYTE Tblit();
-extern WORD rand();
-extern VOID enc2scr(), stepdir(), alienspr(), shipblink();
+extern VOID stepdir(), alienspr(), shipblink();
 
 VOID shipblink()
 {

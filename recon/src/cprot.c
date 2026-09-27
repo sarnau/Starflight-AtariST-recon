@@ -11,7 +11,7 @@
  */
 #include "sf.h"
 
-LONG xbios();
+#include "sys.h"
 VOID conout();
 
 LONG Random()

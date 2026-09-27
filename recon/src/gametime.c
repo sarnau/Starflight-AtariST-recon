@@ -26,6 +26,9 @@
  */
 #include "sf.h"
 
+#include "gs.h"
+#include "snd.h"
+#include "tv.h"
 /* data moved here from the data-only modules of the relink */
 /* D:0C92 4 bytes - timer stamp of tv_tick_delay_elapsed (w7 tmr0c92 */
 LONG tmr0c92 = 0;
@@ -65,15 +68,11 @@ extern WORD cntA, cntB;		/* D:0CA2, D:0CA4 event counters */
 extern WORD periodA, periodB;	/* D:9152, D:9154 */
 extern WORD limitA, limitB;	/* D:9156, D:9158 */
 extern LONG deadA, deadB;	/* D:0C9A, D:0C9E */
-extern WORD game_time;		/* D:A46A GS+0x29E game date */
 extern WORD enddate;		/* D:AEC0 */
 extern WORD bank_date;		/* D:A72E */
-extern UBYTE clock_hour;		/* D:AD23 */
 
-LONG timrd();
-VOID game_state_set_word(), ship_fuel_tick(), date_advance();
-WORD sys_get_flare_date(), enc_get_saved_mode();
-BYTE timer_poll();
+VOID ship_fuel_tick(), date_advance();
+WORD enc_get_saved_mode();
 
 VOID timers_clear()
 {

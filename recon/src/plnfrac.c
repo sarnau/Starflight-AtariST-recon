@@ -13,12 +13,10 @@
  */
 #include "sf.h"
 
+#include "planet.h"
 extern UBYTE elevmap[];		/* D:BEB2, 48 x 24 */
 extern BYTE spread[];		/* D:2A96 */
 
-UWORD lrand();
-WORD lrange();
-UBYTE midcell();
 
 UBYTE setcell(p, v)
 register UBYTE *p;

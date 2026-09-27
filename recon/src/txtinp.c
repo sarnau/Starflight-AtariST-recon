@@ -16,14 +16,13 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD msgdepth;
 extern WORD msgy[], msgx[], msgclr[];
 
-BYTE kbd_stat();
-WORD keyget(), mouschk(), strlen(), abs(), atoi();
-LONG timrd();
-VOID mourest(), moudraw(), setshow(), scalrel(), fillrec(), prntat(), bonk();
-WORD sprintf();
 
 BYTE inpline(prompt, buf, max, xoff)
 BYTE *prompt;

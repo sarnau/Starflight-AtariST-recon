@@ -62,4 +62,40 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define gs_sunstable	GSB(0xb75)	/* sun-stable event: pays 500,000 MU once */
 #define GS_EVAL		0xb76		/* 10 planet evaluation records (struct plog) */
 #define GS_EVALDONE	0xc8e		/* bit array: planets already evaluated */
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* crew_bank.c */
+extern VOID bank_log_transaction();
+/* crew_skill.c */
+extern BYTE crew_fill_vacant_posts();
+/* game_vars.c */
+extern VOID bridge_set_panel_kind(), ui_set_list_sel(), enc_set_alien_present(), bridge_station_captain(),
+	bridge_station_science(), bridge_station_navigator(), bridge_station_engineer(), bridge_station_comm(), bridge_station_doctor();
+extern WORD ui_get_list_sel();
+/* gamecore.c */
+extern LONG stamp_get();
+extern VOID panelfill(), hidecoords();
+extern WORD shipmass(), shipaccel();
+/* gametime.c */
+extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode();
+extern WORD timer_fires(), hour_changed();
+extern LONG timer_remaining();
+extern BYTE timer_poll();
+/* menu.c */
+extern WORD menu_options();
+/* names.c */
+extern WORD crew_race_stat(), mineral_price(), artifact_attr();
+extern BYTE *mineral_name(), *artifact_name();
+/* o2_crew_heal.c */
+extern WORD crew_random_slot_offset();
+extern VOID crew_check_all_dead();
+/* o2_crew_vitality.c */
+extern VOID crew_draw_vitality_panel();
+/* save_state.c */
+extern VOID save_clear_state(), save_noop_hook(), game_state_set_string(), game_state_set_long(), game_state_set_word(),
+	game_state_bit_set(), game_state_byte_add();
+extern BYTE *game_state_ptr();
+extern LONG game_state_get_long();
+extern WORD game_state_bit_test();
+
 #endif

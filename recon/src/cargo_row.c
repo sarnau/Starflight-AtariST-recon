@@ -14,6 +14,9 @@
 #include "sf.h"
 #include "cargo.h"
 
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:100E 12 bytes */
 BYTE cargo_invtab[][2] = {
@@ -25,11 +28,7 @@ BYTE cargo_invtab[][2] = {
 	{ 4, 3 }
 };
 
-extern VOID txtfgbg(), txtpos(), txtprnt();
-extern BYTE cargo_cur_type(), cargo_cur_item();
-extern BYTE *cargo_type_name(), *cargo_cur_name();
-extern WORD cargo_cur_volume(), game_state_bit_test();
-extern WORD cargo_cur_value();
+extern BYTE *cargo_type_name();
 extern BYTE cargo_invtab[][2];	/* D:100E [mode][list] -> invname index */
 extern BYTE *invname[];		/* D:0FFA */
 

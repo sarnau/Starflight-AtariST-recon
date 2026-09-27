@@ -18,13 +18,11 @@
 #include "sf.h"
 #include "planet.h"
 
-extern struct planet *curplanet;		/* D:A1AC */
-extern WORD game_time;			/* D:A46A */
+#include "bridge.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD enddate;		/* D:AEC0 */
-extern BYTE gs_dock;			/* D:AD37 */
-extern VOID tw_clear(), tw_printf(), tw_printf_sel(), tw_reset_line_count(), tw_more(), planet_print_gravity();
-extern BYTE crew_sci_skill_roll();
-extern WORD sys_get_flare_date(), startileget();
+extern WORD startileget();
 
 BYTE *surfname[] = { "crystalline", "gas", "liquid", "frozen", "molten", "rock" };
 

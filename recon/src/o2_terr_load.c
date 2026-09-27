@@ -15,14 +15,14 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern BYTE *acrecache;			/* D:C37A */
 extern BYTE scan_msg;			/* D:9147 */
 
-extern VOID Error(), memmove_src2dest(), setshow(), tw_reset_line_count(), tw_printf(), tw_redraw_buffer();
-extern LONG timrd();
-extern BYTE scrback();
-extern WORD planet_get_word6();
-extern VOID acreblockw(), planet_populate_box();
 
 VOID planet_copy_acre_block(a, b)
 WORD a, b;

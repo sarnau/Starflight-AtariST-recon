@@ -11,6 +11,7 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 struct tlbh {
 	LONG tl_magic;
 	LONG tl_len;
@@ -21,9 +22,6 @@ extern struct tlbh tlbhdr[8];
 extern LONG toffset[8][97];
 extern WORD tcurgrp;
 
-BYTE grpresrv();
-VOID *group_get_ptr();
-VOID fileproc(), addext(), strcpy(), memmove_src2dest();
 VOID Tconvgrp();
 BYTE Tlbread();
 

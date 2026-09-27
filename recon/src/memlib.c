@@ -12,7 +12,7 @@
  */
 #include "sf.h"
 
-WORD isdigit();
+#include "sys.h"
 
 WORD atoi(s)
 BYTE *s;

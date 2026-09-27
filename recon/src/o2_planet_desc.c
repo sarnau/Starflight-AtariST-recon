@@ -27,12 +27,10 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "txt.h"
 extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE *gasname[];		/* D:0D04 */
 
-VOID tw_printf(), planet_print_gravity();
-struct zenv *creature_class_aux_ptr();
-WORD planet_lat_zone();
 VOID weather_print_conditions();
 
 char *surfcolor[] = { "grey", "yellowish", "reddish", "brownish", "black" },

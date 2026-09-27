@@ -14,16 +14,16 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "artifact.h"
+#include "creature.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 extern UBYTE gal_x;			/* D:A730 */
 extern UBYTE gal_y;			/* D:A731 */
 extern UBYTE planet_orbit;			/* D:AD25 */
 
-VOID Error(), creature_record_delete(), artifact_table_rewind(), artifact_table_remove(), artifact_set_egg_prompt(), artifact_table_add(), artifact_black_egg_arm(), planet_redraw_cell_at();
-BYTE creature_box_more();
-WORD creature_box_from_xy();
-struct acreobj *creature_box_first(), *creature_record_next(), *creature_record_alloc();
-WORD min();
-BYTE tv_crew_in_vehicle();
+VOID artifact_table_remove(), artifact_set_egg_prompt(), artifact_black_egg_arm();
 
 BYTE planet_object_remove_exact(y, x, kind, qty)
 WORD y, x, kind, qty;

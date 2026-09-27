@@ -23,6 +23,8 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;
 /* ecology state (D:80D4..80E1, initialised data): species count, the two group counters, group sizes and numbers */
 WORD nspecies = 0;
@@ -33,10 +35,6 @@ WORD eco_consumer_groups = 0;
 WORD eco_consumer_group_size = 0;
 WORD eco_producer_group_size = 0;
 
-struct zlife *creature_class_ptr();
-struct zenv *creature_class_aux_ptr();
-WORD rand2();
-VOID Error();
 
 VOID eco_reset_levels()
 {

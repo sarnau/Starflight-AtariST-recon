@@ -11,11 +11,11 @@
  */
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;
 extern struct star *curstar;
-extern WORD rand2(), rand(), min(), max();
-extern VOID Error();
-extern BYTE niche_test(), star_spectral_index();
+extern BYTE star_spectral_index();
 
 VOID gen_size_class(sp)
 struct species *sp;

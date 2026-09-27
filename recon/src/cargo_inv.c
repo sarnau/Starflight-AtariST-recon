@@ -20,10 +20,9 @@
 #include "sf.h"
 #include "cargo.h"
 
+#include "gs.h"
+#include "sys.h"
 extern BYTE *creaturename[];
-extern UBYTE gs_pods;		/* D:A1DA number of cargo pods */
-extern BYTE *game_state_ptr();		/* C:6D08 pointer into the game state block */
-extern VOID memset();
 
 BYTE *creature_type_name(n)
 WORD n;

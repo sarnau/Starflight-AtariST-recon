@@ -11,12 +11,16 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 BYTE marker1 = 0x16;
 BYTE marker2 = 0x1b;
 
-VOID Tdraw(), setshow(), scrcopy(), scrflip(), Bell(), sndfrq(), snd_mute_all(), kbtime(), drwline();
-BYTE scrback(), planet_pixel_to_map_cell();
-VOID tw_reset_line_count(), timer_event(), tv_get_view_origin_px(), tv_fuel_consume_weapon(), planet_view_cell_to_pixel();
+VOID tv_get_view_origin_px(), tv_fuel_consume_weapon(), planet_view_cell_to_pixel();
 VOID tv_set_target_cell(), tv_set_shot_flags();
 
 VOID gfx_draw_object_icon(y, x, dy_, unused, mode, icon)

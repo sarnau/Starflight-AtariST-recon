@@ -10,11 +10,10 @@
  */
 #include "enc.h"
 
+#include "sys.h"
+#include "txt.h"
 extern struct vrec *vbuf;
 extern BYTE comm_aliens_armed, comm_aliens_shielded;
-extern WORD rand(), enc_get_race(), Fread();
-extern VOID *arena_alloc();
-extern VOID fileproc(), enc_get_flags(), enc_create_ship(), Error();
 
 WORD enc_read_vessel_records_cb(fh)
 WORD fh;

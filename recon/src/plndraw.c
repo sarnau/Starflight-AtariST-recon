@@ -16,6 +16,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "snd.h"
+#include "sys.h"
 extern UBYTE elevmap[];		/* D:BEB2 */
 extern BYTE *palrow;		/* D:9330 */
 extern WORD scalea;		/* D:9334 screen height */
@@ -24,10 +28,8 @@ extern WORD kbdx;		/* D:2A52 cursor key offset, columns */
 extern WORD kbdy;		/* D:2A54 cursor key offset, rows */
 LONG curtime;			/* D:9338 */
 
-VOID select_palette(), fillrec(), frame_v(), moupos();
-WORD min(), max();
-LONG timrd();
-LONG _lmul(), _ldiv();
+VOID frame_v();
+LONG _ldiv();
 
 VOID drawmap()
 {

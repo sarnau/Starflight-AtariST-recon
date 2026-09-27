@@ -12,10 +12,10 @@
 #include "sf.h"
 #include "hyper.h"
 
-extern WORD max(), min(), game_state_bit_test(), hyper_star_tile();
-extern VOID scrcopy(), scrflip(), setshow(), fillrec(), setclip(), scrfull(), drwline(), gfx_ellipse_v();
-extern BYTE Tblit();
-extern VOID prntat(), screen_title(), hyper_map_labels(), hyper_map_dialog(), hyper_map_frame(), hyper_map_view();
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
+extern VOID hyper_map_labels(), hyper_map_dialog(), hyper_map_frame();
 
 VOID hyper_show_map(px, py, mark)
 UBYTE px, py;

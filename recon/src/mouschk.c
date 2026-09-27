@@ -8,11 +8,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern WORD gmlpx, gmlpy, gmlrx, gmlry, gmldx, gmldy;
 extern WORD gmrpx, gmrpy, gmrrx, gmrry, gmrdx, gmrdy;
 extern BYTE gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl, gmclick;
-WORD mouscrx(), mouscry();
-VOID moupos();
 
 WORD mouschk(mask, yp, xp)
 BYTE mask;

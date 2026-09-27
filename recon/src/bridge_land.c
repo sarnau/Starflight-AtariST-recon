@@ -20,6 +20,11 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 
 VOID bridge_black_egg_blast()
 {

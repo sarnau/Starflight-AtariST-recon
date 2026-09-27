@@ -9,9 +9,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern BYTE *scrdraw, *scralt;
 extern BYTE scrshow;
-VOID mourest(), dissolv(), moudraw();
+VOID dissolv();
 
 VOID scrdiss()
 {

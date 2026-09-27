@@ -17,6 +17,10 @@
  *   837A  comm_can_leave      may the player break off the encounter
  */
 #include "comm.h"
+#include "enc.h"
+#include "sys.h"
+#include "dlgitem.h"
+#include "txt.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
 extern WORD player_str, comm_alien_ships;
@@ -25,12 +29,9 @@ extern BYTE *commmem, *commmem2;
 extern BYTE comm_question_react[];
 extern struct menu menu_comm;
 extern BYTE enc_type_special_flag();
-extern WORD enc_ship_count();
 extern WORD comm_load_alien();
 extern WORD comm_init_player();
-extern VOID *arena_alloc();
-extern VOID memset(), bridge_menu_item_pair(), enc_set_alien_present(), cm_update(), comm_start_patience_timer(), comm_schedule_next_line();
-extern VOID comm_calc_translate_skill(), comm_set_mem_active(), comm_reset_session();
+extern VOID comm_calc_translate_skill(), comm_reset_session();
 
 VOID comm_calc_player_strength()
 {

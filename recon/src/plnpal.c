@@ -15,16 +15,17 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "sys.h"
+#include "tv.h"
 extern struct planet *curplanet;
 extern struct star *curstar;
 extern BYTE paltab[];		/* D:2A66 */
 BYTE *palrow;			/* D:9330 */
 extern WORD game_time;		/* D:A46A */
 
-WORD rand2(), planet_get_class(), sys_get_flare_date();
 BYTE pg_mass();
 WORD pg_temperature();
-VOID rand2seed(), memmove_src2dest(), pg_finish();
+VOID pg_finish();
 
 VOID planet_generate(slot, type, src)
 WORD slot, type;

@@ -17,18 +17,18 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2AAA 4 bytes */
 BYTE drvmap[] = { 0, 0, 0, 0 };
 
 extern BYTE drvmap[];
 
-BYTE scrback();
-WORD toupper(), min(), max(), keyget(), drvavail();
-BYTE kbd_stat(), kbchk();
-WORD Fopen(), Fcreate(), Fclose(), Fdelete();
-VOID setshow(), strcpy(), msgfront(), bonk(), kbwait(), mourest(), scrcopy(), abtwait(),
-	idle_tick(), scrfcpy(), moudraw(), systerm(), Pterm(), Error();
+WORD drvavail();
+WORD Fcreate(), Fclose(), Fdelete();
 
 VOID fileproc(disk, name, mode, proc)
 BYTE disk;

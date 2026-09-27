@@ -14,12 +14,14 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "sys.h"
 extern UBYTE *acregrid;		/* D:932C */
 extern UBYTE elevmap[];		/* D:BEB2 */
 extern WORD planseed;		/* D:932A */
 
-VOID lsrand(), memset(), seedacre(), acreedges(), acrefill(), acrestore(), posacre();
-VOID acregenerate(), acreblock();
+VOID acreedges(), acrefill(), acrestore(), posacre();
+VOID acregenerate();
 
 VOID acregenerate(buf, py, px)
 UBYTE *buf;

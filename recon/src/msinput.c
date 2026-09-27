@@ -14,11 +14,9 @@
  */
 #include "sf.h"
 
-extern WORD mouschk();
-extern BYTE mouclik(), mouflag(), kbd_stat();
+#include "gfx.h"
+#include "txt.h"
 extern WORD stubc();
-extern VOID moupos();
-extern WORD keyget();
 
 WORD getmous(mask, yp, xp)
 BYTE mask;

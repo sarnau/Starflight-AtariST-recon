@@ -19,15 +19,14 @@
  */
 #include "sf.h"
 
+#include "snd.h"
 struct slot { LONG size; WORD w[5]; };
 extern struct slot sndslot[];
 extern WORD cursong;
 extern BYTE clickon;
 extern LONG (*idleptr)();
 
-VOID sndstop(), idletim();
-VOID sndreset(), snd_all_off(), snd_mute_all(), snd_keyclick_off();
-LONG rhz200();
+VOID sndreset(), snd_all_off();
 
 VOID sndinit()
 {

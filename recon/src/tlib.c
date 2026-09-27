@@ -22,13 +22,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 VOID *lalloc();
-VOID *alloc();
-VOID *group_get_ptr();
 LONG Fsize();
-WORD Fread();
-VOID Error(), fileproc(), memmove_src2dest();
-VOID setclip(), scrfull(), savrect(), scrrect(), resrect();
+VOID scrrect();
 
 extern LONG toffset[8][97];
 

@@ -13,6 +13,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct pt {
 	WORD x;
 	WORD y;
@@ -20,10 +23,6 @@ struct pt {
 
 extern WORD clipbot;		/* D:C374 */
 
-extern VOID scalexy(), drwline();
-extern WORD max(), min();
-extern VOID gfx_edge_trace();
-extern WORD gfx_fill_scanlines();
 
 VOID gfx_fill_quad_v(y0, x0, y1, x1, y2, x2, y3, x3, color)
 WORD y0;

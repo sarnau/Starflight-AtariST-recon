@@ -25,6 +25,9 @@
 #include "sf.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct bldg {
 	BYTE	b_x1, b_y1, b_x2, b_y2;
 	BYTE	*b_name;
@@ -59,11 +62,8 @@ struct bldg starport_bldg[] = {
 WORD bldg_dwell;		/* D:9DD4 how long the hovered building's name has been shown */
 WORD bldg_hover;		/* D:9DD6 building under the pointer at the last call */
 
-BYTE kbd_stat();
-WORD toupper();
-WORD keyget(), personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
+WORD personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
 WORD bank_screen(), ops_screen(), dock_docking_bay_screen(), starport_concourse();
-VOID msg(), TLoad(), Tmouse(), Tfree();
 
 BYTE edge_test(x1, y1, x2, y2, c, x, y)
 WORD x1, y1, x2, y2, c, x, y;

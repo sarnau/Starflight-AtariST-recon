@@ -59,4 +59,35 @@ struct crec {
 	BYTE fpad;
 	WORD fe;		/* +0x0E volume (creature, specimen; not bio data) */
 };
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* cargo_click.c */
+extern VOID cargo_ui_click();
+/* cargo_edit.c */
+extern BYTE cargo_add();
+extern VOID cargo_remove_cur(), cargo_remove_volume();
+/* cargo_inv.c */
+extern VOID cargo_init_holds(), cargo_init_buffers(), game_noop_hook(), cargo_select();
+extern WORD cargo_used_volume(), cargo_free_ship_hold(), cargo_free_tv();
+/* cargo_move.c */
+extern VOID cargo_move_record();
+/* cargo_name.c */
+extern BYTE *cargo_cur_name();
+/* cargo_prompt.c */
+extern WORD cargo_prompt_volume();
+/* cargo_rec.c */
+extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_next(), cargo_has_more(), cargo_find();
+extern WORD cargo_cur_shape(), cargo_cur_volume(), cargo_cur_value(), cargo_hold_amount();
+extern VOID cargo_set_cursor(), cargo_get_cursor(), cargo_set_no_merge();
+/* cargo_row.c */
+extern VOID cargo_ui_draw_row();
+/* cargo_ui1.c */
+extern VOID cargo_ui_set_view(), cargo_tv_print_percent_full(), cargo_ui_select_pane(), cargo_msg_no_room_hold();
+/* cargo_ui2.c */
+extern VOID cargo_ui_unhilite(), cargo_ui_next_item();
+/* cargo_ui4.c */
+extern VOID cargo_ui_redraw(), cargo_ui_draw_buttons();
+/* cargo_xfer.c */
+extern VOID cargo_ui_action();
+
 #endif

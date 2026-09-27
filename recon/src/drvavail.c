@@ -11,9 +11,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 WORD nflops;
-LONG bios();
-LONG xbios();
 
 VOID get_nflops()
 {

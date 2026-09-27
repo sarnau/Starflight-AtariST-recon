@@ -18,6 +18,13 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "cargo.h"
+#include "comm.h"
+#include "dlgitem.h"
+#include "enc.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 
 VOID bridge_leave_encounter()
 {

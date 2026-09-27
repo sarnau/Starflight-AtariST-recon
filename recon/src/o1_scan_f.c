@@ -10,14 +10,15 @@
  */
 #include "sf.h"
 
+#include "cargo.h"
+#include "enc.h"
+#include "gfx.h"
+#include "txt.h"
 extern WORD fuel_burn;			/* D:9DEC */
 extern WORD fuel_tenths;		/* D:4F34 */
-extern VOID tw_reset_line_count(), tw_printf(), bridge_set_sensor_target(), setshow(), scrcopy(), Error();
+extern VOID bridge_set_sensor_target();
 extern VOID scan_alien_cargo(), scan_print_sensor_reading(), scan_set_target_alive();
-extern VOID cargo_select(), cargo_remove_cur();
-extern BYTE cargo_add();
-extern BYTE seltarget(), enc_slot_alive();
-extern WORD enc_get_race(), cargo_hold_amount();
+extern BYTE seltarget();
 extern LONG scan_slot_bio_pct(), scan_slot_energy_pct();
 
 VOID scan_select_target()

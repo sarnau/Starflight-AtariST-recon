@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern UWORD nplanes, linewds;
-BYTE *drwbyte();
 
 VOID bltbcpy(image, high, wide, skip)
 register char *image;

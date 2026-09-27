@@ -11,9 +11,11 @@
 #include "sf.h"
 
 
-VOID screen_title(), tw_init(), Tdraw(), prntat(), scrflip(), msgfront(), kbwait(), fillrec(), setshow();
+#include "gfx.h"
+#include "planet.h"
+#include "txt.h"
 VOID planet_describe();
-WORD palette_entry(), planet_lat_zone();
+WORD palette_entry();
 VOID list_life_at_latitude();
 
 char *iconname[] = {

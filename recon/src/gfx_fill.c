@@ -13,12 +13,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern WORD cliptop;			/* D:C372 */
 extern WORD clipbot;		/* D:C374 */
 extern WORD cliplft;			/* D:C376 */
 extern WORD cliprgt;			/* D:C378 */
 
-extern VOID fillrec();
 extern VOID gfx_fill_span();
 
 VOID gfx_fill_span(x0, x1, y, color)

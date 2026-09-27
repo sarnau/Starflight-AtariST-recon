@@ -12,6 +12,12 @@
 #include "sf.h"
 #include "hyper.h"
 
+#include "bridge.h"
+#include "cargo.h"
+#include "enc.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5750 1 bytes - toggles 0/1 at every local-view redraw (star blink) */
 BYTE hy_blink = 0;
@@ -22,12 +28,6 @@ BYTE hy_step_started = 0;
 /* D:5752 2 bytes */
 BYTE hy_spare[2] = { 0, 0 };
 
-extern WORD cargo_hold_amount();
-extern BYTE enc_move_and_detect(), hyper_star_reached(), hyper_flux_entered();
-extern WORD hour_changed();
-extern VOID scrcopy(), scrflip(), setshow(), tw_printf(), Tdraw();
-extern VOID mainview_fill(), ship_burn_fuel(), enc_begin(), bridge_refresh_panel_and_menu();
-extern WORD ship_get_fuel_burn();
 extern VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates(), hyper_local_view();
 
 extern BYTE hy_step_started;		/* D:5751 */

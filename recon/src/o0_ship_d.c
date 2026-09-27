@@ -12,14 +12,14 @@
 #include "dlgitem.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "port.h"
+#include "txt.h"
 BYTE shipbuying;		/* D:9DE8 the part chooser is in Buy mode (-1) or Sell mode (0) */
 
-BYTE inpline();
-WORD dlgrun(), confirm_at();
-LONG game_state_get_long(), ship_repair_cost();
-VOID screen_title(), fillrec(), prntat(), ship_draw_stats(), dlgnew(), dlgadd(), DLItem(), dlgdraw(), TPallette(), setshow();
-VOID ship_parts_dialog(), ship_show_prices(), ship_show_repairs(), msgfront(), kbwait(), msg(), game_state_set_long();
-VOID game_state_set_word(), ship_show_balance(), game_state_set_string(), scrcopy(), scrflip(), msgclose(), bank_log_transaction();
+WORD dlgrun();
+LONG ship_repair_cost();
+VOID ship_parts_dialog(), ship_show_repairs();
 
 WORD shipcfg_screen()
 {

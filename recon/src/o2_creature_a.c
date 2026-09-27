@@ -13,7 +13,7 @@
  */
 #include "sf.h"
 
-extern WORD rand2();
+#include "sys.h"
 extern WORD stricmp();
 
 BYTE niche_test(niche)

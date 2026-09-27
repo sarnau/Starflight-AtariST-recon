@@ -14,8 +14,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern UWORD nplanes, linewds;
-BYTE *drwbyte();
 
 VOID rleplot(skip, rows, left, wide, mp, sp)
 WORD skip;

@@ -13,10 +13,12 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
-extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak();
-extern VOID bridge_menu_item_pair(), comm_schedule_next_line(), comm_start_patience_timer();
+extern VOID cm_reset(), cm_start(), cm_mood_set();
 
 extern struct menu menu_comm;
 

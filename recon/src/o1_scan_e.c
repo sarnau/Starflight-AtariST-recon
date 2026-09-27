@@ -14,16 +14,16 @@
 #include "enc.h"
 #include "planet.h"
 
-extern struct planet *curplanet;		/* D:A1AC */
+#include "bridge.h"
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 
-extern VOID scrcopy(), setshow(), panelfill(), fillrec(), Tdraw(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
-extern VOID TLoad(), Error(), tw_printf();
-extern VOID scan_draw_sensor_box(), scan_planet_screen(), scan_print_composition();
+extern VOID scan_planet_screen(), scan_print_composition();
 extern WORD scan_split_pow10();
-extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
-extern WORD enc_get_race(), enc_alien_type(), enc_alien_size();
-extern BYTE *mineral_name();
-extern WORD rand();
+extern WORD enc_alien_type();
 
 BYTE *racetile[] = {
 	"VELOXI", "SPEMIN", "THRYNN", "ELOWAN", "MECHAN", "GAZURTOI", "UHLEK", "NOMAD",

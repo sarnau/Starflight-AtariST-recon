@@ -11,18 +11,12 @@
  */
 #include "sf.h"
 
-extern UBYTE gsdata[];			/* D:A1CC */
-extern WORD armor;		/* D:A732 */
-extern BYTE engine_off;			/* D:BC2C */
+#include "bridge.h"
+#include "gs.h"
+#include "txt.h"
 extern BYTE shield_off;			/* D:BC2D */
-extern BYTE miss_off;			/* D:BC2E */
-extern BYTE laser_off;			/* D:BC2F */
 extern BYTE comm_off;			/* D:BC30 */
 extern BYTE sens_off;			/* D:BC31 */
-extern UBYTE gs_sensor_cond;		/* D:A736 */
-extern VOID tw_clear(), tw_printf();
-extern BYTE *ship_component_name(), *game_state_ptr();
-extern WORD ship_component_eff_offset(), crew_race_stat();
 
 VOID ship_print_component_status(comp)
 WORD comp;

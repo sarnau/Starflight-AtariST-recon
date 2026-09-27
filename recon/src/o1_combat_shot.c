@@ -19,9 +19,12 @@
  */
 #include "enc.h"
 
+#include "bridge.h"
+#include "gs.h"
+#include "sys.h"
+#include "snd.h"
 extern BYTE dir_frame_tab[];
-extern VOID memset(), drawshot(), eraseshot(), ship_burn_fuel(), combat_apply_hit();
-extern WORD shipaccel();
+extern VOID drawshot(), eraseshot();
 
 WORD combat_dist_to_player(slot)
 BYTE slot;

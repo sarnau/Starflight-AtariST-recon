@@ -15,14 +15,11 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "txt.h"
 extern UBYTE gal_x;			/* D:A730 */
 extern UBYTE gal_y;			/* D:A731 */
 
 WORD stricmp();
-VOID Error();
-struct species *creature_species_ptr();
-WORD hyper_dist_from_origin();
-BYTE niche_test();
 
 WORD creature_shape_to_index(s)
 BYTE *s;

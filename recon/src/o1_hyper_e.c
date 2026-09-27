@@ -10,9 +10,10 @@
 #include "sf.h"
 #include "hyper.h"
 
-extern VOID scalexy(), fillrec(), cargo_select();
-extern WORD rand(), max(), abs(), cargo_hold_amount(), game_state_bit_test();
-extern WORD lib_isqrt_long();
+#include "cargo.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD crew_nav;		/* D:A418 */
 
 VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)

@@ -22,6 +22,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
 #define K_KP5		256
 #define K_KP9		257
 #define K_RIGHT		258
@@ -51,9 +54,6 @@
 #define SC_DOWN		0x50
 
 extern BYTE iscolor;
-LONG bios();
-VOID idle_tick();
-WORD isdigit(), scrhigh(), scrwide();
 
 VOID kbd_init()
 {

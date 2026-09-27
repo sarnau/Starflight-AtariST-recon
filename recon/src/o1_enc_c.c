@@ -13,6 +13,9 @@
 #include "sf.h"
 #include "enc.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5212 1 bytes */
 BYTE enc_move_delay = 0;
@@ -29,10 +32,7 @@ extern UBYTE star_y;			/* D:A731 */
 extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
 extern BYTE enc_visible;		/* D:AD22 */
-extern VOID tw_printf(), enc_begin(), scrcopy(), enc_print_motion_detected();
-extern WORD enc_get_race(), rand();
 extern WORD crew_sci_skill_high();
-extern BYTE enc_fixed_row_orbit_match();
 
 VOID enc_set_move_delay(n)
 BYTE n;

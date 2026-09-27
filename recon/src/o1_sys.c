@@ -19,7 +19,16 @@
  */
 #include "sf.h"
 
-extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 */
+#include "bridge.h"
+#include "cargo.h"
+#include "enc.h"
+#include "gfx.h"
+#include "gs.h"
+#include "hyper.h"
+#include "planet.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
 extern WORD planets[8];		/* D:A0D6 */
@@ -31,21 +40,12 @@ extern WORD shipx, shipy;	/* D:A126, D:A128 */
 extern BYTE shipdirty;		/* D:A12A */
 extern BYTE sysredraw;		/* D:A12B */
 extern WORD shipcx, shipcy;	/* D:A12C, D:A12E */
-extern UBYTE heading;		/* D:AD24 */
-extern UBYTE planet_orbit;		/* D:AD25 */
 extern WORD savex, savey;	/* D:AD26, D:AD28 */
 extern WORD visit1, visit2, visit3;	/* D:AD38, D:AD3A, D:AD3C */
 extern UBYTE visplan1, visplan2, visplan3;	/* D:AD3E, D:AD3F, D:AD40 */
-extern BYTE in_nebula;		/* D:AD36 */
 
-extern VOID hyper_star_iter_first(), hyper_star_iter_next(), hyper_star_next_planet(), sys_set_flare_date(), memset(), Error();
-extern BYTE hyper_star_iter_valid();
-extern WORD hyper_star_tile(), sys_planet_tile(), rand(), cargo_hold_amount(), lib_isqrt_long();
-extern VOID enc_scatter_at_star(), scrcopy(), setshow(), scrflip(), setclip(), scrfull(), fillrec(), mainview_fill(), mainview_clip(), gfx_ellipse_v();
-extern VOID gfx_ellipse_v2(), Tdraw(), scalexy(), rand2seed(), tw_printf_sel(), enc_begin(), bridge_refresh_panel_and_menu(), game_state_set_word(), bridge_set_panel_kind();
-extern WORD numplan(), pixshft(), rand2();
-extern BYTE enc_move_and_detect();
-extern WORD hour_changed();
+extern WORD sys_planet_tile();
+extern VOID enc_scatter_at_star();
 
 WORD startileget()
 {

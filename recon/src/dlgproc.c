@@ -13,10 +13,11 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "gfx.h"
+#include "txt.h"
 extern struct dlgitem *dlgbase;
-extern VOID Tdraw(), scalrel(), prntat();
-extern BYTE keymatch(), msclick();
-extern WORD dlgbtn(), dlgradg(), dlgradio(), dlgchk(), dlgarea(), txtitem(), kbditem();
+extern BYTE keymatch();
+extern WORD dlgbtn(), dlgchk(), dlgarea(), txtitem(), kbditem();
 
 WORD (*dlgtype[])() = {
 	dlgbtn, dlgradg, dlgradio, dlgchk, dlgarea, txtitem, kbditem

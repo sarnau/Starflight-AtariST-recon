@@ -16,6 +16,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2A52 2 bytes - site cursor: keyboard offset in map columns (Right/Left keys); cleared at the start of the selection */
 WORD kbdx = 0;
@@ -52,10 +56,8 @@ extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */
 extern WORD scalea, scaleb;	/* D:9334, D:9336 */
 
-VOID mourest(), setshow(), curcross(), curbox(), curmouse(), latlong(), prntat(), scrcopy(), scrflip(), moudraw(), bonk(), planet_artifact_flash(), tw_clear(), tw_printf(), tv_set_pos2(), tv_set_pos();
-WORD mouschk();
-BYTE mouflag(), kbd_stat(), curidle();
-WORD keyget(), scrhigh(), scrwide();
+VOID curcross(), curbox(), curmouse(), planet_artifact_flash(), tv_set_pos2(), tv_set_pos();
+BYTE curidle();
 
 VOID cursel(ppy, ppx)
 WORD *ppy, *ppx;

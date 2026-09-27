@@ -10,11 +10,13 @@
  */
 #include "sf.h"
 
-VOID prntat(), TPallette();
-BYTE tv_is_targeting_mode(), tv_draw_energy_gauge();
+#include "cargo.h"
+#include "gfx.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
 VOID tv_cursor_track(), tv_print_date();
-VOID tv_draw_efficiency(), tv_draw_ship_distance(), cargo_tv_print_percent_full();
-WORD planet_get_class();
+VOID tv_draw_efficiency(), tv_draw_ship_distance();
 
 VOID tv_cursor_update()
 {

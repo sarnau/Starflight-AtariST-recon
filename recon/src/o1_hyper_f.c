@@ -11,14 +11,15 @@
 #include "sf.h"
 #include "hyper.h"
 
-extern WORD rand(), max(), abs();
-extern WORD lib_isqrt_long();
-extern BYTE hyper_star_reached(), hyper_flux_entered();
+#include "bridge.h"
+#include "gfx.h"
+#include "port.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD hyper_in_nebula();
 extern WORD hyper_move_ship();
-extern VOID hyper_view_origin();
-extern VOID game_state_bit_set(), bridge_disable_cruise_btn(), Tmouse(), scrcopy(), streakview(), warpfx(), bridge_enable_cruise_btn(), hidecoords();
-extern VOID tw_reset_line_count(), tw_printf(), bridge_shields_drop_magnetic(), bridge_refresh_nav_menu2(), bridge_refresh_nav_menu();
+extern VOID streakview();
+extern VOID bridge_shields_drop_magnetic(), bridge_refresh_nav_menu();
 extern WORD crew_nav;		/* D:A418 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
 

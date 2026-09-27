@@ -24,10 +24,10 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID cargo_select(), cargo_set_cursor(), prntat(), fillrec(), kbwait(), tw_printf();
-extern WORD cargo_used_volume();
+#include "gfx.h"
+#include "gs.h"
+#include "txt.h"
 extern BYTE tv_autopickup_active_get();	/* O2:0CE34 */
-extern LONG game_state_get_long();		/* C:6D54 */
 
 VOID cargo_ui_set_view(v)
 BYTE v;

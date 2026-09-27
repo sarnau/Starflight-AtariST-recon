@@ -12,13 +12,12 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID dlgeach(), DLItem(), dlgdraw(), fillrec(), txtpos(), cargo_ui_draw_row(), msgopen(), msgcolr(), msgclose();
-extern VOID format_tenths(), cargo_remove_cur(), cargo_remove_volume();
-extern BYTE inpline(), cargo_cur_type();
-extern WORD confirm_at();
-extern LONG game_state_get_long(), parse_tenths();
-extern WORD cargo_cur_value();
-extern WORD cargo_cur_volume(), cargo_free_ship_hold(), cargo_prompt_volume();
+#include "dlgitem.h"
+#include "gfx.h"
+#include "gs.h"
+#include "txt.h"
+extern VOID format_tenths();
+extern LONG parse_tenths();
 
 WORD cargo_prompt_volume(inpanel, ask_all)
 BYTE inpanel, ask_all;

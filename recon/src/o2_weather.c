@@ -28,16 +28,13 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "gs.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 extern struct planet *curplanet;	/* D:A1AC */
-extern UBYTE gsdata[];			/* D:A1CC */
 
-WORD rand(), max(), min(), abs();
-VOID tw_printf(), tw_reset_line_count();
-BYTE crew_fill_vacant_posts();
-BYTE *game_state_ptr();
-BYTE tv_crew_in_vehicle();
-WORD crew_random_slot_offset(), tv_terrain_cost_get(), crew_race_stat();
-VOID crew_check_all_dead(), tv_calc_terrain_cost();
+WORD tv_terrain_cost_get();
 
 WORD wtimer = 0;
 WORD wtype = 2;

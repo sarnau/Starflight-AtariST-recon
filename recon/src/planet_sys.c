@@ -19,6 +19,13 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "bridge.h"
+#include "cargo.h"
+#include "gfx.h"
+#include "gs.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe */
 BYTE fuel_counter = 0;
@@ -26,18 +33,11 @@ BYTE fuel_counter = 0;
 /* D:105D 1 bytes */
 BYTE planet_sys_pad = 0;
 
-extern struct planet *curplanet;		/* D:A1AC */
-extern BYTE shields_up;		/* D:AD21 */
 extern BYTE fuel_counter;		/* D:105C */
 extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
-extern WORD cur_planet_num;		/* D:A1B0 */
-extern UBYTE gsdata[];		/* D:A1CC */
 
-extern WORD min(), max(), rand();
-extern WORD cargo_hold_amount();
-extern VOID tv_get_pos(), tw_printf(), TPallette();
-extern BYTE isplanet(), underway(), crew_fill_vacant_posts(), weather_is_calm();
-extern VOID ship_burn_fuel(), ship_heal_tick(), ship_repair_tick(), crew_heal_tick(), crew_check_all_dead(), bridge_refresh_nav_menu2();
+extern BYTE isplanet();
+extern VOID ship_heal_tick(), ship_repair_tick(), crew_heal_tick();
 
 WORD planet_lat_zone()
 {

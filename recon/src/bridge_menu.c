@@ -15,15 +15,12 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "cargo.h"
+#include "dlgitem.h"
+#include "gfx.h"
 
 /* data moved here from the data-only modules of the relink */
 struct menurec_init { BYTE *s0; LONG v1; VOID (*f2)(); };
-extern VOID bridge_station_captain();
-extern VOID bridge_station_comm();
-extern VOID bridge_station_doctor();
-extern VOID bridge_station_engineer();
-extern VOID bridge_station_navigator();
-extern VOID bridge_station_science();
 extern VOID bridge_cmd_cargo();
 extern VOID bridge_cmd_disembark();
 extern VOID bridge_cmd_land();
@@ -42,7 +39,6 @@ extern VOID bridge_cmd_raise_shield();
 extern VOID bridge_cmd_starmap();
 extern VOID ship_repair_begin();
 extern VOID ship_repair_click_select();
-extern VOID ship_repair_select_next();
 extern VOID ship_repair_select_prev();
 extern VOID comm_cmd_distress();
 extern VOID comm_cmd_hail();
@@ -53,7 +49,6 @@ extern VOID comm_cmd_statement();
 extern VOID comm_cmd_terminate();
 extern VOID ship_heal_begin();
 extern VOID ship_heal_click_select();
-extern VOID ship_heal_select_next();
 extern VOID ship_heal_select_prev();
 extern VOID bridge_cmd_abort_landing();
 extern VOID bridge_cmd_descend();
@@ -221,8 +216,7 @@ extern BYTE sens_off, comm_off;
 extern WORD comm_alien_lines, comm_unanswered_calls;
 
 extern VOID bridge_set_menu_id();
-extern BYTE ship_any_crew_injured();
-extern VOID bridge_menu_item_enable(), bridge_menu_item_pair(), bridge_menu_draw();
+extern VOID bridge_menu_item_enable(), bridge_menu_draw();
 
 VOID bridge_set_station_title(name, title)
 BYTE *name;

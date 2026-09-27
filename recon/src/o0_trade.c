@@ -10,9 +10,9 @@
 #include "dlgitem.h"
 #include "gs.h"
 
-VOID screen_title(), dlgnew(), dlgadd(), dlgdraw(), setshow(), palette_reset(), msgclose(), bank_log_transaction();
+#include "gfx.h"
+#include "txt.h"
 WORD dlgrun();
-LONG game_state_get_long();
 BYTE trade_depot_screen();
 
 WORD trade_starport_screen()

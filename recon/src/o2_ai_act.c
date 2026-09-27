@@ -20,27 +20,25 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 extern struct acreobj *curobj;
 extern struct species *cursp;
 extern WORD tvc, tvr, crr, crc;
-extern UBYTE gsdata[];
 
-BYTE creature_hit_by_laser(), creature_hit_by_stunner(), creature_has_hp(), creature_has_hp_b(), creature_has_stamina();
-BYTE creature_mood_high(), creature_mood_low(), creature_mood_medium(), creature_species_smart(), creature_species_speed();
-BYTE creature_stamina_depleted(), creature_obj_is_idle(), creature_species_can_fly(), creature_species_can_float();
+BYTE creature_hit_by_laser(), creature_hit_by_stunner(), creature_has_hp_b(), creature_has_stamina();
+BYTE creature_mood_low(), creature_mood_medium(), creature_species_smart(), creature_species_speed();
+BYTE creature_stamina_depleted(), creature_species_can_fly(), creature_species_can_float();
 BYTE creature_species_niche_bit1(), creature_roll_move(), creature_roll_move_b(), creature_roll_flee(), creature_roll_10pct();
-BYTE creature_roll_10pct_b(), creature_notices_tv(), creature_within3_of_tv(), creature_adjacent_to_tv();
+BYTE creature_roll_10pct_b(), creature_notices_tv(), creature_within3_of_tv();
 BYTE creature_species_aggressive(), tv_shot_is_laser(), creature_obj_flag_bit0(), creature_obj_flag_bit1(), creature_obj_flag_bit4();
-BYTE creature_at_map_edge(), planet_cell_is_land();
-WORD crew_race_stat();
-WORD check_abort();
-BYTE *game_state_ptr();
-WORD creature_attack_rounds(), creature_attack_strength(), crew_random_slot_offset(), abs(), min(), max();
+BYTE creature_at_map_edge();
+WORD creature_attack_rounds(), creature_attack_strength();
 VOID creature_msg_attacking(), creature_msg_misses(), creature_kill(), creature_hp_decrease(), creature_stamina_decrease();
 VOID creature_stamina_regen(), creature_mood_increase(), creature_mood_decrease(), creature_approach_step();
 VOID creature_flee_step(), creature_wander_step(), creature_set_mode0(), creature_set_mode1(), creature_set_mode2();
-VOID creature_obj_clear_busy(), tw_printf(), crew_check_all_dead();
-BYTE crew_fill_vacant_posts();
 VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wake(), creature_ai_set_mode();
 BYTE creature_ai_aggressive(), creature_attack_hit_test();
 VOID creature_kill_if_hp_zero();

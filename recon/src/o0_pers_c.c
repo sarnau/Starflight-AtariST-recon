@@ -17,12 +17,13 @@
 #include "dlgitem.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "port.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD pers_cur;		/* D:9DD8 */
 extern WORD skillok[];		/* D:9DDC */
 
-WORD crew_race_stat(), pers_skill_cap(), min();
-LONG game_state_get_long();
-VOID fillrec(), DLItem(), dlgdraw(), game_state_byte_add(), game_state_set_long(), prntat(), pers_show_record();
 
 VOID pers_clear_panel()
 {

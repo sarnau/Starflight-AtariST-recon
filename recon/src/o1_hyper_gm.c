@@ -17,17 +17,14 @@
 #include "planet.h"
 #include "hyper.h"
 
+#include "sys.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init; w9 gm_loaded */
 BYTE arenaflag[2] = { 0, 0 };
 
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
 extern BYTE ship_cloak;			/* D:D36C */
-extern WORD Fread();
-extern VOID fileproc(), arena_reset();
-extern VOID *arena_alloc();
 extern WORD hyper_gm_read_cb();
-extern VOID hyper_star_next_planet();
 
 BYTE hyper_gm_is_loaded()
 {

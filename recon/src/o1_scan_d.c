@@ -10,11 +10,13 @@
 #include "sf.h"
 #include "planet.h"
 
-extern struct planet *curplanet;		/* D:A1AC */
-extern VOID setshow(), scalexy(), scalrel(), sndfrq(), fillrec(), scrcopy(), scrflip(), TLoad(), Tfree(), Tdraw();
-extern VOID panelfill(), scan_planet_mass_sci(), scan_draw_sensor_box();
-extern LONG timrd();
-extern WORD rand();
+#include "bridge.h"
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
+extern VOID scan_planet_mass_sci();
 
 VOID scan_draw_beam_anim(y, x, r, n, m)
 WORD y, x, r, n, m;

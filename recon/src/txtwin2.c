@@ -14,18 +14,18 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD twrow, twcol;	/* D:9164, D:9166 */
 extern WORD winy, winx;		/* D:916C, D:916E */
 extern WORD winh, winw;		/* D:9170, D:9172 */
 extern WORD wincol;		/* D:9174 */
 extern WORD twlines;		/* D:9264 */
 
-BYTE scrback(), inpline();
-VOID setshow(), tw_puts(), tw_puts_nh(), btx_text(), tw_newline(), msgopen(), msgcolr(), msgclose();
-WORD sprintf();
-VOID tw_reset_line_count(), Tmouse(), kbwait(), timer_set_deadline(), tw_buf_clear_from(), fillrec();
-LONG timer_remaining(), timrd();
-WORD min();
+VOID tw_puts_nh();
 
 VOID tw_printf(fmt, args)
 BYTE *fmt;

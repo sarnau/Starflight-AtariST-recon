@@ -14,17 +14,18 @@
 #include "dlgitem.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "port.h"
+#include "txt.h"
 extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */
 extern WORD skillok[];		/* D:9DDC */
 
-BYTE inpline();
-WORD dlgrun(), confirm_at();
-LONG game_state_get_long();
-VOID screen_title(), pers_draw_frame(), pers_clear_panel(), dlgnew(), dlgadd(), DLItem(), pers_show_record(), dlgdraw();
-VOID palette_reset(), setshow(), msgopen(), msgcolr(), game_state_set_string(), pers_init_new_crew(), prntat();
-VOID pers_update_train_buttons(), pers_train_once(), pers_train_fully(), pers_next_record(), pers_prev_record();
-VOID pers_next_train(), pers_prev_train(), fillrec(), crew_delete_record(), msgclose(), scrcopy(), bank_log_transaction();
+WORD dlgrun();
+VOID pers_clear_panel();
+VOID pers_init_new_crew();
+VOID pers_update_train_buttons(), pers_train_once(), pers_train_fully();
+VOID pers_next_train(), pers_prev_train(), crew_delete_record();
 
 WORD personnel_screen()
 {

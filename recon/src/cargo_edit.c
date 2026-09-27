@@ -15,12 +15,9 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern BYTE cargo_cur_type();
-extern WORD cargo_cur_volume();
-extern WORD artifact_attr();
-extern BYTE cargo_find();
+#include "gs.h"
+#include "sys.h"
 extern WORD *cargo_record_end();
-extern VOID cargo_get_cursor(), memmove_src2dest();
 
 BYTE cargo_get_no_merge()
 {

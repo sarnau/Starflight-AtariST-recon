@@ -9,14 +9,15 @@
  */
 #include "comm.h"
 
-extern WORD player_str, alien_str;
+#include "enc.h"
+#include "gs.h"
+#include "sys.h"
+extern WORD player_str;
 extern WORD mood_range[];
 extern WORD comm_alien_line_limit;
-extern BYTE cur_alien, comm_mechan_pacified;
-extern UBYTE gsdata[];
+extern BYTE comm_mechan_pacified;
 extern WORD comm_time;
-extern WORD enc_get_race(), timer_fires();
-extern VOID hidecoords(), enc_delay_next_action();
+extern VOID enc_delay_next_action();
 
 VOID comm_update_mood()
 {

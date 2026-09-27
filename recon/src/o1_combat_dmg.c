@@ -14,6 +14,12 @@
  */
 #include "enc.h"
 
+#include "bridge.h"
+#include "comm.h"
+#include "gfx.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5236 2 bytes - cleared at the end of menu_options (unknown use) */
 WORD end_code = 0;
@@ -27,19 +33,10 @@ WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
 /* D:524E 14 bytes - base damage per missile class (initialised) */
 WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
 
-extern UBYTE gs_armor_cond, eng_hp, gs_shield_cond, gs_missile_cond, gs_laser_cond, comm_hp, gs_sensor_cond;
-extern BYTE engine_off, shield_off, miss_off, laser_off, comm_off, sens_off;
-extern UBYTE gsdata[];
+extern BYTE shield_off, sens_off;
 extern WORD laser_dmg_tab[], missile_dmg_tab[];
-extern WORD rand(), crew_race_stat();
-extern BYTE crew_fill_vacant_posts();
-extern BYTE *game_state_ptr();
-extern UBYTE laser_class;
-extern BYTE comm_alien_shields_raised, in_nebula;
-extern WORD min();
-extern VOID comm_update_mood(), setshow();
+extern BYTE comm_alien_shields_raised;
 extern BYTE enc_reduce_population();
-extern VOID tw_printf(), over_set(), bridge_request_options(), tw_reset_line_count();
 
 VOID combat_damage_hull(pdmg)
 WORD *pdmg;

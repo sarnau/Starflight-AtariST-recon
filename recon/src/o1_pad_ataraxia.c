@@ -12,6 +12,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 struct tri {
 	WORD t_y[3];
 	WORD t_x[3];
@@ -20,10 +24,7 @@ struct tri {
 
 extern BYTE (*notepad)[39];	/* D:A0C6 */
 
-extern WORD prefixmatch(), rand();
-extern BYTE kbchk();
-extern LONG timrd();
-extern VOID tw_clear(), memset(), scrcopy(), setshow(), mainview_fill(), idle_tick(), drwline(), abtwait(), scrflip();
+extern WORD prefixmatch();
 
 BYTE isataraxia()
 {

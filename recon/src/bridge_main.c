@@ -13,29 +13,16 @@
  */
 #include "sf.h"
 
-extern WORD bridge_ret;			/* D:930C */
-extern BYTE cruise_on;		/* D:9306  cruise control on */
-extern BYTE want_starmap;		/* D:92FC  StarMap requested */
-extern BYTE want_cargo;			/* D:1061  Cargo requested */
-extern BYTE want_options;		/* D:1063  Options requested */
-extern UBYTE gs_sub;		/* D:A1CD  ship mode (0x21cf) */
-extern UBYTE gsdata[];		/* D:A1CC */
-extern UBYTE gal_y;			/* D:A731 */
+#include "bridge.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "gs.h"
+#include "tv.h"
+#include "txt.h"
 
-extern VOID abtwait(), TLoad(), Tfree(), setshow(), dlgnew(), dlgadd(), dlgend(), DLItem(), Error();
 extern WORD dlgrun();
 extern VOID bridge_set_from_surface(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
-extern VOID sys_set_flare_date(), timers_init(), tw_init(), tw_noop();
-extern WORD menu_options();
-extern BYTE *game_state_ptr();
 extern WORD bridge_idle_cb();
-extern VOID bridge_station_science();
-extern VOID bridge_station_navigator();
-extern VOID bridge_station_engineer();
-extern VOID bridge_station_captain();
-extern VOID bridge_station_doctor();
-extern VOID bridge_station_comm();
-extern VOID bridge_request_options();
 extern VOID bridge_pad_center();
 extern VOID bridge_pad_button_cb();
 extern WORD bridge_log_key();

@@ -16,10 +16,10 @@
 #include "sf.h"
 #include "artifact.h"
 
+#include "sys.h"
 extern UBYTE gsdata[];	/* D:A1CC */
 extern struct artrec *artifact_iter;	/* D:92CC */
 
-extern VOID memmove_src2dest();
 
 VOID artifact_table_add(kind, x, y, sub, d, e, f, g)
 WORD kind, x, y, sub, d, e, f, g;

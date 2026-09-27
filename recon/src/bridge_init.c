@@ -7,6 +7,9 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "cargo.h"
+#include "gfx.h"
+#include "txt.h"
 
 VOID bridge_init(prev)
 WORD prev;

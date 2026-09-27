@@ -13,12 +13,13 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
 extern WORD gmousex, gmousey, gmsavey, gmsavex, gmdrawn, gmhide;
 extern BYTE gmouse[516];
 extern BYTE vblidle, ismono, iscolor;
-VOID a4enter(), a4leave(), mourest(), moudraw(), idletim();
 LONG shz200();
-WORD mouscrx(), mouscry();
 
 VOID mouupd()
 {

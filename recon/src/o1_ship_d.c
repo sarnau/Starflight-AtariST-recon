@@ -12,20 +12,19 @@
  */
 #include "sf.h"
 
+#include "bridge.h"
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5230 4 bytes */
 LONG heal_next = 0;
 
-extern UBYTE gsdata[];			/* D:A1CC */
 extern WORD heal_target;		/* D:5216 */
 extern LONG heal_next;			/* D:5230 */
 extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
-extern LONG timrd();
-extern VOID scrcopy(), setshow(), scrflip(), Tdraw(), txtfgbg(), txtpos(), txtprnt(), prntat(), fillrec(), tw_printf();
-extern VOID tw_clear();
-extern WORD ui_get_list_sel(), strlen();
-extern BYTE *game_state_ptr();
-extern BYTE ship_any_crew_injured();
 
 VOID ship_heal_screen()
 {

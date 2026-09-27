@@ -10,12 +10,13 @@
  */
 #include "enc.h"
 #include "comm.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
 
 extern BYTE comm_alien_weapons_armed, comm_player_fired;
-extern UBYTE gsdata[];
 extern WORD crew_nav;
-extern WORD enc_get_race(), nearest();
-extern BYTE comm_get_ended();
+extern WORD nearest();
 extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_approach(), enc_alien_retreat(), enc_alien_wander();
 
 VOID enc_alien_ai_step()

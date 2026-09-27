@@ -18,15 +18,13 @@
 #include "dlgitem.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
-VOID btx_text();
-WORD btx_size(), isdigit(), atoi(), DLGet(), dlgrun();
-BYTE kbchk(), kbd_stat();
-WORD keyget();
-VOID DLItem(), dlgeach(), dlgdraw(), dlgnew(), dlgadd(), Tmouse(), tw_puts(), tw_printf(), kbtime();
-VOID tw_rule(), tw_reset_line_count(), abtwait(), date_decode(), screen_title(), palette_reset();
-VOID tw_init(), btx_load(), btx_release(), msgclose(), tw_noop(), setshow(), prntat();
+WORD btx_size(), dlgrun();
+VOID tw_rule();
 
 WORD ops_find_prev_header();
 WORD ops_print_message();

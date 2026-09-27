@@ -16,7 +16,8 @@
  */
 #include "sf.h"
 
-VOID putnum(), putlnum(), doprnt();
+#include "sys.h"
+VOID putnum(), putlnum();
 WORD fmtchr();
 
 WORD fmtchr(s, ch)

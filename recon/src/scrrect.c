@@ -9,9 +9,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD cliptop, cliplft, clipbot, cliprgt;
-WORD scrhigh(), scrwide(), max(), min();
-VOID scalexy();
 
 VOID scrfull()
 {

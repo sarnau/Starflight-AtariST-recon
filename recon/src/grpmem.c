@@ -10,7 +10,8 @@
  */
 #include "sf.h"
 
-VOID grpsetup(), Tnoclip(), Tsplit(), Tdrop(), grpclear();
+#include "gfx.h"
+VOID grpsetup(), Tsplit(), Tdrop(), grpclear();
 
 VOID grpinit(pages)
 WORD pages;

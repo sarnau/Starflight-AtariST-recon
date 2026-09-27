@@ -19,14 +19,13 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "cargo.h"
+#include "sys.h"
 extern struct acreobj *curobj;
 extern struct species *cursp;
 extern WORD tvc, tvr, crr, crc, shotr, shotc, curacre;
 
-BYTE planet_cell_is_land(), creature_obj_is_idle(), creature_adjacent_to_tv(), creature_mood_high();
-WORD creature_box_from_xy();
-WORD rand(), max(), min(), cargo_hold_amount();
-VOID planet_redraw_cell_at(), planet_dir_vector(), cargo_select(), creature_obj_set_busy(), creature_obj_clear_busy();
+VOID creature_obj_set_busy();
 
 VOID creature_pick_step(x, y, pa, pb)
 WORD x, y;

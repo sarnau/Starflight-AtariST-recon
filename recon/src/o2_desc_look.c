@@ -19,12 +19,12 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 extern BYTE *mineralname[];
 
-struct species *creature_species_ptr();
-WORD rand(), max();
-VOID tw_printf(), tw_reset_line_count();
-BYTE *artifact_name(), *creature_describe_species();
+BYTE *creature_describe_species();
 
 BYTE *roundtbl[4] = { " about", " roughly", " approximately", " around" };
 

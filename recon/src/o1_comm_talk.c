@@ -23,6 +23,11 @@
  */
 #include "comm.h"
 
+#include "enc.h"
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5270 2 bytes */
 WORD player_mood = 0;
@@ -63,17 +68,11 @@ BYTE vbuf[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 /* D:5288 16 bytes - reply delay ranges of the moods (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
 WORD mood_range[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
 
-extern BYTE comm_question_react[], comm_statement_react, comm_alien_distress, comm_awaiting_answer, comm_distress_rescued, in_nebula, gs_dock;
-extern WORD comm_asked_topic, comm_alien_ships, game_time, enddate;
-extern UBYTE gal_x, gal_y, gsdata[], gs_sub;
+extern BYTE comm_question_react[], comm_statement_react, comm_alien_distress, comm_awaiting_answer, comm_distress_rescued;
+extern WORD comm_asked_topic, comm_alien_ships, enddate;
 extern BYTE *comm_question_alt;
-extern BYTE comm_ship_comm_ok(), comm_link_active(), enc_any_alien_alive();
-extern WORD hyper_dist_from_origin(), mineral_price();
-extern LONG game_state_get_long();
-extern BYTE confirm();
-extern VOID tw_reset_line_count(), setshow(), ticwait(), game_state_set_long(), bank_log_transaction(), tickbeep(), tw_clear(), tw_redraw_buffer(), enc_end();
-extern VOID comm_player_say(), comm_select_player_side(), comm_update_mood();
-extern VOID comm_end_if_comm_off();
+extern BYTE comm_ship_comm_ok();
+extern VOID comm_player_say();
 
 char *speaker_name[] = { "TRANSMITTING", "RECEIVING" };
 

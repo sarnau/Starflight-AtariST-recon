@@ -10,6 +10,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5946 2 bytes */
 BYTE acreflag = 0;
@@ -23,8 +25,6 @@ extern BYTE viewmode;			/* D:C37E  view/zoom mode */
 extern BYTE marker_hidden;			/* D:D422 */
 extern WORD acrex, acrey;		/* D:D424, D:D426 */
 extern BYTE *acrecache;			/* D:C37A  the allocated block */
-extern VOID *arena_alloc();
-extern VOID arena_reset(), scalexy();
 
 WORD acresready()
 {

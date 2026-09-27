@@ -14,8 +14,7 @@
  */
 #include "sf.h"
 
-WORD memchr(), tolower();
-BYTE *strchr();
+#include "sys.h"
 
 LONG spanout(p, n, set, len)
 BYTE *p;

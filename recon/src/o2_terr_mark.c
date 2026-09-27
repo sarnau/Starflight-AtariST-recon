@@ -14,6 +14,10 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tv_x, tv_y, shipmx, shipmy;	/* D:BEA2 BEA4 BEA6 BEA8 */
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE cellsize[3][2];		/* D:9120 */
@@ -21,11 +25,9 @@ extern BYTE marker_color;		/* D:A17C */
 
 extern WORD box_x, box_y;		/* D:9148 914A (defined in o2_terr_cell) */
 
-extern BYTE planet_cell_out_of_view(), planet_pixel_to_view_cell(), scrback(), tv_is_targeting_mode();
-extern VOID planet_map_to_view(), planet_view_to_map(), planet_draw_view_rect(), tv_draw_center_marker();
-extern VOID scrcopy(), scrflip(), setshow(), scalexy(), fillrec();
+extern BYTE planet_pixel_to_view_cell();
 extern VOID gfx_draw_object_icon(), tv_cursor_get_cell();
-extern VOID tv_update_cursor_box(), gfx_draw_cursor_box();
+extern VOID gfx_draw_cursor_box();
 
 VOID planet_redraw_cell_at(x, y)
 WORD x, y;

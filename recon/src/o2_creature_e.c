@@ -12,8 +12,8 @@
  */
 #include "creature.h"
 
-extern WORD rand(), rand2(), stricmp();
-extern BYTE niche_test();
+#include "sys.h"
+extern WORD stricmp();
 extern VOID roll_flyer();
 
 VOID pick_flight_organ(sp)

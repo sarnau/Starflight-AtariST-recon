@@ -9,6 +9,9 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "bridge.h"
+#include "cargo.h"
+#include "sys.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2330 140 bytes */
@@ -23,7 +26,7 @@ BYTE *thrynn_msg_too_poor = "You do nott have enoughhh. Do nnot tryy to deceivve
 extern BYTE *thrynn_msg_plutonium;	/* D:2330  format with the quantity / 10 . quantity % 10 */
 extern BYTE *thrynn_msg_shield;		/* D:23BC */
 extern BYTE *thrynn_msg_too_poor;	/* D:247E */
-extern WORD comm_thrynn_plutonium_answer(), comm_thrynn_offer_buy_artifact(), comm_thrynn_shield_device_answer();
+extern WORD comm_thrynn_plutonium_answer(), comm_thrynn_shield_device_answer();
 
 WORD comm_thrynn_offer_buy_plutonium()
 {

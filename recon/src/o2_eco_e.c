@@ -11,13 +11,10 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "sys.h"
 extern struct planet *curplanet;
 extern WORD nspecies;
 
-struct zlife *creature_class_ptr();
-struct zenv *creature_class_aux_ptr();
-struct species *creature_species_ptr();
-WORD max();
 VOID eco_reset_levels(), eco_build_food_web(), eco_generate_species();
 
 VOID creature_copy_niche_to_variants(n)

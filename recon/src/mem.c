@@ -30,6 +30,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 BYTE *grpaddr[17];
 BYTE grpname[16][14];
 BYTE grpslot[16];
@@ -37,13 +39,9 @@ BYTE grplru[16];
 WORD grpnum;
 BYTE *grpend;
 
-VOID *alloc();
-VOID Error(), getfilename(), strcpy(), memmove_src2dest(), memset(), fileproc();
-WORD stricmp(), memchr();
-WORD Fread();
+VOID getfilename();
+WORD stricmp();
 BYTE grppurg();
-VOID grpdel(), grpdrop();
-BYTE grpskip(), group_add_to_group_memory(), grpresrv(), grpappf();
 
 LONG lmin(a, b)
 register LONG a;

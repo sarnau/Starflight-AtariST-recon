@@ -11,11 +11,13 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tv_x, tv_y, shipmx, shipmy;	/* D:BEA2 BEA4 BEA6 BEA8 */
 
-extern BYTE tv_nav_lost(), tv_at_ship();
-extern WORD tv_calc_distance_to_ship(), abs();
-extern VOID planet_dir_vector(), prntat();
+extern WORD tv_calc_distance_to_ship();
 
 char *planet_direction_name(dx, dy)
 WORD dx, dy;

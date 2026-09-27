@@ -14,14 +14,13 @@
  */
 #include "gs.h"
 
+#include "dlgitem.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern BYTE abortflag;		/* D:0CA7 */
 
-LONG timrd();
-VOID sndclik(), idle_tick(), sndfrq(), Tdraw(), setshow(), clrscrn(), msgopen(), msgcolr(), TPallette();
-VOID savrect(), scrfull(), resrect();
-WORD dlghit();
-WORD isalpha(), toupper();
-BYTE kbchk();
 WORD tv_is_busy();
 
 VOID tickbeep()

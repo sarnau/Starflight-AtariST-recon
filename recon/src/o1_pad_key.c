@@ -16,6 +16,11 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5E54 4 bytes */
 LONG padtime = 0;
@@ -28,11 +33,8 @@ extern BYTE padblink;		/* D:A0D0 */
 extern LONG padtime;		/* D:5E54 */
 extern WORD oldrow, oldcol;	/* D:D428, D:D42A */
 
-extern BYTE *game_state_ptr();
-extern VOID memset(), paddraw(), fillrec(), setshow(), prntat(), bonk(), padcursor();
+extern VOID paddraw(), padcursor();
 extern WORD padrow_step(), padcol_step();
-extern BYTE scrback();
-extern LONG timrd();
 
 VOID padinit()
 {

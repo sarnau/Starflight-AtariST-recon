@@ -17,17 +17,21 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "cargo.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE in_nebula;		/* D:AD36 */
 extern WORD land_starfield_seed;			/* D:9FCC */
 extern UBYTE planet_orbit;			/* D:AD25 */
 extern UBYTE gal_x, gal_y;		/* D:A730, D:A731 the ship's cell / system */
 
-extern WORD planet_get_gravity_raw(), lib_isqrt_long(), cargo_hold_amount(), cargo_cur_volume();
-extern BYTE land_computers_ok(), land_gravity_crushes(), kbd_stat(), mouflag(), confirm();
+extern WORD planet_get_gravity_raw();
+extern BYTE land_computers_ok(), land_gravity_crushes();
 extern BYTE *bridge_ship_name();
 extern WORD land_fuel_needed(), land_endurium();
-extern VOID over_set(), kbtime(), tw_reset_line_count(), tw_printf(), cargo_select(), delay();
+extern VOID delay();
 
 WORD land_atmosphere_color()
 {

@@ -35,10 +35,11 @@
 #include "planet.h"
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;	/* D:A1AC */
 
-WORD rand(), min(), max(), stricmp();
-VOID Error();
+WORD stricmp();
 
 char *cg_sizeword[] = {
 	" tiny", " small", " big", " large", " very large", " huge", " massive", " humongous", " gargantuan"
@@ -210,7 +211,7 @@ struct species *sp;
 		sp->sp_icon = creature_icon_elongated(sp);
 }
 
-WORD rand(), stricmp();
+WORD stricmp();
 BYTE creature_is_colour_word();
 
 BYTE creature_is_colour_word(s)

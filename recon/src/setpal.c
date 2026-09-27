@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern WORD stpal[];
-LONG xbios();
 
 VOID setpal(p)
 UBYTE *p;

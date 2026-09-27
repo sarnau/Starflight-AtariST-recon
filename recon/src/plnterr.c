@@ -15,6 +15,8 @@
  */
 #include "sf.h"
 
+#include "planet.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2AA8 2 bytes - round robin counter of the single-acre cache slots 4..7 (initial 0) */
 WORD nextcnt = 0;
@@ -23,11 +25,8 @@ extern WORD acrewin[][2];	/* D:9126 */
 extern BYTE *acrecache;			/* D:C37A */
 extern WORD nextcnt; /* D:2AA8 */
 
-WORD planet_get_word6(), cmp3();
-VOID Error(), acreblock();
 BYTE slotin();
 BYTE *blockptr(), *slotptr(), *loadslot();
-UBYTE *terrainptr();
 
 WORD cmp3(lo, hi, v)
 WORD lo, hi, v;

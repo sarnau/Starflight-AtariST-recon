@@ -33,6 +33,8 @@
  */
 #include "sf.h"
 
+#include "snd.h"
+#include "sys.h"
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 
@@ -47,11 +49,8 @@ BYTE snd_pad = 0;
 WORD notefrq[12] = { 478, 451, 426, 402, 379, 358, 338, 319, 301, 284, 268, 253 };
 
 extern BYTE vblidle;
-VOID snd_mute_all();
 extern WORD notefrq[12];
 VOID sndwreg();
-LONG xbios();
-WORD max(), min();
 
 BYTE snd_on;			/* enable flag */
 BYTE kclkflg;			/* key click flag */

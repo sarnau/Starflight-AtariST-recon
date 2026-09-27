@@ -13,7 +13,8 @@
 #include "sf.h"
 #include "creature.h"
 
-WORD rand(), stricmp();
+#include "sys.h"
+WORD stricmp();
 
 BYTE *creature_pick_plant_body(sp)
 struct species *sp;

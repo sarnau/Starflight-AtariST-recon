@@ -16,14 +16,12 @@
  */
 #include "creature.h"
 
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;
-extern WORD rand2(), planet_lat_zone();
-extern struct zlife *creature_class_ptr();
-extern struct species *creature_species_ptr();
 extern WORD eco_generate_planet_life();
-extern VOID tw_printf(), rand2seed(), planet_reset_special_count(), creature_print_life_summary();
-extern VOID tw_more(), tw_clear(), tw_reset_line_count();
-extern LONG timrd();
+extern VOID planet_reset_special_count(), creature_print_life_summary();
 extern BYTE any_level_flag();
 extern VOID set_life_zone(), gen_species_parts(), gen_all_species(), gen_shapes_covering(), gen_descriptions();
 extern VOID gen_size_class(), gen_colour_range(), pick_weapon_organ(), gen_head_part(), pick_flight_organ(), pick_mobility();

@@ -77,9 +77,10 @@ def users(names):
 
 
 def scan(names, remove=False):
-    hdr = header_decls(names)
     same = diff = 0
     for p in users(names):
+        seen = {os.path.basename(h) for h, _ in closure(os.path.basename(p))[1:]}
+        hdr = header_decls([n for n in names if n in seen])             # only the named headers this source includes
         t = open(p).read()
         edits = []
         for st, en, base, decls in top_decls(t):

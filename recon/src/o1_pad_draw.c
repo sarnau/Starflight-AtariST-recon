@@ -13,10 +13,11 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "txt.h"
 extern BYTE (*notepad)[39];	/* D:A0C6 */
 
-extern VOID fillrec(), prntat(), scrlrec();
-extern LONG timrd();
 
 VOID paddraw()
 {

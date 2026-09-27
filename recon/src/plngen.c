@@ -30,6 +30,8 @@
 #include "sf.h"
 #include "planet.h"
 
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2A0E 14 bytes - minimum temperature per planet kind (initial values 0 1 50 90 110 1000 101) */
 WORD tmin[] = { 1, 50, 90, 110, 1000, 101, 100 };
@@ -62,9 +64,6 @@ extern WORD tmin[], tmax[];
 extern BYTE plngen_hydro_cold[], plngen_hydro_hot[], plngen_hydro_mid[];
 extern BYTE plngen_atmos_cold[], plngen_atmos_hot[], plngen_atmos_mid[];
 
-WORD rand2(), rand();
-WORD min(), max();
-VOID Error();
 BYTE pg_material(), pg_zone_average(), star_color_index();
 BYTE pg_pick_a(), pg_pick_b();
 VOID pg_hydro(), pg_atmos(), pg_hydro_only(), pg_set_life(), pg_set_special();

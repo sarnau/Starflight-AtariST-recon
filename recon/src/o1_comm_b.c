@@ -10,9 +10,7 @@
 #include "sf.h"
 #include "comm.h"
 
-extern BYTE comm_link_active(), comm_get_ended();
 extern BYTE comm_posture_att_change();
-extern WORD cm_flagged();
 extern VOID comm_talk_pct_calc(), enc_stagger_alien_actions();
 
 extern BYTE cm_shield_warned;	/* D:D418 */

@@ -7,6 +7,9 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "bridge.h"
+#include "cargo.h"
+#include "sys.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:26B8 189 bytes */

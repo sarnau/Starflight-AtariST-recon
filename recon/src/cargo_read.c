@@ -14,13 +14,15 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID cargo_ui_select_pane(), dlgeach(), DLItem(), dlgdraw(), txtpos(), txtprnt(), prntat(), fillrec(), cargo_ui_draw_row();
-extern VOID btx_release(), btx_load(), tw_printf(), tw_init(), tw_btx(), kbwait();
-extern VOID cargo_get_cursor(), cargo_select(), cargo_ui_redraw(), date_decode(), tv_get_pos();
-extern WORD creature_box_from_xy();
-extern VOID creature_box_to_xy(), latlong(), tw_noop();
-extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_tv_has_biodata(), cargo_add();
-extern WORD game_state_bit_test(), artifact_attr();
+#include "creature.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
+extern VOID tw_btx();
+extern BYTE cargo_tv_has_biodata();
 extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
 
 VOID cargo_ui_read_item()

@@ -12,12 +12,11 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern WORD gmdrawn, gmhide, gmsavey, gmsavex, mvsaved;
 extern BYTE gmouok, ismono;
 extern LONG *kbdvbas;
 extern LONG oldmvec;
-VOID mourest();
-WORD setvbl();
 
 VOID mouexit()
 {

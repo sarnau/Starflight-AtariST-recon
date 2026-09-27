@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern LONG rseed;
-WORD rand();
 
 LONG rseed2;
 

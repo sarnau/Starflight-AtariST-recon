@@ -87,21 +87,28 @@ differences (for example `getmous` returns `WORD`, `txtgray` is a `BYTE`) are fo
 
 ## Headers
 
-One header per subsystem, in `recon/src/`; each module includes the one for its subsystem (the basic types come from
-`recon/include/sf.h`):
+One header per subsystem, in `recon/src/` (the basic types come from `recon/include/sf.h`). A function called from more than one
+module is declared once, in the header of the subsystem that defines it, and a module includes the headers of what it calls;
+only a function one module alone calls is declared in that module:
 
 | header | what it declares | users |
 |---|---|---|
 | `gs.h` | the saved-game block (GS, D:A1CC, 0x1C00 bytes): every field the linker knows by name, in offset order, and the accessor / offset macros for the rest | resident game code, the Starport (O0), the Bridge |
 | `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct acreobj` (an object of an acre), `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
-| `bridge.h` | the Bridge: functions it calls, overlay entries, its globals, the command menu records (includes `gs.h`) | `bridge_*.c` |
+| `bridge.h` | the Bridge: its functions, overlay entries, its globals, the command menu records, the ship status and notepad (includes `gs.h`) | `bridge_*.c` and their callers |
 | `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state | the O1 conversation code, the resident dialogue scripts |
 | `enc.h` | the encounter: ship slots (`struct alien`, and `struct ship` for the same slots seen from D:D0AC), vessel types, encounter records, shots | O1 encounter and combat |
 | `creature.h` | `struct species`, the ecology's zone records (includes `planet.h`) | O2 creatures and ecology |
 | `hyper.h` | hyperspace: nebulae, flux gates, the map state (includes `planet.h`, `gs.h`) | `o1_hyper_*.c` |
 | `cargo.h` | the cargo inventories and the record cursor | cargo engine, cargo / trade UI |
-| `dlgitem.h` | the dialog toolkit's item, messages, tags and flags (as Omega's `dialog.h`) | the dialog toolkit, dialog users |
+| `dlgitem.h` | the dialog toolkit's item, messages, tags and flags (as Omega's `dialog.h`), and its functions | the dialog toolkit, dialog users |
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
+| `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
+| `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts | drawing code, every screen |
+| `txt.h` | text windows, the message strip, keyboard, yes / no, BTX text resources | every screen that prints |
+| `snd.h` | the sound driver | callers of the music and effects |
+| `port.h` | the Starport (O0) and the docking / launch of O1 | `o0_*.c`, `o1_dock_*.c` and their callers |
+| `tv.h` | the terrain vehicle (O2) | `o2_tv_*.c` and their callers |
 
 They replace the headers each worker had written for its own modules. Where several workers had reconstructed the same record, it is
 one struct now: fields named by the strongest evidence (a name table the code prints through, the game's own messages, the globals a

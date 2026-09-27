@@ -11,6 +11,7 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 /* data moved here from the data-only modules of the relink */
 /* D:2FBF 1 bytes */
 BYTE fontext = 0;
@@ -21,7 +22,7 @@ extern char fontdat[];
 extern WORD lastclr;
 extern WORD mask0, xorv0, mask1, xorv1, mask2, xorv2, mask3, xorv3;
 WORD dblbits();
-VOID mouhide(), moudraw(), plnmask();
+VOID plnmask();
 
 WORD drwchar(y, x, c, colors, gray)
 WORD y;

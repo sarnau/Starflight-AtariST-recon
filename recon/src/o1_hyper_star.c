@@ -14,6 +14,7 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 struct hstar {
 	BYTE hs_x, hs_y, hs_class;
 	UBYTE hs_orbits;
@@ -24,7 +25,6 @@ extern struct hstar *hyper_stars;
 extern BYTE *hyper_planets;
 extern BYTE ship_cloak;
 extern BYTE *hyper_sect1, *hyper_sect2;
-extern WORD Fread();
 
 VOID hyper_star_next_planet(ps, pp, pn, pi)
 struct hstar **ps;

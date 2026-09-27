@@ -12,6 +12,12 @@
  */
 #include "sf.h"
 
+#include "cargo.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "tv.h"
+#include "txt.h"
 /*
  * The globals of the terrain vehicle screen (used by all the o2_tv_* modules), defined here in address order.  It is a guess that
  * they belong to this module: the bytes only show that they are defined somewhere in the run o2_tv_util .. o2_tv_handler.
@@ -32,15 +38,8 @@ BYTE tvwalking;				/* D:A13E  the TV is out of fuel, the crew walks (mouse steer
 WORD tvdir;				/* D:A140  direction of the walk */
 WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
 
-VOID prntat(), tw_printf(), kbwait();
-VOID date_decode(), cargo_ui_set_view(), cargo_select(), cargo_remove_cur(), cargo_move_record();
-BYTE cargo_add();
-VOID tv_fuel_set(), tv_set_view_mode(), tv_set_marker_hidden(), tv_set_on_foot();
+VOID tv_fuel_set(), tv_set_view_mode(), tv_set_marker_hidden();
 WORD tv_fuel_get();
-BYTE cargo_has_more(), cargo_cur_type(), cargo_cur_item();
-WORD cargo_cur_volume();
-LONG timrd();
-extern VOID bonk();
 
 VOID tv_print_date(y, x, color)
 WORD y, x, color;

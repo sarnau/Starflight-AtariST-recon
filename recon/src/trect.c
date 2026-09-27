@@ -13,6 +13,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;
@@ -23,9 +26,6 @@ struct tilehdr {
 
 extern WORD cliptop, clipbot, cliplft, cliprgt;
 
-BYTE *Tlocate();
-VOID scalexy();
-WORD pixshft(), max(), min();
 
 VOID Trect(y, x, group, tile, y1, x1, y2, x2)
 WORD y;

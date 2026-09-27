@@ -7,8 +7,8 @@
  */
 #include "sf.h"
 
+#include "txt.h"
 extern BYTE iscolor;
-VOID scalexy();
 
 VOID unscale(y, x, y2, x2, ry, rx)
 WORD y;

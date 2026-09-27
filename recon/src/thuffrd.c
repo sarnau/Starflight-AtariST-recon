@@ -15,6 +15,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct tlbh {
 	LONG tl_magic;
 	LONG tl_len;
@@ -35,10 +38,7 @@ extern WORD tcurgrp;
 extern WORD splitrows;
 extern BYTE *dbbase, *tdtable;
 
-BYTE *Tlocate();
-VOID Tconv(), Error(), unhuff();
-WORD Fread();
-BYTE group_add_to_group_memory();
+VOID Tconv(), unhuff();
 
 VOID Tconvgrp(group)
 WORD group;

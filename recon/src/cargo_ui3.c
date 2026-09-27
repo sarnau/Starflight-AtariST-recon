@@ -13,10 +13,8 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID cargo_select(), cargo_ui_select_pane(), cargo_ui_draw_row(), scrlrec(), cargo_ui_next_item(), cargo_ui_prev_item();
-extern VOID cargo_remove_cur(), cargo_ui_unhilite();
-extern BYTE cargo_find(), cargo_add();
-extern WORD cargo_cur_volume();
+#include "gfx.h"
+extern VOID cargo_ui_prev_item();
 
 VOID cargo_ui_scroll_button(dir, pane)
 WORD dir;

@@ -16,12 +16,12 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern struct dlgitem *dlgbase;
 extern WORD (*dlgtype[])();
-extern WORD dlgproc(), dlgradg();
-extern VOID dlgbox(), Trect(), unscale(), scalrel(), scalexy();
-extern WORD strlen();
-extern BYTE msclick();
+extern VOID dlgbox();
 
 WORD dlgradio(item, action, y, x)
 struct dlgitem *item;

@@ -10,19 +10,20 @@
  */
 #include "comm.h"
 
-extern UBYTE gsdata[];
-extern WORD capt_slot[], comm_officer_slot;
+#include "enc.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
+#include "cargo.h"
+extern WORD comm_officer_slot;
 extern BYTE *commmem;
 
-extern BYTE shields_up, weapons_armed, cm_shield_warned, cm_weapon_warned;
+extern BYTE cm_shield_warned, cm_weapon_warned;
 extern BYTE comm_awaiting_statement, comm_aliens_armed, comm_aliens_shielded, comm_alien_has_syllables, comm_alien_shields_raised, comm_alien_weapons_armed, comm_player_fired;
 extern WORD comm_time, comm_officer_race, comm_translate_skill, comm_asked_topic, comm_postures_reacted, crew_races;
 extern BYTE comm_captain_name[], comm_ship_name[], comm_alien_ship_name[], comm_alien_name[];
 extern struct commrec *comm_load_phrases();
-extern WORD enc_get_race(), timer_fires(), lib_isqrt_word();
-extern BYTE *game_state_ptr();
-extern VOID comm_update_mood(), cm_babble();
-extern VOID Error(), strcpy();
+extern WORD lib_isqrt_word();
 
 WORD comm_load_alien()
 {

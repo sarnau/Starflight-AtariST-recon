@@ -9,7 +9,8 @@
  */
 #include "sf.h"
 
-VOID scalexy(), fillrec();
+#include "gfx.h"
+#include "txt.h"
 
 VOID frame_v(y0, x0, y1, x1, colour)
 WORD y0, x0, y1, x1, colour;

@@ -14,22 +14,15 @@
  */
 #include "sf.h"
 
-extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
-extern WORD comm_reply_deadline;		/* D:C368  time at which the pending question expires */
-extern WORD (*comm_handler)();		/* D:1F7C  answer handler of the pending question */
+#include "comm.h"
+#include "gs.h"
+#include "sys.h"
 extern UBYTE comm_race;			/* D:C366 */
-extern BYTE reply_no;			/* D:9322 */
-extern BYTE reply_yes;			/* D:9323 */
 extern UBYTE orbit_tries;		/* D:9324 */
-extern WORD orbit_number;		/* D:9326 */
 extern BYTE comm_orbit_granted;		/* D:BC2B */
 
-extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), comm_print_yes_no();
-extern WORD sprintf();
-extern WORD timer_fires(), rand();
+extern VOID comm_print_yes_no();
 extern WORD comm_orbit_permission_step();
-extern WORD comm_orbit_permission_ask();
-extern VOID comm_script_ask();
 
 VOID comm_script_ask(text)
 BYTE *text;

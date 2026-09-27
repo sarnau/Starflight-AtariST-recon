@@ -15,6 +15,12 @@
 #include "sf.h"
 #include "gs.h"
 
+#include "cargo.h"
+#include "dlgitem.h"
+#include "gfx.h"
+#include "port.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD partprice[5][5];	/* D:458A (o0_ship_a) */
 extern BYTE shipbuying;		/* D:9DE8 */
 
@@ -22,12 +28,6 @@ BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"
 };
 
-WORD DLGet(), strlen(), shipmass(), shipaccel(), cargo_hold_amount();
-LONG game_state_get_long();
-BYTE *game_state_ptr();
-VOID game_state_set_long(), game_state_byte_add(), game_state_set_word(), ship_show_prices(), scrcopy(), setshow();
-VOID scrflip(), msg(), prntat(), fillrec(), Tdraw();
-VOID ship_show_balance(), ship_draw_stats();
 
 VOID ship_transaction(item)
 WORD item;

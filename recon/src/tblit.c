@@ -14,6 +14,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "txt.h"
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;
@@ -25,10 +27,9 @@ struct tilehdr {
 extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern WORD lftmask[], rgtmask[];
 
-BYTE *Tlocate();
-VOID scalexy(), mouhide(), drwmove(), setplan(), bltshift(), bltcopy(), moudraw();
-BYTE blthit(), scrback();
-WORD pixshft(), numplan(), pixfrac();
+VOID bltshift(), bltcopy();
+BYTE blthit();
+WORD pixfrac();
 
 BYTE Tblit(y, x, group, tile, mode)
 WORD y, x, group, tile;

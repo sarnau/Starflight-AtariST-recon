@@ -13,12 +13,9 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 extern LONG ovbuf;		/* D:9160 the overlay buffer */
 
-WORD Fread();
-LONG Fseek(), gemdos();
-VOID fileproc();
-WORD sprintf();
 BYTE ovl_read_cb();
 
 LONG file_read(fh, buf, count)

@@ -10,8 +10,8 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern UWORD nplanes, linewds;
-WORD *drwaddr();
 
 VOID drwpat(rows, nbytes, pat, start)
 WORD rows;

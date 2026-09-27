@@ -12,10 +12,10 @@
  */
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;
-extern WORD rand2(), stricmp(), min();
-extern BYTE niche_test();
-extern VOID Error();
+extern WORD stricmp();
 
 VOID pick_gait(sp, grav)
 struct species *sp;

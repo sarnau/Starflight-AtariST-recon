@@ -81,16 +81,42 @@ extern struct commrec *cm_tab;	/* D:D404 phrase table of the current side's race
 extern struct phrase *player_list, *alien_list;	/* D:D408, D:D40C current phrase of the two sides */
 extern struct phrase *cm_cur;	/* D:D410 current phrase */
 
-extern WORD rand(), max(), min();
-extern VOID tw_printf();
 
 /* used by the dialogue scripts */
 extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended();
-extern WORD sprintf();
-extern WORD cargo_hold_amount();
-extern VOID bridge_draw_status_values();
-extern BYTE cargo_add();
 extern WORD cargo_free_space();
 extern BYTE cargo_have_at_least();
 extern VOID comm_script_ask(), comm_alien_say(), comm_after_trade();
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* comm_orbit.c */
+extern WORD comm_orbit_permission_ask();
+/* comm_thrynn2.c */
+extern WORD comm_thrynn_offer_buy_artifact();
+/* comm_veloxi1.c */
+extern WORD comm_veloxi_ask_focusing_stone();
+/* comm_veloxi2.c */
+extern WORD comm_veloxi_demand_tribute();
+/* o1_comm_a.c */
+extern WORD cm_flagged();
+/* o1_comm_b.c */
+extern VOID cm_react();
+/* o1_comm_c.c */
+extern VOID cm_update();
+/* o1_comm_d.c */
+extern VOID cm_babble(), cm_pick_phrase();
+/* o1_comm_e.c */
+extern VOID cm_speak();
+/* o1_comm_init.c */
+extern VOID comm_set_mem_active();
+/* o1_comm_misc.c */
+extern VOID comm_schedule_next_line(), comm_start_patience_timer();
+/* o1_comm_mood.c */
+extern VOID comm_update_mood();
+/* o1_comm_state.c */
+extern VOID comm_select_player_side();
+extern BYTE comm_get_ended(), comm_link_active();
+/* o1_comm_talk.c */
+extern VOID comm_end_if_comm_off();
+
 #endif

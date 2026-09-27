@@ -14,12 +14,13 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "txt.h"
 extern WORD cliptop;			/* D:C372 */
 extern WORD clipbot;		/* D:C374 */
 extern WORD cliplft;			/* D:C376 */
 extern WORD cliprgt;			/* D:C378 */
 
-extern VOID clprec(), scalexy(), scalrel();
 extern VOID gfx_ellipse_plot4_b();
 extern VOID gfx_ellipse_raster_a();
 

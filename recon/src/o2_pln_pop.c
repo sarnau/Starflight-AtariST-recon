@@ -26,20 +26,21 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "artifact.h"
+#include "cargo.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern struct planet *curplanet;
 extern struct star *curstar;
 extern WORD nspecial;
 extern BYTE gs_tv_lost;
 extern UBYTE ndeposits;
 
-BYTE planet_cell_is_high(), planet_cell_is_land();
-struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
-BYTE creature_box_more(), scrback();
-WORD rand2(), sys_get_planet_num();
-BYTE artifact_table_find_simple(), creature_box_is_marked(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
-WORD creature_box_from_xy();
-VOID setshow(), creature_box_to_xy(), Error(), artifact_table_rewind(), creature_box_mark(), cargo_select(), cargo_remove_cur(), planet_add_object();
-WORD cargo_cur_volume(), artifact_table_find();
+BYTE planet_cell_is_high();
+BYTE artifact_table_find_simple(), creature_box_is_marked();
+VOID creature_box_mark();
+WORD artifact_table_find();
 VOID creature_spawn_for_acre();
 
 WORD minerals_random_kind()

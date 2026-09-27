@@ -11,6 +11,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;
@@ -19,10 +22,7 @@ struct tilehdr {
 	UBYTE th_type;
 };
 
-BYTE *Tlocate();
-VOID scalexy(), mouhide(), setplan(), drwmove(), drwpat(), moudraw();
-WORD pixshft(), numplan(), min();
-BYTE scrback();
+VOID drwpat();
 
 VOID Tfill(y1, x1, y2, x2, group, tile)
 WORD y1;

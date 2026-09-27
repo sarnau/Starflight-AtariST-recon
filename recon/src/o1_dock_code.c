@@ -16,6 +16,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:5948 442 bytes */
 BYTE *artiname[] = {
@@ -90,10 +92,6 @@ BYTE *code_racename[] = {
 extern BYTE *placename[];		/* D:5B02 */
 extern BYTE *artiname[];		/* D:5948 */
 
-extern VOID tw_printf(), tw_reset_line_count(), tw_clear(), kbtime();
-extern BYTE tw_input();
-extern BYTE confirm();
-extern WORD rand();
 
 LONG parsecode(s)
 BYTE *s;

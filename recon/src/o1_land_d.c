@@ -10,11 +10,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "planet.h"
+#include "txt.h"
 #define CLAMP(x, lo, hi)	((x) <= (lo) ? (lo) : (x) >= (hi) ? (hi) : (x))
 
-extern VOID gfx_ellipse_v2(), scalexy(), land_cursor_hide();
 extern WORD land_draw_patch();
-extern WORD check_abort();
 extern WORD land_nebula_color();
 extern VOID land_seg();
 extern UBYTE land_tab9[9][9];	/* D:575C */

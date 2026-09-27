@@ -18,7 +18,8 @@
  */
 #include "sf.h"
 
-WORD isupper(), islower(), tolower();
+#include "sys.h"
+WORD isupper(), islower();
 
 WORD isalpha(c)
 WORD c;

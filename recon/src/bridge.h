@@ -12,38 +12,21 @@
 #include "gs.h"			/* the saved-game block and the globals inside it */
 
 /* ---------------------------------------------------------------- toolkit */
-extern VOID tw_printf();			/* C:1EBC message strip, printf style */
-extern VOID DLItem(), dlgeach(), dlgdraw(), Tmouse(), TPallette(), TLoad(), Tfree(), Tdraw();
-extern WORD DLGet(), dlghit();
-extern VOID scrcopy(), scrflip(), setshow(), fillrec(), abtwait(), bonk();
-extern BYTE scrback();
-extern VOID moupos(), unscale();
-extern BYTE mouclik(), kbd_stat();
 extern WORD moubutn();
-extern WORD keyget(), rand(), min();
-extern VOID prntat(), Error(), start_song(), sndstop(), memmove_src2dest();
-extern LONG timrd();
 
 /* ---------------------------------------------------------------- resident game code of other modules */
-extern BYTE confirm();				/* C:196A "Open Viewport?" style yes/no question (game_0196a) */
 extern BYTE bridge_get_from_surface(), bridge_get_menu_id(), enc_get_alien_present(), artifact_get_egg_prompt();
 extern BYTE *bridge_ship_name(), *bridge_crew_name();
 extern VOID bridge_planet_destroyed_event(), bridge_set_menu(), bridge_menu_select(), bridge_set_station_title();
 extern VOID bridge_hide_pad(), bridge_show_pad();
 extern WORD planet_get_gravity_raw();			/* C:76DE planet_get_gravity_raw: no arguments, word +2 of the current planet */
-extern WORD planet_get_word6();			/* C:794C: no arguments, word +6 of the current planet */
-extern WORD cargo_hold_amount();			/* C:33B4 (inventory, item) count */
-extern WORD sys_get_planet_num(), artifact_table_find();
-extern LONG stamp_get();
+extern WORD artifact_table_find();
 extern BYTE over_get(), underway(), curidle();
 extern WORD clock_tick();
-extern VOID panelfill(), hidecoords(), galcoords(), abort_enable(), timer_event(), date_decode();
-extern BYTE timer_poll();
-extern WORD hour_changed();
-extern VOID arena_init(), mainview_fill(), tw_setup(), tw_redraw_buffer(), tw_clear(), tw_clear_nh(), tw_printf_sel(), tw_reset_line_count();
-extern VOID cargo_select(), artifact_set_egg_prompt(), game_state_set_word(), artifact_table_rewind(), tv_get_pos2(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
-extern VOID sys_set_star_palette(), creature_box_to_xy(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock(), latlong();
-extern VOID over_set(), bridge_set_panel_kind();
+extern VOID galcoords();
+extern VOID arena_init(), tw_setup();
+extern VOID artifact_set_egg_prompt(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
+extern VOID sys_set_star_palette(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock();
 extern VOID land_enter_surface_data(), land_leave_surface_data(), creature_db_init(), creature_db_fini();
 extern VOID cargo_tv_init(), cargo_tv_free(), ship_heat_reset(), sys_locate_current_star(), mapbuild(), planet_generate();
 extern VOID bridge_disable_cruise_btn(), bridge_enable_cruise_btn(), bridge_cmd_bridge(), bridge_draw_status_panel();
@@ -55,18 +38,18 @@ extern VOID land_store_site(), land_draw_latlong(), planet_artifact_flash(), pla
 extern BYTE bridge_shields_up(), bridge_weapons_armed(), bridge_tick_always(), bridge_tick_timer();
 
 /* ---------------------------------------------------------------- overlay 1 entries */
-extern BYTE scan_get_reading_valid(), game_black_egg_sequence(), ship_any_component_damaged(), enc_any_alien_alive(), comm_get_ended();
+extern BYTE scan_get_reading_valid(), game_black_egg_sequence(), ship_any_component_damaged();
 extern WORD ship_get_cloak();
 extern WORD enc_tick();
 extern WORD enc_get_saved_mode();
 extern WORD comm_bridge_link_active();
 extern BYTE comm_starport_reachable(), comm_can_leave(), enc_check_fixed();
 extern WORD landsurf();
-extern WORD ship_get_fuel_burn(), enc_get_race(), comm_poll(), sysmove();
-extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization(), enc_end();
+extern WORD ship_get_fuel_burn(), comm_poll(), sysmove();
+extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization();
 extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(), ship_set_cloak(), combat_player_fire(), enc_move_player();
 extern WORD comm_distress_call();
-extern VOID comm_reset_state(), hyper_show_map(), hyper_view_origin(), hyper_step_check(), hyper_travel_step(), land_starfield(), rotstep(), setmap(), leavesurf();
+extern VOID comm_reset_state(), hyper_show_map(), hyper_view_origin(), hyper_step_check(), hyper_travel_step(), rotstep(), setmap(), leavesurf();
 extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
 extern VOID sysinit_o1(), sysdraw(), systick();
 
@@ -124,4 +107,28 @@ extern UBYTE curstar_rec[], curplanet_rec[];	/* D:A1C0 D:A1B4 */
 extern struct star *curstar;		/* D:A1A8 */
 extern struct planet *curplanet;	/* D:A1AC */
 extern WORD cur_planet_num, planseed_x;	/* D:A1B0 D:A1B2 */
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* bridge_menu.c */
+extern VOID bridge_menu_item_pair();
+/* bridge_nav.c */
+extern VOID bridge_refresh_nav_menu2(), bridge_request_options();
+/* bridge_panel.c */
+extern VOID bridge_refresh_panel_and_menu();
+/* bridge_sci.c */
+extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
+/* bridge_stat.c */
+/* o1_scan_c.c */
+extern VOID scan_draw_sensor_box();
+/* o1_scan_f.c */
+extern VOID ship_burn_fuel();
+/* o1_ship_a.c */
+extern BYTE ship_any_crew_injured();
+extern BYTE *ship_component_name();
+extern WORD ship_component_eff_offset();
+/* o1_ship_b.c */
+extern VOID ship_print_component_status(), ship_print_crew_status();
+/* o1_ship_c.c */
+extern VOID ship_repair_select_next(), ship_heal_select_next();
+
 #endif

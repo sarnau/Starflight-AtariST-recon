@@ -19,8 +19,8 @@
  */
 #include "sf.h"
 
-WORD stricmp(), strlen(), sprintf();
-VOID strcat();
+#include "sys.h"
+WORD stricmp();
 
 BYTE creature_pick_weapon_part(w)
 BYTE *w;

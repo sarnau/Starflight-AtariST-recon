@@ -18,6 +18,10 @@
 #include "sf.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 struct polypt {
 	BYTE	pp_x, pp_y;
 	WORD	pp_x_intercept;
@@ -27,13 +31,9 @@ extern struct {
 	struct polypt pt[17];
 } walkpoly;			/* D:4192 (o0_walk.c) */
 
-BYTE kbchk();
-LONG timrd();
 BYTE polygon_test();
-WORD mouschk(), max(), min(), walk_direction(), building_at(), key_to_building();
-VOID setshow(), Tdraw(), TPallette(), moudef(), msgopen(), scrcopy(), moupos(), unscale(), Tclip(), Tnoclip(), Trect();
-BYTE Tblit();
-VOID scrflip(), tickbeep(), msgclose();
+WORD walk_direction(), building_at(), key_to_building();
+VOID Tclip();
 
 WORD starport_concourse(arg)
 BYTE arg;

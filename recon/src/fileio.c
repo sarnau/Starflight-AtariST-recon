@@ -12,11 +12,9 @@
  */
 #include "sf.h"
 
+#include "sys.h"
 BYTE fs_sep = '\\';
 
-LONG gemdos();
-WORD Fopen(), strlen();
-VOID strcpy(), strcat(), appendsep();
 
 WORD fopensearch(filename, mode, type, resolved)
 BYTE *filename;

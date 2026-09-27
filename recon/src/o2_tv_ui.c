@@ -23,13 +23,13 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "gfx.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tvmode;			/* D:A13C */
 extern BYTE cruiseon;			/* D:613E */
 
-VOID DLItem(), dlgeach(), fillrec(), setshow(), scrcopy(), scrflip();
-BYTE scrback(), tv_autopickup_get();
-VOID tw_reset_line_count(), tw_set_rows_nh(), tw_clear_nh(), tw_printf_sel();
-VOID tv_cruise_suspend(), tv_cursor_reset();
+VOID tv_cursor_reset();
 
 VOID tv_ui_enable_direction_buttons()
 {

@@ -15,11 +15,10 @@
 #include "sf.h"
 #include "gs.h"
 
-VOID screen_title(), date_decode(), prntat(), palette_reset(), setshow(), tw_init(), msgclose(), tw_noop();
-VOID tw_printf(), msgfront(), kbwait(), tw_clear(), start_song(), game_state_set_long(), game_state_bit_set();
-VOID stamp_clear(), bank_log_transaction(), sndstop(), fillrec(), tiletext(), Tdraw(), TPallette();
-LONG game_state_get_long(), stamp_get();
-BYTE *game_state_ptr();
+#include "gfx.h"
+#include "snd.h"
+#include "txt.h"
+VOID stamp_clear(), tiletext();
 WORD ops_messages_screen();
 
 VOID ops_evaluations_header()

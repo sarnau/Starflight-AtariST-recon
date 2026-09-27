@@ -82,4 +82,61 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 	BYTE pg_align_pad;
 	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */
 };
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* o1_land_b.c */
+extern VOID land_starfield(), land_cursor_hide();
+/* o1_land_e.c */
+extern LONG sin_deg();
+/* o2_planet_dir.c */
+extern VOID planet_dir_vector();
+/* o2_planet_draw.c */
+extern VOID planet_draw_objects();
+/* o2_planet_obj.c */
+extern VOID planet_add_object();
+/* o2_pln_pop.c */
+extern VOID planet_populate_box();
+/* o2_pln_view.c */
+extern VOID planet_calc_neighbour_acres();
+/* o2_terr_cell.c */
+extern BYTE planet_cell_is_land(), planet_cell_out_of_view(), planet_pixel_to_map_cell();
+extern VOID planet_view_to_map(), planet_map_to_view();
+/* o2_terr_contour.c */
+extern VOID gfx_fill_cell();
+/* o2_terr_draw.c */
+extern VOID planet_draw_view_rect();
+/* o2_terr_load.c */
+extern VOID planet_set_scan_msg_flag();
+/* o2_terr_mark.c */
+extern VOID planet_redraw_cell_at(), tv_update_cursor_box();
+/* o2_terr_redraw.c */
+extern VOID planet_redraw_view();
+/* o2_terr_view.c */
+extern VOID tv_draw_coordinates(), tv_draw_center_marker();
+extern WORD tv_get_view_mode();
+/* o2_weather.c */
+extern BYTE weather_is_calm();
+/* planet_sys.c */
+extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_from_origin(), sys_get_planet_num(),
+	planet_get_word6();
+extern VOID planet_print_gravity();
+/* plnacre2.c */
+extern VOID acreblock(), acreblockw();
+/* plncache.c */
+extern VOID latlong();
+/* plnfrac.c */
+extern UBYTE midcell();
+/* plnmap.c */
+extern VOID seedacre();
+/* plnpal.c */
+extern WORD elev_color(), elev_level(), level_color();
+extern VOID select_palette();
+/* plnrand.c */
+extern UWORD lrand();
+extern VOID lsrand();
+extern WORD lrange();
+/* plnterr.c */
+extern WORD cmp3(), terrainat();
+extern UBYTE *terrainptr();
+
 #endif

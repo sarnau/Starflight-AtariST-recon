@@ -13,20 +13,21 @@
  */
 #include "enc.h"
 
+#include "bridge.h"
+#include "cargo.h"
+#include "comm.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
+#include "snd.h"
 /* data moved here from the data-only modules of the relink */
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 
-extern BYTE comm_player_fired, weapons_armed, laser_deflect, combat_flag_unused;
-extern UBYTE gs_missile;
-extern BYTE miss_off, laser_off;
-extern UBYTE laser_class;
+extern BYTE comm_player_fired, laser_deflect, combat_flag_unused;
 extern LONG next_move_time;
-extern UBYTE gsdata[];
 extern WORD crew_nav;
-extern WORD rand(), cargo_hold_amount(), shipaccel();
-extern VOID cargo_select(), ship_burn_fuel(), tw_printf(), memset(), Error(), combat_apply_hit();
-extern VOID cm_announce(), cm_react();
+extern VOID cm_announce();
 
 VOID combat_fire_laser()
 {

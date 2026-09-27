@@ -10,6 +10,7 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "cargo.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:222A 110 bytes */
@@ -23,7 +24,7 @@ BYTE comm_veloxi1_pad = 0;
 
 extern BYTE *veloxi_msg_stone;		/* D:222A */
 extern BYTE *veloxi_msg_egg;		/* D:2298 */
-extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer(), comm_veloxi_demand_tribute(), comm_veloxi_ask_focusing_stone();
+extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
 
 WORD comm_veloxi_ask_focusing_stone()
 {

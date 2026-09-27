@@ -29,6 +29,9 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern struct dlgitem dlgitems[];
 extern struct dlgitem *dlgbase;
 extern WORD ndlg;
@@ -37,11 +40,6 @@ extern BYTE dlgdrwn;
 extern LONG btntime;
 extern WORD (*dlgtype[])();
 
-extern WORD dlgproc();
-VOID dlgend(), dlgeach();
-extern VOID prntat(), Error(), memset(), setshow(), Bell(), Tmouse(), moudef();
-extern WORD getmous(), kbget();
-extern BYTE kbstat();
 extern VOID mspos();
 
 WORD txtitem(item, msg, y, x)

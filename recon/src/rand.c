@@ -14,11 +14,10 @@
 #include "sf.h"
 #include "sndfrq.h"
 
+#include "gfx.h"
+#include "snd.h"
 extern BYTE txtgray;
 
-LONG timrd();
-VOID idle_tick(), sndclik(), sndfrq(), fillrec();
-WORD scrhigh(), scrwide();
 LONG Random();
 
 LONG rseed;

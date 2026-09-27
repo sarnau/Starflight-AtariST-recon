@@ -8,9 +8,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
 extern BYTE ismono;
-LONG xbios();
-VOID setpal(), scrflip();
 
 VOID newpal(pal, speed)
 BYTE *pal;

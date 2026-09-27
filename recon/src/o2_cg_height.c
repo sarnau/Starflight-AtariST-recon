@@ -15,10 +15,10 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "sys.h"
+#include "txt.h"
 extern char *cg_sizeword[];		/* D:666C */
 
-WORD rand(), max();
-VOID tw_printf();
 
 WORD cg_hmax0[] = { 10, 35, 80, 180, 300, 600, 1033, 1366, 1733, 2133 };
 WORD cg_hmin0[] = { 1, 11, 36, 81, 181, 301, 601, 1034, 1367, 1734 };

@@ -10,16 +10,12 @@
  */
 #include "sf.h"
 
-extern UBYTE gs_sub;		/* D:A1CD */
-extern UBYTE gal_x;		/* D:A730 */
-extern UBYTE gal_y;		/* D:A731 */
-extern UBYTE clock_hour;	/* D:AD23 (printed as the day/time part of the date) */
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 
-extern BYTE scrback();
-extern LONG timrd();
-extern VOID setshow(), mainview_fill(), panelfill(), bridge_set_panel_kind(), tw_printf(), date_decode();
-extern VOID tw_more(), over_set();
-extern BYTE *game_state_ptr();
 
 VOID sys_flare_flash()
 {

@@ -14,10 +14,9 @@
  */
 #include "sf.h"
 
-extern UBYTE gsdata[];			/* D:A1CC */
+#include "gs.h"
+#include "txt.h"
 
-VOID prntat();
-BYTE *game_state_ptr();
 
 WORD crew_draw_vitality_value(y, v)
 WORD y, v;

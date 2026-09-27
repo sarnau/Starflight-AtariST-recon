@@ -19,6 +19,10 @@
  */
 #include "sf.h"
 #include "bridge.h"
+#include "cargo.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 
 extern WORD cargo_used_volume_cur();			/* C:2FE6 used cargo (inventory 0) */
 

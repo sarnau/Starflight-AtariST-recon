@@ -20,6 +20,13 @@
 #include "sf.h"
 #include "dlgitem.h"
 
+#include "cargo.h"
+#include "creature.h"
+#include "gfx.h"
+#include "gs.h"
+#include "planet.h"
+#include "tv.h"
+#include "txt.h"
 extern WORD tvmode;			/* D:A13C */
 extern WORD tvexit;			/* D:A13A  exit code of the terrain vehicle loop */
 extern BYTE tvwalking;			/* D:A13E */
@@ -27,24 +34,10 @@ extern WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
 extern WORD cruisedir;			/* D:613C  cruise direction, -1 none */
 extern BYTE cruiseon;			/* D:613E */
 extern BYTE tvbusy;			/* D:613A */
-extern WORD capt_slot[];			/* D:A414 */
-extern UBYTE gs_pods;		/* D:A1DA */
 
-VOID DLItem(), dlgeach(), dlgdraw(), setshow(), scrcopy(), scrflip(), tw_printf(), prntat();
-BYTE scrback(), tv_autopickup_get();
-WORD tv_get_view_mode(), cargo_used_volume();
-BYTE *game_state_ptr();
-VOID abtwait(), kbtime(), Tmouse();
-VOID tv_get_pos(), tv_get_pos2(), tw_reset_line_count(), tw_printf_sel(), tw_set_rows(), tw_init();
-WORD creature_box_from_xy();
-VOID tv_set_on_foot(), planet_set_scan_msg_flag();
 BYTE tv_change_zoom();
-BYTE tv_is_targeting_mode();
-VOID tv_ui_hide_direction_pad(), tv_ui_show_direction_pad(), tv_ui_disable_buttons_2_4(), tv_ui_enable_direction_buttons();
-VOID tv_abandon_cargo_at_cell(), tv_show_icon_key_screen(), tv_redraw_screen(), tv_update_buttons();
+VOID tv_abandon_cargo_at_cell(), tv_show_icon_key_screen();
 VOID cargo_unload_tv_to_ship();
-VOID tv_cruise_suspend(), tv_cruise_resume();
-VOID tv_embark_button();
 
 VOID tv_out_of_fuel()
 {

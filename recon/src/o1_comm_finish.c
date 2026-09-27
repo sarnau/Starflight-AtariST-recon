@@ -9,11 +9,12 @@
  */
 #include "comm.h"
 
-extern UBYTE gsdata[];
+#include "enc.h"
+#include "gs.h"
+#include "sys.h"
 extern BYTE enc_visible;
 extern BYTE *commmem2;
-extern WORD enc_get_race();
-extern VOID comm_free_text(), enc_set_alien_present(), comm_reset_state(), arena_reset(), comm_set_mem_active();
+extern VOID comm_free_text(), comm_reset_state();
 
 VOID comm_finish()
 {

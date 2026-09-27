@@ -10,7 +10,8 @@
  */
 #include "creature.h"
 
-extern WORD rand2(), stricmp();
+#include "sys.h"
+extern WORD stricmp();
 extern WORD pick_symmetry();
 
 VOID gen_feet_cilia(sp)

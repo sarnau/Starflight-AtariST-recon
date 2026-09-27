@@ -13,12 +13,11 @@
 #include "sf.h"
 #include "planet.h"
 
-extern struct planet *curplanet;		/* D:A1AC */
+#include "bridge.h"
+#include "txt.h"
 extern BYTE *gasname[];			/* D:0D04 atmosphere / hydrosphere names */
 extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
 extern BYTE scan_valid;			/* D:9DEA */
-extern VOID tw_clear(), tw_printf();
-extern BYTE crew_sci_skill_roll();
 
 VOID ovl1_load_trigger()
 {

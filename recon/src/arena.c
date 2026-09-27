@@ -13,12 +13,12 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
 extern BYTE arenaflag;		/* D:5234 cleared by arena_init */
 extern BYTE *arenaptr;		/* D:915C */
 extern WORD gameover;		/* D:0C8E */
 
 BYTE *DBaddr();
-VOID setclip(), fillrec();
 
 VOID arena_init(tag)
 BYTE *tag;

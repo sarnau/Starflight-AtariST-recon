@@ -10,9 +10,9 @@
 #include "sf.h"
 #include "hyper.h"
 
-extern VOID rand2seed(), scalexy(), fillrec(), mainview_clip(), gfx_ellipse_v(), scrfull(), Tnoclip();
-extern BYTE Tblit();
-extern WORD rand2();
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 
 VOID hyper_cell_stars(i, j, x0, y0)
 WORD i, j, x0, y0;

@@ -14,14 +14,15 @@
 #include "dlgitem.h"
 #include "gs.h"
 
+#include "gfx.h"
+#include "port.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */
 
-BYTE *game_state_ptr();
-WORD DLGet(), strlen(), dlgrun();
-VOID prntat(), pers_show_record(), pers_next_record(), game_state_set_word(), DLItem(), screen_title(), pers_draw_frame();
-VOID dlgnew(), dlgadd(), dlgdraw(), palette_reset(), setshow(), msgopen(), msgcolr(), msg(), msgclose(), kbwait();
-VOID crew_show_assignments(), crew_select_position(), crew_assign_selected(), pers_prev_record();
+WORD dlgrun();
+VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();
 
 VOID crew_show_assignments()
 {

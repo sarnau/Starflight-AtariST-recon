@@ -16,6 +16,8 @@
  */
 #include "sf.h"
 
+#include "sys.h"
+#include "txt.h"
 typedef struct {
 	LONG gh_magic;
 	LONG gh_reserved;
@@ -27,10 +29,6 @@ BYTE *glbdest;			/* D:96FE  destination buffer of glb_load */
 WORD glbpart;			/* D:9702  part number wanted */
 WORD glbsize;			/* D:9704  size of that part; the bss run ends right before dlgbtn.c's dlgitems (D:9706) */
 
-extern WORD Fread();
-extern LONG Fseek();
-extern VOID Error(), addext(), strcpy(), fileproc(), memmove_src2dest();
-extern VOID *group_get_ptr();
 
 BYTE glb_read_cb(fd)
 WORD fd;

@@ -16,8 +16,8 @@
 #include "sf.h"
 #include "cargo.h"
 
-extern VOID cargo_select(), cargo_set_cursor(), cargo_get_cursor(), txtpos(), cargo_ui_draw_row();
-extern BYTE cargo_cur_type(), cargo_has_more(), cargo_next(), cargo_prev();
+#include "txt.h"
+extern BYTE cargo_prev();
 extern VOID cargo_ui_toggle_list();
 
 VOID cargo_ui_unhilite()

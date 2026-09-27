@@ -12,16 +12,13 @@
 #include "sf.h"
 #include "creature.h"
 
+#include "gfx.h"
+#include "tv.h"
 extern WORD tvc, tvr, curacre;
 extern WORD nbacre0, nbacre1, nbacre2, nbacre3, nbval1, nbval2, nbval3;
 
-VOID tv_get_pos(), scrcopy(), scrflip(), setshow(), creature_box_to_xy(), tv_toggle_marker_color(), tv_draw_object_marker();
-BYTE creature_box_more(), planet_cell_out_of_view();
+VOID tv_toggle_marker_color(), tv_draw_object_marker();
 WORD tv_next_marker_icon();
-WORD creature_box_from_xy();
-WORD check_abort();
-struct acreobj *creature_box_first(), *creature_record_next();
-WORD tv_get_view_mode();
 
 VOID planet_calc_neighbour_acres()
 {

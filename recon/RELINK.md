@@ -422,6 +422,19 @@ The check found a bug in `asmcheck.py --as`: the mapping had no left boundary, s
 false CODE verdicts); fixed. Verified: every module's assembly identical; relink from an empty build dir IDENTICAL;
 `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
 
+**Function declarations in the headers (done).** Each worker had declared what its module calls at the top of the module, so 420
+functions were declared in more than one C source, 2,426 declarations. Each now has one declaration, in the header of the
+subsystem that defines it (the defining module decides, by its name), and a module includes the headers of what it calls. Six headers are new, for the parts that had none: `sys.h` (the toolkit runtime), `gfx.h` (graphics,
+tiles, mouse), `txt.h` (text windows, messages, keyboard), `snd.h`, `port.h` (the Starport and docking) and `tv.h` (the terrain
+vehicle); the dialog functions went to `dlgitem.h`. 74 copies of other subsystems' functions that the earlier header merges had
+left in `bridge.h`, `comm.h` and `enc.h` went too, so a function is declared in exactly one header. Left local: `dlgrun` and
+`stricmp`, whose definition and callers disagree on purpose (see the return types above), and the 782 functions only one module
+calls. Two things surfaced: `dupdecl.py --remove` with several headers matched every source against all of them, not only against
+the ones it includes, and removed declarations the source still needed (fixed: per source, only its own headers); and
+`game_vars.c` defined `BYTE panel_kind[2]` where every user says `BYTE panel_kind` -- it is `panel_kind` plus `panel_kind_pad`
+(D:1067, never referenced) now. Verified: every module's code identical (the `public` lines reorder); relink from an empty build
+dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

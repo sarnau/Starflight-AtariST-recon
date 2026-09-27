@@ -22,6 +22,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 extern WORD twrow, twcol;	/* D:9164, D:9166 */
 extern WORD winh0, twmark;	/* D:9168, D:916A */
 extern WORD winy, winx;		/* D:916C, D:916E */
@@ -30,11 +33,9 @@ extern WORD wincol, twclr;	/* D:9174, D:9176 */
 extern BYTE twbuf;		/* D:9178 */
 extern WORD twlines;		/* D:9264 */
 
-BYTE scrback();
-VOID setshow(), fillrec(), tw_buf_clear_from(), tw_redraw_all(), tw_newline(), tw_check_more(), tw_reset_line_count();
-VOID tw_print_chars(), tw_clear();
+VOID tw_redraw_all();
+VOID tw_print_chars();
 WORD tw_wrap_scan();
-WORD strlen();
 
 VOID tw_init(y0, x0, rows, cols, colour, buffered)
 WORD y0, x0, rows, cols, colour;

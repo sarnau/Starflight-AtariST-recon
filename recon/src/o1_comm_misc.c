@@ -10,8 +10,8 @@
  */
 #include "comm.h"
 
-extern WORD comm_line_len, comm_time, comm_reply_deadline, timer_fires();
-extern VOID comm_select_player_side(), cm_pick_phrase(), cm_speak(), comm_schedule_next_line();
+#include "gs.h"
+extern WORD comm_line_len, comm_time;
 
 VOID comm_schedule_next_line()
 {

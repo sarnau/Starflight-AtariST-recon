@@ -14,6 +14,11 @@
 #include "gs.h"
 
 
+#include "cargo.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
 };
@@ -21,12 +26,6 @@ BYTE *dockwhy[] = {
 	"for evaluation", "", "to christen ship", "to purchase engines", "to purchase fuel", ""
 };
 
-VOID screen_title(), prntat(), palette_reset(), kbwait(), msgclose(), msgopen(), setshow(), Tdraw(), msg();
-BYTE Tblit();
-VOID scrflip(), scrcopy(), kbtime(), mourest(), moudraw(), scrdiss(), sndfrq();
-WORD strlen(), rand(), cargo_hold_amount();
-LONG timrd(), stamp_get();
-BYTE *game_state_ptr();
 
 VOID dock_report_requirement(building, reason)
 WORD building, reason;

@@ -8,8 +8,8 @@
  */
 #include "sf.h"
 
+#include "txt.h"
 extern BYTE iscolor;
-VOID scalexy();
 
 VOID scalrel(y, x, dy, dx, ry, rx)
 WORD y;

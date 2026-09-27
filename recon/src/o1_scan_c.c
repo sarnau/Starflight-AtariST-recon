@@ -14,6 +14,11 @@
  */
 #include "sf.h"
 
+#include "bridge.h"
+#include "enc.h"
+#include "gfx.h"
+#include "gs.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:4B9D 1 bytes */
 BYTE scan_target_alive = 0;
@@ -21,9 +26,7 @@ BYTE scan_target_alive = 0;
 extern BYTE scan_target_alive;		/* D:4B9D */
 extern BYTE comm_alien_shields_raised;		/* D:527A */
 extern BYTE comm_alien_weapons_armed;		/* D:527B */
-extern VOID tw_reset_line_count(), setshow(), tw_printf(), scrcopy(), prntat();
-extern BYTE crew_sci_skill_roll(), bridge_get_sensor_target(), enc_slot_alive();
-extern WORD enc_get_race(), enc_alien_size(), shipmass(), enc_alien_shield_class();
+extern WORD enc_alien_shield_class();
 extern BYTE *enc_alien_type_name();
 
 VOID scan_set_target_alive(v)

@@ -15,6 +15,9 @@
  */
 #include "sf.h"
 
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
 /* data moved here from the data-only modules of the relink */
 /* D:0CA8 2 bytes - current answer of the Yes/No toggle (0 no / -1 yes) */
 BYTE yesno = 0;
@@ -27,10 +30,6 @@ extern WORD winy, winx;		/* D:916C, D:916E window origin (in 4-unit steps) */
 extern WORD prompty, promptx;	/* D:9266, D:9268 */
 extern BYTE yesno;		/* D:0CA8 last answer */
 
-VOID setshow(), abtwait(), Tmouse(), bonk(), unscale(), prntat(), tw_printf(), tw_reset_line_count(), msgclose();
-BYTE kbd_stat(), scrback();
-WORD mouschk();
-WORD keyget(), tolower(), strlen();
 
 VOID tw_setcursor(r, c)
 WORD r, c;

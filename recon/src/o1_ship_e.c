@@ -10,12 +10,11 @@
  */
 #include "sf.h"
 
-extern UBYTE gsdata[];			/* D:A1CC */
-extern VOID tw_printf(), prntat(), moupos(), unscale(), Tmouse(), ui_set_list_sel();
-extern WORD ui_get_list_sel(), strlen(), min();
-extern BYTE mouflag();
-extern BYTE *game_state_ptr(), *ship_component_name();
-extern VOID ship_print_crew_status(), ship_print_component_status();
+#include "bridge.h"
+#include "gfx.h"
+#include "gs.h"
+#include "sys.h"
+#include "txt.h"
 
 VOID ship_heal_click_select()
 {

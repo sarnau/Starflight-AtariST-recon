@@ -96,4 +96,16 @@ struct dlgitem {
 	BYTE	di_color;		/* +31 */
 };
 
+
+/* functions (moved here from the declarations repeated in the C sources) */
+/* dlgbtn.c */
+extern WORD dlgradg();
+/* dlglist.c */
+extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach();
+extern WORD dlghit(), DLGet();
+/* dlgproc.c */
+extern WORD dlgproc();
+/* dlgradio.c */
+extern WORD dlgradio();
+
 #endif

@@ -9,7 +9,7 @@
  *   O1:9B6E  cm_speak   print the chosen alternative, step to the next one, act on the phrase effect  (comm_speak)
  */
 #include "sf.h"
-#include "w16_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:574D 3 bytes - string appended to every phrase text */

@@ -13,7 +13,7 @@
  *   O1:976E  cm_pick_phrase pick the phrase for cm_subject; fatal "no phrases for subject"        (comm_pick_phrase)
  */
 #include "sf.h"
-#include "w16_comm.h"
+#include "comm.h"
 
 extern WORD rand(), rand2(), min(), strlen();
 extern VOID memset(), rand2seed(), strcat(), memmove_src2dest(), game_state_set_word();

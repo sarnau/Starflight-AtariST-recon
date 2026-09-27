@@ -21,7 +21,7 @@
  *   77B6  comm_fn_77b6_o1
  *   77E4  comm_fn_77e4_o1
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5270 2 bytes */

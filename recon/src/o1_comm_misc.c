@@ -8,7 +8,7 @@
  *   8934  comm_fn_8934_o1   attitude delta of the alien for the player's statement type (alien record byte 0xa / 0xb / 0xc)
  *   8970  comm_player_say   the player speaks: select side, pick the phrase for the subject, speak it
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 extern WORD cm_d55b8, comm_time, comm_c368, timer_fires();
 extern VOID comm_select_player_side(), cm_pick_phrase(), cm_speak(), comm_fn_88de_o1();

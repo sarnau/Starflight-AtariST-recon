@@ -7,7 +7,7 @@
  *                              and the balance of strengths; picks the alien's reply delay range
  *   7330  comm_change_attitude attitude += delta, clamped to 0..100, then the mood update
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 extern WORD player_str, alien_str;
 extern WORD mood_range[];

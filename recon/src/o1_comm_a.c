@@ -12,7 +12,7 @@
  *   O1:8B1E  cm_flagged    phase 1 and the alien has record byte 5             (comm_fn_8b1e_o1)
  */
 #include "sf.h"
-#include "w16_comm.h"
+#include "comm.h"
 
 extern WORD rand();
 extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak(), scrcopy();

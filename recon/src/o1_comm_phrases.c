@@ -14,7 +14,7 @@
  * has-strings flag, number of lists, ...), 0xe0 bytes of 32 strings, then per list 6 bytes + count entries (4 bytes for kind
  * 14, else 1 byte).
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:54BC 4 bytes - name of the loaded text file */

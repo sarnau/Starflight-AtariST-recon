@@ -8,7 +8,7 @@
  *   7C8C  comm_init_player    the player's side: names, the crew's races, the player's phrase record (originator 0x10)
  *   7D5E  comm_fn_7d5e_o1     the alien's reply skill @D3B6 from the communications officer
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 extern UBYTE gsdata[];
 extern WORD capt_slot, crew_a41c;

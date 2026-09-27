@@ -8,7 +8,7 @@
  *   O1:8C46  cm_choose  choose the topic index from the mood and set the percentage        (comm_fn_8c46_o1)
  */
 #include "sf.h"
-#include "w16_comm.h"
+#include "comm.h"
 
 extern BYTE comm_fn_70b8_o1(), comm_get_ended();
 extern BYTE comm_fn_8934_o1();

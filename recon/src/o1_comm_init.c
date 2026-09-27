@@ -16,7 +16,7 @@
  *   829A  comm_init_encounter set up both sides for a new encounter ('Player comm not inited' / 'Alien comm not Inited')
  *   837A  comm_can_leave      may the player break off the encounter
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 extern UBYTE gsdata[];
 extern WORD capt_slot, player_str, cm_d3ac, comm_d5274, cm_pct, comm_d3a6;

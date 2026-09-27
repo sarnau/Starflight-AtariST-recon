@@ -12,7 +12,7 @@
  *   7128  comm_select_alien_side   the alien is the speaker
  *   714E  comm_select_player_side  the player is the speaker
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 BYTE comm_ship_comm_ok()
 {

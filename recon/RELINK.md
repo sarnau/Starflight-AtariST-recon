@@ -241,11 +241,12 @@ needs. The placeholders of the probe link: 439 → 398. `verify.py --all`: 325 m
 changed. One inconsistency the aliases used to hide came to light: `w15_comm.h` and `w16_comm.h` declared `comm_alien`,
 `cm_tab`, `cm_cur`, `player_list`, `alien_list` with different struct types — two workers' reconstructions of the same two
 records (w15: `struct arec`, `plist`, `psub`; w16: `struct alien`, `ptab`, `phrase`). Lined up by offset they agree field for
-field, so both headers now share `src/comm_rec.h`: `struct commrec` (the 0x56-byte race record) and `struct phrase` (the
-0x12-byte list entry; an alternative is the same shape cut at +09 — comm_load_phrases allocates 0x56 / 0x12 / 10 explicitly,
-no `sizeof`). Each field keeps what either side learned and the signedness its accesses compile with; w16's unused `ph_12[4]`
-(beyond the 18 bytes) is gone. All 12 globals the two headers both declare now have identical types. Byte-identical; the 15
-comm sources compile with unchanged diagnostics.
+field: `struct commrec` (the 0x56-byte race record) and `struct phrase` (the 0x12-byte list entry; an alternative is the
+same shape cut at +09 — comm_load_phrases allocates 0x56 / 0x12 / 10 explicitly, no `sizeof`). Each field keeps what either
+side learned and the signedness its accesses compile with; w16's unused `ph_12[4]` (beyond the 18 bytes) is gone. The two
+headers are now one, `src/comm.h`: the two records, the encounter descriptor and the conversation globals in address order,
+each declared once with the better comment of the two. Every comm source now sees the other worker's declarations too, all of
+them compatible with its own. Byte-identical; the 15 comm sources compile with unchanged diagnostics.
 
 ## Tools (all under `recon/tools/`)
 

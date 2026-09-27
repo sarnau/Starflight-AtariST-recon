@@ -9,7 +9,7 @@
  *   6AB0  combat_fn_6ab0_o1      random signed aim error scaled by the navigator's skill
  */
 #include "w15_enc.h"
-#include "w15_comm.h"
+#include "comm.h"
 
 extern BYTE cm_ann_b, flag;
 extern WORD mood;

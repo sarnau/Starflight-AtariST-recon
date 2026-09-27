@@ -7,7 +7,7 @@
  *   7806  comm_poll   comm_poll(kclass, psub): kclass 4 hail / distress, 8 menu, 9 statement, 10 topic, 11 answer, sub-key
  *                     in *psub; returns a result code (8 talk, 9 hailed, 11 answer, 4 wait, -1 nothing)
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 extern BYTE comm_state, comm_flag_9fae, comm_flag_9faf, comm_flag_d3fa;
 extern WORD comm_c368;

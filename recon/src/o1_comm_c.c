@@ -9,7 +9,7 @@
  *   O1:9214  cm_update    per-frame update (bsr.b to cm_watch proves the same file)                     (comm_update)
  */
 #include "sf.h"
-#include "w16_comm.h"
+#include "comm.h"
 
 extern WORD rand();
 extern WORD max();

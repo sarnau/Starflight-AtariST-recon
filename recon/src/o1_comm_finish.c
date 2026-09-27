@@ -7,7 +7,7 @@
  *   8408  comm_finish   'finicomm': the alien race's attitude in the game state = half the change of this session, ... ;
  *                       free the phrase texts, the comm memory, reset the state
  */
-#include "w15_comm.h"
+#include "comm.h"
 
 extern UBYTE gsdata[];
 extern BYTE enc_visible;

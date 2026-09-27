@@ -128,6 +128,20 @@ compiled size of otherwise-untouched files silently changed. Restricting to same
 cross-file inconsistency, at the cost of leaving header-declared names aliased (240 of the ~1,380 entries moved to source this
 way; `bssnames.py --plan` lists what is left and why).
 
+**Header-declared names (retried properly, still unsafe).** `bssnames.py --auto-headers` revisits the ones left aliased: for each
+name a shared header declares, it requires every module that needs a rename to want the same target, cross-checks every *other*
+includer's own compiled references against `refs.json` (not just textual presence, so a module that never needed an alias but
+uses the identical spelling for a genuinely different address is caught too) — and even then does not trust the analysis: it
+tries the rename against the real source tree and keeps it only if a full relink is still byte-identical, exactly like the
+initialised-data mover. Run against all 39 candidates that pass every static check, **none** survived the full relink (`0 kept,
+39 reverted`). The failure is not the array/scalar mismatch above; it is a subtler one found while chasing `gs_post → capt_slot`
+specifically: `relink.py dummies` (step 3, before `prep.py` computes any alias) placeholder-defines whatever is still undefined
+at that point, **one placeholder per distinct name** — and if the rename's target spelling is already independently referenced
+elsewhere (which a header-shared name almost always is, since `capt_slot` was already used, correctly, by two files that never
+touch this header), the rename merges two previously-separate placeholders into one, changing the probe link's size and shifting
+every reference-to-original-byte match after it. A same-file rename never hits this because the workers' own guessed spelling is
+essentially never independently reused elsewhere. `bssnames.py --plan-headers` still lists the candidates for reference.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

@@ -28,12 +28,13 @@ Deliberately narrow, all learned the hard way (cruder versions of this broke the
   * A rename is skipped if the target spelling already appears as its own token in the file (looks like an unrelated existing
     identifier -- left alone rather than risk a collision).
 """
-import contextlib, io, json, os, re, sys
+import contextlib, io, json, os, re, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import relink, prep                                                     # noqa: E402
 
 SRC = os.path.join(relink.RECON, 'src')
+INCLUDE = os.path.join(relink.RECON, 'include')
 TYPES = r'(?:BYTE|UBYTE|WORD|UWORD|LONG|ULONG|VOID|char|int|long|short|unsigned|struct\s+\w+)'
 
 
@@ -108,6 +109,131 @@ def data_alias_only(alias, canon):
     return out
 
 
+def all_c_files():
+    return sorted(f for f in os.listdir(SRC) if f.endswith('.c'))
+
+
+def file_list(src, seen=None):
+    """[(path, text)] for `src` (a filename) and the local headers it includes, recursively; the file itself first."""
+    if seen is None:
+        seen = set()
+    out = []
+    for d in (SRC, INCLUDE):
+        p = os.path.join(d, src)
+        if os.path.exists(p) and src not in seen:
+            seen.add(src)
+            text = open(p).read()
+            out.append((p, text))
+            for inc in re.findall(r'#include\s+"([^"]+)"', text):
+                out += file_list(inc, seen)
+            break
+    return out
+
+
+def header_candidates(alias, canon, rows):
+    """-> {(header_path, lname): (cname, [c_file_paths using it])} for a name declared (only) in a shared header, where every
+    module that needs a rename for it wants the SAME target, and every OTHER includer's own compiled references to that literal
+    name (verified against refs.json, not just textual presence) resolve to that same target too. This is necessary but -- see
+    `verify_header_renames` -- NOT sufficient: even a fully self-consistent header rename can silently perturb the analysis
+    through an unrelated channel (the probe link's dummy-symbol count, if the new spelling happens to already be independently
+    referenced elsewhere), so every candidate here still gets tried and kept only if the full relink stays byte-identical."""
+    refs = json.load(open(os.path.join(relink.BUILD, 'symmap', 'refs.json')))
+    src_module = {r['src']: mm for mm, r in rows.items() if r['src'].endswith('.c')}
+    wanted = {}                                                        # (header path, lname) -> {cname: [modules]}
+    for m, d in sorted(alias.items()):
+        r = rows.get(m)
+        if not r or not r['src'].endswith('.c'):
+            continue
+        own_path = os.path.join(SRC, r['src'])
+        own_text = uncommented(open(own_path).read())
+        for local, canonical in sorted(d.items()):
+            cname = strip(canonical)
+            lname = strip(local)
+            if lname == cname or declares(lname, own_text):
+                continue                                                # handled directly, or not a bss name -- plan() deals with those
+            files = file_list(r['src'])
+            hit = [p for p, t in files[1:] if declares(lname, uncommented(t))]
+            for p in hit:
+                wanted.setdefault((p, lname), {}).setdefault(cname, []).append(m)
+
+    out = {}
+    for (hp, lname), targets in wanted.items():
+        if len(targets) > 1:
+            continue                                                   # different modules want different targets for the same header spelling: leave aliased
+        cname = next(iter(targets))
+        users = []
+        ok = True
+        for cf in all_c_files():
+            files = file_list(cf)
+            if not any(p == hp for p, t in files):
+                continue
+            cpath, ctext = files[0]
+            ctext = uncommented(ctext)
+            if not re.search(r'\b%s\b' % re.escape(lname), ctext):
+                continue
+            mm = src_module.get(cf)
+            seen_targets = {canon.get(x['target'][1]) for x in refs.get(mm, {}).get('refs', ())
+                            if x['base'] and x['base'] == ['G', '_' + lname] and x['target'][0] == 'D'} if mm else set()
+            if seen_targets and seen_targets != {'_' + cname}:
+                ok = False
+                break
+            users.append(cpath)
+        if ok and users:
+            out[(hp, lname)] = (cname, users)
+    return out
+
+
+def snapshot(paths):
+    return {p: open(p).read() for p in paths}
+
+
+def restore(snap):
+    for p, t in snap.items():
+        open(p, 'w').write(t)
+
+
+def relink_ok():
+    r = subprocess.run(['sh', os.path.join(relink.RECON, 'relink.sh')], capture_output=True, text=True)
+    out = r.stdout + r.stderr
+    return out.count('IDENTICAL to the original') == 4 and 'differ' not in out.split('total differing')[-1], out
+
+
+def verify_header_renames(candidates):
+    """try each header-declared rename in turn against the CURRENT source tree, keeping it only if the full relink is still
+    byte-identical afterwards; reverts and moves on otherwise. -> (kept: {(header_path, lname): (cname, files)}, reverted: [...])
+
+    A signal (Ctrl-C, or this process being killed) restores whichever candidate is mid-flight before the process exits, so an
+    interrupted run never leaves the source tree with a candidate applied but not yet judged."""
+    import signal
+    kept, reverted = {}, []
+    pending = None
+
+    def on_signal(signum, frame):
+        if pending:
+            restore(pending)
+        raise SystemExit(1)
+    old = {s: signal.signal(s, on_signal) for s in (signal.SIGINT, signal.SIGTERM)}
+    try:
+        for (hp, lname), (cname, users) in sorted(candidates.items()):
+            paths = [hp] + users
+            pending = snapshot(paths)
+            for p in paths:
+                open(p, 'w').write(sub_outside_comments(r'\b%s\b' % re.escape(lname), cname, open(p).read()))
+            ok, out = relink_ok()
+            if ok:
+                kept[(hp, lname)] = (cname, users)
+                print('kept   %-20s %s -> %s  (%d files)' % (os.path.basename(hp), lname, cname, len(paths)))
+            else:
+                restore(pending)
+                reverted.append((hp, lname, cname))
+                print('reverted %-20s %s -> %s' % (os.path.basename(hp), lname, cname))
+            pending = None
+    finally:
+        for s, h in old.items():
+            signal.signal(s, h)
+    return kept, reverted
+
+
 def plan():
     """-> (file_renames: {path: {lname: cname}}, skipped: [(module, lname, cname, reason)])
 
@@ -172,6 +298,32 @@ def apply(file_renames):
         open(p, 'w').write(text)
 
 
+def plan_headers():
+    """the header-declared candidates, filtered by the same local-shadow-risk and target-already-exists checks as plan()."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        st = prep.main()
+    canon = st['canon']
+    rows = relink.rows()
+    alias = data_alias_only(st['alias'], canon)
+    candidates = header_candidates(alias, canon, rows)
+    final, skipped = {}, []
+    for (hp, lname), (cname, users) in candidates.items():
+        bad = False
+        for p in [hp] + users:
+            text = uncommented(open(p).read())
+            if local_risk(lname, text):
+                skipped.append(('?', lname, cname, 'also looks like a local variable or parameter in %s' % os.path.basename(p)))
+                bad = True
+                break
+            if re.search(r'\b%s\b' % re.escape(cname), re.sub(r'\b%s\b' % re.escape(lname), '', text)):
+                skipped.append(('?', lname, cname, 'the target spelling already exists in %s' % os.path.basename(p)))
+                bad = True
+                break
+        if not bad:
+            final[(hp, lname)] = (cname, users)
+    return final, skipped
+
+
 if __name__ == '__main__':
     file_renames, skipped = plan()
     if '--plan' in sys.argv:
@@ -187,3 +339,16 @@ if __name__ == '__main__':
         apply(file_renames)
         print('renamed in %d files (%d identifiers), %d skipped' %
               (len(file_renames), sum(len(d) for d in file_renames.values()), len(skipped)))
+    if '--plan-headers' in sys.argv:
+        final, skipped = plan_headers()
+        for (hp, lname), (cname, users) in sorted(final.items()):
+            print('%s: %s -> %s  (%d files)' % (os.path.relpath(hp, relink.RECON), lname, cname, len(users) + 1))
+        if skipped:
+            print('skipped (%d):' % len(skipped))
+            for m, lname, cname, why in skipped:
+                print('   %s -> %s : %s' % (lname, cname, why))
+    if '--auto-headers' in sys.argv:
+        final, skipped = plan_headers()
+        print('%d candidates, %d pre-filtered as unsafe' % (len(final), len(skipped)))
+        kept, reverted = verify_header_renames(final)
+        print('kept %d, reverted %d' % (len(kept), len(reverted)))

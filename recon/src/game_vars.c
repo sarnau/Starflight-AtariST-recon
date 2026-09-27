@@ -18,6 +18,40 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
+BYTE flash_state = 0;
+
+/* D:1061 1 bytes - Cargo requested from the Bridge (also w11 req_cargo) */
+BYTE want_cargo = 0;
+
+/* D:1062 1 bytes - Ship's Log mode active */
+BYTE log_active = 0;
+
+/* D:1063 1 bytes - Options requested (also w11 req_options) */
+BYTE want_options = 0;
+
+/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site / Descend refuse); w9 flag_1064 */
+BYTE heat_level = 0;
+
+/* D:1065 1 bytes - counts 0..3 between the heat messages; w9 flag_1065 */
+BYTE heat_wait = 0;
+
+/* D:1066 2 bytes - side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel */
+BYTE panel_kind[2] = { 0, 0 };
+
+/* D:1068 2 bytes - comm action selected by the conversation menu entries (4 hail/distress 8 statement.. 9 posture 10 topic 11 yes/no); w9 word_1068 */
+WORD comm_kind = -1;
+
+/* D:106A 2 bytes - menu to select next in bridge_idle_cb / -1 none (set to -1 by bridge_end_comm and after use) */
+WORD comm_pending = -1;
+
+/* D:106C 2 bytes - argument of the comm action (menu item); w9 word_106c */
+WORD comm_arg = -1;
+
+/* D:106E 1 bytes - alignment */
+BYTE data_106e = 0;
+
 extern BYTE flag_1064;		/* D:1064 */
 extern BYTE flag_1065;		/* D:1065 */
 extern BYTE side_panel;		/* D:1066 */

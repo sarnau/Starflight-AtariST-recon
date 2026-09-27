@@ -41,7 +41,9 @@ def analyse():
         for D in range(a0, a1):
             if D in byD:
                 items[D] = sorted(byD[D], key=lambda m: idx[m])
-        out[dm] = dict(a0=a0, a1=a1, prev=prev[-1] if prev else None, next=nxt[0] if nxt else None, cand=cand, refs=items)
+        nstart = min([p for p, m in others if p >= a1] or [a1])
+        hole = [(D, st['orig'][D]) for D in range(a1, nstart)] if 0 < nstart - a1 <= 2 else []   # bytes between this module and the next blob (alignment)
+        out[dm] = dict(a0=a0, a1=a1, prev=prev[-1] if prev else None, next=nxt[0] if nxt else None, cand=cand, refs=items, hole=hole)
     return out, st
 
 

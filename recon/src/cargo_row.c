@@ -14,6 +14,17 @@
 #include "sf.h"
 #include "w8_cargo.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:100E 12 bytes */
+BYTE cargo_invtab[][2] = {
+	{ 0, 0 },
+	{ 1, 1 },
+	{ 0, 0 },
+	{ 0, 1 },
+	{ 2, 0 },
+	{ 4, 3 }
+};
+
 extern VOID txtfgbg(), txtpos(), txtprnt();
 extern BYTE cargo_cur_type(), cargo_cur_item();
 extern BYTE *cargo_type_name(), *cargo_cur_name();

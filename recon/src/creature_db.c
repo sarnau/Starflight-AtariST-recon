@@ -25,6 +25,13 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:105E 2 bytes - creature database arena allocated */
+BYTE creature_db_ready = 0;
+
+/* D:105F 1 bytes */
+BYTE data_105f = 0;
+
 extern UBYTE *creature_class_tab;	/* D:92D2 */
 extern UBYTE *creature_aux_tab;		/* D:92D6 */
 extern UBYTE *creature_species;		/* D:92DA */

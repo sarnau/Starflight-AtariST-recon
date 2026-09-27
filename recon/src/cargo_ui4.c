@@ -15,6 +15,29 @@
 #include "sf.h"
 #include "w8_cargo.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:101A 60 bytes */
+BYTE cargo_show[][10] = {
+	{ 1, 1, 1, 1, 0, 0, 0, 0, 1, 1 },
+	{ 1, 1, 1, 0, 0, 0, 0, 0, 0, 0 },
+	{ 1, 1, 1, 0, 0, 0, 0, 0, 1, 1 },
+	{ 1, 0, 1, 0, 0, 0, 0, 0, 0, 0 },
+	{ 1, 1, 1, 1, 0, 0, 0, 0, 1, 1 },
+	{ 1, 1, 1, 1, 0, 0, 1, 0, 1, 1 }
+};
+
+/* D:1056 1 bytes - initial 0; if set the two pad dialog items 1..2 are disabled in the cargo screens */
+BYTE cargo_flag1056 = 0;
+
+/* D:1057 1 bytes - cargo screen layout flag: -1 transfer screen / 0 trade depot (initial 0) */
+BYTE cargo_dlgmode = 0;
+
+/* D:1058 2 bytes */
+WORD cargo_scroll = 0;
+
+/* D:105A 2 bytes - current cargo list pane (set to 2 in the cargo dialog) */
+WORD cargo_hilrow = 0;
+
 extern VOID cargo_select(), cargo_get_cursor(), cargo_set_cursor(), cargo_ui_next_item(), cargo_ui_scroll_button();
 extern VOID trade_sync_depot_stock(), cargo_ui_draw_row(), cargo_ui_click(), trade_show_balance(), cargo_ui_unhilite();
 extern VOID txtfgbg(), txtpos(), txtprnt(), fillrec(), DLItem();

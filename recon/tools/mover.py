@@ -80,7 +80,7 @@ def plan():
         good = lambda i, m: (not strs[i]) or re.search(r'\+[SsQq]\b', flags.get(m, '')) is not None
         own = choose([(D, s) for D, s, c, t in blocks], cand, {D: ms for D, ms in d['refs'].items()}, good)
         own = [o if good(i, o) else 'ASM:none' for i, o in enumerate(own)]                  # left in the data module (compiled with +S)
-        res[dm] = dict(externs=externs, structs=structs, blocks=blocks, owners=own, prev=d['prev'], next=d['next'], refs=d['refs'],
+        res[dm] = dict(externs=externs, structs=structs, blocks=blocks, owners=own, prev=d['prev'], next=d['next'], refs=d['refs'], hole=d['hole'],
                        hasblob=set(st['blobs']) - {m for m in st['blobs'] if m.startswith('data_')})
     return res
 
@@ -100,7 +100,7 @@ def header_decl(text):
     if not m:
         return None, None
     core = m.group(3) if not m.group(1) else m.group(1) + m.group(3)
-    core = re.sub(r'\[\d+\]', '[]', core)
+    core = re.sub(r'\[\d+\]', '[]', core, count=1)
     return 'extern ' + core + ';', m.group(2)
 
 
@@ -152,7 +152,7 @@ def source_texts(owner_src):
 
 
 def decl_of(name, text):
-    """(base type, pointer count, array dims or None) of the extern declaration of `name`, or None"""
+    """(base type, pointer count, first array dim or None, further dims) of the extern declaration of `name`, or None"""
     stmts = [m.group(1) for m in re.finditer(r'\bextern\s+([^;{}]*);', text)]
     stmts += [m.group(1) for m in re.finditer(r'(?m)^(?!extern|typedef|return|#)([A-Za-z_][\w ]*[\w*\]][^;{}=()]*);', text)]
     for stmt in stmts:
@@ -176,55 +176,66 @@ def decl_of(name, text):
             d = d.strip()
             if '(' in d:
                 continue
-            m2 = re.fullmatch(r'(\**)\s*(\w+)\s*(\[\s*(\w*)\s*\])?', d)
+            m2 = re.fullmatch(r'(\**)\s*(\w+)\s*((?:\[\s*\w*\s*\]\s*)*)', d)
             if m2 and m2.group(2) == name:
-                dim = m2.group(4) if m2.group(3) else None
-                return base, len(m2.group(1)), (dim if dim is not None else None) if m2.group(3) else None
+                dims = re.findall(r'\[\s*(\w*)\s*\]', m2.group(3))
+                return base, len(m2.group(1)), (dims[0] if dims else None), tuple(dims[1:])
     return None
 
 
 def typed(name, x, decl, o, size):
     """definition text for `name` at data offset x with the declared type, from the original bytes; (text, bytes covered) or None"""
-    base, nptr, dim = decl
-    if nptr == 1 and dim is None and base in SCALAR and size >= 4 and not any(o[x:x + 4]):
+    base, nptr, dim, extra = decl
+    if nptr == 1 and dim is None and not extra and base in SCALAR and size >= 4 and not any(o[x:x + 4]):
         return '%s *%s = 0;' % (base, name), 4                       # a null pointer variable
-    if nptr or base not in SCALAR:
+    if nptr or base not in SCALAR or not all(e.isdigit() for e in extra):
         return None
     w = SCALAR[base]
+    inner = 1
+    for e in extra:
+        inner *= int(e)
     if dim is None:
+        if extra:
+            return None
         count = 1
     elif dim == '':
-        count = size // w
+        count = size // (w * inner)
     elif dim.isdigit():
         count = int(dim)
     else:
         return None
-    total = w * count
-    if total > size:
+    total = w * inner * count
+    if total > size or count == 0:
         return None
     vals = []
-    for i in range(count):
+    for i in range(count * inner):
         v = int.from_bytes(o[x + i * w:x + (i + 1) * w], 'big')
         if base in SIGNED and v >= 1 << (8 * w - 1):
             v -= 1 << (8 * w)
         vals.append(v)
     if dim is None:
         return '%s %s = %d;' % (base, name, vals[0]), total
-    return '%s %s[%s] = { %s };' % (base, name, ('%d' % count) if dim != '' else '', ', '.join(str(v) for v in vals)), total
+    dims = '[%s]' % (('%d' % count) if dim != '' else '') + ''.join('[%s]' % e for e in extra)
+    if extra:
+        rows = [', '.join(str(v) for v in vals[r * inner:(r + 1) * inner]) for r in range(count)]
+        body = '{\n' + ',\n'.join('\t{ %s }' % r for r in rows) + '\n}'
+        return '%s %s%s = %s;' % (base, name, dims, body), total
+    return '%s %s%s = { %s };' % (base, name, dims, ', '.join(str(v) for v in vals)), total
 
 
 def compatible(text, decl):
     """does the definition (first line of `text`) have the type the owner declares: same base, pointer depth, array or not"""
-    m = re.match(r'\s*(struct\s+\w+|\w+)\s+(\**)(\w+)\s*(\[\s*(\w*)\s*\])?', text.split('\n')[0])
+    m = re.match(r'\s*(struct\s+\w+|\w+)\s+(\**)(\w+)\s*((?:\[\s*\w*\s*\]\s*)*)', text.split('\n')[0])
     if not m:
         return False
-    base, nptr, dim = decl
+    base, nptr, dim, extra = decl
+    dims = re.findall(r'\[\s*(\w*)\s*\]', m.group(4))
     same = lambda a, b: a == b or {a, b} <= {'BYTE', 'char'} or {a, b} <= {'WORD', 'int'} or {a, b} <= {'LONG', 'long'}
     if not same(m.group(1), base) or len(m.group(2)) != nptr:
         return False
-    if (m.group(4) is None) != (dim is None):
+    if (not dims) != (dim is None) or tuple(dims[1:]) != tuple(extra):
         return False
-    return dim in (None, '') or dim == m.group(5)
+    return dim in (None, '') or dim == dims[0]
 
 
 def retype(D, size, comment, text, owner_src, o):
@@ -251,7 +262,7 @@ def defname(text):
     m = re.match(r'\s*VOID \(\*(\w+)', text)
     if m:
         return m.group(1)
-    m = re.search(r'\b(\w+)(\[\d*\])?( =|;)', text.split('\n')[0])
+    m = re.search(r'\b(\w+)((?:\[\d*\])*)( =|;)', text.split('\n')[0])
     return m.group(1) if m else None
 
 
@@ -311,6 +322,12 @@ def apply(res, only=None):
                     side = 'before-use'
                 push(('place', owner, side, (dm, D2, size2, comment2, text2 + rest_txt, r)))
                 break
+        # a hole between the last item and the data of the module behind the gap (an alignment byte): if that module takes the
+        # items at its top, the byte becomes an item as well
+        if r.get('hole') and dec and dec[-1][0] == 'place' and eff[-1] == r['next'] and dec[-1][2] == 'top':
+            for HD, HV in r['hole']:
+                dec.append(('place', r['next'], 'top', (dm, HD, 1, '/* D:%04X 1 bytes - alignment */' % HD, 'BYTE data_%04x = %d;' % (HD, HV), r)))
+                eff.append(r['next'])
         # the items that stay form ONE data module, which lies in link order right in front of the module behind the gap: the items
         # in front of it belong to earlier modules, the items behind it to that module itself (or later ones)
         lefts = [i for i, d in enumerate(dec) if d[0] == 'left']
@@ -374,7 +391,7 @@ def insertion(owner, entries, alldefs, owner_text, seen_structs):
                         fields = re.search(r'\{(.*)\};', sl).group(1).strip()
                         if fields not in seen_structs and fields not in structs:
                             structs[fields] = d[1]
-        name = re.search(r'\b(\w+)(\[\d*\])?( =|;)', t.split('\n')[0])
+        name = re.search(r'\b(\w+)((?:\[\d*\])*)( =|;)', t.split('\n')[0])
         if name:
             defined.add(name.group(1))
         body.append(comment + '\n' + t)
@@ -409,7 +426,7 @@ def write_all(res):
     alldefs = {}
     for dm, r in res.items():
         for D, size, comment, text in r['blocks']:
-            m = re.search(r'\b(\w+)(\[\d*\])?( =|;)', text.split('\n')[0])
+            m = re.search(r'\b(\w+)((?:\[\d*\])*)( =|;)', text.split('\n')[0])
             if m:
                 alldefs[m.group(1)] = header_decl(text)
     srcof = {r['module']: r['src'] for r in relink.rows().values()}
@@ -417,7 +434,7 @@ def write_all(res):
         path = os.path.join(SRC, srcof[owner])
         text = open(path).read()
         seen = {}
-        moved = [m.group(1) for e in sum(sides.values(), []) for m in [re.search(r'\b(\w+)(\[\d*\])?( =|;)', e[4].split('\n')[0])] if m]
+        moved = [m.group(1) for e in sum(sides.values(), []) for m in [re.search(r'\b(\w+)((?:\[\d*\])*)( =|;)', e[4].split('\n')[0])] if m]
         text = drop_tentative(text, moved)
         # definitions the code of the owner uses go in front of the function that uses them first (the assembler must know a
         # data label before the first reference to it)

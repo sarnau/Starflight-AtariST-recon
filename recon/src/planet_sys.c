@@ -19,6 +19,13 @@
 #include "sf.h"
 #include "w9_planet.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe */
+BYTE fuel_counter = 0;
+
+/* D:105D 1 bytes */
+BYTE data_105d = 0;
+
 extern struct plrec *curplanet;		/* D:A1AC */
 extern UBYTE ship_shields_up;		/* D:AD21 */
 extern BYTE fuel_counter;		/* D:105C */

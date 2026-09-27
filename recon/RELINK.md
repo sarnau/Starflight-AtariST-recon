@@ -101,8 +101,20 @@ What the relink had to learn on the way (all verified by the identical result):
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
-To turn the rest of the scaffolding into source: declare the uninitialised variables where they belong (the same move as for the
-initialised data: the relink shows at once whether the bytes still match), and rename the modules' identifiers to one set of names.
+**Moving the uninitialised variables (tried, not safe).** This is *not* the same move as for the initialised data, even though it
+looks like it should be. `ln` allocates a `global _x,n` in order of **first appearance during linking**, and "appearance" turns
+out to mean *first reference to the name, by any object, in link order* (root modules in their own order, then each overlay) —
+not the position of the object that declares the size. `bssmaster` sits first only so that its own declarations are always the
+first mention of every name; that is what actually pins the order, not being "the owner". Declaring a variable in the C source
+that logically owns it does not: real code references several bss variables per file in whatever order its own logic needs, not
+in memory-offset order, so as soon as bssmaster is removed, an early module's own unrelated reference to some *other* variable
+can "claim" a bss slot before a later module's declaration of the *intended* variable is even seen, scrambling the allocation
+order for everything downstream. A DP that only accounted for *which* module could own an item (mirroring the initialised-data
+mover, restricted to root-segment objects — an overlay's own `global` corrupts the data hunk size, confirmed separately) got a
+majority of the 473 variables to compile and link with no undefined symbols, but every attempt left the bss region reordered
+relative to the original (`Udata` sized right, symbols shuffled) because it never accounted for incidental early references.
+Solving it for real would mean modelling *first reference order across the whole link*, not just placement order — a materially
+different, harder problem than the initialised-data case. `bssmaster` stays as the single object that provides all of them.
 
 ## Tools (all under `recon/tools/`)
 

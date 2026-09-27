@@ -10,6 +10,13 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5946 2 bytes */
+BYTE acreflag = 0;
+
+/* D:5947 1 bytes */
+BYTE data_5947 = 0;
+
 struct acreorg {
 	BYTE ao_x;
 	BYTE ao_y;

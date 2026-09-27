@@ -11,6 +11,10 @@
 #include "sf.h"
 #include "w16_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:574D 3 bytes - string appended to every phrase text */
+BYTE cm_s574d[] = { 10, 0, 0 };
+
 extern WORD strlen(), strnchr_idx(), isalpha(), isdigit(), abs16(), game_033b4(), f027b8();
 extern VOID memset_n(), strcpy(), strcat(), memmove_src2dest(), setshow(), msg_puts(), game_01b38();
 extern VOID cm_babble(), f0709c(), f07330(), f073a0(), Tlocate();

@@ -16,6 +16,20 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5C6C 117 bytes */
+BYTE *racename_5C6C[] = {
+	" Velox",
+	" Thrynn",
+	" Elowan",
+	" Mechans",
+	" Spemin",
+	" Gazurtoid",
+	" Uhlek",
+	" Minstrels",
+	" Mysterions"
+};
+
 extern BYTE *placename[];		/* D:5B02 */
 extern BYTE *artiname[];		/* D:5948 */
 extern BYTE *racename[];		/* D:5C6C */

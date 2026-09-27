@@ -149,3 +149,56 @@ UBYTE id;
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:55B7 1 bytes */
 BYTE data_55b7 = 0;
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:55B8 2 bytes - length of the last line */
+WORD cm_d55b8 = 0;
+
+/* D:55BA 16 bytes - mood table: alien strength numerator */
+WORD cm_tbl_a[8] = { 2, 3, 3, 1, 1, 1, 5, 2 };
+
+/* D:55CA 16 bytes - mood table: divisor (see cm_pct_calc) */
+WORD cm_tbl_b[8] = { 1, 2, 2, 1, 1, 2, 2, 1 };
+
+/* D:55DA 213 bytes - officer announcement texts */
+BYTE *cm_ann_txt[] = {
+	"raised their shields.",
+	"lowered their shields.",
+	"armed their weapons.",
+	"dis-armed their weapons.",
+	"I'm picking up an alien distress call.",
+	"more alien ships have warped in.",
+	" we're being scanned."
+};
+
+/* D:56AF 10 bytes - announcement prefix string */
+BYTE cm_ann_pre[] = "Captain, ";
+
+/* D:56B9 9 bytes - second prefix (events 1..4) */
+BYTE cm_ann_pre2[] = "they've ";
+
+/* D:56C2 2 bytes - announcement suffix */
+BYTE cm_ann_post[2] = { 10, 0 };
+
+/* D:56C4 1 bytes - attitude byte last displayed */
+BYTE cm_att_shown = 0;
+
+/* D:56C5 26 bytes - Error format: no phrases for subject %d */
+BYTE cm_err_none[] = "no phrases for subject %d";
+
+/* D:56DF 31 bytes - Error text: no phrase table */
+BYTE cm_err_tab[] = "no phrases for this originator";
+
+/* D:56FE 8 bytes - the seven escape characters of a phrase text */
+BYTE cm_esc[] = "*&%+/()";
+
+/* D:5706 66 bytes - names of the topics 7/8/10/11 (4 pointers) */
+BYTE *cm_topic_names[] = {
+	"your race",
+	"other races",
+	"the Old Empire",
+	"the Ancients"
+};
+
+/* D:5748 5 bytes - string (prefix of the ship name escape) */
+BYTE cm_s5748[] = "ISS ";

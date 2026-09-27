@@ -17,6 +17,31 @@
 
 #define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
 
+/* data moved here from the data-only modules of the relink */
+/* D:5754 2 bytes */
+WORD zoomsize = 2;
+
+/* D:5756 2 bytes */
+WORD zoomstep = 0;
+
+/* D:5758 4 bytes */
+WORD zoomalt = -9;
+
+/* D:575A 2 bytes */
+BYTE data_575a[2] = { 0, 0 };
+
+/* D:575C 81 bytes - 9x9 projected corner table of a surface patch */
+BYTE land_tab9[81] = { 0, 25, 74, 119, 159, 193, 217, 233, 238, 0, 24, 73, 118, 158, 192, 217, 232, 238, 0, 22, 69, 112, 150, 183, 206, 221, 227, 0, 19, 61, 100, 134, 164, 185, 198, 204, 0, 15, 51, 84, 113, 138, 156, 167, 172, 0, 11, 40, 67, 90, 110, 124, 133, 136, 0, 7, 28, 46, 63, 76, 86, 92, 95, 0, 4, 15, 27, 36, 44, 49, 53, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+
+/* D:57AD 9 bytes - 9 projected row positions of a patch */
+BYTE land_row9[9] = { 0, 20, 58, 94, 125, 151, 171, 183, 187 };
+
+/* D:57B6 36 bytes */
+WORD zoomtab[] = { 21, 19, 17, 15, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1 };
+
+/* D:57DA 364 bytes - sine of 0..90 degrees * 512 (LONG, 91 entries) */
+LONG sintab[91] = { 0, 4, 9, 13, 18, 22, 27, 31, 36, 40, 44, 49, 53, 58, 62, 66, 71, 75, 79, 83, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 139, 143, 147, 150, 154, 158, 161, 165, 168, 171, 175, 178, 181, 184, 187, 190, 193, 196, 199, 202, 204, 207, 210, 212, 215, 217, 219, 222, 224, 226, 228, 230, 232, 234, 236, 237, 239, 241, 242, 243, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 254, 255, 255, 255, 256, 256, 256, 256 };
+
 extern VOID scrcopy(), setshow(), scrflip(), fillmain(), Tmouse(), starfield();
 extern WORD max16(), min16(), abs16(), rnd(), zoomfn();
 extern BYTE globe_draw();

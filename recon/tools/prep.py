@@ -72,7 +72,8 @@ def main():
     tp, pp = model['true'], model['produced']
     for b in blobs:                                                    # data modules are named after the address of their data
         if b['module'].startswith('data_') and re.fullmatch(r'data_[0-9a-f]{4}', b['module']):
-            tp[b['module']] = [int(b['module'][5:], 16)]
+            first = re.search(r'/\* D:([0-9A-F]{4}) ', open(os.path.join(relink.RECON, 'src', b['module'] + '.c')).read())      # items may have moved out: the first one left
+            tp[b['module']] = [int(first.group(1), 16) if first else int(b['module'][5:], 16)]
     placed = []                                                        # (true position, blob)
     unplaced = []
     for b in blobs:
@@ -359,11 +360,13 @@ def place_rest(placed, unplaced, blobs, orig, nd, plab):
     (tolerant) window between the placed neighbours in link order"""
     order = {b['module']: i for i, b in enumerate(blobs)}
     fixed = {b['module']: t for t, b, p in placed}
+    blobs_by = {b['module']: b for b in blobs}
     res = {}
     for b, c, p in unplaced:
         m = b['module']
         pos = None
-        prev = max([t + bb['size'] for t, bb, _ in placed if order[bb['module']] < order[m]] or [datamap.DATA_START])
+        prev = max([t + bb['size'] for t, bb, _ in placed if order[bb['module']] < order[m]] +
+                   [res[q] + blobs_by[q]['size'] for q in res if res[q] is not None and order[q] < order[m]] or [datamap.DATA_START])
         nxt = min([t for t, bb, _ in placed if order[bb['module']] > order[m]] or [INIT_END])
         anchors = []
         if p is not None:
@@ -374,8 +377,8 @@ def place_rest(placed, unplaced, blobs, orig, nd, plab):
         best, bt = -1, None
         for t in range(max(prev - 2, 0), nxt - b['size'] + 3):
             sc = sum(1 for j in range(b['size']) if b['mask'][j] and orig[t + j] == b['blob'][j])
-            if sc > best or (sc == best and t in anchors):
-                best, bt = sc, t
+            if sc > best or (sc == best and (t in anchors or (bt not in anchors and abs(t - prev) < abs(bt - prev)))):
+                best, bt = sc, t                                      # equal content: the anchor, else the place next to its predecessor
         if kn and best >= 0.5 * kn:
             pos = bt
         elif len(set(anchors)) == 1:

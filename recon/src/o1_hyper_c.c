@@ -12,6 +12,16 @@
 #include "sf.h"
 #include "w16_hyper.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:5750 1 bytes - toggles 0/1 at every local-view redraw (star blink) */
+BYTE hy_blink = 0;
+
+/* D:5751 3 bytes - set to -1 at every ship move */
+BYTE hy_d5751 = 0;
+
+/* D:5752 2 bytes */
+BYTE data_5752[2] = { 0, 0 };
+
 extern WORD game_033b4();
 extern BYTE f0139e(), f0206a(), hyper_check_star_reached(), hyper_check_flux_entered();
 extern VOID scrcopy(), scrflip(), setshow(), msg_printf(), Tdim();

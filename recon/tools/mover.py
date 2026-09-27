@@ -245,23 +245,25 @@ def apply(res, only=None):
     for dm, r in res.items():
         blocks = r['blocks']
         n = len(blocks)
+        dec = []                                                       # per block: ('left',) | ('skip',) | ('place', owner, side, entry)
         for i, ((D, size, comment, text), owner) in enumerate(zip(blocks, r['owners'])):
             src = srcof.get(owner, '')
             if not src.endswith('.c') or defname(text) in EXCLUDE:
-                left.setdefault(dm, []).append((D, size, comment, text))
+                dec.append(('left',))
                 continue
             newb = retype(D, size, comment, text, src, ORIG)
             if not newb:
-                left.setdefault(dm, []).append((D, size, comment, text))
+                dec.append(('left',))
                 continue
+            rest_txt = ''
             if len(newb) > 1 or newb[0][3] != text:
-                for nb in newb[1:]:
-                    side = 'top' if owner == r['next'] else 'bottom'
-                    place.setdefault(owner, {'top': [], 'bottom': [], 'before-use': []})[side].append((dm, nb[0], nb[1], nb[2], nb[3], r))
+                for nb in newb[1:]:                                   # what the owner's type does not cover stays right behind the item
+                    rest_txt += '\n\n' + nb[2] + '\n' + nb[3]
                 D, size, comment, text = newb[0]
             # an explicit alignment pad in front of a word-aligned item is produced by the compiler itself
             nxt = blocks[i + 1][3] if i + 1 < n else ''
             if size == 1 and D & 1 and text.strip().endswith('= 0;') and re.match(r'^(WORD|UWORD|LONG|ULONG|struct|BYTE \*|VOID \()', nxt):
+                dec.append(('skip',))
                 continue
             side = 'top' if (owner == r['next'] or owner not in r['hasblob']) else 'bottom'
             used = any(owner in r['refs'].get(d, ()) for d in range(D, D + size))
@@ -273,10 +275,30 @@ def apply(res, only=None):
                 m = re.search(r'\b%s\b' % re.escape(nm), re.sub(r'(?m)^extern[^\n]*\n', '', src_text)) if nm else None
                 tail = src_text[m.start():] if m else ''
                 if '"' in tail:
-                    left.setdefault(dm, []).append((D, size, comment, text))
+                    dec.append(('left',))
                     continue
                 side = 'before-use'
-            place.setdefault(owner, {'top': [], 'bottom': [], 'before-use': []})[side].append((dm, D, size, comment, text, r))
+            dec.append(('place', owner, side, (dm, D, size, comment, text + rest_txt, r)))
+        # the items that stay form ONE data module, which lies in link order right in front of the module behind the gap: the items
+        # in front of it belong to earlier modules, the items behind it to that module itself (or later ones)
+        lefts = [i for i, d in enumerate(dec) if d[0] == 'left']
+        if lefts:
+            lo, hi = lefts[0], lefts[-1]
+            for i in range(lo):
+                if r['owners'][i] == r['next']:
+                    lo = i
+                    break
+            for i in range(n - 1, hi, -1):
+                if r['owners'][i] != r['next']:
+                    hi = i
+                    break
+            for i in range(lo, hi + 1):
+                dec[i] = ('left',)
+        for i, d in enumerate(dec):
+            if d[0] == 'left':
+                left.setdefault(dm, []).append(blocks[i])
+            elif d[0] == 'place':
+                place.setdefault(d[1], {'top': [], 'bottom': [], 'before-use': []})[d[2]].append(d[3])
     return place, left
 
 
@@ -387,10 +409,6 @@ def write_all(res):
     return place, left
 
 
-if __name__ == '__main__':
-    res = plan()
-    if '--plan' in sys.argv:
-        show(res)
 def do_apply(res):
     """edit the sources for the data modules in `res`; returns (place, left)"""
     global EXCLUDE
@@ -489,8 +507,12 @@ if __name__ == '__main__':
         log = []
         for dm in sorted(res):
             print(dm)
+            cur = plan()                                               # the build state is the last verified one: analyse it afresh
+            if dm not in cur:
+                log.append((dm, 'gone'))
+                continue
             snap = snapshot()
-            place, left = do_apply({dm: res[dm]})
+            place, left = do_apply({dm: cur[dm]})
             if place is None:
                 log.append((dm, 'compile conflicts')); restore(snap); continue
             ok, out = relink_ok()

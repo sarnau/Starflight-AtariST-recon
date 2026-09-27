@@ -2,10 +2,10 @@
  * w16_comm.h - the communication (alien conversation) state of Starflight, shared by the O1 comm modules (worker w16).
  * Data offsets are data-hunk offsets (D:xxxx); names come from the roles of the code that uses them.
  */
-extern WORD cm_greets;		/* D:C362 number of repeated greetings (topic 2) */
-extern WORD cm_contacts;	/* D:C364 number of times this alien has opened contact */
-extern UBYTE cm_race;		/* D:C366 alien race / comm id */
-extern WORD cm_mood;		/* D:C36A mood mask, one bit per mood */
+extern WORD comm_c362;		/* D:C362 number of repeated greetings (topic 2) */
+extern WORD comm_c364;	/* D:C364 number of times this alien has opened contact */
+extern UBYTE comm_c366;		/* D:C366 alien race / comm id */
+extern WORD mood;		/* D:C36A mood mask, one bit per mood */
 struct alien {
 	UBYTE al_str;		/* +00 strength */
 	BYTE al_01[4];
@@ -14,10 +14,10 @@ struct alien {
 	BYTE *al_syl;		/* +0E syllable table of the race (strings, 32 entries) */
 	LONG al_link;		/* +12 non-zero if the alien has a ship record */
 };
-extern struct alien *cm_alien;	/* D:C36C alien record */
-extern WORD cm_attitude;	/* D:C370 attitude 0..100 */
-extern WORD cm_phase;		/* D:D3AA conversation phase (1 = player is being addressed) */
-extern WORD cm_topic;		/* D:D3A2 current topic */
+extern struct alien *comm_alien;	/* D:C36C alien record */
+extern WORD attitude;	/* D:C370 attitude 0..100 */
+extern WORD comm_phase;		/* D:D3AA conversation phase (1 = player is being addressed) */
+extern WORD alien_word;		/* D:D3A2 current topic */
 extern WORD cm_pct;		/* D:D3AE percentage from cm_pct_calc */
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */
 
@@ -43,6 +43,6 @@ struct ptab {
 extern struct ptab *cm_tab;	/* D:D404 */
 extern struct phrase *cm_cur;	/* D:D410 current phrase */
 extern WORD cm_d3ac;		/* D:D3AC */
-extern WORD cm_d3b2;		/* D:D3B2 */
+extern WORD cur_mood;		/* D:D3B2 */
 extern WORD cm_bits;		/* D:D3B4 */
-extern struct phrase *cm_d40e, *cm_d40a;	/* D:D40C, D:D408: current phrase of the two sides */
+extern struct phrase *alien_list, *player_list;	/* D:D40C, D:D408: current phrase of the two sides */

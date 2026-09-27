@@ -67,7 +67,7 @@ BYTE all, flip;
 			hyper_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
 	hyper_stars(c0, r0, c1, r1, ox, oy);
 	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
-	Tdraw(0x1f64, 0x1f68, 2, sh_heading + 1);
+	Tdraw(0x1f64, 0x1f68, 2, heading + 1);
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -80,7 +80,7 @@ VOID hyper_view_origin()
 	hy_sx = 0;
 	hy_cy = gal_y;
 	hy_cx = gal_x;
-	switch (sh_heading) {
+	switch (heading) {
 	case 7:
 		hy_sy += 0;
 		hy_sx += 0x1c;
@@ -114,13 +114,13 @@ VOID hyper_view_origin()
 		hy_sx += 0;
 		break;
 	}
-	hy_prev_neb = sh_in_nebula;
+	hy_prev_neb = in_nebula;
 }
 
 VOID hyper_set_nebula(f)
 BYTE f;
 {
-	sh_in_nebula = f;
+	in_nebula = f;
 }
 
 VOID hyper_step_check(a, unused, b)
@@ -294,7 +294,7 @@ WORD dir;
 	}
 	if (dir) {
 		ship_burn_fuel(ship_get_fuel_burn());
-		sh_heading = dir;
+		heading = dir;
 		hy_redraw = -1;
 	}
 	gal_x = hy_cx;

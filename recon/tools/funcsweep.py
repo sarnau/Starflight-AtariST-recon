@@ -55,19 +55,26 @@ def strip(n):
     return n[1:] if n.startswith('_') else n
 
 
-def plan():
-    """-> (candidates [(old, new, [paths])], skipped [(old, new, reason)]), from the CURRENT build's analysis"""
+def plan(kind='func'):
+    """-> (candidates [(old, new, [paths])], skipped [(old, new, reason)]), from the CURRENT build's analysis.
+    kind 'func': aliases whose target is a function; 'data': aliases whose target is a data name"""
     import prep, symmap
     env = dict(os.environ)
     try:
         with contextlib.redirect_stdout(io.StringIO()):
-            prep.main()
+            st = prep.main()
             an = symmap.analyse()
     finally:                                                           # the analysis sets RELINK_NOGEN in-process: never let it leak
         os.environ.clear()
         os.environ.update(env)
     defc = an['defc']
-    defined = set(defc.values())
+    canon = st['canon']
+    if kind == 'func':
+        defined = set(defc.values())
+        resolve = lambda x, t: defc.get((t[1], t[2] - x['add'])) if t and t[0] == 'F' else repr(t)
+    else:
+        defined = {n for n in canon.values() if n}
+        resolve = lambda x, t: canon.get(t[1]) if t and t[0] == 'D' else repr(t)
     aliases = json.load(open(os.path.join(relink.BUILD, 'symmap', 'aliases.json')))['modules']
     refs = json.load(open(os.path.join(relink.BUILD, 'symmap', 'refs.json')))
     renamed = set()
@@ -87,6 +94,9 @@ def plan():
         if len(targets[old]) > 1:
             skipped.append((old, sorted(targets[old]), 'several canonical targets'))
             continue
+        if old.startswith('__'):
+            skipped.append((old, new, 'a linker-defined symbol, not a worker spelling'))
+            continue
         if old in defined:
             skipped.append((old, new, 'the old name is itself defined by a module'))
             continue
@@ -98,8 +108,7 @@ def plan():
             seen = set()
             for x in v['refs']:
                 if x['base'] == ['G', old]:
-                    t = x['target']
-                    seen.add(defc.get((t[1], t[2] - x['add'])) if t and t[0] == 'F' else repr(t))
+                    seen.add(resolve(x, x['target']))
             if seen and seen != {new}:
                 bad.append(m)
         if bad:
@@ -125,11 +134,59 @@ def relink_check():
     return ok, out
 
 
+def c_sources():
+    """{src: cflags} of every C source the build compiles"""
+    env = dict(os.environ)
+    try:
+        return {r['src']: r['cflags'] for r in relink.rows().values() if r['src'].endswith('.c') and not r.get('gen')}
+    finally:
+        os.environ.clear()
+        os.environ.update(env)
+
+
+def compile_diag(src, cflags):
+    """Counter of the compiler's diagnostics (kind, without line numbers) for src/<src> with the CURRENT headers.  relink.sh
+    does not compile strictly -- the compiler writes assembly after an error, which can even come out byte-identical -- so a
+    rename is also held to: no file may gain a diagnostic"""
+    import shutil, tempfile, verify
+    w = tempfile.mkdtemp(prefix='sfd_')
+    try:
+        for d in (INC, SRC):
+            for h in os.listdir(d):
+                if h.endswith('.h'):
+                    shutil.copy(os.path.join(d, h), w)
+        shutil.copy(os.path.join(SRC, src), w)
+        rc, out = verify.az(w, 'cc', *cflags.split(), '-A', src)
+        return collections.Counter(re.findall(r'(?:WARNING|ERROR) \d+: [^:\n]*', out))
+    finally:
+        shutil.rmtree(w, ignore_errors=True)
+
+
+def affected(srcs, paths):
+    """the C sources that are, or include (recursively), one of `paths`"""
+    import bssnames
+    paths = {os.path.abspath(p) for p in paths}
+    return [s for s in srcs if any(os.path.abspath(p) in paths for p, _ in bssnames.file_list(s))]
+
+
 class Sweep:
-    def __init__(self, log):
+    def __init__(self, log, diag=False):
         self.log = open(log, 'a')
         self.pending = None
         self.kept, self.failed = [], []
+        self.srcs = c_sources() if diag else None
+        self.diag = self.diags(list(self.srcs)) if diag else None
+
+    def diags(self, srcs):
+        from concurrent.futures import ThreadPoolExecutor
+        with ThreadPoolExecutor(8) as ex:
+            return dict(zip(srcs, ex.map(lambda s: compile_diag(s, self.srcs[s]), srcs)))
+
+    def diag_changes(self, paths):
+        """[(src, before, after)] for every affected C source whose diagnostics changed; updates nothing"""
+        srcs = affected(self.srcs, paths)
+        now = self.diags(srcs)
+        return [(s, dict(self.diag[s]), dict(now[s])) for s in srcs if now[s] != self.diag[s]], now
 
     def say(self, s):
         line = '%s %s' % (time.strftime('%H:%M:%S'), s)
@@ -152,6 +209,13 @@ class Sweep:
         t0 = time.time()
         ok, out = relink_check()
         names = ' '.join('%s->%s' % (o, n) for o, n, _ in batch)
+        if ok and self.diag is not None:
+            changed, now = self.diag_changes(paths)
+            if changed:
+                ok = False
+                out = 'relink IDENTICAL, but compiler diagnostics changed:\n' + '\n'.join('%s: %s -> %s' % c for c in changed)
+            else:
+                self.diag.update(now)
         if ok:
             self.pending = None
             self.kept += batch
@@ -185,8 +249,9 @@ class Sweep:
 
 
 def main():
+    kind = 'data' if '--data' in sys.argv else 'func'
     if '--plan' in sys.argv:
-        cands, skipped = plan()
+        cands, skipped = plan(kind)
         for o, n, ps in cands:
             print('%-28s -> %-28s %d files' % (o, n, len(ps)))
         print('%d candidates, %d skipped' % (len(cands), len(skipped)))
@@ -195,13 +260,13 @@ def main():
     if '--run' in sys.argv:
         size = int(sys.argv[sys.argv.index('--batch') + 1]) if '--batch' in sys.argv else 12
         log = sys.argv[sys.argv.index('--log') + 1] if '--log' in sys.argv else os.path.join(relink.BUILD, 'funcsweep.log')
-        sw = Sweep(log)
+        sw = Sweep(log, diag=True)
         ok, out = relink_check()                                       # baseline: identical, and a fresh build for the analysis
         if not ok:
             sw.say('baseline relink is NOT identical -- refusing to start')
             sw.log.write(out)
             raise SystemExit(1)
-        cands, skipped = plan()
+        cands, skipped = plan(kind)
         sw.say('baseline identical; %d candidates, %d skipped' % (len(cands), len(skipped)))
         sw.run(cands, size)
         ok, out = relink_check()

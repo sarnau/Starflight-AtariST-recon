@@ -38,7 +38,7 @@ VOID cm_react()
 	if (!cm_weapon_warned && weapons_armed) {
 		comm_change_attitude(10);
 		cm_weapon_warned = -1;
-	} else if (cm_phase == 1 && !(player_mood & cm_seen_b) && player_mood) {
+	} else if (comm_phase == 1 && !(player_mood & cm_seen_b) && player_mood) {
 		comm_change_attitude(comm_fn_8934_o1());
 		cm_seen_b |= player_mood;
 	} else if (player_word == 13) {
@@ -50,7 +50,7 @@ VOID cm_react()
 	} else if (cm_d3f7) {
 		comm_change_attitude(comm_fn_8934_o1());
 		cm_d3f7 = 0;
-	} else if (flag && cm_mood != 16 && cm_attitude != 100) {
+	} else if (flag && mood != 16 && attitude != 100) {
 		enc_fn_46b0_o1();
 		comm_change_attitude(100);
 	}
@@ -63,35 +63,35 @@ VOID cm_choose()
 	t = -1;
 	if (!comm_fn_70b8_o1()) {
 		if (!comm_get_ended()) {
-			switch (cm_mood) {
+			switch (mood) {
 			case 2:
-				t = (cm_phase == 1) ? 0 : 1;
+				t = (comm_phase == 1) ? 0 : 1;
 				break;
 			case 4:
-				t = (cm_phase == 1) ? 2 : 3;
+				t = (comm_phase == 1) ? 2 : 3;
 				break;
 			case 8:
-				t = (cm_phase == 1) ? 4 : 5;
+				t = (comm_phase == 1) ? 4 : 5;
 				break;
 			case 16:
 				cm_pct = 0;
 				break;
 			case 1:
-				t = (cm_phase == 1) ? 6 : 7;
+				t = (comm_phase == 1) ? 6 : 7;
 				break;
 			}
 		} else {
-			if (cm_mood != 1 || !cm_flagged())
+			if (mood != 1 || !cm_flagged())
 				cm_pct = 0;
-			else if (cm_mood == 1 && cm_flagged() && !cm_d3fb) {
+			else if (mood == 1 && cm_flagged() && !cm_d3fb) {
 				cm_pct = 100;
 				comm_set_ended(0);
 			}
 		}
 	} else {
-		if (cm_greets >= cm_d3a8)
+		if (comm_c362 >= cm_d3a8)
 			cm_pct = 0;
-		else if (cm_flagged() || cm_mood != 1)
+		else if (cm_flagged() || mood != 1)
 			cm_pct = 70;
 	}
 	if (t >= 0)

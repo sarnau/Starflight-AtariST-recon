@@ -68,7 +68,7 @@ BYTE seltarget()
 	while (!mouschk(7, &my, &mx) && key != 13) {
 		unscale(0x1f64, 0x1f68, my, mx, &my, &mx);
 		best = 10;
-		for (i = 1; i <= nships; i++) {
+		for (i = 1; i <= nalien; i++) {
 			x = (arena[i].ar_x - arena[0].ar_x) * 2 / 3 / zoom;
 			y = (arena[i].ar_y - arena[0].ar_y) * 2 / 3 / zoom;
 			d = max(abs(x - mx), abs(y - my));
@@ -78,7 +78,7 @@ BYTE seltarget()
 			}
 		}
 		if (key == ' ')
-			sel = cur % nships + 1;
+			sel = cur % nalien + 1;
 		if (sel != cur) {
 			cross(oy, ox);
 			x = arena[sel].ar_x;
@@ -107,7 +107,7 @@ BYTE slot;
 	dy = arena[slot].ar_y - arena[0].ar_y;
 	if (dx == 0 && dy == 0)
 		return -1;
-	switch (shipdir) {
+	switch (heading) {
 	case 0:
 		if (dx >= 0 && dy <= 0)
 			return -1;
@@ -152,7 +152,7 @@ BYTE want;
 
 	sel = 0;
 	best = 250;
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp > 0 && inarc(i) && combat_dist_to_player(i) < best) {
 			best = combat_dist_to_player(i);
 			sel = i;
@@ -160,7 +160,7 @@ BYTE want;
 	}
 	if (sel)
 		return want ? sel : best;
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp > 0 && combat_dist_to_player(i) < best) {
 			best = combat_dist_to_player(i);
 			sel = i;

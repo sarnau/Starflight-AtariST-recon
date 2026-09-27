@@ -81,7 +81,7 @@ VOID flushbridge()
 {
 	WORD m;
 
-	m = (UBYTE) gs_mode;
+	m = (UBYTE) gsdata[0];
 	if (m != 1 && m != 4 && m != 3 && m != 6 && m != 0x7f) {
 		if (bridgedirty)
 			enc_end();
@@ -99,7 +99,7 @@ BYTE flag;
 
 	t = timer_remaining(0);
 	do {
-		if (gs_mode != 0x7f) {
+		if (gsdata[0] != 0x7f) {
 			screen_title("Options");
 			dlgnew();
 			menuexit_clear();
@@ -173,7 +173,7 @@ BYTE flag;
 			prntat(0x2eca, 0x2ec4, 18, "   LOAD GAME   ");
 			DLItem(7, DA_TEXT, "LOAD");
 			DLItem(6, DS_HIDDEN);
-			if (gs_mode == 0x7f)
+			if (gsdata[0] == 0x7f)
 				DLItem(8, DS_DISABLED);
 			break;
 		case 3:
@@ -265,14 +265,14 @@ WORD slot;
 
 	save_clear_state();
 	cargo_init_holds();
-	gs_mode = 4;
+	gsdata[0] = 4;
 	gs_sub = 8;
-	gs_walkx = 6;
+	gs_walk_x = 6;
 	gs_walky = 0xc2;
 	gs_engine = 1;
-	gs_engcond = 100;
-	gs_hullcond = 100;
-	gs_commcond = 100;
+	eng_hp = 100;
+	gs_armor_cond = 100;
+	comm_hp = 100;
 	gs_sensor_cond = 100;
 	game_state_set_long(0x1e, 12000L);
 	bank_log_transaction(2, -200L);

@@ -17,7 +17,7 @@
 VOID bridge_switch_mode(mode)
 WORD mode;
 {
-	if (!gm_inited && mode != 5)
+	if (!arenaflag && mode != 5)
 		Error("gm not init %d", mode);
 	if (scrback()) {
 		scrcopy();

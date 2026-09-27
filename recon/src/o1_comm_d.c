@@ -35,13 +35,13 @@ WORD minlen, maxlen;
 	len = 0;
 	memset(dest, maxlen + 1, 0);
 	rand2seed(seed);
-	nsyl = rand2(cm_alien->al_06[0]) + 1;
-	if (!cm_alien->al_syl)
+	nsyl = rand2(comm_alien->al_06[0]) + 1;
+	if (!comm_alien->al_syl)
 		return;
 	while (len < minlen) {
 		for (i = 0; i <= nsyl && len <= maxlen; i++, len += strlen(p)) {
 			k = rand2(32);
-			p = cm_alien->al_syl;
+			p = comm_alien->al_syl;
 			for (j = 0; j < k; j++)
 				p += strlen(p) + 1;
 			strcat(buf, p);
@@ -56,7 +56,7 @@ struct phrase *p;
 	struct phrase *q;
 
 	for (q = p; q && q->ph_subj == cm_subject; q = q->ph_next)
-		if ((q->ph_m1 & cm_d3ac) && (q->ph_m2 & cm_d3b2))
+		if ((q->ph_m1 & cm_d3ac) && (q->ph_m2 & cur_mood))
 			break;
 	if (!q || q->ph_subj != cm_subject)
 		return 0;
@@ -69,7 +69,7 @@ struct phrase *alt;
 	WORD n;
 
 	n = alt->ph_m2;
-	switch (cm_race) {
+	switch (comm_c366) {
 	case 1:
 		n += 0;
 		break;
@@ -114,7 +114,7 @@ struct phrase *alt;
 	WORD n;
 
 	n = alt->ph_m2;
-	switch (cm_race) {
+	switch (comm_c366) {
 	case 1:
 		n += 0;
 		break;
@@ -198,9 +198,9 @@ BYTE cm_pick_used()
 	} else
 		cm_cur = 0;
 	if (cm_d3fc)
-		cm_d40e = cm_cur;
+		alien_list = cm_cur;
 	else
-		cm_d40a = cm_cur;
+		player_list = cm_cur;
 	return cm_cur ? 1 : 0;
 }
 

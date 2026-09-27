@@ -99,7 +99,7 @@ VOID ship_draw_stats()
 		Tdraw(0x2ede, 0x2ee8, 1, 10);
 	if (gs_missile)
 		Tdraw(0x2ede, 0x2ee8, 1, 8);
-	if (gs_laser)
+	if (laser_class)
 		Tdraw(0x2ede, 0x2ee8, 1, 9);
 	for (i = gs_pods; i > 0; i--)
 		Tdraw(0x2ede, 0x2ee8, 1, i + 10);

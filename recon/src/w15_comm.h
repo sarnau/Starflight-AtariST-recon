@@ -44,7 +44,7 @@ extern struct cdesc *comm_desc;	/* D:9FB0 */
 extern struct cdesc enc_desc;	/* D:5468 */
 extern BYTE comm_off;		/* D:BC30 ship communications disabled */
 extern BYTE comm_ended;		/* D:527F conversation is over */
-extern BYTE spk_side;		/* D:D3FC -1 alien is the speaker, 0 player */
+extern BYTE cm_d3fc;		/* D:D3FC -1 alien is the speaker, 0 player */
 extern WORD comm_c362;		/* D:C362 */
 extern WORD comm_c364;		/* D:C364 */
 extern UBYTE comm_c366;		/* D:C366 */
@@ -54,12 +54,12 @@ extern struct arec *comm_alien;	/* D:C36C */
 extern WORD attitude;		/* D:C370 0..100 */
 extern WORD comm_phase;		/* D:D3AA 0 none, 1 hailed, 2 alien contact */
 extern WORD comm_d3a6;		/* D:D3A6 */
-extern WORD player_word, alien_word, cur_word;	/* D:D3A0, D:D3A2, D:D3B0 */
+extern WORD player_word, alien_word, cm_subject;	/* D:D3A0, D:D3A2, D:D3B0 */
 extern WORD player_mood;	/* D:5270 */
 extern WORD cur_mood;		/* D:D3B2 */
 extern struct arec *player_rec;	/* D:D400 */
-extern struct arec *cur_speaker;	/* D:D404 */
-extern struct plist *player_list, *alien_list, *cur_list;	/* D:D408, D:D40C, D:D410 */
+extern struct arec *cm_tab;	/* D:D404 */
+extern struct plist *player_list, *alien_list, *cm_cur;	/* D:D408, D:D40C, D:D410 */
 extern WORD end_code;		/* D:5236 */
 extern WORD rand(), max(), min();
 extern VOID tw_printf();

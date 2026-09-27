@@ -27,7 +27,7 @@ WORD ship_damage_percent()
 {
 	WORD sum, count;
 
-	sum = gs_armor_cond + gs_engine_cond + gs_sensor_cond + gs_comm_cond;
+	sum = gs_armor_cond + eng_hp + gs_sensor_cond + comm_hp;
 	count = 4;
 	if (gs_shield) {
 		sum += gs_shield_cond;
@@ -37,7 +37,7 @@ WORD ship_damage_percent()
 		sum += gs_missile_cond;
 		count++;
 	}
-	if (gs_laser) {
+	if (laser_class) {
 		sum += gs_laser_cond;
 		count++;
 	}
@@ -57,7 +57,7 @@ VOID bridge_draw_shield_bar()
 	WORD n;
 
 	if (!in_nebula && bridge_shields_up() && gs_shield) {
-		t = (LONG) gs_shield_energy * 14;
+		t = (LONG) shield_energy * 14;
 		t = t / 12500;
 		n = t;
 		n = min(n, 14);
@@ -71,7 +71,7 @@ VOID bridge_draw_power_bar()
 {
 	WORD n;
 
-	n = (gs_armor_cond * 2 * 14 + gs_armor_pts * 14) / 0x6a4;
+	n = (gs_armor_cond * 2 * 14 + armor * 14) / 0x6a4;
 	n = min(n, 14);
 	fillrec(0x1f51, 0x2ef4, 0x1f5f, 0x2ef6, 1);
 	fillrec(0x1f5d - n + 2, 0x2ef4, 0x1f5f, 0x2ef6, 2);
@@ -153,7 +153,7 @@ BYTE flip;
 			prntat(0x1f5c, 0x2f1c, -2, "DOWN");
 	} else
 		prntat(0x1f5c, 0x2f1c, -2, "NONE");
-	if ((gs_laser && !weapon_b) || (gs_missile && !weapon_a)) {
+	if ((laser_class && !laser_off) || (gs_missile && !miss_off)) {
 		if (bridge_weapons_armed())
 			prntat(0x1f60, 0x2f10, -2, "ARMED  ");
 		else

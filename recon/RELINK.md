@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 71 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 0 — every source says the canonical name |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -132,7 +132,8 @@ way; `bssnames.py --plan` lists what is left and why).
 of what was believed, but its result is an artifact: `bssnames.relink_ok()` ran `relink.sh` with `RELINK_NOGEN=1` inherited
 from this very process (`prep.py`/`symmap.py` set it on import), which leaves `bssmaster` out of the link, so no candidate could
 ever come out identical. The `dummies()` explanation below was a rationalisation of that false negative. The earlier
-array/scalar observation above was made with the same tool and is unconfirmed for the same reason. `bssnames.py --auto-headers` revisits the ones left aliased: for each
+array/scalar observation above was made with the same tool and is wrong for the same reason: `gs_post → capt_slot` renames
+byte-identically (see "The sweep"). `bssnames.py --auto-headers` revisits the ones left aliased: for each
 name a shared header declares, it requires every module that needs a rename to want the same target, cross-checks every *other*
 includer's own compiled references against `refs.json` (not just textual presence, so a module that never needed an alias but
 uses the identical spelling for a genuinely different address is caught too) — and even then does not trust the analysis: it
@@ -220,13 +221,33 @@ two spellings of one symbol; one spelling means one declaration, the function, a
 `pea f(pc)`, which `ln` rewrites to the jump-table stub `pea d(a4)` exactly as it does a cross-segment `jsr` — the original
 passed the function. `verify.py`, linking a module on its own with every external in one segment, now masks that `pea`/`lea`
 of an external function like it masks a call. `verify.py --all`: 325 modules, 0 mismatches; no new compiler diagnostics.
-The 71 data aliases are header-declared data names: not yet retried with the fixed verification.
+
+**The sweep, data names: the alias table is empty (done).** `funcsweep.py --data` does the same for the 71 data aliases (44
+distinct names), with one more gate, because `relink.sh` does not compile strictly (the compiler writes assembly after an error,
+and in `main.c` that assembly even came out byte-identical): every C source that is, or includes, a changed file must compile
+with exactly the diagnostics it had before. 39 of 40 candidates kept; the rest by hand, each verified the same way:
+* `gs_mode → gsdata`: `w10_ext.h` declared both `UBYTE gsdata[]` and `BYTE gs_mode` for D:A1CC, so a rename declares `gsdata`
+  twice. `gs_mode` is `gsdata[0]`; `w7_gs.h` (included only by files that do not otherwise see `gsdata`) declares the block as
+  `BYTE gsdata[]`, which keeps `main.c`/`menu.c`'s signed `gs_mode != 0x7f` exactly as it compiled before.
+* `planseed → curplanet_rec`: `bridge_enc` got a `planseed[]` from `w10_ext.h` that is really `curplanet_rec`, while
+  `plnmap.c`/`plnacre2.c` use the real `planseed` — renamed in `w10_ext.h` and `bridge_enc.c` only.
+* `hyper_stars_ptr → hy_stars`: `o1_hyper_gm.c` named its star-table pointer `hyper_stars`, the name of a function in
+  `o1_hyper_d.c`; `symbol_renames.json` renamed it to `hyper_stars_ptr` to keep the two apart and the alias then pointed that at
+  `hy_stars`. It is `hy_stars` in the source now, and the `symbol_renames.json` entry is gone.
+* `__H1_end`/`__H2_org → saveslot` (`crt0`): not worker spellings but hunk boundaries `ln` defines itself; in the real link
+  they already sit at D:914C, only the probe link (no `bssmaster`) puts them elsewhere. `prep.py` no longer aliases `__H*`.
+`aliases.json` is empty; the alias rewriting in stage 1 is now a no-op, kept for whatever a future change of a worker's source
+needs. The placeholders of the probe link: 439 → 398. `verify.py --all`: 325 modules, 0 mismatches; no compiler diagnostic
+changed. One inconsistency the aliases used to hide is now visible instead: some globals are declared with different struct
+types in `w15_comm.h` and `w16_comm.h` (`comm_alien`, `cm_tab`, `cm_cur`, `player_list`/`alien_list`: `struct arec`/`plist`
+there, `struct alien`/`ptab`/`phrase` here) — two workers' reconstructions of the same records. No file includes both headers,
+so it compiles and links as before; unifying those struct definitions is the natural next step.
 
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
 `prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
 `bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `funcsweep.py` (every
-function name, verified batch by batch), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+function name, `--data` every data name, verified batch by batch), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

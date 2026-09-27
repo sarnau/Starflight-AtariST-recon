@@ -40,7 +40,7 @@ BYTE calczoom()
 	my = 0;
 	nx = 1000;
 	ny = 1000;
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		mx = max(mx, abs(arena[i].ar_x - arena[0].ar_x));
 		my = max(my, abs(arena[i].ar_y - arena[0].ar_y));
 		nx = min(nx, abs(arena[i].ar_x - arena[0].ar_x));

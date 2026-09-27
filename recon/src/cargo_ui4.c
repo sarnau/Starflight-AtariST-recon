@@ -123,9 +123,9 @@ VOID cargo_ui_redraw()
 	}
 	cargo_row = i - 2;
 	if (i > cargo_nrows)
-		cargo_more = -1;
+		cargo_flag1056 = -1;
 	else
-		cargo_more = 0;
+		cargo_flag1056 = 0;
 	cargo_ybot = cargo_row * 4 + cargo_top + 4;
 	if (cargo_hilrow > cargo_row)
 		cargo_hilrow = cargo_row;

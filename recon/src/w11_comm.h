@@ -3,8 +3,8 @@
 #define W11_COMM_H
 extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
 extern WORD comm_timeout;		/* D:C368 */
-extern WORD comm_posture;		/* D:C36A  posture / attitude of the alien: 1 friendly, 2 ..., 4 and 8 hostile */
-extern BYTE *comm_vessel;		/* D:C36C  the alien vessel record (byte +4 = 100 when appeased) */
+extern WORD mood;		/* D:C36A  posture / attitude of the alien: 1 friendly, 2 ..., 4 and 8 hostile */
+extern BYTE *comm_alien;		/* D:C36C  the alien vessel record (byte +4 = 100 when appeased) */
 extern WORD (*comm_handler)();		/* D:1F7C  answer handler of the pending question */
 extern BYTE reply_no;			/* D:9322  ov1_07330 argument for the "no" reply */
 extern BYTE reply_yes;			/* D:9323  ... for the "yes" reply */

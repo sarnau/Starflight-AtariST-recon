@@ -37,13 +37,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case 1:
-		Tblit(0x1f64, 0x1f68, 2, shipdir + 1, 2);
+		Tblit(0x1f64, 0x1f68, 2, heading + 1, 2);
 		break;
 	case 2:
-		Tblit(0x1f64, 0x1f68, 2, shipdir + 0x1f, 2);
+		Tblit(0x1f64, 0x1f68, 2, heading + 0x1f, 2);
 		break;
 	case 4:
-		Tblit(0x1f64, 0x1f68, 2, shipdir + 0x30, 2);
+		Tblit(0x1f64, 0x1f68, 2, heading + 0x30, 2);
 		break;
 	}
 }
@@ -111,7 +111,7 @@ VOID drawships()
 	WORD x, y;
 
 	shipblink();
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		x = arena[i].ar_x;
 		y = arena[i].ar_y;
 		enc2scr(&x, &y);
@@ -170,11 +170,11 @@ VOID beams()
 		enc2scr(&x, &y);
 		sx = 0x1f68;
 		sy = 0x1f64;
-		stepdir(&sx, &sy, shipdir);
+		stepdir(&sx, &sy, heading);
 		drwline(sy, sx, y, x, 6);
 		target_slot = 0;
 	}
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		if (al_state[i]) {
 			x = arena[i].ar_x;
 			y = arena[i].ar_y;

@@ -350,7 +350,10 @@ def emit(st):
         w = csv.DictWriter(f, ['module', 'src', 'unit', 'start', 'end', 'cflags', 'sub', 'gen'])
         w.writeheader()
         w.writerows(grows)
-    alias = {m: d for m, d in st['alias'].items() if d}
+    # __H<n>_org/_end are defined by ln itself (hunk boundaries): in the real link they already sit where the original has them
+    # (__H1_end = __H2_org = D:914C); only the probe link, which has no bssmaster, puts them elsewhere -- never alias them
+    alias = {m: {k: v for k, v in d.items() if not k.startswith('__H')} for m, d in st['alias'].items()}
+    alias = {m: d for m, d in alias.items() if d}
     json.dump(dict(modules=alias, strip_global=True, tail=tails, prepend=st['prepend'], trim=st['trim']), open(os.path.join(symmap.OUT, 'aliases.json'), 'w'), indent=0)
     print('gaps', len(gaps), 'gap bytes', sum(g1 - g0 for g0, g1, _ in gaps), 'bss items', len(bssnames))
 

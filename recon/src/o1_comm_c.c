@@ -35,24 +35,24 @@ VOID cm_announce()
 	BYTE buf[60];
 
 	ev = 0;
-	if ((comm_fn_70b8_o1() && cm_flagged() && cm_mood == 1) || cm_d3fb)
+	if ((comm_fn_70b8_o1() && cm_flagged() && mood == 1) || cm_d3fb)
 		flag = 1;
 	else
 		flag = 0;
-	if (comm_flag_d3fe && !cm_ann_a && cm_mood != 2 && !flag && cm_race != 6) {
+	if (comm_flag_d3fe && !cm_ann_a && mood != 2 && !flag && comm_c366 != 6) {
 		cm_ann_a = -1;
 		ev = 1;
-	} else if (cm_ann_a && (cm_mood == 2 || flag)) {
+	} else if (cm_ann_a && (mood == 2 || flag)) {
 		cm_ann_a = 0;
 		ev = 2;
-	} else if (comm_flag_d3fd && !cm_ann_b && cm_mood != 2 && cm_mood != 4 && cm_mood != 1 && !flag) {
+	} else if (comm_flag_d3fd && !cm_ann_b && mood != 2 && mood != 4 && mood != 1 && !flag) {
 		cm_ann_b = -1;
 		ev = 3;
-	} else if (cm_ann_b && (flag || cm_mood == 2 || cm_mood == 4)) {
+	} else if (cm_ann_b && (flag || mood == 2 || mood == 4)) {
 		cm_ann_b = 0;
 		ev = 4;
 	} else if ((!rand(1500) || cm_d3ac == 2) && comm_d5274 > 0 && !cm_d3f8 && cm_talkative()
-	    && comm_d5274 < 3 && (cm_mood == 16 || cm_mood == 8) && !flag) {
+	    && comm_d5274 < 3 && (mood == 16 || mood == 8) && !flag) {
 		cm_d3f8 = -1;
 		ev = 5;
 	} else if (cm_d3f8 && !rand(50 / (comm_d5274 * 2 + 1))) {
@@ -89,27 +89,27 @@ VOID cm_timers()
 		a = 1;
 	else
 		a = 0;
-	a &= cm_alien->al_link ? 1 : 0;
-	a |= (cm_mood == 1) ? 1 : 0;
+	a &= comm_alien->al_link ? 1 : 0;
+	a |= (mood == 1) ? 1 : 0;
 	a &= (comm_d5274 > 0) ? 1 : 0;
 	b = (comm_time <= (v = timer_fires(-1)));
 	if (!a)
 		comm_time = max(timer_fires(-1) + 1, comm_time);
 	c = (comm_c368 < v);
-	d = (cm_greets >= cm_d3a8);
-	e = (cm_contacts < 3);
+	d = (comm_c362 >= cm_d3a8);
+	e = (comm_c364 < 3);
 	if (!comm_fn_70b8_o1()) {
-		if (b && a && !cm_d3fb && (cm_mood != 1 || cm_flagged())) {
-			if (cm_phase == 0)
+		if (b && a && !cm_d3fb && (mood != 1 || cm_flagged())) {
+			if (comm_phase == 0)
 				ev = 1;
-			else if (cm_phase == 1)
+			else if (comm_phase == 1)
 				ev = 2;
-			else if (cm_phase == 2 && c && e)
+			else if (comm_phase == 2 && c && e)
 				ev = 1;
 		}
 	} else {
 		if (b && !cm_d3a4 && a && !comm_flag_d3fa && !d) {
-			cm_greets++;
+			comm_c362++;
 			if (cm_random_mood()) {
 				cm_speak();
 				scrcopy();
@@ -126,7 +126,7 @@ VOID cm_timers()
 					comm_fn_891a_o1();
 					comm_fn_88de_o1();
 					comm_flag_d3fa = -1;
-					cm_contacts = 1;
+					comm_c364 = 1;
 				}
 			}
 		} else if (b) {
@@ -134,10 +134,10 @@ VOID cm_timers()
 				cm_say(6);
 				comm_fn_891a_o1();
 				comm_fn_88de_o1();
-				cm_contacts++;
+				comm_c364++;
 			} else if (cm_d3a4 && !d) {
 				cm_say(cm_d3a4);
-				cm_greets++;
+				comm_c362++;
 				comm_fn_88de_o1();
 				cm_d3a4 = 0;
 			} else if (d && !comm_flag_d3fa) {
@@ -169,7 +169,7 @@ VOID cm_update()
 		cm_choose();
 		cm_timers();
 	}
-	if (cm_att_shown != cm_attitude)
-		cm_att_shown = cm_attitude;
+	if (cm_att_shown != attitude)
+		cm_att_shown = attitude;
 	cm_d3fc = 0;
 }

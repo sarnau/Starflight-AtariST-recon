@@ -47,18 +47,18 @@ WORD comm_fn_711c_o1()
 
 VOID comm_select_alien_side()
 {
-	cur_speaker = comm_alien;
+	cm_tab = comm_alien;
 	cur_mood = mood;
-	cur_word = alien_word;
-	spk_side = -1;
-	cur_list = alien_list;
+	cm_subject = alien_word;
+	cm_d3fc = -1;
+	cm_cur = alien_list;
 }
 
 VOID comm_select_player_side()
 {
-	cur_speaker = player_rec;
+	cm_tab = player_rec;
 	cur_mood = player_mood;
-	cur_word = player_word;
-	spk_side = 0;
-	cur_list = player_list;
+	cm_subject = player_word;
+	cm_d3fc = 0;
+	cm_cur = player_list;
 }

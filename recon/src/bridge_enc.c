@@ -185,7 +185,7 @@ WORD dir;
 			tw_reset_line_count();
 			pad_repeat = 0;
 			if (confirm("Dock With Starport?")) {
-				if (!gs_dock && gs_date >= 1)
+				if (!gs_dock && game_time >= 1)
 					gs_dock = -1;
 				if (cruise_on)
 					DLItem(0x12, 4);
@@ -241,14 +241,14 @@ WORD dir;
 	case 2:
 		sys_step_result(dir);
 		if (hidecoordsf)
-			hidecoords(gsdata[gs_post[2] + 0x32] / 10 <= rand(100));
+			hidecoords(gsdata[capt_slot[2] + 0x32] / 10 <= rand(100));
 		if (panel_kind == 3)
 			sysdraw(0, -1);
 		galcoords();
 		break;
 	case 3:
 		if (hidecoordsf)
-			hidecoords(gsdata[gs_post[2] + 0x32] / 10 <= rand(100));
+			hidecoords(gsdata[capt_slot[2] + 0x32] / 10 <= rand(100));
 		hyper_travel_step(dir);
 		galcoords();
 		break;
@@ -280,8 +280,8 @@ WORD item, y, x;
 
 VOID planet_setup_current()
 {
-	memmove_src2dest(scratch12, starrec, 12);
+	memmove_src2dest(curstar_rec, starrec, 12);
 	curstar = starrec;
 	curplanet = planrec;
-	planet_generate(planseed_x, planseed_y, planseed);
+	planet_generate(planseed_x, star_word_a1b0, curplanet_rec);
 }

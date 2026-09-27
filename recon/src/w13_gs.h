@@ -17,9 +17,9 @@ extern UBYTE gsdata[];			/* D:A1CC the 0x1C00-byte game state */
 #define gs_shield	GSB(0x06)	/* +0xA/+0xB missile, +0xC/+0xD laser; class 0..5, condition 0..100 */
 #define gs_armor	GSB(0x08)
 #define gs_missile	GSB(0x0a)
-#define gs_laser	GSB(0x0c)
+#define laser_class	GSB(0x0c)
 #define gs_pods		GSB(0x0e)	/* cargo pods (max 16) */
-#define gs_commcond	GSB(0x0f)	/* communications condition */
+#define comm_hp	GSB(0x0f)	/* communications condition */
 #define GS_ARMORPTS	0x566		/* WORD armor points (full = class * 300) */
 #define GS_SHIELDEN	0x568		/* WORD shield energy (full = class * class * 500) */
 #define gs_sensors	GSB(0x56a)	/* sensors condition */

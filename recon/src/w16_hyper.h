@@ -34,5 +34,5 @@ extern BYTE hy_sx;		/* D:D41E sub-cell x */
 extern BYTE hy_sy;		/* D:D41F sub-cell y */
 extern BYTE hy_redraw;		/* D:D420 the local view needs a redraw */
 extern BYTE hy_blink;		/* D:5750 toggles at every redraw */
-extern UBYTE sh_heading;	/* D:AD24 ship heading 1..8 */
-extern BYTE sh_in_nebula;	/* D:AD36 ship inside a nebula */
+extern UBYTE heading;	/* D:AD24 ship heading 1..8 */
+extern BYTE in_nebula;	/* D:AD36 ship inside a nebula */

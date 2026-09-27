@@ -60,7 +60,7 @@ WORD reply;
 
 VOID comm_thrynn_offer_shield_device()
 {
-	if (comm_posture == 2 && !cargo_hold_amount(2, 0xf)) {
+	if (mood == 2 && !cargo_hold_amount(2, 0xf)) {
 		reply_yes = 0;
 		reply_no = 0;
 		comm_handler = comm_thrynn_shield_device_answer;

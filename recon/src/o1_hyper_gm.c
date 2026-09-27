@@ -25,7 +25,7 @@ struct hstar {
 	BYTE hs_planet[8];
 };
 
-extern struct hstar *hyper_stars;	/* D:D35C 270 star records of 12 bytes */
+extern struct hstar *hy_stars;	/* D:D35C 270 star records of 12 bytes */
 extern BYTE *hy_neb;		/* D:D360 0x118 bytes */
 extern BYTE *hy_flux;		/* D:D364 0x100 bytes */
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
@@ -43,8 +43,8 @@ BYTE hyper_gm_is_loaded()
 
 VOID hyper_gm_init()
 {
-	hyper_stars = (struct hstar *) arena_alloc(0x11d8, "GMInit");
-	hy_neb = (BYTE *) hyper_stars + 0xca8;
+	hy_stars = (struct hstar *) arena_alloc(0x11d8, "GMInit");
+	hy_neb = (BYTE *) hy_stars + 0xca8;
 	hy_flux = hy_neb + 0x118;
 	hyper_planets = hy_flux + 0x100;
 	fileproc(0x42, "galaxy.dat", 0, hyper_gm_read_cb);
@@ -53,7 +53,7 @@ VOID hyper_gm_init()
 
 VOID hyper_gm_fini()
 {
-	arena_reset(hyper_stars, "gmfini");
+	arena_reset(hy_stars, "gmfini");
 	arenaflag[0] = 0;
 }
 
@@ -63,7 +63,7 @@ BYTE **pp;
 WORD *pn;
 WORD *pi;
 {
-	*ps = hyper_stars;
+	*ps = hy_stars;
 	*pi = 0;
 	hyper_star_next_planet(ps, pp, pn, pi);
 }
@@ -71,7 +71,7 @@ WORD *pi;
 BYTE hyper_star_iter_valid(ps)
 struct hstar **ps;
 {
-	return (*ps < hyper_stars + 270) ? 1 : 0;
+	return (*ps < hy_stars + 270) ? 1 : 0;
 }
 
 VOID hyper_star_next_planet(ps, pp, pn, pi)
@@ -88,7 +88,7 @@ WORD *pi;
 			return;
 		}
 	}
-	if (++*ps < hyper_stars + 270) {
+	if (++*ps < hy_stars + 270) {
 		*pi = 0;
 		hyper_star_next_planet(ps, pp, pn, pi);
 	}
@@ -100,7 +100,7 @@ BYTE **pp;
 WORD *pn;
 WORD *pi;
 {
-	if (++*ps < hyper_stars + 270)
+	if (++*ps < hy_stars + 270)
 		;
 	*pi = 0;
 }
@@ -157,7 +157,7 @@ BYTE *planet;
 WORD hyper_gm_read_cb(fh)
 WORD fh;
 {
-	if (Fread(fh, hyper_stars, 0xca8) != 0xca8 ||
+	if (Fread(fh, hy_stars, 0xca8) != 0xca8 ||
 	    Fread(fh, hy_neb, 0x118) != 0x118 ||
 	    Fread(fh, hy_flux, 0x100) != 0x100 ||
 	    Fread(fh, hyper_planets, 0x318) != 0x318)

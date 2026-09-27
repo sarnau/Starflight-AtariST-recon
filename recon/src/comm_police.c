@@ -67,8 +67,8 @@ VOID comm_police_security_check()
 		comm_state = 3;
 		comm_set_ended(-1);
 		attitude = 0;
-		comm_vessel[4] = 0;
-		comm_posture = 2;
+		comm_alien[4] = 0;
+		mood = 2;
 		enc_visible = 0;
 	}
 }

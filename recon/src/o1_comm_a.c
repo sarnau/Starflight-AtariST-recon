@@ -27,7 +27,7 @@ extern VOID tw_clear();
 VOID cm_say(topic)
 WORD topic;
 {
-	cm_topic = topic;
+	alien_word = topic;
 	comm_select_alien_side();
 	cm_pick_phrase();
 	cm_speak();
@@ -38,7 +38,7 @@ VOID cm_pct_calc(a, b)
 UWORD a, b;
 {
 	comm_select_alien_side();
-	cm_pct = cm_alien->al_str * a / b;
+	cm_pct = comm_alien->al_str * a / b;
 }
 
 VOID cm_greet()
@@ -48,38 +48,38 @@ VOID cm_greet()
 	comm_set_ended(0);
 	tw_clear();
 	cm_say(1);
-	cm_contacts++;
+	comm_c364++;
 	comm_fn_891a_o1();
 	comm_fn_88de_o1();
-	if (cm_phase != 1)
-		cm_phase = 2;
+	if (comm_phase != 1)
+		comm_phase = 2;
 	bridge_menu_item_pair(menu_comm, 0, 1, 0);
 	if (bridge_get_menu_id() == 4)
 		bridge_set_menu(4);
-	if (cm_contacts >= 2 && cm_contacts <= 4)
-		comm_change_attitude(cm_contacts * cm_contacts);
+	if (comm_c364 >= 2 && comm_c364 <= 4)
+		comm_change_attitude(comm_c364 * comm_c364);
 }
 
 VOID cm_regreet()
 {
 	comm_set_ended(0);
 	cm_say(2);
-	cm_greets++;
+	comm_c362++;
 	comm_fn_88de_o1();
 }
 
 WORD cm_talkative()
 {
-	return (cm_race == 1 || cm_race == 2 || cm_race == 3 || cm_race == 6 ||
-	    cm_race == 7 || cm_race == 8 || cm_race == 9 || cm_race == 20);
+	return (comm_c366 == 1 || comm_c366 == 2 || comm_c366 == 3 || comm_c366 == 6 ||
+	    comm_c366 == 7 || comm_c366 == 8 || comm_c366 == 9 || comm_c366 == 20);
 }
 
 WORD cm_random_mood()
 {
 	WORD p;
 
-	p = (cm_race == 3) ? 70 : 30;
-	cm_topic = (rand(100) < p) ? 14 : 13;
+	p = (comm_c366 == 3) ? 70 : 30;
+	alien_word = (rand(100) < p) ? 14 : 13;
 	comm_select_alien_side();
 	cm_pick_phrase();
 	return (cm_subject != 14);
@@ -87,5 +87,5 @@ WORD cm_random_mood()
 
 WORD cm_flagged()
 {
-	return (cm_d3ac == 1 && cm_alien->al_flag) ? 1 : 0;
+	return (cm_d3ac == 1 && comm_alien->al_flag) ? 1 : 0;
 }

@@ -27,7 +27,7 @@ extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer(), comm_veloxi_de
 
 WORD comm_veloxi_ask_focusing_stone()
 {
-	if (cargo_hold_amount(2, 0xe) && comm_posture != 1) {
+	if (cargo_hold_amount(2, 0xe) && mood != 1) {
 		comm_handler = comm_veloxi_stone_answer;
 		comm_script_ask(veloxi_msg_stone);
 		reply_no = -40;
@@ -48,7 +48,7 @@ WORD reply;
 
 VOID comm_veloxi_ask_egg()
 {
-	if (cargo_hold_amount(2, 1) && comm_posture != 1) {
+	if (cargo_hold_amount(2, 1) && mood != 1) {
 		comm_handler = comm_veloxi_egg_answer;
 		comm_script_ask(veloxi_msg_egg);
 		reply_no = 0;

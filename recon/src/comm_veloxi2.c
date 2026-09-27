@@ -23,9 +23,9 @@ VOID comm_veloxi_demand_tribute()
 	WORD have;
 	BYTE buf[256];
 
-	if (comm_posture == 4 || comm_posture == 8) {
+	if (mood == 4 || mood == 8) {
 		if (cargo_have_at_least(400, 6, &have)) {
-			sprintf(buf, veloxi_msg_tribute, comm_posture == 8 ? 9 : 3);
+			sprintf(buf, veloxi_msg_tribute, mood == 8 ? 9 : 3);
 			reply_no = 0;
 			reply_yes = 100;
 			comm_handler = comm_veloxi_tribute_answer;
@@ -42,7 +42,7 @@ WORD reply;
 	have = cargo_hold_amount(1, 6);
 	comm_state = 2;
 	if (reply == 1) {
-		cargo_add(1, 6, -min(have, comm_posture == 8 ? 90 : 30));
+		cargo_add(1, 6, -min(have, mood == 8 ? 90 : 30));
 		bridge_draw_status_values(-1);
 	} else
 		comm_alien_say(0L);

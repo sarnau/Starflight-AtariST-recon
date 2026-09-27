@@ -111,9 +111,9 @@ WORD dir;
 			hidecoords(0);
 		break;
 	}
-	sh_in_nebula = hyper_in_nebula();
-	if (sh_in_nebula != hy_prev_neb) {
-		hy_prev_neb = sh_in_nebula;
+	in_nebula = hyper_in_nebula();
+	if (in_nebula != hy_prev_neb) {
+		hy_prev_neb = in_nebula;
 		if (hy_prev_neb) {
 			if (shields_up)
 				bridge_shields_drop_magnetic();

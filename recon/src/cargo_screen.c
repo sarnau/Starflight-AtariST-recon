@@ -25,7 +25,7 @@ extern BYTE cargo_active;	/* D:92BA */
 extern BYTE cargo_action;	/* D:BEA0 */
 extern WORD cargo_top[];	/* D:92C0.. */
 extern WORD cargo_row;		/* D:92B2 */
-extern WORD cargo_colw;		/* D:92BE */
+extern WORD cargo_cols;		/* D:92BE */
 extern BYTE cargo_dlgmode;		/* D:1057 */
 extern BYTE cargo_flag1056;	/* D:1056 */
 extern WORD cargo_hilrow;		/* D:105A */
@@ -205,7 +205,7 @@ BYTE cargo_ui_run_dialog()
 		dlgadd(1, cargo_top[4], cargo_top[3] - 0x1c, "Exit", 0x15, 0x20, 0x65, 0);
 	dlgadd(1, cargo_top[0], cargo_top[3], 0L, 0x25, 0x37, 0x22, cargo_ui_page, 0x20, 0x108,
 	    1, cargo_top[1] - 6, cargo_top[3], 0L, 0x25, 0x39, 0x22, cargo_ui_page, 0x20, 0x104,
-	    5, cargo_top[0], cargo_top[2], (cargo_row << 2) + 3, cargo_colw << 2, 0x22, cargo_ui_click, 0);
+	    5, cargo_top[0], cargo_top[2], (cargo_row << 2) + 3, cargo_cols << 2, 0x22, cargo_ui_click, 0);
 	if (cargo_dlgmode)
 		dlgadd(1, cargo_top[0] - 6, 0x1f44, 0L, 0x25, 0x34, 0x20, 0x23, 0x15, 0x10, 0);
 	else

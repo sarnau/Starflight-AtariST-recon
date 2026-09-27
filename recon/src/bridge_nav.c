@@ -60,7 +60,7 @@ VOID bridge_refresh_nav_menu2()
 
 VOID bridge_cmd_arm_weapon()
 {
-	if (!weapon_b || !weapon_a) {
+	if (!laser_off || !miss_off) {
 		weapons_armed = 1;
 		tw_printf("Weapons armed.\n");
 		if (cargo_hold_amount(2, 10) && gs_sub == 6) {

@@ -32,7 +32,7 @@ BYTE debristo()
 	cargo_init_buffers(debrisbuf, 0xc8, arena_alloc(0, "neardeb2"), 0);
 	cargo_select(2);
 	cargo_set_flag_1285(-1);
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (arena[i].ar_cash)
 				cargo_add(1, 6, arena[i].ar_cash);
@@ -63,7 +63,7 @@ VOID debrisfrom()
 	WORD n;
 
 	cargo_select(2);
-	for (i = 1; i <= nships; i++) {
+	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (cargo_find(1, 6)) {
 				arena[i].ar_cash = n = cargo_cur_volume();

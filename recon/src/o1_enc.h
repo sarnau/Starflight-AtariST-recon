@@ -19,6 +19,6 @@ struct ship {
 };
 
 extern struct ship arena[];	/* D:D0AC */
-extern WORD nships;		/* D:D35A  number of ships besides the player */
+extern WORD nalien;		/* D:D35A  number of ships besides the player */
 extern BYTE zoom;		/* D:A130  arena zoom 1, 2 or 4 */
-extern UBYTE shipdir;		/* D:AD24  the player's heading 0..8 */
+extern UBYTE heading;		/* D:AD24  the player's heading 0..8 */

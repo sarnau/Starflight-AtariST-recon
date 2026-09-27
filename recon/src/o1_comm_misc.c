@@ -18,7 +18,7 @@ VOID comm_fn_88de_o1()
 	WORD len;
 
 	len = cm_d55b8;
-	comm_time = timer_fires(-1) + (spk_side ? len * 3 : len / 3);
+	comm_time = timer_fires(-1) + (cm_d3fc ? len * 3 : len / 3);
 }
 
 VOID comm_fn_891a_o1()

@@ -22,13 +22,13 @@ VOID comm_elowan_msg_elan_destroyed()
 {
 	if (egg_fired) {
 		comm_alien_say(elowan_msg_elan);
-		comm_vessel[4] = 100;
+		comm_alien[4] = 100;
 	}
 }
 
 VOID comm_elowan_ask_fuel_need()
 {
-	if (comm_posture == 2) {
+	if (mood == 2) {
 		reply_yes = 0;
 		reply_no = 0;
 		comm_handler = comm_elowan_fuel_answer;

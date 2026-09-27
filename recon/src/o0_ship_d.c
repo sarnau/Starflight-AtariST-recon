@@ -93,7 +93,7 @@ WORD shipcfg_screen()
 					for (k = 0x1a60; k <= 0x1a65; k++)
 						gsdata[k] = 0;
 					gs_sensors = 100;
-					gs_commcond = 100;
+					comm_hp = 100;
 					if (gs_armor)
 						game_state_set_word(GS_ARMORPTS, gs_armor * 300);
 					if (gs_shield)

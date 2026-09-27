@@ -29,7 +29,7 @@ LONG ship_repair_cost()
 			total += (LONG) partprice[(k - 4) >> 1][cls - 1] * (LONG) (100 - gsdata[k + 1]) * 105 / 100;
 	}
 	total += (LONG) (100 - gsdata[9]) * 250;
-	total += (LONG) (200 - gs_sensors - gs_commcond) * 100;
+	total += (LONG) (200 - gs_sensors - comm_hp) * 100;
 	if (gs_armor)
 		total += (LONG) max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2;
 	return total;
@@ -47,9 +47,9 @@ LONG total;
 	prntat(0x2ed2, 0x2e98, -2, "Missiles: %6l",
 	    gs_missile ? (LONG) partprice[3][gs_missile - 1] * (100 - gsdata[0xb]) * 105 / 100 : 0);
 	prntat(0x2ed6, 0x2e98, -2, "Lasers:   %6l",
-	    gs_laser ? (LONG) partprice[4][gs_laser - 1] * (100 - gsdata[0xd]) * 105 / 100 : 0);
+	    laser_class ? (LONG) partprice[4][laser_class - 1] * (100 - gsdata[0xd]) * 105 / 100 : 0);
 	prntat(0x2eda, 0x2e98, -2, "Sensors:  %6d", (100 - gs_sensors) * 100);
-	prntat(0x2ede, 0x2e98, -2, "Comm:     %6d", (100 - gs_commcond) * 100);
+	prntat(0x2ede, 0x2e98, -2, "Comm:     %6d", (100 - comm_hp) * 100);
 	prntat(0x2ee2, 0x2e98, -2, "Hull:     %6d", (100 - gsdata[9]) * 250);
 	prntat(0x2ee6, 0x2ec0, -2, "------");
 	prntat(0x2eea, 0x2e98, -2, "Total:    %6l", total);

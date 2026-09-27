@@ -40,7 +40,7 @@ extern BYTE cargo_rowkind[];	/* D:92B8 [pane 0..2] what the pane's current row i
 extern BYTE cargo_show[][10];	/* D:101A [mode][record type] type is listed in this mode */
 extern WORD cargo_hilrow;	/* D:105A row of the highlighted item (0 = none) */
 extern WORD cargo_scroll;	/* D:1058 index of the first visible row */
-extern BYTE cargo_more;		/* D:1056 more rows below the visible page */
+extern BYTE cargo_flag1056;		/* D:1056 more rows below the visible page */
 
 /* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a creature) */
 struct crec {

@@ -18,8 +18,5 @@
  },
  "crt0": {
   ".begin": ".begin_crt0"
- },
- "o1_hyper_gm": {
-  "_hyper_stars": "_hyper_stars_ptr"
  }
 }

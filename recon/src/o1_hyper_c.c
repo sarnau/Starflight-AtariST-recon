@@ -31,7 +31,6 @@ extern VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates
 
 extern BYTE hy_d5751;		/* D:5751 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
-extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 the ship's cell saved in the game state */
 
 VOID hyper_local_view(all, flip)
 BYTE all, flip;

@@ -5,6 +5,7 @@
 #ifndef HYPER_H
 #define HYPER_H
 #include "planet.h"			/* struct star (the star table's records) */
+#include "gs.h"				/* heading, in_nebula, gal_x / gal_y ...: the saved-game block */
 struct nebula {
 	UBYTE nb_x;		/* +00 centre x */
 	UBYTE nb_y;		/* +01 centre y */
@@ -31,6 +32,4 @@ extern BYTE hy_sx;		/* D:D41E sub-cell x */
 extern BYTE hy_sy;		/* D:D41F sub-cell y */
 extern BYTE hy_redraw;		/* D:D420 the local view needs a redraw */
 extern BYTE hy_blink;		/* D:5750 toggles at every redraw */
-extern UBYTE heading;	/* D:AD24 ship heading 1..8 */
-extern BYTE in_nebula;	/* D:AD36 ship inside a nebula */
 #endif

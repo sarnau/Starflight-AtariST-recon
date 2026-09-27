@@ -23,7 +23,6 @@ extern VOID hyper_map_view();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
 extern WORD hyper_map_click_cb();
 extern BYTE hyper_map_in_bounds();
-extern UBYTE gs_engine;		/* D:A1D0 engine class */
 
 VOID hyper_map_labels(a, b)
 UBYTE a, b;

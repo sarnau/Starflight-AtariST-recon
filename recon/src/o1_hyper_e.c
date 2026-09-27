@@ -13,7 +13,6 @@
 extern VOID scalexy(), fillrec(), cargo_select();
 extern WORD rand(), max(), abs(), cargo_hold_amount(), game_state_bit_test();
 extern UWORD lib_isqrt_long();
-extern BYTE gsdata[];		/* D:A1CC game state */
 extern WORD crew_nav;		/* D:A418 */
 
 VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)
@@ -56,7 +55,7 @@ WORD gate;
 {
 	WORD n;
 
-	n = (UBYTE) gsdata[crew_nav + 0x32];
+	n = gsdata[crew_nav + 0x32];
 	cargo_select(0);
 	if (cargo_hold_amount(2, 8) || game_state_bit_test(0x1202, gate))
 		n = 7;

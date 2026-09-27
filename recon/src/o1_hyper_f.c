@@ -18,12 +18,8 @@ extern WORD hyper_move_ship();
 extern VOID hyper_view_origin();
 extern VOID game_state_bit_set(), bridge_disable_cruise_btn(), Tmouse(), scrcopy(), streakview(), warpfx(), bridge_enable_cruise_btn(), hidecoords();
 extern VOID tw_reset_line_count(), tw_printf(), bridge_shields_drop_magnetic(), bridge_refresh_nav_menu2(), bridge_refresh_nav_menu();
-extern BYTE gsdata[];		/* D:A1CC game state */
 extern WORD crew_nav;		/* D:A418 */
-extern BYTE gs_sub;		/* D:A1CD */
-extern BYTE shields_up;	/* D:AD21 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
-extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 */
 
 BYTE hyper_star_reached()
 {
@@ -100,7 +96,7 @@ WORD dir;
 		warpfx();
 		bridge_enable_cruise_btn();
 		hyper_view_origin();
-		hidecoords(((UBYTE) gsdata[crew_nav + 0x32] >> 1) <= rand(100) ? 1 : 0);
+		hidecoords((gsdata[crew_nav + 0x32] >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case 1:
 		tw_reset_line_count();

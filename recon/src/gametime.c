@@ -26,6 +26,37 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:0C92 4 bytes - timer stamp of tv_tick_delay_elapsed (w7 tmr0c92 */
+LONG tmr0c92 = 0;
+
+/* D:0C96 2 bytes - last hour reported by hour_changed (init -1) */
+BYTE lasthour = -1;
+
+/* D:0C97 1 bytes */
+BYTE data_0c97 = 0;
+
+/* D:0C98 2 bytes - last date reported by hour_changed/day_changed (init -1) */
+WORD lastdate = -1;
+
+/* D:0C9A 4 bytes - timer channel A deadline (200 Hz tick); channel A = game clock */
+LONG deadA = 0;
+
+/* D:0C9E 4 bytes - timer channel B deadline */
+LONG deadB = 0;
+
+/* D:0CA2 2 bytes - timer channel A event counter */
+WORD cntA = 0;
+
+/* D:0CA4 2 bytes - timer channel B event counter */
+WORD cntB = 0;
+
+/* D:0CA6 1 bytes - Bridge state must be flushed before save/load (set by O1) */
+BYTE bridgedirty = 0;
+
+/* D:0CA7 1 bytes - abort-by-input check enabled (abort_enable / check_abort) */
+BYTE abortflag = 255;
+
 extern LONG tmr0c92;		/* D:0C92 cleared with the timers */
 extern BYTE lasthour;		/* D:0C96 */
 extern WORD lastdate;		/* D:0C98 */

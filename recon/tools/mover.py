@@ -348,6 +348,10 @@ def apply(res, only=None):
             for attempt in (0, 1):
                 owner = r['next'] if spill else owner0
                 src = srcof.get(owner, '') if owner else ''
+                if src.endswith('.a68') and not spill and '"' not in text and '(' not in text.split('\n')[0].split('=')[0]:
+                    if 'asm' not in r.get('kinds', ()) and not text.count('&'):
+                        push(('place', owner, 'asm', (dm, D, size, comment, text, r)))                 # plain data of a hand-written assembly module
+                        break
                 if not src.endswith('.c') or defname(text) in EXCLUDE:
                     push(('left', 'owner is no C module (%s) or excluded name' % owner))
                     break
@@ -421,7 +425,7 @@ def apply(res, only=None):
                 if os.environ.get('MOVER_WHY'):
                     print('   left %s D:%04X %s: %s' % (dm, blocks[i][0], defname(blocks[i][3]), d[1]))
             elif d[0] == 'place':
-                place.setdefault(d[1], {'top': [], 'bottom': [], 'before-use': []})[d[2]].append(d[3])
+                place.setdefault(d[1], {'top': [], 'bottom': [], 'before-use': [], 'asm': []})[d[2]].append(d[3])
     return place, left
 
 
@@ -492,6 +496,37 @@ def drop_tentative(text, names):
     return '\n'.join(out)
 
 
+def asm_insert(path, text, entries):
+    """plain data items into a hand-written assembly module: the `dseg / public a,b,c / cseg` block that declares its data gets the definitions
+    (names by position from that list; the first items that the list does not cover keep their own name)"""
+    m = re.search(r'\tdseg\n\tpublic\t([^\n]+)\n\tcseg\n', text)
+    declared = [n.strip() for n in m.group(1).split(',')] if m else []
+    extra = len(entries) - len(declared)
+    out = []
+    for k, (dm, D, size, comment, t, r) in enumerate(entries):
+        nm = defname(t)
+        if declared and k >= extra:
+            nm = declared[k - extra].lstrip('_')
+        bs = ORIG[D:D + size]
+        lines = ['\tpublic\t_%s' % nm, '_%s' % nm]
+        if D % 2 == 0 and size % 4 == 0:
+            w, op = 4, 'dc.l'
+        elif D % 2 == 0 and size % 2 == 0:
+            w, op = 2, 'dc.w'
+        else:
+            w, op = 1, 'dc.b'
+        vals = [int.from_bytes(bs[i:i + w], 'big') for i in range(0, size, w)]
+        for i in range(0, len(vals), 8):
+            lines.append('\t%s\t%s' % (op, ','.join(str(v) for v in vals[i:i + 8])))
+        out.append(';  ' + comment.strip('/* ').strip() + '\n' + '\n'.join(lines))
+    block = '\n'.join(out) + '\n'
+    if m:
+        text = text[:m.end() - len('\tcseg\n')] + block + '\tcseg\n' + text[m.end():]
+    else:
+        text = re.sub(r'\n\tend\s*$', '\n\tdseg\n' + block.replace('\\', '\\\\') + '\tcseg\n\tend\n', text.rstrip('\n') + '\n')
+    open(path, 'w').write(text)
+
+
 def write_all(res):
     FIXUPS.clear()
     place, left = apply(res)
@@ -505,6 +540,9 @@ def write_all(res):
     for owner, sides in sorted(place.items()):
         path = os.path.join(SRC, srcof[owner])
         text = open(path).read()
+        if srcof[owner].endswith('.a68'):
+            asm_insert(path, text, sorted(sides['asm'], key=lambda e: e[1]))
+            continue
         seen = {}
         moved = [m.group(1) for e in sum(sides.values(), []) for m in [re.search(r'\b(\w+)((?:\[\d*\])*)( =|;)', e[4].split('\n')[0])] if m]
         text = drop_tentative(text, moved)

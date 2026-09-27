@@ -15,6 +15,34 @@
 	public	_main
 	dseg
 	public	_ldr_sp,_ldr_a6,_ldr_basepage,_ldr_freemem,_ldr_hunktab,_ldr_fh
+;  D:0C6C 12 bytes - saved a2 of the gemdos/bios/xbios wrappers (syscall.a68)
+	public	_data_0c6c
+_data_0c6c
+	dc.l	0,0,0
+;  D:0C78 4 bytes
+	public	_ldr_sp
+_ldr_sp
+	dc.l	0
+;  D:0C7C 4 bytes
+	public	_ldr_a6
+_ldr_a6
+	dc.l	0
+;  D:0C80 4 bytes
+	public	_ldr_basepage
+_ldr_basepage
+	dc.l	0
+;  D:0C84 4 bytes
+	public	_ldr_freemem
+_ldr_freemem
+	dc.l	0
+;  D:0C88 4 bytes
+	public	_ldr_hunktab
+_ldr_hunktab
+	dc.l	0
+;  D:0C8C 2 bytes
+	public	_ldr_fh
+_ldr_fh
+	dc.w	0
 	cseg
 	far	code
 .begin

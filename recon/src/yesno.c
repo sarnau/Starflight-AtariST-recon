@@ -15,6 +15,13 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:0CA8 2 bytes - current answer of the Yes/No toggle (0 no / -1 yes) */
+BYTE yesno = 0;
+
+/* D:0CA9 1 bytes */
+BYTE data_0ca9 = 0;
+
 extern WORD twrow, twcol;	/* D:9164, D:9166 message window cursor */
 extern WORD twy0, twx0;		/* D:916C, D:916E window origin (in 4-unit steps) */
 extern WORD prompty, promptx;	/* D:9266, D:9268 */

@@ -20,6 +20,16 @@
 #include "w7_gs.h"
 #include "w7_ui.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:0C8E 2 bytes - GAME OVER cause 1..8 (0 = none); set by over_set (C:142E) shown by menu_options */
+WORD gameover = 0;
+
+/* D:0C90 1 bytes - SOUND ON flag (sndtoggle) */
+BYTE soundon = -1;
+
+/* D:0C91 1 bytes - flag: leave the slot dialog (CANCEL button) */
+BYTE menuexit = 0;
+
 extern BYTE soundon;		/* D:0C90 */
 extern BYTE menuexit;		/* D:0C91 */
 extern BYTE bridgedirty;	/* D:0CA6 */

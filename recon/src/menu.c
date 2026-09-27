@@ -36,8 +36,8 @@ extern BYTE bridgedirty;	/* D:0CA6 */
 extern WORD gameover;		/* D:0C8E GAME OVER cause 1..8 (0 = none) */
 extern WORD saveslot;		/* D:914C current game slot 1..5 (6 = DON'T SAVE) */
 extern WORD menuflag5236;	/* D:5236 */
-extern BYTE gs_x2738;		/* D:A736 */
-extern BYTE galx, galy, orbit, heading;
+extern BYTE gs_sensor_cond;		/* D:A736 */
+extern BYTE gal_x, gal_y, planet_orbit, heading;
 
 VOID snd_set_enabled(), ov1_01d2e(), ov1_02ce4();
 LONG timer_remaining(), timrd();
@@ -273,7 +273,7 @@ WORD slot;
 	gs_engcond = 100;
 	gs_hullcond = 100;
 	gs_commcond = 100;
-	gs_x2738 = 100;
+	gs_sensor_cond = 100;
 	gssetl(0x1e, 12000L);
 	bank_log(2, -200L);
 	for (i = 0x248; i <= 0x252; i += 2)
@@ -282,9 +282,9 @@ WORD slot;
 	gsbitset(0x55b, 5);
 	gsbitset(0x55b, 50);
 	gsbitset(0x55b, 51);
-	galx = 100;
-	galy = 125;
-	orbit = 3;
+	gal_x = 100;
+	gal_y = 125;
+	planet_orbit = 3;
 	heading = 8;
 	gssetw(0xcf4, 0x7fff);
 	fileproc('A', "artifax.dat", 0, artifax_cb);

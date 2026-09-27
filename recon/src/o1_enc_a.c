@@ -20,10 +20,10 @@ extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
-extern UBYTE star_x;			/* D:A730 */
-extern UBYTE star_y;			/* D:A731 */
-extern UBYTE cur_orbit;			/* D:AD25 */
-extern UBYTE shield_class;		/* D:A1D2 */
+extern UBYTE gal_x;			/* D:A730 */
+extern UBYTE gal_y;			/* D:A731 */
+extern UBYTE planet_orbit;			/* D:AD25 */
+extern UBYTE gs_shield;		/* D:A1D2 */
 extern WORD shield_energy;		/* D:A734 */
 extern BYTE shield_off;		/* D:BC2D */
 extern VOID comm_finish(), enc_clear_combat_state(), game_004f2(), game_06d80();
@@ -90,7 +90,7 @@ VOID enc_end()
 	comm_finish();
 	enc_clear_combat_state();
 	game_004f2();
-	cap = shield_class * shield_class * 500;
+	cap = gs_shield * gs_shield * 500;
 	if (shield_energy < cap && !shield_off)
 		game_06d80(0x568, cap);
 }
@@ -101,8 +101,8 @@ VOID enc_scatter_at_star()
 	struct encinst *p;
 	WORD idx, i, lim, cnt, sx, sy;
 
-	sy = star_y;
-	sx = star_x;
+	sy = gal_y;
+	sx = gal_x;
 	p = (struct encinst *) ((BYTE *) encinst + 0x2c4);
 	cnt = 0xb1;
 	i = 0xb1;
@@ -165,5 +165,5 @@ WORD row;
 		orb = 3;
 		break;
 	}
-	return (cur_orbit == orb) ? 1 : 0;
+	return (planet_orbit == orb) ? 1 : 0;
 }

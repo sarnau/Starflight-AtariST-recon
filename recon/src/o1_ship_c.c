@@ -29,7 +29,7 @@ LONG repair_next = 0;
 /* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
 BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
 
-extern UBYTE gs[];			/* D:A1CC */
+extern UBYTE gsdata[];			/* D:A1CC */
 extern WORD comp_item[];		/* D:5218 */
 extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */
 extern WORD repair_target;		/* D:5214 */
@@ -68,10 +68,10 @@ VOID ship_repair_screen()
 		else
 			col = -2;
 		prntat(i * 4 + 0x1f48, 0x2f04 - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
-		eff = gs[ship_component_eff_offset(i)];
+		eff = gsdata[ship_component_eff_offset(i)];
 		if (eff == 100)
 			col = 5;
-		else if (i == 0 || gs[comp_item[i]] == 0)
+		else if (i == 0 || gsdata[comp_item[i]] == 0)
 			col = 4;
 		else
 			col = 2;
@@ -124,7 +124,7 @@ VOID ship_heal_select_next()
 
 WORD ship_engineer_skill()
 {
-	return gs[engineer_off + 0x33];
+	return gsdata[engineer_off + 0x33];
 }
 
 VOID ship_repair_begin()
@@ -142,7 +142,7 @@ VOID ship_repair_begin()
 	}
 	game_01cac();
 	comp = game_087f6();
-	eff = gs[ship_component_eff_offset(comp)];
+	eff = gsdata[ship_component_eff_offset(comp)];
 	if (eff >= 100) {
 		msg_printf("%s is not damaged\n", ship_component_name(comp));
 		return;
@@ -153,8 +153,8 @@ VOID ship_repair_begin()
 	}
 	if (eff < 100) {
 		repair_target = comp + 1;
-		item = gs[repair_target * 2 + 0x1a64];
-		need = gs[repair_target * 2 + 0x1a65];
+		item = gsdata[repair_target * 2 + 0x1a64];
+		need = gsdata[repair_target * 2 + 0x1a65];
 		if (item) {
 			nm = game_028fa(item);
 			game_01cac();
@@ -180,9 +180,9 @@ BYTE ship_repair_use_material()
 
 	need = 0;
 	item = 0;
-	if (!rand(ship_engineer_skill() / 50) || gs[repair_target * 2 + 0x1a64]) {
-		item = gs[repair_target * 2 + 0x1a64];
-		need = gs[repair_target * 2 + 0x1a65];
+	if (!rand(ship_engineer_skill() / 50) || gsdata[repair_target * 2 + 0x1a64]) {
+		item = gsdata[repair_target * 2 + 0x1a64];
+		need = gsdata[repair_target * 2 + 0x1a65];
 		if (!item) {
 			item = repair_items[rand(5)];
 			need = rand(90) + 1;
@@ -191,22 +191,22 @@ BYTE ship_repair_use_material()
 		game_01cac();
 		if (game_033b4(1, item) < need) {
 			msg_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
-			gs[repair_target * 2 + 0x1a64] = item;
-			gs[repair_target * 2 + 0x1a65] = need;
+			gsdata[repair_target * 2 + 0x1a64] = item;
+			gsdata[repair_target * 2 + 0x1a65] = need;
 			repair_target = 0;
 			return 0;
 		}
 		if (!game_0196a("Captain, can I have %d.%d m^3 of %s for repairs?", need / 10, need % 10, game_028fa(item))) {
-			gs[repair_target * 2 + 0x1a64] = item;
-			gs[repair_target * 2 + 0x1a65] = need;
+			gsdata[repair_target * 2 + 0x1a64] = item;
+			gsdata[repair_target * 2 + 0x1a65] = need;
 			msg_printf("Repairs halted.\n");
 			repair_target = 0;
 			return 0;
 		}
 		game_0332c(1, item);
 		game_036c0(need);
-		gs[repair_target * 2 + 0x1a64] = 0;
-		gs[repair_target * 2 + 0x1a65] = 0;
+		gsdata[repair_target * 2 + 0x1a64] = 0;
+		gsdata[repair_target * 2 + 0x1a65] = 0;
 	}
 	return -1;
 }
@@ -215,13 +215,13 @@ VOID ship_repair_tick()
 {
 	if (!repair_target || !ship_repair_use_material())
 		return;
-	gs[ship_component_eff_offset(repair_target - 1)] =
-	    max16(1, ship_engineer_skill() / 25) + gs[ship_component_eff_offset(repair_target - 1)];
+	gsdata[ship_component_eff_offset(repair_target - 1)] =
+	    max16(1, ship_engineer_skill() / 25) + gsdata[ship_component_eff_offset(repair_target - 1)];
 	msg_printf("Repairing %s\n", ship_component_name(repair_target - 1));
-	if (gs[ship_component_eff_offset(repair_target - 1)] >= 100) {
-		gs[ship_component_eff_offset(repair_target - 1)] = 100;
+	if (gsdata[ship_component_eff_offset(repair_target - 1)] >= 100) {
+		gsdata[ship_component_eff_offset(repair_target - 1)] = 100;
 		if (comp_item[repair_target - 1])
-			gs[comp_item[repair_target - 1]] = 0;
+			gsdata[comp_item[repair_target - 1]] = 0;
 		msg_printf("%s repaired\n", ship_component_name(repair_target - 1));
 		repair_target = 0;
 	}

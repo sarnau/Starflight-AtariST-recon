@@ -51,7 +51,7 @@ WORD (*script_police[])() = { comm_police_security_check, comm_police_seize_asse
 /* D:2A0A 4 bytes */
 BYTE data_2a0a[4] = { 0, 0, 0, 0 };
 
-extern UBYTE comm_race;			/* D:C366 */
+extern UBYTE comm_c366;			/* D:C366 */
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD (*script_elowan[])();	/* D:29C6  race 1: Elowan */
 extern WORD (*script_thrynn[])();	/* D:29DA  race 7: Thrynn */
@@ -68,7 +68,7 @@ VOID comm_script_dispatch()
 	WORD (**p)();
 
 	list = 0;
-	switch (comm_race) {
+	switch (comm_c366) {
 	case 1:
 		list = script_elowan;
 		break;

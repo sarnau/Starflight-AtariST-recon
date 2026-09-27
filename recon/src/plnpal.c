@@ -19,7 +19,7 @@ extern struct planet *curplanet;
 extern struct star *curstar;
 extern BYTE paltab[];		/* D:2A66 */
 BYTE *palrow;			/* D:9330 */
-extern WORD markdat;		/* D:A46A */
+extern WORD game_time;		/* D:A46A */
 
 WORD rand2(), plclass(), getmark();
 BYTE pg_mass();
@@ -35,7 +35,7 @@ struct planet *src;
 	if (curplanet->pl_type >= 0x12) {
 		memmove_src2dest(src, curplanet, 12);
 		rand2seed(curplanet->pl_seed);
-		if (getmark() - markdat <= 0)
+		if (getmark() - game_time <= 0)
 			curplanet->pl_moon = 0;
 	} else {
 		curplanet->pl_seed = (curstar->st_x << 7) + curstar->st_x + (slot << 4);

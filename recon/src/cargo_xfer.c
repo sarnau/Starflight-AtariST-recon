@@ -17,7 +17,7 @@
 extern BYTE cargo_active;	/* D:92BA  cargo screen open (==2) */
 extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
 extern BYTE cargo_action;	/* D:BEA0  the button action code */
-extern WORD stardate;		/* D:A46A  the date (gamestate+0x29e); the "quantity" of a message record */
+extern WORD game_time;		/* D:A46A  the date (gamestate+0x29e); the "quantity" of a message record */
 
 extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_has_specimen(), game_var_1066_is_zero();
 extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_cur_shape(), cargo_cur_value();
@@ -185,7 +185,7 @@ WORD cargo_xfer_take_surface()
 	}
 	ov2_02d2c(box, x, y, type, item, vol);
 	cargo_select(2);
-	cargo_add(type, item, type == 3 ? stardate : vol);
+	cargo_add(type, item, type == 3 ? game_time : vol);
 	return vol;
 }
 

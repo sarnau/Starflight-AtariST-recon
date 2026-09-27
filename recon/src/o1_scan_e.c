@@ -15,8 +15,8 @@
 #include "w14_planet.h"
 
 extern struct plrec *curplanet;		/* D:A1AC */
-extern struct eslot eslots[];		/* D:D0AA */
-extern struct vessel vessels[];		/* D:D302 */
+extern struct eslot aliens[];		/* D:D0AA */
+extern struct vessel vtypes[];		/* D:D302 */
 
 extern VOID scrcopy(), setshow(), game_000d4(), fillrec(), Tdim(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
 extern VOID TLoad(), Error(), msg_printf();
@@ -42,7 +42,7 @@ BYTE slot;
 	UWORD size, exp;
 	WORD i, grp, tile, d;
 
-	if (eslots[game_08f44()].es_flag13 == 8) {
+	if (aliens[game_08f44()].es_flag13 == 8) {
 		grp = 2;
 		tile = 0x4a;
 		d = 0;
@@ -180,8 +180,8 @@ BYTE n;
 	LONG v;
 
 	v = 100;
-	v *= eslots[n].es_hp;
-	v /= vessels[eslots[n].es_type].vs_hp;
+	v *= aliens[n].es_hp;
+	v /= vtypes[aliens[n].es_type].vs_hp;
 	return v;
 }
 
@@ -190,10 +190,10 @@ BYTE n;
 {
 	LONG v;
 
-	if (eslots[n].es_hp == 0)
+	if (aliens[n].es_hp == 0)
 		return 0;
 	v = 100;
-	v *= (LONG) eslots[n].es_shield + eslots[n].es_hp;
-	v /= (LONG) vessels[eslots[n].es_type].vs_shield + vessels[eslots[n].es_type].vs_hp;
+	v *= (LONG) aliens[n].es_shield + aliens[n].es_hp;
+	v /= (LONG) vtypes[aliens[n].es_type].vs_shield + vtypes[aliens[n].es_type].vs_hp;
 	return v;
 }

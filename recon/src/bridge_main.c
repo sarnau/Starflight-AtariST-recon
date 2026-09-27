@@ -14,13 +14,13 @@
 #include "sf.h"
 
 extern WORD bridge_ret;			/* D:930C */
-extern BYTE bridge_cruise;		/* D:9306  cruise control on */
-extern BYTE req_starmap;		/* D:92FC  StarMap requested */
+extern BYTE cruise_on;		/* D:9306  cruise control on */
+extern BYTE want_starmap;		/* D:92FC  StarMap requested */
 extern BYTE req_cargo;			/* D:1061  Cargo requested */
 extern BYTE req_options;		/* D:1063  Options requested */
-extern UBYTE ship_mode;		/* D:A1CD  ship mode (0x21cf) */
-extern UBYTE ship_savecls;		/* D:A1CC */
-extern UBYTE ship_row;			/* D:A731 */
+extern UBYTE gs_sub;		/* D:A1CD  ship mode (0x21cf) */
+extern UBYTE gsdata;		/* D:A1CC */
+extern UBYTE gal_y;			/* D:A731 */
 
 extern VOID abtwait(), TLoad(), Tfree(), setshow(), dlgnew(), dlgadd(), dlgend(), DLItem(), Error();
 extern WORD dlgrun();
@@ -44,7 +44,7 @@ BYTE from_planet;
 	TLoad('B', "stars", 2);
 	TLoad('B', "ship", 1);
 	bridge_set_byte_1313(from_planet);
-	game_0734c(800 - (ship_row << 2));
+	game_0734c(800 - (gal_y << 2));
 	game_01146(5, 1, 720, 1000);
 	do {
 		setshow(0);
@@ -73,14 +73,14 @@ BYTE from_planet;
 		    5, 0x1f5c, 0x1f60, 0xe, 0x12, 0x22, bridge_pad_center, 0x20, 0x100, 0x29, 5, 0x11,
 		    0);
 		dlgadd(4, 0x1f79, 0x2edc, 0L, 0x25, 0x89, 0x22, bridge_cmd_cruise_toggle, 0x14, 0x20, 9, 0);
-		if (bridge_cruise)
+		if (cruise_on)
 			DLItem(0x12, 0x12);
 		dlgadd(1, 0x2ef3, 0x1f59, 0L, 0x25, 0x81, 0x27, "  Exit Log", 0x22, bridge_log_exit, 0x14, 0x11, 0x16,
 		    0x26, 0x60, 0x20, '#', 0);
 		dlgadd(7, bridge_log_key, 0x11, 0);
 		dlgadd(5, 0x2efa, 0x1f44, 0x2efe, 0x1f48, 0x22, bridge_log_click, 0x11, 0);
 		bridge_init(prev);
-		while (bridge_ret == -2 && !req_cargo && !req_starmap && !req_options)
+		while (bridge_ret == -2 && !req_cargo && !want_starmap && !req_options)
 			dlgrun(0L, bridge_idle_cb);
 		dlgend();
 		if (req_cargo) {
@@ -89,8 +89,8 @@ BYTE from_planet;
 			req_cargo = 0;
 			prev = 7;
 		} else if (req_options) {
-			bridge_cruise = 0;
-			mode = ship_mode;
+			cruise_on = 0;
+			mode = gs_sub;
 			if (mode == 5 || mode == 6 || mode == 7)
 				cruise = 0;
 			else
@@ -100,7 +100,7 @@ BYTE from_planet;
 				bridge_ret = -1;
 				break;
 			case 0:
-				bridge_ret = ship_savecls + 7;
+				bridge_ret = gsdata + 7;
 				break;
 			case 1:
 				prev = -2;
@@ -109,9 +109,9 @@ BYTE from_planet;
 				Error("bad saverestore");
 			}
 			req_options = 0;
-		} else if (req_starmap) {
+		} else if (want_starmap) {
 			bridge_show_starmap();
-			req_starmap = 0;
+			want_starmap = 0;
 			prev = -2;
 		}
 	} while (bridge_ret == -2);

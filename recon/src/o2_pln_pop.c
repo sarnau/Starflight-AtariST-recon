@@ -29,7 +29,7 @@
 extern struct oplan *curplanet;
 extern struct ostar *curstar;
 extern WORD nspecial;
-extern BYTE tvflag;
+extern BYTE gs_tv_lost;
 extern UBYTE ndeposits;
 
 BYTE planet_cell_is_low(), planet_cell_is_land();
@@ -278,7 +278,7 @@ WORD acre, y, x;
 	WORD what, id;
 
 	ov2_02e92(acre, y, x, 2, 0x33, 2000, 0);
-	tvflag = -1;
+	gs_tv_lost = -1;
 	game_02f9e(2);
 	while (game_03312()) {
 		what = game_03054();

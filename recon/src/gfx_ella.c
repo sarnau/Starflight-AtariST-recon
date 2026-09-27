@@ -14,10 +14,10 @@
  */
 #include "sf.h"
 
-extern WORD clip_top;			/* D:C372 */
-extern WORD clip_bottom;		/* D:C374 */
-extern WORD clip_left;			/* D:C376 */
-extern WORD clip_right;			/* D:C378 */
+extern WORD cliptop;			/* D:C372 */
+extern WORD clipbot;		/* D:C374 */
+extern WORD cliplft;			/* D:C376 */
+extern WORD cliprgt;			/* D:C378 */
 
 extern VOID clprec(), scalexy(), scalewh();
 extern VOID gfx_ellipse_plot4_b();
@@ -57,7 +57,7 @@ WORD color;
 
 	right = cx + rx;
 	left = cx - rx;
-	if (right >= clip_left && left < clip_right && cy - ry < clip_bottom && cy + ry >= clip_top) {
+	if (right >= cliplft && left < cliprgt && cy - ry < clipbot && cy + ry >= cliptop) {
 		if (rx > 0 && ry > 0) {
 			x = rx;
 			y = 0;
@@ -93,18 +93,18 @@ WORD color;
 				yl = cy + y;
 				right = cx + x;
 				left = cx - x;
-				if (right < clip_left || left >= clip_right) {
+				if (right < cliplft || left >= cliprgt) {
 					stop = -1;
 					break;
 				}
 				if (!bot) {
-					if (yr >= clip_bottom)
+					if (yr >= clipbot)
 						bot = -1;
 				} else if (top) {
 					stop = -1;
 					break;
 				}
-				if (!top && yl < clip_top)
+				if (!top && yl < cliptop)
 					top = -1;
 				gfx_ellipse_plot4_b(yl, yr, left, right, top, bot, color);
 				y--;
@@ -130,18 +130,18 @@ WORD color;
 						yl = cy + y;
 						right = cx + xl;
 						left = cx - xl;
-						if (right < clip_left || left >= clip_right) {
+						if (right < cliplft || left >= cliprgt) {
 							stop = -1;
 							break;
 						}
 						if (!bot) {
-							if (yr >= clip_bottom)
+							if (yr >= clipbot)
 								bot = -1;
 						} else if (top) {
 							stop = -1;
 							break;
 						}
-						if (!top && yl < clip_top)
+						if (!top && yl < cliptop)
 							top = -1;
 						gfx_ellipse_plot4_b(yl, yr, left, right, top, bot, color);
 						xl = x;

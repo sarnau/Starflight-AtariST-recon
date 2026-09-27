@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 1,374 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 1,141 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -116,9 +116,22 @@ relative to the original (`Udata` sized right, symbols shuffled) because it neve
 Solving it for real would mean modelling *first reference order across the whole link*, not just placement order — a materially
 different, harder problem than the initialised-data case. `bssmaster` stays as the single object that provides all of them.
 
+**Renaming the uninitialised variables (done, this is safe).** A narrower, different move: leave `bssmaster` providing every
+declaration exactly as before, but make a worker's own C source directly say the canonical name instead of relying on the
+build-time alias to rewrite it — a no-op for the linker (the alias substitution already produced that exact spelling), so the
+relink stays identical while `aliases.json` shrinks. `tools/bssnames.py` does this only where it can be sure: the name must be
+DECLARED (an `extern` line naming it) in the module's OWN `.c` file, never merely used, and never one whose declaration lives
+only in a shared header. A header-renaming version was tried first and broke the relink repeatedly, in ways a textual check
+alone cannot see coming: one shared header can declare a spelling as an array that a *different*, unrelated-looking name in
+another file already accesses as its scalar first element, so unifying the header's spelling does not unify that mismatch — the
+compiled size of otherwise-untouched files silently changed. Restricting to same-file declarations avoids that whole class of
+cross-file inconsistency, at the cost of leaving header-declared names aliased (240 of the ~1,380 entries moved to source this
+way; `bssnames.py --plan` lists what is left and why).
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
-`prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+`prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
+`bssnames.py` (uninitialised-variable spellings → the owning source, where safe), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

@@ -60,15 +60,15 @@ extern WORD word_106c;		/* D:106C */
 extern BYTE tv_inited;		/* D:106E */
 extern BYTE alien_present;	/* D:9310 */
 extern BYTE byte_1313;		/* D:9311 */
-extern BYTE menu_id;		/* D:931A */
-extern BYTE panel_saved;	/* D:930A */
+extern BYTE cur_menu;		/* D:931A */
+extern BYTE panel_refresh;	/* D:930A */
 extern WORD panel_list_kind;	/* D:92F6 */
 extern WORD list_sel;		/* D:92F8 */
 extern WORD list_sel2;		/* D:92FA */
 extern UBYTE *tv_buf1;		/* D:9312 */
 extern UBYTE *tv_buf2;		/* D:9316 */
-extern UBYTE gamestate[];	/* D:A1CC */
-extern UBYTE galx, galy, orbit;	/* D:A730, D:A731, D:AD25 */
+extern UBYTE gsdata[];	/* D:A1CC */
+extern UBYTE gal_x, gal_y, planet_orbit;	/* D:A730, D:A731, D:AD25 */
 
 extern UBYTE *mem_arena_alloc();
 extern VOID mem_arena_reset(), cargo_init_buffers(), dlgeach(), movmem(), txt_printf(), txt_reset_line_count();
@@ -149,7 +149,7 @@ WORD bridge_get_panel_list_kind()
 BYTE *bridge_crew_name(slot)
 WORD slot;
 {
-	return game_state_ptr(*(WORD *) &gamestate[slot * 2 + 0x248] + 0x22);
+	return game_state_ptr(*(WORD *) &gsdata[slot * 2 + 0x248] + 0x22);
 }
 
 BYTE *bridge_ship_name()
@@ -176,12 +176,12 @@ BYTE enc_get_alien_present()
 VOID bridge_set_menu_id(v)
 BYTE v;
 {
-	menu_id = v;
+	cur_menu = v;
 }
 
 BYTE bridge_get_menu_id()
 {
-	return menu_id;
+	return cur_menu;
 }
 
 WORD lib_copy_string(dst, src, term)
@@ -229,7 +229,7 @@ VOID bridge_station_engineer()
 {
 	bridge_set_station_title("Engineer", bridge_crew_name(3));
 	bridge_set_menu(6);
-	panel_saved = side_panel == 0;
+	panel_refresh = side_panel == 0;
 	side_panel = 2;
 	ov1_0324c();
 	panel_list_kind = 0;
@@ -253,7 +253,7 @@ VOID bridge_station_doctor()
 {
 	bridge_set_station_title("Doctor", bridge_crew_name(5));
 	bridge_set_menu(5);
-	panel_saved = side_panel == 0;
+	panel_refresh = side_panel == 0;
 	side_panel = 1;
 	ov1_03a30();
 	panel_list_kind = 1;
@@ -280,10 +280,10 @@ VOID bridge_planet_destroyed_event()
 		break;
 	}
 	n = 0;
-	while (*(WORD *) &gamestate[n * 2 + 0xb6c])
+	while (*(WORD *) &gsdata[n * 2 + 0xb6c])
 		n++;
-	game_state_set_word(n * 2 + 0xb6c, (galx << 8) + galy);
-	gamestate[n + 0xb72] = orbit;
+	game_state_set_word(n * 2 + 0xb6c, (gal_x << 8) + gal_y);
+	gsdata[n + 0xb72] = planet_orbit;
 	ov1_0f87c(0xb);
 	txt_printf("The planet has been obliterated...\n");
 	kbtime(5);

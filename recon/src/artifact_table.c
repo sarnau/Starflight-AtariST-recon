@@ -16,7 +16,7 @@
 #include "sf.h"
 #include "w9_artrec.h"
 
-extern UBYTE gamestate[];	/* D:A1CC */
+extern UBYTE gsdata[];	/* D:A1CC */
 extern struct artrec *artifact_iter;	/* D:92CC */
 
 extern VOID movmem();
@@ -26,8 +26,8 @@ WORD kind, x, y, sub, d, e, f, g;
 {
 	register BYTE *p, *end;
 
-	p = (BYTE *) (gamestate + 0x2a2);
-	end = (BYTE *) (gamestate + 0x55a);
+	p = (BYTE *) (gsdata + 0x2a2);
+	end = (BYTE *) (gsdata + 0x55a);
 	while (*p && p < end)
 		p += 8;
 	if (p < end) {
@@ -46,7 +46,7 @@ WORD kind, x, y, sub, d, e, f, g;
 
 VOID artifact_table_rewind()
 {
-	artifact_iter = (struct artrec *) (gamestate + 0x2a2);
+	artifact_iter = (struct artrec *) (gsdata + 0x2a2);
 }
 
 BYTE artifact_table_find(kind, x, y, sub, ptype, pdata, pd, pflags)
@@ -81,7 +81,7 @@ WORD kind, x, y, type;
 		artifact_iter++;
 	}
 	if (artifact_iter->ar_kind)
-		movmem(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gamestate + 0x55a) - (BYTE *) (artifact_iter + 1)));
+		movmem(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gsdata + 0x55a) - (BYTE *) (artifact_iter + 1)));
 }
 
 BYTE artifact_table_find_simple(kind, x, y, type, pdata)

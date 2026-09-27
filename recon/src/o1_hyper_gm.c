@@ -26,8 +26,8 @@ struct hstar {
 };
 
 extern struct hstar *hyper_stars;	/* D:D35C 270 star records of 12 bytes */
-extern BYTE *hyper_sect1;		/* D:D360 0x118 bytes */
-extern BYTE *hyper_sect2;		/* D:D364 0x100 bytes */
+extern BYTE *hy_neb;		/* D:D360 0x118 bytes */
+extern BYTE *hy_flux;		/* D:D364 0x100 bytes */
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
 extern BYTE gm_loaded;			/* D:5234 */
 extern BYTE ship_cloak;			/* D:D36C */
@@ -45,9 +45,9 @@ BYTE hyper_gm_is_loaded()
 VOID hyper_gm_init()
 {
 	hyper_stars = (struct hstar *) game_01404(0x11d8, "GMInit");
-	hyper_sect1 = (BYTE *) hyper_stars + 0xca8;
-	hyper_sect2 = hyper_sect1 + 0x118;
-	hyper_planets = hyper_sect2 + 0x100;
+	hy_neb = (BYTE *) hyper_stars + 0xca8;
+	hy_flux = hy_neb + 0x118;
+	hyper_planets = hy_flux + 0x100;
 	fileproc(0x42, "galaxy.dat", 0, hyper_gm_read_cb);
 	gm_loaded = -1;
 }
@@ -159,8 +159,8 @@ WORD hyper_gm_read_cb(fh)
 WORD fh;
 {
 	if (Fread(fh, hyper_stars, 0xca8) != 0xca8 ||
-	    Fread(fh, hyper_sect1, 0x118) != 0x118 ||
-	    Fread(fh, hyper_sect2, 0x100) != 0x100 ||
+	    Fread(fh, hy_neb, 0x118) != 0x118 ||
+	    Fread(fh, hy_flux, 0x100) != 0x100 ||
 	    Fread(fh, hyper_planets, 0x318) != 0x318)
 		return 0;
 	return -1;

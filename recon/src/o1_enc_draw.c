@@ -22,9 +22,9 @@
 BYTE blinktog = -1;
 
 extern BYTE blinktog;		/* D:5E58 */
-extern BYTE shipblinks;		/* D:D36C */
-extern BYTE hitflag[];		/* D:D384  per ship: 1 = it fires at the player (jittered beam), 2 = beam without jitter */
-extern WORD target;		/* D:D39E  the target slot of the player's shot */
+extern BYTE ship_cloak;		/* D:D36C */
+extern BYTE al_state[];		/* D:D384  per ship: 1 = it fires at the player (jittered beam), 2 = beam without jitter */
+extern WORD target_slot;		/* D:D39E  the target slot of the player's shot */
 
 extern VOID Tdraw(), scalexy(), fillrec(), drwline();
 extern WORD rnd();
@@ -33,7 +33,7 @@ extern VOID enc2scr(), stepdir(), alienspr(), shipblink();
 VOID shipblink()
 {
 	blinktog = !blinktog;
-	if (shipblinks && blinktog)
+	if (ship_cloak && blinktog)
 		return;
 	switch (zoom) {
 	case 1:
@@ -164,30 +164,30 @@ VOID beams()
 	BYTE i;
 	WORD x, y, sx, sy;
 
-	if (target > 0) {
-		x = arena[target].ar_x;
-		y = arena[target].ar_y;
+	if (target_slot > 0) {
+		x = arena[target_slot].ar_x;
+		y = arena[target_slot].ar_y;
 		enc2scr(&x, &y);
 		sx = 0x1f68;
 		sy = 0x1f64;
 		stepdir(&sx, &sy, shipdir);
 		drwline(sy, sx, y, x, 6);
-		target = 0;
+		target_slot = 0;
 	}
 	for (i = 1; i <= nships; i++) {
-		if (hitflag[i]) {
+		if (al_state[i]) {
 			x = arena[i].ar_x;
 			y = arena[i].ar_y;
 			sx = 0x1f68;
 			sy = 0x1f64;
-			if (hitflag[i] == 1) {
+			if (al_state[i] == 1) {
 				sx += (rnd(3) - 1) * 5;
 				sy += (rnd(3) - 1) * 5;
 			}
 			enc2scr(&x, &y);
 			stepdir(&x, &y, arena[i].ar_dir);
 			drwline(y, x, sy, sx, 2);
-			hitflag[i] = 0;
+			al_state[i] = 0;
 		}
 	}
 }

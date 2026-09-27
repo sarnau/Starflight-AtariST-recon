@@ -16,8 +16,8 @@
  */
 #include "sf.h"
 
-extern UBYTE gamestate[];	/* D:A1CC */
-extern WORD stardate;		/* D:A46A = gamestate+0x29e */
+extern UBYTE gsdata[];	/* D:A1CC */
+extern WORD game_time;		/* D:A46A = gamestate+0x29e */
 extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
 extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
@@ -31,13 +31,13 @@ WORD idx;
 	WORD i, off;
 
 	off = idx * 22;
-	movmem(gamestate + 0x38 + off, gamestate + 0x22 + off, (25 - idx - 1) * 22);
-	memset(gamestate + 0x232, 22, 0);
+	movmem(gsdata + 0x38 + off, gsdata + 0x22 + off, (25 - idx - 1) * 22);
+	memset(gsdata + 0x232, 22, 0);
 	for (i = 0x248; i <= 0x252; i += 2) {
-		if (*(WORD *) (gamestate + i) == off)
+		if (*(WORD *) (gsdata + i) == off)
 			game_state_set_word(i, -1);
-		else if (*(WORD *) (gamestate + i) > off)
-			game_state_set_word(i, *(WORD *) (gamestate + i) - 22);
+		else if (*(WORD *) (gsdata + i) > off)
+			game_state_set_word(i, *(WORD *) (gsdata + i) - 22);
 	}
 }
 
@@ -45,14 +45,14 @@ VOID bank_apply_interest()
 {
 	LONG amount;
 
-	if (stardate > bank_date) {
+	if (game_time > bank_date) {
 		amount = game_state_get_long(0x1e) * 12;
 		amount /= 100;
-		amount *= (LONG) (stardate - bank_date);
+		amount *= (LONG) (game_time - bank_date);
 		amount /= 300;
 		if (amount > 0) {
 			bank_log_transaction(5, amount);
-			game_state_set_word(0x562, stardate);
+			game_state_set_word(0x562, game_time);
 			game_state_set_long(0x1e, game_state_get_long(0x1e) + amount);
 		}
 	}
@@ -69,11 +69,11 @@ LONG amount;
 	if (type != 5)
 		bank_apply_interest();
 	if (bank_count >= 9)
-		movmem(gamestate + 0x25c, gamestate + 0x254, 0x40);
+		movmem(gsdata + 0x25c, gsdata + 0x254, 0x40);
 	else
 		game_state_byte_add(0x29c, 1);
 	off = (bank_count - 1) << 3;
-	gamestate[off + 0x254] = type;
-	game_state_set_word(off + 0x256, stardate);
+	gsdata[off + 0x254] = type;
+	game_state_set_word(off + 0x256, game_time);
 	game_state_set_long(off + 0x258, amount);
 }

@@ -15,13 +15,13 @@
 #include "w14_enc.h"
 
 extern struct enctype enctypes[];	/* D:BDCC */
-extern struct eslot eslots[];		/* D:D0AA */
+extern struct eslot aliens[];		/* D:D0AA */
 extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD enc_nalien;			/* D:D35A */
+extern WORD nalien;			/* D:D35A */
 extern WORD enc_to_spawn;		/* D:5274 */
 extern WORD saved_mode;			/* D:9DEE */
-extern UBYTE ship_mode;			/* D:A1CD */
-extern BYTE flag_ad36;			/* D:AD36 */
+extern UBYTE gs_sub;			/* D:A1CD */
+extern BYTE in_nebula;			/* D:AD36 */
 extern VOID bonk(), kbtime(), scrcopy(), setshow(), scrflip(), game_01468(), game_004e4();
 extern VOID comm_init_encounter(), enc_init_combat();
 extern WORD enc_ship_count(), rand();
@@ -67,26 +67,26 @@ BYTE slot;
 struct vessel *vt;
 BYTE near;
 {
-	eslots[slot].es_type = vt->vs_7;
-	eslots[slot].es_01 = vt->vs_6;
+	aliens[slot].es_type = vt->vs_7;
+	aliens[slot].es_01 = vt->vs_6;
 	if (near) {
-		eslots[slot].es_x = eslots[0].es_x + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
-		eslots[slot].es_y = eslots[0].es_y + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
+		aliens[slot].es_x = aliens[0].es_x + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
+		aliens[slot].es_y = aliens[0].es_y + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
 	} else {
-		eslots[slot].es_x = rand(0x96) + eslots[0].es_x - 0x4b;
-		eslots[slot].es_y = rand(0x96) + eslots[0].es_y - 0x4b;
+		aliens[slot].es_x = rand(0x96) + aliens[0].es_x - 0x4b;
+		aliens[slot].es_y = rand(0x96) + aliens[0].es_y - 0x4b;
 	}
-	eslots[slot].es_flag13 = rand(8);
-	eslots[slot].es_hp = vt->vs_hp;
-	eslots[slot].es_shield = vt->vs_shield;
-	eslots[slot].es_item[0] = vt->vs_item[0];
-	eslots[slot].es_item[1] = vt->vs_item[1];
-	eslots[slot].es_item[2] = vt->vs_item[2];
-	eslots[slot].es_has[0] = vt->vs_f;
-	eslots[slot].es_has[1] = vt->vs_has[0];
-	eslots[slot].es_has[2] = vt->vs_has[1];
-	eslots[slot].es_has[3] = vt->vs_has[2];
-	eslots[slot].es_time = timrd() + slot * 24 + 0x48;
+	aliens[slot].es_flag13 = rand(8);
+	aliens[slot].es_hp = vt->vs_hp;
+	aliens[slot].es_shield = vt->vs_shield;
+	aliens[slot].es_item[0] = vt->vs_item[0];
+	aliens[slot].es_item[1] = vt->vs_item[1];
+	aliens[slot].es_item[2] = vt->vs_item[2];
+	aliens[slot].es_has[0] = vt->vs_f;
+	aliens[slot].es_has[1] = vt->vs_has[0];
+	aliens[slot].es_has[2] = vt->vs_has[1];
+	aliens[slot].es_has[3] = vt->vs_has[2];
+	aliens[slot].es_time = timrd() + slot * 24 + 0x48;
 }
 
 VOID enc_save_mode(m)
@@ -111,17 +111,17 @@ VOID enc_begin()
 	bonk();
 	scrcopy();
 	setshow(0);
-	game_01468(flag_ad36 ? 5 : 0);
+	game_01468(in_nebula ? 5 : 0);
 	scrflip();
 	setshow(-1);
 	game_004e4();
-	enc_save_mode(ship_mode);
-	ship_mode = 6;
+	enc_save_mode(gs_sub);
+	gs_sub = 6;
 	enc_size_class_range(&min, &max);
-	enc_nalien = enc_ship_count();
-	enc_to_spawn = enc_nalien;
-	eslots[0].es_x = 0;
-	eslots[0].es_y = 0;
+	nalien = enc_ship_count();
+	enc_to_spawn = nalien;
+	aliens[0].es_x = 0;
+	aliens[0].es_y = 0;
 	comm_init_encounter();
 	enc_init_combat();
 	scrcopy();

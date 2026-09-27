@@ -13,14 +13,14 @@
 /* D:24CA 244 bytes */
 BYTE *elowan_msg_elan = "Thou hast done a deed most unthinkably foul. Thou hast destroyed Elan, the sacred planet of our young and thereby hast thou all but destroyed the Elowan. Truly art thou more vile even than the Thrynn. We are now and forever mortal enemies.";
 
-extern BYTE elan_destroyed;		/* D:BC41 */
+extern BYTE egg_fired;		/* D:BC41 */
 extern BYTE *elowan_msg_elan;		/* D:24CA */
 extern BYTE *elowan_fuel_msgs[];	/* D:25DE  {refusal, gift} */
 extern WORD comm_elowan_fuel_answer();
 
 VOID comm_elowan_msg_elan_destroyed()
 {
-	if (elan_destroyed) {
+	if (egg_fired) {
 		comm_alien_say(elowan_msg_elan);
 		comm_vessel[4] = 100;
 	}

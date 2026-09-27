@@ -18,7 +18,7 @@
 extern WORD rnd(), rnd_pick(), min16(), strlen();
 extern VOID memset_n(), rnd_seed(), strcat(), memmove_src2dest(), game_06d80();
 extern VOID Error();
-extern BYTE gstate[];		/* D:A1CC game state */
+extern BYTE gsdata[];		/* D:A1CC game state */
 extern BYTE cm_d3fc;
 extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
 
@@ -105,7 +105,7 @@ struct phrase *alt;
 		break;
 	}
 	n *= 2;
-	return *(WORD *) (gstate + (n + 0x120a));
+	return *(WORD *) (gsdata + (n + 0x120a));
 }
 
 VOID cm_use(alt)
@@ -150,7 +150,7 @@ struct phrase *alt;
 		break;
 	}
 	n *= 2;
-	game_06d80(n + 0x120a, *(WORD *) (gstate + (n + 0x120a)) + 1);
+	game_06d80(n + 0x120a, *(WORD *) (gsdata + (n + 0x120a)) + 1);
 }
 
 BYTE cm_pick_used()

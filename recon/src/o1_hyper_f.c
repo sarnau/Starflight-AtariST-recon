@@ -18,12 +18,12 @@ extern WORD hyper_move_ship();
 extern VOID hyper_view_origin();
 extern VOID game_06dd0(), game_0a950(), Tmouse(), scrcopy(), gfx_e6a4(), gfx_warp_effect(), game_0a966(), game_000f8();
 extern VOID game_02142(), msg_printf(), game_09422(), game_09454(), game_093fe();
-extern BYTE gstate[];		/* D:A1CC game state */
-extern WORD gs_a418;		/* D:A418 */
-extern BYTE gs_mode;		/* D:A1CD */
-extern BYTE ship_shields_up;	/* D:AD21 */
+extern BYTE gsdata[];		/* D:A1CC game state */
+extern WORD crew_nav;		/* D:A418 */
+extern BYTE gs_sub;		/* D:A1CD */
+extern BYTE shields_up;	/* D:AD21 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
-extern UBYTE ship_gx, ship_gy;	/* D:A730, D:A731 */
+extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 */
 
 BYTE hyper_star_reached()
 {
@@ -76,8 +76,8 @@ BYTE hyper_flux_entered()
 		dx = abs16((p->fx_x1 - hy_cx) * 0x1c + 0xe - hy_sx);
 		dy = abs16((p->fx_y1 - hy_cy) * 0x1c + 0xe - hy_sy);
 		if (dx <= 11 && dy <= 11) {
-			ship_gy = p->fx_y2;
-			ship_gx = p->fx_x2;
+			gal_y = p->fx_y2;
+			gal_x = p->fx_x2;
 			game_06dd0(0x1202, i);
 			return -1;
 		}
@@ -100,14 +100,14 @@ WORD dir;
 		gfx_warp_effect();
 		game_0a966();
 		hyper_view_origin();
-		game_000f8(((UBYTE) gstate[gs_a418 + 0x32] >> 1) <= rnd(100) ? 1 : 0);
+		game_000f8(((UBYTE) gsdata[crew_nav + 0x32] >> 1) <= rnd(100) ? 1 : 0);
 		break;
 	case 1:
 		game_02142();
 		msg_printf("Commencing System Penetration...\n");
 		scrcopy();
-		gs_mode = 2;
-		if (ship_gy == 0x7d && ship_gx == 0x64)
+		gs_sub = 2;
+		if (gal_y == 0x7d && gal_x == 0x64)
 			game_000f8(0);
 		break;
 	}
@@ -115,7 +115,7 @@ WORD dir;
 	if (sh_in_nebula != hy_prev_neb) {
 		hy_prev_neb = sh_in_nebula;
 		if (hy_prev_neb) {
-			if (ship_shields_up)
+			if (shields_up)
 				game_09422();
 			else
 				game_09454();

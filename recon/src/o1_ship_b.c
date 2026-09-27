@@ -11,15 +11,15 @@
  */
 #include "sf.h"
 
-extern UBYTE gs[];			/* D:A1CC */
-extern WORD armor_points;		/* D:A732 */
+extern UBYTE gsdata[];			/* D:A1CC */
+extern WORD armor;		/* D:A732 */
 extern BYTE engine_off;			/* D:BC2C */
 extern BYTE shield_off;			/* D:BC2D */
-extern BYTE missile_off;			/* D:BC2E */
+extern BYTE miss_off;			/* D:BC2E */
 extern BYTE laser_off;			/* D:BC2F */
 extern BYTE comm_off;			/* D:BC30 */
-extern BYTE sensor_off;			/* D:BC31 */
-extern UBYTE sensor_eff;		/* D:A736 */
+extern BYTE sens_off;			/* D:BC31 */
+extern UBYTE gs_sensor_cond;		/* D:A736 */
 extern VOID game_01cac(), msg_printf();
 extern BYTE *ship_component_name(), *game_06d08();
 extern WORD ship_component_eff_offset(), game_026a8();
@@ -34,58 +34,58 @@ WORD comp;
 	msg_printf("%s\n", ship_component_name(comp));
 	switch (comp) {
 	case 0:
-		msg_printf("Armor Class: %d\n", gs[8]);
-		msg_printf("Armor Points: %d\n", armor_points);
+		msg_printf("Armor Class: %d\n", gsdata[8]);
+		msg_printf("Armor Points: %d\n", armor);
 		break;
 	case 1:
-		msg_printf("Class: %d\n", gs[4]);
+		msg_printf("Class: %d\n", gsdata[4]);
 		if (engine_off)
 			res = 0;
-		if (gs[5] <= 0)
+		if (gsdata[5] <= 0)
 			res = -1;
 		break;
 	case 2:
-		if (sensor_off)
+		if (sens_off)
 			res = 0;
-		if (sensor_eff <= 0)
+		if (gs_sensor_cond <= 0)
 			res = -1;
 		break;
 	case 3:
 		if (comm_off)
 			res = 0;
-		if (gs[0xf] <= 0)
+		if (gsdata[0xf] <= 0)
 			res = -1;
 		break;
 	case 4:
-		msg_printf("Class: %d\n", gs[6]);
+		msg_printf("Class: %d\n", gsdata[6]);
 		if (shield_off)
 			res = 0;
-		if (gs[7] <= 0)
+		if (gsdata[7] <= 0)
 			res = -1;
-		if (gs[6] == 0)
+		if (gsdata[6] == 0)
 			res = -2;
 		break;
 	case 5:
-		msg_printf("Class: %d\n", gs[0xa]);
-		if (missile_off)
+		msg_printf("Class: %d\n", gsdata[0xa]);
+		if (miss_off)
 			res = 0;
-		if (gs[0xb] <= 0)
+		if (gsdata[0xb] <= 0)
 			res = -1;
-		if (gs[0xa] == 0)
+		if (gsdata[0xa] == 0)
 			res = -2;
 		break;
 	case 6:
-		msg_printf("Class: %d\n", gs[0xc]);
+		msg_printf("Class: %d\n", gsdata[0xc]);
 		if (laser_off)
 			res = 0;
-		if (gs[0xd] <= 0)
+		if (gsdata[0xd] <= 0)
 			res = -1;
-		if (gs[0xc] == 0)
+		if (gsdata[0xc] == 0)
 			res = -2;
 		break;
 	}
 	if (res != -2)
-		msg_printf("Efficiency: %3d%\n", gs[ship_component_eff_offset(comp)]);
+		msg_printf("Efficiency: %3d%\n", gsdata[ship_component_eff_offset(comp)]);
 	switch (res) {
 	case 1:
 		msg_printf("Current Functionality: Operative\n");
@@ -105,8 +105,8 @@ WORD who;
 	WORD health;
 
 	game_01cac();
-	health = gs[*(WORD *) &gs[who * 2 + 0x248] + 0x36];
-	msg_printf("%s ", game_06d08(*(WORD *) &gs[who * 2 + 0x248] + 0x22));
+	health = gsdata[*(WORD *) &gsdata[who * 2 + 0x248] + 0x36];
+	msg_printf("%s ", game_06d08(*(WORD *) &gsdata[who * 2 + 0x248] + 0x22));
 	if (health < 100 && health > 0)
 		msg_printf("is injured, ");
 	if (health == 100)

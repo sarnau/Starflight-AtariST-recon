@@ -60,10 +60,10 @@ BYTE vbuf[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 /* D:5288 16 bytes - reply delay ranges of the moods (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
 WORD mood_range[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
 
-extern BYTE comm_flag_d3f6, comm_flag_d3f7, comm_flag_d3f8, comm_flag_d3fa, comm_flag_527d, flag_AD36, flag_AD37;
-extern WORD topic_word, comm_d5274, ship_a46a, ship_aec0;
-extern UBYTE ship_gx, ship_gy, ship_loc, ship_mode;
-extern BYTE *comm_rec2;
+extern BYTE cm_d3f6, cm_d3f7, cm_d3f8, comm_flag_d3fa, comm_flag_527d, in_nebula, gs_dock;
+extern WORD cm_d3a4, comm_d5274, game_time, enddate;
+extern UBYTE gal_x, gal_y, gsdata, gs_sub;
+extern BYTE *cm_d414;
 extern BYTE comm_ship_comm_ok(), comm_fn_70b8_o1(), enc_any_alien_alive();
 extern WORD game_077c2(), game_02914();
 extern LONG game_06d54();
@@ -97,7 +97,7 @@ VOID comm_distress_fee()
 	WORD dist;
 	LONG fee;
 
-	dist = game_077c2(ship_gx, ship_gy);
+	dist = game_077c2(gal_x, gal_y);
 	fee = dist / 5;
 	fee *= game_02914(6, 0);
 	if (fee < 15000)
@@ -112,8 +112,8 @@ BYTE topic_result[] = { 7, 8, 10, 11, 9 };
 VOID comm_player_topic(t)
 WORD t;
 {
-	comm_flag_d3f6 = -1;
-	topic_word = topic_result[t];
+	cm_d3f6 = -1;
+	cm_d3a4 = topic_result[t];
 	player_word = 14;
 	comm_player_say();
 }
@@ -122,7 +122,7 @@ VOID comm_player_answer(a)
 WORD a;
 {
 	if (a == 0 || a == 1) {
-		comm_change_attitude(a == 0 ? comm_rec2[1] : comm_rec2[0]);
+		comm_change_attitude(a == 0 ? cm_d414[1] : cm_d414[0]);
 		comm_print_yes_no(a);
 	} else {
 		comm_change_attitude((BYTE) mood * 2);
@@ -206,7 +206,7 @@ WORD comm_fn_763a_o1()
 	r = 4;
 	comm_player_say();
 	if (comm_phase == 2) {
-		comm_flag_d3f7 = -1;
+		cm_d3f7 = -1;
 		comm_c364 = 0;
 		r = 8;
 	}
@@ -216,14 +216,14 @@ WORD comm_fn_763a_o1()
 
 BYTE comm_fn_766c_o1()
 {
-	if (ship_a46a < 300 || ship_aec0 < 300)
+	if (game_time < 300 || enddate < 300)
 		return -1;
 	return 0;
 }
 
 BYTE comm_at_home()
 {
-	if (ship_loc == 1 || ship_mode == 9 || ship_mode == 10)
+	if (gsdata == 1 || gs_sub == 9 || gs_sub == 10)
 		return -1;
 	return 0;
 }
@@ -239,20 +239,20 @@ WORD comm_distress_call()
 		msg_printf("Call Cancelled.\n");
 	} else if (game_0196a("Confirm Transmission of Emergency Distress Call?")) {
 		if (comm_fn_766c_o1()) {
-			if ((ship_mode == 6 || ship_mode == 7) && comm_d5274 > 0 && !comm_flag_d3f8)
+			if ((gs_sub == 6 || gs_sub == 7) && comm_d5274 > 0 && !cm_d3f8)
 				msg_printf("Transmission is being jammed!\n");
 			else {
 				msg_printf("Initiating Cryogenic Stasis\n");
 				comm_distress_fee();
 				delay_ticks2(0x19);
-				if (ship_mode == 6 || ship_mode == 7)
+				if (gs_sub == 6 || gs_sub == 7)
 					ov1_01d2e();
 				msg_printf("Retrieval complete, crew revived.\n");
-				if (!flag_AD37 && ship_a46a >= 1)
-					flag_AD37 = -1;
+				if (!gs_dock && game_time >= 1)
+					gs_dock = -1;
 				comm_set_ended(-1);
 				comm_flag_527d = -1;
-				flag_AD36 = 0;
+				in_nebula = 0;
 				r = 0;
 			}
 		} else

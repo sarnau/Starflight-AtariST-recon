@@ -15,7 +15,7 @@
 #include "o1_enc.h"
 
 extern LONG debrisbuf;		/* D:A132 */
-extern BYTE nebula;		/* D:AD36 */
+extern BYTE in_nebula;		/* D:AD36 */
 
 extern LONG memget();
 extern VOID memput(), holdinit(), holdsel(), holdmode(), holdadd(), scrcopy(), setshow(), fillmain(), vidclear(), scrnoclip(), scrflip();
@@ -98,7 +98,7 @@ VOID encredraw()
 {
 	scrcopy();
 	setshow(0);
-	if (nebula)
+	if (in_nebula)
 		fillmain(5);
 	else
 		fillmain(0);

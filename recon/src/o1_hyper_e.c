@@ -13,8 +13,8 @@
 extern VOID scalexy(), fillrec(), game_02f9e();
 extern WORD rnd(), max16(), abs16(), game_033b4(), gs_bittest();
 extern UWORD sqrt32();
-extern BYTE gstate[];		/* D:A1CC game state */
-extern WORD gs_a418;		/* D:A418 */
+extern BYTE gsdata[];		/* D:A1CC game state */
+extern WORD crew_nav;		/* D:A418 */
 
 VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)
 WORD c0, r0, c1, r1, ox, oy;
@@ -56,7 +56,7 @@ WORD gate;
 {
 	WORD n;
 
-	n = (UBYTE) gstate[gs_a418 + 0x32];
+	n = (UBYTE) gsdata[crew_nav + 0x32];
 	game_02f9e(0);
 	if (game_033b4(2, 8) || gs_bittest(0x1202, gate))
 		n = 7;

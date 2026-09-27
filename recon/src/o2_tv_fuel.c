@@ -21,7 +21,7 @@
  */
 #include "sf.h"
 
-extern UBYTE ship[];			/* D:A1CC */
+extern UBYTE gsdata[];			/* D:A1CC */
 WORD terrain_cost = 50;			/* D:9118 (initialised) */
 extern WORD tv_fuel;			/* D:A17A */
 extern BYTE on_foot;			/* D:A178 */
@@ -114,7 +114,7 @@ BYTE tv_at_ship()
 
 BYTE tv_nav_skill_high()
 {
-	return ship[*(WORD *) &ship[0x24c] + 0x32] > 0xc7;
+	return gsdata[*(WORD *) &gsdata[0x24c] + 0x32] > 0xc7;
 }
 
 BYTE tv_nav_lost()

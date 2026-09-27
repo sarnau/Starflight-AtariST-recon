@@ -14,9 +14,9 @@ extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
-extern UBYTE star_x;			/* D:A730 */
-extern UBYTE star_y;			/* D:A731 */
-extern BYTE enc_landed;			/* D:BC2A */
+extern UBYTE gal_x;			/* D:A730 */
+extern UBYTE gal_y;			/* D:A731 */
+extern BYTE comm_flag_bc2a;			/* D:BC2A */
 extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
 extern BYTE enc_visible;		/* D:AD22 */
@@ -33,10 +33,10 @@ BYTE enc_check_fixed()
 	BYTE found;
 
 	found = 0;
-	if (enc_get_race() == 5 && enc_landed)
+	if (enc_get_race() == 5 && comm_flag_bc2a)
 		return 0;
-	sy = star_y;
-	sx = star_x;
+	sy = gal_y;
+	sx = gal_x;
 	p = (struct encinst *) ((BYTE *) encinst + 0x4c8);
 	cnt = 0x132;
 	i = 0x132;

@@ -22,9 +22,9 @@
 WORD fuel_tenths = 0;
 
 extern struct plrecu *curplanet;	/* D:A1AC */
-extern UBYTE star_x;			/* D:A730 */
-extern UBYTE star_y;			/* D:A731 */
-extern UBYTE cur_orbit;			/* D:AD25 */
+extern UBYTE gal_x;			/* D:A730 */
+extern UBYTE gal_y;			/* D:A731 */
+extern UBYTE planet_orbit;			/* D:AD25 */
 extern BYTE colony_free;		/* D:A737 */
 extern WORD game_time;			/* D:A46A */
 extern BYTE *game_06d08();
@@ -48,13 +48,13 @@ WORD a, b, c;
 	log = (struct plog *) game_06d08(0xb76);
 	for (; log->pg_sy > 0 && i < 10; log++) {
 		i++;
-		if (log->pg_sy == star_y && log->pg_sx == star_x && log->pg_orbit == cur_orbit)
+		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
 			return -1;
 	}
 	j = 0;
-	c = cur_orbit;
-	b = star_y;
-	a = star_x;
+	c = planet_orbit;
+	b = gal_y;
+	a = gal_x;
 	for (ov1_04456(&star, &p8, &w, &orb);
 	    ov1_04482(&star, &p8, &w, &orb) && (*star != a || star[1] != b || orb != c);
 	    j++, ov1_044a6(&star, &p8, &w, &orb))
@@ -71,10 +71,10 @@ BYTE planet_is_logged()
 	log = (struct plog *) game_06d08(0xb76);
 	for (; log->pg_sy > 0 && i < 10; log++) {
 		i++;
-		if (log->pg_sy == star_y && log->pg_sx == star_x && log->pg_orbit == cur_orbit)
+		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
 			return -1;
 	}
-	if (game_06d96(0xc8e, planet_global_index(star_x, star_y, cur_orbit)))
+	if (game_06d96(0xc8e, planet_global_index(gal_x, gal_y, planet_orbit)))
 		return -1;
 	return 0;
 }
@@ -143,9 +143,9 @@ VOID planet_log_colonization()
 			game_01cac();
 			planet_rate_colonization(e, &e->pg_score);
 			e->pg_index = planet_global_index(e->pg_sx, e->pg_sy, e->pg_orbit);
-			e->pg_sy = star_y;
-			e->pg_sx = star_x;
-			e->pg_orbit = cur_orbit;
+			e->pg_sy = gal_y;
+			e->pg_sx = gal_x;
+			e->pg_orbit = planet_orbit;
 			game_01f96("Name of this Planet: ", e->pg_name, 12);
 			e->pg_time = game_time;
 			planet_log_score(e);

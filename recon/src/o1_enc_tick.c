@@ -22,11 +22,11 @@ LONG t_shots = 0;
 /* D:526C 4 bytes - enc_tick timer: shield regeneration */
 LONG t_regen = 0;
 
-extern UBYTE shld_lvl;
+extern UBYTE gs_shield;
 extern WORD shield_energy;
-extern BYTE pearl_warned;
+extern BYTE enc_hyper;
 extern LONG t_regen, t_laser, t_ai, t_shots;
-extern BYTE ship_gy, ship_gx, ship_planet, ship_submode;
+extern BYTE gal_y, gal_x, planet_orbit, gs_sub;
 extern BYTE ov1_102a4();
 extern VOID game_0142e(), game_06d80(), ov1_112f6(), game_01b22(), Tfree(), comm_fn_6d84_o1(), enc_alien_ai_all(), combat_step_projectiles();
 
@@ -38,11 +38,11 @@ WORD enc_tick()
 	}
 	if (ov1_102a4())
 		return 0;
-	if (pearl_warned)
+	if (enc_hyper)
 		return 0;
 	comm_fn_6d84_o1();
 	if (timrd() > t_regen) {
-		if (shield_energy < shld_lvl * shld_lvl * 500)
+		if (shield_energy < gs_shield * gs_shield * 500)
 			game_06d80(0x568, shield_energy + 20);
 		t_regen = timrd() + 0x2d0;
 	}
@@ -67,8 +67,8 @@ VOID game_fn_7050_o1()
 	game_01b22();
 	Tfree(2);
 	Tfree(1);
-	ship_gy = 0x7d;
-	ship_gx = 0x64;
-	ship_planet = 3;
-	ship_submode = 1;
+	gal_y = 0x7d;
+	gal_x = 0x64;
+	planet_orbit = 3;
+	gs_sub = 1;
 }

@@ -9,7 +9,7 @@
  */
 #include "w15_comm.h"
 
-extern BYTE comm_c367, comm_flag_9fae, comm_flag_9faf, comm_flag_d3fa;
+extern BYTE comm_state, comm_flag_9fae, comm_flag_9faf, comm_flag_d3fa;
 extern WORD comm_c368;
 extern BYTE comm_fn_70ea_o1(), comm_fn_70b8_o1(), comm_get_ended();
 extern WORD comm_hail(), comm_distress_call(), comm_fn_763a_o1(), comm_fn_75ac_o1(), comm_end(), game_01186();
@@ -33,7 +33,7 @@ WORD *psub;
 		return -1;
 	}
 	oldc364 = comm_c364;
-	if (sub < 0 && !comm_flag_9faf && comm_c367 != 1) {
+	if (sub < 0 && !comm_flag_9faf && comm_state != 1) {
 		comm_update();
 		if (comm_get_ended()) {
 			*psub = -1;
@@ -87,9 +87,9 @@ WORD *psub;
 		}
 		break;
 	case 8:
-		if (sub < 0 && !comm_c367) {
+		if (sub < 0 && !comm_state) {
 			game_0cf76(sub);
-			comm_flag_d3fa = comm_c367 == 1;
+			comm_flag_d3fa = comm_state == 1;
 		}
 		r = comm_fn_75ac_o1(sub);
 		break;
@@ -106,9 +106,9 @@ WORD *psub;
 		break;
 	case 11:
 		if (sub >= 0) {
-			if (comm_c367 == 1) {
+			if (comm_state == 1) {
 				game_0cf76(sub);
-				if (comm_c367 == 1) {
+				if (comm_state == 1) {
 					comm_flag_d3fa = -1;
 					r = 11;
 					break;

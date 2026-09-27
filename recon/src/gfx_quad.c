@@ -18,7 +18,7 @@ struct pt {
 	WORD y;
 };
 
-extern WORD clip_bottom;		/* D:C374 */
+extern WORD clipbot;		/* D:C374 */
 
 extern VOID scalexy(), drwline();
 extern WORD max16(), min16();
@@ -98,7 +98,7 @@ WORD color;
 	i2 = (s + 2) % 4;
 	i3 = (s + 3) % 4;
 	t0 = pt[i0].y;
-	if (t0 < clip_bottom) {
+	if (t0 < clipbot) {
 		t1 = pt[i1].y;
 		t2 = pt[i2].y;
 		t3 = pt[i3].y;

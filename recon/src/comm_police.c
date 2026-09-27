@@ -13,10 +13,10 @@
 /* D:284E 208 bytes */
 BYTE *police_msg_assets = "All your assets at starport have been seized. Your ship will be impounded. We have remotely disabled your engines. Any attempt at resistance will be met with force. Do you agree to come along peacefully?";
 
-extern BYTE ship_engines;		/* D:A1D1  0x21d3(a4): engines */
-extern BYTE police_flag;		/* D:BC2C */
-extern WORD comm_c370;			/* D:C370 */
-extern BYTE flag_ad22;			/* D:AD22 */
+extern BYTE eng_hp;		/* D:A1D1  0x21d3(a4): engines */
+extern BYTE engine_off;		/* D:BC2C */
+extern WORD attitude;			/* D:C370 */
+extern BYTE enc_visible;			/* D:AD22 */
 extern BYTE *police_msg_assets;		/* D:284E */
 extern BYTE *police_msg_code[];		/* D:2938 */
 extern BYTE *police_msg_ok;		/* D:293C */
@@ -29,8 +29,8 @@ VOID comm_police_seize_assets()
 {
 	reply_no = 0;
 	reply_yes = 100;
-	ship_engines = 0;
-	police_flag = -1;
+	eng_hp = 0;
+	engine_off = -1;
 	comm_handler = comm_police_arrest_answer;
 	comm_script_ask(police_msg_assets);
 }
@@ -62,10 +62,10 @@ VOID comm_police_security_check()
 		delay_ticks2(25);
 		comm_state = 3;
 		ov1_0709c(-1);
-		comm_c370 = 0;
+		attitude = 0;
 		comm_vessel[4] = 0;
 		comm_posture = 2;
-		flag_ad22 = 0;
+		enc_visible = 0;
 	}
 }
 

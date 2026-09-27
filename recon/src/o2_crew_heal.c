@@ -19,7 +19,7 @@
  */
 #include "sf.h"
 
-extern UBYTE ship[];			/* D:A1CC */
+extern UBYTE gsdata[];			/* D:A1CC */
 extern WORD heal_rate;			/* D:A176 */
 
 WORD injured[7] = { -1, -1, -1, -1, -1, -1 };	/* D:910A; the seventh word (D:9116) is 0 and never used */
@@ -63,8 +63,8 @@ VOID crew_build_injured_list()
 
 	crew_clear_injured_list();
 	for (i = 0; i <= 10; i += 2) {
-		if (ship[*(WORD *) &ship[i + 0x248] + 0x36])
-			crew_add_injured(*(WORD *) &ship[i + 0x248]);
+		if (gsdata[*(WORD *) &gsdata[i + 0x248] + 0x36])
+			crew_add_injured(*(WORD *) &gsdata[i + 0x248]);
 	}
 }
 
@@ -73,7 +73,7 @@ BYTE crew_all_full_health()
 	BYTE i;
 
 	for (i = 0; i <= 10; i += 2) {
-		if (ship[*(WORD *) &ship[i + 0x248] + 0x36] != 100)
+		if (gsdata[*(WORD *) &gsdata[i + 0x248] + 0x36] != 100)
 			return 0;
 	}
 	return -1;
@@ -95,14 +95,14 @@ VOID crew_heal_tick()
 	if (!crew_all_full_health()) {
 		for (i = 0; i <= 5; i++) {
 			if (injured[i] != -1) {
-				v = ship[injured[i] + 0x36];
+				v = gsdata[injured[i] + 0x36];
 				if (v > 0 && v < 100) {
 					v += heal_rate;
 					if (v >= 100) {
 						v = 100;
 						crew_print_healed(injured[i]);
 					}
-					ship[injured[i] + 0x36] = v;
+					gsdata[injured[i] + 0x36] = v;
 				}
 			} else
 				break;
@@ -114,7 +114,7 @@ WORD crew_get_vitality(i)
 WORD i;
 {
 	i *= 2;
-	return ship[*(WORD *) &ship[i + 0x248] + 0x36];
+	return gsdata[*(WORD *) &gsdata[i + 0x248] + 0x36];
 }
 
 VOID crew_check_all_dead()
@@ -140,7 +140,7 @@ VOID crew_check_all_dead()
 
 VOID crew_calc_heal_rate()
 {
-	heal_rate = ship[*(WORD *) &ship[0x252] + 0x35];
+	heal_rate = gsdata[*(WORD *) &gsdata[0x252] + 0x35];
 	heal_rate = max(1, (heal_rate + 25) * 2 / 50);
 	heal_rate = (heal_rate + 1) / 2;
 }

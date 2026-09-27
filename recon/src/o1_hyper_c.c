@@ -31,7 +31,7 @@ extern VOID hyper_draw_nebulae(), hyper_draw_cell_stars(), hyper_draw_stars(), h
 
 extern BYTE hy_d5751;		/* D:5751 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
-extern UBYTE ship_gx, ship_gy;	/* D:A730, D:A731 the ship's cell saved in the game state */
+extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 the ship's cell saved in the game state */
 
 VOID hyper_local_view(all, flip)
 BYTE all, flip;
@@ -78,8 +78,8 @@ VOID hyper_view_origin()
 {
 	hy_sy = 0;
 	hy_sx = 0;
-	hy_cy = ship_gy;
-	hy_cx = ship_gx;
+	hy_cy = gal_y;
+	hy_cx = gal_x;
 	switch (sh_heading) {
 	case 7:
 		hy_sy += 0;
@@ -297,8 +297,8 @@ WORD dir;
 		sh_heading = dir;
 		hy_redraw = -1;
 	}
-	ship_gx = hy_cx;
-	ship_gy = hy_cy;
+	gal_x = hy_cx;
+	gal_y = hy_cy;
 	if (hyper_check_star_reached())
 		return 1;
 	if (hyper_check_flux_entered())

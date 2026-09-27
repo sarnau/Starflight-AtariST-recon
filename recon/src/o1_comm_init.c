@@ -18,12 +18,12 @@
  */
 #include "w15_comm.h"
 
-extern UBYTE crewmem[];
-extern WORD crew_a414, player_str, comm_d3ac, comm_d5274, comm_d3ae, comm_d3a6;
-extern BYTE comm_c367, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
-extern UBYTE ship_gx, ship_gy;
+extern UBYTE gsdata[];
+extern WORD capt_slot, player_str, cm_d3ac, comm_d5274, cm_pct, comm_d3a6;
+extern BYTE comm_state, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
+extern UBYTE gal_x, gal_y;
 extern BYTE *commmem, *commmem2;
-extern BYTE comm_d3f6[], comm_d1d78[];
+extern BYTE cm_d3f6[], comm_d1d78[];
 extern BYTE enc_row_flag_800(), enc_ship_count(), comm_load_alien(), comm_init_player();
 extern WORD ov1_027b8();
 extern BYTE *game_01404();
@@ -35,12 +35,12 @@ VOID comm_fn_812e_o1()
 	WORD i, s, t;
 
 	s = 0;
-	if (comm_d3ac == 1) {
+	if (cm_d3ac == 1) {
 		for (i = 6, s = 0; i <= 12; i += 2)
-			if (crewmem[i + 1])
-				s += crewmem[i] & 7;
+			if (gsdata[i + 1])
+				s += gsdata[i] & 7;
 		for (i = 0, t = 0; i < 5; i++)
-			t += crewmem[i + crew_a414 + 0x31];
+			t += gsdata[i + capt_slot + 0x31];
 		s *= (t >= 1000 ? 2 : 1);
 	}
 	player_str = s;
@@ -80,24 +80,24 @@ WORD race;
 VOID comm_reset_state()
 {
 	player_word = 0;
-	comm_d3ae = 0;
+	cm_pct = 0;
 	comm_c362 = 0;
 	comm_d3a6 = 0;
 	comm_phase = 0;
 	game_0be5c(comm_d1d78, 0, 0, -1);
 	dlgdraw();
-	comm_c367 = 0;
+	comm_state = 0;
 }
 
 VOID comm_fn_8262_o1()
 {
 	comm_set_ended(0);
-	comm_d3ae = 0;
+	cm_pct = 0;
 	comm_c362 = 0;
 	comm_d3a6 = 0;
 	comm_phase = 0;
 	game_0be5c(comm_d1d78, 0, 1, -1);
-	comm_c367 = 0;
+	comm_state = 0;
 }
 
 BYTE comm_init_encounter()
@@ -108,15 +108,15 @@ BYTE comm_init_encounter()
 	enc_desc.cd_0 = enc_row_flag_800();
 	enc_desc.cd_1 = enc_race_comm_id(ov1_027b8());
 	enc_desc.cd_7 = enc_ship_count();
-	enc_desc.cd_gy = ship_gy;
-	enc_desc.cd_gx = ship_gx;
+	enc_desc.cd_gy = gal_y;
+	enc_desc.cd_gx = gal_x;
 	enc_desc.cd_6 = 0;
 	enc_desc.cd_8 = 0;
 	enc_desc.cd_9 = enc_desc.cd_7;
-	memset_n(comm_d3f6, 10, 0);
+	memset_n(cm_d3f6, 10, 0);
 	comm_desc = &enc_desc;
 	comm_mem_init();
-	comm_d3ac = comm_desc->cd_0 ? 2 : 1;
+	cm_d3ac = comm_desc->cd_0 ? 2 : 1;
 	comm_c366 = comm_desc->cd_1;
 	comm_flag_d3fe = 0;
 	comm_flag_d3fd = 0;
@@ -145,6 +145,6 @@ BYTE comm_can_leave()
 	r |= comm_d5274 <= 0;
 	r &= comm_flag_bc2b || comm_c366 != 10;
 	r &= comm_flag_bc2a || comm_c366 != 3;
-	r &= comm_d3ac != 2;
+	r &= cm_d3ac != 2;
 	return r;
 }

@@ -65,10 +65,10 @@ extern WORD cntA, cntB;		/* D:0CA2, D:0CA4 event counters */
 extern WORD periodA, periodB;	/* D:9152, D:9154 */
 extern WORD limitA, limitB;	/* D:9156, D:9158 */
 extern LONG deadA, deadB;	/* D:0C9A, D:0C9E */
-extern WORD curdate;		/* D:A46A GS+0x29E game date */
+extern WORD game_time;		/* D:A46A GS+0x29E game date */
 extern WORD enddate;		/* D:AEC0 */
-extern WORD date2730;		/* D:A72E */
-extern UBYTE hour;		/* D:AD23 */
+extern WORD bank_date;		/* D:A72E */
+extern UBYTE clock_hour;		/* D:AD23 */
 
 LONG timrd();
 VOID gssetw(), ship_fuel_tick(), date_advance();
@@ -180,9 +180,9 @@ WORD *py, *pm, *pd;
 {
 	if (d < 0) {
 		if (d == -2)
-			d = date2730;
+			d = bank_date;
 		else
-			d = curdate;
+			d = game_time;
 	}
 	*py = d / 300 + 4620;
 	d = d % 300;
@@ -193,30 +193,30 @@ WORD *py, *pm, *pd;
 VOID date_advance(n)
 WORD n;
 {
-	gssetw(0x29e, curdate + n);
+	gssetw(0x29e, game_time + n);
 }
 
 WORD clock_tick(m)
 WORD m;
 {
 	if (timer_poll(0)) {
-		hour++;
+		clock_hour++;
 		ship_fuel_tick(m);
-		if (hour >= 24) {
-			hour = 0;
+		if (clock_hour >= 24) {
+			clock_hour = 0;
 			date_advance(1);
 		}
 	}
-	if (!(date735a() - curdate) && m != 3 && ((m != 6 && m != 7) || ov1_02c46() != 3) && enddate > curdate)
+	if (!(date735a() - game_time) && m != 3 && ((m != 6 && m != 7) || ov1_02c46() != 3) && enddate > game_time)
 		return 0;
 	return -1;
 }
 
 WORD hour_changed()
 {
-	if (hour > lasthour || curdate > lastdate) {
-		lasthour = hour;
-		lastdate = curdate;
+	if (clock_hour > lasthour || game_time > lastdate) {
+		lasthour = clock_hour;
+		lastdate = game_time;
 		return -1;
 	}
 	return 0;
@@ -224,8 +224,8 @@ WORD hour_changed()
 
 WORD day_changed()
 {
-	if (curdate > lastdate) {
-		lastdate = curdate;
+	if (game_time > lastdate) {
+		lastdate = game_time;
 		return -1;
 	}
 	return 0;

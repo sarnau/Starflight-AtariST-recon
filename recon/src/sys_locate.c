@@ -9,11 +9,11 @@
  */
 #include "sf.h"
 
-extern UBYTE galx;		/* D:A730 */
-extern UBYTE galy;		/* D:A731 */
-extern UBYTE orbit;		/* D:AD25 */
+extern UBYTE gal_x;		/* D:A730 */
+extern UBYTE gal_y;		/* D:A731 */
+extern UBYTE planet_orbit;		/* D:AD25 */
 extern WORD star_word_a1b0;	/* D:A1B0 */
-extern WORD star_word_a1b2;	/* D:A1B2 */
+extern WORD planseed_x;	/* D:A1B2 */
 extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
 extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
 
@@ -25,17 +25,17 @@ VOID sys_locate_current_star()
 	UBYTE *pb, *pa;
 	WORD x, y, orb;
 
-	x = galx;
-	y = galy;
-	orb = orbit;
-	for (ov1_04456(&pa, &pb, &star_word_a1b0, &star_word_a1b2);
-	    ov1_04482(&pa, &pb, &star_word_a1b0, &star_word_a1b2) && (pa[0] != x || pa[1] != y);
-	    ov1_0454e(&pa, &pb, &star_word_a1b0, &star_word_a1b2))
+	x = gal_x;
+	y = gal_y;
+	orb = planet_orbit;
+	for (ov1_04456(&pa, &pb, &star_word_a1b0, &planseed_x);
+	    ov1_04482(&pa, &pb, &star_word_a1b0, &planseed_x) && (pa[0] != x || pa[1] != y);
+	    ov1_0454e(&pa, &pb, &star_word_a1b0, &planseed_x))
 		;
-	if (star_word_a1b2 < 1)
-		ov1_044a6(&pa, &pb, &star_word_a1b0, &star_word_a1b2);
-	for (; ov1_04482(&pa, &pb, &star_word_a1b0, &star_word_a1b2) && pa[0] == x && pa[1] == y && star_word_a1b2 != orb;
-	    ov1_044a6(&pa, &pb, &star_word_a1b0, &star_word_a1b2))
+	if (planseed_x < 1)
+		ov1_044a6(&pa, &pb, &star_word_a1b0, &planseed_x);
+	for (; ov1_04482(&pa, &pb, &star_word_a1b0, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
+	    ov1_044a6(&pa, &pb, &star_word_a1b0, &planseed_x))
 		;
 	movmem(pb, curplanet_rec, 12);
 	movmem(pa, curstar_rec, 12);

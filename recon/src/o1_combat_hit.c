@@ -11,10 +11,10 @@
 #include "w15_enc.h"
 
 extern WORD end_code;
-extern BYTE laser_deflect, pearl_warned;
-extern BYTE shield_present, shields_up, shld_off, flag_AD36;
+extern BYTE laser_deflect, enc_hyper;
+extern BYTE gs_shield, shields_up, shield_off, in_nebula;
 extern WORD shield_energy, armor, crew_nav;
-extern UBYTE crewmem[];
+extern UBYTE gsdata[];
 extern WORD rnd(), game_033b4(), game_09970();
 extern BYTE ov1_1023a();
 extern VOID msg_printf(), game_02142(), game_06d80(), game_000f8();
@@ -30,7 +30,7 @@ BYTE div;
 	WORD dmg;
 	BYTE cls;
 
-	if (end_code || pearl_warned)
+	if (end_code || enc_hyper)
 		return;
 	if (div) {
 		cls = shots[cur_shot].sh_class;
@@ -50,7 +50,7 @@ BYTE div;
 		if (laser_deflect)
 			msg_printf("Laser partially deflected.\n");
 	}
-	if (shield_present && shield_energy && shields_up && !shld_off && !flag_AD36) {
+	if (gs_shield && shield_energy && shields_up && !shield_off && !in_nebula) {
 		if (dmg >= shield_energy)
 			game_06d80(0x568, 0);
 		else
@@ -87,10 +87,10 @@ BYTE div;
 					combat_damage_shield(&dmg);
 					break;
 				}
-				if (game_033b4(2, 13) && game_09970() > 0x28 && !end_code && !pearl_warned) {
+				if (game_033b4(2, 13) && game_09970() > 0x28 && !end_code && !enc_hyper) {
 					msg_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
-					pearl_warned = -1;
-					game_000f8(crewmem[crew_nav + 0x32] / 2 <= rnd(100));
+					enc_hyper = -1;
+					game_000f8(gsdata[crew_nav + 0x32] / 2 <= rnd(100));
 					return;
 				}
 			}

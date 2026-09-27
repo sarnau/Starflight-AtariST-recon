@@ -25,7 +25,7 @@ extern BYTE scan_msg;			/* D:9147 */
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE cellsize[3][2];		/* D:9120 */
-extern BYTE *winbuf;			/* D:C37A */
+extern BYTE *acrecache;			/* D:C37A */
 
 extern WORD planet_cmp3(), min();
 extern UBYTE *planet_terrain_ptr();
@@ -234,7 +234,7 @@ WORD x0, y0;
 	WORD step;
 	UBYTE *q;
 
-	step = p < (UBYTE *) winbuf + 0x1200 ? 0x30 : 0x18;
+	step = p < (UBYTE *) acrecache + 0x1200 ? 0x30 : 0x18;
 	for (j = 0; j < nj; j++) {
 		q = p;
 		for (i = 0; i < ni; i++)

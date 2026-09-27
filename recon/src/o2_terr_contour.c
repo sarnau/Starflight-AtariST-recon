@@ -20,8 +20,8 @@
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE cellsize[3][2];		/* D:9120 */
-extern WORD cell_px;			/* D:D424 */
-extern WORD cell_py;			/* D:D426 */
+extern WORD acrex;			/* D:D424 */
+extern WORD acrey;			/* D:D426 */
 
 extern WORD planet_elev_to_level(), planet_level_color();
 extern VOID scalexy(), fillrec();
@@ -39,10 +39,10 @@ WORD dir;
 	colour = planet_level_color(colour);
 	scalexy(cellsize[viewmode][0] * x + 0x1f46, cellsize[viewmode][1] * y + 0x1f44, &sy, &sx);
 	if (dir & 2)
-		sy += 3 * cell_py;
+		sy += 3 * acrey;
 	if (dir & 1)
-		sx += 3 * cell_px;
-	fillrec(sy, sx, sy + cell_py, sx + cell_px, colour);
+		sx += 3 * acrex;
+	fillrec(sy, sx, sy + acrey, sx + acrex, colour);
 }
 
 WORD planet_edge_mask(a, b, c, d)

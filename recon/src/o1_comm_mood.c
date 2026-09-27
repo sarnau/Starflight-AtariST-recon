@@ -11,9 +11,9 @@
 
 extern WORD player_str, alien_str;
 extern WORD mood_range[];
-extern WORD comm_d3a6, alien_delay;
+extern WORD comm_d3a6, cm_d3a8;
 extern BYTE cur_alien, comm_flag_bc2a;
-extern UBYTE crewmem[];
+extern UBYTE gsdata[];
 extern WORD comm_time;
 extern WORD ov1_027b8(), game_01186();
 extern VOID comm_set_ended(), game_000f8(), enc_fn_4d6c_o1();
@@ -65,7 +65,7 @@ VOID comm_update_mood()
 		range = &mood_range[0];
 		game_000f8(0);
 	}
-	alien_delay = range ? rnd(range[1] - range[0]) + range[0] : 0;
+	cm_d3a8 = range ? rnd(range[1] - range[0]) + range[0] : 0;
 	if (mood == 16)
 		for (cur_alien = 1; cur_alien <= 15; cur_alien++)
 			enc_fn_4d6c_o1();
@@ -79,7 +79,7 @@ WORD delta;
 	if (comm_c366 == 3) {
 		if (mood == 2) {
 			attitude = 1;
-			crewmem[ov1_027b8() + 0x11f1] = 0xd1;
+			gsdata[ov1_027b8() + 0x11f1] = 0xd1;
 			comm_time = game_01186(-1);
 			comm_flag_bc2a = -1;
 		} else

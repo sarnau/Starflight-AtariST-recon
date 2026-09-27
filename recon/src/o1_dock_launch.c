@@ -19,7 +19,7 @@
 #include "sf.h"
 
 extern WORD warpspread, warplimit, warprange, wleft, wright, wtop, wbot, wcx, wcy;
-extern BYTE seccfail;		/* D:AD22 */
+extern BYTE enc_visible;		/* D:AD22 */
 
 extern VOID TLoad(), TPallette(), Tdim(), Tnoclip(), Tfree(), scalexy(), msgprintf(), fxfuel(), setshow(), scrcopy(), scrflip();
 extern VOID scrnoclip(), fillmain(), starfield(), sndfrq(), sndoff(), idle_tick(), delay_ticks(), dlgmouse(), vidclear();
@@ -163,9 +163,9 @@ WORD check;
 		dlgmouse();
 		if (!seccheck()) {
 			dlgmouse();
-			seccfail = -1;
+			enc_visible = -1;
 		} else
-			seccfail = 0;
+			enc_visible = 0;
 	}
 	launchdoors();
 	warpfx();

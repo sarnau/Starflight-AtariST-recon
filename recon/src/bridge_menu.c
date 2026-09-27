@@ -217,12 +217,12 @@ BYTE comm_handler[4] = { 0, 0, 0, 0 };
 
 extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_comm, menu_doctor, menu_engineer;
 extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
-extern UBYTE ship_mode;			/* D:A1CD */
+extern UBYTE gs_sub;			/* D:A1CD */
 extern BYTE side_panel;			/* D:1066 */
 
-extern BYTE flag_ad36, flag_ad21, flag_ad20, flag_a1d3, flag_a1d2, flag_a1d8, flag_a1d6;
-extern BYTE flag_bc31, flag_bc30, flag_bc2f, flag_bc2e, flag_bc31;
-extern WORD talk_c362, talk_c364;
+extern BYTE in_nebula, shields_up, weapons_armed, gs_shield_cond, gs_shield, laser_class, gs_missile;
+extern BYTE sens_off, comm_off, laser_off, miss_off, sens_off;
+extern WORD comm_c362, comm_c364;
 
 extern VOID fillrec(), DLItem(), dlgdraw(), bridge_set_menu_id();
 extern WORD game_033b4();
@@ -307,44 +307,44 @@ WORD id;
 	switch (id) {
 	case 1:
 		menu = &menu_captain;
-		bridge_menu_item_pair(menu, 0, 1, ship_mode == 5 || ship_mode == 10);
-		if (ship_mode != 5 && ship_mode != 4 && ship_mode != 10)
+		bridge_menu_item_pair(menu, 0, 1, gs_sub == 5 || gs_sub == 10);
+		if (gs_sub != 5 && gs_sub != 4 && gs_sub != 10)
 			bridge_menu_item_enable(menu, 1, 0);
-		bridge_menu_item_enable(menu, 2, ship_mode == 5 || ship_mode == 10);
-		bridge_menu_item_enable(menu, 4, ship_mode == 5 || ship_mode == 4);
+		bridge_menu_item_enable(menu, 2, gs_sub == 5 || gs_sub == 10);
+		bridge_menu_item_enable(menu, 4, gs_sub == 5 || gs_sub == 4);
 		break;
 	case 2:
 		menu = &menu_science;
-		bridge_menu_item_enable(menu, 0, (ship_mode == 4 || ship_mode == 6 || ship_mode == 5) && !flag_bc31);
-		bridge_menu_item_enable(menu, 1, (ship_mode == 4 || ship_mode == 6 || ship_mode == 5) && !flag_bc31);
+		bridge_menu_item_enable(menu, 0, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
+		bridge_menu_item_enable(menu, 1, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
 		bridge_menu_item_enable(menu, 2, side_panel != 0);
 		break;
 	case 3:
 		menu = &menu_navigator;
-		bridge_menu_item_enable(menu, 0, ship_mode == 9 || ship_mode == 4);
-		bridge_menu_item_enable(menu, 1, ship_mode != 5);
-		if (flag_ad36 || !game_033b4(1, 6)) {
+		bridge_menu_item_enable(menu, 0, gs_sub == 9 || gs_sub == 4);
+		bridge_menu_item_enable(menu, 1, gs_sub != 5);
+		if (in_nebula || !game_033b4(1, 6)) {
 			bridge_menu_item_pair(menu, 2, 3, -1);
 			bridge_menu_item_enable(menu, 2, 0);
 		} else {
 			bridge_menu_item_pair(menu, 2, 3, -1);
 			bridge_menu_item_enable(menu, 2, -1);
-			bridge_menu_item_pair(menu, 2, 3, !flag_ad21);
-			if (!flag_ad21)
-				bridge_menu_item_enable(menu, 2, flag_a1d3 && flag_a1d2);
+			bridge_menu_item_pair(menu, 2, 3, !shields_up);
+			if (!shields_up)
+				bridge_menu_item_enable(menu, 2, gs_shield_cond && gs_shield);
 		}
-		bridge_menu_item_pair(menu, 4, 5, !flag_ad20);
-		if (!flag_ad20)
-			bridge_menu_item_enable(menu, 4, (flag_a1d8 && !flag_bc2f) || (flag_a1d6 && !flag_bc2e));
-		bridge_menu_item_enable(menu, 6, (ship_mode == 6 || ship_mode == 7) && flag_ad20);
+		bridge_menu_item_pair(menu, 4, 5, !weapons_armed);
+		if (!weapons_armed)
+			bridge_menu_item_enable(menu, 4, (laser_class && !laser_off) || (gs_missile && !miss_off));
+		bridge_menu_item_enable(menu, 6, (gs_sub == 6 || gs_sub == 7) && weapons_armed);
 		break;
 	case 4:
 		menu = &menu_comm;
-		bridge_menu_item_pair(menu, 0, 1, !((talk_c362 || talk_c364) && (ship_mode == 6 || ship_mode == 7)));
-		if (talk_c362 || talk_c364)
-			bridge_menu_item_enable(menu, 1, ship_mode == 6 || ship_mode == 7);
+		bridge_menu_item_pair(menu, 0, 1, !((comm_c362 || comm_c364) && (gs_sub == 6 || gs_sub == 7)));
+		if (comm_c362 || comm_c364)
+			bridge_menu_item_enable(menu, 1, gs_sub == 6 || gs_sub == 7);
 		else
-			bridge_menu_item_enable(menu, 0, ship_mode == 6 || ship_mode == 7);
+			bridge_menu_item_enable(menu, 0, gs_sub == 6 || gs_sub == 7);
 		break;
 	case 8:
 		menu = &menu_talk;
@@ -372,7 +372,7 @@ WORD id;
 	case 0:
 	default:
 		menu = &menu_crew;
-		bridge_menu_item_enable(menu, 4, !flag_bc30);
+		bridge_menu_item_enable(menu, 4, !comm_off);
 		break;
 	}
 	if (redraw_items)

@@ -14,8 +14,8 @@
 
 extern WORD tv_x;	/* D:BEA2 */
 extern WORD tv_y;	/* D:BEA4 */
-extern WORD tv_x2;	/* D:BEA6 */
-extern WORD tv_y2;	/* D:BEA8 */
+extern WORD shipmx;	/* D:BEA6 */
+extern WORD shipmy;	/* D:BEA8 */
 extern WORD game_mark;	/* D:92D0 */
 
 VOID tv_get_pos(px, py)
@@ -28,15 +28,15 @@ WORD *px, *py;
 VOID tv_get_pos2(px, py)
 WORD *px, *py;
 {
-	*px = tv_x2;
-	*py = tv_y2;
+	*px = shipmx;
+	*py = shipmy;
 }
 
 VOID tv_set_pos2(x, y)
 WORD x, y;
 {
-	tv_x2 = x;
-	tv_y2 = y;
+	shipmx = x;
+	shipmy = y;
 }
 
 VOID tv_set_pos(x, y)
@@ -44,7 +44,7 @@ WORD x, y;
 {
 	tv_y = y <= 0 ? 0 : (y >= 0x47f ? 0x47f : y);
 	tv_x = x <= 0 ? 0 : (x >= 0x47f ? 0x47f : x);
-	if (tv_x2 != 0x480)
+	if (shipmx != 0x480)
 		tv_x++;
 	else
 		tv_x--;

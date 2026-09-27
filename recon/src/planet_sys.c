@@ -27,11 +27,11 @@ BYTE fuel_counter = 0;
 BYTE data_105d = 0;
 
 extern struct plrec *curplanet;		/* D:A1AC */
-extern UBYTE ship_shields_up;		/* D:AD21 */
+extern UBYTE shields_up;		/* D:AD21 */
 extern BYTE fuel_counter;		/* D:105C */
 extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
 extern WORD star_word_a1b0;		/* D:A1B0 */
-extern UBYTE gamestate[];		/* D:A1CC */
+extern UBYTE gsdata[];		/* D:A1CC */
 
 extern WORD min16(), max16(), rand();
 extern WORD cargo_hold_amount();
@@ -67,12 +67,12 @@ VOID ship_fuel_tick()
 {
 	if (!game_state_is_planet()) {
 		if (bridge_is_underway()) {
-			if (ship_shields_up) {
+			if (shields_up) {
 				if (cargo_hold_amount(1, 6))
 					ov1_01486(1);
 				else {
 					txt_printf("You are Out of Fuel!  The Shields have Gone Down!!\n");
-					ship_shields_up = 0;
+					shields_up = 0;
 					bridge_refresh_nav_menu2();
 				}
 			}
@@ -158,7 +158,7 @@ VOID planet_print_gravity()
 	WORD g, frac;
 
 	txt_printf("GRAVITY: ");
-	if (gamestate[sci_slot + 0x31] > rand(200)) {
+	if (gsdata[sci_slot + 0x31] > rand(200)) {
 		if (curplanet->pr_grav > 0x320) {
 			g = curplanet->pr_grav - 0x320;
 			g = lib_isqrt_word(g);

@@ -48,13 +48,13 @@ extern BYTE globe_draw();
 
 extern WORD viewx;		/* D:9FC8  view column (units of 0x30) */
 extern WORD viewy;		/* D:9FCA  view row (units of 0x18), 0..0x2f */
-extern WORD starseed;		/* D:9FCC  seed of the star field backdrop */
+extern WORD land_9fcc;		/* D:9FCC  seed of the star field backdrop */
 extern UBYTE *mapptr;		/* D:9FC4  the planet map being shown */
 extern WORD zoomtab[];		/* D:57B6  globe sizes per zoom step */
 extern WORD zoomsize;		/* D:5754  zoomtab[zoomstep] */
 extern WORD zoomstep;		/* D:5756 */
 extern WORD zoomalt;		/* D:5758  the altitude the zoom step comes from */
-extern BYTE nebula;		/* D:AD36  the backdrop colour flag */
+extern BYTE in_nebula;		/* D:AD36  the backdrop colour flag */
 
 VOID viewwin(x, y, px, py, pdx, pdy, pz, pw, pn)
 WORD x, y;
@@ -147,21 +147,21 @@ WORD x, y;
 			if (y < 0)
 				y += 0x480;
 			x = CLAMP(x - dx, 0, 0x47f);
-			if (nebula)
+			if (in_nebula)
 				fillmain(5);
 			else
 				fillmain(0);
-			starfield(starseed);
+			starfield(land_9fcc);
 		}
 	}
 	zoomstep = zoomfn(zoomalt);
 	zoomstep = CLAMP(zoomstep, 0, 10);
 	zoomsize = zoomtab[zoomstep];
-	if (nebula)
+	if (in_nebula)
 		fillmain(5);
 	else
 		fillmain(0);
-	starfield(starseed);
+	starfield(land_9fcc);
 	if (globe_draw(x / 0x30, y / 0x18, zoomsize))
 		scrflip();
 	viewy = y / 0x18;
@@ -203,13 +203,13 @@ BYTE redraw;
 	zoomstep = CLAMP(zoomstep, 0, 10);
 	zoomsize = zoomtab[zoomstep];
 	mapptr = map;
-	starseed = rnd();
+	land_9fcc = rnd();
 	if (redraw) {
-		if (nebula)
+		if (in_nebula)
 			fillmain(5);
 		else
 			fillmain(0);
-		starfield(starseed);
+		starfield(land_9fcc);
 	}
 }
 

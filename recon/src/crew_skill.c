@@ -16,8 +16,8 @@
  */
 #include "sf.h"
 
-extern UBYTE gamestate[];	/* D:A1CC */
-extern UBYTE ship_mode;		/* D:A1CD */
+extern UBYTE gsdata[];	/* D:A1CC */
+extern UBYTE gs_sub;		/* D:A1CD */
 extern WORD capt_slot;		/* D:A414 = gamestate+0x248: the captain's crew record */
 
 extern VOID Error(), txt_reset_line_count(), txt_printf(), game_state_set_word(), ov2_012d8();
@@ -28,15 +28,15 @@ UBYTE skill, station;
 {
 	switch (skill) {
 	case 1:
-		return gamestate[*(WORD *) &gamestate[station + 0x248] + 0x31];
+		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x31];
 	case 2:
-		return gamestate[*(WORD *) &gamestate[station + 0x248] + 0x32];
+		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x32];
 	case 3:
-		return gamestate[*(WORD *) &gamestate[station + 0x248] + 0x33];
+		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x33];
 	case 4:
-		return gamestate[*(WORD *) &gamestate[station + 0x248] + 0x34];
+		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x34];
 	case 5:
-		return gamestate[*(WORD *) &gamestate[station + 0x248] + 0x35];
+		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x35];
 	default:
 		Error("Invalid skill in heal-ov.c");
 	}
@@ -55,7 +55,7 @@ BYTE *pstation;
 	found = 0;
 	*pstation = 0;
 	for (i = 0; i <= 5; i++) {
-		if (gamestate[*(WORD *) &gamestate[off + 0x248] + 0x36] > 0) {
+		if (gsdata[*(WORD *) &gsdata[off + 0x248] + 0x36] > 0) {
 			sk = crew_get_skill(skill, off);
 			if (sk >= best) {
 				found = -1;
@@ -73,16 +73,16 @@ BYTE a, b;
 {
 	txt_reset_line_count();
 	txt_printf("%s has been replaced by %s.\n",
-	    game_state_ptr(*(WORD *) &gamestate[a + 0x248] + 0x22),
-	    game_state_ptr(*(WORD *) &gamestate[b + 0x248] + 0x22));
+	    game_state_ptr(*(WORD *) &gsdata[a + 0x248] + 0x22),
+	    game_state_ptr(*(WORD *) &gsdata[b + 0x248] + 0x22));
 }
 
 VOID crew_replace_officer(a, b)
 BYTE a, b;
 {
 	crew_announce_replacement(a, b);
-	game_state_set_word(a + 0x248, *(WORD *) &gamestate[b + 0x248]);
-	if (ship_mode == 5)
+	game_state_set_word(a + 0x248, *(WORD *) &gsdata[b + 0x248]);
+	if (gs_sub == 5)
 		ov2_012d8();
 }
 
@@ -94,7 +94,7 @@ BYTE crew_fill_vacant_posts()
 	flag = 0;
 	off = 2;
 	for (skill = 1; skill <= 5; skill++) {
-		if (gamestate[*(WORD *) &gamestate[off + 0x248] + 0x36] <= 0) {
+		if (gsdata[*(WORD *) &gsdata[off + 0x248] + 0x36] <= 0) {
 			if (crew_find_best(skill, &station))
 				crew_replace_officer(off, station);
 			else
@@ -102,7 +102,7 @@ BYTE crew_fill_vacant_posts()
 		}
 		off += 2;
 	}
-	if (gamestate[capt_slot + 0x36] <= 0 && !flag)
+	if (gsdata[capt_slot + 0x36] <= 0 && !flag)
 		crew_replace_officer(0, 2);
 	return flag;
 }

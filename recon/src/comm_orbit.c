@@ -15,14 +15,14 @@
 #include "sf.h"
 
 extern BYTE comm_state;			/* D:C367  0 start 1 waiting 2 run 3 done */
-extern WORD comm_timeout;		/* D:C368  time at which the pending question expires */
+extern WORD comm_c368;		/* D:C368  time at which the pending question expires */
 extern WORD (*comm_handler)();		/* D:1F7C  answer handler of the pending question */
 extern UBYTE comm_race;			/* D:C366 */
 extern BYTE reply_no;			/* D:9322 */
 extern BYTE reply_yes;			/* D:9323 */
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD orbit_number;		/* D:9326 */
-extern BYTE orbit_denied;		/* D:BC2B */
+extern BYTE comm_flag_bc2b;		/* D:BC2B */
 
 extern VOID ov1_07128(), ov1_073a0(), ov1_097be(), ov1_07330(), ov1_0709c(), ov1_073da(), sprintf();
 extern WORD game_01186(), rnd();
@@ -36,7 +36,7 @@ BYTE *text;
 	ov1_07128();
 	ov1_073a0(1);
 	ov1_097be(text);
-	comm_timeout = game_01186(-1) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
+	comm_c368 = game_01186(-1) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
 	comm_state = 1;
 }
 
@@ -46,7 +46,7 @@ WORD ans;
 	WORD r;
 
 	if (ans < 0)
-		r = game_01186(-1) > comm_timeout ? 2 : -1;
+		r = game_01186(-1) > comm_c368 ? 2 : -1;
 	else {
 		r = ans == 0 ? 1 : 0;
 		if (ans >= 2) {
@@ -96,10 +96,10 @@ WORD reply;
 		ov1_097be(buf);
 		ov1_0709c(-1);
 		if (!deny) {
-			orbit_denied = -1;
+			comm_flag_bc2b = -1;
 			ov1_0709c(-1);
 		} else {
-			orbit_denied = 0;
+			comm_flag_bc2b = 0;
 			ov1_07330(100);
 		}
 	} else {

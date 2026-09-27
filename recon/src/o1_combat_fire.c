@@ -17,13 +17,13 @@
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 
-extern BYTE flag_527C, flag_AD20, laser_deflect, flag_9FA0;
-extern UBYTE missile_class;
+extern BYTE flag_527C, weapons_armed, laser_deflect, flag_9FA0;
+extern UBYTE gs_missile;
 extern BYTE miss_off, laser_off;
 extern UBYTE laser_class;
 extern LONG next_move_time;
-extern BYTE cur_dir;
-extern UBYTE crewmem[];
+extern BYTE heading;
+extern UBYTE gsdata[];
 extern WORD crew_nav;
 extern WORD rnd(), game_033b4(), game_001e2();
 extern VOID game_02f9e(), ov1_01486(), msg_printf(), memset_n(), Error();
@@ -42,7 +42,7 @@ BYTE combat_aim_error()
 {
 	WORD e;
 
-	e = crewmem[crew_nav + 0x32];
+	e = gsdata[crew_nav + 0x32];
 	e = (250 - e) / 25;
 	e = rnd(e + 1);
 	e = rnd(2) ? e : -e;
@@ -56,11 +56,11 @@ VOID combat_player_fire()
 	WORD tx, ty;
 
 	r = -1;
-	mis = missile_class && !miss_off;
+	mis = gs_missile && !miss_off;
 	las = laser_class && !laser_off;
 	game_02f9e(0);
 	if (game_033b4(1, 6)) {
-		if (flag_AD20) {
+		if (weapons_armed) {
 			if (laser_flag)
 				return;
 			combat_acquire_target();
@@ -71,7 +71,7 @@ VOID combat_player_fire()
 				else if (mis && shot_count[1] < 10) {
 					tx = aliens[target_slot].al_x + combat_aim_error();
 					ty = aliens[target_slot].al_y + combat_aim_error();
-					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, 1, missile_class);
+					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, 1, gs_missile);
 					target_slot = -1;
 					fire_time = game_01186(-1);
 				} else if (las)
@@ -131,7 +131,7 @@ VOID enc_init_combat()
 	fire_flag = 0;
 	fire_time = game_01186(-1);
 	laser_deflect = game_033b4(2, 6);
-	ship_cloak = game_033b4(2, 10) && flag_AD20;
+	ship_cloak = game_033b4(2, 10) && weapons_armed;
 	if (ship_cloak)
 		msg_printf("Cloaking device now active.\n");
 }
@@ -177,5 +177,5 @@ WORD dir;
 	default:
 		Error("bad dir in enctrmove");
 	}
-	cur_dir = (dir & 7) ? dir & 7 : 8;
+	heading = (dir & 7) ? dir & 7 : 8;
 }

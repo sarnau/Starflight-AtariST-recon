@@ -27,16 +27,16 @@ WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
 /* D:524E 14 bytes - base damage per missile class (initialised) */
 WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
 
-extern UBYTE hull_hp, eng_hp, shld_hp, miss_hp, laser_hp, comm_hp, sens_hp;
-extern BYTE eng_off, shld_off, miss_off, laser_off, comm_off, sens_off;
-extern UBYTE crewmem[];
+extern UBYTE gs_armor_cond, eng_hp, gs_shield_cond, gs_missile_cond, gs_laser_cond, comm_hp, gs_sensor_cond;
+extern BYTE engine_off, shield_off, miss_off, laser_off, comm_off, sens_off;
+extern UBYTE gsdata[];
 extern WORD end_code;
 extern WORD laser_dmg_tab[], missile_dmg_tab[];
 extern WORD rnd(), max16(), game_026a8();
 extern BYTE game_07d0c();
 extern BYTE *game_06d08();
 extern UBYTE laser_class;
-extern BYTE flag_527A, flag_AD36;
+extern BYTE flag_527A, in_nebula;
 extern WORD alien_str;
 extern WORD min16();
 extern VOID enc_reduce_population(), comm_update_mood(), setshow();
@@ -50,7 +50,7 @@ WORD *pdmg;
 	dmg = rnd(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = hull_hp;
+	hp = gs_armor_cond;
 	if (dmg >= hp) {
 		msg_printf("SHIP DESTROYED!!!\n");
 		end_code = 5;
@@ -59,7 +59,7 @@ WORD *pdmg;
 		*pdmg = 0;
 		return;
 	} else {
-		hull_hp = hp - dmg;
+		gs_armor_cond = hp - dmg;
 		*pdmg -= dmg;
 	}
 }
@@ -80,9 +80,9 @@ WORD *pdmg;
 		msg_printf("Engines destroyed!\n");
 	}
 	eng_hp = hp - dmg;
-	if (!eng_off) {
+	if (!engine_off) {
 		if (rnd(100) >= hp - dmg) {
-			eng_off = -1;
+			engine_off = -1;
 			if (hp - dmg > 0)
 				msg_printf("Engines disabled!\n");
 		}
@@ -98,14 +98,14 @@ WORD *pdmg;
 	dmg = rnd(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = sens_hp;
+	hp = gs_sensor_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		msg_printf("Sensors destroyed!\n");
 	}
-	sens_hp = hp - dmg;
+	gs_sensor_cond = hp - dmg;
 	if (!sens_off) {
 		if (rnd(100) >= hp - dmg) {
 			sens_off = -1;
@@ -150,14 +150,14 @@ WORD *pdmg;
 	dmg = rnd(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = miss_hp;
+	hp = gs_missile_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		msg_printf("Missiles destroyed!\n");
 	}
-	miss_hp = hp - dmg;
+	gs_missile_cond = hp - dmg;
 	if (!miss_off) {
 		if (rnd(100) >= hp - dmg) {
 			miss_off = -1;
@@ -176,14 +176,14 @@ WORD *pdmg;
 	dmg = rnd(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = laser_hp;
+	hp = gs_laser_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		msg_printf("Lasers destroyed!\n");
 	}
-	laser_hp = hp - dmg;
+	gs_laser_cond = hp - dmg;
 	if (!laser_off) {
 		if (rnd(100) >= hp - dmg) {
 			laser_off = -1;
@@ -202,14 +202,14 @@ WORD *pdmg;
 	dmg = rnd(*pdmg) + 1;
 	dmg = max16(5, dmg);
 	*pdmg -= dmg;
-	for (i = 0; crewmem[i * 0x16 + 0x22]; i++) {
+	for (i = 0; gsdata[i * 0x16 + 0x22]; i++) {
 		if (rnd(100) < 0x45) {
 			n = i * 0x16 + 0x36;
 			wound = dmg / max16(1, game_026a8(i * 0x16, 7));
 			wound = max16(5, wound);
-			if (crewmem[n] <= wound) {
+			if (gsdata[n] <= wound) {
 				msg_printf("%s is dead!\n", game_06d08(i * 0x16 + 0x22));
-				crewmem[n] = 0;
+				gsdata[n] = 0;
 				if (game_07d0c()) {
 					msg_printf("\nCREW DECEASED!!\n");
 					end_code = 2;
@@ -218,7 +218,7 @@ WORD *pdmg;
 					return;
 				}
 			} else {
-				crewmem[n] = crewmem[n] - wound;
+				gsdata[n] = gsdata[n] - wound;
 				game_02142();
 				msg_printf("%s is wounded\n", game_06d08(i * 0x16 + 0x22));
 			}
@@ -234,17 +234,17 @@ WORD *pdmg;
 	dmg = rnd(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = shld_hp;
+	hp = gs_shield_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		msg_printf("Shields destroyed!\n");
 	}
-	shld_hp = hp - dmg;
-	if (!shld_off) {
+	gs_shield_cond = hp - dmg;
+	if (!shield_off) {
 		if (rnd(100) >= hp - dmg) {
-			shld_off = -1;
+			shield_off = -1;
 			if (hp - dmg > 0)
 				msg_printf("Shields disabled!\n");
 		}
@@ -285,8 +285,8 @@ BYTE div, slot;
 	game_02142();
 	if (!dmg)
 		msg_printf("Alien hit, but took no damage!!\n");
-	if (dmg >= aliens[slot].al_shield || !flag_527A || flag_AD36) {
-		if (flag_527A && !flag_AD36) {
+	if (dmg >= aliens[slot].al_shield || !flag_527A || in_nebula) {
+		if (flag_527A && !in_nebula) {
 			dmg -= aliens[slot].al_shield;
 			aliens[slot].al_shield = 0;
 		}

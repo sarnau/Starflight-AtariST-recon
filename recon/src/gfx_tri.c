@@ -18,7 +18,7 @@ struct pt {
 	WORD x, y;
 };
 
-extern WORD clip_bottom;	/* D:C374 */
+extern WORD clipbot;	/* D:C374 */
 
 VOID scalexy(), order_pair(), gfx_edge_trace(), drwline();
 WORD gfx_fill_scanlines(), min16(), max16();
@@ -103,7 +103,7 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 		}
 	}
 	ya = p[a].y;
-	if (ya < clip_bottom) {
+	if (ya < clipbot) {
 		yb = p[b].y;
 		yc = p[c].y;
 		pa = p + a;

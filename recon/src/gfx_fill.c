@@ -13,10 +13,10 @@
  */
 #include "sf.h"
 
-extern WORD clip_top;			/* D:C372 */
-extern WORD clip_bottom;		/* D:C374 */
-extern WORD clip_left;			/* D:C376 */
-extern WORD clip_right;			/* D:C378 */
+extern WORD cliptop;			/* D:C372 */
+extern WORD clipbot;		/* D:C374 */
+extern WORD cliplft;			/* D:C376 */
+extern WORD cliprgt;			/* D:C378 */
 
 extern VOID fillrec();
 extern VOID gfx_fill_span();
@@ -43,19 +43,19 @@ WORD color;
 {
 	if (mode == 0) {
 		while (i <= end) {
-			if (y >= clip_top) {
-				if (y < clip_bottom) {
-					if (clip_left > left[i])
-						left[i] = clip_left;
-					if (clip_right <= right[i])
-						right[i] = clip_right - 1;
+			if (y >= cliptop) {
+				if (y < clipbot) {
+					if (cliplft > left[i])
+						left[i] = cliplft;
+					if (cliprgt <= right[i])
+						right[i] = cliprgt - 1;
 					gfx_fill_span(left[i], right[i], y, color);
 					y++;
 					i++;
 				} else
 					break;
 			} else {
-				while (y < clip_top && i <= end) {
+				while (y < cliptop && i <= end) {
 					y++;
 					i++;
 				}
@@ -63,19 +63,19 @@ WORD color;
 		}
 	} else if (mode == -1) {
 		while (i <= end) {
-			if (y >= clip_top) {
-				if (y < clip_bottom) {
-					if (clip_left > left[i + off])
-						left[i + off] = clip_left;
-					if (clip_right <= right[i])
-						right[i] = clip_right - 1;
+			if (y >= cliptop) {
+				if (y < clipbot) {
+					if (cliplft > left[i + off])
+						left[i + off] = cliplft;
+					if (cliprgt <= right[i])
+						right[i] = cliprgt - 1;
 					gfx_fill_span(left[i + off], right[i], y, color);
 					y++;
 					i++;
 				} else
 					break;
 			} else {
-				while (y < clip_top && i <= end) {
+				while (y < cliptop && i <= end) {
 					y++;
 					i++;
 				}
@@ -83,19 +83,19 @@ WORD color;
 		}
 	} else {
 		while (i <= end) {
-			if (y >= clip_top) {
-				if (y < clip_bottom) {
-					if (clip_left > left[i])
-						left[i] = clip_left;
-					if (clip_right <= right[i + off])
-						right[i + off] = clip_right - 1;
+			if (y >= cliptop) {
+				if (y < clipbot) {
+					if (cliplft > left[i])
+						left[i] = cliplft;
+					if (cliprgt <= right[i + off])
+						right[i + off] = cliprgt - 1;
 					gfx_fill_span(left[i], right[i + off], y, color);
 					y++;
 					i++;
 				} else
 					break;
 			} else {
-				while (y < clip_top && i <= end) {
+				while (y < cliptop && i <= end) {
 					y++;
 					i++;
 				}

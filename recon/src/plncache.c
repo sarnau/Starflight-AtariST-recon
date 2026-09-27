@@ -28,7 +28,7 @@ struct acreorg {
 
 extern struct acreorg acreorg[];	/* D:9126 */
 extern struct dim dims[];		/* D:911A, per mode: acre extent */
-extern BYTE curmode;			/* D:C37E */
+extern BYTE viewmode;			/* D:C37E */
 extern BYTE *acrecache;			/* D:C37A */
 
 VOID Error(), acreblockw(), ov2_06162();
@@ -53,10 +53,10 @@ BYTE flag;
 	if (py < 0)
 		py -= 0x30;
 	y0 = py / 0x30 * 0x30;
-	if (py - y0 < dims[curmode].dh / 2)
+	if (py - y0 < dims[viewmode].dh / 2)
 		y0 -= 0x30;
 	x0 = px / 0x18 * 0x18;
-	if (px - x0 < dims[curmode].dw / 2)
+	if (px - x0 < dims[viewmode].dw / 2)
 		x0 -= 0x18;
 	if (x0 < 0)
 		x0 += 0x480;

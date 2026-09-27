@@ -10,7 +10,7 @@
  */
 #include "sf.h"
 
-extern UBYTE gs[];			/* D:A1CC */
+extern UBYTE gsdata[];			/* D:A1CC */
 extern VOID msg_printf(), prntat(), moupos(), unscale(), Tmouse(), game_087e8();
 extern WORD game_087f6(), strlen(), min16();
 extern BYTE mouflag();
@@ -28,7 +28,7 @@ VOID ship_heal_click_select()
 	msg_printf("Select Crew Member.\n");
 	sel = game_087f6() - 1;
 	for (i = 0; i <= 5; i++) {
-		name = game_06d08(*(WORD *) &gs[i * 2 + 0x248] + 0x22);
+		name = game_06d08(*(WORD *) &gsdata[i * 2 + 0x248] + 0x22);
 		lens[i] = min16(9, strlen(name));
 		for (j = 0; j < lens[i]; j++)
 			names[i][j] = name[j];

@@ -18,7 +18,7 @@ extern WORD land_nebula_color();
 extern VOID land_seg();
 extern UBYTE land_tab9[9][9];	/* D:575C */
 extern UBYTE land_row9[];	/* D:57AD */
-extern UBYTE *land_surf;	/* D:9FC4 the planet's surface bytes (48 x 24) */
+extern UBYTE *mapptr;	/* D:9FC4 the planet's surface bytes (48 x 24) */
 
 WORD land_zoom(alt)
 WORD alt;
@@ -44,7 +44,7 @@ WORD lat, lon, zoom;
 	zoom = CLAMP(zoom, 1, 25);
 	lat = CLAMP(lat, 0, 23);
 	lon = CLAMP(lon, 0, 47);
-	base = (LONG) (lat * 0x30) + lon + land_surf;
+	base = (LONG) (lat * 0x30) + lon + mapptr;
 	lat -= 11;
 	land_cursor_hide(-1);
 	for (k = 0; k < 4; k++) {

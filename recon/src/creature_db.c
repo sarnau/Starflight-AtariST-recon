@@ -35,7 +35,7 @@ BYTE data_105f = 0;
 extern UBYTE *creature_class_tab;	/* D:92D2 */
 extern UBYTE *creature_aux_tab;		/* D:92D6 */
 extern UBYTE *creature_species;		/* D:92DA */
-extern UBYTE *creature_area;		/* D:BEAA */
+extern UBYTE *desctext;		/* D:BEAA */
 extern BYTE *box_bitmap;		/* D:92DE */
 extern WORD *box_index;			/* D:92E2 */
 extern UBYTE *box_records;		/* D:92E6 */
@@ -73,8 +73,8 @@ VOID creature_db_init()
 	creature_class_tab = mem_arena_alloc(0, "dsinit base");
 	creature_aux_tab = creature_class_tab + 0xa8;
 	creature_species = creature_aux_tab + 0x48;
-	creature_area = creature_species + 0x382a;
-	box_bitmap = (BYTE *) (creature_area + 0x1f4);
+	desctext = creature_species + 0x382a;
+	box_bitmap = (BYTE *) (desctext + 0x1f4);
 	box_index = (WORD *) (box_bitmap + 0x24);
 	box_records = (UBYTE *) box_index + 0x242;
 	size = box_records + 0x2ee0 - creature_class_tab;

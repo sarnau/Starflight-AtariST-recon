@@ -22,7 +22,7 @@ extern WORD warprange;		/* D:A0B8 */
 extern WORD wleft, wright;	/* D:A0BA, D:A0BC  view rectangle in pixels */
 extern WORD wtop, wbot;		/* D:A0BE, D:A0C0 */
 extern WORD wcx, wcy;		/* D:A0C2, D:A0C4  its centre */
-extern BYTE nebula;		/* D:AD36 */
+extern BYTE in_nebula;		/* D:AD36 */
 
 extern WORD rnd();
 extern LONG timrd();
@@ -133,7 +133,7 @@ VOID warpfx()
 	LONG end;
 	WORD col;
 
-	col = nebula ? 5 : 0;
+	col = in_nebula ? 5 : 0;
 	Tmouse(0, 3);
 	setshow(0);
 	vidclear();

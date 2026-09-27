@@ -21,12 +21,12 @@
 #include "w7_gs.h"
 
 extern BYTE hidecoordsf;	/* D:BC40 */
-extern BYTE galx, galy;		/* D:A730 / A731 galaxy position */
-extern WORD shipsize;		/* D:A732 */
+extern BYTE gal_x, gal_y;		/* D:A730 / A731 galaxy position */
+extern WORD armor;		/* D:A732 */
 extern WORD curstate;		/* D:915A */
-extern LONG encptr;		/* D:BE98 */
-extern WORD encw1, encw2;	/* D:BE9C / BE9E */
-extern BYTE encbuf[];		/* D:BDCC */
+extern LONG encinst;		/* D:BE98 */
+extern WORD enc_cur_type, enc_cur_inst;	/* D:BE9C / BE9E */
+extern BYTE enctypes[];		/* D:BDCC */
 
 LONG gsgetl();
 VOID gssetl(), fillrec(), prntat(), fileproc();
@@ -58,7 +58,7 @@ BYTE v;
 VOID galcoords()
 {
 	if (!hidecoordsf)
-		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", (UBYTE) galy, (UBYTE) galx);
+		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", (UBYTE) gal_y, (UBYTE) gal_x);
 	else
 		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", rand(0xfb), rand(0xdd));
 }
@@ -70,7 +70,7 @@ WORD shipmass()
 	mass = 50;
 	if (gs_engine)
 		mass += 50;
-	n = (shipsize + 299) / 300;
+	n = (armor + 299) / 300;
 	mass += n * n * 9;
 	mass += (UBYTE) gs_pods * 10;
 	if (gs_missile)
@@ -99,15 +99,15 @@ BYTE isplanet()
 WORD encread(fh)
 WORD fh;
 {
-	if (Fread(fh, encbuf, 0xcc) != 0xcc)
+	if (Fread(fh, enctypes, 0xcc) != 0xcc)
 		return 0;
-	encptr = gsptr(0xcf6);
+	encinst = gsptr(0xcf6);
 	return -1;
 }
 
 VOID encload()
 {
 	fileproc('A', "encntrs.dat", 0, encread);
-	encw1 = -1;
-	encw2 = -1;
+	enc_cur_type = -1;
+	enc_cur_inst = -1;
 }

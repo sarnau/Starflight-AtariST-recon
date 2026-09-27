@@ -23,7 +23,7 @@ BYTE yesno = 0;
 BYTE data_0ca9 = 0;
 
 extern WORD twrow, twcol;	/* D:9164, D:9166 message window cursor */
-extern WORD twy0, twx0;		/* D:916C, D:916E window origin (in 4-unit steps) */
+extern WORD winy, winx;		/* D:916C, D:916E window origin (in 4-unit steps) */
 extern WORD prompty, promptx;	/* D:9266, D:9268 */
 extern BYTE yesno;		/* D:0CA8 last answer */
 
@@ -118,7 +118,7 @@ WORD args;
 	if (fmt)
 		txt_printf("%r", fmt, &args);
 	txt_reset_line_count();
-	prompt_pos(twrow * 4 + twy0, twcol * 4 + twx0);
+	prompt_pos(twrow * 4 + winy, twcol * 4 + winx);
 	r = yesno_input(0L);
 	if (r)
 		txt_printf(" Yes\n");

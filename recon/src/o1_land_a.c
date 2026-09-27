@@ -18,10 +18,10 @@
 #include "w12_planet.h"
 
 extern struct planet *curplanet;	/* D:A1AC */
-extern BYTE sh_in_nebula;		/* D:AD36 */
+extern BYTE in_nebula;		/* D:AD36 */
 extern WORD land_9fcc;			/* D:9FCC */
-extern UBYTE sh_planet;			/* D:AD25 */
-extern UBYTE ship_gx, ship_gy;		/* D:A730, D:A731 the ship's cell / system */
+extern UBYTE planet_orbit;			/* D:AD25 */
+extern UBYTE gal_x, gal_y;		/* D:A730, D:A731 the ship's cell / system */
 
 extern WORD game_076de(), game_07700(), game_033b4(), game_03158();
 extern BYTE land_computers_ok(), land_gravity_crushes(), kbd_stat(), mouflag(), game_0196a();
@@ -45,7 +45,7 @@ WORD land_atmosphere_color()
 
 WORD land_nebula_color()
 {
-	if (!sh_in_nebula)
+	if (!in_nebula)
 		return 0;
 	return 5;
 }
@@ -70,7 +70,7 @@ WORD type;
 			game_02142();
 			msg_printf("Emergency Locator Transmission:\n");
 			msg_printf("Starship ISS %s crashed ", game_08834());
-			msg_printf("on planet %d in system %d.\n", sh_planet, ship_gy, ship_gx);
+			msg_printf("on planet %d in system %d.\n", planet_orbit, gal_y, gal_x);
 			msg_printf("There were no survivors.\n");
 			lib_delay_loop(1000);
 		}

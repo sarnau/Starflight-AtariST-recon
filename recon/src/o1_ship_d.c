@@ -16,7 +16,7 @@
 /* D:5230 4 bytes */
 LONG heal_next = 0;
 
-extern UBYTE gs[];			/* D:A1CC */
+extern UBYTE gsdata[];			/* D:A1CC */
 extern WORD heal_target;		/* D:5216 */
 extern LONG heal_next;			/* D:5230 */
 extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
@@ -44,12 +44,12 @@ VOID ship_heal_screen()
 	txtprnt("HEAL");
 	txtfgbg(0, 1);
 	for (i = 0; i <= 5; i++) {
-		if (gs[*(WORD *) &gs[i * 2 + 0x248] + 0x36]) {
+		if (gsdata[*(WORD *) &gsdata[i * 2 + 0x248] + 0x36]) {
 			if (game_087f6() - 1 == i)
 				col = -1;
 			else
 				col = -2;
-			name = game_06d08(*(WORD *) &gs[i * 2 + 0x248] + 0x22);
+			name = game_06d08(*(WORD *) &gsdata[i * 2 + 0x248] + 0x22);
 			if (strlen(name) <= 9)
 				prntat(i * 4 + 0x1f4c, 0x2f08 - strlen(name) * 4, col, "%s:", name);
 			else {
@@ -58,7 +58,7 @@ VOID ship_heal_screen()
 				buf[9] = 0;
 				prntat(i * 4 + 0x1f4c, 0x2ee4, col, "%s:", buf);
 			}
-			eff = gs[*(WORD *) &gs[i * 2 + 0x248] + 0x36];
+			eff = gsdata[*(WORD *) &gsdata[i * 2 + 0x248] + 0x36];
 			if (eff == 100)
 				col = 5;
 			else if (eff >= 50)
@@ -85,8 +85,8 @@ VOID ship_heal_begin()
 	}
 	game_01cac();
 	who = game_087f6() - 1;
-	health = gs[*(WORD *) &gs[who * 2 + 0x248] + 0x36];
-	name = game_06d08(*(WORD *) &gs[who * 2 + 0x248] + 0x22);
+	health = gsdata[*(WORD *) &gsdata[who * 2 + 0x248] + 0x36];
+	name = game_06d08(*(WORD *) &gsdata[who * 2 + 0x248] + 0x22);
 	if (health >= 100) {
 		msg_printf("%s is not injured\n", name);
 		return;
@@ -95,7 +95,7 @@ VOID ship_heal_begin()
 		msg_printf("%s is dead\n", name);
 		return;
 	}
-	if (*(WORD *) &gs[heal_target * 2 + 0x246] == *(WORD *) &gs[who * 2 + 0x248])
+	if (*(WORD *) &gsdata[heal_target * 2 + 0x246] == *(WORD *) &gsdata[who * 2 + 0x248])
 		msg_printf("Already treating %s. \n", name);
 	else if (health < 100) {
 		msg_printf("Beginning treatment of %s\n", name);
@@ -109,16 +109,16 @@ VOID ship_heal_tick()
 	WORD off, amt, i, j;
 	BYTE *name;
 
-	amt = gs[doctor_off + 0x35];
+	amt = gsdata[doctor_off + 0x35];
 	amt = (amt + 0x19) * 2 / 50;
 	if (heal_target) {
-		off = *(WORD *) &gs[heal_target * 2 + 0x246] + 0x36;
-		name = game_06d08(*(WORD *) &gs[heal_target * 2 + 0x246] + 0x22);
-		if (gs[off]) {
-			gs[off] = gs[off] + amt;
+		off = *(WORD *) &gsdata[heal_target * 2 + 0x246] + 0x36;
+		name = game_06d08(*(WORD *) &gsdata[heal_target * 2 + 0x246] + 0x22);
+		if (gsdata[off]) {
+			gsdata[off] = gsdata[off] + amt;
 			msg_printf("Healing %s\n", name);
-			if (gs[off] >= 100) {
-				gs[off] = 100;
+			if (gsdata[off] >= 100) {
+				gsdata[off] = 100;
 				msg_printf("%s is healed\n", name);
 				heal_target = 0;
 			}
@@ -128,16 +128,16 @@ VOID ship_heal_tick()
 	for (i = 0; i <= 5; i++) {
 		if (heal_target - 1 == i)
 			continue;
-		for (j = 0; j < i && *(WORD *) &gs[i + i + 0x248] != *(WORD *) &gs[j + j + 0x248]; j++)
+		for (j = 0; j < i && *(WORD *) &gsdata[i + i + 0x248] != *(WORD *) &gsdata[j + j + 0x248]; j++)
 			;
 		if (j < i)
 			continue;
-		off = *(WORD *) &gs[i * 2 + 0x248] + 0x36;
-		if (gs[off] > 0 && gs[off] < 100) {
-			gs[off] = gs[off] + amt;
-			if (gs[off] >= 100) {
-				gs[off] = 100;
-				name = game_06d08(*(WORD *) &gs[i * 2 + 0x248] + 0x22);
+		off = *(WORD *) &gsdata[i * 2 + 0x248] + 0x36;
+		if (gsdata[off] > 0 && gsdata[off] < 100) {
+			gsdata[off] = gsdata[off] + amt;
+			if (gsdata[off] >= 100) {
+				gsdata[off] = 100;
+				name = game_06d08(*(WORD *) &gsdata[i * 2 + 0x248] + 0x22);
 				msg_printf("%s is healed\n", name);
 			}
 		}

@@ -15,7 +15,7 @@
  */
 #include "sf.h"
 
-extern BYTE *winbuf;			/* D:C37A */
+extern BYTE *acrecache;			/* D:C37A */
 extern BYTE scan_msg;			/* D:9147 */
 
 extern VOID Error(), memmove_src2dest(), setshow(), game_02142(), msg(), game_01b38();
@@ -33,8 +33,8 @@ WORD a, b;
 
 	if (a < 0 || a >= 4 || b < 0 || b >= 4)
 		Error("Invalid MoveAcre %d %d", a, b);
-	src = winbuf + ((a & 2 ? 0x900 : 0) + (a & 1 ? 0x18 : 0));
-	dst = winbuf + ((b & 2 ? 0x900 : 0) + (b & 1 ? 0x18 : 0));
+	src = acrecache + ((a & 2 ? 0x900 : 0) + (a & 1 ? 0x18 : 0));
+	dst = acrecache + ((b & 2 ? 0x900 : 0) + (b & 1 ? 0x18 : 0));
 	for (i = 0x30; --i >= 0;) {
 		memmove_src2dest(src, dst, 0x18);
 		dst += 0x30;
@@ -50,8 +50,8 @@ WORD a, b;
 
 	if (a < 0 || a >= 4 || b < 0 || b >= 4)
 		Error("Invalid Move2Acre %d %d", a, b);
-	dst = winbuf + (b & 2 ? 0x900 : 0);
-	src = winbuf + (a & 2 ? 0x900 : 0);
+	dst = acrecache + (b & 2 ? 0x900 : 0);
+	src = acrecache + (a & 2 ? 0x900 : 0);
 	memmove_src2dest(src, dst, 0x900);
 }
 

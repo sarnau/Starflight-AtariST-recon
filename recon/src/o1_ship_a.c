@@ -21,7 +21,7 @@ WORD repair_target = 0;
 /* D:5216 2 bytes */
 WORD heal_target = 0;
 
-extern UBYTE gs[];			/* D:A1CC ship game-state record */
+extern UBYTE gsdata[];			/* D:A1CC ship game-state record */
 extern WORD repair_target;		/* D:5214 */
 extern WORD heal_target;		/* D:5216 */
 extern VOID game_087e8();
@@ -39,7 +39,7 @@ BYTE ship_any_crew_injured()
 	WORD i;
 
 	for (i = 0x248; i <= 0x252; i += 2) {
-		if (gs[*(WORD *) (gs + i) + 0x36] < 100 && gs[*(WORD *) (gs + i) + 0x36] > 0)
+		if (gsdata[*(WORD *) (gsdata + i) + 0x36] < 100 && gsdata[*(WORD *) (gsdata + i) + 0x36] > 0)
 			return -1;
 	}
 	return 0;
@@ -50,7 +50,7 @@ BYTE ship_any_component_damaged()
 	WORD i;
 
 	for (i = 0; i <= 6; i++) {
-		if (gs[ship_component_eff_offset(i)] < 100 && gs[ship_component_eff_offset(i)] > 0)
+		if (gsdata[ship_component_eff_offset(i)] < 100 && gsdata[ship_component_eff_offset(i)] > 0)
 			return -1;
 	}
 	return 0;

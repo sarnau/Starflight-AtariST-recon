@@ -19,14 +19,14 @@
  */
 #include "sf.h"
 
-extern UBYTE gamestate[];	/* D:A1CC, 0x1C00 bytes */
+extern UBYTE gsdata[];	/* D:A1CC, 0x1C00 bytes */
 
 extern WORD Fread(), Fwrite(), min16(), max16();
 extern VOID memset(), movmem(), sprintf(), strcpy(), fileproc();
 
 VOID save_clear_state()
 {
-	memset(gamestate, 0x1c00, 0);
+	memset(gsdata, 0x1c00, 0);
 }
 
 VOID game_noop_hook_6bf6()
@@ -36,7 +36,7 @@ VOID game_noop_hook_6bf6()
 BYTE save_read_state_cb(fh)
 WORD fh;
 {
-	return Fread(fh, gamestate, 0x1c00) == 0x1c00 ? 1 : 0;
+	return Fread(fh, gsdata, 0x1c00) == 0x1c00 ? 1 : 0;
 }
 
 VOID save_load_game(slot)
@@ -54,7 +54,7 @@ WORD slot;
 BYTE save_write_state_cb(fh)
 WORD fh;
 {
-	return Fwrite(fh, gamestate, 0x1c00) == 0x1c00 ? 1 : 0;
+	return Fwrite(fh, gsdata, 0x1c00) == 0x1c00 ? 1 : 0;
 }
 
 VOID save_save_game(slot)
@@ -72,34 +72,34 @@ WORD slot;
 BYTE *game_state_ptr(off)
 WORD off;
 {
-	return (BYTE *) (gamestate + off);
+	return (BYTE *) (gsdata + off);
 }
 
 VOID game_state_set_string(off, max, s)
 WORD off, max;
 BYTE *s;
 {
-	movmem(s, gamestate + off, max);
-	gamestate[off + max - 1] = 0;
+	movmem(s, gsdata + off, max);
+	gsdata[off + max - 1] = 0;
 }
 
 LONG game_state_get_long(off)
 WORD off;
 {
-	return *(LONG *) (gamestate + off);
+	return *(LONG *) (gsdata + off);
 }
 
 VOID game_state_set_long(off, v)
 WORD off;
 LONG v;
 {
-	*(LONG *) (gamestate + off) = v;
+	*(LONG *) (gsdata + off) = v;
 }
 
 VOID game_state_set_word(off, v)
 WORD off, v;
 {
-	*(WORD *) (gamestate + off) = v;
+	*(WORD *) (gsdata + off) = v;
 }
 
 WORD game_state_bit_test(off, bit)
@@ -109,7 +109,7 @@ WORD off, bit;
 		off += bit >> 3;
 		bit &= 7;
 	}
-	return gamestate[off] & (1 << bit);
+	return gsdata[off] & (1 << bit);
 }
 
 VOID game_state_bit_set(off, bit)
@@ -119,7 +119,7 @@ WORD off, bit;
 		off += bit >> 3;
 		bit &= 7;
 	}
-	gamestate[off] |= 1 << bit;
+	gsdata[off] |= 1 << bit;
 }
 
 VOID game_state_bit_clear(off, bit)
@@ -129,12 +129,12 @@ WORD off, bit;
 		off += bit >> 3;
 		bit &= 7;
 	}
-	gamestate[off] &= ~(1 << bit);
+	gsdata[off] &= ~(1 << bit);
 }
 
 VOID game_state_byte_add(off, delta)
 WORD off, delta;
 {
-	delta += gamestate[off] & 0xff;
-	gamestate[off] = min16(0xff, max16(0, delta));
+	delta += gsdata[off] & 0xff;
+	gsdata[off] = min16(0xff, max16(0, delta));
 }

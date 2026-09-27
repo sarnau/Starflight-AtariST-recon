@@ -20,11 +20,11 @@
 
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
-extern struct eslot eslots[];		/* D:D0AA */
-extern struct vessel vessels[];		/* D:D302 */
+extern struct eslot aliens[];		/* D:D0AA */
+extern struct vessel vtypes[];		/* D:D302 */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
-extern WORD enc_nalien;			/* D:D35A */
+extern WORD nalien;			/* D:D35A */
 extern WORD enc_to_spawn;		/* D:5274 */
 extern VOID enc_size_class_range(), enc_create_ship(), game_02142(), msg_printf(), enc_get_flags();
 extern WORD min16();
@@ -45,26 +45,26 @@ BYTE enc_spawn_ships()
 	enc_to_spawn = min16(max, min - pop);
 	enc_get_flags(&f80, &f40, &f20, &f10);
 	if (f10)
-		tbl = &vessels[3];
+		tbl = &vtypes[3];
 	else if (f40)
-		tbl = &vessels[2];
+		tbl = &vtypes[2];
 	else if (f80)
-		tbl = &vessels[1];
+		tbl = &vtypes[1];
 	else
-		tbl = &vessels[0];
-	for (s = enc_nalien + 1; s <= enc_nalien + enc_to_spawn - save && s < 25; s++)
+		tbl = &vtypes[0];
+	for (s = nalien + 1; s <= nalien + enc_to_spawn - save && s < 25; s++)
 		enc_create_ship(s, tbl, -1);
-	enc_nalien += enc_to_spawn - save;
+	nalien += enc_to_spawn - save;
 	if (s >= 25) {
 		s = 1;
 		n = 1;
-		for (; n <= enc_nalien - 24 && s < 25; s++) {
-			if (eslots[s].es_hp <= 0) {
+		for (; n <= nalien - 24 && s < 25; s++) {
+			if (aliens[s].es_hp <= 0) {
 				enc_create_ship(s, tbl, -1);
 				n++;
 			}
 		}
-		enc_nalien = 24;
+		nalien = 24;
 	}
 	return (enc_to_spawn > save) ? 1 : 0;
 }

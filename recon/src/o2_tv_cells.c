@@ -24,7 +24,7 @@
 extern UBYTE gal_x;			/* D:A730 */
 extern UBYTE gal_y;			/* D:A731 */
 extern UBYTE planet_orbit;			/* D:AD25 */
-extern WORD gs_date;			/* D:A46A  game day count: date of a picked up specimen, quantity of a picked up message */
+extern WORD game_time;			/* D:A46A  game day count: date of a picked up specimen, quantity of a picked up message */
 WORD curx;				/* D:A144  cursor cell from the mouse */
 WORD cury;				/* D:A146 */
 WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
@@ -62,7 +62,7 @@ WORD y, x;
 					q->f3 = gal_y;
 					q->f2 = gal_x;
 					q->f4 = planet_orbit;
-					q->f8 = gs_date;
+					q->f8 = game_time;
 					q->f5 = acre & 0xff;
 					q->f7 = ((acre & 0x300) >> 2) | x;
 					q->f6 = ((acre & 0x400) >> 3) | y;
@@ -76,7 +76,7 @@ WORD y, x;
 				if (t != 5) {
 					if (t == 4)
 						t = 3;
-					cargo_add(t, (BYTE) p->ao_kind, t == 3 ? gs_date : p->ao_w4);
+					cargo_add(t, (BYTE) p->ao_kind, t == 3 ? game_time : p->ao_w4);
 					if (p->ao_type == 9) {
 						cargo_get_cursor(&q2);
 						q2->fa = (p->ao_w4 & 0xff) * 10;

@@ -17,13 +17,13 @@ extern VOID cm_penalty(), cm_pct_calc(), cm_46b0(), f0709c();
 
 extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */
-extern BYTE ship_shields_up;	/* D:AD21 */
-extern BYTE ship_weapons_armed;	/* D:AD20 */
+extern BYTE shields_up;	/* D:AD21 */
+extern BYTE weapons_armed;	/* D:AD20 */
 extern WORD cm_seen_a;		/* D:5270 */
 extern WORD cm_seen_b;		/* D:5272 */
-extern WORD cm_d3a0;
+extern WORD player_word;
 extern WORD cm_d3a4;
-extern WORD cm_d3a6;
+extern WORD comm_d3a6;
 extern WORD cm_d3a8;
 extern BYTE cm_d3f6, cm_d3f7, cm_d3fb;
 extern BYTE cm_d527c;
@@ -31,21 +31,21 @@ extern WORD cm_tbl_a[], cm_tbl_b[];	/* D:55BA, D:55CA */
 
 VOID cm_react()
 {
-	if (!cm_shield_warned && ship_shields_up) {
+	if (!cm_shield_warned && shields_up) {
 		cm_penalty(5);
 		cm_shield_warned = -1;
 	}
-	if (!cm_weapon_warned && ship_weapons_armed) {
+	if (!cm_weapon_warned && weapons_armed) {
 		cm_penalty(10);
 		cm_weapon_warned = -1;
 	} else if (cm_phase == 1 && !(cm_seen_a & cm_seen_b) && cm_seen_a) {
 		cm_penalty(cm_8934());
 		cm_seen_b |= cm_seen_a;
-	} else if (cm_d3a0 == 13) {
-		cm_penalty(cm_8934() / (BYTE) cm_d3a6);
-		cm_d3a0 = 0;
+	} else if (player_word == 13) {
+		cm_penalty(cm_8934() / (BYTE) comm_d3a6);
+		player_word = 0;
 	} else if (cm_d3a4 && cm_d3f6 == -1) {
-		cm_penalty(cm_8934() / cm_d3a6 / 2);
+		cm_penalty(cm_8934() / comm_d3a6 / 2);
 		cm_d3f6 = 0;
 	} else if (cm_d3f7) {
 		cm_penalty(cm_8934());

@@ -21,8 +21,8 @@
 #include "sf.h"
 
 extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin3.c */
-extern BYTE gsblock[];		/* D:A1CC the saved-game block */
-extern WORD curdate;		/* D:A46A game date */
+extern BYTE gsdata[];		/* D:A1CC the saved-game block */
+extern WORD game_time;		/* D:A46A game date */
 extern WORD enddate;		/* D:AEC0 second date word (Endurium price) */
 
 
@@ -39,9 +39,9 @@ WORD crew_race_of(idx)
 WORD idx;
 {
 	if (idx >= 0x248)
-		idx = (UBYTE) gsblock[*(WORD *) &gsblock[idx] + 0x37];
+		idx = (UBYTE) gsdata[*(WORD *) &gsdata[idx] + 0x37];
 	else if (idx > 5)
-		idx = (UBYTE) gsblock[idx + 0x37];
+		idx = (UBYTE) gsdata[idx + 0x37];
 	return idx;
 }
 
@@ -126,7 +126,7 @@ WORD item, kind;
 	WORD d, e;
 
 	if (item == 6 && kind == 0) {
-		d = curdate;
+		d = game_time;
 		e = enddate;
 		if (d >= 0x86) {
 			if (e >= 0x86)

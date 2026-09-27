@@ -24,10 +24,10 @@ struct acreorg {
 
 extern struct acreorg acretab[];	/* D:9120  origin (cells) of each acre cache slot */
 extern BYTE acreflag;			/* D:5946  the block is allocated */
-extern BYTE acreview;			/* D:C37E  view/zoom mode */
-extern BYTE acrenew;			/* D:D422 */
+extern BYTE viewmode;			/* D:C37E  view/zoom mode */
+extern BYTE marker_hidden;			/* D:D422 */
 extern WORD acrex, acrey;		/* D:D424, D:D426 */
-extern LONG acrebuf;			/* D:C37A  the allocated block */
+extern LONG acrecache;			/* D:C37A  the allocated block */
 extern LONG memget();
 extern VOID memput(), scalexy();
 
@@ -38,17 +38,17 @@ WORD acresready()
 
 VOID acresinit()
 {
-	acreview = 0;
-	acrenew = 0;
-	scalexy(acretab[acreview].ao_x + 0x1f40, acretab[acreview].ao_y + 0x1f40, &acrey, &acrex);
+	viewmode = 0;
+	marker_hidden = 0;
+	scalexy(acretab[viewmode].ao_x + 0x1f40, acretab[viewmode].ao_y + 0x1f40, &acrey, &acrex);
 	acrey /= 4;
 	acrex /= 4;
-	acrebuf = memget(0x2418, "InitAcres");
+	acrecache = memget(0x2418, "InitAcres");
 	acreflag = -1;
 }
 
 VOID acresfini()
 {
-	memput(acrebuf, "Finiacres");
+	memput(acrecache, "Finiacres");
 	acreflag = 0;
 }

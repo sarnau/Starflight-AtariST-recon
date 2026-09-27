@@ -15,7 +15,7 @@ extern BYTE flag_527B, flag_527C;
 extern WORD mood;
 extern struct arec *comm_alien;
 extern WORD end_code;
-extern UBYTE crewmem[];
+extern UBYTE gsdata[];
 extern WORD crew_nav;
 extern WORD rnd(), ov1_027b8(), ov1_10db8();
 extern BYTE ov1_070aa();
@@ -83,5 +83,5 @@ VOID combat_acquire_target()
 
 WORD combat_fn_6ab0_o1()
 {
-	return rnd(250 - crewmem[crew_nav + 0x32]) / 50 * (rnd(2) ? -1 : 1);
+	return rnd(250 - gsdata[crew_nav + 0x32]) / 50 * (rnd(2) ? -1 : 1);
 }

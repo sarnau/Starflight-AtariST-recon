@@ -20,8 +20,8 @@
 
 extern struct plrec *curplanet;		/* D:A1AC */
 extern WORD game_time;			/* D:A46A */
-extern WORD star_flare_time;		/* D:AEC0 */
-extern BYTE star_known;			/* D:AD37 */
+extern WORD enddate;		/* D:AEC0 */
+extern BYTE gs_dock;			/* D:AD37 */
 extern VOID game_01cac(), msg_printf(), game_01f14(), game_02142(), game_02062(), game_0782e();
 extern BYTE game_08f86();
 extern WORD game_0735a(), ov1_0f6a4();
@@ -142,7 +142,7 @@ BYTE color;
 	WORD now, left;
 
 	left = (now = game_0735a()) - game_time;
-	if (now > star_flare_time)
+	if (now > enddate)
 		game_01f14(color, "\tState:\tStable\n");
 	else if (left <= 0)
 		game_01f14(color, "\tState:\tStable (POST-FLARE)\n");
@@ -163,7 +163,7 @@ BYTE color;
 	scan_print_spectral_class(color, ov1_0f6a4());
 	game_01f14(color, "\tEcosphere: ");
 	scan_print_ecosphere_orbits(color, ov1_0f6a4());
-	if (star_known)
+	if (gs_dock)
 		scan_print_star_stability(color);
 }
 

@@ -10,10 +10,10 @@
  */
 #include "sf.h"
 
-extern UBYTE ship_mode;		/* D:A1CD */
-extern UBYTE galx;		/* D:A730 */
-extern UBYTE galy;		/* D:A731 */
-extern UBYTE stardate_ad23;	/* D:AD23 (printed as the day/time part of the date) */
+extern UBYTE gs_sub;		/* D:A1CD */
+extern UBYTE gal_x;		/* D:A730 */
+extern UBYTE gal_y;		/* D:A731 */
+extern UBYTE clock_hour;	/* D:AD23 (printed as the day/time part of the date) */
 
 extern BYTE scrback();
 extern LONG timrd();
@@ -69,11 +69,11 @@ VOID sys_star_flare_kills_ship()
 	sys_flare_flash();
 	gfx_fill_main_area(0);
 	panelfill(0);
-	if (ship_mode == 2 || ship_mode == 4)
+	if (gs_sub == 2 || gs_sub == 4)
 		game_set_var_1066(6);
-	txt_printf("Star System %d %d Flared on Stardate", galy, galx);
+	txt_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
 	game_date_decode(-1, &x, &y, &z);
-	txt_printf(" %02d.%02d-%02d-%04d.\n", z, stardate_ad23, y, x);
+	txt_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
 	txt_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(0x10));
 	txt_more_prompt();
 	game_set_over_reason(1);

@@ -19,7 +19,7 @@
  */
 #include "sf.h"
 
-extern UBYTE starx, stary;	/* D:A730, D:A731 */
+extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 */
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor;		/* D:A0D4 */
 extern WORD planets[8];		/* D:A0D6 */
@@ -31,12 +31,12 @@ extern WORD shipx, shipy;	/* D:A126, D:A128 */
 extern BYTE shipdirty;		/* D:A12A */
 extern BYTE sysredraw;		/* D:A12B */
 extern WORD shipcx, shipcy;	/* D:A12C, D:A12E */
-extern UBYTE shipdir;		/* D:AD24 */
-extern UBYTE shipplan;		/* D:AD25 */
+extern UBYTE heading;		/* D:AD24 */
+extern UBYTE planet_orbit;		/* D:AD25 */
 extern WORD savex, savey;	/* D:AD26, D:AD28 */
 extern WORD visit1, visit2, visit3;	/* D:AD38, D:AD3A, D:AD3C */
 extern UBYTE visplan1, visplan2, visplan3;	/* D:AD3E, D:AD3F, D:AD40 */
-extern BYTE nebula;		/* D:AD36 */
+extern BYTE in_nebula;		/* D:AD36 */
 
 extern VOID starfirst(), starnext(), planfirst(), sysparam(), memset_n(), Error();
 extern BYTE starmore();
@@ -57,12 +57,12 @@ VOID sysload()
 	UBYTE *rec;
 	WORD sx, sy, e, n, key;
 
-	sx = starx;
-	sy = stary;
+	sx = gal_x;
+	sy = gal_y;
 	for (starfirst(&rec, &p4, &e, &n); starmore(&rec, &p4, &e, &n) && (rec[0] != sx || rec[1] != sy); starnext(&rec, &p4, &e, &n))
 		;
 	startile = startileof(rec);
-	if (nebula)
+	if (in_nebula)
 		skycolor = 5;
 	else
 		skycolor = 0;
@@ -78,7 +78,7 @@ VOID sysload()
 		planets[visplan2 - 1] = 0;
 	if (key == visit3)
 		planets[visplan3 - 1] = 0;
-	sysparam(0x320 - (stary << 2));
+	sysparam(0x320 - (gal_y << 2));
 }
 
 VOID sysinit(dir)
@@ -103,7 +103,7 @@ WORD dir;
 	encinit();
 	switch (dir) {
 	case 10:
-		k = shipplan - 1;
+		k = planet_orbit - 1;
 		shipx = orbx[k] * 0x2d + 0x14;
 		shipy = orby[k] * 0x2d + 0x28;
 		break;
@@ -204,7 +204,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if (encdue() && encounter(starx, stary, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, dice(2, 12))) {
+	if (encdue() && encounter(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, dice(2, 12))) {
 		msgshow(show, "Scanners Indicate Unidentified Object!\n");
 		encstart();
 		encmode(show);
@@ -236,7 +236,7 @@ BYTE full, show;
 				if (ax > -0x48 && ax < 0x48 && ay > -0x3c && ay < 0x3c)
 					drawtile(ay + 0x1f64, ax + 0x1f68, 0xfb4, 0xfb8, planets[i]);
 			}
-		Tdim(0x1f64, 0x1f68, 2, shipdir + 1);
+		Tdim(0x1f64, 0x1f68, 2, heading + 1);
 		sysredraw = 0;
 		scrnoclip();
 	}
@@ -253,7 +253,7 @@ WORD dir;
 
 	sysredraw = -1;
 	shipdirty = -1;
-	shipdir = dir;
+	heading = dir;
 	if (dir == 2 || dir == 1 || dir == 3)
 		shipx += 0x30;
 	if (dir == 6 || dir == 7 || dir == 5)

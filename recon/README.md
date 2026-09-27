@@ -14,7 +14,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
 | Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that own them. The uninitialised variables are still declared by one generated object (`bssmaster`, in original order) — moving that declaration into the owning sources changes the linker's allocation order and was shown unsafe |
 | Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table is now empty (from 1,381 entries): every function, variable and uninitialised variable is spelled canonically in the source itself (`tools/funcsweep.py`, each batch verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
-| Headers | one per subsystem, no longer one per worker: `gs.h` (the saved-game block), `bridge.h`, `comm.h` (the alien conversation), `enc.h` (the encounter), `planet.h` (star, planet and acre-object records), `creature.h`, `cargo.h`, `hyper.h`, `artifact.h`, `dlgitem.h`. Where several workers had reconstructed the same record, it is one struct: named by the strongest evidence (name tables the code prints through, the game's own messages), the other readings kept in the comments, and a byte read with both signednesses cast at the reads that need the other one; each merge checked module by module against the previous assembly |
+| Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
 
 ## Setup
@@ -51,7 +51,9 @@ module structure (see below).
    strings for game code), with the Ghidra name in the header comment.
 2. **Write `recon/src/<module>.c`** (K&R C). Declare externals locally (`extern`, function return types matter: `BYTE f()` gives `tst.b d0`,
    `WORD f()` gives `tst.w d0`, `LONG` gives `tst.l`). Put a header comment with the original address range, the functions and their
-   Ghidra names, and how you know what you know. Shared basics: `recon/include/sf.h` (`BYTE`, `WORD`, `LONG`, `VOID`, ...).
+   Ghidra names, and how you know what you know. Shared basics: `recon/include/sf.h` (`BYTE`, `WORD`, `LONG`, `VOID`, ...). If the
+   module belongs to a subsystem that has a header (see [Headers](#headers)), include it and declare locally only what it lacks: a
+   global or record the header already declares is never declared a second time, or with another type.
 3. **Add a row** to your manifest: `module,src,unit,start,end,cflags` — `unit` is `C` (hunk 0) or `O0`/`O1`/`O2`, `start`/`end` are
    hex offsets in that unit covering the whole module including inline data after the last function.
 4. **Verify:** `python3 recon/tools/verify.py <module>`; `--show <module>` prints original and rebuilt disassembly side by side with the
@@ -83,14 +85,38 @@ order are the same; Omega's source ports with mostly cosmetic changes (types `BY
 `python3 recon/tools/omega_map.py` prints which Omega module lines up with which Starflight address range. Starflight-specific
 differences (for example `getmous` returns `WORD`, `txtgray` is a `BYTE`) are found by the verifier.
 
+## Headers
+
+One header per subsystem, in `recon/src/`; each module includes the one for its subsystem (the basic types come from
+`recon/include/sf.h`):
+
+| header | what it declares | users |
+|---|---|---|
+| `gs.h` | the saved-game block (GS, D:A1CC, 0x1C00 bytes): every field the linker knows by name, in offset order, and the accessor / offset macros for the rest | resident game code, the Starport (O0), the Bridge |
+| `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct acreobj` (an object of an acre), `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
+| `bridge.h` | the Bridge: functions it calls, overlay entries, its globals, the command menu records (includes `gs.h`) | `bridge_*.c` |
+| `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state | the O1 conversation code, the resident dialogue scripts |
+| `enc.h` | the encounter: ship slots (`struct alien`, and `struct ship` for the same slots seen from D:D0AC), vessel types, encounter records, shots | O1 encounter and combat |
+| `creature.h` | `struct species`, the ecology's zone records (includes `planet.h`) | O2 creatures and ecology |
+| `hyper.h` | hyperspace: nebulae, flux gates, the map state (includes `planet.h`, `gs.h`) | `o1_hyper_*.c` |
+| `cargo.h` | the cargo inventories and the record cursor | cargo engine, cargo / trade UI |
+| `dlgitem.h` | the dialog toolkit's item, messages, tags and flags (as Omega's `dialog.h`) | the dialog toolkit, dialog users |
+| `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
+
+They replace the headers each worker had written for its own modules. Where several workers had reconstructed the same record, it is
+one struct now: fields named by the strongest evidence (a name table the code prints through, the game's own messages, the globals a
+field is compared with), the other readings kept in the comments. A byte some code reads signed and other code unsigned has the type
+most reads use, and the other reads cast it (a cast compiles exactly like a field of that type). Every merge was checked module by
+module (the compiler's assembly unchanged) and by the relink.
+
 ## Layout
 
 ```
 recon/README.md          this file
 recon/setup.sh           one-time toolchain setup
 recon/modules.csv        manifest of verified/in-progress modules       (+ modules.d/*.csv: one manifest per worker)
-recon/src/               reconstructed source   (.c K&R C for Aztec, .a68 hand-written assembly)
-recon/include/           shared headers (sf.h)
+recon/src/               reconstructed source   (.c K&R C for Aztec, .a68 hand-written assembly) and the subsystem headers (*.h)
+recon/include/           sf.h (the basic types)
 recon/tools/             az, vamos_run.py, verify.py, orig.py, omega_map.py, setup_aztec.py
 recon/aztec36/  .venv/  work/     generated, not committed
 ```

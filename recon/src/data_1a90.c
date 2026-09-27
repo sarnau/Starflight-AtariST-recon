@@ -4,7 +4,19 @@
  */
 #include "sf.h"
 
+struct rec_1b20 { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1bb4 { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1c0a { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1cca { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1d2a { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1d7e { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1dda { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1e38 { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1e7c { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1efa { BYTE *s0; LONG v1; VOID (*f2)(); };
+struct rec_1f40 { BYTE *s0; LONG v1; VOID (*f2)(); };
 extern VOID bridge_cmd_abort_landing(), bridge_cmd_analysis(), bridge_cmd_arm_weapon(), bridge_cmd_bridge(), bridge_cmd_cargo(), bridge_cmd_descend(), bridge_cmd_disarm_weapon(), bridge_cmd_disembark(), bridge_cmd_fire_weapon(), bridge_cmd_land(), bridge_cmd_launch(), bridge_cmd_leave_orbit(), bridge_cmd_log_planet(), bridge_cmd_lower_shield(), bridge_cmd_raise_shield(), bridge_cmd_select_site(), bridge_cmd_sensors(), bridge_cmd_ships_log(), bridge_cmd_starmap(), bridge_cmd_status(), bridge_station_captain(), bridge_station_comm(), bridge_station_doctor(), bridge_station_engineer(), bridge_station_navigator(), bridge_station_science(), comm_answer_no(), comm_answer_terminate(), comm_answer_yes(), comm_cmd_distress(), comm_cmd_hail(), comm_cmd_posture(), comm_cmd_question(), comm_cmd_respond(), comm_cmd_statement(), comm_cmd_terminate(), comm_posture_friendly(), comm_posture_hostile(), comm_posture_obsequious(), comm_topic_ancients(), comm_topic_general_info(), comm_topic_old_empire(), comm_topic_other_races(), comm_topic_themselves(), ship_heal_begin(), ship_heal_click_select(), ship_heal_select_next(), ship_heal_select_prev(), ship_repair_begin(), ship_repair_click_select(), ship_repair_select_next(), ship_repair_select_prev();
+extern BYTE data_1a90[];
 
 /* D:1B1A 2 bytes */
 BYTE menu_crew[2] = { 6, 0 };

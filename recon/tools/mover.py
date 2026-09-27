@@ -302,8 +302,13 @@ def apply(res, only=None):
                 # an explicit alignment pad in front of a word-aligned item is produced by the compiler itself
                 nxt = blocks[i + 1][3] if i + 1 < n else ''
                 if size2 == 1 and D2 & 1 and text2.strip().endswith('= 0;') and re.match(r'^(WORD|UWORD|LONG|ULONG|struct|BYTE \*|VOID \()', nxt):
-                    push(('skip',))
-                    break
+                    powner = eff[i - 1] if i and eff else owner        # the byte ends the data of the object in front of the aligned item
+                    nowner = r['next'] if spill else (r['owners'][i + 1] if i + 1 < n else None)
+                    if powner == nowner:
+                        push(('skip',))
+                        break
+                    if powner != owner and str(srcof.get(powner, '')).endswith('.c'):
+                        owner, src = powner, srcof[powner]
                 side = 'top' if (owner == r['next'] or owner not in r['hasblob']) else 'bottom'
                 used = any(owner in r['refs'].get(d, ()) for d in range(D2, D2 + size2))
                 if side == 'bottom' and used and not os.environ.get('MOVER_FORWARD'):
@@ -514,7 +519,12 @@ def do_apply(res):
             body = '\n\n'.join(c + '\n' + t for D, sz, c, t in keepblocks)
             head = open(os.path.join(SRC, dm + '.c')).read().split('#include "sf.h"')[0]
             fn = [e for e in externs if any(re.search(r'\b%s\b' % f, body) for f in re.findall(r'(\w+)\(\)', e))]
-            open(os.path.join(SRC, dm + '.c'), 'w').write(head + '#include "sf.h"\n\n' + '\n'.join(fn) + ('\n\n' if fn else '') + body + '\n')
+            sl = [l for sn, l in structs.items() if re.search(r'\b%s\b' % sn, body)]                          # the record types the remaining items use
+            defined = set(re.findall(r'(?m)^(?:struct \w+ |[A-Z]+ \**)(\w+)', body))
+            for tg in dict.fromkeys(re.findall(r'\(BYTE \*\) (\w+)', body)):                                # pointers to items that moved away
+                if tg not in defined:
+                    fn.append('extern BYTE %s[];' % tg)
+            open(os.path.join(SRC, dm + '.c'), 'w').write(head + '#include "sf.h"\n\n' + '\n'.join(sl) + ('\n' if sl else '') + '\n'.join(fn) + ('\n\n' if fn or sl else '') + body + '\n')
             keep.append(r)
         elif dm in res:
             os.remove(os.path.join(SRC, dm + '.c'))
@@ -545,7 +555,9 @@ def relink_ok():
     import subprocess
     env = {k: v for k, v in os.environ.items() if k not in ('RELINK_NOGEN', 'RELINK_NODATA')}   # the analysis modules set them in-process
     r = subprocess.run(['sh', os.path.join(RECON, 'relink.sh')], capture_output=True, text=True, env=env)
-    return 'IDENTICAL to the original' in r.stdout and r.stdout.count('IDENTICAL to the original') == 4 and 'differ' not in r.stdout.split('total differing')[-1], r.stdout
+    gaps = re.search(r'gaps (\d+) gap bytes (\d+)', r.stdout)
+    clean = bool(gaps) and gaps.group(2) == '0'                          # no generated data left
+    return clean and r.stdout.count('IDENTICAL to the original') == 4 and 'differ' not in r.stdout.split('total differing')[-1], r.stdout
 
 
 if __name__ == '__main__':

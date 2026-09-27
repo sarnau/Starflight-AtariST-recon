@@ -17,6 +17,9 @@
 /* D:5212 1 bytes */
 BYTE enc_move_delay = 0;
 
+/* D:5213 1 bytes */
+BYTE enc_move_phase = 0;
+
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
 extern WORD enc_cur_type;		/* D:BE9C */

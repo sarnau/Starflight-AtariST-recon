@@ -1,7 +1,9 @@
 ; syscall.a68 - the GEMDOS / BIOS / XBIOS trap wrappers (Aztec library idiom, cf. Omega's _trap).
 ; STARFLT.AGO hunk 0, C:0x5A..0xAE.  The caller's return address, d2 and a2 are kept in three data words while
 ; the trap runs (the trap handlers clobber d2/a2 and the stack layout is arguments-on-stack only).
-; D:0C6C trapa2, D:0C70 trapd2, D:0C74 trapret (shared by the three wrappers).
+; D:0C6C trapa2, D:0C70 trapd2, D:0C74 trapret (shared by the three wrappers): the storage is `_trapa2`/`_trapd2`/
+; `_trapret` in init.a68 (the same original object as the ST entry point, see the comment there); it is reached here
+; through the fixed a4-relative offsets below, not by symbol, matching the original library idiom.
 	public	_gemdos,_bios,_xbios
 trapa2	equ	-$7392
 trapd2	equ	-$738e

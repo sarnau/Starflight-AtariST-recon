@@ -69,7 +69,9 @@ data of a module, the definitions sit at the top of the file, before the first u
   the owner declares (`extern WORD x[][10]` → a two-dimensional table, `extern BYTE *p` → a null pointer, `struct menu` → the merged
   6-byte record, function tables with the owner's return type), and moves them: `mover.py --plan` shows the owners, `--auto` moves
   one data module at a time and keeps a move only if the relink is byte-identical **and** no generated gap object is needed.
-  Assembly owners (`init.a68`: the loader variables) get `dc.l/dc.w/dc.b` definitions in their `dseg` block.
+  Assembly owners (`init.a68`: the loader variables, plus the three register-save slots `syscall.a68`'s trap wrappers
+  reach through fixed a4-relative offsets — the same original object, named to match rather than left as `_data_0c6c`)
+  get `dc.l/dc.w/dc.b` definitions in their `dseg` block.
 
 What the relink had to learn on the way (all verified by the identical result):
 

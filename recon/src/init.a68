@@ -15,10 +15,19 @@
 	public	_main
 	dseg
 	public	_ldr_sp,_ldr_a6,_ldr_basepage,_ldr_freemem,_ldr_hunktab,_ldr_fh
-;  D:0C6C 12 bytes - saved a2 of the gemdos/bios/xbios wrappers (syscall.a68)
-	public	_data_0c6c
-_data_0c6c
-	dc.l	0,0,0
+;  D:0C6C 12 bytes - register-save slots for the gemdos/bios/xbios trap wrappers (syscall.a68); this is the same
+;  original object as the entry point above (both sit in the data of the first module of the link), so its data comes
+;  right in front of the loader-argument globals here.  syscall.a68 reaches these three longs through fixed a4-relative
+;  offsets (a4 = data+0x7FFE, `_geta4` below) rather than by symbol -- trapa2 = D:0C6C-0x7FFE = -$7392, trapd2 =
+;  D:0C70-0x7FFE = -$738E, trapret = D:0C74-0x7FFE = -$738A -- matching the Aztec library idiom of that file. A layout
+;  change here would move these slots and is caught immediately by relink.sh's byte-for-byte comparison.
+	public	_trapa2,_trapd2,_trapret
+_trapa2
+	dc.l	0
+_trapd2
+	dc.l	0
+_trapret
+	dc.l	0
 ;  D:0C78 4 bytes
 	public	_ldr_sp
 _ldr_sp

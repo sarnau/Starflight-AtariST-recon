@@ -155,6 +155,21 @@ skips a canonical target that names an offset into another item (`_thrynn_msg_ar
 to substitute. Applied together (611 function names, 34 more data names, none of them requiring the header question above since
 none needed it), the relink stays byte-identical; `aliases.json` is down to 496 entries, essentially all of them header-declared.
 
+**Header-declared function names (retried properly, still unsafe).** `codenames.py --auto-headers` reuses `bssnames.py`'s
+`verify_header_renames()` unchanged (it is generic over what "declared" and "canonical" mean) with the function-name equivalent
+of the earlier static checks: a candidate needs `extern TYPE name();` for the same spelling in a shared header, every module
+wanting a rename for it agreeing on the same target function, and every *other* includer's own compiled calls under that literal
+name (checked against `refs.json`, not just textual presence) already resolving to that same function. 86 candidates passed every
+static check — none of them the `gs_post`/`capt_slot` array-vs-scalar shape (that was specific to data); the concern here was
+purely the `relink.py dummies` placeholder-merging failure mode already root-caused for BSS names, which applies just the same to
+an undefined function name (`bsr` to a still-unresolved symbol gets exactly the same one-placeholder-per-distinct-name treatment
+as an unresolved data reference). Run against the tree, verifying each with a full relink exactly as before: of the 86, **52 were
+tried before the run was stopped by request, all 52 reverted, 0 kept** — the same failure, every time, as the 39/39 for BSS names.
+The remaining 34 were not tried, but there is no reason to expect a different outcome: nothing distinguishes them from the 52
+already checked, and the mechanism that keeps failing (a header-shared spelling is, by definition, independently referenced by
+more than one module, which is exactly what triggers the dummy-merge) applies equally to all 86. Header-declared names — data or
+function — are being left aliased; `codenames.py --plan-headers` still lists the candidates for reference.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

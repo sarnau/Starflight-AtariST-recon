@@ -57,6 +57,84 @@ def code_alias_only(alias, defc):
     return out
 
 
+def header_candidates(alias, defc, rows):
+    """-> {(header_path, lname): (cname, [c_file_paths using it])} for a function name forward-declared (only) in a shared
+    header, where every module that needs a rename for it wants the SAME target, and every OTHER includer's own compiled calls
+    under that literal name (verified against refs.json, not just textual presence) resolve to that same function too. Still
+    not sufficient on its own -- see `bssnames.header_candidates` and the "Header-declared names" finding in RELINK.md -- every
+    candidate here still has to survive a full relink to be kept."""
+    refs = json.load(open(os.path.join(relink.BUILD, 'symmap', 'refs.json')))
+    src_module = {r['src']: mm for mm, r in rows.items() if r['src'].endswith('.c')}
+    wanted = {}
+    for m, d in sorted(alias.items()):
+        r = rows.get(m)
+        if not r or not r['src'].endswith('.c'):
+            continue
+        own_path = os.path.join(SRC, r['src'])
+        own_text = bssnames.uncommented(open(own_path).read())
+        for local, canonical in sorted(d.items()):
+            cname = strip(canonical)
+            lname = strip(local)
+            if lname == cname or declares_call(lname, own_text):
+                continue
+            files = bssnames.file_list(r['src'])
+            hit = [p for p, t in files[1:] if declares_call(lname, bssnames.uncommented(t))]
+            for p in hit:
+                wanted.setdefault((p, lname), {}).setdefault(cname, []).append(m)
+
+    out = {}
+    for (hp, lname), targets in wanted.items():
+        if len(targets) > 1:
+            continue
+        cname = next(iter(targets))
+        users = []
+        ok = True
+        for cf in bssnames.all_c_files():
+            files = bssnames.file_list(cf)
+            if not any(p == hp for p, t in files):
+                continue
+            cpath, ctext = files[0]
+            ctext = bssnames.uncommented(ctext)
+            if not re.search(r'\b%s\b' % re.escape(lname), ctext):
+                continue
+            mm = src_module.get(cf)
+            seen = {defc.get((x['target'][1], x['target'][2] - x['add'])) for x in refs.get(mm, {}).get('refs', ())
+                    if x['base'] and x['base'] == ['G', '_' + lname] and x['target'][0] == 'F'} if mm else set()
+            if seen and seen != {'_' + cname}:
+                ok = False
+                break
+            users.append(cpath)
+        if ok and users:
+            out[(hp, lname)] = (cname, users)
+    return out
+
+
+def plan_headers():
+    """the header-declared candidates, filtered by the same local-shadow-risk and target-already-exists checks as plan()."""
+    with contextlib.redirect_stdout(io.StringIO()):
+        st = prep.main()
+        an = symmap.analyse()
+    rows = relink.rows()
+    alias = code_alias_only(st['alias'], an['defc'])
+    candidates = header_candidates(alias, an['defc'], rows)
+    final, skipped = {}, []
+    for (hp, lname), (cname, users) in candidates.items():
+        bad = False
+        for p in [hp] + users:
+            text = bssnames.uncommented(open(p).read())
+            if bssnames.local_risk(lname, text):
+                skipped.append(('?', lname, cname, 'also looks like a local variable or parameter in %s' % os.path.basename(p)))
+                bad = True
+                break
+            if re.search(r'\b%s\b' % re.escape(cname), re.sub(r'\b%s\b' % re.escape(lname), '', text)):
+                skipped.append(('?', lname, cname, 'the target spelling already exists in %s' % os.path.basename(p)))
+                bad = True
+                break
+        if not bad:
+            final[(hp, lname)] = (cname, users)
+    return final, skipped
+
+
 def plan():
     """-> (file_renames: {path: {lname: cname}}, skipped: [(module, lname, cname, reason)])"""
     with contextlib.redirect_stdout(io.StringIO()):
@@ -125,3 +203,16 @@ if __name__ == '__main__':
         apply(file_renames)
         print('renamed in %d files (%d identifiers), %d skipped' %
               (len(file_renames), sum(len(d) for d in file_renames.values()), len(skipped)))
+    if '--plan-headers' in sys.argv:
+        final, skipped = plan_headers()
+        for (hp, lname), (cname, users) in sorted(final.items()):
+            print('%s: %s -> %s  (%d files)' % (os.path.relpath(hp, relink.RECON), lname, cname, len(users) + 1))
+        if skipped:
+            print('skipped (%d):' % len(skipped))
+            for m, lname, cname, why in skipped:
+                print('   %s -> %s : %s' % (lname, cname, why))
+    if '--auto-headers' in sys.argv:
+        final, skipped = plan_headers()
+        print('%d candidates, %d pre-filtered as unsafe' % (len(final), len(skipped)))
+        kept, reverted = bssnames.verify_header_renames(final)
+        print('kept %d, reverted %d' % (len(kept), len(reverted)))

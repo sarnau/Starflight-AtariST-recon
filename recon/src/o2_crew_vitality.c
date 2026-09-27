@@ -9,7 +9,7 @@
  *   O2:1276  crew_get_vitality_slot                                                                                  (crew_get_vitality_slot)
  *   O2:12A8  crew_get_name_slot                                                                                      (crew_get_name_slot)
  *   O2:12D8  crew_draw_vitality_panel  ENTRY: name and vitality of the six crew members                              (crew_draw_vitality_panel)
- *   O2:1380  nullproc                  empty                                                                         (tv_fn_1380_o2)
+ *   O2:1380  nullproc_o2               empty                                                                         (tv_fn_1380_o2)
  * crew_get_name_slot -> crew_draw_vitality_panel is a bsr.b: one source file.
  */
 #include "sf.h"
@@ -64,6 +64,6 @@ VOID crew_draw_vitality_panel()
 	}
 }
 
-VOID nullproc()
+VOID nullproc_o2()
 {
 }

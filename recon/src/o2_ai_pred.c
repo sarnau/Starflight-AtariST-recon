@@ -4,7 +4,7 @@
  * Original: O02.OVL (hunk 5) code offsets 0x8F8A..0x965C (1746 bytes, 51 functions, three inline strings).
  * The current creature is described by curobj (D:A15E, its acre object) and cursp (D:A162, its species record), its cell
  * by crr / crc (D:A158 / D:A15A), the terrain vehicle by tvr / tvc (D:A156 / D:A154), the last shot target by shotr / shotc
- * (D:A150 / D:A152); tvshot (D:80E2) says a shot was fired this turn, tvlaser (D:80E3) that it was the laser (else stunner).
+ * (D:A150 / D:A152); tvshot_ai (D:80E2) says a shot was fired this turn, tvlaser (D:80E3) that it was the laser (else stunner).
  * Species niche bytes are read unsigned here (moveq #0 / move.b), hence the casts.
  *
  *   O2:08F8A  creature_species_count_get   O2:08F96 tv_shot_fired_get   O2:08FA4 tv_shot_fired_clear
@@ -23,7 +23,7 @@ extern struct acreobj *curobj;
 extern struct species *cursp;
 extern WORD tvc, tvr, crr, crc, shotr, shotc;
 extern WORD nspecies;
-BYTE tvshot = 0;			/* D:80E2 a shot was fired */
+BYTE tvshot_ai = 0;			/* D:80E2 a shot was fired */
 BYTE tvlaser = 0;			/* D:80E3 it was the laser (else the stunner) */
 
 WORD rand(), abs(), max(), min(), stricmp();
@@ -36,12 +36,12 @@ WORD creature_species_count_get()
 
 BYTE tv_shot_fired_get()
 {
-	return tvshot;
+	return tvshot_ai;
 }
 
 VOID tv_shot_fired_clear()
 {
-	tvshot = 0;
+	tvshot_ai = 0;
 }
 
 VOID tv_set_target_cell(c, r)
@@ -54,7 +54,7 @@ WORD c, r;
 VOID tv_set_shot_flags(w)
 BYTE w;
 {
-	tvshot = -1;
+	tvshot_ai = -1;
 	if (w)
 		tvlaser = 0;
 	else
@@ -111,12 +111,12 @@ BYTE creature_within3_of_tv()
 
 BYTE tv_shot_is_laser()
 {
-	return (tvlaser && tvshot);
+	return (tvlaser && tvshot_ai);
 }
 
 BYTE tv_shot_is_stunner()
 {
-	return (!tvlaser && tvshot);
+	return (!tvlaser && tvshot_ai);
 }
 
 BYTE creature_species_dumb()

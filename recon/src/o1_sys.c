@@ -9,7 +9,7 @@
  *   O1:0F6A4  startileget  the tile of the current star                                          (Ghidra: sys_get_star_tile)
  *   O1:0F6B0  sysload      find the star record, its tile and the planet tiles; a planet that another star's record
  *                          (D:AD38..AD3C) marks as visited is blanked                             (sys_load_star_planets)
- *   O1:0F87C  sysinit      place the planets on random orbit positions and the ship by entry direction (1..8, 10 planet
+ *   O1:0F87C  sysinit_o1   place the planets on random orbit positions and the ship by entry direction (1..8, 10 planet
  *                          number, 11 saved position); "illegal dir in system init"                (sys_init)
  *   O1:0FAE0  sysdraw      sysdraw(full, show): the whole view (star, orbits, planets, ship marker) or the ship only  (sys_draw)
  *   O1:0FD54  systick      one tick of system flight: encounter check ("Scanners Indicate Unidentified Object!"), the
@@ -21,7 +21,7 @@
 
 extern UBYTE gal_x, gal_y;	/* D:A730, D:A731 */
 extern WORD startile;		/* D:A0D2 */
-extern WORD skycolor;		/* D:A0D4 */
+extern WORD skycolor_var;		/* D:A0D4 */
 extern WORD planets[8];		/* D:A0D6 */
 extern WORD orbx[8];		/* D:A0E6 */
 extern WORD orby[8];		/* D:A0F6 */
@@ -63,9 +63,9 @@ VOID sysload()
 		;
 	startile = hyper_star_tile(rec);
 	if (in_nebula)
-		skycolor = 5;
+		skycolor_var = 5;
 	else
-		skycolor = 0;
+		skycolor_var = 0;
 	memset(planets, 0x10, 0);
 	if (n < 1)
 		hyper_star_next_planet(&rec, &p4, &e, &n);
@@ -81,7 +81,7 @@ VOID sysload()
 	game_set_mark_12d2(0x320 - (gal_y << 2));
 }
 
-VOID sysinit(dir)
+VOID sysinit_o1(dir)
 WORD dir;
 {
 	WORD i, a, b, c, r, d, k;
@@ -162,7 +162,7 @@ BYTE full, show;
 	}
 	if (full) {
 		setclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
-		fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, skycolor);
+		fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, skycolor_var);
 		a = 0x2f08;
 		b = 0x1f54;
 		gfx_ellipse_v(b, a, 3, 3, startile);
@@ -212,7 +212,7 @@ BYTE full, show;
 	}
 	if (full || sysredraw) {
 		mainview_clip();
-		mainview_fill(skycolor);
+		mainview_fill(skycolor_var);
 		ax = shipx / 0x48;
 		ay = shipy / 0x3c;
 		for (i = 0; i < 2; i++)

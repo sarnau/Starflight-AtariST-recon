@@ -5,7 +5,7 @@
  *
  * Original: O02.OVL, O2:0x215A..0x23EC (658 bytes).  bsr.b calls inside the module (oceans -> surface_color, terrain -> volcanic,
  * atmosphere / hydrosphere -> print_indexed_str, planet_describe -> hydrosphere / terrain_header) prove one file.
- * Data (D:xxxx): surfcolor 6144, sandcolor 6158, oceancolor 61F2, snowcolor 6258, lifeword 630E, tempname 63A0;
+ * Data (D:xxxx): surfcolor 6144, sandcolor 6158, oceancolor 61F2, snowcolor 6258, lifeword 630E, tempname_planet 63A0;
  * gasname (D:0D04) is the resident table of atmosphere / hydrosphere class names.
  *
  *   O2:215A  planet_desc_surface_color   surface colour (with atmosphere) + sand colour                    (Ghidra: planet_desc_surface_color)
@@ -113,14 +113,14 @@ VOID planet_desc_weather()
 	weather_print_conditions();
 }
 
-char *tempname[] = { "subfreezing", "arctic", "temperate", "tropical", "searing", "furnace" };
+char *tempname_planet[] = { "subfreezing", "arctic", "temperate", "tropical", "searing", "furnace" };
 
 VOID planet_desc_temperature()
 {
 	BYTE *rec;
 
 	rec = creature_class_aux_ptr(planet_lat_zone());
-	tw_printf("TEMPERATURE: %s\n", tempname[rec[10]]);
+	tw_printf("TEMPERATURE: %s\n", tempname_planet[rec[10]]);
 }
 
 VOID planet_desc_gravity()

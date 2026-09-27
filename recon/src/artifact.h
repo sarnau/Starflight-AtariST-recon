@@ -7,9 +7,9 @@ struct artrec {
 	UBYTE ar_x;		/* +1  */
 	UBYTE ar_y;		/* +2  */
 	UBYTE ar_sub;		/* +3  */
-	BYTE ar_d;		/* +4  */
+	BYTE ar_obj_y;		/* +4  */
 	BYTE ar_flags;		/* +5  bit 6 = high bit of the +3 key (0x100), low 6 bits = an output value */
 	BYTE ar_type;		/* +6  */
-	BYTE ar_e;		/* +7  */
+	BYTE ar_obj_kind;		/* +7  */
 };
 #endif

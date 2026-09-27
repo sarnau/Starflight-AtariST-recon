@@ -23,8 +23,8 @@ struct species *s;
 
 	strcpy(desctext, "");
 	strcat(desctext, s->sp_name);
-	if (s->sp_a2 && *s->sp_a2)
-		desc_append_part(desctext, s->sp_a2);
+	if (s->sp_body_colour && *s->sp_body_colour)
+		desc_append_part(desctext, s->sp_body_colour);
 	desc_append_separator(desctext);
 	if (!s->sp_body || !*s->sp_body) {
 		if (!(stricmp(s->sp_shape, " bilateral") && niche_test(s->sp_niche)))

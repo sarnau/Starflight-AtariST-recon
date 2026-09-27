@@ -25,7 +25,7 @@ VOID enc_alien_ai_step()
 
 	action = -1;
 	fire_flag = (flag || fire_flag) && mood >= 8;
-	b1 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_0e;
+	b1 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	b2 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_laser;
 	b3 = 0;
 	b4 = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();

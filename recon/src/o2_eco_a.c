@@ -45,14 +45,14 @@ VOID eco_reset_levels()
 
 	for (lev = 0; lev <= 5; lev++) {
 		z = creature_class_ptr(lev);
-		z->zl_fa = 0;
+		z->zl_has_carpet = 0;
 		for (i = 0; i <= 7; i++) {
 			z->zl_slot[i] = 0;
 			z->zl_cnt[i] = 0;
 		}
 		z->zl_nspec = 0;
-		z->zl_tot10 = 0;
-		z->zl_tot11 = 0;
+		z->zl_producers_left = 0;
+		z->zl_consumers_left = 0;
 		z->zl_tote = 0;
 		z->zl_totf = 0;
 	}
@@ -83,10 +83,10 @@ struct zenv *a;
 struct zlife *b;
 {
 	if (a->ze_cap > rand2(100)) {
-		b->zl_fc = -1;
+		b->zl_has_herbivores = -1;
 		return -1;
 	}
-	b->zl_fc = 0;
+	b->zl_has_herbivores = 0;
 	return 0;
 }
 
@@ -95,9 +95,9 @@ struct zenv *a;
 struct zlife *b;
 {
 	if (a->ze_cap > rand2(100))
-		b->zl_fd = -1;
+		b->zl_has_carnivores = -1;
 	else
-		b->zl_fd = 0;
+		b->zl_has_carnivores = 0;
 }
 
 VOID eco_roll_flags_ab(a, b)
@@ -125,8 +125,8 @@ struct zlife *b;
 		fa = -1;
 		fb = -1;
 	}
-	b->zl_fa = fa;
-	b->zl_fb = fb;
+	b->zl_has_carpet = fa;
+	b->zl_has_producers = fb;
 }
 
 VOID eco_roll_flags_all(n)
@@ -278,13 +278,13 @@ struct zlife *z;
 	BYTE r;
 
 	r = 0;
-	if (z->zl_fa)
+	if (z->zl_has_carpet)
 		r |= 1;
-	if (z->zl_fb)
+	if (z->zl_has_producers)
 		r |= 2;
-	if (z->zl_fc)
+	if (z->zl_has_herbivores)
 		r |= 4;
-	if (z->zl_fd)
+	if (z->zl_has_carnivores)
 		r |= 8;
 	return r;
 }

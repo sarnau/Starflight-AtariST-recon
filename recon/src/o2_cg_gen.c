@@ -11,22 +11,22 @@
  * data hunk (proved by tools/w18_datacheck.py: a module boundary after an odd-sized pool shows as a pad byte), and bsr.b joins
  * part_builds -> part_build and stat_34 / stat_33 -> calc_stat.
  *
- *   O2:438C  creature_gen_size_class    size class from the planet temperature word: sp_37 = 1..13, sp_3e = build word  (Ghidra: creature_gen_size_class)
+ *   O2:438C  creature_gen_size_class    size class from the planet temperature word: sp_volume = 1..13, sp_body_build = build word  (Ghidra: creature_gen_size_class)
  *   O2:4422  creature_gen_part_build    (part, &out): a random build word for a part that exists and is not " tail"  (creature_gen_part_size_adj)
  *   O2:445E  creature_gen_part_builds   the build words of the three parts (+0x18 -> +0x52, +0x14 -> +0x6A, +0x22 -> +0x9A) (creature_gen_part_sizes)
- *   O2:44A0  creature_gen_aggression    sp_36 by niche (2 4 6 8 10 12 14); Error "aggrlev: niche %d" otherwise   (creature_gen_aggression)
+ *   O2:44A0  creature_gen_aggression    sp_aggression by niche (2 4 6 8 10 12 14); Error "aggrlev: niche %d" otherwise   (creature_gen_aggression)
  *   O2:45A4  creature_calc_stat         (rand(85) + size * 18 + aggression / 2) / 3                          (creature_calc_stat)
- *   O2:45EE  creature_gen_stat_34       sp_34 = calc_stat                                                    (creature_gen_stat_34)
- *   O2:4606  creature_gen_stat_33       sp_33 = calc_stat                                                    (creature_gen_stat_33)
- *   O2:461E  creature_gen_float_rating  sp_32 = 5 floating / 10 other movement word / 0 none                 (creature_gen_float_rating)
+ *   O2:45EE  creature_gen_stat_34       sp_hit_points = calc_stat                                                    (creature_gen_stat_34)
+ *   O2:4606  creature_gen_stat_33       sp_stamina = calc_stat                                                    (creature_gen_stat_33)
+ *   O2:461E  creature_gen_float_rating  sp_air_rating = 5 floating / 10 other movement word / 0 none                 (creature_gen_float_rating)
  *   O2:4668  creature_icon_radial_sph   icon 12 / 13 / 14 by limb count sp_2e (0, 1, more)                   (creature_icon_radial_sph)
  *   O2:4690  creature_icon_irregular    16 with limbs, else 15                                               (creature_icon_irregular)
  *   O2:46A8  creature_icon_bilateral    0..5 from the size and a coin toss                                   (creature_icon_bilateral)
  *   O2:4704  creature_icon_elongated    6 / 7 without limbs (" elongated" build), 8..11 by limbs             (creature_icon_elongated)
- *   O2:476C  creature_gen_icon          sp_38 by shape word (radial, spherical / amorphous, irregular / niche & 3 / else) (creature_gen_icon)
+ *   O2:476C  creature_gen_icon          sp_icon by shape word (radial, spherical / amorphous, irregular / niche & 3 / else) (creature_gen_icon)
  *   O2:4828  creature_is_colour_word     the word is one of " red" " orange" " yellow" " violet" " green" " blue" " purple" (Ghidra: creature_is_colour_word)
  *   O2:48B4  creature_gen_colour_words   (colour, &shade): a random shade word for a basic colour, else ""   (creature_gen_colour_words)
- *   O2:4934  creature_gen_body_colour    body colour: random index in [sp_0d, sp_0e] -> sp_a2 (+ shade sp_a6) (creature_gen_body_colour)
+ *   O2:4934  creature_gen_body_colour    body colour: random index in [sp_0d, sp_0e] -> sp_body_colour (+ shade sp_body_shade) (creature_gen_body_colour)
  *   O2:499A  creature_gen_part_colour    colour and shade of one part if it exists, else "" and ""             (creature_gen_part_colour)
  *   O2:49E6  creature_gen_part_colours   one random colour index for the four parts (+0x1C +0x22 +0x18 +0x14)  (creature_gen_part_colours)
  * Icon numbers: 0..5 bilateral by size, 6..11 elongated by limb count, 12..14 radial / spherical, 15 / 16 irregular / amorphous.
@@ -61,8 +61,8 @@ struct species *sp;
 	b = a;
 	size = rand(13 - b) + b;
 	size = max(min(size, 12), 0);
-	sp->sp_3e = cg_buildword[size];
-	sp->sp_37 = size;
+	sp->sp_body_build = cg_buildword[size];
+	sp->sp_volume = size;
 	return size;
 }
 
@@ -77,9 +77,9 @@ BYTE **out;
 VOID creature_gen_part_builds(sp)
 struct species *sp;
 {
-	creature_gen_part_build(sp->sp_head, &sp->sp_52);
-	creature_gen_part_build(sp->sp_weapon, &sp->sp_6a);
-	creature_gen_part_build(sp->sp_limb, &sp->sp_9a);
+	creature_gen_part_build(sp->sp_head, &sp->sp_head_build);
+	creature_gen_part_build(sp->sp_weapon, &sp->sp_weapon_build);
+	creature_gen_part_build(sp->sp_limb, &sp->sp_limb_build);
 }
 
 VOID creature_gen_aggression(sp)
@@ -87,25 +87,25 @@ struct species *sp;
 {
 	switch ((UBYTE) sp->sp_niche) {
 	case 2:
-		sp->sp_36 = rand(16);
+		sp->sp_aggression = rand(16);
 		break;
 	case 4:
-		sp->sp_36 = rand(30) + 16;
+		sp->sp_aggression = rand(30) + 16;
 		break;
 	case 6:
-		sp->sp_36 = rand(16);
+		sp->sp_aggression = rand(16);
 		break;
 	case 8:
-		sp->sp_36 = rand(54) + 46;
+		sp->sp_aggression = rand(54) + 46;
 		break;
 	case 10:
-		sp->sp_36 = rand(14) + 32;
+		sp->sp_aggression = rand(14) + 32;
 		break;
 	case 12:
-		sp->sp_36 = rand(54) + 46;
+		sp->sp_aggression = rand(54) + 46;
 		break;
 	case 14:
-		sp->sp_36 = rand(30) + 16;
+		sp->sp_aggression = rand(30) + 16;
 		break;
 	default:
 		Error("aggrlev: niche %d", (UBYTE) sp->sp_niche);
@@ -117,20 +117,20 @@ struct species *sp;
 {
 	UBYTE n;
 
-	n = rand(0x55) + sp->sp_size * 18 + (sp->sp_36 >> 1);
+	n = rand(0x55) + sp->sp_size * 18 + (sp->sp_aggression >> 1);
 	return n / 3;
 }
 
 VOID creature_gen_stat_34(sp)
 struct species *sp;
 {
-	sp->sp_34 = creature_calc_stat(sp);
+	sp->sp_hit_points = creature_calc_stat(sp);
 }
 
 VOID creature_gen_stat_33(sp)
 struct species *sp;
 {
-	sp->sp_33 = creature_calc_stat(sp);
+	sp->sp_stamina = creature_calc_stat(sp);
 }
 
 VOID creature_gen_float_rating(sp)
@@ -138,11 +138,11 @@ struct species *sp;
 {
 	if (*sp->sp_flying) {
 		if (stricmp(sp->sp_flying, " floating"))
-			sp->sp_32 = 5;
+			sp->sp_air_rating = 5;
 		else
-			sp->sp_32 = 10;
+			sp->sp_air_rating = 10;
 	} else
-		sp->sp_32 = 0;
+		sp->sp_air_rating = 0;
 }
 
 WORD creature_icon_radial_sph(sp)
@@ -180,7 +180,7 @@ WORD creature_icon_elongated(sp)
 struct species *sp;
 {
 	if (!sp->sp_feet) {
-		if (stricmp(sp->sp_3e, " elongated"))
+		if (stricmp(sp->sp_body_build, " elongated"))
 			return 6;
 		return 7;
 	}
@@ -201,13 +201,13 @@ VOID creature_gen_icon(sp)
 struct species *sp;
 {
 	if (stricmp(sp->sp_shape, " radial") || stricmp(sp->sp_shape, " spherical"))
-		sp->sp_38 = creature_icon_radial_sph(sp);
+		sp->sp_icon = creature_icon_radial_sph(sp);
 	else if (stricmp(sp->sp_shape, " amorphous") || stricmp(sp->sp_shape, " irregular"))
-		sp->sp_38 = creature_icon_irregular(sp);
+		sp->sp_icon = creature_icon_irregular(sp);
 	else if (sp->sp_niche & 3)
-		sp->sp_38 = creature_icon_bilateral(sp);
+		sp->sp_icon = creature_icon_bilateral(sp);
 	else
-		sp->sp_38 = creature_icon_elongated(sp);
+		sp->sp_icon = creature_icon_elongated(sp);
 }
 
 WORD rand(), stricmp();
@@ -258,8 +258,8 @@ struct species *sp;
 	BYTE c;
 
 	c = rand((UBYTE) sp->sp_col_hi - (UBYTE) sp->sp_col_lo + 1) + (UBYTE) sp->sp_col_lo;
-	sp->sp_a2 = cg_colour[c];
-	creature_gen_colour_words(sp->sp_a2, &sp->sp_a6);
+	sp->sp_body_colour = cg_colour[c];
+	creature_gen_colour_words(sp->sp_body_colour, &sp->sp_body_shade);
 }
 
 VOID creature_gen_part_colour(c, shade, colour, part)
@@ -283,8 +283,8 @@ struct species *sp;
 	BYTE c;
 
 	c = rand((UBYTE) sp->sp_col_hi + 1 - (UBYTE) sp->sp_col_lo) + (UBYTE) sp->sp_col_lo;
-	creature_gen_part_colour(c, &sp->sp_76, &sp->sp_72, sp->sp_flight);
-	creature_gen_part_colour(c, &sp->sp_8e, &sp->sp_8a, sp->sp_limb);
-	creature_gen_part_colour(c, &sp->sp_46, &sp->sp_42, sp->sp_head);
-	creature_gen_part_colour(c, &sp->sp_5e, &sp->sp_5a, sp->sp_weapon);
+	creature_gen_part_colour(c, &sp->sp_flight_shade, &sp->sp_flight_colour, sp->sp_flight);
+	creature_gen_part_colour(c, &sp->sp_limb_shade, &sp->sp_limb_colour, sp->sp_limb);
+	creature_gen_part_colour(c, &sp->sp_head_shade, &sp->sp_head_colour, sp->sp_head);
+	creature_gen_part_colour(c, &sp->sp_weapon_shade, &sp->sp_weapon_colour, sp->sp_weapon);
 }

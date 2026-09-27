@@ -18,7 +18,7 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 	BYTE al_race;		/* +01 race, from the vessel type (w14 es_01) */
 	WORD al_x;		/* +02 position */
 	WORD al_y;		/* +04 */
-	WORD al_6;		/* +06 */
+	WORD al_spare_after_y;		/* +06 */
 	WORD al_hp;		/* +08 hit points now; <= 0 is dead */
 	WORD al_shield;		/* +0A shield points now */
 	BYTE al_item[3];	/* +0C cargo element ids */
@@ -31,14 +31,14 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 				   salvage code (w17) addresses them: every offset here is the struct alien offset - 2 */
 	WORD ar_x;		/* +00 (al_x) */
 	WORD ar_y;		/* +02 (al_y) */
-	WORD ar_04;		/* +04 (al_6) */
+	WORD ar_spare_after_y;		/* +04 (al_spare_after_y) */
 	WORD ar_hp;		/* +06 hit points; 0 = wreck (al_hp) */
-	WORD ar_08;		/* +08 (al_shield) */
+	WORD ar_shield;		/* +08 (al_shield) */
 	BYTE ar_kind[3];	/* +0A cargo kind of the three cargo slots, 0 = empty (al_item) */
 	UBYTE ar_cash;		/* +0D amount of the first cargo item, kind 6 (al_has[0]) */
 	UBYTE ar_qty[3];	/* +0E quantity of the three cargo slots (al_has[1..3]) */
 	BYTE ar_dir;		/* +11 heading / sprite frame (al_frame) */
-	BYTE ar_12[6];		/* +12 (al_time, and the first two bytes of the next slot) */
+	BYTE ar_time_overlap[6];		/* +12 (al_time, and the first two bytes of the next slot) */
 };
 
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
@@ -51,9 +51,9 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 	BYTE vs_shotspd;	/* +09 shot speed */
 	BYTE vs_delay;		/* +0A action delay in 0x24 ticks */
 	BYTE vs_missile;	/* +0B vulnerable to missiles */
-	BYTE vs_0c;		/* +0C */
+	BYTE vs_spare_before_laser;		/* +0C */
 	BYTE vs_laser;		/* +0D laser class */
-	BYTE vs_0e;		/* +0E weapon class used by the movement and the AI */
+	BYTE vs_missile_class;		/* +0E weapon class used by the movement and the AI */
 	BYTE vs_fuel;		/* +0F carries fuel (-> al_has[0]) */
 	BYTE vs_item[3];	/* +10 cargo element ids (-> al_item) */
 	BYTE vs_has[3];		/* +13 carries the items (-> al_has[1..3]) */
@@ -61,11 +61,11 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 
 struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (the same bytes as struct vessel, but
 				   read bytewise: +5 is read as a flag byte although struct vessel's +4 is a WORD) */
-	WORD vr_0, vr_2;
-	BYTE vr_4, vr_5, vr_6, vr_7;	/* +5 flags, +6 race (vs_race), +7 type (vs_type) */
-	UBYTE vr_8;		/* +08 strength (vs_str) */
-	BYTE vr_9, vr_a, vr_b, vr_c, vr_d, vr_e;	/* +0D laser class (vs_laser), +0E (vs_0e) */
-	BYTE vr_f[7];
+	WORD vr_size, vr_hp;
+	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 flags, +6 race (vs_race), +7 type (vs_type) */
+	UBYTE vr_str;		/* +08 strength (vs_str) */
+	BYTE vr_shotspd, vr_delay, vr_missile_vuln, vr_spare_before_laser, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
+	BYTE vr_fuel_cargo[7];
 };
 
 struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *encinst (D:BE98) */
@@ -77,7 +77,7 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entries) */
 	UWORD et_flags;		/* +00 bits 0..3 race, bit 4..7 kind flags (0x10 0x20 0x40 0x80), 0x100..0x700 size class, 0x800 */
 	UBYTE et_count;		/* +02 number of instances of this type */
-	BYTE et_3;
+	BYTE et_spare;
 };
 
 struct shot {			/* 20 bytes: one shot in flight; 20 of them (D:9DFA) */

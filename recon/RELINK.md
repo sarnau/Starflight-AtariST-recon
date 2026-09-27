@@ -386,7 +386,23 @@ flag 0x800), `comm_flagged_mood1_latch`, `comm_starport_reachable` (the day-300 
 (`bridge_unused_word`, `tv_unused_word`, `tv_unused_flag`, `combat_flag_unused`). Comments were renamed along, except the Ghidra
 column of the file headers, which keeps the Ghidra name. Verified: every module's assembly the same with the old symbol read as
 the new one; relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
-Still named by offset: 43 struct fields (`sp_30`, `zl_tot10`, `di_29` ...), which never reach the assembly.
+
+**Offset-named struct fields (done).** 87 members of 17 structs were named only by their offset (`sp_30`, `zl_tot10`, `di_29`,
+`vr_d` ...), and each was read at every use:
+* `struct species`: the group / variant links (`sp_group_first` / `sp_group_last`, `sp_variant_first` / `sp_variant_last`), the
+  stats (`sp_stamina`, `sp_hit_points`, `sp_intelligence`, `sp_aggression`, `sp_volume`, `sp_height`, `sp_icon`), and +42..+B6,
+  which is five repeats of one 0x18-byte group of description words (head part, weapon, flight organ, limbs, body: `_colour`,
+  `_shade`, `sp_spare_*[4]`, `_form`, `_build`, `_sizeword`) -- kept flat, the layout is in the header comment;
+* `struct zlife`: the niche flags `zl_has_carpet` / `_producers` / `_herbivores` / `_carnivores` and the countdowns
+  `zl_producers_left` / `zl_consumers_left`;
+* `struct dlgitem`: `di_key` / `di_key2` (the two shortcut keys, as in Omega's dialog.h); `struct vrec` mirrors `struct vessel`
+  (`vr_race`, `vr_laser`, `vr_missile_class`, `vs_missile_class` ...); `struct artrec`: `ar_obj_y` / `ar_obj_kind`; `struct polypt`:
+  `pp_x_intercept`;
+* never used, named so: the pads and spares (`sp_pad_generated`, `ze_spare`, `cr_align_pad`, `pg_align_pad`, `nb_spare`,
+  `et_spare`, `al_spare_after_y` ...); `cd_zero_before_ships`, `cd_zero_after_ships`, `cd_ship_count_copy` are written, never read.
+A field rename needs every `.` and `->` use renamed too: the first pass (the identifier renamer skips names after a `.`) missed
+the `.` accesses, and the 4 modules using them failed to compile ("must be structure/union member"), which the assembly check caught. Verified: every module's
+assembly identical; relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
 
 ## Tools (all under `recon/tools/`)
 

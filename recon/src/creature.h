@@ -13,8 +13,8 @@
 /* the species record, 0xB6 bytes, kept by the resident program (game_085b6(i) returns a pointer to species i).
    The pointer fields are text words for the description (all reset to "" by creature_species_record_clear). */
 struct species {
-	BYTE sp_00;
-	BYTE sp_01;
+	BYTE sp_group_first;	/* +00 index of the first species of its group (shape and covering are shared across the group) */
+	BYTE sp_group_last;	/* +01 index of the last species of the group */
 	BYTE *sp_shape;		/* +02 symmetry word ("bilateral", "radial" ...) */
 	BYTE *sp_cover;		/* +06 covering ("scales", "feathery", "fur", "mucousy", "skin" ...) */
 	UBYTE sp_zone;		/* +0A latitude zone the species lives in */
@@ -33,47 +33,50 @@ struct species {
 	BYTE *sp_loco;		/* +26 locomotion word ("mobile", "sessile", "walking" ...) */
 	BYTE *sp_flying;	/* +2A movement words (" flying", " floating") */
 	UBYTE sp_feet;		/* +2E symmetry index of the feet / count of the limbs +22, 0 = none */
-	BYTE sp_2f;
-	UBYTE sp_30;		/* +30 variant index (non-zero: variant of the previous base species) */
+	BYTE sp_variant_first;	/* +2F own index at the start of its variant run (never read) */
+	UBYTE sp_variant_last;	/* +30 last species index of this base's variant run (0 on variant records) */
 	BYTE sp_speed;		/* +31 movement class (0 sessile, 1 oozing ... 7 walking, 10 leaping) */
-	BYTE sp_32;
-	UBYTE sp_33;		/* +33 stamina */
-	UBYTE sp_34;		/* +34 hit points */
-	UBYTE sp_35;		/* +35 intelligence */
-	UBYTE sp_36;		/* +36 aggression */
-	UBYTE sp_37;
-	BYTE sp_38;
-	WORD sp_3a;
-	BYTE sp_3c;		/* +3C set once the fields are generated */
-	BYTE sp_3d;
-	BYTE *sp_3e;		/* +3E build word ("thick", "squat" ...) */
-	BYTE *sp_42;
-	BYTE *sp_46;
-	BYTE sp_4a[4];
-	BYTE *sp_4e;
-	BYTE *sp_52;
-	BYTE *sp_56;
-	BYTE *sp_5a;
-	BYTE *sp_5e;
-	BYTE sp_62[4];
-	BYTE *sp_66;
-	BYTE *sp_6a;
-	BYTE *sp_6e;
-	BYTE *sp_72;
-	BYTE *sp_76;
-	BYTE sp_7a[4];
-	BYTE *sp_7e;
-	BYTE *sp_82;
-	BYTE *sp_86;
-	BYTE *sp_8a;
-	BYTE *sp_8e;
-	BYTE sp_92[4];
-	BYTE *sp_96;
-	BYTE *sp_9a;
-	BYTE *sp_9e;
-	BYTE *sp_a2;
-	BYTE *sp_a6;
-	BYTE sp_aa[4];
+	BYTE sp_air_rating;	/* +32 5 floating, 10 flying, 0 none (never read) */
+	UBYTE sp_stamina;	/* +33 stamina (regeneration cap of ao_stamina) */
+	UBYTE sp_hit_points;	/* +34 hit points */
+	UBYTE sp_intelligence;	/* +35 "INTELLIGENCE ANALOG" */
+	UBYTE sp_aggression;	/* +36 aggression (the object's ao_mood) */
+	UBYTE sp_volume;	/* +37 build index, then max(1, height / build): the specimen's cargo volume */
+	BYTE sp_icon;		/* +38 sprite number 0..16 */
+	WORD sp_height;		/* +3A height in cm */
+	BYTE sp_generated;	/* +3C set once the fields are generated */
+	BYTE sp_pad_generated;	/* +3D alignment */
+	BYTE *sp_body_build;	/* +3E whole-body build word (" flattened" .. " delicate") */
+	/* +42..+B6: five repeats of a 0x18-byte group of description words for the head part, the weapon, the flight organ, the
+	   limbs and the body: colour, shade (or glow), 4 spare bytes, form, build, size word; a description prints size word,
+	   build, shade, colour, form, then the part word itself (the body's form is sp_body) */
+	BYTE *sp_head_colour;	/* +42 */
+	BYTE *sp_head_shade;
+	BYTE sp_spare_head[4];
+	BYTE *sp_head_form;
+	BYTE *sp_head_build;
+	BYTE *sp_head_sizeword;
+	BYTE *sp_weapon_colour;	/* +5A */
+	BYTE *sp_weapon_shade;
+	BYTE sp_spare_weapon[4];
+	BYTE *sp_weapon_form;
+	BYTE *sp_weapon_build;
+	BYTE *sp_weapon_sizeword;
+	BYTE *sp_flight_colour;	/* +72 */
+	BYTE *sp_flight_shade;
+	BYTE sp_spare_flight[4];
+	BYTE *sp_flight_form;
+	BYTE *sp_flight_build;	/* +82 only ever cleared to "" (no build word for the flight organ) */
+	BYTE *sp_flight_sizeword;
+	BYTE *sp_limb_colour;	/* +8A */
+	BYTE *sp_limb_shade;
+	BYTE sp_spare_limb[4];
+	BYTE *sp_limb_form;
+	BYTE *sp_limb_build;
+	BYTE *sp_limb_sizeword;
+	BYTE *sp_body_colour;	/* +A2 cg_colour[sp_col_lo..sp_col_hi] */
+	BYTE *sp_body_shade;
+	BYTE sp_spare_body[4];
 	BYTE *sp_body;		/* +AE chosen body word */
 	BYTE *sp_name;		/* +B2 species name */
 };
@@ -82,21 +85,21 @@ struct species {
 struct zlife {
 	WORD zl_pop;		/* +00 base niche quality of the zone (> 0: the zone is inhabited) */
 	BYTE zl_slot[8];	/* +02 niche id of each slot (0 = free) */
-	BYTE zl_fa;		/* +0A */
-	BYTE zl_fb;		/* +0B */
-	BYTE zl_fc;		/* +0C */
-	BYTE zl_fd;		/* +0D */
+	BYTE zl_has_carpet;	/* +0A niche bit 1: a carpet lifeform (always when the capacity is below 15) */
+	BYTE zl_has_producers;	/* +0B niche bit 2 */
+	BYTE zl_has_herbivores;	/* +0C niche bit 4 */
+	BYTE zl_has_carnivores;	/* +0D niche bit 8, only with herbivores */
 	UBYTE zl_tote;		/* +0E */
 	UBYTE zl_totf;		/* +0F */
-	BYTE zl_tot10;		/* +10 */
-	BYTE zl_tot11;		/* +11 */
+	BYTE zl_producers_left;	/* +10 producer slots still to fill (counts down) */
+	BYTE zl_consumers_left;	/* +11 consumer slots still to fill (counts down) */
 	BYTE zl_cnt[8];		/* +12 count of species per slot */
 	UBYTE zl_nspec;		/* +1A number of individuals scale of the zone */
 };
 
 /* per zone capacity record, creature_class_aux_ptr(i) */
 struct zenv {
-	BYTE ze_00[8];
+	BYTE ze_spare[8];	/* +00 never used */
 	WORD ze_cap;		/* +08 population capacity */
 	BYTE ze_id;		/* +0A zone id */
 };

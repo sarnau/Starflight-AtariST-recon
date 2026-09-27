@@ -128,7 +128,7 @@ WORD i;
 	struct species *s;
 
 	s = creature_species_ptr(i);
-	while (s->sp_30 == 0) {
+	while (s->sp_variant_last == 0) {
 		i--;
 		s = creature_species_ptr(i);
 	}
@@ -139,8 +139,8 @@ VOID creature_species_instantiate(i, s, base)
 WORD i;
 struct species *s, *base;
 {
-	if (!s->sp_3c) {
-		if (!s->sp_30 && i) {
+	if (!s->sp_generated) {
+		if (!s->sp_variant_last && i) {
 			s->sp_pattern = base->sp_pattern;
 			s->sp_limb = base->sp_limb;
 			s->sp_feet = base->sp_feet;
@@ -158,7 +158,7 @@ struct species *s, *base;
 			s->sp_speed = base->sp_speed;
 		}
 		creature_generate_all_fields(s);
-		s->sp_3c = -1;
+		s->sp_generated = -1;
 	}
 }
 
@@ -166,12 +166,12 @@ VOID creature_obj_init(o, s)
 struct acreobj *o;
 struct species *s;
 {
-	o->ao_hp = s->sp_34;
+	o->ao_hp = s->sp_hit_points;
 	o->ao_mode = 0;
-	o->ao_w4 = s->sp_37;
-	o->ao_mood = s->sp_36;
+	o->ao_w4 = s->sp_volume;
+	o->ao_mood = s->sp_aggression;
 	o->ao_flags = 0;
-	o->ao_stamina = s->sp_33;
+	o->ao_stamina = s->sp_stamina;
 }
 
 VOID creature_spawn_instance(i, acre, xoff, yoff)

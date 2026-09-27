@@ -158,10 +158,10 @@ WORD tag;
 			item->di_flag &= ~(1 << (tag - DS_BASE));
 			break;
 		case DA_KEY:
-			item->di_29 = *ap++;
+			item->di_key = *ap++;
 			break;
 		case DA_KEY2:
-			item->di_30 = *ap++;
+			item->di_key2 = *ap++;
 			break;
 		case DA_CALL:
 			item->di_call = *((WORD (**)()) ap)++;

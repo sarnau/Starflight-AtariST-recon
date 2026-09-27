@@ -25,7 +25,7 @@ WORD fh;
 	do {
 		if (Fread(fh, vbuf, 0x16) != 0x16)
 			return 0;
-	} while (enc_get_race() != vbuf->vr_6);
+	} while (enc_get_race() != vbuf->vr_race);
 	i++;
 	while (i <= 2) {
 		Fread(fh, vbuf + i, 0x16);
@@ -47,8 +47,8 @@ VOID enc_load_vessel_types()
 	for (i = 0; i < 3; i++)
 		recs[i] = 0;
 	for (i = 0; i <= 2; i++)
-		if (enc_get_race() == vbuf[i].vr_6)
-			recs[vbuf[i].vr_7 % 3] = &vbuf[i];
+		if (enc_get_race() == vbuf[i].vr_race)
+			recs[vbuf[i].vr_type % 3] = &vbuf[i];
 	enc_get_flags(&flags[1], &flags[2], &flags[0], &flags[3]);
 	for (i = 0; i <= 3; i++)
 		if (flags[i])
@@ -65,10 +65,10 @@ VOID enc_load_vessel_types()
 		} while (!flags[pick]);
 		pick = pick % 3;
 		enc_create_ship(j + 1, recs[pick], 0);
-		comm_aliens_shielded |= recs[pick]->vr_5;
-		vsum = recs[pick]->vr_d + recs[pick]->vr_e;
+		comm_aliens_shielded |= recs[pick]->vr_shield_lo;
+		vsum = recs[pick]->vr_laser + recs[pick]->vr_missile_class;
 		comm_aliens_armed |= vsum;
-		total += recs[pick]->vr_8;
+		total += recs[pick]->vr_str;
 	}
 	alien_str = total;
 }

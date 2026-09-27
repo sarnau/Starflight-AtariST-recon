@@ -91,8 +91,8 @@ struct dlgitem {
 	WORD	di_w;			/* +24 */
 	WORD	di_img;			/* +26 */
 	BYTE	di_flag;		/* +28 */
-	BYTE	di_29;			/* +29 */
-	BYTE	di_30;			/* +30 */
+	BYTE	di_key;			/* +29 */
+	BYTE	di_key2;			/* +30 */
 	BYTE	di_color;		/* +31 */
 };
 

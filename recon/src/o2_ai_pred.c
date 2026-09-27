@@ -121,12 +121,12 @@ BYTE tv_shot_is_stunner()
 
 BYTE creature_species_dumb()
 {
-	return (cursp->sp_35 <= 0x1f);
+	return (cursp->sp_intelligence <= 0x1f);
 }
 
 BYTE creature_species_smart()
 {
-	return (cursp->sp_35 >= 0x2e);
+	return (cursp->sp_intelligence >= 0x2e);
 }
 
 BYTE creature_mood_low()
@@ -136,7 +136,7 @@ BYTE creature_mood_low()
 
 BYTE creature_species_aggressive()
 {
-	return (cursp->sp_36 >= 0x2e);
+	return (cursp->sp_aggression >= 0x2e);
 }
 
 BYTE creature_mood_medium()
@@ -306,5 +306,5 @@ VOID creature_mood_decrease()
 
 VOID creature_mood_increase()
 {
-	curobj->ao_mood = min(100, rand(0x15) + cursp->sp_36 + 1);
+	curobj->ao_mood = min(100, rand(0x15) + cursp->sp_aggression + 1);
 }

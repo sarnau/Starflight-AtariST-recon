@@ -62,7 +62,7 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 	UBYTE ao_x;		/* +02 0..47, "X" in the game's own "BAD ICON" message (w19 read it as the row) */
 	UBYTE ao_y;		/* +03 0..95 (w19: the column) */
 	WORD ao_w4;		/* +04 quantity / creature energy */
-	BYTE ao_06;
+	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */
 	BYTE ao_mode;		/* +08 creature mode 0 idle, 1 chase, 2 flee */
 	BYTE ao_stamina;	/* +09 */
@@ -79,7 +79,7 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 				   first, "SYSTEM: %d %d") */
 	UBYTE pg_sx;		/* +17 star position, compared with / set from D:A730 gal_x */
 	UBYTE pg_orbit;		/* +18 orbit number (D:AD25 planet_orbit) */
-	BYTE pg_19;
+	BYTE pg_align_pad;
 	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */
 };
 #endif

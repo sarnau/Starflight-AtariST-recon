@@ -43,7 +43,7 @@ struct species *sp;
 		return " starfish-like";
 	if (stricmp(sp->sp_shape, " exoskeleton") && sp->sp_feet < 7 && sp->sp_feet > 3)
 		return " insectoid";
-	if (stricmp(sp->sp_3e, " narrow") && stricmp(sp->sp_limb, " leg") && sp->sp_feet > 4)
+	if (stricmp(sp->sp_body_build, " narrow") && stricmp(sp->sp_limb, " leg") && sp->sp_feet > 4)
 		return " spider-like";
 	if (stricmp(sp->sp_limb, " leg") && stricmp(sp->sp_head, " arm") && stricmp(sp->sp_shape, " bilateral"))
 		return " humanoid";

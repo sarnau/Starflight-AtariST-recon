@@ -10,7 +10,7 @@ struct nebula {
 	UBYTE nb_x;		/* +00 centre x */
 	UBYTE nb_y;		/* +01 centre y */
 	BYTE nb_rad;		/* +02 radius (signed) */
-	BYTE nb_03;
+	BYTE nb_spare;
 };
 struct flux {
 	UBYTE fx_x1, fx_y1;	/* first end */

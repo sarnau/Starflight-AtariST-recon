@@ -90,7 +90,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					else {
 						switch (obj->ao_mode) {
 						case 0:
-							Tdraw(YPOS(cy), XPOS(cx), 2, (UBYTE) sp->sp_38 + OFS);
+							Tdraw(YPOS(cy), XPOS(cx), 2, (UBYTE) sp->sp_icon + OFS);
 							break;
 						case 1:
 							Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x11);

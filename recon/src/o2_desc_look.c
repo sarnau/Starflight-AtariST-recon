@@ -133,10 +133,10 @@ struct acreobj *o;
 	struct species *s;
 
 	s = creature_species_ptr(o->ao_kind);
-	creature_print_height(s->sp_3a);
+	creature_print_height(s->sp_height);
 	tw_printf("NICHE: %s\n", nichetbl[(UBYTE) s->sp_niche >> 1]);
 	tw_printf("AGGRESSION ANALOG: %s\n", creature_aggression_analog_name(o->ao_mood));
-	tw_printf("INTELLIGENCE ANALOG: %s\n", creature_intelligence_analog_name(s->sp_35));
+	tw_printf("INTELLIGENCE ANALOG: %s\n", creature_intelligence_analog_name(s->sp_intelligence));
 }
 
 VOID minerals_print_deposit(o)

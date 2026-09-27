@@ -31,13 +31,13 @@ BYTE flag, n;
 		for (i = 0; i < n; i++) {
 			z = creature_class_ptr(i);
 			if (z->zl_pop > 0)
-				sum += z->zl_tot11;
+				sum += z->zl_consumers_left;
 		}
 	} else {
 		for (i = 0; i < n; i++) {
 			z = creature_class_ptr(i);
 			if (z->zl_pop > 0)
-				sum += z->zl_tot10;
+				sum += z->zl_producers_left;
 		}
 	}
 	return sum;
@@ -50,7 +50,7 @@ struct species *sp;
 	BYTE k;
 	struct species *first;
 
-	sp->sp_2f = nspecies;
+	sp->sp_variant_first = nspecies;
 	first = sp;
 	z = creature_class_ptr(sp->sp_zone);
 	for (k = 1; k <= z->zl_nspec && nspecies < 0x4f; k++) {
@@ -60,7 +60,7 @@ struct species *sp;
 			creature_species_record_clear(sp);
 		}
 	}
-	first->sp_30 = nspecies;
+	first->sp_variant_last = nspecies;
 }
 
 VOID creature_species_make_group(flag, sp, cnt, n)
@@ -88,15 +88,15 @@ BYTE cnt, n;
 VOID creature_species_clear_range(sp)
 struct species *sp;
 {
-	sp->sp_30 = 0;
-	sp->sp_2f = 0;
+	sp->sp_variant_last = 0;
+	sp->sp_variant_first = 0;
 }
 
 VOID creature_species_clear_flag(sp)
 struct species *sp;
 {
-	sp->sp_30 = 0;
-	sp->sp_00 = 0;
+	sp->sp_variant_last = 0;
+	sp->sp_group_first = 0;
 }
 
 VOID eco_generate_species(n)
@@ -115,10 +115,10 @@ BYTE n;
 				nspecies++;
 			sp = creature_species_ptr(nspecies);
 			creature_species_record_clear(sp);
-			sp->sp_00 = nspecies;
+			sp->sp_group_first = nspecies;
 			first = sp;
 			creature_species_make_group(-1, sp, gnum_b, n);
-			first->sp_01 = nspecies;
+			first->sp_group_last = nspecies;
 		} else
 			break;
 	}
@@ -134,10 +134,10 @@ BYTE n;
 				nspecies++;
 			sp = creature_species_ptr(nspecies);
 			creature_species_record_clear(sp);
-			sp->sp_00 = nspecies;
+			sp->sp_group_first = nspecies;
 			first = sp;
 			creature_species_make_group(0, sp, gnum_a, n);
-			first->sp_01 = nspecies;
+			first->sp_group_last = nspecies;
 		} else
 			break;
 	}

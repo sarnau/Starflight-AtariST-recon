@@ -81,7 +81,7 @@ WORD n;
 		save = i;
 		sp = creature_species_ptr(i);
 		gen_species_parts(sp);
-		i = sp->sp_30 + 1;
+		i = sp->sp_variant_last + 1;
 		if (save == i)
 			break;
 	}
@@ -104,7 +104,7 @@ WORD n;
 		sp->sp_cover = pick_covering(sp->sp_niche, sp->sp_shape);
 		shape = sp->sp_shape;
 		cover = sp->sp_cover;
-		cnt = (UBYTE) sp->sp_01 - (UBYTE) sp->sp_00 + 1;
+		cnt = (UBYTE) sp->sp_group_last - (UBYTE) sp->sp_group_first + 1;
 		for (k = 1; k <= cnt && k + i < 79; k++) {
 			sp = creature_species_ptr(k + i);
 			sp->sp_cover = cover;
@@ -160,7 +160,7 @@ WORD lat;
 				creature_print_life_summary(sp);
 				col++;
 			}
-			i = sp->sp_30 + 1;
+			i = sp->sp_variant_last + 1;
 		}
 		if (!shown)
 			tw_printf("There is no life on the planet at this latitude.\n");

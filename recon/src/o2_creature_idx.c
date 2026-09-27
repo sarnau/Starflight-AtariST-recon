@@ -117,7 +117,7 @@ BYTE flagA, flagB;
 		mass = 30;
 	if (sp->sp_niche & 8)
 		mass = 50;
-	mass += (WORD) (UBYTE) sp->sp_35 / 10;
+	mass += (WORD) (UBYTE) sp->sp_intelligence / 10;
 	mass *= sp->sp_size;
 	mass *= hyper_dist_from_origin(gal_x, gal_y) / 13 + 1;
 	if (gal_x == 100 && gal_y == 125)

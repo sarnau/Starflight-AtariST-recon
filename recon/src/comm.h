@@ -29,23 +29,23 @@ struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of 
 
 struct commrec {		/* 0x56 bytes: the communication record of one race */
 	UBYTE cr_str;		/* +00 strength -> D:D3AE cm_pct (w15 ar_0, w16 al_str) */
-	UBYTE cr_01[3];
+	UBYTE cr_hdr_unused[3];
 	UBYTE cr_attitude;	/* +04 initial attitude (w15 ar_4); the dialogue scripts set 100 when appeased, 0 */
 	BYTE cr_flag;		/* +05 (w15 ar_5, w16 al_flag) */
 	UBYTE cr_nsyl;		/* +06 number of syllable classes (w16 al_06[0]) */
 	UBYTE cr_mood[3];	/* +07 mood thresholds of the attitude (w15 ar_7..ar_9) */
 	BYTE cr_att[3];		/* +0A attitude change of the statement types, comm_fn_8934 (w15 ar_a..ar_c) */
-	UBYTE cr_0d;		/* +0D (the file's header is +00..+0C) */
+	UBYTE cr_align_pad;		/* +0D (the file's header is +00..+0C) */
 	BYTE *cr_text;		/* +0E strings: the syllable table of the race, 32 entries (w15 ar_e, w16 al_syl) */
 	struct phrase *cr_first;	/* +12 first entry of the phrase lists; 0: the race has none (w15 ar_12, w16 al_link / pt_x) */
 	struct phrase *cr_head[16];	/* +16 first entry of each subject (w15 ar_lists, w16 pt_head) */
 };
 
 struct cdesc {			/* encounter descriptor handed to the communication code (D:5468, 12 bytes) */
-	BYTE cd_0, cd_1;
+	BYTE cd_special_enc, cd_race_id;
 	WORD cd_gy, cd_gx;
-	BYTE cd_6, cd_7, cd_8, cd_9;
-	WORD cd_a;
+	BYTE cd_zero_before_ships, cd_ship_count, cd_zero_after_ships, cd_ship_count_copy;
+	WORD cd_spare_tail;
 };
 
 extern WORD (*comm_handler)();	/* D:1F7C answer handler of the pending question (dialogue scripts) */

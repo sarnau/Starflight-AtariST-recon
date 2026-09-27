@@ -20,7 +20,7 @@
 
 struct polypt {
 	BYTE	pp_x, pp_y;
-	WORD	pp_c;
+	WORD	pp_x_intercept;
 };
 extern struct {
 	WORD	n;

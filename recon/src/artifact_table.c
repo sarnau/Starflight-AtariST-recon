@@ -63,8 +63,8 @@ WORD *pd, *pflags;
 		artifact_iter++;
 	}
 	*ptype = artifact_iter->ar_type;
-	*pdata = &artifact_iter->ar_e;
-	*pd = artifact_iter->ar_d;
+	*pdata = &artifact_iter->ar_obj_kind;
+	*pd = artifact_iter->ar_obj_y;
 	*pflags = artifact_iter->ar_flags & 0x3f;
 	if (kind = artifact_iter->ar_kind)
 		artifact_iter++;
@@ -94,7 +94,7 @@ WORD *pdata;
 			break;
 		artifact_iter++;
 	}
-	*pdata = artifact_iter->ar_e;
+	*pdata = artifact_iter->ar_obj_kind;
 	if (kind = artifact_iter->ar_kind)
 		artifact_iter++;
 	return kind;

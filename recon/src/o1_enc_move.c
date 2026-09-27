@@ -21,7 +21,7 @@ VOID combat_alien_fire_missile()
 
 	jx = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
 	jy = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
-	cls = vtypes[aliens[cur_alien].al_type].vs_0e;
+	cls = vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
 	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
 	fire_flag = -1;

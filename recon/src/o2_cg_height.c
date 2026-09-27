@@ -6,10 +6,10 @@
  *
  * Original: O02.OVL, O2:0x4AB0..0x4D86 (726 bytes).  bsr.b: part_size_words -> part_size_word.
  *
- *   O2:4AB0  creature_gen_height          sp_3a = random height of the size class; sp_37 = max(1, height / sp_37) (Ghidra: creature_gen_height)
+ *   O2:4AB0  creature_gen_height          sp_height = random height of the size class; sp_volume = max(1, height / sp_volume) (Ghidra: creature_gen_height)
  *   O2:4B88  creature_gen_part_size_word  (size, part, &out): a random size word up to `size' for an existing part, else "" (creature_gen_part_texture)
  *   O2:4BC2  creature_gen_part_size_words the size words of the four parts (+0x22 -> +0x9E, +0x1C -> +0x86, +0x18 -> +0x56, +0x14 -> +0x6E) (creature_gen_part_textures)
- *   O2:4C56  creature_gen_intelligence    sp_35 by niche (2 4 6 8 10 12 14); message otherwise                  (creature_gen_intelligence)
+ *   O2:4C56  creature_gen_intelligence    sp_intelligence by niche (2 4 6 8 10 12 14); message otherwise                  (creature_gen_intelligence)
  *   O2:4D4E  creature_gen_default_name    sp_b2 = cg_sizeword[size - 1]                                          (creature_gen_default_name)
  */
 #include "sf.h"
@@ -43,10 +43,10 @@ struct species *sp;
 		hi = cg_hmax0[s];
 	}
 	h = rand(hi - lo + 1) + lo;
-	sp->sp_3a = h;
-	if (!sp->sp_37)
-		sp->sp_37 = 1;
-	sp->sp_37 = max(1, h / (UBYTE) sp->sp_37);
+	sp->sp_height = h;
+	if (!sp->sp_volume)
+		sp->sp_volume = 1;
+	sp->sp_volume = max(1, h / (UBYTE) sp->sp_volume);
 }
 
 VOID creature_gen_part_size_word(size, part, out)
@@ -68,10 +68,10 @@ struct species *sp;
 	s = sp->sp_size - 1;
 	if (s < 0)
 		s = 0;
-	creature_gen_part_size_word(s, sp->sp_limb, &sp->sp_9e);
-	creature_gen_part_size_word(s, sp->sp_flight, &sp->sp_86);
-	creature_gen_part_size_word(s, sp->sp_head, &sp->sp_56);
-	creature_gen_part_size_word(s, sp->sp_weapon, &sp->sp_6e);
+	creature_gen_part_size_word(s, sp->sp_limb, &sp->sp_limb_sizeword);
+	creature_gen_part_size_word(s, sp->sp_flight, &sp->sp_flight_sizeword);
+	creature_gen_part_size_word(s, sp->sp_head, &sp->sp_head_sizeword);
+	creature_gen_part_size_word(s, sp->sp_weapon, &sp->sp_weapon_sizeword);
 }
 
 VOID creature_gen_intelligence(sp)
@@ -79,25 +79,25 @@ struct species *sp;
 {
 	switch ((UBYTE) sp->sp_niche) {
 	case 2:
-		sp->sp_35 = rand(13);
+		sp->sp_intelligence = rand(13);
 		break;
 	case 4:
-		sp->sp_35 = rand(19) + 13;
+		sp->sp_intelligence = rand(19) + 13;
 		break;
 	case 6:
-		sp->sp_35 = rand(32);
+		sp->sp_intelligence = rand(32);
 		break;
 	case 8:
-		sp->sp_35 = rand(44) + 33;
+		sp->sp_intelligence = rand(44) + 33;
 		break;
 	case 10:
-		sp->sp_35 = rand(41) + 20;
+		sp->sp_intelligence = rand(41) + 20;
 		break;
 	case 12:
-		sp->sp_35 = rand(24) + 76;
+		sp->sp_intelligence = rand(24) + 76;
 		break;
 	case 14:
-		sp->sp_35 = rand(41) + 20;
+		sp->sp_intelligence = rand(41) + 20;
 		break;
 	default:
 		tw_printf("error in intelligence: invalid niche \n");

@@ -32,7 +32,7 @@ WORD n;
 		sp = creature_species_ptr(i);
 		niche = sp->sp_niche;
 		zone = sp->sp_zone;
-		last = sp->sp_30;
+		last = sp->sp_variant_last;
 		i++;
 		while (i <= last) {
 			sp = creature_species_ptr(i++);

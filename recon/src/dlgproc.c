@@ -108,7 +108,7 @@ union {
 	case DM_KEY:
 		if (item->di_flag & (DF_DISABLED | DF_HIDDEN))
 			return (0);
-		return (keymatch(item->di_29, v.w.hi) || keymatch(item->di_30, v.w.hi));
+		return (keymatch(item->di_key, v.w.hi) || keymatch(item->di_key2, v.w.hi));
 	case DM_RUN:
 		if (item->di_call)
 			(*item->di_call)((WORD) (item - dlgbase));
@@ -136,10 +136,10 @@ union {
 			item->di_flag &= ~DF_DRAWN;
 		break;
 	case DA_KEY:
-		item->di_29 = v.w.hi;
+		item->di_key = v.w.hi;
 		break;
 	case DA_KEY2:
-		item->di_30 = v.w.hi;
+		item->di_key2 = v.w.hi;
 		break;
 	case DA_CALL:
 		item->di_call = v.proc;

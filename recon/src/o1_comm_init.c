@@ -107,19 +107,19 @@ BYTE comm_init_encounter()
 	BYTE ok;
 
 	comm_reset_session();
-	enc_desc.cd_0 = enc_type_special_flag();
-	enc_desc.cd_1 = enc_race_comm_id(enc_get_race());
-	enc_desc.cd_7 = (BYTE) enc_ship_count();
+	enc_desc.cd_special_enc = enc_type_special_flag();
+	enc_desc.cd_race_id = enc_race_comm_id(enc_get_race());
+	enc_desc.cd_ship_count = (BYTE) enc_ship_count();
 	enc_desc.cd_gy = gal_y;
 	enc_desc.cd_gx = gal_x;
-	enc_desc.cd_6 = 0;
-	enc_desc.cd_8 = 0;
-	enc_desc.cd_9 = enc_desc.cd_7;
+	enc_desc.cd_zero_before_ships = 0;
+	enc_desc.cd_zero_after_ships = 0;
+	enc_desc.cd_ship_count_copy = enc_desc.cd_ship_count;
 	memset(comm_question_react, 10, 0);
 	comm_desc = &enc_desc;
 	comm_mem_init();
-	comm_phrase_mask = comm_desc->cd_0 ? 2 : 1;
-	comm_race_id = comm_desc->cd_1;
+	comm_phrase_mask = comm_desc->cd_special_enc ? 2 : 1;
+	comm_race_id = comm_desc->cd_race_id;
 	comm_aliens_shielded = 0;
 	comm_aliens_armed = 0;
 	enc_load_vessel_types();

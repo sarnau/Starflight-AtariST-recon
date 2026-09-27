@@ -106,7 +106,7 @@ BYTE dir, tgt;
 		dr *= -1;
 		dc *= -1;
 	}
-	if (cursp->sp_35 >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_is_idle())
+	if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_is_idle())
 		creature_pick_step(crc, crr, &dc, &dr);
 	r = crr + dr;
 	c = crc + dc;
@@ -151,7 +151,7 @@ VOID creature_wander_step()
 			dc = rand(3) - 1;
 			dr = rand(3) - 1;
 		} while (dc == 0 && dr == 0);
-		if (cursp->sp_35 >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_is_idle())
+		if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_is_idle())
 			creature_pick_step(crc, crr, &dc, &dr);
 		r = crr + dr;
 		c = crc + dc;
@@ -178,7 +178,7 @@ VOID creature_stamina_decrease()
 
 VOID creature_stamina_regen()
 {
-	curobj->ao_stamina = min(cursp->sp_33, curobj->ao_stamina + 1);
+	curobj->ao_stamina = min(cursp->sp_stamina, curobj->ao_stamina + 1);
 }
 
 WORD creature_attack_rounds()
@@ -203,10 +203,10 @@ BYTE creature_attack_hit_test()
 	cargo_select(2);
 	if (cargo_hold_amount(2, 5))
 		r = r * 10;
-	return ((WORD) (cursp->sp_36 + cursp->sp_35) >> 1) > r;
+	return ((WORD) (cursp->sp_aggression + cursp->sp_intelligence) >> 1) > r;
 }
 
 WORD creature_attack_strength()
 {
-	return (cursp->sp_34 * 2 + cursp->sp_36) / 3;
+	return (cursp->sp_hit_points * 2 + cursp->sp_aggression) / 3;
 }

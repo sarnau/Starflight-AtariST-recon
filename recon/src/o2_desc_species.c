@@ -38,7 +38,7 @@ WORD w;
 	strcat(desctext, s->sp_name);
 	if (rand(100) < 40) {
 		desc_append_separator(desctext);
-		strcat(desctext, s->sp_3e);
+		strcat(desctext, s->sp_body_build);
 	}
 	desc_append_separator(desctext);
 	if (!s->sp_body || !*s->sp_body) {
@@ -57,9 +57,9 @@ WORD w;
 			desc_append_separator(buf);
 			strcat(buf, s->sp_pattern);
 		}
-		if (s->sp_a2 && *s->sp_a2 && rand(100) > 50) {
-			desc_append_part(buf, s->sp_a6);
-			desc_append_part(buf, s->sp_a2);
+		if (s->sp_body_colour && *s->sp_body_colour && rand(100) > 50) {
+			desc_append_part(buf, s->sp_body_shade);
+			desc_append_part(buf, s->sp_body_colour);
 		}
 		if (!creature_part_needs_no_s(s->sp_cover) && !creature_pick_skin(s->sp_cover)) {
 			if (!buf[0])
@@ -80,13 +80,13 @@ WORD w;
 	if (s->sp_limb && *s->sp_limb) {
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
-		desc_append_part(buf, s->sp_9e);
-		desc_append_part(buf, s->sp_9a);
+		desc_append_part(buf, s->sp_limb_sizeword);
+		desc_append_part(buf, s->sp_limb_build);
 		if (rand(100) > 50) {
-			desc_append_part(buf, s->sp_8e);
-			desc_append_part(buf, s->sp_8a);
+			desc_append_part(buf, s->sp_limb_shade);
+			desc_append_part(buf, s->sp_limb_colour);
 		}
-		desc_append_part(buf, s->sp_96);
+		desc_append_part(buf, s->sp_limb_form);
 		if (!stricmp(s->sp_limb, " feet") && !stricmp(s->sp_limb, " cilia"))
 			desc_append_plural_s(s->sp_limb, s->sp_feet);
 		if (!buf[0])
@@ -107,13 +107,13 @@ WORD w;
 		memset(buf, 400, 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
-		desc_append_part(buf, s->sp_86);
-		desc_append_part(buf, s->sp_82);
+		desc_append_part(buf, s->sp_flight_sizeword);
+		desc_append_part(buf, s->sp_flight_build);
 		if (rand(100) > 50) {
-			desc_append_part(buf, s->sp_76);
-			desc_append_part(buf, s->sp_72);
+			desc_append_part(buf, s->sp_flight_shade);
+			desc_append_part(buf, s->sp_flight_colour);
 		}
-		desc_append_part(buf, s->sp_7e);
+		desc_append_part(buf, s->sp_flight_form);
 		desc_append_plural_s(s->sp_flight, s->sp_flyclass);
 		if (!buf[0])
 			desc_append_count(s->sp_flyclass, desctext, s->sp_flight);
@@ -133,13 +133,13 @@ WORD w;
 		memset(buf, 400, 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
-		desc_append_part(buf, s->sp_56);
-		desc_append_part(buf, s->sp_52);
+		desc_append_part(buf, s->sp_head_sizeword);
+		desc_append_part(buf, s->sp_head_build);
 		if (rand(100) > 50) {
-			desc_append_part(buf, s->sp_46);
-			desc_append_part(buf, s->sp_42);
+			desc_append_part(buf, s->sp_head_shade);
+			desc_append_part(buf, s->sp_head_colour);
 		}
-		desc_append_part(buf, s->sp_4e);
+		desc_append_part(buf, s->sp_head_form);
 		if (!stricmp(s->sp_head, " bark")) {
 			desc_append_plural_s(s->sp_head, s->sp_headn);
 			if (!buf[0])
@@ -158,13 +158,13 @@ WORD w;
 		memset(buf, 400, 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
-		desc_append_part(buf, s->sp_6e);
-		desc_append_part(buf, s->sp_6a);
+		desc_append_part(buf, s->sp_weapon_sizeword);
+		desc_append_part(buf, s->sp_weapon_build);
 		if (rand(100) > 50) {
-			desc_append_part(buf, s->sp_5e);
-			desc_append_part(buf, s->sp_5a);
+			desc_append_part(buf, s->sp_weapon_shade);
+			desc_append_part(buf, s->sp_weapon_colour);
 		}
-		desc_append_part(buf, s->sp_66);
+		desc_append_part(buf, s->sp_weapon_form);
 		desc_append_plural_s(s->sp_weapon, s->sp_armed);
 		if (!buf[0])
 			desc_append_count(s->sp_armed, desctext, s->sp_weapon);

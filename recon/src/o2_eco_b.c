@@ -137,15 +137,15 @@ BYTE n;
 	for (lev = 0; lev < n; lev++) {
 		z = creature_class_ptr(lev);
 		if (z->zl_pop > 0) {
-			z->zl_fa = 0;
+			z->zl_has_carpet = 0;
 			for (j = 0; j <= 7; j++) {
 				bits = z->zl_slot[j] & 0xe;
 				if (bits) {
 					if (niche_test(bits)) {
-						z->zl_tot10 += z->zl_cnt[j];
+						z->zl_producers_left += z->zl_cnt[j];
 						z->zl_tote += z->zl_cnt[j];
 					} else {
-						z->zl_tot11 += z->zl_cnt[j];
+						z->zl_consumers_left += z->zl_cnt[j];
 						z->zl_totf += z->zl_cnt[j];
 					}
 				}
@@ -224,21 +224,21 @@ BYTE nz;
 		zone = rand2(nz);
 		z = creature_class_ptr(zone);
 		if (flag) {
-			if (z->zl_tot11)
+			if (z->zl_consumers_left)
 				slot = eco_pick_slot(flag, z);
 			else
 				slot = 0;
 		} else {
-			if (z->zl_tot10)
+			if (z->zl_producers_left)
 				slot = eco_pick_slot(flag, z);
 			else
 				slot = 0;
 		}
 	} while (!slot);
 	if (flag)
-		z->zl_tot11--;
+		z->zl_consumers_left--;
 	else
-		z->zl_tot10--;
+		z->zl_producers_left--;
 	sp->sp_niche = slot;
 	sp->sp_zone = zone;
 }

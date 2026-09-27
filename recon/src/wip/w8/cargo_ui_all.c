@@ -1,5 +1,5 @@
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 
 extern VOID cargo_select(), cargo_set_cursor(), prntat(), fillrec(), kbwait(), msg_printf();

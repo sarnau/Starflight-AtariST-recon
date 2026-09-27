@@ -1,5 +1,5 @@
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 
 extern BYTE *creature_tname[];

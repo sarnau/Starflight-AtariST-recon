@@ -2,12 +2,7 @@
  * w16_hyper.h - shared declarations of the hyperspace / galactic map modules (worker w16, overlay O1).
  * Data offsets are data-hunk offsets (D:xxxx).
  */
-struct star {
-	UBYTE st_x;		/* +00 galaxy x */
-	UBYTE st_y;		/* +01 galaxy y */
-	BYTE st_class;		/* +02 spectral class letter 'A'..'O' */
-	BYTE st_03[9];		/* +03 (12 bytes per record) */
-};
+#include "planet.h"			/* struct star (the star table's records) */
 struct nebula {
 	UBYTE nb_x;		/* +00 centre x */
 	UBYTE nb_y;		/* +01 centre y */

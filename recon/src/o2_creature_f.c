@@ -12,7 +12,7 @@
  */
 #include "creature.h"
 
-extern struct wplanet *curplanet;
+extern struct planet *curplanet;
 extern WORD rand2(), stricmp(), min();
 extern BYTE niche_test();
 extern VOID Error();
@@ -136,7 +136,7 @@ struct species *sp;
 		sp->sp_speed = 2;
 		sp->sp_loco = " creeping";
 	} else if (stricmp(sp->sp_limb, " leg")) {
-		g = min(curplanet->wp_temp / 100, 5) + 1;
+		g = min(curplanet->pl_mass / 100, 5) + 1;
 		pick_gait(sp, g);
 	} else if (!*sp->sp_limb) {
 		if (stricmp(sp->sp_shape, " spherical")) {

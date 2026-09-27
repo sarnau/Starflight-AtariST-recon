@@ -11,8 +11,8 @@
  */
 #include "creature.h"
 
-extern struct wplanet *curplanet;
-extern struct wstar *curstar;
+extern struct planet *curplanet;
+extern struct star *curstar;
 extern WORD rand2(), rand(), min(), max();
 extern VOID Error();
 extern BYTE niche_test(), star_spectral_index();
@@ -23,7 +23,7 @@ struct species *sp;
 	WORD t;
 	WORD n;
 
-	t = curplanet->wp_temp / 15;
+	t = curplanet->pl_mass / 15;
 	t = 54 - t;
 	n = max(1, t / 6);
 	sp->sp_size = rand2(n) + 1;
@@ -31,7 +31,7 @@ struct species *sp;
 
 BYTE star_spectral_index()
 {
-	switch (curstar->ws_color) {
+	switch (curstar->st_class) {
 	case 'M':
 		return 1;
 	case 'K':
@@ -47,7 +47,7 @@ BYTE star_spectral_index()
 	case 'O':
 		return 27;
 	default:
-		Error("bad spectcolor %d", curstar->ws_color);
+		Error("bad spectcolor %d", curstar->st_class);
 		break;
 	}
 }

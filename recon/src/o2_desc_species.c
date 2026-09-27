@@ -24,7 +24,7 @@ VOID desc_append_count();
 BYTE creature_part_needs_no_s(), creature_pick_skin();
 
 BYTE *creature_describe_species(o, w)
-struct aobj *o;
+struct acreobj *o;
 WORD w;
 {
 	struct species *s;
@@ -192,7 +192,7 @@ WORD w;
 		else {
 			switch (o->ao_mode) {
 			case 0:
-				if (planet_cell_is_land(o->ao_x + xoff, o->ao_y + yoff)) {
+				if (planet_cell_is_land(o->ao_y + xoff, o->ao_x + yoff)) {
 					if (s->sp_loco && *s->sp_loco)
 						strcat(desctext, s->sp_loco);
 					else

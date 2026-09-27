@@ -16,9 +16,9 @@
  *   O1:0650  scan_planet_analysis          ANALYSIS OF LAST SENSOR READING for a planet
  */
 #include "sf.h"
-#include "w14_planet.h"
+#include "planet.h"
 
-extern struct plrec *curplanet;		/* D:A1AC */
+extern struct planet *curplanet;		/* D:A1AC */
 extern WORD game_time;			/* D:A46A */
 extern WORD enddate;		/* D:AEC0 */
 extern BYTE gs_dock;			/* D:AD37 */
@@ -32,7 +32,7 @@ VOID scan_print_surface()
 {
 	tw_printf("PREDOMINANT SURFACE: ");
 	if (crew_sci_skill_roll())
-		tw_printf("%s\n", surfname[curplanet->pr_surface]);
+		tw_printf("%s\n", surfname[curplanet->pl_class]);
 	else
 		tw_printf("Not Certain\n");
 }
@@ -43,7 +43,7 @@ VOID scan_print_atm_density()
 {
 	tw_printf("ATMOSPHERIC DENSITY: ");
 	if (crew_sci_skill_roll())
-		tw_printf("%s\n", densname[curplanet->pr_density]);
+		tw_printf("%s\n", densname[curplanet->pl_size]);
 	else
 		tw_printf("Not Certain\n");
 }
@@ -54,9 +54,9 @@ VOID scan_print_temperature()
 {
 	tw_printf("TEMPERATURE: ");
 	if (crew_sci_skill_roll()) {
-		tw_printf("%s", tempname[curplanet->pr_templo]);
-		if (curplanet->pr_temphi != curplanet->pr_templo)
-			tw_printf(" to %s\n", tempname[curplanet->pr_temphi]);
+		tw_printf("%s", tempname[curplanet->pl_zone1]);
+		if (curplanet->pl_zone2 != curplanet->pl_zone1)
+			tw_printf(" to %s\n", tempname[curplanet->pl_zone2]);
 		else
 			tw_printf("\n");
 	} else
@@ -69,7 +69,7 @@ VOID scan_print_weather()
 {
 	tw_printf("GLOBAL WEATHER: ");
 	if (crew_sci_skill_roll())
-		tw_printf("%s\n", wethname[curplanet->pr_weather]);
+		tw_printf("%s\n", wethname[(BYTE) curplanet->pl_weather]);
 	else
 		tw_printf("Not Certain\n");
 }
@@ -171,7 +171,7 @@ VOID scan_planet_analysis()
 {
 	tw_clear();
 	tw_printf("ANALYSIS OF LAST SENSOR READING:\n");
-	tw_printf("  OBJECT:  PLANET    ORBIT NUMBER: %d\n", curplanet->pr_orbit);
+	tw_printf("  OBJECT:  PLANET    ORBIT NUMBER: %d\n", curplanet->pl_orbit);
 	tw_more();
 	tw_reset_line_count();
 	scan_print_surface();

@@ -17,7 +17,7 @@
  *   C:07940  sys_get_word_21b2     D:A1B0                                                                  (sys_get_word_21b2)
  */
 #include "sf.h"
-#include "w9_planet.h"
+#include "planet.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe */
@@ -26,7 +26,7 @@ BYTE fuel_counter = 0;
 /* D:105D 1 bytes */
 BYTE data_105d = 0;
 
-extern struct plrec *curplanet;		/* D:A1AC */
+extern struct planet *curplanet;		/* D:A1AC */
 extern UBYTE shields_up;		/* D:AD21 */
 extern BYTE fuel_counter;		/* D:105C */
 extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
@@ -45,7 +45,7 @@ WORD planet_lat_zone()
 
 	tv_get_pos(&a, &b);
 	a = max(0, min(a, 0x480));
-	span = curplanet->pr_zone2 - curplanet->pr_zone1 + 1;
+	span = curplanet->pl_zone2 - curplanet->pl_zone1 + 1;
 	step = 0x480 / span;
 	if (a < 0x240) {
 		t = 0x240 - a - (step >> 1);
@@ -93,12 +93,12 @@ VOID ship_fuel_tick()
 
 WORD planet_get_gravity_raw()
 {
-	return curplanet->pr_grav;
+	return curplanet->pl_mass;
 }
 
 WORD planet_get_class()
 {
-	return curplanet->pr_class;
+	return curplanet->pl_class;
 }
 
 WORD lib_isqrt_long(n)
@@ -159,12 +159,12 @@ VOID planet_print_gravity()
 
 	tw_printf("GRAVITY: ");
 	if (gsdata[sci_slot + 0x31] > rand(200)) {
-		if (curplanet->pr_grav > 0x320) {
-			g = curplanet->pr_grav - 0x320;
+		if (curplanet->pl_mass > 0x320) {
+			g = curplanet->pl_mass - 0x320;
 			g = lib_isqrt_word(g);
 			g = g * 10 + 0x320;
 		} else
-			g = curplanet->pr_grav;
+			g = curplanet->pl_mass;
 		frac = g % 100;
 		g /= 100;
 		tw_printf("%d.%d G\n", g, frac);
@@ -191,5 +191,5 @@ WORD sys_get_word_21b2()
 
 WORD planet_get_word6()
 {
-	return curplanet->pr_key;
+	return curplanet->pl_key;
 }

@@ -17,7 +17,7 @@ extern WORD shotr, shotc;		/* D:A150 A152 */
 extern WORD tvc, tvr;			/* D:A154 A156 */
 extern WORD crr, crc;			/* D:A158 A15A */
 extern WORD curacre;			/* D:A15C */
-extern struct aobj *curobj;		/* D:A15E */
+extern struct acreobj *curobj;		/* D:A15E */
 extern struct species *cursp;		/* D:A162 */
 extern WORD nbacre1, nbacre2, nbacre3;	/* D:A168 A16A A16C */
 extern WORD nbval1, nbval2, nbval3;	/* D:A16E A170 A172 */
@@ -25,7 +25,7 @@ extern WORD nbval1, nbval2, nbval3;	/* D:A16E A170 A172 */
 extern VOID tv_get_pos();
 extern BYTE creature_box_from_xy();
 extern VOID creature_box_to_xy();
-extern struct aobj *creature_box_first(), *creature_record_next();
+extern struct acreobj *creature_box_first(), *creature_record_next();
 extern BYTE creature_box_more();
 extern struct species *creature_species_ptr();
 extern BYTE creature_at_target(), creature_has_hp(), creature_in_active_range();
@@ -34,7 +34,7 @@ extern WORD rand();
 
 VOID tv_resolve_shot_at_target()
 {
-	struct aobj *p;
+	struct acreobj *p;
 	WORD ro;
 	WORD co;
 	WORD acre;
@@ -46,8 +46,8 @@ VOID tv_resolve_shot_at_target()
 			if (p->ao_type == 6) {
 				curobj = p;
 				cursp = creature_species_ptr(curobj->ao_kind);
-				crr = curobj->ao_y + ro;
-				crc = curobj->ao_x + co;
+				crr = curobj->ao_x + ro;
+				crc = curobj->ao_y + co;
 				if (creature_at_target() && creature_has_hp())
 					creature_apply_weapon_effects();
 			}
@@ -57,7 +57,7 @@ VOID tv_resolve_shot_at_target()
 
 WORD creature_ai_tick_neighbourhood()
 {
-	register struct aobj *p;
+	register struct acreobj *p;
 	WORD ro;
 	WORD co;
 
@@ -69,8 +69,8 @@ WORD creature_ai_tick_neighbourhood()
 				if (p->ao_type == 6) {
 					curobj = p;
 					cursp = creature_species_ptr(curobj->ao_kind);
-					crr = curobj->ao_y + ro;
-					crc = curobj->ao_x + co;
+					crr = curobj->ao_x + ro;
+					crc = curobj->ao_y + co;
 					if (creature_in_active_range() && creature_has_hp() && rand(4))
 						creature_ai_update();
 				}

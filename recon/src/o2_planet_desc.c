@@ -25,9 +25,9 @@
  *   O2:239C  planet_describe             ENTRY: the whole text                                   (planet_describe)
  */
 #include "sf.h"
-#include "w18_o2.h"
+#include "planet.h"
 
-extern struct plsurf *curplanet;	/* D:A1AC */
+extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE *gasname[];		/* D:0D04 */
 
 VOID tw_printf(), planet_print_gravity();
@@ -41,16 +41,16 @@ char *surfcolor[] = { "grey", "yellowish", "reddish", "brownish", "black" },
 
 VOID planet_desc_surface_color()
 {
-	if (curplanet->ps_atmos && curplanet->ps_color1 >= 0)
-		tw_printf("%s ", surfcolor[curplanet->ps_color1]);
-	tw_printf("%s", sandcolor[curplanet->ps_color2]);
+	if (curplanet->pl_atmos && curplanet->pl_color1 >= 0)
+		tw_printf("%s ", surfcolor[curplanet->pl_color1]);
+	tw_printf("%s", sandcolor[curplanet->pl_color2]);
 }
 
 char *oceancolor[] = { "black", "dark blue", "turquoise", "green", "muddy brown" };
 
 VOID planet_desc_oceans()
 {
-	tw_printf("%s oceans and ", oceancolor[curplanet->ps_ocean]);
+	tw_printf("%s oceans and ", oceancolor[curplanet->pl_ocean]);
 	planet_desc_surface_color();
 }
 
@@ -64,7 +64,7 @@ char *snowcolor[] = { "white", "blue tinted", "green tinted", "red tinted", "yel
 VOID planet_desc_plains_snow()
 {
 	tw_printf("cracked plains and hills of");
-	tw_printf("%s snow and ice", snowcolor[curplanet->ps_color1]);
+	tw_printf("%s snow and ice", snowcolor[curplanet->pl_color1]);
 }
 
 VOID planet_desc_volcanic()
@@ -76,13 +76,13 @@ char *lifeword[] = { "moss-like", "grass-like", "fungoid", "lichen-like", "gelat
 
 VOID planet_desc_carpet_lifeform()
 {
-	if (curplanet->ps_carpet >= 0)
-		tw_printf(" with a %s carpet lifeform", lifeword[curplanet->ps_carpet]);
+	if (curplanet->pl_lifezone >= 0)
+		tw_printf(" with a %s carpet lifeform", lifeword[curplanet->pl_lifezone]);
 }
 
 VOID planet_desc_terrain()
 {
-	switch (curplanet->ps_class) {
+	switch (curplanet->pl_class) {
 	case 0:
 		planet_desc_smooth();
 		break;
@@ -137,13 +137,13 @@ BYTE i;
 VOID planet_desc_atmosphere()
 {
 	tw_printf("ATMOSPHERE: ");
-	planet_desc_print_indexed_str(curplanet->ps_atmos);
+	planet_desc_print_indexed_str(curplanet->pl_atmos);
 }
 
 VOID planet_desc_hydrosphere()
 {
 	tw_printf("HYDROSPHERE: ");
-	planet_desc_print_indexed_str(curplanet->ps_hydro);
+	planet_desc_print_indexed_str(curplanet->pl_hydro);
 }
 
 VOID planet_desc_terrain_header()

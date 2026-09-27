@@ -19,7 +19,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern struct aobj *curobj;
+extern struct acreobj *curobj;
 extern struct species *cursp;
 extern WORD tvc, tvr, crr, crc, shotr, shotc, curacre;
 
@@ -84,8 +84,8 @@ WORD x, y;
 		return;
 	if (acre != curacre)
 		return;
-	curobj->ao_y = y % 0x30;
-	curobj->ao_x = x % 0x60;
+	curobj->ao_x = y % 0x30;
+	curobj->ao_y = x % 0x60;
 	planet_redraw_cell_at(crc, crr);
 	crr = y;
 	crc = x;

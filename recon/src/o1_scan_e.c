@@ -12,9 +12,9 @@
  */
 #include "sf.h"
 #include "enc.h"
-#include "w14_planet.h"
+#include "planet.h"
 
-extern struct plrec *curplanet;		/* D:A1AC */
+extern struct planet *curplanet;		/* D:A1AC */
 
 extern VOID scrcopy(), setshow(), panelfill(), fillrec(), Tdraw(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
 extern VOID TLoad(), Error(), tw_printf();
@@ -143,7 +143,7 @@ BYTE slot;
 
 VOID scan_planet()
 {
-	scan_planet_screen(curplanet->pr_mass, curplanet->pr_bio, curplanet->pr_min);
+	scan_planet_screen(curplanet->pl_mass, curplanet->pl_bio, curplanet->pl_min);
 	scan_print_composition();
 }
 

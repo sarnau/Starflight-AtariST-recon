@@ -15,13 +15,13 @@
  * planet_rate_colonization.
  */
 #include "sf.h"
-#include "w14_planet.h"
+#include "planet.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:4F34 2 bytes */
 WORD fuel_tenths = 0;
 
-extern struct plrecu *curplanet;	/* D:A1AC */
+extern struct planet *curplanet;	/* D:A1AC */
 extern UBYTE gal_x;			/* D:A730 */
 extern UBYTE gal_y;			/* D:A731 */
 extern UBYTE planet_orbit;			/* D:AD25 */
@@ -160,31 +160,31 @@ WORD *flags, *score;
 {
 	*flags = 0;
 	*score = 0;
-	if (curplanet->pu_templo > 3)
+	if (curplanet->pl_zone1 > 3)
 		*flags |= 1;
 	else
 		(*score)++;
-	if (curplanet->pu_temphi < 2)
+	if (curplanet->pl_zone2 < 2)
 		*flags |= 2;
 	else
 		(*score)++;
-	if (curplanet->pu_mass > 0x45)
+	if (curplanet->pl_mass > 0x45)
 		(*score)++;
-	if (curplanet->pu_mass < 0x83)
+	if (curplanet->pl_mass < 0x83)
 		(*score)++;
-	if (curplanet->pu_mass > 0xc8)
+	if (curplanet->pl_mass > 0xc8)
 		*flags |= 4;
-	if (curplanet->pu_weather < 3)
+	if (curplanet->pl_weather < 3)
 		(*score)++;
-	if (curplanet->pu_weather < 2)
+	if (curplanet->pl_weather < 2)
 		(*score)++;
-	if (curplanet->pu_weather > 2)
+	if (curplanet->pl_weather > 2)
 		*flags |= 8;
-	if (curplanet->pu_atmos < 0xf || curplanet->pu_atmos >= 0x11 || curplanet->pu_hydro == 2)
+	if (curplanet->pl_atmos < 0xf || curplanet->pl_atmos >= 0x11 || curplanet->pl_hydro == 2)
 		*flags |= 0x10;
-	if (curplanet->pu_hydro != 5 || curplanet->pu_atmos == 0x15)
+	if (curplanet->pl_hydro != 5 || curplanet->pl_atmos == 0x15)
 		*flags |= 0x20;
-	if (curplanet->pu_bio > 0)
+	if (curplanet->pl_bio > 0)
 		(*score)++;
-	*score += curplanet->pu_min / 60;
+	*score += curplanet->pl_min / 60;
 }

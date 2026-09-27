@@ -128,7 +128,7 @@ BYTE *nichetbl[8] = {
 };
 
 VOID creature_print_scan_details(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	struct species *s;
 
@@ -140,7 +140,7 @@ struct aobj *o;
 }
 
 VOID minerals_print_deposit(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	UBYTE n;
 
@@ -157,13 +157,13 @@ VOID look_print_tv()
 }
 
 VOID look_print_specimen(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	tw_printf("A Specimen\n");
 }
 
 VOID look_print_item(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	tw_printf("%s\n", artifact_name(o->ao_kind));
 }
@@ -183,7 +183,7 @@ VOID look_print_ship()
 }
 
 VOID look_print_message(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	tw_printf("A Message\n");
 }
@@ -195,7 +195,7 @@ VOID look_print_nothing()
 
 VOID tv_describe_object(type, o, scan, w)
 UBYTE type;
-struct aobj *o;
+struct acreobj *o;
 BYTE scan;
 WORD w;
 {
@@ -235,7 +235,7 @@ WORD w;
 
 VOID tv_look_describe(type, o, w)
 UBYTE type;
-struct aobj *o;
+struct acreobj *o;
 WORD w;
 {
 	tv_describe_object(type, o, 0, w);
@@ -243,7 +243,7 @@ WORD w;
 
 VOID tv_scan_describe(type, o, w)
 UBYTE type;
-struct aobj *o;
+struct acreobj *o;
 WORD w;
 {
 	tv_describe_object(type, o, -1, w);

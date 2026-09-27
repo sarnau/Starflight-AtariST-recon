@@ -19,7 +19,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern struct aobj *curobj;
+extern struct acreobj *curobj;
 extern struct species *cursp;
 extern WORD tvc, tvr, crr, crc, shotr, shotc;
 extern WORD nspecies;

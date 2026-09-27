@@ -28,7 +28,7 @@
  *   C:0F516  pg_finish        planet_gen_finish          all steps in order
  */
 #include "sf.h"
-#include "w12_planet.h"
+#include "planet.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2A0E 14 bytes - minimum temperature per planet kind (initial values 0 1 50 90 110 1000 101) */
@@ -71,27 +71,27 @@ VOID pg_hydro(), pg_atmos(), pg_hydro_only(), pg_set_life(), pg_set_special();
 
 VOID pg_hydro()
 {
-	if (curplanet->pl_life) {
-		curplanet->pl_hydro = rand2(5);
+	if (curplanet->pl_atmos) {
+		curplanet->pl_color1 = rand2(5);
 		if (rand2(100) < 30)
-			curplanet->pl_hydro2 = rand2(4);
+			curplanet->pl_color2 = rand2(4);
 		else
-			curplanet->pl_hydro2 = 4;
+			curplanet->pl_color2 = 4;
 	} else {
-		curplanet->pl_hydro = -1;
-		curplanet->pl_hydro2 = 5;
+		curplanet->pl_color1 = -1;
+		curplanet->pl_color2 = 5;
 	}
 }
 
 VOID pg_atmos()
 {
-	curplanet->pl_atmos = rand2(5);
+	curplanet->pl_ocean = rand2(5);
 	pg_hydro();
 }
 
 VOID pg_hydro_only()
 {
-	curplanet->pl_hydro = rand2(5);
+	curplanet->pl_color1 = rand2(5);
 }
 
 VOID pg_by_class(cls)
@@ -157,12 +157,12 @@ VOID pg_size()
 {
 	BYTE v;
 
-	v = min(curplanet->pl_temp / 70, 5);
+	v = min(curplanet->pl_mass / 70, 5);
 	if (v >= 0 && rand2(100) < 50)
 		v++;
 	if (v >= 2 && rand2(100) < 50)
 		v--;
-	if (curplanet->pl_moon)
+	if (curplanet->pl_bio)
 		v = max(v, 1);
 	curplanet->pl_size = min(v, 5);
 }
@@ -174,7 +174,7 @@ VOID pg_density()
 	v = min(4, curplanet->pl_size);
 	if (rand2(100) < 50)
 		v--;
-	curplanet->pl_dens = max(0, v);
+	curplanet->pl_weather = max(0, v);
 }
 
 BYTE pg_clamp_class(v)
@@ -214,17 +214,17 @@ VOID pg_zone_classes()
 {
 	BYTE c;
 
-	c = star_color_index(curstar->st_color);
-	curplanet->pl_zone1 = pg_clamp_class(curplanet->pl_slot - c);
+	c = star_color_index(curstar->st_class);
+	curplanet->pl_zone1 = pg_clamp_class(curplanet->pl_orbit - c);
 	if (curplanet->pl_size)
-		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_slot - 2 - c);
+		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_orbit - 2 - c);
 	else
-		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_slot - 4 - c);
+		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_orbit - 4 - c);
 }
 
 BYTE pg_zone_average()
 {
-	return (curplanet->pl_zone2 + curplanet->pl_zone1) >> 1;
+	return ((BYTE) curplanet->pl_zone2 + (BYTE) curplanet->pl_zone1) >> 1;
 }
 
 BYTE pg_pick_a()
@@ -249,20 +249,20 @@ VOID pg_set_life()
 {
 	if (curplanet->pl_size) {
 		do {
-			curplanet->pl_life = pg_pick_b();
-		} while (!curplanet->pl_life);
+			curplanet->pl_atmos = pg_pick_b();
+		} while (!curplanet->pl_atmos);
 	} else
-		curplanet->pl_life = 0;
+		curplanet->pl_atmos = 0;
 }
 
 VOID pg_set_special()
 {
 	if (curplanet->pl_class == 2) {
 		do {
-			curplanet->pl_special = pg_pick_a();
-		} while (!curplanet->pl_special);
+			curplanet->pl_hydro = pg_pick_a();
+		} while (!curplanet->pl_hydro);
 	} else
-		curplanet->pl_special = pg_pick_a();
+		curplanet->pl_hydro = pg_pick_a();
 }
 
 VOID pg_special_types()
@@ -270,8 +270,8 @@ VOID pg_special_types()
 	switch (curplanet->pl_type) {
 	case 0x12:
 	case 0x22:
-		curplanet->pl_special = 5;
-		curplanet->pl_life = 15;
+		curplanet->pl_hydro = 5;
+		curplanet->pl_atmos = 15;
 		break;
 	case 0x14:
 	case 0x15:
@@ -287,15 +287,15 @@ VOID pg_special_types()
 	case 0x32:
 	case 0x35:
 	case 0x38:
-		curplanet->pl_special = 5;
-		curplanet->pl_life = rand(2) ? 15 : 16;
+		curplanet->pl_hydro = 5;
+		curplanet->pl_atmos = rand(2) ? 15 : 16;
 		break;
 	default:
-		if (curplanet->pl_moon) {
-			curplanet->pl_special = 5;
+		if (curplanet->pl_bio) {
+			curplanet->pl_hydro = 5;
 			do
 				pg_set_life();
-			while (!curplanet->pl_life);
+			while (!curplanet->pl_atmos);
 		} else {
 			pg_set_special();
 			pg_set_life();

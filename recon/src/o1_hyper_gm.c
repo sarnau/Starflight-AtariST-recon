@@ -14,18 +14,13 @@
  *   (0x44A6.. see o1_hyper_star.c of w15: next_planet, iter_next, star_tile, sys_planet_tile, hyper_gm_read_cb, cloak)
  */
 #include "sf.h"
+#include "planet.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init; w9 gm_loaded */
 BYTE arenaflag[2] = { 0, 0 };
 
-struct hstar {
-	BYTE hs_x, hs_y, hs_class;
-	UBYTE hs_orbits;
-	BYTE hs_planet[8];
-};
-
-extern struct hstar *hy_stars;	/* D:D35C 270 star records of 12 bytes */
+extern struct star *hy_stars;	/* D:D35C 270 star records of 12 bytes */
 extern BYTE *hy_neb;		/* D:D360 0x118 bytes */
 extern BYTE *hy_flux;		/* D:D364 0x100 bytes */
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
@@ -43,7 +38,7 @@ BYTE hyper_gm_is_loaded()
 
 VOID hyper_gm_init()
 {
-	hy_stars = (struct hstar *) arena_alloc(0x11d8, "GMInit");
+	hy_stars = (struct star *) arena_alloc(0x11d8, "GMInit");
 	hy_neb = (BYTE *) hy_stars + 0xca8;
 	hy_flux = hy_neb + 0x118;
 	hyper_planets = hy_flux + 0x100;
@@ -58,7 +53,7 @@ VOID hyper_gm_fini()
 }
 
 VOID hyper_star_iter_first(ps, pp, pn, pi)
-struct hstar **ps;
+struct star **ps;
 BYTE **pp;
 WORD *pn;
 WORD *pi;
@@ -69,21 +64,21 @@ WORD *pi;
 }
 
 BYTE hyper_star_iter_valid(ps)
-struct hstar **ps;
+struct star **ps;
 {
 	return (*ps < hy_stars + 270) ? 1 : 0;
 }
 
 VOID hyper_star_next_planet(ps, pp, pn, pi)
-struct hstar **ps;
+struct star **ps;
 BYTE **pp;
 WORD *pn;
 WORD *pi;
 {
 	while (*pi < 8) {
 		(*pi)++;
-		if ((*ps)->hs_orbits & (1 << (*pi - 1))) {
-			*pn = (*ps)->hs_planet[*pi - 1];
+		if ((*ps)->st_orbits & (1 << (*pi - 1))) {
+			*pn = (*ps)->st_planet[*pi - 1];
 			*pp = hyper_planets + (LONG) *pn * 12 - 12;
 			return;
 		}
@@ -95,7 +90,7 @@ WORD *pi;
 }
 
 VOID hyper_star_iter_next(ps, pp, pn, pi)
-struct hstar **ps;
+struct star **ps;
 BYTE **pp;
 WORD *pn;
 WORD *pi;
@@ -106,9 +101,9 @@ WORD *pi;
 }
 
 WORD hyper_star_tile(star)
-struct hstar *star;
+struct star *star;
 {
-	switch (star->hs_class) {
+	switch (star->st_class) {
 	case 'M':
 		return 2;
 	case 'G':

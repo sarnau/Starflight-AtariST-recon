@@ -23,7 +23,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern struct oplan *curplanet;
+extern struct planet *curplanet;
 /* ecology state (D:80D4..80E1, initialised data): species count, the two group counters, group sizes and numbers */
 WORD nspecies = 0;
 WORD ngroup_a = 0;
@@ -70,7 +70,7 @@ BYTE n;
 		a = creature_class_aux_ptr(i);
 		b = creature_class_ptr(i);
 		if (b->zl_pop > 0) {
-			v = (curplanet->op_08 + b->zl_pop) >> 2;
+			v = (curplanet->pl_bio + b->zl_pop) >> 2;
 			v = rand2(v * 3);
 			a->ze_cap = v;
 		} else

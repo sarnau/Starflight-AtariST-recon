@@ -11,9 +11,9 @@
  *   O1:01A4  scan_split_pow10         reduce *val to its leading digit, count the dropped digits
  */
 #include "sf.h"
-#include "w14_planet.h"
+#include "planet.h"
 
-extern struct plrec *curplanet;		/* D:A1AC */
+extern struct planet *curplanet;		/* D:A1AC */
 extern BYTE *gasname[];			/* D:0D04 atmosphere / hydrosphere names */
 extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
 extern BYTE scan_valid;			/* D:9DEA */
@@ -32,7 +32,7 @@ BYTE *mant, *exp;
 
 	e = 0x13;
 	p = 1;
-	m = (LONG) curplanet->pr_mass * 6;
+	m = (LONG) curplanet->pl_mass * 6;
 	q = m / 10;
 	while (q > 0) {
 		e++;
@@ -46,11 +46,11 @@ BYTE *mant, *exp;
 VOID scan_print_composition()
 {
 	tw_clear();
-	tw_printf("ATMOSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pr_atmos] : "unknown");
-	tw_printf("HYDROSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pr_hydro] : "unknown");
-	tw_printf("LITHOSPHERE: %s\n", crew_sci_skill_roll() ? mineralname[curplanet->pr_litho0] : "unknown");
-	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[curplanet->pr_litho1] : "unknown");
-	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[curplanet->pr_litho2] : "unknown");
+	tw_printf("ATMOSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pl_atmos] : "unknown");
+	tw_printf("HYDROSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pl_hydro] : "unknown");
+	tw_printf("LITHOSPHERE: %s\n", crew_sci_skill_roll() ? mineralname[(BYTE) curplanet->pl_comp0] : "unknown");
+	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[(BYTE) curplanet->pl_comp1] : "unknown");
+	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[(BYTE) curplanet->pl_comp2] : "unknown");
 }
 
 BYTE scan_get_reading_valid()

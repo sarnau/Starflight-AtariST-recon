@@ -8,9 +8,9 @@
  *   O1:0C0E  scan_planet_screen    load the "scan" tile group, draw the SENSORS box for the current planet and run the beam
  */
 #include "sf.h"
-#include "w14_planet.h"
+#include "planet.h"
 
-extern struct plrec *curplanet;		/* D:A1AC */
+extern struct planet *curplanet;		/* D:A1AC */
 extern VOID setshow(), scalexy(), scalrel(), sndfrq(), fillrec(), scrcopy(), scrflip(), TLoad(), Tfree(), Tdraw();
 extern VOID panelfill(), scan_planet_mass_sci(), scan_draw_sensor_box();
 extern LONG timrd();
@@ -74,9 +74,9 @@ WORD sel;
 	fillrec(0x1f4a, 0x2f05, 0x1f65, 0x2f2c, 0);
 	Tdraw(0x1f49, 0x2f04, 4, k);
 	scan_planet_mass_sci(&mant, &ex);
-	scan_draw_sensor_box(-1, mant, ex, curplanet->pr_bio * 100 / 255, curplanet->pr_min * 100 / 255);
+	scan_draw_sensor_box(-1, mant, ex, curplanet->pl_bio * 100 / 255, curplanet->pl_min * 100 / 255);
 	scrflip();
-	scan_draw_beam_anim(0x1f57, 0x2f18, (k == 2 ? 1 : 0) + k * 2 + 7, curplanet->pr_bio << 2, curplanet->pr_min << 2);
+	scan_draw_beam_anim(0x1f57, 0x2f18, (k == 2 ? 1 : 0) + k * 2 + 7, curplanet->pl_bio << 2, curplanet->pl_min << 2);
 	scrcopy();
 	Tfree(4);
 }

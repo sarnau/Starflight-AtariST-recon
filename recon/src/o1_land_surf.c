@@ -12,7 +12,7 @@
  * backdrop colour D:9FCE (a value >= 20 has 20 taken off).
  */
 #include "sf.h"
-#include "w12_planet.h"
+#include "planet.h"
 
 extern VOID tw_printf(), scrcopy(), setshow(), scrflip(), Tmouse();
 extern VOID abort_enable(), tv_get_pos(), land_draw_latlong(), tw_clear(), tw_reset_line_count(), globedraw(), skyband(), altrange(), zoomin(), zoomout();
@@ -78,7 +78,7 @@ VOID leavesurf()
 	Tmouse(0, 3);
 	tw_reset_line_count();
 	ascend(x, y);
-	if (curplanet->pl_life) {
+	if (curplanet->pl_atmos) {
 		tw_printf("Leaving atmosphere...\n");
 		tw_reset_line_count();
 	}

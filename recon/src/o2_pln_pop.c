@@ -26,14 +26,14 @@
 #include "sf.h"
 #include "creature.h"
 
-extern struct oplan *curplanet;
-extern struct ostar *curstar;
+extern struct planet *curplanet;
+extern struct star *curstar;
 extern WORD nspecial;
 extern BYTE gs_tv_lost;
 extern UBYTE ndeposits;
 
 BYTE planet_cell_is_high(), planet_cell_is_land();
-struct aobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
+struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
 BYTE creature_box_more(), scrback();
 WORD rand2(), sys_get_word_21b2();
 BYTE artifact_table_find_simple(), creature_box_is_marked(), creature_box_from_xy(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
@@ -45,7 +45,7 @@ WORD minerals_random_kind()
 {
 	WORD k;
 
-	if (curplanet->op_comp0 != 6) {
+	if (curplanet->pl_comp0 != 6) {
 		do
 			k = rand2(0x16) + 1;
 		while (k == 6);
@@ -60,24 +60,24 @@ WORD minerals_pick_kind()
 
 	r = rand2(100);
 	if (r < 50)
-		return curplanet->op_comp0;
+		return curplanet->pl_comp0;
 	if (r < 75)
-		return curplanet->op_comp1;
+		return curplanet->pl_comp1;
 	if (r < 90)
-		return curplanet->op_comp2;
+		return curplanet->pl_comp2;
 	return minerals_random_kind();
 }
 
 VOID minerals_create_deposit(kind, y, x, acre)
 WORD kind, y, x, acre;
 {
-	struct aobj *o;
+	struct acreobj *o;
 
 	o = creature_record_alloc(acre, 0);
 	o->ao_type = 1;
 	o->ao_kind = kind;
-	o->ao_y = y;
-	o->ao_x = x;
+	o->ao_x = y;
+	o->ao_y = x;
 	o->ao_w4 = rand2(0x5a) + 10;
 	ndeposits++;
 }
@@ -117,8 +117,8 @@ WORD acre;
 {
 	WORD n, i, x, y, xoff, yoff;
 
-	if (curplanet->op_minerals) {
-		n = rand2((curplanet->op_minerals * 3 + 5) / 10);
+	if (curplanet->pl_min) {
+		n = rand2((curplanet->pl_min * 3 + 5) / 10);
 		creature_box_to_xy(acre, &xoff, &yoff);
 		for (i = 0; i < n; i++) {
 			y = rand2(0x30);
@@ -133,10 +133,10 @@ BYTE planet_acre_has_ruin_at(acre, x, y)
 WORD acre;
 UBYTE x, y;
 {
-	register struct aobj *o;
+	register struct acreobj *o;
 
 	for (o = creature_box_first(acre); creature_box_more(o); o = creature_record_next(o)) {
-		if (o->ao_type == 5 && o->ao_y == y && o->ao_x == x)
+		if (o->ao_type == 5 && o->ao_x == y && o->ao_y == x)
 			return -1;
 	}
 	return 0;
@@ -156,14 +156,14 @@ VOID artifact_maybe_place(acre, y, x)
 WORD acre;
 BYTE y, x;
 {
-	struct aobj *o;
+	struct acreobj *o;
 
 	if (rand2(100) < 30) {
 		o = creature_record_alloc(acre, 0);
 		o->ao_type = 2;
 		o->ao_kind = artifact_random_id();
-		o->ao_y = y;
-		o->ao_x = x;
+		o->ao_x = y;
+		o->ao_y = x;
 	}
 }
 
@@ -173,7 +173,7 @@ WORD *py, *px;
 WORD acre;
 {
 	WORD yoff, xoff;
-	struct aobj *o;
+	struct acreobj *o;
 
 	*py = rand2(0x30);
 	*px = rand2(0x60);
@@ -183,8 +183,8 @@ WORD acre;
 		o = creature_record_alloc(acre, 0);
 		o->ao_type = 5;
 		o->ao_kind = kind;
-		o->ao_y = *py;
-		o->ao_x = *px;
+		o->ao_x = *py;
+		o->ao_y = *px;
 		return -1;
 	}
 	return 0;
@@ -202,7 +202,7 @@ WORD *out;
 	BYTE ok;
 
 	artifact_table_rewind();
-	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->os_x, curstar->os_y, curplanet->op_orbit, 4, &id)); i++)
+	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->st_x, curstar->st_y, curplanet->pl_orbit, 4, &id)); i++)
 		;
 	if (ok) {
 		if (rand2(2)) {
@@ -219,14 +219,14 @@ WORD acre;
 BYTE y, x;
 {
 	WORD id;
-	struct aobj *o;
+	struct acreobj *o;
 
 	if (planet_next_special_object(&id)) {
 		o = creature_record_alloc(acre, 0);
 		o->ao_type = 4;
 		o->ao_kind = id;
-		o->ao_y = y;
-		o->ao_x = x;
+		o->ao_x = y;
+		o->ao_y = x;
 		return -1;
 	}
 	return 0;
@@ -245,13 +245,13 @@ WORD acre;
 {
 	WORD y, x, i;
 
-	if (planet_roll_chance(curplanet->op_ruinchance)) {
+	if (planet_roll_chance(curplanet->pl_ruins)) {
 		for (i = 3; --i >= 0;) {
 			if (ruin_try_place(2, &y, &x, acre))
 				minerals_place_near(y, x, acre);
 		}
 	}
-	if (planet_roll_chance(curplanet->op_specchance)) {
+	if (planet_roll_chance(curplanet->pl_specchance)) {
 		for (i = 3; --i >= 0;) {
 			if (ruin_try_place(1, &y, &x, acre))
 				planet_place_special_object(acre, y, x);
@@ -263,13 +263,13 @@ VOID planet_create_ruin_kind3(acre, x, y)
 WORD acre;
 BYTE x, y;
 {
-	struct aobj *o;
+	struct acreobj *o;
 
 	o = creature_record_alloc(acre, 0);
 	o->ao_type = 5;
 	o->ao_kind = 3;
-	o->ao_y = y;
-	o->ao_x = x;
+	o->ao_x = y;
+	o->ao_y = x;
 }
 
 VOID tv_abandon_cargo_at_cell(acre, y, x)
@@ -294,18 +294,18 @@ WORD acre;
 {
 	WORD type, x, y;
 	BYTE *rec;
-	struct aobj *o;
+	struct acreobj *o;
 
-	for (artifact_table_rewind(); artifact_table_find(curstar->os_x, curstar->os_y, curplanet->op_orbit, acre, &type, &rec, &x, &y);) {
+	for (artifact_table_rewind(); artifact_table_find(curstar->st_x, curstar->st_y, curplanet->pl_orbit, acre, &type, &rec, &x, &y);) {
 		if (type == 4)
 			continue;
 		o = creature_record_alloc(acre, 0);
 		o->ao_type = type;
 		o->ao_kind = *rec;
-		o->ao_y = y;
-		o->ao_x = x;
+		o->ao_x = y;
+		o->ao_y = x;
 		if ((type == 5 && *rec == 2) || *rec == 4) {
-			minerals_place_near(o->ao_y, o->ao_x, acre);
+			minerals_place_near(o->ao_x, o->ao_y, acre);
 			*rec = 6;
 		} else if (type == 3 || type == 2) {
 			if (*rec <= 0x33) {
@@ -320,7 +320,7 @@ WORD acre;
 VOID planet_populate_acre(acre)
 WORD acre;
 {
-	if (curplanet->op_nspecies)
+	if (curplanet->pl_nspecies)
 		creature_spawn_for_acre(acre);
 	minerals_populate_acre(acre);
 	planet_load_special_objects(acre);

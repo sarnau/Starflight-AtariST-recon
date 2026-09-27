@@ -1,6 +1,6 @@
 /*
  * o2_tv_cells.c - terrain vehicle: picking up and describing the objects of a map cell, and the targeting cursor.
- * struct acreobj: w18_o2.h.  struct crec (the cargo record of a creature / specimen): w8_cargo.h.  No strings.
+ * struct acreobj: planet.h.  struct crec (the cargo record of a creature / specimen): w8_cargo.h.  No strings.
  *
  * Original: O02.OVL, O2:0x3518..0x3A94 (1404 bytes).
  * Cargo engine calls (resident): cargo_select(n) select inventory n (3 = planet surface list), cargo_set_flag_1285(f) merge flag,
@@ -18,7 +18,7 @@
  *   O2:3A7C  tv_cursor_get_cell           ENTRY: the previous cursor cell                                  (tv_cursor_get_cell)
  */
 #include "sf.h"
-#include "w18_o2.h"
+#include "planet.h"
 #include "w8_cargo.h"
 
 extern UBYTE gal_x;			/* D:A730 */

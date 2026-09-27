@@ -20,7 +20,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern struct oplan *curplanet;
+extern struct planet *curplanet;
 
 BYTE creature_gen_size_class(), creature_gen_default_name(), creature_gen_aggression(), creature_gen_stat_34();
 BYTE creature_gen_stat_33(), creature_gen_float_rating(), creature_gen_icon(), creature_gen_height();
@@ -29,7 +29,7 @@ BYTE creature_gen_body_colour(), creature_gen_part_colours(), creature_gen_part_
 BYTE *creature_pick_plant_body(), *creature_pick_hard_surface(), *creature_animal_covering();
 BYTE planet_cell_is_midland();
 struct species *creature_species_ptr();
-struct aobj *creature_record_alloc();
+struct acreobj *creature_record_alloc();
 UBYTE *creature_class_ptr();
 WORD rand2(), planet_lat_zone();
 VOID setshow(), creature_box_to_xy();
@@ -38,25 +38,25 @@ UBYTE ncreatures = 0;			/* D:7A28 */
 UBYTE ndeposits = 0;			/* D:7A29 */
 
 BYTE creature_obj_stamina_zero(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	return (o->ao_stamina <= 0);
 }
 
 BYTE creature_obj_mood_high(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	return (o->ao_mood >= 0x2e);
 }
 
 BYTE creature_obj_mode_zero(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	return (o->ao_mode == 0);
 }
 
 WORD creature_obj_collectable(o)
-struct aobj *o;
+struct acreobj *o;
 {
 	if (creature_obj_stamina_zero(o) || !creature_obj_mood_high(o))
 		return -1;
@@ -153,7 +153,7 @@ struct species *s, *base;
 }
 
 VOID creature_obj_init(o, s)
-struct aobj *o;
+struct acreobj *o;
 struct species *s;
 {
 	o->ao_hp = s->sp_34;
@@ -167,7 +167,7 @@ struct species *s;
 VOID creature_spawn_instance(i, acre, xoff, yoff)
 WORD i, acre, xoff, yoff;
 {
-	struct aobj *o;
+	struct acreobj *o;
 	struct species *s;
 	WORD y, x;
 
@@ -178,8 +178,8 @@ WORD i, acre, xoff, yoff;
 		o = creature_record_alloc(acre, -1);
 		o->ao_type = 6;
 		o->ao_kind = i;
-		o->ao_y = y;
-		o->ao_x = x;
+		o->ao_x = y;
+		o->ao_y = x;
 		s = creature_species_ptr(i);
 		creature_obj_init(o, s);
 		ncreatures++;
@@ -197,7 +197,7 @@ WORD acre;
 	zone = planet_lat_zone();
 	life = creature_class_ptr(zone);
 	creature_box_to_xy(acre, &xoff, &yoff);
-	for (i = 0; i < curplanet->op_nspecies; i++) {
+	for (i = 0; i < curplanet->pl_nspecies; i++) {
 		s = creature_species_ptr(i);
 		if (s->sp_zone == zone) {
 			n = life[0x1a] * 3 + 1;

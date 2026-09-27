@@ -1,6 +1,6 @@
 /*
  * o2_creature_idx.c - creature description words to index numbers, and the specimen mass.
- * Inline strings (compiled without +Q).  struct species and struct aobj: creature.h (read-only include).
+ * Inline strings (compiled without +Q).  struct species: creature.h, struct acreobj: planet.h (read-only includes).
  *
  * Original: O02.OVL, O2:0x2FEA..0x3518 (1326 bytes).
  *
@@ -103,7 +103,7 @@ WORD i;
 }
 
 WORD creature_specimen_mass(obj, spno, flagA, flagB)
-struct aobj *obj;
+struct acreobj *obj;
 WORD spno;
 BYTE flagA, flagB;
 {

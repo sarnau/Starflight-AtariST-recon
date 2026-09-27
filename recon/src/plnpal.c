@@ -13,7 +13,7 @@
  *   C:0F706  palette_entry       (planet_palette_entry)    entry i of that row (table D:2A66, 6 rows of 8)
  */
 #include "sf.h"
-#include "w12_planet.h"
+#include "planet.h"
 
 extern struct planet *curplanet;
 extern struct star *curstar;
@@ -31,25 +31,25 @@ WORD slot, type;
 struct planet *src;
 {
 	curplanet->pl_type = type;
-	curplanet->pl_slot = slot;
+	curplanet->pl_orbit = slot;
 	if (curplanet->pl_type >= 0x12) {
 		memmove_src2dest(src, curplanet, 12);
 		rand2seed(curplanet->pl_seed);
 		if (game_get_mark_12d2() - game_time <= 0)
-			curplanet->pl_moon = 0;
+			curplanet->pl_bio = 0;
 	} else {
 		curplanet->pl_seed = (curstar->st_x << 7) + curstar->st_x + (slot << 4);
 		rand2seed(curplanet->pl_seed);
 		curplanet->pl_kind = src->pl_kind;
 		curplanet->pl_class = src->pl_class;
-		curplanet->pl_temp = pg_temperature(curplanet->pl_kind);
-		curplanet->pl_moon = 0;
-		curplanet->pl_0a = 0;
-		curplanet->pl_0b = 0;
+		curplanet->pl_mass = pg_temperature(curplanet->pl_kind);
+		curplanet->pl_bio = 0;
+		curplanet->pl_ruins = 0;
+		curplanet->pl_specchance = 0;
 		do {
 			curplanet->pl_key = rand2(20000);
 		} while (!curplanet->pl_key);
-		curplanet->pl_mass = pg_mass();
+		curplanet->pl_min = pg_mass();
 	}
 	pg_finish();
 }

@@ -16,7 +16,7 @@
  */
 #include "creature.h"
 
-extern struct wplanet *curplanet;
+extern struct planet *curplanet;
 extern WORD rand2(), stricmp(), min(), max();
 extern BYTE niche_test(), creature_pick_weapon_part(), creature_pick_body_part(), creature_part_needs_no_s();
 
@@ -302,9 +302,9 @@ BYTE *flag;
 	BYTE i;
 	BYTE sum;
 
-	i = min(curplanet->wp_temp / 100, 5);
+	i = min(curplanet->pl_mass / 100, 5);
 	a = grav_mod[i];
-	b = size_mod[curplanet->wp_size - 1];
+	b = size_mod[(UBYTE) curplanet->pl_size - 1];
 	sum = b + a;
 	sum = max(0, sum);
 	if (rand2(100) < sum)

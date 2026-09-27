@@ -32,10 +32,10 @@
  * Icon numbers: 0..5 bilateral by size, 6..11 elongated by limb count, 12..14 radial / spherical, 15 / 16 irregular / amorphous.
  */
 #include "sf.h"
-#include "w18_o2.h"
+#include "planet.h"
 #include "creature.h"
 
-extern struct plsurf *curplanet;	/* D:A1AC */
+extern struct planet *curplanet;	/* D:A1AC */
 
 WORD rand(), min(), max(), stricmp();
 VOID Error();
@@ -56,7 +56,7 @@ struct species *sp;
 	WORD a;
 	WORD b;
 
-	a = min(curplanet->ps_02 / 100, 6);
+	a = min(curplanet->pl_mass / 100, 6);
 	a = 6 - max(1, a);
 	b = a;
 	size = rand(13 - b) + b;

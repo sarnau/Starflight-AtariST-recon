@@ -26,9 +26,9 @@
  *   O2:2AA0  weather_get_efficiency       ENTRY: the intensity percent                               (weather_get_efficiency)
  */
 #include "sf.h"
-#include "w18_o2.h"
+#include "planet.h"
 
-extern struct plsurf *curplanet;	/* D:A1AC */
+extern struct planet *curplanet;	/* D:A1AC */
 extern UBYTE gsdata[];			/* D:A1CC */
 
 WORD rand(), max(), min(), abs();
@@ -200,7 +200,7 @@ BYTE surf;
 			return 10;
 		}
 	default:
-		tw_printf("error in storm sel, surf: %d : %d\n", curplanet->ps_class, surf);
+		tw_printf("error in storm sel, surf: %d : %d\n", curplanet->pl_class, surf);
 	}
 }
 
@@ -209,12 +209,12 @@ BYTE second;
 {
 	BYTE n;
 
-	n = rand((5 - (UBYTE) curplanet->ps_weather) * 3) + 1;
+	n = rand((5 - curplanet->pl_weather) * 3) + 1;
 	wtimer = max(1, min(12, n));
 	if (second)
-		wtype = weather_pick_type((BYTE) (curplanet->ps_class << 1) + 1);
+		wtype = weather_pick_type((BYTE) (curplanet->pl_class << 1) + 1);
 	else
-		wtype = weather_pick_type((BYTE) curplanet->ps_class << 1);
+		wtype = weather_pick_type((BYTE) curplanet->pl_class << 1);
 }
 
 VOID weather_clear()
@@ -231,7 +231,7 @@ VOID weather_print_current()
 
 VOID weather_print_conditions()
 {
-	if (!curplanet->ps_atmos)
+	if (!curplanet->pl_atmos)
 		tw_printf("%s\n", wmsg[0]);
 	else
 		tw_printf("%s\n", wmsg[wtype]);
@@ -240,14 +240,14 @@ VOID weather_print_conditions()
 VOID weather_update(newfront, quiet)
 BYTE newfront, quiet;
 {
-	if (curplanet->ps_weather)
+	if (curplanet->pl_weather)
 		weather_new_front(newfront);
 	else
 		weather_clear();
 	weather_set_intensity();
 	if (quiet)
 		return;
-	if (!curplanet->ps_atmos)
+	if (!curplanet->pl_atmos)
 		return;
 	weather_print_current();
 	if (weather_storm_strike_roll())
@@ -264,11 +264,11 @@ BYTE chance[] = { 0, 20, 40, 60, 85 };
 
 VOID weather_tick()
 {
-	if (curplanet->ps_atmos) {
+	if (curplanet->pl_atmos) {
 		if (wtimer)
 			wtimer--;
 		else {
-			if (chance[curplanet->ps_weather] > rand(100))
+			if (chance[(BYTE) curplanet->pl_weather] > rand(100))
 				weather_update(-1, 0);
 			else {
 				weather_update(0, 0);

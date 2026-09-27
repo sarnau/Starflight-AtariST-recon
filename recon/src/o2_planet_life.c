@@ -22,7 +22,7 @@ struct creature_class_ptr {
 	UBYTE lr_level[8];
 };
 
-extern struct wplanet *curplanet;
+extern struct planet *curplanet;
 extern WORD rand2(), planet_lat_zone();
 extern struct creature_class_ptr *creature_class_ptr();
 extern struct creature_species_ptr *creature_species_ptr();
@@ -54,9 +54,9 @@ BYTE any_level_flag()
 VOID set_life_zone()
 {
 	if (any_level_flag())
-		curplanet->wp_zone = rand2(8);
+		curplanet->pl_lifezone = rand2(8);
 	else
-		curplanet->wp_zone = -1;
+		curplanet->pl_lifezone = -1;
 }
 
 VOID gen_species_parts(sp)
@@ -122,16 +122,16 @@ WORD n;
 
 VOID gen_descriptions()
 {
-	gen_shapes_covering(curplanet->wp_nspecies);
-	gen_all_species(curplanet->wp_nspecies);
+	gen_shapes_covering(curplanet->pl_nspecies);
+	gen_all_species(curplanet->pl_nspecies);
 }
 
 VOID generate_life()
 {
-	curplanet->wp_nspecies = eco_generate_planet_life();
+	curplanet->pl_nspecies = eco_generate_planet_life();
 	set_life_zone();
 	tw_printf("Auto Sampling Devices Activated.\n");
-	if (curplanet->wp_nspecies)
+	if (curplanet->pl_nspecies)
 		gen_descriptions();
 }
 
@@ -149,7 +149,7 @@ WORD lat;
 		shown = 0;
 		i = 0;
 		col = 0;
-		while (i < curplanet->wp_nspecies) {
+		while (i < curplanet->pl_nspecies) {
 			sp = creature_species_ptr(i);
 			if (sp->sp_zone == lat) {
 				if (!shown) {
@@ -178,7 +178,7 @@ VOID planet_scan_init()
 {
 	tw_printf("Standby, scanning planet...\n");
 	timrd();
-	rand2seed(curplanet->wp_seed);
+	rand2seed(curplanet->pl_seed);
 	generate_life();
 	planet_reset_special_count();
 }

@@ -11,7 +11,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern struct oplan *curplanet;
+extern struct planet *curplanet;
 extern WORD nspecies;
 
 struct zlife *creature_class_ptr();
@@ -106,11 +106,11 @@ WORD eco_generate_planet_life()
 	BYTE n, lo, hi;
 
 	eco_reset_levels();
-	lo = curplanet->op_zone1;
-	hi = curplanet->op_zone2;
+	lo = (BYTE) curplanet->pl_zone1;
+	hi = (BYTE) curplanet->pl_zone2;
 	eco_init_levels_base(lo, hi);
 	n = hi - lo + 1;
-	if (curplanet->op_08) {
+	if (curplanet->pl_bio) {
 		eco_build_food_web(n);
 		nspecies = 0;
 		eco_generate_species(n);

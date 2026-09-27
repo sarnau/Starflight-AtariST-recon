@@ -8,6 +8,7 @@
 #ifndef CREATURE_H
 #define CREATURE_H
 #include "sf.h"
+#include "planet.h"			/* struct planet, struct star, struct acreobj */
 
 /* the species record, 0xB6 bytes, kept by the resident program (game_085b6(i) returns a pointer to species i).
    The pointer fields are text words for the description (all reset to "" by creature_species_record_clear). */
@@ -77,50 +78,6 @@ struct species {
 	BYTE *sp_name;		/* +B2 species name */
 };
 
-/* an object of an acre (mineral deposit, item, message, ruin, creature ...), 12 bytes, handed out by game_0834c(acre, flag) */
-struct aobj {
-	BYTE ao_type;		/* 1 mineral, 2 item, 4 special, 5 ruin, 6 creature */
-	UBYTE ao_kind;		/* +01 kind / item id / species number */
-	UBYTE ao_y;		/* +02 row in the acre (0..47) */
-	UBYTE ao_x;		/* +03 column in the acre (0..95) */
-	WORD ao_w4;		/* +04 quantity / creature energy */
-	BYTE ao_06;
-	UBYTE ao_hp;		/* +07 creature hit points */
-	BYTE ao_mode;		/* +08 creature mode 0 idle 1 chase 2 flee */
-	BYTE ao_stamina;	/* +09 */
-	UBYTE ao_mood;		/* +0A */
-	UBYTE ao_flags;		/* +0B bit0 attacking, bit2 edge, bit4 busy, bit5 hit, bit6 aware */
-};
-
-/* the current planet record (D:A1AC) as O2 sees it */
-struct oplan {
-	BYTE op_00;
-	UBYTE op_01;
-	WORD op_02;
-	BYTE op_04[4];
-	UBYTE op_08;		/* +08 non-zero: the planet can bear life (ecology is generated) */
-	UBYTE op_minerals;	/* +09 mineral richness 0..9 */
-	UBYTE op_ruinchance;	/* +0A chance of ruins (of the ancient kind) */
-	UBYTE op_specchance;	/* +0B chance of special objects */
-	BYTE op_0c;
-	UBYTE op_comp0;		/* +0D three materials (1..0x16, never 6 unless forced) */
-	UBYTE op_comp1;		/* +0E */
-	UBYTE op_comp2;		/* +0F */
-	BYTE op_zone1;		/* +10 first latitude zone of the planet */
-	BYTE op_zone2;		/* +11 last latitude zone */
-	BYTE op_12[2];
-	WORD op_nspecies;	/* +14 number of species of this planet */
-	BYTE op_16[4];
-	BYTE op_1a;
-	BYTE op_1b;
-	BYTE op_orbit;		/* +1C orbit slot */
-};
-
-struct ostar {
-	UBYTE os_x;
-	UBYTE os_y;
-};
-
 /* per latitude zone ("level") record of the ecology, game_085ca(i), 0x1C bytes */
 struct zlife {
 	WORD zl_pop;		/* +00 base niche quality of the zone (> 0: the zone is inhabited) */
@@ -146,31 +103,4 @@ struct zenv {
 
 /* globals of the creature / TV shot state (data hunk); see notes/w19_data.csv */
 
-/* the current planet record (D:A1AC "curplanet") as the O2 code of w20 uses it; same record as struct planet (w12) / oplan (w19) */
-struct wplanet {
-	BYTE wp_00;
-	UBYTE wp_01;
-	WORD wp_temp;		/* +02 temperature basis (orbit distance): /15 and /100 are used for size and flying rolls */
-	WORD wp_seed;		/* +04 seed of the private random sequence */
-	BYTE wp_06[10];
-	UBYTE wp_type;		/* +10 */
-	BYTE wp_11;
-	BYTE wp_12;
-	UBYTE wp_size;		/* +13 size class 1..5 */
-	WORD wp_nspecies;	/* +14 number of species */
-	BYTE wp_zone;		/* +16 life zone (-1 = none) */
-	BYTE wp_17;
-	BYTE wp_18;
-	BYTE wp_19;
-	BYTE wp_1a;
-	BYTE wp_1b;
-	BYTE wp_orbit;		/* +1C */
-};
-
-/* the current star record (D:A1A8 "curstar"): colour letter A B F G K M O at +2 */
-struct wstar {
-	UBYTE ws_x;
-	UBYTE ws_y;
-	BYTE ws_color;
-};
 #endif

@@ -15,7 +15,7 @@
  *   O1:BBB6  land_check             all pre-landing checks; asks "OK to land anyway?" if one fails       (land_check_conditions)
  */
 #include "sf.h"
-#include "w12_planet.h"
+#include "planet.h"
 
 extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE in_nebula;		/* D:AD36 */
@@ -31,7 +31,7 @@ extern VOID over_set(), kbtime(), tw_reset_line_count(), tw_printf(), cargo_sele
 
 WORD land_atmosphere_color()
 {
-	switch (curplanet->pl_life) {
+	switch (curplanet->pl_atmos) {
 	case 0:
 		return 0;
 	case 7:

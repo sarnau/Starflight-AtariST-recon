@@ -17,7 +17,7 @@ extern WORD nbacre0, nbacre1, nbacre2, nbacre3, nbval1, nbval2, nbval3;
 
 VOID tv_get_pos(), scrcopy(), scrflip(), setshow(), creature_box_to_xy(), tv_toggle_marker_color(), tv_draw_object_marker();
 BYTE creature_box_from_xy(), creature_box_more(), check_abort(), planet_cell_out_of_view(), tv_next_marker_icon();
-struct aobj *creature_box_first(), *creature_record_next();
+struct acreobj *creature_box_first(), *creature_record_next();
 WORD tv_get_view_mode();
 
 VOID planet_calc_neighbour_acres()
@@ -52,7 +52,7 @@ VOID planet_calc_neighbour_acres()
 VOID tv_flash_special_objects()
 {
 	register WORD c0, r0, c1, r1;
-	register struct aobj *o;
+	register struct acreobj *o;
 	WORD cx, cy, ro, co;
 	WORD a0, a1, a2, a3;
 	WORD f1, f2, f3;
@@ -105,8 +105,8 @@ VOID tv_flash_special_objects()
 				}
 				if (o->ao_type == 2) {
 					if (phase <= 1) {
-						cx = o->ao_x + co;
-						cy = o->ao_y + ro;
+						cx = o->ao_y + co;
+						cy = o->ao_x + ro;
 						if (!planet_cell_out_of_view(cx, cy)) {
 							if (tvc != cx || tvr != cy)
 								tv_draw_object_marker(ia, cx, cy);
@@ -114,8 +114,8 @@ VOID tv_flash_special_objects()
 					}
 				} else if (o->ao_type == 1) {
 					if (o->ao_kind == 6) {
-						cx = o->ao_x + co;
-						cy = o->ao_y + ro;
+						cx = o->ao_y + co;
+						cy = o->ao_x + ro;
 						if (!planet_cell_out_of_view(cx, cy)) {
 							if (tvc != cx || tvr != cy)
 								tv_draw_object_marker(ib, cx, cy);

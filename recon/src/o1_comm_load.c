@@ -38,7 +38,7 @@ WORD comm_load_alien()
 	comm_set_ended(0);
 	comm_unanswered_calls = 0;
 	comm_alien_lines = 0;
-	cm_pct = comm_alien->cr_str;
+	comm_talk_pct = comm_alien->cr_str;
 	attitude = comm_alien->cr_attitude;
 	tmp = gsdata[enc_get_race() + 0x11f1];
 	if (tmp & 0x80)
@@ -71,7 +71,7 @@ WORD comm_init_player()
 	comm_officer_race = 0;
 	crew_races = 0;
 	comm_player_spoke = 0;
-	cm_bits = comm_postures_reacted = comm_player_fired = 0;
+	comm_subjects_closed = comm_postures_reacted = comm_player_fired = 0;
 	comm_asked_topic = 0;
 	player_word = 0;
 	comm_phase = 0;

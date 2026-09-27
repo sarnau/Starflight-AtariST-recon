@@ -4,7 +4,7 @@
  * Original: O01.OVL O1:0x8998..0x8B3E.  Names from the strings/roles (Ghidra names in brackets).
  *
  *   O1:8998  cm_say        select the topic, pick a phrase and speak it       (comm_alien_say_o1_8998)
- *   O1:89B6  cm_pct_calc   cm_pct = alien strength * a / b                     (comm_fn_89b6_o1)
+ *   O1:89B6  comm_talk_pct_calc   comm_talk_pct = alien strength * a / b                     (comm_fn_89b6_o1)
  *   O1:89DC  cm_greet      alien opens the conversation                        (comm_alien_greets)
  *   O1:8A66  cm_regreet    repeat greeting (topic 2)                           (comm_fn_8a66_o1)
  *   O1:8A86  cm_talkative  race is one of 1,2,3,6,7,8,9,20                     (comm_fn_8a86_o1)
@@ -30,11 +30,11 @@ WORD topic;
 	scrcopy();
 }
 
-VOID cm_pct_calc(a, b)
+VOID comm_talk_pct_calc(a, b)
 UWORD a, b;
 {
 	comm_select_alien_side();
-	cm_pct = comm_alien->cr_str * a / b;
+	comm_talk_pct = comm_alien->cr_str * a / b;
 }
 
 VOID cm_greet()

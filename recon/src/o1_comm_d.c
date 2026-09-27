@@ -209,9 +209,9 @@ VOID cm_prep()
 
 	if (cm_subject == 10 || cm_subject == 11) {
 		if (rand(101) < 20)
-			cm_bits |= 1 << cm_subject;
+			comm_subjects_closed |= 1 << cm_subject;
 	}
-	if ((1 << cm_subject) & cm_bits || !cm_tab->cr_head[cm_subject])
+	if ((1 << cm_subject) & comm_subjects_closed || !cm_tab->cr_head[cm_subject])
 		x = 1;
 	else
 		x = 0;

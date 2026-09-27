@@ -28,7 +28,7 @@ struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of 
 };
 
 struct commrec {		/* 0x56 bytes: the communication record of one race */
-	UBYTE cr_str;		/* +00 strength -> D:D3AE cm_pct (w15 ar_0, w16 al_str) */
+	UBYTE cr_str;		/* +00 strength -> D:D3AE comm_talk_pct (w15 ar_0, w16 al_str) */
 	UBYTE cr_hdr_unused[3];
 	UBYTE cr_attitude;	/* +04 initial attitude (w15 ar_4); the dialogue scripts set 100 when appeased, 0 */
 	BYTE cr_flag;		/* +05 (w15 ar_5, w16 al_flag) */
@@ -71,10 +71,10 @@ extern WORD player_word, alien_word;	/* D:D3A0, D:D3A2 current topic of the two 
 extern WORD comm_player_spoke;		/* D:D3A6 the player has said something (not only hailed) */
 extern WORD comm_phase;		/* D:D3AA 0 none, 1 hailed (the player is being addressed), 2 alien contact */
 extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed with ph_enc_mask */
-extern WORD cm_pct;		/* D:D3AE percentage from cm_pct_calc */
+extern WORD comm_talk_pct;		/* D:D3AE the alien's chance in percent to speak on a tick (strength * numer / denom) */
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */
 extern WORD cur_mood;		/* D:D3B2 */
-extern WORD cm_bits;		/* D:D3B4 */
+extern WORD comm_subjects_closed;	/* D:D3B4 bit per subject the alien no longer talks about (10 / 11 close with 20%); cm_prep then uses subject 5 */
 extern BYTE comm_alien_speaking;		/* D:D3FC -1 alien is the speaker, 0 player */
 extern struct commrec *player_rec;	/* D:D400 the player's race record */
 extern struct commrec *cm_tab;	/* D:D404 phrase table of the current side's race */

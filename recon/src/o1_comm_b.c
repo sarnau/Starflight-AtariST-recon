@@ -13,7 +13,7 @@
 extern BYTE comm_link_active(), comm_get_ended();
 extern BYTE comm_posture_att_change();
 extern WORD cm_flagged();
-extern VOID cm_pct_calc(), enc_stagger_alien_actions();
+extern VOID comm_talk_pct_calc(), enc_stagger_alien_actions();
 
 extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */
@@ -71,7 +71,7 @@ VOID cm_choose()
 				t = (comm_phase == 1) ? 4 : 5;
 				break;
 			case 16:
-				cm_pct = 0;
+				comm_talk_pct = 0;
 				break;
 			case 1:
 				t = (comm_phase == 1) ? 6 : 7;
@@ -79,18 +79,18 @@ VOID cm_choose()
 			}
 		} else {
 			if (mood != 1 || !cm_flagged())
-				cm_pct = 0;
+				comm_talk_pct = 0;
 			else if (mood == 1 && cm_flagged() && !comm_flagged_mood1_latch) {
-				cm_pct = 100;
+				comm_talk_pct = 100;
 				comm_set_ended(0);
 			}
 		}
 	} else {
 		if (comm_alien_lines >= comm_alien_line_limit)
-			cm_pct = 0;
+			comm_talk_pct = 0;
 		else if (cm_flagged() || mood != 1)
-			cm_pct = 70;
+			comm_talk_pct = 70;
 	}
 	if (t >= 0)
-		cm_pct_calc(comm_talk_pct_numer[t], comm_talk_pct_denom[t]);
+		comm_talk_pct_calc(comm_talk_pct_numer[t], comm_talk_pct_denom[t]);
 }

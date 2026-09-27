@@ -416,6 +416,8 @@ assembly identical; relink from an empty build dir IDENTICAL; `verify.py --all` 
   columns x / y / z: `land_rot_hx` ..) and `land_eye_dist`;
 * planet generation: `plngen_hydro_cold` / `_mid` / `_hot` and `plngen_atmos_cold` / `_mid` / `_hot`, the hydrosphere and
   atmosphere choices by zone class (0, 1..4, 5).
+* later: `cm_pct` is `comm_talk_pct` (the alien's chance in percent to speak on a tick; its setter `cm_pct_calc` is
+  `comm_talk_pct_calc`) and `cm_bits` is `comm_subjects_closed` (a bit per subject the alien no longer talks about).
 The check found a bug in `asmcheck.py --as`: the mapping had no left boundary, so `_flag` also rewrote `_tv_unused_flag` (14
 false CODE verdicts); fixed. Verified: every module's assembly identical; relink from an empty build dir IDENTICAL;
 `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.

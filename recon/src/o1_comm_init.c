@@ -82,7 +82,7 @@ WORD race;
 VOID comm_reset_state()
 {
 	player_word = 0;
-	cm_pct = 0;
+	comm_talk_pct = 0;
 	comm_alien_lines = 0;
 	comm_player_spoke = 0;
 	comm_phase = 0;
@@ -94,7 +94,7 @@ VOID comm_reset_state()
 VOID comm_reset_session()
 {
 	comm_set_ended(0);
-	cm_pct = 0;
+	comm_talk_pct = 0;
 	comm_alien_lines = 0;
 	comm_player_spoke = 0;
 	comm_phase = 0;

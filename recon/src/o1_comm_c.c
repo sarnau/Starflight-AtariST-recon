@@ -84,7 +84,7 @@ VOID cm_timers()
 	WORD a, ev, b, c, d, e, v;
 
 	ev = 0;
-	if (rand(100) < cm_pct && !rand(4))
+	if (rand(100) < comm_talk_pct && !rand(4))
 		a = 1;
 	else
 		a = 0;
@@ -144,7 +144,7 @@ VOID cm_timers()
 				comm_set_ended(-1);
 			}
 		}
-		if (!d && !cm_pct)
+		if (!d && !comm_talk_pct)
 			comm_set_ended(-1);
 	}
 	if (ev == 1)

@@ -16,6 +16,28 @@
 #include "sf.h"
 #include "w11_bridge.h"
 
+/* data moved here from the data-only modules of the relink */
+struct rec_1a90 { BYTE *s0; LONG v1; VOID (*f2)(); };
+extern VOID bridge_station_captain();
+extern VOID bridge_station_comm();
+extern VOID bridge_station_doctor();
+extern VOID bridge_station_engineer();
+extern VOID bridge_station_navigator();
+extern VOID bridge_station_science();
+
+/* D:1A90 137 bytes */
+struct rec_1a90 data_1a90[] = {
+	{ "Captain", 1660944384L, bridge_station_captain },
+	{ "Science Officer", 1929379840L, bridge_station_science },
+	{ "Navigator", 1845493760L, bridge_station_navigator },
+	{ "Engineer", 1694498816L, bridge_station_engineer },
+	{ "Communications", 1862270976L, bridge_station_comm },
+	{ "Doctor", 1677721600L, bridge_station_doctor }
+};
+
+/* D:1B19 1 bytes */
+BYTE data_1b19 = 0;
+
 extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_comm, menu_doctor, menu_engineer;
 extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
 extern UBYTE ship_mode;			/* D:A1CD */

@@ -63,6 +63,3 @@ BYTE abortflag = 255;
 
 /* D:0CA8 2 bytes - current answer of the Yes/No toggle (0 no / -1 yes) */
 BYTE yesno[2] = { 0, 0 };
-
-/* D:0CAA 4 bytes - tick of the last scroll step in tw_newline */
-LONG lasttick = 0;

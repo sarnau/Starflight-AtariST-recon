@@ -12,6 +12,13 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2B52 2 bytes */
+BYTE gmouok = 0;
+
+/* D:2B53 1 bytes */
+BYTE data_2b53 = 0;
+
 extern WORD gmousex, gmousey, gmdrawn, gmhide, mvsaved;
 extern BYTE gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl, gmclick, gmouok;
 extern LONG *kbdvbas;

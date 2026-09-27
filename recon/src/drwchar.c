@@ -11,6 +11,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2FBF 1 bytes */
+BYTE fontext = 0;
+
 extern BYTE ismono, iscolor, scrshow, fontext;
 extern char *scrdraw;
 extern char fontdat[];

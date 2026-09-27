@@ -19,6 +19,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:0CAA 4 bytes - tick of the last scroll step in tw_newline */
+LONG lasttick = 0;
+
 extern WORD twrow, twcol;	/* D:9164, D:9166 */
 extern WORD winy, winx;		/* D:916C, D:916E */
 extern WORD winh, winw;		/* D:9170, D:9172 */

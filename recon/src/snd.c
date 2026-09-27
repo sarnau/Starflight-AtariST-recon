@@ -36,6 +36,16 @@
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 
+/* data moved here from the data-only modules of the relink */
+/* D:2B38 2 bytes */
+BYTE vblidle = 0;
+
+/* D:2B39 1 bytes */
+BYTE data_2b39 = 0;
+
+/* D:2B3A 24 bytes */
+WORD notefrq[12] = { 478, 451, 426, 402, 379, 358, 338, 319, 301, 284, 268, 253 };
+
 extern BYTE vblidle;
 VOID snd_mute_all();
 extern WORD notefrq[12];

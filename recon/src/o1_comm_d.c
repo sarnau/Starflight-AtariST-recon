@@ -15,7 +15,7 @@
 #include "sf.h"
 #include "w16_comm.h"
 
-extern WORD rand(), rand2(), min16(), strlen();
+extern WORD rand(), rand2(), min(), strlen();
 extern VOID memset(), rand2seed(), strcat(), memmove_src2dest(), game_state_set_word();
 extern VOID Error();
 extern BYTE gsdata[];		/* D:A1CC game state */
@@ -47,7 +47,7 @@ WORD minlen, maxlen;
 			strcat(buf, p);
 		}
 	}
-	memmove_src2dest(buf, dest, min16(len, maxlen));
+	memmove_src2dest(buf, dest, min(len, maxlen));
 }
 
 struct phrase *cm_find(p)

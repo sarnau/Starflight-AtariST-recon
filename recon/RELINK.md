@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 490 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 485 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -165,9 +165,18 @@ question. Merged by hand (dropping the redundant `extern`s, and `side_panel` →
 `BYTE[2]` — the second byte is padding before the next item, D:1068, never referenced anywhere — while every other module's
 `extern BYTE side_panel;` only ever needed the first byte); `cargo_tv_inited`'s storage turned out to be misdocumented as
 "alignment" rather than the TV-buffers-allocated flag it actually is, fixed in the comment. Confirmed byte-identical; `aliases.json`
-is down to 490. Five one-offs of the same shape are left: `min16 → min` (`o1_comm_d.c`, `o1_enc_d.c`), `max16 → max`
-(`save_state.c`), `racename → racename_5C6C` (`o1_dock_code.c`), `gm_loaded → arenaflag` (`o1_hyper_gm.c`); `codenames.py --plan`
-/ `datanames.py --plan` list them (the "target spelling already exists" reason).
+was down to 490. The remaining five one-offs of the same shape are merged too: `max16 → max` (`save_state.c`) and
+`racename → racename_5C6C` (`o1_dock_code.c`) were plain textual collisions — the flagged spelling only clashed with an
+unrelated declaration elsewhere in the file, nothing in the same function — so a direct substitution was enough.
+`gm_loaded → arenaflag` (`o1_hyper_gm.c`) was the same self-aliasing pattern as `game_vars.c`: `arenaflag[2]` is the real
+definition, `gm_loaded` a redundant scalar `extern` for the same D:5234, so it became `arenaflag[0]` (the second byte is
+likewise unreferenced padding — confirmed against `arena.c`'s own `extern BYTE arenaflag;`, also scalar). `min16 → min`
+(`o1_comm_d.c`, `o1_enc_d.c`) needed more care: in `o1_enc_d.c` the call sites for `min16` sit in the SAME functions as a
+local `WORD min, max, ...;` — a blind rename would have had `min(max, min - pop)` try to call its own local variable, so the
+two local `min`s were renamed to `mn` first (a variable name never affects compiled bytes) before substituting the call.
+`o1_comm_d.c`'s own local `min` lives in an unrelated function that never calls `min16`, so no collision there. Confirmed
+byte-identical; `aliases.json` is down to 485 — the same-file-declared cases are now all resolved; what is left is entirely
+header-declared names.
 
 **Header-declared function names (retried properly, still unsafe).** `codenames.py --auto-headers` reuses `bssnames.py`'s
 `verify_header_renames()` unchanged (it is generic over what "declared" and "canonical" mean) with the function-name equivalent

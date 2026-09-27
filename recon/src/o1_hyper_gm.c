@@ -16,7 +16,7 @@
 #include "sf.h"
 
 /* data moved here from the data-only modules of the relink */
-/* D:5234 2 bytes - cleared by arena_init (unknown use) */
+/* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init; w9 gm_loaded */
 BYTE arenaflag[2] = { 0, 0 };
 
 struct hstar {
@@ -29,7 +29,6 @@ extern struct hstar *hyper_stars;	/* D:D35C 270 star records of 12 bytes */
 extern BYTE *hy_neb;		/* D:D360 0x118 bytes */
 extern BYTE *hy_flux;		/* D:D364 0x100 bytes */
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
-extern BYTE gm_loaded;			/* D:5234 */
 extern BYTE ship_cloak;			/* D:D36C */
 extern WORD Fread();
 extern VOID fileproc(), arena_reset();
@@ -39,7 +38,7 @@ extern VOID hyper_star_next_planet();
 
 BYTE hyper_gm_is_loaded()
 {
-	return gm_loaded;
+	return arenaflag[0];
 }
 
 VOID hyper_gm_init()
@@ -49,13 +48,13 @@ VOID hyper_gm_init()
 	hy_flux = hy_neb + 0x118;
 	hyper_planets = hy_flux + 0x100;
 	fileproc(0x42, "galaxy.dat", 0, hyper_gm_read_cb);
-	gm_loaded = -1;
+	arenaflag[0] = -1;
 }
 
 VOID hyper_gm_fini()
 {
 	arena_reset(hyper_stars, "gmfini");
-	gm_loaded = 0;
+	arenaflag[0] = 0;
 }
 
 VOID hyper_star_iter_first(ps, pp, pn, pi)

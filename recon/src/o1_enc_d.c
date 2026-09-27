@@ -27,11 +27,11 @@ extern WORD enc_cur_inst;		/* D:BE9E */
 extern WORD nalien;			/* D:D35A */
 extern WORD comm_d5274;		/* D:5274 */
 extern VOID enc_size_class_range(), enc_create_ship(), tw_reset_line_count(), tw_printf(), enc_get_flags();
-extern WORD min16();
+extern WORD min();
 
 BYTE enc_spawn_ships()
 {
-	WORD min, max, save, s, n;
+	WORD mn, max, save, s, n;
 	UWORD pop, w;
 	struct vessel *tbl;
 	BYTE f80, f40, f20, f10;
@@ -40,9 +40,9 @@ BYTE enc_spawn_ships()
 		return 0;
 	w = encinst[enc_cur_inst].ei_flags;
 	pop = (w & 0x7800) >> 11;
-	enc_size_class_range(&min, &max);
+	enc_size_class_range(&mn, &max);
 	save = comm_d5274;
-	comm_d5274 = min16(max, min - pop);
+	comm_d5274 = min(max, mn - pop);
 	enc_get_flags(&f80, &f40, &f20, &f10);
 	if (f10)
 		tbl = &vtypes[3];
@@ -99,15 +99,15 @@ WORD n;
 
 WORD enc_ship_count()
 {
-	UWORD min, max, pop;
+	UWORD mn, max, pop;
 
 	if (enc_cur_type < 0)
 		return -1;
-	enc_size_class_range(&min, &max);
+	enc_size_class_range(&mn, &max);
 	pop = (encinst[enc_cur_inst].ei_flags & 0x7800) >> 11;
 	if (pop < max)
 		return max - pop;
-	return min16(max, min - pop);
+	return min(max, mn - pop);
 }
 
 WORD enc_get_race()

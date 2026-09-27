@@ -89,7 +89,6 @@ BYTE *racename_5C6C[] = {
 
 extern BYTE *placename[];		/* D:5B02 */
 extern BYTE *artiname[];		/* D:5948 */
-extern BYTE *racename[];		/* D:5C6C */
 
 extern VOID tw_printf(), tw_reset_line_count(), tw_clear(), kbtime(), tw_input();
 extern BYTE confirm();
@@ -125,7 +124,7 @@ WORD a, b, c;
 	tw_printf(" Security Code for:\n");
 	tw_printf("%s\n", placename[a]);
 	tw_printf("%s\n", artiname[b]);
-	tw_printf("%s\n", racename[c]);
+	tw_printf("%s\n", racename_5C6C[c]);
 }
 
 BYTE codeconf(a, b, c, code)

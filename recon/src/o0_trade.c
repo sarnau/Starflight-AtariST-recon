@@ -9,9 +9,9 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "txt.h"
+
 WORD dlgrun();
 BYTE trade_depot_screen();
 

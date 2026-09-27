@@ -11,18 +11,18 @@
  *   O1:0F062  ataraxia     the animation                                          (bridge_ataraxia_screensaver)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "bridge.h"
+
 struct tri {
 	WORD t_y[3];
 	WORD t_x[3];
 	WORD t_colour;
 };
 
-extern BYTE (*notepad)[39];	/* D:A0C6 */
 
 extern WORD prefixmatch();
 

@@ -18,11 +18,9 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
-extern BYTE *mineralname[];
 
 BYTE *creature_describe_species();
 

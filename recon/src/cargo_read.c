@@ -13,7 +13,6 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "creature.h"
 #include "dlgitem.h"
 #include "gfx.h"
@@ -21,9 +20,10 @@
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
+#include "comm.h"
+
 extern VOID tw_btx();
 extern BYTE cargo_tv_has_biodata();
-extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
 
 VOID cargo_ui_read_item()
 {

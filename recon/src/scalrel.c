@@ -7,9 +7,8 @@
  *   C:1873C  scalrel   (y,x) corner and (dy,dx) extent, both logical: pixel corner of the far side   (Ghidra: gfx_scalrel)
  */
 #include "sf.h"
-
 #include "txt.h"
-extern BYTE iscolor;
+#include "gfx.h"
 
 VOID scalrel(y, x, dy, dx, ry, rx)
 WORD y;

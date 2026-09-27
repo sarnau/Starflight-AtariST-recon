@@ -8,11 +8,10 @@
  *                              by the two low bits of the flags.  Returns 0 if interrupted, -1 when done.  (land_fn_bef6_o1)
  */
 #include "sf.h"
-
 #include "gfx.h"
+#include "planet.h"
+
 extern VOID land_patch(), gfx_fill_quad_v();
-extern UBYTE land_tab9[9][9];	/* D:575C 9 x 9 projected corner table */
-extern UBYTE land_row9[];	/* D:57AD 9 projected row positions */
 
 WORD land_draw_patch(src, div, flags, row, col)
 UBYTE *src;

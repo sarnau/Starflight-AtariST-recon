@@ -13,13 +13,10 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD pers_cur;		/* D:9DD8 */
-extern BYTE pers_wide;		/* D:9DDA */
 
 WORD dlgrun();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();

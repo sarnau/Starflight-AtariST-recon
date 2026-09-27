@@ -92,4 +92,71 @@ extern WORD check_abort();
 /* unscale.c */
 extern VOID unscale();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* tdraw.c */
+extern WORD splitrows;
+/* tlbread.c */
+/* a TLB tile library's file header, one per group (tlbread.c) */
+struct tlbh {
+	LONG tl_magic;
+	LONG tl_len;
+	WORD tl_count;
+};
+extern struct tlbh tlbhdr[8];
+extern LONG toffset[8][97];
+/* tlib.c */
+extern WORD tcurgrp;
+/* uninitialised (bssmaster) */
+extern WORD clipbot;		/* D:C374 */
+extern WORD cliplft;		/* D:C376 */
+extern WORD cliprgt;		/* D:C378 */
+extern WORD cliptop;		/* D:C372 */
+extern WORD curplan;
+extern BYTE *drawadr;
+extern BYTE fontdat[];
+extern BYTE fontext;
+extern BYTE gmclick;
+extern WORD gmdrawn;
+extern WORD gmhide;
+extern BYTE gmimage[256];
+extern BYTE gmldbl;
+extern BYTE gmldown;
+extern WORD gmldx;
+extern WORD gmldy;
+extern BYTE gmleft;
+extern WORD gmlpx;
+extern WORD gmlpy;
+extern WORD gmlrx;
+extern WORD gmlry;
+extern BYTE gmouok;
+extern BYTE gmouse[516];
+extern WORD gmousex;
+extern WORD gmousey;
+extern BYTE gmrdbl;
+extern BYTE gmrdown;
+extern WORD gmrdx;
+extern WORD gmrdy;
+extern BYTE gmright;
+extern WORD gmrpx;
+extern WORD gmrpy;
+extern WORD gmrrx;
+extern WORD gmrry;
+extern WORD gmsavex;
+extern WORD gmsavey;
+extern BYTE iscolor;
+extern BYTE ismono;
+extern LONG *kbdvbas;
+extern UWORD linewds;
+extern LONG mvfunc;
+extern WORD mvsaved;
+extern WORD mvslot;
+extern UWORD nplanes;
+extern LONG oldmvec;
+extern BYTE *scralt;
+extern BYTE *scrdraw;
+extern BYTE scrgem;
+extern WORD scrpal[];
+extern WORD scrrez;
+extern BYTE scrshow;
+
 #endif

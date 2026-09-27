@@ -21,15 +21,14 @@
  * lengths; toffset is [8][97] longs (group*0x184 + tile*4).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 VOID *lalloc();
 LONG Fsize();
 VOID scrrect();
 
-extern LONG toffset[8][97];
 
 /*
  * Data of this file in Omega's tlib.c (the addresses are Starflight's a4-relative data hunk, D:xxxx): dbbase D:2AD4,

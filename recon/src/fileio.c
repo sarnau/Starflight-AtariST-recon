@@ -11,8 +11,8 @@
  *   C:1B4C6  appendsep    add a path separator if missing           (file_append_sep)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 BYTE fs_sep = '\\';
 
 

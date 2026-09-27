@@ -15,18 +15,11 @@
  *   O2:0D59A  tv_get_view_mode       ENTRY                                                                    (tv_get_view_mode)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
-extern BYTE viewmode;			/* D:C37E zoom level 0..2 */
-extern BYTE marker_hidden;		/* D:D422 */
-extern BYTE viewdim[3][2];		/* D:911A */
-extern BYTE cellsize[3][2];		/* D:9120 */
-
 
 BYTE planet_move_center(dx, dy)
 WORD dx, dy;

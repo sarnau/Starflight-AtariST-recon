@@ -24,10 +24,10 @@
  */
 #include "sf.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct bldg {
 	BYTE	b_x1, b_y1, b_x2, b_y2;
 	BYTE	*b_name;

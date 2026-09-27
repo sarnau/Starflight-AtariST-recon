@@ -11,10 +11,10 @@
  *   O2:0C088  gen_locomotion     by niche set_mobile_sessile or pick_roll_style                                       (creature_gen_locomotion)
  */
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;
+#include "bridge.h"
+
 extern WORD stricmp();
 
 VOID pick_gait(sp, grav)

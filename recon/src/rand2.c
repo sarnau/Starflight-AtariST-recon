@@ -8,8 +8,8 @@
  *   C:11FBA  rand2      rand(n) on the private seed: swaps rseed (D:C380) and the private seed around the call  (lib_rand2)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 extern LONG rseed;
 
 LONG rseed2;

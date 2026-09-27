@@ -98,4 +98,16 @@ extern BYTE *game_state_ptr();
 extern LONG game_state_get_long();
 extern WORD game_state_bit_test();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* names.c */
+extern BYTE *gasname[];		/* D:0D04 atmosphere / hydrosphere names */
+extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
+/* uninitialised (bssmaster) */
+extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
+extern BYTE egg_fired;		/* D:BC41 */
+extern WORD enddate;		/* D:AEC0 */
+extern WORD gameover;		/* D:0C8E */
+extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
+extern LONG tmr0c92;		/* D:0C92 cleared with the timers */
+
 #endif

@@ -17,12 +17,10 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "port.h"
 #include "txt.h"
-extern BYTE shipbuying;		/* D:9DE8 */
 
 VOID ship_transaction();
 

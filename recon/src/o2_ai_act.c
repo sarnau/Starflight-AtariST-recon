@@ -19,14 +19,10 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
-extern struct acreobj *curobj;
-extern struct species *cursp;
-extern WORD tvc, tvr, crr, crc;
 
 BYTE creature_hit_by_laser(), creature_hit_by_stunner(), creature_has_hp_b(), creature_has_stamina();
 BYTE creature_mood_low(), creature_mood_medium(), creature_species_smart(), creature_species_speed();

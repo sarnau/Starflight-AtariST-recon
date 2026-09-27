@@ -14,12 +14,12 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "dlgitem.h"
 #include "gfx.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:101A 60 bytes */
 BYTE cargo_show[][10] = {

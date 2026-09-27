@@ -29,9 +29,9 @@
  * "Refrencing a non-loaded group (%d)" (group_get_ptr).
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
+
 BYTE *grpaddr[17];
 BYTE grpname[16][14];
 BYTE grpslot[16];

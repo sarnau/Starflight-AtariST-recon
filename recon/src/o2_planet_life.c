@@ -15,11 +15,11 @@
  *   O2:0C682  planet_scan_init     "Standby, scanning planet...", seed from the planet, generate life   ENTRY   (planet_scan_init)
  */
 #include "creature.h"
-
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;
+#include "bridge.h"
+
 extern WORD eco_generate_planet_life();
 extern VOID planet_reset_special_count(), creature_print_life_summary();
 extern BYTE any_level_flag();

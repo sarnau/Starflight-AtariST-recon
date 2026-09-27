@@ -9,19 +9,15 @@
  *   7D5E  comm_calc_translate_skill     the alien's reply skill @D3B6 from the communications officer
  */
 #include "comm.h"
-
 #include "enc.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
 #include "cargo.h"
-extern WORD comm_officer_slot;
-extern BYTE *commmem;
 
-extern BYTE cm_shield_warned, cm_weapon_warned;
-extern BYTE comm_awaiting_statement, comm_aliens_armed, comm_aliens_shielded, comm_alien_has_syllables, comm_alien_shields_raised, comm_alien_weapons_armed, comm_player_fired;
-extern WORD comm_time, comm_officer_race, comm_translate_skill, comm_asked_topic, comm_postures_reacted, crew_races;
-extern BYTE comm_captain_name[], comm_ship_name[], comm_alien_ship_name[], comm_alien_name[];
+extern WORD comm_officer_slot;
+
+extern WORD comm_officer_race, crew_races;
 extern struct commrec *comm_load_phrases();
 extern WORD lib_isqrt_word();
 

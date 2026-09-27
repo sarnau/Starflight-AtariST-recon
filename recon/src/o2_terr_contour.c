@@ -16,15 +16,9 @@
  *   O2:0DD04  gfx_fill_cell             fill one view cell with a colour                                      (gfx_fill_cell)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "txt.h"
-extern BYTE viewmode;			/* D:C37E */
-extern BYTE viewdim[3][2];		/* D:911A */
-extern BYTE cellsize[3][2];		/* D:9120 */
-extern WORD acrex;			/* D:D424 */
-extern WORD acrey;			/* D:D426 */
 
 extern WORD planet_edge_mask();
 extern VOID gfx_draw_contour_edges(), gfx_draw_contour_segment();

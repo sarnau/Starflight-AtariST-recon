@@ -99,7 +99,6 @@ extern UWORD cur_shot;		/* D:9DF8 shot being processed */
 extern struct shot shots[];	/* D:9DFA */
 extern BYTE laser_flag;		/* D:9F9E */
 extern BYTE zoom;		/* D:A130 arena zoom 1, 2 or 4 */
-extern UBYTE heading;		/* D:AD24 the player's heading 0..8 */
 extern struct alien aliens[];	/* D:D0AA the ship slots */
 extern struct ship arena[];	/* D:D0AC the same slots, two bytes in (struct ship) */
 extern struct vessel vtypes[];	/* D:D302 the vessel types of the encounter's race */
@@ -136,5 +135,18 @@ extern VOID enc_get_flags(), enc_print_motion_detected();
 extern VOID enc_create_ship(), enc_begin();
 /* o1_enc_view.c */
 extern VOID enc2scr();
+
+/* variables (moved here from the declarations repeated in the C sources) */
+/* uninitialised (bssmaster) */
+extern WORD crew_nav;		/* D:A418 */
+extern WORD enc_cur_inst;		/* D:BE9E */
+extern WORD enc_cur_type;		/* D:BE9C */
+extern BYTE enc_move_delay;		/* D:5212 */
+extern BYTE enc_move_phase;		/* D:5213 */
+extern BYTE enc_visible;		/* D:AD22 */
+extern struct encinst *encinst;		/* D:BE98 */
+extern struct enctype enctypes[];		/* D:BDCC */
+extern BYTE laser_deflect;
+extern BYTE shield_off;		/* D:BC2D */
 
 #endif

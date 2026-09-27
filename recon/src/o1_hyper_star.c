@@ -13,8 +13,10 @@
  *   4694  ship_set_cloak / 46A2 ship_get_cloak
  */
 #include "sf.h"
-
 #include "sys.h"
+#include "enc.h"
+#include "hyper.h"
+
 struct hstar {
 	BYTE hs_x, hs_y, hs_class;
 	UBYTE hs_orbits;
@@ -22,8 +24,6 @@ struct hstar {
 };
 
 extern struct hstar *hyper_stars;
-extern BYTE *hyper_planets;
-extern BYTE ship_cloak;
 extern BYTE *hyper_sect1, *hyper_sect2;
 
 VOID hyper_star_next_planet(ps, pp, pn, pi)

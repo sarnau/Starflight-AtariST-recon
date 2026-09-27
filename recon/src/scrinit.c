@@ -12,9 +12,9 @@
  * initialises Line-A, `move.l a1,d0` / rts return the font table (unused).  Starflight also clears curplan (D:9D6A) first.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2F9C 2 bytes */
 BYTE scrgem = 1;
@@ -25,11 +25,7 @@ BYTE scrinit_pad = 0;
 /* D:2F9E 32 bytes */
 WORD scrpal[16] = { 0, 1911, 305, 83, 865, 6, 839, 1792, 1856, 1889, 819, 1365, 801, 1330, 1285, 1603 };
 
-extern BYTE scrgem, scrshow, ismono, iscolor;
-extern WORD scrrez, scrpal[16], curplan;
-extern UWORD nplanes, linewds;
-extern BYTE *scrdraw, *scralt;
-extern BYTE *drawadr;
+extern WORD scrpal[16];
 
 VOID scrinit()
 {

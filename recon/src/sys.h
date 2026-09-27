@@ -56,4 +56,9 @@ extern VOID systerm();
 extern LONG _lmul(), bios(), gemdos(), xbios();
 extern VOID a4enter(), a4leave();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* mem.c */
+extern BYTE *grpaddr[17];
+extern BYTE grpslot[16];
+
 #endif

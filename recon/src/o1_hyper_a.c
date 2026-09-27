@@ -11,10 +11,10 @@
  */
 #include "sf.h"
 #include "hyper.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 extern VOID hyper_map_labels(), hyper_map_dialog(), hyper_map_frame();
 
 VOID hyper_show_map(px, py, mark)

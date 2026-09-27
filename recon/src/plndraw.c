@@ -15,17 +15,13 @@
  * The colour index of drawmap is the elevation macro (e - 0x6a) / 20 clamped to 0..7 expanded in place.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "snd.h"
 #include "sys.h"
-extern UBYTE elevmap[];		/* D:BEB2 */
+#include "bridge.h"
+
 extern BYTE *palrow;		/* D:9330 */
-extern WORD scalea;		/* D:9334 screen height */
-extern WORD scaleb;		/* D:9336 screen width */
-extern WORD kbdx;		/* D:2A52 cursor key offset, columns */
-extern WORD kbdy;		/* D:2A54 cursor key offset, rows */
 LONG curtime;			/* D:9338 */
 
 VOID frame_v();

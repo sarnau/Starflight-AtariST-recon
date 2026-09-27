@@ -139,4 +139,29 @@ extern WORD lrange();
 extern WORD cmp3(), terrainat();
 extern UBYTE *terrainptr();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* o1_land_view.c */
+extern UBYTE land_row9[];		/* D:57AD 9 projected row positions */
+extern UBYTE land_tab9[9][9];		/* D:575C 9 x 9 projected corner table */
+/* o2_terr_cell.c */
+extern WORD acrewin[][2];		/* D:9126 9128 */
+extern BYTE cellsize[3][2];		/* D:9120  origin (cells) of each acre cache slot */
+extern BYTE scan_msg;		/* D:9147 */
+extern BYTE viewdim[3][2];		/* D:911A */
+/* uninitialised (bssmaster) */
+extern BYTE *acrecache;		/* D:C37A  the allocated block */
+extern UBYTE *acregrid;		/* D:932C, the 25 x 25 grid being generated */
+extern WORD acrex;		/* D:D424 */
+extern WORD acrey;		/* D:D426 */
+extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
+extern WORD kbdx;		/* D:2A52 cursor key offset, columns */
+extern WORD kbdy;		/* D:2A54 cursor key offset, rows */
+extern WORD land_starfield_seed;		/* D:9FCC */
+extern UBYTE *mapptr;		/* D:9FC4 the planet's surface bytes (48 x 24) */
+extern BYTE marker_hidden;		/* D:D422 */
+extern WORD planseed;		/* D:932A */
+extern WORD scalea;		/* D:9334 screen height */
+extern WORD scaleb;		/* D:9336 screen width */
+extern BYTE viewmode;		/* D:C37E  view/zoom mode */
+
 #endif

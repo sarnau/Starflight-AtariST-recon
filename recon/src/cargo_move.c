@@ -12,7 +12,6 @@
 #include "sf.h"
 #include "cargo.h"
 
-
 VOID cargo_move_record(from, to, type, item)
 BYTE from, to, type, item;
 {

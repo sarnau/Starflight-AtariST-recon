@@ -9,13 +9,11 @@
  *                                       were incinerated.", game over reason 1                               (sys_star_flare_kills_ship)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-
 
 VOID sys_flare_flash()
 {

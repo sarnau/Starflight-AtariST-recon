@@ -10,9 +10,9 @@
  */
 #include "sf.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "txt.h"
+
 VOID bank_apply_interest();
 
 BYTE *banktype[] = {

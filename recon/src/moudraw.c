@@ -10,12 +10,9 @@
  * drawing directly.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
-extern WORD gmousex, gmousey, gmsavey, gmsavex, gmdrawn, gmhide;
-extern BYTE gmouse[516];
-extern BYTE gmimage[256];
+
 VOID mouplot(), mouupd();
 
 VOID moudraw()

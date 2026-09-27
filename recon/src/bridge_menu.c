@@ -18,6 +18,7 @@
 #include "cargo.h"
 #include "dlgitem.h"
 #include "gfx.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 struct menurec_init { BYTE *s0; LONG v1; VOID (*f2)(); };
@@ -207,13 +208,11 @@ struct menurec_init menu_yesno_items[] = {
 struct menu menu_yesno = { 3, 0, (struct menurec *) menu_yesno_items };
 
 /* D:1F7C 4 bytes */
-BYTE comm_handler[4] = { 0, 0, 0, 0 };
+WORD (*comm_handler)() = 0;
 
-extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_comm, menu_doctor, menu_engineer;
+extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_doctor, menu_engineer;
 extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
 
-extern BYTE sens_off, comm_off;
-extern WORD comm_alien_lines, comm_unanswered_calls;
 
 extern VOID bridge_set_menu_id();
 extern VOID bridge_menu_item_enable(), bridge_menu_draw();

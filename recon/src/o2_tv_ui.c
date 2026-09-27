@@ -22,12 +22,9 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "gfx.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tvmode;			/* D:A13C */
-extern BYTE cruiseon;			/* D:613E */
 
 VOID tv_cursor_reset();
 

@@ -11,11 +11,8 @@
  *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 0x320 - 4 * galaxy y)
  */
 #include "sf.h"
+#include "tv.h"
 
-extern WORD tv_x;	/* D:BEA2 */
-extern WORD tv_y;	/* D:BEA4 */
-extern WORD shipmx;	/* D:BEA6 */
-extern WORD shipmy;	/* D:BEA8 */
 extern WORD flare_date;	/* D:92D0 */
 
 VOID tv_get_pos(px, py)

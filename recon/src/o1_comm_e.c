@@ -10,23 +10,20 @@
  */
 #include "sf.h"
 #include "comm.h"
-
 #include "enc.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
 #include "cargo.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:574D 3 bytes - string appended to every phrase text */
 BYTE cm_s574d[] = { 10, 0, 0 };
 
 
-extern BYTE comm_alien_has_syllables;
 extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
-extern BYTE cm_s5748[], comm_ship_name[], comm_captain_name[], comm_alien_name[], comm_alien_ship_name[], cm_s574d[];
+extern BYTE cm_s5748[], cm_s574d[];
 extern BYTE *cm_topic_names[];		/* D:5706 */
-extern WORD comm_asked_topic, comm_translate_skill, comm_line_len;
-extern struct phrase *comm_last_spoken_alt;
 
 VOID cm_expand(text)
 BYTE *text;

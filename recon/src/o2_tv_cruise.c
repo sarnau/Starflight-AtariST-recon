@@ -19,7 +19,6 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "cargo.h"
 #include "creature.h"
 #include "gfx.h"
@@ -27,13 +26,8 @@
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tvmode;			/* D:A13C */
-extern WORD tvexit;			/* D:A13A  exit code of the terrain vehicle loop */
-extern BYTE tvwalking;			/* D:A13E */
+
 extern WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
-extern WORD cruisedir;			/* D:613C  cruise direction, -1 none */
-extern BYTE cruiseon;			/* D:613E */
-extern BYTE tvbusy;			/* D:613A */
 
 BYTE tv_change_zoom();
 VOID tv_abandon_cargo_at_cell(), tv_show_icon_key_screen();

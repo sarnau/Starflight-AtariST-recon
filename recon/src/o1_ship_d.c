@@ -11,18 +11,17 @@
  *   O1:3DBE  ship_heal_tick     heal the target (and, more slowly, the other crew that share a record) using the doctor's skill
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "gfx.h"
 #include "gs.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5230 4 bytes */
 LONG heal_next = 0;
 
-extern WORD heal_target;		/* D:5216 */
 extern LONG heal_next;			/* D:5230 */
 extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
 

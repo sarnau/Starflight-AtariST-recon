@@ -13,14 +13,11 @@
  *   O2:0F868  tv_update_cursor_box      ENTRY: erase the old box and draw the new one at the pixel (args -1: erase only, -2: redraw)   (tv_update_cursor_box)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tv_x, tv_y, shipmx, shipmy;	/* D:BEA2 BEA4 BEA6 BEA8 */
-extern BYTE viewmode;			/* D:C37E */
-extern BYTE cellsize[3][2];		/* D:9120 */
+
 extern BYTE marker_color;		/* D:A17C */
 
 extern WORD box_x, box_y;		/* D:9148 914A (defined in o2_terr_cell) */

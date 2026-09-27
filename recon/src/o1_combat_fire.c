@@ -12,7 +12,6 @@
  *   6E6E  enc_move_player          one drift step of the player's slot in direction 0..8, at most every 0x24 ticks
  */
 #include "enc.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "comm.h"
@@ -20,13 +19,13 @@
 #include "sys.h"
 #include "txt.h"
 #include "snd.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 
-extern BYTE comm_player_fired, laser_deflect, combat_flag_unused;
+extern BYTE combat_flag_unused;
 extern LONG next_move_time;
-extern WORD crew_nav;
 extern VOID cm_announce();
 
 VOID combat_fire_laser()

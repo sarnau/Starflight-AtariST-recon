@@ -10,12 +10,11 @@
  * `for (...; --n >= 0; vbl++, i++)` does not reproduce it).
  */
 #include "sf.h"
+#include "gfx.h"
 
 #define NVBLS		(*(WORD *) 0x454)
 #define VBLQUEUE	(*(LONG **) 0x456)
 
-extern WORD mvslot;
-extern LONG mvfunc;
 
 WORD svblvec()
 {

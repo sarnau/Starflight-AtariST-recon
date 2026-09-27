@@ -16,14 +16,10 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD pers_cur;		/* D:9DD8 */
-extern WORD skillok[];		/* D:9DDC */
-
 
 VOID pers_clear_panel()
 {

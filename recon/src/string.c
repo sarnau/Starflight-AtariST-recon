@@ -12,7 +12,6 @@
  *   C:1B14A  prndone   empty, own frame                  (lib_prndone, dead)
  */
 #include "sf.h"
-
 #include "sys.h"
 
 VOID strcat(dst, src)

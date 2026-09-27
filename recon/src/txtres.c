@@ -9,8 +9,8 @@
  *                                                        (btx_read_cb)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 typedef struct {
 	LONG th_magic;
 	LONG th_reserved;

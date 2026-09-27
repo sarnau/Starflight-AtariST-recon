@@ -8,8 +8,8 @@
  * Differs from Omega: the block is read through an UBYTE pointer (unsigned divu by 36, no & 0xff).
  */
 #include "sf.h"
-
 #include "sys.h"
+
 extern WORD stpal[];
 
 VOID setpal(p)

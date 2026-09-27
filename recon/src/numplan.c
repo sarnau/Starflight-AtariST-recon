@@ -9,10 +9,7 @@
  * curplan is the current plane, drawadr the byte address of the draw position (see setdraw / drwmove).
  */
 #include "sf.h"
-
-extern BYTE ismono, iscolor;
-extern WORD curplan;
-extern BYTE *drawadr;
+#include "gfx.h"
 
 WORD numplan()
 {

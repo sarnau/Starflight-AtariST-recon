@@ -23,10 +23,10 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "txt.h"
+
 extern BYTE tv_autopickup_active_get();	/* O2:0CE34 */
 
 VOID cargo_ui_set_view(v)

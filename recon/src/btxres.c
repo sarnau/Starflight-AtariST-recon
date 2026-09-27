@@ -11,8 +11,8 @@
  *   C:151EE  btx_size     number of texts: the count of the 12-byte header at the start of the group  (btx_size)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 typedef struct {
 	LONG th_magic;
 	LONG th_reserved;

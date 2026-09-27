@@ -8,9 +8,7 @@
  *                      image advances by skip after each row, the destination by linewds*2      (Ghidra: gfx_bltbcpy)
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern UWORD nplanes, linewds;
 
 VOID bltbcpy(image, high, wide, skip)
 register char *image;

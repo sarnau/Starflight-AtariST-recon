@@ -12,10 +12,9 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "gfx.h"
 #include "txt.h"
-extern struct dlgitem *dlgbase;
+
 extern BYTE keymatch();
 extern WORD dlgbtn(), dlgchk(), dlgarea(), txtitem(), kbditem();
 

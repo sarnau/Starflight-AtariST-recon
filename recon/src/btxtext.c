@@ -10,9 +10,9 @@
  * for the last one to the header's second long.
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
+
 typedef struct {
 	LONG th_magic;
 	LONG th_reserved;

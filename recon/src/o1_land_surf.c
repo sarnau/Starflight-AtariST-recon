@@ -13,18 +13,16 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "tv.h"
 #include "txt.h"
-extern VOID land_draw_latlong(), globedraw(), skyband(), altrange(), zoomin(), zoomout();
+#include "bridge.h"
+
+extern VOID globedraw(), skyband(), altrange(), zoomin(), zoomout();
 extern VOID descend(), ascend(), land_crash_message();
 extern BYTE land_check();
 
-extern UBYTE *mapptr;			/* D:9FC4 */
-extern WORD backdrop;			/* D:9FCE */
-extern struct planet *curplanet;	/* D:A1AC */
 
 WORD landsurf(manual)
 BYTE manual;

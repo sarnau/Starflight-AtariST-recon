@@ -13,9 +13,9 @@
  *   C:1571C  joychk   joystick event stub, always 0                              (ui_joy_check; lib_stubc)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "txt.h"
+
 extern WORD stubc();
 
 WORD getmous(mask, yp, xp)

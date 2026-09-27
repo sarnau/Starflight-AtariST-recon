@@ -21,10 +21,10 @@
  * pixmask[] = {1,3,7,15} is tlib.c's table at D:2AD8.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;

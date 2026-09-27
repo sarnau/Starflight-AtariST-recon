@@ -17,9 +17,7 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
-extern WORD eco_producer_niches, eco_consumer_niches, eco_producer_groups, eco_consumer_groups, eco_consumer_group_size, eco_producer_group_size;
 
 VOID eco_seed_capacity(), eco_roll_flags_all(), eco_assign_all_levels();
 

@@ -11,13 +11,8 @@
  *   C:0E6E2  lib_order_pair(a, b, va, vb, pmin, pmax)  if a < b: *pmin = va, *pmax = vb; else the other way round  (lib_order_pair)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "txt.h"
-extern WORD cliptop;			/* D:C372 */
-extern WORD clipbot;		/* D:C374 */
-extern WORD cliplft;			/* D:C376 */
-extern WORD cliprgt;			/* D:C378 */
 
 extern VOID gfx_ellipse_plot4_a();
 extern VOID gfx_ellipse_raster_b();

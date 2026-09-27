@@ -13,10 +13,10 @@
  * The mask copy uses n = 32 as in Omega.  memset_n is memset(ptr, count, value) as in Omega's mem.c.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;

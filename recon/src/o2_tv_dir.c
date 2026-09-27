@@ -10,12 +10,10 @@
  * planet_direction_name: the inner switch of `case 1' has no return for a value outside -1..1 and falls into `case -1'.
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tv_x, tv_y, shipmx, shipmy;	/* D:BEA2 BEA4 BEA6 BEA8 */
 
 extern WORD tv_calc_distance_to_ship();
 

@@ -15,17 +15,17 @@
  * padtime (tick of the last blink); oldrow/oldcol are the position before the key.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "bridge.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5E54 4 bytes */
 LONG padtime = 0;
 
-extern BYTE (*notepad)[39];	/* D:A0C6 */
 extern WORD padrow;		/* D:A0CA */
 extern WORD padcol;		/* D:A0CC */
 extern WORD padline;		/* D:A0CE */

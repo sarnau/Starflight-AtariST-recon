@@ -9,8 +9,8 @@
  *   O2:0C164  pick_surface_pattern    a pattern word for the covering (patterned surface: none)          (creature_pick_surface_pattern)
  */
 #include "creature.h"
-
 #include "sys.h"
+
 extern WORD stricmp();
 extern WORD pick_symmetry();
 

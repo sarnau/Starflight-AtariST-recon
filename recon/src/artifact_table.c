@@ -15,9 +15,9 @@
  */
 #include "sf.h"
 #include "artifact.h"
-
 #include "sys.h"
-extern UBYTE gsdata[];	/* D:A1CC */
+#include "gs.h"
+
 extern struct artrec *artifact_iter;	/* D:92CC */
 
 

@@ -18,10 +18,10 @@
  *   O2:0C980  crew_calc_heal_rate      ENTRY: heal_rate from the medic's skill                              (crew_calc_heal_rate)
  */
 #include "sf.h"
-
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 extern WORD heal_rate;			/* D:A176 */
 
 WORD injured[7] = { -1, -1, -1, -1, -1, -1 };	/* D:910A; the seventh word (D:9116) is 0 and never used */

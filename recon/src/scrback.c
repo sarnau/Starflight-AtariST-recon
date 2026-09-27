@@ -7,9 +7,8 @@
  *   C:198FA  setcolr   Setcolor(index, (color >> 1) & 0x777) [dead: no caller]   (gfx_setcolr)
  */
 #include "sf.h"
-
 #include "sys.h"
-extern BYTE scrshow;
+#include "gfx.h"
 
 BYTE scrback()
 {

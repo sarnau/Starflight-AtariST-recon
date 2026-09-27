@@ -15,14 +15,9 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "gs.h"
 #include "sys.h"
-extern struct encinst *encinst;		/* D:BE98 */
-extern struct enctype enctypes[];	/* D:BDCC */
-extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD enc_cur_inst;		/* D:BE9E */
-extern BYTE shield_off;		/* D:BC2D */
+
 extern VOID comm_finish(), enc_clear_combat_state(), bridgedirty_clear();
 
 VOID enc_clear_race(what)

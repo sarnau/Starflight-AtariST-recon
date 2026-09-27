@@ -10,11 +10,10 @@
  *   O2:0AD34  gen_colour_range    choose the range by niche and a coin toss                        (creature_gen_colour_range)
  */
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;
-extern struct star *curstar;
+#include "bridge.h"
+
 extern BYTE star_spectral_index();
 
 VOID gen_size_class(sp)

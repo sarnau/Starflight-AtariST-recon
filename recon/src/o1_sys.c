@@ -18,7 +18,6 @@
  *                          (1..8) under it or -1 when outside                                      (sys_move_ship)
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "enc.h"
@@ -29,6 +28,7 @@
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
+
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
 extern WORD planets[8];		/* D:A0D6 */

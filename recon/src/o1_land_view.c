@@ -14,10 +14,11 @@
  *   O1:0D942  nop1       empty                                                                      (land_nop)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "sys.h"
+#include "gs.h"
+
 #define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
 
 /* data moved here from the data-only modules of the relink */
@@ -34,10 +35,10 @@ WORD zoomalt = -9;
 BYTE land_view_spare[2] = { 0, 0 };
 
 /* D:575C 81 bytes - 9x9 projected corner table of a surface patch */
-BYTE land_tab9[81] = { 0, 25, 74, 119, 159, 193, 217, 233, 238, 0, 24, 73, 118, 158, 192, 217, 232, 238, 0, 22, 69, 112, 150, 183, 206, 221, 227, 0, 19, 61, 100, 134, 164, 185, 198, 204, 0, 15, 51, 84, 113, 138, 156, 167, 172, 0, 11, 40, 67, 90, 110, 124, 133, 136, 0, 7, 28, 46, 63, 76, 86, 92, 95, 0, 4, 15, 27, 36, 44, 49, 53, 55, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
+UBYTE land_tab9[9][9] = { { 0, 25, 74, 119, 159, 193, 217, 233, 238 }, { 0, 24, 73, 118, 158, 192, 217, 232, 238 }, { 0, 22, 69, 112, 150, 183, 206, 221, 227 }, { 0, 19, 61, 100, 134, 164, 185, 198, 204 }, { 0, 15, 51, 84, 113, 138, 156, 167, 172 }, { 0, 11, 40, 67, 90, 110, 124, 133, 136 }, { 0, 7, 28, 46, 63, 76, 86, 92, 95 }, { 0, 4, 15, 27, 36, 44, 49, 53, 55 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0 } };
 
 /* D:57AD 9 bytes - 9 projected row positions of a patch */
-BYTE land_row9[9] = { 0, 20, 58, 94, 125, 151, 171, 183, 187 };
+UBYTE land_row9[9] = { 0, 20, 58, 94, 125, 151, 171, 183, 187 };
 
 /* D:57B6 36 bytes */
 WORD zoomtab[] = { 21, 19, 17, 15, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1 };
@@ -50,13 +51,10 @@ extern WORD land_globe();
 
 extern WORD viewx;		/* D:9FC8  view column (units of 0x30) */
 extern WORD viewy;		/* D:9FCA  view row (units of 0x18), 0..0x2f */
-extern WORD land_starfield_seed;		/* D:9FCC  seed of the star field backdrop */
-extern UBYTE *mapptr;		/* D:9FC4  the planet map being shown */
 extern WORD zoomtab[];		/* D:57B6  globe sizes per zoom step */
 extern WORD zoomsize;		/* D:5754  zoomtab[zoomstep] */
 extern WORD zoomstep;		/* D:5756 */
 extern WORD zoomalt;		/* D:5758  the altitude the zoom step comes from */
-extern BYTE in_nebula;		/* D:AD36  the backdrop colour flag */
 
 VOID viewwin(x, y, px, py, pdx, pdy, pz, pw, pn)
 WORD x, y;

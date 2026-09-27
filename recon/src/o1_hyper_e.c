@@ -9,12 +9,11 @@
  */
 #include "sf.h"
 #include "hyper.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD crew_nav;		/* D:A418 */
+#include "enc.h"
 
 VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)
 WORD c0, r0, c1, r1, ox, oy;

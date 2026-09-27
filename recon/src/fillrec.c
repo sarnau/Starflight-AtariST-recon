@@ -11,12 +11,10 @@
  * setplane, drwfill is wrdfill; boxfill is a hand-written assembly routine of the toolkit (C:0x1A586).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "txt.h"
+
 extern WORD fllmask[], flrmask[];
-extern WORD cliptop, clipbot, cliplft, cliprgt;
-extern BYTE ismono, iscolor, scrshow;
 VOID boxfill(), blkclr(), wrdfill();
 
 VOID fillrec(y1, x1, y2, x2, colour)

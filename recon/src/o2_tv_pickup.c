@@ -10,11 +10,10 @@
  *   O2:0CE42  tv_autopickup_toggle      ENTRY: button; engaging picks up at once (minerals_autopickup_run)  (tv_autopickup_toggle)
  */
 #include "sf.h"
-
 #include "tv.h"
 #include "txt.h"
+
 extern BYTE autopickup;			/* D:9146 */
-extern BYTE pickup_busy;		/* D:D42C */
 
 
 VOID tv_autopickup_clear()

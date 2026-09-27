@@ -13,15 +13,8 @@
 extern BYTE comm_posture_att_change();
 extern VOID comm_talk_pct_calc(), enc_stagger_alien_actions();
 
-extern BYTE cm_shield_warned;	/* D:D418 */
-extern BYTE cm_weapon_warned;	/* D:D419 */
 extern BYTE shields_up;	/* D:AD21 */
 extern BYTE weapons_armed;	/* D:AD20 */
-extern WORD comm_postures_reacted;		/* D:5272 */
-extern WORD comm_asked_topic;
-extern WORD comm_alien_line_limit;
-extern BYTE comm_question_react[], comm_statement_react, comm_flagged_mood1_latch;
-extern BYTE comm_player_fired;
 extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
 
 VOID cm_react()

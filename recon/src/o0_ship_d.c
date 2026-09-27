@@ -11,10 +11,10 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "port.h"
 #include "txt.h"
+
 BYTE shipbuying;		/* D:9DE8 the part chooser is in Buy mode (-1) or Sell mode (0) */
 
 WORD dlgrun();

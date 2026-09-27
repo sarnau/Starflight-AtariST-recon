@@ -25,12 +25,11 @@
  * The switch in txtcolr compiles to the sub.l/subq.l chain (Aztec has no jump table for switch).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 extern WORD txtclr, txtx, txty;
-extern BYTE txtgray;
 
 WORD drwchar();
 

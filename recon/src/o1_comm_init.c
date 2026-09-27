@@ -23,11 +23,6 @@
 #include "txt.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
-extern WORD player_str, comm_alien_ships;
-extern BYTE comm_aliens_armed, comm_aliens_shielded, comm_mechan_pacified, comm_orbit_granted;
-extern BYTE *commmem, *commmem2;
-extern BYTE comm_question_react[];
-extern struct menu menu_comm;
 extern BYTE enc_type_special_flag();
 extern WORD comm_load_alien();
 extern WORD comm_init_player();

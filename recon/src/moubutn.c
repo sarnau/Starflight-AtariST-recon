@@ -10,8 +10,7 @@
  * The flags are mousvec.c's gmldown/gmrdown, which are 0 while the button is held.
  */
 #include "sf.h"
-
-extern BYTE gmldown, gmrdown;
+#include "gfx.h"
 
 WORD moubutn()
 {

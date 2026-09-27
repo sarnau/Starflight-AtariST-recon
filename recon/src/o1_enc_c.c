@@ -12,10 +12,10 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5212 1 bytes */
 BYTE enc_move_delay = 0;
@@ -23,15 +23,8 @@ BYTE enc_move_delay = 0;
 /* D:5213 1 bytes */
 BYTE enc_move_phase = 0;
 
-extern struct encinst *encinst;		/* D:BE98 */
-extern struct enctype enctypes[];	/* D:BDCC */
-extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD enc_cur_inst;		/* D:BE9E */
 extern UBYTE star_x;			/* D:A730 */
 extern UBYTE star_y;			/* D:A731 */
-extern BYTE enc_move_delay;		/* D:5212 */
-extern BYTE enc_move_phase;		/* D:5213 */
-extern BYTE enc_visible;		/* D:AD22 */
 extern WORD crew_sci_skill_high();
 
 VOID enc_set_move_delay(n)

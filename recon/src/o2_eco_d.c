@@ -14,8 +14,6 @@
 #include "sf.h"
 #include "creature.h"
 
-extern WORD nspecies, eco_producer_niches, eco_consumer_niches, eco_producer_groups, eco_consumer_groups, eco_consumer_group_size, eco_producer_group_size;
-
 VOID creature_species_record_clear(), eco_summarize_levels(), eco_assign_species_slot();
 
 BYTE eco_count_slots(flag, n)

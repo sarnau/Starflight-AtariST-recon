@@ -18,8 +18,8 @@
  * idle_tick->idletim) show sndterm..idletim are one compilation unit.
  */
 #include "sf.h"
-
 #include "snd.h"
+
 struct slot { LONG size; WORD w[5]; };
 extern struct slot sndslot[];
 extern WORD cursong;

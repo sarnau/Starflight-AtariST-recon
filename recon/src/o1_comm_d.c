@@ -14,10 +14,10 @@
  */
 #include "sf.h"
 #include "comm.h"
-
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
 
 VOID cm_babble(seed, dest, minlen, maxlen)

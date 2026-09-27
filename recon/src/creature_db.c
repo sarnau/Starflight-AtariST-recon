@@ -24,10 +24,10 @@
  *   C:085FA  creature_box_dump     debug dump with "More?" prompt
  */
 #include "creature.h"
-
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:105E 2 bytes - creature database arena allocated */
 BYTE creature_db_ready = 0;
@@ -38,7 +38,6 @@ BYTE creature_db_pad = 0;
 extern UBYTE *creature_class_tab;	/* D:92D2 */
 extern UBYTE *creature_aux_tab;		/* D:92D6 */
 extern UBYTE *creature_species;		/* D:92DA */
-extern BYTE *desctext;		/* D:BEAA */
 extern BYTE *box_bitmap;		/* D:92DE */
 extern WORD *box_index;			/* D:92E2 */
 extern UBYTE *box_records;		/* D:92E6 */

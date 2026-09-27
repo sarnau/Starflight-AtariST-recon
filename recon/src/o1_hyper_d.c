@@ -9,7 +9,6 @@
  */
 #include "sf.h"
 #include "hyper.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"

@@ -12,18 +12,12 @@
  * tlbhdr[] is 10 bytes per group (LONG 'TLBR', LONG length, WORD count).
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
-struct tlbh {
-	LONG tl_magic;
-	LONG tl_len;
-	WORD tl_count;
-};
+#include "gfx.h"
 
 struct tlbh tlbhdr[8];		/* D:C3D4 */
 LONG toffset[8][97];		/* D:C424 */
-extern WORD tcurgrp;
 
 WORD Thuffrd();
 

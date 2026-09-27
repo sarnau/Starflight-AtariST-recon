@@ -11,11 +11,11 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "dlgitem.h"
 #include "gfx.h"
 #include "gs.h"
 #include "txt.h"
+
 extern VOID format_tenths();
 extern LONG parse_tenths();
 

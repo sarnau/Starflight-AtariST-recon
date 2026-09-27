@@ -13,9 +13,9 @@
  * tables; pixfrac is in tdraw.c.  Returns BYTE (the hit flag; `return 0' is a plain moveq).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "txt.h"
+
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;
@@ -24,7 +24,6 @@ struct tilehdr {
 	UBYTE th_type;
 };
 
-extern WORD cliptop, clipbot, cliplft, cliprgt;
 extern WORD lftmask[], rgtmask[];
 
 VOID bltshift(), bltcopy();

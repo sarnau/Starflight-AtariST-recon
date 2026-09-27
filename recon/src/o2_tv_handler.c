@@ -16,7 +16,6 @@
  * because the verifier stubs a declared function as a code symbol.
  */
 #include "sf.h"
-
 #include "cargo.h"
 #include "dlgitem.h"
 #include "gfx.h"
@@ -25,9 +24,7 @@
 #include "snd.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tvexit;			/* D:A13A */
-extern BYTE tvwalking;			/* D:A13E */
-extern WORD tvweapon;			/* D:6140 */
+
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
 VOID loadblock();

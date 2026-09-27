@@ -9,18 +9,15 @@
  *                             segments; the arguments are clamped; returns 0 if interrupted          (land_draw_globe)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "txt.h"
+
 #define CLAMP(x, lo, hi)	((x) <= (lo) ? (lo) : (x) >= (hi) ? (hi) : (x))
 
 extern WORD land_draw_patch();
 extern WORD land_nebula_color();
 extern VOID land_seg();
-extern UBYTE land_tab9[9][9];	/* D:575C */
-extern UBYTE land_row9[];	/* D:57AD */
-extern UBYTE *mapptr;	/* D:9FC4 the planet's surface bytes (48 x 24) */
 
 WORD land_zoom(alt)
 WORD alt;

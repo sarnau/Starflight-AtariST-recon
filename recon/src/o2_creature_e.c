@@ -11,8 +11,8 @@
  * pick_limb falls off its end (no return value) for a shape that is none of the five words.
  */
 #include "creature.h"
-
 #include "sys.h"
+
 extern WORD stricmp();
 extern VOID roll_flyer();
 

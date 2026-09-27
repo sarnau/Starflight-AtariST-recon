@@ -13,12 +13,12 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "sys.h"
+#include "gs.h"
+
 extern UBYTE *debrisbuf;		/* D:A132 */
-extern BYTE in_nebula;		/* D:AD36 */
 
 extern VOID drawships(), combat_draw_projectiles(), beams();
 

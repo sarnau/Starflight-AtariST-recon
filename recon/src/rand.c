@@ -13,10 +13,9 @@
  */
 #include "sf.h"
 #include "sndfrq.h"
-
 #include "gfx.h"
 #include "snd.h"
-extern BYTE txtgray;
+#include "txt.h"
 
 LONG Random();
 

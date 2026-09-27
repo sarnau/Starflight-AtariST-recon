@@ -18,16 +18,15 @@
  * cargo_box is the screen rectangle of the cargo panel (D:92C0..92C8).
  */
 #include "sf.h"
-
 #include "cargo.h"
 #include "dlgitem.h"
 #include "gfx.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
-extern BYTE cargo_active;	/* D:92BA */
 
 extern BYTE debristo();
 extern BYTE cargo_ui_run_dialog();

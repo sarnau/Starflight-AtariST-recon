@@ -9,9 +9,9 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gs.h"
 #include "sys.h"
+
 extern BYTE *creature_type_name();
 extern BYTE cargo_datebuf[];	/* D:9284 */
 

@@ -9,9 +9,7 @@
  *   8970  comm_player_say   the player speaks: select side, pick the phrase for the subject, speak it
  */
 #include "comm.h"
-
 #include "gs.h"
-extern WORD comm_line_len, comm_time;
 
 VOID comm_schedule_next_line()
 {

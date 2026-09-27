@@ -17,15 +17,11 @@
  */
 #include "sf.h"
 #include "gs.h"
-
 #include "dlgitem.h"
 #include "gfx.h"
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD pers_cur;		/* D:9DD8 */
-extern BYTE pers_wide;		/* D:9DDA */
-extern WORD skillok[];		/* D:9DDC */
 
 BYTE *crew_race_string();
 

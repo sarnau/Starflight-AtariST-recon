@@ -8,15 +8,11 @@
  *   7330  comm_change_attitude attitude += delta, clamped to 0..100, then the mood update
  */
 #include "comm.h"
-
 #include "enc.h"
 #include "gs.h"
 #include "sys.h"
-extern WORD player_str;
+
 extern WORD mood_range[];
-extern WORD comm_alien_line_limit;
-extern BYTE comm_mechan_pacified;
-extern WORD comm_time;
 extern VOID enc_delay_next_action();
 
 VOID comm_update_mood()

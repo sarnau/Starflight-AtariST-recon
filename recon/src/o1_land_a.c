@@ -16,20 +16,14 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;	/* D:A1AC */
-extern BYTE in_nebula;		/* D:AD36 */
-extern WORD land_starfield_seed;			/* D:9FCC */
-extern UBYTE planet_orbit;			/* D:AD25 */
-extern UBYTE gal_x, gal_y;		/* D:A730, D:A731 the ship's cell / system */
+#include "bridge.h"
+#include "gs.h"
 
-extern WORD planet_get_gravity_raw();
 extern BYTE land_computers_ok(), land_gravity_crushes();
-extern BYTE *bridge_ship_name();
 extern WORD land_fuel_needed(), land_endurium();
 extern VOID delay();
 

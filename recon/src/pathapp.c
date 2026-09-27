@@ -10,7 +10,6 @@
  * Names are coined.  The bsr.b to pathapp puts both in one module.
  */
 #include "sf.h"
-
 #include "sys.h"
 
 VOID pathapp(dir, name)

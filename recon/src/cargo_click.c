@@ -13,10 +13,10 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "dlgitem.h"
 #include "gfx.h"
 #include "txt.h"
+
 extern VOID trade_buy(), trade_sell(), trade_scan_artifact();
 
 VOID cargo_ui_click(dbl)

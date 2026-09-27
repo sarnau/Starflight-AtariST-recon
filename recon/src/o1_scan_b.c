@@ -17,11 +17,10 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "bridge.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD enddate;		/* D:AEC0 */
+
 extern WORD startileget();
 
 BYTE *surfname[] = { "crystalline", "gas", "liquid", "frozen", "molten", "rock" };

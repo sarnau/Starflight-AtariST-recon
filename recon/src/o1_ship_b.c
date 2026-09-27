@@ -10,13 +10,11 @@
  *   O1:312C  ship_print_crew_status       name is injured / not injured / dead, vitality, durability
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "gs.h"
 #include "txt.h"
-extern BYTE shield_off;			/* D:BC2D */
-extern BYTE comm_off;			/* D:BC30 */
-extern BYTE sens_off;			/* D:BC31 */
+#include "comm.h"
+#include "enc.h"
 
 VOID ship_print_component_status(comp)
 WORD comp;

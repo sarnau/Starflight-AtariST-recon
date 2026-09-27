@@ -18,12 +18,8 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "cargo.h"
 #include "sys.h"
-extern struct acreobj *curobj;
-extern struct species *cursp;
-extern WORD tvc, tvr, crr, crc, shotr, shotc, curacre;
 
 VOID creature_obj_set_busy();
 

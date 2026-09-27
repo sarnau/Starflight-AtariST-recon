@@ -10,11 +10,11 @@
  *   C:0C490  comm_after_trade      refresh the cargo lists and the status panel after a trade; for race 8 item 1 redraw   (comm_after_trade)
  */
 #include "sf.h"
-
 #include "artifact.h"
 #include "bridge.h"
 #include "cargo.h"
 #include "sys.h"
+
 extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
 

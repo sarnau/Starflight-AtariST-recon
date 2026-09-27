@@ -12,12 +12,7 @@
  *                                returns the next y                                                          (gfx_fill_scanlines)
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern WORD cliptop;			/* D:C372 */
-extern WORD clipbot;		/* D:C374 */
-extern WORD cliplft;			/* D:C376 */
-extern WORD cliprgt;			/* D:C378 */
 
 extern VOID gfx_fill_span();
 

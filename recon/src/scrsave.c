@@ -12,8 +12,8 @@
  *   C:18A64  stubcl    *p = *q = 0, returns 0                              (lib_stubcl)
  */
 #include "sf.h"
+#include "gfx.h"
 
-extern WORD cliptop, cliplft, clipbot, cliprgt;
 WORD svtop, svlft, svbot, svrgt;
 
 VOID savrect()

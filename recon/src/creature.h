@@ -125,4 +125,31 @@ extern BYTE niche_test();
 extern BYTE creature_part_needs_no_s();
 extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* o2_eco_a.c */
+extern WORD eco_consumer_group_size;
+extern WORD eco_consumer_groups;
+extern WORD eco_consumer_niches;
+extern WORD eco_producer_group_size;
+extern WORD eco_producer_groups;
+extern WORD eco_producer_niches;
+extern WORD nspecies;
+/* uninitialised (bssmaster) */
+extern WORD crc;
+extern WORD crr;
+extern WORD curacre;		/* D:A15C */
+extern struct acreobj *curobj;		/* D:A15E */
+extern struct species *cursp;		/* D:A162 */
+extern BYTE *desctext;		/* D:BEAA */
+extern WORD nbacre1;
+extern WORD nbacre2;
+extern WORD nbacre3;
+extern WORD nbval1;
+extern WORD nbval2;
+extern WORD nbval3;
+extern WORD shotc;
+extern WORD shotr;
+extern WORD tvc;
+extern WORD tvr;
+
 #endif

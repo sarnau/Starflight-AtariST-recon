@@ -10,7 +10,6 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "sys.h"
 
 VOID enc2scr(px, py)

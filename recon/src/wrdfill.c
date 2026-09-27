@@ -8,9 +8,7 @@
  * Called by fillrec for a solid colour (plane by plane).  Omega's 0x2a2ae is the same routine.
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern UWORD nplanes, linewds;
 
 VOID wrdfill(ht, wide, word)
 register WORD ht;

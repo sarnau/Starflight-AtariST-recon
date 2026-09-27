@@ -7,11 +7,7 @@
  *   C:1808A  mouschk   mask 1 = left, 2 = right: take a pending press, return 1/2 and its position, else the current position and 0   (Ghidra: ui_mouse_schk)
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern WORD gmlpx, gmlpy, gmlrx, gmlry, gmldx, gmldy;
-extern WORD gmrpx, gmrpy, gmrrx, gmrry, gmrdx, gmrdy;
-extern BYTE gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl, gmclick;
 
 WORD mouschk(mask, yp, xp)
 BYTE mask;

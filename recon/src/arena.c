@@ -12,11 +12,11 @@
  *   C:01468  mainview_fill fill the main view rectangle with a colour                                            (gfx_fill_main_area)
  */
 #include "sf.h"
-
 #include "gfx.h"
+#include "gs.h"
+
 extern BYTE arenaflag;		/* D:5234 cleared by arena_init */
 extern BYTE *arenaptr;		/* D:915C */
-extern WORD gameover;		/* D:0C8E */
 
 BYTE *DBaddr();
 

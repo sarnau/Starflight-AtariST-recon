@@ -16,15 +16,15 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "gs.h"
 #include "hyper.h"
 #include "txt.h"
+#include "bridge.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:4F34 2 bytes */
 WORD fuel_tenths = 0;
 
-extern struct planet *curplanet;	/* D:A1AC */
 extern BYTE colony_free;		/* D:A737 */
 extern VOID planet_rate_colonization();
 

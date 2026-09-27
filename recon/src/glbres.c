@@ -15,9 +15,9 @@
  * Globals defined here (bss): glbdest (D:96FE, LONG), glbpart (D:9702, WORD), glbsize (D:9704, WORD).
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
+
 typedef struct {
 	LONG gh_magic;
 	LONG gh_reserved;

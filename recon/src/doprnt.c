@@ -15,8 +15,8 @@
  *   C:1B97E  doprnt    the formatter                                   (lib_doprnt)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 VOID putnum(), putlnum();
 WORD fmtchr();
 

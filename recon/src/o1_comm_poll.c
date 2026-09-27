@@ -8,11 +8,11 @@
  *                     in *psub; returns a result code (8 talk, 9 hailed, 11 answer, 4 wait, -1 nothing)
  */
 #include "comm.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "txt.h"
-extern BYTE comm_just_hailed, comm_awaiting_statement, comm_awaiting_answer;
+
+extern BYTE comm_just_hailed;
 extern BYTE comm_link_ended();
 extern WORD comm_hail(), comm_distress_call(), comm_send_hail(), comm_talk_menu_select(), comm_end();
 extern VOID comm_script_poll(), comm_player_topic(), comm_player_answer();

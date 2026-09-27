@@ -10,13 +10,11 @@
  * case bodies and the dispatch: Aztec does that for dense switches).  See analysis/30-game-architecture.md 3.2.
  */
 #include "gs.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
 
 VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), msgcur();
 VOID dlgterm(), grpterm();

@@ -9,13 +9,13 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "bridge.h"
 #include "gfx.h"
 #include "gs.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 extern VOID scan_planet_mass_sci();
 
 VOID scan_draw_beam_anim(y, x, r, n, m)

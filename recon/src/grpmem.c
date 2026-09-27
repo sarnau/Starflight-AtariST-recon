@@ -9,8 +9,8 @@
  *   C:12CE4  grpterm  drop every loaded group and clear group memory                       (mem_grp_term)
  */
 #include "sf.h"
-
 #include "gfx.h"
+
 VOID grpsetup(), Tsplit(), Tdrop(), grpclear();
 
 VOID grpinit(pages)

@@ -13,8 +13,8 @@
  *   C:1B05A  putc_cb        doprnt callback -> putchar           (lib_putc_cb)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 VOID putc_cb(), sprintf_putc();
 
 BYTE *_sbufp;

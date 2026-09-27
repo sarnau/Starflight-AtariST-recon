@@ -12,11 +12,9 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "bridge.h"
 #include "txt.h"
-extern BYTE *gasname[];			/* D:0D04 atmosphere / hydrosphere names */
-extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
+
 extern BYTE scan_valid;			/* D:9DEA */
 
 VOID ovl1_load_trigger()

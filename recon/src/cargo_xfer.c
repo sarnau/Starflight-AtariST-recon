@@ -13,14 +13,13 @@
  * 1 mineral, 3 message, 6 creature, 8 bio data, 9 specimen.  Two inventories: 0 = ship hold, 2 = TV, 3 = surface.
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "creature.h"
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
-extern BYTE cargo_active;	/* D:92BA  cargo screen open (==2) */
+
 extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
 
 extern BYTE cargo_tv_has_specimen(), game_var_1066_is_zero();

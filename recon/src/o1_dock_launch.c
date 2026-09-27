@@ -17,7 +17,6 @@
  *                                                                                                       (dock_launch)
  */
 #include "sf.h"
-
 #include "dlgitem.h"
 #include "gfx.h"
 #include "planet.h"
@@ -25,8 +24,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD warpspread, warplimit, warprange, wleft, wright, wtop, wbot, wcx, wcy;
-extern BYTE enc_visible;		/* D:AD22 */
+#include "enc.h"
 
 extern VOID streakinitb(), streakstep(), pulses();
 extern VOID streakview2(), doorsclosed();

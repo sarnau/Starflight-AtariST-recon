@@ -19,9 +19,9 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gs.h"
 #include "sys.h"
+
 extern BYTE *creaturename[];
 
 BYTE *creature_type_name(n)

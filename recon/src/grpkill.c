@@ -13,11 +13,9 @@
  * Tables (mem.c): grpaddr[17], grpname[16][14], grpslot[16], grplru[16], grpnum.  16 groups (Omega: 30).
  */
 #include "sf.h"
-
 #include "sys.h"
-extern BYTE *grpaddr[17];
+
 extern BYTE grpname[16][14];
-extern BYTE grpslot[16];
 extern BYTE grplru[16];
 extern WORD grpnum;
 

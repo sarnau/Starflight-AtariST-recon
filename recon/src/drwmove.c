@@ -8,11 +8,7 @@
  * (The fill/copy modules of the toolkit call this "setdraw".)
  */
 #include "sf.h"
-
-extern BYTE *scrdraw;
-extern BYTE ismono, iscolor;
-extern WORD curplan;
-extern BYTE *drawadr;
+#include "gfx.h"
 
 VOID drwmove(y, x)
 WORD y;

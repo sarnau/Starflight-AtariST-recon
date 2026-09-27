@@ -12,11 +12,9 @@
  * in Omega.  moufreeze() is mouhide(-1,-1,-1,-1); mousave/mourimg save and restore the cursor background.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
-extern BYTE *scrdraw, *scralt;
-extern BYTE scrshow;
+
 VOID mousave();
 
 

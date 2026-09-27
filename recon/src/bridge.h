@@ -131,4 +131,13 @@ extern VOID ship_print_component_status(), ship_print_crew_status();
 /* o1_ship_c.c */
 extern VOID ship_repair_select_next(), ship_heal_select_next();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* uninitialised (bssmaster) */
+extern WORD heal_target;		/* D:5216 */
+extern BYTE (*notepad)[39];		/* D:A0C6 */
+extern WORD repair_target;		/* D:5214 */
+extern BYTE sens_off;		/* D:BC31 */
+
+extern struct menu menu_comm;
+
 #endif

@@ -19,11 +19,8 @@
  * rleplot=gfx_rleplot, max=max16.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
-extern WORD cliptop, clipbot, cliplft, cliprgt;
-extern WORD splitrows;
 
 VOID rleplot();
 VOID Tplane(), Trle();

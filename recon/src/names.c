@@ -19,11 +19,9 @@
  * crew_race_string -> crew_race_of is a bsr.b (same file).
  */
 #include "sf.h"
+#include "gs.h"
 
 extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin3.c */
-extern UBYTE gsdata[];		/* D:A1CC the saved-game block */
-extern WORD game_time;		/* D:A46A game date */
-extern WORD enddate;		/* D:AEC0 second date word (Endurium price) */
 
 
 BYTE racestat[45] = {

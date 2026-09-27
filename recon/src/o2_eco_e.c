@@ -10,10 +10,8 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
-extern struct planet *curplanet;
-extern WORD nspecies;
+#include "bridge.h"
 
 VOID eco_reset_levels(), eco_build_food_web(), eco_generate_species();
 

@@ -88,8 +88,9 @@ differences (for example `getmous` returns `WORD`, `txtgray` is a `BYTE`) are fo
 ## Headers
 
 One header per subsystem, in `recon/src/` (the basic types come from `recon/include/sf.h`). A function called from more than one
-module is declared once, in the header of the subsystem that defines it, and a module includes the headers of what it calls;
-only a function one module alone calls is declared in that module:
+module is declared once, in the header of the subsystem that defines it, and so is a global more than one module uses (an
+uninitialised one, which only the generated `bssmaster` defines, in the header of the subsystem that uses it most); a module
+includes the headers of what it uses, and declares locally only what no other module needs:
 
 | header | what it declares | users |
 |---|---|---|

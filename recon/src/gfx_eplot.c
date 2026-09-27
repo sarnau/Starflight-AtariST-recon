@@ -12,7 +12,6 @@
  * Both draw with clprec (the clipped rectangle fill of drwline.c).
  */
 #include "sf.h"
-
 #include "gfx.h"
 
 VOID gfx_ellipse_plot4_a(x, y, cx, cy, yr, yl, xl, xr, top, bot, color)

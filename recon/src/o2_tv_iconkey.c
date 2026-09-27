@@ -9,11 +9,10 @@
  *                                      colour scale, the planet description and the life summary
  */
 #include "sf.h"
-
-
 #include "gfx.h"
 #include "planet.h"
 #include "txt.h"
+
 VOID planet_describe();
 WORD palette_entry();
 VOID list_life_at_latitude();

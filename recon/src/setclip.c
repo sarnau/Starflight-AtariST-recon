@@ -9,13 +9,10 @@
  * The clip window is cliptop/cliplft/clipbot/cliprgt (D:C372, D:C376, D:C374, D:C378).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD mvslot;
-extern LONG mvfunc;
-extern WORD cliptop, cliplft, clipbot, cliprgt;
+
 WORD svblvec();
 
 WORD setvbl(slot, fn)

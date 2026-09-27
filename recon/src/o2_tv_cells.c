@@ -20,15 +20,12 @@
 #include "sf.h"
 #include "planet.h"
 #include "cargo.h"
-
 #include "creature.h"
 #include "gfx.h"
 #include "tv.h"
 #include "txt.h"
-extern UBYTE gal_x;			/* D:A730 */
-extern UBYTE gal_y;			/* D:A731 */
-extern UBYTE planet_orbit;			/* D:AD25 */
-extern WORD game_time;			/* D:A46A  game day count: date of a picked up specimen, quantity of a picked up message */
+#include "gs.h"
+
 WORD curx;				/* D:A144  cursor cell from the mouse */
 WORD cury;				/* D:A146 */
 WORD prevx;				/* D:A148  previous cursor cell (-1 none) */

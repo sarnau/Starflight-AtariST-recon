@@ -11,18 +11,13 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "gs.h"
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tvmode;			/* D:A13C */
-extern WORD tvexit;			/* D:A13A */
-extern BYTE cruiseon;			/* D:613E */
-extern BYTE tvatship;			/* D:613B */
-extern BYTE tvbusy;			/* D:613A */
+
 extern BYTE tv_unused_flag;		/* D:A136 */
 
 VOID tv_autopickup_clear(), crew_calc_heal_rate(), tv_set_view_mode_clamped();

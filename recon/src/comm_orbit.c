@@ -13,13 +13,11 @@
  * divisible by 6 and the player says yes (or not divisible and the player says no).
  */
 #include "sf.h"
-
 #include "comm.h"
 #include "gs.h"
 #include "sys.h"
+
 extern UBYTE comm_race;			/* D:C366 */
-extern UBYTE orbit_tries;		/* D:9324 */
-extern BYTE comm_orbit_granted;		/* D:BC2B */
 
 extern VOID comm_print_yes_no();
 extern WORD comm_orbit_permission_step();

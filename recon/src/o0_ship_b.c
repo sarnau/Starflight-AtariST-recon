@@ -14,15 +14,12 @@
  */
 #include "sf.h"
 #include "gs.h"
-
 #include "cargo.h"
 #include "dlgitem.h"
 #include "gfx.h"
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD partprice[5][5];	/* D:458A (o0_ship_a) */
-extern BYTE shipbuying;		/* D:9DE8 */
 
 BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"

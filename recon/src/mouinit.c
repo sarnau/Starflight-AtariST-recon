@@ -11,9 +11,9 @@
  * clears.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2B52 2 bytes */
 BYTE gmouok = 0;
@@ -21,10 +21,6 @@ BYTE gmouok = 0;
 /* D:2B53 1 bytes */
 BYTE mouinit_pad = 0;
 
-extern WORD gmousex, gmousey, gmdrawn, gmhide, mvsaved;
-extern BYTE gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl, gmclick, gmouok;
-extern LONG *kbdvbas;
-extern LONG oldmvec;
 VOID moustub(), mouvbl();
 
 VOID mouinst()

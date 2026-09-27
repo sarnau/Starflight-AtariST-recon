@@ -14,9 +14,9 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
+
 extern char *cg_sizeword[];		/* D:666C */
 
 

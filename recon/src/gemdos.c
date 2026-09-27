@@ -20,8 +20,8 @@
  *   C:1B7E2  alloc       bump allocator; 0 when within 2040 bytes of the stack   (mem_alloc)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 extern LONG ldr_freemem;
 extern BYTE *allocTop;
 

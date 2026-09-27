@@ -8,12 +8,13 @@
  *   7050  game_return_to_starport dead code: put the ship at the home star, sub mode 1 (no callers)
  */
 #include "enc.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
 #include "snd.h"
+#include "bridge.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5260 4 bytes - enc_tick timer: laser flag reset */
 LONG t_laser = 0;
@@ -27,7 +28,6 @@ LONG t_shots = 0;
 /* D:526C 4 bytes - enc_tick timer: shield regeneration */
 LONG t_regen = 0;
 
-extern BYTE enc_hyper;
 extern LONG t_regen, t_laser, t_ai, t_shots;
 extern BYTE calczoom();
 extern VOID encredraw(), comm_react_if_aliens_alive(), enc_alien_ai_all(), combat_step_projectiles();

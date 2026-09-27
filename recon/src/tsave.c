@@ -15,17 +15,10 @@
  * tsavgrp is the group TSave hands to Twrite.  Tfree calls the a4 stub named grp_release by tools/stubs.csv (grpfree).
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
-struct tlbh {
-	LONG tl_magic;
-	LONG tl_len;
-	WORD tl_count;
-};
+#include "gfx.h"
 
-extern struct tlbh tlbhdr[8];
-extern LONG toffset[8][97];
 extern WORD tsavgrp;
 
 

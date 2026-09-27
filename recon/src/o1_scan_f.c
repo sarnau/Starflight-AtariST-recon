@@ -9,11 +9,11 @@
  *   O1:1486  ship_burn_fuel        add n tenths of a fuel unit; every 10 carry into the Endurium (mineral 6) in the cargo
  */
 #include "sf.h"
-
 #include "cargo.h"
 #include "enc.h"
 #include "gfx.h"
 #include "txt.h"
+
 extern WORD fuel_burn;			/* D:9DEC */
 extern WORD fuel_tenths;		/* D:4F34 */
 extern VOID bridge_set_sensor_target();

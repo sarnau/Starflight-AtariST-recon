@@ -6,9 +6,8 @@
  *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded away from zero   (Ghidra: gfx_unscale)
  */
 #include "sf.h"
-
 #include "txt.h"
-extern BYTE iscolor;
+#include "gfx.h"
 
 VOID unscale(y, x, y2, x2, ry, rx)
 WORD y;

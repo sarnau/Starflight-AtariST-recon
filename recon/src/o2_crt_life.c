@@ -19,10 +19,9 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "gfx.h"
 #include "sys.h"
-extern struct planet *curplanet;
+#include "bridge.h"
 
 BYTE creature_gen_size_class();
 VOID creature_gen_stat_34();

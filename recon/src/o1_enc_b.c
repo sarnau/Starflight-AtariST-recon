@@ -9,19 +9,11 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "bridge.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern struct encinst *encinst;		/* D:BE98 */
-extern struct enctype enctypes[];	/* D:BDCC */
-extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD enc_cur_inst;		/* D:BE9E */
-extern BYTE comm_mechan_pacified;			/* D:BC2A */
-extern BYTE enc_move_delay;		/* D:5212 */
-extern BYTE enc_move_phase;		/* D:5213 */
-extern BYTE enc_visible;		/* D:AD22 */
+#include "comm.h"
 
 BYTE enc_check_fixed()
 {

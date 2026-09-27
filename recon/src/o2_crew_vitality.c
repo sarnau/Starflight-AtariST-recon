@@ -13,10 +13,8 @@
  * crew_get_name_slot -> crew_draw_vitality_panel is a bsr.b: one source file.
  */
 #include "sf.h"
-
 #include "gs.h"
 #include "txt.h"
-
 
 WORD crew_draw_vitality_value(y, v)
 WORD y, v;

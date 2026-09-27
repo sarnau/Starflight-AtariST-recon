@@ -7,11 +7,8 @@
  *   O2:0DE50  planet_draw_map_cell   map cell -> view cell (planet_view_to_map), then planet_draw_view_rect                     (planet_draw_map_cell)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
-extern BYTE viewmode;			/* D:C37E */
-extern BYTE cellsize[3][2];		/* D:9120 */
 
 extern VOID planet_draw_block_borders();
 

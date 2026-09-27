@@ -6,9 +6,8 @@
  *   C:18060  mourimg   put a caller's buffer (or the saved gmimage) back on the screen when the cursor is drawn   (Ghidra: ui_mouse_restore_img)
  */
 #include "sf.h"
+#include "gfx.h"
 
-extern WORD gmdrawn;
-extern BYTE gmimage[256];
 VOID moudsp();
 
 VOID mourimg(mp)

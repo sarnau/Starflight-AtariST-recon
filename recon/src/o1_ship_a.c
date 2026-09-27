@@ -13,9 +13,9 @@
  *   O1:2E30  ship_component_eff_offset    component -> offset of its efficiency byte in the game-state record
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "gs.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5214 2 bytes */
 WORD repair_target = 0;
@@ -23,8 +23,6 @@ WORD repair_target = 0;
 /* D:5216 2 bytes */
 WORD heal_target = 0;
 
-extern WORD repair_target;		/* D:5214 */
-extern WORD heal_target;		/* D:5216 */
 
 VOID ship_repair_heal_reset()
 {

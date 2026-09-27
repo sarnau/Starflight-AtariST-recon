@@ -11,12 +11,7 @@
  * conditions are nested/combined so that all paths meet at one epilogue.
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern WORD gmdrawn, gmhide, gmsavey, gmsavex, mvsaved;
-extern BYTE gmouok, ismono;
-extern LONG *kbdvbas;
-extern LONG oldmvec;
 
 VOID mouexit()
 {

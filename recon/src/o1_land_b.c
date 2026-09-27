@@ -10,11 +10,11 @@
  *                            colour conversion into a buffer                                          (land_fn_bde8_o1)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "sys.h"
 #include "txt.h"
+
 extern VOID land_dot2();
 
 VOID land_dot2(x, y, c)

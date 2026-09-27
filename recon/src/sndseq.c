@@ -21,10 +21,10 @@
  * sndidle.c and defined here.
  */
 #include "sf.h"
-
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2AD2 2 bytes */
 BYTE sndguard = 2;

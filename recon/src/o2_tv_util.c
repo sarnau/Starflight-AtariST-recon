@@ -11,13 +11,13 @@
  *   O2:03B0  cargo_unload_tv_to_ship  move every item of the TV hold (list 2) into the ship hold (list 0)  (cargo_unload_tv_to_ship)
  */
 #include "sf.h"
-
 #include "cargo.h"
 #include "gs.h"
 #include "snd.h"
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
+
 /*
  * The globals of the terrain vehicle screen (used by all the o2_tv_* modules), defined here in address order.  It is a guess that
  * they belong to this module: the bytes only show that they are defined somewhere in the run o2_tv_util .. o2_tv_handler.

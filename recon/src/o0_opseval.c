@@ -14,10 +14,10 @@
  */
 #include "sf.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "txt.h"
+
 VOID stamp_clear(), tiletext();
 WORD ops_messages_screen();
 

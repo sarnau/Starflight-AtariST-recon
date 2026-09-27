@@ -18,13 +18,9 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
-extern struct acreobj *curobj;
-extern struct species *cursp;
-extern WORD tvc, tvr, crr, crc, shotr, shotc;
-extern WORD nspecies;
+
 BYTE tvshot_ai = 0;			/* D:80E2 a shot was fired */
 BYTE tvlaser = 0;			/* D:80E3 it was the laser (else the stunner) */
 

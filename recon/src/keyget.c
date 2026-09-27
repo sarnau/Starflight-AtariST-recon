@@ -21,10 +21,10 @@
  * the centre (6000); above 7000 the same three in half cells (8000, 10000, 12000).  A cell is 8 pixels, 4 in low resolution.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
+
 #define K_KP5		256
 #define K_KP9		257
 #define K_RIGHT		258
@@ -53,7 +53,6 @@
 #define SC_RIGHT	0x4d
 #define SC_DOWN		0x50
 
-extern BYTE iscolor;
 
 VOID kbd_init()
 {

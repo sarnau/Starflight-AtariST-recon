@@ -15,10 +15,9 @@
  * bank_date the word at 0x562 (last interest date), bank_count the byte at 0x29c.
  */
 #include "sf.h"
-
 #include "gs.h"
 #include "sys.h"
-extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
+
 extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
 

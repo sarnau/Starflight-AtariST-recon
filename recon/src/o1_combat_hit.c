@@ -9,14 +9,12 @@
  *   61AA  enc_alien_face_player  set the current slot's frame from the direction to (x,y)
  */
 #include "enc.h"
-
 #include "cargo.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
-extern BYTE laser_deflect, enc_hyper;
-extern BYTE shield_off;
-extern WORD crew_nav;
+#include "bridge.h"
+
 extern WORD ship_damage_percent();
 extern BYTE inview();
 extern VOID combat_damage_hull(), combat_damage_engines(), combat_damage_sensors(), combat_damage_comm();

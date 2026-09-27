@@ -12,10 +12,10 @@
  * max/min are the library's max16/min16.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;
@@ -24,7 +24,6 @@ struct tilehdr {
 	UBYTE th_type;
 };
 
-extern WORD cliptop, clipbot, cliplft, cliprgt;
 
 
 VOID Trect(y, x, group, tile, y1, x1, y2, x2)

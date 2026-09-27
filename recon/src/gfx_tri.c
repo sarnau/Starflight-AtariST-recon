@@ -13,15 +13,14 @@
  * order_pair(a, b, c, d, &p, &q): if (a < b) { *p = c; *q = d; } else { *p = d; *q = c; }
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct pt {
 	WORD x, y;
 };
 
-extern WORD clipbot;	/* D:C374 */
 
 VOID lib_order_pair();
 

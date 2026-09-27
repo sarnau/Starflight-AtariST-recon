@@ -9,7 +9,6 @@
  *                           marker of the line editor inpline)                                (lib_format_tenths)
  */
 #include "sf.h"
-
 #include "sys.h"
 
 LONG parse_tenths(s)

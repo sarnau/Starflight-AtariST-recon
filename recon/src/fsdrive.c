@@ -9,8 +9,8 @@
  *   C:1AB64  makeabs    absolute path from a relative one, "." ".."    (file_makeabs, dead)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 extern BYTE fs_sep;
 
 

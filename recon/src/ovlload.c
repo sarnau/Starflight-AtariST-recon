@@ -12,8 +12,8 @@
  * ovl_read_cb -> file_read is a bsr.b (same file).  The inline string "O%02d.OVL" ends the module.
  */
 #include "sf.h"
-
 #include "sys.h"
+
 extern LONG ovbuf;		/* D:9160 the overlay buffer */
 
 BYTE ovl_read_cb();

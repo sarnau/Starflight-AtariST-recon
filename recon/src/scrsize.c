@@ -7,10 +7,8 @@
  *   C:199E0  scrhigh   400 in mono, else 200                                 (gfx_scrhigh)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
-extern BYTE ismono;
 
 VOID newpal(pal, speed)
 BYTE *pal;

@@ -13,15 +13,12 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "artifact.h"
 #include "creature.h"
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
-extern UBYTE gal_x;			/* D:A730 */
-extern UBYTE gal_y;			/* D:A731 */
-extern UBYTE planet_orbit;			/* D:AD25 */
+#include "gs.h"
 
 VOID artifact_table_remove(), artifact_set_egg_prompt(), artifact_black_egg_arm();
 

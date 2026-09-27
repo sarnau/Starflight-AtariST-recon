@@ -12,12 +12,10 @@
  *   O1:0F676  padcol_step  column + delta, wrapping 0..0x25                                  (bridge_notepad_step_col)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "txt.h"
-extern BYTE (*notepad)[39];	/* D:A0C6 */
-
+#include "bridge.h"
 
 VOID paddraw()
 {

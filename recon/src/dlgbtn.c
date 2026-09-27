@@ -11,12 +11,10 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-extern struct dlgitem *dlgbase;
 
 /* the toolkit's uninitialized data, in the image's order (D:9706..9A0E); used by dlglist.c */
 struct dlgitem dlgitems[NDLGITEM];	/* D:9706 */

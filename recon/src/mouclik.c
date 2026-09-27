@@ -7,10 +7,7 @@
  *   C:181D0  moupos    current pointer position through the resolution scalers                                              (ui_mouse_get_pos)
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern WORD gmousex, gmousey, gmldx, gmldy, gmrdx, gmrdy;
-extern BYTE gmclick, gmldbl, gmrdbl;
 
 BYTE mouclik(yp, xp)
 WORD *yp;

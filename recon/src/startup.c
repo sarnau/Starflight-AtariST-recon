@@ -14,8 +14,8 @@
  * link drop both flags.
  */
 #include "sf.h"
-
 #include "sys.h"
+
 VOID strlower();
 
 BYTE *allocTop = 0L;

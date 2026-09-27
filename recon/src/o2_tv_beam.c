@@ -10,13 +10,13 @@
  *                                   4 / 5), with a sound; Bell when the cell is not on the screen   (tv_fire_weapon_beam)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "planet.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 BYTE marker1 = 0x16;
 BYTE marker2 = 0x1b;
 

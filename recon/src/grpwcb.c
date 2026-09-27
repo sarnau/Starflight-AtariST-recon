@@ -12,11 +12,9 @@
  * wrslot is D:96FC (mem.c owns D:95B2..96FA).  The two strings repeat group_get_ptr's; Aztec does not pool literals.
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
-extern BYTE *grpaddr[17];
-extern BYTE grpslot[16];
+
 WORD wrslot;
 
 

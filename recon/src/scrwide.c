@@ -7,8 +7,7 @@
  *   C:19A10  pixshft   constant 3                          (gfx_pixshft)
  */
 #include "sf.h"
-
-extern BYTE iscolor;
+#include "gfx.h"
 
 WORD scrwide()
 {

@@ -90,4 +90,8 @@ extern VOID cargo_ui_redraw(), cargo_ui_draw_buttons();
 /* cargo_xfer.c */
 extern VOID cargo_ui_action();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* uninitialised (bssmaster) */
+extern BYTE cargo_active;		/* D:92BA */
+
 #endif

@@ -12,9 +12,9 @@
  *   O1:CDC4  land_mesh      draw the 10 x 10 cells of the projected grid through land_quad               (land_fn_cdc4_o1)
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
+
 extern LONG cos_deg();
 extern BYTE tri_front();
 extern VOID filltri(), line_pair(), land_project(), land_quad();

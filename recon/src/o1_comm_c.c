@@ -10,21 +10,16 @@
  */
 #include "sf.h"
 #include "comm.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 extern BYTE enc_spawn_ships();
 extern WORD cm_talkative(), cm_random_mood();
 extern VOID cm_choose(), cm_say(), cm_greet(), cm_regreet();
 
-extern BYTE comm_flagged_mood1_latch, comm_aliens_shielded, comm_aliens_armed, comm_alien_distress, comm_scan_announced, comm_awaiting_answer;
-extern BYTE comm_alien_shields_raised, comm_alien_weapons_armed;		/* D:527A, D:527B */
-extern WORD comm_alien_ships;			/* D:5274 */
-extern WORD comm_asked_topic, comm_alien_line_limit, comm_time;
-extern BYTE *comm_question_alt;
-extern struct phrase *comm_last_spoken_alt;
+extern BYTE comm_scan_announced;
 extern BYTE cm_att_shown;		/* D:56C4 */
 extern BYTE cm_ann_pre[], cm_ann_pre2[], cm_ann_post[];	/* D:56AF, D:56B9, D:56C2 */
 extern BYTE *cm_ann_txt[];		/* D:55DA */

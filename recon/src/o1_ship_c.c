@@ -18,7 +18,6 @@
  *   O1:3914  ship_repair_tick          raise the efficiency; "Repairing %s" / "%s repaired"
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "gfx.h"
@@ -26,6 +25,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5218 14 bytes */
 WORD comp_item[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
@@ -38,7 +38,6 @@ BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
 
 extern WORD comp_item[];		/* D:5218 */
 extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */
-extern WORD repair_target;		/* D:5214 */
 extern LONG repair_next;		/* D:5226 */
 extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
 extern WORD bridge_get_panel_list_kind();

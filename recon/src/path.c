@@ -15,8 +15,8 @@
  *   C:1AED6  haspath      does the name carry a path          (file_haspath)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 BYTE *basename(), haspath();
 
 VOID getdir(path, dest)

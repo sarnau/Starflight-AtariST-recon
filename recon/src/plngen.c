@@ -29,9 +29,10 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "sys.h"
 #include "txt.h"
+#include "bridge.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2A0E 14 bytes - minimum temperature per planet kind (initial values 0 1 50 90 110 1000 101) */
 WORD tmin[] = { 1, 50, 90, 110, 1000, 101, 100 };
@@ -57,8 +58,6 @@ BYTE plngen_atmos_mid[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
 /* D:2A4D 5 bytes - pg_pick_b table for class 0 (initial 0e 0c 07 06 00) */
 BYTE plngen_atmos_cold[] = { 14, 12, 7, 6, 0 };
 
-extern struct planet *curplanet;
-extern struct star *curstar;
 
 extern WORD tmin[], tmax[];
 extern BYTE plngen_hydro_cold[], plngen_hydro_hot[], plngen_hydro_mid[];

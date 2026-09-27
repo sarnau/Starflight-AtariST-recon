@@ -9,13 +9,13 @@
  * stkdone (D:2FBE) is the "stack already moved" flag; scrgem (D:2F9C) is 1 while the desktop still owns the screen.
  */
 #include "sf.h"
-
 #include "sys.h"
+#include "gfx.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2FBE 1 bytes */
 BYTE stkdone = 0;
 
-extern BYTE scrgem;
 extern BYTE stkdone;
 VOID chkorig(), scrinit();
 

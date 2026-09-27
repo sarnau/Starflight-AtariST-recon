@@ -15,11 +15,11 @@
  * (D:2A5A/2A5C), scalea/scaleb the screen size (D:9334/9336).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2A52 2 bytes - site cursor: keyboard offset in map columns (Right/Left keys); cleared at the start of the selection */
 WORD kbdx = 0;
@@ -51,10 +51,8 @@ BYTE spread[10] = { 95, 60, 39, 25, 15, 9, 5, 3, 1, 1 };
 /* D:2AA0 8 bytes - the same for the acre grid (22 14 0d 09 06 06 06 00) */
 BYTE acrespread[8] = { 34, 20, 13, 9, 6, 6, 6, 0 };
 
-extern WORD kbdx, kbdy;		/* D:2A52, D:2A54 */
 extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */
-extern WORD scalea, scaleb;	/* D:9334, D:9336 */
 
 VOID curcross(), curbox(), curmouse(), planet_artifact_flash(), tv_set_pos2(), tv_set_pos();
 BYTE curidle();

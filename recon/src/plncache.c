@@ -17,15 +17,9 @@
  *   C:111DA  slotptr    (planet_acre_slot_ptr)              pointer into a cache slot
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD acrewin[][2];	/* D:9126 */
-extern BYTE viewdim[3][2];		/* D:911A, per mode: acre extent */
-extern BYTE viewmode;			/* D:C37E */
-extern BYTE *acrecache;			/* D:C37A */
-
 
 VOID cachereset()
 {

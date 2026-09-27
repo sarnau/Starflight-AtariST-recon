@@ -8,9 +8,9 @@
  *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)     (Ghidra: sys_locate_current_star)
  */
 #include "sf.h"
-
 #include "hyper.h"
 #include "sys.h"
+
 extern WORD cur_planet_num;	/* D:A1B0 */
 extern WORD planseed_x;	/* D:A1B2 */
 extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */

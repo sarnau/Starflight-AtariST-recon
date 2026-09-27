@@ -20,15 +20,14 @@
  *   O2:0CBB2  tv_nav_lost           navigation lost: weather not calm and the skill not high         (tv_nav_lost)
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
 #include "txt.h"
-extern UBYTE gsdata[];			/* D:A1CC */
+#include "gs.h"
+#include "tv.h"
+
 WORD terrain_cost = 50;			/* D:9118 (initialised) */
 extern WORD tv_fuel;			/* D:A17A */
-extern BYTE on_foot;			/* D:A178 */
-extern WORD tv_x, tv_y, shipmx, shipmy;	/* D:BEA2 BEA4 BEA6 BEA8 */
 
 extern WORD weather_get_efficiency();
 

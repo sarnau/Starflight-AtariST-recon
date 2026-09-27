@@ -18,10 +18,10 @@
  * Data (defined here, D:2AAE..2AD2, and D:C384): msgdepth, msggrp, msgy[5], msgx[5], msgclr[5], msgbeepf, msgtile.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2AAE 2 bytes */
 WORD msgdepth = 0;
@@ -44,7 +44,6 @@ BYTE msgbeepf = -1;
 /* D:2AD1 1 bytes */
 BYTE msg_pad = 0;
 
-extern WORD msgdepth;
 extern WORD msggrp;
 extern WORD msgy[5];
 extern WORD msgx[5];

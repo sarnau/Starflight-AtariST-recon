@@ -12,8 +12,8 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gfx.h"
+
 extern VOID cargo_ui_prev_item();
 
 VOID cargo_ui_scroll_button(dir, pane)

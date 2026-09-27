@@ -11,11 +11,9 @@
  * are d4..d7 in declaration order.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD clipbot, cliptop, cliplft, cliprgt;
 
 VOID clprec(y1, x1, y2, x2, colour)
 register WORD y1;

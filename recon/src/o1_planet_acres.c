@@ -9,9 +9,10 @@
  *   O1:0DD32  acresfini   Finiacres: free the block                                       (planet_acres_fini)
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
+#include "planet.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5946 2 bytes */
 BYTE acreflag = 0;
@@ -19,12 +20,7 @@ BYTE acreflag = 0;
 /* D:5947 1 bytes */
 BYTE planet_acres_pad = 0;
 
-extern BYTE cellsize[3][2];	/* D:9120  origin (cells) of each acre cache slot */
 extern BYTE acreflag;			/* D:5946  the block is allocated */
-extern BYTE viewmode;			/* D:C37E  view/zoom mode */
-extern BYTE marker_hidden;			/* D:D422 */
-extern WORD acrex, acrey;		/* D:D424, D:D426 */
-extern BYTE *acrecache;			/* D:C37A  the allocated block */
 
 WORD acresready()
 {

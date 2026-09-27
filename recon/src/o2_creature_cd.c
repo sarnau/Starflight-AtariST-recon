@@ -15,9 +15,9 @@
  * Initialised data: grav_mod[6] D:8444 and size_mod[5] D:8450 between gen_head_part and roll_flyer.
  */
 #include "creature.h"
-
 #include "sys.h"
-extern struct planet *curplanet;
+#include "bridge.h"
+
 extern WORD stricmp();
 extern BYTE creature_pick_weapon_part(), creature_pick_body_part();
 

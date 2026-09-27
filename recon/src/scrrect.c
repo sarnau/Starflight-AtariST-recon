@@ -8,11 +8,9 @@
  *   C:18966  scrrect   intersect the clip window with a logical rectangle (empty -> zeros) (gfx_scrrect)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD cliptop, cliplft, clipbot, cliprgt;
 
 VOID scrfull()
 {

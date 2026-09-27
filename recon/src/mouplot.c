@@ -14,14 +14,10 @@
  * Mono: two words per row; low resolution: eight words (first plane mask+image, the others mask only).
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern BYTE ismono, iscolor;
-extern BYTE *scrdraw, *scralt;
-extern WORD gmsavey, gmsavex, gmdrawn, gmsvcnt;
+
+extern WORD gmsvcnt;
 extern UWORD gmsvofs;
-extern BYTE gmouse[516];
-extern BYTE gmimage[256];
 
 VOID moudsp(front, src)
 BYTE front;

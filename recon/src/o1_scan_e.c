@@ -13,7 +13,6 @@
 #include "sf.h"
 #include "enc.h"
 #include "planet.h"
-
 #include "bridge.h"
 #include "gfx.h"
 #include "gs.h"

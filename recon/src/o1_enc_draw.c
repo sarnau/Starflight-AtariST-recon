@@ -16,10 +16,11 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "gs.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */
 BYTE blinktog = -1;

@@ -13,13 +13,13 @@
  *   5942  combat_hit_alien        the player's weapon hits an alien slot
  */
 #include "enc.h"
-
 #include "bridge.h"
 #include "comm.h"
 #include "gfx.h"
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5236 2 bytes - cleared at the end of menu_options (unknown use) */
 WORD end_code = 0;
@@ -33,9 +33,7 @@ WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
 /* D:524E 14 bytes - base damage per missile class (initialised) */
 WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
 
-extern BYTE shield_off, sens_off;
 extern WORD laser_dmg_tab[], missile_dmg_tab[];
-extern BYTE comm_alien_shields_raised;
 extern BYTE enc_reduce_population();
 
 VOID combat_damage_hull(pdmg)

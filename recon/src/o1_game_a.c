@@ -8,15 +8,14 @@
  *                                      (then the victory message is shown when the ship's game-state check allows it)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "planet.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 extern BYTE game_won;			/* D:AD41 */
-extern BYTE egg_fired;			/* D:BC41 */
 extern VOID sys_flare_flash();
 extern BYTE artifact_get_egg_armed();
 

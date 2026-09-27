@@ -12,9 +12,9 @@
  *   C:0F86A  fractal     (planet_map_fractal_rec)             the recursion
  */
 #include "sf.h"
-
 #include "planet.h"
-extern UBYTE elevmap[];		/* D:BEB2, 48 x 24 */
+#include "bridge.h"
+
 extern BYTE spread[];		/* D:2A96 */
 
 

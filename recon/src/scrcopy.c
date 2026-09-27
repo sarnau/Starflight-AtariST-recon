@@ -9,10 +9,8 @@
  * is the line count 800 (40 bytes per line).
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern BYTE *scrdraw, *scralt;
-extern BYTE scrshow;
+
 VOID copylines();
 
 VOID scrcopy()

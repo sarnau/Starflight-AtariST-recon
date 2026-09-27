@@ -11,8 +11,8 @@
  *   O1:C968  line_pair    two line segments (x0,y0)-(x1,y1)-(x2,y2)                                (gfx_line_pair)
  */
 #include "sf.h"
-
 #include "gfx.h"
+
 extern LONG pseudo_angle();
 extern VOID tri_angles(), tri_rotate(), tri_sort();
 

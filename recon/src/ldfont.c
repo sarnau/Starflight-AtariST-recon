@@ -10,10 +10,8 @@
  * fontdat/fontext belong to the graphics data (initialised font, defined elsewhere).
  */
 #include "sf.h"
-
 #include "sys.h"
-extern char fontdat[];
-extern BYTE fontext;
+#include "gfx.h"
 
 BYTE rdfont(fhandle)
 WORD fhandle;

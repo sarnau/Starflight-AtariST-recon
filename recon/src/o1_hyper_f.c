@@ -10,18 +10,17 @@
  */
 #include "sf.h"
 #include "hyper.h"
-
 #include "bridge.h"
 #include "gfx.h"
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
+#include "enc.h"
+
 extern WORD hyper_in_nebula();
 extern WORD hyper_move_ship();
 extern VOID streakview();
 extern VOID bridge_shields_drop_magnetic(), bridge_refresh_nav_menu();
-extern WORD crew_nav;		/* D:A418 */
-extern BYTE hy_prev_neb;	/* D:9FC2 */
 
 BYTE hyper_star_reached()
 {

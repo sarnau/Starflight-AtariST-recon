@@ -13,10 +13,7 @@
  * drawadr is the byte address setdraw()/drwmove() stored; nplanes and linewds (words per screen row) are UWORD.
  */
 #include "sf.h"
-
-extern BYTE *drawadr;
-extern UWORD nplanes, linewds;
-extern BYTE ismono, iscolor;
+#include "gfx.h"
 
 WORD *drwaddr()
 {

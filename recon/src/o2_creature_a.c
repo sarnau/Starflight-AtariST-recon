@@ -12,8 +12,8 @@
  * pick_covering falls off its end without a return value for a shape that is none of the five words.
  */
 #include "sf.h"
-
 #include "sys.h"
+
 extern WORD stricmp();
 
 BYTE niche_test(niche)

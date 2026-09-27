@@ -10,17 +10,8 @@
  * and toffset[group] rebuilt from it.  group is a BYTE here: the group*10 / group*0x184 indexing goes through _lmul.
  */
 #include "sf.h"
-
 #include "sys.h"
-struct tlbh {
-	LONG tl_magic;
-	LONG tl_len;
-	WORD tl_count;
-};
-
-extern struct tlbh tlbhdr[8];
-extern LONG toffset[8][97];
-extern WORD tcurgrp;
+#include "gfx.h"
 
 VOID Tconvgrp();
 BYTE Tlbread();

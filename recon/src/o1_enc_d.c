@@ -17,14 +17,10 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "sys.h"
 #include "txt.h"
-extern struct encinst *encinst;		/* D:BE98 */
-extern struct enctype enctypes[];	/* D:BDCC */
-extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD enc_cur_inst;		/* D:BE9E */
-extern WORD comm_alien_ships;		/* D:5274 */
+#include "comm.h"
+
 extern VOID enc_size_class_range();
 
 BYTE enc_spawn_ships()

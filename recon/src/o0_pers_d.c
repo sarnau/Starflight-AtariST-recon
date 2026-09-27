@@ -13,13 +13,9 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "port.h"
 #include "txt.h"
-extern WORD pers_cur;		/* D:9DD8 */
-extern BYTE pers_wide;		/* D:9DDA */
-extern WORD skillok[];		/* D:9DDC */
 
 WORD dlgrun();
 VOID pers_clear_panel();

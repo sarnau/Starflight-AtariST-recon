@@ -32,9 +32,9 @@
  * stack below the program, so the address of a frame byte is compared with the function's own address.
  */
 #include "sf.h"
-
 #include "snd.h"
 #include "sys.h"
+
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 
@@ -48,7 +48,6 @@ BYTE snd_pad = 0;
 /* D:2B3A 24 bytes */
 WORD notefrq[12] = { 478, 451, 426, 402, 379, 358, 338, 319, 301, 284, 268, 253 };
 
-extern BYTE vblidle;
 extern WORD notefrq[12];
 VOID sndwreg();
 

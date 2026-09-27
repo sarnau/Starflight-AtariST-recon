@@ -15,8 +15,8 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "txt.h"
+
 extern BYTE cargo_prev();
 extern VOID cargo_ui_toggle_list();
 

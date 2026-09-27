@@ -8,10 +8,8 @@
  *                      state changes                                               (gfx_setshow)
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern BYTE *scrdraw, *scralt;
-extern BYTE scrshow;
+
 VOID dissolv();
 
 VOID scrdiss()

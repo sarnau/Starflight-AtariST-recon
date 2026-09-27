@@ -13,10 +13,10 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:100E 12 bytes */
 BYTE cargo_invtab[][2] = {

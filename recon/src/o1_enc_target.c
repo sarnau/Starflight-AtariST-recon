@@ -13,10 +13,11 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "gs.h"
+
 extern VOID cross();
 
 WORD square(n)

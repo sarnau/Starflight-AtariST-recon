@@ -15,8 +15,8 @@
  * drwmove=gfx_setdraw, blt_copy=gfx_blt_copy, blt_mask=gfx_blt_mask, moudraw=mouse_show.
  */
 #include "sf.h"
-
 #include "gfx.h"
+
 VOID blt_copy(), blt_mask(), bltbcpy(), bltbmsk();
 BYTE *unrle();
 VOID toplane();

@@ -49,7 +49,6 @@ struct cdesc {			/* encounter descriptor handed to the communication code (D:546
 };
 
 extern WORD (*comm_handler)();	/* D:1F7C answer handler of the pending question (dialogue scripts) */
-extern WORD end_code;		/* D:5236 */
 extern WORD player_mood;	/* D:5270 */
 extern BYTE comm_ended;		/* D:527F conversation is over */
 extern struct cdesc enc_desc;	/* D:5468 */
@@ -118,5 +117,44 @@ extern VOID comm_select_player_side();
 extern BYTE comm_get_ended(), comm_link_active();
 /* o1_comm_talk.c */
 extern VOID comm_end_if_comm_off();
+
+/* variables (moved here from the declarations repeated in the C sources) */
+/* o1_comm_phrases.c */
+extern WORD comm_line_len;
+/* o1_comm_talk.c */
+extern BYTE comm_alien_shields_raised;		/* D:527A */
+extern BYTE comm_alien_weapons_armed;		/* D:527B */
+extern BYTE comm_player_fired;
+extern WORD comm_postures_reacted;		/* D:5272 */
+/* uninitialised (bssmaster) */
+extern BYTE cm_shield_warned;		/* D:D418 */
+extern BYTE cm_weapon_warned;		/* D:D419 */
+extern BYTE comm_alien_distress;
+extern BYTE comm_alien_has_syllables;
+extern WORD comm_alien_line_limit;
+extern BYTE comm_alien_name[];
+extern BYTE comm_alien_ship_name[];
+extern WORD comm_alien_ships;		/* D:5274 */
+extern BYTE comm_aliens_armed;
+extern BYTE comm_aliens_shielded;
+extern WORD comm_asked_topic;
+extern BYTE comm_awaiting_answer;
+extern BYTE comm_awaiting_statement;
+extern BYTE comm_captain_name[];
+extern BYTE comm_flagged_mood1_latch;
+extern struct phrase *comm_last_spoken_alt;
+extern BYTE comm_mechan_pacified;		/* D:BC2A */
+extern BYTE comm_orbit_granted;		/* D:BC2B */
+extern BYTE *comm_question_alt;
+extern BYTE comm_question_react[];
+extern BYTE comm_ship_name[];
+extern BYTE comm_statement_react;
+extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
+extern WORD comm_time;
+extern WORD comm_translate_skill;
+extern BYTE *commmem;
+extern BYTE *commmem2;
+extern UBYTE orbit_tries;		/* D:9324 */
+extern WORD player_str;
 
 #endif

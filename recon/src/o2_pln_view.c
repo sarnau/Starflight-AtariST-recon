@@ -11,11 +11,10 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "gfx.h"
 #include "tv.h"
-extern WORD tvc, tvr, curacre;
-extern WORD nbacre0, nbacre1, nbacre2, nbacre3, nbval1, nbval2, nbval3;
+
+extern WORD nbacre0;
 
 VOID tv_toggle_marker_color(), tv_draw_object_marker();
 WORD tv_next_marker_icon();

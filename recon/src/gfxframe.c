@@ -8,7 +8,6 @@
  *                                              the four bars (1 / 2 pixels wide) around the rectangle with fillrec
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "txt.h"
 

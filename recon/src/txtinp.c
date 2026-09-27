@@ -15,14 +15,10 @@
  * inpnum passes its first vararg word as the x offset (used when there is no prompt).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD msgdepth;
-extern WORD msgy[], msgx[], msgclr[];
-
 
 BYTE inpline(prompt, buf, max, xoff)
 BYTE *prompt;

@@ -12,7 +12,6 @@
  * Strings are compiled into the data hunk (cflags +S).
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "dlgitem.h"
 #include "gfx.h"

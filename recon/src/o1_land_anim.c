@@ -12,15 +12,14 @@
  *   O1:0D212  ascend      the take-off animation (the same in reverse)                       (land_ascend_anim)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "sys.h"
+
 extern VOID land_rotation(), land_grid(), land_mesh();
 extern VOID galcoords();
 extern WORD land_atmosphere_color();
 
-extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
 
 VOID delay(n)
 WORD n;

@@ -21,17 +21,11 @@
  *   C:01E2E  tw_puts_nh       the same, nohide                                               (txt_puts_nohide)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern WORD twrow, twcol;	/* D:9164, D:9166 */
+
 extern WORD winh0, twmark;	/* D:9168, D:916A */
-extern WORD winy, winx;		/* D:916C, D:916E */
-extern WORD winh, winw;		/* D:9170, D:9172 */
-extern WORD wincol, twclr;	/* D:9174, D:9176 */
-extern BYTE twbuf;		/* D:9178 */
-extern WORD twlines;		/* D:9264 */
 
 VOID tw_redraw_all();
 VOID tw_print_chars();

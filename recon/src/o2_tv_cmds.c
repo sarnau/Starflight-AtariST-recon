@@ -10,19 +10,9 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "gfx.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tvmode;			/* D:A13C */
-extern WORD tvexit;			/* D:A13A */
-extern BYTE tvwalking;			/* D:A13E */
-extern WORD tvdir;			/* D:A140 */
-extern WORD cruisedir;			/* D:613C */
-extern BYTE cruiseon;			/* D:613E */
-extern BYTE tvatship;			/* D:613B */
-extern BYTE tvshot;			/* D:6142 */
-extern WORD tvweapon;			/* D:6140 */
 
 VOID tv_cruise_clear_direction(), tv_ui_hide_action_buttons(), tv_ui_disable_buttons_15_16();
 VOID tv_fire_weapon_beam(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell();

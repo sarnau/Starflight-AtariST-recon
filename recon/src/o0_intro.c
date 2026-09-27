@@ -12,11 +12,11 @@
  *   O0:071A  intro_screens            load "credits", slides, animation, free, warning; entry ov0_intro   (starport_intro_screens)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 VOID play_song();
 
 VOID ovl0_load_trigger()

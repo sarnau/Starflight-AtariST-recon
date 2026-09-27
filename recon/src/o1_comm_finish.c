@@ -8,12 +8,10 @@
  *                       free the phrase texts, the comm memory, reset the state
  */
 #include "comm.h"
-
 #include "enc.h"
 #include "gs.h"
 #include "sys.h"
-extern BYTE enc_visible;
-extern BYTE *commmem2;
+
 extern VOID comm_free_text(), comm_reset_state();
 
 VOID comm_finish()

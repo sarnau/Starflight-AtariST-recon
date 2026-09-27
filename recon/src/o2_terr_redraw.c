@@ -12,14 +12,10 @@
  *   O2:0EFB6  planet_redraw_view         ENTRY: full redraw of the terrain view                                  (planet_redraw_view)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "sys.h"
-extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
-extern BYTE viewmode;			/* D:C37E */
-extern BYTE viewdim[3][2];		/* D:911A */
-extern BYTE cellsize[3][2];		/* D:9120 */
+#include "tv.h"
 
 extern VOID planet_draw_cells_span(), planet_contour_block();
 extern VOID planet_calc_visible_blocks(), planet_redraw_block_at(), planet_redraw_blocks_a(), planet_redraw_blocks_b();

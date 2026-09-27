@@ -14,15 +14,11 @@
  *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: D:9147 = show "Scanning new terrain ..."                       (planet_set_scan_msg_flag)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
-extern BYTE *acrecache;			/* D:C37A */
-extern BYTE scan_msg;			/* D:9147 */
-
 
 VOID planet_copy_acre_block(a, b)
 WORD a, b;

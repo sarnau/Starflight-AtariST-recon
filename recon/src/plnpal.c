@@ -14,14 +14,13 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "sys.h"
 #include "tv.h"
-extern struct planet *curplanet;
-extern struct star *curstar;
+#include "bridge.h"
+#include "gs.h"
+
 extern BYTE paltab[];		/* D:2A66 */
 BYTE *palrow;			/* D:9330 */
-extern WORD game_time;		/* D:A46A */
 
 BYTE pg_mass();
 WORD pg_temperature();

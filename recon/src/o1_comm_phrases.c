@@ -15,9 +15,9 @@
  * 14, else 1 byte).
  */
 #include "comm.h"
-
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:54BC 4 bytes - name of the loaded text file */
 BYTE *comm_text = 0;
@@ -46,7 +46,7 @@ BYTE *comm_names[] = {
 	"GAZRTOID"
 };
 
-extern BYTE *comm_text, *comm_names[];
+extern BYTE *comm_names[];
 extern VOID grpload();
 
 struct commrec *comm_load_phrases(id, ppool)

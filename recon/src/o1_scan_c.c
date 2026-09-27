@@ -13,19 +13,18 @@
  *   O1:09C0  scan_draw_sensor_box      SENSORS box: mass, BIO:, MIN: or ENERGY:
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "enc.h"
 #include "gfx.h"
 #include "gs.h"
 #include "txt.h"
+#include "comm.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:4B9D 1 bytes */
 BYTE scan_target_alive = 0;
 
 extern BYTE scan_target_alive;		/* D:4B9D */
-extern BYTE comm_alien_shields_raised;		/* D:527A */
-extern BYTE comm_alien_weapons_armed;		/* D:527B */
 extern WORD enc_alien_shield_class();
 extern BYTE *enc_alien_type_name();
 

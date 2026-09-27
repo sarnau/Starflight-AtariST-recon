@@ -10,15 +10,13 @@
  * computed for.  Starflight: dp is a frame variable, not a register; fp indexes fontdat with a long shift.
  */
 #include "sf.h"
-
 #include "gfx.h"
+#include "sys.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2FBF 1 bytes */
 BYTE fontext = 0;
 
-extern BYTE ismono, iscolor, scrshow, fontext;
-extern BYTE *scrdraw;
-extern char fontdat[];
 extern WORD lastclr;
 extern WORD mask0, xorv0, mask1, xorv1, mask2, xorv2, mask3, xorv3;
 WORD dblbits();

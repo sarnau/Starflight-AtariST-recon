@@ -11,7 +11,6 @@
  *   6656  enc_alien_wander           random heading change and a step
  */
 #include "enc.h"
-
 #include "sys.h"
 #include "gs.h"
 

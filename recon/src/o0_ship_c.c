@@ -11,11 +11,9 @@
  */
 #include "sf.h"
 #include "gs.h"
-
 #include "sys.h"
 #include "txt.h"
-extern WORD partprice[5][5];	/* D:458A (o0_ship_a) */
-
+#include "port.h"
 
 LONG ship_repair_cost()
 {

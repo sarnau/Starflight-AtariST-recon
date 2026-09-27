@@ -13,13 +13,8 @@
  *            with the centre (y0, x0) and radii (y1 - y0, x1 - x0)                        (gfx_ellipse_v)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "txt.h"
-extern WORD cliptop;			/* D:C372 */
-extern WORD clipbot;		/* D:C374 */
-extern WORD cliplft;			/* D:C376 */
-extern WORD cliprgt;			/* D:C378 */
 
 extern VOID gfx_ellipse_plot4_b();
 extern VOID gfx_ellipse_raster_a();

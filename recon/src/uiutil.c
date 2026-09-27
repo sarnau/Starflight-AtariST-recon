@@ -13,12 +13,12 @@
  *   C:010C6  check_abort   refresh the dialog pointer state, then -1 if input is pending    (ui_check_abort)
  */
 #include "gs.h"
-
 #include "dlgitem.h"
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 extern BYTE abortflag;		/* D:0CA7 */
 
 WORD tv_is_busy();

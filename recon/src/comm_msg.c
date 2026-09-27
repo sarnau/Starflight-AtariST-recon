@@ -13,8 +13,8 @@
  *   C:0C592  comm_thrynn_msg_elowan_ally   Thrynn: player allied with Elowan (bit 7 of D:B3C1)         (comm_thrynn_msg_elowan_ally)
  */
 #include "sf.h"
-
 #include "comm.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:1F80 133 bytes */
 BYTE *elowan_msg_thrynn_aboard = "We dost detect the presence of accursed Thrynn aboard thy vessel. We wouldst have no dealings with thee, friends of our enemies.";

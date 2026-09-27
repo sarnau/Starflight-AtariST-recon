@@ -18,8 +18,8 @@
  *   O2:06578  desc_append_count           count: article for 1, " %d", " many" for 255
  */
 #include "sf.h"
-
 #include "sys.h"
+
 WORD stricmp();
 
 BYTE creature_pick_weapon_part(w)

@@ -12,17 +12,8 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
 #include "tv.h"
-extern WORD shotr, shotc;		/* D:A150 A152 */
-extern WORD tvc, tvr;			/* D:A154 A156 */
-extern WORD crr, crc;			/* D:A158 A15A */
-extern WORD curacre;			/* D:A15C */
-extern struct acreobj *curobj;		/* D:A15E */
-extern struct species *cursp;		/* D:A162 */
-extern WORD nbacre1, nbacre2, nbacre3;	/* D:A168 A16A A16C */
-extern WORD nbval1, nbval2, nbval3;	/* D:A16E A170 A172 */
 
 extern BYTE creature_at_target(), creature_in_active_range();
 extern VOID creature_apply_weapon_effects(), creature_ai_update();

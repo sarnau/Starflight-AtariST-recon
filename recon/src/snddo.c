@@ -15,8 +15,8 @@
  * nibble-to-YM-register table (initialised data at D:37C2).  xbios: 28 = Giaccess, 31 = Xbtimer, 38 = Supexec.
  */
 #include "sf.h"
-
 #include "sys.h"
+
 ULONG snd_size;
 char *snd_data;
 BYTE snd_period;

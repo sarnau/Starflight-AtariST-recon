@@ -13,12 +13,9 @@
  *   C:10760  acreblockw   (planet_acre_gen_wrap)           the same after wrapping a negative px
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
-extern UBYTE *acregrid;		/* D:932C */
-extern UBYTE elevmap[];		/* D:BEB2 */
-extern WORD planseed;		/* D:932A */
+#include "bridge.h"
 
 VOID acreedges(), acrefill(), acrestore(), posacre();
 VOID acregenerate();

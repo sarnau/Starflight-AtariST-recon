@@ -435,6 +435,18 @@ the ones it includes, and removed declarations the source still needed (fixed: p
 (D:1067, never referenced) now. Verified: every module's code identical (the `public` lines reorder); relink from an empty build
 dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
 
+**Variable declarations in the headers (done).** The same for the globals: 220 were declared `extern` in more than one C source (741
+declarations). Each is declared once now: in the header that already had it, else in the header of the module that defines it,
+else -- defined only in `bssmaster` -- in the header of the subsystem whose modules use it most (a few ties set by hand: `tv_x` /
+`tv_y` in `tv.h`, `vblidle` in `snd.h`, `gameover` / `saveslot` / `egg_fired` in `gs.h` ...); the address comments came along.
+`end_code` and `heading` were each declared in two headers and are in one now. Moving them made three definitions meet their
+users' declarations for the first time, and they now say what the users say, with the same bytes: `comm_handler` is
+`WORD (*comm_handler)() = 0` (was `BYTE [4]` of zeros), `land_tab9` is `UBYTE [9][9]` (was `BYTE [81]`), `land_row9` is `UBYTE`
+(the assembly adds a `ds 0` alignment in front of the first two, both at even addresses). `struct tlbh` (a TLB file header),
+defined in four modules, is defined once, in `gfx.h`; `menu_comm` is declared in `bridge.h` with `struct menu`. The include lines
+at the top of every module are one block now. Verified: every module's code identical but for those two data spellings; relink
+from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

@@ -14,4 +14,8 @@ extern BYTE sndbusy();
 /* sndseq.c */
 extern VOID start_song();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* uninitialised (bssmaster) */
+extern BYTE vblidle;
+
 #endif

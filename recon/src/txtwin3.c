@@ -18,22 +18,16 @@
  *   C:025D4  racename[5][2]   race names {name, type} of Human Velox Thrynn Elowan Android (D:0CAE); only the strings are code
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:0CAA 4 bytes - tick of the last scroll step in tw_newline */
 LONG lasttick = 0;
 
-extern WORD twrow, twcol;	/* D:9164, D:9166 */
-extern WORD winy, winx;		/* D:916C, D:916E */
-extern WORD winh, winw;		/* D:9170, D:9172 */
-extern WORD wincol, twclr;	/* D:9174, D:9176 */
-extern BYTE twbuf;		/* D:9178 */
 extern BYTE linebuf[];		/* D:917A 6 x 39 */
-extern WORD twlines;		/* D:9264 */
 extern LONG lasttick;		/* D:0CAA */
 
 VOID tw_redraw_line();

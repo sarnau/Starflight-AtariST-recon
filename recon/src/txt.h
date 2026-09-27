@@ -34,4 +34,22 @@ extern VOID tw_reset_line_count(), tw_buf_clear_from(), tw_check_more(), tw_newl
 extern BYTE confirm();
 extern WORD confirm_at();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* uninitialised (bssmaster) */
+extern WORD msgclr[];
+extern WORD msgdepth;
+extern WORD msgx[];
+extern WORD msgy[];
+extern BYTE twbuf;		/* D:9178 */
+extern WORD twclr;
+extern WORD twcol;
+extern WORD twlines;		/* D:9264 */
+extern WORD twrow;
+extern BYTE txtgray;
+extern WORD wincol;		/* D:9174 */
+extern WORD winh;
+extern WORD winw;
+extern WORD winx;
+extern WORD winy;
+
 #endif

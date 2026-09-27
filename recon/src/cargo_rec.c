@@ -23,7 +23,6 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gs.h"
 
 BYTE cargo_cur_type()

@@ -12,12 +12,10 @@
  * release sets gmldown and, if a double click is pending (gmldbl), records the double-click position.
  */
 #include "sf.h"
-
 #include "sys.h"
-extern WORD gmousex, gmousey;
-extern WORD gmlpx, gmlpy, gmlrx, gmlry, gmldx, gmldy;
-extern WORD gmrpx, gmrpy, gmrrx, gmrry, gmrdx, gmrdy;
-extern BYTE gmbutn, gmleft, gmright, gmldown, gmrdown, gmldbl, gmrdbl;
+#include "gfx.h"
+
+extern BYTE gmbutn;
 
 VOID mousvec(p)
 BYTE *p;

@@ -9,9 +9,9 @@
  *                         mirrored by quadrant (0x400 - r for dy < 0, + 0x800 for dx < 0)               (lib_pseudo_angle)
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
+
 extern LONG sintab[];		/* D:57DA sine of 0..90 degrees */
 
 LONG sin_deg(a)

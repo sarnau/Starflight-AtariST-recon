@@ -11,7 +11,6 @@
  *   C:1A9E2  strrchr_offset    backwards search                                   (lib_strrchr_offset, dead)
  */
 #include "sf.h"
-
 #include "sys.h"
 
 WORD atoi(s)

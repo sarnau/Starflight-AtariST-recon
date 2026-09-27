@@ -13,11 +13,9 @@
  *   C:0FDBA  acreset     (planet_acre_set_mid)              the same stored (clamped 1..255) into an empty cell
  */
 #include "sf.h"
-
 #include "planet.h"
 #include "sys.h"
-extern UBYTE elevmap[];		/* D:BEB2, 48 x 24 */
-extern WORD planseed;		/* D:932A */
+#include "bridge.h"
 
 VOID fractal();
 UBYTE setcell();

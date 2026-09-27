@@ -12,13 +12,10 @@
  * idletim(shz200()) is the music sequencer tick (see rand.c / snd.c): the idle hook pointer is called with the 200 Hz counter.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
-extern WORD gmousex, gmousey, gmsavey, gmsavex, gmdrawn, gmhide;
-extern BYTE gmouse[516];
-extern BYTE vblidle, ismono, iscolor;
+
 LONG shz200();
 
 VOID mouupd()

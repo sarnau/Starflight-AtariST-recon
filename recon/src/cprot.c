@@ -10,8 +10,8 @@
  *   C:18834  chkorig   empty                                             (init_copyprot_stub)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 VOID conout();
 
 LONG Random()

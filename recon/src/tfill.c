@@ -10,10 +10,10 @@
  *                    rows followed by a repeating body.                                   (Ghidra: tlb_fill)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct tilehdr {
 	WORD th_rows;
 	WORD th_y;

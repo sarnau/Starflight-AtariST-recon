@@ -18,7 +18,6 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "gfx.h"
@@ -26,6 +25,7 @@
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe */
 BYTE fuel_counter = 0;

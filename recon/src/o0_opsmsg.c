@@ -17,10 +17,10 @@
 #include "sf.h"
 #include "dlgitem.h"
 #include "gs.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
 WORD btx_size(), dlgrun();

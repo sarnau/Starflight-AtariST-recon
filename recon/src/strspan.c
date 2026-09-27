@@ -13,7 +13,6 @@
  * strchr(set, c) returns a pointer to the character or to the terminator.
  */
 #include "sf.h"
-
 #include "sys.h"
 
 LONG spanout(p, n, set, len)

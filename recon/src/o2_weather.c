@@ -27,12 +27,11 @@
  */
 #include "sf.h"
 #include "planet.h"
-
 #include "gs.h"
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
-extern struct planet *curplanet;	/* D:A1AC */
+#include "bridge.h"
 
 WORD tv_terrain_cost_get();
 

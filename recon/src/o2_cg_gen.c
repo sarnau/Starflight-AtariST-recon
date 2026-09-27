@@ -34,10 +34,9 @@
 #include "sf.h"
 #include "planet.h"
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;	/* D:A1AC */
+#include "bridge.h"
 
 WORD stricmp();
 

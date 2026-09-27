@@ -17,8 +17,8 @@
  *   C:1C160  strigt     case-insensitive a > b -> -1, else 0       (lib_strigt, dead)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 WORD isupper(), islower();
 
 WORD isalpha(c)

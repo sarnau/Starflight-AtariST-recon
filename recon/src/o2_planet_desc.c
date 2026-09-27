@@ -26,10 +26,9 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "txt.h"
-extern struct planet *curplanet;	/* D:A1AC */
-extern BYTE *gasname[];		/* D:0D04 */
+#include "bridge.h"
+#include "gs.h"
 
 VOID weather_print_conditions();
 

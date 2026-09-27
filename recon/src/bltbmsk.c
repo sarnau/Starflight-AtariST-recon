@@ -9,9 +9,7 @@
  * p and q (pointers beyond the two address registers) live in d4/d5.
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern UWORD nplanes, linewds;
 
 VOID bltbmsk(image, mask, high, wide, skip)
 register char *image;

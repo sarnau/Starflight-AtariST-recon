@@ -25,22 +25,19 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "artifact.h"
 #include "cargo.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;
-extern struct star *curstar;
+#include "bridge.h"
+
 extern WORD nspecial;
-extern BYTE gs_tv_lost;
 extern UBYTE ndeposits;
 
 BYTE planet_cell_is_high();
 BYTE artifact_table_find_simple(), creature_box_is_marked();
 VOID creature_box_mark();
-WORD artifact_table_find();
 VOID creature_spawn_for_acre();
 
 WORD minerals_random_kind()

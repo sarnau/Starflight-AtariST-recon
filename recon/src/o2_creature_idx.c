@@ -14,10 +14,8 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "txt.h"
-extern UBYTE gal_x;			/* D:A730 */
-extern UBYTE gal_y;			/* D:A731 */
+#include "gs.h"
 
 WORD stricmp();
 

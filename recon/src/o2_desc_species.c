@@ -11,10 +11,9 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
-extern BYTE *desctext;
+
 extern BYTE *adjtbl[];
 
 WORD stricmp();

@@ -14,19 +14,14 @@
  *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks         (gfx_warp_effect)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "gs.h"
+#include "port.h"
+
 extern WORD st[];		/* D:9FF4 the streak table */
-extern WORD warpspread;		/* D:A0B4 */
-extern WORD warplimit;		/* D:A0B6 */
-extern WORD warprange;		/* D:A0B8 */
-extern WORD wleft, wright;	/* D:A0BA, D:A0BC  view rectangle in pixels */
-extern WORD wtop, wbot;		/* D:A0BE, D:A0C0 */
-extern WORD wcx, wcy;		/* D:A0C2, D:A0C4  its centre */
-extern BYTE in_nebula;		/* D:AD36 */
 
 
 VOID streakinit(i)

@@ -8,8 +8,8 @@
  *                      '@' Return or LF; anything else the letter case-blind.   (Ghidra: ui_key_match)
  */
 #include "sf.h"
-
 #include "sys.h"
+
 #define K_SPECIAL	0x100
 #define DK_ANY		'*'
 #define DK_ESC		'#'

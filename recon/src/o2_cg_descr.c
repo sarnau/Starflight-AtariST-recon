@@ -17,8 +17,8 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
+
 WORD stricmp();
 
 char *cg_leg[] = {

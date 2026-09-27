@@ -16,11 +16,11 @@
  * The saved getshow() page is restored on the way out.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:2AAA 4 bytes */
 BYTE drvmap[] = { 0, 0, 0, 0 };

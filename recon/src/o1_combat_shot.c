@@ -18,11 +18,11 @@
  *   513E  combat_shot_collide
  */
 #include "enc.h"
-
 #include "bridge.h"
 #include "gs.h"
 #include "sys.h"
 #include "snd.h"
+
 extern BYTE dir_frame_tab[];
 extern VOID drawshot(), eraseshot();
 

@@ -11,9 +11,9 @@
  *   C:116A8  ticwait   wait n*7 ticks, then clear                       (ui_wait_ticks)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "snd.h"
+
 BYTE mouchk(), joychk();
 
 BYTE kbchk()

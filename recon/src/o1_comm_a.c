@@ -20,7 +20,6 @@
 
 extern VOID cm_reset(), cm_start(), cm_mood_set();
 
-extern struct menu menu_comm;
 
 VOID cm_say(topic)
 WORD topic;

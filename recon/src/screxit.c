@@ -7,12 +7,8 @@
  *   C:18CC8  scrquit   screxit() unless scrgem says it already ran                            (gfx_scrquit)
  */
 #include "sf.h"
-
 #include "sys.h"
-extern BYTE *scrdraw, *scralt;
-extern WORD scrpal[];
-extern WORD scrrez;
-extern BYTE scrgem;
+#include "gfx.h"
 
 VOID screxit()
 {

@@ -18,10 +18,8 @@
  * The state block itself is D:A1CC (0x1C00 bytes).  Offsets seen so far: 0x1e credits (long).
  */
 #include "sf.h"
-
 #include "sys.h"
-extern UBYTE gsdata[];	/* D:A1CC, 0x1C00 bytes */
-
+#include "gs.h"
 
 VOID save_clear_state()
 {

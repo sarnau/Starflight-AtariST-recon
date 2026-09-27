@@ -9,11 +9,11 @@
  *                                     of the alien slots, sets D:D3FE / D:D3FD flags and the alien strength D:D382
  */
 #include "enc.h"
-
 #include "sys.h"
 #include "txt.h"
+#include "comm.h"
+
 extern struct vrec *vbuf;
-extern BYTE comm_aliens_armed, comm_aliens_shielded;
 
 WORD enc_read_vessel_records_cb(fh)
 WORD fh;

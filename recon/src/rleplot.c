@@ -13,9 +13,7 @@
  * Same text as Omega; here n is a frame variable and save a LONG (row start) in the frame.
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern UWORD nplanes, linewds;
 
 VOID rleplot(skip, rows, left, wide, mp, sp)
 WORD skip;

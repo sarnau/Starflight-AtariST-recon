@@ -14,15 +14,9 @@
  * Differences from Omega: the case-15 arm (Omega has only 2, 3, 14).  Thuffrd returns WORD here (moveq #-1, no ext.w).
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-struct tlbh {
-	LONG tl_magic;
-	LONG tl_len;
-	WORD tl_count;
-};
 
 struct tilehdr {
 	WORD th_rows;
@@ -32,10 +26,6 @@ struct tilehdr {
 	UBYTE th_type;
 };
 
-extern struct tlbh tlbhdr[8];
-extern LONG toffset[8][97];
-extern WORD tcurgrp;
-extern WORD splitrows;
 extern BYTE *dbbase, *tdtable;
 
 VOID Tconv(), unhuff();

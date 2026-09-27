@@ -15,12 +15,12 @@
  */
 #include "sf.h"
 #include "hyper.h"
-
 #include "cargo.h"
 #include "dlgitem.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 extern WORD dlgrun();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
 extern WORD hyper_map_click_cb();

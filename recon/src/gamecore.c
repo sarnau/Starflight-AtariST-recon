@@ -20,14 +20,11 @@
  */
 #include "gs.h"
 #include "enc.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 extern WORD curstate;		/* D:915A */
-extern struct encinst *encinst;		/* D:BE98 */
-extern WORD enc_cur_type, enc_cur_inst;	/* D:BE9C / BE9E */
-extern struct enctype enctypes[];		/* D:BDCC */
 
 
 LONG stamp_get()

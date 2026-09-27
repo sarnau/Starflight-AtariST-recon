@@ -13,17 +13,14 @@
  */
 #include "sf.h"
 #include "enc.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
 #include "snd.h"
-extern struct enctype enctypes[];	/* D:BDCC */
-extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD comm_alien_ships;		/* D:5274 */
+#include "comm.h"
+#include "gs.h"
+
 extern WORD saved_mode;			/* D:9DEE */
-extern UBYTE gs_sub;			/* D:A1CD */
-extern BYTE in_nebula;			/* D:AD36 */
 extern VOID bridgedirty_set();
 extern VOID enc_init_combat();
 extern BYTE comm_init_encounter();

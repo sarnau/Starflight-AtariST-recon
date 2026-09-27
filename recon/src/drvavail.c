@@ -10,8 +10,8 @@
  * nflops (D:9DCA) is this module's bss.  xbios 38 = Supexec, bios 10 = Drvmap.
  */
 #include "sf.h"
-
 #include "sys.h"
+
 WORD nflops;
 
 VOID get_nflops()

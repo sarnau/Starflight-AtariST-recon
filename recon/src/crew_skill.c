@@ -15,10 +15,8 @@
  *   C:07D0C  crew_fill_vacant_posts                replace every dead officer of stations 1..5 and the captain (crew_fill_vacant_posts)
  */
 #include "sf.h"
-
 #include "gs.h"
 #include "txt.h"
-
 
 WORD crew_get_skill(skill, station)
 UBYTE skill, station;

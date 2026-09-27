@@ -15,9 +15,9 @@
  *   O1:0DFAA  seccheck    ask twice at most; -1 if the code is right                    (dock_security_check)
  */
 #include "sf.h"
-
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5948 442 bytes */
 BYTE *artiname[] = {

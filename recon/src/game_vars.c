@@ -17,7 +17,6 @@
  *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet at 0xB6C
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "dlgitem.h"
@@ -25,6 +24,7 @@
 #include "planet.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
 BYTE flash_state = 0;

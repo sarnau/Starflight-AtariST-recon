@@ -12,22 +12,12 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "gfx.h"
 #include "gs.h"
 #include "planet.h"
 #include "snd.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tvmode;			/* D:A13C */
-extern WORD tvexit;			/* D:A13A */
-extern BYTE tvwalking;			/* D:A13E */
-extern WORD tvdir;			/* D:A140 */
-extern WORD cruisedir;			/* D:613C */
-extern BYTE cruiseon;			/* D:613E */
-extern BYTE tvatship;			/* D:613B */
-extern BYTE tvshot;			/* D:6142 */
-extern LONG tmr0c92;			/* D:0C92  (timers, resident) */
 
 WORD moubutn();
 BYTE over_get();

@@ -9,7 +9,6 @@
  *   O1:4210  ship_repair_click_select  "Select Ship Component."
  */
 #include "sf.h"
-
 #include "bridge.h"
 #include "gfx.h"
 #include "gs.h"

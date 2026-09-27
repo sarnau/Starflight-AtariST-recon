@@ -10,8 +10,8 @@
  */
 #include "sf.h"
 #include "comm.h"
-
 #include "cargo.h"
+
 /* data moved here from the data-only modules of the relink */
 extern WORD comm_elowan_ask_fuel_need();
 extern WORD comm_elowan_msg_elan_destroyed();
@@ -49,7 +49,6 @@ WORD (*script_police[])() = { comm_police_security_check, comm_police_seize_asse
 /* D:2A0A 4 bytes */
 BYTE comm_script_police_end[4] = { 0, 0, 0, 0 };
 
-extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD (*script_elowan[])();	/* D:29C6  race 1: Elowan */
 extern WORD (*script_thrynn[])();	/* D:29DA  race 7: Thrynn */
 extern WORD (*script_veloxi[])();	/* D:29F2  race 8: Veloxi */

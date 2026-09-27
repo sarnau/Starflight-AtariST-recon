@@ -21,12 +21,9 @@
  *   O2:0D1B4  planet_pixel_to_map_cell    ENTRY: pixel -> map cell (-1 when in the view)                   (planet_pixel_to_map_cell)
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "planet.h"
-extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
-extern BYTE viewmode;			/* D:C37E zoom level 0..2 */
-extern BYTE marker_hidden;		/* D:D422 */
+#include "tv.h"
 
 BYTE viewdim[3][2] = { {15, 9}, {30, 18}, {60, 36} };
 BYTE cellsize[3][2] = { {4, 8}, {2, 4}, {1, 2} };

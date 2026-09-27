@@ -22,10 +22,10 @@
  */
 #include "sf.h"
 #include "creature.h"
-
 #include "sys.h"
 #include "txt.h"
-extern struct planet *curplanet;
+#include "bridge.h"
+
 /* ecology state (D:80D4..80E1, initialised data): species count, the two group counters, group sizes and numbers */
 WORD nspecies = 0;
 WORD eco_producer_niches = 0;

@@ -12,13 +12,12 @@
  */
 #include "sf.h"
 #include "gs.h"
-
-
 #include "cargo.h"
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
 };

@@ -9,9 +9,7 @@
  * The third pointer register variable (q) lands in d4 because only a2/a3 are address registers.
  */
 #include "sf.h"
-
 #include "gfx.h"
-extern UWORD nplanes, linewds;
 
 VOID drwpat(rows, nbytes, pat, start)
 WORD rows;

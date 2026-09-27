@@ -12,16 +12,15 @@
  * The left/right arrays hold 155 words each.  Nothing is drawn when the top vertex is at or below the clip bottom.
  */
 #include "sf.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 struct pt {
 	WORD x;
 	WORD y;
 };
 
-extern WORD clipbot;		/* D:C374 */
 
 
 VOID gfx_fill_quad_v(y0, x0, y1, x1, y2, x2, y3, x3, color)

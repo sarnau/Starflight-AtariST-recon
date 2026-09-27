@@ -14,9 +14,9 @@
  */
 #include "sf.h"
 #include "cargo.h"
-
 #include "gs.h"
 #include "sys.h"
+
 extern WORD *cargo_record_end();
 
 BYTE cargo_get_no_merge()

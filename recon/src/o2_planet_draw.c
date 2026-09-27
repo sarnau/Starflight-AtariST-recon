@@ -15,7 +15,6 @@
 #include "sf.h"
 #include "planet.h"
 #include "creature.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "tv.h"

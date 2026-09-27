@@ -11,13 +11,13 @@
  */
 #include "sf.h"
 #include "hyper.h"
-
 #include "bridge.h"
 #include "cargo.h"
 #include "enc.h"
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+
 /* data moved here from the data-only modules of the relink */
 /* D:5750 1 bytes - toggles 0/1 at every local-view redraw (star blink) */
 BYTE hy_blink = 0;
@@ -31,7 +31,6 @@ BYTE hy_spare[2] = { 0, 0 };
 extern VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates(), hyper_local_view();
 
 extern BYTE hy_step_started;		/* D:5751 */
-extern BYTE hy_prev_neb;	/* D:9FC2 */
 
 VOID hyper_local_view(all, flip)
 BYTE all, flip;

@@ -12,19 +12,12 @@
  * single-step case (0x107: dx = -1 then dy = -1 ...).
  */
 #include "sf.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "gs.h"
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
-extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
-extern BYTE on_foot;			/* D:A178 */
-extern BYTE viewmode;			/* D:C37E */
-extern BYTE viewdim[3][2];		/* D:911A */
-extern BYTE marker_hidden;		/* D:D422 */
-extern BYTE pickup_busy;		/* D:D42C */
 
 extern WORD minerals_pickup_at_cell(), cargo_xfer_take_surface();
 extern VOID planet_redraw_after_scroll();

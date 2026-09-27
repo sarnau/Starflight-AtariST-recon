@@ -15,12 +15,10 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
-extern struct dlgitem *dlgbase;
-extern WORD (*dlgtype[])();
+
 extern VOID dlgbox();
 
 WORD dlgradio(item, action, y, x)

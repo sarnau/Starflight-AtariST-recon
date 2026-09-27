@@ -9,12 +9,12 @@
  *   O2:118E  tv_planet_palette       TPallette(1, planet class + 3, 0, -1)   (unreferenced; Ghidra tv_fn_118e_o2)
  */
 #include "sf.h"
-
 #include "cargo.h"
 #include "gfx.h"
 #include "planet.h"
 #include "tv.h"
 #include "txt.h"
+
 VOID tv_cursor_track(), tv_print_date();
 VOID tv_draw_efficiency(), tv_draw_ship_distance();
 

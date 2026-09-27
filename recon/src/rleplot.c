@@ -15,7 +15,7 @@
 #include "sf.h"
 
 extern UWORD nplanes, linewds;
-LONG drwbyte();
+BYTE *drwbyte();
 
 VOID rleplot(skip, rows, left, wide, mp, sp)
 WORD skip;
@@ -57,7 +57,7 @@ register BYTE *sp;
 			}
 		}
 	}
-	dp = (BYTE *) drwbyte();
+	dp = drwbyte();
 	while (--rows >= 0)
 	{
 		save = (LONG) dp;

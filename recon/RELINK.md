@@ -330,6 +330,9 @@ affected module compiled to the same code with the same diagnostics. The rest we
   `o1_hyper_b.c` (a statement call) too;
 * `lalloc()`, `alloc()` and `group_get_ptr()` return `VOID *` like `arena_alloc()` (a `(BYTE *)` where a caller adds an offset);
   tlib.c's `LONG lalloc()` and its "ptr/int conversion" warning went; `game_state_ptr()` is `BYTE *`, `game_state_get_long()` `LONG`;
+* the draw-address accessors of drwaddr.c return pointers instead of `LONG`: `drwbyte()` the `BYTE *` draw address, `drwaddr()` a
+  `WORD *` (rounded down to even); their callers (bltbcpy.c, bltbmsk.c, rleplot.c, drwpat.c, wrdfill.c) lost their casts and
+  7 "ptr/int conversion" warnings went;
 * the record accessors of `creature_db.c` return the records of creature.h: `creature_species_ptr()` a `struct species *`,
   `creature_class_ptr()` a `struct zlife *`, `creature_class_aux_ptr()` a `struct zenv *`, `creature_box_first()` /
   `creature_record_next()` / `creature_record_alloc()` a `struct acreobj *` (creature_db.c itself walks the records as bytes,
@@ -342,7 +345,7 @@ register (`tst.w d0` after a `BYTE` function), which neither a narrower type nor
 `stricmp` (a `BYTE` in ctype.c, `WORD` in its 15 callers), `artifact_table_find` (`BYTE`; `WORD` in bridge.h and o2_pln_pop.c),
 `nearest` (`BYTE`; `WORD` in o1_enc_ai.c), `starport_main_loop` (`BYTE`; `WORD` in main.c) and `dlgrun` (`WORD`; `LONG` in menu.c).
 Verified: every module's assembly unchanged (271 identical, 50 differ only in the order of their `public` lines); relink from an
-empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics changed only by the 45 warnings removed.
+empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics changed only by the 52 warnings removed.
 
 ## Tools (all under `recon/tools/`)
 

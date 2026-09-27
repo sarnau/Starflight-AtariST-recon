@@ -18,14 +18,14 @@ extern BYTE *drawadr;
 extern UWORD nplanes, linewds;
 extern BYTE ismono, iscolor;
 
-LONG drwaddr()
+WORD *drwaddr()
 {
-	return ((LONG) drawadr & ~1);
+	return ((WORD *) ((LONG) drawadr & ~1));
 }
 
-LONG drwbyte()
+BYTE *drwbyte()
 {
-	return ((LONG) drawadr);
+	return (drawadr);
 }
 
 VOID svblk(buf, ht, wide)
@@ -37,7 +37,7 @@ WORD wide;
 	register WORD *q;
 	register WORD n;
 
-	p = (WORD *) drwaddr();
+	p = drwaddr();
 	wide >>= 1;
 	while (--ht >= 0) {
 		q = p;
@@ -57,7 +57,7 @@ register WORD wide;
 	register WORD skip;
 	register WORD *p;
 
-	p = (WORD *) drwaddr();
+	p = drwaddr();
 	if (ismono)
 		wide >>= 1;
 	else if (iscolor)

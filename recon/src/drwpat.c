@@ -11,7 +11,7 @@
 #include "sf.h"
 
 extern UWORD nplanes, linewds;
-LONG drwaddr();
+WORD *drwaddr();
 
 VOID drwpat(rows, nbytes, pat, start)
 WORD rows;
@@ -25,7 +25,7 @@ WORD start;
 	register WORD i;
 	register WORD value;
 
-	p = (WORD *) drwaddr();
+	p = drwaddr();
 	i = start & 15;
 	nbytes >>= 1;
 	while (--rows >= 0) {

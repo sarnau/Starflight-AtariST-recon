@@ -10,7 +10,7 @@
 #include "sf.h"
 
 extern UWORD nplanes, linewds;
-LONG drwaddr();
+WORD *drwaddr();
 
 VOID wrdfill(ht, wide, word)
 register WORD ht;
@@ -21,7 +21,7 @@ register WORD word;
 	register WORD *q;
 	register WORD n;
 
-	p = (WORD *) drwaddr();
+	p = drwaddr();
 	wide >>= 1;
 	while (--ht >= 0) {
 		q = p;

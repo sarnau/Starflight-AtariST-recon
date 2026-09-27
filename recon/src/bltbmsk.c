@@ -11,7 +11,7 @@
 #include "sf.h"
 
 extern UWORD nplanes, linewds;
-LONG drwbyte();
+BYTE *drwbyte();
 
 VOID bltbmsk(image, mask, high, wide, skip)
 register char *image;
@@ -25,7 +25,7 @@ WORD skip;
 	register BYTE m;
 	register WORD n;
 
-	p = (char *) drwbyte();
+	p = drwbyte();
 	while (--high >= 0) {
 		q = p;
 		for (n = wide; --n >= 0;) {

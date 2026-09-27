@@ -1,6 +1,6 @@
 /*
  * o2_cg_gen.c - creature generator, first part: size class, part build words, aggression, stat rolls, the sprite (icon) number
- * and the colour words.  Strings and the word tables are in the data hunk (+Q).  struct species: w19_creature.h.  The generator
+ * and the colour words.  Strings and the word tables are in the data hunk (+Q).  struct species: creature.h.  The generator
  * fills the species record of a planet from random rolls: every "word" is a string that starts with a blank (they are printed
  * one after another in the description).  A colour word is a name from cg_colour[] (D:6884, 27 names) optionally followed by a
  * shade word: cg_shade[] (D:6806: dark, bright, light) or cg_glow[] (D:6828: blinding ... shimmering); only the seven basic
@@ -33,7 +33,7 @@
  */
 #include "sf.h"
 #include "w18_o2.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct plsurf *curplanet;	/* D:A1AC */
 
@@ -77,9 +77,9 @@ BYTE **out;
 VOID creature_gen_part_builds(sp)
 struct species *sp;
 {
-	creature_gen_part_build(sp->sp_18, &sp->sp_52);
-	creature_gen_part_build(sp->sp_14, &sp->sp_6a);
-	creature_gen_part_build(sp->sp_22, &sp->sp_9a);
+	creature_gen_part_build(sp->sp_head, &sp->sp_52);
+	creature_gen_part_build(sp->sp_weapon, &sp->sp_6a);
+	creature_gen_part_build(sp->sp_limb, &sp->sp_9a);
 }
 
 VOID creature_gen_aggression(sp)
@@ -136,8 +136,8 @@ struct species *sp;
 VOID creature_gen_float_rating(sp)
 struct species *sp;
 {
-	if (*sp->sp_2a) {
-		if (stricmp(sp->sp_2a, " floating"))
+	if (*sp->sp_flying) {
+		if (stricmp(sp->sp_flying, " floating"))
 			sp->sp_32 = 5;
 		else
 			sp->sp_32 = 10;
@@ -148,9 +148,9 @@ struct species *sp;
 WORD creature_icon_radial_sph(sp)
 struct species *sp;
 {
-	if (!sp->sp_2e)
+	if (!sp->sp_feet)
 		return 12;
-	if (sp->sp_2e == 1)
+	if (sp->sp_feet == 1)
 		return 13;
 	return 14;
 }
@@ -158,7 +158,7 @@ struct species *sp;
 WORD creature_icon_irregular(sp)
 struct species *sp;
 {
-	if (sp->sp_2e)
+	if (sp->sp_feet)
 		return 16;
 	return 15;
 }
@@ -179,12 +179,12 @@ struct species *sp;
 WORD creature_icon_elongated(sp)
 struct species *sp;
 {
-	if (!sp->sp_2e) {
+	if (!sp->sp_feet) {
 		if (stricmp(sp->sp_3e, " elongated"))
 			return 6;
 		return 7;
 	}
-	switch (sp->sp_2e) {
+	switch (sp->sp_feet) {
 	case 1:
 		return 8;
 	case 2:
@@ -257,7 +257,7 @@ struct species *sp;
 {
 	BYTE c;
 
-	c = rand((UBYTE) sp->sp_0e - (UBYTE) sp->sp_0d + 1) + (UBYTE) sp->sp_0d;
+	c = rand((UBYTE) sp->sp_col_hi - (UBYTE) sp->sp_col_lo + 1) + (UBYTE) sp->sp_col_lo;
 	sp->sp_a2 = cg_colour[c];
 	creature_gen_colour_words(sp->sp_a2, &sp->sp_a6);
 }
@@ -282,9 +282,9 @@ struct species *sp;
 {
 	BYTE c;
 
-	c = rand((UBYTE) sp->sp_0e + 1 - (UBYTE) sp->sp_0d) + (UBYTE) sp->sp_0d;
-	creature_gen_part_colour(c, &sp->sp_76, &sp->sp_72, sp->sp_1c);
-	creature_gen_part_colour(c, &sp->sp_8e, &sp->sp_8a, sp->sp_22);
-	creature_gen_part_colour(c, &sp->sp_46, &sp->sp_42, sp->sp_18);
-	creature_gen_part_colour(c, &sp->sp_5e, &sp->sp_5a, sp->sp_14);
+	c = rand((UBYTE) sp->sp_col_hi + 1 - (UBYTE) sp->sp_col_lo) + (UBYTE) sp->sp_col_lo;
+	creature_gen_part_colour(c, &sp->sp_76, &sp->sp_72, sp->sp_flight);
+	creature_gen_part_colour(c, &sp->sp_8e, &sp->sp_8a, sp->sp_limb);
+	creature_gen_part_colour(c, &sp->sp_46, &sp->sp_42, sp->sp_head);
+	creature_gen_part_colour(c, &sp->sp_5e, &sp->sp_5a, sp->sp_weapon);
 }

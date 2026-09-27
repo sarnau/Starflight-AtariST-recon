@@ -1,6 +1,6 @@
 /*
  * o2_creature_idx.c - creature description words to index numbers, and the specimen mass.
- * Inline strings (compiled without +Q).  struct species and struct aobj: w19_creature.h (read-only include).
+ * Inline strings (compiled without +Q).  struct species and struct aobj: creature.h (read-only include).
  *
  * Original: O02.OVL, O2:0x2FEA..0x3518 (1326 bytes).
  *
@@ -13,7 +13,7 @@
  * kind_index calls eco_niche_test_a886 of the creature description module (w20).
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern UBYTE gal_x;			/* D:A730 */
 extern UBYTE gal_y;			/* D:A731 */

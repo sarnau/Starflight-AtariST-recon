@@ -18,7 +18,7 @@
  *   O2:0A278  creature_at_map_edge / 0A298 creature_in_active_range   (within 12 rows x 18 columns of the TV)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct aobj *curobj;
 extern struct species *cursp;

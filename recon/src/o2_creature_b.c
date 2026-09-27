@@ -9,7 +9,7 @@
  *   O2:0ACC2  pick_colour_range   the two colour indices of a species in a range                  (creature_pick_colour_range)
  *   O2:0AD34  gen_colour_range    choose the range by niche and a coin toss                        (creature_gen_colour_range)
  */
-#include "w20_creature.h"
+#include "creature.h"
 
 extern struct wplanet *curplanet;
 extern struct wstar *curstar;

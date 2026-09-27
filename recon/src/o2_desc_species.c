@@ -10,7 +10,7 @@
  *                                        (Ghidra: creature_describe_species)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern BYTE *desctext;
 extern BYTE *adjtbl[];
@@ -53,9 +53,9 @@ WORD w;
 	if (s->sp_cover && *s->sp_cover) {
 		strcat(desctext, ", with");
 		memset(buf, 400, 0);
-		if (s->sp_10 && *s->sp_10) {
+		if (s->sp_pattern && *s->sp_pattern) {
 			desc_append_separator(buf);
-			strcat(buf, s->sp_10);
+			strcat(buf, s->sp_pattern);
 		}
 		if (s->sp_a2 && *s->sp_a2 && rand(100) > 50) {
 			desc_append_part(buf, s->sp_a6);
@@ -73,11 +73,11 @@ WORD w;
 	desc_append_part(desctext, ".");
 	if (strlen(desctext) > 300)
 		Error("Desc string %d long", strlen(desctext));
-	hasparts = (s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c) || (s->sp_18 && *s->sp_18) || (s->sp_14 && *s->sp_14);
+	hasparts = (s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head) || (s->sp_weapon && *s->sp_weapon);
 	if (hasparts)
 		desc_append_part(desctext, "  It has");
 	memset(buf, 400, 0);
-	if (s->sp_22 && *s->sp_22) {
+	if (s->sp_limb && *s->sp_limb) {
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_9e);
@@ -87,19 +87,19 @@ WORD w;
 			desc_append_part(buf, s->sp_8a);
 		}
 		desc_append_part(buf, s->sp_96);
-		if (!stricmp(s->sp_22, " feet") && !stricmp(s->sp_22, " cilia"))
-			desc_append_plural_s(s->sp_22, s->sp_2e);
+		if (!stricmp(s->sp_limb, " feet") && !stricmp(s->sp_limb, " cilia"))
+			desc_append_plural_s(s->sp_limb, s->sp_feet);
 		if (!buf[0])
-			desc_append_count(s->sp_2e, desctext, s->sp_22);
+			desc_append_count(s->sp_feet, desctext, s->sp_limb);
 		else {
-			desc_append_count(s->sp_2e, desctext, buf);
+			desc_append_count(s->sp_feet, desctext, buf);
 			strcat(desctext, buf);
 		}
-		desc_append_part(desctext, s->sp_22);
+		desc_append_part(desctext, s->sp_limb);
 	}
-	if (s->sp_1c && *s->sp_1c) {
-		if (s->sp_22 && *s->sp_22) {
-			if ((s->sp_18 && *s->sp_18) || (s->sp_14 && *s->sp_14))
+	if (s->sp_flight && *s->sp_flight) {
+		if (s->sp_limb && *s->sp_limb) {
+			if ((s->sp_head && *s->sp_head) || (s->sp_weapon && *s->sp_weapon))
 				strcat(desctext, ",");
 			else
 				strcat(desctext, ", and");
@@ -114,18 +114,18 @@ WORD w;
 			desc_append_part(buf, s->sp_72);
 		}
 		desc_append_part(buf, s->sp_7e);
-		desc_append_plural_s(s->sp_1c, s->sp_21);
+		desc_append_plural_s(s->sp_flight, s->sp_flyclass);
 		if (!buf[0])
-			desc_append_count(s->sp_21, desctext, s->sp_1c);
+			desc_append_count(s->sp_flyclass, desctext, s->sp_flight);
 		else {
-			desc_append_count(s->sp_21, desctext, buf);
+			desc_append_count(s->sp_flyclass, desctext, buf);
 			strcat(desctext, buf);
 		}
-		desc_append_part(desctext, s->sp_1c);
+		desc_append_part(desctext, s->sp_flight);
 	}
-	if (s->sp_18 && *s->sp_18) {
-		if ((s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c)) {
-			if (s->sp_14 && *s->sp_14)
+	if (s->sp_head && *s->sp_head) {
+		if ((s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight)) {
+			if (s->sp_weapon && *s->sp_weapon)
 				strcat(desctext, ",");
 			else
 				strcat(desctext, ", and");
@@ -140,20 +140,20 @@ WORD w;
 			desc_append_part(buf, s->sp_42);
 		}
 		desc_append_part(buf, s->sp_4e);
-		if (!stricmp(s->sp_18, " bark")) {
-			desc_append_plural_s(s->sp_18, s->sp_20);
+		if (!stricmp(s->sp_head, " bark")) {
+			desc_append_plural_s(s->sp_head, s->sp_headn);
 			if (!buf[0])
-				desc_append_count(s->sp_20, desctext, s->sp_18);
+				desc_append_count(s->sp_headn, desctext, s->sp_head);
 			else {
-				desc_append_count(s->sp_20, desctext, buf);
+				desc_append_count(s->sp_headn, desctext, buf);
 				strcat(desctext, buf);
 			}
 		} else if (!buf[0])
 			strcat(desctext, buf);
-		desc_append_part(desctext, s->sp_18);
+		desc_append_part(desctext, s->sp_head);
 	}
-	if (s->sp_14 && *s->sp_14) {
-		if ((s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c) || (s->sp_18 && *s->sp_18))
+	if (s->sp_weapon && *s->sp_weapon) {
+		if ((s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head))
 			desc_append_part(desctext, ", and");
 		memset(buf, 400, 0);
 		if (rand(100) < 3)
@@ -165,14 +165,14 @@ WORD w;
 			desc_append_part(buf, s->sp_5a);
 		}
 		desc_append_part(buf, s->sp_66);
-		desc_append_plural_s(s->sp_14, s->sp_0f);
+		desc_append_plural_s(s->sp_weapon, s->sp_armed);
 		if (!buf[0])
-			desc_append_count(s->sp_0f, desctext, s->sp_14);
+			desc_append_count(s->sp_armed, desctext, s->sp_weapon);
 		else {
-			desc_append_count(s->sp_0f, desctext, buf);
+			desc_append_count(s->sp_armed, desctext, buf);
 			strcat(desctext, buf);
 		}
-		desc_append_part(desctext, s->sp_14);
+		desc_append_part(desctext, s->sp_weapon);
 	}
 	if (hasparts)
 		strcat(desctext, ".");
@@ -193,8 +193,8 @@ WORD w;
 			switch (o->ao_mode) {
 			case 0:
 				if (planet_cell_is_land(o->ao_x + xoff, o->ao_y + yoff)) {
-					if (s->sp_26 && *s->sp_26)
-						strcat(desctext, s->sp_26);
+					if (s->sp_loco && *s->sp_loco)
+						strcat(desctext, s->sp_loco);
 					else
 						strcat(desctext, " sessile");
 				} else

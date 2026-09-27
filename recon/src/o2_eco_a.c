@@ -21,7 +21,7 @@
  *   O2:080F8  eco_assign_all_levels    niches for every inhabited zone
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct oplan *curplanet;
 /* ecology state (D:80D4..80E1, initialised data): species count, the two group counters, group sizes and numbers */

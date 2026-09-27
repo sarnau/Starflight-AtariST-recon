@@ -10,7 +10,7 @@
  *
  * pick_limb falls off its end (no return value) for a shape that is none of the five words.
  */
-#include "w20_creature.h"
+#include "creature.h"
 
 extern WORD rand(), rand2(), stricmp();
 extern BYTE niche_test();

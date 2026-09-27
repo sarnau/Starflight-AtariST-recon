@@ -1,6 +1,6 @@
 /*
  * o2_cg_descr.c - creature generator: the descriptive word of every part by its kind.
- * Strings and the word tables are in the data hunk (+Q).  struct species: w19_creature.h.  Each table lists the words for
+ * Strings and the word tables are in the data hunk (+Q).  struct species: creature.h.  Each table lists the words for
  * one kind of part (all words start with a blank); a part kind is a string in a species field: sp_1c float sac / wing,
  * sp_22 tentacle / leg (limb), sp_14 tusk / beak / horn, sp_18 snout .. mouth.  The word goes to a separate field.
  * Tables (D:6A82..77CE): cg_leg 6A82 (8), cg_tentacle 6AF8 (9), cg_wing 6B74 (19), cg_floatsac 6C88 (12), cg_horn 6D40 (16),
@@ -16,7 +16,7 @@
  *            sp_4e = the table of that kind                        (Ghidra: creature_gen_part_descriptors)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 WORD rand(), stricmp();
 
@@ -122,42 +122,42 @@ char *cg_mouth[] = {
 VOID creature_gen_part_descriptors(sp)
 struct species *sp;
 {
-	if (stricmp(sp->sp_1c, " float sac"))
+	if (stricmp(sp->sp_flight, " float sac"))
 		sp->sp_7e = cg_floatsac[rand(12)];
 	else
 		sp->sp_7e = cg_wing[rand(19)];
-	if (stricmp(sp->sp_22, " tentacle"))
+	if (stricmp(sp->sp_limb, " tentacle"))
 		sp->sp_96 = cg_tentacle[rand(9)];
-	else if (stricmp(sp->sp_22, " leg"))
+	else if (stricmp(sp->sp_limb, " leg"))
 		sp->sp_96 = cg_leg[rand(8)];
-	if (stricmp(sp->sp_14, " tusk"))
+	if (stricmp(sp->sp_weapon, " tusk"))
 		sp->sp_66 = cg_tusk[rand(10)];
-	else if (stricmp(sp->sp_14, " beak"))
+	else if (stricmp(sp->sp_weapon, " beak"))
 		sp->sp_66 = cg_beak[rand(10)];
-	else if (stricmp(sp->sp_14, " horn"))
+	else if (stricmp(sp->sp_weapon, " horn"))
 		sp->sp_66 = cg_horn[rand(16)];
-	if (stricmp(sp->sp_18, " snout"))
+	if (stricmp(sp->sp_head, " snout"))
 		sp->sp_4e = cg_snout[rand(9)];
-	else if (stricmp(sp->sp_18, " feeler"))
+	else if (stricmp(sp->sp_head, " feeler"))
 		sp->sp_4e = cg_feeler[rand(8)];
-	else if (stricmp(sp->sp_18, " shell"))
+	else if (stricmp(sp->sp_head, " shell"))
 		sp->sp_4e = cg_shell[rand(19)];
-	else if (stricmp(sp->sp_18, " projection") || stricmp(sp->sp_18, " protrusion"))
+	else if (stricmp(sp->sp_head, " projection") || stricmp(sp->sp_head, " protrusion"))
 		sp->sp_4e = cg_projection[rand(13)];
-	else if (stricmp(sp->sp_18, " crest"))
+	else if (stricmp(sp->sp_head, " crest"))
 		sp->sp_4e = cg_crest[rand(8)];
-	else if (stricmp(sp->sp_18, " ear"))
+	else if (stricmp(sp->sp_head, " ear"))
 		sp->sp_4e = cg_ear[rand(9)];
-	else if (stricmp(sp->sp_18, " eye"))
+	else if (stricmp(sp->sp_head, " eye"))
 		sp->sp_4e = cg_eye[rand(7)];
-	else if (stricmp(sp->sp_18, " flowers"))
+	else if (stricmp(sp->sp_head, " flowers"))
 		sp->sp_4e = cg_flower[rand(16)];
-	else if (stricmp(sp->sp_18, " fruits"))
+	else if (stricmp(sp->sp_head, " fruits"))
 		sp->sp_4e = cg_fruit[rand(14)];
-	else if (stricmp(sp->sp_18, " leaves"))
+	else if (stricmp(sp->sp_head, " leaves"))
 		sp->sp_4e = cg_leaf[rand(32)];
-	else if (stricmp(sp->sp_18, " head"))
+	else if (stricmp(sp->sp_head, " head"))
 		sp->sp_4e = cg_head[rand(8)];
-	else if (stricmp(sp->sp_18, " mouth"))
+	else if (stricmp(sp->sp_head, " mouth"))
 		sp->sp_4e = cg_mouth[rand(5)];
 }

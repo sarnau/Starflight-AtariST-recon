@@ -10,7 +10,7 @@
  *   O2:0C03E  set_mobile_sessile crawling when mobile, else sessile                                                  (creature_set_mobile_sessile)
  *   O2:0C088  gen_locomotion     by niche set_mobile_sessile or pick_roll_style                                       (creature_gen_locomotion)
  */
-#include "w20_creature.h"
+#include "creature.h"
 
 extern struct wplanet *curplanet;
 extern WORD rand2(), stricmp(), min();

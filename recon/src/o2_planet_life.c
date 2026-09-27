@@ -14,7 +14,7 @@
  *   O2:0C5B6  list_life_at_latitude  list the species living at the given latitude (5 per page)  ENTRY   (creature_list_life_at_latitude)
  *   O2:0C682  planet_scan_init     "Standby, scanning planet...", seed from the planet, generate life   ENTRY   (planet_scan_init)
  */
-#include "w20_creature.h"
+#include "creature.h"
 
 /* the latitude record behind creature_class_ptr(n): first word = number of species (or 0), then the level slot bytes */
 struct creature_class_ptr {

@@ -17,7 +17,7 @@
  *   O2:076AE  creature_msg_attacking / O2:07704 creature_msg_misses
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern BYTE *mineralname[];
 

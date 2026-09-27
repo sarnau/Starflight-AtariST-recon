@@ -14,7 +14,7 @@
  *   O2:0B5AA  roll_flyer         *flag = -1 when the roll (gravity, planet size) says the species can fly  (creature_roll_flyer)
  * Initialised data: grav_mod[6] D:8444 and size_mod[5] D:8450 between gen_head_part and roll_flyer.
  */
-#include "w20_creature.h"
+#include "creature.h"
 
 extern struct wplanet *curplanet;
 extern WORD rand2(), stricmp(), min(), max();

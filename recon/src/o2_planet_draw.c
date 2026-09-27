@@ -1,6 +1,6 @@
 /*
  * o2_planet_draw.c - draw the objects of an acre as icons (or as small boxes) on the surface map.
- * Inline strings (the two Error messages).  struct acreobj: w18_o2.h; struct species: w19_creature.h.
+ * Inline strings (the two Error messages).  struct acreobj: w18_o2.h; struct species: creature.h.
  *
  * Original: O02.OVL, O2:0x3A94..0x41D0 (1852 bytes, one function).  The map is drawn with Tdraw(y, x, 2, icon) (tile set 2 = the
  * icon tiles) or, for mode > 1, as boxes with fillrec.  The screen position of a cell (cy, cx) is
@@ -14,7 +14,7 @@
  */
 #include "sf.h"
 #include "w18_o2.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 VOID Error(), Tdraw(), Tnoclip(), scalexy(), fillrec(), mainview_clip(), tv_get_pos2();
 BYTE creature_box_from_xy(), creature_box_more();

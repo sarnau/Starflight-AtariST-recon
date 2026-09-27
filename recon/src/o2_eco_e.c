@@ -9,7 +9,7 @@
  *   O2:08EFE  eco_generate_planet_life         ENTRY: the whole ecosystem of the planet; returns the number of species
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct oplan *curplanet;
 extern WORD nspecies;

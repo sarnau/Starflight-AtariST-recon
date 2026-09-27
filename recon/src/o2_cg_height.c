@@ -1,6 +1,6 @@
 /*
  * o2_cg_height.c - creature generator: height, size words of the parts, intelligence and the default name.
- * Strings and the height tables are in the data hunk (+Q).  struct species: w19_creature.h.
+ * Strings and the height tables are in the data hunk (+Q).  struct species: creature.h.
  * Height tables (cm, 10 size classes): cg_hmax0 D:6A0A, cg_hmin0 D:6A1E (niche & 3 == 0), cg_hmax1 D:6A32, cg_hmin1 D:6A46
  * (niche & 3 != 0).  cg_sizeword[] (D:666C, " tiny" ... " gargantuan") is defined in o2_cg_size.c.
  *
@@ -13,7 +13,7 @@
  *   O2:4D4E  creature_gen_default_name    sp_b2 = cg_sizeword[size - 1]                                          (creature_gen_default_name)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern char *cg_sizeword[];		/* D:666C */
 
@@ -68,10 +68,10 @@ struct species *sp;
 	s = sp->sp_size - 1;
 	if (s < 0)
 		s = 0;
-	creature_gen_part_size_word(s, sp->sp_22, &sp->sp_9e);
-	creature_gen_part_size_word(s, sp->sp_1c, &sp->sp_86);
-	creature_gen_part_size_word(s, sp->sp_18, &sp->sp_56);
-	creature_gen_part_size_word(s, sp->sp_14, &sp->sp_6e);
+	creature_gen_part_size_word(s, sp->sp_limb, &sp->sp_9e);
+	creature_gen_part_size_word(s, sp->sp_flight, &sp->sp_86);
+	creature_gen_part_size_word(s, sp->sp_head, &sp->sp_56);
+	creature_gen_part_size_word(s, sp->sp_weapon, &sp->sp_6e);
 }
 
 VOID creature_gen_intelligence(sp)

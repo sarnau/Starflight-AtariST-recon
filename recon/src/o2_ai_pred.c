@@ -17,7 +17,7 @@
  *                    roll_move / roll_flee) and the mood changes (95F2, 9628)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct aobj *curobj;
 extern struct species *cursp;
@@ -191,7 +191,7 @@ BYTE creature_hit_by_stunner()
 
 BYTE creature_species_speed()
 {
-	return cursp->sp_31;
+	return cursp->sp_speed;
 }
 
 BYTE creature_at_target()
@@ -271,12 +271,12 @@ BYTE creature_obj_flag_bit4()
 
 BYTE creature_species_can_fly()
 {
-	return stricmp(cursp->sp_2a, " flying");
+	return stricmp(cursp->sp_flying, " flying");
 }
 
 BYTE creature_species_can_float()
 {
-	return stricmp(cursp->sp_2a, " floating");
+	return stricmp(cursp->sp_flying, " floating");
 }
 
 BYTE creature_roll_move()

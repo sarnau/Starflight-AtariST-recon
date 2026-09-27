@@ -10,7 +10,7 @@
  *                                          type 1 kind 6 objects of those acres (two alternating icons)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern WORD tvc, tvr, curacre;
 extern WORD nbacre0, nbacre1, nbacre2, nbacre3, nbval1, nbval2, nbval3;

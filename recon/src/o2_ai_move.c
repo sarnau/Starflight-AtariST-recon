@@ -17,7 +17,7 @@
  *   O2:09C6C  creature_attack_strength  (2 * hit points + aggression) / 3
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct aobj *curobj;
 extern struct species *cursp;

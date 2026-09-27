@@ -6,7 +6,7 @@
  *   O2:0775A  creature_print_life_summary  "<name> <body> <niche>s with <legs>, <arms> and <parts>." printed with msg_printf
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern BYTE *desctext;
 extern BYTE *nichetbl[];
@@ -33,41 +33,41 @@ struct species *s;
 		strcat(desctext, s->sp_body);
 	strcat(desctext, nichetbl[(UBYTE) s->sp_niche >> 1]);
 	strcat(desctext, "s");
-	if ((s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c) || (s->sp_14 && *s->sp_14)) {
+	if ((s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_weapon && *s->sp_weapon)) {
 		desc_append_part(desctext, " with");
 		memset(buf, 400, 0);
-		if (s->sp_22 && *s->sp_22) {
-			if (!stricmp(s->sp_22, " feet") && !stricmp(s->sp_22, " cilia"))
-				desc_append_plural_s(s->sp_22, s->sp_2e);
+		if (s->sp_limb && *s->sp_limb) {
+			if (!stricmp(s->sp_limb, " feet") && !stricmp(s->sp_limb, " cilia"))
+				desc_append_plural_s(s->sp_limb, s->sp_feet);
 			if (!buf[0])
-				desc_append_count(s->sp_2e, desctext, s->sp_22);
+				desc_append_count(s->sp_feet, desctext, s->sp_limb);
 			else {
-				desc_append_count(s->sp_2e, desctext, buf);
+				desc_append_count(s->sp_feet, desctext, buf);
 				strcat(desctext, buf);
 			}
-			desc_append_part(desctext, s->sp_22);
+			desc_append_part(desctext, s->sp_limb);
 		}
-		if (s->sp_1c && *s->sp_1c) {
-			if (s->sp_22 && *s->sp_22) {
-				if (s->sp_14 && *s->sp_14)
+		if (s->sp_flight && *s->sp_flight) {
+			if (s->sp_limb && *s->sp_limb) {
+				if (s->sp_weapon && *s->sp_weapon)
 					strcat(desctext, ",");
 				else
 					strcat(desctext, " and");
 			}
-			desc_append_plural_s(s->sp_1c, s->sp_21);
-			desc_append_count(s->sp_21, desctext, s->sp_1c);
-			desc_append_part(desctext, s->sp_1c);
+			desc_append_plural_s(s->sp_flight, s->sp_flyclass);
+			desc_append_count(s->sp_flyclass, desctext, s->sp_flight);
+			desc_append_part(desctext, s->sp_flight);
 		}
-		if (s->sp_14 && *s->sp_14) {
-			if ((s->sp_22 && *s->sp_22) || (s->sp_1c && *s->sp_1c)) {
-				if (s->sp_22 && *s->sp_22 && s->sp_1c && *s->sp_1c)
+		if (s->sp_weapon && *s->sp_weapon) {
+			if ((s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight)) {
+				if (s->sp_limb && *s->sp_limb && s->sp_flight && *s->sp_flight)
 					desc_append_part(desctext, ", and");
 				else
 					desc_append_part(desctext, " and");
 			}
-			desc_append_plural_s(s->sp_14, s->sp_0f);
-			desc_append_count(s->sp_0f, desctext, s->sp_14);
-			desc_append_part(desctext, s->sp_14);
+			desc_append_plural_s(s->sp_weapon, s->sp_armed);
+			desc_append_count(s->sp_armed, desctext, s->sp_weapon);
+			desc_append_part(desctext, s->sp_weapon);
 		}
 	} else
 		strcat(desctext, " with no weapons and no mobility");

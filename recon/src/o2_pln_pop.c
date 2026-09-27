@@ -24,7 +24,7 @@
  *   O2:06162  planet_populate_box         ENTRY: populate a map box once ("illegal box %d %d")
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct oplan *curplanet;
 extern struct ostar *curstar;

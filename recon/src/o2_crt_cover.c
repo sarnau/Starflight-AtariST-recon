@@ -8,7 +8,7 @@
  *                                        " snail-like", " bear-like" ...      (Ghidra: creature_pick_animal_covering)
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 WORD stricmp();
 
@@ -19,21 +19,21 @@ BYTE n;
 	if (stricmp(s->sp_cover, " scales")) {
 		if (s->sp_size > 3)
 			return " dinosaur-like";
-		if (stricmp(s->sp_18, " shell"))
+		if (stricmp(s->sp_head, " shell"))
 			return " turtle-like";
 		return " reptilian";
 	}
-	if (stricmp(s->sp_cover, " feathery") && stricmp(s->sp_1c, " wing"))
+	if (stricmp(s->sp_cover, " feathery") && stricmp(s->sp_flight, " wing"))
 		return " bird-like";
-	if (stricmp(s->sp_10, " mucousy")) {
-		if (stricmp(s->sp_18, " shell"))
+	if (stricmp(s->sp_pattern, " mucousy")) {
+		if (stricmp(s->sp_head, " shell"))
 			return " snail-like";
 		return " slug-like";
 	}
 	if (stricmp(s->sp_cover, " fur")) {
 		if (s->sp_size < 3)
 			return " rodent-like";
-		if (stricmp(s->sp_22, " leg") && (s->sp_2e == 3 || s->sp_2e == 4)) {
+		if (stricmp(s->sp_limb, " leg") && (s->sp_feet == 3 || s->sp_feet == 4)) {
 			if (stricmp(s->sp_3e, " thick") || stricmp(s->sp_3e, " squat"))
 				return " bear-like";
 			if (n > 8)

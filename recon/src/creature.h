@@ -1,8 +1,13 @@
 /*
- * w19_creature.h - shared structures of the overlay O2 creature / ecology / planet population code
- * (worker w19, O2:53A8..A688).  Layouts are inferred from the offsets the code uses; see notes/w19.md.
- * Field names are role names where the code shows the role, else sp_<hex offset>.
+ * creature.h - the records of the overlay O2 creature / ecology / planet population code (O2:53A8..C3C0).
+ * Layouts are inferred from the offsets the code uses.  Merged from the headers of the two workers who reconstructed this code:
+ * w19 (ecology, population, O2:53A8..A688: w19_creature.h) and w20 (the creature description generator, O2:A886..C3C0:
+ * w20_creature.h, which named w19's species fields by macros).  Field names are role names where the code shows the role, else
+ * <prefix>_<hex offset>.  See notes/w19.md, notes/w20.md.
  */
+#ifndef CREATURE_H
+#define CREATURE_H
+#include "sf.h"
 
 /* the species record, 0xB6 bytes, kept by the resident program (game_085b6(i) returns a pointer to species i).
    The pointer fields are text words for the description (all reset to "" by creature_species_record_clear). */
@@ -14,22 +19,22 @@ struct species {
 	UBYTE sp_zone;		/* +0A latitude zone the species lives in */
 	UBYTE sp_size;		/* +0B size class */
 	BYTE sp_niche;		/* +0C niche bits (plant 1/2, animal ...) */
-	BYTE sp_0d;
-	BYTE sp_0e;
-	UBYTE sp_0f;		/* +0F number of parts of the fourth kind */
-	BYTE *sp_10;		/* +10 */
-	BYTE *sp_14;		/* +14 */
-	BYTE *sp_18;		/* +18 */
-	BYTE *sp_1c;		/* +1C */
-	UBYTE sp_20;		/* +20 count of part +18 */
-	UBYTE sp_21;		/* +21 count of part +1C */
-	BYTE *sp_22;		/* +22 limb word ("leg", "feet", "cilia" ...) */
-	BYTE *sp_26;		/* +26 locomotion word */
-	BYTE *sp_2a;		/* +2A movement words (" flying", " floating") */
-	UBYTE sp_2e;		/* +2E count of limbs +22 */
+	BYTE sp_col_lo;		/* +0D colour index, lower */
+	BYTE sp_col_hi;		/* +0E colour index, upper */
+	UBYTE sp_armed;		/* +0F 1 when the weapon organ is a real weapon (w19 read it as the number of parts of the fourth kind) */
+	BYTE *sp_pattern;	/* +10 surface pattern word ("soft", "waxy" ...) */
+	BYTE *sp_weapon;	/* +14 weapon organ word */
+	BYTE *sp_head;		/* +18 head / body part word */
+	BYTE *sp_flight;	/* +1C wing / float sac word */
+	UBYTE sp_headn;		/* +20 symmetry index / count of the head part +18 */
+	UBYTE sp_flyclass;	/* +21 flying class (count of the part +1C) */
+	BYTE *sp_limb;		/* +22 limb word ("leg", "feet", "tentacle", "pseudopod", "cilia" ...) */
+	BYTE *sp_loco;		/* +26 locomotion word ("mobile", "sessile", "walking" ...) */
+	BYTE *sp_flying;	/* +2A movement words (" flying", " floating") */
+	UBYTE sp_feet;		/* +2E symmetry index of the feet / count of the limbs +22, 0 = none */
 	BYTE sp_2f;
 	UBYTE sp_30;		/* +30 variant index (non-zero: variant of the previous base species) */
-	BYTE sp_31;		/* +31 speed */
+	BYTE sp_speed;		/* +31 movement class (0 sessile, 1 oozing ... 7 walking, 10 leaping) */
 	BYTE sp_32;
 	UBYTE sp_33;		/* +33 stamina */
 	UBYTE sp_34;		/* +34 hit points */
@@ -140,3 +145,32 @@ struct zenv {
 };
 
 /* globals of the creature / TV shot state (data hunk); see notes/w19_data.csv */
+
+/* the current planet record (D:A1AC "curplanet") as the O2 code of w20 uses it; same record as struct planet (w12) / oplan (w19) */
+struct wplanet {
+	BYTE wp_00;
+	UBYTE wp_01;
+	WORD wp_temp;		/* +02 temperature basis (orbit distance): /15 and /100 are used for size and flying rolls */
+	WORD wp_seed;		/* +04 seed of the private random sequence */
+	BYTE wp_06[10];
+	UBYTE wp_type;		/* +10 */
+	BYTE wp_11;
+	BYTE wp_12;
+	UBYTE wp_size;		/* +13 size class 1..5 */
+	WORD wp_nspecies;	/* +14 number of species */
+	BYTE wp_zone;		/* +16 life zone (-1 = none) */
+	BYTE wp_17;
+	BYTE wp_18;
+	BYTE wp_19;
+	BYTE wp_1a;
+	BYTE wp_1b;
+	BYTE wp_orbit;		/* +1C */
+};
+
+/* the current star record (D:A1A8 "curstar"): colour letter A B F G K M O at +2 */
+struct wstar {
+	UBYTE ws_x;
+	UBYTE ws_y;
+	BYTE ws_color;
+};
+#endif

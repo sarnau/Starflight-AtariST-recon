@@ -16,7 +16,7 @@
  *   O2:08684  eco_assign_species_slot  choose zone and slot for a new species
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern WORD ngroup_a, ngroup_b, gsize_a, gsize_b, gnum_b, gnum_a;
 

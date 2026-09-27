@@ -6,7 +6,7 @@
  *   O2:08734  creature_species_record_clear  all numbers 0, every word field to its own "" string, the fields +3E to NULL
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 VOID creature_species_record_clear(s)
 struct species *s;
@@ -18,22 +18,22 @@ struct species *s;
 	s->sp_zone = 0;
 	s->sp_size = 0;
 	s->sp_niche = 0;
-	s->sp_0d = 0;
-	s->sp_0e = 0;
-	s->sp_10 = "";
-	s->sp_14 = "";
-	s->sp_0f = 0;
-	s->sp_18 = "";
-	s->sp_20 = 0;
-	s->sp_1c = "";
-	s->sp_21 = 0;
-	s->sp_22 = "";
-	s->sp_2e = 0;
-	s->sp_26 = "";
-	s->sp_2a = "";
+	s->sp_col_lo = 0;
+	s->sp_col_hi = 0;
+	s->sp_pattern = "";
+	s->sp_weapon = "";
+	s->sp_armed = 0;
+	s->sp_head = "";
+	s->sp_headn = 0;
+	s->sp_flight = "";
+	s->sp_flyclass = 0;
+	s->sp_limb = "";
+	s->sp_feet = 0;
+	s->sp_loco = "";
+	s->sp_flying = "";
 	s->sp_2f = 0;
 	s->sp_30 = 0;
-	s->sp_31 = 0;
+	s->sp_speed = 0;
 	s->sp_32 = 0;
 	s->sp_33 = 0;
 	s->sp_34 = 0;

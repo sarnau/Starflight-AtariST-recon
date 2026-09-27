@@ -18,7 +18,7 @@
  *   O2:058F6  creature_spawn_for_acre     spawn the creatures of every species living at the planet's latitude
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern struct oplan *curplanet;
 
@@ -131,21 +131,21 @@ struct species *s, *base;
 {
 	if (!s->sp_3c) {
 		if (!s->sp_30 && i) {
-			s->sp_10 = base->sp_10;
-			s->sp_22 = base->sp_22;
-			s->sp_2e = base->sp_2e;
-			s->sp_26 = base->sp_26;
-			s->sp_1c = base->sp_1c;
-			s->sp_21 = base->sp_21;
-			s->sp_2a = base->sp_2a;
-			s->sp_18 = base->sp_18;
-			s->sp_20 = base->sp_20;
-			s->sp_0e = base->sp_0e;
-			s->sp_0d = base->sp_0d;
-			s->sp_14 = base->sp_14;
-			s->sp_0f = base->sp_0f;
+			s->sp_pattern = base->sp_pattern;
+			s->sp_limb = base->sp_limb;
+			s->sp_feet = base->sp_feet;
+			s->sp_loco = base->sp_loco;
+			s->sp_flight = base->sp_flight;
+			s->sp_flyclass = base->sp_flyclass;
+			s->sp_flying = base->sp_flying;
+			s->sp_head = base->sp_head;
+			s->sp_headn = base->sp_headn;
+			s->sp_col_hi = base->sp_col_hi;
+			s->sp_col_lo = base->sp_col_lo;
+			s->sp_weapon = base->sp_weapon;
+			s->sp_armed = base->sp_armed;
 			s->sp_size = base->sp_size;
-			s->sp_31 = base->sp_31;
+			s->sp_speed = base->sp_speed;
 		}
 		creature_generate_all_fields(s);
 		s->sp_3c = -1;

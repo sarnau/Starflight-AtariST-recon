@@ -8,7 +8,7 @@
  *   O2:0C0BA  gen_feet_cilia          feet / cilia symmetry index of the limb word; no limbs = sessile   (Ghidra: creature_gen_feet_cilia)
  *   O2:0C164  pick_surface_pattern    a pattern word for the covering (patterned surface: none)          (creature_pick_surface_pattern)
  */
-#include "w20_creature.h"
+#include "creature.h"
 
 extern WORD rand2(), stricmp();
 extern BYTE pick_symmetry();

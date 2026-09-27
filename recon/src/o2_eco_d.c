@@ -12,7 +12,7 @@
  *   O2:08B7C  eco_generate_species          the species list (at most 0x4F): herbivore groups, a gap, carnivore groups
  */
 #include "sf.h"
-#include "w19_creature.h"
+#include "creature.h"
 
 extern WORD nspecies, ngroup_a, ngroup_b, gsize_a, gsize_b, gnum_b, gnum_a;
 

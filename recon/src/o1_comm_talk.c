@@ -48,8 +48,11 @@ BYTE cm_ann_b = 0;
 /* D:527C 1 bytes - set when the player fired */
 BYTE flag = 0;
 
-/* D:527D 2 bytes - set after a successful distress call */
+/* D:527D 1 bytes - set after a successful distress call */
 BYTE comm_flag_527d = 0;
+
+/* D:527E 1 bytes - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_range hiding the gap) */
+BYTE data_527e = 0;
 
 /* D:527F 1 bytes - conversation is over */
 BYTE comm_ended = 0;

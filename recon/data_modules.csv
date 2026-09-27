@@ -7,7 +7,6 @@ data_24ca,data_24ca.c,C,0xCA52,0xCA52,+x3 +S,-1
 data_25de,data_25de.c,C,0xCDDE,0xCDDE,+x3 +S,-1
 data_2938,data_2938.c,C,0x12CC6,0x12CC6,+x3 +S,-1
 data_2b38,data_2b38.c,C,1B152,1B152,+x3 +S,-1
-data_4b9d,data_4b9d.c,O1,0x698,0x698,+x3 +S,-1
 data_4f34,data_4f34.c,O1,0x1504,0x1504,+x3 +S,-1
 data_54bc,data_54bc.c,O1,0x851C,0x851C,+x3 +S,-1
 data_55b8,data_55b8.c,O1,0xDD56,0xDD56,+x3 +S,-1

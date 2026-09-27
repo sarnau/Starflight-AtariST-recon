@@ -14,6 +14,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:4B9D 1 bytes */
+BYTE scan_target_alive = 0;
+
 extern BYTE scan_target_alive;		/* D:4B9D */
 extern BYTE enc_shield_up;		/* D:527A */
 extern BYTE enc_weapons_armed;		/* D:527B */

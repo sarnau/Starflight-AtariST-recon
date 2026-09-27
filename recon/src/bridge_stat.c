@@ -18,10 +18,9 @@
  * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is day.hour-month-year.
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 extern UWORD cargo_used_volume_cur();			/* C:2FE6 used cargo (inventory 0) */
-extern WORD ship_get_fuel_burn();			/* ov1_0146c */
 
 WORD ship_damage_percent()
 {

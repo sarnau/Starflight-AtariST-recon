@@ -11,7 +11,7 @@
  * labels for the compiler to build a table, the seventh (case 12) is a guess (all unlisted values share the default body).
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 VOID bridge_enter_system_mode(prev)
 WORD prev;

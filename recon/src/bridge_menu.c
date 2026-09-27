@@ -14,7 +14,7 @@
  *                                      its items from ship mode and flags, redraw                              (bridge_menu_select)
  */
 #include "sf.h"
-#include "w11_bridge.h"
+#include "bridge.h"
 
 /* data moved here from the data-only modules of the relink */
 struct rec_1a90 { BYTE *s0; LONG v1; VOID (*f2)(); };
@@ -24,7 +24,6 @@ extern VOID bridge_station_doctor();
 extern VOID bridge_station_engineer();
 extern VOID bridge_station_navigator();
 extern VOID bridge_station_science();
-extern VOID bridge_cmd_bridge();
 extern VOID bridge_cmd_cargo();
 extern VOID bridge_cmd_disembark();
 extern VOID bridge_cmd_land();
@@ -217,17 +216,13 @@ BYTE comm_handler[4] = { 0, 0, 0, 0 };
 
 extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_comm, menu_doctor, menu_engineer;
 extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
-extern UBYTE gs_sub;			/* D:A1CD */
-extern BYTE panel_kind;			/* D:1066 */
 
-extern BYTE in_nebula, shields_up, weapons_armed, gs_shield_cond, gs_shield, laser_class, gs_missile;
-extern BYTE sens_off, comm_off, laser_off, miss_off, sens_off;
+extern BYTE sens_off, comm_off;
 extern WORD comm_c362, comm_c364;
 
-extern VOID fillrec(), DLItem(), dlgdraw(), bridge_set_menu_id();
-extern WORD cargo_hold_amount();
-extern BYTE ship_any_crew_injured(), ship_any_component_damaged();
-extern VOID bridge_menu_item_enable(), bridge_menu_item_pair(), bridge_menu_draw(), bridge_menu_select();
+extern VOID bridge_set_menu_id();
+extern BYTE ship_any_crew_injured();
+extern VOID bridge_menu_item_enable(), bridge_menu_item_pair(), bridge_menu_draw();
 
 VOID bridge_set_station_title(name, title)
 BYTE *name;

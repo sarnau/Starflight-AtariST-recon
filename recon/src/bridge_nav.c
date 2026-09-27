@@ -13,7 +13,7 @@
  *   C:098E4  bridge_pad_center, 098F2 bridge_cmd_cruise_toggle, 0992A bridge_mode_is_flight, 0994A bridge_request_options
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 VOID bridge_cmd_raise_shield()
 {

@@ -12,7 +12,7 @@
  *            092C8 bridge_log_click, 0932E bridge_log_key
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 BYTE bridge_get_sensor_target()
 {

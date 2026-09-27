@@ -12,7 +12,7 @@
  *                                        per-mode tick); returns 8 to leave the dialog (game over), else bridge_ret
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 VOID bridge_switch_mode(mode)
 WORD mode;

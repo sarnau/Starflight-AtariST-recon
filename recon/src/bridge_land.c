@@ -19,7 +19,7 @@
  * a no-argument getter (planet_get_gravity_raw, planet_get_word6) called between the pushes belongs to the outer call.
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 VOID bridge_black_egg_blast()
 {

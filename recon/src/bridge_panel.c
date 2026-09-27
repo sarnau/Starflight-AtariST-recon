@@ -16,7 +16,7 @@
  * those of bridge_load_alien_race.  flash_shown (D:124C) lives in bridge_land.
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 VOID planet_artifact_flash()
 {

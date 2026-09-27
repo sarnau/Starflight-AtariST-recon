@@ -6,7 +6,7 @@
  *   C:0B494  bridge_init                    set the mode (gs_sub), last_mode and side panel from the state we come from; titles; refresh flags; enter the mode
  */
 #include "sf.h"
-#include "w10_ext.h"
+#include "bridge.h"
 
 VOID bridge_init(prev)
 WORD prev;

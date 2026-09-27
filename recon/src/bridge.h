@@ -1,12 +1,13 @@
 /*
- * w10_ext.h - externals shared by the w10 modules (the Bridge: command handlers, status panel, mode switching; C:0x8B30..0xB7C6):
- * functions of other modules, a4 stubs, overlay entries (ov1_XXXXX = entry at O01.OVL+0xXXXXX) and the global variables.
+ * bridge.h - the Bridge (command handlers, command menus, status panel, mode switching; C:0x8B30..0xB7C6): the functions of
+ * other modules it calls, the overlay entries, its global variables and the command menu records.  Merged from the headers of
+ * the two workers who reconstructed it: w10 (w10_ext.h) and w11 (the command menus, w11_bridge.h).
  * Data offsets are data-hunk offsets (D:xxxx = 0x7FFE + a4 displacement).  Return types are what the callers show (tst.b / tst.w /
  * move.l after the call).  Functions still called by their stub names (game_XXXXX = C:0xXXXXX, unclassified) are documented in
  * recon/notes/w10.md.  Other workers' names for the same globals are given in recon/notes/w10_data.csv.
  */
-#ifndef W10_EXT_H
-#define W10_EXT_H
+#ifndef BRIDGE_H
+#define BRIDGE_H
 #include "sf.h"
 #include "gs.h"			/* the saved-game block and the globals inside it */
 
@@ -57,6 +58,23 @@ extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hype
 extern VOID comm_reset_state(), hyper_show_map(), hyper_view_origin(), hyper_step_check(), hyper_travel_step(), land_starfield(), rotstep(), setmap(), leavesurf();
 extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
 extern VOID sysinit_o1(), sysdraw(), systick();
+
+/* ---------------------------------------------------------------- the command menus
+ * A menu is { BYTE count; BYTE pad; struct menurec *rec; } (6 bytes, D:1B1A ...); its records are 12 bytes:
+ * +0 text (LONG ptr), +4 key (BYTE), +6 state (WORD: 0 active, 2 greyed, -1 hidden), +8 callback (LONG ptr).
+ * (analysis/tables/menu_command_records.csv lists the records.) */
+struct menurec {
+	BYTE	*mr_text;		/* +0  */
+	BYTE	mr_key;			/* +4  */
+	BYTE	mr_pad;			/* +5  */
+	WORD	mr_state;		/* +6  */
+	WORD	(*mr_call)();		/* +8  */
+};
+struct menu {
+	BYTE	mn_count;		/* +0  */
+	BYTE	mn_pad;			/* +1  */
+	struct menurec *mn_rec;		/* +2  */
+};
 
 /* ---------------------------------------------------------------- globals: Bridge state */
 extern BYTE flash_state;		/* D:1060 artifact flash phase */

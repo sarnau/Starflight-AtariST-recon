@@ -21,10 +21,10 @@ extern BYTE marker_color;		/* D:A17C */
 
 extern WORD box_x, box_y;		/* D:9148 914A (defined in o2_terr_cell) */
 
-extern BYTE planet_cell_out_of_view(), planet_pixel_to_view_cell(), getshow(), tv_is_targeting_mode();
+extern BYTE planet_cell_out_of_view(), planet_pixel_to_view_cell(), scrback(), tv_is_targeting_mode();
 extern VOID planet_map_to_view(), planet_view_to_map(), planet_draw_view_rect(), tv_draw_center_marker();
 extern VOID scrcopy(), scrflip(), setshow(), scalexy(), fillrec();
-extern VOID gfx_draw_object_icon(), ov2_03a7c();
+extern VOID gfx_draw_object_icon(), tv_cursor_get_cell();
 extern VOID tv_update_cursor_box(), gfx_draw_cursor_box();
 
 VOID planet_redraw_cell_at(x, y)
@@ -42,7 +42,7 @@ WORD x, y;
 
 	if (!planet_cell_out_of_view(x, y)) {
 		planet_map_to_view(x, y, &vx, &vy);
-		shown = getshow();
+		shown = scrback();
 		scrcopy();
 		setshow(0);
 		planet_draw_view_rect(vx, vy, x, y);
@@ -55,7 +55,7 @@ WORD x, y;
 		}
 		scrflip();
 		if (tv_is_targeting_mode()) {
-			ov2_03a7c(&cx, &cy);
+			tv_cursor_get_cell(&cx, &cy);
 			px = cx;
 			py = cy;
 			planet_pixel_to_view_cell(&px, &py);

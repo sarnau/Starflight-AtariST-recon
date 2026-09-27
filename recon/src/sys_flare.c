@@ -17,8 +17,8 @@ extern UBYTE clock_hour;	/* D:AD23 (printed as the day/time part of the date) */
 
 extern BYTE scrback();
 extern LONG timrd();
-extern VOID setshow(), gfx_fill_main_area(), panelfill(), game_set_var_1066(), txt_printf(), game_date_decode();
-extern VOID txt_more_prompt(), game_set_over_reason();
+extern VOID setshow(), mainview_fill(), panelfill(), game_set_var_1066(), tw_printf(), date_decode();
+extern VOID tw_more(), over_set();
 extern BYTE *game_state_ptr();
 
 VOID sys_flare_flash()
@@ -53,7 +53,7 @@ VOID sys_flare_flash()
 				colour = 1;
 				break;
 			}
-			gfx_fill_main_area(colour);
+			mainview_fill(colour);
 			while (timrd() < t + 5)
 				;
 			t = timrd();
@@ -67,14 +67,14 @@ VOID sys_star_flare_kills_ship()
 	WORD x, y, z;
 
 	sys_flare_flash();
-	gfx_fill_main_area(0);
+	mainview_fill(0);
 	panelfill(0);
 	if (gs_sub == 2 || gs_sub == 4)
 		game_set_var_1066(6);
-	txt_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
-	game_date_decode(-1, &x, &y, &z);
-	txt_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
-	txt_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(0x10));
-	txt_more_prompt();
-	game_set_over_reason(1);
+	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
+	date_decode(-1, &x, &y, &z);
+	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
+	tw_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(0x10));
+	tw_more();
+	over_set(1);
 }

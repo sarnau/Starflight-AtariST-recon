@@ -21,7 +21,7 @@ struct pt {
 extern WORD clipbot;		/* D:C374 */
 
 extern VOID scalexy(), drwline();
-extern WORD max16(), min16();
+extern WORD max(), min();
 extern VOID gfx_edge_trace();
 extern WORD gfx_fill_scanlines();
 
@@ -108,7 +108,7 @@ WORD color;
 		p3 = &pt[i3];
 		if (t0 == t1) {
 			if (t2 == t1) {
-				drwline(t0, min16(min16(x0, x1), min16(x2, x3)), t0, max16(max16(x0, x1), max16(x2, x3)), color);
+				drwline(t0, min(min(x0, x1), min(x2, x3)), t0, max(max(x0, x1), max(x2, x3)), color);
 			} else {
 				gfx_edge_trace(-1, left, p0, p3, -1);
 				gfx_edge_trace(0, right, p1, p2, -1);

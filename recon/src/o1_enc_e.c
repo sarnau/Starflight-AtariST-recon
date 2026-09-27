@@ -18,11 +18,11 @@ extern struct enctype enctypes[];	/* D:BDCC */
 extern struct eslot aliens[];		/* D:D0AA */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD nalien;			/* D:D35A */
-extern WORD enc_to_spawn;		/* D:5274 */
+extern WORD comm_d5274;		/* D:5274 */
 extern WORD saved_mode;			/* D:9DEE */
 extern UBYTE gs_sub;			/* D:A1CD */
 extern BYTE in_nebula;			/* D:AD36 */
-extern VOID bonk(), kbtime(), scrcopy(), setshow(), scrflip(), game_01468(), game_004e4();
+extern VOID bonk(), kbtime(), scrcopy(), setshow(), scrflip(), mainview_fill(), bridgedirty_set();
 extern VOID comm_init_encounter(), enc_init_combat();
 extern WORD enc_ship_count(), rand();
 extern LONG timrd();
@@ -111,15 +111,15 @@ VOID enc_begin()
 	bonk();
 	scrcopy();
 	setshow(0);
-	game_01468(in_nebula ? 5 : 0);
+	mainview_fill(in_nebula ? 5 : 0);
 	scrflip();
 	setshow(-1);
-	game_004e4();
+	bridgedirty_set();
 	enc_save_mode(gs_sub);
 	gs_sub = 6;
 	enc_size_class_range(&min, &max);
 	nalien = enc_ship_count();
-	enc_to_spawn = nalien;
+	comm_d5274 = nalien;
 	aliens[0].es_x = 0;
 	aliens[0].es_y = 0;
 	comm_init_encounter();

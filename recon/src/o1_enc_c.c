@@ -31,8 +31,8 @@ extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
 extern BYTE enc_visible;		/* D:AD22 */
 extern VOID msg_printf(), enc_begin(), game_0a40e(), scrcopy(), enc_print_motion_detected();
-extern WORD enc_get_race(), rand(), abs16();
-extern WORD game_08f60();
+extern WORD enc_get_race(), rand(), abs();
+extern WORD crew_sci_skill_high();
 extern BYTE enc_fixed_row_orbit_match();
 
 VOID enc_set_move_delay(n)
@@ -98,7 +98,7 @@ BYTE fast;
 				b = (p->ei_flags & 0xe0) >> 5;
 				v = b - tb;
 				u = a - ta;
-				if (game_08f60())
+				if (crew_sci_skill_high())
 					enc_print_motion_detected(u, -v);
 				scrcopy();
 				if (a < ta) {
@@ -132,13 +132,13 @@ BYTE fast;
 				x8 = p->ei_x << 3;
 				u = y8 - (py << 3) + a - ta;
 				v = x8 - (px << 3) + b - tb;
-				if (abs16(u) > 0x40 || abs16(v) > 0x40) {
+				if (abs(u) > 0x40 || abs(v) > 0x40) {
 					if (!enc_visible)
 						continue;
 					if (enc_get_race() != 15)
 						continue;
 				}
-				if (abs16(u) <= 0x40 && abs16(v) <= 0x40 && game_08f60())
+				if (abs(u) <= 0x40 && abs(v) <= 0x40 && crew_sci_skill_high())
 					enc_print_motion_detected(u / 8, v / 8);
 				if (fast || enc_get_race() == 15) {
 					mva = -u * 4 / 5;
@@ -147,9 +147,9 @@ BYTE fast;
 					mva = -u / 2;
 					mvb = -v / 2;
 				}
-				if (abs16(u + mva) < 8)
+				if (abs(u + mva) < 8)
 					mva = -u;
-				if (abs16(v + mvb) < 8)
+				if (abs(v + mvb) < 8)
 					mvb = -v;
 				y8 = y8 + a + mva;
 				x8 = x8 + b + mvb;

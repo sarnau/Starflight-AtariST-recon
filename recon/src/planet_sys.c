@@ -33,18 +33,18 @@ extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of t
 extern WORD star_word_a1b0;		/* D:A1B0 */
 extern UBYTE gsdata[];		/* D:A1CC */
 
-extern WORD min16(), max16(), rand();
+extern WORD min(), max(), rand();
 extern WORD cargo_hold_amount();
-extern VOID tv_get_pos(), txt_printf(), TPallette();
-extern BYTE game_state_is_planet(), bridge_is_underway(), crew_fill_vacant_posts(), ov2_02a80();
-extern VOID ov1_01486(), ov1_03dbe(), ov1_03914(), ov2_0c820(), ov2_0c914(), bridge_refresh_nav_menu2();
+extern VOID tv_get_pos(), tw_printf(), TPallette();
+extern BYTE isplanet(), underway(), crew_fill_vacant_posts(), weather_is_calm();
+extern VOID ship_burn_fuel(), ship_heal_tick(), ship_repair_tick(), crew_heal_tick(), crew_check_all_dead(), bridge_refresh_nav_menu2();
 
 WORD planet_lat_zone()
 {
 	WORD span, n, z, a, b, step, t;
 
 	tv_get_pos(&a, &b);
-	a = max16(0, min16(a, 0x480));
+	a = max(0, min(a, 0x480));
 	span = curplanet->pr_zone2 - curplanet->pr_zone1 + 1;
 	step = 0x480 / span;
 	if (a < 0x240) {
@@ -52,41 +52,41 @@ WORD planet_lat_zone()
 		if (t <= 0)
 			return 0;
 		n = t / step + 1;
-		z = min16(span, n * 2 - 1);
+		z = min(span, n * 2 - 1);
 	} else {
 		t = a - 0x240 - (step >> 1);
 		if (t <= 0)
 			return 0;
 		n = t / step + 1;
-		z = min16(span, n * 2);
+		z = min(span, n * 2);
 	}
 	return z;
 }
 
 VOID ship_fuel_tick()
 {
-	if (!game_state_is_planet()) {
-		if (bridge_is_underway()) {
+	if (!isplanet()) {
+		if (underway()) {
 			if (shields_up) {
 				if (cargo_hold_amount(1, 6))
-					ov1_01486(1);
+					ship_burn_fuel(1);
 				else {
-					txt_printf("You are Out of Fuel!  The Shields have Gone Down!!\n");
+					tw_printf("You are Out of Fuel!  The Shields have Gone Down!!\n");
 					shields_up = 0;
 					bridge_refresh_nav_menu2();
 				}
 			}
 			if (fuel_counter++ >= 7) {
 				fuel_counter = 0;
-				ov1_03dbe();
+				ship_heal_tick();
 			}
-			ov1_03914();
+			ship_repair_tick();
 		}
 	} else {
-		if (ov2_02a80()) {
+		if (weather_is_calm()) {
 			if (!crew_fill_vacant_posts())
-				ov2_0c820();
-			ov2_0c914();
+				crew_heal_tick();
+			crew_check_all_dead();
 		}
 	}
 }
@@ -157,7 +157,7 @@ VOID planet_print_gravity()
 {
 	WORD g, frac;
 
-	txt_printf("GRAVITY: ");
+	tw_printf("GRAVITY: ");
 	if (gsdata[sci_slot + 0x31] > rand(200)) {
 		if (curplanet->pr_grav > 0x320) {
 			g = curplanet->pr_grav - 0x320;
@@ -167,9 +167,9 @@ VOID planet_print_gravity()
 			g = curplanet->pr_grav;
 		frac = g % 100;
 		g /= 100;
-		txt_printf("%d.%d G\n", g, frac);
+		tw_printf("%d.%d G\n", g, frac);
 	} else
-		txt_printf("Not Certain\n");
+		tw_printf("Not Certain\n");
 }
 
 VOID sys_set_star_palette()

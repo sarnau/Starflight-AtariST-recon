@@ -10,7 +10,7 @@
  */
 #include "sf.h"
 
-extern WORD max16(), abs16();
+extern WORD max(), abs();
 extern LONG sin_deg();
 extern LONG sintab[];		/* D:57DA sine of 0..90 degrees */
 
@@ -20,9 +20,9 @@ WORD a;
 	WORD i;
 	BYTE pos;
 
-	a = max16(0, a);
+	a = max(0, a);
 	pos = (a < 180) ? 1 : 0;
-	i = 90 - abs16(90 - a % 180);
+	i = 90 - abs(90 - a % 180);
 	return pos ? sintab[i] : -sintab[i];
 }
 
@@ -46,7 +46,7 @@ WORD x0, y0, x1, y1;
 	if (!dy && !dx)
 		r = 0;
 	else
-		r = (dx << 9) / (abs16(dx) + abs16(dy));
+		r = (dx << 9) / (abs(dx) + abs(dy));
 	if (dy < 0)
 		r = 0x400 - r;
 	else if (dx < 0)

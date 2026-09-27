@@ -12,7 +12,7 @@
  */
 #include "w20_creature.h"
 
-extern WORD rand(), rand2(), streqi();
+extern WORD rand(), rand2(), stricmp();
 extern BYTE niche_test();
 extern VOID roll_flyer();
 
@@ -90,7 +90,7 @@ char *shape;
 	BYTE roll;
 
 	roll = rand2(100);
-	if (streqi(shape, " bilateral")) {
+	if (stricmp(shape, " bilateral")) {
 		if (roll < 20)
 			return "";
 		if (roll < 60)
@@ -100,7 +100,7 @@ char *shape;
 		if (roll < 95)
 			return " pseudopod";
 		return " cilia";
-	}	 else if (streqi(shape, " radial")) {
+	}	 else if (stricmp(shape, " radial")) {
 		if (roll < 5)
 			return "";
 		if (roll < 35)
@@ -110,7 +110,7 @@ char *shape;
 		if (roll < 95)
 			return " pseudopod";
 		return " cilia";
-	}	 else if (streqi(shape, " spherical")) {
+	}	 else if (stricmp(shape, " spherical")) {
 		if (roll < 40)
 			return "";
 		if (roll < 45)
@@ -120,7 +120,7 @@ char *shape;
 		if (roll < 80)
 			return " pseudopod";
 		return " cilia";
-	}	 else if (streqi(shape, " amorphous")) {
+	}	 else if (stricmp(shape, " amorphous")) {
 		if (roll < 20)
 			return "";
 		if (roll < 25)
@@ -130,7 +130,7 @@ char *shape;
 		if (roll < 70)
 			return " pseudopod";
 		return " cilia";
-	}	 else if (streqi(shape, " irregular")) {
+	}	 else if (stricmp(shape, " irregular")) {
 		if (roll < 20)
 			return "";
 		if (roll < 25)
@@ -148,7 +148,7 @@ struct species *sp;
 {
 	if (!niche_test(sp->sp_niche))
 		sp->sp_limb = pick_limb(sp->sp_shape);
-	else if (streqi(sp->sp_loco, " mobile")) {
+	else if (stricmp(sp->sp_loco, " mobile")) {
 		if (rand2(100) < 35) {
 			sp->sp_loco = " sessile";
 			sp->sp_speed = 0;

@@ -13,7 +13,7 @@
 #include "w20_creature.h"
 
 extern struct wplanet *curplanet;
-extern WORD rand2(), streqi(), min();
+extern WORD rand2(), stricmp(), min();
 extern BYTE niche_test();
 extern VOID Error();
 
@@ -126,23 +126,23 @@ struct species *sp;
 {
 	BYTE g;
 
-	if (streqi(sp->sp_limb, " tentacle")) {
+	if (stricmp(sp->sp_limb, " tentacle")) {
 		sp->sp_speed = 4;
 		sp->sp_loco = " crawling";
-	} else if (streqi(sp->sp_limb, " pseudopod")) {
+	} else if (stricmp(sp->sp_limb, " pseudopod")) {
 		sp->sp_speed = 1;
 		sp->sp_loco = " oozing";
-	} else if (streqi(sp->sp_limb, " cilia")) {
+	} else if (stricmp(sp->sp_limb, " cilia")) {
 		sp->sp_speed = 2;
 		sp->sp_loco = " creeping";
-	} else if (streqi(sp->sp_limb, " leg")) {
+	} else if (stricmp(sp->sp_limb, " leg")) {
 		g = min(curplanet->wp_temp / 100, 5) + 1;
 		pick_gait(sp, g);
 	} else if (!*sp->sp_limb) {
-		if (streqi(sp->sp_shape, " spherical")) {
+		if (stricmp(sp->sp_shape, " spherical")) {
 			sp->sp_speed = 5;
 			sp->sp_loco = " rolling";
-		} else if (streqi(sp->sp_shape, " bilateral")) {
+		} else if (stricmp(sp->sp_shape, " bilateral")) {
 			sp->sp_speed = 3;
 			sp->sp_loco = " slithering";
 		} else {
@@ -156,10 +156,10 @@ VOID pick_roll_style(sp)
 struct species *sp;
 {
 	if (!sp->sp_feet) {
-		if (streqi(sp->sp_shape, " spherical")) {
+		if (stricmp(sp->sp_shape, " spherical")) {
 			sp->sp_speed = 5;
 			sp->sp_loco = " rolling";
-		} else if (streqi(sp->sp_shape, " bilateral")) {
+		} else if (stricmp(sp->sp_shape, " bilateral")) {
 			sp->sp_speed = 3;
 			sp->sp_loco = " slithering";
 		} else {
@@ -173,7 +173,7 @@ struct species *sp;
 VOID set_mobile_sessile(sp)
 struct species *sp;
 {
-	if (streqi(sp->sp_loco, " mobile")) {
+	if (stricmp(sp->sp_loco, " mobile")) {
 		sp->sp_speed = 4;
 		sp->sp_loco = " crawling";
 	} else {

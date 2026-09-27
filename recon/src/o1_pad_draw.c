@@ -15,7 +15,7 @@
 
 extern BYTE (*notepad)[39];	/* D:A0C6 */
 
-extern VOID fillrec(), prntat(), scrscroll();
+extern VOID fillrec(), prntat(), scrlrec();
 extern LONG timrd();
 
 VOID paddraw()
@@ -44,10 +44,10 @@ WORD row, d;
 	row += d;
 	if (row < 0 || row >= 6) {
 		if (row < 0) {
-			scrscroll(0x2efa, 0x1f44, 0x2f12, 0x1fdc, 0xf9c, 0, 1);
+			scrlrec(0x2efa, 0x1f44, 0x2f12, 0x1fdc, 0xf9c, 0, 1);
 			row = 0;
 		} else {
-			scrscroll(0x2efa, 0x1f44, 0x2f12, 0x1fdc, 0xfa4, 0, 1);
+			scrlrec(0x2efa, 0x1f44, 0x2f12, 0x1fdc, 0xfa4, 0, 1);
 			row = 5;
 		}
 	}

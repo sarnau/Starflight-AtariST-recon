@@ -10,14 +10,14 @@
  */
 #include "w20_creature.h"
 
-extern WORD rand2(), streqi();
+extern WORD rand2(), stricmp();
 extern BYTE pick_symmetry();
 
 VOID gen_feet_cilia(sp)
 struct species *sp;
 {
 	if (*sp->sp_limb) {
-		if (!streqi(" feet", sp->sp_limb) && !streqi(" cilia", sp->sp_limb))
+		if (!stricmp(" feet", sp->sp_limb) && !stricmp(" cilia", sp->sp_limb))
 			sp->sp_feet = pick_symmetry(sp->sp_shape);
 		else
 			sp->sp_feet = -1;
@@ -86,23 +86,23 @@ char *exoskel_pat[] = {
 VOID pick_surface_pattern(sp)
 struct species *sp;
 {
-	if (streqi(sp->sp_cover, " patterned surface")) {
+	if (stricmp(sp->sp_cover, " patterned surface")) {
 		sp->sp_pattern = "";
-	} else if (streqi(sp->sp_cover, " exoskeleton")) {
+	} else if (stricmp(sp->sp_cover, " exoskeleton")) {
 		sp->sp_pattern = exoskel_pat[rand2(20)];
-	} else if (streqi(sp->sp_cover, " armor")) {
+	} else if (stricmp(sp->sp_cover, " armor")) {
 		sp->sp_pattern = armor_pat[rand2(21)];
-	} else if (streqi(sp->sp_cover, " scales")) {
+	} else if (stricmp(sp->sp_cover, " scales")) {
 		sp->sp_pattern = scales_pat[rand2(29)];
-	} else if (streqi(sp->sp_cover, " feathered surface")) {
+	} else if (stricmp(sp->sp_cover, " feathered surface")) {
 		sp->sp_pattern = feather_pat[rand2(13)];
-	} else if (streqi(sp->sp_cover, " fur")) {
+	} else if (stricmp(sp->sp_cover, " fur")) {
 		sp->sp_pattern = fur_pat[rand2(11)];
-	} else if (streqi(sp->sp_cover, " hair")) {
+	} else if (stricmp(sp->sp_cover, " hair")) {
 		sp->sp_pattern = hair_pat[rand2(12)];
-	} else if (streqi(sp->sp_cover, " skin")) {
+	} else if (stricmp(sp->sp_cover, " skin")) {
 		sp->sp_pattern = skin_pat[rand2(32)];
-	} else if (streqi(sp->sp_cover, " surface")) {
+	} else if (stricmp(sp->sp_cover, " surface")) {
 		sp->sp_pattern = surface_pat[rand2(39)];
 	}
 }

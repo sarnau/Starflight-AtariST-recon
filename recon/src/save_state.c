@@ -21,8 +21,8 @@
 
 extern UBYTE gsdata[];	/* D:A1CC, 0x1C00 bytes */
 
-extern WORD Fread(), Fwrite(), min16(), max16();
-extern VOID memset(), movmem(), sprintf(), strcpy(), fileproc();
+extern WORD Fread(), Fwrite(), min(), max16();
+extern VOID memset(), memmove_src2dest(), sprintf(), strcpy(), fileproc();
 
 VOID save_clear_state()
 {
@@ -79,7 +79,7 @@ VOID game_state_set_string(off, max, s)
 WORD off, max;
 BYTE *s;
 {
-	movmem(s, gsdata + off, max);
+	memmove_src2dest(s, gsdata + off, max);
 	gsdata[off + max - 1] = 0;
 }
 
@@ -136,5 +136,5 @@ VOID game_state_byte_add(off, delta)
 WORD off, delta;
 {
 	delta += gsdata[off] & 0xff;
-	gsdata[off] = min16(0xff, max16(0, delta));
+	gsdata[off] = min(0xff, max16(0, delta));
 }

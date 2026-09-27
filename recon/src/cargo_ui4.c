@@ -42,7 +42,7 @@ extern VOID cargo_select(), cargo_get_cursor(), cargo_set_cursor(), cargo_ui_nex
 extern VOID trade_sync_depot_stock(), cargo_ui_draw_row(), cargo_ui_click(), trade_show_balance(), cargo_ui_unhilite();
 extern VOID txtfgbg(), txtpos(), txtprnt(), fillrec(), DLItem();
 extern BYTE cargo_next(), cargo_has_more(), cargo_cur_type(), cargo_cur_item();
-extern WORD gsbit();
+extern WORD game_state_bit_test();
 
 VOID cargo_ui_draw_buttons();
 
@@ -172,7 +172,7 @@ VOID cargo_ui_draw_buttons()
 			DLItem(5, 0x20, 'd');
 		}
 	}
-	if (cargo_cur_type() >= 3 || (cargo_cur_type() == 2 && gsbit(0x55b, cargo_cur_item())))
+	if (cargo_cur_type() >= 3 || (cargo_cur_type() == 2 && game_state_bit_test(0x55b, cargo_cur_item())))
 		DLItem(6, 0x18);
 	else
 		DLItem(6, 0x10);

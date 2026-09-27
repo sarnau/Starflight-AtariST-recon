@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 
-extern VOID land_patch(), land_poly();
-extern BYTE game_010c6();
+extern VOID land_patch(), gfx_fill_quad_v();
+extern BYTE check_abort();
 extern UBYTE land_tab9[9][9];	/* D:575C 9 x 9 projected corner table */
 extern UBYTE land_row9[];	/* D:57AD 9 projected row positions */
 
@@ -29,11 +29,11 @@ WORD flags, row, col;
 	if (flags & 1) {
 		if (flags & 2) {
 			for (i = 0; i < 8; i++) {
-				if (game_010c6(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					land_poly(ra[0] / div + 0x1f64, rb[0] / div + 0x1f68,
+					gfx_fill_quad_v(ra[0] / div + 0x1f64, rb[0] / div + 0x1f68,
 					    ra[0] / div + 0x1f64, rb[1] / div + 0x1f68,
 					    ra[1] / div + 0x1f64, rb[10] / div + 0x1f68,
 					    ra[1] / div + 0x1f64, rb[9] / div + 0x1f68, *rc++);
@@ -43,11 +43,11 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < 8; i++) {
-				if (game_010c6(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					land_poly(0x1f64 - ra[0] / div, rb[0] / div + 0x1f68,
+					gfx_fill_quad_v(0x1f64 - ra[0] / div, rb[0] / div + 0x1f68,
 					    0x1f64 - ra[1] / div, rb[9] / div + 0x1f68,
 					    0x1f64 - ra[1] / div, rb[10] / div + 0x1f68,
 					    0x1f64 - ra[0] / div, rb[1] / div + 0x1f68, *rc++);
@@ -59,11 +59,11 @@ WORD flags, row, col;
 	} else {
 		if (flags & 2) {
 			for (i = 0; i < 8; i++) {
-				if (game_010c6(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					land_poly(ra[0] / div + 0x1f64, 0x1f68 - rb[0] / div,
+					gfx_fill_quad_v(ra[0] / div + 0x1f64, 0x1f68 - rb[0] / div,
 					    ra[1] / div + 0x1f64, 0x1f68 - rb[9] / div,
 					    ra[1] / div + 0x1f64, 0x1f68 - rb[10] / div,
 					    ra[0] / div + 0x1f64, 0x1f68 - rb[1] / div, *rc++);
@@ -73,11 +73,11 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < 8; i++) {
-				if (game_010c6(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					land_poly(0x1f64 - ra[0] / div, 0x1f68 - rb[0] / div,
+					gfx_fill_quad_v(0x1f64 - ra[0] / div, 0x1f68 - rb[0] / div,
 					    0x1f64 - ra[0] / div, 0x1f68 - rb[1] / div,
 					    0x1f64 - ra[1] / div, 0x1f68 - rb[10] / div,
 					    0x1f64 - ra[1] / div, 0x1f68 - rb[9] / div, *rc++);

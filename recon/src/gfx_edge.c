@@ -12,7 +12,7 @@
  */
 #include "sf.h"
 
-extern WORD abs16();
+extern WORD abs();
 
 VOID gfx_edge_trace(side, span, p1, p2, first)
 BYTE side;
@@ -48,8 +48,8 @@ BYTE first;
 		for (i = 1; i <= n; i++)
 			span[i] = *p1;
 	} else {
-		dx = abs16(dx);
-		dy = abs16(dy);
+		dx = abs(dx);
+		dy = abs(dy);
 		if (dy >= dx) {
 			if (p1[1] < p2[1]) {
 				y0 = p1[1];

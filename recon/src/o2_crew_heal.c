@@ -25,9 +25,9 @@ extern WORD heal_rate;			/* D:A176 */
 WORD injured[7] = { -1, -1, -1, -1, -1, -1 };	/* D:910A; the seventh word (D:9116) is 0 and never used */
 
 extern WORD rand(), max();
-extern BYTE *game_06d08();
+extern BYTE *game_state_ptr();
 extern WORD crew_draw_vitality_value();
-extern VOID game_02142(), msg(), game_over();
+extern VOID tw_reset_line_count(), tw_printf(), over_set();
 
 WORD crew_random_slot_offset()
 {
@@ -82,8 +82,8 @@ BYTE crew_all_full_health()
 VOID crew_print_healed(slot)
 WORD slot;
 {
-	game_02142();
-	msg("%s is healed.\n", game_06d08(slot + 0x22));
+	tw_reset_line_count();
+	tw_printf("%s is healed.\n", game_state_ptr(slot + 0x22));
 }
 
 VOID crew_heal_tick()
@@ -133,8 +133,8 @@ VOID crew_check_all_dead()
 		y += 4;
 	} while (i <= 5);
 	if (dead) {
-		msg("Crew Deceased!\n");
-		game_over(3);
+		tw_printf("Crew Deceased!\n");
+		over_set(3);
 	}
 }
 

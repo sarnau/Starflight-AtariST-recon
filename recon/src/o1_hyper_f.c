@@ -11,13 +11,13 @@
 #include "sf.h"
 #include "w16_hyper.h"
 
-extern WORD rnd(), max16(), abs16();
-extern UWORD sqrt32();
+extern WORD rand(), max16(), abs();
+extern UWORD lib_isqrt_long();
 extern BYTE hyper_star_reached(), hyper_flux_entered(), hyper_in_nebula();
 extern WORD hyper_move_ship();
 extern VOID hyper_view_origin();
-extern VOID game_06dd0(), game_0a950(), Tmouse(), scrcopy(), gfx_e6a4(), gfx_warp_effect(), game_0a966(), game_000f8();
-extern VOID game_02142(), msg_printf(), game_09422(), game_09454(), game_093fe();
+extern VOID game_state_bit_set(), bridge_disable_cruise_btn(), Tmouse(), scrcopy(), streakview(), warpfx(), bridge_enable_cruise_btn(), hidecoords();
+extern VOID tw_reset_line_count(), tw_printf(), bridge_shields_drop_magnetic(), bridge_refresh_nav_menu2(), bridge_refresh_nav_menu();
 extern BYTE gsdata[];		/* D:A1CC game state */
 extern WORD crew_nav;		/* D:A418 */
 extern BYTE gs_sub;		/* D:A1CD */
@@ -45,9 +45,9 @@ BYTE hyper_star_reached()
 			continue;
 		if ((WORD) q->st_y - 1 > (WORD) hy_cy)
 			continue;
-		dx = abs16((q->st_x - hy_cx) * 0x1c + 0xe - hy_sx);
-		dy = abs16((q->st_y - hy_cy) * 0x1c + 0xe - hy_sy);
-		if (sqrt32(dx * dx + dy * dy) < 12)
+		dx = abs((q->st_x - hy_cx) * 0x1c + 0xe - hy_sx);
+		dy = abs((q->st_y - hy_cy) * 0x1c + 0xe - hy_sy);
+		if (lib_isqrt_long(dx * dx + dy * dy) < 12)
 			return -1;
 	}
 	return 0;
@@ -73,12 +73,12 @@ BYTE hyper_flux_entered()
 			continue;
 		if ((WORD) p->fx_y1 - 1 > (WORD) hy_cy)
 			continue;
-		dx = abs16((p->fx_x1 - hy_cx) * 0x1c + 0xe - hy_sx);
-		dy = abs16((p->fx_y1 - hy_cy) * 0x1c + 0xe - hy_sy);
+		dx = abs((p->fx_x1 - hy_cx) * 0x1c + 0xe - hy_sx);
+		dy = abs((p->fx_y1 - hy_cy) * 0x1c + 0xe - hy_sy);
 		if (dx <= 11 && dy <= 11) {
 			gal_y = p->fx_y2;
 			gal_x = p->fx_x2;
-			game_06dd0(0x1202, i);
+			game_state_bit_set(0x1202, i);
 			return -1;
 		}
 	}
@@ -93,22 +93,22 @@ WORD dir;
 	r = hyper_move_ship(dir - 8);
 	switch (r) {
 	case 2:
-		game_0a950();
+		bridge_disable_cruise_btn();
 		Tmouse(0, 3);
 		scrcopy();
-		gfx_e6a4();
-		gfx_warp_effect();
-		game_0a966();
+		streakview();
+		warpfx();
+		bridge_enable_cruise_btn();
 		hyper_view_origin();
-		game_000f8(((UBYTE) gsdata[crew_nav + 0x32] >> 1) <= rnd(100) ? 1 : 0);
+		hidecoords(((UBYTE) gsdata[crew_nav + 0x32] >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case 1:
-		game_02142();
-		msg_printf("Commencing System Penetration...\n");
+		tw_reset_line_count();
+		tw_printf("Commencing System Penetration...\n");
 		scrcopy();
 		gs_sub = 2;
 		if (gal_y == 0x7d && gal_x == 0x64)
-			game_000f8(0);
+			hidecoords(0);
 		break;
 	}
 	sh_in_nebula = hyper_in_nebula();
@@ -116,10 +116,10 @@ WORD dir;
 		hy_prev_neb = sh_in_nebula;
 		if (hy_prev_neb) {
 			if (shields_up)
-				game_09422();
+				bridge_shields_drop_magnetic();
 			else
-				game_09454();
+				bridge_refresh_nav_menu2();
 		} else
-			game_093fe();
+			bridge_refresh_nav_menu();
 	}
 }

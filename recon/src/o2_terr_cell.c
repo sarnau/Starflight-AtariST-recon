@@ -38,7 +38,7 @@ WORD box_x = -1;			/* D:9148 view cell of the cursor box drawn last, -1 = none (
 WORD box_y = -1;			/* D:914A */
 
 extern WORD terrainat();
-extern VOID unscalexy();
+extern VOID unscale();
 
 BYTE planet_cell_is_land(x, y)
 WORD x, y;
@@ -109,7 +109,7 @@ WORD *vx, *vy;
 BYTE planet_pixel_to_view_cell(px, py)
 WORD *px, *py;
 {
-	unscalexy(0x1f46, 0x1f44, *px, *py, px, py);
+	unscale(0x1f46, 0x1f44, *px, *py, px, py);
 	*px = *px / cellsize[viewmode][0];
 	*py = *py / cellsize[viewmode][1];
 	if (*px >= 0 && *px < viewdim[viewmode][0] && *py >= 0 && *py < viewdim[viewmode][1])

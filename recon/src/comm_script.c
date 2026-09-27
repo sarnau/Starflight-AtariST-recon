@@ -58,7 +58,7 @@ extern WORD (*script_thrynn[])();	/* D:29DA  race 7: Thrynn */
 extern WORD (*script_veloxi[])();	/* D:29F2  race 8: Veloxi */
 extern WORD (*script_police[])();	/* D:2A02  race 20: police */
 
-extern VOID game_02f9e(), comm_msg_no_human_aboard(), comm_orbit_permission_ask();
+extern VOID cargo_select(), comm_msg_no_human_aboard(), comm_orbit_permission_ask();
 extern WORD comm_script_poll_answer();
 extern VOID comm_script_dispatch();
 
@@ -110,7 +110,7 @@ WORD arg;
 		comm_state = 2;
 		orbit_tries = 0;
 	}
-	game_02f9e(0);
+	cargo_select(0);
 	if (comm_state == 1) {
 		if ((r = comm_script_poll_answer(arg)) >= 0 && comm_handler)
 			(*comm_handler)(r);

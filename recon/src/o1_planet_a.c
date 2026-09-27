@@ -27,12 +27,12 @@ extern UBYTE gal_y;			/* D:A731 */
 extern UBYTE planet_orbit;			/* D:AD25 */
 extern BYTE colony_free;		/* D:A737 */
 extern WORD game_time;			/* D:A46A */
-extern BYTE *game_06d08();
-extern BYTE *game_06d54();
-extern WORD game_06d96();
-extern VOID game_06d6a(), game_06fc8(), game_01cac(), game_01f96(), msg_printf();
-extern VOID ov1_04456(), ov1_044a6();
-extern BYTE ov1_04482(), game_0196a();
+extern BYTE *game_state_ptr();
+extern BYTE *game_state_get_long();
+extern WORD game_state_bit_test();
+extern VOID game_state_set_long(), bank_log_transaction(), tw_clear(), tw_input(), tw_printf();
+extern VOID hyper_star_iter_first(), hyper_star_next_planet();
+extern BYTE hyper_star_iter_valid(), confirm();
 extern VOID planet_rate_colonization();
 
 WORD planet_global_index(a, b, c)
@@ -45,7 +45,7 @@ WORD a, b, c;
 	struct plog *log;
 
 	i = 0;
-	log = (struct plog *) game_06d08(0xb76);
+	log = (struct plog *) game_state_ptr(0xb76);
 	for (; log->pg_sy > 0 && i < 10; log++) {
 		i++;
 		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
@@ -55,9 +55,9 @@ WORD a, b, c;
 	c = planet_orbit;
 	b = gal_y;
 	a = gal_x;
-	for (ov1_04456(&star, &p8, &w, &orb);
-	    ov1_04482(&star, &p8, &w, &orb) && (*star != a || star[1] != b || orb != c);
-	    j++, ov1_044a6(&star, &p8, &w, &orb))
+	for (hyper_star_iter_first(&star, &p8, &w, &orb);
+	    hyper_star_iter_valid(&star, &p8, &w, &orb) && (*star != a || star[1] != b || orb != c);
+	    j++, hyper_star_next_planet(&star, &p8, &w, &orb))
 		;
 	return j;
 }
@@ -68,13 +68,13 @@ BYTE planet_is_logged()
 	WORD i;
 
 	i = 0;
-	log = (struct plog *) game_06d08(0xb76);
+	log = (struct plog *) game_state_ptr(0xb76);
 	for (; log->pg_sy > 0 && i < 10; log++) {
 		i++;
 		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
 			return -1;
 	}
-	if (game_06d96(0xc8e, planet_global_index(gal_x, gal_y, planet_orbit)))
+	if (game_state_bit_test(0xc8e, planet_global_index(gal_x, gal_y, planet_orbit)))
 		return -1;
 	return 0;
 }
@@ -85,7 +85,7 @@ struct plog **pp;
 	WORD i;
 
 	i = 0;
-	*pp = (struct plog *) game_06d08(0xb76);
+	*pp = (struct plog *) game_state_ptr(0xb76);
 	for (; (*pp)->pg_sy > 0; (*pp)++)
 		i++;
 	if (i >= 10)
@@ -100,10 +100,10 @@ struct plog *e;
 	WORD n;
 	LONG v;
 
-	old = (LONG) game_06d54(0x1e);
+	old = (LONG) game_state_get_long(0x1e);
 	if (e->pg_flags == 0) {
 		v = (LONG) e->pg_score * 5000;
-		game_06d6a(0x1e, game_06d54(0x1e) + v);
+		game_state_set_long(0x1e, game_state_get_long(0x1e) + v);
 	} else {
 		n = 0;
 		if (e->pg_flags & 1)
@@ -119,13 +119,13 @@ struct plog *e;
 		if (e->pg_flags & 0x20)
 			n++;
 		if (!colony_free)
-			game_06d6a(0x1e, game_06d54(0x1e) - 100);
+			game_state_set_long(0x1e, game_state_get_long(0x1e) - 100);
 		else {
 			v = (LONG) n * 10000;
-			game_06d6a(0x1e, game_06d54(0x1e) - v);
+			game_state_set_long(0x1e, game_state_get_long(0x1e) - v);
 		}
 	}
-	game_06fc8(6, game_06d54(0x1e) - old);
+	bank_log_transaction(6, game_state_get_long(0x1e) - old);
 }
 
 VOID planet_log_colonization()
@@ -133,26 +133,26 @@ VOID planet_log_colonization()
 	struct plog *e;
 
 	if (!planet_log_find_free(&e)) {
-		msg_printf("You cannot log any more planets on this trip.\n");
+		tw_printf("You cannot log any more planets on this trip.\n");
 		return;
 	}
-	if (game_0196a("Recommend this planet for colonization?")) {
+	if (confirm("Recommend this planet for colonization?")) {
 		if (planet_is_logged())
-			msg_printf("This planet has already been logged.\n");
+			tw_printf("This planet has already been logged.\n");
 		else {
-			game_01cac();
+			tw_clear();
 			planet_rate_colonization(e, &e->pg_score);
 			e->pg_index = planet_global_index(e->pg_sx, e->pg_sy, e->pg_orbit);
 			e->pg_sy = gal_y;
 			e->pg_sx = gal_x;
 			e->pg_orbit = planet_orbit;
-			game_01f96("Name of this Planet: ", e->pg_name, 12);
+			tw_input("Name of this Planet: ", e->pg_name, 12);
 			e->pg_time = game_time;
 			planet_log_score(e);
-			msg_printf("Recommendation Logged.\n");
+			tw_printf("Recommendation Logged.\n");
 		}
 	} else
-		msg_printf("Request Cancelled.\n");
+		tw_printf("Request Cancelled.\n");
 }
 
 VOID planet_rate_colonization(flags, score)

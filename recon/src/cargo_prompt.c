@@ -15,8 +15,8 @@
 extern VOID dlgeach(), DLItem(), dlgdraw(), fillrec(), txtpos(), cargo_ui_draw_row(), msgopen(), msgcolr(), msgclose();
 extern VOID format_tenths(), cargo_remove_cur(), cargo_remove_volume();
 extern BYTE inpline(), cargo_cur_type();
-extern WORD ui_confirm_at();
-extern LONG gsgetl(), parse_tenths();
+extern WORD confirm_at();
+extern LONG game_state_get_long(), parse_tenths();
 extern UWORD cargo_cur_value();
 extern WORD cargo_cur_volume(), cargo_free_ship_hold(), cargo_prompt_volume();
 
@@ -46,8 +46,8 @@ BYTE inpanel, ask_all;
 		y = 0x2709;
 		col = 12;
 	}
-	if (!ask_all || !ui_confirm_at(y, col, "ALL?     ")) {
-		avail = gsgetl(30) / (LONG) (cargo_cur_value() / 10);
+	if (!ask_all || !confirm_at(y, col, "ALL?     ")) {
+		avail = game_state_get_long(30) / (LONG) (cargo_cur_value() / 10);
 		avail = avail > (LONG) cargo_free_ship_hold() ? (LONG) cargo_free_ship_hold() : avail;
 		if (!ask_all && !inpanel)
 			format_tenths((WORD) avail, buf);

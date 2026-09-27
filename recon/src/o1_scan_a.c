@@ -14,11 +14,11 @@
 #include "w14_planet.h"
 
 extern struct plrec *curplanet;		/* D:A1AC */
-extern BYTE *atmname[];			/* D:0D04 atmosphere / hydrosphere names */
-extern BYTE *lithname[];		/* D:0D60 lithosphere names */
+extern BYTE *gasname[];			/* D:0D04 atmosphere / hydrosphere names */
+extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
 extern BYTE scan_valid;			/* D:9DEA */
-extern VOID game_01cac(), msg_printf();
-extern BYTE game_08f86();
+extern VOID tw_clear(), tw_printf();
+extern BYTE crew_sci_skill_roll();
 
 VOID ovl1_load_trigger()
 {
@@ -45,12 +45,12 @@ BYTE *mant, *exp;
 
 VOID scan_print_composition()
 {
-	game_01cac();
-	msg_printf("ATMOSPHERE: %s\n", game_08f86() ? atmname[curplanet->pr_atmos] : "unknown");
-	msg_printf("HYDROSPHERE: %s\n", game_08f86() ? atmname[curplanet->pr_hydro] : "unknown");
-	msg_printf("LITHOSPHERE: %s\n", game_08f86() ? lithname[curplanet->pr_litho0] : "unknown");
-	msg_printf("             %s\n", game_08f86() ? lithname[curplanet->pr_litho1] : "unknown");
-	msg_printf("             %s\n", game_08f86() ? lithname[curplanet->pr_litho2] : "unknown");
+	tw_clear();
+	tw_printf("ATMOSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pr_atmos] : "unknown");
+	tw_printf("HYDROSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pr_hydro] : "unknown");
+	tw_printf("LITHOSPHERE: %s\n", crew_sci_skill_roll() ? mineralname[curplanet->pr_litho0] : "unknown");
+	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[curplanet->pr_litho1] : "unknown");
+	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[curplanet->pr_litho2] : "unknown");
 }
 
 BYTE scan_get_reading_valid()

@@ -20,21 +20,21 @@
 #include "sf.h"
 #include "w8_cargo.h"
 
-extern BYTE *creature_tname[];
+extern BYTE *creaturename[];
 extern UBYTE gs_pods;		/* D:A1DA number of cargo pods */
-extern BYTE *gsptr();		/* C:6D08 pointer into the game state block */
-extern VOID memset_n();
+extern BYTE *game_state_ptr();		/* C:6D08 pointer into the game state block */
+extern VOID memset();
 
 BYTE *creature_type_name(n)
 WORD n;
 {
-	return creature_tname[n];
+	return creaturename[n];
 }
 
 VOID cargo_init_holds()
 {
-	cargo_inv[0] = (WORD *) gsptr(0x5ec);
-	cargo_inv[1] = (WORD *) gsptr(0x56c);
+	cargo_inv[0] = (WORD *) game_state_ptr(0x5ec);
+	cargo_inv[1] = (WORD *) game_state_ptr(0x56c);
 }
 
 VOID cargo_init_buffers(bufa, sizea, bufb, sizeb)
@@ -44,12 +44,12 @@ WORD *bufb;
 UWORD sizeb;
 {
 	cargo_inv[2] = bufa;
-	memset_n(bufa, sizea, 0);
+	memset(bufa, sizea, 0);
 	bufa[0] = (sizea - 6) >> 1;
 	bufa[1] = 0;
 	bufa[2] = 0;
 	cargo_inv[3] = bufb;
-	memset_n(bufb, sizeb, 0);
+	memset(bufb, sizeb, 0);
 	bufb[0] = (sizeb - 6) >> 1;
 	bufb[1] = 0;
 	bufb[2] = 0;

@@ -45,7 +45,7 @@ BYTE *comm_names[] = {
 };
 
 extern BYTE *comm_text, *comm_names[];
-extern VOID grpwrit(), grp_release(), grpload(), grpfree(), memmove_src2dest(), memset_n(), Error();
+extern VOID grpwrit(), grp_release(), btx_load(), btx_release(), memmove_src2dest(), memset(), Error();
 extern BYTE *group_get_ptr();
 extern WORD strlen();
 
@@ -97,7 +97,7 @@ BYTE **ppool;
 	p += len;
 	rec = (struct arec *) *ppool;
 	*ppool += 0x56;
-	memset_n(rec, 0x56, 0);
+	memset(rec, 0x56, 0);
 	memmove_src2dest(p, &hdr, 0x10);
 	memmove_src2dest(&hdr, rec, 0xd);
 	p += 0x10;
@@ -121,7 +121,7 @@ BYTE **ppool;
 		for (; k < hdr.nlists; k++) {
 			lst = (struct plist *) *ppool;
 			*ppool += 0x12;
-			memset_n(lst, 0x12, 0);
+			memset(lst, 0x12, 0);
 			memmove_src2dest(p, lst, 6);
 			p += 6;
 			if (!k)
@@ -138,7 +138,7 @@ BYTE **ppool;
 			for (; m < lst->pl_count; m++) {
 				s2 = (struct psub *) *ppool;
 				*ppool += 10;
-				memset_n(s2, 10, 0);
+				memset(s2, 10, 0);
 				if (!m) {
 					lst->pl_last = s2;
 					lst->pl_first = s2;
@@ -159,7 +159,7 @@ BYTE **ppool;
 	}
 	grp_release(7);
 	if (hdr.nlists) {
-		grpload(0x42, comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
+		btx_load(0x42, comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
 		if (id != 0x10)
 			comm_text = comm_names[id - 1];
 	}
@@ -169,7 +169,7 @@ BYTE **ppool;
 VOID comm_free_text(id)
 UBYTE id;
 {
-	grpfree((id == 0x10 ? 0 : 1) + 8);
+	btx_release((id == 0x10 ? 0 : 1) + 8);
 	if (id != 0x10)
 		comm_text = 0;
 }

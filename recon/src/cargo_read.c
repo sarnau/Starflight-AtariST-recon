@@ -15,12 +15,12 @@
 #include "w8_cargo.h"
 
 extern VOID cargo_ui_select_pane(), dlgeach(), DLItem(), dlgdraw(), txtpos(), txtprnt(), prntat(), fillrec(), cargo_ui_draw_row();
-extern VOID grpfree(), grpload(), msg_printf(), txt_window_init(), txt_print_btx(), kbwait();
+extern VOID btx_release(), btx_load(), tw_printf(), tw_init(), tw_btx(), kbwait();
 extern VOID cargo_get_cursor(), cargo_select(), cargo_ui_redraw(), date_decode(), tv_get_pos(), creature_box_from_xy();
-extern VOID creature_box_to_xy(), planet_pos_to_latlong(), ui_noop();
+extern VOID creature_box_to_xy(), latlong(), tw_noop();
 extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_tv_has_biodata(), cargo_add();
-extern WORD gsbit(), artifact_attr();
-extern BYTE *commres;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
+extern WORD game_state_bit_test(), artifact_attr();
+extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
 
 VOID cargo_ui_read_item()
 {
@@ -33,7 +33,7 @@ VOID cargo_ui_read_item()
 	cargo_ui_select_pane(2);
 	if (cargo_rowkind[2] != 2)
 		return;
-	if (cargo_cur_type() == 2 && !gsbit(0x55b, cargo_cur_item()))
+	if (cargo_cur_type() == 2 && !game_state_bit_test(0x55b, cargo_cur_item()))
 		return;
 	dlgeach(0, 5, 0x10);
 	if (cargo_dlgmode)
@@ -44,31 +44,31 @@ VOID cargo_ui_read_item()
 	switch (cargo_cur_type()) {
 	case 2:
 	case 3:
-		if (commres) {
-			grpfree(9);
-			grpfree(8);
+		if (comm_text) {
+			btx_release(9);
+			btx_release(8);
 		}
 		if (cargo_cur_type() == 2)
-			grpload(0x42, "arttext", 8);
+			btx_load(0x42, "arttext", 8);
 		if (cargo_cur_type() == 3)
-			grpload(0x42, "msgtext", 8);
+			btx_load(0x42, "msgtext", 8);
 		if (!cargo_dlgmode) {
 			txtpos(cargo_top + 4, cargo_left);
 			txtprnt("                                    ");
-			txt_window_init(cargo_top + 8, cargo_left, cargo_rows - 2, cargo_cols, 1, 0);
+			tw_init(cargo_top + 8, cargo_left, cargo_rows - 2, cargo_cols, 1, 0);
 		} else
-			txt_window_init(cargo_top + 4, cargo_left, cargo_rows - 1, cargo_cols, 1, 0);
+			tw_init(cargo_top + 4, cargo_left, cargo_rows - 1, cargo_cols, 1, 0);
 		if (cargo_cur_type() == 2)
-			txt_print_btx(8, artifact_attr(cargo_cur_item(), 0));
+			tw_btx(8, artifact_attr(cargo_cur_item(), 0));
 		if (cargo_cur_type() == 3)
-			txt_print_btx(8, cargo_cur_item() - 1);
-		grpfree(8);
-		if (commres) {
-			grpload(0x42, commres, 9);
-			grpload(0x42, "COMMOFF", 8);
+			tw_btx(8, cargo_cur_item() - 1);
+		btx_release(8);
+		if (comm_text) {
+			btx_load(0x42, comm_text, 9);
+			btx_load(0x42, "COMMOFF", 8);
 		}
-		msg_printf("\nHit Any Key to Continue\n");
-		ui_noop();
+		tw_printf("\nHit Any Key to Continue\n");
+		tw_noop();
 		break;
 	case 6:
 		if (cargo_tv_has_biodata()) {
@@ -96,7 +96,7 @@ VOID cargo_ui_read_item()
 		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, 1);
 		prntat(cargo_top + 4, cargo_left, -2, "Star location: %3d,%3d", rec->f3, rec->f2);
 		prntat(cargo_top + 8, cargo_left, -2, "Planetary orbit: %1d", rec->f4);
-		planet_pos_to_latlong(&lat, &lon, &latsgn, &lonsgn);
+		latlong(&lat, &lon, &latsgn, &lonsgn);
 		prntat(cargo_top + 12, cargo_left, -2, "Latitude: %d%s  Longitude: %d%s",
 		    lat, lat == 0 ? " " : (latsgn == 0 ? "S" : "N"),
 		    lon, lon == 0 ? " " : (lonsgn == 0 ? "E" : "W"));
@@ -120,7 +120,7 @@ VOID cargo_ui_read_item()
 		txtpos(cargo_top + 8, cargo_left);
 		txtprnt("Planetary orbit: %1d", ((struct crec *) cargo_pcur[2])->f4);
 		txtpos(cargo_top + 12, cargo_left);
-		planet_pos_to_latlong(&lat, &lon, &latsgn, &lonsgn);
+		latlong(&lat, &lon, &latsgn, &lonsgn);
 		txtprnt("Latitude: %d%s  Longitude: %d%s",
 		    lat, lat == 0 ? " " : (latsgn == 0 ? "S" : "N"),
 		    lon, lon == 0 ? " " : (lonsgn == 0 ? "E" : "W"));

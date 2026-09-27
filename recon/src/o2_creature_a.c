@@ -13,8 +13,8 @@
  */
 #include "sf.h"
 
-extern WORD rnd_pick();
-extern WORD streqi();
+extern WORD rand2();
+extern WORD stricmp();
 
 BYTE niche_test(niche)
 BYTE niche;
@@ -29,7 +29,7 @@ BYTE niche;
 {
 	BYTE roll;
 
-	roll = rnd_pick(100);
+	roll = rand2(100);
 	if (!niche_test(niche)) {
 		if (roll < 10)
 			return " amorphous";
@@ -59,8 +59,8 @@ char *shape;
 	BYTE roll;
 
 	if (!niche_test(niche)) {
-		roll = rnd_pick(100);
-		if (streqi(shape, " bilateral")) {
+		roll = rand2(100);
+		if (stricmp(shape, " bilateral")) {
 			if (roll < 10)
 				return " scales";
 			if (roll < 20)
@@ -80,7 +80,7 @@ char *shape;
 			if (roll < 67)
 				return " fur";
 			return "";
-		} else if (streqi(shape, " radial")) {
+		} else if (stricmp(shape, " radial")) {
 			if (roll < 10)
 				return " scales";
 			if (roll < 20)
@@ -98,7 +98,7 @@ char *shape;
 			if (roll < 62)
 				return " patterned surface";
 			return "";
-		} else if (streqi(shape, " spherical")) {
+		} else if (stricmp(shape, " spherical")) {
 			if (roll < 10)
 				return " scales";
 			if (roll < 20)
@@ -110,9 +110,9 @@ char *shape;
 			if (roll < 10)
 				return " surface";
 			return "";
-		} else if (streqi(shape, " amorphous"))
+		} else if (stricmp(shape, " amorphous"))
 			return " surface";
-		else if (streqi(shape, " irregular"))
+		else if (stricmp(shape, " irregular"))
 			return " surface";
 	} else
 		return " surface";

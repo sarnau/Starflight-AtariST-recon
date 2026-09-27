@@ -28,19 +28,19 @@ extern BYTE padblink;		/* D:A0D0 */
 extern LONG padtime;		/* D:5E54 */
 extern WORD oldrow, oldcol;	/* D:D428, D:D42A */
 
-extern BYTE *lockres();
-extern VOID memset_n(), paddraw(), fillrec(), setshow(), prntat(), delay_or_key(), padcursor();
+extern BYTE *game_state_ptr();
+extern VOID memset(), paddraw(), fillrec(), setshow(), prntat(), bonk(), padcursor();
 extern WORD padrow_step(), padcol_step();
-extern BYTE getshow();
+extern BYTE scrback();
 extern LONG timrd();
 
 VOID padinit()
 {
 	WORD i;
 
-	notepad = (BYTE (*)[39]) lockres(0x1612);
+	notepad = (BYTE (*)[39]) game_state_ptr(0x1612);
 	if (!notepad[0][0]) {
-		memset_n(notepad, 0x444, 0x20);
+		memset(notepad, 0x444, 0x20);
 		for (i = 0; i < 28; i++)
 			notepad[i][0x26] = 0;
 	}
@@ -54,7 +54,7 @@ VOID padopen()
 {
 	BYTE old;
 
-	old = getshow();
+	old = scrback();
 	setshow(-1);
 	padtime = timrd();
 	padline = 0;
@@ -71,7 +71,7 @@ WORD key, y, x;
 {
 	BYTE old;
 
-	old = getshow();
+	old = scrback();
 	setshow(-1);
 	if (timrd() >= padtime + 0x12) {
 		fillrec(padrow * 4 + 0x2efa, padcol * 4 + 0x1f44, padrow * 4 + 0x2efe, padcol * 4 + 0x1f48, 0x81);
@@ -88,7 +88,7 @@ WORD key, y, x;
 		switch (key) {
 		case 0x108:
 			if (padline == 0) {
-				delay_or_key();
+				bonk();
 				break;
 			}
 			padline--;
@@ -101,7 +101,7 @@ WORD key, y, x;
 			break;
 		case 0x104:
 			if (padline >= 0x1b) {
-				delay_or_key();
+				bonk();
 				break;
 			}
 			padline++;
@@ -115,7 +115,7 @@ WORD key, y, x;
 		case 8:
 		case 0x106:
 			if (padcol == 0 && padline == 0) {
-				delay_or_key();
+				bonk();
 				break;
 			}
 			padcol = padcol_step(padcol, -1);
@@ -140,7 +140,7 @@ WORD key, y, x;
 			break;
 		case 0x102:
 			if (padcol == 0x25 && padline == 0x1b) {
-				delay_or_key();
+				bonk();
 				break;
 			}
 			padcol = padcol_step(padcol, 1);

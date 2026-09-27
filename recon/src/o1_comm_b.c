@@ -10,49 +10,49 @@
 #include "sf.h"
 #include "w16_comm.h"
 
-extern BYTE cm_at_war(), cm_is_friend();
-extern BYTE cm_8934();
+extern BYTE comm_fn_70b8_o1(), comm_get_ended();
+extern BYTE comm_fn_8934_o1();
 extern WORD cm_flagged();
-extern VOID cm_penalty(), cm_pct_calc(), cm_46b0(), f0709c();
+extern VOID comm_change_attitude(), cm_pct_calc(), enc_fn_46b0_o1(), comm_set_ended();
 
 extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */
 extern BYTE shields_up;	/* D:AD21 */
 extern BYTE weapons_armed;	/* D:AD20 */
-extern WORD cm_seen_a;		/* D:5270 */
+extern WORD player_mood;		/* D:5270 */
 extern WORD cm_seen_b;		/* D:5272 */
 extern WORD player_word;
 extern WORD cm_d3a4;
 extern WORD comm_d3a6;
 extern WORD cm_d3a8;
 extern BYTE cm_d3f6, cm_d3f7, cm_d3fb;
-extern BYTE cm_d527c;
+extern BYTE flag;
 extern WORD cm_tbl_a[], cm_tbl_b[];	/* D:55BA, D:55CA */
 
 VOID cm_react()
 {
 	if (!cm_shield_warned && shields_up) {
-		cm_penalty(5);
+		comm_change_attitude(5);
 		cm_shield_warned = -1;
 	}
 	if (!cm_weapon_warned && weapons_armed) {
-		cm_penalty(10);
+		comm_change_attitude(10);
 		cm_weapon_warned = -1;
-	} else if (cm_phase == 1 && !(cm_seen_a & cm_seen_b) && cm_seen_a) {
-		cm_penalty(cm_8934());
-		cm_seen_b |= cm_seen_a;
+	} else if (cm_phase == 1 && !(player_mood & cm_seen_b) && player_mood) {
+		comm_change_attitude(comm_fn_8934_o1());
+		cm_seen_b |= player_mood;
 	} else if (player_word == 13) {
-		cm_penalty(cm_8934() / (BYTE) comm_d3a6);
+		comm_change_attitude(comm_fn_8934_o1() / (BYTE) comm_d3a6);
 		player_word = 0;
 	} else if (cm_d3a4 && cm_d3f6 == -1) {
-		cm_penalty(cm_8934() / comm_d3a6 / 2);
+		comm_change_attitude(comm_fn_8934_o1() / comm_d3a6 / 2);
 		cm_d3f6 = 0;
 	} else if (cm_d3f7) {
-		cm_penalty(cm_8934());
+		comm_change_attitude(comm_fn_8934_o1());
 		cm_d3f7 = 0;
-	} else if (cm_d527c && cm_mood != 16 && cm_attitude != 100) {
-		cm_46b0();
-		cm_penalty(100);
+	} else if (flag && cm_mood != 16 && cm_attitude != 100) {
+		enc_fn_46b0_o1();
+		comm_change_attitude(100);
 	}
 }
 
@@ -61,8 +61,8 @@ VOID cm_choose()
 	WORD t;
 
 	t = -1;
-	if (!cm_at_war()) {
-		if (!cm_is_friend()) {
+	if (!comm_fn_70b8_o1()) {
+		if (!comm_get_ended()) {
 			switch (cm_mood) {
 			case 2:
 				t = (cm_phase == 1) ? 0 : 1;
@@ -85,7 +85,7 @@ VOID cm_choose()
 				cm_pct = 0;
 			else if (cm_mood == 1 && cm_flagged() && !cm_d3fb) {
 				cm_pct = 100;
-				f0709c(0);
+				comm_set_ended(0);
 			}
 		}
 	} else {

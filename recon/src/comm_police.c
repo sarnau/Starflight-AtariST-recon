@@ -21,8 +21,8 @@ extern BYTE *police_msg_assets;		/* D:284E */
 extern BYTE *police_msg_code[];		/* D:2938 */
 extern BYTE *police_msg_ok;		/* D:293C */
 
-extern VOID game_01cac(), game_0994a(), delay_ticks2();
-extern BYTE ov1_0dfaa();
+extern VOID tw_clear(), bridge_request_options(), ticwait();
+extern BYTE seccheck();
 extern WORD comm_police_arrest_answer();
 
 VOID comm_police_seize_assets()
@@ -39,10 +39,10 @@ WORD comm_police_arrest_answer(reply)
 WORD reply;
 {
 	if (reply == 1) {
-		game_01cac();
+		tw_clear();
 		ov1_097be("CREW ARRESTED.");
 		ov1_097be("GAME OVER.");
-		game_0994a();
+		bridge_request_options();
 	}
 	comm_alien_say(0L);
 	comm_handler = 0;
@@ -54,12 +54,12 @@ VOID comm_police_security_check()
 	ov1_07128();
 	ov1_073a0(1);
 	ov1_097be(police_msg_code[0]);
-	delay_ticks2(25);
+	ticwait(25);
 	comm_state = 2;
-	if (ov1_0dfaa()) {
+	if (seccheck()) {
 		ov1_073a0(1);
 		ov1_097be(police_msg_ok);
-		delay_ticks2(25);
+		ticwait(25);
 		comm_state = 3;
 		ov1_0709c(-1);
 		attitude = 0;

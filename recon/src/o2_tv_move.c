@@ -22,9 +22,9 @@ extern BYTE pickup_busy;		/* D:D42C */
 
 extern BYTE tv_autopickup_get(), cargo_cur_item(), cargo_has_more(), tv_draw_energy_gauge();
 extern WORD minerals_pickup_at_cell(), cargo_xfer_take_surface(), cargo_free_tv(), cargo_free_ship_hold();
-extern char *minerals_name();
-extern VOID msg(), cargo_select(), cargo_tv_print_percent_full(), cargo_remove_cur();
-extern VOID scrcopy(), setshow(), scrflip(), lib_timer_inc_counter();
+extern char *mineral_name();
+extern VOID tw_printf(), cargo_select(), cargo_tv_print_percent_full(), cargo_remove_cur();
+extern VOID scrcopy(), setshow(), scrflip(), timer_event();
 extern VOID planet_draw_view_rect(), planet_move_center(), planet_redraw_after_scroll(), tv_draw_center_marker();
 extern VOID tv_draw_coordinates(), tv_fuel_consume_move(), tv_calc_terrain_cost(), tv_out_of_fuel();
 extern BYTE planet_dir_to_delta();
@@ -71,13 +71,13 @@ VOID minerals_autopickup_run()
 	if (tv_autopickup_get()) {
 		if (v = minerals_pickup_at_cell(tv_x, tv_y)) {
 			pickup_busy = -1;
-			msg("Autopickup:\n");
+			tw_printf("Autopickup:\n");
 			cargo_select(3);
 			do {
 				v = cargo_cur_item();
 				qty = cargo_xfer_take_surface();
 				cargo_select(3);
-				msg("  %d.%d cubic meters of %s.\n", qty / 10, qty % 10, minerals_name(v));
+				tw_printf("  %d.%d cubic meters of %s.\n", qty / 10, qty % 10, mineral_name(v));
 			} while (cargo_has_more() && cargo_free_tv() > 0 &&
 			    cargo_free_ship_hold() + cargo_free_tv() - 500 > 0);
 			cargo_tv_print_percent_full();
@@ -116,6 +116,6 @@ WORD cmd;
 	minerals_autopickup_run();
 	if (!tv_draw_energy_gauge(0x1f50, 0x2f08) && !on_foot)
 		tv_out_of_fuel();
-	lib_timer_inc_counter(0);
+	timer_event(0);
 	return -1;
 }

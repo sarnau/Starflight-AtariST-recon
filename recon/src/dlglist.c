@@ -47,7 +47,7 @@ extern LONG btntime;
 extern WORD (*dlgtype[])();
 
 extern WORD dlgproc();
-extern VOID prntat(), Error(), memset(), setshow(), bell(), Tmouse(), moudef();
+extern VOID prntat(), Error(), memset(), setshow(), Bell(), Tmouse(), moudef();
 extern WORD getmous(), kbget();
 extern BYTE kbstat();
 extern VOID mspos();
@@ -266,7 +266,7 @@ WORD dlgpoll()
 				p->di_flag &= ~DF_DRAWN;
 			}
 		} else
-			bell();
+			Bell();
 	}
 	if (i < ndlg) {
 		if (p->di_cursor)
@@ -295,7 +295,7 @@ WORD dlgpoll()
 				return (i);
 			}
 		} else
-			bell();
+			Bell();
 	}
 	return (-1);
 }

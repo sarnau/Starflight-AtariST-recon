@@ -21,7 +21,7 @@
  */
 #include "sf.h"
 
-extern LONG endgbl;
+extern LONG ldr_freemem;
 extern BYTE *allocTop;
 
 LONG gemdos();
@@ -124,7 +124,7 @@ UWORD position;
 
 BYTE *get_BSS_top()
 {
-	return ((BYTE *) endgbl);
+	return ((BYTE *) ldr_freemem);
 }
 
 BYTE *stackprobe()

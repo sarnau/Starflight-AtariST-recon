@@ -26,14 +26,14 @@ extern BYTE cargo_action;	/* D:BEA0 */
 extern WORD cargo_top[];	/* D:92C0.. */
 extern WORD cargo_row;		/* D:92B2 */
 extern WORD cargo_colw;		/* D:92BE */
-extern BYTE cargo_wide;		/* D:1057 */
+extern BYTE cargo_dlgmode;		/* D:1057 */
 extern BYTE cargo_flag1056;	/* D:1056 */
-extern WORD cargo_sel;		/* D:105A */
+extern WORD cargo_hilrow;		/* D:105A */
 extern UBYTE gs_sub;		/* D:A1CD */
 
-extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_has_more(), ov1_10ec4();
+extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_has_more(), debristo();
 extern UWORD cargo_cur_value();
-extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), abs16(), ui_confirm_at();
+extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), abs(), confirm_at();
 extern LONG game_state_get_long();
 extern WORD game_state_bit_test();
 extern BYTE cargo_ui_run_dialog();
@@ -45,7 +45,7 @@ extern VOID trade_msg_insufficient_funds(), game_state_set_long(), game_state_bi
 extern VOID setshow(), txtpos(), fillrec(), prntat(), kbwait(), txtfgbg(), scrflip(), scrcopy(), Tdraw(), msgclose();
 extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach();
 extern WORD dlgrun();
-extern VOID txt_window_set_rows(), txt_window_clear(), txt_window_clear_nohide(), ov1_110e8();
+extern VOID tw_set_rows(), tw_clear(), tw_clear_nh(), debrisfrom();
 
 VOID artifact_set_egg_armed(v)
 BYTE v;
@@ -75,9 +75,9 @@ WORD x, y;
 	setshow(-1);
 	txtpos(cargo_top[0], cargo_top[2]);
 	fillrec(cargo_top[0] + 4, cargo_top[2], cargo_top[1], cargo_top[3], 1);
-	if (ui_confirm_at(cargo_top[0] + 8, 0x1f44, "Arm the Black Egg?")) {
+	if (confirm_at(cargo_top[0] + 8, 0x1f44, "Arm the Black Egg?")) {
 		artifact_set_egg_prompt(-1);
-		if (abs16(x - 0x113) + abs16(y - 0x2d0) < 10)
+		if (abs(x - 0x113) + abs(y - 0x2d0) < 10)
 			artifact_set_egg_armed(-1);
 		else
 			artifact_set_egg_armed(0);
@@ -182,7 +182,7 @@ VOID trade_scan_artifact()
 		cargo_ui_read_item();
 		return;
 	}
-	if (!ui_confirm_at(0x2709, 0x1f44, "Scan artifact (500MU charge)? ")) {
+	if (!confirm_at(0x2709, 0x1f44, "Scan artifact (500MU charge)? ")) {
 		cargo_ui_redraw();
 		return;
 	}
@@ -199,14 +199,14 @@ VOID trade_scan_artifact()
 BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
-	if (cargo_wide)
+	if (cargo_dlgmode)
 		dlgadd(1, cargo_top[4], cargo_top[2] + 0x38, "Exit", 0x15, 0x20, 0x65, 0x25, 0x8f, 0x26, 0x60, 0);
 	else
 		dlgadd(1, cargo_top[4], cargo_top[3] - 0x1c, "Exit", 0x15, 0x20, 0x65, 0);
 	dlgadd(1, cargo_top[0], cargo_top[3], 0L, 0x25, 0x37, 0x22, cargo_ui_page, 0x20, 0x108,
 	    1, cargo_top[1] - 6, cargo_top[3], 0L, 0x25, 0x39, 0x22, cargo_ui_page, 0x20, 0x104,
 	    5, cargo_top[0], cargo_top[2], (cargo_row << 2) + 3, cargo_colw << 2, 0x22, cargo_ui_click, 0);
-	if (cargo_wide)
+	if (cargo_dlgmode)
 		dlgadd(1, cargo_top[0] - 6, 0x1f44, 0L, 0x25, 0x34, 0x20, 0x23, 0x15, 0x10, 0);
 	else
 		dlgadd(1, 0x1f48, 0x2e90, 0L, 0x25, 0x34, 0x20, 0x23, 0x15, 0x10, 0);
@@ -228,11 +228,11 @@ BYTE cargo_ui_run_dialog()
 		break;
 	}
 	DLItem(5, 0x10);
-	if (cargo_wide)
+	if (cargo_dlgmode)
 		DLItem(6, 0x10);
 	if (cargo_action == 5 || cargo_action == 4) {
 		cargo_ui_unhilite();
-		cargo_sel = 2;
+		cargo_hilrow = 2;
 		cargo_ui_click(0);
 		cargo_ui_draw_buttons();
 	}
@@ -247,7 +247,7 @@ BYTE mode;
 {
 	cargo_ui_layout_depot();
 	cargo_ui_layout_columns();
-	cargo_wide = 0;
+	cargo_dlgmode = 0;
 	scrcopy();
 	setshow(0);
 	txtfgbg(0, 1);
@@ -264,18 +264,18 @@ BYTE mode;
 {
 	cargo_ui_layout_transfer();
 	cargo_ui_layout_columns();
-	cargo_wide = -1;
+	cargo_dlgmode = -1;
 	txtfgbg(0, 1);
 	if (mode == 1) {
-		if (gs_sub == 6 && ov1_10ec4())
+		if (gs_sub == 6 && debristo())
 			cargo_ui_set_mode(4);
 		else
 			cargo_ui_set_mode(0);
 	}
 	if (mode == 3)
 		cargo_ui_set_mode(5);
-	txt_window_set_rows(6);
-	txt_window_clear();
+	tw_set_rows(6);
+	tw_clear();
 	setshow(-1);
 	cargo_ui_redraw();
 	if (cargo_flag1056)
@@ -291,11 +291,11 @@ BYTE mode;
 	}
 	dlgend();
 	if (cargo_action == 4)
-		ov1_110e8();
+		debrisfrom();
 	scrcopy();
 	setshow(0);
 	fillrec(0x1f83, 0x1f50, 0x1f8b, 0x1f90, 6);
-	txt_window_clear_nohide();
+	tw_clear_nh();
 	scrflip();
 	setshow(-1);
 	scrcopy();

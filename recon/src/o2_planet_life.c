@@ -17,17 +17,17 @@
 #include "w20_creature.h"
 
 /* the latitude record behind creature_class_ptr(n): first word = number of species (or 0), then the level slot bytes */
-struct latrec {
+struct creature_class_ptr {
 	WORD lr_count;
 	UBYTE lr_level[8];
 };
 
 extern struct wplanet *curplanet;
-extern WORD rand2(), getlat();
-extern struct latrec *latrec();
-extern struct species *species();
+extern WORD rand2(), planet_lat_zone();
+extern struct creature_class_ptr *creature_class_ptr();
+extern struct creature_species_ptr *creature_species_ptr();
 extern WORD eco_generate_planet_life();
-extern VOID msg(), rand2seed(), planet_reset_special_count(), creature_print_life_summary();
+extern VOID tw_printf(), rand2seed(), planet_reset_special_count(), creature_print_life_summary();
 extern VOID tw_more(), tw_clear(), tw_reset_line_count();
 extern LONG timrd();
 extern BYTE any_level_flag();
@@ -41,11 +41,11 @@ BYTE any_level_flag()
 	BYTE flag;
 	WORD n;
 	WORD i;
-	struct latrec *p;
+	struct creature_class_ptr *p;
 
 	flag = 0;
-	n = getlat();
-	p = latrec(n);
+	n = planet_lat_zone();
+	p = creature_class_ptr(n);
 	for (i = 0; i < 8; i++)
 		flag = (p->lr_level[i] & 1) | flag;
 	return flag;
@@ -60,7 +60,7 @@ VOID set_life_zone()
 }
 
 VOID gen_species_parts(sp)
-struct species *sp;
+struct creature_species_ptr *sp;
 {
 	gen_size_class(sp);
 	gen_colour_range(sp);
@@ -78,14 +78,14 @@ struct species *sp;
 VOID gen_all_species(n)
 WORD n;
 {
-	struct species *sp;
+	struct creature_species_ptr *sp;
 	WORD save;
 	WORD i;
 
 	i = 0;
 	while (i <= n) {
 		save = i;
-		sp = species(i);
+		sp = creature_species_ptr(i);
 		gen_species_parts(sp);
 		i = sp->sp_30 + 1;
 		if (save == i)
@@ -96,7 +96,7 @@ WORD n;
 VOID gen_shapes_covering(n)
 WORD n;
 {
-	struct species *sp;
+	struct creature_species_ptr *sp;
 	char *shape;
 	char *cover;
 	WORD i;
@@ -105,14 +105,14 @@ WORD n;
 
 	i = 0;
 	while (i <= n) {
-		sp = species(i);
+		sp = creature_species_ptr(i);
 		sp->sp_shape = pick_body_shape(sp->sp_niche);
 		sp->sp_cover = pick_covering(sp->sp_niche, sp->sp_shape);
 		shape = sp->sp_shape;
 		cover = sp->sp_cover;
 		cnt = (UBYTE) sp->sp_01 - (UBYTE) sp->sp_00 + 1;
 		for (k = 1; k <= cnt && k + i < 79; k++) {
-			sp = species(k + i);
+			sp = creature_species_ptr(k + i);
 			sp->sp_cover = cover;
 			sp->sp_shape = shape;
 		}
@@ -130,7 +130,7 @@ VOID generate_life()
 {
 	curplanet->wp_nspecies = eco_generate_planet_life();
 	set_life_zone();
-	msg("Auto Sampling Devices Activated.\n");
+	tw_printf("Auto Sampling Devices Activated.\n");
 	if (curplanet->wp_nspecies)
 		gen_descriptions();
 }
@@ -138,22 +138,22 @@ VOID generate_life()
 VOID list_life_at_latitude(lat)
 WORD lat;
 {
-	struct species *sp;
-	struct latrec *p;
+	struct creature_species_ptr *sp;
+	struct creature_class_ptr *p;
 	WORD i;
 	BYTE shown;
 	WORD col;
 
-	p = latrec(lat);
+	p = creature_class_ptr(lat);
 	if (p->lr_count > 0) {
 		shown = 0;
 		i = 0;
 		col = 0;
 		while (i < curplanet->wp_nspecies) {
-			sp = species(i);
+			sp = creature_species_ptr(i);
 			if (sp->sp_zone == lat) {
 				if (!shown) {
-					msg("The following types of life exist at this latitude:\n");
+					tw_printf("The following types of life exist at this latitude:\n");
 					shown = -1;
 				}
 				if (col >= 5) {
@@ -162,21 +162,21 @@ WORD lat;
 					tw_reset_line_count();
 					col = 0;
 				}
-				msg("\n* ");
+				tw_printf("\n* ");
 				creature_print_life_summary(sp);
 				col++;
 			}
 			i = sp->sp_30 + 1;
 		}
 		if (!shown)
-			msg("There is no life on the planet at this latitude.\n");
+			tw_printf("There is no life on the planet at this latitude.\n");
 	} else
-		msg("There is no life on the planet at this latitude.\n");
+		tw_printf("There is no life on the planet at this latitude.\n");
 }
 
 VOID planet_scan_init()
 {
-	msg("Standby, scanning planet...\n");
+	tw_printf("Standby, scanning planet...\n");
 	timrd();
 	rand2seed(curplanet->wp_seed);
 	generate_life();

@@ -13,7 +13,7 @@
 #include "sf.h"
 #include "w8_cargo.h"
 
-extern VOID cargo_select(), cargo_ui_select_pane(), cargo_ui_draw_row(), scrscroll(), cargo_ui_next_item(), cargo_ui_prev_item();
+extern VOID cargo_select(), cargo_ui_select_pane(), cargo_ui_draw_row(), scrlrec(), cargo_ui_next_item(), cargo_ui_prev_item();
 extern VOID cargo_remove_cur(), cargo_ui_unhilite();
 extern BYTE cargo_find(), cargo_add();
 extern WORD cargo_cur_volume();
@@ -26,7 +26,7 @@ BYTE pane;
 	if (dir == 0xf9c && !pane)
 		cargo_ui_draw_row(1, 0, 0);
 	if (!pane)
-		scrscroll(cargo_top, cargo_left, cargo_ybot, cargo_right, dir, 0, 1);
+		scrlrec(cargo_top, cargo_left, cargo_ybot, cargo_right, dir, 0, 1);
 	if (dir == 0xfa4)
 		cargo_ui_next_item(pane);
 	if (dir == 0xf9c)

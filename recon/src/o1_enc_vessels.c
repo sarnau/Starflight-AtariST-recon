@@ -12,8 +12,8 @@
 
 extern struct vrec *vbuf;
 extern BYTE comm_flag_d3fd, comm_flag_d3fe;
-extern WORD rnd(), ov1_027b8(), Fread();
-extern struct vrec *game_01404();
+extern WORD rand(), enc_get_race(), Fread();
+extern struct vrec *arena_alloc();
 extern VOID fileproc(), enc_get_flags(), enc_create_ship(), Error();
 
 WORD enc_read_vessel_records_cb(fh)
@@ -25,7 +25,7 @@ WORD fh;
 	do {
 		if (Fread(fh, vbuf, 0x16) != 0x16)
 			return 0;
-	} while (ov1_027b8() != vbuf->vr_6);
+	} while (enc_get_race() != vbuf->vr_6);
 	i++;
 	while (i <= 2) {
 		Fread(fh, vbuf + i, 0x16);
@@ -42,12 +42,12 @@ VOID enc_load_vessel_types()
 	BYTE pick, i, count, flags[4];
 
 	count = 0;
-	vbuf = game_01404(0x42, "iapwr");
+	vbuf = arena_alloc(0x42, "iapwr");
 	fileproc(0x42, "vessels.dat", 0, enc_read_vessel_records_cb);
 	for (i = 0; i < 3; i++)
 		recs[i] = 0;
 	for (i = 0; i <= 2; i++)
-		if (ov1_027b8() == vbuf[i].vr_6)
+		if (enc_get_race() == vbuf[i].vr_6)
 			recs[vbuf[i].vr_7 % 3] = &vbuf[i];
 	enc_get_flags(&flags[1], &flags[2], &flags[0], &flags[3]);
 	for (i = 0; i <= 3; i++)
@@ -61,7 +61,7 @@ VOID enc_load_vessel_types()
 	for (j = 0, total = 0; j < nalien; j++) {
 		pick = -1;
 		do {
-			pick = rnd(4);
+			pick = rand(4);
 		} while (!flags[pick]);
 		pick = pick % 3;
 		enc_create_ship(j + 1, recs[pick], 0);

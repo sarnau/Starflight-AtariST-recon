@@ -26,8 +26,8 @@ extern BYTE ship_cloak;		/* D:D36C */
 extern BYTE al_state[];		/* D:D384  per ship: 1 = it fires at the player (jittered beam), 2 = beam without jitter */
 extern WORD target_slot;		/* D:D39E  the target slot of the player's shot */
 
-extern VOID Tdraw(), scalexy(), fillrec(), drwline();
-extern WORD rnd();
+extern VOID Tblit(), scalexy(), fillrec(), drwline();
+extern WORD rand();
 extern VOID enc2scr(), stepdir(), alienspr(), shipblink();
 
 VOID shipblink()
@@ -37,13 +37,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case 1:
-		Tdraw(0x1f64, 0x1f68, 2, shipdir + 1, 2);
+		Tblit(0x1f64, 0x1f68, 2, shipdir + 1, 2);
 		break;
 	case 2:
-		Tdraw(0x1f64, 0x1f68, 2, shipdir + 0x1f, 2);
+		Tblit(0x1f64, 0x1f68, 2, shipdir + 0x1f, 2);
 		break;
 	case 4:
-		Tdraw(0x1f64, 0x1f68, 2, shipdir + 0x30, 2);
+		Tblit(0x1f64, 0x1f68, 2, shipdir + 0x30, 2);
 		break;
 	}
 }
@@ -54,13 +54,13 @@ BYTE frame;
 {
 	switch (zoom) {
 	case 1:
-		Tdraw(y, x, 2, frame + 0xa, 2);
+		Tblit(y, x, 2, frame + 0xa, 2);
 		break;
 	case 2:
-		Tdraw(y, x, 2, frame + 0x28, 2);
+		Tblit(y, x, 2, frame + 0x28, 2);
 		break;
 	case 4:
-		Tdraw(y, x, 2, frame + 0x39, 2);
+		Tblit(y, x, 2, frame + 0x39, 2);
 		break;
 	}
 }
@@ -73,13 +73,13 @@ BYTE colour, kind;
 	if (kind == 6) {
 		switch (zoom) {
 		case 1:
-			Tdraw(y, x, 2, 0x43, 2);
+			Tblit(y, x, 2, 0x43, 2);
 			break;
 		case 2:
-			Tdraw(y, x, 2, 0x45, 2);
+			Tblit(y, x, 2, 0x45, 2);
 			break;
 		case 4:
-			Tdraw(y, x, 2, 0x47, 2);
+			Tblit(y, x, 2, 0x47, 2);
 			break;
 		}
 	} else {
@@ -94,13 +94,13 @@ WORD x, y;
 	enc2scr(&x, &y);
 	switch (zoom) {
 	case 1:
-		Tdraw(y, x, 2, 0x42, 2);
+		Tblit(y, x, 2, 0x42, 2);
 		break;
 	case 2:
-		Tdraw(y, x, 2, 0x44, 2);
+		Tblit(y, x, 2, 0x44, 2);
 		break;
 	case 4:
-		Tdraw(y, x, 2, 0x46, 2);
+		Tblit(y, x, 2, 0x46, 2);
 		break;
 	}
 }
@@ -181,8 +181,8 @@ VOID beams()
 			sx = 0x1f68;
 			sy = 0x1f64;
 			if (al_state[i] == 1) {
-				sx += (rnd(3) - 1) * 5;
-				sy += (rnd(3) - 1) * 5;
+				sx += (rand(3) - 1) * 5;
+				sy += (rand(3) - 1) * 5;
 			}
 			enc2scr(&x, &y);
 			stepdir(&x, &y, arena[i].ar_dir);

@@ -17,8 +17,8 @@ extern WORD planseed_x;	/* D:A1B2 */
 extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
 extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
 
-extern BYTE ov1_04482();
-extern VOID ov1_04456(), ov1_0454e(), ov1_044a6(), movmem();
+extern BYTE hyper_star_iter_valid();
+extern VOID hyper_star_iter_first(), hyper_star_iter_next(), hyper_star_next_planet(), memmove_src2dest();
 
 VOID sys_locate_current_star()
 {
@@ -28,15 +28,15 @@ VOID sys_locate_current_star()
 	x = gal_x;
 	y = gal_y;
 	orb = planet_orbit;
-	for (ov1_04456(&pa, &pb, &star_word_a1b0, &planseed_x);
-	    ov1_04482(&pa, &pb, &star_word_a1b0, &planseed_x) && (pa[0] != x || pa[1] != y);
-	    ov1_0454e(&pa, &pb, &star_word_a1b0, &planseed_x))
+	for (hyper_star_iter_first(&pa, &pb, &star_word_a1b0, &planseed_x);
+	    hyper_star_iter_valid(&pa, &pb, &star_word_a1b0, &planseed_x) && (pa[0] != x || pa[1] != y);
+	    hyper_star_iter_next(&pa, &pb, &star_word_a1b0, &planseed_x))
 		;
 	if (planseed_x < 1)
-		ov1_044a6(&pa, &pb, &star_word_a1b0, &planseed_x);
-	for (; ov1_04482(&pa, &pb, &star_word_a1b0, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
-	    ov1_044a6(&pa, &pb, &star_word_a1b0, &planseed_x))
+		hyper_star_next_planet(&pa, &pb, &star_word_a1b0, &planseed_x);
+	for (; hyper_star_iter_valid(&pa, &pb, &star_word_a1b0, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
+	    hyper_star_next_planet(&pa, &pb, &star_word_a1b0, &planseed_x))
 		;
-	movmem(pb, curplanet_rec, 12);
-	movmem(pa, curstar_rec, 12);
+	memmove_src2dest(pb, curplanet_rec, 12);
+	memmove_src2dest(pa, curstar_rec, 12);
 }

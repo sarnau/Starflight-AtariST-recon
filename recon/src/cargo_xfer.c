@@ -19,11 +19,11 @@ extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold
 extern BYTE cargo_action;	/* D:BEA0  the button action code */
 extern WORD game_time;		/* D:A46A  the date (gamestate+0x29e); the "quantity" of a message record */
 
-extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_has_specimen(), game_var_1066_is_zero();
+extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_tv_has_specimen(), game_var_1066_is_zero();
 extern WORD cargo_cur_volume(), cargo_prompt_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_cur_shape(), cargo_cur_value();
 extern VOID cargo_remove_cur(), cargo_remove_volume(), cargo_select(), cargo_add(), cargo_move_record(), cargo_msg_no_room_hold();
 extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_capture_failed(), cargo_get_cursor();
-extern VOID tv_get_pos(), creature_box_from_xy(), ov2_02e92(), ov2_02d2c(), lib_error();
+extern VOID tv_get_pos(), creature_box_from_xy(), planet_add_object(), planet_del_object(), Error();
 extern VOID cargo_ui_select_pane(), cargo_ui_drop_item(), bridge_draw_status_values(), cargo_tv_print_percent_full(), cargo_ui_redraw();
 
 VOID cargo_xfer_to_inv2()
@@ -107,7 +107,7 @@ VOID cargo_xfer_drop_surface()
 		shape = cargo_cur_shape();
 		value = cargo_cur_value();
 		cargo_move_record(2, 3, type, item);
-		ov2_02e92(box, x, y, type, item, vol, value);
+		planet_add_object(box, x, y, type, item, vol, value);
 		return;
 	case 1:
 		vol = cargo_prompt_volume(-1, -1);
@@ -121,7 +121,7 @@ VOID cargo_xfer_drop_surface()
 	}
 	cargo_select(3);
 	cargo_add(type, item, vol);
-	ov2_02e92(box, x, y, type, item, vol, 0);
+	planet_add_object(box, x, y, type, item, vol, 0);
 }
 
 WORD cargo_xfer_take_surface()
@@ -137,7 +137,7 @@ WORD cargo_xfer_take_surface()
 	vol = cargo_cur_volume();
 	switch (type) {
 	case 6:
-		if (cargo_has_specimen()) {
+		if (cargo_tv_has_specimen()) {
 			cargo_msg_duplicate_specimen();
 			return 0;
 		}
@@ -156,7 +156,7 @@ WORD cargo_xfer_take_surface()
 			return 0;
 		}
 		cargo_move_record(3, 2, 9, item);
-		ov2_02d2c(box, x, y, type, item, vol);
+		planet_del_object(box, x, y, type, item, vol);
 		return 0;
 	case 1:
 		if (vol > cargo_free_tv()) {
@@ -183,7 +183,7 @@ WORD cargo_xfer_take_surface()
 		}
 		cargo_remove_cur();
 	}
-	ov2_02d2c(box, x, y, type, item, vol);
+	planet_del_object(box, x, y, type, item, vol);
 	cargo_select(2);
 	cargo_add(type, item, type == 3 ? game_time : vol);
 	return vol;
@@ -216,7 +216,7 @@ VOID cargo_ui_action()
 		cargo_tv_print_percent_full();
 		break;
 	default:
-		lib_error("isnewdrop");
+		Error("isnewdrop");
 	}
 	cargo_ui_redraw();
 }

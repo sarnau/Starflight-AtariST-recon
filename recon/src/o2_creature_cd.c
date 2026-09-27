@@ -17,7 +17,7 @@
 #include "w20_creature.h"
 
 extern struct wplanet *curplanet;
-extern WORD rand2(), streqi(), min(), max();
+extern WORD rand2(), stricmp(), min(), max();
 extern BYTE niche_test(), creature_pick_weapon_part(), creature_pick_body_part(), creature_part_needs_no_s();
 
 VOID pick_weapon_organ(sp)
@@ -169,7 +169,7 @@ char *shape;
 	BYTE roll;
 
 	roll = rand2(100);
-	if (streqi(shape, " bilateral")) {
+	if (stricmp(shape, " bilateral")) {
 		if (roll < 10)
 			return 1;
 		if (roll < 15)
@@ -195,7 +195,7 @@ char *shape;
 		if (roll < 88)
 			return 11;
 		return 10;
-	}	 else if (streqi(shape, " radial")) {
+	}	 else if (stricmp(shape, " radial")) {
 		if (roll < 2)
 			return 2;
 		if (roll < 4)
@@ -221,7 +221,7 @@ char *shape;
 		if (roll < 84)
 			return 11;
 		return 32767;
-	}	 else if (streqi(shape, " spherical")) {
+	}	 else if (stricmp(shape, " spherical")) {
 		if (roll < 30)
 			return 0;
 		if (roll < 40)
@@ -249,7 +249,7 @@ char *shape;
 		if (roll < 80)
 			return 11;
 		return 32767;
-	}	 else if (streqi(shape, " irregular")) {
+	}	 else if (stricmp(shape, " irregular")) {
 		if (roll < 20)
 			return 0;
 		if (roll < 24)
@@ -265,7 +265,7 @@ char *shape;
 		if (roll < 44)
 			return 11;
 		return 32767;
-	} else if (streqi(shape, " amorphous"))
+	} else if (stricmp(shape, " amorphous"))
 		return 0;
 	else
 		return 1;

@@ -15,8 +15,8 @@
 #include "sf.h"
 #include "w16_comm.h"
 
-extern WORD rnd(), rnd_pick(), min16(), strlen();
-extern VOID memset_n(), rnd_seed(), strcat(), memmove_src2dest(), game_06d80();
+extern WORD rand(), rand2(), min16(), strlen();
+extern VOID memset(), rand2seed(), strcat(), memmove_src2dest(), game_state_set_word();
 extern VOID Error();
 extern BYTE gsdata[];		/* D:A1CC game state */
 extern BYTE cm_d3fc;
@@ -33,14 +33,14 @@ WORD minlen, maxlen;
 
 	buf[0] = 0;
 	len = 0;
-	memset_n(dest, maxlen + 1, 0);
-	rnd_seed(seed);
-	nsyl = rnd_pick(cm_alien->al_06[0]) + 1;
+	memset(dest, maxlen + 1, 0);
+	rand2seed(seed);
+	nsyl = rand2(cm_alien->al_06[0]) + 1;
 	if (!cm_alien->al_syl)
 		return;
 	while (len < minlen) {
 		for (i = 0; i <= nsyl && len <= maxlen; i++, len += strlen(p)) {
-			k = rnd_pick(32);
+			k = rand2(32);
 			p = cm_alien->al_syl;
 			for (j = 0; j < k; j++)
 				p += strlen(p) + 1;
@@ -150,7 +150,7 @@ struct phrase *alt;
 		break;
 	}
 	n *= 2;
-	game_06d80(n + 0x120a, *(WORD *) (gsdata + (n + 0x120a)) + 1);
+	game_state_set_word(n + 0x120a, *(WORD *) (gsdata + (n + 0x120a)) + 1);
 }
 
 BYTE cm_pick_used()
@@ -209,7 +209,7 @@ VOID cm_prep()
 	WORD x;
 
 	if (cm_subject == 10 || cm_subject == 11) {
-		if (rnd(101) < 20)
+		if (rand(101) < 20)
 			cm_bits |= 1 << cm_subject;
 	}
 	if ((1 << cm_subject) & cm_bits || !cm_tab->pt_head[cm_subject])

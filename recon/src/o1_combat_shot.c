@@ -20,8 +20,8 @@
 #include "w15_enc.h"
 
 extern BYTE dir_frame_tab[];
-extern VOID memset_n(), ov1_1055c(), ov1_10628(), ov1_01486(), combat_apply_hit();
-extern WORD game_001e2();
+extern VOID memset(), drawshot(), eraseshot(), ship_burn_fuel(), combat_apply_hit();
+extern WORD shipaccel();
 
 WORD combat_dist_to_player(slot)
 BYTE slot;
@@ -61,10 +61,10 @@ VOID combat_draw_projectiles()
 		if (!shots[cur_shot].sh_class)
 			continue;
 		if (shot_done[cur_shot]) {
-			ov1_10628(shots[cur_shot].sh_x, shots[cur_shot].sh_y);
+			eraseshot(shots[cur_shot].sh_x, shots[cur_shot].sh_y);
 			combat_delete_projectile();
 		} else
-			ov1_1055c(shots[cur_shot].sh_x, shots[cur_shot].sh_y,
+			drawshot(shots[cur_shot].sh_x, shots[cur_shot].sh_y,
 			    !shots[cur_shot].sh_owner ? 2 : 6, shots[cur_shot].sh_class);
 	}
 }
@@ -119,7 +119,7 @@ BYTE owner, class;
 	if (i < 20) {
 		if (owner == 1) {
 			laser_flag = -1;
-			ov1_01486(5);
+			ship_burn_fuel(5);
 		} else
 			enc_fn_4d6c_o1();
 		shots[i].sh_owner = owner;
@@ -131,7 +131,7 @@ BYTE owner, class;
 		shots[i].sh_x = x;
 		shots[i].sh_y = y;
 		if (owner == 1)
-			shots[i].sh_speed = game_001e2() + 6;
+			shots[i].sh_speed = shipaccel() + 6;
 		else
 			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vt_9 + 6;
 		shot_count[shots[i].sh_owner]++;
@@ -149,7 +149,7 @@ VOID combat_fn_4f66_o1()
 VOID combat_delete_projectile()
 {
 	shot_count[shots[cur_shot].sh_owner]--;
-	memset_n(&shots[cur_shot], 20, 0);
+	memset(&shots[cur_shot], 20, 0);
 	shot_done[cur_shot] = 0;
 	if (nshot == cur_shot)
 		nshot--;

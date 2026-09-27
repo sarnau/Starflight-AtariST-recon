@@ -25,8 +25,8 @@ extern struct vessel vtypes[];		/* D:D302 */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
 extern WORD nalien;			/* D:D35A */
-extern WORD enc_to_spawn;		/* D:5274 */
-extern VOID enc_size_class_range(), enc_create_ship(), game_02142(), msg_printf(), enc_get_flags();
+extern WORD comm_d5274;		/* D:5274 */
+extern VOID enc_size_class_range(), enc_create_ship(), tw_reset_line_count(), tw_printf(), enc_get_flags();
 extern WORD min16();
 
 BYTE enc_spawn_ships()
@@ -41,8 +41,8 @@ BYTE enc_spawn_ships()
 	w = encinst[enc_cur_inst].ei_flags;
 	pop = (w & 0x7800) >> 11;
 	enc_size_class_range(&min, &max);
-	save = enc_to_spawn;
-	enc_to_spawn = min16(max, min - pop);
+	save = comm_d5274;
+	comm_d5274 = min16(max, min - pop);
 	enc_get_flags(&f80, &f40, &f20, &f10);
 	if (f10)
 		tbl = &vtypes[3];
@@ -52,9 +52,9 @@ BYTE enc_spawn_ships()
 		tbl = &vtypes[1];
 	else
 		tbl = &vtypes[0];
-	for (s = nalien + 1; s <= nalien + enc_to_spawn - save && s < 25; s++)
+	for (s = nalien + 1; s <= nalien + comm_d5274 - save && s < 25; s++)
 		enc_create_ship(s, tbl, -1);
-	nalien += enc_to_spawn - save;
+	nalien += comm_d5274 - save;
 	if (s >= 25) {
 		s = 1;
 		n = 1;
@@ -66,7 +66,7 @@ BYTE enc_spawn_ships()
 		}
 		nalien = 24;
 	}
-	return (enc_to_spawn > save) ? 1 : 0;
+	return (comm_d5274 > save) ? 1 : 0;
 }
 
 BYTE enc_reduce_population(n)
@@ -83,7 +83,7 @@ WORD n;
 	pop = (p->ei_flags & 0x7800) >> 11;
 	enc_size_class_range(&min, &max);
 	pop += n;
-	enc_to_spawn -= n;
+	comm_d5274 -= n;
 	if (pop >= min)
 		dead = -1;
 	else if (pop >= max && min == 0x7fff)
@@ -138,6 +138,6 @@ BYTE enc_row_flag_800()
 VOID enc_print_motion_detected(x, y)
 WORD x, y;
 {
-	game_02142();
-	msg_printf("Motion detected at %dX, %dY.\n", x, y);
+	tw_reset_line_count();
+	tw_printf("Motion detected at %dX, %dY.\n", x, y);
 }

@@ -35,7 +35,7 @@ extern BYTE menuexit;		/* D:0C91 */
 extern BYTE bridgedirty;	/* D:0CA6 */
 extern WORD gameover;		/* D:0C8E GAME OVER cause 1..8 (0 = none) */
 extern WORD saveslot;		/* D:914C current game slot 1..5 (6 = DON'T SAVE) */
-extern WORD menuflag5236;	/* D:5236 */
+extern WORD end_code;	/* D:5236 */
 extern BYTE gs_sensor_cond;		/* D:A736 */
 extern BYTE gal_x, gal_y, planet_orbit, heading;
 
@@ -228,7 +228,7 @@ BYTE flag;
 		dlgend();
 	} while (menuexit);
 	gameover = 0;
-	menuflag5236 = 0;
+	end_code = 0;
 	timer_set_deadline(0, timrd() + t);
 	switch (choice) {
 	case 1:

@@ -12,14 +12,14 @@
  */
 #include "w15_enc.h"
 
-extern WORD rnd();
+extern WORD rand();
 
 VOID combat_alien_fire_missile()
 {
 	BYTE cls, jx, jy;
 
-	jx = ship_cloak ? (rnd(7) - 3) * 15 : (rnd(3) - 1) * 15;
-	jy = ship_cloak ? (rnd(7) - 3) * 15 : (rnd(3) - 1) * 15;
+	jx = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
+	jy = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
 	cls = vtypes[aliens[cur_alien].al_type].vt_14[0];
 	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
 	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
@@ -29,7 +29,7 @@ VOID combat_alien_fire_missile()
 
 VOID combat_alien_fire_laser()
 {
-	if (ship_cloak && rnd(4))
+	if (ship_cloak && rand(4))
 		al_state[cur_alien] = 1;
 	else
 		al_state[cur_alien] = 2;
@@ -45,8 +45,8 @@ VOID enc_alien_approach()
 	WORD sx, sy, ox, oy;
 
 	if (aliens[cur_alien].al_x == aliens[0].al_x && aliens[cur_alien].al_y == aliens[0].al_y) {
-		sx = rnd(3);
-		sy = rnd(3);
+		sx = rand(3);
+		sy = rand(3);
 	} else {
 		sx = combat_cmp_sign(aliens[0].al_x, aliens[cur_alien].al_x);
 		sy = combat_cmp_sign(aliens[0].al_y, aliens[cur_alien].al_y);
@@ -83,7 +83,7 @@ VOID enc_alien_wander()
 
 	if (!enc_slot_alive(cur_alien))
 		return;
-	aliens[cur_alien].al_frame += rnd(3) - 1;
+	aliens[cur_alien].al_frame += rand(3) - 1;
 	aliens[cur_alien].al_frame = aliens[cur_alien].al_frame & 7;
 	h = aliens[cur_alien].al_frame;
 	if (h >= 0 && h <= 2)

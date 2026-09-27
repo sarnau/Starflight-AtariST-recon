@@ -15,9 +15,9 @@ extern BYTE laser_deflect, enc_hyper;
 extern BYTE gs_shield, shields_up, shield_off, in_nebula;
 extern WORD shield_energy, armor, crew_nav;
 extern UBYTE gsdata[];
-extern WORD rnd(), game_033b4(), game_09970();
-extern BYTE ov1_1023a();
-extern VOID msg_printf(), game_02142(), game_06d80(), game_000f8();
+extern WORD rand(), cargo_hold_amount(), ship_damage_percent();
+extern BYTE inview();
+extern VOID tw_printf(), tw_reset_line_count(), game_state_set_word(), hidecoords();
 extern VOID combat_damage_hull(), combat_damage_engines(), combat_damage_sensors(), combat_damage_comm();
 extern VOID combat_damage_missile(), combat_damage_laser(), combat_damage_crew(), combat_damage_shield();
 extern VOID combat_hit_alien();
@@ -35,33 +35,33 @@ BYTE div;
 	if (div) {
 		cls = shots[cur_shot].sh_class;
 		dmg = combat_missile_damage(cls) / div;
-		game_02142();
+		tw_reset_line_count();
 		if (cls == 6)
-			msg_printf("Plasma Bolt Hit!\n", dmg);
+			tw_printf("Plasma Bolt Hit!\n", dmg);
 		else
-			msg_printf("Class %d Missile Hit!\n", cls);
+			tw_printf("Class %d Missile Hit!\n", cls);
 	} else {
 		cls = vtypes[aliens[cur_alien].al_type].vt_13;
 		dmg = (60 - combat_dist_to_player(cur_alien)) * combat_laser_damage(cls) / 60 + combat_laser_damage(cls) / 2;
 		dmg = dmg / (laser_deflect ? 4 : 1);
 		dmg = max16(dmg, 0);
-		game_02142();
-		msg_printf("Class %d laser hit!\n", cls);
+		tw_reset_line_count();
+		tw_printf("Class %d laser hit!\n", cls);
 		if (laser_deflect)
-			msg_printf("Laser partially deflected.\n");
+			tw_printf("Laser partially deflected.\n");
 	}
 	if (gs_shield && shield_energy && shields_up && !shield_off && !in_nebula) {
 		if (dmg >= shield_energy)
-			game_06d80(0x568, 0);
+			game_state_set_word(0x568, 0);
 		else
-			game_06d80(0x568, shield_energy - dmg);
+			game_state_set_word(0x568, shield_energy - dmg);
 	} else {
 		if (dmg >= armor) {
 			dmg -= armor;
-			game_06d80(0x566, 0);
+			game_state_set_word(0x566, 0);
 			while (dmg > 0 && !end_code) {
-				game_02142();
-				switch (rnd(8)) {
+				tw_reset_line_count();
+				switch (rand(8)) {
 				case 0:
 					combat_damage_hull(&dmg);
 					break;
@@ -87,15 +87,15 @@ BYTE div;
 					combat_damage_shield(&dmg);
 					break;
 				}
-				if (game_033b4(2, 13) && game_09970() > 0x28 && !end_code && !enc_hyper) {
-					msg_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
+				if (cargo_hold_amount(2, 13) && ship_damage_percent() > 0x28 && !end_code && !enc_hyper) {
+					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
-					game_000f8(gsdata[crew_nav + 0x32] / 2 <= rnd(100));
+					hidecoords(gsdata[crew_nav + 0x32] / 2 <= rand(100));
 					return;
 				}
 			}
 		} else
-			game_06d80(0x566, armor - dmg);
+			game_state_set_word(0x566, armor - dmg);
 	}
 }
 
@@ -124,12 +124,12 @@ VOID combat_step_projectiles()
 				shots[cur_shot].sh_tx = aliens[0].al_x;
 				shots[cur_shot].sh_ty = aliens[0].al_y;
 				if (ship_cloak) {
-					shots[cur_shot].sh_tx += (rnd(7) - 3) * 15;
-					shots[cur_shot].sh_ty += (rnd(7) - 3) * 15;
+					shots[cur_shot].sh_tx += (rand(7) - 3) * 15;
+					shots[cur_shot].sh_ty += (rand(7) - 3) * 15;
 				}
 			}
 			if (!end_code && !combat_shot_collide() && !end_code) {
-				if (!ov1_1023a(shots[cur_shot].sh_x, shots[cur_shot].sh_y)) {
+				if (!inview(shots[cur_shot].sh_x, shots[cur_shot].sh_y)) {
 					combat_delete_projectile();
 					i = 6;
 				}

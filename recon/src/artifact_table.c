@@ -19,7 +19,7 @@
 extern UBYTE gsdata[];	/* D:A1CC */
 extern struct artrec *artifact_iter;	/* D:92CC */
 
-extern VOID movmem();
+extern VOID memmove_src2dest();
 
 VOID artifact_table_add(kind, x, y, sub, d, e, f, g)
 WORD kind, x, y, sub, d, e, f, g;
@@ -81,7 +81,7 @@ WORD kind, x, y, type;
 		artifact_iter++;
 	}
 	if (artifact_iter->ar_kind)
-		movmem(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gsdata + 0x55a) - (BYTE *) (artifact_iter + 1)));
+		memmove_src2dest(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gsdata + 0x55a) - (BYTE *) (artifact_iter + 1)));
 }
 
 BYTE artifact_table_find_simple(kind, x, y, type, pdata)

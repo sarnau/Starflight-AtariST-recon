@@ -19,9 +19,9 @@ extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE cellsize[3][2];		/* D:9120 */
 
 extern WORD min();
-extern UBYTE *planet_terrain_ptr();
-extern WORD planet_elev_to_color();
-extern VOID planet_draw_cells_span(), ov2_03a94(), planet_map_to_view(), gfx_fill_cell(), planet_contour_block(), setshow();
+extern UBYTE *terrainptr();
+extern WORD elev_color();
+extern VOID planet_draw_cells_span(), planet_draw_objects(), planet_map_to_view(), gfx_fill_cell(), planet_contour_block(), setshow();
 extern VOID planet_calc_visible_blocks(), planet_redraw_block_at(), planet_redraw_blocks_a(), planet_redraw_blocks_b();
 extern VOID planet_redraw_all_cells();
 
@@ -37,7 +37,7 @@ WORD ox, oy;
 	WORD ty;
 	UBYTE *p;
 
-	p = planet_terrain_ptr(x, y);
+	p = terrainptr(x, y);
 	if ((tx = x % 0x30) < 0)
 		tx += 0x30;
 	if ((ty = y % 0x18) < 0)
@@ -49,7 +49,7 @@ WORD ox, oy;
 	planet_draw_cells_span(p, a, b, ox, oy);
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
-	ov2_03a94(x, y, a, b, ox * w + 0x1f46, oy * h + 0x1f44, w, h, viewmode);
+	planet_draw_objects(x, y, a, b, ox * w + 0x1f46, oy * h + 0x1f44, w, h, viewmode);
 }
 
 VOID planet_redraw_blocks_a(x, y, pw, ph, nx, ny)
@@ -94,13 +94,13 @@ WORD nx, ny;
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
 	planet_map_to_view(x, y, &vx, &vy);
-	ov2_03a94(x, y, min(vw, pw), min(vh, ph), 0x1f46, 0x1f44, w, h, viewmode);
+	planet_draw_objects(x, y, min(vw, pw), min(vh, ph), 0x1f46, 0x1f44, w, h, viewmode);
 	if (ny > 1)
-		ov2_03a94(x, y + ph, min(vw, pw), vh - ph, 0x1f46, ph * h + 0x1f44, w, h, viewmode);
+		planet_draw_objects(x, y + ph, min(vw, pw), vh - ph, 0x1f46, ph * h + 0x1f44, w, h, viewmode);
 	if (nx > 1) {
-		ov2_03a94(x + pw, y, vw - pw, min(ph, vh), pw * w + 0x1f46, 0x1f44, w, h, viewmode);
+		planet_draw_objects(x + pw, y, vw - pw, min(ph, vh), pw * w + 0x1f46, 0x1f44, w, h, viewmode);
 		if (ny > 1)
-			ov2_03a94(x + pw, y + ph, vw - pw, vh - ph, pw * w + 0x1f46, ph * h + 0x1f44, w, h, viewmode);
+			planet_draw_objects(x + pw, y + ph, vw - pw, vh - ph, pw * w + 0x1f46, ph * h + 0x1f44, w, h, viewmode);
 	}
 }
 
@@ -117,11 +117,11 @@ WORD x, y;
 
 	nx = viewdim[viewmode][0];
 	ny = viewdim[viewmode][1];
-	p1 = p0 = planet_terrain_ptr(x, y);
+	p1 = p0 = terrainptr(x, y);
 	for (i = 0; i < nx; i++) {
 		q = p1;
 		for (j = 0; j < ny; j++)
-			gfx_fill_cell(i, j, planet_elev_to_color(*q++));
+			gfx_fill_cell(i, j, elev_color(*q++));
 		p1 += 0x30;
 	}
 	planet_contour_block(p0, x, y);

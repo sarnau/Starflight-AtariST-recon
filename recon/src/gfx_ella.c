@@ -19,7 +19,7 @@ extern WORD clipbot;		/* D:C374 */
 extern WORD cliplft;			/* D:C376 */
 extern WORD cliprgt;			/* D:C378 */
 
-extern VOID clprec(), scalexy(), scalewh();
+extern VOID clprec(), scalexy(), scalrel();
 extern VOID gfx_ellipse_plot4_b();
 extern VOID gfx_ellipse_raster_a();
 
@@ -177,6 +177,6 @@ WORD x1;
 WORD color;
 {
 	scalexy(y0, x0, &y0, &x0);
-	scalewh(y0, x0, y1, x1, &y1, &x1);
+	scalrel(y0, x0, y1, x1, &y1, &x1);
 	gfx_ellipse_raster_a(y1 - y0, x1 - x0, y0, x0, color);
 }

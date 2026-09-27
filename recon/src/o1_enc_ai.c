@@ -11,14 +11,14 @@
 #include "w15_enc.h"
 #include "w15_comm.h"
 
-extern BYTE flag_527B, flag_527C;
+extern BYTE cm_ann_b, flag;
 extern WORD mood;
 extern struct arec *comm_alien;
 extern WORD end_code;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
-extern WORD rnd(), ov1_027b8(), ov1_10db8();
-extern BYTE ov1_070aa();
+extern WORD rand(), enc_get_race(), nearest();
+extern BYTE comm_get_ended();
 extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_approach(), enc_alien_retreat(), enc_alien_wander();
 
 VOID enc_alien_ai_step()
@@ -27,9 +27,9 @@ VOID enc_alien_ai_step()
 	WORD action;
 
 	action = -1;
-	fire_flag = (flag_527C || fire_flag) && mood >= 8;
-	b1 = flag_527B && vtypes[aliens[cur_alien].al_type].vt_14[0];
-	b2 = flag_527B && vtypes[aliens[cur_alien].al_type].vt_13;
+	fire_flag = (flag || fire_flag) && mood >= 8;
+	b1 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vt_14[0];
+	b2 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vt_13;
 	b3 = 0;
 	b4 = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
 	b5 = aliens[cur_alien].al_time <= timrd();
@@ -44,8 +44,8 @@ VOID enc_alien_ai_step()
 	}
 	if (mood >= 8 && ((b1 && !b7) || (b2 && !b6)))
 		action = 3;
-	if (b8 || (mood == 1 && !comm_alien->ar_5) || (ov1_070aa() && mood == 2) ||
-	    (game_01186(-1) > fire_time + 200 && ov1_027b8() != 15))
+	if (b8 || (mood == 1 && !comm_alien->ar_5) || (comm_get_ended() && mood == 2) ||
+	    (game_01186(-1) > fire_time + 200 && enc_get_race() != 15))
 		action = 2;
 	switch (action) {
 	case 0:
@@ -78,10 +78,10 @@ VOID enc_alien_ai_all()
 
 VOID combat_acquire_target()
 {
-	target_slot = ov1_10db8(-1);
+	target_slot = nearest(-1);
 }
 
 WORD combat_fn_6ab0_o1()
 {
-	return rnd(250 - gsdata[crew_nav + 0x32]) / 50 * (rnd(2) ? -1 : 1);
+	return rand(250 - gsdata[crew_nav + 0x32]) / 50 * (rand(2) ? -1 : 1);
 }

@@ -17,43 +17,43 @@
 extern LONG debrisbuf;		/* D:A132 */
 extern BYTE in_nebula;		/* D:AD36 */
 
-extern LONG memget();
-extern VOID memput(), holdinit(), holdsel(), holdmode(), holdadd(), scrcopy(), setshow(), fillmain(), vidclear(), scrnoclip(), scrflip();
-extern VOID drawships(), effects(), beams(), holdtake();
-extern WORD shipdist(), holdnext();
-extern BYTE holdfits();
+extern LONG arena_alloc();
+extern VOID arena_reset(), cargo_init_buffers(), cargo_select(), cargo_set_flag_1285(), cargo_add(), scrcopy(), setshow(), mainview_fill(), mainview_clip(), scrfull(), scrflip();
+extern VOID drawships(), combat_draw_projectiles(), beams(), cargo_remove_cur();
+extern WORD combat_dist_to_player(), cargo_cur_volume();
+extern BYTE cargo_find();
 
 BYTE debristo()
 {
 	BYTE i, c, any;
 
 	any = 0;
-	debrisbuf = memget(0xc8, "neardebr");
-	holdinit(debrisbuf, 0xc8, memget(0, "neardeb2"), 0);
-	holdsel(2);
-	holdmode(-1);
+	debrisbuf = arena_alloc(0xc8, "neardebr");
+	cargo_init_buffers(debrisbuf, 0xc8, arena_alloc(0, "neardeb2"), 0);
+	cargo_select(2);
+	cargo_set_flag_1285(-1);
 	for (i = 1; i <= nships; i++) {
-		if (arena[i].ar_hp == 0 && shipdist(i) < 15) {
+		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (arena[i].ar_cash)
-				holdadd(1, 6, arena[i].ar_cash);
+				cargo_add(1, 6, arena[i].ar_cash);
 			if (c = arena[i].ar_kind[0]) {
 				any = -1;
 				if (arena[i].ar_qty[0])
-					holdadd(1, c, arena[i].ar_qty[0]);
+					cargo_add(1, c, arena[i].ar_qty[0]);
 			}
 			if (c = arena[i].ar_kind[1]) {
 				any = -1;
 				if (arena[i].ar_qty[1])
-					holdadd(1, c, arena[i].ar_qty[1]);
+					cargo_add(1, c, arena[i].ar_qty[1]);
 			}
 			if (c = arena[i].ar_kind[2]) {
 				any = -1;
 				if (arena[i].ar_qty[2])
-					holdadd(1, c, arena[i].ar_qty[2]);
+					cargo_add(1, c, arena[i].ar_qty[2]);
 			}
 		}
 	}
-	holdmode(0);
+	cargo_set_flag_1285(0);
 	return any;
 }
 
@@ -62,36 +62,36 @@ VOID debrisfrom()
 	BYTE i;
 	WORD n;
 
-	holdsel(2);
+	cargo_select(2);
 	for (i = 1; i <= nships; i++) {
-		if (arena[i].ar_hp == 0 && shipdist(i) < 15) {
-			if (holdfits(1, 6)) {
-				arena[i].ar_cash = n = holdnext();
+		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
+			if (cargo_find(1, 6)) {
+				arena[i].ar_cash = n = cargo_cur_volume();
 				if (n)
-					holdtake();
+					cargo_remove_cur();
 			} else
 				arena[i].ar_cash = 0;
-			if (holdfits(1, arena[i].ar_kind[0])) {
-				arena[i].ar_qty[0] = n = holdnext();
+			if (cargo_find(1, arena[i].ar_kind[0])) {
+				arena[i].ar_qty[0] = n = cargo_cur_volume();
 				if (n)
-					holdtake();
+					cargo_remove_cur();
 			} else
 				arena[i].ar_qty[0] = 0;
-			if (holdfits(1, arena[i].ar_kind[1])) {
-				arena[i].ar_qty[1] = n = holdnext();
+			if (cargo_find(1, arena[i].ar_kind[1])) {
+				arena[i].ar_qty[1] = n = cargo_cur_volume();
 				if (n)
-					holdtake();
+					cargo_remove_cur();
 			} else
 				arena[i].ar_qty[1] = 0;
-			if (holdfits(1, arena[i].ar_kind[2])) {
-				arena[i].ar_qty[2] = n = holdnext();
+			if (cargo_find(1, arena[i].ar_kind[2])) {
+				arena[i].ar_qty[2] = n = cargo_cur_volume();
 				if (n)
-					holdtake();
+					cargo_remove_cur();
 			} else
 				arena[i].ar_qty[2] = 0;
 		}
 	}
-	memput(debrisbuf, "restdeb");
+	arena_reset(debrisbuf, "restdeb");
 }
 
 VOID encredraw()
@@ -99,14 +99,14 @@ VOID encredraw()
 	scrcopy();
 	setshow(0);
 	if (in_nebula)
-		fillmain(5);
+		mainview_fill(5);
 	else
-		fillmain(0);
-	vidclear();
+		mainview_fill(0);
+	mainview_clip();
 	drawships();
-	effects();
+	combat_draw_projectiles();
 	beams();
-	scrnoclip();
+	scrfull();
 	scrflip();
 	setshow(-1);
 }

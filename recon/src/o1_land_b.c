@@ -11,8 +11,8 @@
  */
 #include "sf.h"
 
-extern VOID fillrec(), rnd_seed(), scalexy(), game_0144a(), scrnoclip();
-extern WORD rnd_pick(), max16(), game_0f648();
+extern VOID fillrec(), rand2seed(), scalexy(), mainview_clip(), scrfull();
+extern WORD rand2(), max(), elev_color();
 extern VOID land_dot2();
 
 VOID land_dot2(x, y, c)
@@ -26,22 +26,22 @@ WORD seed;
 {
 	WORD i, w, h, x0, y0;
 
-	rnd_seed(seed);
+	rand2seed(seed);
 	scalexy(0x1f40, 0x1f40, &x0, &y0);
 	scalexy(0x1f7c, 0x1f88, &w, &h);
-	game_0144a();
+	mainview_clip();
 	for (i = 0; i < 30; i++)
-		land_dot2(rnd_pick(w) + x0, rnd_pick(h) + y0, max16(0, rnd_pick(25) - 10));
-	scrnoclip();
+		land_dot2(rand2(w) + x0, rand2(h) + y0, max(0, rand2(25) - 10));
+	scrfull();
 }
 
 VOID land_cursor_hide(hide)
 BYTE hide;
 {
 	if (hide)
-		game_0144a();
+		mainview_clip();
 	else
-		scrnoclip();
+		scrfull();
 }
 
 VOID land_patch(src, dst, flags, row, col)
@@ -70,7 +70,7 @@ WORD flags, row, col;
 		x = col;
 		j = 0;
 		do {
-			*dst++ = game_0f648(*q);
+			*dst++ = elev_color(*q);
 			q += dx;
 			x += dx;
 			if (x < 0 || x >= 0x30) {

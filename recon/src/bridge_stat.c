@@ -20,8 +20,8 @@
 #include "sf.h"
 #include "w10_ext.h"
 
-extern UWORD cargo_used();			/* C:2FE6 used cargo (inventory 0) */
-extern WORD fuel_capacity();			/* ov1_0146c */
+extern UWORD cargo_used_volume_cur();			/* C:2FE6 used cargo (inventory 0) */
+extern WORD ship_get_fuel_burn();			/* ov1_0146c */
 
 WORD ship_damage_percent()
 {
@@ -48,7 +48,7 @@ WORD ship_damage_percent()
 WORD cargo_used_percent()
 {
 	cargo_select(0);
-	return cargo_used() / (gs_pods * 5 + 5);
+	return cargo_used_volume_cur() / (gs_pods * 5 + 5);
 }
 
 VOID bridge_draw_shield_bar()
@@ -95,7 +95,7 @@ WORD y, x;
 {
 	WORD fuel2, fuel, colour, cap;
 
-	cap = fuel_capacity();
+	cap = ship_get_fuel_burn();
 	cargo_select(0);
 	fuel = cargo_hold_amount(1, 6);
 	if (fuel < cap / 9)

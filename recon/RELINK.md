@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 1,141 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 496 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -142,10 +142,23 @@ touch this header), the rename merges two previously-separate placeholders into 
 every reference-to-original-byte match after it. A same-file rename never hits this because the workers' own guessed spelling is
 essentially never independently reused elsewhere. `bssnames.py --plan-headers` still lists the candidates for reference.
 
+**Function names and the rest of the initialised data (done, same-file only, same as bssmaster's names).** The alias table isn't
+only uninitialised-variable spellings: most of it (1,023 of the 1,141 entries at the time) is CODE aliases — a caller's own
+guessed name for a function defined elsewhere — plus 49 more initialised-data entries `bssnames.py` intentionally leaves alone
+(it only looks at `D >= 0x914C`). `tools/codenames.py` and `tools/datanames.py` are the same tool for these two remaining kinds,
+same restriction (an `extern` naming it in the module's own `.c` file, nothing declared only via a header) and the same checks.
+A canonical *function* name needs no separate "move the declaration" step the way data did: it is simply whatever the module
+that actually defines the function calls it (`symmap.analyse()`'s `defc`, read off the produced symbol table), so the defining
+module already says the right name and never gets an alias entry for its own function — every code-alias entry is purely a
+caller's own forward-declaration spelling, exactly parallel to a variable's `extern` declaration. `datanames.py` additionally
+skips a canonical target that names an offset into another item (`_thrynn_msg_artifact+12`): there is no plain identifier there
+to substitute. Applied together (611 function names, 34 more data names, none of them requiring the header question above since
+none needed it), the relink stays byte-identical; `aliases.json` is down to 496 entries, essentially all of them header-declared.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
 `prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
-`bssnames.py` (uninitialised-variable spellings → the owning source, where safe), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+`bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

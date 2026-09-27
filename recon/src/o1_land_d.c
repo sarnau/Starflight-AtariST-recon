@@ -12,8 +12,8 @@
 
 #define CLAMP(x, lo, hi)	((x) <= (lo) ? (lo) : (x) >= (hi) ? (hi) : (x))
 
-extern VOID game_0e682(), scalexy(), land_cursor_hide();
-extern BYTE game_010c6(), land_draw_patch();
+extern VOID gfx_ellipse_v2(), scalexy(), land_cursor_hide();
+extern BYTE check_abort(), land_draw_patch();
 extern WORD land_nebula_color();
 extern VOID land_seg();
 extern UBYTE land_tab9[9][9];	/* D:575C */
@@ -32,7 +32,7 @@ VOID land_seg(a, b, c, d, e)
 WORD a, b;
 UWORD c, d, e;
 {
-	game_0e682(a, b, land_row9[8] * c / e, land_tab9[0][8] * d / e, land_nebula_color());
+	gfx_ellipse_v2(a, b, land_row9[8] * c / e, land_tab9[0][8] * d / e, land_nebula_color());
 }
 
 WORD land_globe(lat, lon, zoom)
@@ -48,7 +48,7 @@ WORD lat, lon, zoom;
 	lat -= 11;
 	land_cursor_hide(-1);
 	for (k = 0; k < 4; k++) {
-		if (game_010c6(2) || !land_draw_patch(base, zoom, k, lat, lon)) {
+		if (check_abort(2) || !land_draw_patch(base, zoom, k, lat, lon)) {
 			land_cursor_hide(0);
 			return 0;
 		}
@@ -60,19 +60,19 @@ WORD lat, lon, zoom;
 		h -= y;
 		land_seg(x, y, k, h, zoom);
 		land_seg(x, y + 1, k, h, zoom);
-		if (game_010c6()) {
+		if (check_abort()) {
 			land_cursor_hide(0);
 			return 0;
 		}
 		land_seg(x, y + 2, k, h, zoom);
 		land_seg(x + 1, y, k, h, zoom);
-		if (game_010c6()) {
+		if (check_abort()) {
 			land_cursor_hide(0);
 			return 0;
 		}
 		land_seg(x, y - 1, k, h, zoom);
 		land_seg(x, y - 2, k, h, zoom);
-		if (game_010c6()) {
+		if (check_abort()) {
 			land_cursor_hide(0);
 			return 0;
 		}

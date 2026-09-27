@@ -65,10 +65,10 @@ extern WORD cm_d3a4, comm_d5274, game_time, enddate;
 extern UBYTE gal_x, gal_y, gsdata, gs_sub;
 extern BYTE *cm_d414;
 extern BYTE comm_ship_comm_ok(), comm_fn_70b8_o1(), enc_any_alien_alive();
-extern WORD game_077c2(), game_02914();
-extern LONG game_06d54();
-extern BYTE game_0196a();
-extern VOID game_02142(), setshow(), delay_ticks2(), game_06d6a(), game_06fc8(), game_00f5c(), game_01cac(), game_01b38(), ov1_01d2e();
+extern WORD hyper_dist_from_origin(), mineral_price();
+extern LONG game_state_get_long();
+extern BYTE confirm();
+extern VOID tw_reset_line_count(), setshow(), ticwait(), game_state_set_long(), bank_log_transaction(), tickbeep(), tw_clear(), tw_redraw_buffer(), enc_end();
 extern VOID comm_set_ended(), comm_change_attitude(), comm_player_say(), comm_select_player_side(), comm_update_mood();
 extern VOID comm_fn_77e4_o1();
 
@@ -77,10 +77,10 @@ char *speaker_name[] = { "TRANSMITTING", "RECEIVING" };
 VOID comm_print_speaker_header(who)
 BYTE who;
 {
-	game_02142();
+	tw_reset_line_count();
 	setshow(-1);
 	msg_printf("%s:\n", speaker_name[who]);
-	delay_ticks2(5);
+	ticwait(5);
 }
 
 char *yesno_text[] = { "YES", "NO" };
@@ -97,14 +97,14 @@ VOID comm_distress_fee()
 	WORD dist;
 	LONG fee;
 
-	dist = game_077c2(gal_x, gal_y);
+	dist = hyper_dist_from_origin(gal_x, gal_y);
 	fee = dist / 5;
-	fee *= game_02914(6, 0);
+	fee *= mineral_price(6, 0);
 	if (fee < 15000)
 		fee = 15000;
-	game_06d6a(0x1a56, fee);
-	game_06d6a(0x1e, game_06d54(0x1e) - fee);
-	game_06fc8(6, -fee);
+	game_state_set_long(0x1a56, fee);
+	game_state_set_long(0x1e, game_state_get_long(0x1e) - fee);
+	bank_log_transaction(6, -fee);
 }
 
 BYTE topic_result[] = { 7, 8, 10, 11, 9 };
@@ -171,7 +171,7 @@ WORD choice;
 
 	if (comm_flag_d3fa) {
 		if (choice >= 0)
-			game_00f5c();
+			tickbeep();
 		comm_select_player_side();
 		r = 11;
 	} else
@@ -188,7 +188,7 @@ WORD comm_hail()
 		if (comm_phase == 2 && enc_any_alien_alive())
 			player_word = 2;
 		else {
-			game_01cac();
+			tw_clear();
 			comm_phase = 1;
 			player_word = 1;
 			comm_update_mood();
@@ -234,19 +234,19 @@ WORD comm_distress_call()
 
 	r = -1;
 	if (comm_at_home()) {
-		game_01cac();
+		tw_clear();
 		msg_printf("We're already home!\n");
 		msg_printf("Call Cancelled.\n");
-	} else if (game_0196a("Confirm Transmission of Emergency Distress Call?")) {
+	} else if (confirm("Confirm Transmission of Emergency Distress Call?")) {
 		if (comm_fn_766c_o1()) {
 			if ((gs_sub == 6 || gs_sub == 7) && comm_d5274 > 0 && !cm_d3f8)
 				msg_printf("Transmission is being jammed!\n");
 			else {
 				msg_printf("Initiating Cryogenic Stasis\n");
 				comm_distress_fee();
-				delay_ticks2(0x19);
+				ticwait(0x19);
 				if (gs_sub == 6 || gs_sub == 7)
-					ov1_01d2e();
+					enc_end();
 				msg_printf("Retrieval complete, crew revived.\n");
 				if (!gs_dock && game_time >= 1)
 					gs_dock = -1;
@@ -258,7 +258,7 @@ WORD comm_distress_call()
 		} else
 			msg_printf("There is no response.\n");
 	} else {
-		game_01cac();
+		tw_clear();
 		msg_printf("Call Cancelled.\n");
 	}
 	return r;
@@ -267,7 +267,7 @@ WORD comm_distress_call()
 WORD comm_end()
 {
 	comm_set_ended(-1);
-	game_01b38();
+	tw_redraw_buffer();
 	return 0;
 }
 

@@ -10,8 +10,8 @@
 #include "sf.h"
 #include "w16_hyper.h"
 
-extern VOID rnd_seed(), scalexy(), fillrec(), game_0144a(), ellipse_v(), scrnoclip(), Tdraw(), Tnoclip();
-extern WORD rnd_pick();
+extern VOID rand2seed(), scalexy(), fillrec(), mainview_clip(), gfx_ellipse_v(), scrfull(), Tblit(), Tnoclip();
+extern WORD rand2();
 extern BYTE hy_blink;
 
 VOID hyper_cell_stars(i, j, x0, y0)
@@ -20,11 +20,11 @@ WORD i, j, x0, y0;
 	WORD x, y;
 	register WORD n, cnt;
 
-	rnd_seed((i << 8) | j);
-	cnt = rnd_pick(3);
+	rand2seed((i << 8) | j);
+	cnt = rand2(3);
 	for (n = 0; n < cnt; n++) {
-		x = x0 - rnd_pick(0x1c);
-		y = rnd_pick(0x1c) + y0;
+		x = x0 - rand2(0x1c);
+		y = rand2(0x1c) + y0;
 		if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
 			scalexy(x + 0x1f46, y + 0x1f44, &x, &y);
 			fillrec(x, y, x + 1, y + 1, 1);
@@ -52,7 +52,7 @@ WORD c0, r0, c1, r1, ox, oy;
 	else
 		for (k = n; k < 0x46 && (WORD) r->nb_x - 10 <= c1; k++, r++)
 			;
-	game_0144a();
+	mainview_clip();
 	i = n;
 	r = hy_neb + n;
 	for (; i < k; i++, r++) {
@@ -67,9 +67,9 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		dx = r->nb_x - c0;
 		dy = r->nb_y - r0;
-		ellipse_v(ox + 0x1f46 - dx * 0x1c - 0xe, dy * 0x1c + oy + 0x1f52, rad * 0x1c + 0xfa0, rad * 0x1c + 0xfa0, 5);
+		gfx_ellipse_v(ox + 0x1f46 - dx * 0x1c - 0xe, dy * 0x1c + oy + 0x1f52, rad * 0x1c + 0xfa0, rad * 0x1c + 0xfa0, 5);
 	}
-	scrnoclip();
+	scrfull();
 }
 
 VOID hyper_stars(c0, r0, c1, r1, ox, oy)
@@ -85,7 +85,7 @@ WORD c0, r0, c1, r1, ox, oy;
 		return;
 	for (k = i; k < 0x10e && q->st_x <= c1; k++, q++)
 		;
-	game_0144a();
+	mainview_clip();
 	m = i;
 	q = hy_stars + i;
 	for (; m < k; m++, q++) {
@@ -93,7 +93,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		if (q->st_y > r1)
 			continue;
-		Tdraw(ox + 0x1f38 - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + 0x1f52, 2, hy_blink + 0x48, 2);
+		Tblit(ox + 0x1f38 - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + 0x1f52, 2, hy_blink + 0x48, 2);
 	}
 	Tnoclip();
 }

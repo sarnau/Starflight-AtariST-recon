@@ -15,9 +15,9 @@
 /* D:574D 3 bytes - string appended to every phrase text */
 BYTE cm_s574d[] = { 10, 0, 0 };
 
-extern WORD strlen(), strnchr_idx(), isalpha(), isdigit(), abs16(), game_033b4(), f027b8();
-extern VOID memset_n(), strcpy(), strcat(), memmove_src2dest(), setshow(), msg_puts(), game_01b38();
-extern VOID cm_babble(), f0709c(), f07330(), f073a0(), Tlocate();
+extern WORD strlen(), memchr(), isalpha(), isdigit(), abs(), cargo_hold_amount(), enc_get_race();
+extern VOID memset(), strcpy(), strcat(), memmove_src2dest(), setshow(), tw_puts(), tw_redraw_buffer();
+extern VOID cm_babble(), comm_set_ended(), comm_change_attitude(), comm_print_speaker_header(), btx_text();
 
 extern BYTE cm_d3ff, cm_d3fc;
 extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
@@ -38,8 +38,8 @@ BYTE *text;
 	BYTE *out;
 	WORD len, idx, w, t, sum;
 
-	garble = (cm_d3ff && cm_d3fc && (f027b8() != 2 || !game_033b4(2, 4))) ? 1 : 0;
-	memset_n(buf, 420, 0);
+	garble = (cm_d3ff && cm_d3fc && (enc_get_race() != 2 || !cargo_hold_amount(2, 4))) ? 1 : 0;
+	memset(buf, 420, 0);
 	out = buf;
 	p = text;
 	while (*p == ' ' && *p)
@@ -47,7 +47,7 @@ BYTE *text;
 	while (*p) {
 		start = p;
 		rep = 0;
-		idx = strnchr_idx(cm_esc, 7, *p);
+		idx = memchr(cm_esc, 7, *p);
 		switch (idx) {
 		case 0:
 			rep = cm_d3d8;
@@ -94,7 +94,7 @@ BYTE *text;
 			start = rep;
 			len = strlen(rep);
 		} else if (!isalpha(*p) && !isdigit(*p)) {
-			while (!isalpha(*p) && !isdigit(*p) && *p && strnchr_idx(cm_esc, 7, *p) >= 7)
+			while (!isalpha(*p) && !isdigit(*p) && *p && memchr(cm_esc, 7, *p) >= 7)
 				p++;
 			len = p - start;
 		} else {
@@ -103,7 +103,7 @@ BYTE *text;
 			len = p - start;
 			t = (WORD) start;
 			if (garble) {
-				if (abs16(t * len) % 250 > cm_d3b6) {
+				if (abs(t * len) % 250 > cm_d3b6) {
 					sum = 0;
 					for (idx = 0; idx < len; idx++)
 						sum += start[idx];
@@ -121,8 +121,8 @@ BYTE *text;
 	strcat(buf, cm_s574d);
 	setshow(-1);
 	cm_d55b8 = strlen(buf);
-	msg_puts(buf);
-	game_01b38();
+	tw_puts(buf);
+	tw_redraw_buffer();
 	cm_d55b8 = strlen(buf);
 }
 
@@ -133,18 +133,18 @@ VOID cm_speak()
 
 	if (cm_cur) {
 		x = cm_d3fc ? 1 : 0;
-		f073a0(cm_d3fc ? 1 : 0);
-		Tlocate(x + 8, cm_cur->ph_cur->ph_m2 - 1, buf);
+		comm_print_speaker_header(cm_d3fc ? 1 : 0);
+		btx_text(x + 8, cm_cur->ph_cur->ph_m2 - 1, buf);
 		cm_expand(buf);
 		cm_9fb4 = cm_cur->ph_cur;
 		if (!(cm_cur->ph_cur = cm_cur->ph_cur->ph_alt))
 			cm_cur->ph_cur = cm_cur->ph_alt;
 		switch (cm_cur->ph_eff) {
 		case 1:
-			f0709c(-1);
+			comm_set_ended(-1);
 			break;
 		case 2:
-			f07330(cm_cur->ph_arg);
+			comm_change_attitude(cm_cur->ph_arg);
 			break;
 		}
 	}

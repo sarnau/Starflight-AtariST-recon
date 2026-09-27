@@ -13,10 +13,10 @@
  */
 #include "sf.h"
 
-extern VOID globe_setrot(), globe_project(), globe_mesh();
-extern VOID scrcopy(), setshow(), scrflip(), scrflipcopy(), coords_print(), fillrec(), fillmain();
-extern WORD max16(), elevcolor(), skycolor();
-extern UBYTE terrain_at();
+extern VOID land_rotation(), land_grid(), land_mesh();
+extern VOID scrcopy(), setshow(), scrflip(), scrfcpy(), galcoords(), fillrec(), mainview_fill();
+extern WORD max(), elev_color(), land_atmosphere_color();
+extern UBYTE terrainat();
 
 extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
 
@@ -39,9 +39,9 @@ WORD altmin, altmax;
 	WORD xs[144];
 	WORD ys[144];
 
-	globe_setrot(lon, lat, scale);
-	globe_project(grid, altmin, altmax, xs, ys);
-	globe_mesh(xs, ys, tilt, grid, 0);
+	land_rotation(lon, lat, scale);
+	land_grid(grid, altmin, altmax, xs, ys);
+	land_mesh(xs, ys, tilt, grid, 0);
 }
 
 VOID globeshow(lon, lat, scale, tilt, grid, altmin, altmax)
@@ -54,20 +54,20 @@ WORD altmin, altmax;
 	WORD xs[144];
 	WORD ys[144];
 
-	fillmain(elevcolor(backdrop));
-	scrflipcopy();
-	globe_setrot(lon, lat, scale);
-	globe_project(grid, altmin, altmax, xs, ys);
+	mainview_fill(elev_color(backdrop));
+	scrfcpy();
+	land_rotation(lon, lat, scale);
+	land_grid(grid, altmin, altmax, xs, ys);
 	setshow(-1);
-	globe_mesh(xs, ys, tilt, grid, -1);
+	land_mesh(xs, ys, tilt, grid, -1);
 	scrcopy();
 	setshow(0);
 }
 
 VOID skyband()
 {
-	fillrec(0x1f46, 0x1f44, 0x1f55, 0x1f8c, skycolor());
-	fillrec(0x1f55, 0x1f44, 0x1f82, 0x1f8c, elevcolor(backdrop));
+	fillrec(0x1f46, 0x1f44, 0x1f55, 0x1f8c, land_atmosphere_color());
+	fillrec(0x1f55, 0x1f44, 0x1f82, 0x1f8c, elev_color(backdrop));
 }
 
 VOID altrange(px, py, grid, pmin, pmax)
@@ -81,15 +81,15 @@ WORD *pmin, *pmax;
 	lo = 2000;
 	for (i = 0; i < 11; i++)
 		for (j = 0; j < 11; j++) {
-			v = terrain_at(px + i, py + j);
-			*grid++ = v = max16(0x7d, v);
+			v = terrainat(px + i, py + j);
+			*grid++ = v = max(0x7d, v);
 			if (v < lo)
 				lo = v;
 			if (v > hi)
 				hi = v;
 		}
-	*pmax = max16(0x7d, hi);
-	*pmin = max16(0x7d, lo);
+	*pmax = max(0x7d, hi);
+	*pmin = max(0x7d, lo);
 }
 
 VOID descend(px, py)
@@ -102,7 +102,7 @@ WORD px, py;
 	altrange(px, py, grid, &lo, &hi);
 	scrcopy();
 	setshow(0);
-	coords_print();
+	galcoords();
 	rot = 90;
 	lat = 180;
 	scale = 0xdac;
@@ -155,7 +155,7 @@ WORD px, py;
 
 	scrcopy();
 	setshow(0);
-	coords_print();
+	galcoords();
 	altrange(px, py, grid, &lo, &hi);
 	rot = 8;
 	scale = 0x384;

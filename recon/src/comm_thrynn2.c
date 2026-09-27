@@ -30,13 +30,13 @@ extern BYTE *thrynn_msg_artifact[];	/* D:2776  format: article, name, price */
 extern BYTE *thrynn_article[];		/* D:277A  { "a", "an" } */
 extern BYTE *thrynn_price_suffix[];	/* D:2782 */
 
-extern VOID game_02f9e(), game_0360c();
-extern BYTE game_03054(), game_03312(), game_030fe(), game_032c2();
-extern BYTE *game_0370c();
-extern UWORD game_031b2();
-extern WORD game_03158(), max16();
+extern VOID cargo_select(), cargo_remove_cur();
+extern BYTE cargo_cur_type(), cargo_has_more(), cargo_cur_item(), cargo_next();
+extern BYTE *cargo_cur_name();
+extern UWORD cargo_cur_value();
+extern WORD cargo_cur_volume(), max();
 extern BYTE txt_is_vowel();
-extern WORD rnd();
+extern WORD rand();
 extern WORD comm_thrynn_artifact_answer(), comm_thrynn_offer_buy_artifact();
 
 WORD comm_thrynn_offer_buy_artifact()
@@ -47,31 +47,31 @@ WORD comm_thrynn_offer_buy_artifact()
 	WORD count;
 
 	if (orbit_tries == 0) {
-		game_02f9e(0);
+		cargo_select(0);
 		count = 0;
 		do {
-			if (game_03054() == 2)
+			if (cargo_cur_type() == 2)
 				count++;
-			game_032c2();
-		} while (game_03312());
-		if (count <= rnd(10))
+			cargo_next();
+		} while (cargo_has_more());
+		if (count <= rand(10))
 			return;
 	}
 	count = 0;
-	game_02f9e(0);
+	cargo_select(0);
 	do {
-		if (game_03054() == 2) {
+		if (cargo_cur_type() == 2) {
 			if (orbit_tries == count)
 				break;
 			count++;
 		}
-		if (!game_032c2() || !game_03312())
+		if (!cargo_next() || !cargo_has_more())
 			count = -1;
 	} while (count >= 0);
 	if (orbit_tries == count) {
-		orbit_number = game_030fe();
-		name = game_0370c();
-		trade_pay = price = min16(max16(game_031b2() / 33, 10), cargo_free_space() + game_03158());
+		orbit_number = cargo_cur_item();
+		name = cargo_cur_name();
+		trade_pay = price = min16(max(cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
 		sprintf(buf, thrynn_msg_artifact[0], thrynn_article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
 		    thrynn_price_suffix[price > 10 ? 1 : 0]);
 		reply_no = 0;
@@ -90,7 +90,7 @@ WORD reply;
 	if (reply == 1) {
 		game_03448(1, 6, trade_pay);
 		if (game_033b4(2, orbit_number))
-			game_0360c();
+			cargo_remove_cur();
 		bridge_draw_status_values(-1);
 	} else
 		orbit_tries++;

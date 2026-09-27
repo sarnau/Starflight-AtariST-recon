@@ -16,8 +16,8 @@
 extern WORD bridge_ret;			/* D:930C */
 extern BYTE cruise_on;		/* D:9306  cruise control on */
 extern BYTE want_starmap;		/* D:92FC  StarMap requested */
-extern BYTE req_cargo;			/* D:1061  Cargo requested */
-extern BYTE req_options;		/* D:1063  Options requested */
+extern BYTE want_cargo;			/* D:1061  Cargo requested */
+extern BYTE want_options;		/* D:1063  Options requested */
 extern UBYTE gs_sub;		/* D:A1CD  ship mode (0x21cf) */
 extern UBYTE gsdata;		/* D:A1CC */
 extern UBYTE gal_y;			/* D:A731 */
@@ -25,9 +25,9 @@ extern UBYTE gal_y;			/* D:A731 */
 extern VOID abtwait(), TLoad(), Tfree(), setshow(), dlgnew(), dlgadd(), dlgend(), DLItem(), Error();
 extern WORD dlgrun();
 extern VOID bridge_set_byte_1313(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
-extern VOID game_0734c(), game_01146(), game_01a8a(), game_01b22();
-extern WORD game_00548();
-extern BYTE *game_06d08();
+extern VOID game_set_mark_12d2(), timers_init(), tw_init(), tw_noop();
+extern WORD menu_options();
+extern BYTE *game_state_ptr();
 extern WORD bridge_idle_cb();
 extern WORD bridge_station_captain(), bridge_station_science(), bridge_station_navigator(), bridge_station_engineer();
 extern WORD bridge_station_comm(), bridge_station_doctor(), bridge_request_options(), bridge_pad_button_cb(), bridge_pad_center();
@@ -44,8 +44,8 @@ BYTE from_planet;
 	TLoad('B', "stars", 2);
 	TLoad('B', "ship", 1);
 	bridge_set_byte_1313(from_planet);
-	game_0734c(800 - (gal_y << 2));
-	game_01146(5, 1, 720, 1000);
+	game_set_mark_12d2(800 - (gal_y << 2));
+	timers_init(5, 1, 720, 1000);
 	do {
 		setshow(0);
 		dlgnew();
@@ -57,7 +57,7 @@ BYTE from_planet;
 		dlgadd(1, 0x1f80, 0x2ee8, "Communications", 0x25, 0x113, 0x20, 'o', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_comm,
 		    1, 0x1f86, 0x2ee8, "Doctor", 0x25, 0x113, 0x20, 'd', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_doctor,
 		    6, 0x2ef1, 0x1f54, "ISS", 0x26, 0x60,
-		    6, 0x2ef5, 0x1f54, game_06d08(0x10), 0x26, 0x60,
+		    6, 0x2ef5, 0x1f54, game_state_ptr(0x10), 0x26, 0x60,
 		    1, 0x2ef8, 0x1f44, 0L, 0x25, 0x34, 0x22, bridge_request_options, 0x14, 0x20, '#',
 		    0);
 		dlgadd(5, 0x1f46, 0x1f72, 0x16, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x101, 0x29, 6, 0x11,
@@ -80,22 +80,22 @@ BYTE from_planet;
 		dlgadd(7, bridge_log_key, 0x11, 0);
 		dlgadd(5, 0x2efa, 0x1f44, 0x2efe, 0x1f48, 0x22, bridge_log_click, 0x11, 0);
 		bridge_init(prev);
-		while (bridge_ret == -2 && !req_cargo && !want_starmap && !req_options)
+		while (bridge_ret == -2 && !want_cargo && !want_starmap && !want_options)
 			dlgrun(0L, bridge_idle_cb);
 		dlgend();
-		if (req_cargo) {
+		if (want_cargo) {
 			cargo_screen_open();
-			game_01a8a(0x2efa, 0x1f44, 6, 0x26, 1, -1);
-			req_cargo = 0;
+			tw_init(0x2efa, 0x1f44, 6, 0x26, 1, -1);
+			want_cargo = 0;
 			prev = 7;
-		} else if (req_options) {
+		} else if (want_options) {
 			cruise_on = 0;
 			mode = gs_sub;
 			if (mode == 5 || mode == 6 || mode == 7)
 				cruise = 0;
 			else
 				cruise = -1;
-			switch (game_00548(cruise)) {
+			switch (menu_options(cruise)) {
 			case -1:
 				bridge_ret = -1;
 				break;
@@ -108,14 +108,14 @@ BYTE from_planet;
 			default:
 				Error("bad saverestore");
 			}
-			req_options = 0;
+			want_options = 0;
 		} else if (want_starmap) {
 			bridge_show_starmap();
 			want_starmap = 0;
 			prev = -2;
 		}
 	} while (bridge_ret == -2);
-	game_01b22();
+	tw_noop();
 	Tfree(2);
 	Tfree(1);
 	return (bridge_ret);

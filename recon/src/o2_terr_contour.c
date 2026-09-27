@@ -23,7 +23,7 @@ extern BYTE cellsize[3][2];		/* D:9120 */
 extern WORD acrex;			/* D:D424 */
 extern WORD acrey;			/* D:D426 */
 
-extern WORD planet_elev_to_level(), planet_level_color();
+extern WORD elev_level(), level_color();
 extern VOID scalexy(), fillrec();
 extern WORD planet_edge_mask();
 extern VOID gfx_draw_contour_edges(), gfx_draw_contour_segment();
@@ -36,7 +36,7 @@ WORD dir;
 	WORD sy;
 	WORD sx;
 
-	colour = planet_level_color(colour);
+	colour = level_color(colour);
 	scalexy(cellsize[viewmode][0] * x + 0x1f46, cellsize[viewmode][1] * y + 0x1f44, &sy, &sx);
 	if (dir & 2)
 		sy += 3 * acrey;
@@ -112,16 +112,16 @@ UBYTE *p;
 	p -= 0x30;
 	p2 = p + 0x30;
 	p3 = p2 + 0x30;
-	a = planet_elev_to_level(*p);
-	c = planet_elev_to_level(*p2);
-	e = planet_elev_to_level(*p3);
+	a = elev_level(*p);
+	c = elev_level(*p2);
+	e = elev_level(*p3);
 	for (i = 1; i < n; i++) {
 		p++;
 		p2++;
 		p3++;
-		b = planet_elev_to_level(*p);
-		d = planet_elev_to_level(*p2);
-		f = planet_elev_to_level(*p3);
+		b = elev_level(*p);
+		d = elev_level(*p2);
+		f = elev_level(*p3);
 		m1 = planet_edge_mask(a, b, c, d) & 0xc;
 		m2 = planet_edge_mask(c, d, e, f) & 3;
 		if (m1)
@@ -153,14 +153,14 @@ UBYTE *p;
 		return;
 	n = viewdim[0][0];
 	p--;
-	a = planet_elev_to_level(p[0]);
-	b = planet_elev_to_level(p[1]);
-	e = planet_elev_to_level(p[2]);
+	a = elev_level(p[0]);
+	b = elev_level(p[1]);
+	e = elev_level(p[2]);
 	for (i = 1; i < n; i++) {
 		p += 0x30;
-		c = planet_elev_to_level(p[0]);
-		d = planet_elev_to_level(p[1]);
-		f = planet_elev_to_level(p[2]);
+		c = elev_level(p[0]);
+		d = elev_level(p[1]);
+		f = elev_level(p[2]);
 		m1 = planet_edge_mask(a, b, c, d) & 0xa;
 		m2 = planet_edge_mask(b, e, d, f) & 5;
 		if (m1)
@@ -195,13 +195,13 @@ UBYTE *p;
 	for (i = 1; i < nx; i++) {
 		q1 = p;
 		q2 = q1 + 0x30;
-		a = planet_elev_to_level(*q1);
-		c = planet_elev_to_level(*q2);
+		a = elev_level(*q1);
+		c = elev_level(*q2);
 		for (j = 1; j < ny; j++) {
 			q1++;
 			q2++;
-			b = planet_elev_to_level(*q1);
-			d = planet_elev_to_level(*q2);
+			b = elev_level(*q1);
+			d = elev_level(*q2);
 			m = planet_edge_mask(a, b, c, d);
 			if (m)
 				gfx_draw_contour_edges(i, j, m, a, b);
@@ -234,23 +234,23 @@ UBYTE *p;
 	d = -6;
 	r = -8;
 	se = -9;
-	cur = planet_elev_to_level(*p);
+	cur = elev_level(*p);
 	hasl = x != 0;
 	hasr = viewdim[0][0] != x;
 	if (y) {
-		u = planet_elev_to_level(p[-1]);
+		u = elev_level(p[-1]);
 		if (hasl)
-			nw = planet_elev_to_level(p[-0x31]);
+			nw = elev_level(p[-0x31]);
 	}
 	if (viewdim[0][1] - 1 != y) {
-		d = planet_elev_to_level(p[1]);
+		d = elev_level(p[1]);
 		if (hasr)
-			se = planet_elev_to_level(p[0x31]);
+			se = elev_level(p[0x31]);
 	}
 	if (hasl)
-		l = planet_elev_to_level(p[-0x30]);
+		l = elev_level(p[-0x30]);
 	if (hasr)
-		r = planet_elev_to_level(p[0x30]);
+		r = elev_level(p[0x30]);
 	if (l == u && cur != nw)
 		gfx_draw_contour_segment(x, y, l, 0);
 	if (d == r && cur != se)

@@ -20,7 +20,7 @@ extern UBYTE gsdata[];	/* D:A1CC */
 extern UBYTE gs_sub;		/* D:A1CD */
 extern WORD capt_slot;		/* D:A414 = gamestate+0x248: the captain's crew record */
 
-extern VOID Error(), txt_reset_line_count(), txt_printf(), game_state_set_word(), ov2_012d8();
+extern VOID Error(), tw_reset_line_count(), tw_printf(), game_state_set_word(), crew_draw_vitality_panel();
 extern BYTE *game_state_ptr();
 
 WORD crew_get_skill(skill, station)
@@ -71,8 +71,8 @@ BYTE *pstation;
 VOID crew_announce_replacement(a, b)
 BYTE a, b;
 {
-	txt_reset_line_count();
-	txt_printf("%s has been replaced by %s.\n",
+	tw_reset_line_count();
+	tw_printf("%s has been replaced by %s.\n",
 	    game_state_ptr(*(WORD *) &gsdata[a + 0x248] + 0x22),
 	    game_state_ptr(*(WORD *) &gsdata[b + 0x248] + 0x22));
 }
@@ -83,7 +83,7 @@ BYTE a, b;
 	crew_announce_replacement(a, b);
 	game_state_set_word(a + 0x248, *(WORD *) &gsdata[b + 0x248]);
 	if (gs_sub == 5)
-		ov2_012d8();
+		crew_draw_vitality_panel();
 }
 
 BYTE crew_fill_vacant_posts()

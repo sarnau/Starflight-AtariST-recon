@@ -24,14 +24,14 @@ WORD heal_target = 0;
 extern UBYTE gsdata[];			/* D:A1CC ship game-state record */
 extern WORD repair_target;		/* D:5214 */
 extern WORD heal_target;		/* D:5216 */
-extern VOID game_087e8();
+extern VOID ui_set_list_sel();
 extern WORD ship_component_eff_offset();
 
 VOID ship_repair_heal_reset()
 {
 	repair_target = 0;
 	heal_target = 0;
-	game_087e8(0);
+	ui_set_list_sel(0);
 }
 
 BYTE ship_any_crew_injured()

@@ -11,8 +11,8 @@
 #include "w14_planet.h"
 
 extern struct plrec *curplanet;		/* D:A1AC */
-extern VOID setshow(), scalexy(), scalewh(), sndfrq(), fillrec(), scrcopy(), scrflip(), TLoad(), Tfree(), Tdim();
-extern VOID game_000d4(), scan_planet_mass_sci(), scan_draw_sensor_box();
+extern VOID setshow(), scalexy(), scalrel(), sndfrq(), fillrec(), scrcopy(), scrflip(), TLoad(), Tfree(), Tdraw();
+extern VOID panelfill(), scan_planet_mass_sci(), scan_draw_sensor_box();
 extern LONG timrd();
 extern WORD rand();
 
@@ -24,7 +24,7 @@ WORD y, x, r, n, m;
 
 	setshow(-1);
 	scalexy(y, x, &y, &x);
-	scalewh(y, x, 0xfa1, 0xfa1, &ry, &rx);
+	scalrel(y, x, 0xfa1, 0xfa1, &ry, &rx);
 	r = (ry - y) * r;
 	d = r + r;
 	r2 = r * r;
@@ -70,9 +70,9 @@ WORD sel;
 	TLoad(0x42, "scan", 4);
 	scrcopy();
 	setshow(0);
-	game_000d4(1);
+	panelfill(1);
 	fillrec(0x1f4a, 0x2f05, 0x1f65, 0x2f2c, 0);
-	Tdim(0x1f49, 0x2f04, 4, k);
+	Tdraw(0x1f49, 0x2f04, 4, k);
 	scan_planet_mass_sci(&mant, &ex);
 	scan_draw_sensor_box(-1, mant, ex, curplanet->pr_bio * 100 / 255, curplanet->pr_min * 100 / 255);
 	scrflip();

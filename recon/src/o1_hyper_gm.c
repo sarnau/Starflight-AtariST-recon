@@ -32,8 +32,8 @@ extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
 extern BYTE gm_loaded;			/* D:5234 */
 extern BYTE ship_cloak;			/* D:D36C */
 extern WORD Fread();
-extern VOID fileproc(), game_01420();
-extern BYTE *game_01404();
+extern VOID fileproc(), arena_reset();
+extern BYTE *arena_alloc();
 extern WORD hyper_gm_read_cb();
 extern VOID hyper_star_next_planet();
 
@@ -44,7 +44,7 @@ BYTE hyper_gm_is_loaded()
 
 VOID hyper_gm_init()
 {
-	hyper_stars = (struct hstar *) game_01404(0x11d8, "GMInit");
+	hyper_stars = (struct hstar *) arena_alloc(0x11d8, "GMInit");
 	hy_neb = (BYTE *) hyper_stars + 0xca8;
 	hy_flux = hy_neb + 0x118;
 	hyper_planets = hy_flux + 0x100;
@@ -54,7 +54,7 @@ VOID hyper_gm_init()
 
 VOID hyper_gm_fini()
 {
-	game_01420(hyper_stars, "gmfini");
+	arena_reset(hyper_stars, "gmfini");
 	gm_loaded = 0;
 }
 

@@ -24,26 +24,26 @@ extern WORD wtop, wbot;		/* D:A0BE, D:A0C0 */
 extern WORD wcx, wcy;		/* D:A0C2, D:A0C4  its centre */
 extern BYTE in_nebula;		/* D:AD36 */
 
-extern WORD rnd();
+extern WORD rand();
 extern LONG timrd();
-extern VOID scrcopy(), setshow(), scrflip(), scrnoclip(), fillrec(), fillmain(), sndfrq(), sndoff(), Tdim(), Tmouse(), delayt();
-extern VOID vidclear();
+extern VOID scrcopy(), setshow(), scrflip(), scrfull(), fillrec(), mainview_fill(), sndfrq(), snd_mute_all(), Tdraw(), Tmouse(), ticwait();
+extern VOID mainview_clip();
 
 VOID streakinit(i)
 WORD i;
 {
 	register WORD k;
 
-	st[i] = rnd(0x11) + 2;
-	if (rnd(11) == 1)
-		st[i + 3] = rnd(16);
+	st[i] = rand(0x11) + 2;
+	if (rand(11) == 1)
+		st[i + 3] = rand(16);
 	else
 		st[i + 3] = 1;
 	if (warpspread > warplimit)
 		warpspread -= 7;
 	k = warpspread << 1;
-	st[i + 1] = rnd(k) - warpspread;
-	st[i + 2] = rnd(k) - warpspread;
+	st[i + 1] = rand(k) - warpspread;
+	st[i + 2] = rand(k) - warpspread;
 }
 
 VOID streakinitb(i)
@@ -51,15 +51,15 @@ WORD i;
 {
 	WORD k;
 
-	if (rnd(22) >> 1 == 1)
+	if (rand(22) >> 1 == 1)
 		st[i] = 0x28;
 	else
-		st[i] = rnd(25) + 0x3c;
+		st[i] = rand(25) + 0x3c;
 	k = warprange << 1;
-	st[i + 1] = rnd(k) - warprange;
-	st[i + 2] = rnd(k) - warprange;
-	if (rnd(22) >> 1 == 1)
-		st[i + 3] = rnd(16);
+	st[i + 1] = rand(k) - warprange;
+	st[i + 2] = rand(k) - warprange;
+	if (rand(22) >> 1 == 1)
+		st[i + 3] = rand(16);
 	else
 		st[i + 3] = 1;
 }
@@ -107,23 +107,23 @@ WORD a, b;
 	scrcopy();
 	setshow(0);
 	for (i = 4; i >= 0; i--) {
-		Tdim(a, b, 3, i + 3);
+		Tdraw(a, b, 3, i + 3);
 		scrflip();
 		sndfrq(0, 0x218, 0x7f);
-		delayt(4);
-		sndoff();
-		Tdim(a, b, 3, i + 8);
+		ticwait(4);
+		snd_mute_all();
+		Tdraw(a, b, 3, i + 8);
 		scrflip();
-		delayt(3);
-		Tdim(a, b, 3, 0xd);
+		ticwait(3);
+		Tdraw(a, b, 3, 0xd);
 		scrflip();
-		delayt(2);
+		ticwait(2);
 		fillrec(a - 2, b - 2, a + 4, b + 2, 0);
 		scrflip();
-		delayt(5);
+		ticwait(5);
 	}
 	setshow(-1);
-	sndoff();
+	snd_mute_all();
 }
 
 VOID warpfx()
@@ -136,19 +136,19 @@ VOID warpfx()
 	col = in_nebula ? 5 : 0;
 	Tmouse(0, 3);
 	setshow(0);
-	vidclear();
-	f = rnd(0x218) + 0x430;
+	mainview_clip();
+	f = rand(0x218) + 0x430;
 	end = timrd() + 0x168;
 	while (timrd() <= end) {
 		sndfrq(0, (WORD) f, 0x7f);
 		f = f * 63 >> 6;
-		fillmain(col);
+		mainview_fill(col);
 		for (i = 0; i <= 0x58; i += 4)
 			streakstep(i, wcx, wcy, 1);
 		scrflip();
 	}
-	sndoff();
-	scrnoclip();
+	snd_mute_all();
+	scrfull();
 	scrcopy();
 	setshow(-1);
 }

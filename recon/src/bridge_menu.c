@@ -218,15 +218,15 @@ BYTE comm_handler[4] = { 0, 0, 0, 0 };
 extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_comm, menu_doctor, menu_engineer;
 extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
 extern UBYTE gs_sub;			/* D:A1CD */
-extern BYTE side_panel;			/* D:1066 */
+extern BYTE panel_kind;			/* D:1066 */
 
 extern BYTE in_nebula, shields_up, weapons_armed, gs_shield_cond, gs_shield, laser_class, gs_missile;
 extern BYTE sens_off, comm_off, laser_off, miss_off, sens_off;
 extern WORD comm_c362, comm_c364;
 
 extern VOID fillrec(), DLItem(), dlgdraw(), bridge_set_menu_id();
-extern WORD game_033b4();
-extern BYTE ov1_02cfc(), ov1_02d52();
+extern WORD cargo_hold_amount();
+extern BYTE ship_any_crew_injured(), ship_any_component_damaged();
 extern VOID bridge_menu_item_enable(), bridge_menu_item_pair(), bridge_menu_draw(), bridge_menu_select();
 
 VOID bridge_set_station_title(name, title)
@@ -317,13 +317,13 @@ WORD id;
 		menu = &menu_science;
 		bridge_menu_item_enable(menu, 0, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
 		bridge_menu_item_enable(menu, 1, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
-		bridge_menu_item_enable(menu, 2, side_panel != 0);
+		bridge_menu_item_enable(menu, 2, panel_kind != 0);
 		break;
 	case 3:
 		menu = &menu_navigator;
 		bridge_menu_item_enable(menu, 0, gs_sub == 9 || gs_sub == 4);
 		bridge_menu_item_enable(menu, 1, gs_sub != 5);
-		if (in_nebula || !game_033b4(1, 6)) {
+		if (in_nebula || !cargo_hold_amount(1, 6)) {
 			bridge_menu_item_pair(menu, 2, 3, -1);
 			bridge_menu_item_enable(menu, 2, 0);
 		} else {
@@ -351,11 +351,11 @@ WORD id;
 		break;
 	case 5:
 		menu = &menu_doctor;
-		bridge_menu_item_enable(menu, 3, ov1_02cfc());
+		bridge_menu_item_enable(menu, 3, ship_any_crew_injured());
 		break;
 	case 6:
 		menu = &menu_engineer;
-		bridge_menu_item_enable(menu, 3, ov1_02d52());
+		bridge_menu_item_enable(menu, 3, ship_any_component_damaged());
 		break;
 	case 7:
 		menu = &menu_landing;

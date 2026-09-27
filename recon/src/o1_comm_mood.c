@@ -15,8 +15,8 @@ extern WORD comm_d3a6, cm_d3a8;
 extern BYTE cur_alien, comm_flag_bc2a;
 extern UBYTE gsdata[];
 extern WORD comm_time;
-extern WORD ov1_027b8(), game_01186();
-extern VOID comm_set_ended(), game_000f8(), enc_fn_4d6c_o1();
+extern WORD enc_get_race(), timer_fires();
+extern VOID comm_set_ended(), hidecoords(), enc_fn_4d6c_o1();
 
 VOID comm_update_mood()
 {
@@ -34,7 +34,7 @@ VOID comm_update_mood()
 	case 0:
 		mood = 2;
 		range = &mood_range[2];
-		game_000f8(0);
+		hidecoords(0);
 		break;
 	case 1:
 		mood = 4;
@@ -63,7 +63,7 @@ VOID comm_update_mood()
 	default:
 		mood = 1;
 		range = &mood_range[0];
-		game_000f8(0);
+		hidecoords(0);
 	}
 	cm_d3a8 = range ? rnd(range[1] - range[0]) + range[0] : 0;
 	if (mood == 16)
@@ -79,8 +79,8 @@ WORD delta;
 	if (comm_c366 == 3) {
 		if (mood == 2) {
 			attitude = 1;
-			gsdata[ov1_027b8() + 0x11f1] = 0xd1;
-			comm_time = game_01186(-1);
+			gsdata[enc_get_race() + 0x11f1] = 0xd1;
+			comm_time = timer_fires(-1);
 			comm_flag_bc2a = -1;
 		} else
 			comm_flag_bc2a = 0;

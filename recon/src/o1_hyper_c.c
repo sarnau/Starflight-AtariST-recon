@@ -22,12 +22,12 @@ BYTE hy_d5751 = 0;
 /* D:5752 2 bytes */
 BYTE data_5752[2] = { 0, 0 };
 
-extern WORD game_033b4();
-extern BYTE f0139e(), f0206a(), hyper_check_star_reached(), hyper_check_flux_entered();
-extern VOID scrcopy(), scrflip(), setshow(), msg_printf(), Tdim();
-extern VOID f01468(), f01486(), f02c52(), game_0a40e();
-extern WORD f0146c();
-extern VOID hyper_draw_nebulae(), hyper_draw_cell_stars(), hyper_draw_stars(), hyper_draw_flux_gates(), hyper_local_view();
+extern WORD cargo_hold_amount();
+extern BYTE hour_changed(), enc_move_and_detect(), hyper_star_reached(), hyper_flux_entered();
+extern VOID scrcopy(), scrflip(), setshow(), tw_printf(), Tdraw();
+extern VOID mainview_fill(), ship_burn_fuel(), enc_begin(), bridge_refresh_panel_and_menu();
+extern WORD ship_get_fuel_burn();
+extern VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates(), hyper_local_view();
 
 extern BYTE hy_d5751;		/* D:5751 */
 extern BYTE hy_prev_neb;	/* D:9FC2 */
@@ -45,7 +45,7 @@ BYTE all, flip;
 		setshow(0);
 	}
 	hy_redraw = 0;
-	f01468(0);
+	mainview_fill(0);
 	hy_blink = 1 - hy_blink;
 	ax = hy_cx * 0x1c + hy_sx;
 	ay = hy_cy * 0x1c + hy_sy;
@@ -61,13 +61,13 @@ BYTE all, flip;
 	r1 = (ay + 0x24) / 0x1c;
 	ox = 0x1e - c0 * 0x1c + ax;
 	oy = r0 * 0x1c + 0x24 - ay;
-	hyper_draw_nebulae(c0, r0, c1, r1, ox, oy);
+	hyper_nebulae(c0, r0, c1, r1, ox, oy);
 	for (i = c0; i <= c1; i++)
 		for (j = r0; j <= r1; j++)
-			hyper_draw_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
-	hyper_draw_stars(c0, r0, c1, r1, ox, oy);
-	hyper_draw_flux_gates(c0, r0, c1, r1, ox, oy);
-	Tdim(0x1f64, 0x1f68, 2, sh_heading + 1);
+			hyper_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
+	hyper_stars(c0, r0, c1, r1, ox, oy);
+	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
+	Tdraw(0x1f64, 0x1f68, 2, sh_heading + 1);
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -127,11 +127,11 @@ VOID hyper_step_check(a, unused, b)
 BYTE a, unused, b;
 {
 	hyper_local_view(a, b);
-	if (f0139e()) {
-		if (f0206a(hy_cx, hy_cy, hy_sx * 10 / 35, hy_sy * 10 / 35, 0, game_033b4(2, 12))) {
-			msg_printf("Scanners Indicate Unidentified Object!\n");
-			f02c52();
-			game_0a40e(-1);
+	if (hour_changed()) {
+		if (enc_move_and_detect(hy_cx, hy_cy, hy_sx * 10 / 35, hy_sy * 10 / 35, 0, cargo_hold_amount(2, 12))) {
+			tw_printf("Scanners Indicate Unidentified Object!\n");
+			enc_begin();
+			bridge_refresh_panel_and_menu(-1);
 		}
 	}
 }
@@ -293,15 +293,15 @@ WORD dir;
 		break;
 	}
 	if (dir) {
-		f01486(f0146c());
+		ship_burn_fuel(ship_get_fuel_burn());
 		sh_heading = dir;
 		hy_redraw = -1;
 	}
 	gal_x = hy_cx;
 	gal_y = hy_cy;
-	if (hyper_check_star_reached())
+	if (hyper_star_reached())
 		return 1;
-	if (hyper_check_flux_entered())
+	if (hyper_flux_entered())
 		return 2;
 	return -1;
 }

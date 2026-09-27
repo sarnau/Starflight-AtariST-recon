@@ -14,10 +14,10 @@
 #include "sf.h"
 #include "w12_planet.h"
 
-extern VOID msgprintf(), scrcopy(), setshow(), scrflip(), Tmouse();
-extern VOID hidebar(), shippos(), fxflash(), fxfuel(), fxdone(), globedraw(), skyband(), altrange(), zoomin(), zoomout();
-extern VOID descend(), ascend(), crashmsg();
-extern BYTE landcheck();
+extern VOID tw_printf(), scrcopy(), setshow(), scrflip(), Tmouse();
+extern VOID abort_enable(), tv_get_pos(), land_draw_latlong(), tw_clear(), tw_reset_line_count(), globedraw(), skyband(), altrange(), zoomin(), zoomout();
+extern VOID descend(), ascend(), land_crash_message();
+extern BYTE land_check();
 extern LONG timrd();
 
 extern UBYTE *mapptr;			/* D:9FC4 */
@@ -30,30 +30,30 @@ BYTE manual;
 	WORD x, y;
 	BYTE nofuel, bad;
 
-	if (!landcheck(&nofuel, &bad))
+	if (!land_check(&nofuel, &bad))
 		return 0;
-	hidebar(0);
-	msgprintf("Landing on Planet...\n");
+	abort_enable(0);
+	tw_printf("Landing on Planet...\n");
 	timrd();
 	if (!manual) {
-		shippos(&x, &y);
+		tv_get_pos(&x, &y);
 		backdrop = *(mapptr + x / 0x30 * 0x30 + y / 0x18);
 		if (backdrop >= 20)
 			backdrop -= 20;
-		msgprintf("Autopilot engaged. Descending...\n");
+		tw_printf("Autopilot engaged. Descending...\n");
 		scrcopy();
 		zoomin(x, y);
-		fxdone();
-		msgprintf("Entering atmosphere.\n");
-		msgprintf("Locking in topography net.\n");
+		tw_reset_line_count();
+		tw_printf("Entering atmosphere.\n");
+		tw_printf("Locking in topography net.\n");
 	}
 	if (nofuel)
-		msgprintf("Out of fuel!  Crash imminent!\n");
+		tw_printf("Out of fuel!  Crash imminent!\n");
 	if (!manual)
 		descend(x, y);
-	hidebar(-1);
+	abort_enable(-1);
 	if (nofuel || bad) {
-		crashmsg(nofuel ? 1 : 2);
+		land_crash_message(nofuel ? 1 : 2);
 		return 0;
 	}
 	return -1;
@@ -63,27 +63,27 @@ VOID leavesurf()
 {
 	WORD x, y;
 
-	hidebar(0);
+	abort_enable(0);
 	scrcopy();
 	setshow(0);
-	fxflash();
+	land_draw_latlong();
 	scrflip();
 	setshow(-1);
-	shippos(&x, &y);
+	tv_get_pos(&x, &y);
 	backdrop = *(mapptr + x / 0x30 * 0x30 + y / 0x18);
 	if (backdrop >= 20)
 		backdrop -= 20;
-	fxfuel();
-	msgprintf("Leaving planet surface...\n");
+	tw_clear();
+	tw_printf("Leaving planet surface...\n");
 	Tmouse(0, 3);
-	fxdone();
+	tw_reset_line_count();
 	ascend(x, y);
 	if (curplanet->pl_life) {
-		msgprintf("Leaving atmosphere...\n");
-		fxdone();
+		tw_printf("Leaving atmosphere...\n");
+		tw_reset_line_count();
 	}
 	zoomout(x, y);
-	hidebar(-1);
+	abort_enable(-1);
 }
 
 VOID orbitdraw(show)
@@ -96,7 +96,7 @@ BYTE show;
 		scrcopy();
 		setshow(0);
 	}
-	shippos(&x, &y);
+	tv_get_pos(&x, &y);
 	backdrop = *(mapptr + x / 0x30 * 0x30 + y / 0x18);
 	if (backdrop >= 20)
 		backdrop -= 20;

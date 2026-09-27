@@ -22,12 +22,12 @@ struct dim {
 	BYTE dh, dw;
 };
 
-struct acreorg {
+struct win_x {
 	WORD ay, ax;
 };
 
-extern struct acreorg acreorg[];	/* D:9126 */
-extern struct dim dims[];		/* D:911A, per mode: acre extent */
+extern struct win_x win_x[];	/* D:9126 */
+extern struct dim viewdim[];		/* D:911A, per mode: acre extent */
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE *acrecache;			/* D:C37A */
 
@@ -39,8 +39,8 @@ VOID cachereset()
 	WORD i;
 
 	for (i = 0; i < 8; i++) {
-		acreorg[i].ax = 0x7fff;
-		acreorg[i].ay = 0x7fff;
+		win_x[i].ax = 0x7fff;
+		win_x[i].ay = 0x7fff;
 	}
 }
 
@@ -53,19 +53,19 @@ BYTE flag;
 	if (py < 0)
 		py -= 0x30;
 	y0 = py / 0x30 * 0x30;
-	if (py - y0 < dims[viewmode].dh / 2)
+	if (py - y0 < viewdim[viewmode].dh / 2)
 		y0 -= 0x30;
 	x0 = px / 0x18 * 0x18;
-	if (px - x0 < dims[viewmode].dw / 2)
+	if (px - x0 < viewdim[viewmode].dw / 2)
 		x0 -= 0x18;
 	if (x0 < 0)
 		x0 += 0x480;
 	if (x0 >= 0x480)
 		x0 -= 0x480;
 	cachereset();
-	acreorg[0].ay = y0;
+	win_x[0].ay = y0;
 	py = y0;
-	acreorg[0].ax = x0;
+	win_x[0].ax = x0;
 	px = x0;
 	for (i = 0; i < 2; i++) {
 		x0 = px;

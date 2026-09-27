@@ -24,10 +24,10 @@
 #include "sf.h"
 #include "w8_cargo.h"
 
-extern VOID cargo_select(), cargo_set_cursor(), prntat(), fillrec(), kbwait(), msg_printf();
+extern VOID cargo_select(), cargo_set_cursor(), prntat(), fillrec(), kbwait(), tw_printf();
 extern WORD cargo_used_volume();
-extern BYTE ov2_check_room();	/* O2:0CE34 */
-extern LONG gsgetl();		/* C:6D54 */
+extern BYTE tv_autopickup_active_get();	/* O2:0CE34 */
+extern LONG game_state_get_long();		/* C:6D54 */
 
 VOID cargo_ui_set_view(v)
 BYTE v;
@@ -77,7 +77,7 @@ BYTE pane;
 
 VOID trade_show_balance()
 {
-	prntat(0x2704, 0x1f44, -2, "Your account balance is: %7l Mu ", gsgetl(30));
+	prntat(0x2704, 0x1f44, -2, "Your account balance is: %7l Mu ", game_state_get_long(30));
 }
 
 VOID trade_msg_insufficient_funds()
@@ -95,8 +95,8 @@ VOID trade_msg_insufficient_funds()
 VOID cargo_msg_no_room_hold(check)
 BYTE check;
 {
-	if (check && ov2_check_room()) {
-		msg_printf("There isn't enough room in the ship's hold, Captain.\n");
+	if (check && tv_autopickup_active_get()) {
+		tw_printf("There isn't enough room in the ship's hold, Captain.\n");
 		return;
 	}
 	if (cargo_dlgmode) {
@@ -110,8 +110,8 @@ BYTE check;
 
 VOID cargo_msg_no_room_tv()
 {
-	if (ov2_check_room()) {
-		msg_printf("There isn't enough room in the terrain vehicle, Captain.\n");
+	if (tv_autopickup_active_get()) {
+		tw_printf("There isn't enough room in the terrain vehicle, Captain.\n");
 		return;
 	}
 	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);

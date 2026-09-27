@@ -16,7 +16,7 @@
 
 extern VOID cargo_select(), cargo_get_cursor(), cargo_set_cursor(), cargo_ui_next_item(), cargo_ui_draw_row(), cargo_ui_unhilite();
 extern VOID cargo_ui_draw_buttons(), cargo_ui_action(), trade_buy(), trade_sell(), trade_scan_artifact();
-extern VOID mouse_pos(), unscale(), txtpos(), DLItem();
+extern VOID moupos(), unscale(), txtpos(), DLItem();
 extern BYTE cargo_find(), cargo_cur_item();
 
 VOID cargo_ui_click(dbl)
@@ -24,7 +24,7 @@ BYTE dbl;
 {
 	WORD my, mx, oldrow;
 
-	mouse_pos(&my, &mx);
+	moupos(&my, &mx);
 	oldrow = cargo_hilrow;
 	if (dbl) {
 		unscale(cargo_top, cargo_left, my, mx, &my, &mx);

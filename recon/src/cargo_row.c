@@ -28,7 +28,7 @@ BYTE cargo_invtab[][2] = {
 extern VOID txtfgbg(), txtpos(), txtprnt();
 extern BYTE cargo_cur_type(), cargo_cur_item();
 extern BYTE *cargo_type_name(), *cargo_cur_name();
-extern WORD cargo_cur_volume(), gsbit();
+extern WORD cargo_cur_volume(), game_state_bit_test();
 extern UWORD cargo_cur_value();
 extern BYTE cargo_invtab[][2];	/* D:100E [mode][list] -> invname index */
 extern BYTE *invname[];		/* D:0FFA */
@@ -60,7 +60,7 @@ BYTE hilite, place, pane;
 			value = cargo_cur_value() >> 1;
 		else
 			value = cargo_cur_value();
-		if (cargo_cur_type() == 2 && !gsbit(0x55b, cargo_cur_item())) {
+		if (cargo_cur_type() == 2 && !game_state_bit_test(0x55b, cargo_cur_item())) {
 			if (cargo_action >= 3)
 				txtprnt("  %22s%4d.%1d ?????", cargo_cur_name(), w, f);
 			else

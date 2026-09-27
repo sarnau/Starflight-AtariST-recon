@@ -14,9 +14,9 @@
 #include "sf.h"
 #include "o1_enc.h"
 
-extern VOID vidclear(), fillrec(), scrnoclip(), moudef(), enc2scr(), unscalexy(), abtwait();
+extern VOID mainview_clip(), fillrec(), scrfull(), moudef(), enc2scr(), unscale(), abtwait();
 extern BYTE kbd_stat();
-extern WORD keyget(), mouschk(), abs16(), max16(), shipdist();
+extern WORD keyget(), mouschk(), abs(), max(), combat_dist_to_player();
 extern VOID cross();
 
 WORD square(n)
@@ -41,9 +41,9 @@ WORD y, x;
 		k = 1;
 		break;
 	}
-	vidclear();
+	mainview_clip();
 	fillrec(y - k, x - k, y + k + 1, x + k + 1, 0x86);
-	scrnoclip();
+	scrfull();
 }
 
 BYTE seltarget()
@@ -66,12 +66,12 @@ BYTE seltarget()
 	else
 		key = 0;
 	while (!mouschk(7, &my, &mx) && key != 13) {
-		unscalexy(0x1f64, 0x1f68, my, mx, &my, &mx);
+		unscale(0x1f64, 0x1f68, my, mx, &my, &mx);
 		best = 10;
 		for (i = 1; i <= nships; i++) {
 			x = (arena[i].ar_x - arena[0].ar_x) * 2 / 3 / zoom;
 			y = (arena[i].ar_y - arena[0].ar_y) * 2 / 3 / zoom;
-			d = max16(abs16(x - mx), abs16(y - my));
+			d = max(abs(x - mx), abs(y - my));
 			if (d < best) {
 				best = d;
 				sel = i;
@@ -125,19 +125,19 @@ BYTE slot;
 			return -1;
 		break;
 	case 1:
-		if (dx >= 0 && dx >= abs16(dy))
+		if (dx >= 0 && dx >= abs(dy))
 			return -1;
 		break;
 	case 5:
-		if (dx <= 0 && -dx >= abs16(dy))
+		if (dx <= 0 && -dx >= abs(dy))
 			return -1;
 		break;
 	case 3:
-		if (dy >= 0 && dy >= abs16(dx))
+		if (dy >= 0 && dy >= abs(dx))
 			return -1;
 		break;
 	case 7:
-		if (dy <= 0 && -dy >= abs16(dx))
+		if (dy <= 0 && -dy >= abs(dx))
 			return -1;
 		break;
 	}
@@ -153,16 +153,16 @@ BYTE want;
 	sel = 0;
 	best = 250;
 	for (i = 1; i <= nships; i++) {
-		if (arena[i].ar_hp > 0 && inarc(i) && shipdist(i) < best) {
-			best = shipdist(i);
+		if (arena[i].ar_hp > 0 && inarc(i) && combat_dist_to_player(i) < best) {
+			best = combat_dist_to_player(i);
 			sel = i;
 		}
 	}
 	if (sel)
 		return want ? sel : best;
 	for (i = 1; i <= nships; i++) {
-		if (arena[i].ar_hp > 0 && shipdist(i) < best) {
-			best = shipdist(i);
+		if (arena[i].ar_hp > 0 && combat_dist_to_player(i) < best) {
+			best = combat_dist_to_player(i);
 			sel = i;
 		}
 	}

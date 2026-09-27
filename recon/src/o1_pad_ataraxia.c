@@ -20,14 +20,14 @@ struct tri {
 
 extern BYTE (*notepad)[39];	/* D:A0C6 */
 
-extern WORD startswith(), rnd();
+extern WORD prefixmatch(), rand();
 extern BYTE kbchk();
 extern LONG timrd();
-extern VOID fxfuel(), memset_n(), scrcopy(), setshow(), fillmain(), idle_tick(), drwline(), abtwait(), scrflip();
+extern VOID tw_clear(), memset(), scrcopy(), setshow(), mainview_fill(), idle_tick(), drwline(), abtwait(), scrflip();
 
 BYTE isataraxia()
 {
-	if (startswith("ataraxia", notepad) || startswith("ATARAXIA", notepad))
+	if (prefixmatch("ataraxia", notepad) || prefixmatch("ATARAXIA", notepad))
 		return -1;
 	else
 		return 0;
@@ -44,18 +44,18 @@ VOID ataraxia()
 
 	if (!isataraxia())
 		return;
-	fxfuel();
-	memset_n(notepad, 8, 0x20);
+	tw_clear();
+	memset(notepad, 8, 0x20);
 	scrcopy();
 	setshow(-1);
-	col = rnd(15) + 1;
+	col = rand(15) + 1;
 	tri[0].t_colour = col;
 	for (i = 0; i < 3; i++) {
-		tri[0].t_y[i] = rnd(60) + 0x1f46;
-		tri[0].t_x[i] = rnd(72) + 0x1f44;
+		tri[0].t_y[i] = rand(60) + 0x1f46;
+		tri[0].t_x[i] = rand(72) + 0x1f44;
 		do {
-			dx[i] = rnd(5) - 2;
-			dy[i] = rnd(5) - 2;
+			dx[i] = rand(5) - 2;
+			dy[i] = rand(5) - 2;
 		} while (dx[i] == 0 || dy[i] == 0);
 	}
 	for (j = 1; j < 8; j++)
@@ -63,7 +63,7 @@ VOID ataraxia()
 			tri[j].t_y[i] = 0x1f46;
 			tri[j].t_x[i] = 0x1f44;
 		}
-	fillmain(0);
+	mainview_fill(0);
 	prev = tri;
 	cur = prev + 1;
 	t = timrd();
@@ -75,7 +75,7 @@ VOID ataraxia()
 		drwline(cur->t_y[1], cur->t_x[1], cur->t_y[2], cur->t_x[2], 0);
 		drwline(cur->t_y[2], cur->t_x[2], cur->t_y[0], cur->t_x[0], 0);
 		if (cur->t_colour == prev->t_colour) {
-			col += rnd(3) + 1;
+			col += rand(3) + 1;
 			if (col > 15)
 				col -= 15;
 		}

@@ -22,9 +22,9 @@ extern BYTE marker_hidden;		/* D:D422 */
 extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE cellsize[3][2];		/* D:9120 */
 
-extern BYTE tv_nav_lost(), tv_crew_in_vehicle(), getshow();
+extern BYTE tv_nav_lost(), tv_crew_in_vehicle(), scrback();
 extern WORD rand();
-extern VOID scalexy(), latlong(), prntat(), setshow(), Tdim(), scrcopy(), scrflip();
+extern VOID scalexy(), latlong(), prntat(), setshow(), Tdraw(), scrcopy(), scrflip();
 extern VOID planet_redraw_view();
 
 BYTE planet_move_center(dx, dy)
@@ -69,7 +69,7 @@ VOID tv_draw_center_marker()
 	if (viewmode == 2)
 		x++;
 	setshow(0);
-	Tdim(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + 0x1f44, 2,
+	Tdraw(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + 0x1f44, 2,
 	    (tv_crew_in_vehicle() ? 0x1a : 0x1e) + (viewmode == 0 ? 0 : 0x20));
 	setshow(-1);
 }
@@ -108,7 +108,7 @@ WORD arg;
 	}
 	viewmode = viewmode <= 0 ? 0 : (viewmode >= 2 ? 2 : viewmode);
 	if (viewmode != old) {
-		if (getshow()) {
+		if (scrback()) {
 			setshow(0);
 			scrcopy();
 		}

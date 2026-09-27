@@ -21,7 +21,7 @@ extern WORD game_time;		/* D:A46A = gamestate+0x29e */
 extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
 extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
-extern VOID movmem(), memset(), game_state_set_word(), game_state_set_long(), game_state_byte_add();
+extern VOID memmove_src2dest(), memset(), game_state_set_word(), game_state_set_long(), game_state_byte_add();
 extern LONG game_state_get_long();
 VOID bank_log_transaction();
 
@@ -31,7 +31,7 @@ WORD idx;
 	WORD i, off;
 
 	off = idx * 22;
-	movmem(gsdata + 0x38 + off, gsdata + 0x22 + off, (25 - idx - 1) * 22);
+	memmove_src2dest(gsdata + 0x38 + off, gsdata + 0x22 + off, (25 - idx - 1) * 22);
 	memset(gsdata + 0x232, 22, 0);
 	for (i = 0x248; i <= 0x252; i += 2) {
 		if (*(WORD *) (gsdata + i) == off)
@@ -69,7 +69,7 @@ LONG amount;
 	if (type != 5)
 		bank_apply_interest();
 	if (bank_count >= 9)
-		movmem(gsdata + 0x25c, gsdata + 0x254, 0x40);
+		memmove_src2dest(gsdata + 0x25c, gsdata + 0x254, 0x40);
 	else
 		game_state_byte_add(0x29c, 1);
 	off = (bank_count - 1) << 3;

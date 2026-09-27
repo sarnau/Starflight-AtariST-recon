@@ -14,21 +14,21 @@
 #include "sf.h"
 #include "w16_comm.h"
 
-extern WORD rnd();
+extern WORD rand();
 extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak(), scrcopy();
-extern VOID f0709c(), f0be5c(), f0be18(), f07330(), f07128(), cm_88de(), cm_891a();
-extern BYTE game_08888();
+extern VOID comm_set_ended(), bridge_menu_item_pair(), bridge_set_menu(), comm_change_attitude(), comm_select_alien_side(), comm_fn_88de_o1(), comm_fn_891a_o1();
+extern BYTE bridge_get_menu_id();
 
 extern UBYTE comm_hp;	/* D:A1DB communications component hit points */
 extern BYTE comm_off;	/* D:BC30 communications disabled */
-extern BYTE str_1d78[];
-extern VOID f01cac();
+extern BYTE menu_comm[];
+extern VOID tw_clear();
 
 VOID cm_say(topic)
 WORD topic;
 {
 	cm_topic = topic;
-	f07128();
+	comm_select_alien_side();
 	cm_pick_phrase();
 	cm_speak();
 	scrcopy();
@@ -37,7 +37,7 @@ WORD topic;
 VOID cm_pct_calc(a, b)
 UWORD a, b;
 {
-	f07128();
+	comm_select_alien_side();
 	cm_pct = cm_alien->al_str * a / b;
 }
 
@@ -45,27 +45,27 @@ VOID cm_greet()
 {
 	if (!comm_hp || comm_off)
 		return;
-	f0709c(0);
-	f01cac();
+	comm_set_ended(0);
+	tw_clear();
 	cm_say(1);
 	cm_contacts++;
-	cm_891a();
-	cm_88de();
+	comm_fn_891a_o1();
+	comm_fn_88de_o1();
 	if (cm_phase != 1)
 		cm_phase = 2;
-	f0be5c(str_1d78, 0, 1, 0);
-	if (game_08888() == 4)
-		f0be18(4);
+	bridge_menu_item_pair(menu_comm, 0, 1, 0);
+	if (bridge_get_menu_id() == 4)
+		bridge_set_menu(4);
 	if (cm_contacts >= 2 && cm_contacts <= 4)
-		f07330(cm_contacts * cm_contacts);
+		comm_change_attitude(cm_contacts * cm_contacts);
 }
 
 VOID cm_regreet()
 {
-	f0709c(0);
+	comm_set_ended(0);
 	cm_say(2);
 	cm_greets++;
-	cm_88de();
+	comm_fn_88de_o1();
 }
 
 WORD cm_talkative()
@@ -79,8 +79,8 @@ WORD cm_random_mood()
 	WORD p;
 
 	p = (cm_race == 3) ? 70 : 30;
-	cm_topic = (rnd(100) < p) ? 14 : 13;
-	f07128();
+	cm_topic = (rand(100) < p) ? 14 : 13;
+	comm_select_alien_side();
 	cm_pick_phrase();
 	return (cm_subject != 14);
 }

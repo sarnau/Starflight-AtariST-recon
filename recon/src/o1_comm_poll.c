@@ -12,8 +12,8 @@
 extern BYTE comm_state, comm_flag_9fae, comm_flag_9faf, comm_flag_d3fa;
 extern WORD comm_c368;
 extern BYTE comm_fn_70ea_o1(), comm_fn_70b8_o1(), comm_get_ended();
-extern WORD comm_hail(), comm_distress_call(), comm_fn_763a_o1(), comm_fn_75ac_o1(), comm_end(), game_01186();
-extern VOID comm_update(), comm_fn_77e4_o1(), game_0cf76(), game_00f5c(), comm_select_player_side(), comm_player_topic(), comm_player_answer();
+extern WORD comm_hail(), comm_distress_call(), comm_fn_763a_o1(), comm_fn_75ac_o1(), comm_end(), timer_fires();
+extern VOID cm_update(), comm_fn_77e4_o1(), comm_script_poll(), tickbeep(), comm_select_player_side(), comm_player_topic(), comm_player_answer();
 extern VOID comm_change_attitude(), Error();
 
 BYTE sub_mood[] = { 2, 8, 1 };
@@ -34,7 +34,7 @@ WORD *psub;
 	}
 	oldc364 = comm_c364;
 	if (sub < 0 && !comm_flag_9faf && comm_state != 1) {
-		comm_update();
+		cm_update();
 		if (comm_get_ended()) {
 			*psub = -1;
 			if (comm_c362) {
@@ -88,7 +88,7 @@ WORD *psub;
 		break;
 	case 8:
 		if (sub < 0 && !comm_state) {
-			game_0cf76(sub);
+			comm_script_poll(sub);
 			comm_flag_d3fa = comm_state == 1;
 		}
 		r = comm_fn_75ac_o1(sub);
@@ -96,7 +96,7 @@ WORD *psub;
 	case 10:
 		if (comm_flag_d3fa) {
 			if (sub >= 0)
-				game_00f5c();
+				tickbeep();
 			comm_select_player_side();
 			r = 11;
 		} else if (sub >= 0) {
@@ -107,7 +107,7 @@ WORD *psub;
 	case 11:
 		if (sub >= 0) {
 			if (comm_state == 1) {
-				game_0cf76(sub);
+				comm_script_poll(sub);
 				if (comm_state == 1) {
 					comm_flag_d3fa = -1;
 					r = 11;
@@ -121,7 +121,7 @@ WORD *psub;
 			comm_c364 = 0;
 			comm_flag_d3fa = 0;
 			comm_flag_9faf = 0;
-		} else if (comm_c368 < game_01186(-1) && comm_c364 >= 3) {
+		} else if (comm_c368 < timer_fires(-1) && comm_c364 >= 3) {
 			comm_change_attitude((BYTE) mood * 2);
 			comm_flag_d3fa = 0;
 			r = 8;

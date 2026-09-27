@@ -18,12 +18,12 @@ extern struct plrec *curplanet;		/* D:A1AC */
 extern struct eslot aliens[];		/* D:D0AA */
 extern struct vessel vtypes[];		/* D:D302 */
 
-extern VOID scrcopy(), setshow(), game_000d4(), fillrec(), Tdim(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
-extern VOID TLoad(), Error(), msg_printf();
+extern VOID scrcopy(), setshow(), panelfill(), fillrec(), Tdraw(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
+extern VOID TLoad(), Error(), tw_printf();
 extern VOID scan_split_pow10(), scan_draw_sensor_box(), scan_planet_screen(), scan_print_composition();
-extern BYTE game_08f44(), game_08f86();
-extern WORD ov1_027b8(), enc_alien_type(), enc_alien_size();
-extern BYTE *game_028fa();
+extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
+extern WORD enc_get_race(), enc_alien_type(), enc_alien_size();
+extern BYTE *mineral_name();
 extern LONG timrd();
 extern WORD rand();
 
@@ -42,19 +42,19 @@ BYTE slot;
 	UWORD size, exp;
 	WORD i, grp, tile, d;
 
-	if (aliens[game_08f44()].es_flag13 == 8) {
+	if (aliens[bridge_get_sensor_target()].es_flag13 == 8) {
 		grp = 2;
 		tile = 0x4a;
 		d = 0;
 	} else {
 		grp = 4;
-		switch (race = ov1_027b8()) {
+		switch (race = enc_get_race()) {
 		case 13:
-			msg_printf("Can't scan starport!\n");
+			tw_printf("Can't scan starport!\n");
 			return;
 		case 7:
 			TLoad(0x42, "junk", 4);
-			tile = enc_alien_type(game_08f44());
+			tile = enc_alien_type(bridge_get_sensor_target());
 			switch (tile) {
 			case 1:
 				tile = 0;
@@ -84,7 +84,7 @@ BYTE slot;
 		case 5:
 		case 6:
 			TLoad(race == 9 || race == 15 ? 0x41 : 0x42, racetile[race - 1], 4);
-			type = enc_alien_type(game_08f44());
+			type = enc_alien_type(bridge_get_sensor_target());
 			switch (type) {
 			case 0:
 				tile = 3;
@@ -111,21 +111,21 @@ BYTE slot;
 			d = 1;
 			break;
 		default:
-			Error("bad alien race %d", ov1_027b8());
+			Error("bad alien race %d", enc_get_race());
 		}
 	}
 	scrcopy();
 	setshow(0);
-	game_000d4(1);
+	panelfill(1);
 	fillrec(0x1f4a, 0x2f05, 0x1f65, 0x2f2c, 0);
-	Tdim(0x1f49, 0x2f04, grp, tile);
+	Tdraw(0x1f49, 0x2f04, grp, tile);
 	size = enc_alien_size(slot);
 	scan_split_pow10(&size, &exp);
 	scan_draw_sensor_box(0, (BYTE) size, exp, bio, val);
 	scrflip();
 	scrcopy();
-	Tdim(0x1f49, 0x2f04, grp, tile);
-	Tdim(0x1f49, 0x2f04, grp, tile + d);
+	Tdraw(0x1f49, 0x2f04, grp, tile);
+	Tdraw(0x1f49, 0x2f04, grp, tile + d);
 	setshow(-1);
 	t = timrd();
 	i = 0;
@@ -157,20 +157,20 @@ BYTE slot;
 {
 	scan_alien_screen(bio, val, elems, slot);
 	setshow(-1);
-	msg_printf("SENSOR READING:\n");
+	tw_printf("SENSOR READING:\n");
 	if (!elems[0] && !elems[1] && !elems[2] && !elems[3]) {
 		scrcopy();
 		return;
 	}
-	msg_printf("ELEMENTS: \n");
+	tw_printf("ELEMENTS: \n");
 	if (elems[0] > 0)
-		msg_printf("  %s\n", game_08f86() ? game_028fa(elems[0]) : "unknown");
+		tw_printf("  %s\n", crew_sci_skill_roll() ? mineral_name(elems[0]) : "unknown");
 	if (elems[1] > 0)
-		msg_printf("  %s\n", game_08f86() ? game_028fa(elems[1]) : "unknown");
+		tw_printf("  %s\n", crew_sci_skill_roll() ? mineral_name(elems[1]) : "unknown");
 	if (elems[2] > 0)
-		msg_printf("  %s\n", game_08f86() ? game_028fa(elems[2]) : "unknown");
+		tw_printf("  %s\n", crew_sci_skill_roll() ? mineral_name(elems[2]) : "unknown");
 	if (elems[3] > 0)
-		msg_printf("  %s\n", game_08f86() ? game_028fa(elems[3]) : "unknown");
+		tw_printf("  %s\n", crew_sci_skill_roll() ? mineral_name(elems[3]) : "unknown");
 	scrcopy();
 }
 

@@ -18,8 +18,8 @@ typedef struct {
 } TEXTHDR;
 
 extern WORD Fread();
-extern BYTE grpadd(), grpappf();
-extern VOID grpdecr();
+extern BYTE group_add_to_group_memory(), grpappf();
+extern VOID group_decr_slot_count();
 
 BYTE txt_header(fhandle)
 WORD fhandle;
@@ -30,12 +30,12 @@ WORD fhandle;
 
 	if (Fread(fhandle, &hdr, sizeof(hdr)) != sizeof(hdr) || hdr.th_magic != 0x54455854L)
 		return (0);
-	if (!grpadd(&hdr, 12))
+	if (!group_add_to_group_memory(&hdr, 12))
 		return (0);
 	n = hdr.th_count << 2;
 	if (Fread(fhandle, offsets, n) != n)
 		return (0);
-	if (!grpadd(offsets, n))
+	if (!group_add_to_group_memory(offsets, n))
 		return (0);
 	return ((BYTE) -1);
 }
@@ -44,7 +44,7 @@ BYTE txt_resource(fhandle)
 WORD fhandle;
 {
 	if (!txt_header(fhandle)) {
-		grpdecr();
+		group_decr_slot_count();
 		return (0);
 	}
 	return (grpappf(fhandle));

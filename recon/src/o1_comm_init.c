@@ -23,11 +23,11 @@ extern WORD capt_slot, player_str, cm_d3ac, comm_d5274, cm_pct, comm_d3a6;
 extern BYTE comm_state, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
 extern UBYTE gal_x, gal_y;
 extern BYTE *commmem, *commmem2;
-extern BYTE cm_d3f6[], comm_d1d78[];
+extern BYTE cm_d3f6[], menu_comm[];
 extern BYTE enc_row_flag_800(), enc_ship_count(), comm_load_alien(), comm_init_player();
-extern WORD ov1_027b8();
-extern BYTE *game_01404();
-extern VOID memset_n(), Error(), game_0be5c(), dlgdraw(), game_0885e(), comm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
+extern WORD enc_get_race();
+extern BYTE *arena_alloc();
+extern VOID memset(), Error(), bridge_menu_item_pair(), dlgdraw(), enc_set_alien_present(), cm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
 extern VOID comm_set_ended(), comm_fn_7d5e_o1(), comm_fn_81ce_o1(), comm_fn_8262_o1();
 
 VOID comm_fn_812e_o1()
@@ -61,7 +61,7 @@ WORD comm_fn_81dc_o1()
 
 VOID comm_mem_init()
 {
-	commmem = game_01404(0x2ee0, "commmem");
+	commmem = arena_alloc(0x2ee0, "commmem");
 	commmem2 = commmem;
 	comm_fn_81ce_o1(-1);
 }
@@ -84,7 +84,7 @@ VOID comm_reset_state()
 	comm_c362 = 0;
 	comm_d3a6 = 0;
 	comm_phase = 0;
-	game_0be5c(comm_d1d78, 0, 0, -1);
+	bridge_menu_item_pair(menu_comm, 0, 0, -1);
 	dlgdraw();
 	comm_state = 0;
 }
@@ -96,7 +96,7 @@ VOID comm_fn_8262_o1()
 	comm_c362 = 0;
 	comm_d3a6 = 0;
 	comm_phase = 0;
-	game_0be5c(comm_d1d78, 0, 1, -1);
+	bridge_menu_item_pair(menu_comm, 0, 1, -1);
 	comm_state = 0;
 }
 
@@ -106,14 +106,14 @@ BYTE comm_init_encounter()
 
 	comm_fn_8262_o1();
 	enc_desc.cd_0 = enc_row_flag_800();
-	enc_desc.cd_1 = enc_race_comm_id(ov1_027b8());
+	enc_desc.cd_1 = enc_race_comm_id(enc_get_race());
 	enc_desc.cd_7 = enc_ship_count();
 	enc_desc.cd_gy = gal_y;
 	enc_desc.cd_gx = gal_x;
 	enc_desc.cd_6 = 0;
 	enc_desc.cd_8 = 0;
 	enc_desc.cd_9 = enc_desc.cd_7;
-	memset_n(cm_d3f6, 10, 0);
+	memset(cm_d3f6, 10, 0);
 	comm_desc = &enc_desc;
 	comm_mem_init();
 	cm_d3ac = comm_desc->cd_0 ? 2 : 1;
@@ -127,8 +127,8 @@ BYTE comm_init_encounter()
 			comm_fn_7d5e_o1();
 			comm_fn_891a_o1();
 			comm_fn_88de_o1();
-			comm_update();
-			game_0885e(-1);
+			cm_update();
+			enc_set_alien_present(-1);
 		} else
 			Error("Player comm not inited");
 	} else
@@ -141,7 +141,7 @@ BYTE comm_can_leave()
 	BYTE r;
 
 	r = mood <= 2;
-	r |= ov1_027b8() == 6 && attitude <= 1;
+	r |= enc_get_race() == 6 && attitude <= 1;
 	r |= comm_d5274 <= 0;
 	r &= comm_flag_bc2b || comm_c366 != 10;
 	r &= comm_flag_bc2a || comm_c366 != 3;

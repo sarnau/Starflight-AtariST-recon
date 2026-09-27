@@ -12,9 +12,9 @@
 #include "sf.h"
 #include "w16_hyper.h"
 
-extern WORD max16(), min16(), gs_bittest(), hyper_star_tile();
-extern VOID scrcopy(), scrflip(), setshow(), fillrec(), scrclip(), scrnoclip(), drwline(), ellipse_v(), Tdraw();
-extern VOID txt_printf_at(), title_set(), hyper_map_labels(), hyper_map_dialog(), hyper_map_frame(), hyper_map_view();
+extern WORD max(), min(), game_state_bit_test(), hyper_star_tile();
+extern VOID scrcopy(), scrflip(), setshow(), fillrec(), setclip(), scrfull(), drwline(), gfx_ellipse_v(), Tblit();
+extern VOID prntat(), screen_title(), hyper_map_labels(), hyper_map_dialog(), hyper_map_frame(), hyper_map_view();
 
 VOID hyper_show_map(px, py, mark)
 UBYTE px, py;
@@ -25,8 +25,8 @@ BYTE mark;
 	hy_px = px;
 	hy_py = py;
 	hy_mark = mark;
-	hy_vx = min16(0x9d, max16(0, hy_px - 0x22));
-	hy_vy = min16(0x73, max16(0, hy_py - 0x46));
+	hy_vx = min(0x9d, max(0, hy_px - 0x22));
+	hy_vy = min(0x73, max(0, hy_py - 0x46));
 	hy_vx -= hy_vx % 5;
 	hy_vy -= hy_vy % 5;
 	hyper_map_frame(hy_vx, hy_vy, mark);
@@ -40,7 +40,7 @@ VOID hyper_map_frame(vx, vy, mark)
 UBYTE vx, vy;
 BYTE mark;
 {
-	title_set("Galactic Map");
+	screen_title("Galactic Map");
 	fillrec(0x1f4c, 0x1f44, 0x270c, 0x270c, 1);
 	fillrec(0x1f4c, 0x1f50, 0x1f90, 0x1fdc, 9);
 	hyper_map_view(vx, vy, mark);
@@ -58,9 +58,9 @@ BYTE flag;
 	BYTE rem;
 
 	fillrec(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb, 0);
-	scrclip(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb);
+	setclip(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb);
 	for (i = 0, p = hy_flux; i < 0x40; i++, p++) {
-		if (!gs_bittest(0x1202, i))
+		if (!game_state_bit_test(0x1202, i))
 			continue;
 		x1 = p->fx_x1;
 		y1 = p->fx_y1;
@@ -89,7 +89,7 @@ BYTE flag;
 		if (q->st_y >= vy + 0x8c)
 			continue;
 		s = hyper_star_tile(q);
-		ellipse_v(0x1f90 - (q->st_x - vx), q->st_y - vy + 0x1f50, 1, 1, s);
+		gfx_ellipse_v(0x1f90 - (q->st_x - vx), q->st_y - vy + 0x1f50, 1, 1, s);
 	}
 	r = hy_neb;
 	if (vx <= 10)
@@ -116,18 +116,18 @@ BYTE flag;
 			continue;
 		if (y - rad >= vy + 0x8c)
 			continue;
-		ellipse_v(0x1f90 - (x - vx), y - vy + 0x1f50, rad + 0xfa0, rad + 0xfa0, 5);
+		gfx_ellipse_v(0x1f90 - (x - vx), y - vy + 0x1f50, rad + 0xfa0, rad + 0xfa0, 5);
 	}
 	if (flag && vx <= hy_px && hy_px < vx + 0x44 && vy <= hy_py && hy_py < vy + 0x8c)
-		Tdraw(0x1f90 - min16(hy_px - vx, 0x43), max16(hy_py - vy, 1) + 0x1f50, 2, 0x32, 2);
-	scrnoclip();
+		Tblit(0x1f90 - min(hy_px - vx, 0x43), max(hy_py - vy, 1) + 0x1f50, 2, 0x32, 2);
+	scrfull();
 	y = 0x1f50;
 	n = 0x1f90;
 	for (t = 5, s = 1; t < 0x44; t += 5, s++) {
 		x = n - t;
 		fillrec(x, y, x + 1, (rem = s % 5) ? y + 2 : y + 4, 9);
 		if (!rem)
-			txt_printf_at(x - 2, y - 12, -2, "%3d", vx + t);
+			prntat(x - 2, y - 12, -2, "%3d", vx + t);
 	}
 	x = 0x1f90;
 	n = 0x1f50;
@@ -135,6 +135,6 @@ BYTE flag;
 		y = n + t;
 		fillrec((rem = s % 5) ? x - 2 : x - 4, y, x, y + 1, 9);
 		if (!rem)
-			txt_printf_at(x, y - 5, -2, "%3d", vy + t);
+			prntat(x, y - 5, -2, "%3d", vy + t);
 	}
 }

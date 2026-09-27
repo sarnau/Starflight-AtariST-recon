@@ -17,7 +17,7 @@
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 
-extern BYTE flag_527C, weapons_armed, laser_deflect, flag_9FA0;
+extern BYTE flag, weapons_armed, laser_deflect, flag_9FA0;
 extern UBYTE gs_missile;
 extern BYTE miss_off, laser_off;
 extern UBYTE laser_class;
@@ -25,17 +25,17 @@ extern LONG next_move_time;
 extern BYTE heading;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
-extern WORD rnd(), game_033b4(), game_001e2();
-extern VOID game_02f9e(), ov1_01486(), msg_printf(), memset_n(), Error();
-extern VOID comm_announce_alien_event(), comm_alien_reacts_to_player();
+extern WORD rand(), cargo_hold_amount(), shipaccel();
+extern VOID cargo_select(), ship_burn_fuel(), tw_printf(), memset(), Error();
+extern VOID cm_announce(), cm_react();
 
 VOID combat_fire_laser()
 {
 	combat_apply_hit(0, target_slot);
 	laser_flag = -1;
-	ov1_01486(1);
+	ship_burn_fuel(1);
 	fire_time = game_01186(-1);
-	flag_527C = -1;
+	flag = -1;
 }
 
 BYTE combat_aim_error()
@@ -44,8 +44,8 @@ BYTE combat_aim_error()
 
 	e = gsdata[crew_nav + 0x32];
 	e = (250 - e) / 25;
-	e = rnd(e + 1);
-	e = rnd(2) ? e : -e;
+	e = rand(e + 1);
+	e = rand(2) ? e : -e;
 	return e;
 }
 
@@ -58,14 +58,14 @@ VOID combat_player_fire()
 	r = -1;
 	mis = gs_missile && !miss_off;
 	las = laser_class && !laser_off;
-	game_02f9e(0);
-	if (game_033b4(1, 6)) {
+	cargo_select(0);
+	if (cargo_hold_amount(1, 6)) {
 		if (weapons_armed) {
 			if (laser_flag)
 				return;
 			combat_acquire_target();
 			if (target_slot) {
-				flag_527C = -1;
+				flag = -1;
 				if (las && combat_dist_to_player(target_slot) < 60)
 					combat_fire_laser();
 				else if (mis && shot_count[1] < 10) {
@@ -86,16 +86,16 @@ VOID combat_player_fire()
 		r = 3;
 	switch (r) {
 	case 0:
-		msg_printf("Weapon not available.\n");
+		tw_printf("Weapon not available.\n");
 		break;
 	case 1:
-		msg_printf("No target present.\n");
+		tw_printf("No target present.\n");
 		break;
 	case 2:
-		msg_printf("Weapons not armed.\n");
+		tw_printf("Weapons not armed.\n");
 		break;
 	case 3:
-		msg_printf("Out of fuel!\n");
+		tw_printf("Out of fuel!\n");
 		break;
 	default:
 		break;
@@ -105,14 +105,14 @@ VOID combat_player_fire()
 VOID comm_fn_6d84_o1()
 {
 	if (enc_any_alien_alive()) {
-		comm_announce_alien_event();
-		comm_alien_reacts_to_player();
+		cm_announce();
+		cm_react();
 	}
 }
 
 VOID enc_clear_combat_state()
 {
-	memset_n(shots, 0x1a4, 0);
+	memset(shots, 0x1a4, 0);
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;
@@ -123,17 +123,17 @@ VOID enc_clear_combat_state()
 
 VOID enc_init_combat()
 {
-	memset_n(shots, 0x1a4, 0);
+	memset(shots, 0x1a4, 0);
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;
 	flag_9FA0 = 0;
 	fire_flag = 0;
 	fire_time = game_01186(-1);
-	laser_deflect = game_033b4(2, 6);
-	ship_cloak = game_033b4(2, 10) && weapons_armed;
+	laser_deflect = cargo_hold_amount(2, 6);
+	ship_cloak = cargo_hold_amount(2, 10) && weapons_armed;
 	if (ship_cloak)
-		msg_printf("Cloaking device now active.\n");
+		tw_printf("Cloaking device now active.\n");
 }
 
 VOID enc_move_player(dir)
@@ -144,7 +144,7 @@ WORD dir;
 	if (timrd() < next_move_time)
 		return;
 	next_move_time = timrd() + 0x24;
-	step = game_001e2();
+	step = shipaccel();
 	switch (dir) {
 	case 1:
 		aliens[0].al_x += step;

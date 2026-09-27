@@ -21,11 +21,11 @@
 extern WORD warpspread, warplimit, warprange, wleft, wright, wtop, wbot, wcx, wcy;
 extern BYTE enc_visible;		/* D:AD22 */
 
-extern VOID TLoad(), TPallette(), Tdim(), Tnoclip(), Tfree(), scalexy(), msgprintf(), fxfuel(), setshow(), scrcopy(), scrflip();
-extern VOID scrnoclip(), fillmain(), starfield(), sndfrq(), sndoff(), idle_tick(), delay_ticks(), dlgmouse(), vidclear();
+extern VOID TLoad(), TPallette(), Tdraw(), Tnoclip(), Tfree(), scalexy(), tw_printf(), tw_clear(), setshow(), scrcopy(), scrflip();
+extern VOID scrfull(), mainview_fill(), land_starfield(), sndfrq(), snd_mute_all(), idle_tick(), kbtime(), dlghit(), mainview_clip();
 extern VOID streakinitb(), streakstep(), pulses(), warpfx();
 extern LONG timrd();
-extern WORD rnd();
+extern WORD rand();
 extern BYTE seccheck();
 extern VOID streakview2(), doorsclosed();
 
@@ -36,23 +36,23 @@ VOID dockanim()
 
 	TLoad(0x42, "launch", 3);
 	streakview2();
-	fxfuel();
-	msgprintf("Closing Docking Bay Doors\n");
+	tw_clear();
+	tw_printf("Closing Docking Bay Doors\n");
 	setshow(0);
 	scrcopy();
-	fillmain(0);
-	starfield(rnd());
+	mainview_fill(0);
+	land_starfield(rand());
 	scrflip();
 	scrcopy();
 	scrflip();
 	sndfrq(0, 0xc90, 0x7f);
 	TPallette(3, 0, 0);
-	vidclear();
+	mainview_clip();
 	t = timrd();
 	i = 30;
 	do {
-		Tdim(0x1f64 - i, 0x1f44, 3, 1);
-		Tdim(i + 0x1f64, 0x1f44, 3, 2);
+		Tdraw(0x1f64 - i, 0x1f44, 3, 1);
+		Tdraw(i + 0x1f64, 0x1f44, 3, 2);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -61,7 +61,7 @@ VOID dockanim()
 	scrcopy();
 	setshow(-1);
 	Tnoclip();
-	sndoff();
+	snd_mute_all();
 	Tfree(3);
 }
 
@@ -72,21 +72,21 @@ VOID doorsopen()
 
 	setshow(0);
 	scrcopy();
-	vidclear();
+	mainview_clip();
 	t = timrd();
 	i = 1;
 	do {
-		fillmain(0);
+		mainview_fill(0);
 		for (j = 0; j <= 0x58; j += 4)
 			streakstep(j, wcx, wcy, 0);
-		Tdim(0x1f64 - i, 0x1f44, 3, 1);
-		Tdim(i + 0x1f64, 0x1f44, 3, 2);
+		Tdraw(0x1f64 - i, 0x1f44, 3, 1);
+		Tdraw(i + 0x1f64, 0x1f44, 3, 2);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
 		scrflip();
 	} while (++i <= 0x1e);
-	scrnoclip();
+	scrfull();
 	setshow(-1);
 }
 
@@ -117,9 +117,9 @@ VOID streakview2()
 
 VOID doorsclosed()
 {
-	vidclear();
-	Tdim(0x1f64, 0x1f44, 3, 1);
-	Tdim(0x1f64, 0x1f44, 3, 2);
+	mainview_clip();
+	Tdraw(0x1f64, 0x1f44, 3, 1);
+	Tdraw(0x1f64, 0x1f44, 3, 2);
 	Tnoclip();
 }
 
@@ -131,21 +131,21 @@ VOID prelaunch()
 	doorsclosed();
 	TPallette(3, 0, -1, 0);
 	setshow(-1);
-	msgprintf("Pre-Launch procedures complete.\n");
-	msgprintf("Standing by to initiate launch.\n");
+	tw_printf("Pre-Launch procedures complete.\n");
+	tw_printf("Standing by to initiate launch.\n");
 }
 
 VOID launchdoors()
 {
-	fxfuel();
-	msgprintf("Opening Docking Bay Doors\n");
+	tw_clear();
+	tw_printf("Opening Docking Bay Doors\n");
 	sndfrq(0, 0xc90, 0x7f);
 	doorsopen();
-	sndoff();
-	msgprintf("Commencing Launch Sequence\n");
-	delay_ticks(7);
+	snd_mute_all();
+	tw_printf("Commencing Launch Sequence\n");
+	kbtime(7);
 	pulses(0x1f64, 0x1f68);
-	msgprintf("Leaving Starport...\n");
+	tw_printf("Leaving Starport...\n");
 	scrcopy();
 	TPallette(0, 0, -1);
 }
@@ -160,18 +160,18 @@ WORD check;
 	TLoad(0x42, "launch", 3);
 	if (check) {
 		prelaunch();
-		dlgmouse();
+		dlghit();
 		if (!seccheck()) {
-			dlgmouse();
+			dlghit();
 			enc_visible = -1;
 		} else
 			enc_visible = 0;
 	}
 	launchdoors();
 	warpfx();
-	delay_ticks(10);
-	msgprintf("Starport Clear.\n");
-	delay_ticks(7);
-	msgprintf("Standing By To Leave Orbit.\n");
+	kbtime(10);
+	tw_printf("Starport Clear.\n");
+	kbtime(7);
+	tw_printf("Standing By To Leave Orbit.\n");
 	Tfree(3);
 }

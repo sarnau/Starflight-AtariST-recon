@@ -14,12 +14,12 @@
 extern UBYTE gs_pods;			/* D:A1DA  cargo pods */
 extern UBYTE comm_c366;			/* D:C366  race code of the alien in contact */
 
-extern WORD toupper(), game_03004(), game_033b4();
-extern VOID game_0360c(), game_070c2(), game_0705a(), bridge_draw_status_values();
+extern WORD toupper(), cargo_used_volume(), cargo_hold_amount();
+extern VOID cargo_remove_cur(), artifact_table_rewind(), artifact_table_add(), bridge_draw_status_values();
 
 WORD cargo_free_space()
 {
-	return (gs_pods * 500 + 500 - game_03004(0));
+	return (gs_pods * 500 + 500 - cargo_used_volume(0));
 }
 
 BYTE txt_is_vowel(c)
@@ -34,18 +34,18 @@ WORD min;
 WORD item;
 WORD *out;
 {
-	*out = game_033b4(1, item);
+	*out = cargo_hold_amount(1, item);
 	return (*out >= min);
 }
 
 VOID comm_after_trade(item)
 WORD item;
 {
-	game_033b4(2, item);
-	game_0360c();
+	cargo_hold_amount(2, item);
+	cargo_remove_cur();
 	bridge_draw_status_values(-1);
 	if (comm_c366 == 8 && item == 1) {
-		game_070c2();
-		game_0705a(0xa5, 0x84, 1, 0x3c, 0x5a, 0x2f, 2, 1);
+		artifact_table_rewind();
+		artifact_table_add(0xa5, 0x84, 1, 0x3c, 0x5a, 0x2f, 2, 1);
 	}
 }

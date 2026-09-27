@@ -12,11 +12,11 @@
 
 extern WORD fuel_burn;			/* D:9DEC */
 extern WORD fuel_tenths;		/* D:4F34 */
-extern VOID game_02142(), msg_printf(), game_08f52(), setshow(), scrcopy(), Error();
+extern VOID tw_reset_line_count(), tw_printf(), bridge_set_sensor_target(), setshow(), scrcopy(), Error();
 extern VOID scan_alien_cargo(), scan_print_sensor_reading(), scan_set_target_alive();
-extern VOID game_02f9e(), game_03448(), game_0360c();
-extern BYTE ov1_10a32(), enc_slot_alive();
-extern WORD ov1_027b8(), game_033b4();
+extern VOID cargo_select(), cargo_add(), cargo_remove_cur();
+extern BYTE seltarget(), enc_slot_alive();
+extern WORD enc_get_race(), cargo_hold_amount();
 extern LONG scan_slot_bio_pct(), scan_slot_energy_pct();
 
 VOID scan_select_target()
@@ -25,17 +25,17 @@ VOID scan_select_target()
 	BYTE elems[4];
 	WORD bio, val;
 
-	game_02142();
-	msg_printf("Select Sensor Target.\n");
-	slot = ov1_10a32();
-	game_08f52(slot);
+	tw_reset_line_count();
+	tw_printf("Select Sensor Target.\n");
+	slot = seltarget();
+	bridge_set_sensor_target(slot);
 	if (!slot) {
 		setshow(-1);
-		msg_printf("There is nothing there.\n");
+		tw_printf("There is nothing there.\n");
 		scrcopy();
 		return;
 	}
-	switch (ov1_027b8()) {
+	switch (enc_get_race()) {
 	case 1:
 	case 2:
 	case 3:
@@ -91,11 +91,11 @@ WORD n;
 	if (fuel_tenths > 10) {
 		units = fuel_tenths / 10;
 		fuel_tenths = fuel_tenths % 10;
-		game_02f9e(0);
-		if (game_033b4(1, 6) >= units)
-			game_03448(1, 6, -units);
-		else if (game_033b4(1, 6))
-			game_0360c();
+		cargo_select(0);
+		if (cargo_hold_amount(1, 6) >= units)
+			cargo_add(1, 6, -units);
+		else if (cargo_hold_amount(1, 6))
+			cargo_remove_cur();
 	}
 }
 

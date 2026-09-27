@@ -36,11 +36,11 @@ extern WORD repair_target;		/* D:5214 */
 extern LONG repair_next;		/* D:5226 */
 extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
 extern LONG timrd();
-extern VOID scrcopy(), setshow(), scrflip(), Tdim(), txtfgbg(), txtpos(), txtprnt(), prntat(), fillrec(), msg_printf();
-extern VOID game_01cac(), game_087cc(), game_087e8(), game_0332c(), game_036c0();
-extern WORD game_087f6(), game_08802(), game_033b4(), strlen(), rand(), max16();
-extern BYTE game_0196a();
-extern BYTE *game_028fa();
+extern VOID scrcopy(), setshow(), scrflip(), Tdraw(), txtfgbg(), txtpos(), txtprnt(), prntat(), fillrec(), tw_printf();
+extern VOID tw_clear(), game_set_var_1066(), ui_set_list_sel(), cargo_find(), cargo_remove_volume();
+extern WORD ui_get_list_sel(), bridge_get_panel_list_kind(), cargo_hold_amount(), strlen(), rand(), max();
+extern BYTE confirm();
+extern BYTE *mineral_name();
 extern VOID ship_print_component_status(), ship_print_crew_status();
 extern BYTE ship_any_component_damaged();
 extern BYTE *ship_component_name();
@@ -56,14 +56,14 @@ VOID ship_repair_screen()
 	repair_next = timrd() + 0x48;
 	scrcopy();
 	setshow(0);
-	game_087cc(2);
-	Tdim(0x1f42, 0x2ee0, 1, 3);
+	game_set_var_1066(2);
+	Tdraw(0x1f42, 0x2ee0, 1, 3);
 	txtfgbg(7, 1);
 	txtpos(0x1f44, 0x2ef8);
 	txtprnt("REPAIR");
 	txtfgbg(0, 1);
 	for (i = 0; i <= 6; i++) {
-		if (game_087f6() == i)
+		if (ui_get_list_sel() == i)
 			col = -1;
 		else
 			col = -2;
@@ -84,41 +84,41 @@ VOID ship_repair_screen()
 
 VOID ship_show_selection_status()
 {
-	if (game_08802() == 0)
-		ship_print_component_status(game_087f6());
+	if (bridge_get_panel_list_kind() == 0)
+		ship_print_component_status(ui_get_list_sel());
 	else
-		ship_print_crew_status(game_087f6() - 1);
+		ship_print_crew_status(ui_get_list_sel() - 1);
 }
 
 VOID ship_repair_select_prev()
 {
-	game_087e8(game_087f6() - 1);
-	if (game_087f6() < 0)
-		game_087e8(6);
+	ui_set_list_sel(ui_get_list_sel() - 1);
+	if (ui_get_list_sel() < 0)
+		ui_set_list_sel(6);
 	ship_show_selection_status();
 }
 
 VOID ship_repair_select_next()
 {
-	game_087e8(game_087f6() + 1);
-	if (game_087f6() > 6)
-		game_087e8(0);
+	ui_set_list_sel(ui_get_list_sel() + 1);
+	if (ui_get_list_sel() > 6)
+		ui_set_list_sel(0);
 	ship_show_selection_status();
 }
 
 VOID ship_heal_select_prev()
 {
-	game_087e8(game_087f6() - 1);
-	if (game_087f6() < 1)
-		game_087e8(6);
+	ui_set_list_sel(ui_get_list_sel() - 1);
+	if (ui_get_list_sel() < 1)
+		ui_set_list_sel(6);
 	ship_show_selection_status();
 }
 
 VOID ship_heal_select_next()
 {
-	game_087e8(game_087f6() + 1);
-	if (game_087f6() > 6)
-		game_087e8(1);
+	ui_set_list_sel(ui_get_list_sel() + 1);
+	if (ui_get_list_sel() > 6)
+		ui_set_list_sel(1);
 	ship_show_selection_status();
 }
 
@@ -136,19 +136,19 @@ VOID ship_repair_begin()
 	need = 0;
 	item = 0;
 	if (!ship_any_component_damaged()) {
-		game_01cac();
-		msg_printf("No components damaged\n");
+		tw_clear();
+		tw_printf("No components damaged\n");
 		return;
 	}
-	game_01cac();
-	comp = game_087f6();
+	tw_clear();
+	comp = ui_get_list_sel();
 	eff = gsdata[ship_component_eff_offset(comp)];
 	if (eff >= 100) {
-		msg_printf("%s is not damaged\n", ship_component_name(comp));
+		tw_printf("%s is not damaged\n", ship_component_name(comp));
 		return;
 	}
 	if (eff <= 0) {
-		msg_printf("%s is destroyed\n", ship_component_name(comp));
+		tw_printf("%s is destroyed\n", ship_component_name(comp));
 		return;
 	}
 	if (eff < 100) {
@@ -156,17 +156,17 @@ VOID ship_repair_begin()
 		item = gsdata[repair_target * 2 + 0x1a64];
 		need = gsdata[repair_target * 2 + 0x1a65];
 		if (item) {
-			nm = game_028fa(item);
-			game_01cac();
-			if (game_033b4(1, item) < need) {
-				msg_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
+			nm = mineral_name(item);
+			tw_clear();
+			if (cargo_hold_amount(1, item) < need) {
+				tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
 				repair_target = 0;
 				return;
 			}
 		}
 		hours = (100 - eff) / (ship_engineer_skill() / 25) + 1;
-		msg_printf("Beginning repairs on %s\n", ship_component_name(comp));
-		msg_printf("Estimated Repair Time: %d hours\n", hours);
+		tw_printf("Beginning repairs on %s\n", ship_component_name(comp));
+		tw_printf("Estimated Repair Time: %d hours\n", hours);
 	}
 	txtfgbg(0, 6);
 }
@@ -187,24 +187,24 @@ BYTE ship_repair_use_material()
 			item = repair_items[rand(5)];
 			need = rand(90) + 1;
 		}
-		nm = game_028fa(item);
-		game_01cac();
-		if (game_033b4(1, item) < need) {
-			msg_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
+		nm = mineral_name(item);
+		tw_clear();
+		if (cargo_hold_amount(1, item) < need) {
+			tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
 			gsdata[repair_target * 2 + 0x1a64] = item;
 			gsdata[repair_target * 2 + 0x1a65] = need;
 			repair_target = 0;
 			return 0;
 		}
-		if (!game_0196a("Captain, can I have %d.%d m^3 of %s for repairs?", need / 10, need % 10, game_028fa(item))) {
+		if (!confirm("Captain, can I have %d.%d m^3 of %s for repairs?", need / 10, need % 10, mineral_name(item))) {
 			gsdata[repair_target * 2 + 0x1a64] = item;
 			gsdata[repair_target * 2 + 0x1a65] = need;
-			msg_printf("Repairs halted.\n");
+			tw_printf("Repairs halted.\n");
 			repair_target = 0;
 			return 0;
 		}
-		game_0332c(1, item);
-		game_036c0(need);
+		cargo_find(1, item);
+		cargo_remove_volume(need);
 		gsdata[repair_target * 2 + 0x1a64] = 0;
 		gsdata[repair_target * 2 + 0x1a65] = 0;
 	}
@@ -216,13 +216,13 @@ VOID ship_repair_tick()
 	if (!repair_target || !ship_repair_use_material())
 		return;
 	gsdata[ship_component_eff_offset(repair_target - 1)] =
-	    max16(1, ship_engineer_skill() / 25) + gsdata[ship_component_eff_offset(repair_target - 1)];
-	msg_printf("Repairing %s\n", ship_component_name(repair_target - 1));
+	    max(1, ship_engineer_skill() / 25) + gsdata[ship_component_eff_offset(repair_target - 1)];
+	tw_printf("Repairing %s\n", ship_component_name(repair_target - 1));
 	if (gsdata[ship_component_eff_offset(repair_target - 1)] >= 100) {
 		gsdata[ship_component_eff_offset(repair_target - 1)] = 100;
 		if (comp_item[repair_target - 1])
 			gsdata[comp_item[repair_target - 1]] = 0;
-		msg_printf("%s repaired\n", ship_component_name(repair_target - 1));
+		tw_printf("%s repaired\n", ship_component_name(repair_target - 1));
 		repair_target = 0;
 	}
 }

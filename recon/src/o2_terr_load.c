@@ -18,11 +18,11 @@
 extern BYTE *acrecache;			/* D:C37A */
 extern BYTE scan_msg;			/* D:9147 */
 
-extern VOID Error(), memmove_src2dest(), setshow(), game_02142(), msg(), game_01b38();
+extern VOID Error(), memmove_src2dest(), setshow(), tw_reset_line_count(), tw_printf(), tw_redraw_buffer();
 extern LONG timrd();
-extern BYTE getshow();
-extern WORD game_0794c();
-extern VOID game_10760(), ov2_06162();
+extern BYTE scrback();
+extern WORD planet_get_word6();
+extern VOID acreblockw(), planet_populate_box();
 
 VOID planet_copy_acre_block(a, b)
 WORD a, b;
@@ -59,12 +59,12 @@ VOID planet_scanning_msg()
 {
 	BYTE shown;
 
-	shown = getshow();
+	shown = scrback();
 	setshow(-1);
-	game_02142();
-	msg("Scanning new terrain ...\n");
+	tw_reset_line_count();
+	tw_printf("Scanning new terrain ...\n");
 	timrd();
-	game_01b38();
+	tw_redraw_buffer();
 	setshow(shown);
 }
 
@@ -77,17 +77,17 @@ WORD dx, dy;
 	WORD k;
 	WORD v;
 
-	v = game_0794c();
+	v = planet_get_word6();
 	x1 = (dx > 0 ? 0x60 : -0x30) + ax;
 	y1 = (dy > 0 ? 0x30 : -0x18) + ay;
 	k = (dx * 2 + dy + 3) / 2;
 	planet_copy_acre_block(k, 3 - k);
-	game_10760((dx > 0 ? 0x30 : 0) + ax, y1, (k + 2) % 4, v);
-	game_10760(x1, (dy > 0 ? 0x18 : 0) + ay, (5 - k) % 4, v);
-	game_10760(x1, y1, k, v);
-	ov2_06162((dx > 0 ? 0x30 : 0) + ax, y1);
-	ov2_06162(x1, (dy > 0 ? 0x18 : 0) + ay);
-	ov2_06162(x1, y1);
+	acreblockw((dx > 0 ? 0x30 : 0) + ax, y1, (k + 2) % 4, v);
+	acreblockw(x1, (dy > 0 ? 0x18 : 0) + ay, (5 - k) % 4, v);
+	acreblockw(x1, y1, k, v);
+	planet_populate_box((dx > 0 ? 0x30 : 0) + ax, y1);
+	planet_populate_box(x1, (dy > 0 ? 0x18 : 0) + ay);
+	planet_populate_box(x1, y1);
 }
 
 VOID planet_load_horizontal(ax, ay, dx)
@@ -98,14 +98,14 @@ WORD dx;
 	WORD h;
 	WORD v;
 
-	v = game_0794c();
+	v = planet_get_word6();
 	x1 = (dx > 0 ? 0x60 : -0x30) + ax;
 	h = dx + 1 >> 1;
 	planet_copy_acre_block2(dx + 2, 2 - dx);
-	game_10760(x1, ay, h << 1, v);
-	game_10760(x1, ay + 0x18, (h << 1) + 1, v);
-	ov2_06162(x1, ay);
-	ov2_06162(x1, ay + 0x18);
+	acreblockw(x1, ay, h << 1, v);
+	acreblockw(x1, ay + 0x18, (h << 1) + 1, v);
+	planet_populate_box(x1, ay);
+	planet_populate_box(x1, ay + 0x18);
 }
 
 VOID planet_load_vertical(ax, ay, dy)
@@ -116,15 +116,15 @@ WORD dy;
 	WORD h;
 	WORD v;
 
-	v = game_0794c();
+	v = planet_get_word6();
 	y1 = (dy > 0 ? 0x30 : -0x18) + ay;
 	h = dy + 1 >> 1;
 	planet_copy_acre_block(h, 1 - h);
 	planet_copy_acre_block(h + 2, 3 - h);
-	game_10760(ax, y1, h, v);
-	game_10760(ax + 0x30, y1, h + 2, v);
-	ov2_06162(ax, y1);
-	ov2_06162(ax + 0x30, y1);
+	acreblockw(ax, y1, h, v);
+	acreblockw(ax + 0x30, y1, h + 2, v);
+	planet_populate_box(ax, y1);
+	planet_populate_box(ax + 0x30, y1);
 }
 
 VOID planet_set_scan_msg_flag(f)

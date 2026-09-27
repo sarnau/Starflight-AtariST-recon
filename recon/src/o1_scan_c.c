@@ -19,11 +19,11 @@
 BYTE scan_target_alive = 0;
 
 extern BYTE scan_target_alive;		/* D:4B9D */
-extern BYTE enc_shield_up;		/* D:527A */
-extern BYTE enc_weapons_armed;		/* D:527B */
-extern VOID game_02142(), setshow(), msg_printf(), scrcopy(), prntat();
-extern BYTE game_08f86(), game_08f44(), enc_slot_alive();
-extern WORD ov1_027b8(), enc_alien_size(), game_00180(), enc_alien_shield_class();
+extern BYTE cm_ann_a;		/* D:527A */
+extern BYTE cm_ann_b;		/* D:527B */
+extern VOID tw_reset_line_count(), setshow(), tw_printf(), scrcopy(), prntat();
+extern BYTE crew_sci_skill_roll(), bridge_get_sensor_target(), enc_slot_alive();
+extern WORD enc_get_race(), enc_alien_size(), shipmass(), enc_alien_shield_class();
 extern BYTE *enc_alien_type_name();
 
 VOID scan_set_target_alive(v)
@@ -47,63 +47,63 @@ VOID scan_encounter_analysis()
 	UWORD size, mine;
 	WORD ratio, k;
 
-	game_02142();
+	tw_reset_line_count();
 	setshow(-1);
-	msg_printf("ANALYSIS OF LAST SENSOR READING:\n");
-	if (ov1_027b8() == 11)
-		msg_printf("OBJECT: LIFE-FORM\n");
+	tw_printf("ANALYSIS OF LAST SENSOR READING:\n");
+	if (enc_get_race() == 11)
+		tw_printf("OBJECT: LIFE-FORM\n");
 	else if (scan_get_target_alive())
-		msg_printf("OBJECT: SHIP \t\tTYPE: %s\n", game_08f86() ? enc_alien_type_name(game_08f44()) : "unknown");
+		tw_printf("OBJECT: SHIP \t\tTYPE: %s\n", crew_sci_skill_roll() ? enc_alien_type_name(bridge_get_sensor_target()) : "unknown");
 	else {
-		msg_printf("OBJECT: DEBRIS\n");
+		tw_printf("OBJECT: DEBRIS\n");
 		return;
 	}
-	if (game_08f86()) {
-		size = enc_alien_size(game_08f44());
-		mine = game_00180();
+	if (crew_sci_skill_roll()) {
+		size = enc_alien_size(bridge_get_sensor_target());
+		mine = shipmass();
 		if (mine > size) {
 			ratio = mine / size;
 			if (ratio > 100) {
 				k = 1000;
-				msg_printf("RELATIVE SIZE: x.00%d\n", k / ratio);
+				tw_printf("RELATIVE SIZE: x.00%d\n", k / ratio);
 			} else if (ratio > 10) {
 				k = 1000;
 				ratio *= 10;
-				msg_printf("RELATIVE SIZE: x.0%d\n", k / ratio);
+				tw_printf("RELATIVE SIZE: x.0%d\n", k / ratio);
 			} else {
 				k = 100;
 				ratio *= 10;
-				msg_printf("RELATIVE SIZE: x.%d\n", k / ratio);
+				tw_printf("RELATIVE SIZE: x.%d\n", k / ratio);
 			}
 		} else
-			msg_printf("RELATIVE SIZE: x%d\n", size / mine);
+			tw_printf("RELATIVE SIZE: x%d\n", size / mine);
 	} else
-		msg_printf("RELATIVE SIZE: unknown\n");
-	if (enc_slot_alive(game_08f44())) {
-		switch (ov1_027b8()) {
+		tw_printf("RELATIVE SIZE: unknown\n");
+	if (enc_slot_alive(bridge_get_sensor_target())) {
+		switch (enc_get_race()) {
 		case 6:
-			msg_printf("SHIELD STATUS: unknown\n");
+			tw_printf("SHIELD STATUS: unknown\n");
 			break;
 		case 2:
 		case 8:
 		case 11:
 		case 13:
 		case 14:
-			msg_printf("SHIELDS: none apparent\n");
+			tw_printf("SHIELDS: none apparent\n");
 			break;
 		default:
-			if (!game_08f86())
-				msg_printf("SHIELD STATUS: unknown\n");
+			if (!crew_sci_skill_roll())
+				tw_printf("SHIELD STATUS: unknown\n");
 			else
-				msg_printf("SHIELD CLASS: %d   STATUS: %s\n", enc_alien_shield_class(game_08f44()),
-				    enc_shield_up ? "RAISED" : "LOWERED");
+				tw_printf("SHIELD CLASS: %d   STATUS: %s\n", enc_alien_shield_class(bridge_get_sensor_target()),
+				    cm_ann_a ? "RAISED" : "LOWERED");
 		}
-		if (ov1_027b8() == 11)
-			msg_printf("WEAPON STATUS: none apparent\n");
-		else if (game_08f86())
-			msg_printf("WEAPON STATUS: %s\n", enc_weapons_armed ? "ARMED" : "DISARMED");
+		if (enc_get_race() == 11)
+			tw_printf("WEAPON STATUS: none apparent\n");
+		else if (crew_sci_skill_roll())
+			tw_printf("WEAPON STATUS: %s\n", cm_ann_b ? "ARMED" : "DISARMED");
 		else
-			msg_printf("WEAPON STATUS: unknown\n");
+			tw_printf("WEAPON STATUS: unknown\n");
 	}
 	scrcopy();
 }
@@ -114,7 +114,7 @@ WORD mant, exp;
 	WORD w;
 
 	prntat(0x1f45, 0x2ee6, 0x15, "MASS:");
-	if (game_08f86()) {
+	if (crew_sci_skill_roll()) {
 		if (exp >= 10)
 			w = 2;
 		else

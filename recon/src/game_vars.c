@@ -70,11 +70,11 @@ extern UBYTE *tv_buf2;		/* D:9316 */
 extern UBYTE gsdata[];	/* D:A1CC */
 extern UBYTE gal_x, gal_y, planet_orbit;	/* D:A730, D:A731, D:AD25 */
 
-extern UBYTE *mem_arena_alloc();
-extern VOID mem_arena_reset(), cargo_init_buffers(), dlgeach(), movmem(), txt_printf(), txt_reset_line_count();
-extern VOID bridge_set_station_title(), bridge_set_menu(), ov1_0324c(), ov1_0343a(), ov1_03a30(), ov1_03492();
-extern VOID ov1_01bde(), ov1_0f87c(), game_state_set_word(), kbtime();
-extern BYTE ov1_0711c();
+extern UBYTE *arena_alloc();
+extern VOID arena_reset(), cargo_init_buffers(), dlgeach(), memmove_src2dest(), tw_printf(), tw_reset_line_count();
+extern VOID bridge_set_station_title(), bridge_set_menu(), ship_repair_screen(), ship_repair_select_next(), ship_heal_screen(), ship_heal_select_next();
+extern VOID enc_clear_race(), sysinit_o1(), game_state_set_word(), kbtime();
+extern BYTE comm_fn_711c_o1();
 extern WORD sys_get_word_21b2(), strlen();
 extern BYTE *game_state_ptr();
 
@@ -107,15 +107,15 @@ BYTE cargo_tv_inited()
 
 VOID cargo_tv_init()
 {
-	tv_buf1 = mem_arena_alloc(1000, "inittvinven1");
-	tv_buf2 = mem_arena_alloc(200, "initTVinven2");
+	tv_buf1 = arena_alloc(1000, "inittvinven1");
+	tv_buf2 = arena_alloc(200, "initTVinven2");
 	cargo_init_buffers(tv_buf1, 1000, tv_buf2, 200);
 	tv_inited = -1;
 }
 
 VOID cargo_tv_free()
 {
-	mem_arena_reset(tv_buf1, "finitvinven");
+	arena_reset(tv_buf1, "finitvinven");
 	tv_inited = 0;
 }
 
@@ -191,7 +191,7 @@ BYTE term;
 	WORD n;
 
 	n = strlen(src);
-	movmem(src, dst, n);
+	memmove_src2dest(src, dst, n);
 	if (term)
 		dst[n] = 0;
 	return n;
@@ -231,10 +231,10 @@ VOID bridge_station_engineer()
 	bridge_set_menu(6);
 	panel_refresh = side_panel == 0;
 	side_panel = 2;
-	ov1_0324c();
+	ship_repair_screen();
 	panel_list_kind = 0;
 	list_sel = -1;
-	ov1_0343a();
+	ship_repair_select_next();
 	list_sel2 = -1;
 }
 
@@ -243,7 +243,7 @@ VOID bridge_station_comm()
 	bridge_set_station_title("Communications", bridge_crew_name(4));
 	word_1068 = 0;
 	word_106c = 4;
-	if (ov1_0711c())
+	if (comm_fn_711c_o1())
 		bridge_set_menu(8);
 	else
 		bridge_set_menu(4);
@@ -255,10 +255,10 @@ VOID bridge_station_doctor()
 	bridge_set_menu(5);
 	panel_refresh = side_panel == 0;
 	side_panel = 1;
-	ov1_03a30();
+	ship_heal_screen();
 	panel_list_kind = 1;
 	list_sel = 0;
-	ov1_03492();
+	ship_heal_select_next();
 	list_sel2 = -1;
 }
 
@@ -266,17 +266,17 @@ VOID bridge_planet_destroyed_event()
 {
 	WORD n;
 
-	ov1_01bde(sys_get_word_21b2());
-	txt_reset_line_count();
+	enc_clear_race(sys_get_word_21b2());
+	tw_reset_line_count();
 	switch (sys_get_word_21b2()) {
 	case 0x27:
 		break;
 	case 0x25:
-		txt_printf("Captain, I felt a tremor as if millions of voices ");
-		txt_printf("cried out and were suddenly silenced.\n");
+		tw_printf("Captain, I felt a tremor as if millions of voices ");
+		tw_printf("cried out and were suddenly silenced.\n");
 		break;
 	case 0x28:
-		txt_printf("Captain, all alien communications in the vicinity have ceased.\n");
+		tw_printf("Captain, all alien communications in the vicinity have ceased.\n");
 		break;
 	}
 	n = 0;
@@ -284,7 +284,7 @@ VOID bridge_planet_destroyed_event()
 		n++;
 	game_state_set_word(n * 2 + 0xb6c, (gal_x << 8) + gal_y);
 	gsdata[n + 0xb72] = planet_orbit;
-	ov1_0f87c(0xb);
-	txt_printf("The planet has been obliterated...\n");
+	sysinit_o1(0xb);
+	tw_printf("The planet has been obliterated...\n");
 	kbtime(5);
 }

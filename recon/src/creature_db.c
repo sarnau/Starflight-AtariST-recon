@@ -42,10 +42,10 @@ extern UBYTE *box_records;		/* D:92E6 */
 extern UBYTE *box_end;			/* D:92EA */
 extern BYTE creature_db_ready;		/* D:105E */
 
-extern UBYTE *mem_arena_alloc();
-extern VOID mem_arena_reset(), mem_lmove(), memset(), movmem(), tv_get_pos(), tv_get_pos2(), Error(), txt_reset_line_count(), txt_printf();
-extern WORD abs16(), min16();
-extern BYTE ui_confirm();
+extern UBYTE *arena_alloc();
+extern VOID arena_reset(), lmove(), memset(), memmove_src2dest(), tv_get_pos(), tv_get_pos2(), Error(), tw_reset_line_count(), tw_printf();
+extern WORD abs(), min();
+extern BYTE confirm();
 
 UBYTE *creature_box_first(), *creature_record_next(), *creature_record_alloc();
 BYTE creature_box_more();
@@ -70,7 +70,7 @@ VOID creature_db_init()
 	WORD chunk;
 	UBYTE *p;
 
-	creature_class_tab = mem_arena_alloc(0, "dsinit base");
+	creature_class_tab = arena_alloc(0, "dsinit base");
 	creature_aux_tab = creature_class_tab + 0xa8;
 	creature_species = creature_aux_tab + 0x48;
 	desctext = creature_species + 0x382a;
@@ -87,7 +87,7 @@ VOID creature_db_init()
 		memset(p, chunk, 0);
 		size -= chunk;
 		p += chunk;
-		mem_arena_alloc(chunk, "dsinit all");
+		arena_alloc(chunk, "dsinit all");
 	}
 	creature_db_set_ready(-1);
 }
@@ -95,7 +95,7 @@ VOID creature_db_init()
 VOID creature_db_fini()
 {
 	memset(box_bitmap, 0x48, 0);
-	mem_arena_reset(creature_class_tab, "dsfini");
+	arena_reset(creature_class_tab, "dsfini");
 	creature_db_set_ready(0);
 }
 
@@ -141,11 +141,11 @@ WORD cur;
 		if (box_index[i] < box_index[i + 1]) {
 			iby = i / 24;
 			ibx = i % 24;
-			dy = abs16(cy - iby);
-			dx = abs16(cx - ibx);
+			dy = abs(cy - iby);
+			dx = abs(cx - ibx);
 			if (dx >= 12)
 				dx = 24 - dx;
-			score = (min16(dy, dx) >> 1) + dy + dx;
+			score = (min(dy, dx) >> 1) + dy + dx;
 			if (score > best && i != box) {
 				res = i;
 				best = score;
@@ -165,7 +165,7 @@ BYTE big;
 		unit = 2;
 	else
 		unit = 1;
-	mem_lmove(box_records + (LONG) a * 6, box_records + (LONG) a * 6 + (LONG) unit * 6, (LONG) ((UWORD) (b - a) * 6));
+	lmove(box_records + (LONG) a * 6, box_records + (LONG) a * 6 + (LONG) unit * 6, (LONG) ((UWORD) (b - a) * 6));
 }
 
 VOID creature_index_shift(box, up, sign)
@@ -221,7 +221,7 @@ UBYTE *rec;
 		sign = 0;
 	}
 	total = box_index[288];
-	mem_lmove(rec + (LONG) unit * 6, rec, (LONG) ((UWORD) ((LONG) (box_records + (LONG) total * 6 - (rec + (LONG) unit * 6)) / 6) * 6));
+	lmove(rec + (LONG) unit * 6, rec, (LONG) ((UWORD) ((LONG) (box_records + (LONG) total * 6 - (rec + (LONG) unit * 6)) / 6) * 6));
 	creature_index_shift(box, sign, 0);
 }
 
@@ -233,7 +233,7 @@ WORD box;
 	total = box_index[288];
 	next = box_index[box + 1];
 	n = next - box_index[box];
-	mem_lmove(box_records + (LONG) next * 6, box_records + (LONG) box_index[box] * 6, (LONG) ((UWORD) (total - next) * 6));
+	lmove(box_records + (LONG) next * 6, box_records + (LONG) box_index[box] * 6, (LONG) ((UWORD) (total - next) * 6));
 	for (i = box + 1; i <= 288; i++)
 		box_index[i] -= n;
 	creature_box_unmark(box);
@@ -280,7 +280,7 @@ BYTE big;
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
 	creature_index_shift(box, big, -1);
-	movmem(src, box_records + (LONG) pos * 6, big ? 12 : 6);
+	memmove_src2dest(src, box_records + (LONG) pos * 6, big ? 12 : 6);
 }
 
 UBYTE *creature_box_first(box)
@@ -347,12 +347,12 @@ WORD box;
 	WORD x, y;
 
 	creature_box_to_xy(box, &x, &y);
-	txt_reset_line_count();
-	txt_printf("\t\tBox %d (%d,%d)\tContains: %d chunks\n", box, x, y, box_index[box + 1] - box_index[box]);
+	tw_reset_line_count();
+	tw_printf("\t\tBox %d (%d,%d)\tContains: %d chunks\n", box, x, y, box_index[box + 1] - box_index[box]);
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
-		txt_printf("Class:  %d\t\tSpecies: %d\n", p[0], p[1]);
-		txt_printf("Y: %d\tX: %d\n", p[3], p[2]);
-		if (!ui_confirm("More?"))
+		tw_printf("Class:  %d\t\tSpecies: %d\n", p[0], p[1]);
+		tw_printf("Y: %d\tX: %d\n", p[3], p[2]);
+		if (!confirm("More?"))
 			break;
 	}
 }

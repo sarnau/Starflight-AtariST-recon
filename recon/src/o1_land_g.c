@@ -15,8 +15,8 @@
 
 extern LONG sin_deg(), cos_deg();
 extern BYTE tri_front();
-extern WORD game_0f648(), game_0f67e(), game_0f6be(), max16();
-extern VOID game_0e716(), line_pair(), land_cursor_hide(), land_project(), land_quad();
+extern WORD elev_color(), elev_level(), level_color(), max();
+extern VOID filltri(), line_pair(), land_cursor_hide(), land_project(), land_quad();
 
 extern LONG land_r0, land_r1, land_r2, land_r3, land_r4, land_r5, land_r6, land_r7, land_r8;	/* D:9FD0 .. D:9FF0 */
 
@@ -31,13 +31,13 @@ WORD a0, b0, a1, b1, a2, b2, a3, b3, colour;
 	if (!(b0 <= 0x2030 && b0 >= -0x2030 && b1 <= 0x2030 && b1 >= -0x2030 &&
 	    b2 <= 0x2030 && b2 >= -0x2030 && b3 <= 0x2030 && b3 >= -0x2030))
 		return;
-	c = game_0f648(colour);
+	c = elev_color(colour);
 	if (tri_front(a1, b1, a2, b2, a3, b3))
-		game_0e716(a1, b1, a2, b2, a3, b3, c);
+		filltri(a1, b1, a2, b2, a3, b3, c);
 	if (tri_front(a0, b0, a1, b1, a3, b3)) {
-		game_0e716(a0, b0, a1, b1, a3, b3, c);
-		z = game_0f67e(colour);
-		line_pair(a3, b3, a0, b0, a1, b1, game_0f6be(z < 7 ? z + 1 : 6));
+		filltri(a0, b0, a1, b1, a3, b3, c);
+		z = elev_level(colour);
+		line_pair(a3, b3, a0, b0, a1, b1, level_color(z < 7 ? z + 1 : 6));
 	}
 }
 
@@ -92,7 +92,7 @@ WORD *xs, *ys;
 		pb = ys;
 		for (j = 0; j < 11; j++) {
 			v = *q;
-			v = max16(0, v - lo);
+			v = max(0, v - lo);
 			v = v << s;
 			land_project(wy, z0, v, pa, pb);
 			q++;

@@ -22,12 +22,12 @@ extern struct species *cursp;		/* D:A162 */
 extern WORD nbacre1, nbacre2, nbacre3;	/* D:A168 A16A A16C */
 extern WORD nbval1, nbval2, nbval3;	/* D:A16E A170 A172 */
 
-extern VOID game_072ae();
-extern BYTE game_08544();
-extern VOID game_08584();
-extern struct aobj *game_084c4(), *game_08520();
-extern BYTE game_08506();
-extern struct species *game_085b6();
+extern VOID tv_get_pos();
+extern BYTE creature_box_from_xy();
+extern VOID creature_box_to_xy();
+extern struct aobj *creature_box_first(), *creature_record_next();
+extern BYTE creature_box_more();
+extern struct species *creature_species_ptr();
 extern BYTE creature_at_target(), creature_has_hp(), creature_in_active_range();
 extern VOID creature_apply_weapon_effects(), creature_ai_update();
 extern WORD rand();
@@ -39,13 +39,13 @@ VOID tv_resolve_shot_at_target()
 	WORD co;
 	WORD acre;
 
-	game_072ae(&tvc, &tvr);
-	if (game_08544(shotc, shotr, &acre)) {
-		game_08584(acre, &co, &ro);
-		for (p = game_084c4(acre); game_08506(p); p = game_08520(p)) {
+	tv_get_pos(&tvc, &tvr);
+	if (creature_box_from_xy(shotc, shotr, &acre)) {
+		creature_box_to_xy(acre, &co, &ro);
+		for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 			if (p->ao_type == 6) {
 				curobj = p;
-				cursp = game_085b6(curobj->ao_kind);
+				cursp = creature_species_ptr(curobj->ao_kind);
 				crr = curobj->ao_y + ro;
 				crc = curobj->ao_x + co;
 				if (creature_at_target() && creature_has_hp())
@@ -61,14 +61,14 @@ WORD creature_ai_tick_neighbourhood()
 	WORD ro;
 	WORD co;
 
-	game_072ae(&tvc, &tvr);
+	tv_get_pos(&tvc, &tvr);
 	if (nbval1 > 0 || nbval2 > 0 || nbval3 > 0) {
 		if (curacre >= 0 && curacre <= 0x120) {
-			game_08584(curacre, &co, &ro);
-			for (p = game_084c4(curacre); game_08506(p); p = game_08520(p)) {
+			creature_box_to_xy(curacre, &co, &ro);
+			for (p = creature_box_first(curacre); creature_box_more(p); p = creature_record_next(p)) {
 				if (p->ao_type == 6) {
 					curobj = p;
-					cursp = game_085b6(curobj->ao_kind);
+					cursp = creature_species_ptr(curobj->ao_kind);
 					crr = curobj->ao_y + ro;
 					crc = curobj->ao_x + co;
 					if (creature_in_active_range() && creature_has_hp() && rand(4))

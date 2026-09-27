@@ -38,13 +38,13 @@ extern WORD visit1, visit2, visit3;	/* D:AD38, D:AD3A, D:AD3C */
 extern UBYTE visplan1, visplan2, visplan3;	/* D:AD3E, D:AD3F, D:AD40 */
 extern BYTE in_nebula;		/* D:AD36 */
 
-extern VOID starfirst(), starnext(), planfirst(), sysparam(), memset_n(), Error();
-extern BYTE starmore();
-extern WORD startileof(), plantile(), rnd(), dice(), isqrt();
-extern VOID encinit(), scrcopy(), setshow(), scrflip(), scrclip(), scrnoclip(), fillrec(), fillmain(), vidclear(), drawtile();
-extern VOID drawring(), Tdim(), scalexy(), rand2seed(), msgshow(), encstart(), encmode(), setvar(), game_set_var_1066();
-extern WORD numplan(), plane_max(), rand2();
-extern BYTE encdue(), encounter();
+extern VOID hyper_star_iter_first(), hyper_star_iter_next(), hyper_star_next_planet(), game_set_mark_12d2(), memset(), Error();
+extern BYTE hyper_star_iter_valid();
+extern WORD hyper_star_tile(), sys_planet_tile(), rand(), cargo_hold_amount(), lib_isqrt_long();
+extern VOID enc_scatter_at_star(), scrcopy(), setshow(), scrflip(), setclip(), scrfull(), fillrec(), mainview_fill(), mainview_clip(), gfx_ellipse_v();
+extern VOID gfx_ellipse_v2(), Tdraw(), scalexy(), rand2seed(), tw_printf_sel(), enc_begin(), bridge_refresh_panel_and_menu(), game_state_set_word(), game_set_var_1066();
+extern WORD numplan(), pixshft(), rand2();
+extern BYTE hour_changed(), enc_move_and_detect();
 
 WORD startileget()
 {
@@ -59,18 +59,18 @@ VOID sysload()
 
 	sx = gal_x;
 	sy = gal_y;
-	for (starfirst(&rec, &p4, &e, &n); starmore(&rec, &p4, &e, &n) && (rec[0] != sx || rec[1] != sy); starnext(&rec, &p4, &e, &n))
+	for (hyper_star_iter_first(&rec, &p4, &e, &n); hyper_star_iter_valid(&rec, &p4, &e, &n) && (rec[0] != sx || rec[1] != sy); hyper_star_iter_next(&rec, &p4, &e, &n))
 		;
-	startile = startileof(rec);
+	startile = hyper_star_tile(rec);
 	if (in_nebula)
 		skycolor = 5;
 	else
 		skycolor = 0;
-	memset_n(planets, 0x10, 0);
+	memset(planets, 0x10, 0);
 	if (n < 1)
-		planfirst(&rec, &p4, &e, &n);
-	for (; starmore(&rec, &p4, &e, &n) && rec[0] == sx && rec[1] == sy; planfirst(&rec, &p4, &e, &n))
-		planets[n - 1] = plantile(p4);
+		hyper_star_next_planet(&rec, &p4, &e, &n);
+	for (; hyper_star_iter_valid(&rec, &p4, &e, &n) && rec[0] == sx && rec[1] == sy; hyper_star_next_planet(&rec, &p4, &e, &n))
+		planets[n - 1] = sys_planet_tile(p4);
 	key = (sx << 8) + sy;
 	if (key == visit1)
 		planets[visplan1 - 1] = 0;
@@ -78,7 +78,7 @@ VOID sysload()
 		planets[visplan2 - 1] = 0;
 	if (key == visit3)
 		planets[visplan3 - 1] = 0;
-	sysparam(0x320 - (gal_y << 2));
+	game_set_mark_12d2(0x320 - (gal_y << 2));
 }
 
 VOID sysinit(dir)
@@ -91,16 +91,16 @@ WORD dir;
 		if (planets[i]) {
 			a = (i + 1) * 4 + 2;
 			b = (i + 1) * 2;
-			r = rnd(a);
+			r = rand(a);
 			c = b * b * 100;
-			d = (isqrt((LONG) c - (LONG) c * r * r / (a * a)) + 5) / 10;
+			d = (lib_isqrt_long((LONG) c - (LONG) c * r * r / (a * a)) + 5) / 10;
 			orba[i] = a;
 			orbb[i] = b;
-			orbx[i] = (1 - (rnd(2) << 1)) * r + 0x24;
-			orby[i] = (1 - (rnd(2) << 1)) * d + 0x11;
+			orbx[i] = (1 - (rand(2) << 1)) * r + 0x24;
+			orby[i] = (1 - (rand(2) << 1)) * d + 0x11;
 		}
 	}
-	encinit();
+	enc_scatter_at_star();
 	switch (dir) {
 	case 10:
 		k = planet_orbit - 1;
@@ -161,32 +161,32 @@ BYTE full, show;
 		setshow(0);
 	}
 	if (full) {
-		scrclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
+		setclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
 		fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, skycolor);
 		a = 0x2f08;
 		b = 0x1f54;
-		drawtile(b, a, 3, 3, startile);
+		gfx_ellipse_v(b, a, 3, 3, startile);
 		for (i = 0; i < 8; i++) {
 			if (planets[i]) {
-				drawring(b, a, orbb[i] + 0xfa0, orba[i] + 0xfa0, 9);
-				if (numplan() == 1 && plane_max() == 3)
-					drawtile(orby[i] + 0x1f43, orbx[i] + 0x2ee4, 2, 2, 1);
+				gfx_ellipse_v2(b, a, orbb[i] + 0xfa0, orba[i] + 0xfa0, 9);
+				if (numplan() == 1 && pixshft() == 3)
+					gfx_ellipse_v(orby[i] + 0x1f43, orbx[i] + 0x2ee4, 2, 2, 1);
 				else
-					drawtile(orby[i] + 0x1f43, orbx[i] + 0x2ee4, 2, 2, planets[i]);
+					gfx_ellipse_v(orby[i] + 0x1f43, orbx[i] + 0x2ee4, 2, 2, planets[i]);
 			}
 		}
 		shipcx = shipx / 0x2d;
 		shipcy = shipy / 0x2d;
-		drawtile(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
-		scrnoclip();
+		gfx_ellipse_v(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
+		scrfull();
 	} else if (shipdirty) {
-		scrclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
-		drawtile(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
+		setclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
+		gfx_ellipse_v(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
 		shipcx = shipx / 0x2d;
 		shipcy = shipy / 0x2d;
-		drawtile(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
+		gfx_ellipse_v(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
 		shipdirty = 0;
-		scrnoclip();
+		scrfull();
 	}
 	if (show) {
 		scrflip();
@@ -204,15 +204,15 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if (encdue() && encounter(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, dice(2, 12))) {
-		msgshow(show, "Scanners Indicate Unidentified Object!\n");
-		encstart();
-		encmode(show);
+	if (hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(2, 12))) {
+		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
+		enc_begin();
+		bridge_refresh_panel_and_menu(show);
 		return;
 	}
 	if (full || sysredraw) {
-		vidclear();
-		fillmain(skycolor);
+		mainview_clip();
+		mainview_fill(skycolor);
 		ax = shipx / 0x48;
 		ay = shipy / 0x3c;
 		for (i = 0; i < 2; i++)
@@ -228,17 +228,17 @@ BYTE full, show;
 		ax = 0x654 - shipx;
 		ay = 0x313 - shipy;
 		if (ax > -0x90 && ax < 0x90 && ay > -0x78 && ay < 0x78)
-			drawtile(ay + 0x1f64, ax + 0x1f68, 0xfdc, 0xfe8, startile);
+			gfx_ellipse_v(ay + 0x1f64, ax + 0x1f68, 0xfdc, 0xfe8, startile);
 		for (i = 0; i < 8; i++)
 			if (planets[i]) {
 				ax = orbx[i] * 0x2d + 0x16 - shipx;
 				ay = orby[i] * 0x2d + 0x16 - shipy;
 				if (ax > -0x48 && ax < 0x48 && ay > -0x3c && ay < 0x3c)
-					drawtile(ay + 0x1f64, ax + 0x1f68, 0xfb4, 0xfb8, planets[i]);
+					gfx_ellipse_v(ay + 0x1f64, ax + 0x1f68, 0xfb4, 0xfb8, planets[i]);
 			}
-		Tdim(0x1f64, 0x1f68, 2, heading + 1);
+		Tdraw(0x1f64, 0x1f68, 2, heading + 1);
 		sysredraw = 0;
-		scrnoclip();
+		scrfull();
 	}
 	if (show) {
 		scrflip();
@@ -273,7 +273,7 @@ WORD dir;
 				hit = i + 1;
 		}
 	}
-	setvar(0xb5a, shipx);
-	setvar(0xb5c, shipy);
+	game_state_set_word(0xb5a, shipx);
+	game_state_set_word(0xb5c, shipy);
 	return hit;
 }

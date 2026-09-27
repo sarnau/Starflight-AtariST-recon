@@ -20,7 +20,7 @@ extern BYTE comm_flag_bc2a;			/* D:BC2A */
 extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
 extern BYTE enc_visible;		/* D:AD22 */
-extern VOID msg_printf(), enc_begin(), game_0a40e(), scrcopy(), enc_print_motion_detected();
+extern VOID tw_printf(), enc_begin(), bridge_refresh_panel_and_menu(), scrcopy(), enc_print_motion_detected();
 extern WORD enc_get_race(), rand(), abs16();
 extern WORD game_08f60();
 extern BYTE enc_fixed_row_orbit_match();
@@ -54,9 +54,9 @@ BYTE enc_check_fixed()
 		}
 	}
 	if (found) {
-		msg_printf("Scanners Indicate Unidentified Object!\n");
+		tw_printf("Scanners Indicate Unidentified Object!\n");
 		enc_begin();
-		game_0a40e(-1);
+		bridge_refresh_panel_and_menu(-1);
 	}
 	return found;
 }

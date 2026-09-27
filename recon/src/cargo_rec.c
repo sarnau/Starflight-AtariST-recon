@@ -25,7 +25,7 @@
 #include "w8_cargo.h"
 
 extern WORD artifact_attr();	/* item, attribute */
-extern WORD mineral_value();	/* item, 0 (C:2914) */
+extern WORD mineral_price();	/* item, 0 (C:2914) */
 
 BYTE cargo_cur_type()
 {
@@ -89,7 +89,7 @@ WORD cargo_cur_value()
 {
 	switch (cargo_cur_type()) {
 	case 1:
-		return mineral_value(cargo_cur_item(), 0);
+		return mineral_price(cargo_cur_item(), 0);
 	case 2:
 		return artifact_attr(cargo_cur_item(), 2);
 	case 8:

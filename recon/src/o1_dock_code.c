@@ -91,9 +91,9 @@ extern BYTE *placename[];		/* D:5B02 */
 extern BYTE *artiname[];		/* D:5948 */
 extern BYTE *racename[];		/* D:5C6C */
 
-extern VOID msgprintf(), fxdone(), fxfuel(), delay_ticks(), inpstr();
-extern BYTE askyn();
-extern WORD rnd();
+extern VOID tw_printf(), tw_reset_line_count(), tw_clear(), kbtime(), tw_input();
+extern BYTE confirm();
+extern WORD rand();
 
 LONG parsecode(s)
 BYTE *s;
@@ -121,26 +121,26 @@ BYTE *s;
 VOID codereq(a, b, c)
 WORD a, b, c;
 {
-	fxdone();
-	msgprintf(" Security Code for:\n");
-	msgprintf("%s\n", placename[a]);
-	msgprintf("%s\n", artiname[b]);
-	msgprintf("%s\n", racename[c]);
+	tw_reset_line_count();
+	tw_printf(" Security Code for:\n");
+	tw_printf("%s\n", placename[a]);
+	tw_printf("%s\n", artiname[b]);
+	tw_printf("%s\n", racename[c]);
 }
 
 BYTE codeconf(a, b, c, code)
 WORD a, b, c;
 LONG code;
 {
-	msgprintf("\nVerifying");
+	tw_printf("\nVerifying");
 	codereq(a, b, c);
-	fxdone();
-	msgprintf("\n");
-	msgprintf("Code Entered:  %l", code);
-	fxdone();
-	if (!askyn("  Confirm?")) {
-		fxfuel();
-		msgprintf("Re-Enter");
+	tw_reset_line_count();
+	tw_printf("\n");
+	tw_printf("Code Entered:  %l", code);
+	tw_reset_line_count();
+	if (!confirm("  Confirm?")) {
+		tw_clear();
+		tw_printf("Re-Enter");
 		return 0;
 	}
 	return -1;
@@ -153,18 +153,18 @@ LONG *out;
 	BYTE buf[7];
 	BYTE bad;
 
-	msgprintf("\n");
-	msgprintf("Request");
+	tw_printf("\n");
+	tw_printf("Request");
 	do {
 		do {
 			codereq(a, b, c);
-			fxdone();
-			msgprintf("\n");
-			inpstr("Code:", buf, 6);
+			tw_reset_line_count();
+			tw_printf("\n");
+			tw_input("Code:", buf, 6);
 			*out = parsecode(buf);
 			if (*out < 0) {
-				msgprintf("Please Use Numbers Only.\n");
-				delay_ticks(5);
+				tw_printf("Please Use Numbers Only.\n");
+				kbtime(5);
 				bad = -1;
 			} else
 				bad = 0;
@@ -193,13 +193,13 @@ BYTE seccheck()
 	WORD a, b, c;
 	LONG v;
 
-	a = rnd(24);
-	b = rnd(24);
-	c = rnd(9);
+	a = rand(24);
+	b = rand(24);
+	c = rand(9);
 	readcode(a, b, c, &v);
 	v = v % 0x133;
 	if (codehash(a, b, c) != v) {
-		if (!askyn("Are you sure?")) {
+		if (!confirm("Are you sure?")) {
 			readcode(a, b, c, &v);
 			v = v % 0x133;
 			if (codehash(a, b, c) != v)

@@ -26,7 +26,7 @@ extern UBYTE planet_orbit;			/* D:AD25 */
 extern UBYTE gs_shield;		/* D:A1D2 */
 extern WORD shield_energy;		/* D:A734 */
 extern BYTE shield_off;		/* D:BC2D */
-extern VOID comm_finish(), enc_clear_combat_state(), game_004f2(), game_06d80();
+extern VOID comm_finish(), enc_clear_combat_state(), bridgedirty_clear(), game_state_set_word();
 extern WORD enc_get_race(), rand();
 
 VOID enc_clear_race(what)
@@ -89,10 +89,10 @@ VOID enc_end()
 
 	comm_finish();
 	enc_clear_combat_state();
-	game_004f2();
+	bridgedirty_clear();
 	cap = gs_shield * gs_shield * 500;
 	if (shield_energy < cap && !shield_off)
-		game_06d80(0x568, cap);
+		game_state_set_word(0x568, cap);
 }
 
 VOID enc_scatter_at_star()

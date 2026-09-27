@@ -11,9 +11,9 @@
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE cellsize[3][2];		/* D:9120 */
 
-extern VOID setshow(), gfx_fill_cell(), planet_draw_block_borders(), ov2_03a94(), planet_view_to_map();
-extern UBYTE *planet_terrain_ptr();
-extern WORD planet_elev_to_color();
+extern VOID setshow(), gfx_fill_cell(), planet_draw_block_borders(), planet_draw_objects(), planet_view_to_map();
+extern UBYTE *terrainptr();
+extern WORD elev_color();
 
 VOID planet_draw_view_rect(x, y, mx, my)
 WORD x, y;
@@ -27,10 +27,10 @@ WORD mx, my;
 	setshow(0);
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
-	e = *(p = planet_terrain_ptr(mx, my));
-	gfx_fill_cell(x, y, planet_elev_to_color(e));
+	e = *(p = terrainptr(mx, my));
+	gfx_fill_cell(x, y, elev_color(e));
 	planet_draw_block_borders(x, y, p);
-	ov2_03a94(mx, my, 1, 1, x * w + 0x1f46, y * h + 0x1f44, w, h, viewmode);
+	planet_draw_objects(mx, my, 1, 1, x * w + 0x1f46, y * h + 0x1f44, w, h, viewmode);
 	setshow(-1);
 }
 

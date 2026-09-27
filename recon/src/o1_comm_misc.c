@@ -10,20 +10,20 @@
  */
 #include "w15_comm.h"
 
-extern WORD comm_len, comm_time, comm_c368, game_01186();
-extern VOID comm_select_player_side(), comm_pick_phrase(), comm_speak(), comm_fn_88de_o1();
+extern WORD cm_d55b8, comm_time, comm_c368, timer_fires();
+extern VOID comm_select_player_side(), cm_pick_phrase(), cm_speak(), comm_fn_88de_o1();
 
 VOID comm_fn_88de_o1()
 {
 	WORD len;
 
-	len = comm_len;
-	comm_time = game_01186(-1) + (spk_side ? len * 3 : len / 3);
+	len = cm_d55b8;
+	comm_time = timer_fires(-1) + (spk_side ? len * 3 : len / 3);
 }
 
 VOID comm_fn_891a_o1()
 {
-	comm_c368 = game_01186(-1) + 0x5a0;
+	comm_c368 = timer_fires(-1) + 0x5a0;
 }
 
 BYTE comm_fn_8934_o1()
@@ -34,8 +34,8 @@ BYTE comm_fn_8934_o1()
 VOID comm_player_say()
 {
 	comm_select_player_side();
-	comm_pick_phrase();
-	comm_speak();
+	cm_pick_phrase();
+	cm_speak();
 	comm_d3a6 = player_word != 1;
 	comm_fn_88de_o1();
 }

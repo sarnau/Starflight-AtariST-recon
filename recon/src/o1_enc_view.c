@@ -11,7 +11,7 @@
 #include "sf.h"
 #include "o1_enc.h"
 
-extern WORD abs16(), max16(), min16();
+extern WORD abs(), max(), min();
 
 VOID enc2scr(px, py)
 WORD *px, *py;
@@ -41,10 +41,10 @@ BYTE calczoom()
 	nx = 1000;
 	ny = 1000;
 	for (i = 1; i <= nships; i++) {
-		mx = max16(mx, abs16(arena[i].ar_x - arena[0].ar_x));
-		my = max16(my, abs16(arena[i].ar_y - arena[0].ar_y));
-		nx = min16(nx, abs16(arena[i].ar_x - arena[0].ar_x));
-		ny = min16(ny, abs16(arena[i].ar_y - arena[0].ar_y));
+		mx = max(mx, abs(arena[i].ar_x - arena[0].ar_x));
+		my = max(my, abs(arena[i].ar_y - arena[0].ar_y));
+		nx = min(nx, abs(arena[i].ar_x - arena[0].ar_x));
+		ny = min(ny, abs(arena[i].ar_y - arena[0].ar_y));
 	}
 	zoom = 1;
 	cx = arena[0].ar_x;

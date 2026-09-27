@@ -14,7 +14,7 @@
 extern BYTE autopickup;			/* D:9146 */
 extern BYTE pickup_busy;		/* D:D42C */
 
-extern VOID tw_reset_line_count(), msg(), minerals_autopickup_run();
+extern VOID tw_reset_line_count(), tw_printf(), minerals_autopickup_run();
 
 VOID tv_autopickup_clear()
 {
@@ -35,11 +35,11 @@ VOID tv_autopickup_toggle()
 {
 	tw_reset_line_count();
 	if (!autopickup) {
-		msg("Auto Mineral Pickup Engaged.\n");
+		tw_printf("Auto Mineral Pickup Engaged.\n");
 		autopickup = -1;
 		minerals_autopickup_run();
 	} else {
-		msg("Auto Mineral Pickup Disengaged.\n");
+		tw_printf("Auto Mineral Pickup Disengaged.\n");
 		autopickup = 0;
 	}
 }

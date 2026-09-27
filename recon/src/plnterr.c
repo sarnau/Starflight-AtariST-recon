@@ -19,11 +19,11 @@
 /* D:2AA8 2 bytes - round robin counter of the single-acre cache slots 4..7 (initial 0) */
 WORD nextcnt = 0;
 
-struct acreorg {
+struct win_x {
 	WORD ay, ax;
 };
 
-extern struct acreorg acreorg[];	/* D:9126 */
+extern struct win_x win_x[];	/* D:9126 */
 extern BYTE *acrecache;			/* D:C37A */
 extern WORD nextcnt; /* D:2AA8 */
 
@@ -46,7 +46,7 @@ WORD lo, hi, v;
 BYTE slotin(py, px, k)
 WORD py, px, k;
 {
-	return !cmp3(0, 0x2f, py - acreorg[k].ay) && !cmp3(0, 0x17, px - acreorg[k].ax);
+	return !cmp3(0, 0x2f, py - win_x[k].ay) && !cmp3(0, 0x17, px - win_x[k].ax);
 }
 
 WORD nextslot()
@@ -69,8 +69,8 @@ WORD py, px;
 		px -= 0x480;
 	if (py < 0)
 		py -= 0x30;
-	acreorg[slot].ay = py / 0x30 * 0x30;
-	acreorg[slot].ax = px / 0x18 * 0x18;
+	win_x[slot].ay = py / 0x30 * 0x30;
+	win_x[slot].ax = px / 0x18 * 0x18;
 	if ((py = py % 0x30) < 0)
 		py += 0x30;
 	if ((px = px % 0x18) < 0)
@@ -91,18 +91,18 @@ WORD py, px;
 	else if (px >= 0x480)
 		px -= 0x480;
 	x2 = px;
-	if (acreorg[0].ax - x2 > 1000)
+	if (win_x[0].ax - x2 > 1000)
 		x2 += 0x480;
-	else if (acreorg[0].ax - x2 < -1000)
+	else if (win_x[0].ax - x2 < -1000)
 		x2 -= 0x480;
-	if (py >= acreorg[0].ay)
-		dy = (py - acreorg[0].ay) / 0x30;
+	if (py >= win_x[0].ay)
+		dy = (py - win_x[0].ay) / 0x30;
 	else
-		dy = -((acreorg[0].ay - py + 0x2f) / 0x30);
-	if (x2 >= acreorg[0].ax)
-		dx = (x2 - acreorg[0].ax) / 0x18;
+		dy = -((win_x[0].ay - py + 0x2f) / 0x30);
+	if (x2 >= win_x[0].ax)
+		dx = (x2 - win_x[0].ax) / 0x18;
 	else
-		dx = -((acreorg[0].ax - x2 + 0x17) / 0x18);
+		dx = -((win_x[0].ax - x2 + 0x17) / 0x18);
 	if ((dy == 0 || dy == 1) && (dx == 0 || dx == 1))
 		ptr = blockptr(dy * 2 + dx, py, px);
 	else {

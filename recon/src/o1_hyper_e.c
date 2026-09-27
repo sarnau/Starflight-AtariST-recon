@@ -10,9 +10,9 @@
 #include "sf.h"
 #include "w16_hyper.h"
 
-extern VOID scalexy(), fillrec(), game_02f9e();
-extern WORD rnd(), max16(), abs16(), game_033b4(), gs_bittest();
-extern UWORD sqrt32();
+extern VOID scalexy(), fillrec(), cargo_select();
+extern WORD rand(), max(), abs(), cargo_hold_amount(), game_state_bit_test();
+extern UWORD lib_isqrt_long();
 extern BYTE gsdata[];		/* D:A1CC game state */
 extern WORD crew_nav;		/* D:A418 */
 
@@ -41,8 +41,8 @@ WORD c0, r0, c1, r1, ox, oy;
 		x0 = ox - 0xe - (p->fx_x1 - c0) * 0x1c - 0xa;
 		y0 = (p->fx_y1 - r0) * 0x1c + oy + 4;
 		for (m = 0; m < cnt; m++) {
-			x = rnd(0x15) + x0;
-			y = rnd(0x15) + y0;
+			x = rand(0x15) + x0;
+			y = rand(0x15) + y0;
 			if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
 				scalexy(x + 0x1f46, y + 0x1f44, &x, &y);
 				fillrec(x, y, x + 1, y + 1, 1);
@@ -57,11 +57,11 @@ WORD gate;
 	WORD n;
 
 	n = (UBYTE) gsdata[crew_nav + 0x32];
-	game_02f9e(0);
-	if (game_033b4(2, 8) || gs_bittest(0x1202, gate))
+	cargo_select(0);
+	if (cargo_hold_amount(2, 8) || game_state_bit_test(0x1202, gate))
 		n = 7;
 	else if (n > 0x96)
-		n = max16((n - 0x96) * 6 / 100 + 1, 1);
+		n = max((n - 0x96) * 6 / 100 + 1, 1);
 	else
 		n = 0;
 	return n * 3;
@@ -99,9 +99,9 @@ WORD hyper_in_nebula()
 		if (r->nb_y - rad > hy_cy)
 			continue;
 		rad *= 0x1c;
-		dx = abs16((r->nb_x - hy_cx) * 0x1c + 0xe - hy_sx);
-		dy = abs16((r->nb_y - hy_cy) * 0x1c + 0xe - hy_sy);
-		if (sqrt32(dx * dx + dy * dy) < rad)
+		dx = abs((r->nb_x - hy_cx) * 0x1c + 0xe - hy_sx);
+		dy = abs((r->nb_y - hy_cy) * 0x1c + 0xe - hy_sy);
+		if (lib_isqrt_long(dx * dx + dy * dy) < rad)
 			return -1;
 	}
 	return 0;

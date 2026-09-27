@@ -23,11 +23,11 @@ extern WORD land_9fcc;			/* D:9FCC */
 extern UBYTE planet_orbit;			/* D:AD25 */
 extern UBYTE gal_x, gal_y;		/* D:A730, D:A731 the ship's cell / system */
 
-extern WORD game_076de(), game_07700(), game_033b4(), game_03158();
-extern BYTE land_computers_ok(), land_gravity_crushes(), kbd_stat(), mouflag(), game_0196a();
-extern BYTE *game_08834();
+extern WORD planet_get_gravity_raw(), lib_isqrt_long(), cargo_hold_amount(), cargo_cur_volume();
+extern BYTE land_computers_ok(), land_gravity_crushes(), kbd_stat(), mouflag(), confirm();
+extern BYTE *bridge_ship_name();
 extern WORD land_fuel_needed(), land_endurium();
-extern VOID game_0142e(), delay_ticks(), game_02142(), msg_printf(), game_02f9e(), lib_delay_loop();
+extern VOID over_set(), kbtime(), tw_reset_line_count(), tw_printf(), cargo_select(), delay();
 
 WORD land_atmosphere_color()
 {
@@ -64,22 +64,22 @@ VOID land_crash_message(type)
 WORD type;
 {
 	if (type == 1) {
-		game_0142e(6);
-		delay_ticks(15);
+		over_set(6);
+		kbtime(15);
 		while (!kbd_stat() && !mouflag()) {
-			game_02142();
-			msg_printf("Emergency Locator Transmission:\n");
-			msg_printf("Starship ISS %s crashed ", game_08834());
-			msg_printf("on planet %d in system %d.\n", planet_orbit, gal_y, gal_x);
-			msg_printf("There were no survivors.\n");
-			lib_delay_loop(1000);
+			tw_reset_line_count();
+			tw_printf("Emergency Locator Transmission:\n");
+			tw_printf("Starship ISS %s crashed ", bridge_ship_name());
+			tw_printf("on planet %d in system %d.\n", planet_orbit, gal_y, gal_x);
+			tw_printf("There were no survivors.\n");
+			delay(1000);
 		}
 	} else {
-		game_0142e(7);
-		delay_ticks(15);
-		msg_printf("Captain, the ship is being crushed by\n");
-		msg_printf("extreme gravity.  The ...\n");
-		delay_ticks(15);
+		over_set(7);
+		kbtime(15);
+		tw_printf("Captain, the ship is being crushed by\n");
+		tw_printf("extreme gravity.  The ...\n");
+		kbtime(15);
 	}
 }
 
@@ -87,26 +87,26 @@ WORD land_fuel_needed()
 {
 	WORD g;
 
-	g = game_076de();
+	g = planet_get_gravity_raw();
 	if (g > 0x320)
-		g = game_07700(g - 0x320) * 10 + 0x320;
+		g = lib_isqrt_long(g - 0x320) * 10 + 0x320;
 	g = g / 0x28;
 	return g;
 }
 
 BYTE land_gravity_crushes()
 {
-	return game_076de() > 0x31f ? 1 : 0;
+	return planet_get_gravity_raw() > 0x31f ? 1 : 0;
 }
 
 WORD land_endurium()
 {
 	WORD n;
 
-	game_02f9e(0);
+	cargo_select(0);
 	n = 0;
-	if (game_033b4(1, 6))
-		n = game_03158();
+	if (cargo_hold_amount(1, 6))
+		n = cargo_cur_volume();
 	return n;
 }
 
@@ -116,26 +116,26 @@ BYTE *nofuel, *crush;
 	BYTE ok;
 
 	if (land_computers_ok()) {
-		msg_printf("Computers not responding.\n");
+		tw_printf("Computers not responding.\n");
 		ok = 0;
 	} else {
 		ok = -1;
 		*nofuel = (land_endurium() < land_fuel_needed()) ? 1 : 0;
 		*crush = land_gravity_crushes();
 		if (*nofuel) {
-			msg_printf("Insufficient fuel for safe landing.\n");
+			tw_printf("Insufficient fuel for safe landing.\n");
 			ok = 0;
 		}
 		if (land_endurium() < land_fuel_needed() * 2) {
-			msg_printf("Insufficient fuel for relaunching.\n");
+			tw_printf("Insufficient fuel for relaunching.\n");
 			ok = 0;
 		}
 		if (*crush) {
-			msg_printf("This Planet's gravity will crush the ship's hull.\n");
+			tw_printf("This Planet's gravity will crush the ship's hull.\n");
 			ok = 0;
 		}
 	}
 	if (!ok)
-		ok = game_0196a("OK to land anyway?");
+		ok = confirm("OK to land anyway?");
 	return ok;
 }

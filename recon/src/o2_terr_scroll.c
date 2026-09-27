@@ -27,12 +27,12 @@ extern BYTE viewdim[3][2];		/* D:911A */
 extern BYTE cellsize[3][2];		/* D:9120 */
 extern BYTE *acrecache;			/* D:C37A */
 
-extern WORD planet_cmp3(), min();
-extern UBYTE *planet_terrain_ptr();
+extern WORD cmp3(), min();
+extern UBYTE *terrainptr();
 extern VOID planet_scanning_msg(), planet_load_diagonal(), planet_load_horizontal(), planet_load_vertical();
-extern VOID gfx_fill_cell(), ov2_03a94(), setshow(), scrscroll();
+extern VOID gfx_fill_cell(), planet_draw_objects(), setshow(), scrlrec();
 extern VOID planet_contour_vertical(), planet_contour_horizontal();
-extern WORD planet_elev_to_color();
+extern WORD elev_color();
 
 VOID planet_scroll_window(dx, dy)
 WORD dx, dy;
@@ -67,12 +67,12 @@ WORD x, y;
 	WORD sx;
 	WORD sy;
 
-	sx = planet_cmp3(0, 0x60 - viewdim[viewmode][0], x - win_x);
+	sx = cmp3(0, 0x60 - viewdim[viewmode][0], x - win_x);
 	if (y < 0)
 		y += 0x480;
 	y -= win_y;
-	if ((sy = -planet_cmp3(-0x44c, 0x44c, y)) == 0)
-		sy = planet_cmp3(0, 0x30 - viewdim[viewmode][1], y);
+	if ((sy = -cmp3(-0x44c, 0x44c, y)) == 0)
+		sy = cmp3(0, 0x30 - viewdim[viewmode][1], y);
 	planet_scroll_window(sx, sy);
 }
 
@@ -112,7 +112,7 @@ UBYTE *p;
 
 	n = viewdim[viewmode][0];
 	for (i = 0; i < n; i++) {
-		gfx_fill_cell(i, k, planet_elev_to_color(*p));
+		gfx_fill_cell(i, k, elev_color(*p));
 		p += 0x30;
 	}
 }
@@ -138,9 +138,9 @@ UBYTE *p;
 	planet_draw_column_cells(k, p);
 	planet_contour_vertical(k, p);
 	k = cellsize[viewmode][1] * k + 0x1f44;
-	ov2_03a94(x, y, min(n, e), 1, 0x1f46, k, w, h, viewmode);
+	planet_draw_objects(x, y, min(n, e), 1, 0x1f46, k, w, h, viewmode);
 	if (cnt > 1)
-		ov2_03a94(x + e, y, n - e, 1, e * w + 0x1f46, k, w, h, viewmode);
+		planet_draw_objects(x + e, y, n - e, 1, e * w + 0x1f46, k, w, h, viewmode);
 }
 
 VOID planet_draw_row_cells(k, p)
@@ -152,7 +152,7 @@ UBYTE *p;
 
 	n = viewdim[viewmode][1];
 	for (i = 0; i < n; i++)
-		gfx_fill_cell(k, i, planet_elev_to_color(*p++));
+		gfx_fill_cell(k, i, elev_color(*p++));
 }
 
 VOID planet_redraw_horizontal_edge(x, y, k, e, cnt, p)
@@ -175,16 +175,16 @@ UBYTE *p;
 	}
 	planet_draw_row_cells(k, p);
 	planet_contour_horizontal(k, p);
-	ov2_03a94(x, y, 1, min(e, n), k * w + 0x1f46, 0x1f44, w, h, viewmode);
+	planet_draw_objects(x, y, 1, min(e, n), k * w + 0x1f46, 0x1f44, w, h, viewmode);
 	if (cnt > 1)
-		ov2_03a94(x, y + e, 1, n - e, k * w + 0x1f46, e * h + 0x1f44, w, h, viewmode);
+		planet_draw_objects(x, y + e, 1, n - e, k * w + 0x1f46, e * h + 0x1f44, w, h, viewmode);
 }
 
 VOID gfx_clear_view_rect(x, y)
 WORD x, y;
 {
 	setshow(0);
-	scrscroll(0x1f46, 0x1f44, 0x1f82, 0x1f8c, cellsize[viewmode][0] * x + 0xfa0,
+	scrlrec(0x1f46, 0x1f44, 0x1f82, 0x1f8c, cellsize[viewmode][0] * x + 0xfa0,
 	    cellsize[viewmode][1] * y + 0xfa0, 0);
 }
 
@@ -216,7 +216,7 @@ WORD dx, dy;
 		cy -= 0x480;
 	planet_calc_visible_blocks(cx, cy, &ph, &pw, &nx, &ny);
 	setshow(0);
-	p = planet_terrain_ptr(cx, cy);
+	p = terrainptr(cx, cy);
 	if (dx)
 		planet_redraw_horizontal_edge(cx, cy, a, ph, ny, p);
 	if (dy)
@@ -238,7 +238,7 @@ WORD x0, y0;
 	for (j = 0; j < nj; j++) {
 		q = p;
 		for (i = 0; i < ni; i++)
-			gfx_fill_cell(x0 + j, y0 + i, planet_elev_to_color(*q++));
+			gfx_fill_cell(x0 + j, y0 + i, elev_color(*q++));
 		p += step;
 	}
 }

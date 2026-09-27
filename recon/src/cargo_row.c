@@ -12,7 +12,7 @@
  *                                                                                (Ghidra: cargo_ui_draw_row)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:100E 12 bytes */

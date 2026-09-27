@@ -14,7 +14,7 @@
  * The iterator artifact_iter (D:92CC) is shared: find/find_simple leave it on the record after the match.
  */
 #include "sf.h"
-#include "w9_artrec.h"
+#include "artifact.h"
 
 extern UBYTE gsdata[];	/* D:A1CC */
 extern struct artrec *artifact_iter;	/* D:92CC */

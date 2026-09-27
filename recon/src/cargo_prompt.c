@@ -10,7 +10,7 @@
  *   C:05B50  cargo_ui_drop_item   discard the current record: a mineral asks how much, anything else goes whole  (cargo_ui_drop_item)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID dlgeach(), DLItem(), dlgdraw(), fillrec(), txtpos(), cargo_ui_draw_row(), msgopen(), msgcolr(), msgclose();
 extern VOID format_tenths(), cargo_remove_cur(), cargo_remove_volume();

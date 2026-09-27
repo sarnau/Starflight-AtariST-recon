@@ -15,10 +15,10 @@
  *   C:03022  cargo_free_ship_hold free volume of the ship's hold: 500 per pod + 500                                    (cargo_free_ship_hold)
  *   C:03040  cargo_free_tv        free volume of the terrain vehicle: 500                                              (cargo_free_tv)
  *
- * Layout of the inventories: w8_cargo.h.  cargo_rewind is reached from cargo_select with `bsr.b`: same source file.
+ * Layout of the inventories: cargo.h.  cargo_rewind is reached from cargo_select with `bsr.b`: same source file.
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern BYTE *creaturename[];
 extern UBYTE gs_pods;		/* D:A1DA number of cargo pods */

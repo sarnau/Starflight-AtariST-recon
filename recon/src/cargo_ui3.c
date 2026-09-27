@@ -11,7 +11,7 @@
  *   C:04912  cargo_ui_set_mode       set the screen mode 0..5 and the inventories of the two lists  (cargo_ui_set_mode)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID cargo_select(), cargo_ui_select_pane(), cargo_ui_draw_row(), scrlrec(), cargo_ui_next_item(), cargo_ui_prev_item();
 extern VOID cargo_remove_cur(), cargo_ui_unhilite();

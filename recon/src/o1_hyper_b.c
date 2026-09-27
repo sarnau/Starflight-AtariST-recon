@@ -14,7 +14,7 @@
  *   O1:A75E  hyper_map_scroll_cb  the scroll areas: shift the view by 40 / 70 units and redraw           (hyper_map_scroll_cb)
  */
 #include "sf.h"
-#include "w16_hyper.h"
+#include "hyper.h"
 
 extern WORD max(), min(), abs(), cargo_hold_amount(), lib_isqrt_long();
 extern LONG _lmul();

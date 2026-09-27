@@ -10,7 +10,7 @@
  *                               temporary, then delete the original from inventory `from`          (Ghidra: cargo_move_record)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID cargo_get_cursor(), cargo_set_cursor(), cargo_select(), cargo_remove_cur();
 extern BYTE cargo_add();

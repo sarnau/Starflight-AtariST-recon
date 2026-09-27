@@ -22,7 +22,7 @@
  * Evidence of one source file: cargo_type_name -> cargo_cur_type and cargo_find -> cargo_skip_cur are `bsr.b`.
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern WORD artifact_attr();	/* item, attribute */
 extern WORD mineral_price();	/* item, 0 (C:2914) */

@@ -12,7 +12,7 @@
  *   C:0513C  cargo_tv_has_specimen the same for Specimen (type 9)                                        (cargo_tv_has_specimen)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID cargo_select(), cargo_get_cursor(), cargo_set_cursor(), cargo_ui_next_item(), cargo_ui_draw_row(), cargo_ui_unhilite();
 extern VOID cargo_ui_draw_buttons(), cargo_ui_action(), trade_buy(), trade_sell(), trade_scan_artifact();

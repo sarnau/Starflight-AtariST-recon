@@ -1,7 +1,9 @@
 /*
- * w16_hyper.h - shared declarations of the hyperspace / galactic map modules (worker w16, overlay O1).
+ * hyper.h - shared declarations of the hyperspace / galactic map modules (overlay O1; worker w16, formerly w16_hyper.h).
  * Data offsets are data-hunk offsets (D:xxxx).
  */
+#ifndef HYPER_H
+#define HYPER_H
 #include "planet.h"			/* struct star (the star table's records) */
 struct nebula {
 	UBYTE nb_x;		/* +00 centre x */
@@ -31,3 +33,4 @@ extern BYTE hy_redraw;		/* D:D420 the local view needs a redraw */
 extern BYTE hy_blink;		/* D:5750 toggles at every redraw */
 extern UBYTE heading;	/* D:AD24 ship heading 1..8 */
 extern BYTE in_nebula;	/* D:AD36 ship inside a nebula */
+#endif

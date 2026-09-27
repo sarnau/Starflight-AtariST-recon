@@ -10,7 +10,7 @@
  *                             axis ticks every 5 units                                                    (hyper_map_draw_view)
  */
 #include "sf.h"
-#include "w16_hyper.h"
+#include "hyper.h"
 
 extern WORD max(), min(), game_state_bit_test(), hyper_star_tile();
 extern VOID scrcopy(), scrflip(), setshow(), fillrec(), setclip(), scrfull(), drwline(), gfx_ellipse_v(), Tblit();

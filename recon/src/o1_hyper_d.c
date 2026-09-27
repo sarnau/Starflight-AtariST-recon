@@ -8,11 +8,10 @@
  *   O1:B132  hyper_stars         stars in view as blinking 2x2 tiles                                (hyper_draw_stars)
  */
 #include "sf.h"
-#include "w16_hyper.h"
+#include "hyper.h"
 
 extern VOID rand2seed(), scalexy(), fillrec(), mainview_clip(), gfx_ellipse_v(), scrfull(), Tblit(), Tnoclip();
 extern WORD rand2();
-extern BYTE hy_blink;
 
 VOID hyper_cell_stars(i, j, x0, y0)
 WORD i, j, x0, y0;

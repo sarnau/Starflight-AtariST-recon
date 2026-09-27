@@ -12,7 +12,7 @@
  *                                                                                    (Ghidra: cargo_ui_read_item)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID cargo_ui_select_pane(), dlgeach(), DLItem(), dlgdraw(), txtpos(), txtprnt(), prntat(), fillrec(), cargo_ui_draw_row();
 extern VOID btx_release(), btx_load(), tw_printf(), tw_init(), tw_btx(), kbwait();

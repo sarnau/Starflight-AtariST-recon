@@ -13,7 +13,7 @@
  * cargo_add -> cargo_get_flag_1285 is a `bsr.b` (same file as its caller).
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern BYTE cargo_cur_type();
 extern WORD cargo_cur_volume();

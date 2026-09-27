@@ -9,7 +9,7 @@
  *                                 flux gate the warp effect; updates the nebula flag and its sound   (hyper_travel_step)
  */
 #include "sf.h"
-#include "w16_hyper.h"
+#include "hyper.h"
 
 extern WORD rand(), max(), abs();
 extern UWORD lib_isqrt_long();

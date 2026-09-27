@@ -13,7 +13,7 @@
  * Evidence of one file: cargo_ui_redraw -> cargo_ui_draw_buttons is `bsr.b`.
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:101A 60 bytes */

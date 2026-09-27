@@ -8,7 +8,7 @@
  *                            (Ghidra: cargo_cur_name)
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern BYTE *mineral_name();	/* C:28FA */
 extern BYTE *artifact_name();	/* C:2C6E */

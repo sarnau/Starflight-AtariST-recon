@@ -8,7 +8,7 @@
  *   O1:B3FC  hyper_in_nebula      -1 if the ship is inside a nebula disc (radius * 28)                   (hyper_check_in_nebula)
  */
 #include "sf.h"
-#include "w16_hyper.h"
+#include "hyper.h"
 
 extern VOID scalexy(), fillrec(), cargo_select();
 extern WORD rand(), max(), abs(), cargo_hold_amount(), game_state_bit_test();

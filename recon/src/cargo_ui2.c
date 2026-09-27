@@ -14,7 +14,7 @@
  * The row kinds (cargo_rowkind[pane]): 0 inventory heading, 1 type heading, 2 item row, 3 end-of-inventory marker.
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID cargo_select(), cargo_set_cursor(), cargo_get_cursor(), txtpos(), cargo_ui_draw_row();
 extern BYTE cargo_cur_type(), cargo_has_more(), cargo_next(), cargo_prev();

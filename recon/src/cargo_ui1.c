@@ -22,7 +22,7 @@
  * go through the a4 stub table, i.e. this code is not in the engine's source file.
  */
 #include "sf.h"
-#include "w8_cargo.h"
+#include "cargo.h"
 
 extern VOID cargo_select(), cargo_set_cursor(), prntat(), fillrec(), kbwait(), tw_printf();
 extern WORD cargo_used_volume();

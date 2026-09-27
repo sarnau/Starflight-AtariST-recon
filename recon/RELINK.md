@@ -283,14 +283,15 @@ A module whose own declaration of a shared global had another type (`menu.c`'s B
 `heading`, `bridge_menu.c`'s BYTE `gs_shield` ...) only stored to it, tested it or already cast its reads, so the declaration
 went; 99 declarations that repeated a header's exactly went too (only `extern` and function declarations; K&R function
 definitions never match). After every merge: relink from an empty build directory IDENTICAL, `verify.py --all` 325 modules
-0 mismatches, compiler diagnostics unchanged. (The assembly comparison and the duplicate scan were one-off scripts, not in
-`tools/`.)
+0 mismatches, compiler diagnostics unchanged. The checks are `tools/asmcheck.py` (the per-module assembly against a baseline,
+`--as` for a symbol that is meant to change its name), `tools/changecheck.py` (the relink plus the diagnostics of every affected
+source against HEAD) and `tools/dupdecl.py` (declarations that repeat or contradict a shared header, `--remove` for the repeats).
 
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
 `prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
 `bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `funcsweep.py` (every
-function name, `--data` every data name, verified batch by batch), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
+function name, `--data` every data name, verified batch by batch), `asmcheck.py` (a module's assembly against a baseline: for changes that must not change code), `changecheck.py` (relink plus the compiler diagnostics of every source the working-tree changes affect, against HEAD), `dupdecl.py` (declarations that repeat or contradict a shared header), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

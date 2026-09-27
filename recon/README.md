@@ -107,7 +107,8 @@ They replace the headers each worker had written for its own modules. Where seve
 one struct now: fields named by the strongest evidence (a name table the code prints through, the game's own messages, the globals a
 field is compared with), the other readings kept in the comments. A byte some code reads signed and other code unsigned has the type
 most reads use, and the other reads cast it (a cast compiles exactly like a field of that type). Every merge was checked module by
-module (the compiler's assembly unchanged) and by the relink.
+module (the compiler's assembly unchanged: `tools/asmcheck.py`) and by the relink with the compiler diagnostics of every affected
+source (`tools/changecheck.py`); `tools/dupdecl.py` lists declarations that repeat or contradict a shared header.
 
 ## Layout
 

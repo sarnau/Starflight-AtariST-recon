@@ -13,7 +13,7 @@
 extern BYTE comm_fn_70b8_o1(), comm_get_ended();
 extern BYTE comm_fn_8934_o1();
 extern WORD cm_flagged();
-extern VOID comm_change_attitude(), cm_pct_calc(), enc_fn_46b0_o1(), comm_set_ended();
+extern VOID cm_pct_calc(), enc_fn_46b0_o1();
 
 extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */

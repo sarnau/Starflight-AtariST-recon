@@ -8,7 +8,7 @@
  *   C:0C9CA  comm_thrynn_shield_device_answer  yes: charge 300 of item 6, give artifact 0xf; else the refusal texts (comm_thrynn_shield_device_answer)
  */
 #include "sf.h"
-#include "w11_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2330 140 bytes */

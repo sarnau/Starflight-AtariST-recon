@@ -1,9 +1,11 @@
 /*
- * comm.h - the alien conversation code of overlay O1: its records and its state (the o1_comm_* modules, o1_enc_ai).
+ * comm.h - the alien conversation: the code of overlay O1 (the o1_comm_* modules, o1_enc_ai) and the resident dialogue
+ * scripts of the special aliens (comm_*.c): the records and the state they share.
  * D: values are data hunk offsets; names come from the strings and the roles of the code that uses them.
  *
- * Merged from the headers of the two workers who reconstructed this code independently, w15 (loader, state machine, talk:
- * w15_comm.h) and w16 (phrase picker: w16_comm.h).  Their structs, lined up by offset, turned out to be the same two records
+ * Merged from the headers of the three workers who reconstructed this code independently, w15 (loader, state machine, talk:
+ * w15_comm.h), w16 (phrase picker: w16_comm.h) and w11 (the resident dialogue scripts: w11_comm.h, which saw comm_alien only as
+ * a byte pointer, writing its +4 -- the race record's cr_attitude).  Their structs, lined up by offset, turned out to be the same two records
  * (w15 struct arec / plist / psub, w16 struct alien / ptab / phrase): the fields below keep whatever either side learned, and
  * the signedness every access compiles with.  comm_load_phrases (o1_comm_phrases.c) builds them from PHRSCTRL.DAT in a pool,
  * with explicit sizes: 0x56 per race record, 0x12 per list entry, 10 per alternative.
@@ -28,7 +30,7 @@ struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of 
 struct commrec {		/* 0x56 bytes: the communication record of one race */
 	UBYTE cr_str;		/* +00 strength -> D:D3AE cm_pct (w15 ar_0, w16 al_str) */
 	UBYTE cr_01[3];
-	UBYTE cr_attitude;	/* +04 initial attitude (w15 ar_4) */
+	UBYTE cr_attitude;	/* +04 initial attitude (w15 ar_4); the dialogue scripts set 100 when appeased, 0 */
 	BYTE cr_flag;		/* +05 (w15 ar_5, w16 al_flag) */
 	UBYTE cr_nsyl;		/* +06 number of syllable classes (w16 al_06[0]) */
 	UBYTE cr_mood[3];	/* +07 mood thresholds of the attitude (w15 ar_7..ar_9) */
@@ -46,15 +48,22 @@ struct cdesc {			/* encounter descriptor handed to the communication code (D:546
 	WORD cd_a;
 };
 
+extern WORD (*comm_handler)();	/* D:1F7C answer handler of the pending question (dialogue scripts) */
 extern WORD end_code;		/* D:5236 */
 extern WORD player_mood;	/* D:5270 */
 extern BYTE comm_ended;		/* D:527F conversation is over */
 extern struct cdesc enc_desc;	/* D:5468 */
+extern BYTE reply_no;			/* D:9322 comm_change_attitude argument for the "no" reply */
+extern BYTE reply_yes;			/* D:9323 ... for the "yes" reply */
+extern WORD orbit_number;		/* D:9326 also a scratch quantity of the Thrynn plutonium offer */
+extern WORD trade_pay;			/* D:9328 payment of the Thrynn plutonium offer */
 extern struct cdesc *comm_desc;	/* D:9FB0 */
 extern BYTE comm_off;		/* D:BC30 ship communications disabled */
 extern WORD comm_c362;		/* D:C362 number of repeated greetings (topic 2) */
 extern WORD comm_c364;		/* D:C364 number of times this alien has opened contact */
 extern UBYTE comm_c366;		/* D:C366 alien race / comm id */
+extern BYTE comm_state;			/* D:C367 dialogue script state: 0 start 1 waiting 2 run 3 done */
+extern WORD comm_timeout;		/* D:C368 */
 extern WORD mood;		/* D:C36A alien mood, one bit per mood: 1 / 2 / 4 / 8 / 0x10 */
 extern struct commrec *comm_alien;	/* D:C36C the alien's race record */
 extern WORD attitude;		/* D:C370 attitude 0..100 */
@@ -74,4 +83,12 @@ extern struct phrase *cm_cur;	/* D:D410 current phrase */
 
 extern WORD rand(), max(), min();
 extern VOID tw_printf();
+
+/* used by the dialogue scripts */
+extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended(), ov1_073da(), sprintf();
+extern WORD cargo_hold_amount();
+extern VOID cargo_add(), bridge_draw_status_values();
+extern WORD cargo_free_space();
+extern BYTE cargo_have_at_least();
+extern VOID comm_script_ask(), comm_alien_say(), comm_after_trade();
 #endif

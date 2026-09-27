@@ -15,7 +15,7 @@ extern WORD timer_fires();
 extern BYTE comm_fn_70b8_o1(), cm_8934(), enc_spawn_ships();
 extern WORD cm_flagged(), cm_talkative(), cm_random_mood();
 extern VOID cm_choose(), cm_speak(), cm_say(), cm_greet(), cm_regreet(), cm_react(), comm_fn_891a_o1(), comm_fn_88de_o1();
-extern VOID comm_set_ended(), scrcopy(), strcpy(), strcat(), tw_redraw_buffer();
+extern VOID scrcopy(), strcpy(), strcat(), tw_redraw_buffer();
 
 extern BYTE cm_d3fb, comm_flag_d3fe, comm_flag_d3fd, cm_d3f8, cm_d3f9, comm_flag_d3fa;
 extern BYTE cm_ann_a, cm_ann_b;		/* D:527A, D:527B */

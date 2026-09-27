@@ -72,7 +72,7 @@ extern WORD hyper_dist_from_origin(), mineral_price();
 extern LONG game_state_get_long();
 extern BYTE confirm();
 extern VOID tw_reset_line_count(), setshow(), ticwait(), game_state_set_long(), bank_log_transaction(), tickbeep(), tw_clear(), tw_redraw_buffer(), enc_end();
-extern VOID comm_set_ended(), comm_change_attitude(), comm_player_say(), comm_select_player_side(), comm_update_mood();
+extern VOID comm_player_say(), comm_select_player_side(), comm_update_mood();
 extern VOID comm_fn_77e4_o1();
 
 char *speaker_name[] = { "TRANSMITTING", "RECEIVING" };

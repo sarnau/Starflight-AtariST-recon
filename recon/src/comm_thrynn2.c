@@ -10,7 +10,7 @@
  * cargo_cur_value, cargo_cur_volume, cargo_cur_name.
  */
 #include "sf.h"
-#include "w11_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2776 20 bytes (the format string, the "a"/"an" article and the "unit"/"units" plural suffix are one array in the
@@ -35,9 +35,8 @@ extern VOID cargo_select(), cargo_remove_cur();
 extern BYTE cargo_cur_type(), cargo_has_more(), cargo_cur_item(), cargo_next();
 extern BYTE *cargo_cur_name();
 extern UWORD cargo_cur_value();
-extern WORD cargo_cur_volume(), max();
+extern WORD cargo_cur_volume();
 extern BYTE txt_is_vowel();
-extern WORD rand();
 extern WORD comm_thrynn_artifact_answer(), comm_thrynn_offer_buy_artifact();
 
 WORD comm_thrynn_offer_buy_artifact()

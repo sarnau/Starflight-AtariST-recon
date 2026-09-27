@@ -9,7 +9,7 @@
  *   C:0C86A  comm_veloxi_egg_answer           yes: take it; then back to the stone demand              (comm_veloxi_egg_answer)
  */
 #include "sf.h"
-#include "w11_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:222A 110 bytes */

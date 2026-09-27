@@ -7,7 +7,7 @@
  *   C:0CA9E  comm_elowan_fuel_answer          yes and >= 200 endurium: refuse; else give up to 150 free of charge (comm_elowan_fuel_answer)
  */
 #include "sf.h"
-#include "w11_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:24CA 244 bytes */
@@ -22,7 +22,7 @@ VOID comm_elowan_msg_elan_destroyed()
 {
 	if (egg_fired) {
 		comm_alien_say(elowan_msg_elan);
-		comm_alien[4] = 100;
+		comm_alien->cr_attitude = 100;
 	}
 }
 

@@ -16,7 +16,7 @@ extern BYTE cur_alien, comm_flag_bc2a;
 extern UBYTE gsdata[];
 extern WORD comm_time;
 extern WORD enc_get_race(), timer_fires();
-extern VOID comm_set_ended(), hidecoords(), enc_fn_4d6c_o1();
+extern VOID hidecoords(), enc_fn_4d6c_o1();
 
 VOID comm_update_mood()
 {

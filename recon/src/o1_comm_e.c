@@ -15,9 +15,9 @@
 /* D:574D 3 bytes - string appended to every phrase text */
 BYTE cm_s574d[] = { 10, 0, 0 };
 
-extern WORD strlen(), memchr(), isalpha(), isdigit(), abs(), cargo_hold_amount(), enc_get_race();
+extern WORD strlen(), memchr(), isalpha(), isdigit(), abs(), enc_get_race();
 extern VOID memset(), strcpy(), strcat(), memmove_src2dest(), setshow(), tw_puts(), tw_redraw_buffer();
-extern VOID cm_babble(), comm_set_ended(), comm_change_attitude(), comm_print_speaker_header(), btx_text();
+extern VOID cm_babble(), btx_text();
 
 extern BYTE cm_d3ff;
 extern BYTE cm_esc[];			/* D:56FE the seven escape characters */

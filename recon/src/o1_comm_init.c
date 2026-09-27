@@ -20,7 +20,7 @@
 
 extern UBYTE gsdata[];
 extern WORD capt_slot, player_str, comm_d5274;
-extern BYTE comm_state, comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
+extern BYTE comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
 extern UBYTE gal_x, gal_y;
 extern BYTE *commmem, *commmem2;
 extern BYTE cm_d3f6[], menu_comm[];
@@ -28,7 +28,7 @@ extern BYTE enc_row_flag_800(), enc_ship_count(), comm_load_alien(), comm_init_p
 extern WORD enc_get_race();
 extern BYTE *arena_alloc();
 extern VOID memset(), Error(), bridge_menu_item_pair(), dlgdraw(), enc_set_alien_present(), cm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
-extern VOID comm_set_ended(), comm_fn_7d5e_o1(), comm_fn_81ce_o1(), comm_fn_8262_o1();
+extern VOID comm_fn_7d5e_o1(), comm_fn_81ce_o1(), comm_fn_8262_o1();
 
 VOID comm_fn_812e_o1()
 {

@@ -7,7 +7,7 @@
  *   C:0CE48  comm_police_security_check  "Okay buddy. Let's see your security code."; ov1_0dfaa runs the code entry (comm_police_security_check)
  */
 #include "sf.h"
-#include "w11_comm.h"
+#include "comm.h"
 
 struct police_msg {
 	BYTE *challenge;
@@ -20,7 +20,6 @@ BYTE *police_msg_assets = "All your assets at starport have been seized. Your sh
 
 extern BYTE eng_hp;		/* D:A1D1  0x21d3(a4): engines */
 extern BYTE engine_off;		/* D:BC2C */
-extern WORD attitude;			/* D:C370 */
 extern BYTE enc_visible;			/* D:AD22 */
 extern BYTE *police_msg_assets;		/* D:284E */
 extern struct police_msg police_msg_code;	/* D:2938  the "may go" reply used to be a separate name (police_msg_ok) for the tail of this same array, D:293C */
@@ -67,7 +66,7 @@ VOID comm_police_security_check()
 		comm_state = 3;
 		comm_set_ended(-1);
 		attitude = 0;
-		comm_alien[4] = 0;
+		comm_alien->cr_attitude = 0;
 		mood = 2;
 		enc_visible = 0;
 	}

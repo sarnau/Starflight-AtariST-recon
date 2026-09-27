@@ -19,9 +19,9 @@ extern BYTE comm_c367, comm_flag_9faf, comm_flag_d3fd, comm_flag_d3fe, cm_d3ff, 
 extern WORD comm_time, comm_9fac, cm_d3b6, cm_d3a4, cm_seen_b, crew_races;
 extern BYTE cm_d3d8[], cm_d3e7[], cm_d3c9[], cm_d3ba[];
 extern struct commrec *comm_load_phrases();
-extern WORD enc_get_race(), timer_fires(), cargo_hold_amount(), lib_isqrt_word();
+extern WORD enc_get_race(), timer_fires(), lib_isqrt_word();
 extern BYTE *game_state_ptr();
-extern VOID comm_set_ended(), comm_change_attitude(), comm_update_mood(), comm_select_alien_side(), cm_babble();
+extern VOID comm_update_mood(), cm_babble();
 extern VOID Error(), strcpy();
 
 WORD comm_load_alien()

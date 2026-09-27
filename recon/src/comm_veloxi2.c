@@ -6,7 +6,7 @@
  *   C:0CBA0  comm_veloxi_tribute_answer   yes: remove min(fuel, 30 or 90); done                       (comm_veloxi_tribute_answer)
  */
 #include "sf.h"
-#include "w11_comm.h"
+#include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:26B8 189 bytes */

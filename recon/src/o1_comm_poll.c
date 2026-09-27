@@ -9,12 +9,12 @@
  */
 #include "comm.h"
 
-extern BYTE comm_state, comm_flag_9fae, comm_flag_9faf, comm_flag_d3fa;
+extern BYTE comm_flag_9fae, comm_flag_9faf, comm_flag_d3fa;
 extern WORD comm_c368;
 extern BYTE comm_fn_70ea_o1(), comm_fn_70b8_o1(), comm_get_ended();
 extern WORD comm_hail(), comm_distress_call(), comm_fn_763a_o1(), comm_fn_75ac_o1(), comm_end(), timer_fires();
 extern VOID cm_update(), comm_fn_77e4_o1(), comm_script_poll(), tickbeep(), comm_select_player_side(), comm_player_topic(), comm_player_answer();
-extern VOID comm_change_attitude(), Error();
+extern VOID Error();
 
 BYTE sub_mood[] = { 2, 8, 1 };
 

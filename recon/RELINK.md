@@ -248,6 +248,44 @@ headers are now one, `src/comm.h`: the two records, the encounter descriptor and
 each declared once with the better comment of the two. Every comm source now sees the other worker's declarations too, all of
 them compatible with its own. Byte-identical; the 15 comm sources compile with unchanged diagnostics.
 
+**The headers: one per subsystem instead of one per worker (done).** The same treatment for every worker header; the result is
+listed in README.md ("Headers"). The check that made it safe is finer than the relink: field and struct names never reach the
+compiler's assembly (only offsets, and the instructions the types select), so each affected module was compiled before and after
+and its `.asm` compared as text, with its diagnostics — then the full relink. Two refinements: where the Starport's macros
+(`*(UBYTE *)&gsdata[1]`) became the symbols the linker already knows (`gs_sub`), the comparison read `_gsdata+N` as that
+symbol; and where a header now declares a name before a module's own declaration did, the module's list of `public` directives
+comes out in another order — the same names, the same instructions — which the relink showed never matters (the stub table and
+the data layout do not depend on it). Where one byte is read signed by some code and unsigned by other code (w14 had kept two
+whole views of the planet record for it), the field has the type most reads use and the others cast it: tested first that a
+`(BYTE)` / `(UBYTE)` cast compiles exactly like a field of that type, for loads, arithmetic, array indexes, compares and returns.
+* **UI** — `w7_ui.h` and `w13_ui.h` were identical copies of the dialog toolkit's `DI_*` tags, which `dlglist.c` also defined:
+  once, in `dlgitem.h`. An empty `12_planet.h` went.
+* **Creatures** (`creature.h`) — w20's header named fields of w19's `struct species` through `#define` aliases; the struct has
+  the role names itself now (216 accesses renamed). At +0F the two disagree (w20 "weapon is real", w19 "a count"); both kept.
+* **Encounter** (`enc.h`) — w14's `struct eslot` and w15's `struct alien` are one ship slot, w14's `vessel` and w15's `vtype` one
+  vessel type (22 bytes; `vtypes[i] = *(struct vessel *) rec` copies whole records, so the size had to stay). Two views stay
+  because no single struct can express how the code reads the bytes: w17's `struct ship` (`arena[]` = the slots seen from
+  D:D0AC, two bytes in — the code addresses `_arena` itself) and `struct vrec` (a vessels.dat record, whose +5 is read as a byte
+  although +4 is the shield WORD).
+* **Planet** (`planet.h`) — six workers, seven views of the planet record, five of the star record (one a local struct in
+  `o1_hyper_gm.c`), two of the acre object: one each. Names follow the evidence: the scan prints +1A / +1B through the atmosphere /
+  hydrosphere name tables (w12 had called them life / special); the game's own `"BAD ICON: %d;BOX:%d,X:%d,Y:%d"` calls an acre
+  object's +2 X, so the w19 code's `ao_x` / `ao_y` are swapped to match (offsets unchanged). 9 reads cast.
+* **Saved-game block** (`gs.h`) — w7 declared the block's fields as BYTE symbols, w10 as UBYTE symbols, w13 as macros on
+  `gsdata[]`; now each field is its symbol, once, in offset order (w13's `gs_sensors` / `gs_tvlost` were `gs_sensor_cond` /
+  `gs_tv_lost`). w13's `struct evalrec` is `planet.h`'s `struct plog`; its +16 / +17 keep w14's names, since the code compares
+  them with `gal_y` / `gal_x`.
+* **Bridge** (`bridge.h`) = `w10_ext.h` + `w11_bridge.h`. **Dialogue scripts** — `w11_comm.h` folded into `comm.h`; w11 saw
+  `comm_alien` only as a byte pointer and wrote `comm_alien[4]`, the race record's `cr_attitude`. **Renames** — `w8_cargo.h`,
+  `w9_artrec.h`, `w16_hyper.h` → `cargo.h`, `artifact.h`, `hyper.h`, which now takes `heading` / `in_nebula` from `gs.h`.
+
+A module whose own declaration of a shared global had another type (`menu.c`'s BYTE `gal_x`, `o1_combat_fire.c`'s BYTE
+`heading`, `bridge_menu.c`'s BYTE `gs_shield` ...) only stored to it, tested it or already cast its reads, so the declaration
+went; 99 declarations that repeated a header's exactly went too (only `extern` and function declarations; K&R function
+definitions never match). After every merge: relink from an empty build directory IDENTICAL, `verify.py --all` 325 modules
+0 mismatches, compiler diagnostics unchanged. (The assembly comparison and the duplicate scan were one-off scripts, not in
+`tools/`.)
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

@@ -292,6 +292,11 @@ def retype(D, size, comment, text, owner_src, o):
     """[(D, size, comment, text)] for a block in the owner, typed like the owner declares the variable; [] means: cannot"""
     name = defname(text)
     decl = decl_of(name, source_texts(owner_src)) if name else None
+    if not decl and name:                                              # a table of functions: the owner names the return type
+        m = re.match(r'(\s*)VOID (\(\*%s\[\]\)\(\))' % re.escape(name), text)
+        rt = re.search(r'\bextern\s+(\w+)\s*\(\*\s*%s\s*\[\s*\]\s*\)\s*\(\s*\)' % re.escape(name), source_texts(owner_src))
+        if m and rt and rt.group(1) != 'VOID':
+            text = rt.group(1) + text[len(m.group(1)) + 4:]
     if not decl:
         return [(D, size, comment, text)]
     t = typed(name, D, decl, o, size)

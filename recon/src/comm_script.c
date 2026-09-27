@@ -11,6 +11,46 @@
 #include "sf.h"
 #include "w11_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+extern VOID comm_elowan_ask_fuel_need();
+extern VOID comm_elowan_msg_elan_destroyed();
+extern VOID comm_elowan_msg_thrynn_aboard();
+extern VOID comm_elowan_msg_thrynn_ally();
+extern VOID comm_thrynn_msg_elowan_aboard();
+extern VOID comm_thrynn_msg_elowan_ally();
+extern VOID comm_thrynn_offer_buy_artifact();
+extern VOID comm_thrynn_offer_buy_plutonium();
+extern VOID comm_thrynn_offer_shield_device();
+extern VOID comm_veloxi_ask_egg();
+extern VOID comm_veloxi_ask_focusing_stone();
+extern VOID comm_veloxi_demand_tribute();
+extern VOID comm_police_security_check();
+extern VOID comm_police_seize_assets();
+
+/* D:29C6 16 bytes */
+WORD (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };
+
+/* D:29D6 4 bytes */
+BYTE data_29d6[4] = { 0, 0, 0, 0 };
+
+/* D:29DA 20 bytes */
+WORD (*script_thrynn[])() = { comm_thrynn_msg_elowan_aboard, comm_thrynn_msg_elowan_ally, comm_thrynn_offer_buy_plutonium, comm_thrynn_offer_buy_artifact, comm_thrynn_offer_shield_device };
+
+/* D:29EE 4 bytes */
+BYTE data_29ee[4] = { 0, 0, 0, 0 };
+
+/* D:29F2 12 bytes */
+WORD (*script_veloxi[])() = { comm_veloxi_ask_egg, comm_veloxi_ask_focusing_stone, comm_veloxi_demand_tribute };
+
+/* D:29FE 4 bytes */
+BYTE data_29fe[4] = { 0, 0, 0, 0 };
+
+/* D:2A02 8 bytes */
+WORD (*script_police[])() = { comm_police_security_check, comm_police_seize_assets };
+
+/* D:2A0A 4 bytes */
+BYTE data_2a0a[4] = { 0, 0, 0, 0 };
+
 extern UBYTE comm_race;			/* D:C366 */
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD (*script_elowan[])();	/* D:29C6  race 1: Elowan */

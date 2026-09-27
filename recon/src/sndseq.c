@@ -22,6 +22,13 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2AD2 2 bytes */
+BYTE sndguard = 2;
+
+/* D:2AD3 1 bytes */
+BYTE data_2ad3 = 0;
+
 struct slot {
 	LONG when;
 	UBYTE *ptr;
@@ -48,7 +55,7 @@ struct slot sndslot[5];
 WORD cursong;
 BYTE clickon;
 LONG (*idleptr)();
-BYTE sndguard;
+extern BYTE sndguard;
 BYTE *songbuf;
 struct hdr songhdr;
 UWORD songoff[1];

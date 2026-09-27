@@ -17,6 +17,10 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2AAA 4 bytes */
+BYTE drvmap[] = { 0, 0, 0, 0 };
+
 extern BYTE drvmap[];
 
 BYTE getshow();

@@ -15,13 +15,17 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2AA8 2 bytes - round robin counter of the single-acre cache slots 4..7 (initial 0) */
+WORD nextcnt = 0;
+
 struct acreorg {
 	WORD ay, ax;
 };
 
 extern struct acreorg acreorg[];	/* D:9126 */
 extern BYTE *acrecache;			/* D:C37A */
-WORD nextcnt;				/* D:2AA8 */
+extern WORD nextcnt; /* D:2AA8 */
 
 WORD game_0794c(), cmp3();
 VOID Error(), acreblock();

@@ -19,12 +19,34 @@
  */
 #include "sf.h"
 
-WORD msgdepth;
-WORD msggrp;
-WORD msgy[5];
-WORD msgx[5];
-WORD msgclr[5];
-BYTE msgbeepf;
+/* data moved here from the data-only modules of the relink */
+/* D:2AAE 2 bytes */
+WORD msgdepth = 0;
+
+/* D:2AB0 2 bytes */
+WORD msggrp = -1;
+
+/* D:2AB2 10 bytes */
+WORD msgy[5] = { 9996, 0, 0, 0, 0 };
+
+/* D:2ABC 10 bytes */
+WORD msgx[5] = { 0, 0, 0, 0, 0 };
+
+/* D:2AC6 10 bytes */
+WORD msgclr[5] = { -1, 0, 0, 0, 0 };
+
+/* D:2AD0 2 bytes */
+BYTE msgbeepf = -1;
+
+/* D:2AD1 1 bytes */
+BYTE data_2ad1 = 0;
+
+extern WORD msgdepth;
+extern WORD msggrp;
+extern WORD msgy[5];
+extern WORD msgx[5];
+extern WORD msgclr[5];
+extern BYTE msgbeepf;
 WORD msgtile;
 
 BYTE kbd_stat(), mouschk();

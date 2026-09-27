@@ -16,6 +16,37 @@
  */
 #include "sf.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2A52 2 bytes - site cursor: keyboard offset in map columns (Right/Left keys); cleared at the start of the selection */
+WORD kbdx = 0;
+
+/* D:2A54 2 bytes - site cursor: keyboard offset in map rows (Up/Down keys) */
+WORD kbdy = 0;
+
+/* D:2A56 2 bytes - site cursor: map cell column drawn last (initial 24) */
+WORD oldx = 24;
+
+/* D:2A58 2 bytes - site cursor: map cell row drawn last (initial 12) */
+WORD oldy = 12;
+
+/* D:2A5A 2 bytes - site cursor: map cell column now (scratch) */
+WORD newx = 24;
+
+/* D:2A5C 2 bytes - site cursor: map cell row now (scratch) */
+WORD newy = 12;
+
+/* D:2A5E 8 bytes - seed of the local LCG lseed = lseed*0x7abd+0x1b0f (initial 0xFFFB) */
+UWORD lseed[4] = { 65531, 1546, 270, 1280 };
+
+/* D:2A66 48 bytes - terrain palette rows: 6 planet classes x 8 colours (elevation level 0..7) */
+BYTE paltab[48] = { 15, 14, 13, 12, 11, 4, 10, 1, 7, 15, 14, 13, 12, 11, 10, 1, 7, 15, 14, 13, 12, 11, 10, 1, 15, 14, 13, 12, 11, 10, 4, 1, 7, 15, 14, 13, 12, 11, 10, 1, 14, 14, 14, 14, 14, 14, 14, 14 };
+
+/* D:2A96 10 bytes - midpoint displacement range per recursion depth of the planet map (5f 3c 27 19 0f 09 05 03 01 01) */
+BYTE spread[10] = { 95, 60, 39, 25, 15, 9, 5, 3, 1, 1 };
+
+/* D:2AA0 8 bytes - the same for the acre grid (22 14 0d 09 06 06 06 00) */
+BYTE acrespread[8] = { 34, 20, 13, 9, 6, 6, 6, 0 };
+
 extern WORD kbdx, kbdy;		/* D:2A52, D:2A54 */
 extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */

@@ -30,6 +30,31 @@
 #include "sf.h"
 #include "w12_planet.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2A0E 14 bytes - minimum temperature per planet kind (initial values 0 1 50 90 110 1000 101) */
+WORD tmin[] = { 1, 50, 90, 110, 1000, 101, 100 };
+
+/* D:2A1C 14 bytes - maximum temperature per planet kind (initial 50 90 110 1000 10000 102 101) */
+WORD tmax[] = { 50, 90, 110, 1000, 10000, 102, 101 };
+
+/* D:2A2A 7 bytes - pg_pick_a table for average zone class 5 (initial 00 07 09 0a 0b 0c 0d) */
+BYTE pick_a5[] = { 0, 7, 9, 10, 11, 12, 13 };
+
+/* D:2A31 7 bytes - pg_pick_a table for the other classes (initial 00 05 05 05 06 07 08) */
+BYTE pick_a7[] = { 0, 5, 5, 5, 6, 7, 8 };
+
+/* D:2A38 5 bytes - pg_pick_a table for average zone class 0 (initial 00 01 02 03 04) */
+BYTE pick_a0[] = { 0, 1, 2, 3, 4 };
+
+/* D:2A3D 7 bytes - pg_pick_b table for class 5 (initial 0e 15 16 0c 07 0d 00) */
+BYTE pick_b5[] = { 14, 21, 22, 12, 7, 13, 0 };
+
+/* D:2A44 9 bytes - pg_pick_b table for the other classes (initial 0f 10 11 0f 12 13 14 00 0f) */
+BYTE pick_b7[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
+
+/* D:2A4D 5 bytes - pg_pick_b table for class 0 (initial 0e 0c 07 06 00) */
+BYTE pick_b0[] = { 14, 12, 7, 6, 0 };
+
 extern struct planet *curplanet;
 extern struct star *curstar;
 

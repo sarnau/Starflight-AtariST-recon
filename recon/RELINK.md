@@ -155,6 +155,17 @@ skips a canonical target that names an offset into another item (`_thrynn_msg_ar
 to substitute. Applied together (611 function names, 34 more data names, none of them requiring the header question above since
 none needed it), the relink stays byte-identical; `aliases.json` is down to 496 entries, essentially all of them header-declared.
 
+Of those 496, 11 are not even header-declared — the module's own `.c` file DOES `extern` the name — but the rename is still
+skipped because the canonical spelling is already its own, unrelated identifier in that same file: renaming would collide, not
+unify. `game_vars.c` accounts for six of them (`flag_1064`/`flag_1065`/`side_panel`/`tv_inited`/`word_1068`/`word_106c` all want
+a canonical name — `heat_level`, `heat_wait`, `panel_kind`, `data_106e`, `comm_kind`, `comm_arg` — that the file already declares
+under its own steam, for what the cross-module analysis shows is genuinely the same storage; the two spellings just haven't been
+folded into one declaration by hand). The rest are one-offs: `min16 → min` (`o1_comm_d.c`, `o1_enc_d.c`), `max16 → max`
+(`save_state.c`), `racename → racename_5C6C` (`o1_dock_code.c`), `gm_loaded → arenaflag` (`o1_hyper_gm.c`). These are a manual
+cleanup, not a `dummies()`-safety question — merging the pair of declarations in each of those few files by hand and dropping
+the alias would work — just not yet done; `codenames.py --plan` / `datanames.py --plan` list them (the "target spelling already
+exists" reason).
+
 **Header-declared function names (retried properly, still unsafe).** `codenames.py --auto-headers` reuses `bssnames.py`'s
 `verify_header_renames()` unchanged (it is generic over what "declared" and "canonical" mean) with the function-name equivalent
 of the earlier static checks: a candidate needs `extern TYPE name();` for the same spelling in a shared header, every module

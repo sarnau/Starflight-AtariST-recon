@@ -126,7 +126,8 @@ def include_end(lines):
 
 
 EXCLUDE = set()
-SCALAR = {'BYTE': 1, 'UBYTE': 1, 'WORD': 2, 'UWORD': 2, 'LONG': 4, 'ULONG': 4}
+SCALAR = {'BYTE': 1, 'UBYTE': 1, 'WORD': 2, 'UWORD': 2, 'LONG': 4, 'ULONG': 4, 'char': 1, 'int': 2, 'long': 4}
+SIGNED = ('BYTE', 'WORD', 'LONG', 'char', 'int', 'long')
 _texts = {}
 
 
@@ -185,6 +186,8 @@ def decl_of(name, text):
 def typed(name, x, decl, o, size):
     """definition text for `name` at data offset x with the declared type, from the original bytes; (text, bytes covered) or None"""
     base, nptr, dim = decl
+    if nptr == 1 and dim is None and base in SCALAR and size >= 4 and not any(o[x:x + 4]):
+        return '%s *%s = 0;' % (base, name), 4                       # a null pointer variable
     if nptr or base not in SCALAR:
         return None
     w = SCALAR[base]
@@ -202,12 +205,26 @@ def typed(name, x, decl, o, size):
     vals = []
     for i in range(count):
         v = int.from_bytes(o[x + i * w:x + (i + 1) * w], 'big')
-        if base in ('BYTE', 'WORD', 'LONG') and v >= 1 << (8 * w - 1):
+        if base in SIGNED and v >= 1 << (8 * w - 1):
             v -= 1 << (8 * w)
         vals.append(v)
     if dim is None:
         return '%s %s = %d;' % (base, name, vals[0]), total
     return '%s %s[%s] = { %s };' % (base, name, ('%d' % count) if dim != '' else '', ', '.join(str(v) for v in vals)), total
+
+
+def compatible(text, decl):
+    """does the definition (first line of `text`) have the type the owner declares: same base, pointer depth, array or not"""
+    m = re.match(r'\s*(struct\s+\w+|\w+)\s+(\**)(\w+)\s*(\[\s*(\w*)\s*\])?', text.split('\n')[0])
+    if not m:
+        return False
+    base, nptr, dim = decl
+    same = lambda a, b: a == b or {a, b} <= {'BYTE', 'char'} or {a, b} <= {'WORD', 'int'} or {a, b} <= {'LONG', 'long'}
+    if not same(m.group(1), base) or len(m.group(2)) != nptr:
+        return False
+    if (m.group(4) is None) != (dim is None):
+        return False
+    return dim in (None, '') or dim == m.group(5)
 
 
 def retype(D, size, comment, text, owner_src, o):
@@ -218,7 +235,7 @@ def retype(D, size, comment, text, owner_src, o):
         return [(D, size, comment, text)]
     t = typed(name, D, decl, o, size)
     if t is None:
-        return []
+        return [(D, size, comment, text)] if compatible(text, decl) else []
     txt, total = t
     out = [(D, total, comment, txt)]
     if total < size:                                                   # the rest of the item: another variable or padding
@@ -255,14 +272,14 @@ def apply(res, only=None):
                 owner = r['next'] if spill else owner0
                 src = srcof.get(owner, '') if owner else ''
                 if not src.endswith('.c') or defname(text) in EXCLUDE:
-                    push(('left',))
+                    push(('left', 'owner is no C module (%s) or excluded name' % owner))
                     break
                 if spill and '"' in text and not re.search(r'\+[SsQq]\b', flagof.get(owner, '')):
-                    push(('left',))
+                    push(('left', 'strings but %s has no +S' % owner))
                     break
                 newb = retype(D, size, comment, text, src, ORIG)
                 if not newb:
-                    push(('left',))
+                    push(('left', 'retype failed'))
                     break
                 rest_txt = ''
                 if len(newb) > 1 or newb[0][3] != text:
@@ -289,7 +306,7 @@ def apply(res, only=None):
                         if attempt == 0 and r['next']:
                             spill = True                              # this and the rest go to the top of the next module
                             continue
-                        push(('left',))
+                        push(('left', 'string after first use, no next'))
                         break
                     side = 'before-use'
                 push(('place', owner, side, (dm, D2, size2, comment2, text2 + rest_txt, r)))
@@ -308,10 +325,13 @@ def apply(res, only=None):
                     hi = i
                     break
             for i in range(lo, hi + 1):
-                dec[i] = ('left',)
+                if dec[i][0] != 'left':
+                    dec[i] = ('left', 'inside the residual range')
         for i, d in enumerate(dec):
             if d[0] == 'left':
                 left.setdefault(dm, []).append(blocks[i])
+                if os.environ.get('MOVER_WHY'):
+                    print('   left %s D:%04X %s: %s' % (dm, blocks[i][0], defname(blocks[i][3]), d[1]))
             elif d[0] == 'place':
                 place.setdefault(d[1], {'top': [], 'bottom': [], 'before-use': []})[d[2]].append(d[3])
     return place, left

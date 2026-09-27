@@ -17,6 +17,63 @@
 #include "sf.h"
 
 /* data moved here from the data-only modules of the relink */
+/* D:5948 442 bytes */
+BYTE *artiname[] = {
+	" Dodecahedron",
+	" Black Box",
+	" Mobius Device",
+	" Crystal Orb",
+	" Frightening Apparatus",
+	" Rod Device",
+	" Red Cylinder",
+	" Rubber Widget",
+	" Throbbing Mass",
+	" Surprising Utensil",
+	" Wee Green Blobbie",
+	" Tesseract",
+	" Whining Orb",
+	" Bladed Toy",
+	" Nice Thing",
+	" Ellipsoid",
+	" Humming Gizzy",
+	" Glowing Disk",
+	" Black Egg",
+	" Amazing Artifact",
+	" Shimmering Ball",
+	" Flat Device",
+	" Blue Bauble",
+	" Crystal Cone"
+};
+
+/* D:5B02 361 bytes */
+BYTE *placename[] = {
+	" Arth",
+	" Thoss/Eleran",
+	" Harrison's Base",
+	" Sphexi",
+	" Spewta",
+	" Earth",
+	" Mardan 2",
+	" New Scotland",
+	" Koann 3",
+	" Heaven",
+	" Uhlek Brain World",
+	" Gaal",
+	" Akteron",
+	" Nirvana",
+	" The Staff",
+	" The Cross",
+	" Pythagoras",
+	" The 4 Seedlings",
+	" The Axe",
+	" City Of The Ancients",
+	" Mars",
+	" Crystal Planet",
+	" Elan",
+	" Votiputox"
+};
+
+/* data moved here from the data-only modules of the relink */
 /* D:5C6C 117 bytes */
 BYTE *racename_5C6C[] = {
 	" Velox",

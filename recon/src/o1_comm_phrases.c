@@ -16,6 +16,34 @@
  */
 #include "w15_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:54BC 4 bytes - name of the loaded text file */
+BYTE *comm_text = 0;
+
+/* D:54C0 192 bytes - names of the BTX text files by originator (initialised) */
+BYTE *comm_names[] = {
+	"ELOWAN",
+	"GAZRTOID",
+	"MECHAN",
+	"GAZRTOID",
+	"MINSTREL",
+	"SPEMIN",
+	"THRYNN",
+	"VELOX",
+	"",
+	"GAZRTOID",
+	"MINSTREL",
+	"",
+	"",
+	"",
+	"",
+	"COMMOFF",
+	"",
+	"",
+	"GAZRTOID",
+	"GAZRTOID"
+};
+
 extern BYTE *comm_text, *comm_names[];
 extern VOID grpwrit(), grp_release(), grpload(), grpfree(), memmove_src2dest(), memset_n(), Error();
 extern BYTE *group_get_ptr();

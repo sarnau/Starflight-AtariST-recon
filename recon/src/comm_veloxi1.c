@@ -11,6 +11,13 @@
 #include "sf.h"
 #include "w11_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:222A 110 bytes */
+BYTE *veloxi_msg_stone = "Our scanner are show you is have focusing stone of Veloxi. You is immediately giving to Veloxi. Agreeing?";
+
+/* D:2298 151 bytes */
+BYTE *veloxi_msg_egg = "Our scanner is show you are have most precious small egg of Veloxi Grand Lovely. You are return immediately, or Veloxi is declaring war. Agreeing?";
+
 extern BYTE *veloxi_msg_stone;		/* D:222A */
 extern BYTE *veloxi_msg_egg;		/* D:2298 */
 extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer(), comm_veloxi_demand_tribute(), comm_veloxi_ask_focusing_stone();

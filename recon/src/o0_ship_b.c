@@ -13,7 +13,7 @@
  * classname[] (D:45D6): "None", "Class 1" .. "Class 5" (7 characters each).
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 extern WORD partprice[5][5];	/* D:458A (o0_ship_a) */
 extern BYTE shipbuying;		/* D:9DE8 */

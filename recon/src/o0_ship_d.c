@@ -10,7 +10,7 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 BYTE shipbuying;		/* D:9DE8 the part chooser is in Buy mode (-1) or Sell mode (0) */
 
@@ -92,7 +92,7 @@ WORD shipcfg_screen()
 						gsdata[k + 1] = 100;
 					for (k = 0x1a60; k <= 0x1a65; k++)
 						gsdata[k] = 0;
-					gs_sensors = 100;
+					gs_sensor_cond = 100;
 					comm_hp = 100;
 					if (gs_armor)
 						game_state_set_word(GS_ARMORPTS, gs_armor * 300);

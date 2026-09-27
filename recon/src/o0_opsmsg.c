@@ -16,7 +16,7 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 

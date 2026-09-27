@@ -12,7 +12,7 @@
  *   C:010B8  abort_enable  set the abort-input flag                                         (ui_set_abort_enable)
  *   C:010C6  check_abort   refresh the dialog pointer state, then -1 if input is pending    (ui_check_abort)
  */
-#include "w7_gs.h"
+#include "gs.h"
 
 extern BYTE abortflag;		/* D:0CA7 */
 

@@ -9,7 +9,7 @@
  * 6 Operations (entry 0 is the empty string).
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 VOID bank_apply_interest(), screen_title(), prntat(), fillrec(), date_decode(), palette_reset(), msgfront(), kbwait(), msgclose();
 LONG game_state_get_long();

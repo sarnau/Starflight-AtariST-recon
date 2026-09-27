@@ -9,7 +9,7 @@
  * The switch is compiled as a jump table (seven consecutive cases 0..6, the table of word offsets sits in the code between the
  * case bodies and the dispatch: Aztec does that for dense switches).  See analysis/30-game-architecture.md 3.2.
  */
-#include "w7_gs.h"
+#include "gs.h"
 
 extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
 

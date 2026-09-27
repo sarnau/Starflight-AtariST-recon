@@ -23,7 +23,7 @@
  * building hotspots {BYTE x1, y1, x2, y2; BYTE *name} in the concourse's own coordinates; hover state D:9DD4/9DD6.
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 struct bldg {
 	BYTE	b_x1, b_y1, b_x2, b_y2;

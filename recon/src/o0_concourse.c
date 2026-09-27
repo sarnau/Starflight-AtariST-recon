@@ -16,7 +16,7 @@
  * polygon.  Rectangles: r1..r4 the bounds of the walker sprite as drawn now (Trect), p1..p4 those of the last frame.
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 struct polypt {
 	BYTE	pp_x, pp_y;

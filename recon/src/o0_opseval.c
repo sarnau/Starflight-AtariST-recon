@@ -10,10 +10,10 @@
  *                                     award; logs the balance change in the bank                       (ops_evaluations_report)
  *   O0:10A8  ops_screen               Interstel Orbital Division banner, report, then the Messages screen; 8 = leave
  *
- * The recommendation records are struct evalrec (w13_gs.h) at GS+0xB76.
+ * The recommendation records are struct plog (planet.h) at GS+0xB76.
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 VOID screen_title(), date_decode(), prntat(), palette_reset(), setshow(), tw_init(), msgclose(), tw_noop();
 VOID tw_printf(), msgfront(), kbwait(), tw_clear(), start_song(), game_state_set_long(), game_state_bit_set();
@@ -46,13 +46,13 @@ VOID ops_evaluations_report()
 	WORD y, m, d, nreason, pages;
 	LONG amt;
 	BYTE fined;
-	struct evalrec *rec;
+	struct plog *rec;
 
 	fined = 0;
 	credits0 = game_state_get_long(0x1e);
 	pages = 0;
-	rec = (struct evalrec *) game_state_ptr(GS_EVAL);
-	for (; pages < 10 && rec->er_x > 0; rec++) {
+	rec = (struct plog *) game_state_ptr(GS_EVAL);
+	for (; pages < 10 && rec->pg_sy > 0; rec++) {
 		if (pages == 0)
 			ops_evaluations_header();
 		else {
@@ -61,54 +61,54 @@ VOID ops_evaluations_report()
 			tw_clear();
 		}
 		pages++;
-		date_decode(rec->er_date, &y, &m, &d);
+		date_decode(rec->pg_time, &y, &m, &d);
 		tw_printf("RECOMMENDATION: %d\n", pages);
 		tw_printf("DATE: %02d-%02d-%04d\n", d, m, y);
-		tw_printf("SYSTEM: %d %d\n", rec->er_x, rec->er_y);
-		tw_printf("ORBIT: %d\n", rec->er_orbit);
-		tw_printf("NAME: %s\n", rec->er_name);
+		tw_printf("SYSTEM: %d %d\n", rec->pg_sy, rec->pg_sx);
+		tw_printf("ORBIT: %d\n", rec->pg_orbit);
+		tw_printf("NAME: %s\n", rec->pg_name);
 		tw_printf("EVALUATION: ");
-		if (rec->er_hazard == 0) {
-			if (rec->er_rating <= 8)
+		if (rec->pg_flags == 0) {
+			if (rec->pg_score <= 8)
 				tw_printf("This planet proved to be suitable for colonization.\n");
 			else {
 				tw_printf("Good Work!  You have located an optimal planet.\n");
 				start_song(5);
 			}
-			amt = (LONG) rec->er_rating * 5000;
+			amt = (LONG) rec->pg_score * 5000;
 			tw_printf("You have earned a bonus of %l MU's for this recommendation.\n", amt);
 		} else {
 			tw_printf("Due to ");
 			nreason = 0;
-			if (rec->er_hazard & 1) {
+			if (rec->pg_flags & 1) {
 				tw_printf("extreme heat ");
 				nreason++;
 			}
-			if (rec->er_hazard & 2) {
+			if (rec->pg_flags & 2) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("extreme cold ");
 				nreason++;
 			}
-			if (rec->er_hazard & 4) {
+			if (rec->pg_flags & 4) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("crushing gravity ");
 				nreason++;
 			}
-			if (rec->er_hazard & 8) {
+			if (rec->pg_flags & 8) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("violent storms ");
 				nreason++;
 			}
-			if (rec->er_hazard & 0x10) {
+			if (rec->pg_flags & 0x10) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("lack of oxygen ");
 				nreason++;
 			}
-			if (rec->er_hazard & 0x20) {
+			if (rec->pg_flags & 0x20) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("lack of water ");
@@ -124,22 +124,22 @@ VOID ops_evaluations_report()
 				tw_printf("You have been fined %l MU's.\n", amt);
 			}
 		}
-		game_state_bit_set(GS_EVALDONE, rec->er_index);
-		rec->er_x = 0;
+		game_state_bit_set(GS_EVALDONE, rec->pg_index);
+		rec->pg_sy = 0;
 	}
 	if (pages) {
 		msgfront("Click mouse to continue");
 		kbwait();
 		tw_clear();
-	} else if (gs_tvlost)
+	} else if (gs_tv_lost)
 		ops_evaluations_header();
-	if (gs_tvlost) {
+	if (gs_tv_lost) {
 		tw_printf("SUPPLEMENTAL EVALUATION\n");
 		tw_printf("SUBJECT: Loss of Terrain Vehicle\n");
 		tw_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
 		tw_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
 		game_state_set_long(0x1e, game_state_get_long(0x1e) - 10000);
-		gs_tvlost = 0;
+		gs_tv_lost = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
 		tw_clear();

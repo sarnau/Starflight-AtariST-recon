@@ -11,7 +11,7 @@
  *   O0:1FB4  pers_prev_record  previous used record, wrapping to the last; redraw          (personnel_prev_record)
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 WORD pers_cur;		/* D:9DD8 crew record shown */
 BYTE pers_wide;		/* D:9DDA panel layout: -1 Personnel screen (with race details), 0 Crew Assignment */

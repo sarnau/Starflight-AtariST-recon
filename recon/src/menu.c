@@ -17,7 +17,7 @@
  * flushbridge -> bridgedirty_clear is a bsr.b (same file).  menu_options' two switches over the GAME OVER cause and over the
  * dialog kind are compiled as jump tables (word offsets in the code after the case bodies).
  */
-#include "w7_gs.h"
+#include "gs.h"
 #include "dlgitem.h"
 
 /* data moved here from the data-only modules of the relink */
@@ -36,8 +36,6 @@ extern BYTE bridgedirty;	/* D:0CA6 */
 extern WORD gameover;		/* D:0C8E GAME OVER cause 1..8 (0 = none) */
 extern WORD saveslot;		/* D:914C current game slot 1..5 (6 = DON'T SAVE) */
 extern WORD end_code;	/* D:5236 */
-extern BYTE gs_sensor_cond;		/* D:A736 */
-extern BYTE gal_x, gal_y, planet_orbit, heading;
 
 VOID snd_enable(), enc_end(), ship_repair_heal_reset();
 LONG timer_remaining(), timrd();

@@ -16,7 +16,7 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 extern BYTE shipbuying;		/* D:9DE8 */
 

@@ -11,9 +11,8 @@
  * dockbldg[] (D:40A2) and dockwhy[] (D:40F2) are the building and reason strings the refusals pick from.
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
-extern BYTE in_nebula;			/* D:AD36 (GS+0xB6A): cleared on launch */
 
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
@@ -44,10 +43,10 @@ WORD dock_docking_bay_screen()
 {
 	LONG t;
 	WORD w, ws;
-	struct evalrec *rec;
+	struct plog *rec;
 
-	rec = (struct evalrec *) game_state_ptr(GS_EVAL);
-	if (rec->er_x > 0 || gs_tvlost || stamp_get() || gs_sunstable) {
+	rec = (struct plog *) game_state_ptr(GS_EVAL);
+	if (rec->pg_sy > 0 || gs_tv_lost || stamp_get() || gs_sunstable) {
 		dock_report_requirement(0, 0);
 		return 8;
 	}

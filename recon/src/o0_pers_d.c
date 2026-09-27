@@ -12,7 +12,7 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */

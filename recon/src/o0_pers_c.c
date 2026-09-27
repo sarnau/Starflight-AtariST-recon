@@ -15,7 +15,7 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 extern WORD pers_cur;		/* D:9DD8 */
 extern WORD skillok[];		/* D:9DDC */

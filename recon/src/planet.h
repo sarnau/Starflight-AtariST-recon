@@ -70,15 +70,16 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 	UBYTE ao_flags;		/* +0B bit0 attacking, bit2 edge, bit4 busy, bit5 hit, bit6 aware */
 };
 
-struct plog {			/* 28 bytes: one entry of the planet log (10 entries, at game_06d08(0xb76)) */
-	WORD pg_flags;		/* +00 suitability flag bits 0..5 (see planet_rate_colonization) */
-	WORD pg_score;		/* +02 suitability score */
+struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of them, GS+0xB76 = GS_EVAL) */
+	WORD pg_flags;		/* +00 hazard / suitability bits: 1 heat 2 cold 4 gravity 8 storms 0x10 no oxygen 0x20 no water */
+	WORD pg_score;		/* +02 colonisation rating (<= 8: suitable, more: optimal) */
 	BYTE pg_name[16];	/* +04 name given by the player (12 characters) */
-	WORD pg_time;		/* +14 game time of the entry */
-	UBYTE pg_sy;		/* +16 star position (matches D:A731; 0 = entry unused) */
-	UBYTE pg_sx;		/* +17 star position (matches D:A730) */
-	UBYTE pg_orbit;		/* +18 orbit number (matches D:AD25) */
+	WORD pg_time;		/* +14 game date of the entry */
+	UBYTE pg_sy;		/* +16 star position, compared with / set from D:A731 gal_y; 0 = entry unused (Operations prints it
+				   first, "SYSTEM: %d %d") */
+	UBYTE pg_sx;		/* +17 star position, compared with / set from D:A730 gal_x */
+	UBYTE pg_orbit;		/* +18 orbit number (D:AD25 planet_orbit) */
 	BYTE pg_19;
-	WORD pg_index;		/* +1A global planet index */
+	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */
 };
 #endif

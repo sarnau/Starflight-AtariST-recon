@@ -8,7 +8,7 @@
  */
 #include "sf.h"
 #include "dlgitem.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 VOID screen_title(), dlgnew(), dlgadd(), dlgdraw(), setshow(), palette_reset(), msgclose(), bank_log_transaction();
 WORD dlgrun();

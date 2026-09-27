@@ -8,6 +8,7 @@
 #ifndef W10_EXT_H
 #define W10_EXT_H
 #include "sf.h"
+#include "gs.h"			/* the saved-game block and the globals inside it */
 
 /* ---------------------------------------------------------------- toolkit */
 extern VOID tw_printf();			/* C:1EBC message strip, printf style */
@@ -87,34 +88,7 @@ extern BYTE enc_hyper;			/* D:BEAE encounter started from hyperspace */
 extern BYTE *racename[];		/* D:164C race name table = TLB file names (defined in bridge_panel) */
 extern BYTE elevmap[];			/* D:BEB2 planet elevation map 48x24 */
 
-/* ---------------------------------------------------------------- globals: ship and galaxy */
-extern UBYTE gsdata[];			/* D:A1CC the saved-game block (GS); gsdata[0] is the main mode / resume target */
-extern UBYTE gs_sub;			/* D:A1CD GS+1 Bridge mode 2..10 */
-extern BYTE gs_walk_x;			/* D:A1CE GS+2 (starport walker x; the Bridge stores the encounter race here) */
-extern UBYTE gs_engine, eng_hp;		/* D:A1D0 D:A1D1 */
-extern UBYTE gs_shield, gs_shield_cond;		/* D:A1D2 D:A1D3 */
-extern UBYTE gs_armor_cond;			/* D:A1D5 (armor class is D:A1D4) */
-extern UBYTE gs_missile, gs_missile_cond;	/* D:A1D6 D:A1D7 */
-extern UBYTE laser_class, gs_laser_cond;		/* D:A1D8 D:A1D9 */
-extern UBYTE gs_pods, comm_hp;		/* D:A1DA D:A1DB */
-extern WORD capt_slot[];			/* D:A414 crew record offset per post (GS+0x248) */
-extern BYTE gs_tv_lost;			/* D:A469 GS+0x29D terrain vehicle lost flag */
-extern WORD game_time;			/* D:A46A GS+0x29E game date in days */
-extern WORD armor;		/* D:A732 GS+0x566 */
-extern WORD shield_energy;		/* D:A734 GS+0x568 */
-extern UBYTE gs_sensor_cond;		/* D:A736 GS+0x56A */
-extern UBYTE gal_x, gal_y;		/* D:A730 D:A731 galaxy position (home 100, 125) */
-extern UBYTE clock_hour;		/* D:AD23 */
-extern UBYTE heading;			/* D:AD24 ship heading 1..8 */
-extern UBYTE planet_orbit;		/* D:AD25 orbit of the current planet (home 3) */
-extern BYTE weapons_armed;		/* D:AD20 */
-extern BYTE shields_up;			/* D:AD21 */
-extern BYTE in_nebula;			/* D:AD36 */
-extern BYTE gs_dock;			/* D:AD37 */
-extern BYTE engine_off;			/* D:BC2C */
-extern BYTE miss_off, laser_off;		/* D:BC2E D:BC2F */
-extern BYTE hidecoordsf;			/* D:BC40 */
-extern WORD site_lon, site_lat;		/* D:BC26 D:BC28 landing site */
+/* ---------------------------------------------------------------- globals: ship and galaxy (outside the saved-game block) */
 extern WORD gm_flag_beb0;		/* D:BEB0 */
 extern BYTE starrec[], planrec[], curstar_rec[], curplanet_rec[];	/* D:A17E D:A18A D:A1C0 D:A1B4 */
 extern BYTE *curstar, *curplanet;	/* D:A1A8 D:A1AC */

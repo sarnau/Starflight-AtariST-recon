@@ -18,11 +18,8 @@
  *
  * shipaccel -> shipmass is a bsr.b (same file).  The two "%3d  %3d" strings of galcoords are not merged by the compiler.
  */
-#include "w7_gs.h"
+#include "gs.h"
 
-extern BYTE hidecoordsf;	/* D:BC40 */
-extern BYTE gal_x, gal_y;		/* D:A730 / A731 galaxy position */
-extern WORD armor;		/* D:A732 */
 extern WORD curstate;		/* D:915A */
 extern LONG encinst;		/* D:BE98 */
 extern WORD enc_cur_type, enc_cur_inst;	/* D:BE9C / BE9E */
@@ -58,7 +55,7 @@ BYTE v;
 VOID galcoords()
 {
 	if (!hidecoordsf)
-		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", (UBYTE) gal_y, (UBYTE) gal_x);
+		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", gal_y, gal_x);
 	else
 		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", rand(0xfb), rand(0xdd));
 }

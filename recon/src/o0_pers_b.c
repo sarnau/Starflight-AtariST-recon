@@ -16,7 +16,7 @@
  * tens = m, low nibble = tenths), 6 weight in KG, 7 durability, 8 learn rate.
  */
 #include "sf.h"
-#include "w13_gs.h"
+#include "gs.h"
 
 extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */

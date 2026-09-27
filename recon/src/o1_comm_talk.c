@@ -28,7 +28,7 @@
 WORD player_mood = 0;
 
 /* D:5272 2 bytes */
-WORD cm_seen_b = 0;
+WORD comm_postures_reacted = 0;
 
 /* D:5274 2 bytes - aliased: cm_ships (w16) */
 WORD comm_alien_ships = 1;
@@ -40,13 +40,13 @@ BYTE crew_races = 0;
 BYTE crew_races_low[3] = { 0, 0, 0 };
 
 /* D:527A 1 bytes */
-BYTE cm_ann_a = 0;
+BYTE comm_alien_shields_raised = 0;
 
 /* D:527B 1 bytes */
-BYTE cm_ann_b = 0;
+BYTE comm_alien_weapons_armed = 0;
 
 /* D:527C 1 bytes - set when the player fired */
-BYTE flag = 0;
+BYTE comm_player_fired = 0;
 
 /* D:527D 1 bytes - set after a successful distress call */
 BYTE comm_distress_rescued = 0;

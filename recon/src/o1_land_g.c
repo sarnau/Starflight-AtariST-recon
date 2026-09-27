@@ -18,7 +18,7 @@ extern BYTE tri_front();
 extern WORD elev_color(), elev_level(), level_color(), max();
 extern VOID filltri(), line_pair(), land_cursor_hide(), land_project(), land_quad();
 
-extern LONG land_r0, land_r1, land_r2, land_r3, land_r4, land_r5, land_r6, land_r7, land_r8;	/* D:9FD0 .. D:9FF0 */
+extern LONG land_rot_hx, land_rot_hy, land_rot_vz, land_rot_dz, land_rot_vx, land_rot_dx, land_rot_vy, land_rot_dy, land_eye_dist;	/* D:9FD0 .. D:9FF0 */
 
 VOID land_quad(a0, b0, a1, b1, a2, b2, a3, b3, colour)
 WORD a0, b0, a1, b1, a2, b2, a3, b3, colour;
@@ -45,15 +45,15 @@ VOID land_rotation(yaw, pitch, dist)
 WORD yaw, pitch;
 LONG dist;
 {
-	land_r0 = -sin_deg(yaw);
-	land_r1 = cos_deg(yaw);
-	land_r2 = sin_deg(pitch);
-	land_r3 = -cos_deg(pitch);
-	land_r4 = land_r1 * land_r3 / 512;
-	land_r5 = -(land_r1 * land_r2) / 512;
-	land_r6 = -(land_r0 * land_r3) / 512;
-	land_r7 = land_r0 * land_r2 / 512;
-	land_r8 = dist << 9;
+	land_rot_hx = -sin_deg(yaw);
+	land_rot_hy = cos_deg(yaw);
+	land_rot_vz = sin_deg(pitch);
+	land_rot_dz = -cos_deg(pitch);
+	land_rot_vx = land_rot_hy * land_rot_dz / 512;
+	land_rot_dx = -(land_rot_hy * land_rot_vz) / 512;
+	land_rot_vy = -(land_rot_hx * land_rot_dz) / 512;
+	land_rot_dy = land_rot_hx * land_rot_vz / 512;
+	land_eye_dist = dist << 9;
 }
 
 VOID land_project(x, y, z, pv, ph)
@@ -62,9 +62,9 @@ WORD *pv, *ph;
 {
 	LONG a, b, c;
 
-	a = x * land_r0 + y * land_r1;
-	b = x * land_r4 + y * land_r6 + z * land_r2;
-	c = x * land_r5 + y * land_r7 + z * land_r3 + land_r8;
+	a = x * land_rot_hx + y * land_rot_hy;
+	b = x * land_rot_vx + y * land_rot_vy + z * land_rot_vz;
+	c = x * land_rot_dx + y * land_rot_dy + z * land_rot_dz + land_eye_dist;
 	if (c <= 0)
 		c = 1;
 	*ph = a * 180 / c + 0x1f68;

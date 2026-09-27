@@ -151,7 +151,7 @@ BYTE **ppool;
 					memmove_src2dest(p, s2, sz);
 				} else {
 					sz = 1;
-					memmove_src2dest(p, &s2->ph_m2, 1);
+					memmove_src2dest(p, &s2->ph_mood_or_text_id, 1);
 				}
 				p += sz;
 			}
@@ -183,10 +183,10 @@ BYTE comm_phrases_pad = 0;
 WORD comm_line_len = 0;
 
 /* D:55BA 16 bytes - mood table: alien strength numerator */
-WORD cm_tbl_a[8] = { 2, 3, 3, 1, 1, 1, 5, 2 };
+WORD comm_talk_pct_numer[8] = { 2, 3, 3, 1, 1, 1, 5, 2 };
 
 /* D:55CA 16 bytes - mood table: divisor (see cm_pct_calc) */
-WORD cm_tbl_b[8] = { 1, 2, 2, 1, 1, 2, 2, 1 };
+WORD comm_talk_pct_denom[8] = { 1, 2, 2, 1, 1, 2, 2, 1 };
 
 /* D:55DA 213 bytes - officer announcement texts */
 BYTE *cm_ann_txt[] = {

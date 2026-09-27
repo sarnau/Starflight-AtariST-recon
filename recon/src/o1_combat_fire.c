@@ -17,7 +17,7 @@
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 
-extern BYTE flag, weapons_armed, laser_deflect, combat_flag_unused;
+extern BYTE comm_player_fired, weapons_armed, laser_deflect, combat_flag_unused;
 extern UBYTE gs_missile;
 extern BYTE miss_off, laser_off;
 extern UBYTE laser_class;
@@ -34,7 +34,7 @@ VOID combat_fire_laser()
 	laser_flag = -1;
 	ship_burn_fuel(1);
 	fire_time = timer_fires(-1);
-	flag = -1;
+	comm_player_fired = -1;
 }
 
 BYTE combat_aim_error()
@@ -64,7 +64,7 @@ VOID combat_player_fire()
 				return;
 			combat_acquire_target();
 			if (target_slot) {
-				flag = -1;
+				comm_player_fired = -1;
 				if (las && combat_dist_to_player(target_slot) < 60)
 					combat_fire_laser();
 				else if (mis && shot_count[1] < 10) {

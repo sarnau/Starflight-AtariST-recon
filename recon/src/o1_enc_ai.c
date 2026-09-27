@@ -11,7 +11,7 @@
 #include "enc.h"
 #include "comm.h"
 
-extern BYTE cm_ann_b, flag;
+extern BYTE comm_alien_weapons_armed, comm_player_fired;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
 extern WORD enc_get_race(), nearest();
@@ -24,9 +24,9 @@ VOID enc_alien_ai_step()
 	WORD action;
 
 	action = -1;
-	fire_flag = (flag || fire_flag) && mood >= 8;
-	b1 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_missile_class;
-	b2 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_laser;
+	fire_flag = (comm_player_fired || fire_flag) && mood >= 8;
+	b1 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
+	b2 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
 	b3 = 0;
 	b4 = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
 	b5 = aliens[cur_alien].al_time <= timrd();

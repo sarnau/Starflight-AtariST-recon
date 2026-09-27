@@ -89,8 +89,8 @@ struct zlife {
 	BYTE zl_has_producers;	/* +0B niche bit 2 */
 	BYTE zl_has_herbivores;	/* +0C niche bit 4 */
 	BYTE zl_has_carnivores;	/* +0D niche bit 8, only with herbivores */
-	UBYTE zl_tote;		/* +0E */
-	UBYTE zl_totf;		/* +0F */
+	UBYTE zl_producer_total;		/* +0E */
+	UBYTE zl_consumer_total;		/* +0F */
 	BYTE zl_producers_left;	/* +10 producer slots still to fill (counts down) */
 	BYTE zl_consumers_left;	/* +11 consumer slots still to fill (counts down) */
 	BYTE zl_cnt[8];		/* +12 count of species per slot */

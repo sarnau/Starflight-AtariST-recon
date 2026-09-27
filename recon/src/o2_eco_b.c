@@ -18,7 +18,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern WORD ngroup_a, ngroup_b, gsize_a, gsize_b, gnum_b, gnum_a;
+extern WORD eco_producer_niches, eco_consumer_niches, eco_producer_groups, eco_consumer_groups, eco_consumer_group_size, eco_producer_group_size;
 
 struct zlife *creature_class_ptr();
 struct zenv *creature_class_aux_ptr();
@@ -44,17 +44,17 @@ BYTE n;
 VOID eco_set_group_sizes(total)
 WORD total;
 {
-	if (ngroup_a) {
+	if (eco_producer_niches) {
 		if (total > 80)
-			gsize_a = rand2(3) + 2;
+			eco_producer_groups = rand2(3) + 2;
 		else
-			gsize_a = rand2(max(total / 15, 1)) + 2;
+			eco_producer_groups = rand2(max(total / 15, 1)) + 2;
 	}
-	if (ngroup_b) {
+	if (eco_consumer_niches) {
 		if (total > 80)
-			gsize_b = rand2(3) + 2;
+			eco_consumer_groups = rand2(3) + 2;
 		else
-			gsize_b = rand2(max(total / 15, 1)) + 2;
+			eco_consumer_groups = rand2(max(total / 15, 1)) + 2;
 	}
 }
 
@@ -143,10 +143,10 @@ BYTE n;
 				if (bits) {
 					if (niche_test(bits)) {
 						z->zl_producers_left += z->zl_cnt[j];
-						z->zl_tote += z->zl_cnt[j];
+						z->zl_producer_total += z->zl_cnt[j];
 					} else {
 						z->zl_consumers_left += z->zl_cnt[j];
-						z->zl_totf += z->zl_cnt[j];
+						z->zl_consumer_total += z->zl_cnt[j];
 					}
 				}
 			}
@@ -177,13 +177,13 @@ BYTE n;
 	sf = 0;
 	for (i = 0; i < n; i++) {
 		z = creature_class_ptr(i);
-		sf += z->zl_totf;
-		se += z->zl_tote;
+		sf += z->zl_consumer_total;
+		se += z->zl_producer_total;
 	}
-	if (ngroup_b)
-		gnum_b = sf / gsize_b + 1;
-	if (ngroup_a)
-		gnum_a = se / gsize_a + 1;
+	if (eco_consumer_niches)
+		eco_consumer_group_size = sf / eco_consumer_groups + 1;
+	if (eco_producer_niches)
+		eco_producer_group_size = se / eco_producer_groups + 1;
 }
 
 BYTE eco_pick_slot(flag, z)

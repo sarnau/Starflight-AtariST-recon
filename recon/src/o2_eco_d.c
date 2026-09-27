@@ -14,7 +14,7 @@
 #include "sf.h"
 #include "creature.h"
 
-extern WORD nspecies, ngroup_a, ngroup_b, gsize_a, gsize_b, gnum_b, gnum_a;
+extern WORD nspecies, eco_producer_niches, eco_consumer_niches, eco_producer_groups, eco_consumer_groups, eco_consumer_group_size, eco_producer_group_size;
 
 struct zlife *creature_class_ptr();
 struct species *creature_species_ptr();
@@ -109,7 +109,7 @@ BYTE n;
 	sp = creature_species_ptr(nspecies);
 	creature_species_clear_range(sp);
 	creature_species_clear_flag(sp);
-	for (k = 1; k <= gsize_b && nspecies < 0x4f; k++) {
+	for (k = 1; k <= eco_consumer_groups && nspecies < 0x4f; k++) {
 		if (eco_count_slots(-1, n)) {
 			if (k > 1)
 				nspecies++;
@@ -117,18 +117,18 @@ BYTE n;
 			creature_species_record_clear(sp);
 			sp->sp_group_first = nspecies;
 			first = sp;
-			creature_species_make_group(-1, sp, gnum_b, n);
+			creature_species_make_group(-1, sp, eco_consumer_group_size, n);
 			first->sp_group_last = nspecies;
 		} else
 			break;
 	}
-	if (nspecies && gsize_a && nspecies < 0x4f) {
+	if (nspecies && eco_producer_groups && nspecies < 0x4f) {
 		nspecies++;
 		sp = creature_species_ptr(nspecies);
 		creature_species_clear_range(sp);
 		creature_species_clear_flag(sp);
 	}
-	for (k = 1; k <= gsize_a && nspecies < 0x4f; k++) {
+	for (k = 1; k <= eco_producer_groups && nspecies < 0x4f; k++) {
 		if (eco_count_slots(0, n)) {
 			if (k > 1)
 				nspecies++;
@@ -136,7 +136,7 @@ BYTE n;
 			creature_species_record_clear(sp);
 			sp->sp_group_first = nspecies;
 			first = sp;
-			creature_species_make_group(0, sp, gnum_a, n);
+			creature_species_make_group(0, sp, eco_producer_group_size, n);
 			first->sp_group_last = nspecies;
 		} else
 			break;

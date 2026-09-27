@@ -17,8 +17,8 @@
 struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of an entry (the text actually said) is a
 				   10-byte record of the same shape up to +09: +02 its usage counter index, +06 the next alternative */
 	UBYTE ph_subj;		/* +00 subject: the list's kind (w15 pl_kind) */
-	UBYTE ph_m1;		/* +01 mask matched against comm_phrase_mask */
-	UBYTE ph_m2;		/* +02 mask matched against cur_mood; of an alternative: usage counter index / text id (w15 ps_2) */
+	UBYTE ph_enc_mask;		/* +01 mask matched against comm_phrase_mask */
+	UBYTE ph_mood_or_text_id;		/* +02 mask matched against cur_mood; of an alternative: usage counter index / text id (w15 ps_2) */
 	UBYTE ph_count;		/* +03 number of alternatives (w15 pl_count) */
 	UBYTE ph_eff;		/* +04 effect after speaking: 1 end the talk, 2 change attitude */
 	BYTE ph_arg;		/* +05 attitude change */
@@ -70,7 +70,7 @@ extern WORD attitude;		/* D:C370 attitude 0..100 */
 extern WORD player_word, alien_word;	/* D:D3A0, D:D3A2 current topic of the two sides */
 extern WORD comm_player_spoke;		/* D:D3A6 the player has said something (not only hailed) */
 extern WORD comm_phase;		/* D:D3AA 0 none, 1 hailed (the player is being addressed), 2 alien contact */
-extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed with ph_m1 */
+extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed with ph_enc_mask */
 extern WORD cm_pct;		/* D:D3AE percentage from cm_pct_calc */
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */
 extern WORD cur_mood;		/* D:D3B2 */

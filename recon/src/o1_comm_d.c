@@ -55,7 +55,7 @@ struct phrase *p;
 	struct phrase *q;
 
 	for (q = p; q && q->ph_subj == cm_subject; q = q->ph_next)
-		if ((q->ph_m1 & comm_phrase_mask) && (q->ph_m2 & cur_mood))
+		if ((q->ph_enc_mask & comm_phrase_mask) && (q->ph_mood_or_text_id & cur_mood))
 			break;
 	if (!q || q->ph_subj != cm_subject)
 		return 0;
@@ -67,7 +67,7 @@ struct phrase *alt;
 {
 	WORD n;
 
-	n = alt->ph_m2;
+	n = alt->ph_mood_or_text_id;
 	switch (comm_race_id) {
 	case 1:
 		n += 0;
@@ -112,7 +112,7 @@ struct phrase *alt;
 {
 	WORD n;
 
-	n = alt->ph_m2;
+	n = alt->ph_mood_or_text_id;
 	switch (comm_race_id) {
 	case 1:
 		n += 0;

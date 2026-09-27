@@ -19,8 +19,8 @@
 BYTE scan_target_alive = 0;
 
 extern BYTE scan_target_alive;		/* D:4B9D */
-extern BYTE cm_ann_a;		/* D:527A */
-extern BYTE cm_ann_b;		/* D:527B */
+extern BYTE comm_alien_shields_raised;		/* D:527A */
+extern BYTE comm_alien_weapons_armed;		/* D:527B */
 extern VOID tw_reset_line_count(), setshow(), tw_printf(), scrcopy(), prntat();
 extern BYTE crew_sci_skill_roll(), bridge_get_sensor_target(), enc_slot_alive();
 extern WORD enc_get_race(), enc_alien_size(), shipmass(), enc_alien_shield_class();
@@ -96,12 +96,12 @@ VOID scan_encounter_analysis()
 				tw_printf("SHIELD STATUS: unknown\n");
 			else
 				tw_printf("SHIELD CLASS: %d   STATUS: %s\n", enc_alien_shield_class(bridge_get_sensor_target()),
-				    cm_ann_a ? "RAISED" : "LOWERED");
+				    comm_alien_shields_raised ? "RAISED" : "LOWERED");
 		}
 		if (enc_get_race() == 11)
 			tw_printf("WEAPON STATUS: none apparent\n");
 		else if (crew_sci_skill_roll())
-			tw_printf("WEAPON STATUS: %s\n", cm_ann_b ? "ARMED" : "DISARMED");
+			tw_printf("WEAPON STATUS: %s\n", comm_alien_weapons_armed ? "ARMED" : "DISARMED");
 		else
 			tw_printf("WEAPON STATUS: unknown\n");
 	}

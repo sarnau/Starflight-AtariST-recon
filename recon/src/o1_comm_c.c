@@ -18,7 +18,7 @@ extern VOID cm_choose(), cm_speak(), cm_say(), cm_greet(), cm_regreet(), cm_reac
 extern VOID scrcopy(), strcpy(), strcat(), tw_redraw_buffer();
 
 extern BYTE comm_flagged_mood1_latch, comm_aliens_shielded, comm_aliens_armed, comm_alien_distress, comm_scan_announced, comm_awaiting_answer;
-extern BYTE cm_ann_a, cm_ann_b;		/* D:527A, D:527B */
+extern BYTE comm_alien_shields_raised, comm_alien_weapons_armed;		/* D:527A, D:527B */
 extern WORD comm_alien_ships;			/* D:5274 */
 extern WORD comm_asked_topic, comm_alien_line_limit, comm_time, comm_reply_deadline;
 extern BYTE *comm_question_alt;
@@ -38,17 +38,17 @@ VOID cm_announce()
 		flag = 1;
 	else
 		flag = 0;
-	if (comm_aliens_shielded && !cm_ann_a && mood != 2 && !flag && comm_race_id != 6) {
-		cm_ann_a = -1;
+	if (comm_aliens_shielded && !comm_alien_shields_raised && mood != 2 && !flag && comm_race_id != 6) {
+		comm_alien_shields_raised = -1;
 		ev = 1;
-	} else if (cm_ann_a && (mood == 2 || flag)) {
-		cm_ann_a = 0;
+	} else if (comm_alien_shields_raised && (mood == 2 || flag)) {
+		comm_alien_shields_raised = 0;
 		ev = 2;
-	} else if (comm_aliens_armed && !cm_ann_b && mood != 2 && mood != 4 && mood != 1 && !flag) {
-		cm_ann_b = -1;
+	} else if (comm_aliens_armed && !comm_alien_weapons_armed && mood != 2 && mood != 4 && mood != 1 && !flag) {
+		comm_alien_weapons_armed = -1;
 		ev = 3;
-	} else if (cm_ann_b && (flag || mood == 2 || mood == 4)) {
-		cm_ann_b = 0;
+	} else if (comm_alien_weapons_armed && (flag || mood == 2 || mood == 4)) {
+		comm_alien_weapons_armed = 0;
 		ev = 4;
 	} else if ((!rand(1500) || comm_phrase_mask == 2) && comm_alien_ships > 0 && !comm_alien_distress && cm_talkative()
 	    && comm_alien_ships < 3 && (mood == 16 || mood == 8) && !flag) {

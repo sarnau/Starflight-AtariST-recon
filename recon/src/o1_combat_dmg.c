@@ -35,7 +35,7 @@ extern WORD rand(), crew_race_stat();
 extern BYTE crew_fill_vacant_posts();
 extern BYTE *game_state_ptr();
 extern UBYTE laser_class;
-extern BYTE cm_ann_a, in_nebula;
+extern BYTE comm_alien_shields_raised, in_nebula;
 extern WORD min();
 extern VOID comm_update_mood(), setshow();
 extern BYTE enc_reduce_population();
@@ -284,8 +284,8 @@ BYTE div, slot;
 	tw_reset_line_count();
 	if (!dmg)
 		tw_printf("Alien hit, but took no damage!!\n");
-	if (dmg >= aliens[slot].al_shield || !cm_ann_a || in_nebula) {
-		if (cm_ann_a && !in_nebula) {
+	if (dmg >= aliens[slot].al_shield || !comm_alien_shields_raised || in_nebula) {
+		if (comm_alien_shields_raised && !in_nebula) {
 			dmg -= aliens[slot].al_shield;
 			aliens[slot].al_shield = 0;
 		}

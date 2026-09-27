@@ -38,29 +38,29 @@ WORD tmin[] = { 1, 50, 90, 110, 1000, 101, 100 };
 WORD tmax[] = { 50, 90, 110, 1000, 10000, 102, 101 };
 
 /* D:2A2A 7 bytes - pg_pick_a table for average zone class 5 (initial 00 07 09 0a 0b 0c 0d) */
-BYTE pick_a5[] = { 0, 7, 9, 10, 11, 12, 13 };
+BYTE plngen_hydro_hot[] = { 0, 7, 9, 10, 11, 12, 13 };
 
 /* D:2A31 7 bytes - pg_pick_a table for the other classes (initial 00 05 05 05 06 07 08) */
-BYTE pick_a7[] = { 0, 5, 5, 5, 6, 7, 8 };
+BYTE plngen_hydro_mid[] = { 0, 5, 5, 5, 6, 7, 8 };
 
 /* D:2A38 5 bytes - pg_pick_a table for average zone class 0 (initial 00 01 02 03 04) */
-BYTE pick_a0[] = { 0, 1, 2, 3, 4 };
+BYTE plngen_hydro_cold[] = { 0, 1, 2, 3, 4 };
 
 /* D:2A3D 7 bytes - pg_pick_b table for class 5 (initial 0e 15 16 0c 07 0d 00) */
-BYTE pick_b5[] = { 14, 21, 22, 12, 7, 13, 0 };
+BYTE plngen_atmos_hot[] = { 14, 21, 22, 12, 7, 13, 0 };
 
 /* D:2A44 9 bytes - pg_pick_b table for the other classes (initial 0f 10 11 0f 12 13 14 00 0f) */
-BYTE pick_b7[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
+BYTE plngen_atmos_mid[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
 
 /* D:2A4D 5 bytes - pg_pick_b table for class 0 (initial 0e 0c 07 06 00) */
-BYTE pick_b0[] = { 14, 12, 7, 6, 0 };
+BYTE plngen_atmos_cold[] = { 14, 12, 7, 6, 0 };
 
 extern struct planet *curplanet;
 extern struct star *curstar;
 
 extern WORD tmin[], tmax[];
-extern BYTE pick_a0[], pick_a5[], pick_a7[];
-extern BYTE pick_b0[], pick_b5[], pick_b7[];
+extern BYTE plngen_hydro_cold[], plngen_hydro_hot[], plngen_hydro_mid[];
+extern BYTE plngen_atmos_cold[], plngen_atmos_hot[], plngen_atmos_mid[];
 
 WORD rand2(), rand();
 WORD min(), max();
@@ -230,19 +230,19 @@ BYTE pg_zone_average()
 BYTE pg_pick_a()
 {
 	if (pg_zone_average() == 0)
-		return pick_a0[rand2(5)];
+		return plngen_hydro_cold[rand2(5)];
 	if (pg_zone_average() == 5)
-		return pick_a5[rand2(7)];
-	return pick_a7[rand2(7)];
+		return plngen_hydro_hot[rand2(7)];
+	return plngen_hydro_mid[rand2(7)];
 }
 
 BYTE pg_pick_b()
 {
 	if (pg_zone_average() == 0)
-		return pick_b0[rand2(5)];
+		return plngen_atmos_cold[rand2(5)];
 	if (pg_zone_average() == 5)
-		return pick_b5[rand2(7)];
-	return pick_b7[rand2(9)];
+		return plngen_atmos_hot[rand2(7)];
+	return plngen_atmos_mid[rand2(9)];
 }
 
 VOID pg_set_life()

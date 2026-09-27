@@ -91,7 +91,7 @@ def check(srcs, aliases):
 
     def normal(a):
         for x, y in aliases:
-            a = re.sub(re.escape(x) + r'(?![\w+])', y, a)
+            a = re.sub(r'(?<![\w.])' + re.escape(x) + r'(?![\w+])', y, a)
         return a
     named = {re.match(r'[\w.]+', x).group(0) for x, y in aliases} | {y for x, y in aliases}
     srcs = srcs or sorted(f[:-4] for f in os.listdir(BASE) if f.endswith('.asm'))

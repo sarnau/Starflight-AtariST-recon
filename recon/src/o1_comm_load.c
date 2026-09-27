@@ -15,8 +15,8 @@ extern WORD capt_slot[], comm_officer_slot;
 extern BYTE *commmem;
 
 extern BYTE shields_up, weapons_armed, cm_shield_warned, cm_weapon_warned;
-extern BYTE comm_awaiting_statement, comm_aliens_armed, comm_aliens_shielded, comm_alien_has_syllables, cm_ann_a, cm_ann_b, flag;
-extern WORD comm_time, comm_officer_race, comm_translate_skill, comm_asked_topic, cm_seen_b, crew_races;
+extern BYTE comm_awaiting_statement, comm_aliens_armed, comm_aliens_shielded, comm_alien_has_syllables, comm_alien_shields_raised, comm_alien_weapons_armed, comm_player_fired;
+extern WORD comm_time, comm_officer_race, comm_translate_skill, comm_asked_topic, comm_postures_reacted, crew_races;
 extern BYTE comm_captain_name[], comm_ship_name[], comm_alien_ship_name[], comm_alien_name[];
 extern struct commrec *comm_load_phrases();
 extern WORD enc_get_race(), timer_fires(), lib_isqrt_word();
@@ -59,8 +59,8 @@ WORD comm_load_alien()
 		}
 	} else
 		comm_set_ended(-1);
-	cm_ann_b = (x = mood == 8 || mood == 16) && comm_aliens_armed;
-	cm_ann_a = (x || mood == 4) && comm_race_id != 6 && comm_aliens_shielded;
+	comm_alien_weapons_armed = (x = mood == 8 || mood == 16) && comm_aliens_armed;
+	comm_alien_shields_raised = (x || mood == 4) && comm_race_id != 6 && comm_aliens_shielded;
 	return -1;
 }
 
@@ -71,7 +71,7 @@ WORD comm_init_player()
 	comm_officer_race = 0;
 	crew_races = 0;
 	comm_player_spoke = 0;
-	cm_bits = cm_seen_b = flag = 0;
+	cm_bits = comm_postures_reacted = comm_player_fired = 0;
 	comm_asked_topic = 0;
 	player_word = 0;
 	comm_phase = 0;

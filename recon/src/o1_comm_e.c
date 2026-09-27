@@ -134,7 +134,7 @@ VOID cm_speak()
 	if (cm_cur) {
 		x = comm_alien_speaking ? 1 : 0;
 		comm_print_speaker_header(comm_alien_speaking ? 1 : 0);
-		btx_text(x + 8, cm_cur->ph_cur->ph_m2 - 1, buf);
+		btx_text(x + 8, cm_cur->ph_cur->ph_mood_or_text_id - 1, buf);
 		cm_expand(buf);
 		comm_last_spoken_alt = cm_cur->ph_cur;
 		if (!(cm_cur->ph_cur = cm_cur->ph_cur->ph_alt))

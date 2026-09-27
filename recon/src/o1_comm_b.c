@@ -19,12 +19,12 @@ extern BYTE cm_shield_warned;	/* D:D418 */
 extern BYTE cm_weapon_warned;	/* D:D419 */
 extern BYTE shields_up;	/* D:AD21 */
 extern BYTE weapons_armed;	/* D:AD20 */
-extern WORD cm_seen_b;		/* D:5272 */
+extern WORD comm_postures_reacted;		/* D:5272 */
 extern WORD comm_asked_topic;
 extern WORD comm_alien_line_limit;
 extern BYTE comm_question_react[], comm_statement_react, comm_flagged_mood1_latch;
-extern BYTE flag;
-extern WORD cm_tbl_a[], cm_tbl_b[];	/* D:55BA, D:55CA */
+extern BYTE comm_player_fired;
+extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
 
 VOID cm_react()
 {
@@ -35,9 +35,9 @@ VOID cm_react()
 	if (!cm_weapon_warned && weapons_armed) {
 		comm_change_attitude(10);
 		cm_weapon_warned = -1;
-	} else if (comm_phase == 1 && !(player_mood & cm_seen_b) && player_mood) {
+	} else if (comm_phase == 1 && !(player_mood & comm_postures_reacted) && player_mood) {
 		comm_change_attitude(comm_posture_att_change());
-		cm_seen_b |= player_mood;
+		comm_postures_reacted |= player_mood;
 	} else if (player_word == 13) {
 		comm_change_attitude(comm_posture_att_change() / (BYTE) comm_player_spoke);
 		player_word = 0;
@@ -47,7 +47,7 @@ VOID cm_react()
 	} else if (comm_statement_react) {
 		comm_change_attitude(comm_posture_att_change());
 		comm_statement_react = 0;
-	} else if (flag && mood != 16 && attitude != 100) {
+	} else if (comm_player_fired && mood != 16 && attitude != 100) {
 		enc_stagger_alien_actions();
 		comm_change_attitude(100);
 	}
@@ -92,5 +92,5 @@ VOID cm_choose()
 			cm_pct = 70;
 	}
 	if (t >= 0)
-		cm_pct_calc(cm_tbl_a[t], cm_tbl_b[t]);
+		cm_pct_calc(comm_talk_pct_numer[t], comm_talk_pct_denom[t]);
 }

@@ -26,12 +26,12 @@
 extern struct planet *curplanet;
 /* ecology state (D:80D4..80E1, initialised data): species count, the two group counters, group sizes and numbers */
 WORD nspecies = 0;
-WORD ngroup_a = 0;
-WORD ngroup_b = 0;
-WORD gsize_a = 0;
-WORD gsize_b = 0;
-WORD gnum_b = 0;
-WORD gnum_a = 0;
+WORD eco_producer_niches = 0;
+WORD eco_consumer_niches = 0;
+WORD eco_producer_groups = 0;
+WORD eco_consumer_groups = 0;
+WORD eco_consumer_group_size = 0;
+WORD eco_producer_group_size = 0;
 
 struct zlife *creature_class_ptr();
 struct zenv *creature_class_aux_ptr();
@@ -53,8 +53,8 @@ VOID eco_reset_levels()
 		z->zl_nspec = 0;
 		z->zl_producers_left = 0;
 		z->zl_consumers_left = 0;
-		z->zl_tote = 0;
-		z->zl_totf = 0;
+		z->zl_producer_total = 0;
+		z->zl_consumer_total = 0;
 	}
 }
 
@@ -197,9 +197,9 @@ VOID eco_count_bump(id)
 BYTE id;
 {
 	if (id & 2)
-		ngroup_a++;
+		eco_producer_niches++;
 	else
-		ngroup_b++;
+		eco_consumer_niches++;
 }
 
 BYTE eco_choose_niche(mask)

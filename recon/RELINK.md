@@ -404,6 +404,22 @@ A field rename needs every `.` and `->` use renamed too: the first pass (the ide
 the `.` accesses, and the 4 modules using them failed to compile ("must be structure/union member"), which the assembly check caught. Verified: every module's
 assembly identical; relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
 
+**Vague names (done).** 31 names were real but said nothing (`cm_ann_a`, `flag`, `gnum_a`, `land_r0` .. `land_r8`, `pick_a0` ..):
+* conversation: `comm_alien_shields_raised` / `comm_alien_weapons_armed` (the "raised their shields" / "armed their weapons"
+  states the scan prints and combat uses), `comm_postures_reacted`, the talk-chance tables `comm_talk_pct_numer` / `_denom`, and
+  the global `flag` is `comm_player_fired` (renamed only in its five files: every other `flag` is a parameter or local);
+  `struct phrase`: `ph_enc_mask`, `ph_mood_or_text_id` (a mood mask on list entries, the text number on alternatives);
+* ecology: `eco_producer_groups` / `eco_consumer_groups` (the number of groups, not their size as notes/w19_data.csv says),
+  `eco_producer_group_size` / `eco_consumer_group_size` (species per group), `eco_producer_niches` / `eco_consumer_niches`,
+  `zl_producer_total` / `zl_consumer_total`;
+* landing: `land_r0` .. `land_r8` are the 3x3 view rotation (rows h / v / d for screen-horizontal, screen-vertical and depth,
+  columns x / y / z: `land_rot_hx` ..) and `land_eye_dist`;
+* planet generation: `plngen_hydro_cold` / `_mid` / `_hot` and `plngen_atmos_cold` / `_mid` / `_hot`, the hydrosphere and
+  atmosphere choices by zone class (0, 1..4, 5).
+The check found a bug in `asmcheck.py --as`: the mapping had no left boundary, so `_flag` also rewrote `_tv_unused_flag` (14
+false CODE verdicts); fixed. Verified: every module's assembly identical; relink from an empty build dir IDENTICAL;
+`verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

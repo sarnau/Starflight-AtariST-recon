@@ -15,5 +15,5 @@ VOID mourimg(mp)
 WORD *mp;
 {
 	if (gmdrawn > 0)
-		moudsp(0, mp ? mp : gmimage);
+		moudsp(0, mp ? mp : (WORD *) gmimage);
 }

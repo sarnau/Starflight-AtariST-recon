@@ -38,6 +38,7 @@ extern LONG btntime;
 extern WORD (*dlgtype[])();
 
 extern WORD dlgproc();
+VOID dlgend(), dlgeach();
 extern VOID prntat(), Error(), memset(), setshow(), Bell(), Tmouse(), moudef();
 extern WORD getmous(), kbget();
 extern BYTE kbstat();
@@ -122,13 +123,13 @@ WORD tag;
 			item++;
 			memset(item, sizeof(struct dlgitem), 0);
 			if (tag == DI_PROC)
-				item->di_proc = *((LONG *) ap)++;
+				item->di_proc = *((WORD (**)()) ap)++;
 			else {
 				item->di_proc = dlgtype[tag - 1];
 				if (tag == DI_RADIOGRP)
 					item->di_h = *ap++;
 				else if (tag == DI_KEY)
-					item->di_call = *((LONG *) ap)++;
+					item->di_call = *((WORD (**)()) ap)++;
 				else {
 					item->di_y = *ap++;
 					item->di_x = *ap++;
@@ -136,7 +137,7 @@ WORD tag;
 						item->di_h = *ap++;
 						item->di_w = *ap++;
 					} else
-						item->di_text = *((LONG *) ap)++;
+						item->di_text = *((BYTE **) ap)++;
 				}
 			}
 			break;
@@ -163,10 +164,10 @@ WORD tag;
 			item->di_30 = *ap++;
 			break;
 		case DA_CALL:
-			item->di_call = *((LONG *) ap)++;
+			item->di_call = *((WORD (**)()) ap)++;
 			break;
 		case DA_VAR:
-			item->di_var = *((LONG *) ap)++;
+			item->di_var = *((WORD **) ap)++;
 			break;
 		case DA_W:
 			item->di_w = *ap++;
@@ -178,7 +179,7 @@ WORD tag;
 			item->di_color = *ap++;
 			break;
 		case DA_TEXT:
-			item->di_text = *((LONG *) ap)++;
+			item->di_text = *((BYTE **) ap)++;
 			break;
 		case DA_POS:
 			item->di_y = *ap++;

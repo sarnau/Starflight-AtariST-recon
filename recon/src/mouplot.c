@@ -109,9 +109,9 @@ BYTE front;
 	else
 		lmask = -1;
 	if (scrback())
-		sv = front ? scrdraw : scralt;
+		sv = (WORD *) (front ? scrdraw : scralt);
 	else
-		sv = front ? scralt : scrdraw;
+		sv = (WORD *) (front ? scralt : scrdraw);
 	if (ismono) {
 		gmsvofs = y * 40 + (x >> 4);
 		sv += gmsvofs;

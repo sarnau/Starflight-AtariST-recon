@@ -68,6 +68,9 @@ WORD msg;
 union {
 	struct { WORD hi, lo; } w;
 	LONG l;
+	WORD (*proc)();
+	WORD *var;
+	BYTE *text;
 } v;
 {
 	WORD my;
@@ -139,10 +142,10 @@ union {
 		item->di_30 = v.w.hi;
 		break;
 	case DA_CALL:
-		item->di_call = v.l;
+		item->di_call = v.proc;
 		break;
 	case DA_VAR:
-		item->di_var = v.l;
+		item->di_var = v.var;
 		break;
 	case DA_W:
 		item->di_w = v.w.hi;
@@ -160,7 +163,7 @@ union {
 		}
 		break;
 	case DA_TEXT:
-		t = v.l;
+		t = v.text;
 		if (item->di_text != t) {
 			item->di_text = t;
 			item->di_flag &= ~DF_DRAWN;
@@ -183,7 +186,7 @@ union {
 		item->di_proc = dlgtype[v.w.hi - 1];
 		break;
 	case DA_PROC:
-		item->di_proc = v.l;
+		item->di_proc = v.proc;
 		break;
 	}
 	return (0);

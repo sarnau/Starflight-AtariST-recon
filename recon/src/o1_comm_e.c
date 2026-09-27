@@ -101,7 +101,7 @@ BYTE *text;
 			while (isalpha(*p) || isdigit(*p) || (*p == ',' && p > start && isdigit(p[1])))
 				p++;
 			len = p - start;
-			t = (WORD) start;
+			t = (WORD) (LONG) start;
 			if (garble) {
 				if (abs(t * len) % 250 > cm_d3b6) {
 					sum = 0;

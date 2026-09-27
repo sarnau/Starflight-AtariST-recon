@@ -347,6 +347,17 @@ register (`tst.w d0` after a `BYTE` function), which neither a narrower type nor
 Verified: every module's assembly unchanged (271 identical, 50 differ only in the order of their `public` lines); relink from an
 empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics changed only by the 52 warnings removed.
 
+**Compiler diagnostics (done, 2 left that the original has).** The last 2 errors and 16 warnings went, code unchanged:
+`dlglist.c` called `dlgend()` / `dlgeach()` before their `VOID` definitions (an implicit `int` first, then "symbol redeclared":
+forward declarations now); `dlgadd()` reads the pointers of its variadic list as what they are (`*((WORD (**)()) ap)++`,
+`*((WORD **) ap)++`, `*((BYTE **) ap)++` instead of `*((LONG *) ap)++`) and `dlgproc()`'s argument union has pointer members
+next to its `LONG`; `mouplot.c` / `mourimg.c` say `(WORD *)` for the screen pages and the saved mouse image, `scrinit.c` casts
+the Line-A stub `linea[]` to the function pointer it calls, and the two pointer-to-seed truncations of `o1_comm_e.c` /
+`o1_comm_load.c` go through `(LONG)`. Left: `mouinit.c` `kbdvbas = (LONG *) xbios(0x22)` and `scrinit.c`
+`scrdraw = (BYTE *) xbios(3)`: Aztec warns on any cast of a `LONG` call result to a pointer (tried `(LONG)`, `+ 0`, `| 0`,
+`(VOID *)`), and Omega's own source has the same two lines (`(LONG *) Kbdvbase()`, `scrdraw = Logbase()`), so the original
+build had these warnings too. All 324 other C sources compile without a diagnostic.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

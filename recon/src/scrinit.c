@@ -43,7 +43,7 @@ VOID scrinit()
 	linea[1] = 0xa000;
 	linea[2] = 0x2009;
 	linea[3] = 0x4e75;
-	lainit = linea;
+	lainit = (LONG (*)()) linea;
 	lafonts = (*lainit)();
 	xbios(0x15, 0);
 	scrrez = xbios(4);

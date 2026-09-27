@@ -53,7 +53,7 @@ WORD comm_load_alien()
 	if (comm_alien->cr_first || comm_alien->cr_text) {
 		cm_d3ff = comm_alien->cr_text ? 1 : 0;
 		if (cm_d3ff) {
-			seed = (WORD) comm_desc;
+			seed = (WORD) (LONG) comm_desc;
 			cm_babble(seed, cm_d3c9, 2, 14);
 			cm_babble(seed + 1, cm_d3ba, 2, 14);
 		}

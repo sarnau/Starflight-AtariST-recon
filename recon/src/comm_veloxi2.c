@@ -8,6 +8,13 @@
 #include "sf.h"
 #include "w11_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:26B8 189 bytes */
+BYTE *veloxi_msg_tribute = "The you aliens trespassing in ours the space. Most gracious grossness of august Queen perhaps forgiving if you are pay tribute of %d Arth energy crystals right away, by Jove. Agreeing?";
+
+/* D:2775 1 bytes - alignment */
+BYTE data_2775 = 0;
+
 extern BYTE *veloxi_msg_tribute;	/* D:26B8 */
 extern WORD comm_veloxi_tribute_answer();
 

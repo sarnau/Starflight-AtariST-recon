@@ -12,8 +12,21 @@
 #include "sf.h"
 #include "w11_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:2776 215 bytes */
+BYTE *thrynn_msg_artifact[] = {
+	"Our scannerss inndicate that you havve aboard your sship a%s %s. Thiss artifact iss of interesst to uss. We will buy itt from you for %d.%d cubic Arth unit%s of energy crysstalsss. Agreed?",
+	"",
+	"n",
+	"",
+	"s"
+};
+
+/* D:284D 1 bytes - alignment */
+BYTE data_284d = 0;
+
 extern UBYTE orbit_tries;		/* D:9324  also the index of the artifact offered */
-extern BYTE *thrynn_msg_artifact;	/* D:2776  format: article, name, price */
+extern BYTE *thrynn_msg_artifact[];	/* D:2776  format: article, name, price */
 extern BYTE *thrynn_article[];		/* D:277A  { "a", "an" } */
 extern BYTE *thrynn_price_suffix[];	/* D:2782 */
 
@@ -59,7 +72,7 @@ WORD comm_thrynn_offer_buy_artifact()
 		orbit_number = game_030fe();
 		name = game_0370c();
 		trade_pay = price = min16(max16(game_031b2() / 33, 10), cargo_free_space() + game_03158());
-		sprintf(buf, thrynn_msg_artifact, thrynn_article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
+		sprintf(buf, thrynn_msg_artifact[0], thrynn_article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
 		    thrynn_price_suffix[price > 10 ? 1 : 0]);
 		reply_no = 0;
 		reply_yes = 5;

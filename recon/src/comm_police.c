@@ -9,6 +9,10 @@
 #include "sf.h"
 #include "w11_comm.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:284E 208 bytes */
+BYTE *police_msg_assets = "All your assets at starport have been seized. Your ship will be impounded. We have remotely disabled your engines. Any attempt at resistance will be met with force. Do you agree to come along peacefully?";
+
 extern BYTE ship_engines;		/* D:A1D1  0x21d3(a4): engines */
 extern BYTE police_flag;		/* D:BC2C */
 extern WORD comm_c370;			/* D:C370 */

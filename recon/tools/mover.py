@@ -81,6 +81,7 @@ def plan():
         own = choose([(D, s) for D, s, c, t in blocks], cand, {D: ms for D, ms in d['refs'].items()}, good)
         own = [o if good(i, o) else 'ASM:none' for i, o in enumerate(own)]                  # left in the data module (compiled with +S)
         blocks, own = merge_menus(blocks, own, flags, d)
+        blocks, own = pad_holes(blocks, own)
         res[dm] = dict(externs=externs, structs=structs, blocks=blocks, owners=own, prev=d['prev'], next=d['next'], refs=d['refs'], hole=d['hole'],
                        hasblob=set(st['blobs']) - {m for m in st['blobs'] if m.startswith('data_')})
     return res
@@ -115,6 +116,21 @@ def merge_menus(blocks, own, flags, d):
         out.append(blocks[i])
         oo.append(own[i])
         i += 1
+    return out, oo
+
+
+def pad_holes(blocks, own):
+    """the byte(s) between two items of the module that belong to different owners: the odd end of the object in front, an item of its own"""
+    out, oo = [], []
+    for i, b in enumerate(blocks):
+        out.append(b)
+        oo.append(own[i])
+        if i + 1 < len(blocks):
+            end, nxt = b[0] + b[1], blocks[i + 1][0]
+            if 0 < nxt - end <= 2 and own[i] != own[i + 1]:
+                for D in range(end, nxt):
+                    out.append((D, 1, '/* D:%04X 1 bytes - alignment */' % D, 'BYTE data_%04x = %d;' % (D, ORIG[D])))
+                    oo.append(own[i])
     return out, oo
 
 
@@ -159,6 +175,7 @@ def include_end(lines):
 
 
 EXCLUDE = set()
+FIXUPS = {}
 SCALAR = {'BYTE': 1, 'UBYTE': 1, 'WORD': 2, 'UWORD': 2, 'LONG': 4, 'ULONG': 4, 'char': 1, 'int': 2, 'long': 4}
 SIGNED = ('BYTE', 'WORD', 'LONG', 'char', 'int', 'long')
 _texts = {}
@@ -279,7 +296,12 @@ def retype(D, size, comment, text, owner_src, o):
         return [(D, size, comment, text)]
     t = typed(name, D, decl, o, size)
     if t is None:
-        return [(D, size, comment, text)] if compatible(text, decl) else []
+        if compatible(text, decl):
+            return [(D, size, comment, text)]
+        if decl[1:] == (1, None, ()) and re.match(r'\s*BYTE \*%s\[\]' % re.escape(name), text.split('\n')[0]):
+            FIXUPS.setdefault(owner_src, set()).add(name)              # the workers used the first pointer of the table as a pointer variable
+            return [(D, size, comment, text)]
+        return []
     txt, total = t
     out = [(D, total, comment, txt)]
     if total < size:                                                   # the rest of the item: another variable or padding
@@ -312,6 +334,12 @@ def apply(res, only=None):
         eff = []                                                       # the owner each item ends up with
         spill = False                                                  # from the first item that cannot follow its owner's data on: all go to the module behind the gap
         for i, ((D, size, comment, text), owner0) in enumerate(zip(blocks, r['owners'])):
+            if comment.endswith('alignment */') and dec and dec[-1][0] == 'place' and dec[-1][1] == owner0:
+                q = dec[-1][3]                                         # the pad byte ends the item in front of it: same place, right behind it
+                dec[-1] = ('place', dec[-1][1], dec[-1][2], q[:4] + (q[4] + '\n\n' + comment + '\n' + text,) + q[5:])
+                eff.append(owner0)
+                dec.append(('skip',))
+                continue
             for attempt in (0, 1):
                 owner = r['next'] if spill else owner0
                 src = srcof.get(owner, '') if owner else ''
@@ -460,6 +488,7 @@ def drop_tentative(text, names):
 
 
 def write_all(res):
+    FIXUPS.clear()
     place, left = apply(res)
     alldefs = {}
     for dm, r in res.items():
@@ -474,6 +503,9 @@ def write_all(res):
         seen = {}
         moved = [m.group(1) for e in sum(sides.values(), []) for m in [re.search(r'\b(\w+)((?:\[\d*\])*)( =|;)', e[4].split('\n')[0])] if m]
         text = drop_tentative(text, moved)
+        for nm in FIXUPS.get(srcof[owner], ()):                        # `extern BYTE *x;` used as a pointer -> the table `x[]`, first element
+            text = re.sub(r'(?m)^(extern\s+BYTE\s+\*)%s;' % nm, r'\g<1>%s[];' % nm, text)
+            text = re.sub(r'(?<![\w.])%s\b(?!\s*\[)' % nm, '%s[0]' % nm, text)
         # definitions the code of the owner uses go in front of the function that uses them first (the assembler must know a
         # data label before the first reference to it)
         for e in sorted(sides.get('before-use', []), key=lambda e: e[1], reverse=True):

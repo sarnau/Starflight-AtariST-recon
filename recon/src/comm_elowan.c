@@ -36,6 +36,19 @@ VOID comm_elowan_ask_fuel_need()
 	}
 }
 
+/* data moved here from the data-only modules of the relink */
+/* D:25DD 1 bytes */
+BYTE data_25dd = 0;
+
+/* D:25DE 217 bytes */
+BYTE *elowan_fuel_msgs[] = {
+	"Scanners of ours show that thou hast 20 Arth units at least. Thy need does not seem dire. Thou would'st speak falsely and take advantage on us.",
+	"We give unto thee, friends of the Elowan, 15 Arth units of fuel."
+};
+
+/* D:26B7 1 bytes - alignment */
+BYTE data_26b7 = 0;
+
 WORD comm_elowan_fuel_answer(reply)
 WORD reply;
 {
@@ -59,7 +72,3 @@ WORD reply;
 		comm_state = 3;
 	comm_handler = 0;
 }
-
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
-/* D:25DD 1 bytes */
-BYTE data_25dd = 0;

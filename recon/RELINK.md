@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 496 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 490 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -153,18 +153,21 @@ module already says the right name and never gets an alias entry for its own fun
 caller's own forward-declaration spelling, exactly parallel to a variable's `extern` declaration. `datanames.py` additionally
 skips a canonical target that names an offset into another item (`_thrynn_msg_artifact+12`): there is no plain identifier there
 to substitute. Applied together (611 function names, 34 more data names, none of them requiring the header question above since
-none needed it), the relink stays byte-identical; `aliases.json` is down to 496 entries, essentially all of them header-declared.
+none needed it), the relink stays byte-identical; `aliases.json` was down to 496 entries, essentially all of them header-declared.
 
-Of those 496, 11 are not even header-declared — the module's own `.c` file DOES `extern` the name — but the rename is still
-skipped because the canonical spelling is already its own, unrelated identifier in that same file: renaming would collide, not
-unify. `game_vars.c` accounts for six of them (`flag_1064`/`flag_1065`/`side_panel`/`tv_inited`/`word_1068`/`word_106c` all want
-a canonical name — `heat_level`, `heat_wait`, `panel_kind`, `data_106e`, `comm_kind`, `comm_arg` — that the file already declares
-under its own steam, for what the cross-module analysis shows is genuinely the same storage; the two spellings just haven't been
-folded into one declaration by hand). The rest are one-offs: `min16 → min` (`o1_comm_d.c`, `o1_enc_d.c`), `max16 → max`
-(`save_state.c`), `racename → racename_5C6C` (`o1_dock_code.c`), `gm_loaded → arenaflag` (`o1_hyper_gm.c`). These are a manual
-cleanup, not a `dummies()`-safety question — merging the pair of declarations in each of those few files by hand and dropping
-the alias would work — just not yet done; `codenames.py --plan` / `datanames.py --plan` list them (the "target spelling already
-exists" reason).
+A handful of the 496 were not even header-declared — the module's own `.c` file DOES `extern` the name — but the rename was
+skipped because the canonical spelling was already its own, unrelated identifier in that same file: renaming would collide, not
+unify. This isn't a `dummies()`-safety question, just a manual merge of two declarations into one, not yet done automatically.
+`game_vars.c` was the biggest case: it separately defined `heat_level`, `heat_wait`, `panel_kind`, `data_106e`, `comm_kind` and
+`comm_arg`, then redundantly `extern`-declared and used the OLD guessed spellings for the very same storage in its own function
+bodies (`flag_1064`, `flag_1065`, `side_panel`, `tv_inited`, `word_1068`, `word_106c`) — self-aliasing, not a cross-module
+question. Merged by hand (dropping the redundant `extern`s, and `side_panel` → `panel_kind[0]` since `panel_kind` is declared
+`BYTE[2]` — the second byte is padding before the next item, D:1068, never referenced anywhere — while every other module's
+`extern BYTE side_panel;` only ever needed the first byte); `cargo_tv_inited`'s storage turned out to be misdocumented as
+"alignment" rather than the TV-buffers-allocated flag it actually is, fixed in the comment. Confirmed byte-identical; `aliases.json`
+is down to 490. Five one-offs of the same shape are left: `min16 → min` (`o1_comm_d.c`, `o1_enc_d.c`), `max16 → max`
+(`save_state.c`), `racename → racename_5C6C` (`o1_dock_code.c`), `gm_loaded → arenaflag` (`o1_hyper_gm.c`); `codenames.py --plan`
+/ `datanames.py --plan` list them (the "target spelling already exists" reason).
 
 **Header-declared function names (retried properly, still unsafe).** `codenames.py --auto-headers` reuses `bssnames.py`'s
 `verify_header_renames()` unchanged (it is generic over what "declared" and "canonical" mean) with the function-name equivalent

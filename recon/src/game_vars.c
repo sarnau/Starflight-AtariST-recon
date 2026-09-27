@@ -49,15 +49,9 @@ WORD comm_pending = -1;
 /* D:106C 2 bytes - argument of the comm action (menu item); w9 word_106c */
 WORD comm_arg = -1;
 
-/* D:106E 1 bytes - alignment */
+/* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free); w9 tv_inited */
 BYTE data_106e = 0;
 
-extern BYTE flag_1064;		/* D:1064 */
-extern BYTE flag_1065;		/* D:1065 */
-extern BYTE side_panel;		/* D:1066 */
-extern WORD word_1068;		/* D:1068 */
-extern WORD word_106c;		/* D:106C */
-extern BYTE tv_inited;		/* D:106E */
 extern BYTE alien_present;	/* D:9310 */
 extern BYTE byte_1313;		/* D:9311 */
 extern BYTE cur_menu;		/* D:931A */
@@ -80,13 +74,13 @@ extern BYTE *game_state_ptr();
 
 VOID sys_clear_flags_1064()
 {
-	flag_1064 = 0;
-	flag_1065 = 0;
+	heat_level = 0;
+	heat_wait = 0;
 }
 
 BYTE game_var_1066_is_zero()
 {
-	return side_panel == 0;
+	return panel_kind[0] == 0;
 }
 
 VOID bridge_set_byte_1313(v)
@@ -102,7 +96,7 @@ BYTE bridge_get_byte_1313()
 
 BYTE cargo_tv_inited()
 {
-	return tv_inited;
+	return data_106e;
 }
 
 VOID cargo_tv_init()
@@ -110,24 +104,24 @@ VOID cargo_tv_init()
 	tv_buf1 = arena_alloc(1000, "inittvinven1");
 	tv_buf2 = arena_alloc(200, "initTVinven2");
 	cargo_init_buffers(tv_buf1, 1000, tv_buf2, 200);
-	tv_inited = -1;
+	data_106e = -1;
 }
 
 VOID cargo_tv_free()
 {
 	arena_reset(tv_buf1, "finitvinven");
-	tv_inited = 0;
+	data_106e = 0;
 }
 
 VOID game_set_var_1066(v)
 BYTE v;
 {
-	side_panel = v;
+	panel_kind[0] = v;
 }
 
 BYTE game_get_var_1066()
 {
-	return side_panel;
+	return panel_kind[0];
 }
 
 VOID ui_set_list_sel(v)
@@ -229,8 +223,8 @@ VOID bridge_station_engineer()
 {
 	bridge_set_station_title("Engineer", bridge_crew_name(3));
 	bridge_set_menu(6);
-	panel_refresh = side_panel == 0;
-	side_panel = 2;
+	panel_refresh = panel_kind[0] == 0;
+	panel_kind[0] = 2;
 	ship_repair_screen();
 	panel_list_kind = 0;
 	list_sel = -1;
@@ -241,8 +235,8 @@ VOID bridge_station_engineer()
 VOID bridge_station_comm()
 {
 	bridge_set_station_title("Communications", bridge_crew_name(4));
-	word_1068 = 0;
-	word_106c = 4;
+	comm_kind = 0;
+	comm_arg = 4;
 	if (comm_fn_711c_o1())
 		bridge_set_menu(8);
 	else
@@ -253,8 +247,8 @@ VOID bridge_station_doctor()
 {
 	bridge_set_station_title("Doctor", bridge_crew_name(5));
 	bridge_set_menu(5);
-	panel_refresh = side_panel == 0;
-	side_panel = 1;
+	panel_refresh = panel_kind[0] == 0;
+	panel_kind[0] = 1;
 	ship_heal_screen();
 	panel_list_kind = 1;
 	list_sel = 0;

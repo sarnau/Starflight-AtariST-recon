@@ -17,7 +17,7 @@
  *   505E  combat_shot_explode    hit everything within 9 (full) / 15 (partial)
  *   513E  combat_shot_collide
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 extern BYTE dir_frame_tab[];
 extern VOID memset(), drawshot(), eraseshot(), ship_burn_fuel(), combat_apply_hit();
@@ -104,7 +104,7 @@ VOID combat_shot_advance()
 
 VOID enc_fn_4d6c_o1()
 {
-	aliens[cur_alien].al_time = timrd() + vtypes[aliens[cur_alien].al_type].vt_delay * 0x24;
+	aliens[cur_alien].al_time = timrd() + vtypes[aliens[cur_alien].al_type].vs_delay * 0x24;
 }
 
 VOID combat_spawn_projectile(x, y, tx, ty, owner, class)
@@ -133,7 +133,7 @@ BYTE owner, class;
 		if (owner == 1)
 			shots[i].sh_speed = shipaccel() + 6;
 		else
-			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vt_9 + 6;
+			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vs_shotspd + 6;
 		shot_count[shots[i].sh_owner]++;
 		if (i >= nshot)
 			nshot++;

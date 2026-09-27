@@ -8,7 +8,7 @@
  *   5FEC  combat_step_projectiles  move every shot, collide, delete
  *   61AA  enc_alien_face_player  set the current slot's frame from the direction to (x,y)
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 extern WORD end_code;
 extern BYTE laser_deflect, enc_hyper;
@@ -41,7 +41,7 @@ BYTE div;
 		else
 			tw_printf("Class %d Missile Hit!\n", cls);
 	} else {
-		cls = vtypes[aliens[cur_alien].al_type].vt_13;
+		cls = vtypes[aliens[cur_alien].al_type].vs_laser;
 		dmg = (60 - combat_dist_to_player(cur_alien)) * combat_laser_damage(cls) / 60 + combat_laser_damage(cls) / 2;
 		dmg = dmg / (laser_deflect ? 4 : 1);
 		dmg = max(dmg, 0);

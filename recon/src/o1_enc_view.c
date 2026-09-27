@@ -9,7 +9,7 @@
  *                                                                                              (enc_calc_zoom)
  */
 #include "sf.h"
-#include "o1_enc.h"
+#include "enc.h"
 
 extern WORD abs(), max(), min();
 

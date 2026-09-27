@@ -1,0 +1,123 @@
+/*
+ * enc.h - the encounter of overlay O1: ship slots, vessel types, encounter records and shots, and the combat globals.
+ * Layouts are recovered from the offsets the code uses.
+ *
+ * Merged from the headers of the three workers who reconstructed this code: w14 (encounter set-up and scan: w14_enc.h,
+ * notes/w14.md), w15 (AI, movement, combat: w15_enc.h) and w17 (the arena view, wrecks and salvage: o1_enc.h).  w14's
+ * struct eslot and w15's struct alien were the same ship slot, w14's struct vessel and w15's struct vtype the same vessel
+ * type record; each is one struct now, with whatever either side learned.  Two further views stay, because the code reads
+ * the same bytes through them in a way one struct cannot express: struct ship (arena[], the slots seen from D:D0AC, two
+ * bytes in) and struct vrec (a record of vessels.dat as read, whose +5 is read as a byte although +4 is a WORD).
+ */
+#ifndef ENC_H
+#define ENC_H
+#include "sf.h"
+
+struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 0 is the player, 1..nalien the aliens */
+	UBYTE al_type;		/* +00 index into the encounter's vessel type table vtypes[] */
+	BYTE al_race;		/* +01 race, from the vessel type (w14 es_01) */
+	WORD al_x;		/* +02 position */
+	WORD al_y;		/* +04 */
+	WORD al_6;		/* +06 */
+	WORD al_hp;		/* +08 hit points now; <= 0 is dead */
+	WORD al_shield;		/* +0A shield points now */
+	BYTE al_item[3];	/* +0C cargo element ids */
+	BYTE al_has[4];		/* +0F [0] has fuel, [1..3] has al_item[0..2] */
+	BYTE al_frame;		/* +13 heading / sprite frame; 8 = a static object (w14 es_flag13) */
+	LONG al_time;		/* +14 time of the next action */
+};
+
+struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[] + 2 bytes), as the arena, wreck and
+				   salvage code (w17) addresses them: every offset here is the struct alien offset - 2 */
+	WORD ar_x;		/* +00 (al_x) */
+	WORD ar_y;		/* +02 (al_y) */
+	WORD ar_04;		/* +04 (al_6) */
+	WORD ar_hp;		/* +06 hit points; 0 = wreck (al_hp) */
+	WORD ar_08;		/* +08 (al_shield) */
+	BYTE ar_kind[3];	/* +0A cargo kind of the three cargo slots, 0 = empty (al_item) */
+	UBYTE ar_cash;		/* +0D amount of the first cargo item, kind 6 (al_has[0]) */
+	UBYTE ar_qty[3];	/* +0E quantity of the three cargo slots (al_has[1..3]) */
+	BYTE ar_dir;		/* +11 heading / sprite frame (al_frame) */
+	BYTE ar_12[6];		/* +12 (al_time, and the first two bytes of the next slot) */
+};
+
+struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
+	WORD vs_size;		/* +00 */
+	WORD vs_hp;		/* +02 maximum hit points */
+	WORD vs_shield;		/* +04 maximum shield points; raised by 5 each time an alien of this type is not shot up (ai) */
+	BYTE vs_race;		/* +06 race (-> al_race) */
+	BYTE vs_type;		/* +07 vessel type (-> al_type) */
+	UBYTE vs_str;		/* +08 strength points */
+	BYTE vs_shotspd;	/* +09 shot speed */
+	BYTE vs_delay;		/* +0A action delay in 0x24 ticks */
+	BYTE vs_missile;	/* +0B vulnerable to missiles */
+	BYTE vs_0c;		/* +0C */
+	BYTE vs_laser;		/* +0D laser class */
+	BYTE vs_0e;		/* +0E weapon class used by the movement and the AI */
+	BYTE vs_fuel;		/* +0F carries fuel (-> al_has[0]) */
+	BYTE vs_item[3];	/* +10 cargo element ids (-> al_item) */
+	BYTE vs_has[3];		/* +13 carries the items (-> al_has[1..3]) */
+};
+
+struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (the same bytes as struct vessel, but
+				   read bytewise: +5 is read as a flag byte although struct vessel's +4 is a WORD) */
+	WORD vr_0, vr_2;
+	BYTE vr_4, vr_5, vr_6, vr_7;	/* +5 flags, +6 race (vs_race), +7 type (vs_type) */
+	UBYTE vr_8;		/* +08 strength (vs_str) */
+	BYTE vr_9, vr_a, vr_b, vr_c, vr_d, vr_e;	/* +0D laser class (vs_laser), +0E (vs_0e) */
+	BYTE vr_f[7];
+};
+
+struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *encinst (D:BE98) */
+	UWORD ei_flags;		/* +00 bit 15 active; bits 8..10 and 5..7 sub-cell offsets (see enc_scatter_at_star) */
+	UBYTE ei_y;		/* +02 star position */
+	UBYTE ei_x;		/* +03 star position */
+};
+
+struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entries) */
+	UWORD et_flags;		/* +00 bits 0..3 race, bit 4..7 kind flags (0x10 0x20 0x40 0x80), 0x100..0x700 size class, 0x800 */
+	UBYTE et_count;		/* +02 number of instances of this type */
+	BYTE et_3;
+};
+
+struct shot {			/* 20 bytes: one shot in flight; 20 of them (D:9DFA) */
+	WORD sh_x, sh_y;	/* +00 position */
+	WORD sh_tx, sh_ty;	/* +04 target */
+	BYTE sh_owner;		/* +08 0 alien, 1 player */
+	BYTE sh_class;		/* +09 weapon class, 0 = slot free */
+	WORD sh_sx, sh_sy;	/* +0A step per tick */
+	WORD sh_dx, sh_dy;	/* +0E start -> target */
+	WORD sh_speed;		/* +12 */
+};
+
+extern WORD end_code;		/* D:5236 non-zero: the encounter is over (5 ship destroyed, 2 crew dead) */
+extern UBYTE shot_count[];	/* D:9DF0 live shots per owner */
+extern BYTE fire_flag;		/* D:9DF2 */
+extern WORD fire_time;		/* D:9DF4 */
+extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
+extern UWORD cur_shot;		/* D:9DF8 shot being processed */
+extern struct shot shots[];	/* D:9DFA */
+extern BYTE laser_flag;		/* D:9F9E */
+extern BYTE zoom;		/* D:A130 arena zoom 1, 2 or 4 */
+extern UBYTE heading;		/* D:AD24 the player's heading 0..8 */
+extern struct alien aliens[];	/* D:D0AA the ship slots */
+extern struct ship arena[];	/* D:D0AC the same slots, two bytes in (struct ship) */
+extern struct vessel vtypes[];	/* D:D302 the vessel types of the encounter's race */
+extern WORD nalien;		/* D:D35A number of ships besides the player */
+extern BYTE ship_cloak;		/* D:D36C */
+extern BYTE cur_alien;		/* D:D36D slot the AI is working on */
+extern BYTE shot_done[];	/* D:D36E [20] shot has exploded */
+extern WORD alien_str;		/* D:D382 total strength of the aliens */
+extern BYTE al_state[];		/* D:D384 per slot: 1 fired laser (cloaked miss), 2 laser hit */
+extern WORD target_slot;	/* D:D39E slot the player has locked, 0 none */
+
+WORD abs(), max();
+extern VOID combat_spawn_projectile(), enc_alien_face_player();
+extern WORD timer_fires();
+WORD combat_dist_to_player(), combat_laser_damage(), combat_missile_damage();
+BYTE enc_slot_alive(), enc_any_alien_alive();
+BYTE combat_dir_frame();
+WORD combat_cmp_sign();
+VOID combat_delete_projectile(), combat_fn_4f66_o1(), combat_shot_advance();
+LONG timrd();
+#endif

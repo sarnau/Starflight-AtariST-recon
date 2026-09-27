@@ -15,7 +15,7 @@
  *                                                                                                            (combat_fn_1082a_o1)
  */
 #include "sf.h"
-#include "o1_enc.h"
+#include "enc.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */

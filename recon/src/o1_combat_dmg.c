@@ -12,7 +12,7 @@
  *   5926  combat_missile_damage   base damage of a missile class  (table D:524E)
  *   5942  combat_hit_alien        the player's weapon hits an alien slot
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5236 2 bytes - cleared at the end of menu_options (unknown use) */
@@ -270,7 +270,7 @@ BYTE div, slot;
 	WORD dmg;
 
 	if (div) {
-		dmg = vtypes[aliens[slot].al_type].vt_11 ? combat_missile_damage(shots[cur_shot].sh_class) / div : 0;
+		dmg = vtypes[aliens[slot].al_type].vs_missile ? combat_missile_damage(shots[cur_shot].sh_class) / div : 0;
 		tw_reset_line_count();
 		if (shots[cur_shot].sh_class == 6)
 			tw_printf("Alien hit by Plasma Bolt!\n");
@@ -298,7 +298,7 @@ BYTE div, slot;
 			setshow(0);
 			aliens[slot].al_frame = 8;
 			enc_reduce_population(1);
-			alien_str -= vtypes[aliens[slot].al_type].vt_8;
+			alien_str -= vtypes[aliens[slot].al_type].vs_str;
 			comm_update_mood();
 		}
 	} else

@@ -16,11 +16,11 @@
  *   O1:2884  enc_print_motion_detected  "Motion detected at %dX, %dY."
  */
 #include "sf.h"
-#include "w14_enc.h"
+#include "enc.h"
 
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
-extern struct eslot aliens[];		/* D:D0AA */
+extern struct alien aliens[];		/* D:D0AA */
 extern struct vessel vtypes[];		/* D:D302 */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
@@ -59,7 +59,7 @@ BYTE enc_spawn_ships()
 		s = 1;
 		n = 1;
 		for (; n <= nalien - 24 && s < 25; s++) {
-			if (aliens[s].es_hp <= 0) {
+			if (aliens[s].al_hp <= 0) {
 				enc_create_ship(s, tbl, -1);
 				n++;
 			}

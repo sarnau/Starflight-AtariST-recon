@@ -14,7 +14,7 @@
  *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter row 0x27..0x32
  */
 #include "sf.h"
-#include "w14_enc.h"
+#include "enc.h"
 
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */

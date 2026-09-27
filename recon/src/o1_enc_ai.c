@@ -8,7 +8,7 @@
  *   6A9A  combat_acquire_target  target_slot = nearest alien in the firing arc
  *   6AB0  combat_fn_6ab0_o1      random signed aim error scaled by the navigator's skill
  */
-#include "w15_enc.h"
+#include "enc.h"
 #include "comm.h"
 
 extern BYTE cm_ann_b, flag;
@@ -25,8 +25,8 @@ VOID enc_alien_ai_step()
 
 	action = -1;
 	fire_flag = (flag || fire_flag) && mood >= 8;
-	b1 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vt_14[0];
-	b2 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vt_13;
+	b1 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_0e;
+	b2 = cm_ann_b && vtypes[aliens[cur_alien].al_type].vs_laser;
 	b3 = 0;
 	b4 = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
 	b5 = aliens[cur_alien].al_time <= timrd();
@@ -67,8 +67,8 @@ VOID enc_alien_ai_all()
 	for (cur_alien = 1; cur_alien <= nalien && !end_code; cur_alien++)
 		if (enc_slot_alive(cur_alien)) {
 			enc_alien_ai_step();
-			if (aliens[cur_alien].al_shield < vtypes[aliens[cur_alien].al_type].vt_4)
-				vtypes[aliens[cur_alien].al_type].vt_4 += 5;
+			if (aliens[cur_alien].al_shield < vtypes[aliens[cur_alien].al_type].vs_shield)
+				vtypes[aliens[cur_alien].al_type].vs_shield += 5;
 		}
 	cur_alien = -1;
 }

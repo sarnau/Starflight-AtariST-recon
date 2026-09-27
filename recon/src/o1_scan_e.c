@@ -11,11 +11,11 @@
  *   O1:125C  scan_slot_energy_pct      100 * (shield + hp) / (type max shield + max hp), 0 for a slot without hit points
  */
 #include "sf.h"
-#include "w14_enc.h"
+#include "enc.h"
 #include "w14_planet.h"
 
 extern struct plrec *curplanet;		/* D:A1AC */
-extern struct eslot aliens[];		/* D:D0AA */
+extern struct alien aliens[];		/* D:D0AA */
 extern struct vessel vtypes[];		/* D:D302 */
 
 extern VOID scrcopy(), setshow(), panelfill(), fillrec(), Tdraw(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
@@ -42,7 +42,7 @@ BYTE slot;
 	UWORD size, exp;
 	WORD i, grp, tile, d;
 
-	if (aliens[bridge_get_sensor_target()].es_flag13 == 8) {
+	if (aliens[bridge_get_sensor_target()].al_frame == 8) {
 		grp = 2;
 		tile = 0x4a;
 		d = 0;
@@ -180,8 +180,8 @@ BYTE n;
 	LONG v;
 
 	v = 100;
-	v *= aliens[n].es_hp;
-	v /= vtypes[aliens[n].es_type].vs_hp;
+	v *= aliens[n].al_hp;
+	v /= vtypes[aliens[n].al_type].vs_hp;
 	return v;
 }
 
@@ -190,10 +190,10 @@ BYTE n;
 {
 	LONG v;
 
-	if (aliens[n].es_hp == 0)
+	if (aliens[n].al_hp == 0)
 		return 0;
 	v = 100;
-	v *= (LONG) aliens[n].es_shield + aliens[n].es_hp;
-	v /= (LONG) vtypes[aliens[n].es_type].vs_shield + vtypes[aliens[n].es_type].vs_hp;
+	v *= (LONG) aliens[n].al_shield + aliens[n].al_hp;
+	v /= (LONG) vtypes[aliens[n].al_type].vs_shield + vtypes[aliens[n].al_type].vs_hp;
 	return v;
 }

@@ -12,7 +12,7 @@
  *                        (want != 0: slot)                                                        (combat_find_nearest_target)
  */
 #include "sf.h"
-#include "o1_enc.h"
+#include "enc.h"
 
 extern VOID mainview_clip(), fillrec(), scrfull(), moudef(), enc2scr(), unscale(), abtwait();
 extern BYTE kbd_stat();

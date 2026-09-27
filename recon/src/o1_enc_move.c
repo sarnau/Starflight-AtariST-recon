@@ -10,7 +10,7 @@
  *   6504  enc_alien_retreat          one step away from the player
  *   6656  enc_alien_wander           random heading change and a step
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 extern WORD rand();
 
@@ -20,7 +20,7 @@ VOID combat_alien_fire_missile()
 
 	jx = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
 	jy = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
-	cls = vtypes[aliens[cur_alien].al_type].vt_14[0];
+	cls = vtypes[aliens[cur_alien].al_type].vs_0e;
 	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
 	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
 	fire_flag = -1;
@@ -53,8 +53,8 @@ VOID enc_alien_approach()
 	}
 	ox = aliens[cur_alien].al_x;
 	oy = aliens[cur_alien].al_y;
-	aliens[cur_alien].al_x += vtypes[aliens[cur_alien].al_type].vt_9 * sx;
-	aliens[cur_alien].al_y += vtypes[aliens[cur_alien].al_type].vt_9 * sy;
+	aliens[cur_alien].al_x += vtypes[aliens[cur_alien].al_type].vs_shotspd * sx;
+	aliens[cur_alien].al_y += vtypes[aliens[cur_alien].al_type].vs_shotspd * sy;
 	enc_alien_face_player(ox, oy);
 }
 
@@ -72,8 +72,8 @@ VOID enc_alien_retreat()
 		sx = 0;
 	if (ady * 3 <= adx)
 		sy = 0;
-	aliens[cur_alien].al_x -= vtypes[aliens[cur_alien].al_type].vt_9 * sx;
-	aliens[cur_alien].al_y -= vtypes[aliens[cur_alien].al_type].vt_9 * sy;
+	aliens[cur_alien].al_x -= vtypes[aliens[cur_alien].al_type].vs_shotspd * sx;
+	aliens[cur_alien].al_y -= vtypes[aliens[cur_alien].al_type].vs_shotspd * sy;
 	enc_alien_face_player(ax, ay);
 }
 

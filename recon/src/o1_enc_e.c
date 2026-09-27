@@ -12,10 +12,10 @@
  *                                  initialise communication and combat
  */
 #include "sf.h"
-#include "w14_enc.h"
+#include "enc.h"
 
 extern struct enctype enctypes[];	/* D:BDCC */
-extern struct eslot aliens[];		/* D:D0AA */
+extern struct alien aliens[];		/* D:D0AA */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD nalien;			/* D:D35A */
 extern WORD comm_d5274;		/* D:5274 */
@@ -67,26 +67,26 @@ BYTE slot;
 struct vessel *vt;
 BYTE near;
 {
-	aliens[slot].es_type = vt->vs_7;
-	aliens[slot].es_01 = vt->vs_6;
+	aliens[slot].al_type = vt->vs_type;
+	aliens[slot].al_race = vt->vs_race;
 	if (near) {
-		aliens[slot].es_x = aliens[0].es_x + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
-		aliens[slot].es_y = aliens[0].es_y + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
+		aliens[slot].al_x = aliens[0].al_x + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
+		aliens[slot].al_y = aliens[0].al_y + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
 	} else {
-		aliens[slot].es_x = rand(0x96) + aliens[0].es_x - 0x4b;
-		aliens[slot].es_y = rand(0x96) + aliens[0].es_y - 0x4b;
+		aliens[slot].al_x = rand(0x96) + aliens[0].al_x - 0x4b;
+		aliens[slot].al_y = rand(0x96) + aliens[0].al_y - 0x4b;
 	}
-	aliens[slot].es_flag13 = rand(8);
-	aliens[slot].es_hp = vt->vs_hp;
-	aliens[slot].es_shield = vt->vs_shield;
-	aliens[slot].es_item[0] = vt->vs_item[0];
-	aliens[slot].es_item[1] = vt->vs_item[1];
-	aliens[slot].es_item[2] = vt->vs_item[2];
-	aliens[slot].es_has[0] = vt->vs_f;
-	aliens[slot].es_has[1] = vt->vs_has[0];
-	aliens[slot].es_has[2] = vt->vs_has[1];
-	aliens[slot].es_has[3] = vt->vs_has[2];
-	aliens[slot].es_time = timrd() + slot * 24 + 0x48;
+	aliens[slot].al_frame = rand(8);
+	aliens[slot].al_hp = vt->vs_hp;
+	aliens[slot].al_shield = vt->vs_shield;
+	aliens[slot].al_item[0] = vt->vs_item[0];
+	aliens[slot].al_item[1] = vt->vs_item[1];
+	aliens[slot].al_item[2] = vt->vs_item[2];
+	aliens[slot].al_has[0] = vt->vs_fuel;
+	aliens[slot].al_has[1] = vt->vs_has[0];
+	aliens[slot].al_has[2] = vt->vs_has[1];
+	aliens[slot].al_has[3] = vt->vs_has[2];
+	aliens[slot].al_time = timrd() + slot * 24 + 0x48;
 }
 
 VOID enc_save_mode(m)
@@ -120,8 +120,8 @@ VOID enc_begin()
 	enc_size_class_range(&min, &max);
 	nalien = enc_ship_count();
 	comm_d5274 = nalien;
-	aliens[0].es_x = 0;
-	aliens[0].es_y = 0;
+	aliens[0].al_x = 0;
+	aliens[0].al_y = 0;
 	comm_init_encounter();
 	enc_init_combat();
 	scrcopy();

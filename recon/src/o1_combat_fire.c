@@ -11,7 +11,7 @@
  *   6DD6  enc_init_combat          set-up for a new encounter: laser deflection, cloak
  *   6E6E  enc_move_player          one drift step of the player's slot in direction 0..8, at most every 0x24 ticks
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:525C 4 bytes - enc_move_player: next allowed step */
@@ -22,7 +22,6 @@ extern UBYTE gs_missile;
 extern BYTE miss_off, laser_off;
 extern UBYTE laser_class;
 extern LONG next_move_time;
-extern BYTE heading;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
 extern WORD rand(), cargo_hold_amount(), shipaccel();

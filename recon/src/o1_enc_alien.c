@@ -12,20 +12,20 @@
  *   4928  enc_alien_shield_class  (shield + 199) / 200
  *   4952  enc_any_alien_alive     any alien slot 1..nalien alive
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 VOID enc_fn_46b0_o1()
 {
 	BYTE i;
 
 	for (i = 1; i <= nalien; i++)
-		aliens[i].al_time = timrd() + i * 0x24 + vtypes[aliens[i].al_type].vt_delay * 0x24 + 0x90;
+		aliens[i].al_time = timrd() + i * 0x24 + vtypes[aliens[i].al_type].vs_delay * 0x24 + 0x90;
 }
 
 WORD enc_alien_size(slot)
 BYTE slot;
 {
-	return vtypes[aliens[slot].al_type].vt_size;
+	return vtypes[aliens[slot].al_type].vs_size;
 }
 
 VOID scan_alien_cargo(out, slot)

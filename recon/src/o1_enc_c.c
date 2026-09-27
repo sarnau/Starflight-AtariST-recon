@@ -3,7 +3,7 @@
  *
  * Original: O01.OVL (unit O1), 0x205C..0x253E.  No strings.
  * Encounter instances: struct encinst (4 bytes; bits 8..10 = sub-cell "a", bits 5..7 = sub-cell "b" of the position inside
- * a star cell, +2/+3 the cell); see w14_enc.h and o1_enc_a.c.
+ * a star cell, +2/+3 the cell); see enc.h and o1_enc_a.c.
  *
  *   O1:205C  enc_set_move_delay     byte D:5212 counts down; no encounter moves while it is non-zero
  *   O1:206A  enc_move_and_detect    move every roaming encounter one step toward the ship (mode 0 = hyperspace map cells,
@@ -11,7 +11,7 @@
  *                                   the target position (its instance goes to enc_cur_inst)
  */
 #include "sf.h"
-#include "w14_enc.h"
+#include "enc.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5212 1 bytes */

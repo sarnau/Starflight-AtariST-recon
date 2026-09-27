@@ -8,7 +8,7 @@
  *   O1:1F18  enc_check_fixed        find a fixed encounter at the current star / orbit; "Scanners Indicate Unidentified Object!"
  */
 #include "sf.h"
-#include "w14_enc.h"
+#include "enc.h"
 
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */

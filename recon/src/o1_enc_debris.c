@@ -12,7 +12,7 @@
  *   O1:112F6  encredraw   redraw the arena: background, ships, effects, beams                          (enc_redraw)
  */
 #include "sf.h"
-#include "o1_enc.h"
+#include "enc.h"
 
 extern LONG debrisbuf;		/* D:A132 */
 extern BYTE in_nebula;		/* D:AD36 */

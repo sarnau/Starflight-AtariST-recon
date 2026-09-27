@@ -8,7 +8,7 @@
  *   7EB4  enc_load_vessel_types       vessels.dat -> up to 4 ship types (vtypes[]) for the encounter race, creates the ships
  *                                     of the alien slots, sets D:D3FE / D:D3FD flags and the alien strength D:D382
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 extern struct vrec *vbuf;
 extern BYTE comm_flag_d3fd, comm_flag_d3fe;
@@ -57,7 +57,7 @@ VOID enc_load_vessel_types()
 		Error("no ship types");
 	for (i = 0; i <= 3; i++)
 		if (recs[i % 3])
-			vtypes[i] = *(struct vtype *) recs[i % 3];
+			vtypes[i] = *(struct vessel *) recs[i % 3];
 	for (j = 0, total = 0; j < nalien; j++) {
 		pick = -1;
 		do {

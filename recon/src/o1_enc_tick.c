@@ -7,7 +7,7 @@
  *                         ticks; returns 0 when the encounter is over, -1 to go on
  *   7050  game_fn_7050_o1 dead code: put the ship at the home star, sub mode 1 (no callers)
  */
-#include "w15_enc.h"
+#include "enc.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5260 4 bytes - enc_tick timer: laser flag reset */

@@ -13,22 +13,23 @@
 #include "w11_comm.h"
 
 /* data moved here from the data-only modules of the relink */
-/* D:2776 215 bytes */
-BYTE *thrynn_msg_artifact[] = {
+/* D:2776 20 bytes (the format string, the "a"/"an" article and the "unit"/"units" plural suffix are one array in the
+ * original, not three separate ones -- what used to be called thrynn_article and thrynn_price_suffix is just the tail
+ * of it, D:277A and D:2782); the string bytes themselves (215 bytes) are pooled separately, after the code (+S) */
+struct {
+	BYTE *fmt;
+	BYTE *article[2];
+	BYTE *price_suffix[2];
+} thrynn_msg_artifact = {
 	"Our scannerss inndicate that you havve aboard your sship a%s %s. Thiss artifact iss of interesst to uss. We will buy itt from you for %d.%d cubic Arth unit%s of energy crysstalsss. Agreed?",
-	"",
-	"n",
-	"",
-	"s"
+	{ "", "n" },
+	{ "", "s" }
 };
 
 /* D:284D 1 bytes - alignment */
 BYTE data_284d = 0;
 
 extern UBYTE orbit_tries;		/* D:9324  also the index of the artifact offered */
-extern BYTE *thrynn_msg_artifact[];	/* D:2776  format: article, name, price */
-extern BYTE *thrynn_article[];		/* D:277A  { "a", "an" } */
-extern BYTE *thrynn_price_suffix[];	/* D:2782 */
 
 extern VOID cargo_select(), cargo_remove_cur();
 extern BYTE cargo_cur_type(), cargo_has_more(), cargo_cur_item(), cargo_next();
@@ -72,8 +73,8 @@ WORD comm_thrynn_offer_buy_artifact()
 		orbit_number = cargo_cur_item();
 		name = cargo_cur_name();
 		trade_pay = price = min16(max(cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
-		sprintf(buf, thrynn_msg_artifact[0], thrynn_article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
-		    thrynn_price_suffix[price > 10 ? 1 : 0]);
+		sprintf(buf, thrynn_msg_artifact.fmt, thrynn_msg_artifact.article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
+		    thrynn_msg_artifact.price_suffix[price > 10 ? 1 : 0]);
 		reply_no = 0;
 		reply_yes = 5;
 		comm_handler = comm_thrynn_artifact_answer;

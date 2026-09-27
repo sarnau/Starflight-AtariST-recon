@@ -97,7 +97,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 485 |
+| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 482 |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
 
@@ -175,8 +175,27 @@ likewise unreferenced padding — confirmed against `arena.c`'s own `extern BYTE
 local `WORD min, max, ...;` — a blind rename would have had `min(max, min - pop)` try to call its own local variable, so the
 two local `min`s were renamed to `mn` first (a variable name never affects compiled bytes) before substituting the call.
 `o1_comm_d.c`'s own local `min` lives in an unrelated function that never calls `min16`, so no collision there. Confirmed
-byte-identical; `aliases.json` is down to 485 — the same-file-declared cases are now all resolved; what is left is entirely
-header-declared names.
+byte-identical; `aliases.json` is down to 485 — the same-file-declared cases needing a plain rename are now all resolved; what
+was left was the header-declared names and the pointer-offset ones (`_thrynn_msg_artifact+12` and friends) noted above.
+
+**Pointer-offset entries (two folded into a struct, one genuinely isn't foldable).** A `+N` canonical target is a module
+under-declaring its own data: `comm_thrynn2.c` defined one 5-element `BYTE *[]` it called `thrynn_msg_artifact`, then separately
+`extern`-declared and used the tail of that same array under two more descriptive names, `thrynn_article` (`+4`) and
+`thrynn_price_suffix` (`+12`) — self-aliasing again, exactly the `game_vars.c` shape, just against array *elements* instead of
+adjacent scalars. `comm_police.c` did the same with `police_msg_code[2]` and a second name, `police_msg_ok` (`+4`), for its
+second element. Both are one file, one definer, compatible types throughout, so both fold cleanly into a tagged `struct` — a
+`BYTE *fmt; BYTE *article[2]; BYTE *price_suffix[2];` for the first (verified in isolation first: `az cc` accepts a nested
+array-in-struct initializer and lays it out flat, offset 0/4/12, exactly as hoped), `BYTE *challenge; BYTE *ok;` for the second
+— with every use of the old array-index / second-name spelling changed to the matching field. Confirmed byte-identical;
+`aliases.json` is down to 482. `o1_enc_vessels`'s `_vbuf → _vbuf+1` is a different animal and stays aliased: `_vbuf` itself is
+`o1_comm_talk.c`'s `BYTE vbuf[8]`, but the reference needing `+1` is `o1_enc_vessels.c`'s *own*, differently-typed
+`extern struct vrec *vbuf;` — a 4-byte pointer, reassigned at runtime (`vbuf = arena_alloc(...)`) — and a *third* file,
+`o1_comm_state.c`, reads/writes byte 0 of the very same storage under yet another name, `comm_ended` (a plain `BYTE`, aliased
+straight to `_vbuf`, no offset). Three files, three incompatible types, over storage `o1_comm_talk.c` doesn't even own the
+`vbuf`-pointer or `comm_ended` roles of — the original relying on `comm_ended`'s conversation-over flag and the vessels-file
+read scratch buffer never being live at once, on the ST's usual "reuse the RAM" logic. Folding that into one struct would need
+a union of incompatible types shared across three files' externs — exactly the cross-module, header-style coordination that
+`dummies()` has punished every other time it's been tried — so it is left as is.
 
 **Header-declared function names (retried properly, still unsafe).** `codenames.py --auto-headers` reuses `bssnames.py`'s
 `verify_header_renames()` unchanged (it is generic over what "declared" and "canonical" mean) with the function-name equivalent

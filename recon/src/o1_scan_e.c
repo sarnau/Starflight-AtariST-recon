@@ -15,8 +15,6 @@
 #include "w14_planet.h"
 
 extern struct plrec *curplanet;		/* D:A1AC */
-extern struct alien aliens[];		/* D:D0AA */
-extern struct vessel vtypes[];		/* D:D302 */
 
 extern VOID scrcopy(), setshow(), panelfill(), fillrec(), Tdraw(), scrflip(), sndfrq(), snd_mute_all(), scrdiss(), Tfree();
 extern VOID TLoad(), Error(), tw_printf();
@@ -24,7 +22,6 @@ extern VOID scan_split_pow10(), scan_draw_sensor_box(), scan_planet_screen(), sc
 extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
 extern WORD enc_get_race(), enc_alien_type(), enc_alien_size();
 extern BYTE *mineral_name();
-extern LONG timrd();
 extern WORD rand();
 
 BYTE *racetile[] = {

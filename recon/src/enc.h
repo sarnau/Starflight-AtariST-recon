@@ -108,7 +108,8 @@ extern BYTE ship_cloak;		/* D:D36C */
 extern BYTE cur_alien;		/* D:D36D slot the AI is working on */
 extern BYTE shot_done[];	/* D:D36E [20] shot has exploded */
 extern WORD alien_str;		/* D:D382 total strength of the aliens */
-extern BYTE al_state[];		/* D:D384 per slot: 1 fired laser (cloaked miss), 2 laser hit */
+extern BYTE al_state[];		/* D:D384 per slot: 1 fired its laser at the player, a cloaked miss (the beam is drawn jittered),
+				   2 laser hit (drawn without jitter) */
 extern WORD target_slot;	/* D:D39E slot the player has locked, 0 none */
 
 WORD abs(), max();

@@ -20,11 +20,8 @@
 
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];	/* D:BDCC */
-extern struct alien aliens[];		/* D:D0AA */
-extern struct vessel vtypes[];		/* D:D302 */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern WORD enc_cur_inst;		/* D:BE9E */
-extern WORD nalien;			/* D:D35A */
 extern WORD comm_d5274;		/* D:5274 */
 extern VOID enc_size_class_range(), enc_create_ship(), tw_reset_line_count(), tw_printf(), enc_get_flags();
 extern WORD min();

@@ -10,7 +10,6 @@
  */
 #include "enc.h"
 
-extern WORD end_code;
 extern BYTE laser_deflect, enc_hyper;
 extern BYTE gs_shield, shields_up, shield_off, in_nebula;
 extern WORD shield_energy, armor, crew_nav;
@@ -22,7 +21,6 @@ extern VOID combat_damage_hull(), combat_damage_engines(), combat_damage_sensors
 extern VOID combat_damage_missile(), combat_damage_laser(), combat_damage_crew(), combat_damage_shield();
 extern VOID combat_hit_alien();
 extern BYTE combat_shot_collide();
-extern BYTE ship_cloak;
 
 VOID combat_hit_player(div)
 BYTE div;

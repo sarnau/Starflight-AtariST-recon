@@ -16,7 +16,7 @@
 
 extern VOID mainview_clip(), fillrec(), scrfull(), moudef(), enc2scr(), unscale(), abtwait();
 extern BYTE kbd_stat();
-extern WORD keyget(), mouschk(), abs(), max(), combat_dist_to_player();
+extern WORD keyget(), mouschk();
 extern VOID cross();
 
 WORD square(n)

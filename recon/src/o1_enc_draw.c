@@ -22,9 +22,6 @@
 BYTE blinktog = -1;
 
 extern BYTE blinktog;		/* D:5E58 */
-extern BYTE ship_cloak;		/* D:D36C */
-extern BYTE al_state[];		/* D:D384  per ship: 1 = it fires at the player (jittered beam), 2 = beam without jitter */
-extern WORD target_slot;		/* D:D39E  the target slot of the player's shot */
 
 extern VOID Tblit(), scalexy(), fillrec(), drwline();
 extern WORD rand();

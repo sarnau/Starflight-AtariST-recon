@@ -15,9 +15,7 @@
 #include "enc.h"
 
 extern struct enctype enctypes[];	/* D:BDCC */
-extern struct alien aliens[];		/* D:D0AA */
 extern WORD enc_cur_type;		/* D:BE9C */
-extern WORD nalien;			/* D:D35A */
 extern WORD comm_d5274;		/* D:5274 */
 extern WORD saved_mode;			/* D:9DEE */
 extern UBYTE gs_sub;			/* D:A1CD */
@@ -25,7 +23,6 @@ extern BYTE in_nebula;			/* D:AD36 */
 extern VOID bonk(), kbtime(), scrcopy(), setshow(), scrflip(), mainview_fill(), bridgedirty_set();
 extern VOID comm_init_encounter(), enc_init_combat();
 extern WORD enc_ship_count(), rand();
-extern LONG timrd();
 
 VOID enc_size_class_range(pmin, pmax)
 WORD *pmin, *pmax;

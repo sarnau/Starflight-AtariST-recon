@@ -49,7 +49,7 @@ extern VOID grpload(), grpfree(), btx_load(), btx_release(), memmove_src2dest(),
 extern BYTE *group_get_ptr();
 extern WORD strlen();
 
-struct arec *comm_load_phrases(id, ppool)
+struct commrec *comm_load_phrases(id, ppool)
 UBYTE id;
 BYTE **ppool;
 {
@@ -59,10 +59,10 @@ BYTE **ppool;
 		UBYTE nlists;
 		BYTE b15;
 	} hdr;
-	struct arec *rec;
+	struct commrec *rec;
 	BYTE *s;
-	struct plist *lst, *prev;
-	struct psub *s2, *prevs;
+	struct phrase *lst, *prev;
+	struct phrase *s2, *prevs;
 	WORD j;
 	UBYTE k, m;
 	BYTE cur;
@@ -95,7 +95,7 @@ BYTE **ppool;
 		return 0;
 	}
 	p += len;
-	rec = (struct arec *) *ppool;
+	rec = (struct commrec *) *ppool;
 	*ppool += 0x56;
 	memset(rec, 0x56, 0);
 	memmove_src2dest(p, &hdr, 0x10);
@@ -110,48 +110,48 @@ BYTE **ppool;
 		sz = s - buf;
 		if (sz & 1)
 			sz++;
-		rec->ar_e = *ppool;
+		rec->cr_text = *ppool;
 		*ppool += sz;
-		memmove_src2dest(buf, rec->ar_e, sz);
+		memmove_src2dest(buf, rec->cr_text, sz);
 		p += sz;
 	}
 	if (hdr.nlists) {
 		k = 0;
 		prev = 0;
 		for (; k < hdr.nlists; k++) {
-			lst = (struct plist *) *ppool;
+			lst = (struct phrase *) *ppool;
 			*ppool += 0x12;
 			memset(lst, 0x12, 0);
 			memmove_src2dest(p, lst, 6);
 			p += 6;
 			if (!k)
-				rec->ar_12 = lst;
+				rec->cr_first = lst;
 			if (prev)
-				prev->pl_next = lst;
+				prev->ph_next = lst;
 			prev = lst;
-			if (lst->pl_kind != cur) {
-				cur = lst->pl_kind;
-				rec->ar_lists[cur] = lst;
+			if (lst->ph_subj != cur) {
+				cur = lst->ph_subj;
+				rec->cr_head[cur] = lst;
 			}
 			m = 0;
 			prevs = 0;
-			for (; m < lst->pl_count; m++) {
-				s2 = (struct psub *) *ppool;
+			for (; m < lst->ph_count; m++) {
+				s2 = (struct phrase *) *ppool;
 				*ppool += 10;
 				memset(s2, 10, 0);
 				if (!m) {
-					lst->pl_last = s2;
-					lst->pl_first = s2;
+					lst->ph_cur = s2;
+					lst->ph_alt = s2;
 				}
 				if (prevs)
-					prevs->ps_next = s2;
+					prevs->ph_alt = s2;
 				prevs = s2;
-				if (lst->pl_kind == 14) {
+				if (lst->ph_subj == 14) {
 					sz = 4;
 					memmove_src2dest(p, s2, sz);
 				} else {
 					sz = 1;
-					memmove_src2dest(p, &s2->ps_2, 1);
+					memmove_src2dest(p, &s2->ph_m2, 1);
 				}
 				p += sz;
 			}

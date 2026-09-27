@@ -238,10 +238,14 @@ with exactly the diagnostics it had before. 39 of 40 candidates kept; the rest b
   they already sit at D:914C, only the probe link (no `bssmaster`) puts them elsewhere. `prep.py` no longer aliases `__H*`.
 `aliases.json` is empty; the alias rewriting in stage 1 is now a no-op, kept for whatever a future change of a worker's source
 needs. The placeholders of the probe link: 439 → 398. `verify.py --all`: 325 modules, 0 mismatches; no compiler diagnostic
-changed. One inconsistency the aliases used to hide is now visible instead: some globals are declared with different struct
-types in `w15_comm.h` and `w16_comm.h` (`comm_alien`, `cm_tab`, `cm_cur`, `player_list`/`alien_list`: `struct arec`/`plist`
-there, `struct alien`/`ptab`/`phrase` here) — two workers' reconstructions of the same records. No file includes both headers,
-so it compiles and links as before; unifying those struct definitions is the natural next step.
+changed. One inconsistency the aliases used to hide came to light: `w15_comm.h` and `w16_comm.h` declared `comm_alien`,
+`cm_tab`, `cm_cur`, `player_list`, `alien_list` with different struct types — two workers' reconstructions of the same two
+records (w15: `struct arec`, `plist`, `psub`; w16: `struct alien`, `ptab`, `phrase`). Lined up by offset they agree field for
+field, so both headers now share `src/comm_rec.h`: `struct commrec` (the 0x56-byte race record) and `struct phrase` (the
+0x12-byte list entry; an alternative is the same shape cut at +09 — comm_load_phrases allocates 0x56 / 0x12 / 10 explicitly,
+no `sizeof`). Each field keeps what either side learned and the signedness its accesses compile with; w16's unused `ph_12[4]`
+(beyond the 18 bytes) is gone. All 12 globals the two headers both declare now have identical types. Byte-identical; the 15
+comm sources compile with unchanged diagnostics.
 
 ## Tools (all under `recon/tools/`)
 

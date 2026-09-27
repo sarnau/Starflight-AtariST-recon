@@ -23,7 +23,7 @@ VOID comm_update_mood()
 	WORD a, b, c, d;
 	WORD *range;
 
-	a = (attitude >= comm_alien->ar_7) + (attitude >= comm_alien->ar_8) + (attitude >= comm_alien->ar_9);
+	a = (attitude >= comm_alien->cr_mood[0]) + (attitude >= comm_alien->cr_mood[1]) + (attitude >= comm_alien->cr_mood[2]);
 	if (player_str - alien_str > 5 && a == 3)
 		b = 1;
 	else

@@ -35,13 +35,13 @@ WORD minlen, maxlen;
 	len = 0;
 	memset(dest, maxlen + 1, 0);
 	rand2seed(seed);
-	nsyl = rand2(comm_alien->al_06[0]) + 1;
-	if (!comm_alien->al_syl)
+	nsyl = rand2(comm_alien->cr_nsyl) + 1;
+	if (!comm_alien->cr_text)
 		return;
 	while (len < minlen) {
 		for (i = 0; i <= nsyl && len <= maxlen; i++, len += strlen(p)) {
 			k = rand2(32);
-			p = comm_alien->al_syl;
+			p = comm_alien->cr_text;
 			for (j = 0; j < k; j++)
 				p += strlen(p) + 1;
 			strcat(buf, p);
@@ -164,7 +164,7 @@ BYTE cm_pick_used()
 	if (cm_cur && cm_cur->ph_subj == cm_subject && cm_find(cm_cur) == cm_cur)
 		p = cm_cur;
 	else {
-		if (!(p = cm_find(cm_tab->pt_head[cm_subject]))) {
+		if (!(p = cm_find(cm_tab->cr_head[cm_subject]))) {
 			cm_cur = 0;
 			return 0;
 		}
@@ -185,7 +185,7 @@ BYTE cm_pick_used()
 		}
 		q = q->ph_next;
 		while (!(q = cm_find(q)) && !wrapped) {
-			q = cm_tab->pt_head[cm_subject];
+			q = cm_tab->cr_head[cm_subject];
 			wrapped = -1;
 		}
 		if (!q || q == p)
@@ -212,7 +212,7 @@ VOID cm_prep()
 		if (rand(101) < 20)
 			cm_bits |= 1 << cm_subject;
 	}
-	if ((1 << cm_subject) & cm_bits || !cm_tab->pt_head[cm_subject])
+	if ((1 << cm_subject) & cm_bits || !cm_tab->cr_head[cm_subject])
 		x = 1;
 	else
 		x = 0;
@@ -225,9 +225,9 @@ VOID cm_prep()
 VOID cm_pick_phrase()
 {
 	cm_cur = 0;
-	if (cm_tab->pt_x) {
+	if (cm_tab->cr_first) {
 		cm_prep();
-		if (cm_tab->pt_head[cm_subject]) {
+		if (cm_tab->cr_head[cm_subject]) {
 			if (cm_pick_used())
 				;
 		} else

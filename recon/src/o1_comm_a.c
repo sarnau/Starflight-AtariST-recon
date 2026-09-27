@@ -38,7 +38,7 @@ VOID cm_pct_calc(a, b)
 UWORD a, b;
 {
 	comm_select_alien_side();
-	cm_pct = comm_alien->al_str * a / b;
+	cm_pct = comm_alien->cr_str * a / b;
 }
 
 VOID cm_greet()
@@ -87,5 +87,5 @@ WORD cm_random_mood()
 
 WORD cm_flagged()
 {
-	return (cm_d3ac == 1 && comm_alien->al_flag) ? 1 : 0;
+	return (cm_d3ac == 1 && comm_alien->cr_flag) ? 1 : 0;
 }

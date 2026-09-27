@@ -89,7 +89,7 @@ VOID cm_timers()
 		a = 1;
 	else
 		a = 0;
-	a &= comm_alien->al_link ? 1 : 0;
+	a &= comm_alien->cr_first ? 1 : 0;
 	a |= (mood == 1) ? 1 : 0;
 	a &= (comm_d5274 > 0) ? 1 : 0;
 	b = (comm_time <= (v = timer_fires(-1)));

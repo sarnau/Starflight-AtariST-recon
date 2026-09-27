@@ -28,7 +28,7 @@ VOID comm_fn_891a_o1()
 
 BYTE comm_fn_8934_o1()
 {
-	return player_mood == 2 ? comm_alien->ar_b : player_mood == 8 ? comm_alien->ar_c : comm_alien->ar_a;
+	return player_mood == 2 ? comm_alien->cr_att[1] : player_mood == 8 ? comm_alien->cr_att[2] : comm_alien->cr_att[0];
 }
 
 VOID comm_player_say()

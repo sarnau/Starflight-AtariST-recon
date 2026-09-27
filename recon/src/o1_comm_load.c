@@ -18,7 +18,7 @@ extern BYTE shields_up, weapons_armed, cm_shield_warned, cm_weapon_warned;
 extern BYTE comm_c367, comm_flag_9faf, comm_flag_d3fd, comm_flag_d3fe, cm_d3ff, cm_ann_a, cm_ann_b, flag;
 extern WORD comm_time, cm_pct, comm_9fac, cm_d3b6, cm_bits, cm_d3a4, cm_seen_b, crew_races;
 extern BYTE cm_d3d8[], cm_d3e7[], cm_d3c9[], cm_d3ba[];
-extern struct arec *comm_load_phrases();
+extern struct commrec *comm_load_phrases();
 extern WORD enc_get_race(), timer_fires(), cargo_hold_amount(), lib_isqrt_word();
 extern BYTE *game_state_ptr();
 extern VOID comm_set_ended(), comm_change_attitude(), comm_update_mood(), comm_select_alien_side(), cm_babble();
@@ -32,14 +32,14 @@ WORD comm_load_alien()
 		Error("can't load alien stuff");
 		return 0;
 	}
-	alien_list = comm_alien->ar_12;
+	alien_list = comm_alien->cr_first;
 	alien_word = 14;
 	comm_time = timer_fires(-1);
 	comm_set_ended(0);
 	comm_c364 = 0;
 	comm_c362 = 0;
-	cm_pct = comm_alien->ar_0;
-	attitude = comm_alien->ar_4;
+	cm_pct = comm_alien->cr_str;
+	attitude = comm_alien->cr_attitude;
 	tmp = gsdata[enc_get_race() + 0x11f1];
 	if (tmp & 0x80)
 		tmp -= 0x100;
@@ -50,8 +50,8 @@ WORD comm_load_alien()
 		comm_change_attitude(10);
 	comm_update_mood();
 	comm_select_alien_side();
-	if (comm_alien->ar_12 || comm_alien->ar_e) {
-		cm_d3ff = comm_alien->ar_e ? 1 : 0;
+	if (comm_alien->cr_first || comm_alien->cr_text) {
+		cm_d3ff = comm_alien->cr_text ? 1 : 0;
 		if (cm_d3ff) {
 			seed = (WORD) comm_desc;
 			cm_babble(seed, cm_d3c9, 2, 14);
@@ -84,7 +84,7 @@ WORD comm_init_player()
 		Error("initpcomm returning FALSE");
 		return 0;
 	}
-	player_list = player_rec->ar_12;
+	player_list = player_rec->cr_first;
 	comm_flag_9faf = 0;
 	return -1;
 }

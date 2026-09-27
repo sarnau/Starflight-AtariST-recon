@@ -13,7 +13,7 @@
 
 extern BYTE cm_ann_b, flag;
 extern WORD mood;
-extern struct arec *comm_alien;
+extern struct commrec *comm_alien;
 extern WORD end_code;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
@@ -44,7 +44,7 @@ VOID enc_alien_ai_step()
 	}
 	if (mood >= 8 && ((b1 && !b7) || (b2 && !b6)))
 		action = 3;
-	if (b8 || (mood == 1 && !comm_alien->ar_5) || (comm_get_ended() && mood == 2) ||
+	if (b8 || (mood == 1 && !comm_alien->cr_flag) || (comm_get_ended() && mood == 2) ||
 	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != 15))
 		action = 2;
 	switch (action) {

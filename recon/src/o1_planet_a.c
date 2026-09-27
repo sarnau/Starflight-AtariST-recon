@@ -17,6 +17,10 @@
 #include "sf.h"
 #include "w14_planet.h"
 
+/* data moved here from the data-only modules of the relink */
+/* D:4F34 2 bytes */
+WORD fuel_tenths = 0;
+
 extern struct plrecu *curplanet;	/* D:A1AC */
 extern UBYTE star_x;			/* D:A730 */
 extern UBYTE star_y;			/* D:A731 */

@@ -15,14 +15,12 @@
  */
 #include "sf.h"
 #include "planet.h"
+#include "hyper.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init; w9 gm_loaded */
 BYTE arenaflag[2] = { 0, 0 };
 
-extern struct star *hy_stars;	/* D:D35C 270 star records of 12 bytes */
-extern BYTE *hy_neb;		/* D:D360 0x118 bytes */
-extern BYTE *hy_flux;		/* D:D364 0x100 bytes */
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
 extern BYTE ship_cloak;			/* D:D36C */
 extern WORD Fread();
@@ -39,9 +37,9 @@ BYTE hyper_gm_is_loaded()
 VOID hyper_gm_init()
 {
 	hy_stars = (struct star *) arena_alloc(0x11d8, "GMInit");
-	hy_neb = (BYTE *) hy_stars + 0xca8;
-	hy_flux = hy_neb + 0x118;
-	hyper_planets = hy_flux + 0x100;
+	hy_neb = (struct nebula *) ((BYTE *) hy_stars + 0xca8);
+	hy_flux = (struct flux *) ((BYTE *) hy_neb + 0x118);
+	hyper_planets = (BYTE *) hy_flux + 0x100;
 	fileproc(0x42, "galaxy.dat", 0, hyper_gm_read_cb);
 	arenaflag[0] = -1;
 }

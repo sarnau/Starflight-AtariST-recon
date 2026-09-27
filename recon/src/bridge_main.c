@@ -19,7 +19,7 @@ extern BYTE want_starmap;		/* D:92FC  StarMap requested */
 extern BYTE want_cargo;			/* D:1061  Cargo requested */
 extern BYTE want_options;		/* D:1063  Options requested */
 extern UBYTE gs_sub;		/* D:A1CD  ship mode (0x21cf) */
-extern UBYTE gsdata;		/* D:A1CC */
+extern UBYTE gsdata[];		/* D:A1CC */
 extern UBYTE gal_y;			/* D:A731 */
 
 extern VOID abtwait(), TLoad(), Tfree(), setshow(), dlgnew(), dlgadd(), dlgend(), DLItem(), Error();
@@ -100,7 +100,7 @@ BYTE from_planet;
 				bridge_ret = -1;
 				break;
 			case 0:
-				bridge_ret = gsdata + 7;
+				bridge_ret = gsdata[0] + 7;
 				break;
 			case 1:
 				prev = -2;

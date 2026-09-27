@@ -17,17 +17,16 @@
  *   837A  comm_can_leave      may the player break off the encounter
  */
 #include "comm.h"
+#include "bridge.h"			/* struct menu (menu_comm) */
 
-extern UBYTE gsdata[];
-extern WORD capt_slot, player_str, comm_d5274;
+extern WORD player_str, comm_d5274;
 extern BYTE comm_flag_d3fd, comm_flag_d3fe, comm_flag_bc2a, comm_flag_bc2b;
-extern UBYTE gal_x, gal_y;
 extern BYTE *commmem, *commmem2;
-extern BYTE cm_d3f6[], menu_comm[];
+extern BYTE cm_d3f6[];
+extern struct menu menu_comm;
 extern BYTE enc_row_flag_800(), enc_ship_count(), comm_load_alien(), comm_init_player();
-extern WORD enc_get_race();
 extern BYTE *arena_alloc();
-extern VOID memset(), Error(), bridge_menu_item_pair(), dlgdraw(), enc_set_alien_present(), cm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
+extern VOID memset(), bridge_menu_item_pair(), enc_set_alien_present(), cm_update(), comm_fn_891a_o1(), comm_fn_88de_o1();
 extern VOID comm_fn_7d5e_o1(), comm_fn_81ce_o1(), comm_fn_8262_o1();
 
 VOID comm_fn_812e_o1()
@@ -40,7 +39,7 @@ VOID comm_fn_812e_o1()
 			if (gsdata[i + 1])
 				s += gsdata[i] & 7;
 		for (i = 0, t = 0; i < 5; i++)
-			t += gsdata[i + capt_slot + 0x31];
+			t += gsdata[i + capt_slot[0] + 0x31];
 		s *= (t >= 1000 ? 2 : 1);
 	}
 	player_str = s;
@@ -84,7 +83,7 @@ VOID comm_reset_state()
 	comm_c362 = 0;
 	comm_d3a6 = 0;
 	comm_phase = 0;
-	bridge_menu_item_pair(menu_comm, 0, 0, -1);
+	bridge_menu_item_pair(&menu_comm, 0, 0, -1);
 	dlgdraw();
 	comm_state = 0;
 }
@@ -96,7 +95,7 @@ VOID comm_fn_8262_o1()
 	comm_c362 = 0;
 	comm_d3a6 = 0;
 	comm_phase = 0;
-	bridge_menu_item_pair(menu_comm, 0, 1, -1);
+	bridge_menu_item_pair(&menu_comm, 0, 1, -1);
 	comm_state = 0;
 }
 

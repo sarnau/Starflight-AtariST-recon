@@ -11,7 +11,7 @@
 #include "comm.h"
 
 extern UBYTE gsdata[];
-extern WORD capt_slot, crew_a41c;
+extern WORD capt_slot[], crew_a41c;
 extern BYTE *commmem;
 
 extern BYTE shields_up, weapons_armed, cm_shield_warned, cm_weapon_warned;
@@ -76,7 +76,7 @@ WORD comm_init_player()
 	player_word = 0;
 	comm_phase = 0;
 	player_mood = 0;
-	strcpy(cm_d3d8, game_state_ptr(capt_slot + 0x22));
+	strcpy(cm_d3d8, game_state_ptr(capt_slot[0] + 0x22));
 	for (i = 0; i < 6; i++)
 		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + 0x248] + 0x37];
 	strcpy(cm_d3e7, game_state_ptr(0x10));

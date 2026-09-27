@@ -3,8 +3,8 @@
  *
  * Original: O02.OVL code, O2:0xCEB8..0xD1EE (822 bytes, no strings).  The view shows a window of viewdim[viewmode] cells centred on the
  * TV position (tv_x, tv_y); viewmode 0..2 = zoom levels (15x9, 30x18, 60x36 cells of 4x8, 2x4, 1x2 pixels, cellsize[]).  The map is
- * 1152 rows high and wraps vertically.  Module data (initialised): viewdim D:911A, cellsize D:9120, win_x / win_y D:9126 / 9128 (the origin of
- * the loaded terrain window, 0x7FFF = nothing loaded); D:912A..9145 hold 14 more words of 0x7FFF that no O2 code reads.  The
+ * 1152 rows high and wraps vertically.  Module data (initialised): viewdim D:911A, cellsize D:9120, acrewin D:9126 (the origins of the terrain
+ * windows of the eight acre-cache slots, 0x7FFF = empty; slot 0 is the loaded view, the O2 code reads only that one).  The
  * initialised globals of the whole vehicle file (C6AC..F92A: injured D:910A, terrain_cost D:9118, viewdim ... box_y D:914A) are one run
  * of the data hunk in this order; the ones used by other modules (autopickup, scan_msg, box_x, box_y) are defined here so that the
  * order is kept.
@@ -28,10 +28,11 @@ extern BYTE marker_hidden;		/* D:D422 */
 
 BYTE viewdim[3][2] = { {15, 9}, {30, 18}, {60, 36} };
 BYTE cellsize[3][2] = { {4, 8}, {2, 4}, {1, 2} };
-WORD win_x = 0x7fff;
-WORD win_y = 0x7fff;
-WORD win_more[14] = { 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff, 0x7fff,
-    0x7fff, 0x7fff };
+WORD acrewin[8][2] = {		/* D:9126 origin (map cells) of the terrain window of each acre-cache slot, 0x7FFF = empty:
+				   [0] moves in steps of 0x30 (the terrain view calls it x, the acre cache y), [1] in steps of 0x18 and
+				   wraps at 0x480 map rows (the view: y, the cache: x); slot 0 is the loaded view */
+	{ 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff },
+	{ 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff } };
 BYTE autopickup = 0;			/* D:9146 auto mineral pickup engaged (used by o2_tv_pickup) */
 BYTE scan_msg = -1;			/* D:9147 show "Scanning new terrain ..." (used by o2_terr_load / o2_terr_scroll) */
 WORD box_x = -1;			/* D:9148 view cell of the cursor box drawn last, -1 = none (o2_terr_mark) */
@@ -82,8 +83,8 @@ WORD x, y;
 VOID planet_get_window_origin(px, py)
 WORD *px, *py;
 {
-	*px = win_x;
-	*py = win_y;
+	*px = acrewin[0][0];
+	*py = acrewin[0][1];
 }
 
 VOID planet_view_to_map(vx, vy, mx, my)

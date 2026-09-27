@@ -12,7 +12,8 @@
  *   C:0A3A4  bridge_end_comm                conversation over: back to encounter mode 6
  *   C:0A40E  bridge_refresh_panel_and_menu  redraw the STATUS panel unless a special panel is up, re-select the current menu
  *
- * The module defines racename[] (D:164C, 15 pointers, strings follow at D:1688), between the strings of planet_artifact_flash and
+ * The module defines racetlb[] (D:164C, 15 pointers, strings follow at D:1688; the alien tile library names -- not
+ * txtwin3.c's racename[], the race names), between the strings of planet_artifact_flash and
  * those of bridge_load_alien_race.  flash_shown (D:124C) lives in bridge_land.
  */
 #include "sf.h"
@@ -103,7 +104,7 @@ WORD mode;
 	}
 }
 
-BYTE *racename[] = {		/* D:164C */
+BYTE *racetlb[] = {		/* D:164C */
 	"VELOXI", "SPEMIN", "THRYNN", "ELOWAN", "MECHAN", "GAZURTOI", "UHLEK", "NOMAD",
 	"MYSTERIO", "ENTERPRIZE", "MINSTREL", "VPROBE", "STARPORTS", "DERELICT", "POLICE"
 };
@@ -112,7 +113,7 @@ VOID bridge_reload_alien_tiles()
 {
 	abtwait();
 	if (alien_race >= 0) {
-		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racename[alien_race], 4);
+		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racetlb[alien_race], 4);
 		Tdraw(0x1f46, 0x1f44, 4, 1);
 		TPallette(4, 0, -1, 0);
 		Tfree(4);
@@ -132,7 +133,7 @@ VOID bridge_load_alien_race()
 		gs_walk_x = -1;
 	} else if (race <= 20) {
 		gs_walk_x = race;
-		TLoad(race == 8 || race == 14 ? 'A' : 'B', racename[race], 4);
+		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], 4);
 		scrcopy();
 		setshow(0);
 		Tdraw(0x1f46, 0x1f44, 4, 1);

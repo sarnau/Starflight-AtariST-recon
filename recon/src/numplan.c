@@ -12,7 +12,7 @@
 
 extern BYTE ismono, iscolor;
 extern WORD curplan;
-extern char *drawadr;
+extern BYTE *drawadr;
 
 WORD numplan()
 {

@@ -21,7 +21,8 @@ extern BYTE cm_d3fb, comm_flag_d3fe, comm_flag_d3fd, cm_d3f8, cm_d3f9, comm_flag
 extern BYTE cm_ann_a, cm_ann_b;		/* D:527A, D:527B */
 extern WORD comm_d5274;			/* D:5274 */
 extern WORD cm_d3a4, cm_d3a8, comm_time, comm_c368;
-extern LONG cm_d414, cm_9fb4;
+extern BYTE *cm_d414;
+extern struct phrase *cm_9fb4;
 extern BYTE cm_att_shown;		/* D:56C4 */
 extern BYTE cm_ann_pre[], cm_ann_pre2[], cm_ann_post[];	/* D:56AF, D:56B9, D:56C2 */
 extern BYTE *cm_ann_txt[];		/* D:55DA */
@@ -120,7 +121,7 @@ VOID cm_timers()
 				cm_speak();
 				scrcopy();
 				if (cm_cur) {
-					cm_d414 = cm_9fb4;
+					cm_d414 = (BYTE *) cm_9fb4;
 					comm_fn_891a_o1();
 					comm_fn_88de_o1();
 					comm_flag_d3fa = -1;

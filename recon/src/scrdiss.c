@@ -9,7 +9,7 @@
  */
 #include "sf.h"
 
-extern char *scrdraw, *scralt;
+extern BYTE *scrdraw, *scralt;
 extern BYTE scrshow;
 VOID mourest(), dissolv(), moudraw();
 

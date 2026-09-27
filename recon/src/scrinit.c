@@ -24,7 +24,8 @@ BYTE data_2f9d = 0;
 WORD scrpal[16] = { 0, 1911, 305, 83, 865, 6, 839, 1792, 1856, 1889, 819, 1365, 801, 1330, 1285, 1603 };
 
 extern BYTE scrgem, scrshow, ismono, iscolor;
-extern WORD scrrez, scrpal[16], nplanes, linewds, curplan;
+extern WORD scrrez, scrpal[16], curplan;
+extern UWORD nplanes, linewds;
 extern BYTE *scrdraw, *scralt;
 extern BYTE *drawadr;
 LONG xbios();

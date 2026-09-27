@@ -13,11 +13,13 @@ not compile strictly (the compiler writes assembly after an error), so a new err
 `check` sorts every module that is not identical into:
   public-order   the same instructions and the same names, only the `public` directives in another order -- this happens when a
                  header now declares a name before the module's own declaration did; the relink has shown it never matters
+  renamed        the same instructions; the module refers to the names given with --as instead (as intended)
   CODE           the instructions differ (the first lines of the difference are shown)
+  PUBLIC         the same instructions, but the module refers to other names than before
   DIAGNOSTICS    the compiler's warnings / errors changed
 --as X=Y reads X as Y in the baseline first, for a change that makes the code refer to a symbol by another name on purpose, e.g.
 `--as _gsdata+1=_gs_sub` when a macro on gsdata[] became the field's own symbol (repeatable).  Exit status 1 if any module shows
-CODE or DIAGNOSTICS.  The baseline lives in build/asmbase (a clean relink, rm -rf build, deletes it).
+CODE, PUBLIC or DIAGNOSTICS.  The baseline lives in build/asmbase (a clean relink, rm -rf build, deletes it).
 """
 import difflib, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
@@ -91,8 +93,9 @@ def check(srcs, aliases):
         for x, y in aliases:
             a = re.sub(re.escape(x) + r'(?![\w+])', y, a)
         return a
+    named = {re.match(r'[\w.]+', x).group(0) for x, y in aliases} | {y for x, y in aliases}
     srcs = srcs or sorted(f[:-4] for f in os.listdir(BASE) if f.endswith('.asm'))
-    counts = {'identical': 0, 'public-order': 0, 'CODE': 0, 'DIAGNOSTICS': 0}
+    counts = {'identical': 0, 'public-order': 0, 'renamed': 0, 'CODE': 0, 'PUBLIC': 0, 'DIAGNOSTICS': 0}
     with ThreadPoolExecutor(8) as ex:
         for s, (a, d) in zip(srcs, ex.map(asm, srcs)):
             b = normal(open(os.path.join(BASE, s + '.asm')).read())
@@ -103,7 +106,14 @@ def check(srcs, aliases):
             if code(a) != code(b):
                 verdicts.append('CODE')
             elif a != b:
-                verdicts.append('public-order' if sorted(public(a)) == sorted(public(b)) else 'CODE')
+                changed = set(public(a)) ^ set(public(b))
+                if not changed:
+                    verdicts.append('public-order')
+                elif changed <= named:
+                    verdicts.append('renamed')
+                else:
+                    verdicts.append('PUBLIC')
+                    print('%-20s names referenced differently: %s' % (s, sorted(changed)))
             for v in verdicts or ['identical']:
                 counts[v] += 1
             if verdicts:
@@ -114,7 +124,7 @@ def check(srcs, aliases):
                     for l in list(difflib.unified_diff(code(b), code(a), lineterm='', n=1))[2:14]:
                         print('    ' + l)
     print('%d modules: %s' % (len(srcs), ', '.join('%d %s' % (n, k) for k, n in counts.items())))
-    return counts['CODE'] + counts['DIAGNOSTICS'] == 0
+    return counts['CODE'] + counts['PUBLIC'] + counts['DIAGNOSTICS'] == 0
 
 
 def main():

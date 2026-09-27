@@ -14,18 +14,18 @@
  */
 #include "sf.h"
 
-extern LONG drawadr;
+extern BYTE *drawadr;
 extern UWORD nplanes, linewds;
 extern BYTE ismono, iscolor;
 
 LONG drwaddr()
 {
-	return (drawadr & ~1);
+	return ((LONG) drawadr & ~1);
 }
 
 LONG drwbyte()
 {
-	return (drawadr);
+	return ((LONG) drawadr);
 }
 
 VOID svblk(buf, ht, wide)

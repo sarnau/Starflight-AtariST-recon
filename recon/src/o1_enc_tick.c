@@ -26,7 +26,7 @@ extern UBYTE gs_shield;
 extern WORD shield_energy;
 extern BYTE enc_hyper;
 extern LONG t_regen, t_laser, t_ai, t_shots;
-extern BYTE gal_y, gal_x, planet_orbit, gs_sub;
+extern UBYTE gal_y, gal_x, planet_orbit, gs_sub;
 extern BYTE calczoom();
 extern VOID over_set(), game_state_set_word(), encredraw(), tw_noop(), Tfree(), comm_fn_6d84_o1(), enc_alien_ai_all(), combat_step_projectiles();
 

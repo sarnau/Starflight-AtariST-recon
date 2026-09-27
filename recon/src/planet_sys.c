@@ -27,7 +27,7 @@ BYTE fuel_counter = 0;
 BYTE data_105d = 0;
 
 extern struct planet *curplanet;		/* D:A1AC */
-extern UBYTE shields_up;		/* D:AD21 */
+extern BYTE shields_up;		/* D:AD21 */
 extern BYTE fuel_counter;		/* D:105C */
 extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
 extern WORD star_word_a1b0;		/* D:A1B0 */

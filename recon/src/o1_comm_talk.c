@@ -63,9 +63,9 @@ BYTE vbuf[8] = { 0, 0, 0, 0, 0, 0, 0, 0 };
 /* D:5288 16 bytes - reply delay ranges of the moods (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
 WORD mood_range[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
 
-extern BYTE cm_d3f6, cm_d3f7, cm_d3f8, comm_flag_d3fa, comm_flag_527d, in_nebula, gs_dock;
+extern BYTE cm_d3f6[], cm_d3f7, cm_d3f8, comm_flag_d3fa, comm_flag_527d, in_nebula, gs_dock;
 extern WORD cm_d3a4, comm_d5274, game_time, enddate;
-extern UBYTE gal_x, gal_y, gsdata, gs_sub;
+extern UBYTE gal_x, gal_y, gsdata[], gs_sub;
 extern BYTE *cm_d414;
 extern BYTE comm_ship_comm_ok(), comm_fn_70b8_o1(), enc_any_alien_alive();
 extern WORD hyper_dist_from_origin(), mineral_price();
@@ -115,7 +115,7 @@ BYTE topic_result[] = { 7, 8, 10, 11, 9 };
 VOID comm_player_topic(t)
 WORD t;
 {
-	cm_d3f6 = -1;
+	cm_d3f6[0] = -1;
 	cm_d3a4 = topic_result[t];
 	player_word = 14;
 	comm_player_say();
@@ -226,7 +226,7 @@ BYTE comm_fn_766c_o1()
 
 BYTE comm_at_home()
 {
-	if (gsdata == 1 || gs_sub == 9 || gs_sub == 10)
+	if (gsdata[0] == 1 || gs_sub == 9 || gs_sub == 10)
 		return -1;
 	return 0;
 }

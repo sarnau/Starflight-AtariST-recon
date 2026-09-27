@@ -281,7 +281,7 @@ WORD item, y, x;
 VOID planet_setup_current()
 {
 	memmove_src2dest(curstar_rec, starrec, 12);
-	curstar = starrec;
-	curplanet = planrec;
+	curstar = (struct star *) starrec;
+	curplanet = (struct planet *) planrec;
 	planet_generate(planseed_x, star_word_a1b0, curplanet_rec);
 }

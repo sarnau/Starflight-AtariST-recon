@@ -9,10 +9,10 @@
  */
 #include "sf.h"
 
-extern char *scrdraw;
+extern BYTE *scrdraw;
 extern BYTE ismono, iscolor;
 extern WORD curplan;
-extern LONG drawadr;
+extern BYTE *drawadr;
 
 VOID drwmove(y, x)
 WORD y;
@@ -22,11 +22,11 @@ WORD x;
 
 	p = (LONG) scrdraw;
 	if (ismono)
-		drawadr = p + y * 80 + (x >> 3);
+		drawadr = (BYTE *) (p + y * 80 + (x >> 3));
 	else if (iscolor)
-		drawadr = p + y * 160 + ((x & ~15) >> 1) + ((x & 8) >> 3)
-			+ curplan + curplan;
+		drawadr = (BYTE *) (p + y * 160 + ((x & ~15) >> 1) + ((x & 8) >> 3)
+			+ curplan + curplan);
 	else
-		drawadr = p + y * 160 + ((x & ~15) >> 2) + ((x & 8) >> 3)
-			+ curplan + curplan;
+		drawadr = (BYTE *) (p + y * 160 + ((x & ~15) >> 2) + ((x & 8) >> 3)
+			+ curplan + curplan);
 }

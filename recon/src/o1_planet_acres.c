@@ -17,18 +17,13 @@ BYTE acreflag = 0;
 /* D:5947 1 bytes */
 BYTE data_5947 = 0;
 
-struct acreorg {
-	BYTE ao_x;
-	BYTE ao_y;
-};
-
-extern struct acreorg cellsize[];	/* D:9120  origin (cells) of each acre cache slot */
+extern BYTE cellsize[3][2];	/* D:9120  origin (cells) of each acre cache slot */
 extern BYTE acreflag;			/* D:5946  the block is allocated */
 extern BYTE viewmode;			/* D:C37E  view/zoom mode */
 extern BYTE marker_hidden;			/* D:D422 */
 extern WORD acrex, acrey;		/* D:D424, D:D426 */
-extern LONG acrecache;			/* D:C37A  the allocated block */
-extern LONG arena_alloc();
+extern BYTE *acrecache;			/* D:C37A  the allocated block */
+extern BYTE *arena_alloc();
 extern VOID arena_reset(), scalexy();
 
 WORD acresready()
@@ -40,7 +35,7 @@ VOID acresinit()
 {
 	viewmode = 0;
 	marker_hidden = 0;
-	scalexy(cellsize[viewmode].ao_x + 0x1f40, cellsize[viewmode].ao_y + 0x1f40, &acrey, &acrex);
+	scalexy(cellsize[viewmode][0] + 0x1f40, cellsize[viewmode][1] + 0x1f40, &acrey, &acrex);
 	acrey /= 4;
 	acrex /= 4;
 	acrecache = arena_alloc(0x2418, "InitAcres");

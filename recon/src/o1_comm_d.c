@@ -18,7 +18,7 @@
 extern WORD rand2(), strlen();
 extern VOID memset(), rand2seed(), strcat(), memmove_src2dest(), game_state_set_word();
 extern VOID Error();
-extern BYTE gsdata[];		/* D:A1CC game state */
+extern UBYTE gsdata[];		/* D:A1CC game state */
 extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
 
 VOID cm_babble(seed, dest, minlen, maxlen)

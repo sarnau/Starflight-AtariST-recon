@@ -1,8 +1,5 @@
 {
  "_comment": "Names defined by two different modules (the workers reused a name for different objects): the later module in link order gets a unique name. Applied to the compiler assembly of that module before it is assembled (relink.py stage 0).",
- "bridge_panel": {
-  "_racename": "_racename_panel"
- },
  "o1_sys": {
   "_sysinit": "_sysinit_o1",
   "_skycolor": "_skycolor_var"

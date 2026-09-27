@@ -22,7 +22,7 @@ extern BYTE weapons_armed;	/* D:AD20 */
 extern WORD cm_seen_b;		/* D:5272 */
 extern WORD cm_d3a4;
 extern WORD cm_d3a8;
-extern BYTE cm_d3f6, cm_d3f7, cm_d3fb;
+extern BYTE cm_d3f6[], cm_d3f7, cm_d3fb;
 extern BYTE flag;
 extern WORD cm_tbl_a[], cm_tbl_b[];	/* D:55BA, D:55CA */
 
@@ -41,9 +41,9 @@ VOID cm_react()
 	} else if (player_word == 13) {
 		comm_change_attitude(comm_fn_8934_o1() / (BYTE) comm_d3a6);
 		player_word = 0;
-	} else if (cm_d3a4 && cm_d3f6 == -1) {
+	} else if (cm_d3a4 && cm_d3f6[0] == -1) {
 		comm_change_attitude(comm_fn_8934_o1() / comm_d3a6 / 2);
-		cm_d3f6 = 0;
+		cm_d3f6[0] = 0;
 	} else if (cm_d3f7) {
 		comm_change_attitude(comm_fn_8934_o1());
 		cm_d3f7 = 0;

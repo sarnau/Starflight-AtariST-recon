@@ -18,7 +18,7 @@
 
 extern UBYTE gsdata[];	/* D:A1CC */
 extern UBYTE gs_sub;		/* D:A1CD */
-extern WORD capt_slot;		/* D:A414 = gamestate+0x248: the captain's crew record */
+extern WORD capt_slot[];		/* D:A414 = gamestate+0x248: the captain's crew record */
 
 extern VOID Error(), tw_reset_line_count(), tw_printf(), game_state_set_word(), crew_draw_vitality_panel();
 extern BYTE *game_state_ptr();
@@ -102,7 +102,7 @@ BYTE crew_fill_vacant_posts()
 		}
 		off += 2;
 	}
-	if (gsdata[capt_slot + 0x36] <= 0 && !flag)
+	if (gsdata[capt_slot[0] + 0x36] <= 0 && !flag)
 		crew_replace_officer(0, 2);
 	return flag;
 }

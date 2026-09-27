@@ -11,7 +11,8 @@
 #include "enc.h"
 
 extern BYTE laser_deflect, enc_hyper;
-extern BYTE gs_shield, shields_up, shield_off, in_nebula;
+extern UBYTE gs_shield;
+extern BYTE shields_up, shield_off, in_nebula;
 extern WORD shield_energy, armor, crew_nav;
 extern UBYTE gsdata[];
 extern WORD rand(), cargo_hold_amount(), ship_damage_percent();

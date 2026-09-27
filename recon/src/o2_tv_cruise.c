@@ -27,7 +27,7 @@ extern WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
 extern WORD cruisedir;			/* D:613C  cruise direction, -1 none */
 extern BYTE cruiseon;			/* D:613E */
 extern BYTE tvbusy;			/* D:613A */
-extern WORD capt_slot;			/* D:A414 */
+extern WORD capt_slot[];			/* D:A414 */
 extern UBYTE gs_pods;		/* D:A1DA */
 
 VOID DLItem(), dlgeach(), dlgdraw(), setshow(), scrcopy(), scrflip(), tw_printf(), prntat();
@@ -74,7 +74,7 @@ VOID tv_out_of_fuel()
 		tw_reset_line_count();
 		tw_printf("Your Terrain Vehicle has run out of\n");
 		tw_printf("fuel, Captain %s. You must walk back to your ship!\n",
-		    game_state_ptr(capt_slot + 0x22));
+		    game_state_ptr(capt_slot[0] + 0x22));
 		kbtime(15);
 		if (cruiseon)
 			DLItem(21, DM_RUN);

@@ -13,14 +13,12 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "bridge.h"			/* struct menu (menu_comm) */
 
-extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak(), scrcopy();
-extern VOID bridge_menu_item_pair(), bridge_set_menu(), comm_fn_88de_o1(), comm_fn_891a_o1();
-extern BYTE bridge_get_menu_id();
+extern VOID cm_reset(), cm_start(), cm_mood_set(), cm_pick_phrase(), cm_speak();
+extern VOID bridge_menu_item_pair(), comm_fn_88de_o1(), comm_fn_891a_o1();
 
-extern UBYTE comm_hp;	/* D:A1DB communications component hit points */
-extern BYTE menu_comm[];
-extern VOID tw_clear();
+extern struct menu menu_comm;
 
 VOID cm_say(topic)
 WORD topic;
@@ -51,7 +49,7 @@ VOID cm_greet()
 	comm_fn_88de_o1();
 	if (comm_phase != 1)
 		comm_phase = 2;
-	bridge_menu_item_pair(menu_comm, 0, 1, 0);
+	bridge_menu_item_pair(&menu_comm, 0, 1, 0);
 	if (bridge_get_menu_id() == 4)
 		bridge_set_menu(4);
 	if (comm_c364 >= 2 && comm_c364 <= 4)

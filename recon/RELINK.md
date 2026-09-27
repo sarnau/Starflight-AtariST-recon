@@ -287,6 +287,28 @@ definitions never match). After every merge: relink from an empty build director
 `--as` for a symbol that is meant to change its name), `tools/changecheck.py` (the relink plus the diagnostics of every affected
 source against HEAD) and `tools/dupdecl.py` (declarations that repeat or contradict a shared header, `--remove` for the repeats).
 
+**Cross-file type conflicts (done).** With the headers merged, 34 globals were still declared `extern` with different types in
+different files: each file compiled right on its own, the declarations contradicted each other. Each has one type now, the
+definition's or the one its best-informed users agree on; every other file was changed to it and its accesses rewritten so that
+its assembly stayed the same (`asmcheck.py`, which gained a `renamed` verdict for a symbol that is meant to change its name):
+* signedness only (`gal_x` / `gal_y`, `gs_sub`, `eng_hp`, `shields_up`, `linewds` / `nplanes` ...): the minority's uses were stores,
+  tests or already-cast reads, so only the declarations changed; `BYTE` / `char` spellings of one type were made one;
+* a scalar view of an array (`capt_slot`, `cm_d3f6`, `gsdata`): the scalar users say `x[0]`; `cargo_screen.c`'s `cargo_top[0..4]`
+  were the five coordinate words `cargo_top`, `cargo_bot`, `cargo_left`, `cargo_right`, `cargo_y3` of cargo.h and say so;
+* `LONG` for a pointer (`acrecache`, `drawadr`, `encinst`, `cm_9fb4` / `cm_d414`): the pointer type, with casts where the code does
+  integer arithmetic on the address; `arena_alloc()` / `game_state_ptr()` declared with the pointer they return (a cast of a `LONG`
+  result to a pointer costs a "ptr/int conversion" warning);
+* a byte array for a record (`curplanet`, `curstar`, `enctypes`, `hy_neb` / `hy_flux`, `menu_comm`): the struct (planet.h, enc.h,
+  hyper.h, bridge.h), with the byte arithmetic of `o1_hyper_gm.c` kept through casts;
+* two-byte / two-word views of tables defined as arrays: `cellsize` / `viewdim` are the `[3][2]` byte tables (`o1_planet_acres.c`'s
+  `struct acreorg`, `plncache.c`'s `struct dim` went), and D:9126 is one `WORD acrewin[8][2]` -- the origin of the terrain window of
+  each acre-cache slot -- instead of `win_x` / `win_y` / `win_more` in the O2 view and `struct win_x` in the acre cache (the two
+  disagree which word is x; both readings are in the comment, the step sizes agree);
+* `racename` was two tables with one name (`txtwin3.c`'s race names, `bridge_panel.c`'s alien tile library names, kept apart by
+  symbol_renames.json): the second is `racetlb` now, and its symbol_renames.json entry is gone.
+Verified: every module's assembly unchanged but for the intended renames (and `o2_terr_cell.c`'s table, now one label over the same
+16 words); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; compiler diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

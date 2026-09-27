@@ -20,7 +20,7 @@
 #include "sf.h"
 
 extern WORD tv_x, tv_y;			/* D:BEA2 BEA4 */
-extern WORD win_x, win_y;		/* D:9126 9128 */
+extern WORD acrewin[][2];		/* D:9126 9128 */
 extern BYTE scan_msg;			/* D:9147 */
 extern BYTE viewmode;			/* D:C37E */
 extern BYTE viewdim[3][2];		/* D:911A */
@@ -41,14 +41,14 @@ WORD dx, dy;
 	WORD oy;
 
 	if (dx || dy) {
-		ox = win_x;
-		oy = win_y;
-		win_x += dx * 0x30;
-		win_y += dy * 0x18;
-		if (win_y < 0)
-			win_y += 0x480;
-		if (win_y >= 0x480)
-			win_y -= 0x480;
+		ox = acrewin[0][0];
+		oy = acrewin[0][1];
+		acrewin[0][0] += dx * 0x30;
+		acrewin[0][1] += dy * 0x18;
+		if (acrewin[0][1] < 0)
+			acrewin[0][1] += 0x480;
+		if (acrewin[0][1] >= 0x480)
+			acrewin[0][1] -= 0x480;
 		if (scan_msg)
 			planet_scanning_msg();
 		if (dx) {
@@ -67,10 +67,10 @@ WORD x, y;
 	WORD sx;
 	WORD sy;
 
-	sx = cmp3(0, 0x60 - viewdim[viewmode][0], x - win_x);
+	sx = cmp3(0, 0x60 - viewdim[viewmode][0], x - acrewin[0][0]);
 	if (y < 0)
 		y += 0x480;
-	y -= win_y;
+	y -= acrewin[0][1];
 	if ((sy = -cmp3(-0x44c, 0x44c, y)) == 0)
 		sy = cmp3(0, 0x30 - viewdim[viewmode][1], y);
 	planet_scroll_window(sx, sy);

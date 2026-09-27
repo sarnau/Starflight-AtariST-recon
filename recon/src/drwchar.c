@@ -16,7 +16,7 @@
 BYTE fontext = 0;
 
 extern BYTE ismono, iscolor, scrshow, fontext;
-extern char *scrdraw;
+extern BYTE *scrdraw;
 extern char fontdat[];
 extern WORD lastclr;
 extern WORD mask0, xorv0, mask1, xorv1, mask2, xorv2, mask3, xorv3;

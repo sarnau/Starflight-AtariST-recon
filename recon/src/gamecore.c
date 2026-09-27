@@ -19,16 +19,17 @@
  * shipaccel -> shipmass is a bsr.b (same file).  The two "%3d  %3d" strings of galcoords are not merged by the compiler.
  */
 #include "gs.h"
+#include "enc.h"
 
 extern WORD curstate;		/* D:915A */
-extern LONG encinst;		/* D:BE98 */
+extern struct encinst *encinst;		/* D:BE98 */
 extern WORD enc_cur_type, enc_cur_inst;	/* D:BE9C / BE9E */
-extern BYTE enctypes[];		/* D:BDCC */
+extern struct enctype enctypes[];		/* D:BDCC */
 
 LONG game_state_get_long();
 VOID game_state_set_long(), fillrec(), prntat(), fileproc();
 WORD rand(), Fread();
-LONG game_state_ptr();
+BYTE *game_state_ptr();
 
 LONG stamp_get()
 {
@@ -98,7 +99,7 @@ WORD fh;
 {
 	if (Fread(fh, enctypes, 0xcc) != 0xcc)
 		return 0;
-	encinst = game_state_ptr(0xcf6);
+	encinst = (struct encinst *) game_state_ptr(0xcf6);
 	return -1;
 }
 

@@ -103,12 +103,14 @@ extern BYTE cur_menu;			/* D:931A current command menu id */
 extern BYTE sensor_target;		/* D:931B */
 extern BYTE fuel_out;			/* D:931C "out of fuel" reported */
 extern BYTE enc_hyper;			/* D:BEAE encounter started from hyperspace */
-extern BYTE *racename[];		/* D:164C race name table = TLB file names (defined in bridge_panel) */
-extern BYTE elevmap[];			/* D:BEB2 planet elevation map 48x24 */
+extern BYTE *racetlb[];		/* D:164C race name table = TLB file names (defined in bridge_panel) */
+extern UBYTE elevmap[];			/* D:BEB2 planet elevation map 48x24 */
 
 /* ---------------------------------------------------------------- globals: ship and galaxy (outside the saved-game block) */
 extern WORD gm_flag_beb0;		/* D:BEB0 */
-extern BYTE starrec[], planrec[], curstar_rec[], curplanet_rec[];	/* D:A17E D:A18A D:A1C0 D:A1B4 */
-extern BYTE *curstar, *curplanet;	/* D:A1A8 D:A1AC */
+extern BYTE starrec[], planrec[];	/* D:A17E D:A18A */
+extern UBYTE curstar_rec[], curplanet_rec[];	/* D:A1C0 D:A1B4 */
+extern struct star *curstar;		/* D:A1A8 */
+extern struct planet *curplanet;	/* D:A1AC */
 extern WORD star_word_a1b0, planseed_x;	/* D:A1B0 D:A1B2 */
 #endif

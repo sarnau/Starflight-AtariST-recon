@@ -12,8 +12,8 @@
  */
 #include "sf.h"
 
-extern WORD linewds;
-extern char *drawadr;
+extern UWORD linewds;
+extern BYTE *drawadr;
 VOID scalexy(), scalrel(), setplan(), drwmove(), mouhide(), moudraw(), cpyrect(), fillrec();
 
 VOID scrlrec(y1, x1, y2, x2, dy, dx, color)

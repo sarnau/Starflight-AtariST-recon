@@ -8,7 +8,7 @@
  */
 #include "sf.h"
 
-extern char *scrdraw, *scralt;
+extern BYTE *scrdraw, *scralt;
 extern WORD scrpal[];
 extern WORD scrrez;
 extern BYTE scrgem;

@@ -26,6 +26,7 @@
 
 extern WORD artifact_attr();	/* item, attribute */
 extern WORD mineral_price();	/* item, 0 (C:2914) */
+extern VOID cargo_select();
 
 BYTE cargo_cur_type()
 {

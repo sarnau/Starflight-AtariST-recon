@@ -13,6 +13,8 @@
 #include "sf.h"
 #include "bridge.h"
 
+extern VOID orbitdraw();
+
 VOID bridge_enter_system_mode(prev)
 WORD prev;
 {

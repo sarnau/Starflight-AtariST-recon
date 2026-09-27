@@ -357,6 +357,9 @@ the Line-A stub `linea[]` to the function pointer it calls, and the two pointer-
 `scrdraw = (BYTE *) xbios(3)`: Aztec warns on any cast of a `LONG` call result to a pointer (tried `(LONG)`, `+ 0`, `| 0`,
 `(VOID *)`), and Omega's own source has the same two lines (`(LONG *) Kbdvbase()`, `scrdraw = Logbase()`), so the original
 build had these warnings too. All 324 other C sources compile without a diagnostic.
+Every function a C source calls is declared in it or its headers: the last four calls without one (`orbitdraw()` in
+`bridge_enter.c`, `combat_apply_hit()` in `o1_enc_move.c` and `o1_combat_fire.c`, `cargo_select()` in `cargo_rec.c`) were
+statement calls, so the implicit `int` never reached the code; they are `extern VOID` declarations now.
 
 ## Tools (all under `recon/tools/`)
 

@@ -25,7 +25,7 @@ extern LONG next_move_time;
 extern UBYTE gsdata[];
 extern WORD crew_nav;
 extern WORD rand(), cargo_hold_amount(), shipaccel();
-extern VOID cargo_select(), ship_burn_fuel(), tw_printf(), memset(), Error();
+extern VOID cargo_select(), ship_burn_fuel(), tw_printf(), memset(), Error(), combat_apply_hit();
 extern VOID cm_announce(), cm_react();
 
 VOID combat_fire_laser()

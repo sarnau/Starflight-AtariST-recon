@@ -401,8 +401,8 @@ def locate_data(start=0xC64):
 # ------------------------------------------------------------------ symbol table order
 def symtab_names(asm):
     """names of the object's global symbol table in table order (index n of `GBLSYM n` in the obd dump; obd's own name column is
-    unreliable).  Rule found by comparing with cnm: a symbol the module DEFINES (label / global) sits where its `public`/`global`
-    declaration is, an undefined one where it is first used; implicit helpers (.mulu, .divs ...) where first used."""
+    unreliable).  Rule found by comparing with cnm (all 326 modules): a symbol the module DEFINES (label / global) sits where its
+    `public`/`global` declaration is (a data label that is used before its definition: at the first use), an undefined one where it is first used; implicit helpers (.mulu, .divs ...) where first used."""
     lines = [re.sub(r';.*$', '', l) for l in asm.splitlines()]        # hand-written assembly has comments
     decl, defined = {}, set()
     for i, l in enumerate(lines):
@@ -418,6 +418,15 @@ def symtab_names(asm):
         m = re.match(r'^([._A-Za-z][\w.]*):?\s*$', l)
         if m:
             defined.add(m.group(1))
+    sect, dlab = 'c', set()                                            # labels defined in the data segment
+    for l in lines:
+        if re.match(r'^\tdseg\b', l):
+            sect = 'd'
+        elif re.match(r'^\tcseg\b', l):
+            sect = 'c'
+        m = re.match(r'^([._A-Za-z][\w.]*):?\s*$', l)
+        if m and sect == 'd':
+            dlab.add(m.group(1))
     first = {}
     for i, l in enumerate(lines):
         if re.match(r'^\t(public|global)\t', l):
@@ -429,7 +438,7 @@ def symtab_names(asm):
     pos = {}
     for n in set(decl) | set(first):
         if n in defined and n in decl:
-            pos[n] = decl[n]
+            pos[n] = min(decl[n], first[n]) if (n in first and n in dlab) else decl[n]     # a variable that is used before its definition sits at its first use
         elif n in decl and n in first:
             pos[n] = min(decl[n], first[n])                        # undefined: at the declaration if that precedes the first use
         else:

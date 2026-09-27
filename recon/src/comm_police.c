@@ -18,7 +18,7 @@ extern BYTE police_flag;		/* D:BC2C */
 extern WORD comm_c370;			/* D:C370 */
 extern BYTE flag_ad22;			/* D:AD22 */
 extern BYTE *police_msg_assets;		/* D:284E */
-extern BYTE *police_msg_code;		/* D:2938 */
+extern BYTE *police_msg_code[];		/* D:2938 */
 extern BYTE *police_msg_ok;		/* D:293C */
 
 extern VOID game_01cac(), game_0994a(), delay_ticks2();
@@ -53,7 +53,7 @@ VOID comm_police_security_check()
 {
 	ov1_07128();
 	ov1_073a0(1);
-	ov1_097be(police_msg_code);
+	ov1_097be(police_msg_code[0]);
 	delay_ticks2(25);
 	comm_state = 2;
 	if (ov1_0dfaa()) {
@@ -68,3 +68,13 @@ VOID comm_police_security_check()
 		flag_ad22 = 0;
 	}
 }
+
+/* data moved here from the data-only modules of the relink (it follows the data of this file) */
+/* D:2938 141 bytes */
+BYTE *police_msg_code[] = {
+	"Okay, buddy. Let's see your security code.",
+	"Our apologies captain, there's been some kind of mistake. You may go. Have a safe voyage."
+};
+
+/* D:29C5 1 bytes */
+BYTE data_29c5 = 0;

@@ -372,7 +372,7 @@ def apply(res, only=None):
                         owner, src = powner, srcof[powner]
                 side = 'top' if (owner == r['next'] or owner not in r['hasblob']) else 'bottom'
                 used = any(owner in r['refs'].get(d, ()) for d in range(D2, D2 + size2))
-                if side == 'bottom' and used and not os.environ.get('MOVER_FORWARD'):
+                if side == 'bottom' and used and os.environ.get('MOVER_LEGACY'):
                     # the code of the owner uses it, so the definition has to come before the first use, but its data follows the data
                     # of the owner: only possible when nothing after that point produces data (no string literals)
                     src_text = open(os.path.join(SRC, src)).read()

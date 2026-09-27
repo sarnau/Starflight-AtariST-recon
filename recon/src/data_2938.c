@@ -6,15 +6,6 @@
 
 extern VOID comm_elowan_ask_fuel_need(), comm_elowan_msg_elan_destroyed(), comm_elowan_msg_thrynn_aboard(), comm_elowan_msg_thrynn_ally(), comm_police_security_check(), comm_police_seize_assets(), comm_thrynn_msg_elowan_aboard(), comm_thrynn_msg_elowan_ally(), comm_thrynn_offer_buy_artifact(), comm_thrynn_offer_buy_plutonium(), comm_thrynn_offer_shield_device(), comm_veloxi_ask_egg(), comm_veloxi_ask_focusing_stone(), comm_veloxi_demand_tribute();
 
-/* D:2938 141 bytes */
-BYTE *police_msg_code[] = {
-	"Okay, buddy. Let's see your security code.",
-	"Our apologies captain, there's been some kind of mistake. You may go. Have a safe voyage."
-};
-
-/* D:29C5 1 bytes */
-BYTE data_29c5 = 0;
-
 /* D:29C6 16 bytes */
 VOID (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };
 

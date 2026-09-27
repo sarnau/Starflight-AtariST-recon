@@ -11,7 +11,7 @@
  *   O0:31D4  crew_assignment_screen  the dialog; returns 8 after Quit (or when nobody is on file)  (crew_assignment_screen)
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 extern WORD pers_cur;		/* D:9DD8 */

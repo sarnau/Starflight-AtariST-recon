@@ -18,7 +18,7 @@
  * dialog kind are compiled as jump tables (word offsets in the code after the case bodies).
  */
 #include "w7_gs.h"
-#include "w7_ui.h"
+#include "dlgitem.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:0C8E 2 bytes - GAME OVER cause 1..8 (0 = none); set by over_set (C:142E) shown by menu_options */

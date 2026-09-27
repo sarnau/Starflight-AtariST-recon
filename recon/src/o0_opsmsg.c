@@ -15,7 +15,7 @@
  *   O0:0A62  ops_messages_screen         the Messages dialog: returns the chosen item                (ops_messages_screen)
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */

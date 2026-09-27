@@ -15,7 +15,7 @@
  * Selling pays price * condition / 105 (condition in percent).
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 extern BYTE shipbuying;		/* D:9DE8 */

@@ -11,7 +11,7 @@
  * (leave); training dialog: 0 skill group, 1..5 the skills, 6 Done, 7 leave, 8 Once, 9 Fully.
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 extern WORD pers_cur;		/* D:9DD8 */

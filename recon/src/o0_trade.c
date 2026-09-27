@@ -7,7 +7,7 @@
  *                                                                                      (Ghidra: trade_depot_screen_o0_119e)
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 VOID screen_title(), dlgnew(), dlgadd(), dlgdraw(), setshow(), palette_reset(), msgclose(), bank_log_transaction();

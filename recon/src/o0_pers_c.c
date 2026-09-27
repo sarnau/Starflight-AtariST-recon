@@ -14,7 +14,7 @@
  *   O0:29AC  pers_prev_train         Previous record button of the training dialog          (personnel_prev_record_train)
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 extern WORD pers_cur;		/* D:9DD8 */

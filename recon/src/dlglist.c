@@ -29,15 +29,6 @@
 #include "sf.h"
 #include "dlgitem.h"
 
-#define DI_BUTTON	1
-#define DI_RADIOGRP	2
-#define DI_RADIO	3
-#define DI_CHECK	4
-#define DI_AREA		5
-#define DI_TEXT		6
-#define DI_KEY		7
-#define DI_PROC		8
-
 extern struct dlgitem dlgitems[];
 extern struct dlgitem *dlgbase;
 extern WORD ndlg;

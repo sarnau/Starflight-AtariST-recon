@@ -9,7 +9,7 @@
  * Dialog results: 0 Buy, 1 Sell, 2 Repair, 3 Name, 4 Exit, 5 the image button (leave).  shipbuying (D:9DE8) is the chooser mode.
  */
 #include "sf.h"
-#include "w13_ui.h"
+#include "dlgitem.h"
 #include "w13_gs.h"
 
 BYTE shipbuying;		/* D:9DE8 the part chooser is in Buy mode (-1) or Sell mode (0) */

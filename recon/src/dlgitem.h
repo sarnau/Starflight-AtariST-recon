@@ -54,6 +54,16 @@
 #define DA_TYPE		43
 #define DA_PROC		44
 
+/* item tags of the dlgadd lists (dlglist.c) */
+#define DI_BUTTON	1
+#define DI_RADIOGRP	2
+#define DI_RADIO	3
+#define DI_CHECK	4
+#define DI_AREA		5
+#define DI_TEXT		6
+#define DI_KEY		7
+#define DI_PROC		8
+
 #define AM_HIT		(-DM_HIT)
 #define AM_MARK		(-DM_PRESS)
 #define AM_RUN		(-DM_RUN)

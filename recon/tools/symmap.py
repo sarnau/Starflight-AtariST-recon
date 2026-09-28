@@ -324,7 +324,7 @@ _alias = {}
 
 def apply(module, asm):
     """rename the symbols of a module's compiler assembly to the canonical names (aliases.json: modules -> {old: new}) and drop its
-    `global` declarations (the uninitialised data is declared once, in the generated bssmaster object)"""
+    extra bytes of the data layout (aliases.json: prepend / tail)"""
     if not _alias:
         p = os.path.join(OUT, 'aliases.json')
         _alias['x'] = json.load(open(p)) if os.path.exists(p) else {}
@@ -333,13 +333,6 @@ def apply(module, asm):
     if m:
         pat = re.compile(r'(?<![A-Za-z0-9_.])(' + '|'.join(re.escape(k) for k in sorted(m, key=len, reverse=True)) + r')(?![A-Za-z0-9_.])')
         asm = pat.sub(lambda x: m[x.group(1)], asm)
-    if a.get('strip_global'):
-        def strip(x):
-            n = x.group(1)
-            if len(re.findall(r'(?<![\w.])' + re.escape(n) + r'(?![\w.])', asm)) <= 1:
-                return ''                                             # declared but never used
-            return '\tdseg\n\tpublic\t%s\n\tcseg\n' % n
-        asm = re.sub(r'^\tglobal\t(_?[\w.]+),\d+\n', strip, asm, flags=re.M)
     if module in (a.get('prepend') or {}):
         byte, lab, _ = a['prepend'][module]
         asm = '\tdseg\n' + ('\tpublic\t%s\n%s:\n' % (lab, lab) if lab else '') + '\tdc.b\t%d\n\tcseg\n' % byte + asm

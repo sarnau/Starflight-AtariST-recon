@@ -17,7 +17,7 @@
 
 VOID putc_cb(), sprintf_putc();
 
-BYTE *_sbufp;
+extern BYTE *_sbufp;
 
 VOID printf(fmt)
 BYTE *fmt;

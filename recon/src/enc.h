@@ -100,7 +100,7 @@ extern struct shot shots[];	/* D:9DFA */
 extern BYTE laser_flag;		/* D:9F9E */
 extern BYTE zoom;		/* D:A130 arena zoom 1, 2 or 4 */
 extern struct alien aliens[];	/* D:D0AA the ship slots */
-extern struct ship arena[];	/* D:D0AC the same slots, two bytes in (struct ship) */
+#define arena	((struct ship *) &aliens[0].al_x)	/* D:D0AC the same slots seen two bytes in, as struct ship */
 extern struct vessel vtypes[];	/* D:D302 the vessel types of the encounter's race */
 extern WORD nalien;		/* D:D35A number of ships besides the player */
 extern BYTE ship_cloak;		/* D:D36C */

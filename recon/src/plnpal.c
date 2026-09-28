@@ -20,7 +20,7 @@
 #include "gs.h"
 
 extern BYTE paltab[];		/* D:2A66 */
-BYTE *palrow;			/* D:9330 */
+extern BYTE *palrow;			/* D:9330 */
 
 BYTE pg_mass();
 WORD pg_temperature();

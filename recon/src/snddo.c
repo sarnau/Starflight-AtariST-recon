@@ -17,9 +17,9 @@
 #include "sf.h"
 #include "sys.h"
 
-ULONG snd_size;
-char *snd_data;
-BYTE snd_period;
+extern ULONG snd_size;
+extern char *snd_data;
+extern BYTE snd_period;
 extern char sndtab[];
 
 VOID snd_playback()

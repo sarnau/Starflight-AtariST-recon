@@ -19,10 +19,10 @@
 
 LONG Random();
 
-LONG rseed;
-WORD txtclr;
-WORD txtx;
-WORD txty;
+extern LONG rseed;
+extern WORD txtclr;
+extern WORD txtx;
+extern WORD txty;
 
 VOID bonk()
 {

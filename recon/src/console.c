@@ -32,7 +32,7 @@ WORD kbhit();
 VOID tick();
 
 BYTE _ungot = 0;
-WORD _ungotc;
+extern WORD _ungotc;
 
 WORD conin()
 {

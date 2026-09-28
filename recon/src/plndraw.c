@@ -22,7 +22,7 @@
 #include "bridge.h"
 
 extern BYTE *palrow;		/* D:9330 */
-LONG curtime;			/* D:9338 */
+extern LONG curtime;			/* D:9338 */
 
 VOID frame_v();
 LONG _ldiv();

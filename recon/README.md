@@ -12,7 +12,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
 | Reconstructed modules verified against the original | **325 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`, `modules.d/w*.csv`) + 4 assembly modules via `tools/w6_asm.py`; and the whole program by the relink below |
 | Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
-| Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that own them. The uninitialised variables are still declared by one generated object (`bssmaster`, in original order) — moving that declaration into the owning sources changes the linker's allocation order and was shown unsafe |
+| Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that own them. The uninitialised variables are defined in `src/globals.c`, in memory order, linked first (the linker places them in the order their names first appear) |
 | Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table is now empty (from 1,381 entries): every function, variable and uninitialised variable is spelled canonically in the source itself (`tools/funcsweep.py`, each batch verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
@@ -89,7 +89,7 @@ differences (for example `getmous` returns `WORD`, `txtgray` is a `BYTE`) are fo
 
 One header per subsystem, in `recon/src/` (the basic types come from `recon/include/sf.h`). A function called from more than one
 module is declared once, in the header of the subsystem that defines it, and so is a global more than one module uses (an
-uninitialised one, which only the generated `bssmaster` defines, in the header of the subsystem that uses it most); a module
+uninitialised one, which `globals.c` defines, in the header of the subsystem that uses it most); a module
 includes the headers of what it uses, and declares locally only what no other module needs:
 
 | header | what it declares | users |

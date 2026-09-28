@@ -12,7 +12,7 @@
 
 extern LONG rseed;
 
-LONG rseed2;
+extern LONG rseed2;
 
 VOID rand2seed(v)
 UWORD v;

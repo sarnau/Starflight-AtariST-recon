@@ -12,7 +12,7 @@
 #include "sf.h"
 #include "sys.h"
 
-WORD nflops;
+extern WORD nflops;
 
 VOID get_nflops()
 {

@@ -14,7 +14,7 @@
 #include "sf.h"
 #include "gfx.h"
 
-WORD svtop, svlft, svbot, svrgt;
+extern WORD svtop, svlft, svbot, svrgt;
 
 VOID savrect()
 {

@@ -51,11 +51,11 @@ WORD notefrq[12] = { 478, 451, 426, 402, 379, 358, 338, 319, 301, 284, 268, 253 
 extern WORD notefrq[12];
 VOID sndwreg();
 
-BYTE snd_on;			/* enable flag */
-BYTE kclkflg;			/* key click flag */
-WORD vmode[4];			/* voice modes */
-WORD noisev;			/* voice assigned to the noise generator, -1 none */
-LONG ghz200;			/* counter at timinit */
+extern BYTE snd_on;			/* enable flag */
+extern BYTE kclkflg;			/* key click flag */
+extern WORD vmode[4];			/* voice modes */
+extern WORD noisev;			/* voice assigned to the noise generator, -1 none */
+extern LONG ghz200;			/* counter at timinit */
 
 VOID setkclk()
 {

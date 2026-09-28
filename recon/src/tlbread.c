@@ -16,8 +16,6 @@
 #include "txt.h"
 #include "gfx.h"
 
-struct tlbh tlbhdr[8];		/* D:C3D4 */
-LONG toffset[8][97];		/* D:C424 */
 
 WORD Thuffrd();
 

@@ -49,7 +49,7 @@ extern WORD msgy[5];
 extern WORD msgx[5];
 extern WORD msgclr[5];
 extern BYTE msgbeepf;
-WORD msgtile;
+extern WORD msgtile;
 
 
 VOID msgcur(g, t)

@@ -25,9 +25,9 @@ compares the linked code per module, `tools/pack.py` the packed files.
 | 1 | `relink.py build0` | every module: `cc +x3 [+S/+Q] -A`, `as` → `build/asm0`, `build/obj0` (no rewriting) |
 | 2 | `symmap.py obd`, `extract` | the relocations of every object (`obd` dump) resolved with the ORIGINAL bytes: every call / data reference of every module is paired with the place it really points to (`build/symmap/refs.json`, 15,187 references) |
 | 3 | `relink.py dummies` | a probe link with dummy definitions for everything still undefined, only to learn where the functions and the data blocks of the modules land |
-| 4 | `prep.py` | symbol aliases, `bssmaster`, gap objects, source-file groups (below) |
+| 4 | `prep.py` | symbol aliases, gap objects, source-file groups (below) |
 | 5 | `relink.py build1` | the compiler assembly with the aliases applied, assembled; the objects of a source-file group merged into one; exact data sizes patched into the object headers |
-| 6 | `relink.py link` | `ln -o STARFLT.AGO  bssmaster init syscall … +o1 <O00 modules> +o2 <O01> +o3 <O02>` with `c.lib` for the root |
+| 6 | `relink.py link` | `ln -o STARFLT.AGO  globals init syscall … +o1 <O00 modules> +o2 <O01> +o3 <O02>` with `c.lib` for the root |
 | 7 | `relink_diff.py`, `stubcmp.py`, `pack.py` | per-module comparison of the linked code, comparison of the jump table, packing into `STARFLT.AGO` + `O0n.OVL` |
 
 ## Discoveries about the original build (all verified by the identical result)
@@ -101,7 +101,7 @@ What the relink had to learn on the way (all verified by the identical result):
 
 | what | where | size |
 |---|---|---|
-| `bssmaster` | `build/gen/bssmaster.a68`: `global _name,size` for all 473 uninitialised variables (D:0x914C-0xD430) in offset order, gaps filled with `_bssf_XXXX` | 17,124 B bss |
+| `bssmaster` | nothing any more: `src/globals.c` defines the uninitialised variables (see "The uninitialised variables in C" below) | 0 |
 | aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 0 — every source says the canonical name |
 | file groups | `file_groups.json` | 24 groups |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
@@ -438,7 +438,7 @@ dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchange
 
 **Variable declarations in the headers (done).** The same for the globals: 220 were declared `extern` in more than one C source (741
 declarations). Each is declared once now: in the header that already had it, else in the header of the module that defines it,
-else -- defined only in `bssmaster` -- in the header of the subsystem whose modules use it most (a few ties set by hand: `tv_x` /
+else -- uninitialised, defined only in `bssmaster` then -- in the header of the subsystem whose modules use it most (a few ties set by hand: `tv_x` /
 `tv_y` in `tv.h`, `vblidle` in `snd.h`, `gameover` / `saveslot` / `egg_fired` in `gs.h` ...); the address comments came along.
 `end_code` and `heading` were each declared in two headers and are in one now. Moving them made three definitions meet their
 users' declarations for the first time, and they now say what the users say, with the same bytes: `comm_handler` is
@@ -477,10 +477,28 @@ of the real record packed into one number (`1812004863L` = key 'l', pad 0, state
 field by field (`{ "Land", 'l', 0, -1, bridge_cmd_land }`), and `mr_call` is `VOID (*)()`, what the commands are. The same
 bytes (the assembly spells them `dc.b` / `dc.w` instead of one `dc.l`); relink IDENTICAL.
 
+**The uninitialised variables in C (done): `globals.c` replaces `bssmaster`.** `ln` places an uninitialised global in the order
+its name first appears in the link, by a definition or a reference. Measured against the objects: defined only where they are
+used, 278 of the 474 variables would be mentioned first by a module that comes too early (at most 196 are already in memory
+order that way), so the original, too, must have defined them in memory order before any code. `src/globals.c` does: every
+uninitialised global with its declared type, in memory order, linked first (`data_modules.csv`, `sub` -2), with the bytes the
+program never names as `_pad` (alignment) / `_spare`, and the unnamed regions of the saved-game block by what gs.h says they hold
+(`gs_ship_crew`, `gs_bank_ledger`, `gs_artifact_area`, `gs_cargo_lists`, `gs_planet_evals`, `gs_encounter_area`,
+`gs_gates_phrases_notes` ...). It emits the `global` lines `bssmaster` had, in the same order and at the same addresses (checked
+before linking: no variable moved, no multi-byte one at an odd address, the end at D:D430). The 72 definitions the modules
+still had (`tlbhdr`, the `grp*` tables, the sound driver's slots ...) are `extern` now or come from their header -- the relink no
+longer rewrites a module's `global` lines into references (`strip_global` is gone from `prep.py` / `symmap.py`), and `prep.py`
+generates no `bssmaster`. Three things came out on the way: `aliens` / `arena` (D:D0AA / D:D0AC) were two symbols over one
+600-byte array of 25 slots -- `aliens[25]` is the storage and `arena` a view macro in `enc.h` (`(struct ship *) &aliens[0].al_x`,
+the same addresses, tested module by module); `struct hdr` of the song library is `struct songhdr` in `snd.h`; and two module
+"definitions" were not bss at all: `plnrand.c`'s `lseed` is `plnsite.c`'s initialised word (now `extern`), `o2_tv_util.c`'s
+`tv_unused_word` the never-referenced word at D:A138 (now in `globals.c`). Verified: every module's code identical (the `global`
+lines aside); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
-`prep.py` (aliases, `bssmaster`, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
+`prep.py` (aliases, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
 `bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `funcsweep.py` (every
 function name, `--data` every data name, verified batch by batch), `asmcheck.py` (a module's assembly against a baseline: for changes that must not change code), `changecheck.py` (relink plus the compiler diagnostics of every source the working-tree changes affect, against HEAD), `dupdecl.py` (declarations that repeat or contradict a shared header), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.

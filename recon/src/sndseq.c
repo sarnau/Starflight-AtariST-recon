@@ -39,20 +39,13 @@ struct song {
 	UWORD voiceoff[1];
 };
 
-struct hdr {
-	WORD w[4];
-	UBYTE nsongs;
-	BYTE pad;
-};
-
-struct slot sndslot[5];
-WORD cursong;
-BYTE clickon;
-LONG (*idleptr)();
+extern WORD cursong;
+extern BYTE clickon;
+extern LONG (*idleptr)();
 extern BYTE sndguard;
-BYTE *songbuf;
-struct hdr songhdr;
-UWORD songoff[1];
+extern BYTE *songbuf;
+extern struct songhdr songhdr;
+extern UWORD songoff[37];
 
 WORD tim60s();
 VOID sndnote(), snd_set_voice_mode();

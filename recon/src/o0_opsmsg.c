@@ -21,7 +21,7 @@
 #include "sys.h"
 #include "txt.h"
 
-WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
+extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
 WORD btx_size(), dlgrun();
 VOID tw_rule();

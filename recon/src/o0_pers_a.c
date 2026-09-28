@@ -16,9 +16,6 @@
 #include "port.h"
 #include "txt.h"
 
-WORD pers_cur;		/* D:9DD8 crew record shown */
-BYTE pers_wide;		/* D:9DDA panel layout: -1 Personnel screen (with race details), 0 Crew Assignment */
-WORD skillok[6];	/* D:9DDC [0] = selected skill (1..5), [1..5] = skill can still be trained */
 
 
 VOID pers_draw_frame()

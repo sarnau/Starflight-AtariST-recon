@@ -32,12 +32,10 @@
 #include "sys.h"
 #include "txt.h"
 
-BYTE *grpaddr[17];
-BYTE grpname[16][14];
-BYTE grpslot[16];
-BYTE grplru[16];
-WORD grpnum;
-BYTE *grpend;
+extern BYTE grpname[16][14];
+extern BYTE grplru[16];
+extern WORD grpnum;
+extern BYTE *grpend;
 
 VOID getfilename();
 WORD stricmp();

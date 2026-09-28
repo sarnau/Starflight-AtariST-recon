@@ -26,7 +26,6 @@
 #include "txt.h"
 
 extern BYTE pixmask[];
-WORD splitrows;
 
 VOID Trender();
 VOID Tdrawp();

@@ -55,8 +55,8 @@ struct bldg starport_bldg[] = {
 	{ -6, -32, -3, -21, "Options" }
 };
 
-WORD bldg_dwell;		/* D:9DD4 how long the hovered building's name has been shown */
-WORD bldg_hover;		/* D:9DD6 building under the pointer at the last call */
+extern WORD bldg_dwell;		/* D:9DD4 how long the hovered building's name has been shown */
+extern WORD bldg_hover;		/* D:9DD6 building under the pointer at the last call */
 
 WORD personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
 WORD bank_screen(), ops_screen(), dock_docking_bay_screen(), starport_concourse();

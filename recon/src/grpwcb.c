@@ -15,7 +15,7 @@
 #include "sys.h"
 #include "txt.h"
 
-WORD wrslot;
+extern WORD wrslot;
 
 
 BYTE grpwcb(fh)

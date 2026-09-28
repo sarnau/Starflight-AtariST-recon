@@ -47,13 +47,12 @@ WORD rgtmask[] = {
 	0xffff, 0xfffe, 0xfffc, 0xfff8, 0xfff0, 0xffe0, 0xffc0, 0xff80,
 	0xff00, 0xfe00, 0xfc00, 0xf800, 0xf000, 0xe000, 0xc000, 0x8000
 };
-WORD tcurgrp;
-WORD tsavgrp;
-BYTE *tdtable;
-LONG dbsize;
-BYTE tmform[4];
-BYTE tmmask[256];
-BYTE tmplane[4][64];
+extern WORD tsavgrp;
+extern BYTE *tdtable;
+extern LONG dbsize;
+extern BYTE tmform[4];
+extern BYTE tmmask[256];
+extern BYTE tmplane[4][64];
 
 VOID DBInit(size)
 LONG size;

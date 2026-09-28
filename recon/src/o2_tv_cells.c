@@ -26,10 +26,10 @@
 #include "txt.h"
 #include "gs.h"
 
-WORD curx;				/* D:A144  cursor cell from the mouse */
-WORD cury;				/* D:A146 */
-WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
-WORD prevy;				/* D:A14A */
+extern WORD curx;				/* D:A144  cursor cell from the mouse */
+extern WORD cury;				/* D:A146 */
+extern WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
+extern WORD prevy;				/* D:A14A */
 
 BYTE creature_obj_mode_zero();
 WORD creature_obj_collectable();

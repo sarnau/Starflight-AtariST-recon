@@ -30,4 +30,11 @@ struct slot {
 
 extern struct slot sndslot[];		/* the five voice slots (sndseq.c) */
 
+/* the header of the song library file, 10 bytes (sndseq.c) */
+struct songhdr {
+	WORD w[4];
+	UBYTE nsongs;
+	BYTE pad;
+};
+
 #endif

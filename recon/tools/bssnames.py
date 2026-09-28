@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Rename the workers' own guessed names for uninitialised globals to the canonical name bssmaster.a68 already uses, so the
+"""(Historical: bssmaster.a68 is gone, src/globals.c defines the uninitialised variables; the renames are done.  Other
+tools still use file_list(), the include closure of a source.)
+
+Rename the workers' own guessed names for uninitialised globals to the canonical name bssmaster.a68 already uses, so the
 build-time alias rewrite (`build/symmap/aliases.json`) is no longer needed for them.
 
 This is NOT the "move the uninitialised variables" idea that turned out to be unsafe (see RELINK.md, "Moving the uninitialised

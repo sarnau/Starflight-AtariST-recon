@@ -1,12 +1,12 @@
 /*
- * o2_cg_limbs.c - the creature generator: flight organ, mobility, limbs and locomotion.
+ * o2_cg_limbs.c - the creature generator: flight organ, mobility and the limb word.
  *
  * Original: O02.OVL code, O2:0xB642..0xBB1E (1244 bytes, string constants in the data segment: +S).
  *
  *   O2:0B642  pick_flight_organ  wing / float sac words and the flying class (uses roll_flyer)   (Ghidra: creature_pick_flight_organ)
  *   O2:0B7D8  pick_mobility      mobile / sessile by niche and a roll (the limit uses rand, the roll rand2)  (creature_pick_mobility)
  *   O2:0B864  pick_limb          limb word by body shape and roll (leg tentacle pseudopod cilia)        (creature_pick_limb)
- *   O2:0BA60  pick_locomotion    limb by niche, sessile creatures lose limbs and speed              (creature_pick_locomotion)
+ *   O2:0BA60  pick_limb_type     limb word: animals pick_limb by body shape; mobile plants tentacles or (35 %) sessile, sessile plants none   (creature_pick_locomotion)
  *
  * pick_limb falls off its end (no return value) for a shape that is none of the five words.
  */
@@ -19,16 +19,16 @@ extern VOID roll_flyer();
 VOID pick_flight_organ(sp)
 struct species *sp;
 {
-	BYTE fly;
+	BYTE can_fly;
 	BYTE small;
 
 	if (sp->sp_size < 4)
 		small = -1;
 	else
 		small = 0;
-	roll_flyer(sp, &fly);
+	roll_flyer(sp, &can_fly);
 	if (!niche_is_plant(sp->sp_niche) && small) {
-		if (fly) {
+		if (can_fly) {
 			if (rand2(100) < 80) {
 				sp->sp_flight = " wing";
 				sp->sp_flying = " flying";
@@ -42,7 +42,7 @@ struct species *sp;
 			sp->sp_flightn = 0;
 		}
 	} else if (small) {
-		if (fly) {
+		if (can_fly) {
 			if (rand2(2)) {
 				sp->sp_flight = " float sac";
 				sp->sp_flying = " floating";
@@ -143,7 +143,7 @@ char *shape;
 	}
 }
 
-VOID pick_locomotion(sp)
+VOID pick_limb_type(sp)
 struct species *sp;
 {
 	if (!niche_is_plant(sp->sp_niche))

@@ -6,7 +6,7 @@
  *   O1:0D94A  landsurf   Landing on Planet...: check the conditions, run the approach and the descent animation; a failed
  *                        landing (or no fuel) reports the crash and returns 0, else -1                    (Ghidra: land_to_surface)
  *   O1:0DADC  leavesurf  Leaving planet surface... / Leaving atmosphere...: the take-off animations         (land_leave_surface)
- *   O1:0DBD8  orbitdraw  draw the planet globe (with sky bands) at the ship position                        (orbit_draw_planet)
+ *   O1:0DBD8  orbitdraw  draw the topography net (sky and ground) at the ship position                        (orbit_draw_planet)
  *
  * The ship position comes from tv_get_pos(&y, &x); the terrain byte under it (map D:9FC4, 24 rows of 48) selects the
  * backdrop colour D:9FCE (a value >= 20 has 20 taken off).
@@ -20,7 +20,7 @@
 #include "bridge.h"
 #include "tiles.h"
 
-extern VOID globedraw(), skyband(), altrange(), zoomin(), zoomout();
+extern VOID netdraw(), skyband(), altrange(), zoomin(), zoomout();
 extern VOID descend(), ascend(), land_crash_message();
 extern BYTE land_check();
 
@@ -91,7 +91,7 @@ VOID orbitdraw(show)
 BYTE show;
 {
 	BYTE grid[121];
-	WORD lat, lo, hi, y, x;
+	WORD pitch, lo, hi, y, x;
 
 	if (show) {
 		scrcopy();
@@ -103,8 +103,8 @@ BYTE show;
 		backdrop -= 20;
 	skyband();
 	altrange(y, x, grid, &lo, &hi);
-	lat = 105;
-	globedraw(8, lat, 0x384L, 4, grid, lo, hi);
+	pitch = 105;
+	netdraw(8, pitch, 0x384L, 4, grid, lo, hi);
 	if (show) {
 		scrflip();
 		setshow(-1);

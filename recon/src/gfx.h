@@ -23,9 +23,9 @@ extern VOID drwmove();
 /* gfx_edge.c */
 extern VOID gfx_edge_trace();
 /* gfx_ella.c */
-extern VOID gfx_ellipse_v();
+extern VOID gfx_fill_ellipse_v();
 /* gfx_ellb.c */
-extern VOID gfx_ellipse_v2();
+extern VOID gfx_draw_ellipse_v();
 /* gfx_fill.c */
 extern WORD gfx_fill_scanlines();
 /* keyget.c */
@@ -105,7 +105,7 @@ extern WORD gmdrawn;
 extern WORD gmhide;
 extern BYTE gmimage[256];
 extern BYTE gmldbl;
-extern BYTE gmldown;
+extern BYTE gmlup;
 extern WORD gmldx;
 extern WORD gmldy;
 extern BYTE gmleft;
@@ -118,7 +118,7 @@ extern BYTE gmouse[516];
 extern WORD gmousex;
 extern WORD gmousey;
 extern BYTE gmrdbl;
-extern BYTE gmrdown;
+extern BYTE gmrup;
 extern WORD gmrdx;
 extern WORD gmrdy;
 extern BYTE gmright;

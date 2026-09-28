@@ -58,17 +58,17 @@ extern BYTE cargo_onepage;		/* D:1056 every row fits on the page: the scroll but
 struct crec {
 	BYTE type;		/* +0x00 */
 	BYTE item;		/* +0x01 */
-	UBYTE f2;		/* +0x02 star location y (printed second) */
-	UBYTE f3;		/* +0x03 star location x (printed first) */
-	UBYTE f4;		/* +0x04 planetary orbit */
-	UBYTE f5;		/* +0x05 low byte of the position code on the planet surface */
-	BYTE f6;		/* +0x06 latitude part, bit 7 = bit 10 of the position code */
-	BYTE f7;		/* +0x07 longitude part, bits 7-6 = bits 9-8 of the position code */
-	WORD f8;		/* +0x08 date (day count) */
-	UWORD fa;		/* +0x0A value (bio data: creature's value / 8) */
-	BYTE fc;		/* +0x0C creature type index (cargo_cur_shape) */
-	BYTE fcollect;
-	WORD fe;		/* +0x0E volume (creature, specimen; not bio data) */
+	UBYTE cc_gy;		/* +0x02 star location y (printed second) */
+	UBYTE cc_gx;		/* +0x03 star location x (printed first) */
+	UBYTE cc_orbit;		/* +0x04 planetary orbit */
+	UBYTE cc_acre;		/* +0x05 low byte of the position code on the planet surface */
+	BYTE cc_lat;		/* +0x06 latitude part, bit 7 = bit 10 of the position code */
+	BYTE cc_lon;		/* +0x07 longitude part, bits 7-6 = bits 9-8 of the position code */
+	WORD cc_date;		/* +0x08 date (day count) */
+	UWORD cc_value;		/* +0x0A value (bio data: creature's value / 8) */
+	BYTE cc_species;		/* +0x0C species index (cargo_cur_shape) */
+	BYTE cc_collect;	/* +0x0D can be collected (creature_obj_collectable) */
+	WORD cc_volume;		/* +0x0E volume (creature, specimen; not bio data) */
 };
 
 /* functions (moved here from the declarations repeated in the C sources) */

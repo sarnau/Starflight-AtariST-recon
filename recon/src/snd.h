@@ -38,8 +38,8 @@ extern BYTE vblidle;
 struct slot {
 	LONG when;
 	UBYTE *ptr;
-	UWORD ticks;
-	UWORD frac;
+	UWORD rate;		/* note-length units per 200 Hz tick (from the tempo) */
+	UWORD frac;		/* length units short of a whole tick, carried to the next note */
 	UBYTE vol;
 	BYTE state;
 };

@@ -1443,7 +1443,7 @@ VOID bridge_leave_encounter()
 		gal_y = rand(220);
 		gs_sub = BM_HYPER;
 		hyper_place_ship();
-		refresh1303 = -1;
+		redraw_hyper = -1;
 	} else
 		gs_sub = (BYTE) enc_get_saved_mode();
 	if (bridge_get_menu_id() == 4 || bridge_get_menu_id() >= 8)
@@ -1466,7 +1466,7 @@ VOID bridge_leave_encounter()
 		TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
 		break;
 	case BM_HYPER:
-		hyper_step_check(-1, refresh1304, 0);
+		hyper_step_check(-1, redraw_pass, 0);
 		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
 		break;
 	}
@@ -1512,7 +1512,7 @@ WORD mode;
 	dlghit();
 	switch (mode) {
 	case BM_SYSTEM:
-		systick(refresh1302, -1);
+		systick(redraw_sys, -1);
 		break;
 	case BM_ORBIT:
 		rotstep(-1);
@@ -1527,7 +1527,7 @@ WORD mode;
 			hyper_travel_step(heading + 8);
 			enc_hyper = 0;
 		}
-		hyper_step_check(refresh1303, refresh1304, -1);
+		hyper_step_check(redraw_hyper, redraw_pass, -1);
 		galcoords();
 		break;
 	case BM_ENCOUNTER:
@@ -1589,9 +1589,9 @@ WORD dir;
 		break;
 	default:
 		tw_reset_line_count();
-		refresh1302 = -1;
+		redraw_sys = -1;
 		bridge_poll_mode(BM_SYSTEM);
-		refresh1302 = 0;
+		redraw_sys = 0;
 		planet_orbit = res;
 		if (gal_y == 100 && gal_x == 125 && res == 3 && comm_starport_reachable()) {
 			tw_reset_line_count();
@@ -1750,7 +1750,7 @@ WORD prev;
 	}
 	bridge_show_pad();
 	DLItem(0x12, DC_DISABLED);
-	refresh1302 = -1;
+	redraw_sys = -1;
 	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER) {
 		sysdraw(-1, 0);
 		panel_kind = PANEL_SHIP;
@@ -1813,7 +1813,7 @@ WORD prev;
 		break;
 	}
 	bridge_hide_pad();
-	refresh1302 = -1;
+	redraw_sys = -1;
 	dlgdraw(-1);
 	abtwait();
 	sys_set_planet_palette();
@@ -1869,10 +1869,10 @@ WORD prev;
 	}
 	if (prev != BM_ENCOUNTER)
 		hyper_place_ship();
-	refresh1303 = -1;
+	redraw_hyper = -1;
 	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(0);
-	hyper_step_check(refresh1303, refresh1304, 0);
+	hyper_step_check(redraw_hyper, redraw_pass, 0);
 	if (prev != PREV_REDRAW && prev != PREV_CARGO)
 		tw_printf_sel(0, "Commencing inter-stellar travel\n");
 	bridge_show_pad();
@@ -1932,8 +1932,8 @@ WORD prev;
  * initialised 0) between the strings of bridge_switch_mode and those of bridge_init.
  *
  *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then last_mode = mode
- *   C:0B286  bridge_tick_always          always true: forces the per-pass flag refresh1304
- *   C:0B290  bridge_tick_timer           true every 60 ticks (0.3 s) of the timer: forces refresh1303
+ *   C:0B286  bridge_tick_always          always true: sets redraw_pass
+ *   C:0B290  bridge_tick_timer           true every 60 ticks (0.3 s) of the timer: sets redraw_hyper (the star blink)
  *   C:0B2B8  bridge_reset_to_home        galaxy position x 125, y 100, orbit 3
  *   C:0B2D2  bridge_idle_cb              the dialog idle callback of the Bridge (mode change, log mode, cruise, pad repeat, refresh,
  *                                        per-mode tick); returns 8 to leave the dialog (game over), else bridge_ret
@@ -2054,18 +2054,18 @@ WORD bridge_idle_cb()
 		}
 		if (!log_active) {
 			if (bridge_tick_always())
-				refresh1304 = -1;
+				redraw_pass = -1;
 			if (bridge_tick_timer())
-				refresh1303 = -1;
+				redraw_hyper = -1;
 			bridge_update_side_panel(mode);
 			if (!(WORD) debt_get())
 				bridge_poll_mode(mode);
-			if (refresh1302)
-				refresh1302 = 0;
-			if (refresh1303)
-				refresh1303 = 0;
-			if (refresh1304)
-				refresh1304 = 0;
+			if (redraw_sys)
+				redraw_sys = 0;
+			if (redraw_hyper)
+				redraw_hyper = 0;
+			if (redraw_pass)
+				redraw_pass = 0;
 			if (comm_pending >= 0) {
 				comm_kind = comm_pending;
 				bridge_set_menu(comm_pending);
@@ -2137,9 +2137,9 @@ WORD prev;
 		Error("Invalid initp in init bridge:%d.", prev);
 		break;
 	}
-	refresh1304 = -1;
-	refresh1303 = -1;
-	refresh1302 = -1;
+	redraw_pass = -1;
+	redraw_hyper = -1;
+	redraw_sys = -1;
 	if (last_mode != PREV_REDRAW && last_mode != PREV_CARGO)
 		cruise_on = 0;
 	if (gs_sub != BM_LANDED) {

@@ -99,8 +99,9 @@ LONG now;
  *
  * Original: STARFLT.AGO hunk 0, C:0x1273C..0x12CC6 (1418 bytes, eight functions, inline strings).
  *
- *   C:1273C  tempo2tick  n*105/(2*tim60s): song tempo code -> ticks                       (Ghidra: snd_tempo_to_ticks)
- *   C:1275E  noteticks   length of a note code: 0x6900>>(c&7), dotted (bit 3), tuplet (bits 4-5)  (snd_note_ticks)
+ *   C:1273C  tempo2rate  tempo*105/(2*tim60s): song tempo (bpm * 128) -> note-length units per 200 Hz tick   (Ghidra: snd_tempo_to_ticks)
+ *   C:1275E  notelen     length of a note code in note-length units (whole note 0x6900): 0x6900>>(c&7), dotted *3/2 (bit 3),
+ *                       tuplet *2/3, *4/5, *6/7 (bits 4-5)                              (snd_note_ticks)
  *   C:127B2  mlibread    fileproc callback: read 10-byte header, offset table, all song data (snd_mlib_read_cb)
  *   C:12876  MLoad       MLoad(disk, name): load name.slb, install sndstep as idle hook         (snd_mload)
  *   C:128C0  play_song   switch to song n (stop the old one) and start it if nothing plays       (snd_play_song)
@@ -109,9 +110,10 @@ LONG now;
  *   C:12A64  sndstep     sequencer step, called through idletim with the 200 Hz count           (snd_idle_step)
  *
  * The song library (STARFLT.SLB): 10-byte header (byte 8 = number of songs), (n+1) word offsets, the song data.  A song is
- * { WORD tempo; BYTE vol; UBYTE nvoice; WORD voiceoff[nvoice]; } followed by the voices' event streams, two bytes per event
+ * { WORD tempo (bpm * 128); BYTE vol; UBYTE nvoice; WORD voiceoff[5]; } (14 bytes) followed by the voices' event streams, two bytes per event
  * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
- * A voice slot (14 bytes): due time, event pointer, ticks per beat, fraction, volume, state (0 the one-tick gap before a repeated note, 1 sounding, 2 tied, 3 silent).
+ * A voice slot (14 bytes): due time (200 Hz count; 0 = free), event pointer, rate (note-length units per tick), frac,
+ * volume, state (0 the one-tick gap before a repeated note, 1 sounding, 2 tied, 3 silent).
  * sndstep is guarded by the byte counter D:2AD2 against reentrancy.  The slot array and cursong/clickon/idleptr are used by
  * sndseq.c and defined here.
  */
@@ -138,32 +140,32 @@ WORD tim60s();
 VOID sndnote(), snd_set_voice_mode();
 VOID sndstep();
 
-LONG tempo2tick(n)
-UWORD n;
+LONG tempo2rate(tempo)
+UWORD tempo;
 {
-	return (LONG) n * 105 / (2 * tim60s());
+	return (LONG) tempo * 105 / (2 * tim60s());
 }
 
-UWORD noteticks(code)
+UWORD notelen(code)
 WORD code;
 {
 	register WORD c;
-	register UWORD t;
+	register UWORD len;
 	WORD x;
 
 	c = code;
-	t = 0x6900;
-	t >>= c & 7;
+	len = 0x6900;
+	len >>= c & 7;
 	if (c & 8) {
-		t >>= 1;
-		t *= 3;
+		len >>= 1;
+		len *= 3;
 	}
 	if (c & 0x30) {
 		x = (c & 0x30) >> 3;
-		t /= x + 1;
-		t *= x;
+		len /= x + 1;
+		len *= x;
 	}
-	return t;
+	return len;
 }
 
 BYTE mlibread(fh)
@@ -208,11 +210,11 @@ LONG when;
 {
 	register struct song *p;
 	register UBYTE *q;
-	WORD tk, i;
+	WORD rate, i;
 
 	p = (struct song *) (songbuf + songoff[n]);
 	q = (UBYTE *) (songbuf + songoff[n] + 14);
-	tk = tempo2tick(p->tempo);
+	rate = tempo2rate(p->tempo);
 	if (p->nvoice > 1)
 		snd_keyclick_off();
 	while (!when)
@@ -220,7 +222,7 @@ LONG when;
 	for (i = 0; i < p->nvoice; i++) {
 		sndslot[i].vol = p->vol;
 		sndslot[i].state = 3;
-		sndslot[i].ticks = tk;
+		sndslot[i].rate = rate;
 		sndslot[i].ptr = q + p->voiceoff[i];
 		sndslot[i].frac = 0;
 		sndslot[i].when = when;
@@ -278,11 +280,11 @@ LONG now;
 					ev += 2;
 				}
 				if (ev[0] != 0xff) {
-					s->when += noteticks(ev[1]) / s->ticks;
-					s->frac += noteticks(ev[1]) % s->ticks;
-					if (s->frac >= s->ticks) {
+					s->when += notelen(ev[1]) / s->rate;
+					s->frac += notelen(ev[1]) % s->rate;
+					if (s->frac >= s->rate) {
 						s->when++;
-						s->frac -= s->ticks;
+						s->frac -= s->rate;
 					}
 					if (ev[0] == 0x80) {
 						if (clickon && s->state < 3)

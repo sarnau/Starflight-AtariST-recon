@@ -1,29 +1,29 @@
 /*
  * o2_weather.c - weather on a planet surface: fronts, the vehicle's efficiency, storm damage to the crew.
  * Strings and tables in the data hunk (+Q).  Data: wtimer D:6436, wtype D:6438, wefficiency D:643A (initialised 0, 2, 100),
- * wmsg[] D:643C (14 messages), hitname[] D:656C, chance[] D:6664 (byte table).
+ * wmsg[] D:643C (14 messages), hitname[] D:656C, storm_chance[] D:6664 (byte table: percent chance that a new front is stormy, by pl_weather).
  *
  * Original: O02.OVL, O2:0x247A..0x2AAC (1586 bytes).
  * Weather types: 0 none, 1..5 calm (hazy, clear, overcast, light snow, mist), 6 electrical storm, 7 thunder, 8 earthquake
  * tremors, 9 hail, 10 wind, 11 heavy snow, 12 fog, 13 rain (message table index = type).
  *
- *   O2:247A  weather_init                 type 2, intensity 100, timer 0                             (Ghidra: weather_init)
+ *   O2:247A  weather_init                 type 2, efficiency 100, timer 0                             (Ghidra: weather_init)
  *   O2:2492  weather_storm_strike_roll    types 6..11: 30 % chance of a strike                        (weather_storm_strike_roll)
  *   O2:24C6  weather_damage_roll          rand(min(30, max(2, 3 * terrain cost))) + 1                (weather_damage_roll)
  *   O2:24F8  crew_get_vitality_by_offset  vitality of the crew record at the ship-record offset       (crew_get_vitality_by_offset)
  *   O2:251A  weather_report_crew_hit      "Lightning strikes the Terrain Vehicle!" / "<name> is injured!" (weather_report_crew_hit)
  *   O2:25BE  weather_strike_crew_or_tv    damage a random crew member by the weather damage           (weather_strike_crew_or_tv)
- *   O2:26A6  weather_set_efficiency        intensity 50 / 75 / 100 by the weather type                 (weather_set_efficiency)
- *   O2:26DC  weather_pick_type            new weather type from the surface class (planet class * 2 [+ 1]) and dice (weather_pick_type)
- *   O2:2894  weather_new_front            new timer and type (arg: second table)                      (weather_new_front)
+ *   O2:26A6  weather_set_efficiency        vehicle efficiency 50 (storms 6..11) / 75 (4, 5, 12, 13) / 100 (0..3)                 (weather_set_efficiency)
+ *   O2:26DC  weather_pick_type            new weather type from surf_storm (planet class * 2 + stormy: odd rows are storms) and dice (weather_pick_type)
+ *   O2:2894  weather_new_front            (stormy): timer 1..12 hours and a calm or stormy type                      (weather_new_front)
  *   O2:2918  weather_clear                type 0, timer 12                                            (weather_clear)
  *   O2:292A  weather_print_current        print the message of the current type unless 0              (weather_print_current)
  *   O2:2952  weather_print_conditions     "None." without atmosphere, else the current message        (weather_print_conditions)
- *   O2:298E  weather_update               (newfront, quiet): front or clear, intensity, messages, storm strike (weather_update)
+ *   O2:298E  weather_update               (stormy, quiet): front or clear, efficiency, messages, storm strike (weather_update)
  *   O2:29DC  weather_random_storm_damage  types 7..10: 30 % chance of a strike                       (weather_random_storm_damage)
  *   O2:2A08  weather_tick                 once a game hour: countdown, new weather, efficiency      (weather_tick)
  *   O2:2A80  weather_is_calm              ENTRY: type <= 5 or > 11                                   (weather_is_calm)
- *   O2:2AA0  weather_get_efficiency       ENTRY: the intensity percent                               (weather_get_efficiency)
+ *   O2:2AA0  weather_get_efficiency       ENTRY: the vehicle efficiency percent                               (weather_get_efficiency)
  */
 #include "sf.h"
 #include "planet.h"
@@ -61,18 +61,18 @@ WORD weather_damage_roll()
 	return rand(min(30, max(2, tv_terrain_cost_get() * 3))) + 1;
 }
 
-WORD crew_get_vitality_by_offset(off)
-WORD off;
+WORD crew_get_vitality_by_offset(slot_off)
+WORD slot_off;
 {
-	return gsdata[*(WORD *) &gsdata[off] + CREW_VITALITY];
+	return gsdata[*(WORD *) &gsdata[slot_off] + CREW_VITALITY];
 }
 
 char *hitname[] = { "Lightning strikes", "Lightning strikes", "A boulder strikes", "Hail bombards", "Gale winds rock",
     "Snow pounds down on" };
 
-VOID weather_report_crew_hit(slot, tv)
-WORD slot;
-BYTE tv;
+VOID weather_report_crew_hit(slot_off, was_injured)
+WORD slot_off;
+BYTE was_injured;
 {
 	tw_reset_line_count();
 	tw_printf("%s the ", hitname[wtype - 6]);
@@ -80,9 +80,9 @@ BYTE tv;
 		tw_printf("Terrain Vehicle!\n");
 	else
 		tw_printf("crew!\n");
-	tw_printf("%s is ", game_state_ptr(*(WORD *) &gsdata[slot] + CREW_NAME));
-	if (crew_get_vitality_by_offset(slot)) {
-		if (tv)
+	tw_printf("%s is ", game_state_ptr(*(WORD *) &gsdata[slot_off] + CREW_NAME));
+	if (crew_get_vitality_by_offset(slot_off)) {
+		if (was_injured)
 			tw_printf("injured again!\n");
 		else
 			tw_printf("injured!\n");
@@ -95,21 +95,21 @@ VOID weather_strike_crew_or_tv()
 {
 	WORD dmg;
 	WORD v;
-	WORD slot;
-	BYTE hurt;
+	WORD slot_off;
+	BYTE was_injured;
 
-	slot = crew_random_slot_offset();
-	dmg = max(1, weather_damage_roll() / crew_race_stat(slot, 7));
+	slot_off = crew_random_slot_offset();
+	dmg = max(1, weather_damage_roll() / crew_race_stat(slot_off, 7));
 	v = abs(tv_terrain_cost_get() * 3);
 	v = max(1, v / max(1, wefficiency));
 	dmg = dmg * v;
-	v = crew_get_vitality_by_offset(slot);
+	v = crew_get_vitality_by_offset(slot_off);
 	if (v < 100)
-		hurt = -1;
+		was_injured = -1;
 	else
-		hurt = 0;
-	gsdata[*(WORD *) &gsdata[slot] + CREW_VITALITY] = min(100, max(0, v - dmg));
-	weather_report_crew_hit(slot, hurt);
+		was_injured = 0;
+	gsdata[*(WORD *) &gsdata[slot_off] + CREW_VITALITY] = min(100, max(0, v - dmg));
+	weather_report_crew_hit(slot_off, was_injured);
 	crew_fill_vacant_posts();
 }
 
@@ -124,12 +124,12 @@ VOID weather_set_efficiency()
 		wefficiency = 100;
 }
 
-WORD weather_pick_type(surf)
-BYTE surf;
+WORD weather_pick_type(surf_storm)
+BYTE surf_storm;
 {
-	BYTE r;
+	BYTE roll;
 
-	switch (surf) {
+	switch (surf_storm) {
 	case 0:
 		return 2;
 	case 1:
@@ -139,8 +139,8 @@ BYTE surf;
 	case 3:
 		return 0;
 	case 4:
-		r = rand(4);
-		switch (r) {
+		roll = rand(4);
+		switch (roll) {
 		case 0:
 			return 1;
 		case 1:
@@ -151,8 +151,8 @@ BYTE surf;
 			return 5;
 		}
 	case 5:
-		r = rand(5);
-		switch (r) {
+		roll = rand(5);
+		switch (roll) {
 		case 0:
 			return 6;
 		case 1:
@@ -167,8 +167,8 @@ BYTE surf;
 	case 6:
 		return rand(5) + 1;
 	case 7:
-		r = rand(5);
-		switch (r) {
+		roll = rand(5);
+		switch (roll) {
 		case 0:
 			return 6;
 		case 1:
@@ -187,8 +187,8 @@ BYTE surf;
 	case 10:
 		return rand(2) + 1;
 	case 11:
-		r = rand(3);
-		switch (r) {
+		roll = rand(3);
+		switch (roll) {
 		case 0:
 			return 6;
 		case 1:
@@ -197,18 +197,18 @@ BYTE surf;
 			return 10;
 		}
 	default:
-		tw_printf("error in storm sel, surf: %d : %d\n", curplanet->pl_class, surf);
+		tw_printf("error in storm sel, surf: %d : %d\n", curplanet->pl_class, surf_storm);
 	}
 }
 
-VOID weather_new_front(second)
-BYTE second;
+VOID weather_new_front(stormy)
+BYTE stormy;
 {
-	BYTE n;
+	BYTE hours;
 
-	n = rand((5 - curplanet->pl_weather) * 3) + 1;
-	wtimer = max(1, min(12, n));
-	if (second)
+	hours = rand((5 - curplanet->pl_weather) * 3) + 1;
+	wtimer = max(1, min(12, hours));
+	if (stormy)
 		wtype = weather_pick_type((BYTE) (curplanet->pl_class << 1) + 1);
 	else
 		wtype = weather_pick_type((BYTE) curplanet->pl_class << 1);
@@ -234,11 +234,11 @@ VOID weather_print_conditions()
 		tw_printf("%s\n", wmsg[wtype]);
 }
 
-VOID weather_update(newfront, quiet)
-BYTE newfront, quiet;
+VOID weather_update(stormy, quiet)
+BYTE stormy, quiet;
 {
 	if (curplanet->pl_weather)
-		weather_new_front(newfront);
+		weather_new_front(stormy);
 	else
 		weather_clear();
 	weather_set_efficiency();
@@ -257,7 +257,7 @@ VOID weather_random_storm_damage()
 		weather_strike_crew_or_tv();
 }
 
-BYTE chance[] = { 0, 20, 40, 60, 85 };
+BYTE storm_chance[] = { 0, 20, 40, 60, 85 };
 
 VOID weather_tick()
 {
@@ -265,7 +265,7 @@ VOID weather_tick()
 		if (wtimer)
 			wtimer--;
 		else {
-			if (chance[(BYTE) curplanet->pl_weather] > rand(100))
+			if (storm_chance[(BYTE) curplanet->pl_weather] > rand(100))
 				weather_update(-1, 0);
 			else {
 				weather_update(0, 0);

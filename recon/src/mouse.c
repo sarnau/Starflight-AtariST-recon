@@ -170,8 +170,8 @@ BYTE front;
  *
  *   C:17CA2  mousvec   packet = buttons, dx, dy: move the pointer (0..639 x 0..399), record press/release positions   (Ghidra: ui_mouse_vec)
  *
- * Button bit 1 is the left, bit 0 the right button.  In this build a press clears gmleft/gmldown (Omega sets gmldown) and a
- * release sets gmldown and, if a double click is pending (gmldbl), records the double-click position.
+ * Button bit 1 is the left, bit 0 the right button.  In this build a press clears gmleft/gmlup (Omega sets its gmldown) and a
+ * release sets gmlup and, if a double click is pending (gmldbl), records the double-click position.
  */
 extern BYTE gmbutn;
 
@@ -196,11 +196,11 @@ BYTE *p;
 		gmlpx = gmousex;
 		gmlpy = gmousey;
 		gmleft = 0;
-		gmldown = 0;
+		gmlup = 0;
 	} else if (!(b & 2) && (gmbutn & 2)) {
 		gmlrx = gmousex;
 		gmlry = gmousey;
-		gmldown = -1;
+		gmlup = -1;
 		if (gmldbl) {
 			gmldx = gmousex;
 			gmldy = gmousey;
@@ -211,11 +211,11 @@ BYTE *p;
 		gmrpx = gmousex;
 		gmrpy = gmousey;
 		gmright = 0;
-		gmrdown = 0;
+		gmrup = 0;
 	} else if (!(b & 1) && (gmbutn & 1)) {
 		gmrrx = gmousex;
 		gmrry = gmousey;
-		gmrdown = -1;
+		gmrup = -1;
 		if (gmrdbl) {
 			gmrdx = gmousex;
 			gmrdy = gmousey;
@@ -310,7 +310,7 @@ VOID mouinst()
 {
 	gmousey = 32;
 	gmousex = 32;
-	gmleft = gmright = gmrdown = gmldown = gmldbl = gmrdbl = (BYTE) -1;
+	gmleft = gmright = gmrup = gmlup = gmldbl = gmrdbl = (BYTE) -1;
 	gmclick = 0;
 	kbdvbas = Kbdvbase();
 	oldmvec = kbdvbas[4];
@@ -431,7 +431,7 @@ WORD *mp;
  * mouschk: poll for a mouse click.
  *
  * Original: STARFLT.AGO hunk 0, C:0x1808A..0x18154 (202 bytes, one function).  Omega's mouschk.c, with the polarity of the
- * gm?down flags inverted (gmldown/gmrdown are 0 while the button is held, as mouse.c sets them).
+ * button flags inverted (Omega's gmldown/gmrdown are gmlup/gmrup here: 0 while the button is held).
  *
  *   C:1808A  mouschk   mask 1 = left, 2 = right: take a pending press, return 1/2 and its position, else the current position and 0   (Ghidra: ui_mouse_schk)
  */
@@ -441,7 +441,7 @@ WORD *yp;
 WORD *xp;
 {
 	if ((mask & 1) && !gmleft) {
-		if (gmldown) {
+		if (gmlup) {
 			gmldx = gmlrx;
 			gmldy = gmlry;
 			gmldbl = 0;
@@ -453,7 +453,7 @@ WORD *xp;
 		gmclick = 0;
 		return (1);
 	} else if ((mask & 2) && !gmright) {
-		if (gmrdown) {
+		if (gmrup) {
 			gmrdx = gmrrx;
 			gmrdy = gmrry;
 			gmrdbl = 0;

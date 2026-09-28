@@ -45,6 +45,7 @@ extern UBYTE gal_y, gal_x;		/* +0x564 D:A730, +0x565 D:A731 galaxy position, y g
 extern WORD armor;			/* +0x566 D:A732 armor points, full = class * 300 (GS_ARMORPTS) */
 extern WORD shield_energy;		/* +0x568 D:A734 shield energy, full = class * class * 500 (GS_SHIELDEN) */
 extern UBYTE gs_sensor_cond;		/* +0x56A D:A736 sensors condition */
+extern BYTE gs_warned;			/* +0x56B D:A737 the first colonization fine was a warning; the next ones are heavy */
 extern BYTE weapons_armed;		/* +0xB54 D:AD20 */
 extern BYTE shields_up;			/* +0xB55 D:AD21 */
 extern UBYTE clock_hour;		/* +0xB57 D:AD23 */
@@ -73,7 +74,6 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define gs_msghigh	GSB(0x2a1)	/* Operations: highest message record shown so far */
 #define GS_ARMORPTS	0x566		/* WORD armor points (armor) */
 #define GS_SHIELDEN	0x568		/* WORD shield energy (shield_energy) */
-#define gs_warned	GSB(0x56b)	/* first fine already warned */
 #define gs_sunstable	GSB(0xb75)	/* sun-stable event: pays 500,000 MU once */
 #define GS_EVAL		0xb76		/* 10 planet evaluation records (struct plog) */
 #define GS_EVALDONE	0xc8e		/* bit array: planets already evaluated */

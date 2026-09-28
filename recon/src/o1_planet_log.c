@@ -25,7 +25,6 @@
 /* D:4F34 2 bytes */
 WORD fuel_tenths = 0;
 
-extern BYTE colony_free;		/* D:A737 */
 extern VOID planet_rate_colonization();
 
 WORD planet_global_index(y, x, c)
@@ -111,7 +110,7 @@ struct plog *e;
 			n++;
 		if (e->pg_flags & 0x20)
 			n++;
-		if (!colony_free)
+		if (!gs_warned)
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 100);
 		else {
 			v = (LONG) n * 10000;

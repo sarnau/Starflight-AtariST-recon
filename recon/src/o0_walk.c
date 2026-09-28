@@ -3,7 +3,7 @@
  *
  * Original: O00.OVL code hunk, O0:0x17C2..0x1CAA (1256 bytes, six functions; strings and the two tables in the data hunk: +s).
  *
- *   O0:17C2  edge_test         does the point (x,y) lie on the walkable side of one polygon edge?  0 = blocked  (Ghidra: starport_walk_edge_test)
+ *   O0:17C2  edge_test         does the point (y,x) lie on the walkable side of one polygon edge?  0 = blocked  (Ghidra: starport_walk_edge_test)
  *   O0:18CE  polygon_test      walk edge_test over the closed polygon; 0 if any edge blocks                  (starport_walk_polygon_test)
  *   O0:199E  building_at       which building rectangle contains the walker?  prints its name at once (both screens);
  *                              0 = none, 8 (Options) is reported as -1                                       (starport_building_at)
@@ -16,11 +16,9 @@
  * The screen numbers (GS.sub): 1 Personnel, 2 Crew Assignment, 3 Ship Configuration, 4 Trade Depot, 5 Bank, 6 Operations,
  * 7 Docking Bay, 8 the concourse; a screen returns the next number.  starport_main_loop returns 2 when it ends with a launch (sub > 0).
  *
- * The two coordinates of the walk (the first is the screen row, drawn as y) are called x and y in the geometry code.
- *
- * Data defined here: walkpoly (D:4192), the walkable polygon of the concourse: a WORD vertex count and {BYTE x, y; WORD c}
+ * Data defined here: walkpoly (D:4192), the walkable polygon of the concourse: a WORD vertex count and {BYTE y, x; WORD c}
  * records; c is the row where the edge starting at that vertex crosses column 0 (used by edge_test).  starport_bldg[] (D:41D8), the eight
- * building hotspots {BYTE x1, y1, x2, y2; BYTE *name} in the concourse's own coordinates; hover state D:9DD4/9DD6.
+ * building hotspots {BYTE y1, x1, y2, x2; BYTE *name} in the concourse's own coordinates; hover state D:9DD4/9DD6.
  */
 #include "sf.h"
 #include "gs.h"
@@ -31,7 +29,7 @@
 #include "tiles.h"
 
 struct bldg {
-	BYTE	b_x1, b_y1, b_x2, b_y2;
+	BYTE	b_y1, b_x1, b_y2, b_x2;
 	BYTE	*b_name;
 };
 
@@ -62,39 +60,22 @@ extern WORD bldg_hover;		/* D:9DD6 building under the walker at the last call */
 WORD personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
 WORD bank_screen(), ops_screen(), dock_docking_bay_screen(), starport_concourse();
 
-BYTE edge_test(x1, y1, x2, y2, c, x, y)
-WORD x1, y1, x2, y2, c, x, y;
+BYTE edge_test(y1, x1, y2, x2, c, y, x)
+WORD y1, x1, y2, x2, c, y, x;
 {
-	register WORD t, dy, dx;
+	register WORD t, dx, dy;
 
-	dy = y1 - y2;
 	dx = x1 - x2;
-	if (dx) {
-		if (x >= x1 && x <= x2 || x >= x2 && x <= x1) {
-			t = (x - c) * dy;
-			if ((t ^ dx) < 0)
-				t -= dx >> 1;
-			else
-				t += dx >> 1;
-			t = t / dx;
-			if (x1 < x2) {
-				if (t < y)
-					return 0;
-			} else {
-				if (t > y)
-					return 0;
-			}
-		}
-	}
+	dy = y1 - y2;
 	if (dy) {
 		if (y >= y1 && y <= y2 || y >= y2 && y <= y1) {
-			t = dx * y;
-			if ((dy ^ t) < 0)
+			t = (y - c) * dx;
+			if ((t ^ dy) < 0)
 				t -= dy >> 1;
 			else
 				t += dy >> 1;
-			t = t / dy + c;
-			if (y1 > y2) {
+			t = t / dy;
+			if (y1 < y2) {
 				if (t < x)
 					return 0;
 			} else {
@@ -103,41 +84,58 @@ WORD x1, y1, x2, y2, c, x, y;
 			}
 		}
 	}
+	if (dx) {
+		if (x >= x1 && x <= x2 || x >= x2 && x <= x1) {
+			t = dy * x;
+			if ((dx ^ t) < 0)
+				t -= dx >> 1;
+			else
+				t += dx >> 1;
+			t = t / dx + c;
+			if (x1 > x2) {
+				if (t < y)
+					return 0;
+			} else {
+				if (t > y)
+					return 0;
+			}
+		}
+	}
 	return -1;
 }
 
-BYTE polygon_test(poly, x, y)
+BYTE polygon_test(poly, y, x)
 BYTE *poly;
-WORD x, y;
+WORD y, x;
 {
 	BYTE *p;
-	WORD n, x1, y1, c;
+	WORD n, y1, x1, c;
 
 	p = poly + 2;
 	for (n = *(WORD *) poly; --n > 0; ) {
-		x1 = p[0];
-		y1 = p[1];
+		y1 = p[0];
+		x1 = p[1];
 		c = *(WORD *) (p + 2);
 		p += 4;
-		if (!edge_test(x1, y1, p[0], p[1], c, x, y))
+		if (!edge_test(y1, x1, p[0], p[1], c, y, x))
 			return 0;
 	}
-	return edge_test(p[0], p[1], poly[2], poly[3], *(WORD *) (p + 2), x, y);
+	return edge_test(p[0], p[1], poly[2], poly[3], *(WORD *) (p + 2), y, x);
 }
 
-WORD building_at(x, y)
-WORD x, y;
+WORD building_at(y, x)
+WORD y, x;
 {
 	struct bldg *p;
 	WORD i;
 
-	if (x <= -1000 || x >= 1000) {
+	if (y <= -1000 || y >= 1000) {
 		bldg_shown = 0;
 		bldg_hover = 0;
 		return 0;
 	}
 	for (p = starport_bldg, i = 1; i <= 8; i++, p++) {
-		if (x >= p->b_x1 && x <= p->b_x2 && y >= p->b_y1 && y <= p->b_y2)
+		if (y >= p->b_y1 && y <= p->b_y2 && x >= p->b_x1 && x <= p->b_x2)
 			break;
 	}
 	if (i > 8)

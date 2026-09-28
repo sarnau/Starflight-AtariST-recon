@@ -96,9 +96,9 @@ WORD list_sel2;		/* D:92FA */
 BYTE want_starmap;		/* D:92FC */
 BYTE want_starmap_pad;		/* D:92FD alignment */
 WORD last_mode;		/* D:92FE */
-BYTE refresh1302;		/* D:9300 */
-BYTE refresh1303;		/* D:9301 */
-BYTE refresh1304;		/* D:9302 */
+BYTE redraw_sys;		/* D:9300 */
+BYTE redraw_hyper;		/* D:9301 */
+BYTE redraw_pass;		/* D:9302 */
 BYTE pad_repeat;		/* D:9303 */
 WORD pad_item;		/* D:9304 */
 BYTE cruise_on;		/* D:9306 */
@@ -183,8 +183,8 @@ BYTE gmbutn;		/* D:9A3A */
 BYTE gmclick;		/* D:9A3B */
 BYTE gmleft;		/* D:9A3C */
 BYTE gmright;		/* D:9A3D */
-BYTE gmldown;		/* D:9A3E */
-BYTE gmrdown;		/* D:9A3F */
+BYTE gmlup;		/* D:9A3E */
+BYTE gmrup;		/* D:9A3F */
 BYTE gmldbl;		/* D:9A40 */
 BYTE gmrdbl;		/* D:9A41 */
 WORD gmsavey;		/* D:9A42 */
@@ -394,7 +394,7 @@ UBYTE gal_x;		/* D:A731 */
 WORD armor;		/* D:A732 */
 WORD shield_energy;		/* D:A734 */
 UBYTE gs_sensor_cond;		/* D:A736 */
-BYTE colony_free;		/* D:A737 */
+BYTE gs_warned;		/* D:A737 */
 BYTE gs_cargo_lists[1512];		/* D:A738 +0x56C: the depot and hold cargo lists (GS_DEPOT, GS_HOLD) */
 BYTE weapons_armed;		/* D:AD20 */
 BYTE shields_up;		/* D:AD21 */

@@ -1,14 +1,14 @@
 /*
- * o2_cg_gait.c - the creature generator: gait, crawling and rolling styles, the locomotion words.
+ * o2_cg_gait.c - the creature generator: the locomotion word and speed class (plants; animals by limb word, legs by gravity, limbless by body shape).
  *
  * Original: O02.OVL code, O2:0xBB1E..0xC0BA (1436 bytes, string constants in the data segment: +S).  The bsr.b in gen_locomotion
- * to set_mobile_sessile shows these functions are one source file.
+ * to set_plant_locomotion shows these functions are one source file.
  *
  *   O2:0BB1E  pick_gait          walking / hopping / jumping / leaping and the speed class by gravity index (1..6)   (Ghidra: creature_pick_gait)
- *   O2:0BE4E  pick_crawl_style   crawling / oozing / creeping / gait by the limb word                                (creature_pick_crawl_style)
- *   O2:0BFAE  pick_roll_style    rolling / slithering / moving by body shape (no feet), else the crawl style           (creature_pick_roll_style)
- *   O2:0C03E  set_mobile_sessile crawling when mobile, else sessile                                                  (creature_set_mobile_sessile)
- *   O2:0C088  gen_locomotion     by niche set_mobile_sessile or pick_roll_style                                       (creature_gen_locomotion)
+ *   O2:0BE4E  pick_limb_locomotion  by the limb word: crawling / oozing / creeping / pick_gait (leg); no limb: by body shape   (creature_pick_crawl_style)
+ *   O2:0BFAE  pick_animal_locomotion  no limbs (sp_limbn 0): rolling / slithering / moving by body shape, else pick_limb_locomotion   (creature_pick_roll_style)
+ *   O2:0C03E  set_plant_locomotion  plants: " crawling" (speed 4) when " mobile", else " sessile" (speed 0)   (creature_set_mobile_sessile)
+ *   O2:0C088  gen_locomotion     sp_loco and sp_speed: set_plant_locomotion for plants, else pick_animal_locomotion   (creature_gen_locomotion)
  */
 #include "creature.h"
 #include "sys.h"
@@ -121,10 +121,10 @@ BYTE grav;
 	}
 }
 
-VOID pick_crawl_style(sp)
+VOID pick_limb_locomotion(sp)
 struct species *sp;
 {
-	BYTE g;
+	BYTE grav;
 
 	if (stricmp(sp->sp_limb, " tentacle")) {
 		sp->sp_speed = 4;
@@ -136,8 +136,8 @@ struct species *sp;
 		sp->sp_speed = 2;
 		sp->sp_loco = " creeping";
 	} else if (stricmp(sp->sp_limb, " leg")) {
-		g = min(curplanet->pl_mass / 100, 5) + 1;
-		pick_gait(sp, g);
+		grav = min(curplanet->pl_mass / 100, 5) + 1;
+		pick_gait(sp, grav);
 	} else if (!*sp->sp_limb) {
 		if (stricmp(sp->sp_shape, " spherical")) {
 			sp->sp_speed = 5;
@@ -152,7 +152,7 @@ struct species *sp;
 	}
 }
 
-VOID pick_roll_style(sp)
+VOID pick_animal_locomotion(sp)
 struct species *sp;
 {
 	if (!sp->sp_limbn) {
@@ -167,10 +167,10 @@ struct species *sp;
 			sp->sp_loco = " moving";
 		}
 	} else
-		pick_crawl_style(sp);
+		pick_limb_locomotion(sp);
 }
 
-VOID set_mobile_sessile(sp)
+VOID set_plant_locomotion(sp)
 struct species *sp;
 {
 	if (stricmp(sp->sp_loco, " mobile")) {
@@ -186,7 +186,7 @@ VOID gen_locomotion(sp)
 struct species *sp;
 {
 	if (niche_is_plant(sp->sp_niche))
-		set_mobile_sessile(sp);
+		set_plant_locomotion(sp);
 	else
-		pick_roll_style(sp);
+		pick_animal_locomotion(sp);
 }

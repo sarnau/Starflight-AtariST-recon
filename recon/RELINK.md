@@ -784,6 +784,41 @@ duplicate externs `star_x` / `star_y` in o1_enc.c are gone. The loop limits and 
 Every module's assembly is identical (the global symbols swapped with `--as` through temporary names); the relink is
 IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
 
+**The names flagged as wrong or unclear (done).** The remaining items from the name checks, each confirmed against the code:
+- **Starport concourse:** the walk geometry had its axes swapped: `polygon_test` is called with the walker's row first. The
+  walk polygon (`pp_y`, `pp_x`, and `pp_y_intercept`, the row where an edge crosses column 0), the building hotspots
+  (`b_y1, b_x1, b_y2, b_x2`) and the locals of `edge_test`, `polygon_test` and `building_at` are now y-first.
+- **Landing:** in the landing mesh, `xs` held the screen vertical: `land_project`'s vertical output lands there and
+  `drwline` / `filltri` take it first. The mesh, triangle and projection code is swapped to `ys` / `xs`. The
+  "altitude" names were wrong too: `setmap` / `land_size_step` take the gravity, and `zoomout_steps` takes the row.
+  `globedraw` / `globeshow` draw the flat topography net, not a globe: they are now `netdraw` / `netshow` (yaw, pitch,
+  dist, yoff, lo, hi). The clip bounds and the projection centres are now decimal / `AT()`.
+- **Mouse:** `gmldown` / `gmrdown` are -1 while the button is up (Omega's polarity is the other way round): `gmlup` /
+  `gmrup`.
+- **Redraw flags:** `refresh1302..1304` are the system view's and the hyperspace view's full-redraw requests and a
+  per-pass flag that only reaches an unused argument: `redraw_sys`, `redraw_hyper`, `redraw_pass`.
+  `hyper_step_check(all, unused, flip)` hands them on.
+- **Scan record:** the creature / bio data / specimen record's fields `f2..fe` are named: `cc_gy`, `cc_gx`, `cc_orbit`,
+  `cc_acre`, `cc_lat`, `cc_lon`, `cc_date`, `cc_value`, `cc_species`, `cc_collect`, `cc_volume`.
+- **One byte, one name:** `colony_free` (D:A737) was the same byte as `gs_warned` (`GSB(0x56b)`); now it is one global,
+  `gs_warned`. The reference in o0_opseval.c changes from `gsdata+1387` to `_gs_warned`: same address, identical relink.
+- **Creature generator:** `pick_locomotion` picks the limb word (`pick_limb_type`). The helpers of `gen_locomotion` are
+  `set_plant_locomotion`, `pick_animal_locomotion` and `pick_limb_locomotion`.
+- **Weather:** `chance[]` is the chance that a new front is stormy (`storm_chance`), and the fronts' flag is `stormy`.
+  The crew-hit report's arguments are the post's offset and "was already injured". "Intensity" is the vehicle
+  efficiency.
+- **Ellipses:** variant A fills (`gfx_fill_ellipse`, `gfx_fill_ellipse_v`) and variant B draws the outline
+  (`gfx_draw_ellipse`, `gfx_draw_ellipse_v`); the plot helpers are `gfx_ellipse_plot4` / `gfx_ellipse_span2`. The front
+  ends take the centre and the radii, not two corners. The rasterizers' clip flags and terms have names
+  (`topout`, `botout`, `allout`, `ytop`, `ybot`, `halfw`, `xterm`, `yterm`).
+- **Song sequencer:** `noteticks` returns a length in note units (`notelen`, whole note 0x6900). `tempo2tick` turns the
+  tempo (bpm * 128) into note units per 200 Hz tick (`tempo2rate`), which the slot keeps as `rate`, not "ticks per
+  beat".
+
+Every module's assembly is identical (renamed symbols with `--as`). Before applying a batch, every rename was checked
+against the names already in its function, because a swap of two locals does not show in the assembly. The relink is
+IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

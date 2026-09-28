@@ -93,7 +93,7 @@ BYTE flag;
 		if (q->st_x >= vx + 140)
 			continue;
 		s = hyper_star_class(q);
-		gfx_ellipse_v(AT(80) - (q->st_y - vy), q->st_x - vx + AT(16), 1, 1, s);
+		gfx_fill_ellipse_v(AT(80) - (q->st_y - vy), q->st_x - vx + AT(16), 1, 1, s);
 	}
 	r = hy_neb;
 	if (vy <= 10)
@@ -120,7 +120,7 @@ BYTE flag;
 			continue;
 		if (x - rad >= vx + 140)
 			continue;
-		gfx_ellipse_v(AT(80) - (y - vy), x - vx + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
+		gfx_fill_ellipse_v(AT(80) - (y - vy), x - vx + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
 	if (flag && vy <= hy_py && hy_py < vy + 68 && vx <= hy_px && hy_px < vx + 140)
 		Tblit(AT(80) - min(hy_py - vy, 67), max(hy_px - vx, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, 2);

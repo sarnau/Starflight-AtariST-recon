@@ -42,8 +42,8 @@ extern WORD wtop;
 
 /* a vertex of the walkable polygons of the concourse (o0_walk.c, o0_concourse.c) */
 struct polypt {
-	BYTE	pp_x, pp_y;
-	WORD	pp_x_intercept;
+	BYTE	pp_y, pp_x;
+	WORD	pp_y_intercept;
 };
 
 #endif

@@ -7,16 +7,16 @@
  *
  *   C:182EE  moubutn   1 if the left button is down, 2 if the right one is, else 0   (Ghidra: ui_mouse_button_held)
  *
- * The flags are mouse.c's gmldown/gmrdown, which are 0 while the button is held.
+ * The flags are mouse.c's gmlup/gmrup: -1 while the button is up, 0 while it is held.
  */
 #include "sf.h"
 #include "gfx.h"
 
 WORD moubutn()
 {
-	if (!gmldown)
+	if (!gmlup)
 		return (1);
-	if (!gmrdown)
+	if (!gmrup)
 		return (2);
 	return (0);
 }

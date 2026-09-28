@@ -98,7 +98,9 @@ extern WORD last_mode;			/* D:92FE the previous Bridge mode (BM_*), or how the B
 #define PREV_SURFACE	11		/* back from the planet surface */
 #define PREV_EMBARK	12		/* the Bridge re-entered after the ship launched from the surface */
 #define PREV_CARGO	13		/* back from the Cargo screen */
-extern BYTE refresh1302, refresh1303, refresh1304;	/* D:9300 D:9301 D:9302 per-pass refresh flags */
+extern BYTE redraw_sys, redraw_hyper, redraw_pass;	/* D:9300 D:9301 D:9302 redraw requests, cleared after each idle pass: the system
+							   view in full (systick), the hyperspace view in full (the star blink, every 60 ticks),
+							   and one set on every pass that only reaches hyper_step_check's unused argument */
 extern BYTE pad_repeat;			/* D:9303 direction pad auto-repeat */
 extern WORD pad_item;			/* D:9304 repeating pad item */
 extern BYTE cruise_on;			/* D:9306 cruise control */

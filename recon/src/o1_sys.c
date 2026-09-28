@@ -170,26 +170,26 @@ BYTE full, show;
 		fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), skycolor_var);
 		a = AT_MID(40);
 		b = AT(20);
-		gfx_ellipse_v(b, a, 3, 3, starclass);
+		gfx_fill_ellipse_v(b, a, 3, 3, starclass);
 		for (i = 0; i < 8; i++) {
 			if (planets[i]) {
-				gfx_ellipse_v2(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, CLR_GREY);
+				gfx_draw_ellipse_v(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, CLR_GREY);
 				if (numplan() == 1 && pixshft() == 3)
-					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, CLR_WHITE);
+					gfx_fill_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, CLR_WHITE);
 				else
-					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, planets[i]);
+					gfx_fill_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, planets[i]);
 			}
 		}
 		shipcx = shipx / 45;
 		shipcy = shipy / 45;
-		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
+		gfx_fill_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		scrfull();
 	} else if (shipdirty) {
 		setclip(AT(3), AT_MID(4), AT(37), AT_MID(76));
-		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
+		gfx_fill_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		shipcx = shipx / 45;
 		shipcy = shipy / 45;
-		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
+		gfx_fill_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		shipdirty = 0;
 		scrfull();
 	}
@@ -233,13 +233,13 @@ BYTE full, show;
 		ax = CELL(-380) - shipx;
 		ay = 787 - shipy;
 		if (ax > -144 && ax < 144 && ay > -120 && ay < 120)
-			gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), starclass);
+			gfx_fill_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), starclass);
 		for (i = 0; i < 8; i++)
 			if (planets[i]) {
 				ax = orbx[i] * 45 + 22 - shipx;
 				ay = orby[i] * 45 + 22 - shipy;
 				if (ax > -72 && ax < 72 && ay > -60 && ay < 60)
-					gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
+					gfx_fill_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
 		Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
 		sysredraw = 0;

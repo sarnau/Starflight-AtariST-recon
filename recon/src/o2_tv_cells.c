@@ -57,17 +57,17 @@ WORD y, x;
 				if (creature_obj_mode_zero(p)) {
 					cargo_add(OBJ_CREATURE, p->ao_kind, 0);
 					cargo_get_cursor(&q);
-					q->f3 = gal_x;
-					q->f2 = gal_y;
-					q->f4 = planet_orbit;
-					q->f8 = game_time;
-					q->f5 = acre & 0xff;
-					q->f7 = ((acre & 0x300) >> 2) | x;
-					q->f6 = ((acre & 0x400) >> 3) | y;
-					q->fa = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
-					q->fe = p->ao_amount;
-					q->fcollect = (BYTE) creature_obj_collectable(p);
-					q->fc = creature_species_kind_index(p->ao_kind);
+					q->cc_gx = gal_x;
+					q->cc_gy = gal_y;
+					q->cc_orbit = planet_orbit;
+					q->cc_date = game_time;
+					q->cc_acre = acre & 0xff;
+					q->cc_lon = ((acre & 0x300) >> 2) | x;
+					q->cc_lat = ((acre & 0x400) >> 3) | y;
+					q->cc_value = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
+					q->cc_volume = p->ao_amount;
+					q->cc_collect = (BYTE) creature_obj_collectable(p);
+					q->cc_species = creature_species_kind_index(p->ao_kind);
 				}
 			} else {
 				t = p->ao_type;
@@ -77,8 +77,8 @@ WORD y, x;
 					cargo_add(t, (BYTE) p->ao_kind, t == OBJ_MESSAGE ? game_time : p->ao_amount);
 					if (p->ao_type == OBJ_SPECIMEN) {
 						cargo_get_cursor(&q2);
-						q2->fa = (p->ao_amount & 0xff) * 10;
-						q2->fe = (p->ao_amount >> 8) << 1;
+						q2->cc_value = (p->ao_amount & 0xff) * 10;
+						q2->cc_volume = (p->ao_amount >> 8) << 1;
 					}
 				}
 			}

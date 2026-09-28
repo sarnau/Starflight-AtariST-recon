@@ -131,10 +131,10 @@ BYTE f;
 	in_nebula = f;
 }
 
-VOID hyper_step_check(a, unused, b)
-BYTE a, unused, b;
+VOID hyper_step_check(all, unused, flip)
+BYTE all, unused, flip;
 {
-	hyper_local_view(a, b);
+	hyper_local_view(all, flip);
 	if ((BYTE) hour_changed()) {
 		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, 0, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
@@ -376,7 +376,7 @@ WORD r0, c0, r1, c1, oy, ox;
 			continue;
 		dy = r->nb_y - r0;
 		dx = r->nb_x - c0;
-		gfx_ellipse_v(oy + AT(6) - dy * 28 - 14, dx * 28 + ox + AT(18), rad * 28 + EX_HALF, rad * 28 + EX_HALF, CLR_LTGREEN);
+		gfx_fill_ellipse_v(oy + AT(6) - dy * 28 - 14, dx * 28 + ox + AT(18), rad * 28 + EX_HALF, rad * 28 + EX_HALF, CLR_LTGREEN);
 	}
 	scrfull();
 }

@@ -20,6 +20,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 BYTE inpline(prompt, buf, max, xoff)
 BYTE *prompt;
@@ -38,7 +39,7 @@ WORD max, xoff;
 	setshow(-1);
 	scalrel(msgy[msgdepth], CELL_MID(40) - msgx[msgdepth], CELLS(2), 0, &a, &c);
 	if (prompt) {
-		fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), a, c, msgclr[msgdepth] == -1 ? 0 : 1);
+		fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), a, c, msgclr[msgdepth] == TX_NORMAL ? CLR_BLACK : CLR_WHITE);
 		prntat(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), msgclr[msgdepth], "%s", prompt);
 	}
 	x0 = msgx[msgdepth] + CELL_MID(-38);
@@ -54,7 +55,7 @@ WORD max, xoff;
 	run = -1;
 	do {
 		if (((t = timrd()) & 0x1f) == 0)
-			fillrec(msgy[msgdepth], x0 + n + n, a, x0 + n + n + 2, (t & 0x20) ? 1 : 0);
+			fillrec(msgy[msgdepth], x0 + n + n, a, x0 + n + n + 2, (t & 0x20) ? CLR_WHITE : CLR_BLACK);
 		if (mouschk(7, &b, &c))
 			bonk();
 		if (kbd_stat()) {

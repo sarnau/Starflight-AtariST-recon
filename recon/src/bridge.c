@@ -1208,7 +1208,7 @@ VOID planet_artifact_flash()
 	cargo_select(0);
 	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(2, 2)) {
 		coordmap(0x113, 0x2d0, &y, &x);
-		fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
+		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 		if (!flash_shown) {
 			tw_printf("The Crystal Orb is flashing.\n");
 			flash_shown = -1;
@@ -1221,7 +1221,7 @@ VOID planet_artifact_flash()
 				if (kind == 2 || kind == 3) {
 					creature_box_to_xy(idx, &oc, &oa);
 					coordmap(oc + y, oa + x, &y, &x);
-					fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
+					fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 					if (!flash_shown) {
 						tw_printf("The Red Cylinder is flashing.\n");
 						flash_shown = -1;

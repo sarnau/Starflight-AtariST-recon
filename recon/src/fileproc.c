@@ -151,7 +151,7 @@ WORD msgy[5] = { AT_FAR(-4), 0, 0, 0, 0 };
 WORD msgx[5] = { 0, 0, 0, 0, 0 };
 
 /* D:2AC6 10 bytes */
-WORD msgclr[5] = { -1, 0, 0, 0, 0 };
+WORD msgclr[5] = { TX_NORMAL, 0, 0, 0, 0 };
 
 /* D:2AD0 2 bytes */
 BYTE msgbeepf = -1;
@@ -210,7 +210,7 @@ BYTE *argp;
 	BYTE buf[80];
 
 	scalrel(msgy[msgdepth], CELL_MID(40) - msgx[msgdepth], CELLS(2), 0, &w, &h);
-	fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), w, h, msgclr[msgdepth] == -1 ? 0 : 1);
+	fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), w, h, msgclr[msgdepth] == TX_NORMAL ? CLR_BLACK : CLR_WHITE);
 	sprintf(buf, "%r", fmt, argp);
 	buf[0x28 - msgx[msgdepth]] = 0;
 	prntat(msgy[msgdepth], CO_CELLMID - strlen(buf), msgclr[msgdepth], buf);

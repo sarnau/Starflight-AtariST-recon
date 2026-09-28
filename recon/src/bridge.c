@@ -2246,7 +2246,7 @@ BYTE from_planet;
 		    DI_BUTTON, AT(70), AT_MID(8), "Doctor", DA_IMG, 0x113, DA_KEY, 'd', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_doctor,
 		    DI_TEXT, AT_MID(17), AT(20), "ISS", DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_TEXT, AT_MID(21), AT(20), game_state_ptr(GS_SHIPNAME), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, AT_MID(24), AT(4), 0L, DA_IMG, 0x34, DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
+		    DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, 0x34, DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
 		    0);
 		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP9, DA_CURSOR, 6, DS_HIDDEN,
 		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7, DS_HIDDEN,
@@ -2260,10 +2260,10 @@ BYTE from_planet;
 		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, 13, DS_HIDDEN,
 		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, 5, DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), 0L, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, 9, 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, 9, 0);
 		if (cruise_on)
 			DLItem(0x12, 0x12);
-		dlgadd(DI_BUTTON, AT_MID(19), AT(25), 0L, DA_IMG, 0x81, DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
+		dlgadd(DI_BUTTON, AT_MID(19), AT(25), NULL, DA_IMG, 0x81, DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
 		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DA_KEY, '#', 0);
 		dlgadd(DI_KEY, bridge_log_key, DS_HIDDEN, 0);
 		dlgadd(DI_AREA, AT_MID(26), AT(4), AT_MID(30), AT(8), DA_CALL, bridge_log_click, DS_HIDDEN, 0);
@@ -2581,8 +2581,8 @@ struct menu *menu;
 	while (j < 6) {
 		DLItem(j, 0x10);
 		DLItem(j, 0x20, 0);
-		DLItem(j, 0x22, 0L);
-		DLItem(j, 0x27, 0L);
+		DLItem(j, 0x22, NULL);
+		DLItem(j, 0x27, NULL);
 		j++;
 	}
 }

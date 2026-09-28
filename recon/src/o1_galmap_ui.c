@@ -46,12 +46,12 @@ VOID hyper_map_dialog()
 	hy_clky = 0;
 	hy_clkx = 0;
 	dlgnew();
-	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), 0L, DA_IMG, 0x34, DA_KEY, 0x23, DS_EXIT, DS_CLOSE,
+	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, 0x34, DA_KEY, 0x23, DS_EXIT, DS_CLOSE,
 	    DI_AREA, AT(13), AT(57), 0x21, 0x3b, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_UP, DA_CURSOR, 0xd,
 	    DI_AREA, AT(46), AT(57), 0x21, 0x3b, 0x39, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_DOWN, DA_CURSOR, 9, 0);
 	dlgadd(DI_AREA, AT(13), AT(17), 0x43, 0x45, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_LEFT, DA_CURSOR, 0xb,
 	    DI_AREA, AT(13), AT(86), 0x43, 0x45, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7,
-	    DI_BUTTON, AT_FAR(-24), AT_MID(-76), 0L, DA_IMG, 0x91, DA_KEY, 0x2a, DS_CLOSE, DS_EXIT, 0);
+	    DI_BUTTON, AT_FAR(-24), AT_MID(-76), NULL, DA_IMG, 0x91, DA_KEY, 0x2a, DS_CLOSE, DS_EXIT, 0);
 	dlgrun(0L, hyper_map_click_cb);
 }
 

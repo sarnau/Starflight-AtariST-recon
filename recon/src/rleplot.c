@@ -27,7 +27,7 @@ register BYTE *sp;
 	register BYTE c;
 	register BYTE b;
 	register WORD w;
-	LONG save;
+	BYTE *save;
 	WORD n;
 
 	while (--skip >= 0)
@@ -58,7 +58,7 @@ register BYTE *sp;
 	dp = drwbyte();
 	while (--rows >= 0)
 	{
-		save = (LONG) dp;
+		save = dp;
 		w = left;
 		while ((BYTE) -1)
 		{
@@ -257,7 +257,6 @@ register BYTE *sp;
 					break;
 			}
 		}
-		dp = (BYTE *) ((LONG) linewds + linewds);
-		dp += save;
+		dp = save + ((LONG) linewds + linewds);
 	}
 }

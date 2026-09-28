@@ -52,6 +52,10 @@ extern VOID bonk(), clrscrn(), txtfgbg(), systerm();
 extern WORD rand();
 /* (assembly) */
 extern LONG _lmul(), bios(), gemdos(), xbios();
+/* the two xbios calls that return an address: xbios called as a function returning that pointer (a cast of the LONG
+ * result would be a ptr/int conversion) */
+#define Logbase()	((*(BYTE *(*)()) xbios)(3))			/* the logical screen */
+#define Kbdvbase()	((*(VOID (**(*)())()) xbios)(0x22))	/* the keyboard / MIDI vector table */
 extern VOID a4enter(), a4leave();
 
 /* variables (moved here from the declarations repeated in the C sources) */

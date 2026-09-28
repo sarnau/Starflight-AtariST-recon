@@ -22,7 +22,7 @@
 #include "sf.h"
 #include "sys.h"
 
-extern LONG ldr_freemem;
+extern BYTE *ldr_freemem;
 extern BYTE *allocTop;
 
 VOID strupper(), ldr_return();
@@ -124,7 +124,7 @@ UWORD position;
 
 BYTE *get_BSS_top()
 {
-	return ((BYTE *) ldr_freemem);
+	return (ldr_freemem);
 }
 
 BYTE *stackprobe()

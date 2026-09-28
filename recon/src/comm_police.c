@@ -46,7 +46,7 @@ WORD reply;
 		cm_expand("GAME OVER.");
 		bridge_request_options();
 	}
-	comm_alien_say(0L);
+	comm_alien_say(NULL);
 	comm_handler = 0;
 	comm_state = 3;
 }

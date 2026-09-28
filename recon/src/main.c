@@ -247,7 +247,7 @@ BYTE flag;
 				DLItem(1, DS_DISABLED);
 			dlgdraw(-1);
 			palette_reset();
-			choice = dlgrun(0L, 0L);
+			choice = dlgrun(0L, NULL);
 			if (!choice) {
 				timer_set_deadline(0, timrd() + t);
 				return 1;
@@ -297,7 +297,7 @@ BYTE flag;
 		setshow(-1);
 		do {
 			done = -1;
-			dlgrun(0L, 0L);
+			dlgrun(0L, NULL);
 			if (!menuexit) {
 				switch (choice) {
 				case 1:
@@ -346,7 +346,7 @@ BYTE flag;
 BYTE artifax_cb(fh)
 WORD fh;
 {
-	return Fread(fh, (LONG) game_state_ptr(GS_ARTIFACTS), 0x290) == 0x290;
+	return Fread(fh, game_state_ptr(GS_ARTIFACTS), 0x290) == 0x290;
 }
 
 WORD encntrs_cb(fh)
@@ -354,7 +354,7 @@ WORD fh;
 {
 	if (Fseek(fh, 0xccL, 0) < 0)
 		return 0;
-	if (Fread(fh, (LONG) game_state_ptr(GS_ENCOUNTERS), 0x4f8) != 0x4f8)
+	if (Fread(fh, game_state_ptr(GS_ENCOUNTERS), 0x4f8) != 0x4f8)
 		return 0;
 	return -1;
 }

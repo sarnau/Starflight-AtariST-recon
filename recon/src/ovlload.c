@@ -14,7 +14,7 @@
 #include "sf.h"
 #include "sys.h"
 
-extern LONG ovbuf;		/* D:9160 the overlay buffer */
+extern BYTE *ovbuf;		/* D:9160 the overlay buffer */
 
 BYTE ovl_read_cb();
 
@@ -37,10 +37,10 @@ WORD fh;
 	return file_read(fh, ovbuf, size) == size;
 }
 
-LONG ovl_load(fh, filepos, hunktab, n)
+BYTE *ovl_load(fh, filepos, hunktab, n)
 LONG fh;
-BYTE *filepos;
-LONG *hunktab;
+LONG filepos;
+BYTE **hunktab;
 LONG n;
 {
 	LONG size, hn;

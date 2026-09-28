@@ -1025,7 +1025,7 @@ WORD mode;
 	default:
 		Error("ptinit %d", mode);
 	}
-	moudef(0L);
+	moudef(NULL);
 	tvexit = GM_STAY;
 }
 

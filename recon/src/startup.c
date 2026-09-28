@@ -18,7 +18,7 @@
 
 VOID strlower();
 
-BYTE *allocTop = 0L;
+BYTE *allocTop = NULL;
 
 VOID _main(cmdline, len)
 BYTE *cmdline;

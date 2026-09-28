@@ -41,7 +41,7 @@ VOID sndinit()
 		sndslot[i].when = 0L;
 	cursong = -1;
 	clickon = -1;
-	idleptr = 0L;
+	idleptr = NULL;
 }
 
 VOID sndterm()

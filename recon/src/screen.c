@@ -322,7 +322,7 @@ VOID scrcopy()
 		copylines(scrdraw, scralt, 800);
 	else
 		copylines(scralt, scrdraw, 800);
-	mourimg(0L);
+	mourimg(NULL);
 	moudraw();
 }
 

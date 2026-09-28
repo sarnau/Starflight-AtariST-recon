@@ -94,7 +94,7 @@ WORD crew_assignment_screen()
 		dlgdraw(-1);
 		palette_reset();
 		setshow(-1);
-		r = (dlgrun(0L, 0L) == 8);
+		r = (dlgrun(0L, NULL) == 8);
 	} else {
 		msgopen(AT_FAR(-11), 2);
 		msgcolr(-2);

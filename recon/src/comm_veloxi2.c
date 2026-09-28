@@ -48,7 +48,7 @@ WORD reply;
 		cargo_add(1, 6, -min(have, mood == 8 ? 90 : 30));
 		bridge_draw_status_values(-1);
 	} else
-		comm_alien_say(0L);
+		comm_alien_say(NULL);
 	comm_handler = 0;
 	comm_state = 3;
 }

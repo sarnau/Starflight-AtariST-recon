@@ -266,7 +266,7 @@ WORD dlgpoll()
 	if (k >= 0)
 		Tmouse(TG_ALWAYS, k);
 	else
-		moudef(0L);
+		moudef(NULL);
 	if (kbstat()) {
 		k = kbget();
 		for (i = 0, p = dlgbase;
@@ -312,7 +312,7 @@ WORD dlghit()
 	if (k >= 0)
 		Tmouse(TG_ALWAYS, k);
 	else
-		moudef(0L);
+		moudef(NULL);
 	return (i);
 }
 

@@ -29,7 +29,7 @@ WORD pages;
 
 VOID grpterm()
 {
-	Tdrop(0L);
+	Tdrop(NULL);
 	grpclear();
 }
 

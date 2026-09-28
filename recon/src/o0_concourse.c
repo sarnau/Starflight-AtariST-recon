@@ -45,7 +45,7 @@ BYTE arg;
 	setshow(0);
 	Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
 	TPallette(TG_SCREEN, 0x1d, -1, 0);
-	moudef(0L);
+	moudef(NULL);
 	msgopen(AT(0), 0);
 	scrcopy();
 	building_at(-1000, -1000);

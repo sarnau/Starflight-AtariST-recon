@@ -360,7 +360,7 @@ the Line-A stub `linea[]` to the function pointer it calls, and the two pointer-
 `o1_comm_load.c` go through `(LONG)`. Left: `mouinit.c` `kbdvbas = (LONG *) xbios(0x22)` and `scrinit.c`
 `scrdraw = (BYTE *) xbios(3)`: Aztec warns on any cast of a `LONG` call result to a pointer (tried `(LONG)`, `+ 0`, `| 0`,
 `(VOID *)`), and Omega's own source has the same two lines (`(LONG *) Kbdvbase()`, `scrdraw = Logbase()`), so the original
-build had these warnings too. All 324 other C sources compile without a diagnostic.
+build had these warnings too. All 324 other C sources compile without a diagnostic. (Both went later: see "Pointers instead of LONGs" below.)
 Every function a C source calls is declared in it or its headers: the last four calls without one (`orbitdraw()` in
 `bridge_enter.c`, `combat_apply_hit()` in `o1_enc_move.c` and `o1_combat_fire.c`, `cargo_select()` in `cargo_rec.c`) were
 statement calls, so the implicit `int` never reached the code; they are `extern VOID` declarations now.
@@ -551,6 +551,28 @@ mention them) are the history of that round -- the scripts are in the git histor
 missing before, and failed because its `jsr _main` made the stub object define `_main` twice); `syscall.a68` has a `link a5`-less
 row in `modules.d/w7.csv` that `verify.py` checks. The source's mask marker is `; asm-mask:`. The orphan `src/o1_hyper_star.c`
 (a worker's draft of the star iterator, never built; its functions are in `o1_hyper_gm.c`) is deleted too.
+
+**Pointers instead of LONGs (done).** Every place where an address was held, passed or returned as a `LONG` (or a file offset as
+a pointer) was listed and each change tested alone against the assembly baseline:
+* the two `xbios` warnings: `sys.h` has `Logbase()` / `Kbdvbase()`, which call `xbios` as a function returning that pointer
+  (`(*(BYTE *(*)()) xbios)(3)`); the cast of a `LONG` call result warned, a call through a cast function pointer compiles to the
+  same `jsr _xbios` and does not. The whole program now compiles without a diagnostic;
+* function pointers: the keyboard vector table (`VOID (**kbdvbas)()`, `VOID (*oldmvec)()`, `kbdvbas[4] = moustub`) and the VBL
+  queue (`setvbl()`'s handler, `mvfunc`, `svblvec()`'s `vbl`, `VBLQUEUE`);
+* data pointers: the overlay buffer `BYTE *ovbuf`, `BYTE *ovl_load()` and its `BYTE **hunktab` (`filepos`, a file offset, is
+  the `LONG`), `drwmove()`'s screen address, `rleplot()`'s row start (`dp = save + ((LONG) linewds + linewds)`), `lmove()`'s
+  `src` / `dst`, `ldr_freemem`, the Line-A init's result, `sysload()`'s planet record (`p4` → `planet`), and the two
+  `(LONG) game_state_ptr()` casts of `main.c`'s `Fread` calls;
+* null pointers: `sf.h`'s `NULL` was `0`, a 2-byte `int` where a pointer is 4 bytes; it is Aztec's own `0L` (its `stdio.h`),
+  and the 54 null pointers passed or stored as `0L` are `NULL` (the `LONG` zeros stay `0L`). A typed `((BYTE *) 0)` would
+  warn where it meets a function pointer.
+Kept, because C cannot say it otherwise or the code would change: the alignment tests `(LONG) p & 1` and `drwaddr()`'s `& ~1`;
+the `grpaddr` block sizes `(LONG) grpaddr[i + 1] - (LONG) grpaddr[i]` (a pointer difference puts the result in an address
+register); the seeds `(WORD) (LONG) comm_desc` (without `(LONG)`: "ptr & int not same size"); `snd.c`'s supervisor test
+`(ULONG) &flag < (ULONG) set_keyclick` (a numeric comparison of a stack and a code address); `mem.c`'s stack-to-heap distance;
+and `DLItem()` / `dlgeach()`, which take a message's value as two `WORD`s and hand them on unchanged, a pointer included
+(`DLItem(7, DA_TEXT, "LOAD")`): one `LONG` would push it with one `move.l` instead of two `move.w`. Every module's assembly
+identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; no compiler diagnostic left.
 
 ## Tools (all under `recon/tools/`)
 

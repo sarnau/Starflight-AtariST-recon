@@ -312,12 +312,12 @@ VOID mouinst()
 	gmousex = 32;
 	gmleft = gmright = gmrdown = gmldown = gmldbl = gmrdbl = (BYTE) -1;
 	gmclick = 0;
-	kbdvbas = (LONG *) xbios(0x22);
+	kbdvbas = Kbdvbase();
 	oldmvec = kbdvbas[4];
 	gmdrawn = 0;
 	gmhide = 0;
-	moudef(0L);
-	kbdvbas[4] = (LONG) moustub;
+	moudef(NULL);
+	kbdvbas[4] = moustub;
 	mvsaved = setvbl(-2, mouvbl);
 	gmouok = (BYTE) -1;
 }

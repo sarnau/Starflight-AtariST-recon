@@ -61,7 +61,7 @@ WORD personnel_screen()
 		dlgdraw(-1);
 		palette_reset();
 		setshow(-1);
-		choice = dlgrun(0L, 0L);
+		choice = dlgrun(0L, NULL);
 		switch (choice) {
 		case 0:
 			for (pers_cur = 0; gsdata[pers_cur * CR_SIZE + GS_CREW]; pers_cur++)
@@ -88,7 +88,7 @@ WORD personnel_screen()
 				    DI_RADIO, AT_FAR(-10), AT_MID(-2), "Android", DA_CALL, pers_init_new_crew, DA_KEY, 'a',
 				    0);
 				dlgadd(DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE, 0);
-				if (dlgrun(0L, 0L)) {
+				if (dlgrun(0L, NULL)) {
 					choice = 4;
 					gsdata[off + GS_CREW] = 0;
 				}
@@ -117,7 +117,7 @@ WORD personnel_screen()
 			    DI_AREA, AT_MID(-36), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_train, DA_KEY, K_LEFT, DA_KEY2, 'p',
 			    0);
 			pers_update_train_buttons();
-			if (dlgrun(0L, 0L) == 7)
+			if (dlgrun(0L, NULL) == 7)
 				choice = 4;
 			pers_show_record(0);
 			fillrec(AT_FAR(-50), AT_MID(-68), AT_FAR(-50), AT_MID(12), CLR_GREY);

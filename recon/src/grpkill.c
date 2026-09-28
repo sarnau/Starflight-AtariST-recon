@@ -21,8 +21,8 @@ extern WORD grpnum;
 
 
 VOID lmove(src, dst, len)
-LONG src;
-LONG dst;
+BYTE *src;
+BYTE *dst;
 LONG len;
 {
 	UWORD n;

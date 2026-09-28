@@ -35,7 +35,7 @@ WORD limitA;		/* D:9156 */
 WORD limitB;		/* D:9158 */
 WORD curstate;		/* D:915A */
 BYTE *arenaptr;		/* D:915C */
-LONG ovbuf;		/* D:9160 */
+BYTE *ovbuf;		/* D:9160 */
 WORD twrow;		/* D:9164 */
 WORD twcol;		/* D:9166 */
 WORD winh0;		/* D:9168 */
@@ -195,11 +195,11 @@ WORD gmhide;		/* D:9A4A */
 BYTE gmouse[516];		/* D:9A4C */
 BYTE gmimage[256];		/* D:9C50 */
 UWORD gmsvofs;		/* D:9D50 */
-LONG *kbdvbas;		/* D:9D52 */
-LONG oldmvec;		/* D:9D56 */
+VOID (**kbdvbas)();		/* D:9D52 */
+VOID (*oldmvec)();		/* D:9D56 */
 WORD mvsaved;		/* D:9D5A */
 WORD mvslot;		/* D:9D5C */
-LONG mvfunc;		/* D:9D5E */
+VOID (*mvfunc)();		/* D:9D5E */
 WORD svlft;		/* D:9D62 */
 WORD svtop;		/* D:9D64 */
 WORD svrgt;		/* D:9D66 */

@@ -56,13 +56,13 @@ WORD startileget()
 
 VOID sysload()
 {
-	LONG p4;
+	BYTE *planet;
 	UBYTE *rec;
 	WORD sx, sy, e, n, key;
 
 	sx = gal_x;
 	sy = gal_y;
-	for (hyper_star_iter_first(&rec, &p4, &e, &n); hyper_star_iter_valid(&rec, &p4, &e, &n) && (rec[0] != sx || rec[1] != sy); hyper_star_iter_next(&rec, &p4, &e, &n))
+	for (hyper_star_iter_first(&rec, &planet, &e, &n); hyper_star_iter_valid(&rec, &planet, &e, &n) && (rec[0] != sx || rec[1] != sy); hyper_star_iter_next(&rec, &planet, &e, &n))
 		;
 	startile = hyper_star_tile(rec);
 	if (in_nebula)
@@ -71,9 +71,9 @@ VOID sysload()
 		skycolor_var = CLR_BLACK;
 	memset(planets, 0x10, 0);
 	if (n < 1)
-		hyper_star_next_planet(&rec, &p4, &e, &n);
-	for (; hyper_star_iter_valid(&rec, &p4, &e, &n) && rec[0] == sx && rec[1] == sy; hyper_star_next_planet(&rec, &p4, &e, &n))
-		planets[n - 1] = sys_planet_tile(p4);
+		hyper_star_next_planet(&rec, &planet, &e, &n);
+	for (; hyper_star_iter_valid(&rec, &planet, &e, &n) && rec[0] == sx && rec[1] == sy; hyper_star_next_planet(&rec, &planet, &e, &n))
+		planets[n - 1] = sys_planet_tile(planet);
 	key = (sx << 8) + sy;
 	if (key == visit1)
 		planets[visplan1 - 1] = 0;

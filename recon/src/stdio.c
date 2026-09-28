@@ -22,7 +22,7 @@ extern BYTE *_sbufp;
 VOID printf(fmt)
 BYTE *fmt;
 {
-	doprnt(fmt, &fmt + 1, putc_cb, 0L);
+	doprnt(fmt, &fmt + 1, putc_cb, NULL);
 }
 
 VOID sprintf_putc(c)
@@ -36,7 +36,7 @@ BYTE *buf;
 BYTE *fmt;
 {
 	_sbufp = buf;
-	doprnt(fmt, &fmt + 1, sprintf_putc, 0L);
+	doprnt(fmt, &fmt + 1, sprintf_putc, NULL);
 	*_sbufp = '\0';
 	return (_sbufp - buf);
 }

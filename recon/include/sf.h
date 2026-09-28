@@ -8,7 +8,7 @@ typedef unsigned char UBYTE;
 typedef unsigned int UWORD;
 typedef unsigned long ULONG;
 #define VOID void
-#define NULL 0
+#define NULL 0L		/* as Aztec's stdio.h: a pointer is 4 bytes, an int 2 */
 #define TRUE 1
 #define FALSE 0
 #endif

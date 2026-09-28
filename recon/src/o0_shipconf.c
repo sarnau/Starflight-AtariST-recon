@@ -60,7 +60,7 @@ WORD shipcfg_screen()
 		dlgdraw(-1);
 		TPallette(TG_SCREEN, 6, -1, 0);
 		setshow(-1);
-		choice = dlgrun(0L, 0L);
+		choice = dlgrun(0L, NULL);
 		if (choice < 4)
 			fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), CLR_WHITE);
 		switch (choice) {
@@ -69,7 +69,7 @@ WORD shipcfg_screen()
 			prntat(AT_MID(-34), AT_MID(-66), TX_INVERSE, "Select Purchase");
 			shipbuying = -1;
 			ship_show_prices();
-			if (dlgrun(0L, 0L))
+			if (dlgrun(0L, NULL))
 				choice = 5;
 			break;
 		case 1:
@@ -77,7 +77,7 @@ WORD shipcfg_screen()
 			prntat(AT_MID(-34), AT_MID(-66), TX_INVERSE, "Select Sale Item");
 			shipbuying = 0;
 			ship_show_prices();
-			if (dlgrun(0L, 0L))
+			if (dlgrun(0L, NULL))
 				choice = 5;
 			break;
 		case 2:

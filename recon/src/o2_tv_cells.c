@@ -135,7 +135,7 @@ WORD y, x;
 
 	planet_pixel_to_map_cell(&y, &x);
 	if (!(BYTE) creature_box_from_xy(y, x, &acre)) {
-		tv_look_describe(0, 0L, acre);
+		tv_look_describe(0, NULL, acre);
 		return;
 	}
 	tw_reset_line_count();
@@ -144,12 +144,12 @@ WORD y, x;
 	setshow(-1);
 	tv_get_pos2(&a, &b);
 	if (a == y && b == x) {
-		tv_look_describe(0x63, 0L, acre);
+		tv_look_describe(0x63, NULL, acre);
 		found = -1;
 	}
 	tv_get_pos(&a, &b);
 	if (a == y && b == x) {
-		tv_look_describe(0x62, 0L, acre);
+		tv_look_describe(0x62, NULL, acre);
 		found = -1;
 	}
 	x = x % 48;
@@ -166,7 +166,7 @@ WORD y, x;
 		}
 	}
 	if (!found)
-		tv_look_describe(0, 0L, acre);
+		tv_look_describe(0, NULL, acre);
 	setshow(oldshow);
 }
 

@@ -102,7 +102,7 @@ WORD pages;
 
 VOID grpclear()
 {
-	grpdrop(0L);
+	grpdrop(NULL);
 }
 
 BYTE grpresrv(name, group)

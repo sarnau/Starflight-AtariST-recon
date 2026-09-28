@@ -284,12 +284,12 @@ VOID chkorig()
  * `for (...; --n >= 0; vbl++, i++)` does not reproduce it).
  */
 #define NVBLS		(*(WORD *) 0x454)
-#define VBLQUEUE	(*(LONG **) 0x456)
+#define VBLQUEUE	(*(VOID (***)()) 0x456)
 
 
 WORD svblvec()
 {
-	register LONG *vbl;
+	register VOID (**vbl)();
 	register WORD n;
 	register WORD i;
 
@@ -298,11 +298,11 @@ WORD svblvec()
 	n = NVBLS;
 	vbl = VBLQUEUE;
 	if (mvslot >= 0) {
-		vbl[mvslot] = 0L;
+		vbl[mvslot] = NULL;
 	} else {
 		i = 0;
 		while (--n >= 0) {
-			if (*vbl == 0L) {
+			if (*vbl == NULL) {
 				*vbl = mvfunc;
 				return (i);
 			}
@@ -327,7 +327,7 @@ WORD svblvec();
 
 WORD setvbl(slot, fn)
 WORD slot;
-LONG fn;
+VOID (*fn)();
 {
 	mvslot = slot;
 	mvfunc = fn;

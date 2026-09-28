@@ -43,7 +43,7 @@ WORD reply;
 	if (reply == 1)
 		comm_after_trade(0xe);
 	else
-		comm_alien_say(0L);
+		comm_alien_say(NULL);
 	comm_handler = comm_veloxi_demand_tribute;
 }
 
@@ -64,6 +64,6 @@ WORD reply;
 	if (reply == 1)
 		comm_after_trade(1);
 	else
-		comm_alien_say(0L);
+		comm_alien_say(NULL);
 	comm_handler = comm_veloxi_ask_focusing_stone;
 }

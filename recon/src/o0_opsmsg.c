@@ -177,7 +177,7 @@ WORD ops_messages_screen()
 		dlgdraw(0);
 		ops_next_cb();
 	}
-	r = dlgrun(0L, 0L);
+	r = dlgrun(0L, NULL);
 	btx_release(8);
 	tw_noop();
 	msgclose();

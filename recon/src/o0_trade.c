@@ -35,7 +35,7 @@ WORD trade_starport_screen()
 		dlgdraw(-1);
 		setshow(-1);
 		palette_reset();
-		choice = dlgrun(0L, 0L);
+		choice = dlgrun(0L, NULL);
 		msgclose();
 		if (choice > 0 && choice < 4) {
 			switch (choice) {

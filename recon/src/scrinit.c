@@ -29,22 +29,22 @@ extern WORD scrpal[16];
 
 VOID scrinit()
 {
-	LONG lafonts;
+	BYTE *lafonts;
 	WORD linea[4];
 	register WORD i;
-	register LONG (*lainit)();
+	register BYTE *(*lainit)();
 
 	curplan = 0;
 	linea[0] = 0xa00a;
 	linea[1] = 0xa000;
 	linea[2] = 0x2009;
 	linea[3] = 0x4e75;
-	lainit = (LONG (*)()) linea;
+	lainit = (BYTE *(*)()) linea;
 	lafonts = (*lainit)();
 	xbios(0x15, 0);
 	scrrez = xbios(4);
 	ismono = (scrrez == 2);
-	scrdraw = (BYTE *) xbios(3);
+	scrdraw = Logbase();
 	drawadr = scrdraw;
 	scralt = scrdraw - 32768L;
 	scrshow = -1;

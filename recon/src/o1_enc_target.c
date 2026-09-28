@@ -55,7 +55,7 @@ BYTE seltarget()
 	WORD best, d, mx, my, x, y, cur, ox, oy;
 	BYTE key;
 
-	moudef(0L);
+	moudef(NULL);
 	x = arena[1].ar_x;
 	y = arena[1].ar_y;
 	enc2scr(&x, &y);

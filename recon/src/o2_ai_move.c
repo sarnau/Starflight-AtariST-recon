@@ -20,6 +20,7 @@
 #include "creature.h"
 #include "cargo.h"
 #include "sys.h"
+#include "items.h"
 
 VOID creature_obj_set_busy();
 
@@ -196,7 +197,7 @@ BYTE creature_attack_hit_test()
 
 	r = rand(100);
 	cargo_select(2);
-	if (cargo_hold_amount(OBJ_ARTIFACT, 5))
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_FLAT_DEVICE))
 		r = r * 10;
 	return ((WORD) (cursp->sp_aggression + cursp->sp_intelligence) >> 1) > r;
 }

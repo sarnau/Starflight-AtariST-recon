@@ -31,6 +31,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "bridge.h"
+#include "items.h"
 
 extern WORD nspecial;
 extern UBYTE ndeposits;
@@ -276,13 +277,13 @@ WORD acre, y, x;
 {
 	WORD what, id;
 
-	planet_add_object(acre, y, x, OBJ_ARTIFACT, 0x33, 2000, 0);
+	planet_add_object(acre, y, x, OBJ_ARTIFACT, ART_TV_DEBRIS, 2000, 0);
 	gs_tv_lost = -1;
 	cargo_select(2);
 	while (cargo_has_more()) {
 		what = cargo_cur_type();
 		id = cargo_cur_item();
-		if (what == OBJ_ARTIFACT && id <= 0xf)
+		if (what == OBJ_ARTIFACT && id <= ART_BLACK_BOX)
 			planet_add_object(acre, y, x, OBJ_ARTIFACT, id, cargo_cur_volume(), 0);
 		cargo_remove_cur();
 	}

@@ -14,6 +14,7 @@
 #include "cargo.h"
 #include "bridge.h"
 #include "sys.h"
+#include "items.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2776 20 bytes (the format string, the "a"/"an" article and the "unit"/"units" plural suffix are one array in the
@@ -85,7 +86,7 @@ WORD comm_thrynn_artifact_answer(reply)
 WORD reply;
 {
 	if (reply == 1) {
-		cargo_add(OBJ_MINERAL, 6, trade_pay);
+		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, trade_pay);
 		if (cargo_hold_amount(OBJ_ARTIFACT, orbit_number))
 			cargo_remove_cur();
 		bridge_draw_status_values(-1);

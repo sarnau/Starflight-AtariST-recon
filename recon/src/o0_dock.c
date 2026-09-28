@@ -20,6 +20,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
@@ -68,7 +69,7 @@ WORD dock_docking_bay_screen()
 		dock_report_requirement(2, 3);
 		return 8;
 	}
-	if (cargo_hold_amount(OBJ_MINERAL, 6) == 0) {
+	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) == 0) {
 		dock_report_requirement(3, 4);
 		return 8;
 	}

@@ -16,6 +16,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 /*
  * o2_tv_util: terrain vehicle (TV) small helpers: date, energy gauge, activation, cargo unload.
@@ -1035,17 +1036,17 @@ VOID cargo_transfer_specimens()
 	WORD n;
 
 	cargo_select(0);
-	if (cargo_hold_amount(OBJ_ARTIFACT, 3)) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_EGG)) {
 		n = cargo_cur_volume();
 		cargo_remove_cur();
 		cargo_select(2);
-		cargo_add(OBJ_ARTIFACT, 3, n);
+		cargo_add(OBJ_ARTIFACT, ART_BLACK_EGG, n);
 	}
 	cargo_select(0);
-	if (cargo_hold_amount(OBJ_ARTIFACT, 5)) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_FLAT_DEVICE)) {
 		n = cargo_cur_volume();
 		cargo_remove_cur();
 		cargo_select(2);
-		cargo_add(OBJ_ARTIFACT, 5, n);
+		cargo_add(OBJ_ARTIFACT, ART_FLAT_DEVICE, n);
 	}
 }

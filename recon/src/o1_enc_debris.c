@@ -18,6 +18,7 @@
 #include "sys.h"
 #include "gs.h"
 #include "colours.h"
+#include "items.h"
 
 extern UBYTE *debrisbuf;		/* D:A132 */
 
@@ -35,7 +36,7 @@ BYTE debristo()
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (arena[i].ar_cash)
-				cargo_add(OBJ_MINERAL, 6, arena[i].ar_cash);
+				cargo_add(OBJ_MINERAL, MIN_ENDURIUM, arena[i].ar_cash);
 			if (c = arena[i].ar_kind[0]) {
 				any = -1;
 				if (arena[i].ar_qty[0])
@@ -65,7 +66,7 @@ VOID debrisfrom()
 	cargo_select(2);
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
-			if (cargo_find(OBJ_MINERAL, 6)) {
+			if (cargo_find(OBJ_MINERAL, MIN_ENDURIUM)) {
 				arena[i].ar_cash = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();

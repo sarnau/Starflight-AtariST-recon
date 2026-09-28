@@ -76,7 +76,7 @@ WORD kind, x, y, type;
 {
 	while (artifact_iter->ar_kind) {
 		if (artifact_iter->ar_kind == kind && artifact_iter->ar_x == x && artifact_iter->ar_y == y
-		    && (artifact_iter->ar_type == type || (type == 3 && artifact_iter->ar_type == 4)))
+		    && (artifact_iter->ar_type == type || (type == OBJ_MESSAGE && artifact_iter->ar_type == OBJ_SPECIAL)))
 			break;
 		artifact_iter++;
 	}

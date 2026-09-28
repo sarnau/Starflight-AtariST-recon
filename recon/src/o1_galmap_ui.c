@@ -23,6 +23,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 extern WORD dlgrun();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
@@ -107,7 +108,7 @@ WORD d;
 VOID hyper_map_print_fuel(d)
 UWORD d;
 {
-	d = (7 - gs_engine) * d * 2 / (cargo_hold_amount(OBJ_ARTIFACT, 7) ? 50 : 25);
+	d = (7 - gs_engine) * d * 2 / (cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT) ? 50 : 25);
 	prntat(AT(92), AT(140), TX_INVERSE, "%3d", d);
 }
 

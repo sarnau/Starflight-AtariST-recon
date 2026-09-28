@@ -31,6 +31,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
@@ -208,7 +209,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, 12))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);

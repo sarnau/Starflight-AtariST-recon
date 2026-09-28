@@ -20,6 +20,7 @@
  */
 #include "sf.h"
 #include "gs.h"
+#include "items.h"
 
 extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
 
@@ -123,7 +124,7 @@ WORD item, kind;
 {
 	WORD d, e;
 
-	if (item == 6 && kind == 0) {
+	if (item == MIN_ENDURIUM && kind == 0) {
 		d = game_time;
 		e = enddate;
 		if (d >= 0x86) {
@@ -265,11 +266,11 @@ WORD item, attr;
 {
 	if (attr)
 		return arttab[item][attr - 1];
-	if (item == 0x33)
+	if (item == ART_TV_DEBRIS)
 		return 15;
-	if (item == 0x32)
+	if (item == ART_RED_HERRING)
 		return 16;
-	if (item >= 16)
+	if (item >= ART_ORDINARY)
 		return 0;
 	if (item >= 2)
 		return item - 1;

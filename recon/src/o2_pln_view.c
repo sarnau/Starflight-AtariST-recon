@@ -13,6 +13,7 @@
 #include "creature.h"
 #include "gfx.h"
 #include "tv.h"
+#include "items.h"
 
 extern WORD nbacre0;
 
@@ -112,7 +113,7 @@ VOID tv_flash_special_objects()
 						}
 					}
 				} else if (o->ao_type == OBJ_MINERAL) {
-					if (o->ao_kind == 6) {
+					if (o->ao_kind == MIN_ENDURIUM) {
 						cx = o->ao_y + co;
 						cy = o->ao_x + ro;
 						if (!planet_cell_out_of_view(cx, cy)) {

@@ -106,6 +106,7 @@ includes the headers of what it uses, and declares locally only what no other mo
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
 | `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
 | `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts; the five tile-library groups `TG_*` | drawing code, every screen |
+| `items.h` | the minerals `MIN_*` and the artifacts `ART_*` by number, named as the game's own `mineralname[]` / `artname[]` (`MIN_ENDURIUM`, `ART_BLACK_EGG` ...) | cargo, trade, conversations, the surface |
 | `race.h` | the races in the game's three numberings: `RACE_*` (an alien race, `enc_get_race()`; the Bridge's tables count from 0), `COMM_*` (a conversation's originator), `CRACE_*` (a crew member's race) | encounters, conversations, scans, the crew |
 | `tiles.h` | the tiles the code draws, named per library (`AL_*` ALWAYS, `CRED_*`, `SHIP_*`, `STARS_*`, `IC_*` ICONS, `PORT_*` STARPORT, `LAUNCH_*`, `PIC_*`); `DA_IMG` values as `IMG(group, tile)` (dlgitem.h) | every call that draws a tile |
 | `colours.h` | the colours 0..9 every palette of the game shares, with Omega's names where they are Omega's colours (`CLR_WHITE`, `CLR_DKBLUE` ...; 3 is `CLR_ORANGE`), `CLR_XOR`, the text inks `INK(fg, bg)` and `TX_NORMAL` / `TX_INVERSE` / `TX_GREY` | every call with a colour |

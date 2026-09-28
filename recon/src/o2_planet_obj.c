@@ -19,6 +19,7 @@
 #include "tv.h"
 #include "txt.h"
 #include "gs.h"
+#include "items.h"
 
 VOID artifact_table_remove(), artifact_set_egg_prompt(), artifact_black_egg_arm();
 
@@ -69,10 +70,10 @@ WORD y, x, type, kind, qty;
 					p->ao_w4 -= qty;
 					return -1;
 				}
-				if (type == OBJ_ARTIFACT && (p->ao_kind <= 15 || p->ao_kind >= 0x33)) {
+				if (type == OBJ_ARTIFACT && (p->ao_kind <= ART_BLACK_BOX || p->ao_kind >= ART_TV_DEBRIS)) {
 					artifact_table_rewind();
 					artifact_table_remove(gal_x, gal_y, planet_orbit, type, p->ao_kind);
-					if (kind == 3)
+					if (kind == ART_BLACK_EGG)
 						artifact_set_egg_prompt(0);
 				} else if (type == OBJ_MESSAGE)
 					artifact_table_remove(gal_x, gal_y, planet_orbit, type, p->ao_kind);
@@ -130,10 +131,10 @@ WORD acre, y, x, type, kind, a, b;
 	} else
 		p->ao_w4 = a;
 	if (type == OBJ_ARTIFACT) {
-		if (kind <= 15 || kind == 0x33) {
+		if (kind <= ART_BLACK_BOX || kind == ART_TV_DEBRIS) {
 			artifact_table_rewind();
 			artifact_table_add(gal_x, gal_y, planet_orbit, acre, p->ao_y, p->ao_x, type, kind + 0x33);
-			if (kind == 3 && tv_crew_in_vehicle())
+			if (kind == ART_BLACK_EGG && tv_crew_in_vehicle())
 				artifact_black_egg_arm(y, x);
 		}
 	}

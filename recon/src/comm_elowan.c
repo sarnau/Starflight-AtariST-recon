@@ -11,6 +11,7 @@
 #include "bridge.h"
 #include "cargo.h"
 #include "sys.h"
+#include "items.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:24CA 244 bytes */
@@ -65,7 +66,7 @@ WORD reply;
 		} else {
 			comm_state = 3;
 			idx = 1;
-			cargo_add(OBJ_MINERAL, 6, min(150, cargo_free_space()));
+			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, min(150, cargo_free_space()));
 			bridge_draw_status_values(-1);
 		}
 		comm_print_speaker_header(1);

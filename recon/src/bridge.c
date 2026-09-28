@@ -21,6 +21,7 @@
 #include "colours.h"
 #include "tiles.h"
 #include "race.h"
+#include "items.h"
 
 /*
  * game_vars: small game-state variables and accessors, the terrain vehicle's cargo buffers, the crew station buttons of the
@@ -742,7 +743,7 @@ VOID bridge_cmd_arm_weapon()
 	if (!laser_off || !miss_off) {
 		weapons_armed = 1;
 		tw_printf("Weapons armed.\n");
-		if (cargo_hold_amount(OBJ_ARTIFACT, 10) && gs_sub == BM_ENCOUNTER) {
+		if (cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && gs_sub == BM_ENCOUNTER) {
 			ship_set_cloak(-1);
 			tw_printf("Cloaking device now active.\n");
 		}
@@ -766,7 +767,7 @@ VOID bridge_cmd_disarm_weapon()
 
 VOID bridge_cmd_fire_weapon()
 {
-	if (!cargo_hold_amount(OBJ_MINERAL, 6))
+	if (!cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM))
 		tw_printf("You are Out of Fuel!\n");
 	else
 		combat_player_fire();
@@ -1088,7 +1089,7 @@ WORD y, x;
 
 	cap = ship_get_fuel_burn();
 	cargo_select(0);
-	fuel = cargo_hold_amount(OBJ_MINERAL, 6);
+	fuel = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
 	if (fuel < cap / 9)
 		colour = 0x12;
 	else
@@ -1096,7 +1097,7 @@ WORD y, x;
 	if (fuel) {
 		fuel_out = 0;
 		prntat(y, x, colour, "%3d.%1d", fuel / 10, fuel % 10);
-		fuel2 = cargo_hold_amount(OBJ_MINERAL, 6);
+		fuel2 = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
 		if (!fuel_low_warned && fuel2 < cap * 19) {
 			bonk();
 			fuel_low_warned = -1;
@@ -1208,7 +1209,7 @@ VOID planet_artifact_flash()
 
 	flash_state = !flash_state;
 	cargo_select(0);
-	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(OBJ_ARTIFACT, 2)) {
+	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_CONE)) {
 		coordmap(0x113, 0x2d0, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 		if (!flash_shown) {
@@ -1216,11 +1217,11 @@ VOID planet_artifact_flash()
 			flash_shown = -1;
 		}
 	}
-	if (cargo_hold_amount(OBJ_ARTIFACT, 11) && sys_get_planet_num() != 0x17) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RED_CYLINDER) && sys_get_planet_num() != 0x17) {
 		for (idx = 0; idx < 0x120; idx++) {
 			artifact_table_rewind();
 			for (; artifact_table_find(gal_x, gal_y, planet_orbit, idx, &kind, &aux, &y, &x);) {
-				if (kind == 2 || kind == 3) {
+				if (kind == OBJ_ARTIFACT || kind == OBJ_MESSAGE) {
 					creature_box_to_xy(idx, &oc, &oa);
 					coordmap(oc + y, oa + x, &y, &x);
 					fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
@@ -1517,7 +1518,7 @@ WORD mode;
 		rotstep(-1);
 		if (sys_get_planet_num() == 0x17) {
 			cargo_select(0);
-			if (!cargo_hold_amount(OBJ_ARTIFACT, 1))
+			if (!cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB))
 				ship_hull_heat_damage();
 		}
 		break;
@@ -1643,7 +1644,7 @@ WORD dir;
 	timer_event(0);
 	if (!gs_engine || engine_off)
 		return;
-	if (!cargo_hold_amount(OBJ_MINERAL, 6)) {
+	if (!cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 		if (dir)
 			tw_printf("You are Out of Fuel!\n");
 		return;
@@ -2192,7 +2193,7 @@ WORD prev;
 		gs_walk_y = -1;
 		ship_set_fuel_burn(7 - gs_engine);
 		cargo_select(0);
-		if (cargo_hold_amount(OBJ_ARTIFACT, 7))
+		if (cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT))
 			ship_set_fuel_burn(ship_get_fuel_burn() / 2);
 	}
 	bridge_switch_mode(gs_sub);
@@ -2616,7 +2617,7 @@ WORD id;
 		menu = &menu_navigator;
 		bridge_menu_item_enable(menu, 0, gs_sub == BM_HOME_ORBIT || gs_sub == BM_ORBIT);
 		bridge_menu_item_enable(menu, 1, gs_sub != BM_LANDED);
-		if (in_nebula || !cargo_hold_amount(OBJ_MINERAL, 6)) {
+		if (in_nebula || !cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 			bridge_menu_item_pair(menu, 2, 3, -1);
 			bridge_menu_item_enable(menu, 2, 0);
 		} else {

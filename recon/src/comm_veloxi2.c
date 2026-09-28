@@ -10,6 +10,7 @@
 #include "bridge.h"
 #include "cargo.h"
 #include "sys.h"
+#include "items.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:26B8 189 bytes */
@@ -42,10 +43,10 @@ WORD reply;
 {
 	WORD have;
 
-	have = cargo_hold_amount(OBJ_MINERAL, 6);
+	have = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
 	comm_state = 2;
 	if (reply == 1) {
-		cargo_add(OBJ_MINERAL, 6, -min(have, mood == 8 ? 90 : 30));
+		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -min(have, mood == 8 ? 90 : 30));
 		bridge_draw_status_values(-1);
 	} else
 		comm_alien_say(NULL);

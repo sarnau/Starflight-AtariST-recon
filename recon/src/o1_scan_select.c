@@ -15,6 +15,7 @@
 #include "txt.h"
 #include "planet.h"
 #include "race.h"
+#include "items.h"
 
 extern WORD fuel_burn;			/* D:9DEC */
 extern WORD fuel_tenths;		/* D:4F34 */
@@ -96,9 +97,9 @@ WORD n;
 		units = fuel_tenths / 10;
 		fuel_tenths = fuel_tenths % 10;
 		cargo_select(0);
-		if (cargo_hold_amount(OBJ_MINERAL, 6) >= units)
-			cargo_add(OBJ_MINERAL, 6, -units);
-		else if (cargo_hold_amount(OBJ_MINERAL, 6))
+		if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) >= units)
+			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -units);
+		else if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM))
 			cargo_remove_cur();
 	}
 }

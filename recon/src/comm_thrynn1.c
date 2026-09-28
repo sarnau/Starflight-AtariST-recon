@@ -12,6 +12,7 @@
 #include "bridge.h"
 #include "cargo.h"
 #include "sys.h"
+#include "items.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2330 140 bytes */
@@ -53,8 +54,8 @@ WORD reply;
 {
 	comm_state = 2;
 	if (reply == 1) {
-		cargo_add(OBJ_MINERAL, 0xf, -orbit_number);
-		cargo_add(OBJ_MINERAL, 6, trade_pay);
+		cargo_add(OBJ_MINERAL, MIN_PLUTONIUM, -orbit_number);
+		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, trade_pay);
 		bridge_draw_status_values(-1);
 	} else
 		comm_state = 3;
@@ -63,7 +64,7 @@ WORD reply;
 
 WORD comm_thrynn_offer_shield_device()
 {
-	if (mood == 2 && !cargo_hold_amount(OBJ_ARTIFACT, 0xf)) {
+	if (mood == 2 && !cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_BOX)) {
 		reply_yes = 0;
 		reply_no = 0;
 		comm_handler = comm_thrynn_shield_device_answer;
@@ -78,8 +79,8 @@ WORD reply;
 
 	if (reply == 1) {
 		if (cargo_have_at_least(300, 6, &have)) {
-			cargo_add(OBJ_MINERAL, 6, -300);
-			cargo_add(OBJ_ARTIFACT, 0xf);
+			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -300);
+			cargo_add(OBJ_ARTIFACT, ART_BLACK_BOX);
 			bridge_draw_status_values(-1);
 		} else {
 			comm_print_speaker_header(1);

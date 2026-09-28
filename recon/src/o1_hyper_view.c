@@ -14,6 +14,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 /*
  * o1_hyper_c: the hyperspace local view and the ship's movement (Starflight overlay O1).
@@ -135,7 +136,7 @@ BYTE a, unused, b;
 {
 	hyper_local_view(a, b);
 	if ((BYTE) hour_changed()) {
-		if (enc_move_and_detect(hy_cx, hy_cy, hy_sx * 10 / 35, hy_sy * 10 / 35, 0, cargo_hold_amount(OBJ_ARTIFACT, 12))) {
+		if (enc_move_and_detect(hy_cx, hy_cy, hy_sx * 10 / 35, hy_sy * 10 / 35, 0, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
 			enc_begin();
 			bridge_refresh_panel_and_menu(-1);
@@ -457,7 +458,7 @@ WORD gate;
 
 	n = gsdata[crew_nav + CREW_NAVIGATION];
 	cargo_select(0);
-	if (cargo_hold_amount(OBJ_ARTIFACT, 8) || game_state_bit_test(GS_FLUXGATES, gate))
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RING_DEVICE) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
 	else if (n > 0x96)
 		n = max((n - 0x96) * 6 / 100 + 1, 1);

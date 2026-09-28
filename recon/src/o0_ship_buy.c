@@ -23,6 +23,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"
@@ -92,7 +93,7 @@ VOID ship_draw_stats()
 		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[gsdata[i + GS_ENGINE]]);
 	prntat(AT_MID(26), AT_MID(32), TX_INVERSE, "%3d", shipmass());
 	prntat(AT_MID(30), AT_MID(60), TX_INVERSE, "%2d", shipaccel());
-	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(OBJ_MINERAL, 6) / 10, cargo_hold_amount(OBJ_MINERAL, 6) % 10);
+	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) / 10, cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) % 10);
 	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), CLR_WHITE);
 	Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP);
 	if (gs_shield)

@@ -22,6 +22,7 @@
 #include "txt.h"
 #include "bridge.h"
 #include "gs.h"
+#include "items.h"
 
 extern BYTE land_computers_ok(), land_gravity_crushes();
 extern WORD land_fuel_needed(), land_endurium();
@@ -103,7 +104,7 @@ WORD land_endurium()
 
 	cargo_select(0);
 	n = 0;
-	if (cargo_hold_amount(OBJ_MINERAL, 6))
+	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM))
 		n = cargo_cur_volume();
 	return n;
 }

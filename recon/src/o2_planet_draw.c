@@ -21,6 +21,7 @@
 #include "txt.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 #define YPOS(c)		(((c) - y0 + 1) * dy + sy0)
 #define XPOS(c)		(((c) - x0) * dx + sx0)
@@ -117,13 +118,13 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				break;
 			case OBJ_MINERAL:
 				if (mode <= 1) {
-					if (p->ao_kind == 6)
+					if (p->ao_kind == MIN_ENDURIUM)
 						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_ENDURIUM);
 					else
 						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_MINERAL);
 				} else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
-					if (p->ao_kind == 6)
+					if (p->ao_kind == MIN_ENDURIUM)
 						fillrec(ty, tx, ty + 1, tx + 1, CLR_ORANGE);
 					else
 						fillrec(ty, tx, ty + 1, tx + 1, CLR_BLACK);

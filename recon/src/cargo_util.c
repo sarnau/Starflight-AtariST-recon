@@ -15,6 +15,7 @@
 #include "cargo.h"
 #include "sys.h"
 #include "race.h"
+#include "items.h"
 
 extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
@@ -46,7 +47,7 @@ WORD item;
 	cargo_hold_amount(OBJ_ARTIFACT, item);
 	cargo_remove_cur();
 	bridge_draw_status_values(-1);
-	if (comm_race_id == COMM_VELOXI && item == 1) {
+	if (comm_race_id == COMM_VELOXI && item == ART_CRYSTAL_ORB) {
 		artifact_table_rewind();
 		artifact_table_add(0xa5, 0x84, 1, 0x3c, 0x5a, 0x2f, 2, 1);
 	}

@@ -16,6 +16,7 @@
 #include "bridge.h"
 #include "coords.h"
 #include "colours.h"
+#include "items.h"
 
 /*
  * cargo_ui1: the layout of the cargo / trade list, the TV fill gauge, the account balance and the "no room" messages.
@@ -252,7 +253,7 @@ BYTE hilite, place, pane;
 	case 2:
 		w = cargo_cur_volume() / 10;
 		f = cargo_cur_volume() - w * 10;
-		if ((cargo_cur_type() == OBJ_ARTIFACT || (cargo_cur_type() == OBJ_MINERAL && cargo_cur_item() != 6))
+		if ((cargo_cur_type() == OBJ_ARTIFACT || (cargo_cur_type() == OBJ_MINERAL && cargo_cur_item() != MIN_ENDURIUM))
 		    && cargo_listinv[cargo_panelist[pane]] != 1)
 			value = (UWORD) cargo_cur_value() >> 1;
 		else

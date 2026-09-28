@@ -15,6 +15,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "items.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -397,10 +398,10 @@ WORD slot;
 	game_state_set_word((GS_HOLD + 2), 0);
 	game_state_set_word((GS_HOLD + 4), 0);
 	cargo_select(0);
-	cargo_add(OBJ_MINERAL, 6, 200);
+	cargo_add(OBJ_MINERAL, MIN_ENDURIUM, 200);
 	cargo_select(1);
-	cargo_add(OBJ_ARTIFACT, 4);
-	cargo_add(OBJ_ARTIFACT, 5);
+	cargo_add(OBJ_ARTIFACT, ART_WHINING_ORB);
+	cargo_add(OBJ_ARTIFACT, ART_FLAT_DEVICE);
 	fileproc('A', "encntrs.dat", 0, encntrs_cb);
 	save_save_game(slot);
 	game_noop_hook();

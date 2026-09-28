@@ -606,6 +606,16 @@ made and stays a number). The values were followed from `enc_get_race()`, `comm_
 through the functions they are passed to: comparisons, assignments, `switch` labels and arguments, 330 values in 42 files.
 Every module's assembly identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Minerals and artifacts by name (done).** `src/items.h` has the 23 minerals and the 52 artifacts under the names of the game's
+own tables (`names.c`'s `mineralname[]` / `artname[]`): the kind that goes with `OBJ_MINERAL` / `OBJ_ARTIFACT`
+(`cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)`, 23 times -- the fuel; `cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL)`,
+the cloak), `mineral_price()`'s Endurium, `artifact_attr()`'s `ART_TV_DEBRIS` / `ART_RED_HERRING` / `ART_ORDINARY`, the
+special artifacts `<= ART_BLACK_BOX` and the Black Egg's traps on the surface. The artifact table's and the Red Cylinder's
+object types are `OBJ_*`. One oddity is the original's: `planet_artifact_flash()` prints "The Crystal Orb is flashing." for
+artifact 2, the Crystal Cone of the name table. `struct artrec`'s field names are the draft's: its "kind" is the galaxy x of
+the entry (`artifact_table_add(gal_x, gal_y, orbit, ...)`). 67 values in 29 files; every module's assembly identical; relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

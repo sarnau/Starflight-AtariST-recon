@@ -30,12 +30,12 @@ extern BYTE pixmask[];
 VOID Trender();
 VOID Tdrawp();
 
-VOID Tdrawn(y, x, h, data, group)
+VOID Tdrawn(y, x, h, data, tile)
 WORD y;
 WORD x;
 struct tilehdr *h;
 BYTE *data;
-BYTE group;
+BYTE tile;
 {
 	WORD w;
 

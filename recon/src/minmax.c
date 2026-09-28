@@ -7,8 +7,8 @@
  *   C:1AF18  abs    (Ghidra: lib_abs)
  *   C:1AF32  max    signed word
  *   C:1AF4E  min    signed word
- *   C:1AF6A  umax   unsigned word (dead)
- *   C:1AF86  umin   unsigned word (dead)
+ *   C:1AF6A  max_u   unsigned word (dead)
+ *   C:1AF86  min_u   unsigned word (dead)
  */
 #include "sf.h"
 
@@ -32,14 +32,14 @@ WORD b;
 	return (a < b ? a : b);
 }
 
-UWORD umax(a, b)
+UWORD max_u(a, b)
 UWORD a;
 UWORD b;
 {
 	return (a > b ? a : b);
 }
 
-UWORD umin(a, b)
+UWORD min_u(a, b)
 UWORD a;
 UWORD b;
 {

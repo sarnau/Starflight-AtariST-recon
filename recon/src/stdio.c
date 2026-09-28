@@ -6,7 +6,7 @@
  * putchar/puts/putc_cb call each other with bsr.b, i.e. one module.  `_sbufp` (D:9DCC) is the write pointer of sprintf.
  *
  *   C:1AFA2  printf         printf(fmt, ...) to the console      (Ghidra: lib_printf, dead)
- *   C:1AFC0  sprintf_putc   doprnt callback: *_sbufp++ = c       (lib_sprintf_putc)
+ *   C:1AFC0  sputc   doprnt callback: *_sbufp++ = c       (lib_sprintf_putc)
  *   C:1AFD4  sprintf        sprintf(buf, fmt, ...) -> length      (lib_sprintf)
  *   C:1B006  putchar        Cconout, LF becomes CR LF            (lib_putchar)
  *   C:1B036  puts           string to the console, no newline    (lib_puts, dead)
@@ -15,7 +15,7 @@
 #include "sf.h"
 #include "sys.h"
 
-VOID putc_cb(), sprintf_putc();
+VOID putc_cb(), sputc();
 
 extern BYTE *_sbufp;
 
@@ -25,7 +25,7 @@ BYTE *fmt;
 	doprnt(fmt, &fmt + 1, putc_cb, NULL);
 }
 
-VOID sprintf_putc(c)
+VOID sputc(c)
 BYTE c;
 {
 	*_sbufp++ = c;
@@ -36,7 +36,7 @@ BYTE *buf;
 BYTE *fmt;
 {
 	_sbufp = buf;
-	doprnt(fmt, &fmt + 1, sprintf_putc, NULL);
+	doprnt(fmt, &fmt + 1, sputc, NULL);
 	*_sbufp = '\0';
 	return (_sbufp - buf);
 }

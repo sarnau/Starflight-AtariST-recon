@@ -53,7 +53,7 @@ VOID systerm()
  * kbwait: the keyboard/mouse/joystick wait layer of the ST toolkit.
  *
  * Original: STARFLT.AGO hunk 0, C:0x115E6..0x116E0 (250 bytes, five functions).  The same module exists in Omega
- * (sysinit.c there); the ST toolkit is MicroMagic's, shared by both games.
+ * (kbwait.c there); the ST toolkit is MicroMagic's, shared by both games.
  *
  *   C:115E6  kbchk     is a key, a click or the joystick waiting        (Ghidra: ui_input_pending)
  *   C:1160E  abtwait   throw away every pending key and click           (ui_flush_input)
@@ -116,7 +116,7 @@ WORD n;
 /*
  * rand: the refusal tone, compass headings and the random numbers.
  *
- * Original: STARFLT.AGO hunk 0, C:0x116E0..0x11878.  Same module as Omega's sysinit.c (MicroMagic ST toolkit).
+ * Original: STARFLT.AGO hunk 0, C:0x116E0..0x11878.  Same module as Omega's rand.c (MicroMagic ST toolkit).
  *
  *   C:116E0  bonk      refusal tone                                    (Ghidra: ui_beep)
  *   C:11748  dirto     eight-way heading from (y,x) to (ty,tx)         (lib_direction8)
@@ -211,7 +211,7 @@ WORD fg, bg;
  * txtprnt: text drawn into the page through doprnt.
  *
  * Original: STARFLT.AGO hunk 0, C:0x11878..0x11A96 (542 bytes, nine functions, inline strings "vka", "%r", "Error: %r").
- * Omega's sysinit.c plus its prntat.c (there sndinit is the third function of prntat.c; Starflight keeps it at C:12642).
+ * Omega's txtprnt.c plus its prntat.c (there sndinit is the third function of prntat.c; Starflight keeps it at C:12642).
  * ONE module: prntat's call to txtprnt is a bsr.b (the assembler shortens jsr to a same-module target within 127 bytes;
  * Error's and fmtclr's calls to the more distant txtcolr/txtpos/txtprnt stay jsr).
  *
@@ -228,9 +228,9 @@ WORD fg, bg;
  * "vka" is the doprnt parse table: the letters v, k and a select the entries of the handler list pushed after it.
  * The globals txtclr, txtx, txty (words) are defined in sysinit.c's data, txtgray (byte) elsewhere
  * (D:9340, 933E, 933C, 9342); they are only referenced here.  The colour word is foreground + (background << 4).
- * Error paints the bottom strip (fillrec 0xF9E,0x7D0..0xFA0,0xFA0 white), prints "Error: ..." inverse, rings the bell,
+ * Error paints the bottom strip (fillrec 3998,2000..4000,4000 white), prints "Error: ..." inverse, rings the bell,
  * waits for a key; if that key is 'q' it calls systerm and Pterm(1); otherwise it clears the strip and restores the
- * page shown (setshow).  The saved getshow() value is a BYTE (move.b d0,-1(a5)).
+ * page shown (setshow).  The saved scrback() value is a BYTE (move.b d0,-1(a5)).
  * The switch in txtcolr compiles to the sub.l/subq.l chain (Aztec has no jump table for switch).
  */
 

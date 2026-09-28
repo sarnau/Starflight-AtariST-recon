@@ -9,7 +9,7 @@
  *            region 2 in x-decreasing order; everything is clipped to the clip rectangle D:C372..C378 (the flags top / bot /
  *            stop remember that the rows above/below the window or the whole ellipse were left); degenerate radii 0 give a
  *            line                                                                         (Ghidra: gfx_ellipse_raster_a)
- *   C:0E1CE  gfx_ellipse_v(y0, x0, y1, x1, color)  corner points in logical coordinates: scalexy, scalewh, then the rasterizer
+ *   C:0E1CE  gfx_ellipse_v(y0, x0, y1, x1, color)  corner points in logical coordinates: scalexy, scalrel, then the rasterizer
  *            with the centre (y0, x0) and radii (y1 - y0, x1 - x0)                        (gfx_ellipse_v)
  */
 #include "sf.h"

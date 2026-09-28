@@ -10,7 +10,7 @@
 /*
  * sndidle: the sound driver's init/shutdown, the slot bookkeeping and the idle hook.
  *
- * Original: STARFLT.AGO hunk 0, C:0x12642..0x1273C (250 bytes, seven functions).  Omega's sndseq.c has the same
+ * Original: STARFLT.AGO hunk 0, C:0x12642..0x1273C (250 bytes, seven functions).  Omega's sndidle.c has the same
  * functions from sndterm on (there sndinit sits in prntat.c and grpinit/grpterm follow; Starflight's grpinit/grpterm
  * come after the song sequencer, see tlib.c).  Same MicroMagic ST toolkit.
  *
@@ -111,7 +111,7 @@ LONG now;
  * The song library (STARFLT.SLB): 10-byte header (byte 8 = number of songs), (n+1) word offsets, the song data.  A song is
  * { WORD tempo; BYTE vol; UBYTE nvoice; WORD voiceoff[nvoice]; } followed by the voices' event streams, two bytes per event
  * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
- * A voice slot (14 bytes): due time, event pointer, ticks per beat, fraction, volume, state (0 idle,1 sounding,2 tied,3 off).
+ * A voice slot (14 bytes): due time, event pointer, ticks per beat, fraction, volume, state (0 the one-tick gap before a repeated note, 1 sounding, 2 tied, 3 silent).
  * sndstep is guarded by the byte counter D:2AD2 against reentrancy.  The slot array and cursong/clickon/idleptr are used by
  * sndseq.c and defined here.
  */

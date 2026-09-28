@@ -5,12 +5,12 @@
  *
  *   C:19B32  drwaddr   draw address rounded down to even                                  (Ghidra: gfx_drwaddr)
  *   C:19B42  drwbyte   exact byte draw address                                            (gfx_drwbyte)
- *   C:19B4E  svblk     save ht rows of a block of one plane into a buffer [dead: no caller]   (gfx_svblk)
+ *   C:19B4E  bltread     save ht rows of a block of one plane into a buffer [dead: no caller]   (gfx_svblk)
  *   C:19BA0  blkclr    blkclr(ht, wide): clear a block, all planes                        (gfx_blkclr)
  *
- * In Omega drwaddr.c and blkclr.c are separate modules.  Here svblk and blkclr reach drwaddr with a
+ * In Omega drwaddr.c and blkclr.c are separate modules.  Here bltread and blkclr reach drwaddr with a
  * bsr.b, which the assembler only produces inside one module, so the four functions are one module.
- * drawadr is the byte address setdraw()/drwmove() stored; nplanes and linewds (words per screen row) are UWORD.
+ * drawadr is the byte address drwmove() stored; nplanes and linewds (words per screen row) are UWORD.
  */
 #include "sf.h"
 #include "gfx.h"
@@ -25,7 +25,7 @@ BYTE *drwbyte()
 	return (drawadr);
 }
 
-VOID svblk(buf, ht, wide)
+VOID bltread(buf, ht, wide)
 WORD *buf;
 WORD ht;
 WORD wide;

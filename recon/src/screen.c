@@ -8,7 +8,7 @@
 #include "sys.h"
 
 /*
- * fillrec: the clipped rectangle fill (MicroMagic ST toolkit; Omega's screen.c).
+ * fillrec: the clipped rectangle fill (MicroMagic ST toolkit; Omega's fillrec.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x1918C..0x19420.
  *
@@ -16,11 +16,11 @@
  *
  * colour is a plane mask (bit n = plane n set), 0x80 = exclusive-or.  The corners are converted by scalexy and
  * trimmed to the clipping window (cliptop, clipbot, cliplft, cliprgt); the span is a left part word (fllmask),
- * nwords whole words and a right part word (flrmask).  Omega's drwmove(y, x) is setdraw(y, x) here, setplan is
- * setplane, drwfill is wrdfill; boxfill is a hand-written assembly routine of the toolkit (C:0x1A586).
+ * nwords whole words and a right part word (flrmask).  Omega's names are the same (drwmove, setplan,
+ * drwfill); boxfill is a hand-written assembly routine of the toolkit (C:0x1A586).
  */
 extern WORD fllmask[], flrmask[];
-VOID boxfill(), blkclr(), wrdfill();
+VOID boxfill(), blkclr(), drwfill();
 
 VOID fillrec(y1, x1, y2, x2, colour)
 WORD y1;
@@ -86,7 +86,7 @@ BYTE colour;
 				if (plane == 0)
 					blkclr(y2, nwords + nwords);
 			} else
-				wrdfill(y2, nwords + nwords, bits);
+				drwfill(y2, nwords + nwords, bits);
 		}
 		if (rmask) {
 			drwmove(y1, x2);
@@ -98,7 +98,7 @@ BYTE colour;
 }
 
 /*
- * cpyrect: the raster block move (MicroMagic ST toolkit; an earlier, byte-stepping version of Omega's screen.c).
+ * cpyrect: the raster block move (MicroMagic ST toolkit; an earlier, byte-stepping version of Omega's cpyrect.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19420..0x19552.
  *
@@ -182,16 +182,16 @@ WORD lwds;
 }
 
 /*
- * scrlrec: the rectangle scroller (MicroMagic ST toolkit; Omega's screen.c, older version).
+ * scrlrec: the rectangle scroller (MicroMagic ST toolkit; Omega's scrlrec.c, older version).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19552..0x19788.
  *
  *   C:19552  scrlrec   scrlrec(y1, x1, y2, x2, dy, dx, colour): slide the rectangle by (dy,dx) with one cpyrect,
  *                      then fill the vacated strips with fillrec unless colour is -1     (Ghidra: gfx_scrlrec)
  *
- * Omega's scalrel is scalewh here.  This version has no lpart/rpart handling: x1 is rounded down and x2 up to
+ * This version has no lpart/rpart handling: x1 is rounded down and x2 up to
  * a multiple of 8 and cpyrect copies byte columns.  linewds is the row pitch in words, drawadr the address
- * setdraw() computed.
+ * drwmove() computed.
  */
 VOID cpyrect();
 
@@ -258,7 +258,7 @@ WORD color;
 }
 
 /*
- * scrflip: the page flip (MicroMagic ST toolkit; Omega's screen.c plus one extra function).
+ * scrflip: the page flip (MicroMagic ST toolkit; Omega's scrflip.c plus one extra function).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19788..0x19828.
  *
@@ -304,7 +304,7 @@ VOID scrflip()
 }
 
 /*
- * scrcopy: copy the shown page onto the draw page (MicroMagic ST toolkit; Omega's screen.c).
+ * scrcopy: copy the shown page onto the draw page (MicroMagic ST toolkit; Omega's scrcopy.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19828..0x19882.
  *
@@ -327,7 +327,7 @@ VOID scrcopy()
 }
 
 /*
- * scrdiss: dissolve reveal and the draw-page state (MicroMagic ST toolkit; Omega's screen.c).
+ * scrdiss: dissolve reveal and the draw-page state (MicroMagic ST toolkit; Omega's scrdiss.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19882..0x198EC.
  *
@@ -363,7 +363,7 @@ BYTE show;
 }
 
 /*
- * scrback: back-buffer flag and one palette entry (MicroMagic ST toolkit; Omega's screen.c).
+ * scrback: back-buffer flag and one palette entry (MicroMagic ST toolkit; Omega's scrback.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x198EC..0x19920.
  *
@@ -383,7 +383,7 @@ WORD color;
 }
 
 /*
- * setpal: the screen palette (MicroMagic ST toolkit; Omega's screen.c).
+ * setpal: the screen palette (MicroMagic ST toolkit; Omega's setpal.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19920..0x199C2.
  *
@@ -408,7 +408,7 @@ UBYTE *p;
 }
 
 /*
- * scrsize: newpal and scrhigh (MicroMagic ST toolkit; Omega's screen.c).
+ * scrsize: newpal and scrhigh (MicroMagic ST toolkit; Omega's scrsize.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x199C2..0x199F8.
  *
@@ -430,7 +430,7 @@ WORD scrhigh()
 }
 
 /*
- * scrwide: screen width and the pixel-to-byte shift (MicroMagic ST toolkit; Omega's screen.c).
+ * scrwide: screen width and the pixel-to-byte shift (MicroMagic ST toolkit; Omega's scrwide.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x199F8..0x19A1A.
  *
@@ -448,14 +448,14 @@ WORD pixshft()
 }
 
 /*
- * numplan: number of bit planes and plane selection (MicroMagic ST toolkit; Omega's screen.c).
+ * numplan: number of bit planes and plane selection (MicroMagic ST toolkit; Omega's numplan.c).
  *
  * Original: STARFLT.AGO hunk 0, C:0x19A1A..0x19A7A.
  *
  *   C:19A1A  numplan   1 (mono), 4 (low res), 2 (medium)                           (Ghidra: gfx_numplan)
  *   C:19A38  setplan   select plane p (masked to the mode) and move drawadr to it  (gfx_setplane)
  *
- * curplan is the current plane, drawadr the byte address of the draw position (see setdraw / drwmove).
+ * curplan is the current plane, drawadr the byte address of the draw position (see drwmove).
  */
 WORD numplan()
 {

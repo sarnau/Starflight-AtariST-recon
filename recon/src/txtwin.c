@@ -57,7 +57,7 @@ LONG unused;
 {
 	WORD key;
 	BYTE f3, f4, out;
-	WORD x, y, ry, rx;
+	WORD y, x, rx, ry;
 	BYTE done;
 
 	setshow(-1);
@@ -83,17 +83,17 @@ LONG unused;
 				bonk();
 		}
 		if (!done) {
-			done = (BYTE) mouschk(7, &x, &y);
-			unscale(AT(0), AT(0), x, y, &x, &y);
-			ry = y % 14;
+			done = (BYTE) mouschk(7, &y, &x);
+			unscale(AT(0), AT(0), y, x, &y, &x);
 			rx = x % 14;
-			if (ry == 0 || ry == 7)
+			ry = y % 14;
+			if (rx == 0 || rx == 7)
 				out = -1;
-			else if (rx == 0 || rx == 7)
+			else if (ry == 0 || ry == 7)
 				out = -1;
 			else {
-				f4 = ry < 7;
-				f3 = rx > 0 && rx < 7;
+				f4 = rx < 7;
+				f3 = ry > 0 && ry < 7;
 				out = 0;
 			}
 			if (!out) {
@@ -161,7 +161,8 @@ BYTE *s;
  *   winy, winx     origin in screen units (D:916C / D:916E)      winh, winw  rows and columns (D:9170 / D:9172)
  *   wincol         background colour (D:9174)    twclr  pen colour (D:9176)   twbuf  window keeps a line buffer (D:9178)
  *   winh0 (D:9168) rows at set-up, twmark (D:916A) = -1.  One row = 4 screen units, one column = 4 units.
- * The "nohide" variants are copies of the same code that call tw_newline(0) (no cursor hide) instead of tw_newline(-1).
+ * The "nohide" variants are copies of the same code that call tw_newline(0) (scroll on the page being drawn) instead of tw_newline(-1)
+ * (switch drawing to the shown page for the scroll).
  *
  *   C:01A8A  tw_init          set up the window, then clear it                              (txt_window_init)
  *   C:01AD8  tw_setup         set up without clearing                                       (txt_window_setup_noclear)
@@ -372,7 +373,7 @@ BYTE *s;
  *   C:01F14  tw_printf_sel flag: tw_printf, or reset the line count and tw_printf_nh                (txt_printf_sel)
  *   C:01F52  tw_btx        print BTX text id: lines are fetched one after the other while they start with '&'  (txt_print_btx)
  *   C:01F96  tw_input      print the prompt, read a line with inpline in a message-strip level, echo it  (txt_input_line)
- *   C:02062  tw_more       draw "--more--", wait for a key, scroll the row left by 8 columns          (txt_more_prompt)
+ *   C:02062  tw_more       draw "--more--", wait for a key, step back 8 columns and erase it         (txt_more_prompt)
  *
  * tw_printf_sel calls tw_printf and tw_printf_nh with bsr.b (same file).
  */
@@ -411,15 +412,15 @@ WORD args;
 	}
 }
 
-VOID tw_btx(id, n)
-WORD id, n;
+VOID tw_btx(group, id)
+WORD group, id;
 {
 	BYTE buf[300];
 
 	do {
-		btx_text(id, n, buf);
+		btx_text(group, id, buf);
 		tw_puts(buf + (buf[0] == '&'));
-		n++;
+		id++;
 	} while (buf[0] == '&');
 }
 
@@ -565,8 +566,8 @@ VOID tw_check_more()
 		tw_more();
 }
 
-VOID tw_newline(hide)
-BYTE hide;
+VOID tw_newline(onshown)
+BYTE onshown;
 {
 	WORD i;
 	BYTE shown;
@@ -576,7 +577,7 @@ BYTE hide;
 	twrow++;
 	if (twrow < winh)
 		return;
-	if (hide) {
+	if (onshown) {
 		shown = scrback();
 		setshow(-1);
 	}
@@ -592,7 +593,7 @@ BYTE hide;
 		scrlrec(winy, winx, winh * 4 + winy, winw * 4 + winx, HALVES(1), 0, wincol);
 	} while (++i < 4);
 	twrow--;
-	if (hide)
+	if (onshown)
 		setshow(shown);
 }
 

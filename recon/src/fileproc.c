@@ -24,8 +24,8 @@
  * is called (if not NULL) and must return non-zero for success; then the file is closed (and deleted for mode 3).
  * On failure: "Disk read error"/"Disk write error" (msgfront), bonk, kbwait, and after two failed rounds a prompt
  * "Please put disk %c in the drive"; key Q quits (systerm, Pterm(1)), C cancels, ? reports Error("Problem on '%s'");
- * any other key retries with the next drive (drvmap[i] cycles 0,1,2; 2 = drive B only if drvavail(1)).
- * The saved getshow() page is restored on the way out.
+ * any other key retries with the next drive (drvmap[i] cycles 0,1,2; 2 = drive B only if drive_is_available(1)).
+ * The saved scrback() page is restored on the way out.
  */
 /* data moved here from the data-only modules of the relink */
 /* D:2AAA 4 bytes */
@@ -33,7 +33,7 @@ BYTE drvmap[] = { 0, 0, 0, 0 };
 
 extern BYTE drvmap[];
 
-WORD drvavail();
+WORD drive_is_available();
 WORD Fcreate(), Fclose(), Fdelete();
 
 VOID fileproc(disk, name, mode, proc)
@@ -110,7 +110,7 @@ fail:
 		}
 		if (++drvmap[i] > 2)
 			drvmap[i] = 0;
-		else if (drvmap[i] == 2 && !drvavail(1)) {
+		else if (drvmap[i] == 2 && !drive_is_available(1)) {
 			drvmap[i] = 0;
 			tries++;
 		}

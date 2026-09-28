@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x18BAC..0x18C28 (124 bytes, two functions).  Omega's vidinit.c (same two functions).
  *
- *   C:18BAC  stkmain   recurse until the frame is below the stack limit, then call main(argc, argv) (`gamemain` here) and Pterm(0)   (Ghidra: init_stkmain)
+ *   C:18BAC  stkmain   recurse until the frame is below the stack limit, then call main(argc, argv) and Pterm(0)   (Ghidra: init_stkmain)
  *   C:18BE8  vidinit   first call (from sysinit): chkorig(), move the stack under the screen (Physbase - 32768), scrinit()  (init_vidinit)
  *
  * stkdone (D:2FBE) is the "stack already moved" flag; scrgem (D:2F9C) is 1 while the desktop still owns the screen.

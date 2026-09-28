@@ -3,16 +3,16 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1A23C..0x1A2B0.
  *
- *   C:1A23C  pathapp    pathapp(dir, name): add a backslash to dir unless it is empty or already ends in '/' or
+ *   C:1A23C  fs_replace_filename    fs_replace_filename(dir, name): add a backslash to dir unless it is empty or already ends in '/' or
  *                       '\\', then strcpy(name) after it                                   (Ghidra: file_path_append)
- *   C:1A29C  pathapp2   pathapp(dir, name) again, through a bsr.b [dead: no caller]        (file_path_append2)
+ *   C:1A29C  fs_internal_replace_filename   fs_replace_filename(dir, name) again, through a bsr.b [dead: no caller]        (file_path_append2)
  *
- * Names are coined.  The bsr.b to pathapp puts both in one module.
+ * Names are coined.  The bsr.b to fs_replace_filename puts both in one module.
  */
 #include "sf.h"
 #include "sys.h"
 
-VOID pathapp(dir, name)
+VOID fs_replace_filename(dir, name)
 register char *dir;
 register char *name;
 {
@@ -24,9 +24,9 @@ register char *name;
 	strcpy(p, name);
 }
 
-VOID pathapp2(dir, name)
+VOID fs_internal_replace_filename(dir, name)
 char *dir;
 char *name;
 {
-	pathapp(dir, name);
+	fs_replace_filename(dir, name);
 }

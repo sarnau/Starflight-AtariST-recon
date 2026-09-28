@@ -177,7 +177,7 @@ WORD *rx;
 /*
  * unscale: pixels back to a logical extent.
  *
- * Original: STARFLT.AGO hunk 0, C:0x18698..0x1873C (164 bytes, one function).  Omega's keyget.c.
+ * Original: STARFLT.AGO hunk 0, C:0x18698..0x1873C (164 bytes, one function).  Omega's unscale.c.
  *
  *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded away from zero   (Ghidra: gfx_unscale)
  */
@@ -214,7 +214,7 @@ WORD *rx;
 /*
  * scalrel: a logical corner plus a logical extent, in pixels.
  *
- * Original: STARFLT.AGO hunk 0, C:0x1873C..0x18810 (212 bytes, one function).  Omega's keyget.c (operand order of the sums
+ * Original: STARFLT.AGO hunk 0, C:0x1873C..0x18810 (212 bytes, one function).  Omega's scalrel.c (operand order of the sums
  * differs: the scaled extent is added to the corner from the left here).
  *
  *   C:1873C  scalrel   (y,x) corner and (dy,dx) extent, both logical: pixel corner of the far side   (Ghidra: gfx_scalrel)
@@ -248,7 +248,7 @@ WORD *rx;
 /*
  * cprot: XBIOS Random, the bell, and the (empty) copy-protection check.
  *
- * Original: STARFLT.AGO hunk 0, C:0x18810..0x1883C (44 bytes, three functions).  Omega's keyget.c holds the same three
+ * Original: STARFLT.AGO hunk 0, C:0x18810..0x1883C (44 bytes, three functions).  Omega's cprot.c holds the same three
  * (Random, Bell, chkorig); in Starflight chkorig is an empty stub (the disk check is gone), called from vidinit before the
  * stack is moved.
  *
@@ -275,7 +275,7 @@ VOID chkorig()
 /*
  * svblvec: the Supexec half of setvbl().
  *
- * Original: STARFLT.AGO hunk 0, C:0x1883C..0x18890 (84 bytes, one function).  Omega's keyget.c.
+ * Original: STARFLT.AGO hunk 0, C:0x1883C..0x18890 (84 bytes, one function).  Omega's svblvec.c.
  *
  *   C:1883C  svblvec   mvslot == -1: nothing; slot >= 0: empty that slot of the VBL queue ($456, $454 entries); other
  *                      negative: install mvfunc in the first free slot and return its index; -1 when none is free   (Ghidra: sys_svblvec)
@@ -316,7 +316,7 @@ WORD svblvec()
 /*
  * setclip: the VBL slot setter and the clipping rectangle.
  *
- * Original: STARFLT.AGO hunk 0, C:0x18890..0x18946 (182 bytes, two functions).  Omega's keyget.c.
+ * Original: STARFLT.AGO hunk 0, C:0x18890..0x18946 (182 bytes, two functions).  Omega's setclip.c.
  *
  *   C:18890  setvbl    park slot and handler in mvslot/mvfunc, run svblvec() under Supexec   (Ghidra: sys_setvbl)
  *   C:188B2  setclip   logical rectangle -> pixel clip window, trimmed to the screen; an empty one is stored as zeros   (gfx_setclip)
@@ -357,7 +357,7 @@ WORD x2;
 /*
  * scrrect: the clip window: whole screen, or intersected with a rectangle.
  *
- * Original: STARFLT.AGO hunk 0, C:0x18946..0x189FE (184 bytes, two functions).  Omega's keyget.c (Omega's scrfull is called
+ * Original: STARFLT.AGO hunk 0, C:0x18946..0x189FE (184 bytes, two functions).  Omega's scrrect.c (Omega's scrfull is called
  * scrnoclip in this build's stubs; the name comes from the caller list of the Ghidra project).
  *
  *   C:18946  scrfull   clip window = the whole screen                                      (Ghidra: gfx_scrfull)

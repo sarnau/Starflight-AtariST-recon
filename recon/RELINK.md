@@ -757,6 +757,17 @@ flag is "plain", `capt_slot[]` holds all six posts (`post_slot`), the game clock
 are matched to their buildings. About 80 names and the comments with them; every module's assembly identical (the renamed
 symbols with `--as`); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The toolkit's names checked against Omega (done).** The MicroMagic ST toolkit is the same code in both games, so where
+Omega's source names a routine, Starflight's reconstruction now uses that name: `bltread` (was `svblk`), `drwfill`
+(`wrdfill`), `strcspan` / `strspan` (`spanout` / `spanin`), `skipto` / `skipover`, `sputc`, `max_u` / `min_u`, and the path
+helpers `fs_current_path`, `fs_set_path`, `fs_full_path`, `fs_replace_filename`, `fs_internal_replace_filename`,
+`drive_is_available`. The file names stay as they are. Three sets of parameters were wrong. `yesno_input` had y and x
+swapped. `Tdrawn`'s fifth argument is the tile, not a group. `tw_btx(group, id)` takes the BTX group and id straight
+through. `tw_newline`'s flag moves the scroll onto the shown page (`onshown`). The comments now name the Omega file each
+module matches: Omega has one file per module, and screen.c, sysinit.c and sndseq.c do not exist there. They also no longer
+call `drwmove` "setdraw" or `scrback` "getshow". Every module's assembly is identical (renamed symbols with `--as`); the
+relink is IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

@@ -1105,4 +1105,8 @@ sources. Each run replaces what the previous one made, and nothing is saved in G
 - every function and global name, the globals' types, the structs with their Aztec layout, the enums;
 - the Aztec argument storage in the signatures;
 - the enum types on the variables, fields, parameters and results that the C code uses only with one enum's constants.
+`planet_render.py` renders the galaxy map and planets (`docs/gallery.md`, `docs/images/`) with the game's own code:
+it loads the shipped STARFLT.AGO and `ghidra_sync.py --dry-run`'s relocated data image into a 68000 emulator (unicorn)
+and calls `planet_generate`, `mapbuild` and `acregenerate` by their symbols. The colours come from `paltab` and the
+class's palette in SHIP.TLB.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

@@ -219,6 +219,7 @@ The colour level is `level = clamp((e - 106) / 20, 0, 7)` (`elev_level`, [plnpal
 level 0 is exactly the water. `palrow` selects one 8-colour row of `paltab` by planet class (class 0 uses row 6, which
 is a single colour). The colours are indices into the class's screen palette (`sys_set_planet_palette`). The same
 levels colour the overview map in orbit (`drawmap`) and the ICON KEY's "Low ... Elevation ... High" bar.
+Maps and surfaces made this way by the game's own code are in [gallery.md](gallery.md).
 
 ## 3. Landing, site and take-off
 

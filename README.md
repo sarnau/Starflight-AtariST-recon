@@ -10,7 +10,8 @@ MicroMagic, released in 1990) and puts it back together:
   identical** to the shipped files. Every function, global, struct field and constant has a name checked against what the code
   does, the game's own texts, the manuals and the PC version's data.
 * **Documentation of the game**: its architecture, file formats, copy protection, and how space flight, the planets and the
-  Starport work, down to the formulas. Start at [docs/README.md](docs/README.md).
+  Starport work, down to the formulas. Start at [docs/README.md](docs/README.md). The [gallery](docs/gallery.md) shows
+  the galaxy and a dozen planets as the game itself generates them.
 * **A Ghidra project** (`StarflightST.gpr`) that [`recon/tools/ghidra_sync.py`](recon/tools/ghidra_sync.py) keeps in step with the
   reconstruction: names, types, globals, overlays and function signatures.
 

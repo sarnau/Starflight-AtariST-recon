@@ -18,6 +18,7 @@ can be followed into the code.
 | [copy-protection.md](copy-protection.md) | The security code check at launch, disk-level protection, and the hidden features. |
 | [code-wheel.md](code-wheel.md) | The security code wheel as two lookup tables, generated from the game's own check. |
 | [bugs.md](bugs.md) | The bugs and oddities of the original game found during the reconstruction. |
+| [gallery.md](gallery.md) | The galaxy map and the maps and surfaces of Arth, Earth, the Crystal Planet and other planets, rendered by the game's own code in an emulator. |
 
 ## Reference material
 

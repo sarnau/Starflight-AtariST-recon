@@ -1096,4 +1096,13 @@ the name checks; each one was confirmed against the code.
 `bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `funcsweep.py` (every
 function name, `--data` every data name, verified batch by batch), `asmcheck.py` (a module's assembly against a baseline: for changes that must not change code), `changecheck.py` (relink plus the compiler diagnostics of every source the working-tree changes affect, against HEAD), `dupdecl.py` (declarations that repeat or contradict a shared header), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
 linked code with the original), `datadiff.py MODULE` (data of a module against the original), `asmverify.py` (the hand-written assembly modules), `stubcmp.py`, `pack.py`.
+`ghidra_sync.py` brings the Ghidra program STARFLT.AGO up to date with the reconstruction. It runs the scripts in
+`tools/ghidra/` through the GhidraMCP plugin, and its inputs come from the relink's `build/out/STARFLT.sym` and the C
+sources. Each run replaces what the previous one made, and nothing is saved in Ghidra. What it sets up:
+- a DATA block (D:0..D434 at 0x60000, relocated) and the overlays O0..O2 (0x80000 / 0x90000 / 0xB0000; they share one
+  area at run time, so the separate addresses only let references resolve);
+- A4 = D:7FFE for all code, and the call overrides through the jump table and the overlay stubs;
+- every function and global name, the globals' types, the structs with their Aztec layout, the enums;
+- the Aztec argument storage in the signatures;
+- the enum types on the variables, fields, parameters and results that the C code uses only with one enum's constants.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

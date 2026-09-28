@@ -31,7 +31,7 @@ struct planet *src;
 {
 	curplanet->pl_type = type;
 	curplanet->pl_orbit = slot;
-	if (curplanet->pl_type >= 0x12) {
+	if (curplanet->pl_type >= PLANET_TEMPLATE) {
 		memmove_src2dest(src, curplanet, 12);
 		rand2seed(curplanet->pl_seed);
 		if (sys_get_flare_date() - game_time <= 0)

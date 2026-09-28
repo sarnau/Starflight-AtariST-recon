@@ -11,6 +11,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "bridge.h"
 
 /*
  * o1_land_b: the landing view: star sky, clipping, terrain patch copy (Starflight overlay O1).
@@ -538,7 +539,6 @@ UBYTE *grid;
  *   O1:0D212  ascend      the take-off animation (the same in reverse)                       (land_ascend_anim)
  */
 extern VOID land_rotation(), land_grid(), land_mesh();
-extern VOID galcoords();
 extern WORD land_atmosphere_color();
 
 

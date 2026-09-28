@@ -239,16 +239,16 @@ VOID txtcolr(c)
 WORD c;
 {
 	switch (c) {
-	case -1:
-		txtclr = 1;
+	case TX_NORMAL:
+		txtclr = INK(CLR_WHITE, CLR_BLACK);
 		txtgray = 0;
 		break;
-	case -2:
-		txtclr = 16;
+	case TX_INVERSE:
+		txtclr = INK(CLR_BLACK, CLR_WHITE);
 		txtgray = 0;
 		break;
-	case -3:
-		txtclr = 1;
+	case TX_GREY:
+		txtclr = INK(CLR_WHITE, CLR_BLACK);
 		txtgray = -1;
 		break;
 	default:

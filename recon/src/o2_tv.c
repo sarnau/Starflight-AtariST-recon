@@ -3,6 +3,7 @@
  * its data one block).  Its parts, in address order: o2_tv_util, o2_tv_ui, o2_tv_cruise, o2_tv_cmds, o2_tv_status, o2_crew_vitality, o2_tv_loop, o2_tv_screen.
  */
 #include "sf.h"
+#include "bridge.h"
 #include "cargo.h"
 #include "gs.h"
 #include "snd.h"
@@ -174,7 +175,7 @@ VOID cargo_unload_tv_to_ship()
  * DLItem(item, msg, arg) and dlgeach(first, last, msg, arg) of dlglist.c; messages from dlgitem.h.
  *
  *   O2:0446  tv_ui_enable_direction_buttons   the pad areas TVI_PAD_*: back to their own mouse pointers (DA_CURSOR, the
- *                                             tiles 5..13 of the TG_ALWAYS library; the targeting modes set AL_BLANK)
+ *                                             arrows AL_ARROW_* and AL_CENTRE; the targeting modes set AL_BLANK)
  *   O2:04E2  tv_draw_weapon_frame             frame rectangle round the weapon panel
  *   O2:0506  tv_ui_hide_direction_pad         hide the pad areas TVI_PAD_FIRST .. TVI_PAD_LAST
  *   O2:0520  tv_ui_show_direction_pad         show them
@@ -195,15 +196,15 @@ VOID tv_cursor_reset();
 
 VOID tv_ui_enable_direction_buttons()
 {
-	DLItem(TVI_PAD_NE, DA_CURSOR, 6);
-	DLItem(TVI_PAD_E, DA_CURSOR, 7);
-	DLItem(TVI_PAD_SE, DA_CURSOR, 8);
-	DLItem(TVI_PAD_S, DA_CURSOR, 9);
-	DLItem(TVI_PAD_SW, DA_CURSOR, 10);
-	DLItem(TVI_PAD_W, DA_CURSOR, 11);
-	DLItem(TVI_PAD_NW, DA_CURSOR, 12);
-	DLItem(TVI_PAD_N, DA_CURSOR, 13);
-	DLItem(TVI_PAD_CENTRE, DA_CURSOR, 5);
+	DLItem(TVI_PAD_NE, DA_CURSOR, AL_ARROW_NE);
+	DLItem(TVI_PAD_E, DA_CURSOR, AL_ARROW_E);
+	DLItem(TVI_PAD_SE, DA_CURSOR, AL_ARROW_SE);
+	DLItem(TVI_PAD_S, DA_CURSOR, AL_ARROW_S);
+	DLItem(TVI_PAD_SW, DA_CURSOR, AL_ARROW_SW);
+	DLItem(TVI_PAD_W, DA_CURSOR, AL_ARROW_W);
+	DLItem(TVI_PAD_NW, DA_CURSOR, AL_ARROW_NW);
+	DLItem(TVI_PAD_N, DA_CURSOR, AL_ARROW_N);
+	DLItem(TVI_PAD_CENTRE, DA_CURSOR, AL_CENTRE);
 }
 
 VOID tv_draw_weapon_frame()
@@ -762,11 +763,7 @@ VOID nullproc_o2()
  *   O2:14B8  tv_idle_callback        per frame: game events, creatures, marker blink, weather, walking / cruise / click
  *                                    movement, cursor, status panel, out of fuel; returns 0 to leave the loop   (tv_idle_callback)
  */
-WORD moubutn();
-BYTE over_get();
-WORD clock_tick();
 WORD creature_ai_tick_neighbourhood();
-VOID sys_star_flare_kills_ship();
 VOID tv_resolve_shot_at_target(), tv_flash_item_markers();
 BYTE tv_draw_status_values();
 VOID tv_cursor_update(), nullproc_o2(), weather_tick();

@@ -15,6 +15,7 @@
 #include "gfx.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern BYTE keymatch();
 extern WORD dlgbtn(), dlgchk(), dlgarea(), txtitem(), kbditem();
@@ -49,9 +50,9 @@ WORD shape;
 	if (item->di_text) {
 		if (item->di_flag & DF_DISABLED) {
 			if (item->di_color)
-				ink = 9 | (item->di_color & 0xf0);
+				ink = CLR_GREY | (item->di_color & 0xf0);
 			else
-				ink = 0x19;
+				ink = INK(CLR_GREY, CLR_WHITE);
 		} else {
 			if (item->di_color)
 				ink = item->di_color;

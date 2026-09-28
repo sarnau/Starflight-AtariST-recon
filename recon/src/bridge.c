@@ -1121,9 +1121,9 @@ WORD y, x;
 	cargo_select(INV_HOLD);
 	fuel = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
 	if (fuel < cap / 9)
-		colour = 0x12;
+		colour = INK(CLR_RED, CLR_WHITE);
 	else
-		colour = -2;
+		colour = TX_INVERSE;
 	if (fuel) {
 		fuel_out = 0;
 		prntat(y, x, colour, "%3d.%1d", fuel / 10, fuel % 10);
@@ -2280,17 +2280,17 @@ BYTE from_planet;
 		    DI_TEXT, AT_MID(21), AT(20), game_state_ptr(GS_SHIPNAME), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
 		    0);
-		dlgadd(DI_AREA, AT(6), AT(50), 22, 26, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP9, DA_CURSOR, 6, DS_HIDDEN,
-		    DI_AREA, AT(28), AT(50), 14, 26, DA_CALL, bridge_pad_button_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7, DS_HIDDEN,
-		    DI_AREA, AT(42), AT(50), 24, 26, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP3, DA_CURSOR, 8, DS_HIDDEN,
+		dlgadd(DI_AREA, AT(6), AT(50), 22, 26, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP9, DA_CURSOR, AL_ARROW_NE, DS_HIDDEN,
+		    DI_AREA, AT(28), AT(50), 14, 26, DA_CALL, bridge_pad_button_cb, DA_KEY, K_RIGHT, DA_CURSOR, AL_ARROW_E, DS_HIDDEN,
+		    DI_AREA, AT(42), AT(50), 24, 26, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP3, DA_CURSOR, AL_ARROW_SE, DS_HIDDEN,
 		    0);
-		dlgadd(DI_AREA, AT(42), AT(32), 24, 18, DA_CALL, bridge_pad_button_cb, DA_KEY, K_DOWN, DA_CURSOR, 9, DS_HIDDEN,
-		    DI_AREA, AT(42), AT(4), 24, 28, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP1, DA_CURSOR, 10, DS_HIDDEN,
+		dlgadd(DI_AREA, AT(42), AT(32), 24, 18, DA_CALL, bridge_pad_button_cb, DA_KEY, K_DOWN, DA_CURSOR, AL_ARROW_S, DS_HIDDEN,
+		    DI_AREA, AT(42), AT(4), 24, 28, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP1, DA_CURSOR, AL_ARROW_SW, DS_HIDDEN,
 		    0);
-		dlgadd(DI_AREA, AT(28), AT(4), 14, 28, DA_CALL, bridge_pad_button_cb, DA_KEY, K_LEFT, DA_CURSOR, 11, DS_HIDDEN,
-		    DI_AREA, AT(6), AT(4), 22, 28, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP7, DA_CURSOR, 12, DS_HIDDEN,
-		    DI_AREA, AT(6), AT(32), 22, 18, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, 13, DS_HIDDEN,
-		    DI_AREA, AT(28), AT(32), 14, 18, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, 5, DS_HIDDEN,
+		dlgadd(DI_AREA, AT(28), AT(4), 14, 28, DA_CALL, bridge_pad_button_cb, DA_KEY, K_LEFT, DA_CURSOR, AL_ARROW_W, DS_HIDDEN,
+		    DI_AREA, AT(6), AT(4), 22, 28, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP7, DA_CURSOR, AL_ARROW_NW, DS_HIDDEN,
+		    DI_AREA, AT(6), AT(32), 22, 18, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, AL_ARROW_N, DS_HIDDEN,
+		    DI_AREA, AT(28), AT(32), 14, 18, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, AL_CENTRE, DS_HIDDEN,
 		    0);
 		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
 		if (cruise_on)

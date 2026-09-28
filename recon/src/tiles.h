@@ -15,6 +15,15 @@
 #define AL_GRAB		2		/* the grabbing hand */
 #define AL_BUSY		3		/* the hourglass */
 #define AL_BLANK	4		/* an empty pointer: the mouse is hidden */
+#define AL_CENTRE	5		/* the pointers of the direction pads (Bridge, terrain vehicle) and the Galactic Map's */
+#define AL_ARROW_NE	6		/* scroll areas: the circle of the pad's centre, then the arrows clockwise from NE */
+#define AL_ARROW_E	7
+#define AL_ARROW_SE	8
+#define AL_ARROW_S	9
+#define AL_ARROW_SW	10
+#define AL_ARROW_W	11
+#define AL_ARROW_NW	12
+#define AL_ARROW_N	13
 #define AL_A		26		/* the letters 'A' .. 'Z' (tiletext) */
 #define AL_OPTIONS	52		/* the options button, 53 lit */
 #define AL_FRAME	54		/* the full-screen frame */

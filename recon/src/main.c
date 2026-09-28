@@ -17,6 +17,7 @@
 #include "colours.h"
 #include "tiles.h"
 #include "items.h"
+#include "bridge.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -32,7 +33,7 @@
 VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), msgcur();
 VOID dlgterm(), grpterm();
 VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
-VOID arena_init(), ovunload(), timers_clear(), encload(), setstate();
+VOID ovunload(), timers_clear(), encload(), setstate();
 WORD starport_main_loop(), bridge_main(), tv_handler();
 
 WORD main(argc, argv)
@@ -578,7 +579,6 @@ extern WORD limitA, limitB;	/* D:9156, D:9158 */
 extern LONG deadA, deadB;	/* D:0C9A, D:0C9E */
 
 VOID ship_fuel_tick(), date_advance();
-WORD enc_get_saved_mode();
 
 VOID timers_clear()
 {

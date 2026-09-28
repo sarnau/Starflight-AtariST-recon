@@ -25,6 +25,7 @@
  *   C:0F3C0  pg_set_atmos          pl_atmos: picked until non-zero when there is an atmosphere (pl_density), else 0
  *   C:0F3F0  pg_set_hydro          pl_hydro: picked, until non-zero for class 2 (liquid)
  *   C:0F428  pg_hydro_atmos        water and a breathable atmosphere for some planets and the life-bearing ones, else the above
+ *                                (Earth and Heaven: Nitrogen, Oxygen; 14 other hand-made planets: that or Oxygen, CO2)
  *   C:0F516  pg_finish             all steps in order
  */
 #include "sf.h"
@@ -144,7 +145,7 @@ VOID pg_composition()
 	curplanet->pl_comp0 = pg_material(lim);
 	curplanet->pl_comp1 = pg_material(lim);
 	curplanet->pl_comp2 = pg_material(lim);
-	if (curplanet->pl_type == 0x17) {
+	if (curplanet->pl_type == PLANET_CRYSTAL) {
 		curplanet->pl_comp2 = 6;
 		curplanet->pl_comp1 = 6;
 		curplanet->pl_comp0 = 6;
@@ -266,25 +267,25 @@ VOID pg_set_hydro()
 VOID pg_hydro_atmos()
 {
 	switch (curplanet->pl_type) {
-	case 0x12:
-	case 0x22:
+	case PLANET_EARTH:
+	case PLANET_HEAVEN:
 		curplanet->pl_hydro = 5;
 		curplanet->pl_atmos = 15;
 		break;
-	case 0x14:
-	case 0x15:
-	case 0x1a:
-	case 0x1c:
-	case 0x1d:
-	case 0x1e:
-	case 0x21:
-	case 0x24:
-	case 0x2c:
-	case 0x2e:
-	case 0x2f:
-	case 0x32:
-	case 0x35:
-	case 0x38:
+	case PLANET_MARDAN4:
+	case PLANET_PHLEGMAK_BASE:
+	case PLANET_ELOWAN_HOME:
+	case PLANET_HARRISON:
+	case PLANET_KOANN3:
+	case PLANET_GAZ_NEBULA:
+	case PLANET_COLONY_CTRL:
+	case PLANET_DERELICT:
+	case PLANET_CORNER:
+	case PLANET_VELOXI_STUDY4:
+	case PLANET_VELOXI_STUDY5:
+	case PLANET_T32_ICE:
+	case PLANET_67826AK:
+	case PLANET_SPEMIN_OCEAN:
 		curplanet->pl_hydro = 5;
 		curplanet->pl_atmos = rand(2) ? 15 : 16;
 		break;

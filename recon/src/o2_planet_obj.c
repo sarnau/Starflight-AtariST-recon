@@ -20,8 +20,9 @@
 #include "txt.h"
 #include "gs.h"
 #include "items.h"
+#include "bridge.h"
 
-VOID artifact_table_remove(), artifact_set_egg_prompt(), artifact_black_egg_arm();
+VOID artifact_table_remove(), artifact_black_egg_arm();
 
 BYTE planet_object_remove_exact(y, x, kind, qty)
 WORD y, x, kind, qty;

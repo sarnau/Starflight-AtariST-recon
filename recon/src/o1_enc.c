@@ -24,7 +24,7 @@
  * the instances from 0xB1 (byte offset 0x2C4).  D:BE9C is the "current type" and D:BE9E the "current instance" of the
  * encounter code (enc_get_race reads them); the loops here borrow D:BE9C as their loop variable and restore it.
  *
- *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (PLANET_MECHAN: Mechan, PLANET_COMMS: Uhlek)
+ *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (PLANET_HEAVEN: Mechan, PLANET_COMMS: Uhlek)
  *   O1:1D2E  enc_end                   leaving an encounter: comm finish, clear the combat state, top up the shield energy
  *   O1:1D76  enc_scatter_at_star       new random sub-cell position for the active zone-B encounters at the current star
  *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter type 39..50 (ET_FIXED..)
@@ -40,7 +40,7 @@ WORD what;
 	WORD save_type, save_inst, i, lim, cnt;
 
 	switch (what) {
-	case PLANET_MECHAN:
+	case PLANET_HEAVEN:
 		race = RACE_MECHAN;
 		break;
 	case PLANET_COMMS:

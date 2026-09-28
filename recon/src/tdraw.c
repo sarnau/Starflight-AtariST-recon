@@ -15,8 +15,9 @@
  *   C:13FDE  pixfrac     sub-pixel remainder of a column                                (tlb_pixfrac)
  *
  * The tile header (Tlocate copies it out, 8 bytes): WORD rows, WORD y (row hotspot), WORD x (column hotspot), UBYTE width,
- * UBYTE type.  Type low nibble 13 -> Tdraw13, (type & 10) == 8 -> Tdraw8, anything else Tdrawn (which applies the row
- * hotspot itself; for Tdraw8/13 the y word holds a record count in its high byte and a y offset in its low byte).
+ * UBYTE type.  Kind TT_COMPOSITE6 -> Tdraw13, (type & TT_COMPMASK) == TT_COMPOSITE -> Tdraw8, anything else Tdrawn
+ * (which applies the row hotspot itself; for Tdraw8/13 the y word holds a record count in its high byte and a y offset in
+ * its low byte).
  * splitrows (D:93A8) is the row count of the bottom cap of tall/split tiles; Trender/Tconvgrp read it.
  * pixmask[] = {1,3,7,15} is tlib.c's table at D:2AD8.
  */
@@ -102,9 +103,9 @@ BYTE tile;
 	if (!(data = Tlocate(group, tile, &hdr)))
 		return;
 	x -= hdr.th_x;
-	if ((hdr.th_type & TT_KIND) == 13)
+	if ((hdr.th_type & TT_KIND) == TT_COMPOSITE6)
 		Tdraw13(y, x, &hdr, data, group);
-	else if ((hdr.th_type & 10) == 8)
+	else if ((hdr.th_type & TT_COMPMASK) == TT_COMPOSITE)
 		Tdraw8(y, x, &hdr, data, group);
 	else
 		Tdrawn(y, x, &hdr, data, tile);

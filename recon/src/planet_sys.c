@@ -97,23 +97,23 @@ VOID sys_flare_flash()
 		for (i = 0; i <= 8; i++) {
 			switch (i) {
 			case 0:
-				colour = 0;
+				colour = CLR_BLACK;
 				break;
 			case 1:
 			case 3:
 			case 6:
-				colour = 3;
+				colour = CLR_ORANGE;
 				break;
 			case 2:
-				colour = 2;
+				colour = CLR_RED;
 				break;
 			case 4:
 			case 7:
-				colour = 4;
+				colour = CLR_YELLOW;
 				break;
 			case 5:
 			case 8:
-				colour = 1;
+				colour = CLR_WHITE;
 				break;
 			}
 			mainview_fill(colour);

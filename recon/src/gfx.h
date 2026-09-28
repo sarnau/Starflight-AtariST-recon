@@ -89,6 +89,13 @@ struct tilehdr {
 #define TT_MASKED_B	3	/* a mask, then the planes, byte blitter */
 #define TT_RLE		5	/* run-length compressed rows (Trle) */
 #define TT_PACKED	7	/* run-length packed: two-word header (Tdim), rleplot per plane */
+#define TT_COMPOSITE	8	/* composite: th_y high byte = record count, low byte = row hotspot; records {UBYTE tile;
+				   UBYTE dy; WORD dx} of tiles of the same group (Tdraw8; Omega's TY_COMP) */
+#define TT_COMPMASK	10	/* mask: (type & TT_COMPMASK) == TT_COMPOSITE picks kinds 8, 9 and 12 for Tdraw8 (13 is
+				   tested first) */
+#define TT_PALETTE	10	/* a palette: 64 bytes for setpal / newpal (TPallette); one in most libraries */
+#define TT_COMPOSITE6	13	/* composite of 6-byte records {UBYTE tile; UBYTE pad; WORD dy; WORD dx} (Tdraw13; Omega's
+				   TY_COMP6).  No Starflight library has a composite tile */
 #define TT_TALL		14	/* a tall tile: a masked top and a plain bottom of 36 rows, one plane each */
 #define TT_SPLIT	15	/* a split tile: a masked top and a plain bottom of splitrows rows */
 

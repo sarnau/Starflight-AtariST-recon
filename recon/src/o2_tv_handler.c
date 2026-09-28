@@ -18,6 +18,7 @@
  * because the verifier stubs a declared function as a code symbol.
  */
 #include "sf.h"
+#include "bridge.h"
 #include "cargo.h"
 #include "dlgitem.h"
 #include "gfx.h"
@@ -32,8 +33,7 @@
 
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
-VOID loadblock();
-VOID sys_set_planet_palette(), cargo_screen(), planet_scan_init();
+VOID cargo_screen(), planet_scan_init();
 VOID tv_activate(), cargo_take_egg_and_device_to_tv(), tv_select_default_weapon(), tv_enter_mode();
 VOID tv_zoom_in();
 VOID tv_zoom_out();
@@ -84,16 +84,16 @@ BYTE land;
 		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_KEY), DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, '?',
 		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_IN), DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, '<',
 		    0);
-		dlgadd(DI_AREA, AT(6), AT(50), 22, 26, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, 6,
-		    DI_AREA, AT(28), AT(50), 14, 26, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, 7,
-		    DI_AREA, AT(42), AT(50), 24, 26, DA_CALL, tv_direction_command, DA_KEY, K_KP3, DA_CURSOR, 8,
-		    DI_AREA, AT(42), AT(32), 24, 18, DA_CALL, tv_direction_command, DA_KEY, K_DOWN, DA_CURSOR, 9,
-		    DI_AREA, AT(42), AT(4), 24, 28, DA_CALL, tv_direction_command, DA_KEY, K_KP1, DA_CURSOR, 10,
+		dlgadd(DI_AREA, AT(6), AT(50), 22, 26, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, AL_ARROW_NE,
+		    DI_AREA, AT(28), AT(50), 14, 26, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, AL_ARROW_E,
+		    DI_AREA, AT(42), AT(50), 24, 26, DA_CALL, tv_direction_command, DA_KEY, K_KP3, DA_CURSOR, AL_ARROW_SE,
+		    DI_AREA, AT(42), AT(32), 24, 18, DA_CALL, tv_direction_command, DA_KEY, K_DOWN, DA_CURSOR, AL_ARROW_S,
+		    DI_AREA, AT(42), AT(4), 24, 28, DA_CALL, tv_direction_command, DA_KEY, K_KP1, DA_CURSOR, AL_ARROW_SW,
 		    0);
-		dlgadd(DI_AREA, AT(28), AT(4), 14, 28, DA_CALL, tv_direction_command, DA_KEY, K_LEFT, DA_CURSOR, 11,
-		    DI_AREA, AT(6), AT(4), 22, 28, DA_CALL, tv_direction_command, DA_KEY, K_KP7, DA_CURSOR, 12,
-		    DI_AREA, AT(6), AT(32), 22, 18, DA_CALL, tv_direction_command, DA_KEY, K_UP, DA_CURSOR, 13,
-		    DI_AREA, AT(28), AT(32), 14, 18, DA_CALL, tv_direction_command, DA_KEY, K_KP5, DA_CURSOR, 5,
+		dlgadd(DI_AREA, AT(28), AT(4), 14, 28, DA_CALL, tv_direction_command, DA_KEY, K_LEFT, DA_CURSOR, AL_ARROW_W,
+		    DI_AREA, AT(6), AT(4), 22, 28, DA_CALL, tv_direction_command, DA_KEY, K_KP7, DA_CURSOR, AL_ARROW_NW,
+		    DI_AREA, AT(6), AT(32), 22, 18, DA_CALL, tv_direction_command, DA_KEY, K_UP, DA_CURSOR, AL_ARROW_N,
+		    DI_AREA, AT(28), AT(32), 14, 18, DA_CALL, tv_direction_command, DA_KEY, K_KP5, DA_CURSOR, AL_CENTRE,
 		    0);
 		dlgadd(DI_BUTTON, AT_FAR(-6), AT_MID(-72), "Look", DA_CALL, tv_look_mode_enter, DS_EXIT, DA_KEY, 'l',
 		    DI_BUTTON, AT_FAR(-6), AT_MID(-32), "Scan", DA_CALL, tv_scan_mode_enter, DS_EXIT, DA_KEY, 's',

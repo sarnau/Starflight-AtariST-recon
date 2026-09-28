@@ -943,6 +943,29 @@ Two comments were wrong and are fixed:
 Checks: every module's assembly is identical, the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0
 mismatches.
 
+**Pointer tiles, template planets, colours, composite tiles, includes (done).**
+- **Pointer tiles:** the dialogs' mouse pointers are the TG_ALWAYS tiles `AL_CENTRE` (5) and `AL_ARROW_NE` ..
+  `AL_ARROW_N` (6..13, clockwise). Their images were checked in the extracted tile library.
+- **Template planets:** the hand-made planets (`PLANET_TEMPLATE` = 0x12 and up) are identified from GALAXY.DAT (one star
+  and orbit each), ARTIFAX.DAT, the fixed encounters of ENCNTRS.DAT and the coordinates quoted in the game's texts.
+  - Named: `PLANET_EARTH`, `PLANET_MARDAN4`, `PLANET_PHLEGMAK_BASE`, `PLANET_ELOWAN_HOME`, `PLANET_HARRISON`,
+    `PLANET_KOANN3`, `PLANET_GAZ_NEBULA`, `PLANET_COLONY_CTRL`, `PLANET_DERELICT`, `PLANET_VELOXI_STUDY4/5`,
+    `PLANET_67826AK`.
+  - Descriptive only, with no text evidence: `PLANET_CORNER`, `PLANET_T32_ICE`, `PLANET_SPEMIN_OCEAN`.
+  - Renamed: 0x22 is Heaven, the Mechans' colony world, so `PLANET_MECHAN` is now `PLANET_HEAVEN`.
+  - The four names that already existed are confirmed: Crystal Planet, Elan, Sphexi, the Uhlek Brain World.
+  - planet.h lists the other templates in a comment (Mardan 2, New Scotland, Arth's other orbits, Mars ...).
+- **Colours:** the flare flash, the disabled dialog ink, `txtcolr` and the Bridge's fuel read-out use `CLR_*`, `INK()`
+  and `TX_*`.
+- **Composite tiles:** the composite tile kinds are named after Omega's `TY_*`: `TT_COMPOSITE` (8), `TT_COMPMASK` (10),
+  `TT_COMPOSITE6` (13). Kind 10 is `TT_PALETTE`. No Starflight library has a composite tile, so Tdraw8 / Tdraw13 are
+  unused toolkit code.
+- **Includes:** main.c, o1_land.c, o2_planet_obj.c, o2_tv.c and o2_tv_handler.c include bridge.h instead of declaring
+  its functions themselves.
+
+Checks: 199 modules are identical and 5 differ only in the order of their `public` directives; the relink is IDENTICAL,
+and `verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

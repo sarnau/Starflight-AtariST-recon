@@ -1,6 +1,6 @@
 /*
  * cargo_ui.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: cargo_ui1, cargo_tenths, cargo_row, cargo_ui2, cargo_ui3, cargo_ui4, cargo_click, cargo_read, cargo_prompt, cargo_move, cargo_xfer.
+ * its data one block).  Its parts, in address order: cargo_ui1, cargo_tenths, cargo_lastrow, cargo_ui2, cargo_ui3, cargo_ui4, cargo_click, cargo_read, cargo_prompt, cargo_move, cargo_xfer.
  */
 #include "sf.h"
 #include "cargo.h"
@@ -204,13 +204,13 @@ BYTE *buf;
 }
 
 /*
- * cargo_row: drawing one row of the cargo / trade list.
+ * cargo_lastrow: drawing one row of the cargo / trade list.
  * Starflight game code (no toolkit source).
  *
  * Original: STARFLT.AGO hunk 0, C:0x3EA2..0x420A (the strings of the format table follow the function).
  *
- *   C:03EA2  cargo_ui_draw_row   cargo_ui_draw_row(hilite, place, kind): colours (inverse when hilite), optional text position
- *                                (place 0: first row, 1: row cargo_row), then by the kind of the pane's row:
+ *   C:03EA2  cargo_ui_draw_row   cargo_ui_draw_row(plain, place, kind): colours (inverse unless plain), optional text position
+ *                                (place 0: first row, 1: row cargo_lastrow), then by the kind of the pane's row:
  *                                2 item row: name, volume "%4d.%1d" and value (artifacts not yet analysed show "?????"; minerals
  *                                other than 6 and artifacts are worth half outside the starport depot), 1 type heading,
  *                                0 inventory heading, 3 "[End of Inventory]".  Two leading blanks in the screen modes >= 3, one otherwise.
@@ -231,13 +231,13 @@ extern BYTE *cargo_type_name();
 extern BYTE cargo_invtab[][2];	/* D:100E [mode][list] -> invname index */
 extern BYTE *invname[];		/* D:0FFA */
 
-VOID cargo_ui_draw_row(hilite, place, pane)
-BYTE hilite, place, pane;
+VOID cargo_ui_draw_row(plain, place, pane)
+BYTE plain, place, pane;
 {
 	WORD w, f;
 	UWORD value;
 
-	if (!hilite)
+	if (!plain)
 		txtfgbg(1, 0);
 	else
 		txtfgbg(0, 1);
@@ -246,7 +246,7 @@ BYTE hilite, place, pane;
 		txtpos(cargo_top, cargo_left);
 		break;
 	case 1:
-		txtpos(cargo_row * 4 + cargo_top, cargo_left);
+		txtpos(cargo_lastrow * 4 + cargo_top, cargo_left);
 		break;
 	}
 	switch (cargo_rowkind[pane]) {
@@ -308,7 +308,7 @@ BYTE hilite, place, pane;
  * Original: STARFLT.AGO hunk 0, C:0x420A..0x478A.
  *
  *   C:0420A  cargo_ui_unhilite           redraw the highlighted row (pane 2) and forget it               (Ghidra: cargo_ui_unhilite)
- *   C:0426E  cargo_ui_draw_cur_row_plain redraw it plain                                                 (cargo_ui_draw_cur_row_plain)
+ *   C:0426E  cargo_ui_draw_cur_row_hilite redraw it plain                                                 (cargo_ui_draw_cur_row_hilite)
  *   C:042A4  cargo_ui_toggle_list        switch a pane to the other list and select its inventory       (cargo_ui_toggle_list)
  *   C:04308  cargo_ui_next_item          step the pane's row state machine forward: heading -> type heading -> item ... -> end
  *                                        (skips record types the current mode does not list)              (cargo_ui_next_item)
@@ -323,7 +323,7 @@ VOID cargo_ui_unhilite()
 {
 	if (!cargo_hilrow)
 		return;
-	if (cargo_hilrow > cargo_row)
+	if (cargo_hilrow > cargo_lastrow)
 		return;
 	cargo_set_cursor(cargo_pcur[2]);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
@@ -334,7 +334,7 @@ VOID cargo_ui_unhilite()
 	cargo_hilrow = 0;
 }
 
-VOID cargo_ui_draw_cur_row_plain()
+VOID cargo_ui_draw_cur_row_hilite()
 {
 	cargo_set_cursor(cargo_pcur[2]);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
@@ -585,7 +585,7 @@ BYTE cargo_show[][10] = {
 };
 
 /* D:1056 1 bytes - initial 0; if set the two pad dialog items 1..2 are disabled in the cargo screens */
-BYTE cargo_flag1056 = 0;
+BYTE cargo_onepage = 0;
 
 /* D:1057 1 bytes - cargo screen layout flag: -1 transfer screen / 0 trade depot (initial 0) */
 BYTE cargo_dlgmode = 0;
@@ -593,7 +593,7 @@ BYTE cargo_dlgmode = 0;
 /* D:1058 2 bytes */
 WORD cargo_scroll = 0;
 
-/* D:105A 2 bytes - current cargo list pane (set to 2 in the cargo dialog) */
+/* D:105A 2 bytes - the highlighted row (set to 2 in the cargo dialog) */
 WORD cargo_hilrow = 0;
 
 extern VOID cargo_ui_scroll_button();
@@ -675,14 +675,14 @@ VOID cargo_ui_redraw()
 		txtpos(i * 4 + cargo_top - 4, cargo_left);
 		cargo_ui_draw_row(1, 2, 1);
 	}
-	cargo_row = i - 2;
+	cargo_lastrow = i - 2;
 	if (i > cargo_nrows)
-		cargo_flag1056 = -1;
+		cargo_onepage = -1;
 	else
-		cargo_flag1056 = 0;
-	cargo_ybot = cargo_row * 4 + cargo_top + 4;
-	if (cargo_hilrow > cargo_row)
-		cargo_hilrow = cargo_row;
+		cargo_onepage = 0;
+	cargo_ybot = cargo_lastrow * 4 + cargo_top + 4;
+	if (cargo_hilrow > cargo_lastrow)
+		cargo_hilrow = cargo_lastrow;
 	if (cargo_hilrow)
 		cargo_ui_click(0);
 	if (!cargo_dlgmode) {
@@ -786,7 +786,7 @@ BYTE dbl;
 	oldrow = cargo_hilrow;
 	if (dbl) {
 		unscale(cargo_top, cargo_left, my, mx, &my, &mx);
-		if (my >> 2 > cargo_row)
+		if (my >> 2 > cargo_lastrow)
 			return;
 		cargo_ui_unhilite();
 		cargo_hilrow = my >> 2;

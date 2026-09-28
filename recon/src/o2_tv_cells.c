@@ -66,7 +66,7 @@ WORD y, x;
 					q->f6 = ((acre & 0x400) >> 3) | y;
 					q->fa = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
 					q->fe = p->ao_amount;
-					q->fpad = (BYTE) creature_obj_collectable(p);
+					q->fcollect = (BYTE) creature_obj_collectable(p);
 					q->fc = creature_species_kind_index(p->ao_kind);
 				}
 			} else {
@@ -142,7 +142,7 @@ WORD y, x;
 	found = 0;
 	oldshow = scrback();
 	setshow(-1);
-	tv_get_pos2(&a, &b);
+	ship_get_map_pos(&a, &b);
 	if (a == y && b == x) {
 		tv_look_describe(0x63, NULL, acre);
 		found = -1;

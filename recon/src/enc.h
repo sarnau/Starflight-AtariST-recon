@@ -19,7 +19,7 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 	WORD al_hp;		/* +08 hit points now; <= 0 is dead */
 	WORD al_shield;		/* +0A shield points now */
 	BYTE al_item[3];	/* +0C cargo element ids */
-	BYTE al_has[4];		/* +0F [0] has fuel, [1..3] has al_item[0..2] */
+	BYTE al_qty[4];		/* +0F cargo amounts: [0] Endurium, [1..3] of al_item[0..2] */
 	BYTE al_frame;		/* +13 heading / sprite frame; AL_WRECK when destroyed */
 	LONG al_time;		/* +14 time of the next action */
 };
@@ -32,8 +32,8 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 	WORD ar_hp;		/* +06 hit points; 0 = wreck (al_hp) */
 	WORD ar_shield;		/* +08 (al_shield) */
 	BYTE ar_kind[3];	/* +0A cargo kind of the three cargo slots, 0 = empty (al_item) */
-	UBYTE ar_cash;		/* +0D amount of the first cargo item, kind 6 (al_has[0]) */
-	UBYTE ar_qty[3];	/* +0E quantity of the three cargo slots (al_has[1..3]) */
+	UBYTE ar_endurium;	/* +0D Endurium carried (al_qty[0]) */
+	UBYTE ar_qty[3];	/* +0E quantity of the three cargo slots (al_qty[1..3]) */
 	BYTE ar_dir;		/* +11 heading / sprite frame (al_frame) */
 	BYTE ar_time_overlap[6];		/* +12 (al_time, and the first two bytes of the next slot) */
 };
@@ -41,19 +41,19 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
 	WORD vs_size;		/* +00 */
 	WORD vs_hp;		/* +02 maximum hit points */
-	WORD vs_shield;		/* +04 maximum shield points; raised by 5 each time an alien of this type is not shot up (ai) */
+	WORD vs_shield;		/* +04 maximum shield points; raised by 5 whenever an alien of the type is below it (enc_alien_ai_all: likely meant al_shield += 5) */
 	BYTE vs_race;		/* +06 race (-> al_race) */
 	BYTE vs_type;		/* +07 vessel type (-> al_type) */
 	UBYTE vs_str;		/* +08 strength points */
-	BYTE vs_shotspd;	/* +09 shot speed */
+	BYTE vs_speed;		/* +09 movement step; shots fly at speed + 6 */
 	BYTE vs_delay;		/* +0A action delay in 0x24 ticks */
 	BYTE vs_missile;	/* +0B vulnerable to missiles */
 	BYTE vs_spare_before_laser;		/* +0C */
 	BYTE vs_laser;		/* +0D laser class */
-	BYTE vs_missile_class;		/* +0E weapon class used by the movement and the AI */
-	BYTE vs_fuel;		/* +0F carries fuel (-> al_has[0]) */
+	BYTE vs_missile_class;		/* +0E the class of missile the alien fires (0 none) */
+	BYTE vs_endurium;		/* +0F Endurium it carries (-> al_qty[0]) */
 	BYTE vs_item[3];	/* +10 cargo element ids (-> al_item) */
-	BYTE vs_has[3];		/* +13 carries the items (-> al_has[1..3]) */
+	BYTE vs_qty[3];		/* +13 amounts of the items it carries (-> al_qty[1..3]) */
 };
 
 struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (the same bytes as struct vessel, but
@@ -89,12 +89,12 @@ struct shot {			/* 20 bytes: one shot in flight; 20 of them (D:9DFA) */
 
 extern WORD end_code;		/* D:5236 non-zero: the encounter is over (5 ship destroyed, 2 crew dead) */
 extern UBYTE shot_count[];	/* D:9DF0 live shots per owner */
-extern BYTE fire_flag;		/* D:9DF2 */
+extern BYTE shots_exchanged;	/* D:9DF2 an alien fired, or the player fired and the alien is hostile */
 extern WORD fire_time;		/* D:9DF4 */
 extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
 extern UWORD cur_shot;		/* D:9DF8 shot being processed */
 extern struct shot shots[];	/* D:9DFA */
-extern BYTE laser_flag;		/* D:9F9E */
+extern BYTE player_fire_lock;	/* D:9F9E the player fired: no new shot until enc_tick clears it */
 extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view */
 #define ZOOM_NEAR	1		/* the sprites at full size */
 #define ZOOM_MID	2		/* half size */
@@ -113,9 +113,9 @@ extern BYTE shot_done[];	/* D:D36E [20] shot has exploded */
 extern WORD alien_str;		/* D:D382 total strength of the aliens */
 extern BYTE al_state[];		/* D:D384 per slot: 1 fired its laser at the player, a cloaked miss (the beam is drawn jittered),
 				   2 laser hit (drawn without jitter) */
-extern WORD target_slot;	/* D:D39E slot the player has locked, 0 none */
+extern WORD target_slot;	/* D:D39E target of the player's last shot; > 0 draws the laser beam */
 
-extern VOID combat_spawn_projectile(), enc_alien_face_player();
+extern VOID combat_spawn_projectile(), enc_alien_face_motion();
 WORD combat_dist_to_player(), combat_laser_damage(), combat_missile_damage();
 BYTE enc_slot_alive(), enc_any_alien_alive();
 BYTE combat_dir_frame();
@@ -140,7 +140,7 @@ extern WORD enc_cur_inst;		/* D:BE9E */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
-extern BYTE enc_visible;		/* D:AD22 */
+extern BYTE police_alert;		/* D:AD22 */
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];		/* D:BDCC */
 extern BYTE laser_deflect;

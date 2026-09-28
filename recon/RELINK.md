@@ -740,6 +740,23 @@ decimal constant above 32767 is a `long` in this compiler while the hex one is a
 four bytes instead of two (asmcheck caught it), so such values stay hex. Every module's assembly identical; relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**Name check of O1, O0 and the resident game code (done).** The same check as for the generator and O2, against what the code
+does. Swapped pairs again: the encounter's `enc_alien_approach` stepped away from the player and `enc_alien_retreat` towards it
+(`enc_alien_flee` / `enc_alien_close_in`), and the conversation's `reply_no` / `reply_yes` held the attitude change of the
+other answer (a Veloxi's "yes" -40 was in `reply_no`); the orbit riddle's comment had the right answer inverted. Among the
+rest: `skillok[]` marks the skills at their racial cap (`skilldone`), `starport_main_loop`'s parameters are (previous mode,
+entry), `gs_armor_cond` is the hull (`gs_hull_cond`); the fleet size is (total, at once) (`enc_fleet_size`), the encounter word
+counts losses, the aliens carry Endurium and amounts (`al_qty`, `vs_endurium`, `ar_endurium`), `laser_flag` / `fire_flag` are
+the player's fire lock and "shots exchanged", `enc_visible` the police alert after a wrong launch code; the landing's "altitude"
+is the planet's gravity (`land_size_step`, `zoomgrav`, `zoomdiv`), `land_cursor_hide` only clips, `land_seg` draws the globe's
+rim, `pulses` the countdown, `land_computers_ok` is inverted; `hyper_star_tile` / `startile` / `sys_planet_tile` are a class and
+colours, `visit1..3` the Black Egg's obliterated planets, `planet_log_score` pays; the conversation helpers are named for what
+they do (`cm_pick_remark_or_question`, `cm_answer_hail`, `cm_alien_turn`, `comm_alien_break_off`, `mood_line_limits` ...);
+`stamp_get` reads the towing fee (`debt_get`), `cargo_flag1056` means every row fits (`cargo_onepage`), `cargo_ui_draw_row`'s
+flag is "plain", `capt_slot[]` holds all six posts (`post_slot`), the game clock is timer channel B. The six concourse lights
+are matched to their buildings. About 80 names and the comments with them; every module's assembly identical (the renamed
+symbols with `--as`); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

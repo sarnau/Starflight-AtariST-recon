@@ -21,7 +21,7 @@
 #include "tv.h"
 #include "txt.h"
 
-extern WORD startileget();
+extern WORD starclassget();
 
 BYTE *surfname[] = { "crystalline", "gas", "liquid", "frozen", "molten", "rock" };
 
@@ -71,97 +71,97 @@ VOID scan_print_weather()
 		tw_printf("Not Certain\n");
 }
 
-VOID scan_print_ecosphere_orbits(color, cls)
-BYTE color;
+VOID scan_print_ecosphere_orbits(show, cls)
+BYTE show;
 WORD cls;
 {
 	switch (cls) {
 	case 2:
-		tw_printf_sel(color, "1-3\n");
+		tw_printf_sel(show, "1-3\n");
 		break;
 	case 3:
-		tw_printf_sel(color, "2-4\n");
+		tw_printf_sel(show, "2-4\n");
 		break;
 	case 4:
-		tw_printf_sel(color, "3-5\n");
+		tw_printf_sel(show, "3-5\n");
 		break;
 	case 1:
-		tw_printf_sel(color, "4-6\n");
+		tw_printf_sel(show, "4-6\n");
 		break;
 	case 5:
-		tw_printf_sel(color, "5-7\n");
+		tw_printf_sel(show, "5-7\n");
 		break;
 	case 6:
-		tw_printf_sel(color, "6-8\n");
+		tw_printf_sel(show, "6-8\n");
 		break;
 	case 7:
-		tw_printf_sel(color, "7-8\n");
+		tw_printf_sel(show, "7-8\n");
 		break;
 	default:
-		tw_printf_sel(color, "??: %d\n", cls);
+		tw_printf_sel(show, "??: %d\n", cls);
 	}
 }
 
-VOID scan_print_spectral_class(color, cls)
-BYTE color;
+VOID scan_print_spectral_class(show, cls)
+BYTE show;
 WORD cls;
 {
 	switch (cls) {
 	case 2:
-		tw_printf_sel(color, "M\n");
+		tw_printf_sel(show, "M\n");
 		break;
 	case 3:
-		tw_printf_sel(color, "K\n");
+		tw_printf_sel(show, "K\n");
 		break;
 	case 4:
-		tw_printf_sel(color, "G\n");
+		tw_printf_sel(show, "G\n");
 		break;
 	case 1:
-		tw_printf_sel(color, "F\n");
+		tw_printf_sel(show, "F\n");
 		break;
 	case 5:
-		tw_printf_sel(color, "A\n");
+		tw_printf_sel(show, "A\n");
 		break;
 	case 6:
-		tw_printf_sel(color, "B\n");
+		tw_printf_sel(show, "B\n");
 		break;
 	case 7:
-		tw_printf_sel(color, "O\n");
+		tw_printf_sel(show, "O\n");
 		break;
 	default:
-		tw_printf_sel(color, "??: %d\n", cls);
+		tw_printf_sel(show, "??: %d\n", cls);
 	}
 }
 
-VOID scan_print_star_stability(color)
-BYTE color;
+VOID scan_print_star_stability(show)
+BYTE show;
 {
 	WORD now, left;
 
 	left = (now = sys_get_flare_date()) - game_time;
 	if (now > enddate)
-		tw_printf_sel(color, "\tState:\tStable\n");
+		tw_printf_sel(show, "\tState:\tStable\n");
 	else if (left <= 0)
-		tw_printf_sel(color, "\tState:\tStable (POST-FLARE)\n");
+		tw_printf_sel(show, "\tState:\tStable (POST-FLARE)\n");
 	else if (left > 400)
-		tw_printf_sel(color, "\tState:\tStable\n");
+		tw_printf_sel(show, "\tState:\tStable\n");
 	else if (left > 60)
-		tw_printf_sel(color, "\tState:\tSlightly Unstable\n");
+		tw_printf_sel(show, "\tState:\tSlightly Unstable\n");
 	else
-		tw_printf_sel(color, "\tState:  UNSTABLE - estimated time to flare: %d Arth Day%s\n", left, left > 1 ? "s" : "");
+		tw_printf_sel(show, "\tState:  UNSTABLE - estimated time to flare: %d Arth Day%s\n", left, left > 1 ? "s" : "");
 }
 
-VOID scan_stellar_parameters(color)
-BYTE color;
+VOID scan_stellar_parameters(show)
+BYTE show;
 {
-	tw_printf_sel(color, "STELLAR PARAMETERS \n");
+	tw_printf_sel(show, "STELLAR PARAMETERS \n");
 	tw_reset_line_count();
-	tw_printf_sel(color, "\tSpectral Class: ");
-	scan_print_spectral_class(color, startileget());
-	tw_printf_sel(color, "\tEcosphere: ");
-	scan_print_ecosphere_orbits(color, startileget());
+	tw_printf_sel(show, "\tSpectral Class: ");
+	scan_print_spectral_class(show, starclassget());
+	tw_printf_sel(show, "\tEcosphere: ");
+	scan_print_ecosphere_orbits(show, starclassget());
 	if (gs_dock)
-		scan_print_star_stability(color);
+		scan_print_star_stability(show);
 }
 
 VOID scan_planet_analysis()

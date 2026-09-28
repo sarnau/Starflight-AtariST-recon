@@ -51,8 +51,8 @@ extern WORD (*comm_handler)();	/* D:1F7C answer handler of the pending question 
 extern WORD player_mood;	/* D:5270 */
 extern BYTE comm_ended;		/* D:527F conversation is over */
 extern struct cdesc enc_desc;	/* D:5468 */
-extern BYTE reply_no;			/* D:9322 comm_change_attitude argument for the "no" reply */
-extern BYTE reply_yes;			/* D:9323 ... for the "yes" reply */
+extern BYTE reply_yes;			/* D:9322 comm_change_attitude argument for the "no" reply */
+extern BYTE reply_no;			/* D:9323 ... for the "yes" reply */
 extern WORD orbit_number;		/* D:9326 also a scratch quantity of the Thrynn plutonium offer */
 extern WORD trade_pay;			/* D:9328 payment of the Thrynn plutonium offer */
 extern struct cdesc *comm_desc;	/* D:9FB0 */
@@ -83,7 +83,7 @@ extern WORD player_word, alien_word;	/* D:D3A0, D:D3A2 current topic of the two 
 extern WORD comm_player_spoke;		/* D:D3A6 the player has said something (not only hailed) */
 extern WORD comm_phase;		/* D:D3AA the stage of the contact (PH_*) */
 #define PH_NONE		0
-#define PH_HAILED	1		/* the player is being addressed */
+#define PH_HAILED	1		/* the player hailed first */
 #define PH_CONTACT	2		/* the alien has spoken */
 extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed with ph_enc_mask */
 extern WORD comm_talk_pct;		/* D:D3AE the alien's chance in percent to speak on a tick (strength * numer / denom) */
@@ -101,7 +101,7 @@ extern struct phrase *cm_cur;	/* D:D410 current phrase */
 extern VOID comm_select_alien_side(), comm_print_speaker_header(), cm_expand(), comm_change_attitude(), comm_set_ended();
 extern WORD cargo_free_space();
 extern BYTE cargo_have_at_least();
-extern VOID comm_script_ask(), comm_alien_say(), comm_after_trade();
+extern VOID comm_script_ask(), comm_alien_break_off(), comm_give_artifact();
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* comm_orbit.c */
@@ -137,8 +137,8 @@ extern WORD comm_postures_reacted;		/* D:5272 */
 /* o1_comm_phrases.c */
 extern WORD comm_line_len;
 /* uninitialised (globals.c) */
-extern BYTE cm_shield_warned;		/* D:D418 */
-extern BYTE cm_weapon_warned;		/* D:D419 */
+extern BYTE cm_shields_noticed;		/* D:D418 */
+extern BYTE cm_weapons_noticed;		/* D:D419 */
 extern BYTE comm_alien_distress;
 extern BYTE comm_alien_has_syllables;
 extern WORD comm_alien_line_limit;
@@ -149,16 +149,16 @@ extern BYTE comm_aliens_armed;
 extern BYTE comm_aliens_shielded;
 extern WORD comm_asked_topic;
 extern BYTE comm_awaiting_answer;
-extern BYTE comm_awaiting_statement;
+extern BYTE comm_awaiting_posture;
 extern BYTE comm_captain_name[];
-extern BYTE comm_flagged_mood1_latch;
+extern BYTE comm_obsequious_stood_down;
 extern struct phrase *comm_last_spoken_alt;
 extern BYTE comm_mechan_pacified;		/* D:BC2A */
 extern BYTE comm_orbit_granted;		/* D:BC2B */
 extern BYTE *comm_question_alt;
 extern BYTE comm_question_react[];
 extern BYTE comm_ship_name[];
-extern BYTE comm_statement_react;
+extern BYTE comm_response_react;
 extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
 extern WORD comm_time;
 extern WORD comm_translate_skill;

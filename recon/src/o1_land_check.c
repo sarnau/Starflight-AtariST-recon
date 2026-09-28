@@ -3,10 +3,10 @@
  *
  * Original: O01.OVL O1:0xB966..0xBD10.  bsr.b from land_check to land_endurium (same file).
  *
- *   O1:B966  land_atmosphere_color  colour by the planet's life field: 0 -> 0, 7/12/19 -> 4, else 7   (land_atmosphere_color)
- *   O1:B99A  land_nebula_color      5 inside a nebula, else 0                                           (land_nebula_color)
+ *   O1:B966  land_atmosphere_color  colour by the planet's atmosphere (pl_atmos): 0 -> 0, 7/12/19 -> 4, else 7   (land_atmosphere_color)
+ *   O1:B99A  land_space_color      5 inside a nebula, else 0                                           (land_space_color)
  *   O1:B9AE  land_get_starfield_seed              returns the word at D:9FCC                                          (land_fn_b9ae_o1)
- *   O1:B9BA  land_computers_ok      always 0: "computers not responding" check, disabled                (land_computers_ok)
+ *   O1:B9BA  land_computers_down      always 0: the "Computers not responding." failure is disabled             (land_computers_down)
  *   O1:B9C4  land_crash_message     1: the emergency locator transmission after a crash, repeated until a key;
  *                                   else: crushed by extreme gravity                                     (land_crash_message)
  *   O1:BB26  land_fuel_needed       fuel needed to land from the gravity value / 40                      (land_fuel_needed)
@@ -24,7 +24,7 @@
 #include "gs.h"
 #include "items.h"
 
-extern BYTE land_computers_ok(), land_gravity_crushes();
+extern BYTE land_computers_down(), land_gravity_crushes();
 extern WORD land_fuel_needed(), land_endurium();
 extern VOID delay();
 
@@ -42,7 +42,7 @@ WORD land_atmosphere_color()
 	}
 }
 
-WORD land_nebula_color()
+WORD land_space_color()
 {
 	if (!in_nebula)
 		return 0;
@@ -54,7 +54,7 @@ WORD land_get_starfield_seed()
 	return land_starfield_seed;
 }
 
-BYTE land_computers_ok()
+BYTE land_computers_down()
 {
 	return 0;
 }
@@ -114,7 +114,7 @@ BYTE *nofuel, *crush;
 {
 	BYTE ok;
 
-	if (land_computers_ok()) {
+	if (land_computers_down()) {
 		tw_printf("Computers not responding.\n");
 		ok = 0;
 	} else {

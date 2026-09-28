@@ -6,8 +6,8 @@
  *   O0:0BFE  ops_evaluations_header   title "Evaluations", the date, clear the message window          (Ghidra: ops_evaluations_header)
  *   O0:0C6C  ops_pop_message_window   msgclose, then an empty stub                                     (ops_pop_message_window)
  *   O0:0C7C  ops_evaluations_report   Interstel's answer to up to 10 pending planet recommendations
- *                                     (bonus / fines), the terrain vehicle fine, the towing fine and the sun-stable
- *                                     award; logs the balance change in the bank                       (ops_evaluations_report)
+ *                                     (their bonus or fine was paid when the planet was logged), the terrain vehicle
+ *                                     fine and the sun-stable award (the only credit changes here), the towing fee                      (ops_evaluations_report)
  *   O0:10A8  ops_screen               Interstel Orbital Division banner, report, then the Messages screen; 8 = leave
  *
  * The recommendation records are struct plog (planet.h) at GS+0xB76.
@@ -21,7 +21,7 @@
 #include "colours.h"
 #include "tiles.h"
 
-VOID stamp_clear(), tiletext();
+VOID debt_clear(), tiletext();
 WORD ops_messages_screen();
 
 VOID ops_evaluations_header()
@@ -47,10 +47,10 @@ VOID ops_evaluations_report()
 	LONG credits0;
 	WORD y, m, d, nreason, pages;
 	LONG amt;
-	BYTE fined;
+	BYTE warnednow;
 	struct plog *rec;
 
-	fined = 0;
+	warnednow = 0;
 	credits0 = game_state_get_long(GS_CREDITS);
 	pages = 0;
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
@@ -118,7 +118,7 @@ VOID ops_evaluations_report()
 			}
 			tw_printf("this planet proved unsuitable for colonization.\n");
 			if (!gs_warned) {
-				fined = -1;
+				warnednow = -1;
 				tw_printf("You have been fined 100 MU's.  ");
 				tw_printf("This is only a warning; your next fine will be heavy!\n");
 			} else {
@@ -147,7 +147,7 @@ VOID ops_evaluations_report()
 		tw_clear();
 		pages++;
 	}
-	if (stamp_get()) {
+	if (debt_get()) {
 		if (pages == 0)
 			ops_evaluations_header();
 		tw_printf("SUPPLEMENTAL EVALUATION\n");
@@ -155,8 +155,8 @@ VOID ops_evaluations_report()
 		tw_printf("I.S. Corp. Reg. 12A-7312 Emergency Distress Calls:\n");
 		tw_printf("Captain and crew of any vessel invoking emergency distress call shall be liable ");
 		tw_printf("for all costs incurred by Interstel Corp. as a result of rescue operation initiated on behalf of said crew.\n");
-		tw_printf("You have been fined %l MU.\n", stamp_get());
-		stamp_clear(0);
+		tw_printf("You have been fined %l MU.\n", debt_get());
+		debt_clear(0);
 		kbwait();
 		msgfront("Click mouse to continue");
 		tw_clear();
@@ -180,7 +180,7 @@ VOID ops_evaluations_report()
 	if (pages)
 		ops_pop_message_window();
 	bank_log_transaction(6, game_state_get_long(GS_CREDITS) - credits0);
-	if (fined)
+	if (warnednow)
 		gs_warned = 1;
 	sndstop();
 }

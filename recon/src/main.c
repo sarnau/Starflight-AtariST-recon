@@ -193,8 +193,8 @@ VOID flushbridge()
 	bridgedirty_clear();
 }
 
-WORD menu_options(flag)
-BYTE flag;
+WORD menu_options(cansave)
+BYTE cansave;
 {
 	WORD choice;
 	BYTE done;
@@ -245,7 +245,7 @@ BYTE flag;
 					break;
 				}
 			}
-			if (!flag)
+			if (!cansave)
 				DLItem(1, DS_DISABLED);
 			dlgdraw(-1);
 			palette_reset();
@@ -286,7 +286,7 @@ BYTE flag;
 			break;
 		case 4:
 			prntat(AT_MID(-22), AT_MID(-30), INK(CLR_RED, CLR_WHITE), "  SAVE GAME AS ");
-			if (gameover || !flag) {
+			if (gameover || !cansave) {
 				dlgeach(1, 5, DS_DISABLED);
 				saveslot = 6;
 				DLItem(6, DS_ON);
@@ -374,7 +374,7 @@ WORD slot;
 	gs_walk_x = 0xc2;
 	gs_engine = 1;
 	eng_hp = 100;
-	gs_armor_cond = 100;
+	gs_hull_cond = 100;
 	comm_hp = 100;
 	gs_sensor_cond = 100;
 	game_state_set_long(GS_CREDITS, 12000L);
@@ -500,8 +500,8 @@ WORD n;
  *
  * Two channels: A (argument true) and B.  Each has a fire count, an event counter, a period (200 Hz ticks), a deadline
  * (tick) and an event limit; poll reports -1 (and counts a fire) when the event counter reached its limit or the deadline
- * passed (then the deadline moves on by the period).  Channel A is the game clock (one game hour per period); menu_options
- * saves and restores its remaining time.  The date is the day count GS+0x29E: year 4620 + d/300, month (d%300)/30 + 1,
+ * passed (then the deadline moves on by the period).  Channel B (argument 0) is the game clock (one game hour per period, 720 ticks);
+ * menu_options saves and restores its remaining time.  The date is the day count GS+0x29E: year 4620 + d/300, month (d%300)/30 + 1,
  * day d%30 + 1.
  *
  *   C:01106  timers_clear     clear both channels and the "last hour / last date" memory      (lib_timers_clear)
@@ -513,7 +513,7 @@ WORD n;
  *   C:01216  timer_poll                                                                      (lib_timer_poll)
  *   C:012A2  date_decode      day count (-1 current, -2 the other date) -> year, month, day  (game_date_decode)
  *   C:01310  date_advance     add days to the current date                                   (game_advance_date)
- *   C:0132C  clock_tick       hour tick: fuel, next day; returns -1 unless an end date lies ahead  (game_clock_tick)
+ *   C:0132C  clock_tick       hour tick: fuel, next day; 0 when today is the star's flare date (outside hyperspace, before enddate)(game_clock_tick)
  *   C:0139E  hour_changed     hour or date moved on since the last call                      (game_clock_hour_changed)
  *   C:013D2  day_changed      date moved on since the last call                              (game_clock_day_changed)
  *
@@ -532,7 +532,7 @@ BYTE gametime_pad = 0;
 /* D:0C98 2 bytes - last date reported by hour_changed/day_changed (init -1) */
 WORD lastdate = -1;
 
-/* D:0C9A 4 bytes - timer channel A deadline (200 Hz tick); channel A = game clock */
+/* D:0C9A 4 bytes - timer channel A deadline (200 Hz tick); channel B is the game clock */
 LONG deadA = 0;
 
 /* D:0C9E 4 bytes - timer channel B deadline */

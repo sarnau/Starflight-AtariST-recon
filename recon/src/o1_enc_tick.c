@@ -50,7 +50,7 @@ WORD enc_tick()
 	}
 	if (timrd() > t_laser) {
 		t_laser = timrd() + 0x24;
-		laser_flag = 0;
+		player_fire_lock = 0;
 	}
 	if (timrd() > t_ai) {
 		t_ai = timrd() + 0x24;

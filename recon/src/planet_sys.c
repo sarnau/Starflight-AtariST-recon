@@ -23,8 +23,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x72AE..0x7366 (184 bytes, six functions).  Starflight game code.
  *
  *   C:072AE  tv_get_pos      (&y, &x) = D:BEA2, D:BEA4                                             (Ghidra: tv_get_pos)
- *   C:072C6  tv_get_pos2     (&y, &x) = D:BEA6, D:BEA8: the ship's position                           (tv_get_pos2)
- *   C:072DE  tv_set_pos2     (y, x)                                                                (tv_set_pos2)
+ *   C:072C6  ship_get_map_pos     (&y, &x) = D:BEA6, D:BEA8: the ship's position                           (ship_get_map_pos)
+ *   C:072DE  ship_set_map_pos     (y, x)                                                                (ship_set_map_pos)
  *   C:072F2  tv_set_pos      (y, x) clamped to 0..1151 (the map is 1152 units); y is then moved by one
  *                            depending on whether the ship's y is 1152                                 (tv_set_pos)
  *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 0x320 - 4 * galaxy y)
@@ -38,14 +38,14 @@ WORD *py, *px;
 	*px = tv_x;
 }
 
-VOID tv_get_pos2(py, px)
+VOID ship_get_map_pos(py, px)
 WORD *py, *px;
 {
 	*py = shipmy;
 	*px = shipmx;
 }
 
-VOID tv_set_pos2(y, x)
+VOID ship_set_map_pos(y, x)
 WORD y, x;
 {
 	shipmy = y;
@@ -459,7 +459,7 @@ BYTE crew_fill_vacant_posts()
 		}
 		off += 2;
 	}
-	if (gsdata[capt_slot[POST_CAPTAIN] + CREW_VITALITY] <= 0 && !flag)
+	if (gsdata[post_slot[POST_CAPTAIN] + CREW_VITALITY] <= 0 && !flag)
 		crew_replace_officer(0, 2);
 	return flag;
 }

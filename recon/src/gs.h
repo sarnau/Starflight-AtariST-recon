@@ -34,11 +34,11 @@ extern BYTE gs_walk_y;			/* +0x002 D:A1CE Starport walker y, first coordinate (t
 extern BYTE gs_walk_x;			/* +0x003 D:A1CF Starport walker x */
 extern UBYTE gs_engine, eng_hp;		/* +0x004 D:A1D0 engine class (0 = none), +0x005 condition (percent) */
 extern UBYTE gs_shield, gs_shield_cond;	/* +0x006 shield class, +0x007 condition */
-extern UBYTE gs_armor, gs_armor_cond;	/* +0x008 armor (hull) class, +0x009 condition */
+extern UBYTE gs_armor, gs_hull_cond;	/* +0x008 armor (hull) class, +0x009 condition */
 extern UBYTE gs_missile, gs_missile_cond;	/* +0x00A missile class, +0x00B condition */
 extern UBYTE laser_class, gs_laser_cond;	/* +0x00C laser class, +0x00D condition; classes 0..5, conditions 0..100 */
 extern UBYTE gs_pods, comm_hp;		/* +0x00E cargo pods (max 16), +0x00F communications condition */
-extern WORD capt_slot[];		/* +0x248 D:A414 crew record offset of each post (GS_POSTS) */
+extern WORD post_slot[];		/* +0x248 D:A414 crew record offset of each post (GS_POSTS) */
 extern BYTE gs_tv_lost;			/* +0x29D D:A469 terrain vehicle lost: supplemental evaluation (a fine) pending */
 extern WORD game_time;			/* +0x29E D:A46A game date in days */
 extern UBYTE gal_x, gal_y;		/* +0x564 D:A730, +0x565 D:A731 galaxy position (home 100, 125) */
@@ -66,7 +66,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_CREDITS	0x1e		/* LONG credits */
 #define GS_CREW		0x22		/* 25 crew records of 0x16 bytes: name[15], 5 skills, vitality, race */
 #define CR_SIZE		0x16
-#define GS_POSTS	0x248		/* 6 WORDs: crew record offset per post (capt_slot[]) */
+#define GS_POSTS	0x248		/* 6 WORDs: crew record offset per post (post_slot[]) */
 #define GS_TRANS	0x254		/* bank ring: 9 x 8 bytes {type, pad, WORD date, LONG amount} */
 #define gs_ntrans	GSB(GS_NTRANS)	/* number of bank transactions in the ring */
 #define gs_msgnext	GSB(0x2a0)	/* Operations: record number of the next message */
@@ -115,12 +115,12 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_FLUXGATES	0x1202		/* bit array: flux gate segments discovered */
 #define GS_PHRASE_USES	0x120a		/* WORD usage counter of each phrase alternative */
 #define GS_NOTEPAD	0x1612		/* the Bridge notepad: 28 lines of 39 bytes */
-#define GS_DEBT		0x1a56		/* LONG pending debt (the costs of a distress-call rescue) */
+#define GS_DEBT		0x1a56		/* LONG the towing fee of a distress-call rescue, already charged; shown and cleared at Operations */
 #define GS_SITE_LON	0x1a5a		/* WORD site_lon */
 #define GS_SITE_LAT	0x1a5c		/* WORD site_lat */
 #define GS_REPAIR	0x1a64		/* per ship component 2 bytes: repair material item, amount still needed */
 
-/* the posts: index into capt_slot[] */
+/* the posts: index into post_slot[] */
 #define POST_CAPTAIN	0
 #define POST_SCIENCE	1
 #define POST_NAVIGATOR	2
@@ -137,7 +137,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define CR_MEDICINE	0x13
 #define CR_VITALITY	0x14		/* 0 dead .. 100 */
 #define CR_RACE		0x15
-/* a crew field in the block from a crew offset (capt_slot[], the roster: record number * CR_SIZE) */
+/* a crew field in the block from a crew offset (post_slot[], the roster: record number * CR_SIZE) */
 #define CREW_NAME	(GS_CREW + CR_NAME)
 #define CREW_SCIENCE	(GS_CREW + CR_SCIENCE)
 #define CREW_NAVIGATION	(GS_CREW + CR_NAVIGATION)
@@ -159,7 +159,7 @@ extern VOID bridge_set_panel_kind(), ui_set_list_sel(), enc_set_alien_present(),
 	bridge_station_science(), bridge_station_navigator(), bridge_station_engineer(), bridge_station_comm(), bridge_station_doctor();
 extern WORD ui_get_list_sel();
 /* gamecore.c */
-extern LONG stamp_get();
+extern LONG debt_get();
 extern VOID panelfill(), hidecoords();
 extern WORD shipmass(), shipaccel();
 /* main.c */

@@ -23,7 +23,7 @@ extern BYTE over_get(), underway(), curidle();
 extern WORD clock_tick();
 extern VOID galcoords();
 extern VOID arena_init(), tw_setup();
-extern VOID artifact_set_egg_prompt(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
+extern VOID artifact_set_egg_prompt(), ship_set_map_pos(), tv_set_pos(), sys_star_flare_kills_ship();
 extern VOID sys_set_planet_palette(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock();
 extern VOID land_enter_surface_data(), land_leave_surface_data(), creature_db_init(), creature_db_fini();
 extern VOID cargo_tv_init(), cargo_tv_free(), ship_heat_reset(), sys_locate_current_star(), mapbuild(), planet_generate();
@@ -47,7 +47,7 @@ extern WORD ship_get_fuel_burn(), comm_poll(), sysmove();
 extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization();
 extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(), ship_set_cloak(), combat_player_fire(), enc_move_player();
 extern WORD comm_distress_call();
-extern VOID comm_reset_state(), hyper_show_map(), hyper_view_origin(), hyper_step_check(), hyper_travel_step(), rotstep(), setmap(), leavesurf();
+extern VOID comm_reset_state(), hyper_show_map(), hyper_place_ship(), hyper_step_check(), hyper_travel_step(), rotstep(), setmap(), leavesurf();
 extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
 extern VOID sysinit_o1(), sysdraw(), systick();
 /* sysinit_o1(dir): where the ship enters the star system -- 1 .. 8 the edge of that heading (out of hyperspace), or */
@@ -96,7 +96,7 @@ extern WORD last_mode;			/* D:92FE the previous Bridge mode (BM_*), or how the B
 #define PREV_REDRAW	(-2)		/* the same mode again: redraw its screen (after Options, the star map) */
 #define PREV_NEW	(-1)		/* entered from the Starport, a new game or a loaded one */
 #define PREV_SURFACE	11		/* back from the planet surface */
-#define PREV_EMBARK	12		/* the terrain vehicle has embarked */
+#define PREV_EMBARK	12		/* the Bridge re-entered after the ship launched from the surface */
 #define PREV_CARGO	13		/* back from the Cargo screen */
 extern BYTE refresh1302, refresh1303, refresh1304;	/* D:9300 D:9301 D:9302 per-pass refresh flags */
 extern BYTE pad_repeat;			/* D:9303 direction pad auto-repeat */

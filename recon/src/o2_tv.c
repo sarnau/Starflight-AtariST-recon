@@ -338,7 +338,7 @@ VOID tv_out_of_fuel()
 	if (tv_is_targeting_mode())
 		DLItem(1, DM_RUN);
 	tv_get_pos(&ay, &ax);
-	tv_get_pos2(&by, &bx);
+	ship_get_map_pos(&by, &bx);
 	tvmode = 6;
 	tv_set_on_foot(-1);
 	if (ay != by || ax != bx) {
@@ -353,7 +353,7 @@ VOID tv_out_of_fuel()
 		tw_reset_line_count();
 		tw_printf("Your Terrain Vehicle has run out of\n");
 		tw_printf("fuel, Captain %s. You must walk back to your ship!\n",
-		    game_state_ptr(capt_slot[POST_CAPTAIN] + CREW_NAME));
+		    game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
 		kbtime(15);
 		if (cruiseon)
 			DLItem(21, DM_RUN);
@@ -746,7 +746,7 @@ VOID tv_walk_step_to_ship()
 	WORD cmd;
 
 	tv_get_pos(&y1, &x1);
-	tv_get_pos2(&y2, &x2);
+	ship_get_map_pos(&y2, &x2);
 	planet_dir_vector(x1, y1, x2, y2, &sx, &sy);
 	cmd = 0;
 	switch (sx) {

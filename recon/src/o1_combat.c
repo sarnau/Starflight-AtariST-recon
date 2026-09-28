@@ -47,10 +47,10 @@ VOID scan_alien_cargo(out, slot)
 BYTE *out;
 BYTE slot;
 {
-	out[0] = aliens[slot].al_has[0] ? 6 : 0;
-	out[1] = aliens[slot].al_has[1] ? aliens[slot].al_item[0] : 0;
-	out[2] = aliens[slot].al_has[2] ? aliens[slot].al_item[1] : 0;
-	out[3] = aliens[slot].al_has[3] ? aliens[slot].al_item[2] : 0;
+	out[0] = aliens[slot].al_qty[0] ? 6 : 0;
+	out[1] = aliens[slot].al_qty[1] ? aliens[slot].al_item[0] : 0;
+	out[2] = aliens[slot].al_qty[2] ? aliens[slot].al_item[1] : 0;
+	out[3] = aliens[slot].al_qty[3] ? aliens[slot].al_item[2] : 0;
 }
 
 BYTE *enc_alien_type_name(slot)
@@ -220,7 +220,7 @@ BYTE owner, class;
 		i++;
 	if (i < 20) {
 		if (owner == SHOT_PLAYER) {
-			laser_flag = -1;
+			player_fire_lock = -1;
 			ship_burn_fuel(5);
 		} else
 			enc_delay_next_action();
@@ -235,7 +235,7 @@ BYTE owner, class;
 		if (owner == 1)
 			shots[i].sh_speed = shipaccel() + 6;
 		else
-			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vs_shotspd + 6;
+			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vs_speed + 6;
 		shot_count[shots[i].sh_owner]++;
 		if (i >= nshot)
 			nshot++;
@@ -328,7 +328,7 @@ WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
 WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
 
 extern WORD laser_dmg_tab[], missile_dmg_tab[];
-extern BYTE enc_reduce_population();
+extern BYTE enc_count_losses();
 
 VOID combat_damage_hull(pdmg)
 WORD *pdmg;
@@ -338,7 +338,7 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs_armor_cond;
+	hp = gs_hull_cond;
 	if (dmg >= hp) {
 		tw_printf("SHIP DESTROYED!!!\n");
 		end_code = 5;
@@ -347,7 +347,7 @@ WORD *pdmg;
 		*pdmg = 0;
 		return;
 	} else {
-		gs_armor_cond = hp - dmg;
+		gs_hull_cond = hp - dmg;
 		*pdmg -= dmg;
 	}
 }
@@ -585,7 +585,7 @@ BYTE div, slot;
 			tw_printf("alien vessel destroyed\n");
 			setshow(0);
 			aliens[slot].al_frame = AL_WRECK;
-			enc_reduce_population(1);
+			enc_count_losses(1);
 			alien_str -= vtypes[aliens[slot].al_type].vs_str;
 			comm_update_mood();
 		}
@@ -601,7 +601,7 @@ BYTE div, slot;
  *   5C3E  combat_hit_player      an alien shot / laser hits the player: shield energy, then armor, then random components
  *   5FB8  combat_apply_hit       hit on an alien slot or (slot 0) on the player
  *   5FEC  combat_step_projectiles  move every shot, collide, delete
- *   61AA  enc_alien_face_player  set the current slot's frame from the direction to (x,y)
+ *   61AA  enc_alien_face_motion  the current slot's frame along its step from (x, y), its old cell
  */
 extern WORD ship_damage_percent();
 extern BYTE inview();
@@ -727,7 +727,7 @@ VOID combat_step_projectiles()
 	}
 }
 
-VOID enc_alien_face_player(x, y)
+VOID enc_alien_face_motion(x, y)
 WORD x, y;
 {
 	WORD sx, sy;
@@ -747,8 +747,8 @@ WORD x, y;
  *
  *   6232  combat_alien_fire_missile  shot from the alien to the player with aim jitter (larger when the player is cloaked)
  *   6324  combat_alien_fire_laser    laser: instant hit on the player unless the cloak fools it
- *   639C  enc_alien_approach         one step towards the player
- *   6504  enc_alien_retreat          one step away from the player
+ *   639C  enc_alien_flee         one step away from the player (straight away; from its own cell +x / +y)
+ *   6504  enc_alien_close_in     one step towards the player (the minor axis dropped when it is a third of the major)
  *   6656  enc_alien_wander           random heading change and a step
  */
 VOID combat_alien_fire_missile()
@@ -760,7 +760,7 @@ VOID combat_alien_fire_missile()
 	cls = vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
 	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
-	fire_flag = -1;
+	shots_exchanged = -1;
 	fire_time = timer_fires(-1);
 }
 
@@ -773,11 +773,11 @@ VOID combat_alien_fire_laser()
 	if (al_state[cur_alien] == 2)
 		combat_apply_hit(0, 0);
 	enc_delay_next_action();
-	fire_flag = -1;
+	shots_exchanged = -1;
 	fire_time = timer_fires(-1);
 }
 
-VOID enc_alien_approach()
+VOID enc_alien_flee()
 {
 	WORD sx, sy, ox, oy;
 
@@ -790,12 +790,12 @@ VOID enc_alien_approach()
 	}
 	ox = aliens[cur_alien].al_x;
 	oy = aliens[cur_alien].al_y;
-	aliens[cur_alien].al_x += vtypes[aliens[cur_alien].al_type].vs_shotspd * sx;
-	aliens[cur_alien].al_y += vtypes[aliens[cur_alien].al_type].vs_shotspd * sy;
-	enc_alien_face_player(ox, oy);
+	aliens[cur_alien].al_x += vtypes[aliens[cur_alien].al_type].vs_speed * sx;
+	aliens[cur_alien].al_y += vtypes[aliens[cur_alien].al_type].vs_speed * sy;
+	enc_alien_face_motion(ox, oy);
 }
 
-VOID enc_alien_retreat()
+VOID enc_alien_close_in()
 {
 	WORD ax, ay, sx, sy, adx, ady;
 
@@ -809,9 +809,9 @@ VOID enc_alien_retreat()
 		sx = 0;
 	if (ady * 3 <= adx)
 		sy = 0;
-	aliens[cur_alien].al_x -= vtypes[aliens[cur_alien].al_type].vs_shotspd * sx;
-	aliens[cur_alien].al_y -= vtypes[aliens[cur_alien].al_type].vs_shotspd * sy;
-	enc_alien_face_player(ax, ay);
+	aliens[cur_alien].al_x -= vtypes[aliens[cur_alien].al_type].vs_speed * sx;
+	aliens[cur_alien].al_y -= vtypes[aliens[cur_alien].al_type].vs_speed * sy;
+	enc_alien_face_motion(ax, ay);
 }
 
 VOID enc_alien_wander()
@@ -844,7 +844,7 @@ VOID enc_alien_wander()
  *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill
  */
 extern WORD nearest();
-extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_approach(), enc_alien_retreat(), enc_alien_wander();
+extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_flee(), enc_alien_close_in(), enc_alien_wander();
 
 VOID enc_alien_ai_step()
 {
@@ -852,7 +852,7 @@ VOID enc_alien_ai_step()
 	WORD action;
 
 	action = -1;
-	fire_flag = (comm_player_fired || fire_flag) && mood >= MOOD_HOSTILE;
+	shots_exchanged = (comm_player_fired || shots_exchanged) && mood >= MOOD_HOSTILE;
 	b1 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	b2 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
 	b3 = 0;
@@ -861,7 +861,7 @@ VOID enc_alien_ai_step()
 	b8 = combat_dist_to_player(cur_alien) <= 30 && !b2;
 	b6 = combat_dist_to_player(cur_alien) < 60;
 	b7 = combat_dist_to_player(cur_alien) < 90;
-	if (fire_flag || mood == MOOD_ATTACK || (b3 && mood == MOOD_HOSTILE)) {
+	if (shots_exchanged || mood == MOOD_ATTACK || (b3 && mood == MOOD_HOSTILE)) {
 		if (b2 && b5 && b6)
 			action = 1;
 		else if (b1 && b4 && b7)
@@ -880,10 +880,10 @@ VOID enc_alien_ai_step()
 		combat_alien_fire_laser();
 		break;
 	case 2:
-		enc_alien_approach();
+		enc_alien_flee();
 		break;
 	case 3:
-		enc_alien_retreat();
+		enc_alien_close_in();
 		break;
 	default:
 		enc_alien_wander();
@@ -935,7 +935,7 @@ extern VOID cm_announce();
 VOID combat_fire_laser()
 {
 	combat_apply_hit(0, target_slot);
-	laser_flag = -1;
+	player_fire_lock = -1;
 	ship_burn_fuel(1);
 	fire_time = timer_fires(-1);
 	comm_player_fired = -1;
@@ -964,7 +964,7 @@ VOID combat_player_fire()
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 		if (weapons_armed) {
-			if (laser_flag)
+			if (player_fire_lock)
 				return;
 			combat_acquire_target();
 			if (target_slot) {
@@ -1031,7 +1031,7 @@ VOID enc_init_combat()
 	shot_count[1] = 0;
 	shot_count[0] = 0;
 	combat_flag_unused = 0;
-	fire_flag = 0;
+	shots_exchanged = 0;
 	fire_time = timer_fires(-1);
 	laser_deflect = cargo_hold_amount(OBJ_ARTIFACT, ART_ROD_DEVICE);
 	ship_cloak = cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && weapons_armed;

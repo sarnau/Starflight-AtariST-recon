@@ -5,7 +5,7 @@
  *
  *   O1:8B3E  cm_react   penalties when the player raises shields / arms weapons (first time) and other provocations
  *                                                                               (comm_alien_reacts_to_player)
- *   O1:8C46  cm_choose  choose the topic index from the mood and set the percentage        (comm_fn_8c46_o1)
+ *   O1:8C46  cm_set_talk_pct  comm_talk_pct from the mood and whether the player hailed first         (comm_fn_8c46_o1)
  */
 #include "sf.h"
 #include "comm.h"
@@ -19,13 +19,13 @@ extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
 
 VOID cm_react()
 {
-	if (!cm_shield_warned && shields_up) {
+	if (!cm_shields_noticed && shields_up) {
 		comm_change_attitude(5);
-		cm_shield_warned = -1;
+		cm_shields_noticed = -1;
 	}
-	if (!cm_weapon_warned && weapons_armed) {
+	if (!cm_weapons_noticed && weapons_armed) {
 		comm_change_attitude(10);
-		cm_weapon_warned = -1;
+		cm_weapons_noticed = -1;
 	} else if (comm_phase == PH_HAILED && !(player_mood & comm_postures_reacted) && player_mood) {
 		comm_change_attitude(comm_posture_att_change());
 		comm_postures_reacted |= player_mood;
@@ -35,16 +35,16 @@ VOID cm_react()
 	} else if (comm_asked_topic && comm_question_react[0] == -1) {
 		comm_change_attitude(comm_posture_att_change() / comm_player_spoke / 2);
 		comm_question_react[0] = 0;
-	} else if (comm_statement_react) {
+	} else if (comm_response_react) {
 		comm_change_attitude(comm_posture_att_change());
-		comm_statement_react = 0;
+		comm_response_react = 0;
 	} else if (comm_player_fired && mood != MOOD_ATTACK && attitude != 100) {
 		enc_stagger_alien_actions();
 		comm_change_attitude(100);
 	}
 }
 
-VOID cm_choose()
+VOID cm_set_talk_pct()
 {
 	WORD t;
 
@@ -71,7 +71,7 @@ VOID cm_choose()
 		} else {
 			if (mood != MOOD_OBSEQUIOUS || !cm_flagged())
 				comm_talk_pct = 0;
-			else if (mood == MOOD_OBSEQUIOUS && cm_flagged() && !comm_flagged_mood1_latch) {
+			else if (mood == MOOD_OBSEQUIOUS && cm_flagged() && !comm_obsequious_stood_down) {
 				comm_talk_pct = 100;
 				comm_set_ended(0);
 			}

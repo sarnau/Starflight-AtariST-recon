@@ -2,10 +2,10 @@
  * comm_msg.c - the alien reply helper and the four race-specific "aboard"/"ally" greeting messages.
  * Game code (special-alien scripted dialogue).
  *
- * Original: STARFLT.AGO hunk 0, C:0xC4EE..0xC5B0 (194 bytes).  The `bsr.b' calls of the greetings to comm_alien_say prove one file.
+ * Original: STARFLT.AGO hunk 0, C:0xC4EE..0xC5B0 (194 bytes).  The `bsr.b' calls of the greetings to comm_alien_break_off prove one file.
  * The message strings are global `char *' variables initialised in the data hunk (pointer followed by its text).
  *
- *   C:0C4EE  comm_alien_say                state 3 (done), clear timers, show msg on the comm panel   (Ghidra: comm_alien_say)
+ *   C:0C4EE  comm_alien_break_off                say msg, end the talk (CS_DONE), attitude +100: a hostile break-off(Ghidra: comm_alien_break_off)
  *   C:0C52A  comm_elowan_msg_thrynn_aboard Elowan: Thrynn aboard (crew race bit 2)                    (comm_elowan_msg_thrynn_aboard)
  *   C:0C542  comm_elowan_msg_thrynn_ally   Elowan: player allied with Thrynn (bit 7 of D:B3C0)         (comm_elowan_msg_thrynn_ally)
  *   C:0C55E  comm_msg_no_human_aboard      no human aboard (crew race bit 0 clear)                     (comm_msg_no_human_aboard)
@@ -40,7 +40,7 @@ extern BYTE *thrynn_msg_elowan_aboard;	/* D:20F2 */
 extern BYTE *thrynn_msg_elowan_ally;	/* D:216E */
 
 
-VOID comm_alien_say(msg)
+VOID comm_alien_break_off(msg)
 BYTE *msg;
 {
 	comm_state = CS_DONE;
@@ -56,29 +56,29 @@ BYTE *msg;
 WORD comm_elowan_msg_thrynn_aboard()
 {
 	if (crew_races_low & 4)
-		comm_alien_say(elowan_msg_thrynn_aboard);
+		comm_alien_break_off(elowan_msg_thrynn_aboard);
 }
 
 WORD comm_elowan_msg_thrynn_ally()
 {
 	if (ally_flags1 & 0x80)
-		comm_alien_say(elowan_msg_thrynn_ally);
+		comm_alien_break_off(elowan_msg_thrynn_ally);
 }
 
 VOID comm_msg_no_human_aboard()
 {
 	if (!(crew_races_low & 1))
-		comm_alien_say(msg_no_human_aboard);
+		comm_alien_break_off(msg_no_human_aboard);
 }
 
 WORD comm_thrynn_msg_elowan_aboard()
 {
 	if (crew_races_low & 8)
-		comm_alien_say(thrynn_msg_elowan_aboard);
+		comm_alien_break_off(thrynn_msg_elowan_aboard);
 }
 
 WORD comm_thrynn_msg_elowan_ally()
 {
 	if (ally_flags2 & 0x80)
-		comm_alien_say(thrynn_msg_elowan_ally);
+		comm_alien_break_off(thrynn_msg_elowan_ally);
 }

@@ -56,8 +56,8 @@ WORD y, x, r, n, m;
 	sndfrq(0, 0, 0);
 }
 
-VOID scan_planet_screen(sel)
-WORD sel;
+VOID scan_planet_screen(mass)
+WORD mass;
 {
 	LONG unused1;
 	WORD k;
@@ -65,9 +65,9 @@ WORD sel;
 	WORD unused3;
 	BYTE mant, ex;
 
-	if (sel <= 0x59)
+	if (mass <= 0x59)
 		k = 0;
-	else if (sel <= 0x6d)
+	else if (mass <= 0x6d)
 		k = 1;
 	else
 		k = 2;

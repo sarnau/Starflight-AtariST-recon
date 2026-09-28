@@ -3,9 +3,9 @@
  *
  * Original: O00.OVL code hunk, O0:0x25A4..0x29F6 (1106 bytes, six functions; the balance string is in the data hunk: +s).
  * Training costs 300 Mu per session and adds the race's learn rate to the selected skill, up to the racial cap.
- * skillok[0] (D:9DDC) is the selected skill (1..5), skillok[1..5] tell whether skill k can still be trained (0 = yes).
+ * skilldone[0] (D:9DDC) is the selected skill (1..5), skilldone[1..5] tell whether skill k can still be trained (0 = yes).
  *
- *   O0:25A4  pers_clear_panel        fill the record / status area                          (Ghidra: personnel_clear_panel)
+ *   O0:25A4  pers_clear_buttons        fill the record / status area                          (Ghidra: personnel_clear_panel)
  *   O0:25C8  pers_update_train_buttons  disable the skills that cannot be trained, select one that can, enable Once /
  *                                    Fully when the account allows 300 Mu                    (personnel_update_train_buttons)
  *   O0:26A4  pers_train_once         one session                                            (personnel_train_once)
@@ -23,7 +23,7 @@
 #include "coords.h"
 #include "colours.h"
 
-VOID pers_clear_panel()
+VOID pers_clear_buttons()
 {
 	fillrec(AT_FAR(-12), AT_MID(-78), AT_FAR(-2), AT_MID(78), CLR_WHITE);
 }
@@ -34,10 +34,10 @@ VOID pers_update_train_buttons()
 
 	sel = 0;
 	for (k = 1; k <= 5; k++) {
-		DLItem(k, skillok[k] ? DS_DISABLED : DC_DISABLED);
-		if (!skillok[k]) {
-			if (!sel && skillok[skillok[0]])
-				skillok[0] = k;
+		DLItem(k, skilldone[k] ? DS_DISABLED : DC_DISABLED);
+		if (!skilldone[k]) {
+			if (!sel && skilldone[skilldone[0]])
+				skilldone[0] = k;
 			sel = -1;
 		}
 	}
@@ -45,7 +45,7 @@ VOID pers_update_train_buttons()
 		sel = 0;
 	DLItem(8, sel ? DC_DISABLED : DS_DISABLED);
 	DLItem(9, sel ? DC_DISABLED : DS_DISABLED);
-	DLItem(skillok[0], DM_RUN);
+	DLItem(skilldone[0], DM_RUN);
 	dlgdraw();
 }
 
@@ -56,11 +56,11 @@ VOID pers_train_once()
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
 	rate = crew_race_stat(race, 8);
-	cap = pers_skill_cap(race, skillok[0] - 1);
-	off += skillok[0] - 1;
+	cap = pers_skill_cap(race, skilldone[0] - 1);
+	off += skilldone[0] - 1;
 	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
 	if (n == 0)
-		skillok[skillok[0]] = 1;
+		skilldone[skilldone[0]] = 1;
 	if (game_state_get_long(GS_CREDITS) < 300)
 		n = 0;
 	n = n ? 1 : 0;
@@ -80,11 +80,11 @@ VOID pers_train_fully()
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
 	rate = crew_race_stat(race, 8);
-	cap = pers_skill_cap(race, skillok[0] - 1);
-	off += skillok[0] - 1;
+	cap = pers_skill_cap(race, skilldone[0] - 1);
+	off += skilldone[0] - 1;
 	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
 	if (n == 0)
-		skillok[skillok[0]] = 1;
+		skilldone[skilldone[0]] = 1;
 	if (game_state_get_long(GS_CREDITS) < 30000L)
 		n = min((WORD) (game_state_get_long(GS_CREDITS) / 300), n);
 	game_state_byte_add(off + CREW_SCIENCE, n * rate);

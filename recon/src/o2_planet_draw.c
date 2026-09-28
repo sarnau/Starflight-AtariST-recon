@@ -57,7 +57,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 	x0 = x0 % 48;
 	y0 = y0 % 96;
 	mainview_clip();
-	tv_get_pos2(&ty, &tx);
+	ship_get_map_pos(&ty, &tx);
 	if (!(BYTE) creature_box_from_xy(ty, tx, &tvacre)) {
 		Tnoclip();
 		return;

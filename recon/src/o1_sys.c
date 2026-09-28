@@ -2,19 +2,19 @@
  * o1_sys.c - the star system view (the ship flying inside a system): planets, orbits, ship marker, flight tick.
  *
  * Original: O01.OVL hunk 3, O1:0xF6A4..0x101E6 (2882 bytes, six functions, inline strings, one jump table).
- * The current star is looked up in the star list by its two coordinate bytes (D:A730/A731); up to 8 planets have a tile in
+ * The current star is looked up in the star list by its two coordinate bytes (D:A730/A731); up to 8 planets have a colour in
  * planets[] (0 = none), an orbit (orba/orbb: the two semi-axes) and a position on it (orbx/orby).  The ship position
  * shipx/shipy is in 1/45 units of the system map (0..0xca8 by 0..0x627).
  *
- *   O1:0F6A4  startileget  the tile of the current star                                          (Ghidra: sys_get_star_tile)
- *   O1:0F6B0  sysload      find the star record, its tile and the planet tiles; a planet that another star's record
- *                          (D:AD38..AD3C) marks as visited is blanked                             (sys_load_star_planets)
- *   O1:0F87C  sysinit_o1   place the planets on random orbit positions and the ship by entry direction (1..8, 10 planet
- *                          number, 11 saved position); "illegal dir in system init"                (sys_init)
+ *   O1:0F6A4  starclassget  the current star's class (1..7, also its colour)                                 (Ghidra: sys_get_star_tile)
+ *   O1:0F6B0  sysload      find the star record, its class and the planet colours; a planet the Black Egg destroyed
+ *                          (GS_OBLITERATED, oblit_pos1..3 / oblit_orbit1..3) is blanked                             (sys_load_star_planets)
+ *   O1:0F87C  sysinit_o1   place the planets on random orbit positions and the ship by entry direction (1..8, SYS_AT_ORBIT
+ *                          the orbit planet_orbit, SYS_AT_SAVED the saved position); "illegal dir in system init"                (sys_init)
  *   O1:0FAE0  sysdraw      sysdraw(full, show): the whole view (star, orbits, planets, ship marker) or the ship only  (sys_draw)
  *   O1:0FD54  systick      one tick of system flight: encounter check ("Scanners Indicate Unidentified Object!"), the
  *                          background stars (hashed from the position), planets and star in the window   (sys_tick)
- *   O1:1007A  sysmove      move the ship one step in heading 1..8 (0x30 / 0x18 units), clip, return the planet number
+ *   O1:1007A  sysmove      move the ship one step in heading 1..8 (48 / 24 units); the orbit it reached 1..8, 0 none, -1 outside
  *                          (1..8) under it or -1 when outside                                      (sys_move_ship)
  */
 #include "sf.h"
@@ -33,9 +33,9 @@
 #include "tiles.h"
 #include "items.h"
 
-extern WORD startile;		/* D:A0D2 */
+extern WORD starclass;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
-extern WORD planets[8];		/* D:A0D6 */
+extern WORD planets[8];		/* D:A0D6 the colour of the planet in each orbit, 0 none */
 extern WORD orbx[8];		/* D:A0E6 */
 extern WORD orby[8];		/* D:A0F6 */
 extern WORD orba[8];		/* D:A106 */
@@ -45,15 +45,15 @@ extern BYTE shipdirty;		/* D:A12A */
 extern BYTE sysredraw;		/* D:A12B */
 extern WORD shipcx, shipcy;	/* D:A12C, D:A12E */
 extern WORD savex, savey;	/* D:AD26, D:AD28 */
-extern WORD visit1, visit2, visit3;	/* D:AD38, D:AD3A, D:AD3C */
-extern UBYTE visplan1, visplan2, visplan3;	/* D:AD3E, D:AD3F, D:AD40 */
+extern WORD oblit_pos1, oblit_pos2, oblit_pos3;	/* D:AD38, D:AD3A, D:AD3C */
+extern UBYTE oblit_orbit1, oblit_orbit2, oblit_orbit3;	/* D:AD3E, D:AD3F, D:AD40 */
 
-extern WORD sys_planet_tile();
+extern WORD sys_planet_color();
 extern VOID enc_scatter_at_star();
 
-WORD startileget()
+WORD starclassget()
 {
-	return startile;
+	return starclass;
 }
 
 VOID sysload()
@@ -66,7 +66,7 @@ VOID sysload()
 	sy = gal_y;
 	for (hyper_star_iter_first(&rec, &planet, &e, &n); hyper_star_iter_valid(&rec, &planet, &e, &n) && (rec[0] != sx || rec[1] != sy); hyper_star_iter_next(&rec, &planet, &e, &n))
 		;
-	startile = hyper_star_tile(rec);
+	starclass = hyper_star_class(rec);
 	if (in_nebula)
 		skycolor_var = CLR_LTGREEN;
 	else
@@ -75,14 +75,14 @@ VOID sysload()
 	if (n < 1)
 		hyper_star_next_planet(&rec, &planet, &e, &n);
 	for (; hyper_star_iter_valid(&rec, &planet, &e, &n) && rec[0] == sx && rec[1] == sy; hyper_star_next_planet(&rec, &planet, &e, &n))
-		planets[n - 1] = sys_planet_tile(planet);
+		planets[n - 1] = sys_planet_color(planet);
 	key = (sx << 8) + sy;
-	if (key == visit1)
-		planets[visplan1 - 1] = 0;
-	if (key == visit2)
-		planets[visplan2 - 1] = 0;
-	if (key == visit3)
-		planets[visplan3 - 1] = 0;
+	if (key == oblit_pos1)
+		planets[oblit_orbit1 - 1] = 0;
+	if (key == oblit_pos2)
+		planets[oblit_orbit2 - 1] = 0;
+	if (key == oblit_pos3)
+		planets[oblit_orbit3 - 1] = 0;
 	sys_set_flare_date(800 - (gal_y << 2));
 }
 
@@ -170,7 +170,7 @@ BYTE full, show;
 		fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), skycolor_var);
 		a = AT_MID(40);
 		b = AT(20);
-		gfx_ellipse_v(b, a, 3, 3, startile);
+		gfx_ellipse_v(b, a, 3, 3, starclass);
 		for (i = 0; i < 8; i++) {
 			if (planets[i]) {
 				gfx_ellipse_v2(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, CLR_GREY);
@@ -233,7 +233,7 @@ BYTE full, show;
 		ax = CELL(-380) - shipx;
 		ay = 787 - shipy;
 		if (ax > -144 && ax < 144 && ay > -120 && ay < 120)
-			gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), startile);
+			gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), starclass);
 		for (i = 0; i < 8; i++)
 			if (planets[i]) {
 				ax = orbx[i] * 45 + 22 - shipx;

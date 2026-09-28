@@ -108,7 +108,7 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_land.c */
-extern VOID land_starfield(), land_cursor_hide();
+extern VOID land_starfield(), land_clip();
 extern LONG sin_deg();
 /* o2_planet_dir.c */
 extern VOID planet_dir_vector();

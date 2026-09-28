@@ -23,8 +23,8 @@ extern VOID warpfx();
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o0_pers_panel.c */
 extern WORD pers_cur;		/* D:9DD8 */
-extern BYTE pers_wide;		/* D:9DDA */
-extern WORD skillok[];		/* D:9DDC */
+extern BYTE pers_tall;		/* D:9DDA */
+extern WORD skilldone[];		/* D:9DDC */
 /* o0_ship_parts.c */
 extern WORD partprice[5][5];		/* D:458A (o0_ship_parts) */
 /* o0_shipconf.c */

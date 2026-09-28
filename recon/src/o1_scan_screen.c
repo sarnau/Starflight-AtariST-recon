@@ -4,7 +4,7 @@
  * Original: O01.OVL (unit O1), 0x0D36..0x133A.  Strings and the race-to-tile-library table in the data hunk (+Q).
  *
  *   O1:0D36  scan_alien_screen         scan screen for an encounter target: picks the tile library by race ("junk" for the
- *                                      wrecks, one per race), draws the SENSORS box and plays the scan sound
+ *                                      Uhlek, the Enterprize and the derelict, a wreck from STARS), draws the SENSORS box and plays the scan sound
  *   O1:1070  scan_planet               planet scan: screen (0C0E) then composition text (007E)
  *   O1:10A2  scan_print_sensor_reading SENSOR READING: alien screen, then ELEMENTS: with up to four item names
  *   O1:11EE  scan_slot_bio_pct         100 * slot hit points / vessel type maximum hit points  (Ghidra: scan_fn_11ee_o1)

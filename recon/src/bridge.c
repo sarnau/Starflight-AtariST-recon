@@ -436,7 +436,7 @@ VOID bridge_cmd_land()
 {
 	WORD y, x;
 
-	tv_get_pos2(&y, &x);
+	ship_get_map_pos(&y, &x);
 	tv_set_pos(y, x);
 	if (panel_kind != PANEL_PLANET_MAP) {
 		scrcopy();
@@ -460,7 +460,7 @@ VOID bridge_cmd_disembark()
 	} else
 		switch (gs_sub) {
 		case BM_LANDED:
-			tv_get_pos2(&y, &x);
+			ship_get_map_pos(&y, &x);
 			tv_set_pos(y, x);
 			bridge_ret = bridge_get_from_surface() ? GM_SURFACE_RETURN : GM_SURFACE;
 			break;
@@ -519,12 +519,12 @@ BYTE t;
 
 WORD crew_sci_skill_high()
 {
-	return gsdata[capt_slot[POST_SCIENCE] + CREW_SCIENCE] > 150;
+	return gsdata[post_slot[POST_SCIENCE] + CREW_SCIENCE] > 150;
 }
 
 BYTE crew_sci_skill_roll()
 {
-	return gsdata[capt_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200);
+	return gsdata[post_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200);
 }
 
 VOID bridge_cmd_sensors()
@@ -814,7 +814,7 @@ VOID bridge_cmd_select_site()
 		Tmouse(TG_ALWAYS, AL_BLANK);
 		sitechoose(&y, &x);
 		land_store_site(y, x);
-		tv_set_pos2(y, x);
+		ship_set_map_pos(y, x);
 		DLItem(8, DC_DISABLED);
 		DLItem(1, DC_DISABLED);
 		DLItem(2, DC_DISABLED);
@@ -1003,7 +1003,7 @@ VOID bridge_request_options()
  *   C:09970  ship_damage_percent            100 - mean condition of armor, engines, sensors, communications and the installed shield / missile / laser
  *   C:099F0  cargo_used_percent             used cargo of the hold in percent of the pod capacity
  *   C:09A18  bridge_draw_shield_bar         14-step bar of the shield energy (0 when down, in a nebula or without shields)
- *   C:09AAC  bridge_draw_power_bar          14-step bar of armor condition and armor points
+ *   C:09AAC  bridge_draw_armor_bar          14-step bar of armor condition and armor points
  *   C:09B24  bridge_shields_up              getter (shields_up)
  *   C:09B32  bridge_weapons_armed           getter (weapons_armed)
  *   C:09B40  bridge_draw_energy_line        ENERGY: fuel amount (%3d.%1d) or NONE; "Fuel Supply Low!/Critical!/You are Out of Fuel!" once each
@@ -1019,7 +1019,7 @@ WORD ship_damage_percent()
 {
 	WORD sum, count;
 
-	sum = gs_armor_cond + eng_hp + gs_sensor_cond + comm_hp;
+	sum = gs_hull_cond + eng_hp + gs_sensor_cond + comm_hp;
 	count = 4;
 	if (gs_shield) {
 		sum += gs_shield_cond;
@@ -1059,11 +1059,11 @@ VOID bridge_draw_shield_bar()
 	fillrec(AT(29) - n + 2, AT_MID(9), AT(31), AT_MID(11), CLR_RED);
 }
 
-VOID bridge_draw_power_bar()
+VOID bridge_draw_armor_bar()
 {
 	WORD n;
 
-	n = (gs_armor_cond * 2 * 14 + armor * 14) / 0x6a4;
+	n = (gs_hull_cond * 2 * 14 + armor * 14) / 0x6a4;
 	n = min(n, 14);
 	fillrec(AT(17), AT_MID(20), AT(31), AT_MID(22), CLR_WHITE);
 	fillrec(AT(29) - n + 2, AT_MID(20), AT(31), AT_MID(22), CLR_RED);
@@ -1153,7 +1153,7 @@ BYTE flip;
 	} else
 		prntat(AT(32), AT_MID(48), TX_INVERSE, "NONE");
 	bridge_draw_shield_bar();
-	bridge_draw_power_bar();
+	bridge_draw_armor_bar();
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -1420,7 +1420,7 @@ BYTE flag;
  * Original: STARFLT.AGO hunk 0, C:0xA474..0xAB3E (1738 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
  *
  *   C:0A474  bridge_leave_encounter         "Leaving Encounter...": cloak off, back to hyperspace (random position) or the saved mode
- *   C:0A5B6  ship_hull_heat_damage          escalating hull heat messages near a star (temperature increasing / glowing red / melting / death)
+ *   C:0A5B6  ship_hull_heat_damage          escalating hull heat messages in orbit around the Crystal Planet without the Crystal Orb (temperature increasing / glowing red / melting / death)
  *   C:0A640  bridge_poll_mode               per-tick handler of the current mode (switch on 0..10)
  *   C:0A804  sys_step_result                result of a system-flight step: leaving the system, docking at the starport, orbiting a planet
  *   C:0A950  bridge_disable_cruise_btn      dialog item 0x12 disabled
@@ -1442,7 +1442,7 @@ VOID bridge_leave_encounter()
 		gal_y = rand(250);
 		gal_x = rand(220);
 		gs_sub = BM_HYPER;
-		hyper_view_origin();
+		hyper_place_ship();
 		refresh1303 = -1;
 	} else
 		gs_sub = (BYTE) enc_get_saved_mode();
@@ -1653,14 +1653,14 @@ WORD dir;
 	case BM_SYSTEM:
 		sys_step_result(dir);
 		if (hidecoordsf)
-			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
+			hidecoords(gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
 		if (panel_kind == PANEL_SHIP)
 			sysdraw(0, -1);
 		galcoords();
 		break;
 	case BM_HYPER:
 		if (hidecoordsf)
-			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
+			hidecoords(gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
 		hyper_travel_step(dir);
 		galcoords();
 		break;
@@ -1700,7 +1700,7 @@ VOID planet_setup_current()
 
 /*
  * bridge_enter: the Bridge mode switch handlers: entering system flight (2), orbit (4), landed (5), hyperspace (3), the orbit of
- * the home planet after launch (9) and the docked pad (10).  Each gets the previous mode (-2 first entry, -1 from init).
+ * the home planet after launch (9) and the docked pad (10).  Each gets the previous mode (PREV_REDRAW back from the Options or the star map, PREV_NEW from init).
  *
  * Original: STARFLT.AGO hunk 0, C:0xAB3E..0xB0F2 (1460 bytes, 6 functions).  Starflight game code.
  *
@@ -1769,7 +1769,7 @@ WORD prev;
 	bridge_hide_pad();
 	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
 		land_store_site(576, 576);
-	tv_set_pos2(site_lat, site_lon);
+	ship_set_map_pos(site_lat, site_lon);
 	switch (prev) {
 	case BM_SYSTEM:
 	case BM_ENCOUNTER:
@@ -1868,7 +1868,7 @@ WORD prev;
 		break;
 	}
 	if (prev != BM_ENCOUNTER)
-		hyper_view_origin();
+		hyper_place_ship();
 	refresh1303 = -1;
 	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(0);
@@ -1906,7 +1906,7 @@ WORD prev;
 	bridge_hide_pad();
 	if (prev != BM_SYSTEM) {
 		sysinit_o1(SYS_AT_ORBIT);
-		hyper_view_origin();
+		hyper_place_ship();
 		galcoords();
 		TLoad('B', "launch", TG_LAUNCH);
 		doorsclosed();
@@ -2058,7 +2058,7 @@ WORD bridge_idle_cb()
 			if (bridge_tick_timer())
 				refresh1303 = -1;
 			bridge_update_side_panel(mode);
-			if (!(WORD) stamp_get())
+			if (!(WORD) debt_get())
 				bridge_poll_mode(mode);
 			if (refresh1302)
 				refresh1302 = 0;
@@ -2071,7 +2071,7 @@ WORD bridge_idle_cb()
 				bridge_set_menu(comm_pending);
 				comm_pending = -1;
 			}
-			if ((WORD) stamp_get()) {
+			if ((WORD) debt_get()) {
 				bridge_reset_to_home();
 				bridge_ret = GM_STARPORT;
 			}
@@ -2083,7 +2083,7 @@ WORD bridge_idle_cb()
 }
 
 /*
- * bridge_init: initialisation of the Bridge from the previous main state (-2 first entry; 0..7 the state it comes from).
+ * bridge_init: initialisation of the Bridge from the previous main state (BINIT_OPTIONS back from the Options; else the GM_* mode it comes from).
  *
  * Original: STARFLT.AGO hunk 0, C:0xB494..0xB7C6 (818 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
  *
@@ -2445,7 +2445,7 @@ struct menurec menu_comm_items[] = {
 	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
-/* D:1D78 2 bytes - argument block of bridge_menu_item_pair */
+/* D:1D78 menu_comm: the communications menu */
 struct menu menu_comm = { 4, 0, menu_comm_items };
 
 /* D:1D7E 85 bytes */

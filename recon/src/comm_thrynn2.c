@@ -72,8 +72,8 @@ WORD comm_thrynn_offer_buy_artifact()
 		trade_pay = price = min(max((UWORD) cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
 		sprintf(buf, thrynn_msg_artifact.fmt, thrynn_msg_artifact.article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
 		    thrynn_msg_artifact.price_suffix[price > 10 ? 1 : 0]);
-		reply_no = 0;
-		reply_yes = 5;
+		reply_yes = 0;
+		reply_no = 5;
 		comm_handler = comm_thrynn_artifact_answer;
 		comm_script_ask(buf);
 	} else {

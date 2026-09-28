@@ -22,7 +22,7 @@
  * Original: O01.OVL O1:0xA858..0xAF3A.  Position in hyperspace: cell (hy_cx, hy_cy) of 28 x 28 sub-cells (hy_sx, hy_sy).
  *
  *   O1:A858  hyper_local_view   redraw the local view around the ship: star field, nebulae, stars, flux gates, ship   (hyper_draw_local_view)
- *   O1:AA3A  hyper_view_origin  sub-cell of the view from the heading; copies the nebula flag                       (hyper_set_view_origin)
+ *   O1:AA3A  hyper_place_ship  sub-cell of the view from the heading; copies the nebula flag                       (hyper_set_view_origin)
  *   O1:AAFC  hyper_set_nebula   set the ship-in-nebula flag                                                          (hyper_set_in_nebula)
  *   O1:AB0A  hyper_step_check   after a step: redraw, roll for a roaming alien encounter                           (hyper_step_check_encounter)
  *   O1:ABC0  hyper_move_ship    one step in direction 1..8; returns 1 star reached, 2 flux gate entered, 0 blocked, -1 else  (hyper_move_ship)
@@ -82,7 +82,7 @@ BYTE all, flip;
 	}
 }
 
-VOID hyper_view_origin()
+VOID hyper_place_ship()
 {
 	hy_sy = 0;
 	hy_sx = 0;
@@ -413,7 +413,7 @@ WORD c0, r0, c1, r1, ox, oy;
  * Original: O01.OVL O1:0xB210..0xB5A4.
  *
  *   O1:B210  hyper_flux_gates     shimmering dots at the flux gate ends in view                          (hyper_draw_flux_gates)
- *   O1:B372  hyper_flux_dots      number of dots: 7 with artifact 8 or if the gate is known, else from a game state byte  (hyper_flux_dot_count)
+ *   O1:B372  hyper_flux_dots      number of dots: 21 with the Ring Device or if the gate is known, else from the navigator's skill  (hyper_flux_dot_count)
  *   O1:B3FC  hyper_in_nebula      -1 if the ship is inside a nebula disc (radius * 28)                   (hyper_check_in_nebula)
  */
 VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)
@@ -596,7 +596,7 @@ WORD dir;
 		streakview();
 		warpfx();
 		bridge_enable_cruise_btn();
-		hyper_view_origin();
+		hyper_place_ship();
 		hidecoords((gsdata[crew_nav + CREW_NAVIGATION] >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case 1:

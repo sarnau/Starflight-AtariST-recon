@@ -3,7 +3,7 @@
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xC7BA..0xC89C (226 bytes).  The two demands chain into each other through
  * comm_handler (the stone answer continues with the tribute demand of comm_veloxi2.c).
  *
- *   C:0C7BA  comm_veloxi_ask_focusing_stone   if artifact 0xe aboard and posture != 1: demand it       (Ghidra: comm_veloxi_ask_focusing_stone)
+ *   C:0C7BA  comm_veloxi_ask_focusing_stone   if artifact 0xe aboard and the alien is not obsequious: demand it       (Ghidra: comm_veloxi_ask_focusing_stone)
  *   C:0C7FA  comm_veloxi_stone_answer         yes: take the item; then go on with the tribute          (comm_veloxi_stone_answer)
  *   C:0C82C  comm_veloxi_ask_egg              same for artifact 1 (the small egg)                      (comm_veloxi_ask_egg)
  *   C:0C86A  comm_veloxi_egg_answer           yes: take it; then back to the stone demand              (comm_veloxi_egg_answer)
@@ -33,8 +33,8 @@ WORD comm_veloxi_ask_focusing_stone()
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_ELLIPSOID) && mood != MOOD_OBSEQUIOUS) {
 		comm_handler = comm_veloxi_stone_answer;
 		comm_script_ask(veloxi_msg_stone);
-		reply_no = -40;
-		reply_yes = 50;
+		reply_yes = -40;
+		reply_no = 50;
 	}
 }
 
@@ -43,9 +43,9 @@ WORD reply;
 {
 	comm_state = CS_RUN;
 	if (reply == REPLY_YES)
-		comm_after_trade(0xe);
+		comm_give_artifact(0xe);
 	else
-		comm_alien_say(NULL);
+		comm_alien_break_off(NULL);
 	comm_handler = comm_veloxi_demand_tribute;
 }
 
@@ -54,8 +54,8 @@ WORD comm_veloxi_ask_egg()
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB) && mood != MOOD_OBSEQUIOUS) {
 		comm_handler = comm_veloxi_egg_answer;
 		comm_script_ask(veloxi_msg_egg);
-		reply_no = 0;
-		reply_yes = 100;
+		reply_yes = 0;
+		reply_no = 100;
 	}
 }
 
@@ -64,8 +64,8 @@ WORD reply;
 {
 	comm_state = CS_RUN;
 	if (reply == REPLY_YES)
-		comm_after_trade(1);
+		comm_give_artifact(1);
 	else
-		comm_alien_say(NULL);
+		comm_alien_break_off(NULL);
 	comm_handler = comm_veloxi_ask_focusing_stone;
 }

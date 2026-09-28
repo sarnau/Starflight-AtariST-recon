@@ -117,7 +117,7 @@ WORD cargo_free_tv()
  *   C:0332C  cargo_find           position the cursor at (type,item) of the sorted list; true on an exact match
  *   C:033B4  cargo_hold_amount    volume of a mineral in the ship's hold, -1 for a non-mineral present, 0 if absent
  *   C:033F0  cargo_prev           step back one record
- *   C:0342C  cargo_set_no_merge  (setter of cargo_merge)
+ *   C:0342C  cargo_set_no_merge  (setter of cargo_no_merge)
  *
  * Evidence of one source file: cargo_type_name -> cargo_cur_type and cargo_find -> cargo_skip_cur are `bsr.b`.
  */

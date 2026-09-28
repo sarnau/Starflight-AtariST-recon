@@ -5,7 +5,7 @@
  * The cargo of every wreck (a ship with ar_hp == 0) within 15 units is moved into a temporary hold "neardebr" (200 bytes)
  * which the player can take from; what is left is written back into the wrecks' cargo slots ("restdeb").
  *
- *   O1:10EC4  debristo    load the hold "neardebr" and move the cargo of the near wrecks into it: cash (kind 6) and the three
+ *   O1:10EC4  debristo    load the hold "neardebr" and move the cargo of the near wrecks into it: Endurium and the three
  *                         cargo slots; true if any wreck had cargo                            (Ghidra: enc_debris_to_cargo)
  *   O1:110E8  debrisfrom  write what is left in the hold back into the wrecks' slots, free the hold  (enc_debris_from_cargo)
  *   O1:112F6  encredraw   redraw the arena: background, ships, effects, beams                          (enc_redraw)
@@ -34,8 +34,8 @@ BYTE debristo()
 	cargo_set_no_merge(-1);
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
-			if (arena[i].ar_cash)
-				cargo_add(OBJ_MINERAL, MIN_ENDURIUM, arena[i].ar_cash);
+			if (arena[i].ar_endurium)
+				cargo_add(OBJ_MINERAL, MIN_ENDURIUM, arena[i].ar_endurium);
 			if (c = arena[i].ar_kind[0]) {
 				any = -1;
 				if (arena[i].ar_qty[0])
@@ -66,11 +66,11 @@ VOID debrisfrom()
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (cargo_find(OBJ_MINERAL, MIN_ENDURIUM)) {
-				arena[i].ar_cash = n = cargo_cur_volume();
+				arena[i].ar_endurium = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
-				arena[i].ar_cash = 0;
+				arena[i].ar_endurium = 0;
 			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[0])) {
 				arena[i].ar_qty[0] = n = cargo_cur_volume();
 				if (n)

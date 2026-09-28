@@ -15,7 +15,7 @@
  *
  * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag / value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.
- * cargo_box is the screen rectangle of the cargo panel (D:92C0..92C8).
+ * cargo_top / cargo_bot / cargo_left / cargo_right / cargo_y3 (D:92C0..92C8) are the screen rectangle of the cargo panel.
  */
 #include "sf.h"
 #include "cargo.h"
@@ -198,7 +198,7 @@ BYTE cargo_ui_run_dialog()
 		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 28, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
 	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_UP), DA_CALL, cargo_ui_page, DA_KEY, K_UP,
 	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_DOWN), DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
-	    DI_AREA, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
+	    DI_AREA, cargo_top, cargo_left, (cargo_lastrow << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
 	if (cargo_dlgmode)
 		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
 	else
@@ -247,7 +247,7 @@ BYTE mode;
 	fillrec(AT_FAR(-14), AT(4), AT_FAR(-13), AT_FAR(-4), CLR_GREY);
 	cargo_ui_set_mode(mode);
 	cargo_ui_redraw();
-	if (cargo_flag1056)
+	if (cargo_onepage)
 		dlgeach(1, 2, DS_DISABLED);
 	return cargo_ui_run_dialog();
 }
@@ -271,7 +271,7 @@ BYTE mode;
 	tw_clear();
 	setshow(-1);
 	cargo_ui_redraw();
-	if (cargo_flag1056)
+	if (cargo_onepage)
 		dlgeach(1, 2, DS_DISABLED);
 	scrcopy();
 	setshow(0);

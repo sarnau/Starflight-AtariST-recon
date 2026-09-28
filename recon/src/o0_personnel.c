@@ -21,7 +21,7 @@
 #include "tiles.h"
 
 WORD dlgrun();
-VOID pers_clear_panel();
+VOID pers_clear_buttons();
 VOID pers_init_new_crew();
 VOID pers_update_train_buttons(), pers_train_once(), pers_train_fully();
 VOID pers_next_train(), pers_prev_train(), crew_delete_record();
@@ -34,14 +34,14 @@ WORD personnel_screen()
 
 	credits0 = game_state_get_long(GS_CREDITS);
 	screen_title("Personnel");
-	pers_wide = -1;
+	pers_tall = -1;
 	pers_draw_frame();
 	if (gsdata[GS_CREW])
 		pers_cur = 0;
 	else
 		pers_cur = -1;
 	do {
-		pers_clear_panel();
+		pers_clear_buttons();
 		dlgnew();
 		dlgadd(DI_BUTTON, AT_FAR(-9), AT_MID(-72), "Add", DA_KEY, 'a', DS_CLOSE,
 		    DI_BUTTON, AT_FAR(-9), AT_MID(-32), "Train", DA_KEY, 't', DS_CLOSE,
@@ -70,14 +70,14 @@ WORD personnel_screen()
 			gsdata[pers_cur * CR_SIZE + GS_CREW + CR_RACE] = -1;
 			pers_show_record(0);
 			off = pers_cur * CR_SIZE;
-			pers_clear_panel();
+			pers_clear_buttons();
 			msgopen(AT_FAR(-8), 4);
 			msgcolr(-2);
 			name[1] = 0;
 			name[0] = 0;
 			if (inpline("Crew member's Name:", name, 14)) {
 				game_state_set_string(off + GS_CREW, 15, name);
-				pers_clear_panel();
+				pers_clear_buttons();
 				pers_init_new_crew(2);
 				dlgnew();
 				dlgadd(DI_BUTTON, AT_FAR(-9), AT_FAR(-36), "OK", DA_KEY, '@', DS_CLOSE,
@@ -98,11 +98,11 @@ WORD personnel_screen()
 			msgclose();
 			break;
 		case 1:
-			pers_clear_panel();
+			pers_clear_buttons();
 			prntat(AT_FAR(-50), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Cost: 300 Mu/Session");
 			prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 			dlgnew();
-			dlgadd(DI_RADIOGRP, 5, DA_VAR, skillok,
+			dlgadd(DI_RADIOGRP, 5, DA_VAR, skilldone,
 			    DI_RADIO, AT_MID(-22), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 's', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
 			    DI_RADIO, AT_MID(-18), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'n', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
 			    DI_RADIO, AT_MID(-14), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'e', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
@@ -126,7 +126,7 @@ WORD personnel_screen()
 			fillrec(AT_MID(-22), AT_MID(-70), AT_MID(-2), AT_MID(-64), CLR_GREY);
 			break;
 		case 2:
-			pers_clear_panel();
+			pers_clear_buttons();
 			msgopen(AT_FAR(-8), 4);
 			msgcolr(-2);
 			if (confirm_at(AT_FAR(-8), AT(8), "Delete this crew member?")) {

@@ -4,12 +4,12 @@
  * Original: O01.OVL O1:0x8998..0x8B3E.  Names from the strings/roles (Ghidra names in brackets).
  *
  *   O1:8998  cm_say        select the topic, pick a phrase and speak it       (comm_alien_say_o1_8998)
- *   O1:89B6  comm_talk_pct_calc   comm_talk_pct = alien strength * a / b                     (comm_fn_89b6_o1)
+ *   O1:89B6  comm_talk_pct_calc   comm_talk_pct = the base chance (cr_str) * a / b                     (comm_fn_89b6_o1)
  *   O1:89DC  cm_greet      alien opens the conversation                        (comm_alien_greets)
- *   O1:8A66  cm_regreet    repeat greeting (topic 2)                           (comm_fn_8a66_o1)
- *   O1:8A86  cm_talkative  race is one of 1,2,3,6,7,8,9,20                     (comm_fn_8a86_o1)
- *   O1:8AD4  cm_random_mood mood 13 or 14 (30% / 70%) and pick a phrase         (comm_fn_8ad4_o1)
- *   O1:8B1E  cm_flagged    phase 1 and the alien has record byte 5             (comm_fn_8b1e_o1)
+ *   O1:8A66  cm_answer_hail    the alien answers the player's hail (subject 2)       (comm_fn_8a66_o1)
+ *   O1:8A86  cm_fleet_race  race is one of 1,2,3,6,7,8,9,20                     (comm_fn_8a86_o1)
+ *   O1:8AD4  cm_pick_remark_or_question a question (subject 14: 70% Mechan, else 30%) or a remark (13); 1: a remark         (comm_fn_8ad4_o1)
+ *   O1:8B1E  cm_flagged    a normal encounter (comm_phrase_mask 1) and the race's cr_flag             (comm_fn_8b1e_o1)
  */
 #include "sf.h"
 #include "comm.h"
@@ -58,7 +58,7 @@ VOID cm_greet()
 		comm_change_attitude(comm_unanswered_calls * comm_unanswered_calls);
 }
 
-VOID cm_regreet()
+VOID cm_answer_hail()
 {
 	comm_set_ended(0);
 	cm_say(2);
@@ -66,13 +66,13 @@ VOID cm_regreet()
 	comm_schedule_next_line();
 }
 
-WORD cm_talkative()
+WORD cm_fleet_race()
 {
 	return (comm_race_id == COMM_ELOWAN || comm_race_id == COMM_GAZURTOI || comm_race_id == COMM_MECHAN || comm_race_id == COMM_SPEMIN ||
 	    comm_race_id == COMM_THRYNN || comm_race_id == COMM_VELOXI || comm_race_id == COMM_UHLEK || comm_race_id == COMM_POLICE);
 }
 
-WORD cm_random_mood()
+WORD cm_pick_remark_or_question()
 {
 	WORD p;
 

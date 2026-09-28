@@ -290,7 +290,7 @@ BYTE fast;
 				continue;
 			if (enc_move_delay)
 				continue;
-			if (enc_get_race() == RACE_POLICE && !enc_visible)
+			if (enc_get_race() == RACE_POLICE && !police_alert)
 				continue;
 			if (mode == 0x9000) {
 				if (p->ei_x != px)
@@ -336,7 +336,7 @@ BYTE fast;
 				u = y8 - (py << 3) + a - ta;
 				v = x8 - (px << 3) + b - tb;
 				if (abs(u) > 0x40 || abs(v) > 0x40) {
-					if (!enc_visible)
+					if (!police_alert)
 						continue;
 					if (enc_get_race() != RACE_POLICE)
 						continue;
@@ -379,22 +379,22 @@ BYTE fast;
  * o1_enc_d: the ships of the current encounter: spawn them, reduce the population, and the accessors of the encounter row.
  *
  * Original: O01.OVL (unit O1), 0x253E..0x28C0.  This file keeps its string inline in the code (no +Q).
- * An encounter instance word: bit 15 active, bits 11..14 the population of that encounter (number of ships it stands for);
+ * An encounter instance word: bit 15 active, bits 11..14 the ships of that encounter destroyed so far;
  * the type record word (enctypes[], D:BDCC): bits 0..3 race, 0x10/0x20/0x40/0x80 kind flags (selects the vessel type used
- * for the ships), 0x700 size class (see enc_size_class_range), 0x800 another flag.  The ship slots are D:D0AA (24 bytes each,
- * slot 0 the player); D:D35A is the number of alien slots in use, D:5274 the number of ships still to spawn.
+ * for the ships), 0x700 size class (see enc_fleet_size), 0x800 another flag.  The ship slots are D:D0AA (24 bytes each,
+ * slot 0 the player); D:D35A is the number of alien slots in use, D:5274 the number of alien ships.
  *
- *   O1:253E  enc_spawn_ships          create alien ship slots (enc_create_ship) for the current encounter; true if ships remain
- *   O1:26A8  enc_reduce_population    subtract n from the population; clears the active bit when it is used up (returns that)
- *   O1:2754  enc_ship_count           number of ships still to spawn for the current encounter
+ *   O1:253E  enc_spawn_reinforcements          create alien ship slots (enc_create_ship) for the current encounter; true if new ships arrived
+ *   O1:26A8  enc_count_losses    add n to the ships destroyed; clears the active bit when the fleet is used up (returns that)
+ *   O1:2754  enc_ship_count           the number of ships present when the encounter opens
  *   O1:27B8  enc_get_race             race nibble of the current encounter type (0 if none)
  *   O1:27E0  enc_get_flags            the four kind flag bits of the current type
  *   O1:2858  enc_type_special_flag         bit 0x800 of the current type row (0 or 8)
  *   O1:2884  enc_print_motion_detected  "Motion detected at %dX, %dY."
  */
-extern VOID enc_size_class_range();
+extern VOID enc_fleet_size();
 
-BYTE enc_spawn_ships()
+BYTE enc_spawn_reinforcements()
 {
 	WORD mn, max, save, s, n;
 	UWORD pop, w;
@@ -405,7 +405,7 @@ BYTE enc_spawn_ships()
 		return 0;
 	w = encinst[enc_cur_inst].ei_flags;
 	pop = (w & 0x7800) >> 11;
-	enc_size_class_range(&mn, &max);
+	enc_fleet_size(&mn, &max);
 	save = comm_alien_ships;
 	comm_alien_ships = min(max, mn - pop);
 	enc_get_flags(&f80, &f40, &f20, &f10);
@@ -434,7 +434,7 @@ BYTE enc_spawn_ships()
 	return (comm_alien_ships > save) ? 1 : 0;
 }
 
-BYTE enc_reduce_population(n)
+BYTE enc_count_losses(n)
 WORD n;
 {
 	UWORD min, max, pop;
@@ -446,7 +446,7 @@ WORD n;
 		return 0;
 	p = encinst + enc_cur_inst;
 	pop = (p->ei_flags & 0x7800) >> 11;
-	enc_size_class_range(&min, &max);
+	enc_fleet_size(&min, &max);
 	pop += n;
 	comm_alien_ships -= n;
 	if (pop >= min)
@@ -468,7 +468,7 @@ WORD enc_ship_count()
 
 	if (enc_cur_type < 0)
 		return -1;
-	enc_size_class_range(&mn, &max);
+	enc_fleet_size(&mn, &max);
 	pop = (encinst[enc_cur_inst].ei_flags & 0x7800) >> 11;
 	if (pop < max)
 		return max - pop;
@@ -513,7 +513,7 @@ WORD x, y;
  * Original: O01.OVL (unit O1), 0x28C0..0x2CE4.  No strings.  enc_begin reaches enc_save_mode with a bsr.b, so the mode
  * accessors and enc_begin are in this file.
  *
- *   O1:28C0  enc_size_class_range  minimum / maximum number of ships from the size class (0x700) of the current type row
+ *   O1:28C0  enc_fleet_size  the fleet's total ships (0x7fff endless) and the most present at once, from the size class (0x700)
  *   O1:29A4  enc_create_ship       fill ship slot n from vessel type record vt; near the player (flag) or at random
  *   O1:2C38  enc_save_mode         remember the bridge sub-mode (D:9DEE)
  *   O1:2C46  enc_get_saved_mode
@@ -525,7 +525,7 @@ extern VOID bridgedirty_set();
 extern VOID enc_init_combat();
 extern BYTE comm_init_encounter();
 
-VOID enc_size_class_range(pmin, pmax)
+VOID enc_fleet_size(pmin, pmax)
 WORD *pmin, *pmax;
 {
 	switch (enctypes[enc_cur_type].et_flags & 0x700) {
@@ -560,14 +560,14 @@ WORD *pmin, *pmax;
 	}
 }
 
-VOID enc_create_ship(slot, vt, near)
+VOID enc_create_ship(slot, vt, ring)
 BYTE slot;
 struct vessel *vt;
-BYTE near;
+BYTE ring;
 {
 	aliens[slot].al_type = vt->vs_type;
 	aliens[slot].al_race = vt->vs_race;
-	if (near) {
+	if (ring) {
 		aliens[slot].al_x = aliens[0].al_x + (rand(75) + 75) * (rand(2) ? 1 : -1);
 		aliens[slot].al_y = aliens[0].al_y + (rand(75) + 75) * (rand(2) ? 1 : -1);
 	} else {
@@ -580,10 +580,10 @@ BYTE near;
 	aliens[slot].al_item[0] = vt->vs_item[0];
 	aliens[slot].al_item[1] = vt->vs_item[1];
 	aliens[slot].al_item[2] = vt->vs_item[2];
-	aliens[slot].al_has[0] = vt->vs_fuel;
-	aliens[slot].al_has[1] = vt->vs_has[0];
-	aliens[slot].al_has[2] = vt->vs_has[1];
-	aliens[slot].al_has[3] = vt->vs_has[2];
+	aliens[slot].al_qty[0] = vt->vs_endurium;
+	aliens[slot].al_qty[1] = vt->vs_qty[0];
+	aliens[slot].al_qty[2] = vt->vs_qty[1];
+	aliens[slot].al_qty[3] = vt->vs_qty[2];
 	aliens[slot].al_time = timrd() + slot * 24 + 0x48;
 }
 
@@ -615,7 +615,7 @@ VOID enc_begin()
 	bridgedirty_set();
 	enc_save_mode(gs_sub);
 	gs_sub = BM_ENCOUNTER;
-	enc_size_class_range(&min, &max);
+	enc_fleet_size(&min, &max);
 	nalien = enc_ship_count();
 	comm_alien_ships = nalien;
 	aliens[0].al_x = 0;

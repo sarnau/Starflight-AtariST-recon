@@ -10,10 +10,10 @@
  *                                base 0 -> 100, 10 -> 150, 30 -> 200, 50 -> 250            (personnel_skill_cap)
  *   O0:20D8  pers_show_record    draw the current record: number, name, skills, vitality, race, durability, learn rate (and,
  *                                on the wide panel, type, height, weight and the race picture); mark which skills can still be
- *                                trained in skillok[]                                      (personnel_show_record)
+ *                                trained in skilldone[]                                      (personnel_show_record)
  *
  * The racial table (resident crew_race_stat(race, k), 9 bytes per race): k 0..4 the five base skills, 5 height (BCD-like,
- * tens = m, low nibble = tenths), 6 weight in KG, 7 durability, 8 learn rate.
+ * high nibble = metres, low nibble = tenths), 6 weight in KG, 7 durability, 8 learn rate.
  */
 #include "sf.h"
 #include "gs.h"
@@ -60,12 +60,12 @@ WORD race, skill;
 	return 0;
 }
 
-VOID pers_show_record(flag)
-BYTE flag;
+VOID pers_show_record(trainbtn)
+BYTE trainbtn;
 {
 	WORD y0, race, off, k;
 
-	y0 = pers_wide ? AT_MID(-36) : AT_MID(2);
+	y0 = pers_tall ? AT_MID(-36) : AT_MID(2);
 	prntat(y0, AT_MID(-32), INK(CLR_DKBLUE, CLR_GREY), "%2d", pers_cur + 1);
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
@@ -78,10 +78,10 @@ BYTE flag;
 	prntat(y0 + 26, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_COMMUNICATION]);
 	prntat(y0 + 30, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_MEDICINE]);
 	prntat(y0 + 6, AT_MID(44), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_VITALITY]);
-	prntat((pers_wide ? 10 : 14) + y0, AT_MID(40), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 0) : "       ");
-	prntat((pers_wide ? 14 : 22) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
-	prntat((pers_wide ? 18 : 30) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
-	if (pers_wide) {
+	prntat((pers_tall ? 10 : 14) + y0, AT_MID(40), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 0) : "       ");
+	prntat((pers_tall ? 14 : 22) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
+	prntat((pers_tall ? 18 : 30) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
+	if (pers_tall) {
 		fillrec(y0 + 24, AT_MID(16), y0 + 72, AT_MID(68), CLR_GREY);
 		Tdraw(y0 + 24, AT_MID(16), TG_SCREEN, race);
 		prntat(y0 + 46, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 1) : "         ");
@@ -90,23 +90,23 @@ BYTE flag;
 		prntat(y0 + 52, AT_MID(-12), INK(CLR_BLACK, CLR_GREY), "M");
 		prntat(y0 + 58, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
 		prntat(y0 + 58, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
-		if (flag)
+		if (trainbtn)
 			DLItem(1, DS_DISABLED);
 		if (game_state_get_long(GS_CREDITS) >= 300) {
 			k = 0x31;
 			do {
 				if (gsdata[k + off] < pers_skill_cap(race, k - CREW_SCIENCE)) {
-					if (flag && DLGet(1, 0x10)) {
+					if (trainbtn && DLGet(1, 0x10)) {
 						DLItem(1, DC_DISABLED);
-						skillok[0] = k - 0x30;
+						skilldone[0] = k - 0x30;
 					}
-					skillok[k - 0x30] = 0;
+					skilldone[k - 0x30] = 0;
 				} else
-					skillok[k - 0x30] = 1;
+					skilldone[k - 0x30] = 1;
 				k++;
 			} while (k <= 0x35);
 		}
-		if (flag)
+		if (trainbtn)
 			DLItem(1, DM_DRAW);
 	}
 }

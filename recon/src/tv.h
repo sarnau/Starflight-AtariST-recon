@@ -15,7 +15,7 @@ extern VOID tv_update_embark_button(), tv_out_of_fuel(), tv_cruise_suspend(), tv
 	tv_ui_show_direction_pad(), tv_ui_disable_buttons_2_4();
 extern BYTE tv_draw_energy_gauge(), tv_is_targeting_mode();
 /* planet_sys.c */
-extern VOID tv_get_pos(), tv_get_pos2(), sys_set_flare_date();
+extern VOID tv_get_pos(), ship_get_map_pos(), sys_set_flare_date();
 extern WORD sys_get_flare_date();
 
 /* variables (moved here from the declarations repeated in the C sources) */

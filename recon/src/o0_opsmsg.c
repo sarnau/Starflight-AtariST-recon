@@ -57,15 +57,15 @@ WORD n;
 WORD ops_print_message(n)
 WORD n;
 {
-	WORD held;
+	WORD nonew;
 	BYTE buf[300];
 	BYTE key;
 	BYTE more;
 
-	held = DLGet(3, 0x10);
+	nonew = DLGet(3, 0x10);
 	dlgeach(1, 4, DS_DISABLED);
 	Tmouse(TG_ALWAYS, AL_BUSY);
-	if (ops_curmsg < 0 || held)
+	if (ops_curmsg < 0 || nonew)
 		tw_rule();
 	ops_curmsg = n;
 	more = -1;

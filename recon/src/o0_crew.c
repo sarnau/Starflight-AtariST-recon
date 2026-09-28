@@ -3,7 +3,7 @@
  *
  * Original: O00.OVL code hunk, O0:0x30A8..0x3452 (938 bytes, four functions; strings in the data hunk: +s).
  * Six posts (Captain, Science Officer, Navigator, Engineer, Communications, Doctor), each holding the byte offset of a crew
- * record (GS+0x248, -1 = vacant).  The record panel (o0_pers_panel / o0_pers_record, the narrow layout) shows the chosen crew member.
+ * record (GS+0x248, -1 = vacant).  The record panel (o0_pers_panel / o0_pers_record, the short layout) shows the chosen crew member.
  *
  *   O0:30A8  crew_show_assignments  the names of the six post holders                       (Ghidra: crew_show_assignments)
  *   O0:3124  crew_select_position   radio callback: show the crew member of the selected post   (crew_select_position)
@@ -68,7 +68,7 @@ WORD crew_assignment_screen()
 	WORD r;
 
 	screen_title("Crew Assignment");
-	pers_wide = 0;
+	pers_tall = 0;
 	pers_cur = *(WORD *) &gsdata[GS_POSTS] / CR_SIZE;
 	if (pers_cur < 0)
 		pers_cur = 0;

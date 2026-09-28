@@ -236,7 +236,7 @@ BYTE seccheck()
  *   O1:0E072  streakinit   restart streak i, variant A (fast, at depth 2..18)              (Ghidra: gfx_fn_e072_o1)
  *   O1:0E144  streakinitb  restart streak i, variant B (slow, depth 40 or 60..84)          (gfx_fn_e144_o1)
  *   O1:0E236  streakstep   move and draw one streak; restart it when it left the view      (gfx_warp_streak_step)
- *   O1:0E346  pulses       five pulses of concentric rectangles with a click each           (gfx_fn_e346_o1)
+ *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each        (gfx_fn_e346_o1)
  *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks         (gfx_warp_effect)
  */
 extern WORD st[];		/* D:9FF4 the streak table */
@@ -312,7 +312,7 @@ WORD i, cx, cy, speed;
 		streakinit(i);
 }
 
-VOID pulses(a, b)
+VOID launch_countdown(a, b)
 WORD a, b;
 {
 	WORD i;
@@ -371,7 +371,7 @@ VOID warpfx()
  *
  * Original: O01.OVL hunk 3, O1:0xE4E4..0xE8F0 (1036 bytes, eleven functions).  Compiled with +S: the strings are
  * in the data hunk (D:5D6F..D:5E44), pooled per source file in order of use.  The tile group 3 holds the door tiles
- * (tile file "launch", resource 0x42); Tdim(x, y, 3, n) draws the door tile n at column x.
+ * (tile file "launch", resource 0x42); Tdraw(y, x, TG_LAUNCH, n) draws the door tile n; the doors move vertically.
  *
  *   O1:0E4E4  dockanim     Closing Docking Bay Doors: the doors slide together over a star field   (Ghidra: dock_docking_anim)
  *   O1:0E5E0  doorsopen    the doors slide apart in front of the streak background                 (dock_fn_e5e0_o1)
@@ -384,7 +384,7 @@ VOID warpfx()
  *   O1:0E87C  dock_launch  the launch sequence; with the flag it runs the security check first (D:AD22 = check failed)
  *                                                                                                       (dock_launch)
  */
-extern VOID streakinitb(), streakstep(), pulses();
+extern VOID streakinitb(), streakstep(), launch_countdown();
 extern VOID streakview2(), doorsclosed();
 
 VOID dockanim()
@@ -502,7 +502,7 @@ VOID launchdoors()
 	snd_mute_all();
 	tw_printf("Commencing Launch Sequence\n");
 	kbtime(7);
-	pulses(AT(36), AT(40));
+	launch_countdown(AT(36), AT(40));
 	tw_printf("Leaving Starport...\n");
 	scrcopy();
 	TPallette(TG_ALWAYS, AL_PALETTE, -1);
@@ -521,9 +521,9 @@ WORD check;
 		dlghit();
 		if (!seccheck()) {
 			dlghit();
-			enc_visible = -1;
+			police_alert = -1;
 		} else
-			enc_visible = 0;
+			police_alert = 0;
 	}
 	launchdoors();
 	warpfx();

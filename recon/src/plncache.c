@@ -244,7 +244,7 @@ BYTE acrespread[8] = { 34, 20, 13, 9, 6, 6, 6, 0 };
 extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */
 
-VOID curcross(), curbox(), curmouse(), planet_artifact_flash(), tv_set_pos2(), tv_set_pos();
+VOID curcross(), curbox(), curmouse(), planet_artifact_flash(), ship_set_map_pos(), tv_set_pos();
 BYTE curidle();
 
 VOID cursel(ppy, ppx)
@@ -334,7 +334,7 @@ WORD *ppy, *ppx;
 	scrcopy();
 	cursel(&a, &b);
 	setshow(-1);
-	tv_set_pos2(a, b);
+	ship_set_map_pos(a, b);
 	tv_set_pos(a, b);
 	*ppy = a;
 	*ppx = b;

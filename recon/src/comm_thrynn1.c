@@ -4,7 +4,7 @@
  *
  *   C:0C89C  comm_thrynn_offer_buy_plutonium   if >= 30 plutonium (item 0xf): offer 84% of the load in energy crystals (item 6)  (Ghidra: comm_thrynn_offer_buy_plutonium)
  *   C:0C938  comm_thrynn_plutonium_answer      yes: remove the plutonium, add the crystals, refresh status     (comm_thrynn_plutonium_answer)
- *   C:0C98E  comm_thrynn_offer_shield_device   posture 2 and no artifact 0xf yet: offer the device            (comm_thrynn_offer_shield_device)
+ *   C:0C98E  comm_thrynn_offer_shield_device   the alien friendly and no Black Box (artifact 15) yet: offer the device            (comm_thrynn_offer_shield_device)
  *   C:0C9CA  comm_thrynn_shield_device_answer  yes: charge 300 of item 6, give artifact 0xf; else the refusal texts (comm_thrynn_shield_device_answer)
  */
 #include "sf.h"
@@ -42,8 +42,8 @@ WORD comm_thrynn_offer_buy_plutonium()
 		l /= 100;
 		trade_pay = cnt = min((WORD) l, cargo_free_space() + have);
 		sprintf(buf, thrynn_msg_plutonium, cnt / 10, cnt % 10);
-		reply_no = 0;
-		reply_yes = 5;
+		reply_yes = 0;
+		reply_no = 5;
 		comm_handler = comm_thrynn_plutonium_answer;
 		comm_script_ask(buf);
 	}
@@ -65,8 +65,8 @@ WORD reply;
 WORD comm_thrynn_offer_shield_device()
 {
 	if (mood == MOOD_FRIENDLY && !cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_BOX)) {
-		reply_yes = 0;
 		reply_no = 0;
+		reply_yes = 0;
 		comm_handler = comm_thrynn_shield_device_answer;
 		comm_script_ask(thrynn_msg_shield);
 	}

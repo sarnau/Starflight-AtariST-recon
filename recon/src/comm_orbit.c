@@ -9,8 +9,8 @@
  *   C:0C678  comm_orbit_permission_ask    ask "%d?" (random number) up to 6 times                          (comm_orbit_permission_ask)
  *   C:0C6C8  comm_orbit_permission_step   answer handler: prints "Permission to orbit ... denied./granted." (comm_orbit_permission_step)
  *
- * comm_handler (D:1F7C) is the function called with the answer of the pending question.  The random number is denied when it is
- * divisible by 6 and the player says yes (or not divisible and the player says no).
+ * comm_handler (D:1F7C) is the function called with the answer of the pending question.  YES is the right answer exactly when the
+ * random number is divisible by 6 (div6); the other answer denies the orbit.
  */
 #include "sf.h"
 #include "comm.h"
@@ -18,7 +18,6 @@
 #include "sys.h"
 #include "bridge.h"
 
-extern UBYTE comm_race;			/* D:C366 */
 
 extern VOID comm_print_yes_no();
 extern WORD comm_orbit_permission_step();
@@ -46,7 +45,7 @@ WORD ans;
 			comm_set_ended(-1);
 			comm_state = CS_DONE;
 		} else {
-			comm_change_attitude(ans == CMD_YES ? reply_no : reply_yes);
+			comm_change_attitude(ans == CMD_YES ? reply_yes : reply_no);
 			comm_print_yes_no(ans);
 		}
 	}
@@ -59,8 +58,8 @@ WORD comm_orbit_permission_ask()
 
 	if (orbit_tries < 6) {
 		sprintf(buf, "%d?", orbit_number = rand(100) + 1);
-		reply_yes = 0;
 		reply_no = 0;
+		reply_yes = 0;
 		comm_handler = comm_orbit_permission_step;
 		comm_script_ask(buf);
 	} else
@@ -72,15 +71,15 @@ WORD reply;
 {
 	BYTE buf[30];
 	BYTE deny;
-	BYTE lucky;
+	BYTE div6;
 
 	deny = 0;
 	if (orbit_tries < 6) {
-		lucky = orbit_number % 6 == 0;
+		div6 = orbit_number % 6 == 0;
 		if (comm_state == CS_DONE || reply == REPLY_TIMEOUT)
 			deny = -1;
 		else
-			deny = reply == REPLY_YES ? !lucky : lucky;
+			deny = reply == REPLY_YES ? !div6 : div6;
 	}
 	if (deny || orbit_tries >= 5) {
 		comm_state = CS_DONE;

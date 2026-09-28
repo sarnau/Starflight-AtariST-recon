@@ -220,7 +220,8 @@ WORD who;
  * share the small select helpers, see o1_ship.c).
  * Repair state: repair_target (D:5214) = component being repaired + 1 (0 none).  gs (D:A1CC) is the ship's game-state record;
  * for repair_target t the material asked for is kept in gs[0x1A64 + 2t] (element id) and gs[0x1A65 + 2t] (amount, 0.1 m^3),
- * comp_item[c] (D:5218) is the offset of one more gs byte per component that is cleared when the component is repaired.
+ * comp_offflag[c] (D:5218) is the gs offset of the component's "switched off" byte (engine_off .. sensor_off), cleared when
+ * it is repaired; the repair screen shows a switched-off component in colour 2.
  *
  *   O1:324C  ship_repair_screen        the REPAIR panel: seven gauges, redrawn at most every 0x48 ticks
  *   O1:33E4  ship_show_selection_status   status of the selected component (panel 0) or crew member
@@ -233,7 +234,7 @@ WORD who;
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5218 14 bytes */
-WORD comp_item[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
+WORD comp_offflag[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
 
 /* D:5226 4 bytes */
 LONG repair_next = 0;
@@ -241,7 +242,7 @@ LONG repair_next = 0;
 /* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
 BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
 
-extern WORD comp_item[];		/* D:5218 */
+extern WORD comp_offflag[];		/* D:5218 */
 extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */
 extern LONG repair_next;		/* D:5226 */
 extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
@@ -273,7 +274,7 @@ VOID ship_repair_screen()
 		eff = gsdata[ship_component_eff_offset(i)];
 		if (eff == 100)
 			col = 5;
-		else if (i == 0 || gsdata[comp_item[i]] == 0)
+		else if (i == 0 || gsdata[comp_offflag[i]] == 0)
 			col = 4;
 		else
 			col = 2;
@@ -422,8 +423,8 @@ VOID ship_repair_tick()
 	tw_printf("Repairing %s\n", ship_component_name(repair_target - 1));
 	if (gsdata[ship_component_eff_offset(repair_target - 1)] >= 100) {
 		gsdata[ship_component_eff_offset(repair_target - 1)] = 100;
-		if (comp_item[repair_target - 1])
-			gsdata[comp_item[repair_target - 1]] = 0;
+		if (comp_offflag[repair_target - 1])
+			gsdata[comp_offflag[repair_target - 1]] = 0;
 		tw_printf("%s repaired\n", ship_component_name(repair_target - 1));
 		repair_target = 0;
 	}
@@ -439,7 +440,7 @@ VOID ship_repair_tick()
  *
  *   O1:3A30  ship_heal_screen   the HEAL panel: six health bars, redrawn at most every 0x48 ticks
  *   O1:3C4C  ship_heal_begin    start treating the selected crew member
- *   O1:3DBE  ship_heal_tick     heal the target (and, more slowly, the other crew that share a record) using the doctor's skill
+ *   O1:3DBE  ship_heal_tick     heal the target and, at half rate, every other injured crew member (each record once), by the doctor's skill
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5230 4 bytes */

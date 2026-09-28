@@ -13,7 +13,7 @@
  *   C:07DD4  creature_db_init      allocate the arena (mem_arena_alloc), clear it in chunks of 0x7D00   (Ghidra: creature_db_init)
  *   C:07ECC  creature_db_fini      clear the bitmap + start of the index, free the arena
  *   C:07F00/07F34/07F6A  creature_box_mark / unmark / is_marked   bit 7 - n%8 of byte n/8 of the bitmap
- *   C:07FA6  creature_box_pick_victim  the occupied box farthest from the current map position (eviction candidate)
+ *   C:07FA6  creature_box_pick_victim  the occupied box farthest from box cur (the one needing room), not the ship's (eviction candidate)
  *   C:080E2  creature_mem_move     move records [a, b) up by one or two record slots
  *   C:0813E  creature_index_shift  add +-1/+-2 to the start index of every box above box
  *   C:08198  creature_box_purge    delete the class 6 records of a box (up to 40 tries)
@@ -127,7 +127,7 @@ WORD cur;
 {
 	WORD i, ibx, iby, cx, cy, dy, dx, score, best, res, py, px, box;
 
-	tv_get_pos2(&py, &px);
+	ship_get_map_pos(&py, &px);
 	creature_box_from_xy(py, px, &box);
 	cy = cur / 24;
 	cx = cur % 24;

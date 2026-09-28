@@ -4,7 +4,7 @@
  * Original: O01.OVL hunk 3, O1:0xE8F0..0xF01E (1838 bytes, four functions, inline strings).
  *
  *   O1:0E8F0  padinit   get the buffer from the game state (resource 0x1612: 28 lines of 39 characters; a fresh buffer
- *                       is filled with blanks and the 28 line flag bytes (offset 0x26) are cleared)    (Ghidra: bridge_notepad_init_buf)
+ *                       is filled with blanks and each of the 28 lines ends in a NUL at offset 0x26)    (Ghidra: bridge_notepad_init_buf)
  *   O1:0E942  padnop    empty                                                                            (bridge_notepad_nop)
  *   O1:0E94A  padopen   reset cursor and line, draw the text, show the cursor                             (bridge_notepad_open)
  *   O1:0E9A8  padkey    padkey(key, y, x): blink the cursor every 18 ticks, then handle one key (0 = mouse click at y,x;

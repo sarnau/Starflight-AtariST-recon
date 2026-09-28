@@ -84,10 +84,10 @@ VOID comm_select_player_side()
  * Original: O01.OVL hunk 4 (O1), offsets 0x7172..0x73A0 (558 bytes).
  *
  *   7172  comm_update_mood     derive the mood (1 / 2 / 4 / 8 / 0x10) from the attitude against the alien's three thresholds
- *                              and the balance of strengths; picks the alien's reply delay range
+ *                              and the balance of strengths; picks how many lines the alien says before it signs off
  *   7330  comm_change_attitude attitude += delta, clamped to 0..100, then the mood update
  */
-extern WORD mood_range[];
+extern WORD mood_line_limits[];
 extern VOID enc_delay_next_action();
 
 VOID comm_update_mood()
@@ -105,12 +105,12 @@ VOID comm_update_mood()
 	switch (d) {
 	case 0:
 		mood = MOOD_FRIENDLY;
-		range = &mood_range[2];
+		range = &mood_line_limits[2];
 		hidecoords(0);
 		break;
 	case 1:
 		mood = MOOD_NEUTRAL;
-		range = &mood_range[4];
+		range = &mood_line_limits[4];
 		break;
 	case 2:
 		if (rand(100) < 3) {
@@ -121,7 +121,7 @@ VOID comm_update_mood()
 			range = 0;
 		} else {
 			mood = MOOD_HOSTILE;
-			range = &mood_range[6];
+			range = &mood_line_limits[6];
 		}
 		break;
 	case 3:
@@ -134,7 +134,7 @@ VOID comm_update_mood()
 		break;
 	default:
 		mood = MOOD_OBSEQUIOUS;
-		range = &mood_range[0];
+		range = &mood_line_limits[0];
 		hidecoords(0);
 	}
 	comm_alien_line_limit = range ? rand(range[1] - range[0]) + range[0] : 0;
@@ -175,7 +175,7 @@ WORD delta;
  *   75AC  comm_talk_menu_select             dispatch (D:D3FA set: back to the player's side)
  *   75E2  comm_hail                   start contact
  *   763A  comm_send_hail
- *   766C  comm_starport_reachable             -1 if the jamming check passes (a46a / aec0 < 300)
+ *   766C  comm_starport_reachable             -1 while game_time or enddate is below 300 (a46a / aec0)
  *   768A  comm_at_home                at the starport
  *   76B0  comm_distress_call          Emergency Distress Call
  *   779E  comm_end
@@ -210,7 +210,7 @@ BYTE comm_player_fired = 0;
 /* D:527D 1 bytes - set after a successful distress call */
 BYTE comm_distress_rescued = 0;
 
-/* D:527E 1 bytes - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_range hiding the gap) */
+/* D:527E 1 bytes - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_line_limits hiding the gap) */
 BYTE comm_talk_pad = 0;
 
 /* D:527F 1 bytes - conversation is over */
@@ -222,8 +222,8 @@ struct vrec *vbuf = 0;
 /* D:5284 4 bytes - never referenced */
 BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
 
-/* D:5288 16 bytes - reply delay ranges of the moods (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
-WORD mood_range[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
+/* D:5288 16 bytes - the alien's lines before it signs off, min / max per mood (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
+WORD mood_line_limits[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
 
 extern BYTE comm_distress_rescued;
 extern BYTE comm_ship_comm_ok();
@@ -363,7 +363,7 @@ WORD comm_send_hail()
 	r = MENU_COMM;
 	comm_player_say();
 	if (comm_phase == PH_CONTACT) {
-		comm_statement_react = -1;
+		comm_response_react = -1;
 		comm_unanswered_calls = 0;
 		r = MENU_TALK;
 	}
@@ -452,7 +452,7 @@ VOID comm_end_if_comm_off()
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x7806..0x7AF6 (752 bytes).
  *
- *   7806  comm_poll   comm_poll(kclass, psub): kclass 4 hail / distress, 8 menu, 9 statement, 10 topic, 11 answer, sub-key
+ *   7806  comm_poll   comm_poll(kclass, psub): kclass MENU_COMM hail / distress, MENU_TALK, MENU_POSTURE, MENU_TOPICS, MENU_YESNO, sub-key
  *                     in *psub; returns a result code (8 talk, 9 hailed, 11 answer, 4 wait, -1 nothing)
  */
 extern BYTE comm_just_hailed;
@@ -477,7 +477,7 @@ WORD *psub;
 		return -1;
 	}
 	oldc364 = comm_unanswered_calls;
-	if (sub < 0 && !comm_awaiting_statement && comm_state != CS_WAIT) {
+	if (sub < 0 && !comm_awaiting_posture && comm_state != CS_WAIT) {
 		cm_update();
 		if (comm_get_ended()) {
 			*psub = -1;
@@ -521,7 +521,7 @@ WORD *psub;
 		break;
 	case MENU_POSTURE:
 		if (sub >= 0) {
-			comm_awaiting_statement = 0;
+			comm_awaiting_posture = 0;
 			player_mood = sub_mood[sub];
 			if (comm_just_hailed) {
 				r = comm_send_hail();
@@ -564,12 +564,12 @@ WORD *psub;
 			}
 			comm_unanswered_calls = 0;
 			comm_awaiting_answer = 0;
-			comm_awaiting_statement = 0;
+			comm_awaiting_posture = 0;
 		} else if (comm_reply_deadline < timer_fires(-1) && comm_unanswered_calls >= 3) {
 			comm_change_attitude((BYTE) mood * 2);
 			comm_awaiting_answer = 0;
 			r = MENU_TALK;
-			comm_awaiting_statement = 0;
+			comm_awaiting_posture = 0;
 		}
 		break;
 	default:
@@ -579,7 +579,7 @@ WORD *psub;
 	if (comm_link_ended())
 		r = comm_end();
 	if (r == MENU_POSTURE)
-		comm_awaiting_statement = -1;
+		comm_awaiting_posture = -1;
 	if (kclass == r)
 		r = -1;
 	*psub = -1;
@@ -594,7 +594,7 @@ WORD *psub;
  *
  *   7AF6  comm_load_alien     load the alien's phrase record (comm_load_phrases), initial mood and attitude; 0 on failure
  *   7C8C  comm_init_player    the player's side: names, the crew's races, the player's phrase record (originator 0x10)
- *   7D5E  comm_calc_translate_skill     the alien's reply skill @D3B6 from the communications officer
+ *   7D5E  comm_calc_translate_skill     the player's translation skill @D3B6 (garbles alien words) from the communications officer
  */
 extern WORD comm_officer_slot;
 
@@ -622,9 +622,9 @@ WORD comm_load_alien()
 	if (tmp & 0x80)
 		tmp -= 0x100;
 	comm_change_attitude(tmp);
-	if (cm_shield_warned = shields_up)
+	if (cm_shields_noticed = shields_up)
 		comm_change_attitude(5);
-	if (cm_weapon_warned = weapons_armed)
+	if (cm_weapons_noticed = weapons_armed)
 		comm_change_attitude(10);
 	comm_update_mood();
 	comm_select_alien_side();
@@ -654,7 +654,7 @@ WORD comm_init_player()
 	player_word = 0;
 	comm_phase = PH_NONE;
 	player_mood = MOOD_NONE;
-	strcpy(comm_captain_name, game_state_ptr(capt_slot[POST_CAPTAIN] + CREW_NAME));
+	strcpy(comm_captain_name, game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < 6; i++)
 		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + GS_POSTS] + CREW_RACE];
 	strcpy(comm_ship_name, game_state_ptr(GS_SHIPNAME));
@@ -663,7 +663,7 @@ WORD comm_init_player()
 		return 0;
 	}
 	player_list = player_rec->cr_first;
-	comm_awaiting_statement = 0;
+	comm_awaiting_posture = 0;
 	return -1;
 }
 
@@ -767,7 +767,7 @@ VOID enc_load_vessel_types()
  * Original: O01.OVL hunk 4 (O1), offsets 0x812E..0x8408 (732 bytes).  bsr.b from comm_mem_init to comm_set_mem_active and from
  * comm_init_encounter to comm_reset_session prove one source file.
  *
- *   812E  comm_calc_player_strength     D:9FAA = the player's strength: sum of the weapon/shield component levels, doubled by rich crew
+ *   812E  comm_calc_player_strength     D:9FAA = the player's strength: sum of the weapon/shield component levels, doubled in a normal encounter when the captain's five skills sum to >= 1000
  *   81CE  comm_set_mem_active     set D:544F
  *   81DC  comm_get_mem_active     read D:544F
  *   81EA  comm_mem_init       allocate 0x2ee0 bytes 'commmem' for the phrase data
@@ -792,7 +792,7 @@ VOID comm_calc_player_strength()
 			if (gsdata[i + 1])
 				s += gsdata[i] & 7;
 		for (i = 0, t = 0; i < 5; i++)
-			t += gsdata[i + capt_slot[POST_CAPTAIN] + CREW_SCIENCE];
+			t += gsdata[i + post_slot[POST_CAPTAIN] + CREW_SCIENCE];
 		s *= (t >= 1000 ? 2 : 1);
 	}
 	player_str = s;
@@ -929,7 +929,7 @@ VOID comm_finish()
 	u = u / 2;
 	u += t;
 	gsdata[enc_get_race() + GS_ATTITUDE] = u;
-	if (enc_get_race() == RACE_POLICE && enc_visible)
+	if (enc_get_race() == RACE_POLICE && police_alert)
 		gsdata[enc_get_race() + GS_ATTITUDE] = u + 6;
 	if (enc_get_race() == RACE_GAZURTOI && mood == MOOD_ATTACK)
 		gsdata[enc_get_race() + GS_ATTITUDE] = 100;

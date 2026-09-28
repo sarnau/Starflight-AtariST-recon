@@ -5,12 +5,12 @@
  *
  *   O0:17C2  edge_test         does the point (x,y) lie on the walkable side of one polygon edge?  0 = blocked  (Ghidra: starport_walk_edge_test)
  *   O0:18CE  polygon_test      walk edge_test over the closed polygon; 0 if any edge blocks                  (starport_walk_polygon_test)
- *   O0:199E  building_at       which building rectangle contains (x,y)?  shows its name after a short dwell;
+ *   O0:199E  building_at       which building rectangle contains the walker?  prints its name at once (both screens);
  *                              0 = none, 8 (Options) is reported as -1                                       (starport_building_at)
  *   O0:1A92  key_to_building   keyboard: first letter of a building name -> its number; ESC -1              (starport_key_to_building)
  *   O0:1B02  walk_direction    eight-way heading from (y,x) to (ty,tx), 0 when standing still (dirto with 0) (starport_walk_direction)
  *   O0:1B7C  starport_main_loop   load TLB "starport", run the screens by number until one returns outside 1..8 (see below);
- *                              it is the overlay entry ov0_starport(mode, from) (stub D:076C) of main()
+ *                              it is the overlay entry ov0_starport(prev, entry) (stub D:076C) of main(): the previous mode, GM_STARPORT(_NEW)
  *                                                                                                            (starport_main_loop)
  *
  * The screen numbers (GS.sub): 1 Personnel, 2 Crew Assignment, 3 Ship Configuration, 4 Trade Depot, 5 Bank, 6 Operations,
@@ -19,7 +19,7 @@
  * The two coordinates of the walk (the first is the screen row, drawn as y) are called x and y in the geometry code.
  *
  * Data defined here: walkpoly (D:4192), the walkable polygon of the concourse: a WORD vertex count and {BYTE x, y; WORD c}
- * records; c is the x intercept of the edge that ends in that vertex (used by edge_test).  starport_bldg[] (D:41D8), the eight
+ * records; c is the row where the edge starting at that vertex crosses column 0 (used by edge_test).  starport_bldg[] (D:41D8), the eight
  * building hotspots {BYTE x1, y1, x2, y2; BYTE *name} in the concourse's own coordinates; hover state D:9DD4/9DD6.
  */
 #include "sf.h"
@@ -56,8 +56,8 @@ struct bldg starport_bldg[] = {
 	{ -6, -32, -3, -21, "Options" }
 };
 
-extern WORD bldg_dwell;		/* D:9DD4 how long the hovered building's name has been shown */
-extern WORD bldg_hover;		/* D:9DD6 building under the pointer at the last call */
+extern WORD bldg_shown;		/* D:9DD4 how long the hovered building's name has been shown */
+extern WORD bldg_hover;		/* D:9DD6 building under the walker at the last call */
 
 WORD personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
 WORD bank_screen(), ops_screen(), dock_docking_bay_screen(), starport_concourse();
@@ -132,7 +132,7 @@ WORD x, y;
 	WORD i;
 
 	if (x <= -1000 || x >= 1000) {
-		bldg_dwell = 0;
+		bldg_shown = 0;
 		bldg_hover = 0;
 		return 0;
 	}
@@ -144,14 +144,14 @@ WORD x, y;
 		i = 0;
 	if (i != bldg_hover) {
 		bldg_hover = i;
-		bldg_dwell = 0;
+		bldg_shown = 0;
 	}
-	if (bldg_dwell < 2) {
+	if (bldg_shown < 2) {
 		if (bldg_hover)
 			msg(starport_bldg[bldg_hover - 1].b_name);
 		else
 			msg("");
-		bldg_dwell++;
+		bldg_shown++;
 	}
 	if (bldg_hover == 8)
 		bldg_hover = -1;
@@ -201,13 +201,13 @@ WORD y, x, ty, tx;
 	return 0;
 }
 
-BYTE starport_main_loop(mode, from)
-WORD mode, from;
+BYTE starport_main_loop(prev, entry)
+WORD prev, entry;
 {
 	WORD sub, last;
 
 	TLoad('A', "starport", TG_SCREEN);
-	if (mode == GM_BRIDGE || mode == GM_BRIDGE_EMBARK)
+	if (prev == GM_BRIDGE || prev == GM_BRIDGE_EMBARK)
 		sub = SP_CONCOURSE;
 	else
 		sub = gs_sub;
@@ -236,13 +236,13 @@ WORD mode, from;
 			sub = ops_screen();
 			break;
 		case SP_CONCOURSE:
-			sub = starport_concourse(from == GM_STARPORT && mode == GM_BRIDGE);
+			sub = starport_concourse(entry == GM_STARPORT && prev == GM_BRIDGE);
 			break;
 		case SP_DOCK:
 			sub = dock_docking_bay_screen();
 			break;
 		}
-		mode = GM_STARPORT;
+		prev = GM_STARPORT;
 	}
 	gs_sub = last;
 	Tfree(TG_SCREEN);

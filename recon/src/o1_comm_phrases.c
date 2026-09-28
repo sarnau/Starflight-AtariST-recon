@@ -182,10 +182,10 @@ BYTE comm_phrases_pad = 0;
 /* D:55B8 2 bytes - length of the last line */
 WORD comm_line_len = 0;
 
-/* D:55BA 16 bytes - mood table: alien strength numerator */
+/* D:55BA 16 bytes - mood table: numerator of the talk chance */
 WORD comm_talk_pct_numer[8] = { 2, 3, 3, 1, 1, 1, 5, 2 };
 
-/* D:55CA 16 bytes - mood table: divisor (see cm_pct_calc) */
+/* D:55CA 16 bytes - mood table: divisor (see comm_talk_pct_calc) */
 WORD comm_talk_pct_denom[8] = { 1, 2, 2, 1, 1, 2, 2, 1 };
 
 /* D:55DA 213 bytes - officer announcement texts */

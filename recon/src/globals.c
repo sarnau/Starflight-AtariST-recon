@@ -65,7 +65,7 @@ BYTE cargo_listinv[2];		/* D:92AC */
 BYTE cargo_panelist[2];		/* D:92AE */
 BYTE cargo_to_tv;		/* D:92B0 */
 BYTE cargo_to_tv_pad;		/* D:92B1 alignment */
-WORD cargo_row;		/* D:92B2 */
+WORD cargo_lastrow;		/* D:92B2 */
 WORD cargo_nrows;		/* D:92B4 */
 WORD cargo_ybot;		/* D:92B6 */
 BYTE cargo_rowkind[2];		/* D:92B8 */
@@ -116,8 +116,8 @@ BYTE cur_menu;		/* D:931A */
 BYTE sensor_target;		/* D:931B */
 BYTE fuel_out;		/* D:931C */
 BYTE fuel_out_spare[5];		/* D:931D never referenced */
-BYTE reply_no;		/* D:9322 */
-BYTE reply_yes;		/* D:9323 */
+BYTE reply_yes;		/* D:9322 */
+BYTE reply_no;		/* D:9323 */
 UBYTE orbit_tries;		/* D:9324 */
 BYTE orbit_tries_pad;		/* D:9325 alignment */
 WORD orbit_number;		/* D:9326 */
@@ -226,12 +226,12 @@ WORD nflops;		/* D:9DCA */
 BYTE *_sbufp;		/* D:9DCC */
 WORD _ungotc;		/* D:9DD0 */
 WORD ops_curmsg;		/* D:9DD2 */
-WORD bldg_dwell;		/* D:9DD4 */
+WORD bldg_shown;		/* D:9DD4 */
 WORD bldg_hover;		/* D:9DD6 */
 WORD pers_cur;		/* D:9DD8 */
-BYTE pers_wide;		/* D:9DDA */
+BYTE pers_tall;		/* D:9DDA */
 BYTE pers_wide_pad;		/* D:9DDB alignment */
-WORD skillok[6];		/* D:9DDC */
+WORD skilldone[6];		/* D:9DDC */
 BYTE shipbuying;		/* D:9DE8 */
 BYTE shipbuying_pad;		/* D:9DE9 alignment */
 BYTE scan_valid;		/* D:9DEA */
@@ -239,14 +239,14 @@ BYTE scan_valid_pad;		/* D:9DEB alignment */
 WORD fuel_burn;		/* D:9DEC */
 WORD saved_mode;		/* D:9DEE */
 UBYTE shot_count[2];		/* D:9DF0 */
-BYTE fire_flag;		/* D:9DF2 */
+BYTE shots_exchanged;		/* D:9DF2 */
 BYTE fire_flag_pad;		/* D:9DF3 alignment */
 WORD fire_time;		/* D:9DF4 */
 UBYTE nshot;		/* D:9DF6 */
 BYTE nshot_pad;		/* D:9DF7 alignment */
 UWORD cur_shot;		/* D:9DF8 */
 struct shot shots[21];		/* D:9DFA */
-BYTE laser_flag;		/* D:9F9E */
+BYTE player_fire_lock;		/* D:9F9E */
 BYTE laser_deflect;		/* D:9F9F */
 BYTE combat_flag_unused;		/* D:9FA0 */
 BYTE combat_flag_unused_pad;		/* D:9FA1 alignment */
@@ -255,7 +255,7 @@ BYTE *commmem2;		/* D:9FA6 */
 WORD player_str;		/* D:9FAA */
 WORD comm_officer_race;		/* D:9FAC */
 BYTE comm_just_hailed;		/* D:9FAE */
-BYTE comm_awaiting_statement;		/* D:9FAF */
+BYTE comm_awaiting_posture;		/* D:9FAF */
 struct cdesc *comm_desc;		/* D:9FB0 */
 struct phrase *comm_last_spoken_alt;		/* D:9FB4 */
 UBYTE hy_px;		/* D:9FB8 */
@@ -298,7 +298,7 @@ WORD padcol;		/* D:A0CC */
 WORD padline;		/* D:A0CE */
 BYTE padblink;		/* D:A0D0 */
 BYTE padblink_pad;		/* D:A0D1 alignment */
-WORD startile;		/* D:A0D2 */
+WORD starclass;		/* D:A0D2 */
 WORD skycolor_var;		/* D:A0D4 */
 WORD planets[8];		/* D:A0D6 */
 WORD orbx[8];		/* D:A0E6 */
@@ -369,7 +369,7 @@ UBYTE eng_hp;		/* D:A1D1 */
 UBYTE gs_shield;		/* D:A1D2 */
 UBYTE gs_shield_cond;		/* D:A1D3 */
 UBYTE gs_armor;		/* D:A1D4 */
-UBYTE gs_armor_cond;		/* D:A1D5 */
+UBYTE gs_hull_cond;		/* D:A1D5 */
 UBYTE gs_missile;		/* D:A1D6 */
 UBYTE gs_missile_cond;		/* D:A1D7 */
 UBYTE laser_class;		/* D:A1D8 */
@@ -377,7 +377,7 @@ UBYTE gs_laser_cond;		/* D:A1D9 */
 UBYTE gs_pods;		/* D:A1DA */
 UBYTE comm_hp;		/* D:A1DB */
 BYTE gs_ship_crew[568];		/* D:A1DC +0x010: ship name (GS_SHIPNAME), credits (GS_CREDITS), the crew records (GS_CREW) */
-WORD capt_slot[1];		/* D:A414 */
+WORD post_slot[1];		/* D:A414 */
 WORD sci_slot;		/* D:A416 */
 WORD crew_nav;		/* D:A418 */
 WORD engineer_off;		/* D:A41A */
@@ -398,7 +398,7 @@ BYTE colony_free;		/* D:A737 */
 BYTE gs_cargo_lists[1512];		/* D:A738 +0x56C: the depot and hold cargo lists (GS_DEPOT, GS_HOLD) */
 BYTE weapons_armed;		/* D:AD20 */
 BYTE shields_up;		/* D:AD21 */
-BYTE enc_visible;		/* D:AD22 */
+BYTE police_alert;		/* D:AD22 */
 UBYTE clock_hour;		/* D:AD23 */
 UBYTE heading;		/* D:AD24 */
 UBYTE planet_orbit;		/* D:AD25 */
@@ -407,12 +407,12 @@ WORD savey;		/* D:AD28 */
 BYTE gs_sys_spare[12];		/* D:AD2A +0xB5E: never addressed */
 BYTE in_nebula;		/* D:AD36 */
 BYTE gs_dock;		/* D:AD37 */
-WORD visit1;		/* D:AD38 */
-WORD visit2;		/* D:AD3A */
-WORD visit3;		/* D:AD3C */
-UBYTE visplan1;		/* D:AD3E */
-UBYTE visplan2;		/* D:AD3F */
-UBYTE visplan3;		/* D:AD40 */
+WORD oblit_pos1;		/* D:AD38 */
+WORD oblit_pos2;		/* D:AD3A */
+WORD oblit_pos3;		/* D:AD3C */
+UBYTE oblit_orbit1;		/* D:AD3E */
+UBYTE oblit_orbit2;		/* D:AD3F */
+UBYTE oblit_orbit3;		/* D:AD40 */
 BYTE game_won;		/* D:AD41 */
 BYTE gs_planet_evals[382];		/* D:AD42 +0xB76: the planet evaluation records (GS_EVAL) and their done bits (GS_EVALDONE) */
 WORD enddate;		/* D:AEC0 */
@@ -516,11 +516,11 @@ BYTE comm_alien_ship_name[15];		/* D:D3C9 */
 BYTE comm_captain_name[15];		/* D:D3D8 */
 BYTE comm_ship_name[15];		/* D:D3E7 */
 BYTE comm_question_react[1];		/* D:D3F6 */
-BYTE comm_statement_react;		/* D:D3F7 */
+BYTE comm_response_react;		/* D:D3F7 */
 BYTE comm_alien_distress;		/* D:D3F8 */
 BYTE comm_scan_announced;		/* D:D3F9 */
 BYTE comm_awaiting_answer;		/* D:D3FA */
-BYTE comm_flagged_mood1_latch;		/* D:D3FB */
+BYTE comm_obsequious_stood_down;		/* D:D3FB */
 BYTE comm_alien_speaking;		/* D:D3FC */
 BYTE comm_aliens_armed;		/* D:D3FD */
 BYTE comm_aliens_shielded;		/* D:D3FE */
@@ -531,8 +531,8 @@ struct phrase *player_list;		/* D:D408 */
 struct phrase *alien_list;		/* D:D40C */
 struct phrase *cm_cur;		/* D:D410 */
 BYTE *comm_question_alt;		/* D:D414 */
-BYTE cm_shield_warned;		/* D:D418 */
-BYTE cm_weapon_warned;		/* D:D419 */
+BYTE cm_shields_noticed;		/* D:D418 */
+BYTE cm_weapons_noticed;		/* D:D419 */
 BYTE cm_weapon_warned_spare[2];		/* D:D41A never referenced */
 UBYTE hy_cx;		/* D:D41C */
 UBYTE hy_cy;		/* D:D41D */

@@ -92,7 +92,7 @@ BYTE flag;
 			continue;
 		if (q->st_y >= vy + 140)
 			continue;
-		s = hyper_star_tile(q);
+		s = hyper_star_class(q);
 		gfx_ellipse_v(AT(80) - (q->st_x - vx), q->st_y - vy + AT(16), 1, 1, s);
 	}
 	r = hy_neb;

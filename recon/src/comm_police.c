@@ -29,8 +29,8 @@ extern WORD comm_police_arrest_answer();
 
 WORD comm_police_seize_assets()
 {
-	reply_no = 0;
-	reply_yes = 100;
+	reply_yes = 0;
+	reply_no = 100;
 	eng_hp = 0;
 	engine_off = -1;
 	comm_handler = comm_police_arrest_answer;
@@ -46,7 +46,7 @@ WORD reply;
 		cm_expand("GAME OVER.");
 		bridge_request_options();
 	}
-	comm_alien_say(NULL);
+	comm_alien_break_off(NULL);
 	comm_handler = 0;
 	comm_state = CS_DONE;
 }
@@ -67,7 +67,7 @@ WORD comm_police_security_check()
 		attitude = 0;
 		comm_alien->cr_attitude = 0;
 		mood = MOOD_FRIENDLY;
-		enc_visible = 0;
+		police_alert = 0;
 	}
 }
 

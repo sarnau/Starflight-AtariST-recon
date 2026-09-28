@@ -27,7 +27,7 @@ LONG ship_repair_cost()
 		if (k != 8 && (cls = gsdata[k]))
 			total += (LONG) partprice[(k - 4) >> 1][cls - 1] * (LONG) (100 - gsdata[k + 1]) * 105 / 100;
 	}
-	total += (LONG) (100 - gs_armor_cond) * 250;
+	total += (LONG) (100 - gs_hull_cond) * 250;
 	total += (LONG) (200 - gs_sensor_cond - comm_hp) * 100;
 	if (gs_armor)
 		total += (LONG) max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2;
@@ -49,7 +49,7 @@ LONG total;
 	    laser_class ? (LONG) partprice[4][laser_class - 1] * (100 - gs_laser_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-6), AT_MID(-72), TX_INVERSE, "Sensors:  %6d", (100 - gs_sensor_cond) * 100);
 	prntat(AT_MID(-2), AT_MID(-72), TX_INVERSE, "Comm:     %6d", (100 - comm_hp) * 100);
-	prntat(AT_MID(2), AT_MID(-72), TX_INVERSE, "Hull:     %6d", (100 - gs_armor_cond) * 250);
+	prntat(AT_MID(2), AT_MID(-72), TX_INVERSE, "Hull:     %6d", (100 - gs_hull_cond) * 250);
 	prntat(AT_MID(6), AT_MID(-32), TX_INVERSE, "------");
 	prntat(AT_MID(10), AT_MID(-72), TX_INVERSE, "Total:    %6l", total);
 	prntat(AT_MID(22), AT_MID(-72), TX_INVERSE, "Current Balance:");

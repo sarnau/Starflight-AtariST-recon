@@ -45,14 +45,14 @@ extern WORD *cargo_last[];	/* D:9298 [list] end position of list 0 / 1 */
 extern WORD *cargo_pcur[];	/* D:92A0 [pane 0..2] cursor of the pane's current row */
 extern BYTE cargo_listinv[];	/* D:92AC [list] inventory shown by list 0 / 1 */
 extern BYTE cargo_panelist[];	/* D:92AE [pane 0..2] which list the pane shows */
-extern WORD cargo_row;		/* D:92B2 number of visible rows */
+extern WORD cargo_lastrow;		/* D:92B2 index of the last visible row */
 extern WORD cargo_nrows;		/* D:92B4 */
 extern WORD cargo_ybot;		/* D:92B6 */
 extern BYTE cargo_rowkind[];	/* D:92B8 [pane 0..2] what the pane's current row is: 0 heading, 1 type heading, 2 item, 3 end marker */
 extern BYTE cargo_show[][10];	/* D:101A [mode][record type] type is listed in this mode */
 extern WORD cargo_hilrow;	/* D:105A row of the highlighted item (0 = none) */
 extern WORD cargo_scroll;	/* D:1058 index of the first visible row */
-extern BYTE cargo_flag1056;		/* D:1056 more rows below the visible page */
+extern BYTE cargo_onepage;		/* D:1056 every row fits on the page: the scroll buttons are disabled */
 
 /* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a creature) */
 struct crec {
@@ -67,7 +67,7 @@ struct crec {
 	WORD f8;		/* +0x08 date (day count) */
 	UWORD fa;		/* +0x0A value (bio data: creature's value / 8) */
 	BYTE fc;		/* +0x0C creature type index (cargo_cur_shape) */
-	BYTE fpad;
+	BYTE fcollect;
 	WORD fe;		/* +0x0E volume (creature, specimen; not bio data) */
 };
 

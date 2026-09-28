@@ -34,8 +34,8 @@ BYTE polygon_test();
 WORD walk_direction(), building_at(), key_to_building();
 VOID Tclip();
 
-WORD starport_concourse(arg)
-BYTE arg;
+WORD starport_concourse(docked)
+BYTE docked;
 {
 	LONG t;
 	WORD cy, cx, wy, wx, my, mx;
@@ -50,7 +50,7 @@ BYTE arg;
 	msgopen(AT(0), 0);
 	scrcopy();
 	building_at(-1000, -1000);
-	if (arg) {
+	if (docked) {
 		wy = 8;
 		wx = 0;
 	} else {

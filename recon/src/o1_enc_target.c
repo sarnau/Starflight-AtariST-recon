@@ -34,13 +34,13 @@ WORD y, x;
 	WORD k;
 
 	switch (zoom) {
-	case 1:
+	case ZOOM_NEAR:
 		k = 4;
 		break;
-	case 2:
+	case ZOOM_MID:
 		k = 2;
 		break;
-	case 4:
+	case ZOOM_FAR:
 		k = 1;
 		break;
 	}

@@ -22,6 +22,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "race.h"
+#include "tiles.h"
 
 extern VOID scan_planet_screen(), scan_print_composition();
 extern WORD scan_split_pow10();
@@ -42,9 +43,9 @@ BYTE slot;
 	UWORD size, exp;
 	WORD i, grp, tile, d;
 
-	if (aliens[bridge_get_sensor_target()].al_frame == 8) {
+	if (aliens[bridge_get_sensor_target()].al_frame == AL_WRECK) {
 		grp = TG_MAP;
-		tile = 0x4a;
+		tile = STARS_WRECK;
 		d = 0;
 	} else {
 		grp = TG_PICTURE;
@@ -57,10 +58,10 @@ BYTE slot;
 			tile = enc_alien_type(bridge_get_sensor_target());
 			switch (tile) {
 			case 1:
-				tile = 0;
+				tile = JUNK_UHLEK;
 				break;
 			case 2:
-				tile = 2;
+				tile = JUNK_UHLEK2;
 				break;
 			default:
 				Error("bad uhlek tile#");
@@ -69,12 +70,12 @@ BYTE slot;
 			break;
 		case RACE_ENTERPRIZE:
 			TLoad('B', "junk", TG_PICTURE);
-			tile = 8;
+			tile = JUNK_ENTERPRIZE;
 			d = 1;
 			break;
 		case RACE_DERELICT:
 			TLoad('B', "junk", TG_PICTURE);
-			tile = 6;
+			tile = JUNK_DERELICT;
 			d = 1;
 			break;
 		case RACE_VELOXI:
@@ -87,13 +88,13 @@ BYTE slot;
 			type = enc_alien_type(bridge_get_sensor_target());
 			switch (type) {
 			case 0:
-				tile = 3;
+				tile = PIC_SHIP + 1;
 				break;
 			case 1:
-				tile = 2;
+				tile = PIC_SHIP;
 				break;
 			case 2:
-				tile = 4;
+				tile = PIC_SHIP + 2;
 				break;
 			case 3:
 				Error("UNKNOWN sensors don't exist");
@@ -107,7 +108,7 @@ BYTE slot;
 		case RACE_VPROBE:
 		case RACE_POLICE:
 			TLoad(race == RACE_MYSTERIO || race == RACE_POLICE ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
-			tile = 2;
+			tile = PIC_SHIP;
 			d = 1;
 			break;
 		default:

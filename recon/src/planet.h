@@ -55,12 +55,18 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 	BYTE pl_orbit;		/* +1C orbit number / slot */
 };
 
+/* planets the story singles out (sys_get_planet_num()); the last three by what destroying them with the Black Egg prints */
+#define PLANET_CRYSTAL	0x17		/* the Crystal Planet: hull heat in orbit without the Crystal Orb, the Egg's target */
+#define PLANET_VOICES	0x25		/* "millions of voices ... suddenly silenced" */
+#define PLANET_SILENT	0x27		/* destroyed without a message */
+#define PLANET_COMMS	0x28		/* "all alien communications in the vicinity have ceased" (the Uhlek Brain World?) */
+
 /* an acre object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
 #define OBJ_MINERAL	1		/* a mineral deposit; ao_kind the element */
 #define OBJ_ARTIFACT	2		/* an artifact; ao_kind its number */
 #define OBJ_MESSAGE	3		/* a message; picked up, an OBJ_SPECIAL becomes one */
 #define OBJ_SPECIAL	4
-#define OBJ_RUIN	5
+#define OBJ_RUIN	5		/* ao_kind odd: a recent ruin, even: an ancient one */
 #define OBJ_CREATURE	6
 #define OBJ_BIODATA	8		/* cargo only: bio data */
 #define OBJ_SPECIMEN	9

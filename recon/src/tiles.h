@@ -53,12 +53,13 @@
 #define STARS_ALIEN_M	40
 #define STARS_SHIP_S	48		/* and at a quarter */
 #define STARS_ALIEN_S	57
-#define STARS_ERASE	66		/* a shot's flash taken back, full / half / quarter size */
+#define STARS_ERASE	66		/* a shot taken back, full / half / quarter size */
 #define STARS_ERASE_M	68
 #define STARS_ERASE_S	70
-#define STARS_FLASH	67		/* a shot's flash (kind 6), full / half / quarter size */
-#define STARS_FLASH_M	69
-#define STARS_FLASH_S	71
+#define STARS_PLASMA	67		/* a Plasma Bolt, full / half / quarter size */
+#define STARS_PLASMA_M	69
+#define STARS_PLASMA_S	71
+#define STARS_WRECK	74		/* the scan of a wreck */
 #define STARS_BLINK	72		/* a star of the hyperspace view, two blink frames */
 
 /* ICONS.TLB (TG_MAP on the surface); each icon at full size and IC_SMALL further on at the small scale */
@@ -68,8 +69,8 @@
 #define IC_SPECIMEN	20		/* a specimen */
 #define IC_MINERAL	21		/* a mineral deposit (blank) */
 #define IC_ITEM		22		/* an item, a message */
-#define IC_RUIN_ODD	23		/* ruins, odd and even kinds */
-#define IC_RUIN_EVEN	24
+#define IC_RUIN_RECENT	23		/* a recent ruin (odd kinds), */
+#define IC_RUIN_ANCIENT	24		/* an ancient one (even kinds) */
 #define IC_TV		25		/* the terrain vehicle, parked */
 #define IC_TV_CREW	26		/* the terrain vehicle, the crew in it */
 #define IC_ENDURIUM	27		/* a deposit of Endurium (mineral kind 6) */
@@ -107,6 +108,13 @@
 
 /* a race's picture or the medal (TG_PICTURE) */
 #define PIC_PALETTE	0
-#define PIC_IMAGE	1
+#define PIC_IMAGE	1		/* the portrait */
+#define PIC_SHIP	2		/* a race's ship silhouettes for the scan, then the same scanned */
+
+/* JUNK.TLB: the scans of the ships without a library of their own, each followed by its scanned picture */
+#define JUNK_UHLEK	0		/* the two Uhlek ships (scanned: + 3) */
+#define JUNK_UHLEK2	2
+#define JUNK_DERELICT	6
+#define JUNK_ENTERPRIZE	8
 
 #endif

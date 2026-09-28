@@ -219,7 +219,7 @@ BYTE owner, class;
 	while (i <= nshot && shots[i].sh_class)
 		i++;
 	if (i < 20) {
-		if (owner == 1) {
+		if (owner == SHOT_PLAYER) {
 			laser_flag = -1;
 			ship_burn_fuel(5);
 		} else
@@ -560,7 +560,7 @@ BYTE div, slot;
 	if (div) {
 		dmg = vtypes[aliens[slot].al_type].vs_missile ? combat_missile_damage(shots[cur_shot].sh_class) / div : 0;
 		tw_reset_line_count();
-		if (shots[cur_shot].sh_class == 6)
+		if (shots[cur_shot].sh_class == MISSILE_PLASMA)
 			tw_printf("Alien hit by Plasma Bolt!\n");
 		else
 			tw_printf("Alien hit by class %d missile!\n", shots[cur_shot].sh_class);
@@ -584,7 +584,7 @@ BYTE div, slot;
 			tw_reset_line_count();
 			tw_printf("alien vessel destroyed\n");
 			setshow(0);
-			aliens[slot].al_frame = 8;
+			aliens[slot].al_frame = AL_WRECK;
 			enc_reduce_population(1);
 			alien_str -= vtypes[aliens[slot].al_type].vs_str;
 			comm_update_mood();
@@ -699,14 +699,14 @@ VOID combat_step_projectiles()
 	BYTE i;
 
 	for (cur_shot = 0; cur_shot < 20; cur_shot++) {
-		if (shots[cur_shot].sh_class == 6) {
+		if (shots[cur_shot].sh_class == MISSILE_PLASMA) {
 			if (shots[cur_shot].sh_speed > 0x18)
 				shots[cur_shot].sh_speed = 0x18;
 			else
 				shots[cur_shot].sh_speed += 2;
 		}
 		for (i = 0; i <= 3 && shots[cur_shot].sh_class && !shot_done[cur_shot]; i++) {
-			if (shots[cur_shot].sh_class == 6) {
+			if (shots[cur_shot].sh_class == MISSILE_PLASMA) {
 				shots[cur_shot].sh_tx = aliens[0].al_x;
 				shots[cur_shot].sh_ty = aliens[0].al_y;
 				if (ship_cloak) {
@@ -974,7 +974,7 @@ VOID combat_player_fire()
 				else if (mis && shot_count[1] < 10) {
 					tx = aliens[target_slot].al_x + combat_aim_error();
 					ty = aliens[target_slot].al_y + combat_aim_error();
-					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, 1, gs_missile);
+					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs_missile);
 					target_slot = -1;
 					fire_time = timer_fires(-1);
 				} else if (las)

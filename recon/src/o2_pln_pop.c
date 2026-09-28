@@ -123,7 +123,7 @@ WORD acre;
 		for (i = 0; i < n; i++) {
 			y = rand2(0x30);
 			x = rand2(0x60);
-			if (planet_cell_is_high(x + xoff, y + yoff) || sys_get_planet_num() == 0x17)
+			if (planet_cell_is_high(x + xoff, y + yoff) || sys_get_planet_num() == PLANET_CRYSTAL)
 				minerals_create_deposit(minerals_pick_kind(), y, x, acre);
 		}
 	}

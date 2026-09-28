@@ -132,9 +132,9 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				break;
 			case OBJ_RUIN:
 				if (p->ao_kind & 1)
-					icon = IC_RUIN_ODD;
+					icon = IC_RUIN_RECENT;
 				else
-					icon = IC_RUIN_EVEN;
+					icon = IC_RUIN_ANCIENT;
 				Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), TG_MAP, OFS + icon);
 				break;
 			case OBJ_MESSAGE:

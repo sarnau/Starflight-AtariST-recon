@@ -219,25 +219,25 @@ VOID bridge_show_pad()
 
 VOID bridge_station_captain()
 {
-	bridge_set_station_title("Captain", bridge_crew_name(0));
+	bridge_set_station_title("Captain", bridge_crew_name(POST_CAPTAIN));
 	bridge_set_menu(MENU_CAPTAIN);
 }
 
 VOID bridge_station_science()
 {
-	bridge_set_station_title("Scientist", bridge_crew_name(1));
+	bridge_set_station_title("Scientist", bridge_crew_name(POST_SCIENCE));
 	bridge_set_menu(MENU_SCIENCE);
 }
 
 VOID bridge_station_navigator()
 {
-	bridge_set_station_title("Navigator", bridge_crew_name(2));
+	bridge_set_station_title("Navigator", bridge_crew_name(POST_NAVIGATOR));
 	bridge_set_menu(MENU_NAVIGATOR);
 }
 
 VOID bridge_station_engineer()
 {
-	bridge_set_station_title("Engineer", bridge_crew_name(3));
+	bridge_set_station_title("Engineer", bridge_crew_name(POST_ENGINEER));
 	bridge_set_menu(MENU_ENGINEER);
 	panel_refresh = panel_kind == PANEL_STATUS;
 	panel_kind = PANEL_ENGINEER;
@@ -250,9 +250,9 @@ VOID bridge_station_engineer()
 
 VOID bridge_station_comm()
 {
-	bridge_set_station_title("Communications", bridge_crew_name(4));
+	bridge_set_station_title("Communications", bridge_crew_name(POST_COMM));
 	comm_kind = MENU_CREW;
-	comm_arg = 4;
+	comm_arg = POST_COMM;
 	if ((BYTE) comm_bridge_link_active())
 		bridge_set_menu(MENU_TALK);
 	else
@@ -261,7 +261,7 @@ VOID bridge_station_comm()
 
 VOID bridge_station_doctor()
 {
-	bridge_set_station_title("Doctor", bridge_crew_name(5));
+	bridge_set_station_title("Doctor", bridge_crew_name(POST_DOCTOR));
 	bridge_set_menu(MENU_DOCTOR);
 	panel_refresh = panel_kind == PANEL_STATUS;
 	panel_kind = PANEL_DOCTOR;
@@ -279,13 +279,13 @@ VOID bridge_planet_destroyed_event()
 	enc_clear_race(sys_get_planet_num());
 	tw_reset_line_count();
 	switch (sys_get_planet_num()) {
-	case 0x27:
+	case PLANET_SILENT:
 		break;
-	case 0x25:
+	case PLANET_VOICES:
 		tw_printf("Captain, I felt a tremor as if millions of voices ");
 		tw_printf("cried out and were suddenly silenced.\n");
 		break;
-	case 0x28:
+	case PLANET_COMMS:
 		tw_printf("Captain, all alien communications in the vicinity have ceased.\n");
 		break;
 	}
@@ -1209,7 +1209,7 @@ VOID planet_artifact_flash()
 
 	flash_state = !flash_state;
 	cargo_select(INV_HOLD);
-	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_CONE)) {
+	if (sys_get_planet_num() == PLANET_CRYSTAL && cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_CONE)) {
 		coordmap(0x113, 0x2d0, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 		if (!flash_shown) {
@@ -1217,7 +1217,7 @@ VOID planet_artifact_flash()
 			flash_shown = -1;
 		}
 	}
-	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RED_CYLINDER) && sys_get_planet_num() != 0x17) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RED_CYLINDER) && sys_get_planet_num() != PLANET_CRYSTAL) {
 		for (idx = 0; idx < 0x120; idx++) {
 			artifact_table_rewind();
 			for (; artifact_table_find(gal_x, gal_y, planet_orbit, idx, &kind, &aux, &y, &x);) {
@@ -1516,7 +1516,7 @@ WORD mode;
 		break;
 	case BM_ORBIT:
 		rotstep(-1);
-		if (sys_get_planet_num() == 0x17) {
+		if (sys_get_planet_num() == PLANET_CRYSTAL) {
 			cargo_select(INV_HOLD);
 			if (!cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB))
 				ship_hull_heat_damage();
@@ -2151,33 +2151,33 @@ WORD prev;
 		Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
 	}
 	if (last_mode == PREV_NEW) {
-		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
+		bridge_menu_select(-1, 0, prev == GM_SURFACE ? MENU_CAPTAIN : MENU_CREW);
 		bridge_set_station_title("ISS", bridge_ship_name());
 	} else {
 		bridge_menu_select(-1, 0, bridge_get_menu_id());
 		switch (bridge_get_menu_id()) {
-		case 1:
-		case 7:
-			bridge_set_station_title("Captain", bridge_crew_name(0));
+		case MENU_CAPTAIN:
+		case MENU_LANDING:
+			bridge_set_station_title("Captain", bridge_crew_name(POST_CAPTAIN));
 			break;
-		case 2:
-			bridge_set_station_title("Scientist", bridge_crew_name(1));
+		case MENU_SCIENCE:
+			bridge_set_station_title("Scientist", bridge_crew_name(POST_SCIENCE));
 			break;
-		case 3:
-			bridge_set_station_title("Navigator", bridge_crew_name(2));
+		case MENU_NAVIGATOR:
+			bridge_set_station_title("Navigator", bridge_crew_name(POST_NAVIGATOR));
 			break;
-		case 4:
-		case 8:
-		case 9:
-		case 10:
-		case 11:
-			bridge_set_station_title("Communications", bridge_crew_name(4));
+		case MENU_COMM:
+		case MENU_TALK:
+		case MENU_POSTURE:
+		case MENU_TOPICS:
+		case MENU_YESNO:
+			bridge_set_station_title("Communications", bridge_crew_name(POST_COMM));
 			break;
-		case 5:
-			bridge_set_station_title("Doctor", bridge_crew_name(5));
+		case MENU_DOCTOR:
+			bridge_set_station_title("Doctor", bridge_crew_name(POST_DOCTOR));
 			break;
-		case 6:
-			bridge_set_station_title("Engineer", bridge_crew_name(3));
+		case MENU_ENGINEER:
+			bridge_set_station_title("Engineer", bridge_crew_name(POST_ENGINEER));
 			break;
 		default:
 			bridge_set_station_title("ISS", bridge_ship_name());

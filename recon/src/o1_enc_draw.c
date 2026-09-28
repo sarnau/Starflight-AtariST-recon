@@ -38,13 +38,13 @@ VOID shipblink()
 	if (ship_cloak && blinktog)
 		return;
 	switch (zoom) {
-	case 1:
+	case ZOOM_NEAR:
 		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP, 2);
 		break;
-	case 2:
+	case ZOOM_MID:
 		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_M, 2);
 		break;
-	case 4:
+	case ZOOM_FAR:
 		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_S, 2);
 		break;
 	}
@@ -55,13 +55,13 @@ WORD x, y;
 BYTE frame;
 {
 	switch (zoom) {
-	case 1:
+	case ZOOM_NEAR:
 		Tblit(y, x, TG_MAP, frame + STARS_ALIEN, 2);
 		break;
-	case 2:
+	case ZOOM_MID:
 		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_M, 2);
 		break;
-	case 4:
+	case ZOOM_FAR:
 		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_S, 2);
 		break;
 	}
@@ -72,16 +72,16 @@ WORD x, y;
 BYTE colour, kind;
 {
 	enc2scr(&x, &y);
-	if (kind == 6) {
+	if (kind == MISSILE_PLASMA) {
 		switch (zoom) {
-		case 1:
-			Tblit(y, x, TG_MAP, STARS_FLASH, 2);
+		case ZOOM_NEAR:
+			Tblit(y, x, TG_MAP, STARS_PLASMA, 2);
 			break;
-		case 2:
-			Tblit(y, x, TG_MAP, STARS_FLASH_M, 2);
+		case ZOOM_MID:
+			Tblit(y, x, TG_MAP, STARS_PLASMA_M, 2);
 			break;
-		case 4:
-			Tblit(y, x, TG_MAP, STARS_FLASH_S, 2);
+		case ZOOM_FAR:
+			Tblit(y, x, TG_MAP, STARS_PLASMA_S, 2);
 			break;
 		}
 	} else {
@@ -95,13 +95,13 @@ WORD x, y;
 {
 	enc2scr(&x, &y);
 	switch (zoom) {
-	case 1:
+	case ZOOM_NEAR:
 		Tblit(y, x, TG_MAP, STARS_ERASE, 2);
 		break;
-	case 2:
+	case ZOOM_MID:
 		Tblit(y, x, TG_MAP, STARS_ERASE_M, 2);
 		break;
-	case 4:
+	case ZOOM_FAR:
 		Tblit(y, x, TG_MAP, STARS_ERASE_S, 2);
 		break;
 	}

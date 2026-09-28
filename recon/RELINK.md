@@ -643,6 +643,21 @@ IC_FLEE), and `creature_set_walking` / `_flying` / `_floating`, `creature_obj_wa
 creature_obj_is_idle). Every module's assembly identical (the renamed functions with `--as`); relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The last small value sets (done).** The crew posts in `bridge_crew_name()` and the crew menu's `comm_arg` are `POST_*`
+(gs.h had them); `bridge_init()`'s station titles switch on `MENU_*`. `planet.h` names the planets the story singles out:
+`PLANET_CRYSTAL` (0x17: hull heat in orbit without the Crystal Orb, where the Crystal Cone flashes, the Black Egg's target),
+and by what destroying them prints, `PLANET_VOICES` (0x25), `PLANET_SILENT` (0x27), `PLANET_COMMS` (0x28, probably the Uhlek
+Brain World; the game's `placename[]` belongs to the launch code check, not to planet numbers). `enc.h`: the arena scale
+`ZOOM_NEAR` / `MID` / `FAR` (1, 2, 4; `/ zoom` stays arithmetic), `AL_WRECK` (a destroyed ship's frame), the shot owner
+`SHOT_ALIEN` / `SHOT_PLAYER`, and `MISSILE_PLASMA`: shots are missiles, class 6 is the Plasma Bolt ("Alien hit by Plasma
+Bolt!"), so STARS.TLB 67 / 69 / 71 are `STARS_PLASMA*` (were STARS_FLASH*). Ruins: an odd kind prints "A Recent Ruin", an even
+one "An Ancient Ruin", and the icons follow `ao_kind & 1`: `IC_RUIN_RECENT` / `IC_RUIN_ANCIENT` (were IC_RUIN_ODD / _EVEN).
+The scan pictures: a race library's ship silhouettes `PIC_SHIP` (+ n by ship type, then the scanned ones), JUNK.TLB's
+`JUNK_UHLEK` / `JUNK_UHLEK2` / `JUNK_DERELICT` / `JUNK_ENTERPRIZE`, and `STARS_WRECK` for a wreck. `cargo_screen()`'s
+`CARGO_SHIP` / `CARGO_TV`. Left as numbers: the walker's start position, the offset `d` of a scanned picture, the ruin kinds
+themselves (1 .. 4) and object type 7. Every module's assembly identical; relink IDENTICAL; `verify.py --all` 204 modules,
+0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

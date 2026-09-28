@@ -11,7 +11,7 @@
  *   C:066DA  cargo_ui_run_dialog    builds the button / click-area dialog for the current mode and runs it        (cargo_ui_run_dialog)
  *   C:06A16  trade_depot_screen    the Trade Depot screen                                                       (trade_depot_screen)
  *   C:06A88  cargo_screen    cargo transfer screen (mode 1 hold, 3 surface)                               (cargo_screen)
- *   C:06BAE  cargo_screen_open  clear and run cargo_screen(1)                                             (cargo_screen_open)
+ *   C:06BAE  cargo_screen_open  clear and run cargo_screen(CARGO_SHIP)                                      (cargo_screen_open)
  *
  * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag / value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.
@@ -259,13 +259,13 @@ BYTE mode;
 	cargo_ui_layout_columns();
 	cargo_dlgmode = -1;
 	txtfgbg(0, 1);
-	if (mode == 1) {
+	if (mode == CARGO_SHIP) {
 		if (gs_sub == BM_ENCOUNTER && debristo())
 			cargo_ui_set_mode(CA_DEBRIS);
 		else
 			cargo_ui_set_mode(CA_CARGO);
 	}
-	if (mode == 3)
+	if (mode == CARGO_TV)
 		cargo_ui_set_mode(CA_GROUND);
 	tw_set_rows(6);
 	tw_clear();
@@ -277,7 +277,7 @@ BYTE mode;
 	setshow(0);
 	fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);
 	cargo_ui_run_dialog();
-	if (mode == 3) {
+	if (mode == CARGO_TV) {
 		cargo_select(INV_GROUND);
 		while (cargo_has_more())
 			cargo_remove_cur();
@@ -298,6 +298,6 @@ VOID cargo_screen_open()
 {
 	setshow(0);
 	Tdraw(AT(0), AT(0), TG_SCREEN, SHIP_SCREEN);
-	cargo_screen(1);
+	cargo_screen(CARGO_SHIP);
 	msgclose();
 }

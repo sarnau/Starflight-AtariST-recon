@@ -23,7 +23,7 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 	WORD al_shield;		/* +0A shield points now */
 	BYTE al_item[3];	/* +0C cargo element ids */
 	BYTE al_has[4];		/* +0F [0] has fuel, [1..3] has al_item[0..2] */
-	BYTE al_frame;		/* +13 heading / sprite frame; 8 = a static object (w14 es_flag13) */
+	BYTE al_frame;		/* +13 heading / sprite frame; AL_WRECK when destroyed */
 	LONG al_time;		/* +14 time of the next action */
 };
 
@@ -83,8 +83,8 @@ struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entr
 struct shot {			/* 20 bytes: one shot in flight; 20 of them (D:9DFA) */
 	WORD sh_x, sh_y;	/* +00 position */
 	WORD sh_tx, sh_ty;	/* +04 target */
-	BYTE sh_owner;		/* +08 0 alien, 1 player */
-	BYTE sh_class;		/* +09 weapon class, 0 = slot free */
+	BYTE sh_owner;		/* +08 SHOT_ALIEN / SHOT_PLAYER */
+	BYTE sh_class;		/* +09 the missile class, MISSILE_PLASMA; 0 = slot free */
 	WORD sh_sx, sh_sy;	/* +0A step per tick */
 	WORD sh_dx, sh_dy;	/* +0E start -> target */
 	WORD sh_speed;		/* +12 */
@@ -98,7 +98,14 @@ extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
 extern UWORD cur_shot;		/* D:9DF8 shot being processed */
 extern struct shot shots[];	/* D:9DFA */
 extern BYTE laser_flag;		/* D:9F9E */
-extern BYTE zoom;		/* D:A130 arena zoom 1, 2 or 4 */
+extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view */
+#define ZOOM_NEAR	1		/* the sprites at full size */
+#define ZOOM_MID	2		/* half size */
+#define ZOOM_FAR	4		/* a quarter */
+#define AL_WRECK	8		/* al_frame of a destroyed ship */
+#define SHOT_ALIEN	0
+#define SHOT_PLAYER	1
+#define MISSILE_PLASMA	6		/* the missile class of the Plasma Bolt (drawn as a tile, the others as a dot) */
 extern struct alien aliens[];	/* D:D0AA the ship slots */
 #define arena	((struct ship *) &aliens[0].al_x)	/* D:D0AC the same slots seen two bytes in, as struct ship */
 extern struct vessel vtypes[];	/* D:D302 the vessel types of the encounter's race */

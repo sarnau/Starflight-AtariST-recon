@@ -46,13 +46,13 @@ BYTE calczoom()
 		nx = min(nx, abs(arena[i].ar_x - arena[0].ar_x));
 		ny = min(ny, abs(arena[i].ar_y - arena[0].ar_y));
 	}
-	zoom = 1;
+	zoom = ZOOM_NEAR;
 	cx = arena[0].ar_x;
 	cy = arena[0].ar_y;
 	if (!inview(mx + cx, my + cy))
-		zoom = 2;
+		zoom = ZOOM_MID;
 	if (!inview(mx + cx, my + cy))
-		zoom = 4;
+		zoom = ZOOM_FAR;
 	if (!inview(nx + cx, ny + cy))
 		return -1;
 	else

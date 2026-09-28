@@ -31,35 +31,35 @@ VOID credits_slides()
 		return;
 	play_song(0);
 	setshow(0);
-	Tdraw(AT(0), AT(0), 0, 1);
-	TPallette(0, 0, -1, 0);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
+	TPallette(TG_ALWAYS, 0, -1, 0);
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), 0, 1);
-	Tdraw(AT_MID(-6), AT_MID(0), 0, 2);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
+	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, 2);
 	scrflip();
 	kbtime(50);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), 0, 1);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
 	scrflip();
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), 0, 1);
-	Tdraw(AT_MID(-6), AT_MID(0), 0, 3);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
+	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, 3);
 	scrflip();
 	kbtime(50);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), 0, 1);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
 	scrflip();
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), 0, 1);
-	Tdraw(AT_MID(-6), AT_MID(0), 0, 4);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
+	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, 4);
 	scrflip();
 	kbtime(50);
 }
@@ -70,16 +70,16 @@ VOID title_animation()
 	WORD frame;
 
 	setshow(0);
-	Tdraw(AT(0), AT(0), 0, 6);
-	Tdraw(AT_MID(0), AT_MID(-60), 0, 14);
-	TPallette(0, 5, -1, 0);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 6);
+	Tdraw(AT_MID(0), AT_MID(-60), TG_ALWAYS, 14);
+	TPallette(TG_ALWAYS, 5, -1, 0);
 	scrcopy();
 	t = timrd();
 	end = t + 4500;
 	frame = 0;
 	setshow(0);
 	while (!kbchk() && t < end) {
-		Tdraw(AT_MID(0), AT_MID(-60), 0, frame + 7);
+		Tdraw(AT_MID(0), AT_MID(-60), TG_ALWAYS, frame + 7);
 		frame++;
 		if (frame >= 8)
 			frame = 0;
@@ -123,11 +123,11 @@ VOID legal_notice()
 
 VOID intro_screens()
 {
-	TLoad(65, "credits", 0);
+	TLoad('A', "credits", TG_ALWAYS);
 	credits_slides();
 	if (!kbchk())
 		title_animation();
-	Tfree(0);
+	Tfree(TG_ALWAYS);
 	legal_notice();
 	abtwait();
 }

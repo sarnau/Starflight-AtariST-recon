@@ -52,7 +52,7 @@ BYTE slot;
 			tw_printf("Can't scan starport!\n");
 			return;
 		case 7:
-			TLoad(0x42, "junk", 4);
+			TLoad('B', "junk", TG_PICTURE);
 			tile = enc_alien_type(bridge_get_sensor_target());
 			switch (tile) {
 			case 1:
@@ -67,12 +67,12 @@ BYTE slot;
 			d = 3;
 			break;
 		case 10:
-			TLoad(0x42, "junk", 4);
+			TLoad('B', "junk", TG_PICTURE);
 			tile = 8;
 			d = 1;
 			break;
 		case 14:
-			TLoad(0x42, "junk", 4);
+			TLoad('B', "junk", TG_PICTURE);
 			tile = 6;
 			d = 1;
 			break;
@@ -82,7 +82,7 @@ BYTE slot;
 		case 4:
 		case 5:
 		case 6:
-			TLoad(race == 9 || race == 15 ? 0x41 : 0x42, racetile[race - 1], 4);
+			TLoad(race == 9 || race == 15 ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
 			type = enc_alien_type(bridge_get_sensor_target());
 			switch (type) {
 			case 0:
@@ -105,7 +105,7 @@ BYTE slot;
 		case 11:
 		case 12:
 		case 15:
-			TLoad(race == 9 || race == 15 ? 0x41 : 0x42, racetile[race - 1], 4);
+			TLoad(race == 9 || race == 15 ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
 			tile = 2;
 			d = 1;
 			break;
@@ -140,7 +140,7 @@ BYTE slot;
 		scrdiss();
 	scrcopy();
 	if (grp == 4)
-		Tfree(4);
+		Tfree(TG_PICTURE);
 }
 
 VOID scan_planet()

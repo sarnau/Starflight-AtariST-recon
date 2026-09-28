@@ -727,7 +727,7 @@ VOID enc_load_vessel_types()
 
 	count = 0;
 	vbuf = arena_alloc(0x42, "iapwr");
-	fileproc(0x42, "vessels.dat", 0, enc_read_vessel_records_cb);
+	fileproc('B', "vessels.dat", 0, enc_read_vessel_records_cb);
 	for (i = 0; i < 3; i++)
 		recs[i] = 0;
 	for (i = 0; i <= 2; i++)

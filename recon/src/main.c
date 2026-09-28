@@ -49,14 +49,14 @@ BYTE **argv;
 	intro_screens();
 	abtwait();
 	ovunload(ovl0_load_trigger);
-	TLoad('A', "always", 0);
+	TLoad('A', "always", TG_ALWAYS);
 	save_clear_state();
 	timers_clear();
 	saveslot = 1;
 	cargo_init_holds();
 	encload();
 	msgcur(0, 1);
-	Tmouse(0, 1);
+	Tmouse(TG_ALWAYS, 1);
 	moudraw();
 	prev = GM_NONE;
 	state = GM_OPTIONS;
@@ -103,7 +103,7 @@ BYTE **argv;
 		prev = state;
 		state = next;
 	} while (state >= 0);
-	Tfree(0);
+	Tfree(TG_ALWAYS);
 	game_noop_hook();
 	save_noop_hook();
 	dlgterm();
@@ -445,7 +445,7 @@ BYTE *s;
 {
 	for (; *s; s++, x += 8)
 		if (isalpha(*s))
-			Tdraw(y, x, 0, toupper(*s) - 0x27);
+			Tdraw(y, x, TG_ALWAYS, toupper(*s) - 0x27);
 }
 
 VOID screen_title(s)
@@ -453,8 +453,8 @@ BYTE *s;
 {
 	setshow(0);
 	clrscrn(CLR_WHITE);
-	Tdraw(AT(0), AT(0), 0, 54);
-	Tdraw(AT(8), AT_MID(-80), 0, 52);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, 54);
+	Tdraw(AT(8), AT_MID(-80), TG_ALWAYS, 52);
 	tiletext(AT(8), AT_MID(-64), s);
 	msgopen(AT_FAR(-7), 2);
 	msgcolr(-2);
@@ -462,7 +462,7 @@ BYTE *s;
 
 VOID palette_reset()
 {
-	TPallette(0, 0, -1, -1);
+	TPallette(TG_ALWAYS, 0, -1, -1);
 }
 
 BYTE underway()

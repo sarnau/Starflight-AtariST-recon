@@ -38,13 +38,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case 1:
-		Tblit(AT(36), AT(40), 2, heading + 1, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + 1, 2);
 		break;
 	case 2:
-		Tblit(AT(36), AT(40), 2, heading + 0x1f, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + 0x1f, 2);
 		break;
 	case 4:
-		Tblit(AT(36), AT(40), 2, heading + 0x30, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + 0x30, 2);
 		break;
 	}
 }
@@ -55,13 +55,13 @@ BYTE frame;
 {
 	switch (zoom) {
 	case 1:
-		Tblit(y, x, 2, frame + 0xa, 2);
+		Tblit(y, x, TG_MAP, frame + 0xa, 2);
 		break;
 	case 2:
-		Tblit(y, x, 2, frame + 0x28, 2);
+		Tblit(y, x, TG_MAP, frame + 0x28, 2);
 		break;
 	case 4:
-		Tblit(y, x, 2, frame + 0x39, 2);
+		Tblit(y, x, TG_MAP, frame + 0x39, 2);
 		break;
 	}
 }
@@ -74,13 +74,13 @@ BYTE colour, kind;
 	if (kind == 6) {
 		switch (zoom) {
 		case 1:
-			Tblit(y, x, 2, 0x43, 2);
+			Tblit(y, x, TG_MAP, 0x43, 2);
 			break;
 		case 2:
-			Tblit(y, x, 2, 0x45, 2);
+			Tblit(y, x, TG_MAP, 0x45, 2);
 			break;
 		case 4:
-			Tblit(y, x, 2, 0x47, 2);
+			Tblit(y, x, TG_MAP, 0x47, 2);
 			break;
 		}
 	} else {
@@ -95,13 +95,13 @@ WORD x, y;
 	enc2scr(&x, &y);
 	switch (zoom) {
 	case 1:
-		Tblit(y, x, 2, 0x42, 2);
+		Tblit(y, x, TG_MAP, 0x42, 2);
 		break;
 	case 2:
-		Tblit(y, x, 2, 0x44, 2);
+		Tblit(y, x, TG_MAP, 0x44, 2);
 		break;
 	case 4:
-		Tblit(y, x, 2, 0x46, 2);
+		Tblit(y, x, TG_MAP, 0x46, 2);
 		break;
 	}
 }

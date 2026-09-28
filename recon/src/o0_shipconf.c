@@ -58,7 +58,7 @@ WORD shipcfg_screen()
 		if (!(cost = ship_repair_cost()))
 			DLItem(2, 0x10);
 		dlgdraw(-1);
-		TPallette(1, 6, -1, 0);
+		TPallette(TG_SCREEN, 6, -1, 0);
 		setshow(-1);
 		choice = dlgrun(0L, 0L);
 		if (choice < 4)

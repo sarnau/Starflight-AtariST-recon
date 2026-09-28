@@ -63,7 +63,7 @@ WORD n;
 
 	held = DLGet(3, 0x10);
 	dlgeach(1, 4, 0x10);
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	if (ops_curmsg < 0 || held)
 		tw_rule();
 	ops_curmsg = n;

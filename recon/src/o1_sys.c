@@ -239,7 +239,7 @@ BYTE full, show;
 				if (ax > -0x48 && ax < 0x48 && ay > -0x3c && ay < 0x3c)
 					gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
-		Tdraw(AT(36), AT(40), 2, heading + 1);
+		Tdraw(AT(36), AT(40), TG_MAP, heading + 1);
 		sysredraw = 0;
 		scrfull();
 	}

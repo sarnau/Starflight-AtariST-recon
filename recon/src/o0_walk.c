@@ -205,7 +205,7 @@ WORD mode, from;
 {
 	WORD sub, last;
 
-	TLoad(0x41, "starport", 1);
+	TLoad('A', "starport", TG_SCREEN);
 	if (mode == GM_BRIDGE || mode == GM_BRIDGE_EMBARK)
 		sub = SP_CONCOURSE;
 	else
@@ -214,7 +214,7 @@ WORD mode, from;
 	while (sub > 0 && sub <= SP_CONCOURSE) {
 		last = sub;
 		if (sub != SP_CONCOURSE)
-			Tmouse(0, 1);
+			Tmouse(TG_ALWAYS, 1);
 		switch (sub) {
 		case SP_PERSONNEL:
 			sub = personnel_screen();
@@ -244,6 +244,6 @@ WORD mode, from;
 		mode = GM_STARPORT;
 	}
 	gs_sub = last;
-	Tfree(1);
+	Tfree(TG_SCREEN);
 	return sub > 0 ? GM_BRIDGE : GM_OPTIONS;
 }

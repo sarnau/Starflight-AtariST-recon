@@ -140,7 +140,7 @@ WORD fd;
 
 VOID Ttable()
 {
-	fileproc(65, "table.dec", 0, TDecode);
+	fileproc('A', "table.dec", 0, TDecode);
 }
 
 VOID Tclip(a, b, c, d)

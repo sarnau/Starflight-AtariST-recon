@@ -82,7 +82,7 @@ BYTE flag;
 	prntat((pers_wide ? 0x12 : 0x1e) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
 	if (pers_wide) {
 		fillrec(y0 + 0x18, AT_MID(16), y0 + 0x48, AT_MID(68), CLR_GREY);
-		Tdraw(y0 + 0x18, AT_MID(16), 1, race);
+		Tdraw(y0 + 0x18, AT_MID(16), TG_SCREEN, race);
 		prntat(y0 + 0x2e, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 1) : "         ");
 		k = crew_race_stat(race, 5);
 		prntat(y0 + 0x34, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d.%d" : "   ", k >> 4, k & 0xf);

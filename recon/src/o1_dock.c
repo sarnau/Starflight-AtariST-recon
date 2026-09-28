@@ -319,15 +319,15 @@ WORD a, b;
 	scrcopy();
 	setshow(0);
 	for (i = 4; i >= 0; i--) {
-		Tdraw(a, b, 3, i + 3);
+		Tdraw(a, b, TG_LAUNCH, i + 3);
 		scrflip();
 		sndfrq(0, 0x218, 0x7f);
 		ticwait(4);
 		snd_mute_all();
-		Tdraw(a, b, 3, i + 8);
+		Tdraw(a, b, TG_LAUNCH, i + 8);
 		scrflip();
 		ticwait(3);
-		Tdraw(a, b, 3, 0xd);
+		Tdraw(a, b, TG_LAUNCH, 0xd);
 		scrflip();
 		ticwait(2);
 		fillrec(a - 2, b - 2, a + 4, b + 2, CLR_BLACK);
@@ -346,7 +346,7 @@ VOID warpfx()
 	WORD col;
 
 	col = in_nebula ? 5 : 0;
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	setshow(0);
 	mainview_clip();
 	f = rand(0x218) + 0x430;
@@ -391,7 +391,7 @@ VOID dockanim()
 	LONG t;
 	WORD i;
 
-	TLoad(0x42, "launch", 3);
+	TLoad('B', "launch", TG_LAUNCH);
 	streakview2();
 	tw_clear();
 	tw_printf("Closing Docking Bay Doors\n");
@@ -403,13 +403,13 @@ VOID dockanim()
 	scrcopy();
 	scrflip();
 	sndfrq(0, 0xc90, 0x7f);
-	TPallette(3, 0, 0);
+	TPallette(TG_LAUNCH, 0, 0);
 	mainview_clip();
 	t = timrd();
 	i = 30;
 	do {
-		Tdraw(AT(36) - i, AT(4), 3, 1);
-		Tdraw(i + AT(36), AT(4), 3, 2);
+		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, 1);
+		Tdraw(i + AT(36), AT(4), TG_LAUNCH, 2);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -419,7 +419,7 @@ VOID dockanim()
 	setshow(-1);
 	Tnoclip();
 	snd_mute_all();
-	Tfree(3);
+	Tfree(TG_LAUNCH);
 }
 
 VOID doorsopen()
@@ -436,8 +436,8 @@ VOID doorsopen()
 		mainview_fill(CLR_BLACK);
 		for (j = 0; j <= 0x58; j += 4)
 			streakstep(j, wcx, wcy, 0);
-		Tdraw(AT(36) - i, AT(4), 3, 1);
-		Tdraw(i + AT(36), AT(4), 3, 2);
+		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, 1);
+		Tdraw(i + AT(36), AT(4), TG_LAUNCH, 2);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -475,8 +475,8 @@ VOID streakview2()
 VOID doorsclosed()
 {
 	mainview_clip();
-	Tdraw(AT(36), AT(4), 3, 1);
-	Tdraw(AT(36), AT(4), 3, 2);
+	Tdraw(AT(36), AT(4), TG_LAUNCH, 1);
+	Tdraw(AT(36), AT(4), TG_LAUNCH, 2);
 	Tnoclip();
 }
 
@@ -486,7 +486,7 @@ VOID prelaunch()
 	setshow(0);
 	scrcopy();
 	doorsclosed();
-	TPallette(3, 0, -1, 0);
+	TPallette(TG_LAUNCH, 0, -1, 0);
 	setshow(-1);
 	tw_printf("Pre-Launch procedures complete.\n");
 	tw_printf("Standing by to initiate launch.\n");
@@ -504,7 +504,7 @@ VOID launchdoors()
 	pulses(AT(36), AT(40));
 	tw_printf("Leaving Starport...\n");
 	scrcopy();
-	TPallette(0, 0, -1);
+	TPallette(TG_ALWAYS, 0, -1);
 }
 
 VOID nop2()
@@ -514,7 +514,7 @@ VOID nop2()
 VOID dock_launch(check)
 WORD check;
 {
-	TLoad(0x42, "launch", 3);
+	TLoad('B', "launch", TG_LAUNCH);
 	if (check) {
 		prelaunch();
 		dlghit();
@@ -530,5 +530,5 @@ WORD check;
 	tw_printf("Starport Clear.\n");
 	kbtime(7);
 	tw_printf("Standing By To Leave Orbit.\n");
-	Tfree(3);
+	Tfree(TG_LAUNCH);
 }

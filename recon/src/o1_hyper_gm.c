@@ -36,7 +36,7 @@ VOID hyper_gm_init()
 	hy_neb = (struct nebula *) ((BYTE *) hy_stars + 0xca8);
 	hy_flux = (struct flux *) ((BYTE *) hy_neb + 0x118);
 	hyper_planets = (BYTE *) hy_flux + 0x100;
-	fileproc(0x42, "galaxy.dat", 0, hyper_gm_read_cb);
+	fileproc('B', "galaxy.dat", 0, hyper_gm_read_cb);
 	arenaflag[0] = -1;
 }
 

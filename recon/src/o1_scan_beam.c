@@ -71,18 +71,18 @@ WORD sel;
 		k = 1;
 	else
 		k = 2;
-	TLoad(0x42, "scan", 4);
+	TLoad('B', "scan", TG_PICTURE);
 	scrcopy();
 	setshow(0);
 	panelfill(CLR_WHITE);
 	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), CLR_BLACK);
-	Tdraw(AT(9), AT_MID(36), 4, k);
+	Tdraw(AT(9), AT_MID(36), TG_PICTURE, k);
 	scan_planet_mass_sci(&mant, &ex);
 	scan_draw_sensor_box(-1, mant, ex, curplanet->pl_bio * 100 / 255, curplanet->pl_min * 100 / 255);
 	scrflip();
 	scan_draw_beam_anim(AT(23), AT_MID(56), (k == 2 ? 1 : 0) + k * 2 + 7, curplanet->pl_bio << 2, curplanet->pl_min << 2);
 	scrcopy();
-	Tfree(4);
+	Tfree(TG_PICTURE);
 }
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */

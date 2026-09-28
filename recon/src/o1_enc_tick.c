@@ -67,8 +67,8 @@ WORD enc_tick()
 VOID game_return_to_starport()
 {
 	tw_noop();
-	Tfree(2);
-	Tfree(1);
+	Tfree(TG_MAP);
+	Tfree(TG_SCREEN);
 	gal_y = 0x7d;
 	gal_x = 0x64;
 	planet_orbit = 3;

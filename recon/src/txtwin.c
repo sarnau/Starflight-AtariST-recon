@@ -66,7 +66,7 @@ LONG unused;
 	f3 = -1;
 	f4 = -1;
 	for (;;) {
-		Tmouse(0, yesno ? 0x3f : 0x40);
+		Tmouse(TG_ALWAYS, yesno ? 0x3f : 0x40);
 		if (kbd_stat()) {
 			key = keyget();
 			key = tolower(key);
@@ -109,7 +109,7 @@ LONG unused;
 		if (done)
 			break;
 	}
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	return yesno;
 }
 
@@ -460,7 +460,7 @@ VOID tw_more()
 		twrow = min(twrow + 1, winh - 1);
 	}
 	tw_puts("--more--");
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	kbwait();
 	timer_set_deadline(0, timrd() + t);
 	twcol -= 8;

@@ -258,7 +258,7 @@ VOID ship_repair_screen()
 	scrcopy();
 	setshow(0);
 	bridge_set_panel_kind(PANEL_ENGINEER);
-	Tdraw(AT(2), AT_MID(0), 1, 3);
+	Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
 	txtfgbg(7, 1);
 	txtpos(AT(4), AT_MID(24));
 	txtprnt("REPAIR");
@@ -458,7 +458,7 @@ VOID ship_heal_screen()
 	heal_next = timrd() + 0x48;
 	scrcopy();
 	setshow(0);
-	Tdraw(AT(2), AT_MID(0), 1, 3);
+	Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
 	txtfgbg(7, 1);
 	txtpos(AT(6), AT_MID(24));
 	txtprnt("HEAL");

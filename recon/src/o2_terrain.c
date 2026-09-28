@@ -420,7 +420,7 @@ VOID tv_draw_center_marker()
 	if (viewmode == 2)
 		x++;
 	setshow(0);
-	Tdraw(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + AT(4), 2,
+	Tdraw(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + AT(4), TG_MAP,
 	    (tv_crew_in_vehicle() ? 0x1a : 0x1e) + (viewmode == 0 ? 0 : 0x20));
 	setshow(-1);
 }

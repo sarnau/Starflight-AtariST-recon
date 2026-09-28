@@ -63,7 +63,7 @@ VOID ship_repair_click_select()
 		unscale(AT(2), AT_MID(4), my, mx, &my, &mx);
 		nw = (my - 6) / 4;
 		if (nw >= 0 && nw <= 6 && mx >= 0) {
-			Tmouse(0, 1);
+			Tmouse(TG_ALWAYS, 1);
 			if (nw != sel) {
 				prntat(nw * 4 + AT(8), AT_MID(36) - lens[nw] * 4, TX_NORMAL, "%s:", ship_component_name(nw));
 				prntat(sel * 4 + AT(8), AT_MID(36) - lens[sel] * 4, TX_INVERSE, "%s:", ship_component_name(sel));
@@ -72,6 +72,6 @@ VOID ship_repair_click_select()
 				ship_print_component_status(sel);
 			}
 		} else
-			Tmouse(0, 2);
+			Tmouse(TG_ALWAYS, 2);
 	} while (!mouflag());
 }

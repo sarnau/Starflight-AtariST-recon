@@ -5,6 +5,13 @@
 #define GFX_H
 #include "sf.h"
 
+/* the five tile-library groups (TLoad, Tdraw, Tblit, Tfill, Trect, Tmouse, TPallette, Tfree) */
+#define TG_ALWAYS	0	/* ALWAYS.TLB: the pointers, buttons and panels of every screen (CREDITS.TLB during the intro) */
+#define TG_SCREEN	1	/* the screen's own pictures: STARPORT.TLB in the Starport, SHIP.TLB on the Bridge and the surface */
+#define TG_MAP		2	/* the map symbols: STARS.TLB on the Bridge, ICONS.TLB on the surface */
+#define TG_LAUNCH	3	/* LAUNCH.TLB: launching and docking */
+#define TG_PICTURE	4	/* one large picture at a time: an alien race, a scanned object (SCAN, JUNK, a race), the medal */
+
 /* functions (moved here from the declarations repeated in the C sources) */
 /* drwaddr.c */
 extern WORD *drwaddr();

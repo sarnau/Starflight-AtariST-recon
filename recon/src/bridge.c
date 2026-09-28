@@ -327,7 +327,7 @@ VOID bridge_black_egg_blast()
 		gs_sub = BM_SYSTEM;
 		bridge_draw_status_panel(0);
 		systick(-1, 0);
-		TPallette(0, 0, -1, 0);
+		TPallette(TG_ALWAYS, 0, -1, 0);
 		setshow(-1);
 	} else {
 		mainview_fill(in_nebula ? 5 : 0);
@@ -808,7 +808,7 @@ VOID bridge_cmd_select_site()
 		DLItem(1, 0x10);
 		DLItem(2, 0x10);
 		DLItem(8, 0x10);
-		Tmouse(0, 4);
+		Tmouse(TG_ALWAYS, 4);
 		sitechoose(&y, &x);
 		land_store_site(y, x);
 		tv_set_pos2(y, x);
@@ -851,7 +851,7 @@ VOID bridge_cmd_descend()
 		} else {
 			if ((BYTE) landsurf(-1)) {
 				gs_sub = BM_LANDED;
-				Tmouse(0, 3);
+				Tmouse(TG_ALWAYS, 3);
 			} else {
 				DLItem(8, 0x18);
 				if (over_get())
@@ -1165,7 +1165,7 @@ BYTE flip;
 		setshow(0);
 	}
 	fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), CLR_WHITE);
-	Tdraw(AT(2), AT_MID(2), 1, 14);
+	Tdraw(AT(2), AT_MID(2), TG_SCREEN, 14);
 	prntat(AT(4), AT_MID(28), TX_INVERSE, "STATUS");
 	prntat(AT(10), AT_MID(4), TX_INVERSE, "DATE:");
 	prntat(AT(16), AT_MID(28), TX_INVERSE, "DAMAGE:");
@@ -1293,10 +1293,10 @@ VOID bridge_reload_alien_tiles()
 {
 	abtwait();
 	if (alien_race >= 0) {
-		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racetlb[alien_race], 4);
-		Tdraw(AT(6), AT(4), 4, 1);
-		TPallette(4, 0, -1, 0);
-		Tfree(4);
+		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racetlb[alien_race], TG_PICTURE);
+		Tdraw(AT(6), AT(4), TG_PICTURE, 1);
+		TPallette(TG_PICTURE, 0, -1, 0);
+		Tfree(TG_PICTURE);
 	} else {
 		scrflip();
 		enc_tick();
@@ -1313,13 +1313,13 @@ VOID bridge_load_alien_race()
 		gs_walk_y = -1;
 	} else if (race <= 20) {
 		gs_walk_y = race;
-		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], 4);
+		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], TG_PICTURE);
 		scrcopy();
 		setshow(0);
-		Tdraw(AT(6), AT(4), 4, 1);
-		TPallette(4, 0, -1, 0);
+		Tdraw(AT(6), AT(4), TG_PICTURE, 1);
+		TPallette(TG_PICTURE, 0, -1, 0);
 		setshow(-1);
-		Tfree(4);
+		Tfree(TG_PICTURE);
 		alien_race = race;
 	}
 	switch (race) {
@@ -1387,7 +1387,7 @@ VOID bridge_end_comm()
 		scrcopy();
 		setshow(0);
 		mainview_fill(in_nebula ? 5 : 0);
-		TPallette(2, 0, -1, 0);
+		TPallette(TG_MAP, 0, -1, 0);
 	}
 	enc_tick();
 	bridge_show_pad();
@@ -1403,7 +1403,7 @@ BYTE flag;
 	if (panel_kind && panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(flag);
 	scrcopy();
-	TPallette(2, 0, 0);
+	TPallette(TG_MAP, 0, 0);
 	bridge_menu_select(-1, flag, bridge_get_menu_id());
 	if (flag)
 		scrcopy();
@@ -1460,11 +1460,11 @@ VOID bridge_leave_encounter()
 	switch (gs_sub) {
 	case BM_SYSTEM:
 		systick(-1, 0);
-		TPallette(0, 0, -1, 0);
+		TPallette(TG_ALWAYS, 0, -1, 0);
 		break;
 	case BM_HYPER:
 		hyper_step_check(-1, refresh1304, 0);
-		TPallette(2, 0, -1, 0);
+		TPallette(TG_MAP, 0, -1, 0);
 		break;
 	}
 	setshow(-1);
@@ -1754,7 +1754,7 @@ WORD prev;
 	}
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
 	dlgdraw(-1);
-	TPallette(0, 0, -1, 0);
+	TPallette(TG_ALWAYS, 0, -1, 0);
 }
 
 VOID bridge_enter_orbit_mode(prev)
@@ -1875,7 +1875,7 @@ WORD prev;
 	bridge_show_pad();
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
 	dlgdraw(-1);
-	TPallette(2, 0, -1, 0);
+	TPallette(TG_MAP, 0, -1, 0);
 }
 
 VOID bridge_enter_homeorbit_mode(prev)
@@ -1894,7 +1894,7 @@ WORD prev;
 		land_starfield(rand());
 	}
 	dlgdraw(-1);
-	TPallette(0, 0, -1, 0);
+	TPallette(TG_ALWAYS, 0, -1, 0);
 }
 
 VOID bridge_enter_pad_mode(prev)
@@ -1905,9 +1905,9 @@ WORD prev;
 		sysinit_o1(10);
 		hyper_view_origin();
 		galcoords();
-		TLoad('B', "launch", 3);
+		TLoad('B', "launch", TG_LAUNCH);
 		doorsclosed();
-		Tfree(3);
+		Tfree(TG_LAUNCH);
 		bridge_draw_status_panel(0);
 		tw_clear_nh();
 		tw_reset_line_count();
@@ -1917,9 +1917,9 @@ WORD prev;
 		tw_printf_sel(0, "Standing by to launch, Captain.\n");
 	}
 	dlgdraw(-1);
-	TLoad('B', "launch", 3);
-	TPallette(3, 0, -1, 0);
-	Tfree(3);
+	TLoad('B', "launch", TG_LAUNCH);
+	TPallette(TG_LAUNCH, 0, -1, 0);
+	Tfree(TG_LAUNCH);
 }
 
 /*
@@ -1984,7 +1984,7 @@ WORD mode;
 		if (cur_menu == 3 && weapons_armed)
 			DLItem(4, 0x18);
 		dlgdraw(-1);
-		TPallette(2, 0, -1, 0);
+		TPallette(TG_MAP, 0, -1, 0);
 		break;
 	default:
 		Error("Bad Brg Mode: %d to %d", last_mode, mode);
@@ -2144,8 +2144,8 @@ WORD prev;
 		hyper_gm_init();
 	}
 	if (prev != 5 && prev != 7) {
-		Tdraw(AT(0), AT(0), 1, 0);
-		Tdraw(AT(2), AT_MID(0), 1, 3);
+		Tdraw(AT(0), AT(0), TG_SCREEN, 0);
+		Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
 	}
 	if (last_mode == PREV_NEW) {
 		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
@@ -2229,8 +2229,8 @@ BYTE from_planet;
 	WORD mode;
 
 	abtwait();
-	TLoad('B', "stars", 2);
-	TLoad('B', "ship", 1);
+	TLoad('B', "stars", TG_MAP);
+	TLoad('B', "ship", TG_SCREEN);
 	bridge_set_from_surface(from_planet);
 	sys_set_flare_date(800 - (gal_y << 2));
 	timers_init(5, 1, 720, 1000);
@@ -2304,8 +2304,8 @@ BYTE from_planet;
 		}
 	} while (bridge_ret == GM_STAY);
 	tw_noop();
-	Tfree(2);
-	Tfree(1);
+	Tfree(TG_MAP);
+	Tfree(TG_SCREEN);
 	return (bridge_ret);
 }
 

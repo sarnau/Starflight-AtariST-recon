@@ -28,12 +28,12 @@ VOID game_victory_message()
 	tw_reset_line_count();
 	tw_printf("\nIncoming High Priority Message: \n\n");
 	kbtime(15);
-	TLoad(0x41, "medal", 4);
+	TLoad('A', "medal", TG_PICTURE);
 	start_song(1);
 	scrcopy();
 	setshow(0);
-	Tdraw(AT(6), AT(4), 4, 1);
-	TPallette(4, 0, -1, 0);
+	Tdraw(AT(6), AT(4), TG_PICTURE, 1);
+	TPallette(TG_PICTURE, 0, -1, 0);
 	setshow(-1);
 	tw_reset_line_count();
 	tw_printf("It is with the sincerest gratitude from the people of Arth and the stockholders ");
@@ -47,7 +47,7 @@ VOID game_victory_message()
 	tw_printf("\t\t   Chairman of Interstel\n(End Transmission)\n");
 	tw_redraw_buffer();
 	abtwait();
-	Tfree(4);
+	Tfree(TG_PICTURE);
 	game_won = -1;
 	game_state_set_word(GS_ENDDATE, game_time);
 	kbtime(20);

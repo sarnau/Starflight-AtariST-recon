@@ -75,7 +75,7 @@ VOID leavesurf()
 		backdrop -= 20;
 	tw_clear();
 	tw_printf("Leaving planet surface...\n");
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	tw_reset_line_count();
 	ascend(x, y);
 	if (curplanet->pl_atmos) {

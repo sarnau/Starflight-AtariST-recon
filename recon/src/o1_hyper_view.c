@@ -73,7 +73,7 @@ BYTE all, flip;
 			hyper_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
 	hyper_stars(c0, r0, c1, r1, ox, oy);
 	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
-	Tdraw(AT(36), AT(40), 2, heading + 1);
+	Tdraw(AT(36), AT(40), TG_MAP, heading + 1);
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -400,7 +400,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		if (q->st_y > r1)
 			continue;
-		Tblit(ox + AT(-8) - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + AT(18), 2, hy_blink + 0x48, 2);
+		Tblit(ox + AT(-8) - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + AT(18), TG_MAP, hy_blink + 0x48, 2);
 	}
 	Tnoclip();
 }
@@ -589,7 +589,7 @@ WORD dir;
 	switch (r) {
 	case 2:
 		bridge_disable_cruise_btn();
-		Tmouse(0, 3);
+		Tmouse(TG_ALWAYS, 3);
 		scrcopy();
 		streakview();
 		warpfx();

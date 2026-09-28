@@ -426,7 +426,7 @@ WORD tv_is_busy()
 VOID tv_icon_key_button()
 {
 	tvbusy = -1;
-	Tmouse(0, 4);
+	Tmouse(TG_ALWAYS, 4);
 	tv_show_icon_key_screen();
 	tw_init(AT_MID(26), AT(4), 4, 0x26, 1, -1);
 	setshow(0);
@@ -646,7 +646,7 @@ VOID tv_planet_palette()
 		c = 1;
 	else
 		c--;
-	TPallette(1, c + 4, 0, -1);
+	TPallette(TG_SCREEN, c + 4, 0, -1);
 }
 
 /*
@@ -980,9 +980,9 @@ WORD mode;
 {
 	WORD y, x;
 
-	Tdraw(AT(0), AT(0), 1, 0);
-	Tdraw(AT(2), AT_MID(0), 1, 3);
-	Tdraw(AT(38), AT_MID(0), 1, 3);
+	Tdraw(AT(0), AT(0), TG_SCREEN, 0);
+	Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
+	Tdraw(AT(38), AT_MID(0), TG_SCREEN, 3);
 	crew_draw_vitality_panel();
 	tv_draw_status_panel();
 	tv_get_pos(&y, &x);

@@ -43,8 +43,8 @@ BYTE arg;
 	BYTE clicked, blink, beep;
 
 	setshow(0);
-	Tdraw(AT(0), AT(0), 1, 0x1e);
-	TPallette(1, 0x1d, -1, 0);
+	Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
+	TPallette(TG_SCREEN, 0x1d, -1, 0);
 	moudef(0L);
 	msgopen(AT(0), 0);
 	scrcopy();
@@ -83,7 +83,7 @@ BYTE arg;
 				u4 = r4;
 			}
 			Tclip(u1, u2, u3, u4);
-			Tdraw(AT(0), AT(0), 1, 0x1e);
+			Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
 			Tnoclip();
 		}
 		clicked = mouschk(7, &cy, &cx);
@@ -113,9 +113,9 @@ BYTE arg;
 		}
 		anim++;
 		blink = anim & 8;
-		Tdraw(AT(27), AT(72), 1, blink ? 0x33 : 0x39);
-		Tdraw(AT(40), AT(8), 1, blink ? 0x38 : 0x32);
-		Tdraw(AT(41), AT(144), 1, blink ? 0x3a : 0x34);
+		Tdraw(AT(27), AT(72), TG_SCREEN, blink ? 0x33 : 0x39);
+		Tdraw(AT(40), AT(8), TG_SCREEN, blink ? 0x38 : 0x32);
+		Tdraw(AT(41), AT(144), TG_SCREEN, blink ? 0x3a : 0x34);
 		frame++;
 		dir = walk_direction(wy, wx, wy + dwy, wx + dwx);
 		if (dir)
@@ -136,11 +136,11 @@ BYTE arg;
 		p2 = r2;
 		p3 = r3;
 		p4 = r4;
-		Trect(wy + CO_HALFMID, wx + CO_HALFMID, 1, dir, &r1, &r2, &r3, &r4);
-		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, 1, dir, 2);
-		Tdraw(AT(71), AT(128), 1, blink ? 0x35 : 0x3b);
-		Tdraw(AT(72), AT(16), 1, blink ? 0x31 : 0x37);
-		Tdraw(AT(80), AT(72), 1, blink ? 0x3c : 0x36);
+		Trect(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, &r1, &r2, &r3, &r4);
+		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, 2);
+		Tdraw(AT(71), AT(128), TG_SCREEN, blink ? 0x35 : 0x3b);
+		Tdraw(AT(72), AT(16), TG_SCREEN, blink ? 0x31 : 0x37);
+		Tdraw(AT(80), AT(72), TG_SCREEN, blink ? 0x3c : 0x36);
 		bld = building_at(wy, wx);
 		scrflip();
 		if (beep) {

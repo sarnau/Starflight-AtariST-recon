@@ -52,9 +52,9 @@ BYTE land;
 	WORD y, x;
 
 	timers_init(0x2d0, 2, 0x2d0, 0x3e8);
-	TLoad(0x42, "ship", 1);
-	TLoad(0x42, "icons", 2);
-	Tmouse(0, 3);
+	TLoad('B', "ship", TG_SCREEN);
+	TLoad('B', "icons", TG_MAP);
+	Tmouse(TG_ALWAYS, 3);
 	cargo_ui_set_view(5);
 	tv_get_pos(&y, &x);
 	setshow(-1);
@@ -66,7 +66,7 @@ BYTE land;
 	tw_printf("Hull Check Complete.\n");
 	tw_reset_line_count();
 	timrd();
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	tv_activate();
 	cargo_transfer_specimens();
 	tv_select_default_weapon();
@@ -117,7 +117,7 @@ BYTE land;
 		while (tvexit == GM_STAY)
 			dlgrun(0L, tv_idle_callback);
 		dlgend();
-		Tmouse(0, 3);
+		Tmouse(TG_ALWAYS, 3);
 		if (tvexit == GM_BRIDGE)
 			break;
 		if (tvexit == TV_OPTIONS) {
@@ -145,10 +145,10 @@ BYTE land;
 			break;
 	}
 	tw_noop();
-	Tfree(2);
-	Tfree(1);
+	Tfree(TG_MAP);
+	Tfree(TG_SCREEN);
 	cargo_ui_set_view(0);
-	Tmouse(0, 3);
+	Tmouse(TG_ALWAYS, 3);
 	abort_enable(0);
 	return tvexit;
 }

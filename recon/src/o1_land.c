@@ -797,7 +797,7 @@ WORD x, y;
 	viewwin(x, y, &px, &py, &dx, &dy, &dz, &ze, &n);
 	stop = n - 2;
 	for (i = 0; i < n; i++) {
-		Tmouse(0, 3);
+		Tmouse(TG_ALWAYS, 3);
 		if ((BYTE) land_globe(px / 0x30, py / 0x18, ze / 0x10))
 			scrflip();
 		else {

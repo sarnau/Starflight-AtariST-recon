@@ -313,7 +313,7 @@ VOID sys_set_star_palette()
 		c = 0;
 	else
 		c--;
-	TPallette(1, c + 4, -1, -1);
+	TPallette(TG_SCREEN, c + 4, -1, -1);
 }
 
 WORD sys_get_planet_num()

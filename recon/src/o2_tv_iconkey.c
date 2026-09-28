@@ -37,7 +37,7 @@ VOID tv_show_icon_key_screen()
 	screen_title("ICON KEY");
 	y = AT(14);
 	for (i = 0; i < 15; i++) {
-		Tdraw(y + 4, AT_MID(-60), 2, i);
+		Tdraw(y + 4, AT_MID(-60), TG_MAP, i);
 		prntat(y, AT_MID(-48), TX_INVERSE, iconname[i]);
 		y += 5;
 	}
@@ -47,7 +47,7 @@ VOID tv_show_icon_key_screen()
 	screen_title("ICON KEY");
 	y = AT(14);
 	for (i = 15; i <= 26; i++) {
-		Tdraw(y + 4, AT_MID(-44), 2, i);
+		Tdraw(y + 4, AT_MID(-44), TG_MAP, i);
 		prntat(y, AT_MID(-32), TX_INVERSE, iconname[i]);
 		y += 5;
 	}

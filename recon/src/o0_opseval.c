@@ -193,9 +193,9 @@ WORD ops_screen()
 	fillrec(AT_MID(-35), AT_MID(-41), AT_MID(27), AT_MID(-40), CLR_BLACK);
 	fillrec(AT_MID(-35), AT_MID(40), AT_MID(27), AT_MID(41), CLR_BLACK);
 	tiletext(AT_MID(-24), AT_MID(-36), "Interstel");
-	Tdraw(AT_MID(1), AT_MID(0), 1, 0x1c);
+	Tdraw(AT_MID(1), AT_MID(0), TG_SCREEN, 0x1c);
 	prntat(AT_MID(30), AT_MID(-32), TX_INVERSE, "Orbital Division");
-	TPallette(1, 0x1b, -1, -1);
+	TPallette(TG_SCREEN, 0x1b, -1, -1);
 	msgfront("Click mouse to continue");
 	kbwait();
 	msgclose();

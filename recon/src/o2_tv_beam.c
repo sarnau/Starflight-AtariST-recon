@@ -28,7 +28,7 @@ VOID gfx_draw_object_icon(y, x, dy_, unused, mode, icon)
 WORD y, x, dy_, unused, mode;
 UBYTE icon;
 {
-	Tdraw(y + dy_, x, 2, icon + (mode ? 0x20 : 0));
+	Tdraw(y + dy_, x, TG_MAP, icon + (mode ? 0x20 : 0));
 }
 
 WORD tv_next_marker_icon(which)

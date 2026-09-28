@@ -296,7 +296,7 @@ BYTE mode;
 VOID cargo_screen_open()
 {
 	setshow(0);
-	Tdraw(AT(0), AT(0), 1, 0);
+	Tdraw(AT(0), AT(0), TG_SCREEN, 0);
 	cargo_screen(1);
 	msgclose();
 }

@@ -63,8 +63,8 @@ VOID crew_build_injured_list()
 
 	crew_clear_injured_list();
 	for (i = 0; i <= 10; i += 2) {
-		if (gsdata[*(WORD *) &gsdata[i + GS_POSTS] + CREW_VITALITY])
-			crew_add_injured(*(WORD *) &gsdata[i + GS_POSTS]);
+		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY])
+			crew_add_injured(POST_CREW_AT(i));
 	}
 }
 
@@ -73,7 +73,7 @@ BYTE crew_all_full_health()
 	BYTE i;
 
 	for (i = 0; i <= 10; i += 2) {
-		if (gsdata[*(WORD *) &gsdata[i + GS_POSTS] + CREW_VITALITY] != 100)
+		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY] != 100)
 			return 0;
 	}
 	return -1;
@@ -114,7 +114,7 @@ WORD crew_get_vitality(i)
 WORD i;
 {
 	i *= 2;
-	return gsdata[*(WORD *) &gsdata[i + GS_POSTS] + CREW_VITALITY];
+	return gsdata[POST_CREW_AT(i) + CREW_VITALITY];
 }
 
 VOID crew_check_all_dead()

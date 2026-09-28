@@ -27,7 +27,7 @@
  *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (0x22 -> 5, 0x28 -> 7)
  *   O1:1D2E  enc_end                   leaving an encounter: comm finish, clear the combat state, top up the shield energy
  *   O1:1D76  enc_scatter_at_star       new random sub-cell position for the active zone-B encounters at the current star
- *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter row 0x27..0x32
+ *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter type 39..50 (ET_FIXED..)
  */
 extern VOID comm_finish(), enc_clear_combat_state(), bridgedirty_clear();
 
@@ -58,7 +58,7 @@ WORD what;
 	i = 0;
 	q = enctypes;
 	enc_cur_type = 0;
-	lim = 0x1b;
+	lim = ET_SYSTEM;
 	for (; enc_cur_type < lim; enc_cur_type++, q++) {
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
@@ -68,12 +68,12 @@ WORD what;
 	}
 	enc_cur_type = -1;
 	enc_cur_inst = -1;
-	p = (struct encinst *) ((BYTE *) encinst + 0x2c4);
-	cnt = 0xb1;
-	i = 0xb1;
-	q = &enctypes[0x1b];
-	enc_cur_type = 0x1b;
-	lim = 0x27;
+	p = encinst + EI_SYSTEM;
+	cnt = EI_SYSTEM;
+	i = EI_SYSTEM;
+	q = &enctypes[ET_SYSTEM];
+	enc_cur_type = ET_SYSTEM;
+	lim = ET_FIXED;
 	for (; enc_cur_type < lim; enc_cur_type++, q++) {
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
@@ -105,12 +105,12 @@ VOID enc_scatter_at_star()
 
 	sx = gal_x;
 	sy = gal_y;
-	p = (struct encinst *) ((BYTE *) encinst + 0x2c4);
-	cnt = 0xb1;
-	i = 0xb1;
-	q = &enctypes[0x1b];
-	idx = 0x1b;
-	lim = 0x27;
+	p = encinst + EI_SYSTEM;
+	cnt = EI_SYSTEM;
+	i = EI_SYSTEM;
+	q = &enctypes[ET_SYSTEM];
+	idx = ET_SYSTEM;
+	lim = ET_FIXED;
 	for (; idx < lim; idx++, q++) {
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
@@ -129,7 +129,7 @@ WORD row;
 {
 	BYTE orb;
 
-	switch (row - 38) {
+	switch (row - (ET_FIXED - 1)) {
 	case 1:
 		orb = 1;
 		break;
@@ -174,7 +174,7 @@ WORD row;
  * o1_enc_b: fixed encounters at the current star.
  *
  * Original: O01.OVL (unit O1), 0x1F18..0x205C.  This file keeps its string inline in the code (no +Q).
- * Types 0x27..0x32 (rows of the "fixed" zone C of ENCNTRS.DAT) hold objects that sit at one orbit of one star; see o1_enc.c
+ * Types 39..50 (ET_FIXED.., the "fixed" zone C of ENCNTRS.DAT) hold objects that sit at one orbit of one star; see o1_enc.c
  * for the instance / type tables.
  *
  *   O1:1F18  enc_check_fixed        find a fixed encounter at the current star / orbit; "Scanners Indicate Unidentified Object!"
@@ -191,12 +191,12 @@ BYTE enc_check_fixed()
 		return 0;
 	sx = gal_x;
 	sy = gal_y;
-	p = (struct encinst *) ((BYTE *) encinst + 0x4c8);
-	cnt = 0x132;
-	i = 0x132;
-	q = &enctypes[0x27];
-	idx = 0x27;
-	lim = 0x33;
+	p = encinst + EI_FIXED;
+	cnt = EI_FIXED;
+	i = EI_FIXED;
+	q = &enctypes[ET_FIXED];
+	idx = ET_FIXED;
+	lim = ET_END;
 	for (; !found && idx < lim; idx++, q++) {
 		cnt += q->et_count;
 		for (; !found && i < cnt; i++, p++) {
@@ -223,8 +223,8 @@ BYTE enc_check_fixed()
  * a star cell, +2/+3 the cell); see enc.h and o1_enc.c.
  *
  *   O1:205C  enc_set_move_delay     byte D:5212 counts down; no encounter moves while it is non-zero
- *   O1:206A  enc_move_and_detect    move every roaming encounter one step toward the ship (mode 0 = hyperspace map cells,
- *                                   mode 0x9000 = inside a star system), report "Motion detected", returns true if one reached
+ *   O1:206A  enc_move_and_detect    move every roaming encounter one step toward the ship (ENC_MOVE_HYPER = hyperspace map cells,
+ *                                   ENC_MOVE_SYSTEM = inside a star system), report "Motion detected", returns true if one reached
  *                                   the target position (its instance goes to enc_cur_inst)
  */
 /* data moved here from the data-only modules of the relink */
@@ -256,21 +256,21 @@ BYTE fast;
 	enc_cur_type = -1;
 	enc_cur_inst = -1;
 	switch (mode) {
-	case 0:
+	case ENC_MOVE_HYPER:
 		p = encinst;
 		cnt = 0;
 		i = 0;
 		q = enctypes;
 		idx = 0;
-		lim = 0x1b;
+		lim = ET_SYSTEM;
 		break;
-	case 0x9000:
-		p = (struct encinst *) ((BYTE *) encinst + 0x2c4);
-		cnt = 0xb1;
-		i = 0xb1;
-		q = &enctypes[0x1b];
-		idx = 0x1b;
-		lim = 0x27;
+	case ENC_MOVE_SYSTEM:
+		p = encinst + EI_SYSTEM;
+		cnt = EI_SYSTEM;
+		i = EI_SYSTEM;
+		q = &enctypes[ET_SYSTEM];
+		idx = ET_SYSTEM;
+		lim = ET_FIXED;
 		break;
 	default:
 		return 0;
@@ -284,13 +284,13 @@ BYTE fast;
 			enc_cur_type = idx;
 			if (!(p->ei_flags & 0x8000))
 				continue;
-			if (!enc_move_phase && mode != 0x9000)
+			if (!enc_move_phase && mode != ENC_MOVE_SYSTEM)
 				continue;
 			if (enc_move_delay)
 				continue;
 			if (enc_get_race() == RACE_POLICE && !police_alert)
 				continue;
-			if (mode == 0x9000) {
+			if (mode == ENC_MOVE_SYSTEM) {
 				if (p->ei_y != py)
 					continue;
 				if (p->ei_x != px)

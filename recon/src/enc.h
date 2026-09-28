@@ -71,6 +71,17 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 	UBYTE ei_y;		/* +03 star position y */
 };
 
+/* the three groups of encounter types (enctypes[]) and the first instance (encinst[]) of each */
+#define ET_HYPER	0		/* types 0..26: the roamers of hyperspace, instances 0..176 */
+#define ET_SYSTEM	27		/* types 27..38: in star systems, instances 177..305 */
+#define ET_FIXED	39		/* types 39..50: fixed at one orbit of one star, instances 306.. */
+#define ET_END		51
+#define EI_SYSTEM	177
+#define EI_FIXED	306
+/* enc_move_and_detect's mode */
+#define ENC_MOVE_HYPER	0		/* the roamers of hyperspace, by map cell */
+#define ENC_MOVE_SYSTEM	0x9000		/* the encounters of the current star system */
+
 struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entries) */
 	UWORD et_flags;		/* +00 bits 0..3 race, bit 4..7 kind flags (0x10 0x20 0x40 0x80), 0x100..0x700 size class, 0x800 */
 	UBYTE et_count;		/* +02 number of instances of this type */

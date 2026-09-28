@@ -7,6 +7,10 @@
 #include "gs.h"
 #include "sys.h"
 
+/* the record under the cursor (cargo_cursor is a WORD pointer: the list is scaled in words) */
+#define CUR	((struct crec *) cargo_cursor)
+#define CURS	((struct cshort *) cargo_cursor)
+
 /*
  * cargo_inv: the cargo inventory buffers: creation, selection and the sizes.
  * Starflight game code (no toolkit source).
@@ -123,7 +127,7 @@ WORD cargo_free_tv()
  */
 BYTE cargo_cur_type()
 {
-	return *(BYTE *) cargo_cursor;
+	return CUR->type;
 }
 
 BYTE *cargo_type_name()
@@ -146,18 +150,18 @@ BYTE *cargo_type_name()
 
 BYTE cargo_cur_item()
 {
-	return *((BYTE *) cargo_cursor + 1);
+	return CUR->item;
 }
 
 WORD cargo_cur_shape()
 {
 	switch (cargo_cur_type()) {
 	case OBJ_CREATURE:
-		return *((BYTE *) cargo_cursor + 12);
+		return CUR->cc_species;
 	case OBJ_SPECIMEN:
-		return *((BYTE *) cargo_cursor + 12);
+		return CUR->cc_species;
 	case OBJ_BIODATA:
-		return *((BYTE *) cargo_cursor + 12);
+		return CUR->cc_species;
 	default:
 		return 0;
 	}
@@ -167,11 +171,11 @@ WORD cargo_cur_volume()
 {
 	switch (cargo_cur_type()) {
 	case OBJ_MINERAL:
-		return cargo_cursor[1];
+		return CURS->cs_amount;
 	case OBJ_CREATURE:
-		return cargo_cursor[7];
+		return CUR->cc_volume;
 	case OBJ_SPECIMEN:
-		return cargo_cursor[7];
+		return CUR->cc_volume;
 	case OBJ_ARTIFACT:
 		return artifact_attr(cargo_cur_item(), 1);
 	default:
@@ -187,11 +191,11 @@ WORD cargo_cur_value()
 	case OBJ_ARTIFACT:
 		return artifact_attr(cargo_cur_item(), 2);
 	case OBJ_BIODATA:
-		return cargo_cursor[5];
+		return CUR->cc_value;
 	case OBJ_CREATURE:
-		return cargo_cursor[5];
+		return CUR->cc_value;
 	case OBJ_SPECIMEN:
-		return cargo_cursor[5];
+		return CUR->cc_value;
 	default:
 		return 0;
 	}
@@ -240,7 +244,7 @@ BYTE cargo_next()
 VOID cargo_skip_cur()
 {
 	if (cargo_cursor < cargo_end)
-		cargo_cursor = cargo_record_end(*(BYTE *) cargo_cursor);
+		cargo_cursor = cargo_record_end(CUR->type);
 }
 
 BYTE cargo_has_more()
@@ -252,13 +256,13 @@ BYTE cargo_find(type, item)
 BYTE type, item;
 {
 	cargo_rewind();
-	while (cargo_cursor < cargo_end && *(BYTE *) cargo_cursor < type)
+	while (cargo_cursor < cargo_end && CUR->type < type)
 		cargo_skip_cur();
 	if (cargo_cursor >= cargo_end)
 		return 0;
-	while (cargo_cursor < cargo_end && *((BYTE *) cargo_cursor + 1) < item && *(BYTE *) cargo_cursor == type)
+	while (cargo_cursor < cargo_end && CUR->item < item && CUR->type == type)
 		cargo_skip_cur();
-	if (!(cargo_cursor < cargo_end && *(BYTE *) cargo_cursor == type && *((BYTE *) cargo_cursor + 1) <= item))
+	if (!(cargo_cursor < cargo_end && CUR->type == type && CUR->item <= item))
 		return 0;
 	return -1;
 }
@@ -330,29 +334,29 @@ WORD qty;
 		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
 			return 0;
 		memmove_src2dest(cargo_cursor, cargo_record_end(type), (cargo_end - cargo_cursor) * 2);
-		*(BYTE *) cargo_cursor = type;
-		*((BYTE *) cargo_cursor + 1) = item;
+		CUR->type = type;
+		CUR->item = item;
 		switch (cargo_cur_type()) {
 		case OBJ_MINERAL:
 			vol = qty;
-			cargo_cursor[1] = qty;
+			CURS->cs_amount = qty;
 			break;
 		case OBJ_ARTIFACT:
 			vol = artifact_attr(item, 1);
 			break;
 		case OBJ_MESSAGE:
-			cargo_cursor[1] = qty;
+			CURS->cs_amount = qty;
 			break;
 		case OBJ_SPECIMEN:
 			vol = qty;
-			cargo_cursor[7] = qty;
+			CUR->cc_volume = qty;
 			break;
 		}
 		cargo_end += n;
 		cargo_inv[cargo_cur][1] += n;
 	} else {
 		if (type == OBJ_MINERAL)
-			cargo_cursor[1] += vol = qty;
+			CURS->cs_amount += vol = qty;
 	}
 	cargo_inv[cargo_cur][2] += vol;
 	return -1;
@@ -402,7 +406,7 @@ BYTE *cargo_cur_name()
 	case OBJ_ARTIFACT:
 		return artifact_name(cargo_cur_item());
 	case OBJ_MESSAGE:
-		date_decode(cargo_cursor[1], &year, &month, &day);
+		date_decode(CURS->cs_amount, &year, &month, &day);
 		sprintf(cargo_datebuf, "%02d-%02d-%2d", day, month, year);
 		return cargo_datebuf;
 	case OBJ_BIODATA:

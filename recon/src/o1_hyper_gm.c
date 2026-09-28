@@ -38,9 +38,9 @@ BYTE hyper_gm_is_loaded()
 VOID hyper_gm_init()
 {
 	hy_stars = arena_alloc(4568, "GMInit");
-	hy_neb = (struct nebula *) ((BYTE *) hy_stars + 3240);
-	hy_flux = (struct flux *) ((BYTE *) hy_neb + 280);
-	hyper_planets = (BYTE *) hy_flux + 256;
+	hy_neb = (struct nebula *) (hy_stars + NSTARS);
+	hy_flux = (struct flux *) (hy_neb + NNEBULAE);
+	hyper_planets = (BYTE *) (hy_flux + NFLUX);
 	fileproc('B', "galaxy.dat", 0, hyper_gm_read_cb);
 	arenaflag[0] = -1;
 }
@@ -65,7 +65,7 @@ WORD *pi;
 BYTE hyper_star_iter_valid(ps)
 struct star **ps;
 {
-	return (*ps < hy_stars + 270) ? 1 : 0;
+	return (*ps < hy_stars + NSTARS) ? 1 : 0;
 }
 
 VOID hyper_star_next_planet(ps, pp, pn, pi)
@@ -82,7 +82,7 @@ WORD *pi;
 			return;
 		}
 	}
-	if (++*ps < hy_stars + 270) {
+	if (++*ps < hy_stars + NSTARS) {
 		*pi = 0;
 		hyper_star_next_planet(ps, pp, pn, pi);
 	}
@@ -94,7 +94,7 @@ BYTE **pp;
 WORD *pn;
 WORD *pi;
 {
-	if (++*ps < hy_stars + 270)
+	if (++*ps < hy_stars + NSTARS)
 		;
 	*pi = 0;
 }

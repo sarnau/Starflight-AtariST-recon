@@ -63,7 +63,7 @@ BYTE flag;
 
 	fillrec(AT(13), AT(17), AT(79), AT(155), CLR_BLACK);
 	setclip(AT(13), AT(17), AT(79), AT(155));
-	for (i = 0, p = hy_flux; i < 64; i++, p++) {
+	for (i = 0, p = hy_flux; i < NFLUX; i++, p++) {
 		if (!game_state_bit_test(GS_FLUXGATES, i))
 			continue;
 		y1 = p->fx_y1;
@@ -83,7 +83,7 @@ BYTE flag;
 	q = hy_stars;
 	for (n = 0; q->st_y < vy; n++, q++)
 		;
-	for (k = n; k < 270 && q->st_y < vy + 68; k++, q++)
+	for (k = n; k < NSTARS && q->st_y < vy + 68; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
@@ -102,9 +102,9 @@ BYTE flag;
 		for (n = 0; r->nb_y + 10 < vy; n++, r++)
 			;
 	if (vy == 157)
-		k = 70;
+		k = NNEBULAE;
 	else
-		for (k = n; k < 70 && (WORD) r->nb_y - 10 < (WORD) vy + 68; k++, r++)
+		for (k = n; k < NNEBULAE && (WORD) r->nb_y - 10 < (WORD) vy + 68; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;

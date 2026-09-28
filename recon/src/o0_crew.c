@@ -30,7 +30,7 @@ VOID crew_show_assignments()
 	BYTE *name;
 
 	for (i = 0; i < 6; i++) {
-		rec = *(WORD *) &gsdata[i + i + GS_POSTS];
+		rec = POST_CREW_AT(i + i);
 		if (rec >= 0) {
 			name = game_state_ptr(rec + GS_CREW);
 			prntat(i * 6 + AT_MID(-36), AT_MID(16), TX_INVERSE, "%s%( %)", name, 14 - strlen(name));
@@ -44,7 +44,7 @@ WORD item;
 	WORD k;
 
 	k = DLGet(0, 0x24) - 1;
-	k = *(WORD *) &gsdata[k + k + GS_POSTS];
+	k = POST_CREW_AT(k + k);
 	if (k >= 0) {
 		pers_cur = k / CR_SIZE;
 		pers_show_record(0);
@@ -69,7 +69,7 @@ WORD crew_assignment_screen()
 
 	screen_title("Crew Assignment");
 	pers_tall = 0;
-	pers_cur = *(WORD *) &gsdata[GS_POSTS] / CR_SIZE;
+	pers_cur = POST_CREW(POST_CAPTAIN) / CR_SIZE;
 	if (pers_cur < 0)
 		pers_cur = 0;
 	pers_draw_frame();

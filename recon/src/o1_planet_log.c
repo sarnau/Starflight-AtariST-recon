@@ -32,7 +32,7 @@ WORD y, x, c;
 {
 	WORD j, i;
 	BYTE *p8;
-	UBYTE *star;
+	struct star *star;
 	WORD w, orb;
 	struct plog *log;
 
@@ -48,7 +48,7 @@ WORD y, x, c;
 	x = gal_x;
 	y = gal_y;
 	for (hyper_star_iter_first(&star, &p8, &w, &orb);
-	    hyper_star_iter_valid(&star, &p8, &w, &orb) && (*star != y || star[1] != x || orb != c);
+	    hyper_star_iter_valid(&star, &p8, &w, &orb) && (star->st_y != y || star->st_x != x || orb != c);
 	    j++, hyper_star_next_planet(&star, &p8, &w, &orb))
 		;
 	return j;

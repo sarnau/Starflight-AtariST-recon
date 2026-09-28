@@ -656,7 +656,7 @@ WORD comm_init_player()
 	player_mood = MOOD_NONE;
 	strcpy(comm_captain_name, game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < 6; i++)
-		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + GS_POSTS] + CREW_RACE];
+		crew_races |= 1 << gsdata[POST_CREW_AT(i + i) + CREW_RACE];
 	strcpy(comm_ship_name, game_state_ptr(GS_SHIPNAME));
 	if (!(player_rec = comm_load_phrases(COMM_OFFICER, &commmem))) {
 		Error("initpcomm returning FALSE");

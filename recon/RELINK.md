@@ -819,6 +819,25 @@ Every module's assembly is identical (renamed symbols with `--as`). Before apply
 against the names already in its function, because a swap of two locals does not show in the assembly. The relink is
 IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
 
+**The magic numbers and raw game-state accesses named (done).** Every rewrite below compiles to the same assembly:
+- **Encounter groups:** the three groups of encounter types are named in enc.h: `ET_HYPER` (0..26), `ET_SYSTEM` (27..38),
+  `ET_FIXED` (39..50) and `ET_END`. Their first instances are `EI_SYSTEM` (177) and `EI_FIXED` (306), and
+  `enc_move_and_detect`'s modes are `ENC_MOVE_HYPER` / `ENC_MOVE_SYSTEM`. `(struct encinst *) ((BYTE *) encinst + 0x2c4)` is
+  plain `encinst + EI_SYSTEM`.
+- **Galaxy tables:** `NSTARS` (270), `NNEBULAE` (70) and `NFLUX` (64) replace the bare counts. `hyper_gm_init` places the
+  tables by element count (`hy_stars + NSTARS` ...), not by byte offsets.
+- **Star iterators:** the callers of the star iterator hold a `struct star *` and read `st_y` / `st_x`, not `rec[0]` /
+  `rec[1]`.
+- **Crew records:** `*(WORD *) &gsdata[i * 2 + GS_POSTS]`, the crew record offset of the officer at post `i`, is
+  `POST_CREW(i)`, and `POST_CREW_AT(off)` covers the byte-offset forms (`i + GS_POSTS`, `i + i + GS_POSTS`). Every other
+  WORD read of the block uses `GSW()`. The doctor's `heal_target * 2 + (GS_POSTS - 2)` stays spelled out, because
+  `POST_CREW(heal_target - 1)` compiles differently.
+- **Cargo cursor:** the record under the cursor is read through `CUR` (`struct crec`) and `CURS` (the new 4-byte
+  `struct cshort`: a mineral's amount, a message's day), not through `cargo_cursor[1]` / `[5]` / `[7]` and byte casts.
+
+Checks: every module's assembly is identical, the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0
+mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -43,7 +43,7 @@ WORD bank_screen()
 			amt = -amt;
 		} else
 			sign = '+';
-		date_decode(*(WORD *) &gsdata[off + GS_TRANS + 2], &y, &m, &d);
+		date_decode(GSW(off + GS_TRANS + TR_DATE), &y, &m, &d);
 		prntat(i * 6 + AT_MID(-26), AT_MID(-76), TX_INVERSE, "%02d-%02d-%4d %s%7l%c", d, m, y, banktype[gsdata[off + GS_TRANS]], amt, sign);
 	}
 	prntat(AT_MID(28), AT_MID(-44), TX_INVERSE, "( Interest Rate: %2d%% )", 12);

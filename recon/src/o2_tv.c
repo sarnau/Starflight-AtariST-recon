@@ -685,14 +685,14 @@ WORD crew_get_vitality_slot(i)
 WORD i;
 {
 	i *= 2;
-	return gsdata[*(WORD *) &gsdata[i + GS_POSTS] + CREW_VITALITY];
+	return gsdata[POST_CREW_AT(i) + CREW_VITALITY];
 }
 
 BYTE *crew_get_name_slot(i)
 WORD i;
 {
 	i *= 2;
-	return game_state_ptr(*(WORD *) &gsdata[i + GS_POSTS] + CREW_NAME);
+	return game_state_ptr(POST_CREW_AT(i) + CREW_NAME);
 }
 
 VOID crew_draw_vitality_panel()

@@ -59,22 +59,22 @@ WORD starclassget()
 VOID sysload()
 {
 	BYTE *planet;
-	UBYTE *rec;
+	struct star *star;
 	WORD sy, sx, e, n, key;
 
 	sy = gal_y;
 	sx = gal_x;
-	for (hyper_star_iter_first(&rec, &planet, &e, &n); hyper_star_iter_valid(&rec, &planet, &e, &n) && (rec[0] != sy || rec[1] != sx); hyper_star_iter_next(&rec, &planet, &e, &n))
+	for (hyper_star_iter_first(&star, &planet, &e, &n); hyper_star_iter_valid(&star, &planet, &e, &n) && (star->st_y != sy || star->st_x != sx); hyper_star_iter_next(&star, &planet, &e, &n))
 		;
-	starclass = hyper_star_class(rec);
+	starclass = hyper_star_class(star);
 	if (in_nebula)
 		skycolor_var = CLR_LTGREEN;
 	else
 		skycolor_var = CLR_BLACK;
 	memset(planets, 0x10, 0);
 	if (n < 1)
-		hyper_star_next_planet(&rec, &planet, &e, &n);
-	for (; hyper_star_iter_valid(&rec, &planet, &e, &n) && rec[0] == sy && rec[1] == sx; hyper_star_next_planet(&rec, &planet, &e, &n))
+		hyper_star_next_planet(&star, &planet, &e, &n);
+	for (; hyper_star_iter_valid(&star, &planet, &e, &n) && star->st_y == sy && star->st_x == sx; hyper_star_next_planet(&star, &planet, &e, &n))
 		planets[n - 1] = sys_planet_color(planet);
 	key = (sy << 8) + sx;
 	if (key == oblit_pos1)
@@ -209,7 +209,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_y, gal_x, shipy * 8 / 1575, shipx * 8 / 3240, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_y, gal_x, shipy * 8 / 1575, shipx * 8 / 3240, ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);

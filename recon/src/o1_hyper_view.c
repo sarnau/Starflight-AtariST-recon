@@ -136,7 +136,7 @@ BYTE all, unused, flip;
 {
 	hyper_local_view(all, flip);
 	if ((BYTE) hour_changed()) {
-		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, 0, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, ENC_MOVE_HYPER, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
 			enc_begin();
 			bridge_refresh_panel_and_menu(-1);
@@ -352,14 +352,14 @@ WORD r0, c0, r1, c1, oy, ox;
 	if (r0 <= 10)
 		n = 0;
 	else
-		for (n = 0; n < 70 && r->nb_y + 10 <= r0; n++, r++)
+		for (n = 0; n < NNEBULAE && r->nb_y + 10 <= r0; n++, r++)
 			;
-	if (n == 70)
+	if (n == NNEBULAE)
 		return;
 	if (r1 >= 209)
-		k = 70;
+		k = NNEBULAE;
 	else
-		for (k = n; k < 70 && (WORD) r->nb_y - 10 <= r1; k++, r++)
+		for (k = n; k < NNEBULAE && (WORD) r->nb_y - 10 <= r1; k++, r++)
 			;
 	mainview_clip();
 	i = n;
@@ -388,11 +388,11 @@ WORD r0, c0, r1, c1, oy, ox;
 	register WORD i, k, m;
 
 	q = hy_stars;
-	for (i = 0; i < 270 && q->st_y < r0; i++, q++)
+	for (i = 0; i < NSTARS && q->st_y < r0; i++, q++)
 		;
-	if (i == 270)
+	if (i == NSTARS)
 		return;
-	for (k = i; k < 270 && q->st_y <= r1; k++, q++)
+	for (k = i; k < NSTARS && q->st_y <= r1; k++, q++)
 		;
 	mainview_clip();
 	m = i;
@@ -424,11 +424,11 @@ WORD r0, c0, r1, c1, oy, ox;
 	register WORD i, n, k;
 
 	p = hy_flux;
-	for (i = 0; i < 64 && p->fx_y1 < r0; i++, p++)
+	for (i = 0; i < NFLUX && p->fx_y1 < r0; i++, p++)
 		;
-	if (i == 64)
+	if (i == NFLUX)
 		return;
-	for (n = i; n < 64 && p->fx_y1 <= r1; n++, p++)
+	for (n = i; n < NFLUX && p->fx_y1 <= r1; n++, p++)
 		;
 	k = i;
 	p = hy_flux + i;
@@ -477,14 +477,14 @@ WORD hyper_in_nebula()
 	if (hy_cy <= 10)
 		n = 0;
 	else
-		for (n = 0; n < 70 && r->nb_y + 10 < hy_cy; n++, r++)
+		for (n = 0; n < NNEBULAE && r->nb_y + 10 < hy_cy; n++, r++)
 			;
-	if (n == 70)
+	if (n == NNEBULAE)
 		return 0;
 	if (hy_cy >= 209)
-		k = 70;
+		k = NNEBULAE;
 	else
-		for (k = n; k < 70 && (WORD) r->nb_y - 10 <= (WORD) hy_cy; k++, r++)
+		for (k = n; k < NNEBULAE && (WORD) r->nb_y - 10 <= (WORD) hy_cy; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;
@@ -529,11 +529,11 @@ BYTE hyper_star_reached()
 	register struct star *q;
 
 	q = hy_stars;
-	for (n = 0; n < 270 && q->st_y + 1 <= hy_cy; n++, q++)
+	for (n = 0; n < NSTARS && q->st_y + 1 <= hy_cy; n++, q++)
 		;
-	if (n == 270)
+	if (n == NSTARS)
 		return 0;
-	for (k = n; k < 270 && q->st_y - 1 <= hy_cy; k++, q++)
+	for (k = n; k < NSTARS && q->st_y - 1 <= hy_cy; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
@@ -557,15 +557,15 @@ BYTE hyper_flux_entered()
 	LONG dy, dx;
 
 	p = hy_flux;
-	for (n = 0; n < 64 && p->fx_y1 + 1 <= hy_cy; n++, p++)
+	for (n = 0; n < NFLUX && p->fx_y1 + 1 <= hy_cy; n++, p++)
 		;
-	if (n == 64)
+	if (n == NFLUX)
 		return 0;
-	for (k = n; k < 64 && p->fx_y1 - 1 <= hy_cy; k++, p++)
+	for (k = n; k < NFLUX && p->fx_y1 - 1 <= hy_cy; k++, p++)
 		;
 	i = n;
 	p = hy_flux + n;
-	for (; i < 64; i++, p++) {
+	for (; i < NFLUX; i++, p++) {
 		if (p->fx_x1 + 1 <= hy_cx)
 			continue;
 		if ((WORD) p->fx_x1 - 1 > (WORD) hy_cx)

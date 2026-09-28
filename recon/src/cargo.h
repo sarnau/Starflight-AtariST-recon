@@ -54,6 +54,13 @@ extern WORD cargo_hilrow;	/* D:105A row of the highlighted item (0 = none) */
 extern WORD cargo_scroll;	/* D:1058 index of the first visible row */
 extern BYTE cargo_onepage;		/* D:1056 every row fits on the page: the scroll buttons are disabled */
 
+/* the 4-byte records: 1 mineral, 3 message */
+struct cshort {
+	BYTE type;		/* +0x00 */
+	BYTE item;		/* +0x01 */
+	WORD cs_amount;		/* +0x02 mineral: the amount (its volume); message: the day it was found */
+};
+
 /* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a creature) */
 struct crec {
 	BYTE type;		/* +0x00 */

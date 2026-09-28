@@ -159,7 +159,7 @@ WORD bridge_get_panel_list_kind()
 BYTE *bridge_crew_name(slot)
 WORD slot;
 {
-	return game_state_ptr(*(WORD *) &gsdata[slot * 2 + GS_POSTS] + CREW_NAME);
+	return game_state_ptr(POST_CREW(slot) + CREW_NAME);
 }
 
 BYTE *bridge_ship_name()
@@ -290,7 +290,7 @@ VOID bridge_planet_destroyed_event()
 		break;
 	}
 	n = 0;
-	while (*(WORD *) &gsdata[n * 2 + GS_OBLITERATED])
+	while (GSW(n * 2 + GS_OBLITERATED))
 		n++;
 	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_y << 8) + gal_x);
 	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
@@ -500,7 +500,7 @@ VOID bridge_cmd_bridge()
  * Original: STARFLT.AGO hunk 0, C:0x8F44..0x9376 (1074 bytes, 15 functions).  Starflight game code.
  *
  *   C:08F44  bridge_get_sensor_target / 08F52 bridge_set_sensor_target
- *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill = gsdata[post word + 0x31]]
+ *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill = gsdata[POST_CREW(POST_SCIENCE) + CREW_SCIENCE]]
  *   C:08FBA  bridge_cmd_sensors / 0902A bridge_cmd_analysis / 09060 bridge_cmd_status (a switch whose cases are all empty)
  *   C:090C6  bridge_cmd_leave_orbit / 09102 bridge_cmd_starmap / 09110 bridge_show_starmap
  *   C:0914A  bridge_log_clear_panel, 09184 bridge_cmd_ships_log (bsr.b to the former: same module), 091FE bridge_log_exit,

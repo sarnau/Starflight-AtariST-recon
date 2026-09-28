@@ -128,6 +128,10 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define POST_COMM	4
 #define POST_DOCTOR	5
 
+/* the crew record offset of the officer at post i (post_slot[i], read through the block) */
+#define POST_CREW(i)	GSW((i) * 2 + GS_POSTS)
+#define POST_CREW_AT(off)	GSW((off) + GS_POSTS)	/* the same by the post's byte offset (post * 2) */
+
 /* a crew record (CR_SIZE bytes) */
 #define CR_NAME		0x00		/* 15 bytes */
 #define CR_SCIENCE	0x0f		/* the five skills */

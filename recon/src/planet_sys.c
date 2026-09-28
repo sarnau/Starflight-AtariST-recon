@@ -345,23 +345,24 @@ extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
 
 VOID sys_locate_current_star()
 {
-	UBYTE *pb, *pa;
+	UBYTE *planet;
+	struct star *star;
 	WORD y, x, orb;
 
 	y = gal_y;
 	x = gal_x;
 	orb = planet_orbit;
-	for (hyper_star_iter_first(&pa, &pb, &cur_planet_num, &cur_planet_orbit);
-	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && (pa[0] != y || pa[1] != x);
-	    hyper_star_iter_next(&pa, &pb, &cur_planet_num, &cur_planet_orbit))
+	for (hyper_star_iter_first(&star, &planet, &cur_planet_num, &cur_planet_orbit);
+	    hyper_star_iter_valid(&star, &planet, &cur_planet_num, &cur_planet_orbit) && (star->st_y != y || star->st_x != x);
+	    hyper_star_iter_next(&star, &planet, &cur_planet_num, &cur_planet_orbit))
 		;
 	if (cur_planet_orbit < 1)
-		hyper_star_next_planet(&pa, &pb, &cur_planet_num, &cur_planet_orbit);
-	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && pa[0] == y && pa[1] == x && cur_planet_orbit != orb;
-	    hyper_star_next_planet(&pa, &pb, &cur_planet_num, &cur_planet_orbit))
+		hyper_star_next_planet(&star, &planet, &cur_planet_num, &cur_planet_orbit);
+	for (; hyper_star_iter_valid(&star, &planet, &cur_planet_num, &cur_planet_orbit) && star->st_y == y && star->st_x == x && cur_planet_orbit != orb;
+	    hyper_star_next_planet(&star, &planet, &cur_planet_num, &cur_planet_orbit))
 		;
-	memmove_src2dest(pb, curplanet_rec, 12);
-	memmove_src2dest(pa, curstar_rec, 12);
+	memmove_src2dest(planet, curplanet_rec, 12);
+	memmove_src2dest(star, curstar_rec, 12);
 }
 
 /*
@@ -385,15 +386,15 @@ UBYTE skill, station;
 {
 	switch (skill) {
 	case 1:
-		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_SCIENCE];
+		return gsdata[POST_CREW_AT(station) + CREW_SCIENCE];
 	case 2:
-		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_NAVIGATION];
+		return gsdata[POST_CREW_AT(station) + CREW_NAVIGATION];
 	case 3:
-		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_ENGINEERING];
+		return gsdata[POST_CREW_AT(station) + CREW_ENGINEERING];
 	case 4:
-		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_COMMUNICATION];
+		return gsdata[POST_CREW_AT(station) + CREW_COMMUNICATION];
 	case 5:
-		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_MEDICINE];
+		return gsdata[POST_CREW_AT(station) + CREW_MEDICINE];
 	default:
 		Error("Invalid skill in heal-ov.c");
 	}
@@ -412,7 +413,7 @@ BYTE *pstation;
 	found = 0;
 	*pstation = 0;
 	for (i = 0; i <= 5; i++) {
-		if (gsdata[*(WORD *) &gsdata[off + GS_POSTS] + CREW_VITALITY] > 0) {
+		if (gsdata[POST_CREW_AT(off) + CREW_VITALITY] > 0) {
 			sk = crew_get_skill(skill, off);
 			if (sk >= best) {
 				found = -1;
@@ -430,15 +431,15 @@ BYTE a, b;
 {
 	tw_reset_line_count();
 	tw_printf("%s has been replaced by %s.\n",
-	    game_state_ptr(*(WORD *) &gsdata[a + GS_POSTS] + CREW_NAME),
-	    game_state_ptr(*(WORD *) &gsdata[b + GS_POSTS] + CREW_NAME));
+	    game_state_ptr(POST_CREW_AT(a) + CREW_NAME),
+	    game_state_ptr(POST_CREW_AT(b) + CREW_NAME));
 }
 
 VOID crew_replace_officer(a, b)
 BYTE a, b;
 {
 	crew_announce_replacement(a, b);
-	game_state_set_word(a + GS_POSTS, *(WORD *) &gsdata[b + GS_POSTS]);
+	game_state_set_word(a + GS_POSTS, POST_CREW_AT(b));
 	if (gs_sub == BM_LANDED)
 		crew_draw_vitality_panel();
 }
@@ -451,7 +452,7 @@ BYTE crew_fill_vacant_posts()
 	flag = 0;
 	off = 2;
 	for (skill = 1; skill <= 5; skill++) {
-		if (gsdata[*(WORD *) &gsdata[off + GS_POSTS] + CREW_VITALITY] <= 0) {
+		if (gsdata[POST_CREW_AT(off) + CREW_VITALITY] <= 0) {
 			if (crew_find_best(skill, &station))
 				crew_replace_officer(off, station);
 			else

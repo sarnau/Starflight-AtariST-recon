@@ -200,8 +200,8 @@ WORD who;
 	WORD health;
 
 	tw_clear();
-	health = gsdata[*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_VITALITY];
-	tw_printf("%s ", game_state_ptr(*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_NAME));
+	health = gsdata[POST_CREW(who) + CREW_VITALITY];
+	tw_printf("%s ", game_state_ptr(POST_CREW(who) + CREW_NAME));
 	if (health < 100 && health > 0)
 		tw_printf("is injured, ");
 	if (health == 100)
@@ -434,9 +434,10 @@ VOID ship_repair_tick()
  * o1_ship_d: the HEAL panel: crew health bars, starting a treatment, the healing tick.
  *
  * Original: O01.OVL (unit O1), 0x3A30..0x3FE4.  Strings inline in the code (no +Q).
- * gs = D:A1CC (the ship's game-state record): the word at gs[0x248 + 2*n] is the offset of crew member n's record (name at
- * +0x22, health byte at +0x36); heal_target (D:5216) = crew member being treated + 1 (0 none), so the crew word of the
- * target is gs[0x246 + 2*heal_target].  The doctor's skill byte is gs[doctor_off + 0x35].
+ * POST_CREW(n) is the crew record offset of the officer at post n (the name at + CREW_NAME, the vitality at
+ * + CREW_VITALITY); heal_target (D:5216) is the post being treated + 1 (0 none), so the code reads its record as
+ * GSW(heal_target * 2 + (GS_POSTS - 2)): POST_CREW(heal_target - 1) would compile differently.  The doctor's skill is
+ * at + CREW_MEDICINE.
  *
  *   O1:3A30  ship_heal_screen   the HEAL panel: six health bars, redrawn at most every 0x48 ticks
  *   O1:3C4C  ship_heal_begin    start treating the selected crew member
@@ -466,12 +467,12 @@ VOID ship_heal_screen()
 	txtprnt("HEAL");
 	txtfgbg(0, 1);
 	for (i = 0; i <= 5; i++) {
-		if (gsdata[*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY]) {
+		if (gsdata[POST_CREW(i) + CREW_VITALITY]) {
 			if (ui_get_list_sel() - 1 == i)
 				col = -1;
 			else
 				col = -2;
-			name = game_state_ptr(*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_NAME);
+			name = game_state_ptr(POST_CREW(i) + CREW_NAME);
 			if (strlen(name) <= 9)
 				prntat(i * 4 + AT(12), AT_MID(40) - strlen(name) * 4, col, "%s:", name);
 			else {
@@ -480,7 +481,7 @@ VOID ship_heal_screen()
 				buf[9] = 0;
 				prntat(i * 4 + AT(12), AT_MID(4), col, "%s:", buf);
 			}
-			eff = gsdata[*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY];
+			eff = gsdata[POST_CREW(i) + CREW_VITALITY];
 			if (eff == 100)
 				col = 5;
 			else if (eff >= 50)
@@ -507,8 +508,8 @@ VOID ship_heal_begin()
 	}
 	tw_clear();
 	who = ui_get_list_sel() - 1;
-	health = gsdata[*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_VITALITY];
-	name = game_state_ptr(*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_NAME);
+	health = gsdata[POST_CREW(who) + CREW_VITALITY];
+	name = game_state_ptr(POST_CREW(who) + CREW_NAME);
 	if (health >= 100) {
 		tw_printf("%s is not injured\n", name);
 		return;
@@ -517,7 +518,7 @@ VOID ship_heal_begin()
 		tw_printf("%s is dead\n", name);
 		return;
 	}
-	if (*(WORD *) &gsdata[heal_target * 2 + (GS_POSTS - 2)] == *(WORD *) &gsdata[who * 2 + GS_POSTS])
+	if (GSW(heal_target * 2 + (GS_POSTS - 2)) == POST_CREW(who))
 		tw_printf("Already treating %s. \n", name);
 	else if (health < 100) {
 		tw_printf("Beginning treatment of %s\n", name);
@@ -534,8 +535,8 @@ VOID ship_heal_tick()
 	amt = gsdata[doctor_off + CREW_MEDICINE];
 	amt = (amt + 0x19) * 2 / 50;
 	if (heal_target) {
-		off = *(WORD *) &gsdata[heal_target * 2 + (GS_POSTS - 2)] + CREW_VITALITY;
-		name = game_state_ptr(*(WORD *) &gsdata[heal_target * 2 + (GS_POSTS - 2)] + CREW_NAME);
+		off = GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_VITALITY;
+		name = game_state_ptr(GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_NAME);
 		if (gsdata[off]) {
 			gsdata[off] = gsdata[off] + amt;
 			tw_printf("Healing %s\n", name);
@@ -550,16 +551,16 @@ VOID ship_heal_tick()
 	for (i = 0; i <= 5; i++) {
 		if (heal_target - 1 == i)
 			continue;
-		for (j = 0; j < i && *(WORD *) &gsdata[i + i + GS_POSTS] != *(WORD *) &gsdata[j + j + GS_POSTS]; j++)
+		for (j = 0; j < i && POST_CREW_AT(i + i) != POST_CREW_AT(j + j); j++)
 			;
 		if (j < i)
 			continue;
-		off = *(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY;
+		off = POST_CREW(i) + CREW_VITALITY;
 		if (gsdata[off] > 0 && gsdata[off] < 100) {
 			gsdata[off] = gsdata[off] + amt;
 			if (gsdata[off] >= 100) {
 				gsdata[off] = 100;
-				name = game_state_ptr(*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_NAME);
+				name = game_state_ptr(POST_CREW(i) + CREW_NAME);
 				tw_printf("%s is healed\n", name);
 			}
 		}

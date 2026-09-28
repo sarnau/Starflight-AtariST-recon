@@ -55,7 +55,7 @@ WORD dock_docking_bay_screen()
 	}
 	w = GS_POSTS;
 	do {
-		if (*(WORD *) &gsdata[w] < 0) {
+		if (GSW(w) < 0) {
 			dock_report_requirement(1, 1);
 			return 8;
 		}

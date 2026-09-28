@@ -16,6 +16,10 @@ struct flux {
 	UBYTE fx_y1, fx_x1;	/* first end */
 	UBYTE fx_y2, fx_x2;	/* second end */
 };
+#define NSTARS		270		/* star records (hy_stars) */
+#define NNEBULAE	70		/* nebula records (hy_neb) */
+#define NFLUX		64		/* flux gate records (hy_flux) */
+
 extern struct star *hy_stars;	/* D:D35C star records, sorted by y */
 extern struct nebula *hy_neb;	/* D:D360 nebula records, sorted by y */
 extern struct flux *hy_flux;	/* D:D364 flux gate records (64) */

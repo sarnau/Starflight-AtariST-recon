@@ -14,6 +14,7 @@
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+#include "race.h"
 
 extern BYTE enc_spawn_ships();
 extern WORD cm_talkative(), cm_random_mood();
@@ -35,7 +36,7 @@ VOID cm_announce()
 		flag = 1;
 	else
 		flag = 0;
-	if (comm_aliens_shielded && !comm_alien_shields_raised && mood != 2 && !flag && comm_race_id != 6) {
+	if (comm_aliens_shielded && !comm_alien_shields_raised && mood != 2 && !flag && comm_race_id != COMM_SPEMIN) {
 		comm_alien_shields_raised = -1;
 		ev = 1;
 	} else if (comm_alien_shields_raised && (mood == 2 || flag)) {

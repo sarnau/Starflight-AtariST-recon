@@ -196,7 +196,7 @@ BYTE creature_attack_hit_test()
 
 	r = rand(100);
 	cargo_select(2);
-	if (cargo_hold_amount(2, 5))
+	if (cargo_hold_amount(OBJ_ARTIFACT, 5))
 		r = r * 10;
 	return ((WORD) (cursp->sp_aggression + cursp->sp_intelligence) >> 1) > r;
 }

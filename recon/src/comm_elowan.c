@@ -65,7 +65,7 @@ WORD reply;
 		} else {
 			comm_state = 3;
 			idx = 1;
-			cargo_add(1, 6, min(150, cargo_free_space()));
+			cargo_add(OBJ_MINERAL, 6, min(150, cargo_free_space()));
 			bridge_draw_status_values(-1);
 		}
 		comm_print_speaker_header(1);

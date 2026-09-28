@@ -121,7 +121,7 @@ VOID cargo_unload_tv_to_ship()
 		cat = cargo_cur_type();
 		sub = cargo_cur_item();
 		qty = cargo_cur_volume();
-		if (cat == 9 || cat == 8) {
+		if (cat == OBJ_SPECIMEN || cat == OBJ_BIODATA) {
 			cargo_move_record(2, 0, cat, sub);
 			continue;
 		}
@@ -1035,17 +1035,17 @@ VOID cargo_transfer_specimens()
 	WORD n;
 
 	cargo_select(0);
-	if (cargo_hold_amount(2, 3)) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, 3)) {
 		n = cargo_cur_volume();
 		cargo_remove_cur();
 		cargo_select(2);
-		cargo_add(2, 3, n);
+		cargo_add(OBJ_ARTIFACT, 3, n);
 	}
 	cargo_select(0);
-	if (cargo_hold_amount(2, 5)) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, 5)) {
 		n = cargo_cur_volume();
 		cargo_remove_cur();
 		cargo_select(2);
-		cargo_add(2, 5, n);
+		cargo_add(OBJ_ARTIFACT, 5, n);
 	}
 }

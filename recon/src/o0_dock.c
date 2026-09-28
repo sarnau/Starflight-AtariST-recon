@@ -68,7 +68,7 @@ WORD dock_docking_bay_screen()
 		dock_report_requirement(2, 3);
 		return 8;
 	}
-	if (cargo_hold_amount(1, 6) == 0) {
+	if (cargo_hold_amount(OBJ_MINERAL, 6) == 0) {
 		dock_report_requirement(3, 4);
 		return 8;
 	}

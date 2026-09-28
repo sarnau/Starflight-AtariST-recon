@@ -129,17 +129,17 @@ BYTE cargo_cur_type()
 BYTE *cargo_type_name()
 {
 	switch (cargo_cur_type()) {
-	case 1:
+	case OBJ_MINERAL:
 		return "Mineral";
-	case 2:
+	case OBJ_ARTIFACT:
 		return "Artifact";
-	case 3:
+	case OBJ_MESSAGE:
 		return "Message";
-	case 8:
+	case OBJ_BIODATA:
 		return "Bio_Data";
-	case 9:
+	case OBJ_SPECIMEN:
 		return "Specimen";
-	case 6:
+	case OBJ_CREATURE:
 		return "Creature";
 	}
 }
@@ -152,11 +152,11 @@ BYTE cargo_cur_item()
 WORD cargo_cur_shape()
 {
 	switch (cargo_cur_type()) {
-	case 6:
+	case OBJ_CREATURE:
 		return *((BYTE *) cargo_cursor + 12);
-	case 9:
+	case OBJ_SPECIMEN:
 		return *((BYTE *) cargo_cursor + 12);
-	case 8:
+	case OBJ_BIODATA:
 		return *((BYTE *) cargo_cursor + 12);
 	default:
 		return 0;
@@ -166,13 +166,13 @@ WORD cargo_cur_shape()
 WORD cargo_cur_volume()
 {
 	switch (cargo_cur_type()) {
-	case 1:
+	case OBJ_MINERAL:
 		return cargo_cursor[1];
-	case 6:
+	case OBJ_CREATURE:
 		return cargo_cursor[7];
-	case 9:
+	case OBJ_SPECIMEN:
 		return cargo_cursor[7];
-	case 2:
+	case OBJ_ARTIFACT:
 		return artifact_attr(cargo_cur_item(), 1);
 	default:
 		return 0;
@@ -182,15 +182,15 @@ WORD cargo_cur_volume()
 WORD cargo_cur_value()
 {
 	switch (cargo_cur_type()) {
-	case 1:
+	case OBJ_MINERAL:
 		return mineral_price(cargo_cur_item(), 0);
-	case 2:
+	case OBJ_ARTIFACT:
 		return artifact_attr(cargo_cur_item(), 2);
-	case 8:
+	case OBJ_BIODATA:
 		return cargo_cursor[5];
-	case 6:
+	case OBJ_CREATURE:
 		return cargo_cursor[5];
-	case 9:
+	case OBJ_SPECIMEN:
 		return cargo_cursor[5];
 	default:
 		return 0;
@@ -201,17 +201,17 @@ WORD *cargo_record_end(type)
 WORD type;
 {
 	switch (type) {
-	case 1:
+	case OBJ_MINERAL:
 		return cargo_cursor + 2;
-	case 2:
+	case OBJ_ARTIFACT:
 		return cargo_cursor + 1;
-	case 3:
+	case OBJ_MESSAGE:
 		return cargo_cursor + 2;
-	case 8:
+	case OBJ_BIODATA:
 		return cargo_cursor + 7;
-	case 9:
+	case OBJ_SPECIMEN:
 		return cargo_cursor + 8;
-	case 6:
+	case OBJ_CREATURE:
 		return cargo_cursor + 8;
 	}
 }
@@ -268,7 +268,7 @@ BYTE type, item;
 {
 	cargo_select(0);
 	if (cargo_find(type, item)) {
-		if (type == 1)
+		if (type == OBJ_MINERAL)
 			return cargo_cur_volume();
 		return -1;
 	}
@@ -322,10 +322,10 @@ WORD qty;
 {
 	WORD vol, n;
 
-	if (type == 1 && qty == 0 && cargo_cur != 1)
+	if (type == OBJ_MINERAL && qty == 0 && cargo_cur != 1)
 		return 0;
 	vol = 0;
-	if (!cargo_find(type, item) || (type != 1 && type != 3) || (type == 1 && cargo_get_no_merge())) {
+	if (!cargo_find(type, item) || (type != OBJ_MINERAL && type != OBJ_MESSAGE) || (type == OBJ_MINERAL && cargo_get_no_merge())) {
 		n = cargo_record_end(type) - cargo_cursor;
 		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
 			return 0;
@@ -333,17 +333,17 @@ WORD qty;
 		*(BYTE *) cargo_cursor = type;
 		*((BYTE *) cargo_cursor + 1) = item;
 		switch (cargo_cur_type()) {
-		case 1:
+		case OBJ_MINERAL:
 			vol = qty;
 			cargo_cursor[1] = qty;
 			break;
-		case 2:
+		case OBJ_ARTIFACT:
 			vol = artifact_attr(item, 1);
 			break;
-		case 3:
+		case OBJ_MESSAGE:
 			cargo_cursor[1] = qty;
 			break;
-		case 9:
+		case OBJ_SPECIMEN:
 			vol = qty;
 			cargo_cursor[7] = qty;
 			break;
@@ -351,7 +351,7 @@ WORD qty;
 		cargo_end += n;
 		cargo_inv[cargo_cur][1] += n;
 	} else {
-		if (type == 1)
+		if (type == OBJ_MINERAL)
 			cargo_cursor[1] += vol = qty;
 	}
 	cargo_inv[cargo_cur][2] += vol;
@@ -397,19 +397,19 @@ BYTE *cargo_cur_name()
 	WORD year, month, day;
 
 	switch (cargo_cur_type()) {
-	case 1:
+	case OBJ_MINERAL:
 		return mineral_name(cargo_cur_item());
-	case 2:
+	case OBJ_ARTIFACT:
 		return artifact_name(cargo_cur_item());
-	case 3:
+	case OBJ_MESSAGE:
 		date_decode(cargo_cursor[1], &year, &month, &day);
 		sprintf(cargo_datebuf, "%02d-%02d-%2d", day, month, year);
 		return cargo_datebuf;
-	case 8:
+	case OBJ_BIODATA:
 		return creature_type_name(cargo_cur_shape());
-	case 6:
+	case OBJ_CREATURE:
 		return creature_type_name(cargo_cur_shape());
-	case 9:
+	case OBJ_SPECIMEN:
 		return creature_type_name(cargo_cur_shape());
 	default:
 		return "Unknown";

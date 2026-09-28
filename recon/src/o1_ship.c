@@ -360,7 +360,7 @@ VOID ship_repair_begin()
 		if (item) {
 			nm = mineral_name(item);
 			tw_clear();
-			if (cargo_hold_amount(1, item) < need) {
+			if (cargo_hold_amount(OBJ_MINERAL, item) < need) {
 				tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
 				repair_target = 0;
 				return;
@@ -391,7 +391,7 @@ BYTE ship_repair_use_material()
 		}
 		nm = mineral_name(item);
 		tw_clear();
-		if (cargo_hold_amount(1, item) < need) {
+		if (cargo_hold_amount(OBJ_MINERAL, item) < need) {
 			tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
 			gsdata[repair_target * 2 + GS_REPAIR] = item;
 			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
@@ -405,7 +405,7 @@ BYTE ship_repair_use_material()
 			repair_target = 0;
 			return 0;
 		}
-		cargo_find(1, item);
+		cargo_find(OBJ_MINERAL, item);
 		cargo_remove_volume(need);
 		gsdata[repair_target * 2 + GS_REPAIR] = 0;
 		gsdata[repair_target * 2 + (GS_REPAIR + 1)] = 0;

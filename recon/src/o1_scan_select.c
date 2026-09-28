@@ -13,6 +13,8 @@
 #include "enc.h"
 #include "gfx.h"
 #include "txt.h"
+#include "planet.h"
+#include "race.h"
 
 extern WORD fuel_burn;			/* D:9DEC */
 extern WORD fuel_tenths;		/* D:4F34 */
@@ -38,30 +40,30 @@ VOID scan_select_target()
 		return;
 	}
 	switch (enc_get_race()) {
-	case 1:
-	case 2:
-	case 3:
-	case 4:
-	case 6:
-	case 7:
-	case 9:
-	case 10:
-	case 15:
+	case RACE_VELOXI:
+	case RACE_SPEMIN:
+	case RACE_THRYNN:
+	case RACE_ELOWAN:
+	case RACE_GAZURTOI:
+	case RACE_UHLEK:
+	case RACE_MYSTERIO:
+	case RACE_ENTERPRIZE:
+	case RACE_POLICE:
 		bio = scan_slot_bio_pct(slot);
 		val = scan_slot_energy_pct(slot);
 		break;
-	case 5:
-	case 8:
-	case 12:
+	case RACE_MECHAN:
+	case RACE_NOMAD:
+	case RACE_VPROBE:
 		bio = 0;
 		val = scan_slot_energy_pct(slot);
 		break;
-	case 11:
+	case RACE_MINSTREL:
 		bio = scan_slot_bio_pct(slot);
 		val = 0;
 		break;
-	case 13:
-	case 14:
+	case RACE_STARPORT:
+	case RACE_DERELICT:
 		bio = 0;
 		val = 0;
 		break;
@@ -94,9 +96,9 @@ WORD n;
 		units = fuel_tenths / 10;
 		fuel_tenths = fuel_tenths % 10;
 		cargo_select(0);
-		if (cargo_hold_amount(1, 6) >= units)
-			cargo_add(1, 6, -units);
-		else if (cargo_hold_amount(1, 6))
+		if (cargo_hold_amount(OBJ_MINERAL, 6) >= units)
+			cargo_add(OBJ_MINERAL, 6, -units);
+		else if (cargo_hold_amount(OBJ_MINERAL, 6))
 			cargo_remove_cur();
 	}
 }

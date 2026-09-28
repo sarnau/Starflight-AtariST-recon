@@ -252,26 +252,26 @@ BYTE hilite, place, pane;
 	case 2:
 		w = cargo_cur_volume() / 10;
 		f = cargo_cur_volume() - w * 10;
-		if ((cargo_cur_type() == 2 || (cargo_cur_type() == 1 && cargo_cur_item() != 6))
+		if ((cargo_cur_type() == OBJ_ARTIFACT || (cargo_cur_type() == OBJ_MINERAL && cargo_cur_item() != 6))
 		    && cargo_listinv[cargo_panelist[pane]] != 1)
 			value = (UWORD) cargo_cur_value() >> 1;
 		else
 			value = (UWORD) cargo_cur_value();
-		if (cargo_cur_type() == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
+		if (cargo_cur_type() == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
 			if (cargo_action >= 3)
 				txtprnt("  %22s%4d.%1d ?????", cargo_cur_name(), w, f);
 			else
 				txtprnt(" %22s %4d.%1d ?????", cargo_cur_name(), w, f);
 		} else
 			switch (cargo_cur_type()) {
-			case 3:
-			case 6:
+			case OBJ_MESSAGE:
+			case OBJ_CREATURE:
 				if (cargo_action >= 3)
 					txtprnt("  %34s", cargo_cur_name());
 				else
 					txtprnt(" %35s", cargo_cur_name());
 				break;
-			case 8:
+			case OBJ_BIODATA:
 				if (cargo_action >= 3)
 					txtprnt("  %23s      %5d", cargo_cur_name(), value);
 				else
@@ -513,14 +513,14 @@ VOID trade_sync_depot_stock()
 			break;
 		}
 		cargo_select(0);
-		if (cargo_find(1, item + 1))
+		if (cargo_find(OBJ_MINERAL, item + 1))
 			vol = cargo_cur_volume();
 		else
 			vol = 0;
 		cargo_select(1);
-		if (cargo_find(1, item + 1))
+		if (cargo_find(OBJ_MINERAL, item + 1))
 			cargo_remove_cur();
-		cargo_add(1, item + 1, vol);
+		cargo_add(OBJ_MINERAL, item + 1, vol);
 	}
 }
 
@@ -704,14 +704,14 @@ VOID cargo_ui_draw_buttons()
 	}
 	DLItem(5, DC_DISABLED);
 	switch (cargo_cur_type()) {
-	case 2:
-	case 6:
-	case 9:
+	case OBJ_ARTIFACT:
+	case OBJ_CREATURE:
+	case OBJ_SPECIMEN:
 		DLItem(6, DA_TEXT, "Scan");
 		DLItem(6, DA_KEY, 's');
 		break;
-	case 3:
-	case 8:
+	case OBJ_MESSAGE:
+	case OBJ_BIODATA:
 		DLItem(6, DA_TEXT, "Read");
 		DLItem(6, DA_KEY, 'r');
 		break;
@@ -725,7 +725,7 @@ VOID cargo_ui_draw_buttons()
 			DLItem(5, DA_KEY, 'd');
 		}
 	}
-	if (cargo_cur_type() >= 3 || (cargo_cur_type() == 2 && game_state_bit_test(GS_ANALYSED, cargo_cur_item())))
+	if (cargo_cur_type() >= 3 || (cargo_cur_type() == OBJ_ARTIFACT && game_state_bit_test(GS_ANALYSED, cargo_cur_item())))
 		DLItem(6, DC_DISABLED);
 	else
 		DLItem(6, DS_DISABLED);
@@ -834,7 +834,7 @@ BYTE cargo_tv_has_biodata()
 	cargo_get_cursor(&save);
 	item = cargo_cur_item();
 	cargo_select(2);
-	found = cargo_find(8, item);
+	found = cargo_find(OBJ_BIODATA, item);
 	cargo_select(3);
 	cargo_set_cursor(save);
 	return found;
@@ -848,7 +848,7 @@ BYTE cargo_tv_has_specimen()
 	cargo_get_cursor(&save);
 	item = cargo_cur_item();
 	cargo_select(2);
-	found = cargo_find(9, item);
+	found = cargo_find(OBJ_SPECIMEN, item);
 	cargo_select(3);
 	cargo_set_cursor(save);
 	return found;
@@ -881,7 +881,7 @@ VOID cargo_ui_read_item()
 	cargo_ui_select_pane(2);
 	if (cargo_rowkind[2] != 2)
 		return;
-	if (cargo_cur_type() == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
+	if (cargo_cur_type() == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
 		return;
 	dlgeach(0, 5, DS_DISABLED);
 	if (cargo_dlgmode)
@@ -890,15 +890,15 @@ VOID cargo_ui_read_item()
 	txtpos(cargo_top, cargo_left);
 	cargo_ui_draw_row(1, 2, 2);
 	switch (cargo_cur_type()) {
-	case 2:
-	case 3:
+	case OBJ_ARTIFACT:
+	case OBJ_MESSAGE:
 		if (comm_text) {
 			btx_release(9);
 			btx_release(8);
 		}
-		if (cargo_cur_type() == 2)
+		if (cargo_cur_type() == OBJ_ARTIFACT)
 			btx_load(0x42, "arttext", 8);
-		if (cargo_cur_type() == 3)
+		if (cargo_cur_type() == OBJ_MESSAGE)
 			btx_load(0x42, "msgtext", 8);
 		if (!cargo_dlgmode) {
 			txtpos(cargo_top + 4, cargo_left);
@@ -906,9 +906,9 @@ VOID cargo_ui_read_item()
 			tw_init(cargo_top + 8, cargo_left, cargo_rows - 2, cargo_cols, 1, 0);
 		} else
 			tw_init(cargo_top + 4, cargo_left, cargo_rows - 1, cargo_cols, 1, 0);
-		if (cargo_cur_type() == 2)
+		if (cargo_cur_type() == OBJ_ARTIFACT)
 			tw_btx(8, artifact_attr(cargo_cur_item(), 0));
-		if (cargo_cur_type() == 3)
+		if (cargo_cur_type() == OBJ_MESSAGE)
 			tw_btx(8, cargo_cur_item() - 1);
 		btx_release(8);
 		if (comm_text) {
@@ -918,7 +918,7 @@ VOID cargo_ui_read_item()
 		tw_printf("\nHit Any Key to Continue\n");
 		tw_noop();
 		break;
-	case 6:
+	case OBJ_CREATURE:
 		if (cargo_tv_has_biodata()) {
 			fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 			prntat(cargo_top + 4, cargo_left, TX_INVERSE, "Creature type bio_data");
@@ -930,7 +930,7 @@ VOID cargo_ui_read_item()
 		item = cargo_cur_item();
 		cargo_get_cursor(&saved);
 		cargo_select(cargo_listinv[1]);
-		cargo_add(8, item, 0);
+		cargo_add(OBJ_BIODATA, item, 0);
 		cargo_get_cursor(&rec);
 		rec->f3 = saved->f3;
 		rec->f2 = saved->f2;
@@ -951,8 +951,8 @@ VOID cargo_ui_read_item()
 		date_decode(rec->f8, &year, &month, &day);
 		prntat(cargo_top + 16, cargo_left, TX_INVERSE, "Date: %2d-%2d-%2d", day, month, year);
 		break;
-	case 8:
-	case 9:
+	case OBJ_BIODATA:
+	case OBJ_SPECIMEN:
 		pos = ((struct crec *) cargo_pcur[2])->f5;
 		lon = ((struct crec *) cargo_pcur[2])->f7;
 		lat = ((struct crec *) cargo_pcur[2])->f6;
@@ -1061,7 +1061,7 @@ VOID cargo_ui_drop_item()
 	WORD vol;
 
 	type = cargo_cur_type();
-	if (type == 1) {
+	if (type == OBJ_MINERAL) {
 		vol = cargo_prompt_volume(-1, -1);
 		cargo_remove_volume(vol);
 	} else
@@ -1099,7 +1099,7 @@ BYTE from, to, type, item;
 	tmp.f8 = rec->f8;
 	tmp.fa = rec->fa;
 	tmp.fc = rec->fc;
-	if (type != 8)
+	if (type != OBJ_BIODATA)
 		extra = rec->fe;
 	cargo_select(to);
 	cargo_add(type, item, extra);
@@ -1147,14 +1147,14 @@ VOID cargo_xfer_to_inv2()
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	switch (type) {
-	case 3:
-	case 8:
+	case OBJ_MESSAGE:
+	case OBJ_BIODATA:
 		cargo_remove_cur();
 		return;
-	case 9:
+	case OBJ_SPECIMEN:
 		cargo_move_record(0, 2, type, item);
 		return;
-	case 1:
+	case OBJ_MINERAL:
 		vol = cargo_prompt_volume(-1, -1);
 		cargo_remove_volume(vol);
 		break;
@@ -1174,14 +1174,14 @@ VOID cargo_xfer_to_ship_hold()
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	switch (type) {
-	case 9:
+	case OBJ_SPECIMEN:
 		if (cargo_cur_volume() > cargo_free_ship_hold()) {
 			cargo_msg_no_room_hold(0);
 			return;
 		}
 		cargo_move_record(2, 0, type, item);
 		return;
-	case 1:
+	case OBJ_MINERAL:
 		vol = cargo_cur_volume();
 		if (vol > cargo_free_ship_hold()) {
 			cargo_msg_no_room_hold(0);
@@ -1212,17 +1212,17 @@ VOID cargo_xfer_drop_surface()
 	item = cargo_cur_item();
 	vol = cargo_cur_volume();
 	switch (type) {
-	case 3:
-	case 8:
+	case OBJ_MESSAGE:
+	case OBJ_BIODATA:
 		cargo_remove_cur();
 		return;
-	case 9:
+	case OBJ_SPECIMEN:
 		shape = cargo_cur_shape();
 		value = cargo_cur_value();
 		cargo_move_record(2, 3, type, item);
 		planet_add_object(box, x, y, type, item, vol, value);
 		return;
-	case 1:
+	case OBJ_MINERAL:
 		vol = cargo_prompt_volume(-1, -1);
 		if (vol == 0)
 			return;
@@ -1249,7 +1249,7 @@ WORD cargo_xfer_take_surface()
 	item = cargo_cur_item();
 	vol = cargo_cur_volume();
 	switch (type) {
-	case 6:
+	case OBJ_CREATURE:
 		if (cargo_tv_has_specimen()) {
 			cargo_msg_duplicate_specimen();
 			return 0;
@@ -1259,7 +1259,7 @@ WORD cargo_xfer_take_surface()
 			cargo_msg_capture_failed();
 			return 0;
 		}
-	case 9:
+	case OBJ_SPECIMEN:
 		if (vol > cargo_free_tv()) {
 			cargo_msg_no_room_tv();
 			return 0;
@@ -1268,10 +1268,10 @@ WORD cargo_xfer_take_surface()
 			cargo_msg_no_room_hold(-1);
 			return 0;
 		}
-		cargo_move_record(3, 2, 9, item);
+		cargo_move_record(3, 2, OBJ_SPECIMEN, item);
 		planet_del_object(box, x, y, type, item, vol);
 		return 0;
-	case 1:
+	case OBJ_MINERAL:
 		if (vol > cargo_free_tv()) {
 			cargo_msg_no_room_tv();
 			vol = cargo_free_tv();
@@ -1298,7 +1298,7 @@ WORD cargo_xfer_take_surface()
 	}
 	planet_del_object(box, x, y, type, item, vol);
 	cargo_select(2);
-	cargo_add(type, item, type == 3 ? game_time : vol);
+	cargo_add(type, item, type == OBJ_MESSAGE ? game_time : vol);
 	return vol;
 }
 

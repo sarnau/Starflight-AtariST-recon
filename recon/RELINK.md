@@ -596,6 +596,16 @@ the eight headings (`SYS_AT_ORBIT`, `SYS_AT_SAVED`). Also named: six colours in 
 and nine `(BYTE *) 0` null pointers are `NULL`. About 210 values in 40 files; every module's assembly identical; relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Races and object types by name (done).** The game numbers the races three ways, now in `src/race.h`: `RACE_*`, the alien
+race of an encounter (1 .. 15, `enc_get_race()`, the encounter type's low nibble; `racetlb[]` / `racetile[]` and the Bridge's
+`alien_race` count from 0, written `RACE_MYSTERIO - 1`), `COMM_*`, the originator of a conversation (`comm_race_id`;
+`race_comm_tab[]` maps a race to it -- the Starport and the derelict share one, 16 is the player's communications officer),
+and `CRACE_*`, a crew member's race (`NCRACE` of them). `planet.h`'s `OBJ_*` name an acre object's type, which is also a cargo
+record's type (`cargo_add(OBJ_MINERAL, 6, ...)`, `cargo_type_name()`'s "Mineral" .. "Specimen"; type 7 is drawn but never
+made and stays a number). The values were followed from `enc_get_race()`, `comm_race_id`, `ao_type` and `cargo_cur_type()`
+through the functions they are passed to: comparisons, assignments, `switch` labels and arguments, 330 values in 42 files.
+Every module's assembly identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

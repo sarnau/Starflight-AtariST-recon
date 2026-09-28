@@ -96,7 +96,7 @@ VOID trade_buy()
 	funds = game_state_get_long(GS_CREDITS);
 	if (funds <= 0)
 		return;
-	if (type == 1) {
+	if (type == OBJ_MINERAL) {
 		vol = cargo_prompt_volume(0, 0);
 		if ((LONG) vol * price / 10 > funds) {
 			trade_msg_insufficient_funds();
@@ -136,7 +136,7 @@ VOID trade_sell()
 	cargo_ui_select_pane(2);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
-	if (type == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
+	if (type == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
 		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), CLR_WHITE);
 		prntat(AT_FAR(-7), AT(4), TX_INVERSE, "Artifact must be analyzed before sale.");
 		kbwait();
@@ -144,19 +144,19 @@ VOID trade_sell()
 		return;
 	}
 	price = (UWORD) cargo_cur_value();
-	if (type == 1) {
+	if (type == OBJ_MINERAL) {
 		vol = cargo_prompt_volume(0, -1);
 		cargo_remove_volume(vol);
 		price = (LONG) vol * price / 10;
 		if (item != 6)
 			price /= 2;
 	} else {
-		if (type == 2)
+		if (type == OBJ_ARTIFACT)
 			price = (LONG) (UWORD) cargo_cur_value() / 2;
 		else
 			price = (UWORD) cargo_cur_value();
 		cargo_remove_cur();
-		if (type == 2) {
+		if (type == OBJ_ARTIFACT) {
 			price /= 2;
 			cargo_select(1);
 			cargo_add(type, item);

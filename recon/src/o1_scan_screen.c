@@ -21,6 +21,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "race.h"
 
 extern VOID scan_planet_screen(), scan_print_composition();
 extern WORD scan_split_pow10();
@@ -42,16 +43,16 @@ BYTE slot;
 	WORD i, grp, tile, d;
 
 	if (aliens[bridge_get_sensor_target()].al_frame == 8) {
-		grp = 2;
+		grp = TG_MAP;
 		tile = 0x4a;
 		d = 0;
 	} else {
-		grp = 4;
+		grp = TG_PICTURE;
 		switch (race = enc_get_race()) {
-		case 13:
+		case RACE_STARPORT:
 			tw_printf("Can't scan starport!\n");
 			return;
-		case 7:
+		case RACE_UHLEK:
 			TLoad('B', "junk", TG_PICTURE);
 			tile = enc_alien_type(bridge_get_sensor_target());
 			switch (tile) {
@@ -66,23 +67,23 @@ BYTE slot;
 			}
 			d = 3;
 			break;
-		case 10:
+		case RACE_ENTERPRIZE:
 			TLoad('B', "junk", TG_PICTURE);
 			tile = 8;
 			d = 1;
 			break;
-		case 14:
+		case RACE_DERELICT:
 			TLoad('B', "junk", TG_PICTURE);
 			tile = 6;
 			d = 1;
 			break;
-		case 1:
-		case 2:
-		case 3:
-		case 4:
-		case 5:
-		case 6:
-			TLoad(race == 9 || race == 15 ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
+		case RACE_VELOXI:
+		case RACE_SPEMIN:
+		case RACE_THRYNN:
+		case RACE_ELOWAN:
+		case RACE_MECHAN:
+		case RACE_GAZURTOI:
+			TLoad(race == RACE_MYSTERIO || race == RACE_POLICE ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
 			type = enc_alien_type(bridge_get_sensor_target());
 			switch (type) {
 			case 0:
@@ -100,12 +101,12 @@ BYTE slot;
 			}
 			d = 3;
 			break;
-		case 8:
-		case 9:
-		case 11:
-		case 12:
-		case 15:
-			TLoad(race == 9 || race == 15 ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
+		case RACE_NOMAD:
+		case RACE_MYSTERIO:
+		case RACE_MINSTREL:
+		case RACE_VPROBE:
+		case RACE_POLICE:
+			TLoad(race == RACE_MYSTERIO || race == RACE_POLICE ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
 			tile = 2;
 			d = 1;
 			break;
@@ -136,10 +137,10 @@ BYTE slot;
 		i++;
 	} while (i < 0x24);
 	snd_mute_all();
-	if (race != 14 && grp != 2)
+	if (race != RACE_DERELICT && grp != TG_MAP)
 		scrdiss();
 	scrcopy();
-	if (grp == 4)
+	if (grp == TG_PICTURE)
 		Tfree(TG_PICTURE);
 }
 

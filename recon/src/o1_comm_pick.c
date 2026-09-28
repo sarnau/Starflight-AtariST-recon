@@ -17,6 +17,7 @@
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+#include "race.h"
 
 extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
 
@@ -68,37 +69,37 @@ struct phrase *alt;
 
 	n = alt->ph_mood_or_text_id;
 	switch (comm_race_id) {
-	case 1:
+	case COMM_ELOWAN:
 		n += 0;
 		break;
-	case 2:
+	case COMM_GAZURTOI:
 		n += 0x47;
 		break;
-	case 3:
+	case COMM_MECHAN:
 		n += 0x5c;
 		break;
-	case 4:
+	case COMM_MYSTERIO:
 		n += 0x47;
 		break;
-	case 5:
+	case COMM_NOMAD:
 		n += 0x1cf;
 		break;
-	case 6:
+	case COMM_SPEMIN:
 		n += 0xae;
 		break;
-	case 7:
+	case COMM_THRYNN:
 		n += 0x111;
 		break;
-	case 8:
+	case COMM_VELOXI:
 		n += 0x16b;
 		break;
-	case 11:
+	case COMM_MINSTREL:
 		n += 0x1cf;
 		break;
-	case 16:
+	case COMM_OFFICER:
 		n += 0x1e0;
 		break;
-	case 20:
+	case COMM_POLICE:
 		n += 0x47;
 		break;
 	}
@@ -113,37 +114,37 @@ struct phrase *alt;
 
 	n = alt->ph_mood_or_text_id;
 	switch (comm_race_id) {
-	case 1:
+	case COMM_ELOWAN:
 		n += 0;
 		break;
-	case 2:
+	case COMM_GAZURTOI:
 		n += 0x47;
 		break;
-	case 3:
+	case COMM_MECHAN:
 		n += 0x5c;
 		break;
-	case 4:
+	case COMM_MYSTERIO:
 		n += 0x47;
 		break;
-	case 5:
+	case COMM_NOMAD:
 		n += 0x1cf;
 		break;
-	case 6:
+	case COMM_SPEMIN:
 		n += 0xae;
 		break;
-	case 7:
+	case COMM_THRYNN:
 		n += 0x111;
 		break;
-	case 8:
+	case COMM_VELOXI:
 		n += 0x16b;
 		break;
-	case 11:
+	case COMM_MINSTREL:
 		n += 0x1cf;
 		break;
-	case 16:
+	case COMM_OFFICER:
 		n += 0x1e0;
 		break;
-	case 20:
+	case COMM_POLICE:
 		n += 0x47;
 		break;
 	}

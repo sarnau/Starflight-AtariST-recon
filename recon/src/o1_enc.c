@@ -12,6 +12,7 @@
 #include "comm.h"
 #include "snd.h"
 #include "colours.h"
+#include "race.h"
 
 /*
  * o1_enc_a: encounter bookkeeping: clear a race, leave an encounter, scatter the sub-cell positions, fixed rows.
@@ -186,7 +187,7 @@ BYTE enc_check_fixed()
 	BYTE found;
 
 	found = 0;
-	if (enc_get_race() == 5 && comm_mechan_pacified)
+	if (enc_get_race() == RACE_MECHAN && comm_mechan_pacified)
 		return 0;
 	sy = gal_y;
 	sx = gal_x;
@@ -289,7 +290,7 @@ BYTE fast;
 				continue;
 			if (enc_move_delay)
 				continue;
-			if (enc_get_race() == 15 && !enc_visible)
+			if (enc_get_race() == RACE_POLICE && !enc_visible)
 				continue;
 			if (mode == 0x9000) {
 				if (p->ei_x != px)
@@ -337,12 +338,12 @@ BYTE fast;
 				if (abs(u) > 0x40 || abs(v) > 0x40) {
 					if (!enc_visible)
 						continue;
-					if (enc_get_race() != 15)
+					if (enc_get_race() != RACE_POLICE)
 						continue;
 				}
 				if (abs(u) <= 0x40 && abs(v) <= 0x40 && crew_sci_skill_high())
 					enc_print_motion_detected(u / 8, v / 8);
-				if (fast || enc_get_race() == 15) {
+				if (fast || enc_get_race() == RACE_POLICE) {
 					mva = -u * 4 / 5;
 					mvb = -v * 4 / 5;
 				} else {

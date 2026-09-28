@@ -14,6 +14,7 @@
 #include "bridge.h"
 #include "cargo.h"
 #include "sys.h"
+#include "race.h"
 
 extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
@@ -35,17 +36,17 @@ WORD min;
 WORD item;
 WORD *out;
 {
-	*out = cargo_hold_amount(1, item);
+	*out = cargo_hold_amount(OBJ_MINERAL, item);
 	return (*out >= min);
 }
 
 VOID comm_after_trade(item)
 WORD item;
 {
-	cargo_hold_amount(2, item);
+	cargo_hold_amount(OBJ_ARTIFACT, item);
 	cargo_remove_cur();
 	bridge_draw_status_values(-1);
-	if (comm_race_id == 8 && item == 1) {
+	if (comm_race_id == COMM_VELOXI && item == 1) {
 		artifact_table_rewind();
 		artifact_table_add(0xa5, 0x84, 1, 0x3c, 0x5a, 0x2f, 2, 1);
 	}

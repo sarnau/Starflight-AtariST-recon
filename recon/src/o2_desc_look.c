@@ -198,7 +198,7 @@ BYTE scan;
 WORD w;
 {
 	switch (type) {
-	case 6:
+	case OBJ_CREATURE:
 		if (scan)
 			creature_print_scan_details(o);
 		else
@@ -207,23 +207,23 @@ WORD w;
 	case 0x62:
 		look_print_tv();
 		break;
-	case 9:
+	case OBJ_SPECIMEN:
 		look_print_specimen(o);
 		break;
 	case 0x63:
 		look_print_ship();
 		break;
-	case 5:
+	case OBJ_RUIN:
 		look_print_ruin(o->ao_kind);
 		break;
-	case 1:
+	case OBJ_MINERAL:
 		minerals_print_deposit(o);
 		break;
-	case 2:
+	case OBJ_ARTIFACT:
 		look_print_item(o);
 		break;
-	case 3:
-	case 4:
+	case OBJ_MESSAGE:
+	case OBJ_SPECIAL:
 		look_print_message(o);
 		break;
 	default:

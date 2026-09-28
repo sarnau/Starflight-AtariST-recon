@@ -24,6 +24,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "race.h"
 
 BYTE *crew_race_string();
 
@@ -68,7 +69,7 @@ BYTE flag;
 	prntat(y0, AT_MID(-32), INK(CLR_DKBLUE, CLR_GREY), "%2d", pers_cur + 1);
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
-	if (race >= 5)
+	if (race >= NCRACE)
 		race = -1;
 	prntat(y0 + 6, AT_MID(-68), INK(CLR_DKBLUE, CLR_GREY), "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
 	prntat(y0 + 0xe, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_SCIENCE]);

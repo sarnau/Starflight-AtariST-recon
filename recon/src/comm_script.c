@@ -11,6 +11,7 @@
 #include "sf.h"
 #include "comm.h"
 #include "cargo.h"
+#include "race.h"
 
 /* data moved here from the data-only modules of the relink */
 extern WORD comm_elowan_ask_fuel_need();
@@ -65,22 +66,22 @@ VOID comm_script_dispatch()
 
 	list = 0;
 	switch (comm_race_id) {
-	case 1:
+	case COMM_ELOWAN:
 		list = script_elowan;
 		break;
-	case 7:
+	case COMM_THRYNN:
 		list = script_thrynn;
 		break;
-	case 8:
+	case COMM_VELOXI:
 		list = script_veloxi;
 		break;
-	case 3:
+	case COMM_MECHAN:
 		comm_msg_no_human_aboard();
 		break;
-	case 10:
+	case COMM_VPROBE:
 		comm_orbit_permission_ask();
 		break;
-	case 20:
+	case COMM_POLICE:
 		list = script_police;
 		break;
 	default:

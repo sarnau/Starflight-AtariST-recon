@@ -208,7 +208,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(2, 12))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, 12))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);

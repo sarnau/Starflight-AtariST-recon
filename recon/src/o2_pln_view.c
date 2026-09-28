@@ -102,7 +102,7 @@ VOID tv_flash_special_objects()
 						return;
 					}
 				}
-				if (o->ao_type == 2) {
+				if (o->ao_type == OBJ_ARTIFACT) {
 					if (phase <= 1) {
 						cx = o->ao_y + co;
 						cy = o->ao_x + ro;
@@ -111,7 +111,7 @@ VOID tv_flash_special_objects()
 								tv_draw_object_marker(ia, cx, cy);
 						}
 					}
-				} else if (o->ao_type == 1) {
+				} else if (o->ao_type == OBJ_MINERAL) {
 					if (o->ao_kind == 6) {
 						cx = o->ao_y + co;
 						cy = o->ao_x + ro;

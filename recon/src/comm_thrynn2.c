@@ -47,7 +47,7 @@ WORD comm_thrynn_offer_buy_artifact()
 		cargo_select(0);
 		count = 0;
 		do {
-			if (cargo_cur_type() == 2)
+			if (cargo_cur_type() == OBJ_ARTIFACT)
 				count++;
 			cargo_next();
 		} while (cargo_has_more());
@@ -57,7 +57,7 @@ WORD comm_thrynn_offer_buy_artifact()
 	count = 0;
 	cargo_select(0);
 	do {
-		if (cargo_cur_type() == 2) {
+		if (cargo_cur_type() == OBJ_ARTIFACT) {
 			if (orbit_tries == count)
 				break;
 			count++;
@@ -85,8 +85,8 @@ WORD comm_thrynn_artifact_answer(reply)
 WORD reply;
 {
 	if (reply == 1) {
-		cargo_add(1, 6, trade_pay);
-		if (cargo_hold_amount(2, orbit_number))
+		cargo_add(OBJ_MINERAL, 6, trade_pay);
+		if (cargo_hold_amount(OBJ_ARTIFACT, orbit_number))
 			cargo_remove_cur();
 		bridge_draw_status_values(-1);
 	} else

@@ -12,6 +12,7 @@
 #include "txt.h"
 #include "cargo.h"
 #include "colours.h"
+#include "race.h"
 
 /*
  * o1_enc_alien: accessors of the encounter's ship slots (struct alien, D:D0AA, 24 bytes each) and the vessel type table.
@@ -671,7 +672,7 @@ BYTE div;
 					combat_damage_shield(&dmg);
 					break;
 				}
-				if (cargo_hold_amount(2, 13) && ship_damage_percent() > 0x28 && !end_code && !enc_hyper) {
+				if (cargo_hold_amount(OBJ_ARTIFACT, 13) && ship_damage_percent() > 0x28 && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
 					hidecoords(gsdata[crew_nav + CREW_NAVIGATION] / 2 <= rand(100));
@@ -868,7 +869,7 @@ VOID enc_alien_ai_step()
 	if (mood >= 8 && ((b1 && !b7) || (b2 && !b6)))
 		action = 3;
 	if (b8 || (mood == 1 && !comm_alien->cr_flag) || (comm_get_ended() && mood == 2) ||
-	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != 15))
+	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != RACE_POLICE))
 		action = 2;
 	switch (action) {
 	case 0:
@@ -960,7 +961,7 @@ VOID combat_player_fire()
 	mis = gs_missile && !miss_off;
 	las = laser_class && !laser_off;
 	cargo_select(0);
-	if (cargo_hold_amount(1, 6)) {
+	if (cargo_hold_amount(OBJ_MINERAL, 6)) {
 		if (weapons_armed) {
 			if (laser_flag)
 				return;
@@ -1031,8 +1032,8 @@ VOID enc_init_combat()
 	combat_flag_unused = 0;
 	fire_flag = 0;
 	fire_time = timer_fires(-1);
-	laser_deflect = cargo_hold_amount(2, 6);
-	ship_cloak = cargo_hold_amount(2, 10) && weapons_armed;
+	laser_deflect = cargo_hold_amount(OBJ_ARTIFACT, 6);
+	ship_cloak = cargo_hold_amount(OBJ_ARTIFACT, 10) && weapons_armed;
 	if (ship_cloak)
 		tw_printf("Cloaking device now active.\n");
 }

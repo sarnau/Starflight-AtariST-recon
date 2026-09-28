@@ -55,6 +55,16 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 	BYTE pl_orbit;		/* +1C orbit number / slot */
 };
 
+/* an acre object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
+#define OBJ_MINERAL	1		/* a mineral deposit; ao_kind the element */
+#define OBJ_ARTIFACT	2		/* an artifact; ao_kind its number */
+#define OBJ_MESSAGE	3		/* a message; picked up, an OBJ_SPECIAL becomes one */
+#define OBJ_SPECIAL	4
+#define OBJ_RUIN	5
+#define OBJ_CREATURE	6
+#define OBJ_BIODATA	8		/* cargo only: bio data */
+#define OBJ_SPECIMEN	9
+
 struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, message, ruin, creature ...), from the
 				   resident acre lists (game_0834c, game_084c4 / 08506 / 08520) */
 	UBYTE ao_type;		/* +00 1 mineral, 2 item, 3 message, 4 special, 5 ruin, 6 creature, 8 / 9 cargo records */

@@ -15,6 +15,8 @@
 #include "sys.h"
 #include "txt.h"
 #include "cargo.h"
+#include "planet.h"
+#include "race.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:574D 3 bytes - string appended to every phrase text */
@@ -37,7 +39,7 @@ BYTE *text;
 	BYTE *out;
 	WORD len, idx, w, t, sum;
 
-	garble = (comm_alien_has_syllables && comm_alien_speaking && (enc_get_race() != 2 || !cargo_hold_amount(2, 4))) ? 1 : 0;
+	garble = (comm_alien_has_syllables && comm_alien_speaking && (enc_get_race() != RACE_SPEMIN || !cargo_hold_amount(OBJ_ARTIFACT, 4))) ? 1 : 0;
 	memset(buf, 420, 0);
 	out = buf;
 	p = text;

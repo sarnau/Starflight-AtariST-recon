@@ -11,6 +11,7 @@
 #include "sf.h"
 #include "comm.h"
 #include "cargo.h"
+#include "planet.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:222A 110 bytes */
@@ -28,7 +29,7 @@ extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
 
 WORD comm_veloxi_ask_focusing_stone()
 {
-	if (cargo_hold_amount(2, 0xe) && mood != 1) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, 0xe) && mood != 1) {
 		comm_handler = comm_veloxi_stone_answer;
 		comm_script_ask(veloxi_msg_stone);
 		reply_no = -40;
@@ -49,7 +50,7 @@ WORD reply;
 
 WORD comm_veloxi_ask_egg()
 {
-	if (cargo_hold_amount(2, 1) && mood != 1) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, 1) && mood != 1) {
 		comm_handler = comm_veloxi_egg_answer;
 		comm_script_ask(veloxi_msg_egg);
 		reply_no = 0;

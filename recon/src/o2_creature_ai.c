@@ -29,7 +29,7 @@ VOID tv_resolve_shot_at_target()
 	if ((BYTE) creature_box_from_xy(shotc, shotr, &acre)) {
 		creature_box_to_xy(acre, &co, &ro);
 		for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
-			if (p->ao_type == 6) {
+			if (p->ao_type == OBJ_CREATURE) {
 				curobj = p;
 				cursp = creature_species_ptr(curobj->ao_kind);
 				crr = curobj->ao_x + ro;
@@ -52,7 +52,7 @@ WORD creature_ai_tick_neighbourhood()
 		if (curacre >= 0 && curacre <= 0x120) {
 			creature_box_to_xy(curacre, &co, &ro);
 			for (p = creature_box_first(curacre); creature_box_more(p); p = creature_record_next(p)) {
-				if (p->ao_type == 6) {
+				if (p->ao_type == OBJ_CREATURE) {
 					curobj = p;
 					cursp = creature_species_ptr(curobj->ao_kind);
 					crr = curobj->ao_x + ro;

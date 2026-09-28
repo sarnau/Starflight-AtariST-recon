@@ -11,6 +11,7 @@
 #include "txt.h"
 #include "cargo.h"
 #include "dlgitem.h"
+#include "race.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
 /*
@@ -146,7 +147,7 @@ WORD delta;
 {
 	attitude = min(max(attitude + delta, 0), 100);
 	comm_update_mood();
-	if (comm_race_id == 3) {
+	if (comm_race_id == COMM_MECHAN) {
 		if (mood == 2) {
 			attitude = 1;
 			gsdata[enc_get_race() + GS_ATTITUDE] = 0xd1;
@@ -636,7 +637,7 @@ WORD comm_load_alien()
 	} else
 		comm_set_ended(-1);
 	comm_alien_weapons_armed = (x = mood == 8 || mood == 16) && comm_aliens_armed;
-	comm_alien_shields_raised = (x || mood == 4) && comm_race_id != 6 && comm_aliens_shielded;
+	comm_alien_shields_raised = (x || mood == 4) && comm_race_id != COMM_SPEMIN && comm_aliens_shielded;
 	return -1;
 }
 
@@ -644,7 +645,7 @@ WORD comm_init_player()
 {
 	WORD i;
 
-	comm_officer_race = 0;
+	comm_officer_race = CRACE_HUMAN;
 	crew_races = 0;
 	comm_player_spoke = 0;
 	comm_subjects_closed = comm_postures_reacted = comm_player_fired = 0;
@@ -656,7 +657,7 @@ WORD comm_init_player()
 	for (i = 0; i < 6; i++)
 		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + GS_POSTS] + CREW_RACE];
 	strcpy(comm_ship_name, game_state_ptr(GS_SHIPNAME));
-	if (!(player_rec = comm_load_phrases(0x10, &commmem))) {
+	if (!(player_rec = comm_load_phrases(COMM_OFFICER, &commmem))) {
 		Error("initpcomm returning FALSE");
 		return 0;
 	}
@@ -672,20 +673,20 @@ VOID comm_calc_translate_skill()
 	comm_translate_skill = gsdata[comm_officer_slot + CREW_COMMUNICATION];
 	comm_officer_race = gsdata[comm_officer_slot + CREW_RACE];
 	switch (comm_race_id) {
-	case 8:
-		r = 1;
+	case COMM_VELOXI:
+		r = CRACE_VELOX;
 		break;
-	case 7:
-		r = 2;
+	case COMM_THRYNN:
+		r = CRACE_THRYNN;
 		break;
-	case 1:
-		r = 3;
+	case COMM_ELOWAN:
+		r = CRACE_ELOWAN;
 		break;
 	default:
 		r = -1;
 	}
 	b = ((((1 << r) & crew_races) > 0) + (comm_officer_race == r)) * 50;
-	b += (comm_race_id == 6 && cargo_hold_amount(2, 4)) * 250;
+	b += (comm_race_id == COMM_SPEMIN && cargo_hold_amount(OBJ_ARTIFACT, 4)) * 250;
 	comm_translate_skill = min(250, lib_isqrt_word(b + comm_translate_skill) * 167 / 10);
 }
 
@@ -816,7 +817,10 @@ VOID comm_mem_init()
 	comm_set_mem_active(-1);
 }
 
-BYTE race_comm_tab[] = { 8, 6, 7, 1, 3, 2, 9, 5, 4, 0x12, 0x0b, 0x0a, 0x13, 0x13, 0x14 };
+BYTE race_comm_tab[] = {		/* by RACE_* - 1 */
+	COMM_VELOXI, COMM_SPEMIN, COMM_THRYNN, COMM_ELOWAN, COMM_MECHAN, COMM_GAZURTOI, COMM_UHLEK, COMM_NOMAD, COMM_MYSTERIO,
+	COMM_ENTERPRIZE, COMM_MINSTREL, COMM_VPROBE, COMM_STARPORT, COMM_STARPORT, COMM_POLICE
+};
 
 struct cdesc enc_desc = { 0, 8, 0x70, 0x86, 1 };	/* D:5468, initialised: 30 bytes together with the 18 that follow */
 BYTE enc_desc_pad[18] = { 0 };
@@ -891,10 +895,10 @@ BYTE comm_can_leave()
 	BYTE r;
 
 	r = mood <= 2;
-	r |= enc_get_race() == 6 && attitude <= 1;
+	r |= enc_get_race() == RACE_GAZURTOI && attitude <= 1;
 	r |= comm_alien_ships <= 0;
-	r &= comm_orbit_granted || comm_race_id != 10;
-	r &= comm_mechan_pacified || comm_race_id != 3;
+	r &= comm_orbit_granted || comm_race_id != COMM_VPROBE;
+	r &= comm_mechan_pacified || comm_race_id != COMM_MECHAN;
 	r &= comm_phrase_mask != 2;
 	return r;
 }
@@ -924,9 +928,9 @@ VOID comm_finish()
 	u = u / 2;
 	u += t;
 	gsdata[enc_get_race() + GS_ATTITUDE] = u;
-	if (enc_get_race() == 15 && enc_visible)
+	if (enc_get_race() == RACE_POLICE && enc_visible)
 		gsdata[enc_get_race() + GS_ATTITUDE] = u + 6;
-	if (enc_get_race() == 6 && mood == 16)
+	if (enc_get_race() == RACE_GAZURTOI && mood == 16)
 		gsdata[enc_get_race() + GS_ATTITUDE] = 100;
 	comm_free_text(comm_race_id);
 	comm_free_text(0x10);

@@ -77,7 +77,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		cy = ty = p->ao_y;
 		if (x0 <= cx && cx < x0 + wx && cy >= y0 && cy < y0 + hy) {
 			switch (p->ao_type) {
-			case 6:
+			case OBJ_CREATURE:
 				obj = p;
 				sp = creature_species_ptr(obj->ao_kind);
 				if (obj->ao_hp == 0)
@@ -107,7 +107,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					fillrec(ty - 1, tx + 1, ty, tx + 2, CLR_WHITE);
 				}
 				break;
-			case 9:
+			case OBJ_SPECIMEN:
 				if (mode <= 1)
 					Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_SPECIMEN);
 				else {
@@ -115,7 +115,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					fillrec(ty - 1, tx, ty, tx + 1, CLR_WHITE);
 				}
 				break;
-			case 1:
+			case OBJ_MINERAL:
 				if (mode <= 1) {
 					if (p->ao_kind == 6)
 						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_ENDURIUM);
@@ -129,18 +129,18 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 						fillrec(ty, tx, ty + 1, tx + 1, CLR_BLACK);
 				}
 				break;
-			case 5:
+			case OBJ_RUIN:
 				if (p->ao_kind & 1)
 					icon = IC_RUIN_ODD;
 				else
 					icon = IC_RUIN_EVEN;
 				Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), TG_MAP, OFS + icon);
 				break;
-			case 3:
+			case OBJ_MESSAGE:
 				break;
-			case 4:
+			case OBJ_SPECIAL:
 				break;
-			case 2:
+			case OBJ_ARTIFACT:
 			case 7:
 				icon = IC_ITEM;
 				if (mode <= 1)

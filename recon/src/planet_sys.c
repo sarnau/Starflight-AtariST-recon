@@ -201,7 +201,7 @@ VOID ship_fuel_tick()
 	if (!isplanet()) {
 		if (underway()) {
 			if (shields_up) {
-				if (cargo_hold_amount(1, 6))
+				if (cargo_hold_amount(OBJ_MINERAL, 6))
 					ship_burn_fuel(1);
 				else {
 					tw_printf("You are Out of Fuel!  The Shields have Gone Down!!\n");

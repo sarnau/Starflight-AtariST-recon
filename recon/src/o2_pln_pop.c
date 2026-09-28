@@ -73,7 +73,7 @@ WORD kind, y, x, acre;
 	struct acreobj *o;
 
 	o = creature_record_alloc(acre, 0);
-	o->ao_type = 1;
+	o->ao_type = OBJ_MINERAL;
 	o->ao_kind = kind;
 	o->ao_x = y;
 	o->ao_y = x;
@@ -135,7 +135,7 @@ UBYTE x, y;
 	register struct acreobj *o;
 
 	for (o = creature_box_first(acre); creature_box_more(o); o = creature_record_next(o)) {
-		if (o->ao_type == 5 && o->ao_x == y && o->ao_y == x)
+		if (o->ao_type == OBJ_RUIN && o->ao_x == y && o->ao_y == x)
 			return -1;
 	}
 	return 0;
@@ -159,7 +159,7 @@ BYTE y, x;
 
 	if (rand2(100) < 30) {
 		o = creature_record_alloc(acre, 0);
-		o->ao_type = 2;
+		o->ao_type = OBJ_ARTIFACT;
 		o->ao_kind = artifact_random_id();
 		o->ao_x = y;
 		o->ao_y = x;
@@ -180,7 +180,7 @@ WORD acre;
 	if (planet_cell_is_land(*px + xoff, *py + yoff)) {
 		artifact_maybe_place(acre, *py, *px);
 		o = creature_record_alloc(acre, 0);
-		o->ao_type = 5;
+		o->ao_type = OBJ_RUIN;
 		o->ao_kind = kind;
 		o->ao_x = *py;
 		o->ao_y = *px;
@@ -222,7 +222,7 @@ BYTE y, x;
 
 	if (planet_next_special_object(&id)) {
 		o = creature_record_alloc(acre, 0);
-		o->ao_type = 4;
+		o->ao_type = OBJ_SPECIAL;
 		o->ao_kind = id;
 		o->ao_x = y;
 		o->ao_y = x;
@@ -265,7 +265,7 @@ BYTE x, y;
 	struct acreobj *o;
 
 	o = creature_record_alloc(acre, 0);
-	o->ao_type = 5;
+	o->ao_type = OBJ_RUIN;
 	o->ao_kind = 3;
 	o->ao_x = y;
 	o->ao_y = x;
@@ -276,14 +276,14 @@ WORD acre, y, x;
 {
 	WORD what, id;
 
-	planet_add_object(acre, y, x, 2, 0x33, 2000, 0);
+	planet_add_object(acre, y, x, OBJ_ARTIFACT, 0x33, 2000, 0);
 	gs_tv_lost = -1;
 	cargo_select(2);
 	while (cargo_has_more()) {
 		what = cargo_cur_type();
 		id = cargo_cur_item();
-		if (what == 2 && id <= 0xf)
-			planet_add_object(acre, y, x, 2, id, cargo_cur_volume(), 0);
+		if (what == OBJ_ARTIFACT && id <= 0xf)
+			planet_add_object(acre, y, x, OBJ_ARTIFACT, id, cargo_cur_volume(), 0);
 		cargo_remove_cur();
 	}
 }

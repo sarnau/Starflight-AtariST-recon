@@ -53,9 +53,9 @@ WORD y, x;
 	y = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y) {
-			if (p->ao_type == 6) {
+			if (p->ao_type == OBJ_CREATURE) {
 				if (creature_obj_mode_zero(p)) {
-					cargo_add(6, p->ao_kind, 0);
+					cargo_add(OBJ_CREATURE, p->ao_kind, 0);
 					cargo_get_cursor(&q);
 					q->f3 = gal_y;
 					q->f2 = gal_x;
@@ -71,11 +71,11 @@ WORD y, x;
 				}
 			} else {
 				t = p->ao_type;
-				if (t != 5) {
-					if (t == 4)
-						t = 3;
-					cargo_add(t, (BYTE) p->ao_kind, t == 3 ? game_time : p->ao_w4);
-					if (p->ao_type == 9) {
+				if (t != OBJ_RUIN) {
+					if (t == OBJ_SPECIAL)
+						t = OBJ_MESSAGE;
+					cargo_add(t, (BYTE) p->ao_kind, t == OBJ_MESSAGE ? game_time : p->ao_w4);
+					if (p->ao_type == OBJ_SPECIMEN) {
 						cargo_get_cursor(&q2);
 						q2->fa = (p->ao_w4 & 0xff) * 10;
 						q2->fe = (p->ao_w4 >> 8) << 1;
@@ -102,8 +102,8 @@ WORD y, x;
 	x = x % 48;
 	y = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
-		if (p->ao_x == x && p->ao_y == y && p->ao_type == 1) {
-			cargo_add(1, (BYTE) p->ao_kind, p->ao_w4);
+		if (p->ao_x == x && p->ao_y == y && p->ao_type == OBJ_MINERAL) {
+			cargo_add(OBJ_MINERAL, (BYTE) p->ao_kind, p->ao_w4);
 			kind = p->ao_kind;
 		}
 	}
@@ -117,9 +117,9 @@ struct acreobj *p;
 WORD acre;
 {
 	if (!flag)
-		tv_scan_describe(6, p, acre);
+		tv_scan_describe(OBJ_CREATURE, p, acre);
 	else
-		tv_look_describe(6, p, acre);
+		tv_look_describe(OBJ_CREATURE, p, acre);
 }
 
 VOID tv_look_scan_at_cell(mode, y, x)
@@ -156,7 +156,7 @@ WORD y, x;
 	y = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y) {
-			if (p->ao_type == 6) {
+			if (p->ao_type == OBJ_CREATURE) {
 				tv_describe_creature_dispatch(mode, p, acre);
 				found = -1;
 			} else {

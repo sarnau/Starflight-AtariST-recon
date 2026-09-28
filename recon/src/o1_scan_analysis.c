@@ -21,6 +21,7 @@
 #include "comm.h"
 #include "coords.h"
 #include "colours.h"
+#include "race.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:4B9D 1 bytes */
@@ -54,7 +55,7 @@ VOID scan_encounter_analysis()
 	tw_reset_line_count();
 	setshow(-1);
 	tw_printf("ANALYSIS OF LAST SENSOR READING:\n");
-	if (enc_get_race() == 11)
+	if (enc_get_race() == RACE_MINSTREL)
 		tw_printf("OBJECT: LIFE-FORM\n");
 	else if (scan_get_target_alive())
 		tw_printf("OBJECT: SHIP \t\tTYPE: %s\n", crew_sci_skill_roll() ? enc_alien_type_name(bridge_get_sensor_target()) : "unknown");
@@ -85,14 +86,14 @@ VOID scan_encounter_analysis()
 		tw_printf("RELATIVE SIZE: unknown\n");
 	if (enc_slot_alive(bridge_get_sensor_target())) {
 		switch (enc_get_race()) {
-		case 6:
+		case RACE_GAZURTOI:
 			tw_printf("SHIELD STATUS: unknown\n");
 			break;
-		case 2:
-		case 8:
-		case 11:
-		case 13:
-		case 14:
+		case RACE_SPEMIN:
+		case RACE_NOMAD:
+		case RACE_MINSTREL:
+		case RACE_STARPORT:
+		case RACE_DERELICT:
 			tw_printf("SHIELDS: none apparent\n");
 			break;
 		default:
@@ -102,7 +103,7 @@ VOID scan_encounter_analysis()
 				tw_printf("SHIELD CLASS: %d   STATUS: %s\n", enc_alien_shield_class(bridge_get_sensor_target()),
 				    comm_alien_shields_raised ? "RAISED" : "LOWERED");
 		}
-		if (enc_get_race() == 11)
+		if (enc_get_race() == RACE_MINSTREL)
 			tw_printf("WEAPON STATUS: none apparent\n");
 		else if (crew_sci_skill_roll())
 			tw_printf("WEAPON STATUS: %s\n", comm_alien_weapons_armed ? "ARMED" : "DISARMED");

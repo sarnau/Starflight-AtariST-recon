@@ -35,21 +35,21 @@ BYTE debristo()
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (arena[i].ar_cash)
-				cargo_add(1, 6, arena[i].ar_cash);
+				cargo_add(OBJ_MINERAL, 6, arena[i].ar_cash);
 			if (c = arena[i].ar_kind[0]) {
 				any = -1;
 				if (arena[i].ar_qty[0])
-					cargo_add(1, c, arena[i].ar_qty[0]);
+					cargo_add(OBJ_MINERAL, c, arena[i].ar_qty[0]);
 			}
 			if (c = arena[i].ar_kind[1]) {
 				any = -1;
 				if (arena[i].ar_qty[1])
-					cargo_add(1, c, arena[i].ar_qty[1]);
+					cargo_add(OBJ_MINERAL, c, arena[i].ar_qty[1]);
 			}
 			if (c = arena[i].ar_kind[2]) {
 				any = -1;
 				if (arena[i].ar_qty[2])
-					cargo_add(1, c, arena[i].ar_qty[2]);
+					cargo_add(OBJ_MINERAL, c, arena[i].ar_qty[2]);
 			}
 		}
 	}
@@ -65,25 +65,25 @@ VOID debrisfrom()
 	cargo_select(2);
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
-			if (cargo_find(1, 6)) {
+			if (cargo_find(OBJ_MINERAL, 6)) {
 				arena[i].ar_cash = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
 				arena[i].ar_cash = 0;
-			if (cargo_find(1, arena[i].ar_kind[0])) {
+			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[0])) {
 				arena[i].ar_qty[0] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
 				arena[i].ar_qty[0] = 0;
-			if (cargo_find(1, arena[i].ar_kind[1])) {
+			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[1])) {
 				arena[i].ar_qty[1] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
 				arena[i].ar_qty[1] = 0;
-			if (cargo_find(1, arena[i].ar_kind[2])) {
+			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[2])) {
 				arena[i].ar_qty[2] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();

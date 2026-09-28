@@ -35,7 +35,7 @@ WORD y, x, kind, qty;
 	cx = x % 48;
 	cy = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
-		if (p->ao_x == cx && p->ao_y == cy && p->ao_type == 1 && p->ao_kind == kind && p->ao_w4 == qty) {
+		if (p->ao_x == cx && p->ao_y == cy && p->ao_type == OBJ_MINERAL && p->ao_kind == kind && p->ao_w4 == qty) {
 			creature_record_delete(acre, p);
 			planet_redraw_cell_at(y, x);
 			return -1;
@@ -57,24 +57,24 @@ WORD y, x, type, kind, qty;
 	cx = x % 48;
 	cy = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
-		if (p->ao_x == cx && p->ao_y == cy && (p->ao_type == type || (p->ao_type == 4 && type == 3))) {
-			if (type == 6) {
+		if (p->ao_x == cx && p->ao_y == cy && (p->ao_type == type || (p->ao_type == OBJ_SPECIAL && type == OBJ_MESSAGE))) {
+			if (type == OBJ_CREATURE) {
 				if (p->ao_kind == kind) {
 					creature_record_delete(acre, p);
 					planet_redraw_cell_at(y, x);
 					return -1;
 				}
 			} else if (p->ao_kind == kind) {
-				if (type == 1 && qty < p->ao_w4) {
+				if (type == OBJ_MINERAL && qty < p->ao_w4) {
 					p->ao_w4 -= qty;
 					return -1;
 				}
-				if (type == 2 && (p->ao_kind <= 15 || p->ao_kind >= 0x33)) {
+				if (type == OBJ_ARTIFACT && (p->ao_kind <= 15 || p->ao_kind >= 0x33)) {
 					artifact_table_rewind();
 					artifact_table_remove(gal_x, gal_y, planet_orbit, type, p->ao_kind);
 					if (kind == 3)
 						artifact_set_egg_prompt(0);
-				} else if (type == 3)
+				} else if (type == OBJ_MESSAGE)
 					artifact_table_remove(gal_x, gal_y, planet_orbit, type, p->ao_kind);
 				creature_record_delete(acre, p);
 				planet_redraw_cell_at(y, x);
@@ -90,7 +90,7 @@ WORD acre, y, x, type, kind, qty;
 {
 	WORD d;
 
-	if (type == 1) {
+	if (type == OBJ_MINERAL) {
 		for (d = -1; d < 2; d++) {
 			if (planet_object_remove_exact(y + d, x - 1, kind, qty))
 				return;
@@ -123,13 +123,13 @@ WORD acre, y, x, type, kind, a, b;
 	p->ao_kind = kind;
 	p->ao_x = x % 48;
 	p->ao_y = y % 96;
-	if (type == 9) {
+	if (type == OBJ_SPECIMEN) {
 		p->ao_w4 = a / 2;
 		p->ao_w4 <<= 8;
 		p->ao_w4 += min(255, b / 10);
 	} else
 		p->ao_w4 = a;
-	if (type == 2) {
+	if (type == OBJ_ARTIFACT) {
 		if (kind <= 15 || kind == 0x33) {
 			artifact_table_rewind();
 			artifact_table_add(gal_x, gal_y, planet_orbit, acre, p->ao_y, p->ao_x, type, kind + 0x33);

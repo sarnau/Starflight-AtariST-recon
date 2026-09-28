@@ -95,7 +95,7 @@ includes the headers of what it uses, and declares locally only what no other mo
 | header | what it declares | users |
 |---|---|---|
 | `gs.h` | the saved-game block (GS, D:A1CC, 0x1C00 bytes): every field the linker knows by name, in offset order, and the names of the rest of its layout (`GS_*` regions, posts, crew record `CR_*` / `CREW_*`, bank ledger `TR_*`) | resident game code, the Starport (O0), the Bridge |
-| `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct acreobj` (an object of an acre), `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
+| `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct acreobj` (an object of an acre) and the object / cargo types `OBJ_*`, `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
 | `bridge.h` | the Bridge: its functions, overlay entries, its globals, the command menu records, the ship status and notepad (includes `gs.h`) | `bridge.c` and its callers |
 | `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state | the O1 conversation code, the resident dialogue scripts |
 | `enc.h` | the encounter: ship slots (`struct alien`, and `struct ship` for the same slots seen from D:D0AC), vessel types, encounter records, shots | O1 encounter and combat |
@@ -106,6 +106,7 @@ includes the headers of what it uses, and declares locally only what no other mo
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
 | `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
 | `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts; the five tile-library groups `TG_*` | drawing code, every screen |
+| `race.h` | the races in the game's three numberings: `RACE_*` (an alien race, `enc_get_race()`; the Bridge's tables count from 0), `COMM_*` (a conversation's originator), `CRACE_*` (a crew member's race) | encounters, conversations, scans, the crew |
 | `tiles.h` | the tiles the code draws, named per library (`AL_*` ALWAYS, `CRED_*`, `SHIP_*`, `STARS_*`, `IC_*` ICONS, `PORT_*` STARPORT, `LAUNCH_*`, `PIC_*`); `DA_IMG` values as `IMG(group, tile)` (dlgitem.h) | every call that draws a tile |
 | `colours.h` | the colours 0..9 every palette of the game shares, with Omega's names where they are Omega's colours (`CLR_WHITE`, `CLR_DKBLUE` ...; 3 is `CLR_ORANGE`), `CLR_XOR`, the text inks `INK(fg, bg)` and `TX_NORMAL` / `TX_INVERSE` / `TX_GREY` | every call with a colour |
 | `coords.h` | the toolkit's logical screen coordinates (Omega's `coords.h`): `AT()` / `AT_FAR()` / `AT_MID()` half cells from the top-left, bottom-right or centre, `CELL*()` whole cells, `HALVES()` / `CELLS()` extents | every call with a screen position |

@@ -16,6 +16,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "race.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
 extern VOID cm_reset(), cm_start(), cm_mood_set();
@@ -67,15 +68,15 @@ VOID cm_regreet()
 
 WORD cm_talkative()
 {
-	return (comm_race_id == 1 || comm_race_id == 2 || comm_race_id == 3 || comm_race_id == 6 ||
-	    comm_race_id == 7 || comm_race_id == 8 || comm_race_id == 9 || comm_race_id == 20);
+	return (comm_race_id == COMM_ELOWAN || comm_race_id == COMM_GAZURTOI || comm_race_id == COMM_MECHAN || comm_race_id == COMM_SPEMIN ||
+	    comm_race_id == COMM_THRYNN || comm_race_id == COMM_VELOXI || comm_race_id == COMM_UHLEK || comm_race_id == COMM_POLICE);
 }
 
 WORD cm_random_mood()
 {
 	WORD p;
 
-	p = (comm_race_id == 3) ? 70 : 30;
+	p = (comm_race_id == COMM_MECHAN) ? 70 : 30;
 	alien_word = (rand(100) < p) ? 14 : 13;
 	comm_select_alien_side();
 	cm_pick_phrase();

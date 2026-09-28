@@ -784,6 +784,53 @@ duplicate externs `star_x` / `star_y` in o1_enc.c are gone. The loop limits and 
 Every module's assembly is identical (the global symbols swapped with `--as` through temporary names); the relink is
 IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
 
+**Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
+the name checks; each one was confirmed against the code.
+
+* `planet_cell_is_land()` is called without its (y, x) arguments in `creature_ai_set_mode` (o2_ai_act.c, the wandering
+  and attacking tests), so it tests whatever lies on the stack.
+* `planet_contour_block(p)` takes one argument; o2_terrain.c calls it with three (`p0, y, x`). The extra two are ignored.
+* `setmap` starts with `zoomgrav == alt;`, a comparison without effect (o1_land.c); the assignment follows a few lines later.
+* The combat AI raises the vessel type's maximum shield (`vs_shield += 5`) whenever an alien of that type is below it
+  (o1_combat.c `enc_alien_ai_all`). The alien's own shield (`al_shield`) was probably meant, so every later ship of the
+  type starts stronger.
+* `bridge_cmd_launch` (bridge.c) calls `dock_launch()` without its `check` argument, so whether the launch-code check
+  runs depends on a stale stack word.
+* The gravity read-out prints `"%d.%d G"` with the hundredths (planet_sys.c `planet_print_gravity`): 1.05 G shows as
+  "1.5 G".
+* `pers_next_record` (o0_pers_panel.c, o0_pers_train.c) steps on while `pers_cur < 25`, so from the last record (24) it
+  reads a record 25 past the end of the 25 crew records.
+* `ship_print_crew_status` (o1_ship.c) asks `crew_race_stat(who * 22, 7)` for the durability. `who` is a post number, and
+  `who * 22` addresses the crew record numbered `who`, not the officer at that post.
+* `artifact_table_remove` takes (y, x, orbit, type). `planet_object_remove` (o2_planet_obj.c) passes the kind as a fifth
+  argument, which is ignored, so picking up an item removes the first record of that type on the planet, whatever its kind.
+  The wrong object can vanish, and the one picked up can come back when the acre is rebuilt. The `OBJ_MESSAGE` branch also
+  skips `artifact_table_rewind()`, so its search starts wherever the shared iterator was left.
+* `hyper_star_reached` tests one star record past the range it computed (`i <= k`); `hyper_flux_entered` computes the
+  range end `k` and then scans all 64 gates regardless.
+* `planet_global_index(y, x, orbit)` ignores its arguments and uses the ship's position; `planet_log_colonization`
+  passes the log entry's fields before it sets them, which does no harm.
+* `ship_repair_begin` (o1_ship.c) computes the hours as `(100 - eff) / (ship_engineer_skill() / 25)`. An engineer below
+  skill 25 (an untrained Elowan is enough) divides by zero, which traps. The progress step later guards the same
+  quotient with `max(1, ...)`.
+* `trade_sell` (cargo_screen.c) halves an artifact's price twice, so it sells for a quarter of its value. The depot then
+  asks the full value to buy it back.
+* `zoomout` (o1_land.c) wraps the longitude with `x += 24; if (x < 0) x += 1152;`, a test that can never be true
+  (`x >= 1152` was meant). Leaving a planet from far east stops the globe from turning, and the start column can exceed
+  47.
+* `inarc` (o1_enc_target.c) handles headings 0..7, but combat headings run 1..8 (1 = NE, 8 = N). Every firing arc is
+  turned 45 degrees, and heading 8 has none, so target selection falls back to the nearest ship anywhere.
+* `enc_alien_flee` (o1_combat.c) picks a random step `rand(3)` for an alien on the player's own position, where
+  `rand(3) - 1` was meant. It only ever moves towards +x / +y. The ordinary flee and the creature flee in O2 are right.
+* `planet_cell_out_of_view` (o2_terrain.c) and `planet_map_to_view` do not wrap the longitude. When the view straddles
+  column 0 / 1151, cells across the seam count as out of view: their markers are not drawn and moving creatures there
+  are not redrawn.
+* `planet_draw_block_borders` (o2_terrain.c) sets `hasd = viewdim[0][0] != y` without the `- 1` the column test has. On
+  the bottom row of the close view it reads the terrain row below the view, so stray contour segments can appear.
+* The crash report (o1_land_check.c) prints "in system %d" with both galaxy coordinates as arguments, so only x appears.
+* The conversation's Question command tests `cur_mood` where Statement tests `player_mood` (o1_comm.c). It has no
+  visible effect, because the talk menu is only reached after a posture has been chosen.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

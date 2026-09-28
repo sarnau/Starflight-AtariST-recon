@@ -378,7 +378,7 @@ BYTE comm_starport_reachable()
 
 BYTE comm_at_home()
 {
-	if (gs_mode == 1 || gs_sub == BM_HOME_ORBIT || gs_sub == BM_DOCKED)
+	if (gs_mode == GM_STARPORT || gs_sub == BM_HOME_ORBIT || gs_sub == BM_DOCKED)
 		return -1;
 	return 0;
 }

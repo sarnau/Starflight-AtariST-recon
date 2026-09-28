@@ -82,7 +82,18 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 
 /* the rest of the block's layout, by offset */
 #define GS_SIZE		0x1c00		/* the whole block: the saved game */
-#define gs_mode		gsdata[0]	/* +0x000 main mode / resume target (0x7f: no game) */
+#define gs_mode		gsdata[0]	/* +0x000 main mode / resume target: the states of main() */
+#define GM_OPTIONS	0		/* the Options menu (save, load, new game, quit); never stored */
+#define GM_STARPORT	1		/* the Starport */
+#define GM_BRIDGE	2		/* the Bridge: space flight */
+#define GM_SURFACE	3		/* the planet surface after a landing */
+#define GM_STARPORT_NEW	4		/* the Starport after NEW GAME */
+#define GM_BRIDGE_EMBARK 5		/* the Bridge, the terrain vehicle just embarked; never stored */
+#define GM_SURFACE_RETURN 6		/* back on the surface of the planet the ship came up from */
+#define GM_NONE		0x7f		/* no game loaded yet */
+#define GM_QUIT		(-1)		/* a screen's result: leave the game */
+#define GM_STAY		(-2)		/* bridge_ret / tvexit: the screen goes on */
+#define GM_LOADED	7		/* a screen's result GM_LOADED + m: a game was loaded, go on in main mode m */
 #define GS_ENGINE	0x004		/* the class / condition byte pairs: engine, shield, armor, missile, laser (gs_engine ..) */
 #define GS_PODS		0x00e		/* cargo pods (gs_pods) */
 #define NCREW		25		/* crew records at GS_CREW */

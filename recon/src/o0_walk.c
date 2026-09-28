@@ -206,7 +206,7 @@ WORD mode, from;
 	WORD sub, last;
 
 	TLoad(0x41, "starport", 1);
-	if (mode == 2 || mode == 5)
+	if (mode == GM_BRIDGE || mode == GM_BRIDGE_EMBARK)
 		sub = SP_CONCOURSE;
 	else
 		sub = gs_sub;
@@ -235,15 +235,15 @@ WORD mode, from;
 			sub = ops_screen();
 			break;
 		case SP_CONCOURSE:
-			sub = starport_concourse(from == 1 && mode == 2);
+			sub = starport_concourse(from == GM_STARPORT && mode == GM_BRIDGE);
 			break;
 		case SP_DOCK:
 			sub = dock_docking_bay_screen();
 			break;
 		}
-		mode = 1;
+		mode = GM_STARPORT;
 	}
 	gs_sub = last;
 	Tfree(1);
-	return sub > 0 ? 2 : 0;
+	return sub > 0 ? GM_BRIDGE : GM_OPTIONS;
 }

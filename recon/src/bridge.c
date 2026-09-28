@@ -392,7 +392,7 @@ VOID bridge_cmd_launch()
 		abtwait();
 		if (bridge_get_from_surface()) {
 			scrcopy();
-			bridge_ret = 2;
+			bridge_ret = GM_BRIDGE;
 		}
 	} else {
 		if (!confirm("Confirm Launch?")) {
@@ -403,7 +403,7 @@ VOID bridge_cmd_launch()
 		DLItem(8, 0x10);
 		dock_launch();
 		DLItem(8, 0x18);
-		gs_mode = 2;
+		gs_mode = GM_BRIDGE;
 		gs_sub = BM_HOME_ORBIT;
 		hidecoords(0);
 		bridge_set_menu(1);
@@ -459,10 +459,10 @@ VOID bridge_cmd_disembark()
 		case BM_LANDED:
 			tv_get_pos2(&y, &x);
 			tv_set_pos(y, x);
-			bridge_ret = bridge_get_from_surface() ? 6 : 3;
+			bridge_ret = bridge_get_from_surface() ? GM_SURFACE_RETURN : GM_SURFACE;
 			break;
 		case BM_DOCKED:
-			bridge_ret = 1;
+			bridge_ret = GM_STARPORT;
 			break;
 		}
 }
@@ -2070,12 +2070,12 @@ WORD bridge_idle_cb()
 			}
 			if ((WORD) stamp_get()) {
 				bridge_reset_to_home();
-				bridge_ret = 1;
+				bridge_ret = GM_STARPORT;
 			}
 			if (over_get())
 				return 8;
 		}
-	} while (pad_repeat && bridge_ret == -2 && !want_cargo && !want_starmap && !want_options && !log_active);
+	} while (pad_repeat && bridge_ret == GM_STAY && !want_cargo && !want_starmap && !want_options && !log_active);
 	return bridge_ret;
 }
 
@@ -2093,7 +2093,7 @@ WORD prev;
 	enc_hyper = 0;
 	panel_refresh = (gs_sub != BM_LANDED);
 	switch (prev) {
-	case 1:
+	case GM_STARPORT:
 		gs_sub = BM_DOCKED;
 		last_mode = PREV_NEW;
 		if (gs_sub != BM_SYSTEM)
@@ -2101,12 +2101,12 @@ WORD prev;
 		else
 			panel_kind = PANEL_SHIP;
 		break;
-	case 3:
-	case 6:
+	case GM_SURFACE:
+	case GM_SURFACE_RETURN:
 		gs_sub = BM_LANDED;
 		last_mode = PREV_SURFACE;
 		break;
-	case 0:
+	case GM_OPTIONS:
 		last_mode = PREV_NEW;
 		if (gs_sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
@@ -2114,20 +2114,20 @@ WORD prev;
 			panel_kind = PANEL_SHIP;
 		scan_set_reading_valid(0);
 		break;
-	case 5:
+	case GM_BRIDGE_EMBARK:
 		last_mode = PREV_EMBARK;
 		break;
-	case 2:
+	case GM_BRIDGE:
 		last_mode = PREV_NEW;
 		if (gs_sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
 		break;
-	case -2:
+	case BINIT_OPTIONS:
 		last_mode = PREV_REDRAW;
 		break;
-	case 7:
+	case BINIT_CARGO:
 		last_mode = PREV_CARGO;
 		break;
 	default:
@@ -2182,7 +2182,7 @@ WORD prev;
 		}
 	}
 	bridge_unused_word = 0;
-	bridge_ret = -2;
+	bridge_ret = GM_STAY;
 	if (prev != -2 && prev != 5) {
 		tw_setup(AT_MID(26), AT(4), 6, 0x26, 1, -1);
 		tw_clear_nh();
@@ -2268,14 +2268,14 @@ BYTE from_planet;
 		dlgadd(DI_KEY, bridge_log_key, DS_HIDDEN, 0);
 		dlgadd(DI_AREA, AT_MID(26), AT(4), AT_MID(30), AT(8), DA_CALL, bridge_log_click, DS_HIDDEN, 0);
 		bridge_init(prev);
-		while (bridge_ret == -2 && !want_cargo && !want_starmap && !want_options)
+		while (bridge_ret == GM_STAY && !want_cargo && !want_starmap && !want_options)
 			dlgrun(0L, bridge_idle_cb);
 		dlgend();
 		if (want_cargo) {
 			cargo_screen_open();
 			tw_init(AT_MID(26), AT(4), 6, 0x26, 1, -1);
 			want_cargo = 0;
-			prev = 7;
+			prev = BINIT_CARGO;
 		} else if (want_options) {
 			cruise_on = 0;
 			mode = gs_sub;
@@ -2285,13 +2285,13 @@ BYTE from_planet;
 				cruise = -1;
 			switch (menu_options(cruise)) {
 			case -1:
-				bridge_ret = -1;
+				bridge_ret = GM_QUIT;
 				break;
 			case 0:
-				bridge_ret = gs_mode + 7;
+				bridge_ret = gs_mode + GM_LOADED;
 				break;
 			case 1:
-				prev = -2;
+				prev = BINIT_OPTIONS;
 				break;
 			default:
 				Error("bad saverestore");
@@ -2300,9 +2300,9 @@ BYTE from_planet;
 		} else if (want_starmap) {
 			bridge_show_starmap();
 			want_starmap = 0;
-			prev = -2;
+			prev = BINIT_OPTIONS;
 		}
-	} while (bridge_ret == -2);
+	} while (bridge_ret == GM_STAY);
 	tw_noop();
 	Tfree(2);
 	Tfree(1);

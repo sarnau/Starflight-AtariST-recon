@@ -107,41 +107,41 @@ BYTE land;
 		planet_set_scan_msg_flag(-1);
 		setshow(0);
 		tw_clear_nh();
-		if (prev == -4)
+		if (prev == TV_CARGO)
 			fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);
 		tv_update_embark_button();
 		dlgdraw(-1);
 		sys_set_star_palette();
 		setshow(-1);
 		tvwalking = 0;
-		while (tvexit == -2)
+		while (tvexit == GM_STAY)
 			dlgrun(0L, tv_idle_callback);
 		dlgend();
 		Tmouse(0, 3);
-		if (tvexit == 2)
+		if (tvexit == GM_BRIDGE)
 			break;
-		if (tvexit == -3) {
+		if (tvexit == TV_OPTIONS) {
 			switch (menu_options(0)) {
 			case -1:
-				tvexit = -1;
+				tvexit = GM_QUIT;
 				break;
 			case 0:
-				tvexit = gs_mode + 7;
+				tvexit = gs_mode + GM_LOADED;
 				break;
 			case 1:
-				prev = -3;
-				tvexit = -2;
+				prev = TV_OPTIONS;
+				tvexit = GM_STAY;
 				break;
 			}
-		} else if (tvexit == -4) {
+		} else if (tvexit == TV_CARGO) {
 			cargo_screen(3);
 			tw_init(AT_MID(26), AT(4), 6, 0x26, 1, -1);
 			tw_set_rows(4);
 			scrcopy();
-			prev = -4;
-			tvexit = -2;
+			prev = TV_CARGO;
+			tvexit = GM_STAY;
 		}
-		if (tvexit != -2)
+		if (tvexit != GM_STAY)
 			break;
 	}
 	tw_noop();

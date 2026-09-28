@@ -58,45 +58,45 @@ BYTE **argv;
 	msgcur(0, 1);
 	Tmouse(0, 1);
 	moudraw();
-	prev = 0x7f;
-	state = 0;
+	prev = GM_NONE;
+	state = GM_OPTIONS;
 	do {
 		setstate(state);
 		switch (state) {
-		case 0:
+		case GM_OPTIONS:
 			gs_mode = prev;
 			if (menu_options(-1) < 0)
-				next = -1;
+				next = GM_QUIT;
 			else
 				next = (UBYTE) gs_mode;
 			break;
-		case 1:
-		case 4:
+		case GM_STARPORT:
+		case GM_STARPORT_NEW:
 			ovl0_load_trigger();
 			next = starport_main_loop(prev, state);
 			ovunload(ovl0_load_trigger);
-			state = 1;
+			state = GM_STARPORT;
 			break;
-		case 2:
-		case 5:
-			gs_mode = 2;
+		case GM_BRIDGE:
+		case GM_BRIDGE_EMBARK:
+			gs_mode = GM_BRIDGE;
 			ovl1_load_trigger();
-			next = bridge_main(prev, state == 5);
+			next = bridge_main(prev, state == GM_BRIDGE_EMBARK);
 			ovunload(ovl1_load_trigger);
-			if (next > 7) {
-				state = 0;
-				next -= 7;
+			if (next > GM_LOADED) {
+				state = GM_OPTIONS;
+				next -= GM_LOADED;
 			}
 			break;
-		case 3:
-		case 6:
-			gs_mode = 3;
+		case GM_SURFACE:
+		case GM_SURFACE_RETURN:
+			gs_mode = GM_SURFACE;
 			ovl2();
-			next = tv_handler(prev, state == 6);
+			next = tv_handler(prev, state == GM_SURFACE_RETURN);
 			ovunload(ovl2);
-			if (next > 7) {
-				state = 0;
-				next -= 7;
+			if (next > GM_LOADED) {
+				state = GM_OPTIONS;
+				next -= GM_LOADED;
 			}
 			break;
 		}
@@ -183,7 +183,7 @@ VOID flushbridge()
 	WORD m;
 
 	m = (UBYTE) gs_mode;
-	if (m != 1 && m != 4 && m != 3 && m != 6 && m != 0x7f) {
+	if (m != GM_STARPORT && m != GM_STARPORT_NEW && m != GM_SURFACE && m != GM_SURFACE_RETURN && m != GM_NONE) {
 		if (bridgedirty)
 			enc_end();
 		ship_repair_heal_reset();
@@ -200,7 +200,7 @@ BYTE flag;
 
 	t = timer_remaining(0);
 	do {
-		if (gs_mode != 0x7f) {
+		if (gs_mode != GM_NONE) {
 			screen_title("Options");
 			dlgnew();
 			menuexit_clear();
@@ -274,7 +274,7 @@ BYTE flag;
 			prntat(AT_MID(-22), AT_MID(-28), INK(CLR_RED, CLR_WHITE), "   LOAD GAME   ");
 			DLItem(7, DA_TEXT, "LOAD");
 			DLItem(6, DS_HIDDEN);
-			if (gs_mode == 0x7f)
+			if (gs_mode == GM_NONE)
 				DLItem(8, DS_DISABLED);
 			break;
 		case 3:
@@ -366,7 +366,7 @@ WORD slot;
 
 	save_clear_state();
 	cargo_init_holds();
-	gs_mode = 4;
+	gs_mode = GM_STARPORT_NEW;
 	gs_sub = SP_CONCOURSE;
 	gs_walk_y = 6;
 	gs_walk_x = 0xc2;

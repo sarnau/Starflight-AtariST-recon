@@ -103,7 +103,9 @@ extern WORD pad_item;			/* D:9304 repeating pad item */
 extern BYTE cruise_on;			/* D:9306 cruise control */
 extern WORD cruise_dir;			/* D:9308 cruise direction item (-1 stop) */
 extern BYTE panel_refresh;		/* D:930A */
-extern WORD bridge_ret;			/* D:930C Bridge return code / main state (-2 loop) */
+extern WORD bridge_ret;			/* D:930C the Bridge's result: the next main mode (GM_*), GM_QUIT, or GM_STAY */
+#define BINIT_OPTIONS	(-2)		/* bridge_init(): back from the Options menu (the other entries are main modes) */
+#define BINIT_CARGO	7		/* bridge_init(): back from the Cargo screen */
 extern WORD alien_race;			/* D:930E race of the loaded alien tile library, -1 none */
 extern BYTE cur_menu;			/* D:931A current command menu id */
 extern BYTE sensor_target;		/* D:931B */

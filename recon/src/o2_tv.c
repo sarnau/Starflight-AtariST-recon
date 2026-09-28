@@ -497,7 +497,7 @@ VOID tv_embark_button()
 	if (tvmode == 0 || tvmode == 6) {
 		if (tv_check_cargo_overload())
 			return;
-		tvexit = 5;
+		tvexit = GM_BRIDGE_EMBARK;
 		dlgeach(0, 20, DS_HIDDEN);
 		tw_printf("Refueling TV and transferring all cargo.\n");
 		cargo_unload_tv_to_ship();
@@ -507,7 +507,7 @@ VOID tv_embark_button()
 
 VOID tv_request_options_menu()
 {
-	tvexit = -3;
+	tvexit = TV_OPTIONS;
 }
 
 /*
@@ -591,7 +591,7 @@ VOID tv_cargo_button()
 		tv_pickup_objects_at_cell(y + d, x + 1);
 	}
 	dlgdraw(-1);
-	tvexit = -4;
+	tvexit = TV_CARGO;
 }
 
 /*
@@ -813,7 +813,7 @@ WORD tv_idle_callback()
 		setshow(-1);
 		if (!(BYTE) clock_tick(-1)) {
 			sys_star_flare_kills_ship();
-			tvexit = 0;
+			tvexit = GM_OPTIONS;
 			return 0;
 		}
 		if (timer_poll(-1))
@@ -833,7 +833,7 @@ WORD tv_idle_callback()
 				tvmode = 0;
 				DLItem(1, DA_TEXT, "  Embark");
 				DLItem(1, DC_DISABLED);
-				tvexit = 5;
+				tvexit = GM_BRIDGE_EMBARK;
 				dlgeach(0, 20, DS_HIDDEN);
 				return 0;
 			}
@@ -864,11 +864,11 @@ WORD tv_idle_callback()
 		if (!tv_draw_status_values(0) && tvmode != 6)
 			tv_out_of_fuel();
 		if (over_get()) {
-			tvexit = 0;
+			tvexit = GM_OPTIONS;
 			return 0;
 		}
 		nullproc_o2();
-	} while (tvwalking && tvexit == -2);
+	} while (tvwalking && tvexit == GM_STAY);
 	return -1;
 }
 
@@ -999,8 +999,8 @@ WORD mode;
 	abtwait();
 	abort_enable(-1);
 	switch (mode) {
-	case 2:
-	case 5:
+	case GM_BRIDGE:
+	case GM_BRIDGE_EMBARK:
 		tv_autopickup_clear();
 		cruiseon = 0;
 		crew_calc_heal_rate();
@@ -1012,21 +1012,21 @@ WORD mode;
 		planet_set_scan_msg_flag(0);
 		tv_redraw_screen(mode);
 		break;
-	case -3:
+	case TV_OPTIONS:
 		cruiseon = 0;
 		tv_autopickup_clear();
 		tv_redraw_screen(mode);
 		if (tvmode != 6)
 			tvmode = 0;
 		break;
-	case -4:
+	case TV_CARGO:
 		tv_update_buttons(-1);
 		break;
 	default:
 		Error("ptinit %d", mode);
 	}
 	moudef(0L);
-	tvexit = -2;
+	tvexit = GM_STAY;
 }
 
 VOID cargo_transfer_specimens()

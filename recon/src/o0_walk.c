@@ -207,37 +207,37 @@ WORD mode, from;
 
 	TLoad(0x41, "starport", 1);
 	if (mode == 2 || mode == 5)
-		sub = 8;
+		sub = SP_CONCOURSE;
 	else
 		sub = gs_sub;
-	last = 8;
-	while (sub > 0 && sub <= 8) {
+	last = SP_CONCOURSE;
+	while (sub > 0 && sub <= SP_CONCOURSE) {
 		last = sub;
-		if (sub != 8)
+		if (sub != SP_CONCOURSE)
 			Tmouse(0, 1);
 		switch (sub) {
-		case 1:
+		case SP_PERSONNEL:
 			sub = personnel_screen();
 			break;
-		case 2:
+		case SP_CREW_ASSIGN:
 			sub = crew_assignment_screen();
 			break;
-		case 3:
+		case SP_SHIPCFG:
 			sub = shipcfg_screen();
 			break;
-		case 4:
+		case SP_TRADE:
 			sub = trade_starport_screen();
 			break;
-		case 5:
+		case SP_BANK:
 			sub = bank_screen();
 			break;
-		case 6:
+		case SP_OPS:
 			sub = ops_screen();
 			break;
-		case 8:
+		case SP_CONCOURSE:
 			sub = starport_concourse(from == 1 && mode == 2);
 			break;
-		case 7:
+		case SP_DOCK:
 			sub = dock_docking_bay_screen();
 			break;
 		}

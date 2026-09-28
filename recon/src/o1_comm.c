@@ -378,7 +378,7 @@ BYTE comm_starport_reachable()
 
 BYTE comm_at_home()
 {
-	if (gs_mode == 1 || gs_sub == 9 || gs_sub == 10)
+	if (gs_mode == 1 || gs_sub == BM_HOME_ORBIT || gs_sub == BM_DOCKED)
 		return -1;
 	return 0;
 }
@@ -394,13 +394,13 @@ WORD comm_distress_call()
 		tw_printf("Call Cancelled.\n");
 	} else if (confirm("Confirm Transmission of Emergency Distress Call?")) {
 		if (comm_starport_reachable()) {
-			if ((gs_sub == 6 || gs_sub == 7) && comm_alien_ships > 0 && !comm_alien_distress)
+			if ((gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && comm_alien_ships > 0 && !comm_alien_distress)
 				tw_printf("Transmission is being jammed!\n");
 			else {
 				tw_printf("Initiating Cryogenic Stasis\n");
 				comm_distress_fee();
 				ticwait(0x19);
-				if (gs_sub == 6 || gs_sub == 7)
+				if (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)
 					enc_end();
 				tw_printf("Retrieval complete, crew revived.\n");
 				if (!gs_dock && game_time >= 1)

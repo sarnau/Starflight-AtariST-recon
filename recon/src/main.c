@@ -365,7 +365,7 @@ WORD slot;
 	save_clear_state();
 	cargo_init_holds();
 	gs_mode = 4;
-	gs_sub = 8;
+	gs_sub = SP_CONCOURSE;
 	gs_walk_y = 6;
 	gs_walk_x = 0xc2;
 	gs_engine = 1;
@@ -465,7 +465,7 @@ VOID palette_reset()
 
 BYTE underway()
 {
-	return gs_sub != 10 && gs_sub != 1 && gs_sub != 7;
+	return gs_sub != BM_DOCKED && gs_sub != BM_STARPORT && gs_sub != BM_COMM;
 }
 
 VOID abort_enable(v)
@@ -689,7 +689,7 @@ WORD m;
 			date_advance(1);
 		}
 	}
-	if (!(sys_get_flare_date() - game_time) && m != 3 && ((m != 6 && m != 7) || enc_get_saved_mode() != 3) && enddate > game_time)
+	if (!(sys_get_flare_date() - game_time) && m != BM_HYPER && ((m != BM_ENCOUNTER && m != BM_COMM) || enc_get_saved_mode() != BM_HYPER) && enddate > game_time)
 		return 0;
 	return -1;
 }

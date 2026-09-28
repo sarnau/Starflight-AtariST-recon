@@ -129,7 +129,7 @@ VOID sys_star_flare_kills_ship()
 	sys_flare_flash();
 	mainview_fill(0);
 	panelfill(0);
-	if (gs_sub == 2 || gs_sub == 4)
+	if (gs_sub == BM_SYSTEM || gs_sub == BM_ORBIT)
 		bridge_set_panel_kind(PANEL_FLARE);
 	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
 	date_decode(-1, &x, &y, &z);
@@ -436,7 +436,7 @@ BYTE a, b;
 {
 	crew_announce_replacement(a, b);
 	game_state_set_word(a + GS_POSTS, *(WORD *) &gsdata[b + GS_POSTS]);
-	if (gs_sub == 5)
+	if (gs_sub == BM_LANDED)
 		crew_draw_vitality_panel();
 }
 

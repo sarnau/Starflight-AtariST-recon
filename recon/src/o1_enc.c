@@ -612,7 +612,7 @@ VOID enc_begin()
 	setshow(-1);
 	bridgedirty_set();
 	enc_save_mode(gs_sub);
-	gs_sub = 6;
+	gs_sub = BM_ENCOUNTER;
 	enc_size_class_range(&min, &max);
 	nalien = enc_ship_count();
 	comm_alien_ships = nalien;

@@ -91,7 +91,12 @@ extern WORD comm_pending;		/* D:106A menu to select next, -1 none */
 extern WORD comm_arg;			/* D:106C comm action argument */
 extern BYTE arenaflag;			/* D:5234 */
 extern BYTE want_starmap;		/* D:92FC StarMap requested */
-extern WORD last_mode;			/* D:92FE last processed Bridge mode (-2 first pass) */
+extern WORD last_mode;			/* D:92FE the previous Bridge mode (BM_*), or how the Bridge was entered: */
+#define PREV_REDRAW	(-2)		/* the same mode again: redraw its screen (after Options, the star map) */
+#define PREV_NEW	(-1)		/* entered from the Starport, a new game or a loaded one */
+#define PREV_SURFACE	11		/* back from the planet surface */
+#define PREV_EMBARK	12		/* the terrain vehicle has embarked */
+#define PREV_CARGO	13		/* back from the Cargo screen */
 extern BYTE refresh1302, refresh1303, refresh1304;	/* D:9300 D:9301 D:9302 per-pass refresh flags */
 extern BYTE pad_repeat;			/* D:9303 direction pad auto-repeat */
 extern WORD pad_item;			/* D:9304 repeating pad item */

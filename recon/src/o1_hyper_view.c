@@ -599,7 +599,7 @@ WORD dir;
 		tw_reset_line_count();
 		tw_printf("Commencing System Penetration...\n");
 		scrcopy();
-		gs_sub = 2;
+		gs_sub = BM_SYSTEM;
 		if (gal_y == 0x7d && gal_x == 0x64)
 			hidecoords(0);
 		break;

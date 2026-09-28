@@ -322,7 +322,7 @@ VOID bridge_black_egg_blast()
 		setshow(0);
 		panel_kind = PANEL_SHIP;
 		sysdraw(-1, 0);
-		gs_sub = 2;
+		gs_sub = BM_SYSTEM;
 		bridge_draw_status_panel(0);
 		systick(-1, 0);
 		TPallette(0, 0, -1, 0);
@@ -356,7 +356,7 @@ VOID bridge_cmd_launch()
 {
 	BYTE viewport;
 
-	if (gs_sub == 5) {
+	if (gs_sub == BM_LANDED) {
 		viewport = confirm("Open Viewport?");
 		if (!confirm("Confirm Launch?")) {
 			tw_printf("Launch Cancelled.\n");
@@ -375,7 +375,7 @@ VOID bridge_cmd_launch()
 			scrflip();
 			setshow(-1);
 		}
-		gs_sub = 4;
+		gs_sub = BM_ORBIT;
 		land_leave_surface_data();
 		abort_enable(0);
 		rotstep(-1);
@@ -402,7 +402,7 @@ VOID bridge_cmd_launch()
 		dock_launch();
 		DLItem(8, 0x18);
 		gs_mode = 2;
-		gs_sub = 9;
+		gs_sub = BM_HOME_ORBIT;
 		hidecoords(0);
 		bridge_set_menu(1);
 	}
@@ -449,17 +449,17 @@ VOID bridge_cmd_disembark()
 {
 	WORD y, x;
 
-	if (gs_sub == 5 && gs_tv_lost) {
+	if (gs_sub == BM_LANDED && gs_tv_lost) {
 		tw_printf("Your Ship is no longer equipped with a\n");
 		tw_printf("terrain vehicle.\n");
 	} else
 		switch (gs_sub) {
-		case 5:
+		case BM_LANDED:
 			tv_get_pos2(&y, &x);
 			tv_set_pos(y, x);
 			bridge_ret = bridge_get_from_surface() ? 6 : 3;
 			break;
-		case 10:
+		case BM_DOCKED:
 			bridge_ret = 1;
 			break;
 		}
@@ -477,7 +477,7 @@ VOID bridge_cmd_log_planet()
 
 VOID bridge_cmd_bridge()
 {
-	if (gs_sub == 2) {
+	if (gs_sub == BM_SYSTEM) {
 		if (panel_kind != PANEL_SHIP) {
 			sysdraw(-1, -1);
 			panel_kind = PANEL_SHIP;
@@ -527,12 +527,12 @@ VOID bridge_cmd_sensors()
 	WORD m;
 
 	m = gs_sub;
-	if (m != 4 && m != 5 && m != 6) {
+	if (m != BM_ORBIT && m != BM_LANDED && m != BM_ENCOUNTER) {
 		tw_printf("There's nothing to scan\n");
 		scan_set_reading_valid(0);
 	} else {
 		scan_set_reading_valid(-1);
-		if (m == 4 || m == 5)
+		if (m == BM_ORBIT || m == BM_LANDED)
 			scan_planet();
 		else
 			scan_select_target();
@@ -544,7 +544,7 @@ VOID bridge_cmd_sensors()
 VOID bridge_cmd_analysis()
 {
 	if (scan_get_reading_valid()) {
-		if (gs_sub == 4 || gs_sub == 5)
+		if (gs_sub == BM_ORBIT || gs_sub == BM_LANDED)
 			scan_planet_analysis();
 		else
 			scan_encounter_analysis();
@@ -560,16 +560,16 @@ VOID bridge_cmd_status()
 		bridge_menu_select(-1, -1, 2);
 	} else
 		switch (gs_sub) {
-		case 3:
-		case 6:
-		case 7:
-		case 9:
-		case 10:
+		case BM_HYPER:
+		case BM_ENCOUNTER:
+		case BM_COMM:
+		case BM_HOME_ORBIT:
+		case BM_DOCKED:
 			break;
-		case 5:
+		case BM_LANDED:
 			break;
-		case 2:
-		case 4:
+		case BM_SYSTEM:
+		case BM_ORBIT:
 			break;
 		default:
 			break;
@@ -579,13 +579,13 @@ VOID bridge_cmd_status()
 VOID bridge_cmd_leave_orbit()
 {
 	switch (gs_sub) {
-	case 4:
+	case BM_ORBIT:
 		tw_printf("Leaving Orbit...\n");
 		break;
-	case 9:
+	case BM_HOME_ORBIT:
 		break;
 	}
-	gs_sub = 2;
+	gs_sub = BM_SYSTEM;
 	bridge_set_menu(3);
 	scan_set_reading_valid(0);
 }
@@ -601,7 +601,7 @@ VOID bridge_show_starmap()
 		hyper_show_map(gal_x, gal_y, -1);
 	else
 		tw_printf("I can't get a fix on our position.\n");
-	last_mode = -2;
+	last_mode = PREV_REDRAW;
 }
 
 VOID bridge_log_clear_panel()
@@ -640,7 +640,7 @@ VOID bridge_log_exit()
 	scrflip();
 	setshow(-1);
 	dlgeach(0, 8, 0x18);
-	if (gs_sub == 2 || gs_sub == 3 || gs_sub == 6)
+	if (gs_sub == BM_SYSTEM || gs_sub == BM_HYPER || gs_sub == BM_ENCOUNTER)
 		dlgeach(9, 0x11, 0x19);
 	DLItem(0x13, 0x11);
 	DLItem(0x14, 0x11);
@@ -738,7 +738,7 @@ VOID bridge_cmd_arm_weapon()
 	if (!laser_off || !miss_off) {
 		weapons_armed = 1;
 		tw_printf("Weapons armed.\n");
-		if (cargo_hold_amount(2, 10) && gs_sub == 6) {
+		if (cargo_hold_amount(2, 10) && gs_sub == BM_ENCOUNTER) {
 			ship_set_cloak(-1);
 			tw_printf("Cloaking device now active.\n");
 		}
@@ -782,7 +782,7 @@ VOID comm_cmd_respond()
 
 VOID comm_cmd_distress()
 {
-	if ((gs_sub == 6 || gs_sub == 7) && enc_any_alien_alive()) {
+	if ((gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && enc_any_alien_alive()) {
 		comm_kind = 4;
 		comm_arg = 1;
 	} else
@@ -837,7 +837,7 @@ VOID bridge_cmd_descend()
 		loadblock(planet_get_word6(), lat, lon, 0);
 		if (confirm("Open Viewport?")) {
 			if ((BYTE) landsurf(0))
-				gs_sub = 5;
+				gs_sub = BM_LANDED;
 			else {
 				DLItem(8, 0x18);
 				if (over_get())
@@ -848,7 +848,7 @@ VOID bridge_cmd_descend()
 			}
 		} else {
 			if ((BYTE) landsurf(-1)) {
-				gs_sub = 5;
+				gs_sub = BM_LANDED;
 				Tmouse(0, 3);
 			} else {
 				DLItem(8, 0x18);
@@ -1235,8 +1235,8 @@ WORD mode;
 {
 	setshow(-1);
 	switch (mode) {
-	case 2:
-	case 4:
+	case BM_SYSTEM:
+	case BM_ORBIT:
 		switch (panel_kind) {
 		case PANEL_STATUS:
 			bridge_draw_status_values(-1);
@@ -1257,12 +1257,12 @@ WORD mode;
 			break;
 		}
 		break;
-	case 3:
-	case 5:
-	case 6:
-	case 7:
-	case 9:
-	case 10:
+	case BM_HYPER:
+	case BM_LANDED:
+	case BM_ENCOUNTER:
+	case BM_COMM:
+	case BM_HOME_ORBIT:
+	case BM_DOCKED:
 		switch (panel_kind) {
 		case PANEL_STATUS:
 			bridge_draw_status_values(-1);
@@ -1371,7 +1371,7 @@ VOID bridge_load_alien_race()
 VOID bridge_start_comm()
 {
 	if ((BYTE) comm_bridge_link_active()) {
-		gs_sub = 7;
+		gs_sub = BM_COMM;
 		bridge_load_alien_race();
 		bridge_hide_pad();
 	}
@@ -1392,7 +1392,7 @@ VOID bridge_end_comm()
 	setshow(-1);
 	comm_pending = -1;
 	bridge_set_menu(0);
-	gs_sub = 6;
+	gs_sub = BM_ENCOUNTER;
 }
 
 VOID bridge_refresh_panel_and_menu(flag)
@@ -1436,31 +1436,31 @@ VOID bridge_leave_encounter()
 	if (enc_hyper) {
 		gal_y = rand(250);
 		gal_x = rand(220);
-		gs_sub = 3;
+		gs_sub = BM_HYPER;
 		hyper_view_origin();
 		refresh1303 = -1;
 	} else
 		gs_sub = (BYTE) enc_get_saved_mode();
 	if (bridge_get_menu_id() == 4 || bridge_get_menu_id() >= 8)
 		bridge_set_menu(0);
-	if (gs_sub == 4) {
+	if (gs_sub == BM_ORBIT) {
 		if (comm_can_leave()) {
 			if (cruise_on)
 				DLItem(0x12, 4);
 			bridge_set_menu(0);
 			tw_printf("Initiating Orbital Maneuver...\n");
-		} else if (gs_sub == 4)
-			gs_sub = 2;
+		} else if (gs_sub == BM_ORBIT)
+			gs_sub = BM_SYSTEM;
 	}
 	scan_set_reading_valid(0);
 	scrcopy();
 	setshow(0);
 	switch (gs_sub) {
-	case 2:
+	case BM_SYSTEM:
 		systick(-1, 0);
 		TPallette(0, 0, -1, 0);
 		break;
-	case 3:
+	case BM_HYPER:
 		hyper_step_check(-1, refresh1304, 0);
 		TPallette(2, 0, -1, 0);
 		break;
@@ -1506,10 +1506,10 @@ WORD mode;
 	setshow(-1);
 	dlghit();
 	switch (mode) {
-	case 2:
+	case BM_SYSTEM:
 		systick(refresh1302, -1);
 		break;
-	case 4:
+	case BM_ORBIT:
 		rotstep(-1);
 		if (sys_get_planet_num() == 0x17) {
 			cargo_select(0);
@@ -1517,7 +1517,7 @@ WORD mode;
 				ship_hull_heat_damage();
 		}
 		break;
-	case 3:
+	case BM_HYPER:
 		if (enc_hyper) {
 			hyper_travel_step(heading + 8);
 			enc_hyper = 0;
@@ -1525,7 +1525,7 @@ WORD mode;
 		hyper_step_check(refresh1303, refresh1304, -1);
 		galcoords();
 		break;
-	case 6:
+	case BM_ENCOUNTER:
 		alien = ship_any_component_damaged();
 		if (enc_any_alien_alive())
 			comm_pending = comm_poll(comm_kind, &comm_arg);
@@ -1543,12 +1543,12 @@ WORD mode;
 		if (!alien && ship_any_component_damaged() && bridge_get_menu_id() == 6)
 			bridge_menu_select(-1, -1, 6);
 		break;
-	case 1:
-	case 5:
-	case 9:
-	case 10:
+	case BM_STARPORT:
+	case BM_LANDED:
+	case BM_HOME_ORBIT:
+	case BM_DOCKED:
 		break;
-	case 7:
+	case BM_COMM:
 		comm_pending = comm_poll(comm_kind, &comm_arg);
 		if (comm_get_ended()) {
 			bridge_end_comm();
@@ -1580,12 +1580,12 @@ WORD dir;
 	case -1:
 		tw_printf("Leaving system...\n");
 		tw_redraw_buffer();
-		gs_sub = 3;
+		gs_sub = BM_HYPER;
 		break;
 	default:
 		tw_reset_line_count();
 		refresh1302 = -1;
-		bridge_poll_mode(2);
+		bridge_poll_mode(BM_SYSTEM);
 		refresh1302 = 0;
 		planet_orbit = res;
 		if (gal_x == 100 && gal_y == 125 && res == 3 && comm_starport_reachable()) {
@@ -1599,7 +1599,7 @@ WORD dir;
 				bridge_draw_status_panel(-1);
 				scrcopy();
 				dockanim();
-				gs_sub = 10;
+				gs_sub = BM_DOCKED;
 				if (bridge_get_menu_id())
 					bridge_cmd_bridge();
 				scrcopy();
@@ -1607,7 +1607,7 @@ WORD dir;
 		} else {
 			pad_repeat = 0;
 			if (confirm("Orbit Planet?")) {
-				gs_sub = 4;
+				gs_sub = BM_ORBIT;
 				if (!enc_check_fixed()) {
 					if (cruise_on)
 						DLItem(0x12, 4);
@@ -1645,7 +1645,7 @@ WORD dir;
 		return;
 	}
 	switch (gs_sub) {
-	case 2:
+	case BM_SYSTEM:
 		sys_step_result(dir);
 		if (hidecoordsf)
 			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
@@ -1653,15 +1653,15 @@ WORD dir;
 			sysdraw(0, -1);
 		galcoords();
 		break;
-	case 3:
+	case BM_HYPER:
 		if (hidecoordsf)
 			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
 		hyper_travel_step(dir);
 		galcoords();
 		break;
-	case 7:
+	case BM_COMM:
 		break;
-	case 6:
+	case BM_ENCOUNTER:
 		enc_move_player(dir - 8);
 		break;
 	default:
@@ -1715,31 +1715,31 @@ WORD prev;
 	hour_changed();
 	mainview_fill(in_nebula ? 5 : 0);
 	switch (prev) {
-	case -1:
+	case PREV_NEW:
 		dlghit();
 		sysinit_o1(11);
-	case 4:
-	case 9:
+	case BM_ORBIT:
+	case BM_HOME_ORBIT:
 		bridge_enable_cruise_btn();
 		break;
-	case 3:
+	case BM_HYPER:
 		h = heading;
 		h = (h + 4) % 8;
 		if (!h)
 			h = 8;
 		sysinit_o1(h);
 		break;
-	case -2:
-	case 12:		/* a 7th label is needed for the compiler to build a jump table; its value is a guess */
-	case 13:
+	case PREV_REDRAW:
+	case PREV_EMBARK:		/* a 7th label is needed for the compiler to build a jump table; its value is a guess */
+	case PREV_CARGO:
 	default:
 		break;
 	}
 	systick(-1, 0);
 	galcoords();
-	if (prev != -2 && prev != 13) {
+	if (prev != PREV_REDRAW && prev != PREV_CARGO) {
 		tw_printf_sel(0, "Commencing system travel...\n");
-		if (prev == 4)
+		if (prev == BM_ORBIT)
 			tw_printf_sel(0, "Outside Orbital Range.\n");
 		scan_stellar_parameters(0);
 	}
@@ -1758,16 +1758,16 @@ WORD prev;
 VOID bridge_enter_orbit_mode(prev)
 WORD prev;
 {
-	if (prev != -2)
+	if (prev != PREV_REDRAW)
 		ship_heat_reset();
 	bridge_disable_cruise_btn();
 	bridge_hide_pad();
-	if (prev == 2 || prev == 6)
+	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
 		land_store_site(0x240, 0x240);
 	tv_set_pos2(site_lat, site_lon);
 	switch (prev) {
-	case 2:
-	case 6:
+	case BM_SYSTEM:
+	case BM_ENCOUNTER:
 		if (panel_kind == PANEL_SHIP)
 			bridge_draw_status_panel(0);
 		sys_locate_current_star();
@@ -1779,12 +1779,12 @@ WORD prev;
 		abort_enable(-1);
 		abtwait();
 		break;
-	case -1:
+	case PREV_NEW:
 		sys_locate_current_star();
 		sysinit_o1(10);
 		planet_setup_current();
 		mapbuild(planet_get_word6());
-	case -2:
+	case PREV_REDRAW:
 		dlghit();
 		setmap(elevmap, planet_get_gravity_raw(), -1);
 		abort_enable(0);
@@ -1797,10 +1797,10 @@ WORD prev;
 		else
 			bridge_draw_status_panel(0);
 		break;
-	case 12:
-	case 13:
+	case PREV_EMBARK:
+	case PREV_CARGO:
 		break;
-	case 5:
+	case BM_LANDED:
 		sysinit_o1(10);
 		break;
 	default:
@@ -1812,7 +1812,7 @@ WORD prev;
 	dlgdraw(-1);
 	abtwait();
 	sys_set_star_palette();
-	if (prev == 2 || prev == 6)
+	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
 		tw_printf("...Orbit Established.\n");
 }
 
@@ -1821,14 +1821,14 @@ WORD prev;
 {
 	bridge_disable_cruise_btn();
 	bridge_hide_pad();
-	if (prev != 4 && prev != 11 && prev != -2 && prev != 13)
+	if (prev != BM_ORBIT && prev != PREV_SURFACE && prev != PREV_REDRAW && prev != PREV_CARGO)
 		Error("bad surf mode %d", prev);
-	if (prev != 13) {
+	if (prev != PREV_CARGO) {
 		land_draw_latlong();
 		orbitdraw(0);
 		bridge_draw_status_panel(0);
 		galcoords();
-		if (prev == 4) {
+		if (prev == BM_ORBIT) {
 			tw_clear_nh();
 			if (shields_up) {
 				shields_up = 0;
@@ -1853,8 +1853,8 @@ WORD prev;
 {
 	hour_changed();
 	switch (prev) {
-	case -2:
-	case -1:
+	case PREV_REDRAW:
+	case PREV_NEW:
 		dlghit();
 		bridge_draw_status_panel(0);
 		galcoords();
@@ -1862,13 +1862,13 @@ WORD prev;
 	default:
 		break;
 	}
-	if (prev != 6)
+	if (prev != BM_ENCOUNTER)
 		hyper_view_origin();
 	refresh1303 = -1;
 	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(0);
 	hyper_step_check(refresh1303, refresh1304, 0);
-	if (prev != -2 && prev != 13)
+	if (prev != PREV_REDRAW && prev != PREV_CARGO)
 		tw_printf_sel(0, "Commencing inter-stellar travel\n");
 	bridge_show_pad();
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
@@ -1882,9 +1882,9 @@ WORD prev;
 	DLItem(0x12, 0x10);
 	bridge_hide_pad();
 	heading = 4;
-	if (prev == -1)
+	if (prev == PREV_NEW)
 		sysinit_o1(10);
-	if (prev == -1 || prev == -2) {
+	if (prev == PREV_NEW || prev == PREV_REDRAW) {
 		dlghit();
 		bridge_draw_status_panel(0);
 		galcoords();
@@ -1899,7 +1899,7 @@ VOID bridge_enter_pad_mode(prev)
 WORD prev;
 {
 	bridge_hide_pad();
-	if (prev != 2) {
+	if (prev != BM_SYSTEM) {
 		sysinit_o1(10);
 		hyper_view_origin();
 		galcoords();
@@ -1945,35 +1945,35 @@ WORD mode;
 	tw_redraw_buffer();
 	dlghit();
 	switch (mode) {
-	case 2:
+	case BM_SYSTEM:
 		bridge_enter_system_mode(last_mode);
 		break;
-	case 4:
+	case BM_ORBIT:
 		bridge_enter_orbit_mode(last_mode);
 		break;
-	case 3:
+	case BM_HYPER:
 		bridge_enter_hyper_mode(last_mode);
 		break;
-	case 9:
+	case BM_HOME_ORBIT:
 		bridge_enter_homeorbit_mode(last_mode);
 		break;
-	case 10:
+	case BM_DOCKED:
 		bridge_enter_pad_mode(last_mode);
 		break;
-	case 5:
+	case BM_LANDED:
 		bridge_enter_landed_mode(last_mode);
 		break;
-	case 7:
+	case BM_COMM:
 		DLItem(0x12, 0x18);
 		dlgdraw(-1);
-		if (last_mode == -2) {
+		if (last_mode == PREV_REDRAW) {
 			bridge_draw_status_panel(0);
 			bridge_reload_alien_tiles();
 			galcoords();
 		}
 		break;
-	case 6:
-		if (last_mode == -2 || (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER && panel_kind)) {
+	case BM_ENCOUNTER:
+		if (last_mode == PREV_REDRAW || (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER && panel_kind)) {
 			bridge_draw_status_panel(0);
 			galcoords();
 		}
@@ -2089,44 +2089,44 @@ WORD prev;
 {
 	abort_enable(0);
 	enc_hyper = 0;
-	panel_refresh = (gs_sub != 5);
+	panel_refresh = (gs_sub != BM_LANDED);
 	switch (prev) {
 	case 1:
-		gs_sub = 10;
-		last_mode = -1;
-		if (gs_sub != 2)
+		gs_sub = BM_DOCKED;
+		last_mode = PREV_NEW;
+		if (gs_sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
 		break;
 	case 3:
 	case 6:
-		gs_sub = 5;
-		last_mode = 11;
+		gs_sub = BM_LANDED;
+		last_mode = PREV_SURFACE;
 		break;
 	case 0:
-		last_mode = -1;
-		if (gs_sub != 2)
+		last_mode = PREV_NEW;
+		if (gs_sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
 		scan_set_reading_valid(0);
 		break;
 	case 5:
-		last_mode = 12;
+		last_mode = PREV_EMBARK;
 		break;
 	case 2:
-		last_mode = -1;
-		if (gs_sub != 2)
+		last_mode = PREV_NEW;
+		if (gs_sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
 		break;
 	case -2:
-		last_mode = -2;
+		last_mode = PREV_REDRAW;
 		break;
 	case 7:
-		last_mode = 13;
+		last_mode = PREV_CARGO;
 		break;
 	default:
 		Error("Invalid initp in init bridge:%d.", prev);
@@ -2135,9 +2135,9 @@ WORD prev;
 	refresh1304 = -1;
 	refresh1303 = -1;
 	refresh1302 = -1;
-	if (last_mode != -2 && last_mode != 13)
+	if (last_mode != PREV_REDRAW && last_mode != PREV_CARGO)
 		cruise_on = 0;
-	if (gs_sub != 5) {
+	if (gs_sub != BM_LANDED) {
 		arena_init("initbridge");
 		hyper_gm_init();
 	}
@@ -2145,7 +2145,7 @@ WORD prev;
 		Tdraw(0x1f40, 0x1f40, 1, 0);
 		Tdraw(0x1f42, 0x2ee0, 1, 3);
 	}
-	if (last_mode == -1) {
+	if (last_mode == PREV_NEW) {
 		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
 		bridge_set_station_title("ISS", bridge_ship_name());
 	} else {
@@ -2277,7 +2277,7 @@ BYTE from_planet;
 		} else if (want_options) {
 			cruise_on = 0;
 			mode = gs_sub;
-			if (mode == 5 || mode == 6 || mode == 7)
+			if (mode == BM_LANDED || mode == BM_ENCOUNTER || mode == BM_COMM)
 				cruise = 0;
 			else
 				cruise = -1;
@@ -2596,22 +2596,22 @@ WORD id;
 	switch (id) {
 	case 1:
 		menu = &menu_captain;
-		bridge_menu_item_pair(menu, 0, 1, gs_sub == 5 || gs_sub == 10);
-		if (gs_sub != 5 && gs_sub != 4 && gs_sub != 10)
+		bridge_menu_item_pair(menu, 0, 1, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
+		if (gs_sub != BM_LANDED && gs_sub != BM_ORBIT && gs_sub != BM_DOCKED)
 			bridge_menu_item_enable(menu, 1, 0);
-		bridge_menu_item_enable(menu, 2, gs_sub == 5 || gs_sub == 10);
-		bridge_menu_item_enable(menu, 4, gs_sub == 5 || gs_sub == 4);
+		bridge_menu_item_enable(menu, 2, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
+		bridge_menu_item_enable(menu, 4, gs_sub == BM_LANDED || gs_sub == BM_ORBIT);
 		break;
 	case 2:
 		menu = &menu_science;
-		bridge_menu_item_enable(menu, 0, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
-		bridge_menu_item_enable(menu, 1, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
+		bridge_menu_item_enable(menu, 0, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
+		bridge_menu_item_enable(menu, 1, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
 		bridge_menu_item_enable(menu, 2, panel_kind != PANEL_STATUS);
 		break;
 	case 3:
 		menu = &menu_navigator;
-		bridge_menu_item_enable(menu, 0, gs_sub == 9 || gs_sub == 4);
-		bridge_menu_item_enable(menu, 1, gs_sub != 5);
+		bridge_menu_item_enable(menu, 0, gs_sub == BM_HOME_ORBIT || gs_sub == BM_ORBIT);
+		bridge_menu_item_enable(menu, 1, gs_sub != BM_LANDED);
 		if (in_nebula || !cargo_hold_amount(1, 6)) {
 			bridge_menu_item_pair(menu, 2, 3, -1);
 			bridge_menu_item_enable(menu, 2, 0);
@@ -2625,15 +2625,15 @@ WORD id;
 		bridge_menu_item_pair(menu, 4, 5, !weapons_armed);
 		if (!weapons_armed)
 			bridge_menu_item_enable(menu, 4, (laser_class && !laser_off) || (gs_missile && !miss_off));
-		bridge_menu_item_enable(menu, 6, (gs_sub == 6 || gs_sub == 7) && weapons_armed);
+		bridge_menu_item_enable(menu, 6, (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && weapons_armed);
 		break;
 	case 4:
 		menu = &menu_comm;
-		bridge_menu_item_pair(menu, 0, 1, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == 6 || gs_sub == 7)));
+		bridge_menu_item_pair(menu, 0, 1, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)));
 		if (comm_alien_lines || comm_unanswered_calls)
-			bridge_menu_item_enable(menu, 1, gs_sub == 6 || gs_sub == 7);
+			bridge_menu_item_enable(menu, 1, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
 		else
-			bridge_menu_item_enable(menu, 0, gs_sub == 6 || gs_sub == 7);
+			bridge_menu_item_enable(menu, 0, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
 		break;
 	case 8:
 		menu = &menu_talk;

@@ -72,5 +72,5 @@ VOID game_return_to_starport()
 	gal_y = 0x7d;
 	gal_x = 0x64;
 	planet_orbit = 3;
-	gs_sub = 1;
+	gs_sub = BM_STARPORT;
 }

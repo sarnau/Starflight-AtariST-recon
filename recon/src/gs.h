@@ -14,7 +14,24 @@
 #include "planet.h"			/* struct plog: the planet evaluation records at GS_EVAL */
 
 extern UBYTE gsdata[];			/* +0x000 D:A1CC the block; gsdata[0] is the main mode / resume target */
-extern UBYTE gs_sub;			/* +0x001 D:A1CD sub-screen: Starport screen 1..8, Bridge mode 2..10 */
+extern UBYTE gs_sub;			/* +0x001 D:A1CD sub-screen: the Bridge mode, or the Starport screen */
+#define BM_STARPORT	1		/* Bridge modes: at the Starport (set only by dead code) */
+#define BM_SYSTEM	2		/* flying inside a star system */
+#define BM_HYPER	3		/* hyperspace */
+#define BM_ORBIT	4		/* orbiting a planet */
+#define BM_LANDED	5		/* landed (also while the terrain vehicle is out) */
+#define BM_ENCOUNTER	6		/* an encounter */
+#define BM_COMM		7		/* talking to an alien */
+#define BM_HOME_ORBIT	9		/* just launched, above the home planet */
+#define BM_DOCKED	10		/* docked at the Starport */
+#define SP_PERSONNEL	1		/* Starport screens: Personnel */
+#define SP_CREW_ASSIGN	2		/* Crew Assignment */
+#define SP_SHIPCFG	3		/* Ship Configuration */
+#define SP_TRADE	4		/* Trade Depot */
+#define SP_BANK		5		/* Bank */
+#define SP_OPS		6		/* Operations */
+#define SP_DOCK		7		/* Docking Bay */
+#define SP_CONCOURSE	8		/* the concourse (every screen returns here) */
 extern BYTE gs_walk_y;			/* +0x002 D:A1CE Starport walker y, first coordinate (the Bridge stores the encounter race here) */
 extern BYTE gs_walk_x;			/* +0x003 D:A1CF Starport walker x */
 extern UBYTE gs_engine, eng_hp;		/* +0x004 D:A1D0 engine class (0 = none), +0x005 condition (percent) */

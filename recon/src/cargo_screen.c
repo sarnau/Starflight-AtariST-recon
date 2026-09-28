@@ -257,7 +257,7 @@ BYTE mode;
 	cargo_dlgmode = -1;
 	txtfgbg(0, 1);
 	if (mode == 1) {
-		if (gs_sub == 6 && debristo())
+		if (gs_sub == BM_ENCOUNTER && debristo())
 			cargo_ui_set_mode(4);
 		else
 			cargo_ui_set_mode(0);

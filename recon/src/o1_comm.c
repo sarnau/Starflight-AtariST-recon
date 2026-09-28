@@ -175,7 +175,8 @@ WORD delta;
  *   75AC  comm_talk_menu_select             dispatch (D:D3FA set: back to the player's side)
  *   75E2  comm_hail                   start contact
  *   763A  comm_send_hail
- *   766C  comm_starport_reachable             -1 while game_time or enddate is below 300, Arth's flare day (800 - 4 * 125) (a46a / aec0)
+ *   766C  comm_starport_reachable             -1 while game_time or enddate is below 300, Arth's flare day (800 - 4 * 125):
+ *                                             01-01-4621, OPTEXT 18-04-4620: "until the end of this year" (a46a / aec0)
  *   768A  comm_at_home                at the starport
  *   76B0  comm_distress_call          Emergency Distress Call
  *   779E  comm_end

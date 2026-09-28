@@ -103,8 +103,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
  * the 0-based entry of MSGTEXT.BTX (ARTIFAX's message kind is n + 1).
  * Other templates: 0x13 Mardan 2 (217,88 orbit 2), 0x16 recent ruins with a Black Egg (238,189 / 6), 0x18 New Scotland
  * (180,124 / 3: MSGTEXT [21..25], the Rod Device), 0x19 the Old Empire base, the Staff's downspin ice planet (180,120 / 4:
- * MSGTEXT [26], the Institute report), 0x1B the Tesseract (18,50 / 8), 0x1F Arth's orbit 5 (MSGTEXT [31], the Black Egg
- * microfilm), 0x20 (123,101 / 2: the Starport notice's "second planet of the neighboring K-class system", MSGTEXT [32]),
+ * MSGTEXT [26], the Institute report), 0x1B the Tesseract (18,50 / 8), 0x1F Arth's orbit 5, the system's third planet (OPTEXT
+ * 10-01-4620: "some ruins on the third planet of our own system"; MSGTEXT [31], the Black Egg microfilm), 0x20 (123,101 / 2: the Starport notice's "second planet of the neighboring K-class system", MSGTEXT [32]),
  * 0x23 the Old Empire base in Veloxi territory (143,115 / 5, 28N X 4E: a Black Egg, MSGTEXT [34] the reconnaissance report
  * to Mardan 2), 0x26 the City of the Ancients (56,144 / 3: the innermost planet, in a nebula in Spemin space, 15 ruins),
  * 0x29 (164,85 / 7), 0x2A Gaal (164,85 / 8: MSGTEXT [38] "Gaal Memorial Research Station"), 0x2B Akteron 6, the Institute
@@ -115,7 +115,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
  * (17,213 / 3).  0x3D..0x3F are generic rock planets in the PC data: 0x3D the Crystal Cone planet (20,198 / 3, the first
  * planet; the cluebook: "The first planet of the system 20,198 contained the crystal cone"), 0x3E Mars (215,86 / 4:
  * MSGTEXT [13] the "Starflight Navigational Research Station" sign, the Ring Device at 90N X 0), 0x3F Arth's innermost
- * planet (125,100 / 1; no text).
+ * planet (125,100 / 1; the first briefing: "a high density of minerals in the mountainous regions of the innermost
+ * planet of our system").
  */
 #define PLANET_TEMPLATE	0x12		/* the first hand-made planet: from here the 12 record bytes are copied (plnpal.c) */
 #define PLANET_EARTH	0x12		/* 215,86 orbit 3 (Sol): map seed 0, the map is earth.dat; MSGTEXT [0..12] lie there */

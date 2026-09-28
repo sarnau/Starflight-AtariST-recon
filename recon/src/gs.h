@@ -48,7 +48,8 @@ extern UBYTE gs_sensor_cond;		/* +0x56A D:A736 sensors condition */
 extern BYTE gs_warned;			/* +0x56B D:A737 the first colonization fine was a warning; the next ones are heavy */
 extern BYTE weapons_armed;		/* +0xB54 D:AD20 */
 extern BYTE gs_sunstable;		/* +0xB75 D:AD41 the Crystal Planet destroyed, the sun stable: the game is won; Operations pays
-					   500,000 MU once and clears it */
+					   500,000 MU once and clears it (MSGTEXT [58]: "a special bonus of 500,000 MU when you return to
+					   Starport") */
 extern BYTE shields_up;			/* +0xB55 D:AD21 */
 extern UBYTE clock_hour;		/* +0xB57 D:AD23 */
 extern UBYTE heading;			/* +0xB58 D:AD24 ship heading 1..8 */

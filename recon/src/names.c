@@ -12,7 +12,8 @@
  *   C:02680  crew_race_string  racename[race][n]: name (n = 0) or type (n = 1)                                    (crew_race_string)
  *   C:026A8  crew_race_stat    racestat[race * 9 + n]                                                            (crew_race_stat)
  *   C:028FA  mineral_name      mineralname[n]                                                                    (minerals_name)
- *   C:02914  mineral_price     unit price mineralprice[item][kind]; Endurium (6) by date: 1500 from day 0x31 (20-02-4620), 2000 from day 0x86 (15-05-4620)             (minerals_unit_price)
+ *   C:02914  mineral_price     unit price mineralprice[item][kind]; Endurium (6) by date: 1500 from day 49 (20-02-4620), 2000 from day 134 (15-05-4620),
+ *                               as the Operations notices of those days announce (OPTEXT)             (minerals_unit_price)
  *   C:02C6E  artifact_name     artname[n]                                                                        (artifact_name)
  *   C:02C88  artifact_attr     arttab[item][attr - 1] (1 volume, 2 value); attr 0: its entry in ARTTEXT.BTX (0 the generic curio text)               (artifact_attr)
  *
@@ -128,14 +129,14 @@ WORD item, kind;
 	if (item == MIN_ENDURIUM && kind == 0) {
 		d = game_time;
 		e = enddate;
-		if (d >= 134) {		/* 15-05-4620 */
+		if (d >= 134) {		/* 15-05-4620: "now 2,000 M.U. per cubic meter" (OPTEXT) */
 			if (e >= 134)
 				return 2000;
 			if (e >= 49)
 				return 1500;
 			return 1000;
 		}
-		if (d >= 49) {		/* 20-02-4620 */
+		if (d >= 49) {		/* 20-02-4620: "raised to 1500 M.U. per cubic meter" (OPTEXT) */
 			if (e >= 49)
 				return 1500;
 			return 1000;

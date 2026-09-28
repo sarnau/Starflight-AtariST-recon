@@ -5,16 +5,16 @@
  * The species counter is the WORD nspecies (D:80D4); its low byte is what the code stores into the +0/+1/+2F/+30 fields.
  *
  *   O2:089A8  eco_count_slots               sum of the zone totals +11 (flag) or +10 over n zones
- *   O2:08A36  creature_species_make_variants  extra species records for the same niche (zl_nspec of the zone)
+ *   O2:08A36  creature_species_make_variants  extra species records for the same niche (zl_abundance of the zone)
  *   O2:08AB8  creature_species_make_group   species of one group while the totals last
  *   O2:08B4E  creature_species_clear_range  +30 = +2F = 0
- *   O2:08B66  creature_species_clear_flag   +30 = +0 = 0
- *   O2:08B7C  eco_generate_species          the species list (at most 0x4F): herbivore groups, a gap, carnivore groups
+ *   O2:08B66  creature_species_clear_links   +30 = +0 = 0
+ *   O2:08B7C  eco_generate_species          the species list (at most 0x4F): consumer groups, a gap, producer groups
  */
 #include "sf.h"
 #include "creature.h"
 
-VOID creature_species_record_clear(), eco_summarize_levels(), eco_assign_species_slot();
+VOID creature_species_record_clear(), eco_calc_group_sizes(), eco_assign_species_niche();
 
 BYTE eco_count_slots(flag, n)
 BYTE flag, n;
@@ -25,14 +25,14 @@ BYTE flag, n;
 	sum = 0;
 	if (flag) {
 		for (i = 0; i < n; i++) {
-			z = creature_class_ptr(i);
-			if (z->zl_pop > 0)
+			z = creature_zone_ptr(i);
+			if (z->zl_habitability > 0)
 				sum += z->zl_consumers_left;
 		}
 	} else {
 		for (i = 0; i < n; i++) {
-			z = creature_class_ptr(i);
-			if (z->zl_pop > 0)
+			z = creature_zone_ptr(i);
+			if (z->zl_habitability > 0)
 				sum += z->zl_producers_left;
 		}
 	}
@@ -48,8 +48,8 @@ struct species *sp;
 
 	sp->sp_variant_first = nspecies;
 	first = sp;
-	z = creature_class_ptr(sp->sp_zone);
-	for (k = 1; k <= z->zl_nspec && nspecies < 0x4f; k++) {
+	z = creature_zone_ptr(sp->sp_zone);
+	for (k = 1; k <= z->zl_abundance && nspecies < 0x4f; k++) {
 		if (k > 1) {
 			nspecies++;
 			sp = creature_species_ptr(nspecies);
@@ -73,7 +73,7 @@ BYTE cnt, n;
 				sp = creature_species_ptr(nspecies);
 				creature_species_record_clear(sp);
 			}
-			eco_assign_species_slot(flag, sp, n);
+			eco_assign_species_niche(flag, sp, n);
 			sp->sp_niche &= 0xe;
 			creature_species_make_variants(sp);
 		} else
@@ -88,7 +88,7 @@ struct species *sp;
 	sp->sp_variant_first = 0;
 }
 
-VOID creature_species_clear_flag(sp)
+VOID creature_species_clear_links(sp)
 struct species *sp;
 {
 	sp->sp_variant_last = 0;
@@ -101,10 +101,10 @@ BYTE n;
 	struct species *sp, *first;
 	BYTE k;
 
-	eco_summarize_levels(n);
+	eco_calc_group_sizes(n);
 	sp = creature_species_ptr(nspecies);
 	creature_species_clear_range(sp);
-	creature_species_clear_flag(sp);
+	creature_species_clear_links(sp);
 	for (k = 1; k <= eco_consumer_groups && nspecies < 0x4f; k++) {
 		if (eco_count_slots(-1, n)) {
 			if (k > 1)
@@ -122,7 +122,7 @@ BYTE n;
 		nspecies++;
 		sp = creature_species_ptr(nspecies);
 		creature_species_clear_range(sp);
-		creature_species_clear_flag(sp);
+		creature_species_clear_links(sp);
 	}
 	for (k = 1; k <= eco_producer_groups && nspecies < 0x4f; k++) {
 		if (eco_count_slots(0, n)) {

@@ -65,7 +65,7 @@ WORD y, x;
 					q->f7 = ((acre & 0x300) >> 2) | x;
 					q->f6 = ((acre & 0x400) >> 3) | y;
 					q->fa = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
-					q->fe = p->ao_w4;
+					q->fe = p->ao_amount;
 					q->fpad = (BYTE) creature_obj_collectable(p);
 					q->fc = creature_species_kind_index(p->ao_kind);
 				}
@@ -74,11 +74,11 @@ WORD y, x;
 				if (t != OBJ_RUIN) {
 					if (t == OBJ_SPECIAL)
 						t = OBJ_MESSAGE;
-					cargo_add(t, (BYTE) p->ao_kind, t == OBJ_MESSAGE ? game_time : p->ao_w4);
+					cargo_add(t, (BYTE) p->ao_kind, t == OBJ_MESSAGE ? game_time : p->ao_amount);
 					if (p->ao_type == OBJ_SPECIMEN) {
 						cargo_get_cursor(&q2);
-						q2->fa = (p->ao_w4 & 0xff) * 10;
-						q2->fe = (p->ao_w4 >> 8) << 1;
+						q2->fa = (p->ao_amount & 0xff) * 10;
+						q2->fe = (p->ao_amount >> 8) << 1;
 					}
 				}
 			}
@@ -103,7 +103,7 @@ WORD y, x;
 	y = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y && p->ao_type == OBJ_MINERAL) {
-			cargo_add(OBJ_MINERAL, (BYTE) p->ao_kind, p->ao_w4);
+			cargo_add(OBJ_MINERAL, (BYTE) p->ao_kind, p->ao_amount);
 			kind = p->ao_kind;
 		}
 	}

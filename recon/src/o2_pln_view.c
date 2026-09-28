@@ -6,7 +6,7 @@
  *
  *   O2:0A2EC  planet_calc_neighbour_acres  ENTRY: acre numbers of the corners D:A166 / A168 / A16A / A16C, their valid
  *                                          flags D:A16E / A170 / A172 (1 or -1) and the current acre D:A15C
- *   O2:0A3BC  tv_flash_special_objects     every 40 calls to the check_abort test: draw the markers of the type 2 (items) and
+ *   O2:0A3BC  tv_flash_item_markers     every 40 calls to the check_abort test: draw the markers of the type 2 (items) and
  *                                          type 1 kind 6 objects of those acres (two alternating icons)
  */
 #include "sf.h"
@@ -24,9 +24,9 @@ VOID planet_calc_neighbour_acres()
 {
 	register WORD c0, r0, c1, r1;
 
-	nbval3 = -1;
-	nbval2 = -1;
-	nbval1 = -1;
+	nbtodo3 = -1;
+	nbtodo2 = -1;
+	nbtodo1 = -1;
 	tv_get_pos(&tvc, &tvr);
 	c0 = tvc - 0x12;
 	c1 = tvc + 0x12;
@@ -40,16 +40,16 @@ VOID planet_calc_neighbour_acres()
 		r1 -= 0x480;
 	if ((BYTE) creature_box_from_xy(c0, r0, &nbacre0)) {
 		if ((BYTE) creature_box_from_xy(c0, r1, &nbacre1))
-			nbval1 = 1;
+			nbtodo1 = 1;
 		if ((BYTE) creature_box_from_xy(c1, r0, &nbacre2))
-			nbval2 = 1;
+			nbtodo2 = 1;
 		if ((BYTE) creature_box_from_xy(c1, r1, &nbacre3))
-			nbval3 = 1;
+			nbtodo3 = 1;
 		curacre = nbacre0;
 	}
 }
 
-VOID tv_flash_special_objects()
+VOID tv_flash_item_markers()
 {
 	register WORD c0, r0, c1, r1;
 	register struct acreobj *o;

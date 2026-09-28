@@ -2,19 +2,19 @@
  * o2_eco_zones.c - the ecology generator, part 1: the six latitude zones ("levels"), their flags and niches.
  *
  * Original: O02.OVL (hunk 5) code offsets 0x7B2C..0x8144 (1560 bytes, 15 functions, one inline string).
- * Zone records: creature_class_ptr(i) -> struct zlife, creature_class_aux_ptr(i) -> struct zenv (resident program).
- * Niche ids: bit 0 = plant (producer) part, 2/4/8 = herbivore / carnivore / omnivore consumer bits.
+ * Zone records: creature_zone_ptr(i) -> struct zlife, creature_zone_env_ptr(i) -> struct zenv (resident program).
+ * Niche ids (nichetbl): 1 carpet, 2 producer, 4 herbivore, 8 carnivore, 12 omnivore.
  *
  *   O2:07B2C  eco_reset_levels         clear all zone records
  *   O2:07BC0  eco_seed_capacity        capacity = rand(3 * ((planet+8 + population) / 4)) per inhabited zone
- *   O2:07C44  eco_roll_flag_c / 07C7E eco_roll_flag_d   set zone flags +C / +D with probability capacity %
- *   O2:07CB4  eco_roll_flags_ab        set zone flags +A / +B from the capacity (thresholds 15, 50)
+ *   O2:07C44  eco_roll_herbivores / 07C7E eco_roll_carnivores   zl_has_herbivores / _carnivores with probability capacity %
+ *   O2:07CB4  eco_roll_carpet_producers  zl_has_carpet / _producers from the capacity (thresholds 15, 50)
  *   O2:07D48  eco_roll_flags_all       flags for every inhabited zone
  *   O2:07DBC  eco_all_zero             three counters all <= 0
- *   O2:07DDE  eco_split_bits           niche mask bits 2/4/8 -> three counters (value 2 each)
+ *   O2:07DDE  eco_split_bits           niche mask bits 2/4/8 -> three counters (4 / 8 / 16)
  *   O2:07E1C  eco_dec_by_bits          decrement the counters chosen by the niche bits
  *   O2:07E4E  eco_add_to_slot          put a niche id into the first free slot (0 if already present)
- *   O2:07EB2  eco_count_bump           count the niche group (D:80D6 for herbivore bit, else D:80D8)
+ *   O2:07EB2  eco_count_bump           count the niche group (D:80D6 for the producer bit, else D:80D8)
  *   O2:07ECC  eco_choose_niche         pick a niche id 2..14 for a mask with random thresholds
  *   O2:07FE2  eco_assign_level_niches  fill the slots of a zone until every counter is used up
  *   O2:080A6  eco_level_flag_summary   mask of the non-zero flags +A..+D
@@ -42,13 +42,13 @@ VOID eco_reset_levels()
 	struct zlife *z;
 
 	for (lev = 0; lev <= 5; lev++) {
-		z = creature_class_ptr(lev);
+		z = creature_zone_ptr(lev);
 		z->zl_has_carpet = 0;
 		for (i = 0; i <= 7; i++) {
 			z->zl_slot[i] = 0;
 			z->zl_cnt[i] = 0;
 		}
-		z->zl_nspec = 0;
+		z->zl_abundance = 0;
 		z->zl_producers_left = 0;
 		z->zl_consumers_left = 0;
 		z->zl_producer_total = 0;
@@ -65,10 +65,10 @@ BYTE n;
 	struct zlife *b;
 
 	for (i = 0; i < n; i++) {
-		a = creature_class_aux_ptr(i);
-		b = creature_class_ptr(i);
-		if (b->zl_pop > 0) {
-			v = (curplanet->pl_bio + b->zl_pop) >> 2;
+		a = creature_zone_env_ptr(i);
+		b = creature_zone_ptr(i);
+		if (b->zl_habitability > 0) {
+			v = (curplanet->pl_bio + b->zl_habitability) >> 2;
 			v = rand2(v * 3);
 			a->ze_cap = v;
 		} else
@@ -76,7 +76,7 @@ BYTE n;
 	}
 }
 
-BYTE eco_roll_flag_c(a, b)
+BYTE eco_roll_herbivores(a, b)
 struct zenv *a;
 struct zlife *b;
 {
@@ -88,7 +88,7 @@ struct zlife *b;
 	return 0;
 }
 
-VOID eco_roll_flag_d(a, b)
+VOID eco_roll_carnivores(a, b)
 struct zenv *a;
 struct zlife *b;
 {
@@ -98,7 +98,7 @@ struct zlife *b;
 		b->zl_has_carnivores = 0;
 }
 
-VOID eco_roll_flags_ab(a, b)
+VOID eco_roll_carpet_producers(a, b)
 struct zenv *a;
 struct zlife *b;
 {
@@ -135,12 +135,12 @@ BYTE n;
 	struct zenv *a;
 
 	for (i = 0; i < n; i++) {
-		a = creature_class_aux_ptr(i);
-		b = creature_class_ptr(i);
-		if (b->zl_pop > 0) {
-			eco_roll_flags_ab(a, b);
-			if (eco_roll_flag_c(a, b))
-				eco_roll_flag_d(a, b);
+		a = creature_zone_env_ptr(i);
+		b = creature_zone_ptr(i);
+		if (b->zl_habitability > 0) {
+			eco_roll_carpet_producers(a, b);
+			if (eco_roll_herbivores(a, b))
+				eco_roll_carnivores(a, b);
 		}
 	}
 }
@@ -294,8 +294,8 @@ BYTE n;
 	struct zlife *z;
 
 	for (i = 0; i < n; i++) {
-		z = creature_class_ptr(i);
-		if (z->zl_pop > 0)
+		z = creature_zone_ptr(i);
+		if (z->zl_habitability > 0)
 			eco_assign_level_niches(eco_level_flag_summary(z), z);
 	}
 }

@@ -37,7 +37,7 @@ BYTE zone_has_carpet()
 
 	flag = 0;
 	n = planet_lat_zone();
-	p = creature_class_ptr(n);
+	p = creature_zone_ptr(n);
 	for (i = 0; i < 8; i++)
 		flag = ((UBYTE) p->zl_slot[i] & 1) | flag;
 	return flag;
@@ -136,8 +136,8 @@ WORD lat;
 	BYTE shown;
 	WORD col;
 
-	p = creature_class_ptr(lat);
-	if (p->zl_pop > 0) {
+	p = creature_zone_ptr(lat);
+	if (p->zl_habitability > 0) {
 		shown = 0;
 		i = 0;
 		col = 0;

@@ -21,6 +21,7 @@
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+#include "planet.h"
 
 BYTE *creature_describe_species();
 
@@ -133,7 +134,7 @@ struct acreobj *o;
 	s = creature_species_ptr(o->ao_kind);
 	creature_print_height(s->sp_height);
 	tw_printf("NICHE: %s\n", nichetbl[(UBYTE) s->sp_niche >> 1]);
-	tw_printf("AGGRESSION ANALOG: %s\n", creature_aggression_analog_name(o->ao_mood));
+	tw_printf("AGGRESSION ANALOG: %s\n", creature_aggression_analog_name(o->ao_aggression));
 	tw_printf("INTELLIGENCE ANALOG: %s\n", creature_intelligence_analog_name(s->sp_intelligence));
 }
 
@@ -142,7 +143,7 @@ struct acreobj *o;
 {
 	UBYTE n;
 
-	n = max(o->ao_w4 / 10, 1);
+	n = max(o->ao_amount / 10, 1);
 	if (n == 1)
 		tw_printf("%d cubic meter of %s\n", n, mineralname[o->ao_kind]);
 	else
@@ -169,7 +170,7 @@ struct acreobj *o;
 VOID look_print_ruin(kind)
 BYTE kind;
 {
-	if (kind == 1 || kind == 3)
+	if (kind == RUIN_RECENT_SPECIAL || kind == RUIN_RECENT_STORY)
 		tw_printf("A Recent Ruin\n");
 	else
 		tw_printf("An Ancient Ruin\n");

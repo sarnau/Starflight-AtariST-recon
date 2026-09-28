@@ -37,7 +37,7 @@ VOID creature_gen_intelligence();
 VOID creature_gen_part_size_words();
 VOID creature_gen_part_colours();
 VOID creature_gen_body_colour();
-BYTE *creature_pick_plant_body(), *creature_pick_animal_body(), *creature_animal_covering();
+BYTE *creature_pick_plant_body(), *creature_pick_animal_body(), *creature_pick_animal_likeness();
 BYTE planet_cell_is_midland();
 
 UBYTE ncreatures = 0;			/* D:7A28 */
@@ -52,7 +52,7 @@ struct acreobj *o;
 BYTE creature_obj_mood_high(o)
 struct acreobj *o;
 {
-	return (o->ao_mood >= 0x2e);
+	return (o->ao_aggression >= 0x2e);
 }
 
 BYTE creature_obj_mode_zero(o)
@@ -80,7 +80,7 @@ BYTE n;
 	else {
 		p = creature_pick_animal_body(s);
 		if (*p == 0)
-			s->sp_body = creature_animal_covering(s, n);
+			s->sp_body = creature_pick_animal_likeness(s, n);
 		else
 			s->sp_body = p;
 	}
@@ -164,8 +164,8 @@ struct species *s;
 {
 	o->ao_hp = s->sp_hit_points;
 	o->ao_mode = MOVE_WALK;
-	o->ao_w4 = s->sp_volume;
-	o->ao_mood = s->sp_aggression;
+	o->ao_amount = s->sp_volume;
+	o->ao_aggression = s->sp_aggression;
 	o->ao_flags = 0;
 	o->ao_stamina = s->sp_stamina;
 }
@@ -201,12 +201,12 @@ WORD acre;
 	WORD xoff, yoff, n;
 
 	zone = planet_lat_zone();
-	life = creature_class_ptr(zone);
+	life = creature_zone_ptr(zone);
 	creature_box_to_xy(acre, &xoff, &yoff);
 	for (i = 0; i < curplanet->pl_nspecies; i++) {
 		s = creature_species_ptr(i);
 		if (s->sp_zone == zone) {
-			n = life->zl_nspec * 3 + 1;
+			n = life->zl_abundance * 3 + 1;
 			cnt = rand2(n);
 			if (cnt) {
 				base = creature_base_species(i);

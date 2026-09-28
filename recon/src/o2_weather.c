@@ -1,6 +1,6 @@
 /*
- * o2_weather.c - weather on a planet surface: fronts, intensity, storm damage to the crew.
- * Strings and tables in the data hunk (+Q).  Data: wtimer D:6436, wtype D:6438, wintensity D:643A (initialised 0, 2, 100),
+ * o2_weather.c - weather on a planet surface: fronts, the vehicle's efficiency, storm damage to the crew.
+ * Strings and tables in the data hunk (+Q).  Data: wtimer D:6436, wtype D:6438, wefficiency D:643A (initialised 0, 2, 100),
  * wmsg[] D:643C (14 messages), hitname[] D:656C, chance[] D:6664 (byte table).
  *
  * Original: O02.OVL, O2:0x247A..0x2AAC (1586 bytes).
@@ -13,7 +13,7 @@
  *   O2:24F8  crew_get_vitality_by_offset  vitality of the crew record at the ship-record offset       (crew_get_vitality_by_offset)
  *   O2:251A  weather_report_crew_hit      "Lightning strikes the Terrain Vehicle!" / "<name> is injured!" (weather_report_crew_hit)
  *   O2:25BE  weather_strike_crew_or_tv    damage a random crew member by the weather damage           (weather_strike_crew_or_tv)
- *   O2:26A6  weather_set_intensity        intensity 50 / 75 / 100 by the weather type                 (weather_set_intensity)
+ *   O2:26A6  weather_set_efficiency        intensity 50 / 75 / 100 by the weather type                 (weather_set_efficiency)
  *   O2:26DC  weather_pick_type            new weather type from the surface class (planet class * 2 [+ 1]) and dice (weather_pick_type)
  *   O2:2894  weather_new_front            new timer and type (arg: second table)                      (weather_new_front)
  *   O2:2918  weather_clear                type 0, timer 12                                            (weather_clear)
@@ -21,7 +21,7 @@
  *   O2:2952  weather_print_conditions     "None." without atmosphere, else the current message        (weather_print_conditions)
  *   O2:298E  weather_update               (newfront, quiet): front or clear, intensity, messages, storm strike (weather_update)
  *   O2:29DC  weather_random_storm_damage  types 7..10: 30 % chance of a strike                       (weather_random_storm_damage)
- *   O2:2A08  weather_tick                 per frame: countdown, new weather, reset intensity          (weather_tick)
+ *   O2:2A08  weather_tick                 once a game hour: countdown, new weather, efficiency      (weather_tick)
  *   O2:2A80  weather_is_calm              ENTRY: type <= 5 or > 11                                   (weather_is_calm)
  *   O2:2AA0  weather_get_efficiency       ENTRY: the intensity percent                               (weather_get_efficiency)
  */
@@ -37,7 +37,7 @@ WORD tv_terrain_cost_get();
 
 WORD wtimer = 0;
 WORD wtype = 2;
-WORD wintensity = 100;
+WORD wefficiency = 100;
 char *wmsg[] = { "None.", "It is hazy.", "It is clear.", "It is overcast.", "It is snowing lightly.", "It is misty.",
     "You are in an electrical storm.", "It is thundering.", "The ground is shaking and rumbling.", "It is hailing.",
     "It is windy.", "It is snowing heavily.", "It is foggy.", "It is raining." };
@@ -45,7 +45,7 @@ char *wmsg[] = { "None.", "It is hazy.", "It is clear.", "It is overcast.", "It 
 VOID weather_init()
 {
 	wtype = 2;
-	wintensity = 100;
+	wefficiency = 100;
 	wtimer = 0;
 }
 
@@ -101,7 +101,7 @@ VOID weather_strike_crew_or_tv()
 	slot = crew_random_slot_offset();
 	dmg = max(1, weather_damage_roll() / crew_race_stat(slot, 7));
 	v = abs(tv_terrain_cost_get() * 3);
-	v = max(1, v / max(1, wintensity));
+	v = max(1, v / max(1, wefficiency));
 	dmg = dmg * v;
 	v = crew_get_vitality_by_offset(slot);
 	if (v < 100)
@@ -113,15 +113,15 @@ VOID weather_strike_crew_or_tv()
 	crew_fill_vacant_posts();
 }
 
-VOID weather_set_intensity()
+VOID weather_set_efficiency()
 {
 	if (wtype > 3) {
 		if (wtype >= 6 && wtype <= 11)
-			wintensity = 0x32;
+			wefficiency = 0x32;
 		else
-			wintensity = 0x4b;
+			wefficiency = 0x4b;
 	} else
-		wintensity = 100;
+		wefficiency = 100;
 }
 
 WORD weather_pick_type(surf)
@@ -241,7 +241,7 @@ BYTE newfront, quiet;
 		weather_new_front(newfront);
 	else
 		weather_clear();
-	weather_set_intensity();
+	weather_set_efficiency();
 	if (quiet)
 		return;
 	if (!curplanet->pl_atmos)
@@ -269,14 +269,14 @@ VOID weather_tick()
 				weather_update(-1, 0);
 			else {
 				weather_update(0, 0);
-				wintensity = 100;
+				wefficiency = 100;
 			}
 			tv_calc_terrain_cost();
 		}
 	} else {
 		wtype = 0;
 		wtimer = 0;
-		wintensity = 100;
+		wefficiency = 100;
 	}
 }
 
@@ -287,7 +287,7 @@ BYTE weather_is_calm()
 
 WORD weather_get_efficiency()
 {
-	return wintensity;
+	return wefficiency;
 }
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */

@@ -38,7 +38,7 @@ struct species {
 	UBYTE sp_stamina;	/* +33 stamina (regeneration cap of ao_stamina) */
 	UBYTE sp_hit_points;	/* +34 hit points */
 	UBYTE sp_intelligence;	/* +35 "INTELLIGENCE ANALOG" */
-	UBYTE sp_aggression;	/* +36 aggression (the object's ao_mood) */
+	UBYTE sp_aggression;	/* +36 aggression (the object's ao_aggression) */
 	UBYTE sp_volume;	/* +37 build index, then max(1, height / build): the specimen's cargo volume */
 	BYTE sp_icon;		/* +38 sprite number 0..16 */
 	WORD sp_height;		/* +3A height in cm */
@@ -79,9 +79,9 @@ struct species {
 	BYTE *sp_body_sizeword;	/* +B2 the size word of the description (" tiny" .. " gargantuan") */
 };
 
-/* per latitude zone ("level") record of the ecology, creature_class_ptr(i), 0x1C bytes */
+/* per latitude zone ("level") record of the ecology, creature_zone_ptr(i), 0x1C bytes */
 struct zlife {
-	WORD zl_pop;		/* +00 base niche quality of the zone (> 0: the zone is inhabited) */
+	WORD zl_habitability;	/* +00 habitability by temperature (-100 subfreezing .. 70 .. -100 furnace); > 0 inhabited */
 	BYTE zl_slot[8];	/* +02 niche id of each slot (0 = free) */
 	BYTE zl_has_carpet;	/* +0A niche bit 1: a carpet lifeform (always when the capacity is below 15) */
 	BYTE zl_has_producers;	/* +0B niche bit 2 */
@@ -92,14 +92,14 @@ struct zlife {
 	BYTE zl_producers_left;	/* +10 producer slots still to fill (counts down) */
 	BYTE zl_consumers_left;	/* +11 consumer slots still to fill (counts down) */
 	BYTE zl_cnt[8];		/* +12 count of species per slot */
-	UBYTE zl_nspec;		/* +1A number of individuals scale of the zone */
+	UBYTE zl_abundance;	/* +1A variants per slot, then how many creatures spawn: rand(3n + 1) per species and acre */
 };
 
-/* per zone capacity record, creature_class_aux_ptr(i) */
+/* per zone capacity record, creature_zone_env_ptr(i) */
 struct zenv {
 	BYTE ze_spare[8];	/* +00 never used */
 	WORD ze_cap;		/* +08 population capacity */
-	BYTE ze_id;		/* +0A zone id */
+	BYTE ze_temp;		/* +0A temperature class of the zone (tempname_planet[]): pl_zone2 - i */
 };
 
 /* globals of the creature / TV shot state (data hunk); see notes/w19_data.csv */
@@ -112,11 +112,11 @@ extern struct acreobj *creature_record_alloc(), *creature_box_first(), *creature
 extern BYTE creature_box_more();
 extern WORD creature_box_from_xy();
 extern struct species *creature_species_ptr();
-extern struct zlife *creature_class_ptr();
-extern struct zenv *creature_class_aux_ptr();
+extern struct zlife *creature_zone_ptr();
+extern struct zenv *creature_zone_env_ptr();
 /* o2_ai_pred.c */
-extern VOID creature_obj_clear_busy();
-extern BYTE creature_obj_walks(), creature_mood_high(), creature_adjacent_to_tv(), creature_has_hp();
+extern VOID creature_obj_clear_moved();
+extern BYTE creature_obj_walks(), creature_is_enraged(), creature_adjacent_to_tv(), creature_has_hp();
 /* o2_cg_body.c */
 extern BYTE niche_is_plant();
 /* o2_desc_words.c */
@@ -142,9 +142,9 @@ extern BYTE *desctext;		/* D:BEAA */
 extern WORD nbacre1;
 extern WORD nbacre2;
 extern WORD nbacre3;
-extern WORD nbval1;
-extern WORD nbval2;
-extern WORD nbval3;
+extern WORD nbtodo1;
+extern WORD nbtodo2;
+extern WORD nbtodo3;
 extern WORD shotc;
 extern WORD shotr;
 extern WORD tvc;

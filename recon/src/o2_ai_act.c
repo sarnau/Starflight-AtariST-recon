@@ -6,10 +6,10 @@
  * record) and the vitality byte of a crew member is at record + 0x36.
  *
  *   O2:09C96  creature_attack_crew        rounds of attacks on a random crew member: hit -> vitality down, else "misses"
- *   O2:09E12  creature_react_stun_shot    mood change after a shot that hit
+ *   O2:09E12  creature_react_to_shot    mood change after a shot that hit
  *   O2:09E70  creature_react_mood         mood drift (aggressive species grow, calm ones shrink near the TV)
- *   O2:09EBC  creature_ai_aggressive      attack / flee / approach by mood; returns TRUE when it acted
- *   O2:09F50  creature_ai_wake            wander if awake and able to move
+ *   O2:09EBC  creature_ai_react_to_tv      attack / flee / approach by mood; returns TRUE when it acted
+ *   O2:09F50  creature_ai_wander            wander if awake and able to move
  *   O2:09F6C  creature_apply_weapon_effects  resolve a shot on the creature: laser hurts / kills, stunner stuns, else scares
  *   O2:0A0AA  creature_apply_weapon_effects_alt  unreferenced variant without the kill part (same messages)
  *   O2:0A188  creature_kill_if_hp_zero    O2:0A19C creature_regen_if_alive
@@ -25,18 +25,18 @@
 #include "txt.h"
 
 BYTE creature_hit_by_laser(), creature_hit_by_stunner(), creature_has_hp_b(), creature_has_stamina();
-BYTE creature_mood_low(), creature_mood_medium(), creature_species_smart(), creature_species_speed();
+BYTE creature_is_fearful(), creature_is_hostile(), creature_species_smart(), creature_species_speed();
 BYTE creature_stamina_depleted(), creature_species_can_fly(), creature_species_can_float();
-BYTE creature_species_niche_bit1(), creature_roll_move(), creature_roll_move_b(), creature_roll_flee(), creature_roll_10pct();
+BYTE creature_species_is_plant(), creature_roll_take_off(), creature_roll_take_off_b(), creature_obj_attacking_b(), creature_roll_10pct();
 BYTE creature_roll_10pct_b(), creature_notices_tv(), creature_within3_of_tv();
-BYTE creature_species_aggressive(), tv_shot_is_laser(), creature_obj_flag_bit0(), creature_obj_flag_bit1(), creature_obj_flag_bit4();
+BYTE creature_species_aggressive(), tv_shot_is_laser(), creature_obj_attacking(), creature_obj_wandering(), creature_obj_moved();
 BYTE creature_at_map_edge();
 WORD creature_attack_rounds(), creature_attack_strength();
 VOID creature_msg_attacking(), creature_msg_misses(), creature_kill(), creature_hp_decrease(), creature_stamina_decrease();
-VOID creature_stamina_regen(), creature_mood_increase(), creature_mood_decrease(), creature_approach_step();
-VOID creature_flee_step(), creature_wander_step(), creature_set_walking(), creature_set_flying(), creature_set_floating();
-VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wake(), creature_ai_set_mode();
-BYTE creature_ai_aggressive(), creature_attack_hit_test();
+VOID creature_stamina_regen(), creature_provoke(), creature_calm(), creature_flee_step();
+VOID creature_approach_step(), creature_wander_step(), creature_set_walking(), creature_set_flying(), creature_set_floating();
+VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wander(), creature_ai_set_mode();
+BYTE creature_ai_react_to_tv(), creature_attack_hit_test();
 VOID creature_kill_if_hp_zero();
 
 VOID creature_attack_crew()
@@ -70,56 +70,56 @@ VOID creature_attack_crew()
 			missed = -1;
 		}
 	}
-	creature_obj_clear_busy();
+	creature_obj_clear_moved();
 	if (hurt) {
 		crew_fill_vacant_posts();
 		crew_check_all_dead();
 	}
 }
 
-VOID creature_react_stun_shot()
+VOID creature_react_to_shot()
 {
-	if (creature_hit_by_laser() && creature_mood_high())
-		creature_mood_increase();
-	else if (creature_hit_by_stunner() && creature_mood_high())
-		creature_mood_increase();
-	else if (tv_shot_is_laser() && !creature_mood_high()) {
-		if (creature_species_smart() || creature_mood_low())
-			creature_mood_decrease();
+	if (creature_hit_by_laser() && creature_is_enraged())
+		creature_provoke();
+	else if (creature_hit_by_stunner() && creature_is_enraged())
+		creature_provoke();
+	else if (tv_shot_is_laser() && !creature_is_enraged()) {
+		if (creature_species_smart() || creature_is_fearful())
+			creature_calm();
 		else
-			creature_mood_increase();
+			creature_provoke();
 	}
 }
 
 VOID creature_react_mood()
 {
 	if (!creature_species_aggressive() && creature_notices_tv() && creature_within3_of_tv())
-		creature_mood_decrease();
+		creature_calm();
 	if (creature_species_aggressive() && creature_roll_10pct_b())
-		creature_mood_increase();
-	if (!creature_mood_high() && creature_roll_10pct())
-		creature_mood_decrease();
+		creature_provoke();
+	if (!creature_is_enraged() && creature_roll_10pct())
+		creature_calm();
 }
 
-BYTE creature_ai_aggressive()
+BYTE creature_ai_react_to_tv()
 {
 	BYTE r;
 
 	r = 0;
 	if (creature_species_speed() && !creature_stamina_depleted() && creature_notices_tv()) {
-		if (creature_mood_medium()) {
+		if (creature_is_hostile()) {
 			if (creature_adjacent_to_tv())
 				creature_attack_crew();
 			else
-				creature_flee_step();
+				creature_approach_step();
 			r = -1;
-		} else if (creature_mood_low() || (!creature_mood_medium() && creature_roll_10pct())) {
+		} else if (creature_is_fearful() || (!creature_is_hostile() && creature_roll_10pct())) {
 			if (creature_species_can_fly())
 				creature_set_flying();
 			else if (creature_species_can_float())
 				creature_set_floating();
 			if (creature_species_speed()) {
-				creature_approach_step(0);
+				creature_flee_step(0);
 				r = -1;
 			}
 		}
@@ -127,7 +127,7 @@ BYTE creature_ai_aggressive()
 	return r;
 }
 
-VOID creature_ai_wake()
+VOID creature_ai_wander()
 {
 	if (!creature_stamina_depleted() && creature_species_speed())
 		creature_wander_step();
@@ -138,8 +138,8 @@ VOID creature_apply_weapon_effects()
 	if (creature_hit_by_laser()) {
 		if (creature_has_hp_b())
 			creature_hp_decrease();
-		if (creature_mood_high())
-			creature_mood_increase();
+		if (creature_is_enraged())
+			creature_provoke();
 		creature_kill_if_hp_zero();
 		if (!creature_has_hp() && !creature_obj_walks())
 			creature_set_walking();
@@ -155,18 +155,18 @@ VOID creature_apply_weapon_effects()
 			} else
 				tw_printf("You have not stunned the creature.\n");
 		}
-		if (creature_mood_high())
-			creature_mood_increase();
+		if (creature_is_enraged())
+			creature_provoke();
 		return;
 	}
-	if (!creature_mood_high()) {
-		if (creature_species_smart() || creature_mood_low())
-			creature_mood_decrease();
+	if (!creature_is_enraged()) {
+		if (creature_species_smart() || creature_is_fearful())
+			creature_calm();
 		else
-			creature_mood_increase();
+			creature_provoke();
 	}
-	if (creature_mood_low() && creature_species_speed() && !creature_stamina_depleted()) {
-		creature_approach_step(-1);
+	if (creature_is_fearful() && creature_species_speed() && !creature_stamina_depleted()) {
+		creature_flee_step(-1);
 		tw_printf("You have scared a creature.\n");
 	}
 }
@@ -181,8 +181,8 @@ VOID creature_apply_weapon_effects_alt()
 			tw_printf("You have stunned the creature.\n");
 		else
 			tw_printf("You have not stunned the creature.\n");
-	} else if (creature_mood_low() && creature_species_speed() && !creature_stamina_depleted()) {
-		creature_approach_step(-1);
+	} else if (creature_is_fearful() && creature_species_speed() && !creature_stamina_depleted()) {
+		creature_flee_step(-1);
 		tw_printf("You have scared a creature.\n");
 	}
 }
@@ -202,15 +202,15 @@ VOID creature_regen_if_alive()
 VOID creature_ai_set_mode()
 {
 	if (creature_obj_walks()) {
-		if (creature_obj_flag_bit4() && !creature_stamina_depleted() && creature_has_hp()) {
-			if (creature_species_can_fly() && creature_roll_move())
+		if (creature_obj_moved() && !creature_stamina_depleted() && creature_has_hp()) {
+			if (creature_species_can_fly() && creature_roll_take_off())
 				creature_set_flying();
-			else if (creature_species_can_float() && (creature_species_niche_bit1() || creature_roll_move_b()))
+			else if (creature_species_can_float() && (creature_species_is_plant() || creature_roll_take_off_b()))
 				creature_set_floating();
 		}
-	} else if (creature_obj_flag_bit1() && creature_roll_flee() && planet_cell_is_land())
+	} else if (creature_obj_wandering() && creature_obj_attacking_b() && planet_cell_is_land())
 		creature_set_walking();
-	else if (creature_obj_flag_bit0() && planet_cell_is_land())
+	else if (creature_obj_attacking() && planet_cell_is_land())
 		creature_set_walking();
 }
 
@@ -219,8 +219,8 @@ VOID creature_ai_update()
 	if (curobj->ao_hp)
 		creature_react_mood();
 	creature_regen_if_alive();
-	if (!creature_ai_aggressive() && creature_has_hp())
-		creature_ai_wake();
+	if (!creature_ai_react_to_tv() && creature_has_hp())
+		creature_ai_wander();
 	creature_ai_set_mode();
 }
 

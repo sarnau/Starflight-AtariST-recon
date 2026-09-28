@@ -4,7 +4,7 @@
  * Original: O02.OVL (hunk 5) code offsets 0x8D00..0x8F8A (650 bytes, 4 functions).  No strings.
  *
  *   O2:08D00  creature_copy_niche_to_variants  copy niche and zone of a species to its variants (+30 range)
- *   O2:08D80  eco_set_group_scale              zl_nspec = max(capacity / (arg + 10), 2)
+ *   O2:08D80  eco_set_zone_abundance              zl_abundance = max(capacity / (arg + 10), 2)
  *   O2:08DFE  eco_init_levels_base             zone ids 0..5 and base niche quality -100 20 50 70 10 -100
  *   O2:08EFE  eco_generate_planet_life         ENTRY: the whole ecosystem of the planet; returns the number of species
  */
@@ -37,7 +37,7 @@ WORD n;
 	}
 }
 
-VOID eco_set_group_scale(k)
+VOID eco_set_zone_abundance(k)
 WORD k;
 {
 	struct zlife *b;
@@ -45,13 +45,13 @@ WORD k;
 	BYTE lev;
 
 	for (lev = 0; lev <= 5; lev++) {
-		a = creature_class_aux_ptr(lev);
-		b = creature_class_ptr(lev);
+		a = creature_zone_env_ptr(lev);
+		b = creature_zone_ptr(lev);
 		if (a) {
 			if (a->ze_cap)
-				b->zl_nspec = max(a->ze_cap / (k + 10), 2);
+				b->zl_abundance = max(a->ze_cap / (k + 10), 2);
 			else
-				b->zl_nspec = 0;
+				b->zl_abundance = 0;
 		}
 	}
 }
@@ -65,32 +65,32 @@ BYTE lo, hi;
 
 	n = hi - lo + 1;
 	for (i = 0; i < n; i++) {
-		a = creature_class_aux_ptr(i);
-		b = creature_class_ptr(i);
+		a = creature_zone_env_ptr(i);
+		b = creature_zone_ptr(i);
 		switch (hi - i) {
 		case 0:
-			a->ze_id = 0;
-			b->zl_pop = -100;
+			a->ze_temp = 0;
+			b->zl_habitability = -100;
 			break;
 		case 1:
-			a->ze_id = 1;
-			b->zl_pop = 20;
+			a->ze_temp = 1;
+			b->zl_habitability = 20;
 			break;
 		case 2:
-			a->ze_id = 2;
-			b->zl_pop = 50;
+			a->ze_temp = 2;
+			b->zl_habitability = 50;
 			break;
 		case 3:
-			a->ze_id = 3;
-			b->zl_pop = 70;
+			a->ze_temp = 3;
+			b->zl_habitability = 70;
 			break;
 		case 4:
-			a->ze_id = 4;
-			b->zl_pop = 10;
+			a->ze_temp = 4;
+			b->zl_habitability = 10;
 			break;
 		case 5:
-			a->ze_id = 5;
-			b->zl_pop = -100;
+			a->ze_temp = 5;
+			b->zl_habitability = -100;
 			break;
 		}
 	}
@@ -110,7 +110,7 @@ WORD eco_generate_planet_life()
 		nspecies = 0;
 		eco_generate_species(n);
 		creature_copy_niche_to_variants(nspecies);
-		eco_set_group_scale(nspecies);
+		eco_set_zone_abundance(nspecies);
 	} else
 		nspecies = 0;
 	return nspecies;

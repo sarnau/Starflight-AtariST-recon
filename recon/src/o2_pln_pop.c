@@ -6,8 +6,8 @@
  *   O2:059D4  minerals_random_kind        random mineral kind 1..22, 6 only if the planet's first material is 6
  *   O2:05A0C  minerals_pick_kind          50% first, 25% second, 15% third planet material, else random
  *   O2:05A62  minerals_create_deposit     new type 1 object with quantity 10..99
- *   O2:05ABE  minerals_place_near         random walk to a cell inside the acre, then a kind 6 deposit
- *   O2:05B3C  minerals_populate_acre      (richness*3+5)/10 deposits on low cells
+ *   O2:05ABE  endurium_place_near         random walk to a cell inside the acre, then an Endurium deposit (beside an ancient ruin)
+ *   O2:05B3C  minerals_populate_acre      up to rand((richness*3+5)/10) deposits on high cells (anywhere on the Crystal Planet)
  *   O2:05BF4  planet_acre_has_ruin_at     is there a type 5 object at the cell
  *   O2:05C44  artifact_random_id          item id 0x10..0x2e, rarely 0x2f..0x32
  *   O2:05C7C  artifact_maybe_place        30%: an item lies at the cell
@@ -17,9 +17,9 @@
  *   O2:05E06  planet_place_special_object create type 4 object
  *   O2:05E58  planet_roll_chance          rand(256) <= percent-ish value
  *   O2:05E82  planet_place_ruins          three tries each for the two ruin chances
- *   O2:05F34  planet_create_ruin_kind3    create type 5 object of kind 3
+ *   O2:05F34  planet_create_recent_ruin    create type 5 object of kind 3
  *   O2:05F72  tv_abandon_cargo_at_cell    drop the TV (item 0x33) and its artifact cargo at a cell
- *   O2:06000  planet_load_special_objects import the persistent planet objects as acre objects
+ *   O2:06000  planet_load_table_objects import the persistent planet objects as acre objects
  *   O2:0612C  planet_populate_acre        creatures, minerals, special objects, ruins
  *   O2:06162  planet_populate_box         ENTRY: populate a map box once ("illegal box %d %d")
  */
@@ -78,11 +78,11 @@ WORD kind, y, x, acre;
 	o->ao_kind = kind;
 	o->ao_x = y;
 	o->ao_y = x;
-	o->ao_w4 = rand2(0x5a) + 10;
+	o->ao_amount = rand2(0x5a) + 10;
 	ndeposits++;
 }
 
-VOID minerals_place_near(y0, x0, acre)
+VOID endurium_place_near(y0, x0, acre)
 WORD y0, x0, acre;
 {
 	register WORD y, x;
@@ -247,19 +247,19 @@ WORD acre;
 
 	if (planet_roll_chance(curplanet->pl_ruins)) {
 		for (i = 3; --i >= 0;) {
-			if (ruin_try_place(2, &y, &x, acre))
-				minerals_place_near(y, x, acre);
+			if (ruin_try_place(RUIN_ANCIENT_ENDURIUM, &y, &x, acre))
+				endurium_place_near(y, x, acre);
 		}
 	}
 	if (planet_roll_chance(curplanet->pl_specchance)) {
 		for (i = 3; --i >= 0;) {
-			if (ruin_try_place(1, &y, &x, acre))
+			if (ruin_try_place(RUIN_RECENT_SPECIAL, &y, &x, acre))
 				planet_place_special_object(acre, y, x);
 		}
 	}
 }
 
-VOID planet_create_ruin_kind3(acre, x, y)
+VOID planet_create_recent_ruin(acre, x, y)
 WORD acre;
 BYTE x, y;
 {
@@ -267,7 +267,7 @@ BYTE x, y;
 
 	o = creature_record_alloc(acre, 0);
 	o->ao_type = OBJ_RUIN;
-	o->ao_kind = 3;
+	o->ao_kind = RUIN_RECENT_STORY;
 	o->ao_x = y;
 	o->ao_y = x;
 }
@@ -289,7 +289,7 @@ WORD acre, y, x;
 	}
 }
 
-VOID planet_load_special_objects(acre)
+VOID planet_load_table_objects(acre)
 WORD acre;
 {
 	WORD type, x, y;
@@ -304,13 +304,13 @@ WORD acre;
 		o->ao_kind = *rec;
 		o->ao_x = y;
 		o->ao_y = x;
-		if ((type == OBJ_RUIN && *rec == 2) || *rec == 4) {
-			minerals_place_near(o->ao_x, o->ao_y, acre);
-			*rec = 6;
+		if ((type == OBJ_RUIN && *rec == RUIN_ANCIENT_ENDURIUM) || *rec == RUIN_ANCIENT_STORY) {
+			endurium_place_near(o->ao_x, o->ao_y, acre);
+			*rec = RUIN_ANCIENT_MINED;
 		} else if (type == OBJ_MESSAGE || type == OBJ_ARTIFACT) {
 			if (*rec <= AR_DROPPED) {
 				if (!planet_acre_has_ruin_at(acre, x, y))
-					planet_create_ruin_kind3(acre, x, y);
+					planet_create_recent_ruin(acre, x, y);
 			} else
 				o->ao_kind -= AR_DROPPED;
 		}
@@ -323,7 +323,7 @@ WORD acre;
 	if (curplanet->pl_nspecies)
 		creature_spawn_for_acre(acre);
 	minerals_populate_acre(acre);
-	planet_load_special_objects(acre);
+	planet_load_table_objects(acre);
 	planet_place_ruins(acre);
 }
 

@@ -32,9 +32,9 @@ VOID acresinit()
 {
 	viewmode = 0;
 	marker_hidden = 0;
-	scalexy(cellsize[viewmode][0] + CO_HALF, cellsize[viewmode][1] + CO_HALF, &acrey, &acrex);
-	acrey /= 4;
-	acrex /= 4;
+	scalexy(cellsize[viewmode][0] + CO_HALF, cellsize[viewmode][1] + CO_HALF, &contour_h, &contour_w);
+	contour_h /= 4;
+	contour_w /= 4;
 	acrecache = arena_alloc(0x2418, "InitAcres");
 	acreflag = -1;
 }

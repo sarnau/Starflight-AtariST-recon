@@ -76,8 +76,8 @@
 #define IC_ENDURIUM	27		/* a deposit of Endurium (mineral kind 6) */
 #define IC_CREW		30		/* the crew on foot */
 #define IC_SMALL	32
-#define IC_ZOOM_IN	64		/* the buttons of the surface screen, each followed by its lit tile */
-#define IC_ZOOM_OUT	66
+#define IC_ZOOM_OUT	64		/* the buttons of the surface screen, each followed by its lit tile */
+#define IC_ZOOM_IN	66
 #define IC_KEY		68		/* the icon key ("?") */
 #define IC_PICKUP	70		/* automatic pick-up */
 

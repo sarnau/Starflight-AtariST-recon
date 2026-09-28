@@ -9,7 +9,7 @@
  *
  *   O2:08F8A  creature_species_count_get   O2:08F96 tv_shot_fired_get   O2:08FA4 tv_shot_fired_clear
  *   O2:08FB0  tv_set_target_cell           O2:08FC4 tv_set_shot_flags
- *   O2:08FE4  creature_obj_set_busy / O2:08FFA creature_obj_clear_busy   (flag bit 4)
+ *   O2:08FE4  creature_obj_set_moved / O2:08FFA creature_obj_clear_moved   (flag bit 4)
  *   O2:09018  creature_set_flying / 09038 _floating / 09058 creature_set_walking   set the movement, redraw the cell (planet_redraw_cell_at)
  *   O2:09076  creature_kill                "You have killed the creature."
  *   O2:090D0..09630  the predicates (walks, within3_of_tv, tv_shot_is_laser/stunner, dumb/smart, mood levels, hit_by_*,
@@ -58,12 +58,12 @@ BYTE w;
 		tvlaser = -1;
 }
 
-VOID creature_obj_set_busy()
+VOID creature_obj_set_moved()
 {
 	curobj->ao_flags = curobj->ao_flags | 0x10;
 }
 
-VOID creature_obj_clear_busy()
+VOID creature_obj_clear_moved()
 {
 	curobj->ao_flags = curobj->ao_flags & 0xef;
 }
@@ -88,7 +88,7 @@ VOID creature_set_walking()
 
 VOID creature_kill()
 {
-	creature_obj_clear_busy();
+	creature_obj_clear_moved();
 	curobj->ao_hp = 0;
 	curobj->ao_stamina = 0;
 	curobj->ao_mode = MOVE_WALK;
@@ -126,9 +126,9 @@ BYTE creature_species_smart()
 	return (cursp->sp_intelligence >= 0x2e);
 }
 
-BYTE creature_mood_low()
+BYTE creature_is_fearful()
 {
-	return (curobj->ao_mood <= 0x1e);
+	return (curobj->ao_aggression <= 0x1e);
 }
 
 BYTE creature_species_aggressive()
@@ -136,14 +136,14 @@ BYTE creature_species_aggressive()
 	return (cursp->sp_aggression >= 0x2e);
 }
 
-BYTE creature_mood_medium()
+BYTE creature_is_hostile()
 {
-	return (curobj->ao_mood >= 0x2e);
+	return (curobj->ao_aggression >= 0x2e);
 }
 
-BYTE creature_mood_high()
+BYTE creature_is_enraged()
 {
-	return (curobj->ao_mood >= 0x56);
+	return (curobj->ao_aggression >= 0x56);
 }
 
 BYTE creature_roll_10pct()
@@ -191,7 +191,7 @@ BYTE creature_species_speed()
 	return cursp->sp_speed;
 }
 
-BYTE creature_at_target()
+BYTE creature_near_shot()
 {
 	return (abs(shotr - crr) < 2 && abs(shotc - crc) < 2);
 }
@@ -211,7 +211,7 @@ BYTE creature_near_tv()
 BYTE creature_notices_tv()
 {
 	if (!(curobj->ao_flags & 0x40)) {
-		if ((tv_shot_is_laser() && creature_at_target() && !creature_species_dumb()) || rand(100) < 10 ||
+		if ((tv_shot_is_laser() && creature_near_shot() && !creature_species_dumb()) || rand(100) < 10 ||
 		    (creature_species_smart() && creature_near_tv())) {
 			curobj->ao_flags = curobj->ao_flags | 0x40;
 			return -1;
@@ -226,22 +226,22 @@ BYTE creature_has_hp()
 	return (curobj->ao_hp > 0);
 }
 
-BYTE creature_species_niche_bit3()
+BYTE creature_species_is_carnivore()
 {
 	return (UBYTE) cursp->sp_niche & 8;
 }
 
-BYTE creature_species_niche_bit2()
+BYTE creature_species_is_herbivore()
 {
-	return ((cursp->sp_niche & 4) && !creature_species_niche_bit3());
+	return ((cursp->sp_niche & 4) && !creature_species_is_carnivore());
 }
 
-BYTE creature_species_niche_bit1()
+BYTE creature_species_is_plant()
 {
-	return ((cursp->sp_niche & 2) && !creature_species_niche_bit3() && !creature_species_niche_bit2());
+	return ((cursp->sp_niche & 2) && !creature_species_is_carnivore() && !creature_species_is_herbivore());
 }
 
-BYTE creature_obj_flag_bit0()
+BYTE creature_obj_attacking()
 {
 	return curobj->ao_flags & 1;
 }
@@ -261,7 +261,7 @@ BYTE creature_stamina_depleted()
 	return (curobj->ao_stamina <= 0);
 }
 
-BYTE creature_obj_flag_bit4()
+BYTE creature_obj_moved()
 {
 	return curobj->ao_flags & 0x10;
 }
@@ -276,32 +276,32 @@ BYTE creature_species_can_float()
 	return stricmp(cursp->sp_flying, " floating");
 }
 
-BYTE creature_roll_move()
+BYTE creature_roll_take_off()
 {
 	return (rand(100) < 70 || creature_roll_10pct());
 }
 
-BYTE creature_roll_move_b()
+BYTE creature_roll_take_off_b()
 {
-	return creature_roll_move();
+	return creature_roll_take_off();
 }
 
-BYTE creature_roll_flee()
+BYTE creature_obj_attacking_b()
 {
-	return (rand(0) || creature_obj_flag_bit0());
+	return (rand(0) || creature_obj_attacking());
 }
 
-BYTE creature_obj_flag_bit1()
+BYTE creature_obj_wandering()
 {
 	return curobj->ao_flags & 2;
 }
 
-VOID creature_mood_decrease()
+VOID creature_calm()
 {
-	curobj->ao_mood = max(0, curobj->ao_mood - (rand(0x1f) + 1));
+	curobj->ao_aggression = max(0, curobj->ao_aggression - (rand(0x1f) + 1));
 }
 
-VOID creature_mood_increase()
+VOID creature_provoke()
 {
-	curobj->ao_mood = min(100, rand(0x15) + cursp->sp_aggression + 1);
+	curobj->ao_aggression = min(100, rand(0x15) + cursp->sp_aggression + 1);
 }

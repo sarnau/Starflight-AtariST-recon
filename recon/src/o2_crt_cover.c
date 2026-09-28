@@ -4,7 +4,7 @@
  * Original: O02.OVL (hunk 5) code offsets 0x53A8..0x5534 (396 bytes, one function).  The strings live in the data
  * hunk (module compiled with +S).
  *
- *   O2:053A8  creature_animal_covering  species covering/parts -> " dinosaur-like", " turtle-like", " bird-like",
+ *   O2:053A8  creature_pick_animal_likeness  species covering/parts -> " dinosaur-like", " turtle-like", " bird-like",
  *                                        " snail-like", " bear-like" ...      (Ghidra: creature_pick_animal_covering)
  */
 #include "sf.h"
@@ -12,7 +12,7 @@
 
 WORD stricmp();
 
-BYTE *creature_animal_covering(s, n)
+BYTE *creature_pick_animal_likeness(s, n)
 struct species *s;
 BYTE n;
 {

@@ -23,14 +23,14 @@ extern WORD sys_get_flare_date();
 extern WORD cruisedir;		/* D:613C */
 extern BYTE cruiseon;		/* D:613E */
 extern BYTE tvatship;		/* D:613B */
-extern BYTE tvbusy;		/* D:613A */
+extern BYTE tviconkey;		/* D:613A */
 extern WORD tvdir;		/* D:A140 */
 extern WORD tvexit;		/* D:A13A the terrain vehicle's result: the next main mode (GM_*), GM_QUIT, GM_STAY, or: */
 #define TV_OPTIONS	(-3)		/* the Options menu asked for (and, as tv_enter_mode()'s mode, back from it) */
 #define TV_CARGO	(-4)		/* the Cargo screen asked for (and back from it) */
 extern WORD tvmode;		/* D:A13C */
 extern BYTE tvshot;		/* D:6142 */
-extern BYTE tvwalking;		/* D:A13E */
+extern BYTE tvrepeat;		/* D:A13E a direction button is held: keep stepping */
 extern WORD tvweapon;		/* D:6140 */
 /* uninitialised (globals.c) */
 extern BYTE on_foot;		/* D:A178 */

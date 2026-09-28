@@ -64,7 +64,12 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define OBJ_ARTIFACT	2		/* an artifact; ao_kind its number */
 #define OBJ_MESSAGE	3		/* a message; picked up, an OBJ_SPECIAL becomes one */
 #define OBJ_SPECIAL	4
-#define OBJ_RUIN	5		/* ao_kind odd: a recent ruin, even: an ancient one */
+#define OBJ_RUIN	5		/* ao_kind RUIN_*: odd a recent ruin, even an ancient one */
+#define RUIN_RECENT_SPECIAL	1	/* a recent ruin with a special object beside it (pl_specchance) */
+#define RUIN_ANCIENT_ENDURIUM	2	/* an ancient ruin with an Endurium deposit beside it (pl_ruins) */
+#define RUIN_RECENT_STORY	3	/* a recent ruin beside a message or artifact of the story (artifact table) */
+#define RUIN_ANCIENT_STORY	4	/* an ancient ruin of the artifact table (ARTIFAX.DAT: all its ruins) */
+#define RUIN_ANCIENT_MINED	6	/* a table ruin whose Endurium was placed: not again when the acre is rebuilt */
 #define OBJ_CREATURE	6
 #define OBJ_BIODATA	8		/* cargo only: bio data */
 #define OBJ_SPECIMEN	9
@@ -79,13 +84,13 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 	UBYTE ao_kind;		/* +01 kind / item id / species number */
 	UBYTE ao_x;		/* +02 x in the acre 0..47, drawn at XPOS ("X" in the game's own "BAD ICON" message) */
 	UBYTE ao_y;		/* +03 y in the acre 0..95 */
-	WORD ao_w4;		/* +04 quantity / creature energy */
+	WORD ao_amount;		/* +04 a mineral's quantity, an artifact's or a creature's volume, a specimen's (volume / 2) << 8 | value / 10 */
 	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */
 	BYTE ao_mode;		/* +08 a creature's movement (MOVE_*) */
-	BYTE ao_stamina;	/* +09 */
-	UBYTE ao_mood;		/* +0A */
-	UBYTE ao_flags;		/* +0B bit0 attacking, bit2 edge, bit4 busy, bit5 hit, bit6 aware */
+	BYTE ao_stamina;	/* +09 stun reserve: the stunner takes 10..30, <= 0 stunned, recovering 1 a tick up to sp_stamina */
+	UBYTE ao_aggression;	/* +0A current aggression (starts at sp_aggression; the scan's "AGGRESSION ANALOG") */
+	UBYTE ao_flags;		/* +0B bit0 attacking, bit1 wandering, bit2 edge, bit4 moved this update, bit5 hit, bit6 aware */
 };
 
 struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of them, GS+0xB76 = GS_EVAL) */
@@ -155,8 +160,8 @@ extern BYTE viewdim[3][2];		/* D:911A */
 /* uninitialised (globals.c) */
 extern BYTE *acrecache;		/* D:C37A  the allocated block */
 extern UBYTE *acregrid;		/* D:932C, the 49 x 25 grid being generated */
-extern WORD acrex;		/* D:D424 */
-extern WORD acrey;		/* D:D426 */
+extern WORD contour_w;		/* D:D424 a quarter of a view cell in device pixels: a contour segment's thickness */
+extern WORD contour_h;		/* D:D426 */
 extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
 extern WORD kbdx;		/* D:2A52 cursor key offset, columns */
 extern WORD kbdy;		/* D:2A54 cursor key offset, rows */

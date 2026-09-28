@@ -82,8 +82,8 @@ BYTE egg_prompt;		/* D:92CA */
 BYTE egg_armed;		/* D:92CB */
 struct artrec *artifact_iter;		/* D:92CC */
 WORD flare_date;		/* D:92D0 */
-UBYTE *creature_class_tab;		/* D:92D2 */
-UBYTE *creature_aux_tab;		/* D:92D6 */
+UBYTE *creature_zone_tab;		/* D:92D2 */
+UBYTE *creature_zone_env_tab;		/* D:92D6 */
 UBYTE *creature_species;		/* D:92DA */
 BYTE *box_bitmap;		/* D:92DE */
 WORD *box_index;		/* D:92E2 */
@@ -319,7 +319,7 @@ BYTE tv_unused_flag_pad;		/* D:A137 alignment */
 WORD tv_unused_word;		/* D:A138 never referenced */
 WORD tvexit;		/* D:A13A */
 WORD tvmode;		/* D:A13C */
-BYTE tvwalking;		/* D:A13E */
+BYTE tvrepeat;		/* D:A13E */
 BYTE tvwalking_pad;		/* D:A13F alignment */
 WORD tvdir;		/* D:A140 */
 WORD cruisesave;		/* D:A142 */
@@ -342,9 +342,9 @@ WORD nbacre0;		/* D:A166 */
 WORD nbacre1;		/* D:A168 */
 WORD nbacre2;		/* D:A16A */
 WORD nbacre3;		/* D:A16C */
-WORD nbval1;		/* D:A16E */
-WORD nbval2;		/* D:A170 */
-WORD nbval3;		/* D:A172 */
+WORD nbtodo1;		/* D:A16E */
+WORD nbtodo2;		/* D:A170 */
+WORD nbtodo3;		/* D:A172 */
 BYTE nbval3_spare[2];		/* D:A174 never referenced */
 WORD heal_rate;		/* D:A176 */
 BYTE on_foot;		/* D:A178 */
@@ -542,8 +542,8 @@ BYTE hy_redraw;		/* D:D420 */
 BYTE hy_redraw_pad;		/* D:D421 alignment */
 BYTE marker_hidden;		/* D:D422 */
 BYTE marker_hidden_pad;		/* D:D423 alignment */
-WORD acrex;		/* D:D424 */
-WORD acrey;		/* D:D426 */
+WORD contour_w;		/* D:D424 */
+WORD contour_h;		/* D:D426 */
 WORD oldrow;		/* D:D428 */
 WORD oldcol;		/* D:D42A */
 BYTE pickup_busy;		/* D:D42C */

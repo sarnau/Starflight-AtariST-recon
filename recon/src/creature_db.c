@@ -20,7 +20,7 @@
  *   C:08202  creature_record_delete / C:08296 creature_box_clear / C:0834C creature_record_alloc / C:083EA creature_record_add
  *   C:084C4  creature_box_first / C:08506 creature_box_more / C:08520 creature_record_next    record iteration (end in D:92EA)
  *   C:08544  creature_box_from_xy / C:08584 creature_box_to_xy    box <-> map position
- *   C:085B6  creature_species_ptr / C:085CA creature_class_ptr / C:085E2 creature_class_aux_ptr
+ *   C:085B6  creature_species_ptr / C:085CA creature_zone_ptr / C:085E2 creature_zone_env_ptr
  *   C:085FA  creature_box_dump     debug dump with "More?" prompt
  */
 #include "creature.h"
@@ -35,8 +35,8 @@ BYTE creature_db_ready = 0;
 /* D:105F 1 bytes */
 BYTE creature_db_pad = 0;
 
-extern UBYTE *creature_class_tab;	/* D:92D2 */
-extern UBYTE *creature_aux_tab;		/* D:92D6 */
+extern UBYTE *creature_zone_tab;	/* D:92D2 */
+extern UBYTE *creature_zone_env_tab;		/* D:92D6 */
 extern UBYTE *creature_species;		/* D:92DA */
 extern BYTE *box_bitmap;		/* D:92DE */
 extern WORD *box_index;			/* D:92E2 */
@@ -66,15 +66,15 @@ VOID creature_db_init()
 	WORD chunk;
 	UBYTE *p;
 
-	creature_class_tab = arena_alloc(0, "dsinit base");
-	creature_aux_tab = creature_class_tab + 0xa8;
-	creature_species = creature_aux_tab + 0x48;
+	creature_zone_tab = arena_alloc(0, "dsinit base");
+	creature_zone_env_tab = creature_zone_tab + 0xa8;
+	creature_species = creature_zone_env_tab + 0x48;
 	desctext = (BYTE *) (creature_species + 0x382a);
 	box_bitmap = (BYTE *) (desctext + 0x1f4);
 	box_index = (WORD *) (box_bitmap + 0x24);
 	box_records = (UBYTE *) box_index + 0x242;
-	size = box_records + 0x2ee0 - creature_class_tab;
-	p = creature_class_tab;
+	size = box_records + 0x2ee0 - creature_zone_tab;
+	p = creature_zone_tab;
 	while (size > 0) {
 		if (size > 0x7d00)
 			chunk = 0x7d00;
@@ -91,7 +91,7 @@ VOID creature_db_init()
 VOID creature_db_fini()
 {
 	memset(box_bitmap, 0x48, 0);
-	arena_reset(creature_class_tab, "dsfini");
+	arena_reset(creature_zone_tab, "dsfini");
 	creature_db_set_ready(0);
 }
 
@@ -324,16 +324,16 @@ WORD i;
 	return (struct species *) (creature_species + (LONG) i * 182);
 }
 
-struct zlife *creature_class_ptr(i)
+struct zlife *creature_zone_ptr(i)
 UBYTE i;
 {
-	return (struct zlife *) (creature_class_tab + i * 28L);
+	return (struct zlife *) (creature_zone_tab + i * 28L);
 }
 
-struct zenv *creature_class_aux_ptr(i)
+struct zenv *creature_zone_env_ptr(i)
 UBYTE i;
 {
-	return (struct zenv *) (creature_aux_tab + i * 12L);
+	return (struct zenv *) (creature_zone_env_tab + i * 12L);
 }
 
 VOID creature_box_dump(box)

@@ -116,8 +116,8 @@ VOID planet_desc_temperature()
 {
 	struct zenv *rec;
 
-	rec = creature_class_aux_ptr(planet_lat_zone());
-	tw_printf("TEMPERATURE: %s\n", tempname_planet[rec->ze_id]);
+	rec = creature_zone_env_ptr(planet_lat_zone());
+	tw_printf("TEMPERATURE: %s\n", tempname_planet[rec->ze_temp]);
 }
 
 VOID planet_desc_gravity()

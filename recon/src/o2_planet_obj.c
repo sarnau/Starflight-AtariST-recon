@@ -36,7 +36,7 @@ WORD y, x, kind, qty;
 	cx = x % 48;
 	cy = y % 96;
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
-		if (p->ao_x == cx && p->ao_y == cy && p->ao_type == OBJ_MINERAL && p->ao_kind == kind && p->ao_w4 == qty) {
+		if (p->ao_x == cx && p->ao_y == cy && p->ao_type == OBJ_MINERAL && p->ao_kind == kind && p->ao_amount == qty) {
 			creature_record_delete(acre, p);
 			planet_redraw_cell_at(y, x);
 			return -1;
@@ -66,8 +66,8 @@ WORD y, x, type, kind, qty;
 					return -1;
 				}
 			} else if (p->ao_kind == kind) {
-				if (type == OBJ_MINERAL && qty < p->ao_w4) {
-					p->ao_w4 -= qty;
+				if (type == OBJ_MINERAL && qty < p->ao_amount) {
+					p->ao_amount -= qty;
 					return -1;
 				}
 				if (type == OBJ_ARTIFACT && (p->ao_kind <= ART_BLACK_BOX || p->ao_kind >= ART_TV_DEBRIS)) {
@@ -125,11 +125,11 @@ WORD acre, y, x, type, kind, a, b;
 	p->ao_x = x % 48;
 	p->ao_y = y % 96;
 	if (type == OBJ_SPECIMEN) {
-		p->ao_w4 = a / 2;
-		p->ao_w4 <<= 8;
-		p->ao_w4 += min(255, b / 10);
+		p->ao_amount = a / 2;
+		p->ao_amount <<= 8;
+		p->ao_amount += min(255, b / 10);
 	} else
-		p->ao_w4 = a;
+		p->ao_amount = a;
 	if (type == OBJ_ARTIFACT) {
 		if (kind <= ART_BLACK_BOX || kind == ART_TV_DEBRIS) {
 			artifact_table_rewind();

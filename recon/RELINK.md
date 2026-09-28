@@ -697,6 +697,25 @@ the carpet lifeform's functions (`zone_has_carpet`, `gen_carpet_lifeform`), `siz
 assembly identical (the renamed functions and tables with `--as`); relink IDENTICAL; `verify.py --all` 204 modules, 0
 mismatches.
 
+**Second name check: the creature AI, the terrain vehicle, weather and the ecology (done).** Two pairs were swapped: the
+creatures' `creature_flee_step` stepped towards the vehicle and `creature_approach_step` away (a hostile creature not yet
+adjacent "fled"; "You have scared a creature." "approached"), and the surface's zoom buttons: the up arrow ('>') raises the
+view mode to smaller cells, i.e. zooms out (`tv_zoom_in` / `tv_zoom_out`, `IC_ZOOM_IN` / `IC_ZOOM_OUT` exchanged). A
+creature's `ao_mood` is its current aggression (`ao_aggression`; the scan's "AGGRESSION ANALOG"), so the mood predicates are
+`creature_is_fearful` / `_hostile` / `_enraged`, `creature_provoke` / `creature_calm`; the flag bits are attacking, wandering,
+moved (`creature_obj_*`, not "busy"), the niche bits carnivore / herbivore / plant; `creature_roll_flee` is no roll
+(`rand(0)` is 0), `creature_roll_move` the take-off roll. `ao_w4` is an amount (`ao_amount`), never energy; `wintensity` is the
+vehicle's efficiency (`wefficiency`); `acrex` / `acrey` a contour segment's thickness (`contour_w` / `_h`);
+`tv_click_to_direction` is the walk back to the ship on foot, `cargo_transfer_specimens` moves the Black Egg and the Flat
+Device into the vehicle. Ecology: the group counts and sizes were named the other way round (`eco_set_group_counts`,
+`eco_calc_group_counts`, `eco_calc_group_sizes`), `eco_sum_capacity` is a maximum, `ze_id` the zone's temperature class,
+`zl_pop` its habitability, `zl_nspec` the abundance, the zone records `creature_zone_ptr` / `_env_ptr` (not "class"),
+`minerals_place_near` always places Endurium. The ruin kinds are `RUIN_*` (planet.h): 1 recent with a special object, 2 ancient
+with Endurium, 3 recent beside a story item, 4 the artifact table's ancient ruins (all of ARTIFAX.DAT's), 6 one whose
+Endurium was placed. Left for later: the surface map's axes (tv_x / tvc / crc ... are the latitude, the screen row; the
+names say x). 65 names in 28 files, the file headers with them; every module's assembly identical (renamed functions with
+`--as`, the swaps through temporary names); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

@@ -374,7 +374,7 @@ WORD *px, *py;
  *   O2:0D354  tv_draw_center_marker  ENTRY: the TV icon (26, in the vehicle; 30 on foot) at the centre of the view      (tv_draw_center_marker)
  *   O2:0D418  tv_get_view_origin_px  ENTRY: pixel position of the centre cell                                  (tv_get_view_origin_px)
  *   O2:0D4AC  tv_set_view_mode_clamped ENTRY: viewmode = v clamped to 0..2                                    (tv_set_view_mode_clamped)
- *   O2:0D4D2  tv_change_zoom         ENTRY: -2 zoom out / -1 zoom in / 0..2 absolute; redraws the view when it changed  (tv_change_zoom)
+ *   O2:0D4D2  tv_change_zoom         ENTRY: -2 zoom in / -1 zoom out (viewmode + 1: smaller cells) / 0..2 absolute; redraws the view when it changed  (tv_change_zoom)
  *   O2:0D57E  tv_set_view_mode       ENTRY                                                                    (tv_set_view_mode)
  *   O2:0D58C  tv_set_marker_hidden   ENTRY                                                                    (tv_set_marker_hidden)
  *   O2:0D59A  tv_get_view_mode       ENTRY                                                                    (tv_get_view_mode)
@@ -495,7 +495,7 @@ WORD tv_get_view_mode()
  * Original: O02.OVL code, O2:0xD5A8..0xDE84 (2268 bytes, no strings).  The terrain window is a byte array with 0x30 (48) bytes per
  * column; a cell's elevation byte is turned into a level 0..7 (planet_elev_to_level) and each level has a palette colour
  * (planet_level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels differ.
- * D:D424 / D:D426 hold the size of a view cell in device pixels (for the segments).
+ * D:D424 / D:D426 (contour_w / contour_h) hold a quarter of a view cell in device pixels (the segments' thickness).
  *
  *   O2:0D5A8  gfx_draw_contour_segment  fill a thin rectangle on one edge of a cell (dir bit 1 / 0 = far side)     (Ghidra: gfx_draw_contour_segment)
  *   O2:0D658  planet_edge_mask          which edges of a 2x2 block carry a contour (1 2 4 8, diagonals 6 and 9)     (planet_edge_mask)
@@ -520,10 +520,10 @@ WORD dir;
 	colour = level_color(colour);
 	scalexy(cellsize[viewmode][0] * x + AT(6), cellsize[viewmode][1] * y + AT(4), &sy, &sx);
 	if (dir & 2)
-		sy += 3 * acrey;
+		sy += 3 * contour_h;
 	if (dir & 1)
-		sx += 3 * acrex;
-	fillrec(sy, sx, sy + acrey, sx + acrex, colour);
+		sx += 3 * contour_w;
+	fillrec(sy, sx, sy + contour_h, sx + contour_w, colour);
 }
 
 WORD planet_edge_mask(a, b, c, d)

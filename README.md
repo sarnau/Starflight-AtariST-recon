@@ -1,0 +1,103 @@
+# Starflight for the Atari ST — reverse engineered
+
+![Starflight](STARFLT.png)
+
+This repository takes apart the Atari ST version of **Starflight** (Binary Systems / Electronic Arts, 1986; the ST adaptation by
+MicroMagic, released in 1990) and puts it back together:
+
+* **A complete C reconstruction** of the game program. [`recon/src`](recon/src) holds C and assembly source that the original
+  compiler, **Aztec C 3.6a**, builds into `STARFLT.AGO` and the three overlays `O00.OVL`, `O01.OVL`, `O02.OVL` **byte for byte
+  identical** to the shipped files. Every function, global, struct field and constant has a name checked against what the code
+  does, the game's own texts, the manuals and the PC version's data.
+* **Documentation of the game**: its architecture, file formats, copy protection, and how space flight, the planets and the
+  Starport work, down to the formulas. Start at [docs/README.md](docs/README.md).
+* **A Ghidra project** (`StarflightST.gpr`) that [`recon/tools/ghidra_sync.py`](recon/tools/ghidra_sync.py) keeps in step with the
+  reconstruction: names, types, globals, overlays and function signatures.
+
+## What is in the repository
+
+| Path | Contents |
+|---|---|
+| [`docs/`](docs) | The documentation of the game ([index](docs/README.md)), plus the manual, an alternative manual edition, the cluebook and a data spreadsheet of the PC version (PDF / XLS). |
+| [`recon/`](recon) | The reconstruction: [`src/`](recon/src) (the C and assembly source, one file per original source file, and the subsystem headers), [`tools/`](recon/tools) (build, verification and naming tools), [`relink.sh`](recon/relink.sh), [`setup.sh`](recon/setup.sh). How it works: [recon/README.md](recon/README.md); the full account of the relink and of every naming decision: [recon/RELINK.md](recon/RELINK.md). |
+| [`analysis/`](analysis) | The research notes written before and during the reconstruction: foundation, data formats, runtime, architecture, disk and protection, the overlay system, how the compiler was identified. Their names predate the reconstruction; the docs and the source are current. |
+| [`STARFLIG.HT/`](STARFLIG.HT) | The game's files as shipped: the loader `AUTO/LOADAGO.PRG`, the program `STARFLT.AGO`, the overlays, the galaxy, encounter, vessel and artifact data, text resources (`*.BTX`), tile libraries (`*.TLB`), the song library, the saved games. |
+| [`extracted/`](extracted) | Assets extracted from those files: texts, tiles, fonts, sound, the galaxy and Earth maps. |
+| [`tools/`](tools) | The analysis tools used before the reconstruction: a loader model of the AGO format, disassembly workbenches, disk-image readers, asset extractors. The Python readers in the root (`AGO_reader.py`, `BTX_reader.py`, `OMEGA_Font_Reader.py`, `Omega_Tile_Library.py`) are early format explorations. |
+| `Amiga Compiler/` | The compiler disks: Aztec C 3.6a (the one that built Starflight) and Lattice C 5.0 (ruled out). |
+| `StarflightST.gpr`, `StarflightST.rep/` | The Ghidra project. |
+
+## The game in one paragraph
+
+The ST version is a C program built with an Amiga compiler: `STARFLT.AGO` is an AmigaDOS load file that the small
+`LOADAGO.PRG` loads and relocates on the ST. About 115 KB of resident code hold the main state machine, the Bridge, the
+cargo and trade screens, the planet generator and MicroMagic's ST toolkit (the same library Origin's *Omega* was built
+from). Three overlays hold the game's modes, one at a time: **O0** the Starport, **O1** space flight (hyperspace, star
+systems, orbit, landing, encounters, combat, communication) and **O2** the planet surface (the terrain vehicle,
+creatures, weather). All game state lives in one 7 KB block that is also the saved game. More in
+[docs/architecture.md](docs/architecture.md).
+
+## Building and verifying
+
+The toolchain runs on macOS (and other Unix systems) through the `vamos` Amiga emulator:
+
+```bash
+recon/setup.sh
+```
+
+sets up a Python environment with amitools / vamos and installs Aztec C 3.6a from the compiler disks. Then
+
+```bash
+cd recon && ./relink.sh
+```
+
+compiles every source, links with the original linker and compares the result with the shipped files:
+
+```
+STARFLT.AGO   158464 bytes  IDENTICAL to the original
+O00.OVL        18768 bytes  IDENTICAL to the original
+O01.OVL        70480 bytes  IDENTICAL to the original
+O02.OVL        63796 bytes  IDENTICAL to the original
+```
+
+```bash
+python3 recon/tools/verify.py --all
+```
+
+checks each of the 204 modules against the original code, and `recon/tools/asmcheck.py` compares a module's compiler
+output against a baseline, the check behind every rename. The rule of the project: no change may alter a single byte of the
+result.
+
+## Updating Ghidra
+
+With Ghidra running the [GhidraMCP](https://github.com/LaurieWired/GhidraMCP) plugin and `STARFLT.AGO` open:
+
+```bash
+python3 recon/tools/ghidra_sync.py
+```
+
+It reads the relink's symbol file and the C sources and then:
+- adds the data segment and the overlays as memory blocks, and sets A4 so that globals resolve;
+- names every function and global and applies the reconstruction's structs and enums;
+- sets the function signatures with the Aztec argument layout;
+- turns the jump-table and overlay calls into direct calls.
+
+Save the program in Ghidra afterwards.
+
+## Status
+
+* The whole program is reconstructed: resident code, data and all three overlays, with no gaps left.
+* It relinks byte-identical to the originals.
+* Names were checked against the code more than once, and against the manuals, the cluebook, the PC version's data and
+  the game's own texts.
+* Bugs of the original game found along the way are listed in [docs/bugs.md](docs/bugs.md).
+
+## Related
+
+* The sister project for Origin's *Omega* on the Atari ST, built from the same MicroMagic toolkit, provided most toolkit
+  names.
+* [Starflight Resource Pages](http://www.starflt.com/tables/index.php/starflight1/): an unofficial fan site with maps,
+  tables and tips for the PC version.
+
+Starflight is © 1986 Binary Systems / Electronic Arts. This repository is a research project; the game's files are
+included for study.

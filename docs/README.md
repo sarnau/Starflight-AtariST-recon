@@ -1,0 +1,48 @@
+# Starflight (Atari ST) — documentation
+
+How the Atari ST version of Starflight works inside, from the executable format to the formulas of combat, trade and
+planet generation. Everything here is taken from the reconstructed source in [`recon/src`](../recon/src), which compiles
+back to the shipped program byte for byte, so the names used throughout are the source's names and every mechanism
+can be followed into the code.
+
+## Contents
+
+| Document | What it covers |
+|---|---|
+| [architecture.md](architecture.md) | The files on the disk and how the game starts; the executable format and memory map; the Aztec small model (A4, the jump table, the overlay stubs and manager); the main state machine and the Bridge's modes; the game clock; the source files and subsystems. |
+| [data-files.md](data-files.md) | Every file of the game disk and its byte layout: the galaxy, encounters, vessels, artifact placements, Earth's map, the saved game, text resources, tile libraries, the song library. |
+| [space-flight.md](space-flight.md) | The Bridge and its stations, the galaxy and hyperspace, flux gates, nebulae and flares, star systems, scanning, landing, encounters and combat, communication with aliens, repair and healing, the endgame. |
+| [planets-and-surface.md](planets-and-surface.md) | The planet generator and the fractal terrain, the planet surface and the terrain vehicle, weather, the creature generator and ecology, minerals, artifacts, ruins, colonization. |
+| [starport.md](starport.md) | The frame of the game (title, Options menu, saving, game over) and the Starport: personnel and training, crew assignment, ship configuration, the Trade Depot, the Bank, Operations, the Docking Bay. |
+| [toolkit.md](toolkit.md) | MicroMagic's ST toolkit, shared with Origin's *Omega*: memory and files, screens, drawing, tiles, the mouse and keyboard, dialogs, text windows, the sound driver and the song sequencer. |
+| [copy-protection.md](copy-protection.md) | The security code check at launch, disk-level protection, and the hidden features. |
+| [code-wheel.md](code-wheel.md) | The security code wheel as two lookup tables, generated from the game's own check. |
+| [bugs.md](bugs.md) | The bugs and oddities of the original game found during the reconstruction. |
+
+## Reference material
+
+| File | What it is |
+|---|---|
+| [SF1Manual.pdf](SF1Manual.pdf) | The game manual (OCR). |
+| [starflight-alt-manual.pdf](starflight-alt-manual.pdf) | Another edition of the manual; its wording matches the ST version's menus. |
+| [sf1cluebook.pdf](sf1cluebook.pdf) | The official cluebook, with the captain's log of a complete game. |
+| [sf1data.xls](sf1data.xls) | A spreadsheet of the PC version's data tables (stars, planets, encounters, vessels, races, artifacts, elements). The ST data files agree with it almost record for record. |
+
+## Conventions
+
+* **Addresses.** `C:xxxx` is an offset in the resident code, `O0:xxxx` / `O1:xxxx` / `O2:xxxx` an offset in an overlay,
+  `D:xxxx` an offset in the data segment (globals are reached as `D:xxxx = A4 - 0x7FFE + disp`). In the Ghidra project,
+  resident code is at `0x20028 + C`; after [`ghidra_sync.py`](../recon/tools/ghidra_sync.py) the data segment is at
+  `0x60000 + D` and the overlays at 0x80000, 0x90000 and 0xB0000.
+* **Numbers.** Coordinates, counts and game values are decimal; addresses, offsets, masks and flags are hex.
+* **Galaxy coordinates** are written x first, as the game prints them: Arth is at 125 x 100, and y grows upwards. On a
+  planet the row is the latitude and the column the longitude, which wraps around.
+* **Names** are the reconstruction's. Where the game has its own word for something (the manual, the menus), the name
+  follows it.
+
+## How this was made
+
+The reconstruction and the long record of how each name was established are in [recon/README.md](../recon/README.md) and
+[recon/RELINK.md](../recon/RELINK.md). The research notes that came before the reconstruction are in
+[`analysis/`](../analysis); their names are older, and where they disagree with these documents, these documents and the
+source are right.

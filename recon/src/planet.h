@@ -184,7 +184,8 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */
 	BYTE ao_mode;		/* +08 a creature's movement (MOVE_*) */
-	BYTE ao_stamina;	/* +09 stun reserve: the stunner takes 10..30, <= 0 stunned, recovering 1 a tick up to sp_stamina */
+	BYTE ao_stamina;	/* +09 stun reserve: the stunner takes 10..30, <= 0 stunned; recovers 1 a tick only while stunned,
+				   so it comes back to 1, not to sp_stamina */
 	UBYTE ao_aggression;	/* +0A current aggression (starts at sp_aggression; the scan's "AGGRESSION ANALOG") */
 	UBYTE ao_flags;		/* +0B bit0 attacking, bit1 wandering, bit2 edge, bit4 moved this update, bit5 hit, bit6 aware */
 };

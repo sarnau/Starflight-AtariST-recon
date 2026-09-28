@@ -17,7 +17,7 @@
  *   C:16C2E  dlgrun   126  dialog loop: dlgpoll until an item is chosen, or idle() returns >= 0      (dlg_run)
  *   C:16CAC  dlgpoll  522  one pass: draw, hit-test the mouse (msg 2), on a click press (3) and run (4); pointer tile;
  *                          then offer a key (msg 5), highlight, draw, run(-1), unhighlight           (dlg_poll)
- *   C:16EB6  dlghit   172  hit-test only, set the pointer tile; no callers                           (dlg_hit)
+ *   C:16EB6  dlghit   172  hit-test only, set the pointer tile (the Bridge, the dock, the terrain vehicle)                         (dlg_hit)
  *   C:16F62  dlgend    32  message 6 to every item; dlglive = 0                                      (dlg_end)
  *   C:16F82  DLItem   128  message to one item, range-checked                                        (dlg_item)
  *   C:17002  dlgeach   78  message to items first..last                                              (dlg_each)

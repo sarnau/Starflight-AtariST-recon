@@ -1040,9 +1040,9 @@ the name checks; each one was confirmed against the code.
   (o1_combat.c `enc_alien_ai_all`), so every later ship of the type starts stronger. This is probably intended: players
   describe enemy ships that "increase in defensive power as you attack them" (starflt.com, unofficial). Against that, the player's own shield recharge makes the same
   test on the right variable.
-* `bridge_cmd_launch` (bridge.c) calls `dock_launch()` without its `check` argument, so whether the launch-code check
-  runs depends on a stale stack word. The manual says the security code is
-  needed to leave the Starport, so the check was meant on every launch.
+* `bridge_cmd_launch` (bridge.c) calls `dock_launch()` without its `check` argument. It works by accident: Aztec pops
+  call arguments late (`+x3`), so `check` reads the 8 (`BRI_OPTIONS`) still on the stack from the preceding
+  `DLItem(BRI_OPTIONS, DS_DISABLED)`, and the security code is asked on every launch, as the manual says it should be.
 * The gravity read-out prints `"%d.%d G"` with the hundredths (planet_sys.c `planet_print_gravity`): 1.05 G shows as
   "1.5 G". The manual quotes every gravity with one
   decimal (0.7 .. 1.3, 2.0, 8.0), which supports tenths being meant.

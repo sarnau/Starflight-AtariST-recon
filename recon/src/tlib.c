@@ -39,8 +39,8 @@ VOID grpterm()
  * Original: STARFLT.AGO hunk 0, C:0x12CF8..0x12EE4 (492 bytes, twelve functions).  Same module as Omega's tlib.c
  * (MicroMagic ST toolkit); in Starflight the code is at 0x12CF8 and the inline strings follow the functions that use them.
  *
- *   C:12CF8  DBInit    allocate the tile database (dead)               (Ghidra: tlb_db_init)
- *   C:12D3C  DBaddr    its base (dead)                                 (tlb_db_addr)
+ *   C:12CF8  DBInit    allocate the tile database (main: DBInit(40000))          (Ghidra: tlb_db_init)
+ *   C:12D3C  DBaddr    its base (arena_init)                           (tlb_db_addr)
  *   C:12D48  Tlocate   a tile's header and data within its group       (tlb_locate)
  *   C:12D9C  Tdim      two words off the front of a packed tile        (tlb_dim)
  *   C:12DCE  TDecode   read the Huffman decode table                   (tlb_decode_read)

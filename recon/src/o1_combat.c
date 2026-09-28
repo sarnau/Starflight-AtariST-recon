@@ -740,7 +740,7 @@ WORD x, y;
 }
 
 /*
- * o1_enc_move: what an alien ship does in one action: fire a missile or a laser, approach, retreat, wander.
+ * o1_enc_move: what an alien ship does in one action: fire a missile or a laser, flee, close in, wander.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x6232..0x677C (1354 bytes).  cur_alien (D:D36D) is the slot being worked on,
  * slot 0 is the player.
@@ -838,7 +838,7 @@ VOID enc_alien_wander()
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x677C..0x6AFA (894 bytes).
  *
- *   677C  enc_alien_ai_step      decide for cur_alien: 0 fire missile, 1 laser, 2 approach, 3 retreat, else wander
+ *   677C  enc_alien_ai_step      decide for cur_alien: 0 fire missile, 1 laser, 2 flee (enc_alien_flee), 3 close in (enc_alien_close_in), else wander
  *   69E8  enc_alien_ai_all       run it for every live alien slot
  *   6A9A  combat_acquire_target  target_slot = nearest alien in the firing arc
  *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill

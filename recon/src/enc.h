@@ -76,7 +76,7 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 	UBYTE ei_y;		/* +03 star position y */
 };
 
-/* the combat step: 36 ticks of the 200 Hz timer (vs_delay counts in these) */
+/* the combat step: 36 ticks of timrd() (75 Hz), about half a second (vs_delay counts in these) */
 #define COMBAT_TICK	0x24
 
 /* the three groups of encounter types (enctypes[]) and the first instance (encinst[]) of each */

@@ -1132,7 +1132,7 @@ BYTE from, to, type, item;
  */
 extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
 
-extern BYTE cargo_tv_has_specimen(), game_var_1066_is_zero();
+extern BYTE cargo_tv_has_specimen(), bridge_panel_is_status();
 extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_capture_failed();
 extern VOID planet_del_object();
 extern VOID cargo_ui_drop_item();
@@ -1308,7 +1308,7 @@ VOID cargo_ui_action()
 	switch (cargo_action) {
 	case 0:
 		cargo_ui_drop_item();
-		if (game_var_1066_is_zero())
+		if (bridge_panel_is_status())
 			bridge_draw_status_values();
 		break;
 	case 4:
@@ -1316,7 +1316,7 @@ VOID cargo_ui_action()
 			cargo_xfer_to_inv2();
 		else
 			cargo_xfer_to_ship_hold();
-		if (game_var_1066_is_zero())
+		if (bridge_panel_is_status())
 			bridge_draw_status_values();
 		break;
 	case 5:

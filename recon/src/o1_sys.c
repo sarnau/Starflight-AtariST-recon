@@ -193,7 +193,7 @@ BYTE full, show;
 		scrflip();
 		setshow(-1);
 	}
-	bridge_set_panel_kind(3);
+	bridge_set_panel_kind(PANEL_SHIP);
 }
 
 VOID systick(full, show)

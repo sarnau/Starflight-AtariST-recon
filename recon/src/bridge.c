@@ -25,7 +25,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x871C..0x8B30 (1044 bytes, 36 functions).  Starflight game code.  Whether all of these
  * belong to one source file is not provable (the first function that uses a string constant is cargo_tv_init).
  *
- *   C:0871C  ship_heat_reset / C:0872C game_var_1066_is_zero / C:087CC bridge_set_panel_kind / C:087DA bridge_get_panel_kind
+ *   C:0871C  ship_heat_reset / C:0872C bridge_panel_is_status / C:087CC bridge_set_panel_kind / C:087DA bridge_get_panel_kind
  *   C:08742  bridge_set_from_surface / bridge_get_from_surface, C:0885E enc_set/get_alien_present, C:0887A bridge_set/get_menu_id
  *   C:0875E  cargo_tv_inited / C:0876C cargo_tv_init (1000 and 200 byte buffers from the arena) / C:087B2 cargo_tv_free
  *   C:087E8  ui_set_list_sel / ui_get_list_sel / C:08802 bridge_get_panel_list_kind
@@ -56,7 +56,7 @@ BYTE heat_level = 0;
 BYTE heat_wait = 0;
 
 /* D:1066 1 byte - side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel */
-BYTE panel_kind = 0;
+BYTE panel_kind = PANEL_STATUS;
 
 /* D:1067 1 byte - alignment, never referenced */
 BYTE panel_kind_pad = 0;
@@ -89,9 +89,9 @@ VOID ship_heat_reset()
 	heat_wait = 0;
 }
 
-BYTE game_var_1066_is_zero()
+BYTE bridge_panel_is_status()
 {
-	return panel_kind == 0;
+	return panel_kind == PANEL_STATUS;
 }
 
 VOID bridge_set_from_surface(v)
@@ -234,8 +234,8 @@ VOID bridge_station_engineer()
 {
 	bridge_set_station_title("Engineer", bridge_crew_name(3));
 	bridge_set_menu(6);
-	panel_refresh = panel_kind == 0;
-	panel_kind = 2;
+	panel_refresh = panel_kind == PANEL_STATUS;
+	panel_kind = PANEL_ENGINEER;
 	ship_repair_screen();
 	panel_list_kind = 0;
 	list_sel = -1;
@@ -258,8 +258,8 @@ VOID bridge_station_doctor()
 {
 	bridge_set_station_title("Doctor", bridge_crew_name(5));
 	bridge_set_menu(5);
-	panel_refresh = panel_kind == 0;
-	panel_kind = 1;
+	panel_refresh = panel_kind == PANEL_STATUS;
+	panel_kind = PANEL_DOCTOR;
 	ship_heal_screen();
 	panel_list_kind = 1;
 	list_sel = 0;
@@ -320,7 +320,7 @@ VOID bridge_black_egg_blast()
 		bridge_planet_destroyed_event();
 		scrcopy();
 		setshow(0);
-		panel_kind = 3;
+		panel_kind = PANEL_SHIP;
 		sysdraw(-1, 0);
 		gs_sub = 2;
 		bridge_draw_status_panel(0);
@@ -412,7 +412,7 @@ VOID land_draw_latlong()
 {
 	WORD lon, lat, lat_n, lon_w;
 
-	bridge_set_panel_kind(4);
+	bridge_set_panel_kind(PANEL_PLANET_MAP);
 	panelfill(1);
 	drawlegend();
 	drawmap();
@@ -433,7 +433,7 @@ VOID bridge_cmd_land()
 
 	tv_get_pos2(&y, &x);
 	tv_set_pos(y, x);
-	if (panel_kind != 4) {
+	if (panel_kind != PANEL_PLANET_MAP) {
 		scrcopy();
 		setshow(0);
 		land_draw_latlong();
@@ -478,9 +478,9 @@ VOID bridge_cmd_log_planet()
 VOID bridge_cmd_bridge()
 {
 	if (gs_sub == 2) {
-		if (panel_kind != 3) {
+		if (panel_kind != PANEL_SHIP) {
 			sysdraw(-1, -1);
-			panel_kind = 3;
+			panel_kind = PANEL_SHIP;
 		}
 	} else if (panel_kind)
 		bridge_draw_status_panel(-1);
@@ -536,7 +536,7 @@ VOID bridge_cmd_sensors()
 			scan_planet();
 		else
 			scan_select_target();
-		panel_kind = 5;
+		panel_kind = PANEL_SENSORS;
 		bridge_set_menu(2);
 	}
 }
@@ -1003,7 +1003,7 @@ VOID bridge_request_options()
  *   C:09B32  bridge_weapons_armed           getter (weapons_armed)
  *   C:09B40  bridge_draw_energy_line        ENERGY: fuel amount (%3d.%1d) or NONE; "Fuel Supply Low!/Critical!/You are Out of Fuel!" once each
  *   C:09C92  bridge_draw_status_values      the values of the STATUS panel (date, damage, cargo, energy, shields, weapons, bars)
- *   C:09E10  bridge_draw_status_panel       the STATUS panel labels; sets panel_kind = 0
+ *   C:09E10  bridge_draw_status_panel       the STATUS panel labels; sets panel_kind = PANEL_STATUS
  *
  * The module defines fuel_low_warned / fuel_crit_warned (D:1549 / D:154A, initialised 0, between the strings of bridge_cmd_cruise_toggle
  * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is day.hour-month-year.
@@ -1176,7 +1176,7 @@ BYTE flip;
 		scrflip();
 		setshow(-1);
 	}
-	panel_kind = 0;
+	panel_kind = PANEL_STATUS;
 }
 
 /*
@@ -1238,18 +1238,18 @@ WORD mode;
 	case 2:
 	case 4:
 		switch (panel_kind) {
-		case 0:
+		case PANEL_STATUS:
 			bridge_draw_status_values(-1);
 			break;
-		case 1:
+		case PANEL_DOCTOR:
 			ship_heal_screen();
 			break;
-		case 2:
+		case PANEL_ENGINEER:
 			ship_repair_screen();
 			break;
-		case 3:
+		case PANEL_SHIP:
 			break;
-		case 4:
+		case PANEL_PLANET_MAP:
 			if (curidle())
 				planet_artifact_flash();
 			break;
@@ -1264,13 +1264,13 @@ WORD mode;
 	case 9:
 	case 10:
 		switch (panel_kind) {
-		case 0:
+		case PANEL_STATUS:
 			bridge_draw_status_values(-1);
 			break;
-		case 1:
+		case PANEL_DOCTOR:
 			ship_heal_screen();
 			break;
-		case 2:
+		case PANEL_ENGINEER:
 			ship_repair_screen();
 			break;
 		default:
@@ -1398,7 +1398,7 @@ VOID bridge_end_comm()
 VOID bridge_refresh_panel_and_menu(flag)
 BYTE flag;
 {
-	if (panel_kind && panel_kind != 1 && panel_kind != 2)
+	if (panel_kind && panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(flag);
 	scrcopy();
 	TPallette(2, 0, 0);
@@ -1649,7 +1649,7 @@ WORD dir;
 		sys_step_result(dir);
 		if (hidecoordsf)
 			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
-		if (panel_kind == 3)
+		if (panel_kind == PANEL_SHIP)
 			sysdraw(0, -1);
 		galcoords();
 		break;
@@ -1746,9 +1746,9 @@ WORD prev;
 	bridge_show_pad();
 	DLItem(0x12, 0x18);
 	refresh1302 = -1;
-	if (panel_kind != 1 && panel_kind != 2) {
+	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER) {
 		sysdraw(-1, 0);
-		panel_kind = 3;
+		panel_kind = PANEL_SHIP;
 	}
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
 	dlgdraw(-1);
@@ -1768,7 +1768,7 @@ WORD prev;
 	switch (prev) {
 	case 2:
 	case 6:
-		if (panel_kind == 3)
+		if (panel_kind == PANEL_SHIP)
 			bridge_draw_status_panel(0);
 		sys_locate_current_star();
 		planet_setup_current();
@@ -1792,7 +1792,7 @@ WORD prev;
 		abort_enable(-1);
 		abtwait();
 		galcoords();
-		if (panel_kind == 4)
+		if (panel_kind == PANEL_PLANET_MAP)
 			land_draw_latlong();
 		else
 			bridge_draw_status_panel(0);
@@ -1865,7 +1865,7 @@ WORD prev;
 	if (prev != 6)
 		hyper_view_origin();
 	refresh1303 = -1;
-	if (panel_kind != 1 && panel_kind != 2)
+	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(0);
 	hyper_step_check(refresh1303, refresh1304, 0);
 	if (prev != -2 && prev != 13)
@@ -1973,7 +1973,7 @@ WORD mode;
 		}
 		break;
 	case 6:
-		if (last_mode == -2 || (panel_kind != 1 && panel_kind != 2 && panel_kind)) {
+		if (last_mode == -2 || (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER && panel_kind)) {
 			bridge_draw_status_panel(0);
 			galcoords();
 		}
@@ -2095,9 +2095,9 @@ WORD prev;
 		gs_sub = 10;
 		last_mode = -1;
 		if (gs_sub != 2)
-			panel_kind = 0;
+			panel_kind = PANEL_STATUS;
 		else
-			panel_kind = 3;
+			panel_kind = PANEL_SHIP;
 		break;
 	case 3:
 	case 6:
@@ -2107,9 +2107,9 @@ WORD prev;
 	case 0:
 		last_mode = -1;
 		if (gs_sub != 2)
-			panel_kind = 0;
+			panel_kind = PANEL_STATUS;
 		else
-			panel_kind = 3;
+			panel_kind = PANEL_SHIP;
 		scan_set_reading_valid(0);
 		break;
 	case 5:
@@ -2118,9 +2118,9 @@ WORD prev;
 	case 2:
 		last_mode = -1;
 		if (gs_sub != 2)
-			panel_kind = 0;
+			panel_kind = PANEL_STATUS;
 		else
-			panel_kind = 3;
+			panel_kind = PANEL_SHIP;
 		break;
 	case -2:
 		last_mode = -2;
@@ -2606,7 +2606,7 @@ WORD id;
 		menu = &menu_science;
 		bridge_menu_item_enable(menu, 0, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
 		bridge_menu_item_enable(menu, 1, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
-		bridge_menu_item_enable(menu, 2, panel_kind != 0);
+		bridge_menu_item_enable(menu, 2, panel_kind != PANEL_STATUS);
 		break;
 	case 3:
 		menu = &menu_navigator;

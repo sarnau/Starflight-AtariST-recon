@@ -78,7 +78,14 @@ extern BYTE log_active;			/* D:1062 ship's log mode */
 extern BYTE want_options;		/* D:1063 Options requested */
 extern BYTE heat_level;			/* D:1064 hull heat escalation 0..4; non-zero = "computer overheated" */
 extern BYTE heat_wait;			/* D:1065 counts 0..3 between heat messages */
-extern BYTE panel_kind;			/* D:1066 side panel: 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor */
+extern BYTE panel_kind;			/* D:1066 what the side panel shows: */
+#define PANEL_STATUS	0		/* the STATUS panel (redrawn every tick) */
+#define PANEL_DOCTOR	1		/* the doctor's HEAL panel */
+#define PANEL_ENGINEER	2		/* the engineer's REPAIR panel */
+#define PANEL_SHIP	3		/* the ISS picture */
+#define PANEL_PLANET_MAP 4		/* the planet map (landing, the artifact flash) */
+#define PANEL_SENSORS	5		/* the sensor read-out */
+#define PANEL_FLARE	6		/* cleared by a star flare */
 extern WORD comm_kind;			/* D:1068 comm action (menu 4, 8, 9, 10, 11) */
 extern WORD comm_pending;		/* D:106A menu to select next, -1 none */
 extern WORD comm_arg;			/* D:106C comm action argument */

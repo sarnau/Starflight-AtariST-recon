@@ -130,7 +130,7 @@ VOID sys_star_flare_kills_ship()
 	mainview_fill(0);
 	panelfill(0);
 	if (gs_sub == 2 || gs_sub == 4)
-		bridge_set_panel_kind(6);
+		bridge_set_panel_kind(PANEL_FLARE);
 	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
 	date_decode(-1, &x, &y, &z);
 	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);

@@ -256,7 +256,7 @@ VOID ship_repair_screen()
 	repair_next = timrd() + 0x48;
 	scrcopy();
 	setshow(0);
-	bridge_set_panel_kind(2);
+	bridge_set_panel_kind(PANEL_ENGINEER);
 	Tdraw(0x1f42, 0x2ee0, 1, 3);
 	txtfgbg(7, 1);
 	txtpos(0x1f44, 0x2ef8);

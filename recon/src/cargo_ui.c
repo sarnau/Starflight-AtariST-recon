@@ -15,6 +15,7 @@
 #include "comm.h"
 #include "bridge.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * cargo_ui1: the layout of the cargo / trade list, the TV fill gauge, the account balance and the "no room" messages.
@@ -54,7 +55,7 @@ WORD cargo_tv_percent_full()
 
 VOID cargo_tv_print_percent_full()
 {
-	prntat(AT(24), AT_MID(40), -2, "%3d%% full", cargo_tv_percent_full());
+	prntat(AT(24), AT_MID(40), TX_INVERSE, "%3d%% full", cargo_tv_percent_full());
 }
 
 VOID cargo_ui_layout_depot()
@@ -89,19 +90,19 @@ BYTE pane;
 
 VOID trade_show_balance()
 {
-	prntat(AT_FAR(-12), AT(4), -2, "Your account balance is: %7l Mu ", game_state_get_long(GS_CREDITS));
+	prntat(AT_FAR(-12), AT(4), TX_INVERSE, "Your account balance is: %7l Mu ", game_state_get_long(GS_CREDITS));
 }
 
 VOID trade_msg_insufficient_funds()
 {
 	if (cargo_dlgmode) {
-		fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
-		prntat(cargo_top + 4, cargo_left, -2, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
+		fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+		prntat(cargo_top + 4, cargo_left, TX_INVERSE, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
 	} else
-		prntat(AT_FAR(-7), AT(4), -2, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
+		prntat(AT_FAR(-7), AT(4), TX_INVERSE, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
 	kbwait();
 	if (!cargo_dlgmode)
-		fillrec(AT_FAR(-7), AT(4), AT_FAR(-3), AT(124), 1);
+		fillrec(AT_FAR(-7), AT(4), AT_FAR(-3), AT(124), CLR_WHITE);
 }
 
 VOID cargo_msg_no_room_hold(check)
@@ -112,11 +113,11 @@ BYTE check;
 		return;
 	}
 	if (cargo_dlgmode) {
-		fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
-		prntat(cargo_top + 4, cargo_left, -2, "There isn't enough room in the");
-		prntat(cargo_top + 8, cargo_left, -2, "  ship's hold, Captain.");
+		fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+		prntat(cargo_top + 4, cargo_left, TX_INVERSE, "There isn't enough room in the");
+		prntat(cargo_top + 8, cargo_left, TX_INVERSE, "  ship's hold, Captain.");
 	} else
-		prntat(AT_FAR(-7), AT(5), -2, "There isn't enough room in the hold.");
+		prntat(AT_FAR(-7), AT(5), TX_INVERSE, "There isn't enough room in the hold.");
 	kbwait();
 }
 
@@ -126,23 +127,23 @@ VOID cargo_msg_no_room_tv()
 		tw_printf("There isn't enough room in the terrain vehicle, Captain.\n");
 		return;
 	}
-	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
-	prntat(cargo_top + 4, cargo_left, -2, "There isn't enough room in the");
-	prntat(cargo_top + 8, cargo_left, -2, "  terrain vehicle, Captain.");
+	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+	prntat(cargo_top + 4, cargo_left, TX_INVERSE, "There isn't enough room in the");
+	prntat(cargo_top + 8, cargo_left, TX_INVERSE, "  terrain vehicle, Captain.");
 	kbwait();
 }
 
 VOID cargo_msg_duplicate_specimen()
 {
-	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
-	prntat(cargo_top + 4, cargo_left, -2, "Duplicate Specimen of Creature");
+	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+	prntat(cargo_top + 4, cargo_left, TX_INVERSE, "Duplicate Specimen of Creature");
 	kbwait();
 }
 
 VOID cargo_msg_capture_failed()
 {
-	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
-	prntat(cargo_top + 4, cargo_left, -2, "Capture Attempt Unsuccessful");
+	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+	prntat(cargo_top + 4, cargo_left, TX_INVERSE, "Capture Attempt Unsuccessful");
 	kbwait();
 }
 
@@ -476,7 +477,7 @@ BYTE pane;
 	if (dir == 0xf9c && !pane)
 		cargo_ui_draw_row(1, 0, 0);
 	if (!pane)
-		scrlrec(cargo_top, cargo_left, cargo_ybot, cargo_right, dir, 0, 1);
+		scrlrec(cargo_top, cargo_left, cargo_ybot, cargo_right, dir, 0, CLR_WHITE);
 	if (dir == 0xfa4)
 		cargo_ui_next_item(pane);
 	if (dir == 0xf9c)
@@ -634,7 +635,7 @@ VOID cargo_ui_redraw()
 		cargo_ui_next_item(0);
 		cargo_nrows++;
 	}
-	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
+	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 	txtfgbg(6, 1);
 	if (!cargo_dlgmode) {
 		txtpos(cargo_top - 8, cargo_left);
@@ -919,9 +920,9 @@ VOID cargo_ui_read_item()
 		break;
 	case 6:
 		if (cargo_tv_has_biodata()) {
-			fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
-			prntat(cargo_top + 4, cargo_left, -2, "Creature type bio_data");
-			prntat(cargo_top + 8, cargo_left, -2, "already recorded.");
+			fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+			prntat(cargo_top + 4, cargo_left, TX_INVERSE, "Creature type bio_data");
+			prntat(cargo_top + 8, cargo_left, TX_INVERSE, "already recorded.");
 			break;
 		}
 		tv_get_pos(&lat, &lon);
@@ -940,15 +941,15 @@ VOID cargo_ui_read_item()
 		rec->f8 = saved->f8;
 		rec->fa = saved->fa >> 3;
 		rec->fc = saved->fc;
-		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, 1);
-		prntat(cargo_top + 4, cargo_left, -2, "Star location: %3d,%3d", rec->f3, rec->f2);
-		prntat(cargo_top + 8, cargo_left, -2, "Planetary orbit: %1d", rec->f4);
+		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
+		prntat(cargo_top + 4, cargo_left, TX_INVERSE, "Star location: %3d,%3d", rec->f3, rec->f2);
+		prntat(cargo_top + 8, cargo_left, TX_INVERSE, "Planetary orbit: %1d", rec->f4);
 		latlong(&lat, &lon, &latsgn, &lonsgn);
-		prntat(cargo_top + 12, cargo_left, -2, "Latitude: %d%s  Longitude: %d%s",
+		prntat(cargo_top + 12, cargo_left, TX_INVERSE, "Latitude: %d%s  Longitude: %d%s",
 		    lat, lat == 0 ? " " : (latsgn == 0 ? "S" : "N"),
 		    lon, lon == 0 ? " " : (lonsgn == 0 ? "E" : "W"));
 		date_decode(rec->f8, &year, &month, &day);
-		prntat(cargo_top + 16, cargo_left, -2, "Date: %2d-%2d-%2d", day, month, year);
+		prntat(cargo_top + 16, cargo_left, TX_INVERSE, "Date: %2d-%2d-%2d", day, month, year);
 		break;
 	case 8:
 	case 9:
@@ -961,7 +962,7 @@ VOID cargo_ui_read_item()
 		creature_box_to_xy(pos, &latsgn, &lonsgn);
 		lon += lonsgn;
 		lat += latsgn;
-		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, 1);
+		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 		txtpos(cargo_top + 4, cargo_left);
 		txtprnt("Star location: %3d,%3d", ((struct crec *) cargo_pcur[2])->f3, ((struct crec *) cargo_pcur[2])->f2);
 		txtpos(cargo_top + 8, cargo_left);
@@ -1012,7 +1013,7 @@ BYTE inpanel, ask_all;
 		DLItem(6, 0x10);
 	dlgdraw(-1);
 	if (inpanel) {
-		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, 1);
+		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 		txtpos(cargo_top, cargo_left);
 		cargo_ui_draw_row(1, 2, 2);
 		msgopen(cargo_top + 8, 3);
@@ -1020,7 +1021,7 @@ BYTE inpanel, ask_all;
 		y = cargo_top + 8;
 		col = 12;
 	} else {
-		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), 1);
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), CLR_WHITE);
 		y = AT_FAR(-7);
 		col = 12;
 	}
@@ -1046,7 +1047,7 @@ BYTE inpanel, ask_all;
 	if (inpanel)
 		msgclose();
 	else
-		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), 1);
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), CLR_WHITE);
 	dlgeach(0, 5, 0x18);
 	if (inpanel)
 		DLItem(6, 0x18);

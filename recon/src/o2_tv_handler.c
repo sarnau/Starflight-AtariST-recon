@@ -25,6 +25,7 @@
 #include "tv.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
@@ -75,7 +76,7 @@ BYTE land;
 		setshow(0);
 		dlgnew();
 		dlgadd(DI_BUTTON, AT_MID(24), AT(4), 0L, DA_IMG, 0x34, DA_CALL, tv_request_options_menu, DS_EXIT, DA_KEY, 0x23,
-		    DI_BUTTON, AT_MID(19), AT(27), 0L, DA_IMG, 0x81, DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 0x65, DS_ALT, DA_COLOR, 0x60,
+		    DI_BUTTON, AT_MID(19), AT(27), 0L, DA_IMG, 0x81, DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 0x65, DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_BUTTON, AT(9), AT_MID(-4), 0L, DA_IMG, 0x140, DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, 0x3e,
 		    0);
 		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), 0L, DA_IMG, 0x144, DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, 0x3f,
@@ -107,7 +108,7 @@ BYTE land;
 		setshow(0);
 		tw_clear_nh();
 		if (prev == -4)
-			fillrec(AT(67), AT(4), AT(75), AT(74), 6);
+			fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);
 		tv_update_embark_button();
 		dlgdraw(-1);
 		sys_set_star_palette();

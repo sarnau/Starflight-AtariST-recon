@@ -21,6 +21,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern WORD dlgrun();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
@@ -30,10 +31,10 @@ extern BYTE hyper_map_in_bounds();
 VOID hyper_map_labels(a, b)
 UBYTE a, b;
 {
-	prntat(AT(87), AT(16), -2, "Destination");
-	prntat(AT(87), AT(69), -2, "Start Pos");
-	prntat(AT(87), AT(114), -2, "Dist");
-	prntat(AT(87), AT(136), -2, "Fuel");
+	prntat(AT(87), AT(16), TX_INVERSE, "Destination");
+	prntat(AT(87), AT(69), TX_INVERSE, "Start Pos");
+	prntat(AT(87), AT(114), TX_INVERSE, "Dist");
+	prntat(AT(87), AT(136), TX_INVERSE, "Fuel");
 	hyper_map_print_coords(0x10, a, b);
 	hyper_map_print_coords(0x41, a, b);
 	hyper_map_print_dist(0);
@@ -93,20 +94,20 @@ VOID hyper_map_print_coords(col, a, b)
 WORD col, a, b;
 {
 	col += CO_HALF;
-	prntat(AT(92), col + 4, -2, "%3d x %3d", b, a);
+	prntat(AT(92), col + 4, TX_INVERSE, "%3d x %3d", b, a);
 }
 
 VOID hyper_map_print_dist(d)
 WORD d;
 {
-	prntat(AT(92), AT(118), -2, "%3d", d);
+	prntat(AT(92), AT(118), TX_INVERSE, "%3d", d);
 }
 
 VOID hyper_map_print_fuel(d)
 UWORD d;
 {
 	d = (7 - gs_engine) * d * 2 / (cargo_hold_amount(2, 7) ? 50 : 25);
-	prntat(AT(92), AT(140), -2, "%3d", d);
+	prntat(AT(92), AT(140), TX_INVERSE, "%3d", d);
 }
 
 VOID hyper_map_scroll_cb(item)

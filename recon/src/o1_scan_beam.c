@@ -16,6 +16,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern VOID scan_planet_mass_sci();
 
@@ -73,8 +74,8 @@ WORD sel;
 	TLoad(0x42, "scan", 4);
 	scrcopy();
 	setshow(0);
-	panelfill(1);
-	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), 0);
+	panelfill(CLR_WHITE);
+	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), CLR_BLACK);
 	Tdraw(AT(9), AT_MID(36), 4, k);
 	scan_planet_mass_sci(&mant, &ex);
 	scan_draw_sensor_box(-1, mant, ex, curplanet->pl_bio * 100 / 255, curplanet->pl_min * 100 / 255);

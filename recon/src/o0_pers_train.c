@@ -21,10 +21,11 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 VOID pers_clear_panel()
 {
-	fillrec(AT_FAR(-12), AT_MID(-78), AT_FAR(-2), AT_MID(78), 1);
+	fillrec(AT_FAR(-12), AT_MID(-78), AT_FAR(-2), AT_MID(78), CLR_WHITE);
 }
 
 VOID pers_update_train_buttons()
@@ -68,7 +69,7 @@ VOID pers_train_once()
 		gsdata[off + CREW_SCIENCE] = cap;
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * 300);
 	pers_show_record(0);
-	prntat(AT_FAR(-20), AT_MID(-68), 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
+	prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 	pers_update_train_buttons();
 }
 
@@ -91,7 +92,7 @@ VOID pers_train_fully()
 		gsdata[off + CREW_SCIENCE] = cap;
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * 300);
 	pers_show_record(0);
-	prntat(AT_FAR(-20), AT_MID(-68), 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
+	prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 	pers_update_train_buttons();
 }
 

@@ -13,6 +13,7 @@
 #include "planet.h"
 #include "enc.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * o1_dock_code: the security code of the launch procedure (the copy protection: a code-sheet lookup).
@@ -329,7 +330,7 @@ WORD a, b;
 		Tdraw(a, b, 3, 0xd);
 		scrflip();
 		ticwait(2);
-		fillrec(a - 2, b - 2, a + 4, b + 2, 0);
+		fillrec(a - 2, b - 2, a + 4, b + 2, CLR_BLACK);
 		scrflip();
 		ticwait(5);
 	}
@@ -396,7 +397,7 @@ VOID dockanim()
 	tw_printf("Closing Docking Bay Doors\n");
 	setshow(0);
 	scrcopy();
-	mainview_fill(0);
+	mainview_fill(CLR_BLACK);
 	land_starfield(rand());
 	scrflip();
 	scrcopy();
@@ -432,7 +433,7 @@ VOID doorsopen()
 	t = timrd();
 	i = 1;
 	do {
-		mainview_fill(0);
+		mainview_fill(CLR_BLACK);
 		for (j = 0; j <= 0x58; j += 4)
 			streakstep(j, wcx, wcy, 0);
 		Tdraw(AT(36) - i, AT(4), 3, 1);

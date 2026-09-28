@@ -18,6 +18,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
@@ -31,9 +32,9 @@ VOID dock_report_requirement(building, reason)
 WORD building, reason;
 {
 	screen_title("Docking Bay");
-	prntat(AT_MID(-20), AT_MID(-20) - strlen(dockbldg[building]) * 2, -2, "Report to %s", dockbldg[building]);
+	prntat(AT_MID(-20), AT_MID(-20) - strlen(dockbldg[building]) * 2, TX_INVERSE, "Report to %s", dockbldg[building]);
 	if (reason != 1)
-		prntat(AT_MID(-12), AT_MID(-2) - strlen(dockwhy[reason]) * 2, -2, "%s.", dockwhy[reason]);
+		prntat(AT_MID(-12), AT_MID(-2) - strlen(dockwhy[reason]) * 2, TX_INVERSE, "%s.", dockwhy[reason]);
 	palette_reset();
 	kbwait();
 	msgclose();

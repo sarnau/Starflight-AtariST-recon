@@ -29,6 +29,7 @@
 #include "tv.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
@@ -65,9 +66,9 @@ VOID sysload()
 		;
 	startile = hyper_star_tile(rec);
 	if (in_nebula)
-		skycolor_var = 5;
+		skycolor_var = CLR_LTGREEN;
 	else
-		skycolor_var = 0;
+		skycolor_var = CLR_BLACK;
 	memset(planets, 0x10, 0);
 	if (n < 1)
 		hyper_star_next_planet(&rec, &p4, &e, &n);
@@ -170,23 +171,23 @@ BYTE full, show;
 		gfx_ellipse_v(b, a, 3, 3, startile);
 		for (i = 0; i < 8; i++) {
 			if (planets[i]) {
-				gfx_ellipse_v2(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, 9);
+				gfx_ellipse_v2(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, CLR_GREY);
 				if (numplan() == 1 && pixshft() == 3)
-					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, 1);
+					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, CLR_WHITE);
 				else
 					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, planets[i]);
 			}
 		}
 		shipcx = shipx / 0x2d;
 		shipcy = shipy / 0x2d;
-		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, 0x81);
+		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		scrfull();
 	} else if (shipdirty) {
 		setclip(AT(3), AT_MID(4), AT(37), AT_MID(76));
-		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, 0x81);
+		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		shipcx = shipx / 0x2d;
 		shipcy = shipy / 0x2d;
-		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, 0x81);
+		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		shipdirty = 0;
 		scrfull();
 	}
@@ -224,7 +225,7 @@ BYTE full, show;
 					px = rand2(0x48) + i * 0x48 - (shipx - ax * 0x48);
 					py = rand2(0x3c) + j * 0x3c - (shipy - ay * 0x3c);
 					scalexy(px + AT(4), py + AT(6), &u, &v);
-					fillrec(v, u, v + 1, u + 1, 1);
+					fillrec(v, u, v + 1, u + 1, CLR_WHITE);
 				}
 			}
 		ax = CELL(-380) - shipx;

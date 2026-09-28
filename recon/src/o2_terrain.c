@@ -12,6 +12,7 @@
 #include "snd.h"
 #include "cargo.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * o2_tv_fuel: the Terrain Vehicle's fuel, terrain cost and navigation state.
@@ -85,7 +86,7 @@ WORD y, x;
 	if (!terrain_cost)
 		terrain_cost = 50;
 	e = max(0, min(99, weather_get_efficiency() * 100 / (terrain_cost << 2)));
-	prntat(y, x, -2, "%3d%%", e);
+	prntat(y, x, TX_INVERSE, "%3d%%", e);
 }
 
 WORD tv_calc_distance_to_ship()
@@ -181,19 +182,19 @@ WORD y, x;
 
 	if (!tv_nav_lost()) {
 		if (tv_at_ship()) {
-			prntat(y, x, -2, "    0 km");
-			prntat(y + 4, x - 4, -2, "          ");
+			prntat(y, x, TX_INVERSE, "    0 km");
+			prntat(y + 4, x - 4, TX_INVERSE, "          ");
 		} else {
 			planet_dir_vector(shipmy, shipmx, tv_y, tv_x, &dx, &dy);
 			dist = tv_calc_distance_to_ship();
 			if (abs(shipmy - tv_y) > 0x240)
 				dx = -dx;
-			prntat(y + 4, x - 4, -2, "%s", planet_direction_name(dx, dy));
-			prntat(y, x, -2, "%5d km", dist);
+			prntat(y + 4, x - 4, TX_INVERSE, "%s", planet_direction_name(dx, dy));
+			prntat(y, x, TX_INVERSE, "%5d km", dist);
 		}
 	} else {
-		prntat(y, x, -2, "LOST!   ");
-		prntat(y + 4, x - 2, -2, "          ");
+		prntat(y, x, TX_INVERSE, "LOST!   ");
+		prntat(y + 4, x - 2, TX_INVERSE, "          ");
 	}
 }
 
@@ -404,10 +405,10 @@ WORD mx, my;
 	lon = my;
 	latlong(&lat, &lon, &north, &west);
 	if (tv_nav_lost())
-		prntat(py, px, -2, "%2d%c x %3d%c", lat = rand(91), lat == 0 ? ' ' : north ? 'N' : 'S',
+		prntat(py, px, TX_INVERSE, "%2d%c x %3d%c", lat = rand(91), lat == 0 ? ' ' : north ? 'N' : 'S',
 		    lon = rand(91), lon == 0 ? ' ' : west ? 'W' : 'E');
 	else
-		prntat(py, px, -2, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : north ? 'N' : 'S',
+		prntat(py, px, TX_INVERSE, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : north ? 'N' : 'S',
 		    lon, lon == 0 ? ' ' : west ? 'W' : 'E');
 }
 
@@ -1092,7 +1093,7 @@ WORD x, y;
 {
 	setshow(0);
 	scrlrec(AT(6), AT(4), AT(66), AT(76), cellsize[viewmode][0] * x + EX_HALF,
-	    cellsize[viewmode][1] * y + EX_HALF, 0);
+	    cellsize[viewmode][1] * y + EX_HALF, CLR_BLACK);
 }
 
 VOID planet_redraw_after_scroll(dx, dy)
@@ -1485,9 +1486,9 @@ WORD vx, vy;
 VOID tv_toggle_marker_color()
 {
 	if (marker_color == 3)
-		marker_color = 4;
+		marker_color = CLR_YELLOW;
 	else
-		marker_color = 3;
+		marker_color = CLR_ORANGE;
 }
 
 VOID tv_draw_object_marker(icon, mx, my)
@@ -1542,12 +1543,12 @@ WORD x, y;
 	scalexy(px, py, &a, &b);
 	scalexy(px2, py2, &c, &d);
 	t = (c - a) / 3;
-	fillrec(a, b, a + 1, d, 0x86);
-	fillrec(c - 1, b, c, d, 0x86);
-	fillrec(a + 1, b, a + t, b + 1, 0x86);
-	fillrec(a + 1, d - 1, a + t, d, 0x86);
-	fillrec(c - t, b, c - 1, b + 1, 0x86);
-	fillrec(c - t, d - 1, c - 1, d, 0x86);
+	fillrec(a, b, a + 1, d, (CLR_XOR | CLR_BLUE));
+	fillrec(c - 1, b, c, d, (CLR_XOR | CLR_BLUE));
+	fillrec(a + 1, b, a + t, b + 1, (CLR_XOR | CLR_BLUE));
+	fillrec(a + 1, d - 1, a + t, d, (CLR_XOR | CLR_BLUE));
+	fillrec(c - t, b, c - 1, b + 1, (CLR_XOR | CLR_BLUE));
+	fillrec(c - t, d - 1, c - 1, d, (CLR_XOR | CLR_BLUE));
 }
 
 VOID tv_update_cursor_box(a, b, c, d)

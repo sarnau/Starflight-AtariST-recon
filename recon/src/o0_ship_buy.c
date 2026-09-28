@@ -21,6 +21,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"
@@ -84,14 +85,14 @@ VOID ship_draw_stats()
 	WORD i;
 
 	ship_show_balance();
-	prntat(AT_MID(-34), AT_MID(24), -2, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
-	prntat(AT_MID(-28), AT_MID(56), -2, "%d ", gs_pods);
+	prntat(AT_MID(-34), AT_MID(24), TX_INVERSE, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
+	prntat(AT_MID(-28), AT_MID(56), TX_INVERSE, "%d ", gs_pods);
 	for (i = 0; i < 10; i += 2)
-		prntat(i + i + AT_MID(-22), AT_MID(48), -2, classname[gsdata[i + GS_ENGINE]]);
-	prntat(AT_MID(26), AT_MID(32), -2, "%3d", shipmass());
-	prntat(AT_MID(30), AT_MID(60), -2, "%2d", shipaccel());
-	prntat(AT_MID(36), AT_MID(44), -2, "%3d.%01d", cargo_hold_amount(1, 6) / 10, cargo_hold_amount(1, 6) % 10);
-	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), 1);
+		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[gsdata[i + GS_ENGINE]]);
+	prntat(AT_MID(26), AT_MID(32), TX_INVERSE, "%3d", shipmass());
+	prntat(AT_MID(30), AT_MID(60), TX_INVERSE, "%2d", shipaccel());
+	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(1, 6) / 10, cargo_hold_amount(1, 6) % 10);
+	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), CLR_WHITE);
 	Tdraw(AT_MID(-2), AT_MID(8), 1, 7);
 	if (gs_shield)
 		Tdraw(AT_MID(-2), AT_MID(8), 1, 10);

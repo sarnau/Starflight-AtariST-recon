@@ -24,6 +24,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern WORD curstate;		/* D:915A */
 
@@ -53,9 +54,9 @@ BYTE v;
 VOID galcoords()
 {
 	if (!hidecoordsf)
-		prntat(AT(1), AT(24), -2, "%3d  %3d", gal_y, gal_x);
+		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", gal_y, gal_x);
 	else
-		prntat(AT(1), AT(24), -2, "%3d  %3d", rand(0xfb), rand(0xdd));
+		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", rand(0xfb), rand(0xdd));
 }
 
 WORD shipmass()

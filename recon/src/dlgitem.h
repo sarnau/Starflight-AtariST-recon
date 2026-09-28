@@ -4,6 +4,7 @@
  */
 #ifndef DLGITEM_H
 #define DLGITEM_H
+#include "colours.h"		/* TX_INVERSE, INK() */
 
 #define NDLGITEM	24
 
@@ -77,7 +78,6 @@
 #define IMG_DIM		2
 #define IMG_LIT		3
 
-#define TX_INVERSE	(-2)
 
 struct dlgitem {
 	WORD	(*di_proc)();		/* +0  */

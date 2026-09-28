@@ -21,6 +21,7 @@
 #include "txt.h"
 #include "gs.h"
 #include "coords.h"
+#include "colours.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */
@@ -171,7 +172,7 @@ VOID beams()
 		sx = AT(40);
 		sy = AT(36);
 		stepdir(&sx, &sy, heading);
-		drwline(sy, sx, y, x, 6);
+		drwline(sy, sx, y, x, CLR_BLUE);
 		target_slot = 0;
 	}
 	for (i = 1; i <= nalien; i++) {
@@ -186,7 +187,7 @@ VOID beams()
 			}
 			enc2scr(&x, &y);
 			stepdir(&x, &y, arena[i].ar_dir);
-			drwline(y, x, sy, sx, 2);
+			drwline(y, x, sy, sx, CLR_RED);
 			al_state[i] = 0;
 		}
 	}

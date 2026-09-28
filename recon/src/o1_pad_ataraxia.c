@@ -17,6 +17,7 @@
 #include "txt.h"
 #include "bridge.h"
 #include "coords.h"
+#include "colours.h"
 
 struct tri {
 	WORD t_y[3];
@@ -65,7 +66,7 @@ VOID ataraxia()
 			tri[j].t_y[i] = AT(6);
 			tri[j].t_x[i] = AT(4);
 		}
-	mainview_fill(0);
+	mainview_fill(CLR_BLACK);
 	prev = tri;
 	cur = prev + 1;
 	t = timrd();
@@ -73,9 +74,9 @@ VOID ataraxia()
 		while (t + 14 > timrd())
 			idle_tick();
 		t = timrd();
-		drwline(cur->t_y[0], cur->t_x[0], cur->t_y[1], cur->t_x[1], 0);
-		drwline(cur->t_y[1], cur->t_x[1], cur->t_y[2], cur->t_x[2], 0);
-		drwline(cur->t_y[2], cur->t_x[2], cur->t_y[0], cur->t_x[0], 0);
+		drwline(cur->t_y[0], cur->t_x[0], cur->t_y[1], cur->t_x[1], CLR_BLACK);
+		drwline(cur->t_y[1], cur->t_x[1], cur->t_y[2], cur->t_x[2], CLR_BLACK);
+		drwline(cur->t_y[2], cur->t_x[2], cur->t_y[0], cur->t_x[0], CLR_BLACK);
 		if (cur->t_colour == prev->t_colour) {
 			col += rand(3) + 1;
 			if (col > 15)

@@ -22,6 +22,7 @@
 #include "txt.h"
 #include "bridge.h"
 #include "coords.h"
+#include "colours.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5E54 4 bytes */
@@ -64,7 +65,7 @@ VOID padopen()
 	padcol = 0;
 	padrow = 0;
 	paddraw();
-	fillrec(AT_MID(26), AT(4), AT_MID(30), AT(8), 0x81);
+	fillrec(AT_MID(26), AT(4), AT_MID(30), AT(8), CLR_INVERT);
 	padblink = -1;
 	setshow(old);
 }
@@ -77,7 +78,7 @@ WORD key, y, x;
 	old = scrback();
 	setshow(-1);
 	if (timrd() >= padtime + 0x12) {
-		fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), 0x81);
+		fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_INVERT);
 		padblink = !padblink;
 		padtime = timrd();
 	}
@@ -97,7 +98,7 @@ WORD key, y, x;
 			padline--;
 			padrow = padrow_step(padrow, -1);
 			if (oldrow == 0) {
-				prntat(AT_MID(26), AT(4), -2, notepad[padline]);
+				prntat(AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 				padcursor(padblink, oldrow + 1, oldcol, padrow, padcol);
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
@@ -110,7 +111,7 @@ WORD key, y, x;
 			padline++;
 			padrow = padrow_step(padrow, 1);
 			if (oldrow == 5) {
-				prntat(oldrow * 4 + AT_MID(26), AT(4), -2, notepad[padline]);
+				prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 				padcursor(padblink, oldrow - 1, oldcol, padrow, padcol);
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
@@ -126,7 +127,7 @@ WORD key, y, x;
 				padrow = padrow_step(padrow, -1);
 				padline--;
 				if (oldrow == 0) {
-					prntat(AT_MID(26), AT(4), -2, notepad[padline]);
+					prntat(AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 					padcursor(padblink, oldrow + 1, oldcol, padrow, padcol);
 					break;
 				} else
@@ -134,9 +135,9 @@ WORD key, y, x;
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			if (key == 8) {
-				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), 1);
+				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_WHITE);
 				padblink = 0;
-				prntat(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), -2, " ");
+				prntat(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), TX_INVERSE, " ");
 				notepad[padline][padcol] = 0x20;
 				padtime = timrd();
 			}
@@ -151,7 +152,7 @@ WORD key, y, x;
 				padrow = padrow_step(padrow, 1);
 				padline++;
 				if (oldrow == 5) {
-					prntat(oldrow * 4 + AT_MID(26), AT(4), -2, notepad[padline]);
+					prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 					padcursor(padblink, oldrow - 1, oldcol, padrow, padcol);
 				} else
 					padcursor(padblink, oldrow, oldcol, padrow, padcol);
@@ -164,7 +165,7 @@ WORD key, y, x;
 				padrow = padrow_step(padrow, 1);
 				padline++;
 				if (oldrow == 5) {
-					prntat(oldrow * 4 + AT_MID(26), AT(4), -2, notepad[padline]);
+					prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 					padcursor(padblink, oldrow - 1, oldcol, padrow, padcol);
 				} else
 					padcursor(padblink, oldrow, oldcol, padrow, padcol);
@@ -172,7 +173,7 @@ WORD key, y, x;
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
 		default:
-			prntat(oldrow * 4 + AT_MID(26), oldcol * 4 + AT(4), -2, "%c", key);
+			prntat(oldrow * 4 + AT_MID(26), oldcol * 4 + AT(4), TX_INVERSE, "%c", key);
 			notepad[padline][oldcol] = key;
 			if (oldcol != 0x25 || padline != 0x1b) {
 				padcol = padcol_step(padcol, 1);
@@ -180,11 +181,11 @@ WORD key, y, x;
 					padrow = padrow_step(padrow, 1);
 					padline++;
 					if (oldrow == 5)
-						prntat(oldrow * 4 + AT_MID(26), AT(4), -2, notepad[padline]);
+						prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 				}
 			}
 			if (padblink)
-				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), 0x81);
+				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_INVERT);
 			break;
 		}
 		padtime = timrd();

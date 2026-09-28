@@ -18,6 +18,7 @@
 #include "snd.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 VOID stamp_clear(), tiletext();
 WORD ops_messages_screen();
@@ -28,7 +29,7 @@ VOID ops_evaluations_header()
 
 	screen_title("Evaluations");
 	date_decode(-1, &y, &m, &d);
-	prntat(AT(1), AT_MID(24), 0x60, "%02d-%02d-%04d", d, m, y);
+	prntat(AT(1), AT_MID(24), INK(CLR_BLACK, CLR_BLUE), "%02d-%02d-%04d", d, m, y);
 	palette_reset();
 	setshow(-1);
 	tw_init(AT(14), AT(4), 0x12, 0x26, 1, 0);
@@ -186,14 +187,14 @@ VOID ops_evaluations_report()
 WORD ops_screen()
 {
 	screen_title("Operations");
-	fillrec(AT_MID(-34), AT_MID(-40), AT_MID(26), AT_MID(40), 6);
-	fillrec(AT_MID(-35), AT_MID(-40), AT_MID(-34), AT_MID(40), 0);
-	fillrec(AT_MID(26), AT_MID(-40), AT_MID(27), AT_MID(40), 0);
-	fillrec(AT_MID(-35), AT_MID(-41), AT_MID(27), AT_MID(-40), 0);
-	fillrec(AT_MID(-35), AT_MID(40), AT_MID(27), AT_MID(41), 0);
+	fillrec(AT_MID(-34), AT_MID(-40), AT_MID(26), AT_MID(40), CLR_BLUE);
+	fillrec(AT_MID(-35), AT_MID(-40), AT_MID(-34), AT_MID(40), CLR_BLACK);
+	fillrec(AT_MID(26), AT_MID(-40), AT_MID(27), AT_MID(40), CLR_BLACK);
+	fillrec(AT_MID(-35), AT_MID(-41), AT_MID(27), AT_MID(-40), CLR_BLACK);
+	fillrec(AT_MID(-35), AT_MID(40), AT_MID(27), AT_MID(41), CLR_BLACK);
 	tiletext(AT_MID(-24), AT_MID(-36), "Interstel");
 	Tdraw(AT_MID(1), AT_MID(0), 1, 0x1c);
-	prntat(AT_MID(30), AT_MID(-32), -2, "Orbital Division");
+	prntat(AT_MID(30), AT_MID(-32), TX_INVERSE, "Orbital Division");
 	TPallette(1, 0x1b, -1, -1);
 	msgfront("Click mouse to continue");
 	kbwait();

@@ -18,6 +18,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 WORD dlgrun();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();
@@ -31,7 +32,7 @@ VOID crew_show_assignments()
 		rec = *(WORD *) &gsdata[i + i + GS_POSTS];
 		if (rec >= 0) {
 			name = game_state_ptr(rec + GS_CREW);
-			prntat(i * 6 + AT_MID(-36), AT_MID(16), -2, "%s%( %)", name, 14 - strlen(name));
+			prntat(i * 6 + AT_MID(-36), AT_MID(16), TX_INVERSE, "%s%( %)", name, 14 - strlen(name));
 		}
 	}
 }

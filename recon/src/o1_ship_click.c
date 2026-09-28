@@ -15,6 +15,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 VOID ship_heal_click_select()
 {
@@ -38,8 +39,8 @@ VOID ship_heal_click_select()
 		unscale(AT(2), AT_MID(4), my, mx, &my, &mx);
 		nw = (my - 10) / 4;
 		if (nw != sel && nw >= 0 && nw <= 5) {
-			prntat(nw * 4 + AT(12), AT_MID(40) - lens[nw] * 4, -1, "%s:", names[nw]);
-			prntat(sel * 4 + AT(12), AT_MID(40) - lens[sel] * 4, -2, "%s:", names[sel]);
+			prntat(nw * 4 + AT(12), AT_MID(40) - lens[nw] * 4, TX_NORMAL, "%s:", names[nw]);
+			prntat(sel * 4 + AT(12), AT_MID(40) - lens[sel] * 4, TX_INVERSE, "%s:", names[sel]);
 			sel = nw;
 			ui_set_list_sel(sel + 1);
 			ship_print_crew_status(sel);
@@ -64,8 +65,8 @@ VOID ship_repair_click_select()
 		if (nw >= 0 && nw <= 6 && mx >= 0) {
 			Tmouse(0, 1);
 			if (nw != sel) {
-				prntat(nw * 4 + AT(8), AT_MID(36) - lens[nw] * 4, -1, "%s:", ship_component_name(nw));
-				prntat(sel * 4 + AT(8), AT_MID(36) - lens[sel] * 4, -2, "%s:", ship_component_name(sel));
+				prntat(nw * 4 + AT(8), AT_MID(36) - lens[nw] * 4, TX_NORMAL, "%s:", ship_component_name(nw));
+				prntat(sel * 4 + AT(8), AT_MID(36) - lens[sel] * 4, TX_INVERSE, "%s:", ship_component_name(sel));
 				sel = nw;
 				ui_set_list_sel(sel);
 				ship_print_component_status(sel);

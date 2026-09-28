@@ -12,6 +12,7 @@
 #include "txt.h"
 #include "port.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * o1_hyper_c: the hyperspace local view and the ship's movement (Starflight overlay O1).
@@ -50,7 +51,7 @@ BYTE all, flip;
 		setshow(0);
 	}
 	hy_redraw = 0;
-	mainview_fill(0);
+	mainview_fill(CLR_BLACK);
 	hy_blink = 1 - hy_blink;
 	ax = hy_cx * 0x1c + hy_sx;
 	ay = hy_cy * 0x1c + hy_sy;
@@ -333,7 +334,7 @@ WORD i, j, x0, y0;
 		y = rand2(0x1c) + y0;
 		if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
 			scalexy(x + AT(6), y + AT(4), &x, &y);
-			fillrec(x, y, x + 1, y + 1, 1);
+			fillrec(x, y, x + 1, y + 1, CLR_WHITE);
 		}
 	}
 }
@@ -373,7 +374,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		dx = r->nb_x - c0;
 		dy = r->nb_y - r0;
-		gfx_ellipse_v(ox + AT(6) - dx * 0x1c - 0xe, dy * 0x1c + oy + AT(18), rad * 0x1c + EX_HALF, rad * 0x1c + EX_HALF, 5);
+		gfx_ellipse_v(ox + AT(6) - dx * 0x1c - 0xe, dy * 0x1c + oy + AT(18), rad * 0x1c + EX_HALF, rad * 0x1c + EX_HALF, CLR_LTGREEN);
 	}
 	scrfull();
 }
@@ -442,7 +443,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			y = rand(0x15) + y0;
 			if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
 				scalexy(x + AT(6), y + AT(4), &x, &y);
-				fillrec(x, y, x + 1, y + 1, 1);
+				fillrec(x, y, x + 1, y + 1, CLR_WHITE);
 			}
 		}
 	}

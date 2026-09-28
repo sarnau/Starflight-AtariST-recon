@@ -20,6 +20,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern VOID scan_planet_screen(), scan_print_composition();
 extern WORD scan_split_pow10();
@@ -114,8 +115,8 @@ BYTE slot;
 	}
 	scrcopy();
 	setshow(0);
-	panelfill(1);
-	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), 0);
+	panelfill(CLR_WHITE);
+	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), CLR_BLACK);
 	Tdraw(AT(9), AT_MID(36), grp, tile);
 	size = enc_alien_size(slot);
 	scan_split_pow10(&size, &exp);

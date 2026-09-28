@@ -8,6 +8,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * fileproc: open/create/delete a file with a retry-on-error disk prompt.
@@ -180,7 +181,7 @@ WORD y, x;
 		msgdepth++;
 	msgy[msgdepth] = y;
 	msgx[msgdepth] = x;
-	msgclr[msgdepth] = -1;
+	msgclr[msgdepth] = TX_NORMAL;
 }
 
 VOID msgcolr(c)

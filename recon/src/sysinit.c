@@ -9,6 +9,7 @@
 #include "txt.h"
 #include "sys.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * sysinit: start-up and shutdown of the ST toolkit subsystems.
@@ -35,7 +36,7 @@ BYTE **argv;
 	timinit();
 	kbd_init();
 	rndinit();
-	txtcolr(-1);
+	txtcolr(TX_NORMAL);
 }
 
 VOID systerm()
@@ -312,8 +313,8 @@ WORD args;
 
 	back = scrback();
 	setshow(-1);
-	fillrec(CELL_FAR(-2), CELL(0), CELL_FAR(0), CELL_FAR(0), 1);
-	txtcolr(-2);
+	fillrec(CELL_FAR(-2), CELL(0), CELL_FAR(0), CELL_FAR(0), CLR_WHITE);
+	txtcolr(TX_INVERSE);
 	txtpos(CELL_FAR(-2), CELL(0));
 	txtprnt("Error: %r", fmt, &args);
 	Bell();
@@ -327,7 +328,7 @@ WORD args;
 		}
 	}
 	abtwait();
-	txtcolr(-1);
-	fillrec(CELL_FAR(-2), CELL(0), CELL_FAR(0), CELL_FAR(0), 0);
+	txtcolr(TX_NORMAL);
+	fillrec(CELL_FAR(-2), CELL(0), CELL_FAR(0), CELL_FAR(0), CLR_BLACK);
 	setshow(back);
 }

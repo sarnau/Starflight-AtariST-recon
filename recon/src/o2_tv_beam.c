@@ -16,6 +16,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "colours.h"
 
 BYTE marker1 = 0x16;
 BYTE marker2 = 0x1b;
@@ -72,13 +73,13 @@ WORD y, x;
 		scrcopy();
 		sndfrq(0, 0xc90, 0x7f);
 		if (!stun) {
-			drwline(bx, by, y, x, 3);
+			drwline(bx, by, y, x, CLR_ORANGE);
 			kbtime(1);
-			drwline(bx, by, y, x, 2);
+			drwline(bx, by, y, x, CLR_RED);
 		} else {
-			drwline(bx, by, y, x, 4);
+			drwline(bx, by, y, x, CLR_YELLOW);
 			kbtime(1);
-			drwline(bx, by, y, x, 5);
+			drwline(bx, by, y, x, CLR_LTGREEN);
 		}
 		kbtime(1);
 		snd_mute_all();

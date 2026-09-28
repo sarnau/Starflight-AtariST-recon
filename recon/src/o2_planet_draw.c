@@ -19,6 +19,7 @@
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
+#include "colours.h"
 
 #define YPOS(c)		(((c) - y0 + 1) * dy + sy0)
 #define XPOS(c)		(((c) - x0) * dx + sx0)
@@ -102,7 +103,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					}
 				} else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
-					fillrec(ty - 1, tx + 1, ty, tx + 2, 1);
+					fillrec(ty - 1, tx + 1, ty, tx + 2, CLR_WHITE);
 				}
 				break;
 			case 9:
@@ -110,7 +111,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					Tdraw(YPOS(cy), XPOS(cx), 2, OFS + 0x14);
 				else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
-					fillrec(ty - 1, tx, ty, tx + 1, 1);
+					fillrec(ty - 1, tx, ty, tx + 1, CLR_WHITE);
 				}
 				break;
 			case 1:
@@ -122,9 +123,9 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				} else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
 					if (p->ao_kind == 6)
-						fillrec(ty, tx, ty + 1, tx + 1, 3);
+						fillrec(ty, tx, ty + 1, tx + 1, CLR_ORANGE);
 					else
-						fillrec(ty, tx, ty + 1, tx + 1, 0);
+						fillrec(ty, tx, ty + 1, tx + 1, CLR_BLACK);
 				}
 				break;
 			case 5:
@@ -145,7 +146,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), 2, OFS + icon);
 				else {
 					scalexy(YPOS(p->ao_y), XPOS(p->ao_x), &ty, &tx);
-					fillrec(ty - 1, tx, ty, tx + 1, 0);
+					fillrec(ty - 1, tx, ty, tx + 1, CLR_BLACK);
 				}
 				break;
 			default:

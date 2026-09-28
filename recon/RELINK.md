@@ -531,6 +531,19 @@ that is a base plus an operand is the macro of that operand (`AT(c)` for `0x1f40
 coordinates where the height and width belong -- `AT_MID(30), AT(8)` -- in the original too; it makes the area unbounded.
 Verified: every module's assembly identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Colours with Omega's names, where they are the same colours (done).** Omega's `colours.h` names ALWAYS.TLB's palette, which every
+Omega screen keeps. Starflight's palettes (every TLB's palette entry compared): colours 0..9 are the same in nearly all of
+them -- the interface colours -- and 10..15 are each screen's picture colours; only the concourse (STARPORT.TLB palette 29)
+and the credits change 2..15. Against Omega's palette, 0, 1, 2, 4..9 are the same colours (black, white, red, yellow, light
+green, blue, dark blue, dark grey, grey; the exact RGB values differ, Omega's are the EGA ones) and keep Omega's names; 3 is
+orange in Starflight (Omega: light red) and is `CLR_ORANGE`; 10..15 get no names. `src/colours.h` also has `CLR_XOR`, the
+text ink `INK(fg, bg)` (Omega's dialog.h) and `txtcolr()`'s special inks `TX_NORMAL` / `TX_INVERSE` / `TX_GREY` (-1 / -2 /
+-3, Omega's txtprnt.h; `TX_INVERSE` moved there from dlgitem.h). Which arguments are colours came from the code, as for the
+coordinates: what reaches `fillrec()`'s colour or `txtcolr()`'s ink, through parameters and the colour globals (`twclr`,
+`msgclr`, `marker_color` ...), and `DA_COLOR` in the dialog lists -- 383 values in 46 files (`INK(CLR_BLACK, CLR_BLUE)` for
+`0x60`); the concourse and the credits keep their numbers but the special inks. Every module's assembly identical; relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

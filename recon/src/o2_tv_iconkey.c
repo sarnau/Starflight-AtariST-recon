@@ -13,6 +13,7 @@
 #include "planet.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 VOID planet_describe();
 WORD palette_entry();
@@ -37,7 +38,7 @@ VOID tv_show_icon_key_screen()
 	y = AT(14);
 	for (i = 0; i < 15; i++) {
 		Tdraw(y + 4, AT_MID(-60), 2, i);
-		prntat(y, AT_MID(-48), -2, iconname[i]);
+		prntat(y, AT_MID(-48), TX_INVERSE, iconname[i]);
 		y += 5;
 	}
 	scrflip();
@@ -47,16 +48,16 @@ VOID tv_show_icon_key_screen()
 	y = AT(14);
 	for (i = 15; i <= 26; i++) {
 		Tdraw(y + 4, AT_MID(-44), 2, i);
-		prntat(y, AT_MID(-32), -2, iconname[i]);
+		prntat(y, AT_MID(-32), TX_INVERSE, iconname[i]);
 		y += 5;
 	}
-	fillrec(AT_FAR(-25), AT_MID(-65), AT_FAR(-15), AT_MID(65), 0);
+	fillrec(AT_FAR(-25), AT_MID(-65), AT_FAR(-15), AT_MID(65), CLR_BLACK);
 	x = AT_MID(-64);
 	for (i = 0; i < 8; i++) {
 		fillrec(AT_FAR(-24), x, AT_FAR(-16), x + 0x10, palette_entry(i));
 		x += 0x10;
 	}
-	prntat(AT_FAR(-14), AT_MID(-72), -2, "Low . . . . . Elevation . . . . High");
+	prntat(AT_FAR(-14), AT_MID(-72), TX_INVERSE, "Low . . . . . Elevation . . . . High");
 	scrflip();
 	msgfront("Hit Any Key to Continue");
 	kbwait();

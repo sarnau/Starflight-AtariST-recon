@@ -25,6 +25,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
@@ -65,7 +66,7 @@ WORD x, y;
 {
 	setshow(-1);
 	txtpos(cargo_top, cargo_left);
-	fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, 1);
+	fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 	if (confirm_at(cargo_top + 8, AT(4), "Arm the Black Egg?")) {
 		artifact_set_egg_prompt(-1);
 		if (abs(x - 0x113) + abs(y - 0x2d0) < 10)
@@ -135,10 +136,10 @@ VOID trade_sell()
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	if (type == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
-		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), 1);
-		prntat(AT_FAR(-7), AT(4), -2, "Artifact must be analyzed before sale.");
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), CLR_WHITE);
+		prntat(AT_FAR(-7), AT(4), TX_INVERSE, "Artifact must be analyzed before sale.");
 		kbwait();
-		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), 1);
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), CLR_WHITE);
 		return;
 	}
 	price = (UWORD) cargo_cur_value();
@@ -177,7 +178,7 @@ VOID trade_scan_artifact()
 		cargo_ui_redraw();
 		return;
 	}
-	fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), 1);
+	fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), CLR_WHITE);
 	if (game_state_get_long(GS_CREDITS) < 500) {
 		trade_msg_insufficient_funds();
 		return;
@@ -191,7 +192,7 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 0x65, DA_IMG, 0x8f, DA_COLOR, 0x60, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 0x65, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
 		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 0x65, 0);
 	dlgadd(DI_BUTTON, cargo_top, cargo_right, 0L, DA_IMG, 0x37, DA_CALL, cargo_ui_page, DA_KEY, 0x108,
@@ -205,8 +206,8 @@ BYTE cargo_ui_run_dialog()
 	case 0:
 	case 4:
 	case 5:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 0x70, DA_IMG, 0x8f, DA_COLOR, 0x60,
-		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 0x73, DA_IMG, 0x8f, DA_COLOR, 0x60, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 0x70, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 0x73, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
 	case 1:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 0x62, 0);
@@ -242,7 +243,7 @@ BYTE mode;
 	scrcopy();
 	setshow(0);
 	txtfgbg(0, 1);
-	fillrec(AT_FAR(-14), AT(4), AT_FAR(-13), AT_FAR(-4), 9);
+	fillrec(AT_FAR(-14), AT(4), AT_FAR(-13), AT_FAR(-4), CLR_GREY);
 	cargo_ui_set_mode(mode);
 	cargo_ui_redraw();
 	if (cargo_flag1056)
@@ -273,7 +274,7 @@ BYTE mode;
 		dlgeach(1, 2, 0x10);
 	scrcopy();
 	setshow(0);
-	fillrec(AT(67), AT(4), AT(75), AT(74), 6);
+	fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);
 	cargo_ui_run_dialog();
 	if (mode == 3) {
 		cargo_select(3);
@@ -285,7 +286,7 @@ BYTE mode;
 		debrisfrom();
 	scrcopy();
 	setshow(0);
-	fillrec(AT(67), AT(16), AT(75), AT(80), 6);
+	fillrec(AT(67), AT(16), AT(75), AT(80), CLR_BLUE);
 	tw_clear_nh();
 	scrflip();
 	setshow(-1);

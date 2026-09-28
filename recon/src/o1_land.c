@@ -9,6 +9,7 @@
 #include "txt.h"
 #include "gs.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * o1_land_b: the landing view: star sky, cursor hiding, terrain patch copy (Starflight overlay O1).
@@ -858,9 +859,9 @@ WORD x, y;
 				y += 0x480;
 			x = CLAMP(x - dx, 0, 0x47f);
 			if (in_nebula)
-				mainview_fill(5);
+				mainview_fill(CLR_LTGREEN);
 			else
-				mainview_fill(0);
+				mainview_fill(CLR_BLACK);
 			land_starfield(land_starfield_seed);
 		}
 	}
@@ -868,9 +869,9 @@ WORD x, y;
 	zoomstep = CLAMP(zoomstep, 0, 10);
 	zoomsize = zoomtab[zoomstep];
 	if (in_nebula)
-		mainview_fill(5);
+		mainview_fill(CLR_LTGREEN);
 	else
-		mainview_fill(0);
+		mainview_fill(CLR_BLACK);
 	land_starfield(land_starfield_seed);
 	if ((BYTE) land_globe(x / 0x30, y / 0x18, zoomsize))
 		scrflip();
@@ -916,9 +917,9 @@ BYTE redraw;
 	land_starfield_seed = rand();
 	if (redraw) {
 		if (in_nebula)
-			mainview_fill(5);
+			mainview_fill(CLR_LTGREEN);
 		else
-			mainview_fill(0);
+			mainview_fill(CLR_BLACK);
 		land_starfield(land_starfield_seed);
 	}
 }

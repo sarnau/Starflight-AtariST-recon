@@ -17,14 +17,15 @@
 #include "txt.h"
 #include "bridge.h"
 #include "coords.h"
+#include "colours.h"
 
 VOID paddraw()
 {
 	WORD i;
 
-	fillrec(AT_MID(26), AT(4), AT_MID(50), AT(156), 1);
+	fillrec(AT_MID(26), AT(4), AT_MID(50), AT(156), CLR_WHITE);
 	for (i = 0; i < 6; i++)
-		prntat(i * 4 + AT_MID(26), AT(4), -2, notepad[i]);
+		prntat(i * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[i]);
 }
 
 VOID padcursor(blink, oldrow, oldcol, row, col)
@@ -32,8 +33,8 @@ BYTE blink;
 WORD oldrow, oldcol, row, col;
 {
 	if (blink) {
-		fillrec(oldrow * 4 + AT_MID(26), oldcol * 4 + AT(4), oldrow * 4 + AT_MID(30), oldcol * 4 + AT(8), 0x81);
-		fillrec(row * 4 + AT_MID(26), col * 4 + AT(4), row * 4 + AT_MID(30), col * 4 + AT(8), 0x81);
+		fillrec(oldrow * 4 + AT_MID(26), oldcol * 4 + AT(4), oldrow * 4 + AT_MID(30), oldcol * 4 + AT(8), CLR_INVERT);
+		fillrec(row * 4 + AT_MID(26), col * 4 + AT(4), row * 4 + AT_MID(30), col * 4 + AT(8), CLR_INVERT);
 		timrd();
 	}
 }
@@ -44,10 +45,10 @@ WORD row, d;
 	row += d;
 	if (row < 0 || row >= 6) {
 		if (row < 0) {
-			scrlrec(AT_MID(26), AT(4), AT_MID(50), AT(156), HALVES(-4), 0, 1);
+			scrlrec(AT_MID(26), AT(4), AT_MID(50), AT(156), HALVES(-4), 0, CLR_WHITE);
 			row = 0;
 		} else {
-			scrlrec(AT_MID(26), AT(4), AT_MID(50), AT(156), HALVES(4), 0, 1);
+			scrlrec(AT_MID(26), AT(4), AT_MID(50), AT(156), HALVES(4), 0, CLR_WHITE);
 			row = 5;
 		}
 	}

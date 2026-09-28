@@ -13,6 +13,7 @@
 #include "enc.h"
 #include "tv.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -214,31 +215,31 @@ BYTE flag;
 			if (gameover) {
 				start_song(6);
 				dlgeach(0, 1, DS_DISABLED);
-				prntat(AT_MID(-30), AT_MID(-36), 18, "    GAME OVER:");
+				prntat(AT_MID(-30), AT_MID(-36), INK(CLR_RED, CLR_WHITE), "    GAME OVER:");
 				switch (gameover) {
 				case 1:
-					prntat(AT_MID(-26), AT(20), 18, "  SHIP INCINERATED IN FLARE");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "  SHIP INCINERATED IN FLARE");
 					break;
 				case 2:
-					prntat(AT_MID(-26), AT(20), 18, "      CREW DIED IN COMBAT");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "      CREW DIED IN COMBAT");
 					break;
 				case 3:
-					prntat(AT_MID(-26), AT(20), 18, "   CREW DIED ON PLANETSIDE");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "   CREW DIED ON PLANETSIDE");
 					break;
 				case 4:
-					prntat(AT_MID(-26), AT(20), 18, "         HULL MELTED");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "         HULL MELTED");
 					break;
 				case 5:
-					prntat(AT_MID(-26), AT(20), 18, "  SHIP DESTROYED IN COMBAT");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "  SHIP DESTROYED IN COMBAT");
 					break;
 				case 6:
-					prntat(AT_MID(-26), AT(20), 18, "         OUT OF FUEL");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "         OUT OF FUEL");
 					break;
 				case 7:
-					prntat(AT_MID(-26), AT(20), 18, "SHIP CRUSHED BY HIGH GRAVITY");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "SHIP CRUSHED BY HIGH GRAVITY");
 					break;
 				case 8:
-					prntat(AT_MID(-26), AT(20), 18, "         OUT OF FUEL");
+					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "         OUT OF FUEL");
 					break;
 				}
 			}
@@ -266,23 +267,23 @@ BYTE flag;
 		    DI_BUTTON, AT_FAR(-19), AT_MID(4), "CANCEL", DS_EXIT, DA_CALL, menuexit_set, DA_KEY, '#', 0);
 		switch (choice) {
 		case 1:
-			prntat(AT_MID(-22), AT_MID(-30), 18, " SAVE GAME AS ");
+			prntat(AT_MID(-22), AT_MID(-30), INK(CLR_RED, CLR_WHITE), " SAVE GAME AS ");
 			DLItem(6, DS_HIDDEN);
 			break;
 		case 2:
-			prntat(AT_MID(-22), AT_MID(-28), 18, "   LOAD GAME   ");
+			prntat(AT_MID(-22), AT_MID(-28), INK(CLR_RED, CLR_WHITE), "   LOAD GAME   ");
 			DLItem(7, DA_TEXT, "LOAD");
 			DLItem(6, DS_HIDDEN);
 			if (gs_mode == 0x7f)
 				DLItem(8, DS_DISABLED);
 			break;
 		case 3:
-			prntat(AT_MID(-22), AT_MID(-28), 18, "CREATE NEW GAME");
+			prntat(AT_MID(-22), AT_MID(-28), INK(CLR_RED, CLR_WHITE), "CREATE NEW GAME");
 			DLItem(7, DA_TEXT, "NEW");
 			DLItem(6, DS_HIDDEN);
 			break;
 		case 4:
-			prntat(AT_MID(-22), AT_MID(-30), 18, "  SAVE GAME AS ");
+			prntat(AT_MID(-22), AT_MID(-30), INK(CLR_RED, CLR_WHITE), "  SAVE GAME AS ");
 			if (gameover || !flag) {
 				dlgeach(1, 5, DS_DISABLED);
 				saveslot = 6;
@@ -451,7 +452,7 @@ VOID screen_title(s)
 BYTE *s;
 {
 	setshow(0);
-	clrscrn(1);
+	clrscrn(CLR_WHITE);
 	Tdraw(AT(0), AT(0), 0, 54);
 	Tdraw(AT(8), AT_MID(-80), 0, 52);
 	tiletext(AT(8), AT_MID(-64), s);

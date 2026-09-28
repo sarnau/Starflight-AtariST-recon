@@ -13,6 +13,7 @@
 #include "bridge.h"
 #include "cargo.h"
 #include "hyper.h"
+#include "colours.h"
 
 /*
  * tv_pos: the terrain vehicle's map position (two words) and the "mark" word of the bridge.
@@ -127,8 +128,8 @@ VOID sys_star_flare_kills_ship()
 	WORD x, y, z;
 
 	sys_flare_flash();
-	mainview_fill(0);
-	panelfill(0);
+	mainview_fill(CLR_BLACK);
+	panelfill(CLR_BLACK);
 	if (gs_sub == BM_SYSTEM || gs_sub == BM_ORBIT)
 		bridge_set_panel_kind(PANEL_FLARE);
 	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);

@@ -9,6 +9,7 @@
 #include "gs.h"
 #include "snd.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * yesno: the modal Yes/No question of the message window.
@@ -102,9 +103,9 @@ LONG unused;
 			}
 		}
 		if (yesno)
-			prntat(prompty, promptx, 23, " Yes");
+			prntat(prompty, promptx, INK(CLR_DKBLUE, CLR_WHITE), " Yes");
 		else
-			prntat(prompty, promptx, 18, " No ");
+			prntat(prompty, promptx, INK(CLR_RED, CLR_WHITE), " No ");
 		if (done)
 			break;
 	}
@@ -144,7 +145,7 @@ BYTE *s;
 	shown = scrback();
 	setshow(-1);
 	if (s)
-		prntat(y, x, -2, "%s", s);
+		prntat(y, x, TX_INVERSE, "%s", s);
 	prompt_pos(y, strlen(s) * 4 + x);
 	r = yesno_input(0L);
 	setshow(shown);
@@ -186,7 +187,7 @@ BYTE buffered;
 	twrow = 0;
 	twcol = 0;
 	twlines = 0;
-	twclr = -2;
+	twclr = TX_INVERSE;
 	winy = y0;
 	winx = x0;
 	winh = rows;
@@ -205,7 +206,7 @@ BYTE buffered;
 	twrow = 0;
 	twcol = 0;
 	twlines = 0;
-	twclr = -2;
+	twclr = TX_INVERSE;
 	winy = y0;
 	winx = x0;
 	winh = rows;
@@ -536,7 +537,7 @@ WORD row;
 	if (linebuf[(LONG) row * 39] == 1) {
 		y = row * 4 + winy + 1;
 		fillrec(row * 4 + winy, winx, (row + 1) * 4 + winy, winw * 4 + winx, wincol);
-		fillrec(y, winx, y + 1, winw * 4 + winx, 0);
+		fillrec(y, winx, y + 1, winw * 4 + winx, CLR_BLACK);
 	} else {
 		linebuf[(LONG) row * 39 + winw] = 0;
 		fillrec(row * 4 + winy, winx, (row + 1) * 4 + winy, winw * 4 + winx, wincol);

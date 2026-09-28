@@ -15,6 +15,7 @@
 #include "port.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 
 WORD dlgrun();
@@ -29,23 +30,23 @@ WORD shipcfg_screen()
 
 	credits0 = game_state_get_long(GS_CREDITS);
 	screen_title("Ship Construction");
-	fillrec(AT_FAR(-9), AT(4), AT_FAR(-8), AT_FAR(-4), 7);
-	fillrec(AT(14), AT_MID(5), AT_FAR(-10), AT_MID(6), 7);
-	prntat(AT_MID(-34), AT_MID(8), -2, "ISS");
-	prntat(AT_MID(-28), AT_MID(8), -2, "Cargo Pods:");
-	prntat(AT_MID(-22), AT_MID(8), -2, "Engines:");
-	prntat(AT_MID(-18), AT_MID(8), -2, "Shields:");
-	prntat(AT_MID(-14), AT_MID(8), -2, "Armor:");
-	prntat(AT_MID(-10), AT_MID(8), -2, "Missiles:");
-	prntat(AT_MID(-6), AT_MID(8), -2, "Lasers:");
-	prntat(AT_MID(26), AT_MID(8), -2, "Mass:     Tons");
-	prntat(AT_MID(30), AT_MID(8), -2, "Acceleration:   G");
-	prntat(AT_MID(36), AT_MID(8), -2, "Endurium:      M");
-	prntat(AT_MID(34), AT_MID(72), -2, "3");
+	fillrec(AT_FAR(-9), AT(4), AT_FAR(-8), AT_FAR(-4), CLR_DKBLUE);
+	fillrec(AT(14), AT_MID(5), AT_FAR(-10), AT_MID(6), CLR_DKBLUE);
+	prntat(AT_MID(-34), AT_MID(8), TX_INVERSE, "ISS");
+	prntat(AT_MID(-28), AT_MID(8), TX_INVERSE, "Cargo Pods:");
+	prntat(AT_MID(-22), AT_MID(8), TX_INVERSE, "Engines:");
+	prntat(AT_MID(-18), AT_MID(8), TX_INVERSE, "Shields:");
+	prntat(AT_MID(-14), AT_MID(8), TX_INVERSE, "Armor:");
+	prntat(AT_MID(-10), AT_MID(8), TX_INVERSE, "Missiles:");
+	prntat(AT_MID(-6), AT_MID(8), TX_INVERSE, "Lasers:");
+	prntat(AT_MID(26), AT_MID(8), TX_INVERSE, "Mass:     Tons");
+	prntat(AT_MID(30), AT_MID(8), TX_INVERSE, "Acceleration:   G");
+	prntat(AT_MID(36), AT_MID(8), TX_INVERSE, "Endurium:      M");
+	prntat(AT_MID(34), AT_MID(72), TX_INVERSE, "3");
 	ship_draw_stats();
 	do {
-		fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), 1);
-		prntat(AT_MID(-32), AT_MID(-72), -2, "Select Transaction");
+		fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), CLR_WHITE);
+		prntat(AT_MID(-32), AT_MID(-72), TX_INVERSE, "Select Transaction");
 		dlgnew();
 		dlgadd(DI_BUTTON, AT_MID(-18), AT_MID(-48), "Buy", DA_KEY, 'b', DS_CLOSE,
 		    DI_BUTTON, AT_MID(-10), AT_MID(-48), "Sell", DA_KEY, 's', DS_CLOSE,
@@ -61,11 +62,11 @@ WORD shipcfg_screen()
 		setshow(-1);
 		choice = dlgrun(0L, 0L);
 		if (choice < 4)
-			fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), 1);
+			fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), CLR_WHITE);
 		switch (choice) {
 		case 0:
 			ship_parts_dialog("Buy");
-			prntat(AT_MID(-34), AT_MID(-66), -2, "Select Purchase");
+			prntat(AT_MID(-34), AT_MID(-66), TX_INVERSE, "Select Purchase");
 			shipbuying = -1;
 			ship_show_prices();
 			if (dlgrun(0L, 0L))
@@ -73,7 +74,7 @@ WORD shipcfg_screen()
 			break;
 		case 1:
 			ship_parts_dialog("Sell");
-			prntat(AT_MID(-34), AT_MID(-66), -2, "Select Sale Item");
+			prntat(AT_MID(-34), AT_MID(-66), TX_INVERSE, "Select Sale Item");
 			shipbuying = 0;
 			ship_show_prices();
 			if (dlgrun(0L, 0L))

@@ -10,6 +10,7 @@
 #include "snd.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 /*
  * plnacre2: generating one acre block into the acre cache (driver of plnacre.c).
@@ -118,7 +119,7 @@ VOID drawmap()
 			fillrec(row + AT(4), col + AT_MID(10), row + AT(5), col + AT_MID(11), v);
 		}
 	}
-	frame_v(AT(4), AT_MID(10), AT(28), AT_MID(58), 0);
+	frame_v(AT(4), AT_MID(10), AT(28), AT_MID(58), CLR_BLACK);
 }
 
 VOID drawlegend()
@@ -127,7 +128,7 @@ VOID drawlegend()
 
 	select_palette();
 	y = AT(4);
-	frame_v(AT(4), AT_MID(66), AT(28), AT_MID(74), 0);
+	frame_v(AT(4), AT_MID(66), AT(28), AT_MID(74), CLR_BLACK);
 	for (i = 0; i < 8; i++, y += 3) {
 		v = *(palrow + 7 - i);
 		fillrec(y, AT_MID(66), y + 3, AT_MID(74), v);
@@ -139,8 +140,8 @@ WORD y, x;
 {
 	y += AT(4);
 	x += AT_MID(10);
-	fillrec(AT(4), x, AT(28), x + 1, 0x82);
-	fillrec(y, AT_MID(10), y + 1, AT_MID(58), 0x82);
+	fillrec(AT(4), x, AT(28), x + 1, (CLR_XOR | CLR_RED));
+	fillrec(y, AT_MID(10), y + 1, AT_MID(58), (CLR_XOR | CLR_RED));
 }
 
 VOID curbox(y0, x0, y1, x1)
@@ -148,12 +149,12 @@ WORD y0, x0, y1, x1;
 {
 	y0 += AT(4);
 	x0 += AT_MID(10);
-	fillrec(AT(4), x0, AT(28), x0 + 1, 0x82);
-	fillrec(y0, AT_MID(10), y0 + 1, AT_MID(58), 0x82);
+	fillrec(AT(4), x0, AT(28), x0 + 1, (CLR_XOR | CLR_RED));
+	fillrec(y0, AT_MID(10), y0 + 1, AT_MID(58), (CLR_XOR | CLR_RED));
 	y1 += AT(4);
 	x1 += AT_MID(10);
-	fillrec(AT(4), x1, AT(28), x1 + 1, 0x82);
-	fillrec(y1, AT_MID(10), y1 + 1, AT_MID(58), 0x82);
+	fillrec(AT(4), x1, AT(28), x1 + 1, (CLR_XOR | CLR_RED));
+	fillrec(y1, AT_MID(10), y1 + 1, AT_MID(58), (CLR_XOR | CLR_RED));
 }
 
 VOID curmouse(py, px)
@@ -297,7 +298,7 @@ WORD *ppy, *ppx;
 		lat = a;
 		lon = b;
 		latlong(&lat, &lon, &ns, &ew);
-		prntat(AT(33), AT_MID(12), -2, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
+		prntat(AT(33), AT_MID(12), TX_INVERSE, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
 		    lon, lon == 0 ? ' ' : (ew ? 'W' : 'E'));
 		newy = (a + 0x17) / 0x30;
 		newx = (b + 0xb) / 0x18;

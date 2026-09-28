@@ -21,6 +21,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
@@ -154,7 +155,7 @@ WORD ops_messages_screen()
 
 	screen_title("Messages");
 	date_decode(-1, &y, &m, &d);
-	prntat(AT(1), AT_MID(4), 0x60, "%02d-%02d-%04d", d, m, y);
+	prntat(AT(1), AT_MID(4), INK(CLR_BLACK, CLR_BLUE), "%02d-%02d-%04d", d, m, y);
 	palette_reset();
 	tw_init(AT(14), AT(4), 0x12, 0x26, 1, 0);
 	btx_load(0x41, "optext", 8);

@@ -22,6 +22,7 @@
 #include "port.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 VOID ship_transaction();
 
@@ -70,11 +71,11 @@ WORD item;
 			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= 500) ? 1 : 0;
 		else
 			ok = (gs_pods && cargo_free_ship_hold() >= 500) ? 1 : 0;
-		prntat(AT_MID(-26), AT_MID(-16), -2, ok ? "500" : "   ");
-		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), 1);
+		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, ok ? "500" : "   ");
+		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), CLR_WHITE);
 		DLItem(9, 0x10);
 	} else {
-		prntat(AT_MID(-26), AT_MID(-16), -2, "   ");
+		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, "   ");
 		part -= 2;
 		ok = 0;
 		for (k = 0; k < 5; k++) {
@@ -95,7 +96,7 @@ WORD item;
 				} else
 					price = 0;
 			}
-			prntat((k << 2) + AT_MID(6), AT_MID(-20), -2, price ? "%4d00" : "      ", price);
+			prntat((k << 2) + AT_MID(6), AT_MID(-20), TX_INVERSE, price ? "%4d00" : "      ", price);
 		}
 	}
 	DLItem(1, ok ? 0x18 : 0x10);

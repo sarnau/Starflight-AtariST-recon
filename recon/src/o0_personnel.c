@@ -17,6 +17,7 @@
 #include "port.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 WORD dlgrun();
 VOID pers_clear_panel();
@@ -97,8 +98,8 @@ WORD personnel_screen()
 			break;
 		case 1:
 			pers_clear_panel();
-			prntat(AT_FAR(-50), AT_MID(-68), 0x90, "Cost: 300 Mu/Session");
-			prntat(AT_FAR(-20), AT_MID(-68), 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
+			prntat(AT_FAR(-50), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Cost: 300 Mu/Session");
+			prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 			dlgnew();
 			dlgadd(DI_RADIOGRP, 5, DA_VAR, skillok,
 			    DI_RADIO, AT_MID(-22), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 's', DA_IMG, 0x15,
@@ -119,9 +120,9 @@ WORD personnel_screen()
 			if (dlgrun(0L, 0L) == 7)
 				choice = 4;
 			pers_show_record(0);
-			fillrec(AT_FAR(-50), AT_MID(-68), AT_FAR(-50), AT_MID(12), 9);
-			fillrec(AT_FAR(-20), AT_MID(-68), AT_FAR(-16), AT_MID(12), 9);
-			fillrec(AT_MID(-22), AT_MID(-70), AT_MID(-2), AT_MID(-64), 9);
+			fillrec(AT_FAR(-50), AT_MID(-68), AT_FAR(-50), AT_MID(12), CLR_GREY);
+			fillrec(AT_FAR(-20), AT_MID(-68), AT_FAR(-16), AT_MID(12), CLR_GREY);
+			fillrec(AT_MID(-22), AT_MID(-70), AT_MID(-2), AT_MID(-64), CLR_GREY);
 			break;
 		case 2:
 			pers_clear_panel();

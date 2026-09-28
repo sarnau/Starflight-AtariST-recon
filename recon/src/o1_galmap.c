@@ -15,6 +15,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "colours.h"
 
 extern VOID hyper_map_labels(), hyper_map_dialog(), hyper_map_frame();
 
@@ -43,8 +44,8 @@ UBYTE vx, vy;
 BYTE mark;
 {
 	screen_title("Galactic Map");
-	fillrec(AT(12), AT(4), AT_FAR(-4), AT_FAR(-4), 1);
-	fillrec(AT(12), AT(16), AT(80), AT(156), 9);
+	fillrec(AT(12), AT(4), AT_FAR(-4), AT_FAR(-4), CLR_WHITE);
+	fillrec(AT(12), AT(16), AT(80), AT(156), CLR_GREY);
 	hyper_map_view(vx, vy, mark);
 }
 
@@ -59,7 +60,7 @@ BYTE flag;
 	struct flux *p;
 	BYTE rem;
 
-	fillrec(AT(13), AT(17), AT(79), AT(155), 0);
+	fillrec(AT(13), AT(17), AT(79), AT(155), CLR_BLACK);
 	setclip(AT(13), AT(17), AT(79), AT(155));
 	for (i = 0, p = hy_flux; i < 0x40; i++, p++) {
 		if (!game_state_bit_test(GS_FLUXGATES, i))
@@ -76,7 +77,7 @@ BYTE flag;
 			continue;
 		if (vy + 0x8c < y1 && vy + 0x8c < y2)
 			continue;
-		drwline(AT(80) - (x1 - vx), y1 - vy + AT(16), AT(80) - (x2 - vx), y2 - vy + AT(16), 1);
+		drwline(AT(80) - (x1 - vx), y1 - vy + AT(16), AT(80) - (x2 - vx), y2 - vy + AT(16), CLR_WHITE);
 	}
 	q = hy_stars;
 	for (n = 0; q->st_x < vx; n++, q++)
@@ -118,7 +119,7 @@ BYTE flag;
 			continue;
 		if (y - rad >= vy + 0x8c)
 			continue;
-		gfx_ellipse_v(AT(80) - (x - vx), y - vy + AT(16), rad + EX_HALF, rad + EX_HALF, 5);
+		gfx_ellipse_v(AT(80) - (x - vx), y - vy + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
 	if (flag && vx <= hy_px && hy_px < vx + 0x44 && vy <= hy_py && hy_py < vy + 0x8c)
 		Tblit(AT(80) - min(hy_px - vx, 0x43), max(hy_py - vy, 1) + AT(16), 2, 0x32, 2);
@@ -127,16 +128,16 @@ BYTE flag;
 	n = AT(80);
 	for (t = 5, s = 1; t < 0x44; t += 5, s++) {
 		x = n - t;
-		fillrec(x, y, x + 1, (rem = s % 5) ? y + 2 : y + 4, 9);
+		fillrec(x, y, x + 1, (rem = s % 5) ? y + 2 : y + 4, CLR_GREY);
 		if (!rem)
-			prntat(x - 2, y - 12, -2, "%3d", vx + t);
+			prntat(x - 2, y - 12, TX_INVERSE, "%3d", vx + t);
 	}
 	x = AT(80);
 	n = AT(16);
 	for (t = 5, s = 1; t < 0x8c; t += 5, s++) {
 		y = n + t;
-		fillrec((rem = s % 5) ? x - 2 : x - 4, y, x, y + 1, 9);
+		fillrec((rem = s % 5) ? x - 2 : x - 4, y, x, y + 1, CLR_GREY);
 		if (!rem)
-			prntat(x, y - 5, -2, "%3d", vy + t);
+			prntat(x, y - 5, TX_INVERSE, "%3d", vy + t);
 	}
 }

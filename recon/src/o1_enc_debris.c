@@ -17,6 +17,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "gs.h"
+#include "colours.h"
 
 extern UBYTE *debrisbuf;		/* D:A132 */
 
@@ -98,9 +99,9 @@ VOID encredraw()
 	scrcopy();
 	setshow(0);
 	if (in_nebula)
-		mainview_fill(5);
+		mainview_fill(CLR_LTGREEN);
 	else
-		mainview_fill(0);
+		mainview_fill(CLR_BLACK);
 	mainview_clip();
 	drawships();
 	combat_draw_projectiles();

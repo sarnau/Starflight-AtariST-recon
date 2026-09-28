@@ -106,6 +106,7 @@ includes the headers of what it uses, and declares locally only what no other mo
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
 | `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
 | `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts | drawing code, every screen |
+| `colours.h` | the colours 0..9 every palette of the game shares, with Omega's names where they are Omega's colours (`CLR_WHITE`, `CLR_DKBLUE` ...; 3 is `CLR_ORANGE`), `CLR_XOR`, the text inks `INK(fg, bg)` and `TX_NORMAL` / `TX_INVERSE` / `TX_GREY` | every call with a colour |
 | `coords.h` | the toolkit's logical screen coordinates (Omega's `coords.h`): `AT()` / `AT_FAR()` / `AT_MID()` half cells from the top-left, bottom-right or centre, `CELL*()` whole cells, `HALVES()` / `CELLS()` extents | every call with a screen position |
 | `txt.h` | text windows, the message strip, keyboard, yes / no, BTX text resources | every screen that prints |
 | `snd.h` | the sound driver | callers of the music and effects |

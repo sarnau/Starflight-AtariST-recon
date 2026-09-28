@@ -18,6 +18,7 @@
 #include "txt.h"
 #include "gs.h"
 #include "coords.h"
+#include "colours.h"
 
 extern VOID cross();
 
@@ -44,7 +45,7 @@ WORD y, x;
 		break;
 	}
 	mainview_clip();
-	fillrec(y - k, x - k, y + k + 1, x + k + 1, 0x86);
+	fillrec(y - k, x - k, y + k + 1, x + k + 1, (CLR_XOR | CLR_BLUE));
 	scrfull();
 }
 

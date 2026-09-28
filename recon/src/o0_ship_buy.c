@@ -36,8 +36,8 @@ WORD item;
 	LONG price;
 	WORD part, cls;
 
-	part = DLGet(2, 0x24);
-	cls = DLGet(9, 0x24);
+	part = DLGet(SPI_PARTS, DA_W);
+	cls = DLGet(SPI_CLASSES, DA_W);
 	if (part <= 1)
 		price = 500;
 	else if (shipbuying)

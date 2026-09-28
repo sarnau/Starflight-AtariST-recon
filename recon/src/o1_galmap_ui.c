@@ -25,6 +25,14 @@
 #include "tiles.h"
 #include "items.h"
 
+/* the items of the Galactic Map dialog */
+#define GMI_OPTIONS	0	/* the image button (leave) */
+#define GMI_UP		1	/* scroll area K_UP (top half of the map) */
+#define GMI_DOWN	2	/* scroll area K_DOWN (bottom half) */
+#define GMI_LEFT	3	/* scroll area K_LEFT (left half) */
+#define GMI_RIGHT	4	/* scroll area K_RIGHT (right half) */
+#define GMI_DONE	5	/* the Done image button */
+
 extern WORD dlgrun();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
 extern WORD hyper_map_click_cb();
@@ -49,10 +57,11 @@ VOID hyper_map_dialog()
 	hy_clky = 0;
 	dlgnew();
 	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_EXIT, DS_CLOSE,
-	    DI_AREA, AT(13), AT(57), 0x21, 0x3b, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_UP, DA_CURSOR, 0xd,
-	    DI_AREA, AT(46), AT(57), 0x21, 0x3b, 0x39, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_DOWN, DA_CURSOR, 9, 0);
-	dlgadd(DI_AREA, AT(13), AT(17), 0x43, 0x45, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_LEFT, DA_CURSOR, 0xb,
-	    DI_AREA, AT(13), AT(86), 0x43, 0x45, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7,
+	    DI_AREA, AT(13), AT(57), 33, 59, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_UP, DA_CURSOR, 0xd,
+	    DI_AREA, AT(46), AT(57), 33, 59, 57, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_DOWN, DA_CURSOR, 9, 0);
+	/* the 57 after the size of the K_DOWN area is a stray argument: dlgadd skips it (no tag 57) */
+	dlgadd(DI_AREA, AT(13), AT(17), 67, 69, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_LEFT, DA_CURSOR, 0xb,
+	    DI_AREA, AT(13), AT(86), 67, 69, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7,
 	    DI_BUTTON, AT_FAR(-24), AT_MID(-76), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_DONE), DA_KEY, '*', DS_CLOSE, DS_EXIT, 0);
 	dlgrun(0L, hyper_map_click_cb);
 }
@@ -116,16 +125,16 @@ VOID hyper_map_scroll_cb(item)
 WORD item;
 {
 	switch (item) {
-	case 1:
+	case GMI_UP:
 		hy_vy = min(hy_vy + 40, 157);
 		break;
-	case 2:
+	case GMI_DOWN:
 		hy_vy = max(hy_vy - 40, 0);
 		break;
-	case 3:
+	case GMI_LEFT:
 		hy_vx = max(hy_vx - 70, 0);
 		break;
-	case 4:
+	case GMI_RIGHT:
 		hy_vx = min(hy_vx + 70, 115);
 		break;
 	}

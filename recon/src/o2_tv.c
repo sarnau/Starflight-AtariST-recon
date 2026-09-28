@@ -19,6 +19,40 @@
 #include "items.h"
 
 /*
+ * The items of the surface dialog built by tv_handler() (o2_tv_handler.c), in the order they are added.  The pad areas pass
+ * their item index to tv_direction_command() (the DM_RUN of an area), and the index + TV_PAD_KEY is the direction key (K_*)
+ * for tv_move_step().
+ */
+#define TVI_OPTIONS	0		/* the Options button ('#') */
+#define TVI_EMBARK	1		/* the Embark button ('e'), "Exit Look" / "Exit Scan" / "Exit Weapons" in a targeting mode */
+#define TVI_ZOOM_OUT	2		/* the zoom out button ('>') */
+#define TVI_ICON_KEY	3		/* the icon key button ('?') */
+#define TVI_ZOOM_IN	4		/* the zoom in button ('<') */
+#define TVI_PAD_NE	5		/* the direction pad areas: K_KP9 */
+#define TVI_PAD_E	6		/* K_RIGHT */
+#define TVI_PAD_SE	7		/* K_KP3 */
+#define TVI_PAD_S	8		/* K_DOWN */
+#define TVI_PAD_SW	9		/* K_KP1 */
+#define TVI_PAD_W	10		/* K_LEFT */
+#define TVI_PAD_NW	11		/* K_KP7 */
+#define TVI_PAD_N	12		/* K_UP */
+#define TVI_PAD_CENTRE	13		/* K_KP5: stop (clears the cruise direction) */
+#define TVI_PAD_FIRST	5		/* the nine pad areas TVI_PAD_NE .. TVI_PAD_CENTRE */
+#define TVI_PAD_LAST	13
+#define TVI_LOOK	14		/* the Look button ('l') */
+#define TVI_SCAN	15		/* the Scan button ('s') */
+#define TVI_CARGO	16		/* the Cargo button ('c') */
+#define TVI_WEAPON	17		/* the Weapon button ('w') */
+#define TVI_ACTION_FIRST	14		/* the four action buttons TVI_LOOK .. TVI_WEAPON */
+#define TVI_ACTION_LAST	17
+#define TVI_WEAPONS	18		/* the weapon radio group (tvweapon); its flag messages go to both radio buttons */
+#define TVI_LASER	19		/* its radio button "Laser" ('l'), hidden until the Weapon mode */
+#define TVI_STUNNER	20		/* its radio button "Stunner" ('s'), hidden until the Weapon mode */
+#define TVI_CRUISE	21		/* the cruise control check box (K_TAB) */
+#define TVI_PICKUP	22		/* the auto-pickup check box ('a') */
+#define TV_PAD_KEY	252		/* pad item index + TV_PAD_KEY = its direction key: TVI_PAD_NE + 252 = K_KP9 .. TVI_PAD_N + 252 = K_UP */
+
+/*
  * o2_tv_util: terrain vehicle (TV) small helpers: date, energy gauge, activation, cargo unload.
  *
  * Original: O02.OVL, O2:0x01E6..0x0446 (608 bytes).  Inline strings (this file is compiled without +Q).
@@ -139,35 +173,37 @@ VOID cargo_unload_tv_to_ship()
  * Original: O02.OVL, O2:0x0446..0x0878 (1074 bytes).  Inline strings (compiled without +Q).  The dialog toolkit calls are
  * DLItem(item, msg, arg) and dlgeach(first, last, msg, arg) of dlglist.c; messages from dlgitem.h.
  *
- *   O2:0446  tv_ui_enable_direction_buttons   items 5..13: DA_CURSOR = next item (the nine direction pad buttons form a ring)
+ *   O2:0446  tv_ui_enable_direction_buttons   the pad areas TVI_PAD_*: back to their own mouse pointers (DA_CURSOR, the
+ *                                             tiles 5..13 of the TG_ALWAYS library; the targeting modes set AL_BLANK)
  *   O2:04E2  tv_draw_weapon_frame             frame rectangle round the weapon panel
- *   O2:0506  tv_ui_hide_direction_pad                 hide items 5..13
- *   O2:0520  tv_ui_show_direction_pad                 show items 5..13
- *   O2:053A  tv_ui_hide_all_buttons                 hide items 1..20 (unreferenced)
- *   O2:0554  tv_ui_show_all_buttons                 show items 1..20 (unreferenced)
- *   O2:056E  tv_ui_show_action_buttons                 show items 14..17
- *   O2:0588  tv_ui_hide_action_buttons                 hide items 14..17
- *   O2:05A2  tv_ui_disable_buttons_2_4        disable items 2 and 4
- *   O2:05C4  tv_ui_disable_cruise_pickup      disable items 21 and 22 (the Cruise and Auto-Pickup check boxes)
- *   O2:05E6  tv_ui_update_cruise_pickup      enable 21, 22; set them ON from the cruise flag / cruise state
- *   O2:0632  tv_look_mode_enter               Look button: mode 3, "Select Target With Cursor", button 1 = "Exit Look"
+ *   O2:0506  tv_ui_hide_direction_pad         hide the pad areas TVI_PAD_FIRST .. TVI_PAD_LAST
+ *   O2:0520  tv_ui_show_direction_pad         show them
+ *   O2:053A  tv_ui_hide_all_buttons           hide the items TVI_EMBARK .. TVI_STUNNER (unreferenced)
+ *   O2:0554  tv_ui_show_all_buttons           show them (unreferenced)
+ *   O2:056E  tv_ui_show_action_buttons        show the buttons Look, Scan, Cargo, Weapon (TVI_ACTION_FIRST .. TVI_ACTION_LAST)
+ *   O2:0588  tv_ui_hide_action_buttons        hide them
+ *   O2:05A2  tv_ui_disable_buttons_2_4        disable the zoom out and zoom in buttons (TVI_ZOOM_OUT, TVI_ZOOM_IN)
+ *   O2:05C4  tv_ui_disable_cruise_pickup      disable the Cruise and Auto-Pickup check boxes (TVI_CRUISE, TVI_PICKUP)
+ *   O2:05E6  tv_ui_update_cruise_pickup       enable them; set them ON from cruiseon / tv_autopickup_get()
+ *   O2:0632  tv_look_mode_enter               Look button: mode 3, "Select Target With Cursor", TVI_EMBARK = "Exit Look"
  *   O2:06EA  tv_scan_mode_enter               Scan button: mode 2, "Exit Scan"
- *   O2:07A2  tv_weapon_mode_enter             Weapon button: mode 1, "Exit Weapons", items 18 and 19 shown
+ *   O2:07A2  tv_weapon_mode_enter             Weapon button: mode 1, "Exit Weapons", the weapon radio group (TVI_WEAPONS:
+ *                                             Laser and Stunner) shown
  * (Ghidra names as the function names above.)
  */
 VOID tv_cursor_reset();
 
 VOID tv_ui_enable_direction_buttons()
 {
-	DLItem(5, DA_CURSOR, 6);
-	DLItem(6, DA_CURSOR, 7);
-	DLItem(7, DA_CURSOR, 8);
-	DLItem(8, DA_CURSOR, 9);
-	DLItem(9, DA_CURSOR, 10);
-	DLItem(10, DA_CURSOR, 11);
-	DLItem(11, DA_CURSOR, 12);
-	DLItem(12, DA_CURSOR, 13);
-	DLItem(13, DA_CURSOR, 5);
+	DLItem(TVI_PAD_NE, DA_CURSOR, 6);
+	DLItem(TVI_PAD_E, DA_CURSOR, 7);
+	DLItem(TVI_PAD_SE, DA_CURSOR, 8);
+	DLItem(TVI_PAD_S, DA_CURSOR, 9);
+	DLItem(TVI_PAD_SW, DA_CURSOR, 10);
+	DLItem(TVI_PAD_W, DA_CURSOR, 11);
+	DLItem(TVI_PAD_NW, DA_CURSOR, 12);
+	DLItem(TVI_PAD_N, DA_CURSOR, 13);
+	DLItem(TVI_PAD_CENTRE, DA_CURSOR, 5);
 }
 
 VOID tv_draw_weapon_frame()
@@ -177,54 +213,54 @@ VOID tv_draw_weapon_frame()
 
 VOID tv_ui_hide_direction_pad()
 {
-	dlgeach(5, 13, DS_HIDDEN);
+	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DS_HIDDEN);
 }
 
 VOID tv_ui_show_direction_pad()
 {
-	dlgeach(5, 13, DC_HIDDEN);
+	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DC_HIDDEN);
 }
 
 VOID tv_ui_hide_all_buttons()
 {
-	dlgeach(1, 20, DS_HIDDEN);
+	dlgeach(TVI_EMBARK, TVI_STUNNER, DS_HIDDEN);
 }
 
 VOID tv_ui_show_all_buttons()
 {
-	dlgeach(1, 20, DC_HIDDEN);
+	dlgeach(TVI_EMBARK, TVI_STUNNER, DC_HIDDEN);
 }
 
 VOID tv_ui_show_action_buttons()
 {
-	dlgeach(14, 17, DC_HIDDEN);
+	dlgeach(TVI_ACTION_FIRST, TVI_ACTION_LAST, DC_HIDDEN);
 }
 
 VOID tv_ui_hide_action_buttons()
 {
-	dlgeach(14, 17, DS_HIDDEN);
+	dlgeach(TVI_ACTION_FIRST, TVI_ACTION_LAST, DS_HIDDEN);
 }
 
 VOID tv_ui_disable_buttons_2_4()
 {
-	DLItem(2, DS_DISABLED);
-	DLItem(4, DS_DISABLED);
+	DLItem(TVI_ZOOM_OUT, DS_DISABLED);
+	DLItem(TVI_ZOOM_IN, DS_DISABLED);
 }
 
 VOID tv_ui_disable_cruise_pickup()
 {
-	DLItem(21, DS_DISABLED);
-	DLItem(22, DS_DISABLED);
+	DLItem(TVI_CRUISE, DS_DISABLED);
+	DLItem(TVI_PICKUP, DS_DISABLED);
 }
 
 VOID tv_ui_update_cruise_pickup()
 {
-	DLItem(21, DC_DISABLED);
-	DLItem(22, DC_DISABLED);
+	DLItem(TVI_CRUISE, DC_DISABLED);
+	DLItem(TVI_PICKUP, DC_DISABLED);
 	if (cruiseon)
-		DLItem(21, DS_ON);
+		DLItem(TVI_CRUISE, DS_ON);
 	if (tv_autopickup_get())
-		DLItem(22, DS_ON);
+		DLItem(TVI_PICKUP, DS_ON);
 }
 
 VOID tv_look_mode_enter()
@@ -235,7 +271,7 @@ VOID tv_look_mode_enter()
 	}
 	tv_cruise_suspend(0);
 	tv_cursor_reset();
-	dlgeach(5, 13, DA_CURSOR, 4);
+	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DA_CURSOR, AL_BLANK);
 	tvmode = 3;
 	tw_reset_line_count();
 	tw_set_rows_nh(6);
@@ -244,8 +280,8 @@ VOID tv_look_mode_enter()
 	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_cruise_pickup();
-	DLItem(1, DA_TEXT, "Exit Look");
-	DLItem(1, DC_DISABLED);
+	DLItem(TVI_EMBARK, DA_TEXT, "Exit Look");
+	DLItem(TVI_EMBARK, DC_DISABLED);
 	scrflip();
 	setshow(-1);
 }
@@ -258,7 +294,7 @@ VOID tv_scan_mode_enter()
 	}
 	tv_cruise_suspend(0);
 	tv_cursor_reset();
-	dlgeach(5, 13, DA_CURSOR, 4);
+	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DA_CURSOR, AL_BLANK);
 	tvmode = 2;
 	tw_reset_line_count();
 	tw_set_rows_nh(6);
@@ -267,8 +303,8 @@ VOID tv_scan_mode_enter()
 	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_cruise_pickup();
-	DLItem(1, DA_TEXT, "Exit Scan");
-	DLItem(1, DC_DISABLED);
+	DLItem(TVI_EMBARK, DA_TEXT, "Exit Scan");
+	DLItem(TVI_EMBARK, DC_DISABLED);
 	scrflip();
 	setshow(-1);
 }
@@ -281,7 +317,7 @@ VOID tv_weapon_mode_enter()
 	}
 	tv_cruise_suspend(0);
 	tv_cursor_reset();
-	dlgeach(5, 13, DA_CURSOR, 4);
+	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DA_CURSOR, AL_BLANK);
 	tvmode = 1;
 	tw_reset_line_count();
 	tv_draw_weapon_frame();
@@ -291,10 +327,10 @@ VOID tv_weapon_mode_enter()
 	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_cruise_pickup();
-	DLItem(18, DC_HIDDEN);
-	DLItem(19, DC_HIDDEN);
-	DLItem(1, DA_TEXT, "Exit Weapons");
-	DLItem(1, DC_DISABLED);
+	DLItem(TVI_WEAPONS, DC_HIDDEN);
+	DLItem(TVI_LASER, DC_HIDDEN);
+	DLItem(TVI_EMBARK, DA_TEXT, "Exit Weapons");
+	DLItem(TVI_EMBARK, DC_DISABLED);
 	scrflip();
 	setshow(-1);
 }
@@ -336,7 +372,7 @@ VOID tv_out_of_fuel()
 	tvrepeat = 0;
 	abtwait();
 	if (tv_is_targeting_mode())
-		DLItem(1, DM_RUN);
+		DLItem(TVI_EMBARK, DM_RUN);
 	tv_get_pos(&ay, &ax);
 	ship_get_map_pos(&by, &bx);
 	tvmode = 6;
@@ -356,9 +392,9 @@ VOID tv_out_of_fuel()
 		    game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
 		kbtime(15);
 		if (cruiseon)
-			DLItem(21, DM_RUN);
+			DLItem(TVI_CRUISE, DM_RUN);
 		if (tv_autopickup_get())
-			DLItem(22, DM_RUN);
+			DLItem(TVI_PICKUP, DM_RUN);
 		tv_change_zoom(0);
 		prntat(AT(24), AT_MID(40), TX_INVERSE, "%3d%% full", 0);
 		tv_abandon_cargo_at_cell(cell, cy, cx);
@@ -370,11 +406,11 @@ VOID tv_out_of_fuel()
 		kbtime(20);
 	}
 	tv_ui_hide_direction_pad();
-	dlgeach(14, 17, DS_DISABLED);
+	dlgeach(TVI_ACTION_FIRST, TVI_ACTION_LAST, DS_DISABLED);
 	tv_ui_disable_buttons_2_4();
-	DLItem(3, DS_DISABLED);
-	DLItem(21, DS_DISABLED);
-	DLItem(22, DS_DISABLED);
+	DLItem(TVI_ICON_KEY, DS_DISABLED);
+	DLItem(TVI_CRUISE, DS_DISABLED);
+	DLItem(TVI_PICKUP, DS_DISABLED);
 }
 
 VOID tv_cruise_suspend(quiet)
@@ -449,15 +485,15 @@ VOID tv_zoom_out()
 	tw_reset_line_count();
 	tv_change_zoom(-1);
 	if (tv_get_view_mode() == 2) {
-		DLItem(2, DS_DISABLED);
-		DLItem(17, DS_DISABLED);
-		DLItem(15, DS_DISABLED);
-		DLItem(14, DS_DISABLED);
+		DLItem(TVI_ZOOM_OUT, DS_DISABLED);
+		DLItem(TVI_WEAPON, DS_DISABLED);
+		DLItem(TVI_SCAN, DS_DISABLED);
+		DLItem(TVI_LOOK, DS_DISABLED);
 		tv_ui_hide_direction_pad();
 		if (cruiseon)
 			tv_cruise_suspend(-1);
 	} else
-		DLItem(4, DC_DISABLED);
+		DLItem(TVI_ZOOM_IN, DC_DISABLED);
 }
 
 VOID tv_zoom_in()
@@ -465,12 +501,12 @@ VOID tv_zoom_in()
 	tw_reset_line_count();
 	tv_change_zoom(-2);
 	if (!tv_get_view_mode())
-		DLItem(4, DS_DISABLED);
+		DLItem(TVI_ZOOM_IN, DS_DISABLED);
 	else {
-		DLItem(2, DC_DISABLED);
-		DLItem(17, DC_DISABLED);
-		DLItem(15, DC_DISABLED);
-		DLItem(14, DC_DISABLED);
+		DLItem(TVI_ZOOM_OUT, DC_DISABLED);
+		DLItem(TVI_WEAPON, DC_DISABLED);
+		DLItem(TVI_SCAN, DC_DISABLED);
+		DLItem(TVI_LOOK, DC_DISABLED);
 		tv_ui_show_direction_pad();
 		if (cruiseon)
 			tv_cruise_resume(-1);
@@ -500,7 +536,7 @@ VOID tv_embark_button()
 		if (tv_check_cargo_overload())
 			return;
 		tvexit = GM_BRIDGE_EMBARK;
-		dlgeach(0, 20, DS_HIDDEN);
+		dlgeach(TVI_OPTIONS, TVI_STUNNER, DS_HIDDEN);
 		tw_printf("Refueling TV and transferring all cargo.\n");
 		cargo_unload_tv_to_ship();
 	} else
@@ -517,7 +553,7 @@ VOID tv_request_options_menu()
  *
  * Original: O02.OVL, O2:0x0E94..0x1066 (466 bytes).  No strings.
  *
- *   O2:0E94  tv_update_embark_button   item 1 enabled while the TV is at the ship (tv_at_ship), else disabled   (Ghidra: tv_update_embark_button)
+ *   O2:0E94  tv_update_embark_button   TVI_EMBARK enabled while the TV is at the ship (tv_at_ship), else disabled   (Ghidra: tv_update_embark_button)
  *   O2:0ED2  tv_direction_command      dispatch on the TV mode: idle -> move / cruise direction; weapon -> fire at the
  *                                      mouse cell; scan / look -> describe the cell                                (tv_direction_command)
  *   O2:0FCE  tv_cargo_button           Cargo: pick up what lies on the 3 x 3 cells around the TV               (tv_cargo_button)
@@ -529,9 +565,9 @@ VOID tv_update_embark_button()
 {
 	if (tv_at_ship()) {
 		tvatship = -1;
-		DLItem(1, DC_DISABLED);
+		DLItem(TVI_EMBARK, DC_DISABLED);
 	} else if (tvatship) {
-		DLItem(1, DS_DISABLED);
+		DLItem(TVI_EMBARK, DS_DISABLED);
 		tvatship = 0;
 	}
 }
@@ -544,12 +580,12 @@ WORD cmd, arg;
 	tw_reset_line_count();
 	switch (tvmode) {
 	case 0:
-		if (cmd == 13)
+		if (cmd == TVI_PAD_CENTRE)
 			tv_cruise_clear_direction();
 		else if (cruiseon)
 			cruisedir = cmd;
 		else {
-			tv_move_step(cmd + 252);
+			tv_move_step(cmd + TV_PAD_KEY);
 			if (arg >= 0) {
 				tvrepeat = -1;
 				tvdir = cmd;
@@ -585,7 +621,7 @@ VOID tv_cargo_button()
 	tv_ui_hide_action_buttons();
 	tv_ui_disable_buttons_2_4();
 	tv_ui_disable_cruise_pickup();
-	DLItem(3, DS_DISABLED);
+	DLItem(TVI_ICON_KEY, DS_DISABLED);
 	tv_get_pos(&y, &x);
 	for (d = -1; d < 2; d++) {
 		tv_pickup_objects_at_cell(y + d, x - 1);
@@ -833,31 +869,31 @@ WORD tv_idle_callback()
 				tv_walk_step_to_ship();
 			else {
 				tvmode = 0;
-				DLItem(1, DA_TEXT, "  Embark");
-				DLItem(1, DC_DISABLED);
+				DLItem(TVI_EMBARK, DA_TEXT, "  Embark");
+				DLItem(TVI_EMBARK, DC_DISABLED);
 				tvexit = GM_BRIDGE_EMBARK;
-				dlgeach(0, 20, DS_HIDDEN);
+				dlgeach(TVI_OPTIONS, TVI_STUNNER, DS_HIDDEN);
 				return 0;
 			}
 		} else if (cruiseon) {
-			if (cruisedir > 0 && tv_move_step(cruisedir + 252)) {
+			if (cruisedir > 0 && tv_move_step(cruisedir + TV_PAD_KEY)) {
 				dlghit();
 				if (tv_at_ship()) {
 					tvatship = -1;
-					DLItem(1, DC_DISABLED);
+					DLItem(TVI_EMBARK, DC_DISABLED);
 				} else if (tvatship) {
-					DLItem(1, DS_DISABLED);
+					DLItem(TVI_EMBARK, DS_DISABLED);
 					tvatship = 0;
 				}
 			}
 		} else if (tvrepeat && (BYTE) moubutn() && !mouclik(&y, &x)) {
 			y = dlghit();
-			if (y >= 5 && y <= 12)
+			if (y >= TVI_PAD_NE && y <= TVI_PAD_N)
 				tvdir = y;
-			else if (y == 13)
+			else if (y == TVI_PAD_CENTRE)
 				tvdir = -1;
 			if (tvdir >= 0) {
-				tv_move_step(tvdir + 252);
+				tv_move_step(tvdir + TV_PAD_KEY);
 				tv_update_embark_button();
 			}
 		} else
@@ -879,7 +915,7 @@ WORD tv_idle_callback()
  *
  * Original: O02.OVL, O2:0x16A2..0x1AEE (1100 bytes).  Inline strings; the two switches have jump tables after the case bodies.
  *
- *   O2:16A2  tv_zoom_button_states       items 2 / 4 from the zoom level (tv_get_view_mode)                        (Ghidra: tv_zoom_button_states)
+ *   O2:16A2  tv_zoom_button_states       TVI_ZOOM_OUT / TVI_ZOOM_IN from the zoom level (tv_get_view_mode)                        (Ghidra: tv_zoom_button_states)
  *   O2:1706  tv_update_buttons           refresh every button for the TV mode (flag: erase the cursor)      (tv_update_buttons)
  *   O2:1924  tv_redraw_screen            tiles, crew and status panels, terrain, cursor, buttons            (tv_redraw_screen)
  *   O2:19AC  tv_enter_mode               set the surface state up for an entry mode (2/5 land, -3, -4)      (tv_enter_mode)
@@ -896,15 +932,15 @@ VOID tv_zoom_button_states()
 {
 	switch (tv_get_view_mode()) {
 	case 0:
-		DLItem(2, DC_DISABLED);
-		DLItem(4, DS_DISABLED);
+		DLItem(TVI_ZOOM_OUT, DC_DISABLED);
+		DLItem(TVI_ZOOM_IN, DS_DISABLED);
 		break;
 	case 1:
-		DLItem(2, DC_DISABLED);
-		DLItem(4, DC_DISABLED);
+		DLItem(TVI_ZOOM_OUT, DC_DISABLED);
+		DLItem(TVI_ZOOM_IN, DC_DISABLED);
 		break;
 	case 2:
-		DLItem(4, DC_DISABLED);
+		DLItem(TVI_ZOOM_IN, DC_DISABLED);
 		break;
 	}
 }
@@ -914,11 +950,11 @@ BYTE erase;
 {
 	if (!tviconkey) {
 		tw_set_rows_nh(4);
-		DLItem(1, DA_TEXT, "   Embark   ");
+		DLItem(TVI_EMBARK, DA_TEXT, "   Embark   ");
 		if (!tv_at_ship())
-			DLItem(1, DS_DISABLED);
+			DLItem(TVI_EMBARK, DS_DISABLED);
 		tv_ui_update_cruise_pickup();
-		DLItem(3, DC_DISABLED);
+		DLItem(TVI_ICON_KEY, DC_DISABLED);
 		if (tvmode == 3 || tvmode == 2 || tvmode == 1) {
 			if (cruiseon)
 				tv_cruise_resume(0);
@@ -926,7 +962,7 @@ BYTE erase;
 				tv_cursor_erase();
 			tv_ui_enable_direction_buttons();
 			if (tvmode == 1) {
-				dlgeach(18, 19, DS_HIDDEN);
+				dlgeach(TVI_WEAPONS, TVI_LASER, DS_HIDDEN);
 				fillrec(AT_MID(42), AT(4), AT_MID(50), AT(156), CLR_WHITE);
 			}
 		} else if (tvmode == 4)
@@ -934,10 +970,10 @@ BYTE erase;
 		if (tvmode != 6)
 			tvmode = 0;
 		if (tv_get_view_mode() == 2) {
-			DLItem(2, DS_DISABLED);
-			DLItem(17, DS_DISABLED);
-			DLItem(15, DS_DISABLED);
-			DLItem(14, DS_DISABLED);
+			DLItem(TVI_ZOOM_OUT, DS_DISABLED);
+			DLItem(TVI_WEAPON, DS_DISABLED);
+			DLItem(TVI_SCAN, DS_DISABLED);
+			DLItem(TVI_LOOK, DS_DISABLED);
 			tv_ui_hide_direction_pad();
 			if (cruiseon)
 				tv_cruise_suspend(0);
@@ -953,23 +989,23 @@ BYTE erase;
 			break;
 		case 1:
 			tw_set_rows_nh(6);
-			dlgeach(18, 19, DC_HIDDEN);
+			dlgeach(TVI_WEAPONS, TVI_LASER, DC_HIDDEN);
 			tv_ui_disable_buttons_2_4();
-			DLItem(17, DM_RUN);
+			DLItem(TVI_WEAPON, DM_RUN);
 			break;
 		case 3:
 			tw_set_rows_nh(6);
 			tv_ui_disable_buttons_2_4();
-			DLItem(14, DM_RUN);
+			DLItem(TVI_LOOK, DM_RUN);
 			break;
 		case 2:
 			tw_set_rows_nh(6);
 			tv_ui_disable_buttons_2_4();
-			DLItem(15, DM_RUN);
+			DLItem(TVI_SCAN, DM_RUN);
 			break;
 		case 6:
 			tw_set_rows_nh(4);
-			DLItem(21, DS_DISABLED);
+			DLItem(TVI_CRUISE, DS_DISABLED);
 			break;
 		default:
 			Error("undef p_mode %d", tvmode);

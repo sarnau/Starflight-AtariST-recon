@@ -21,6 +21,20 @@
 #include "colours.h"
 #include "tiles.h"
 
+/* the items of the Crew Assignment dialog */
+#define CRW_POSTS	0	/* radio group of the posts (di_w: 1 Captain .. 6 Doctor) */
+#define CRW_CAPTAIN	1	/* the post radios: Captain */
+#define CRW_SCIENCE	2	/* Science Officer */
+#define CRW_NAVIGATOR	3	/* Navigator */
+#define CRW_ENGINEER	4	/* Engineer */
+#define CRW_COMMS	5	/* Communications */
+#define CRW_DOCTOR	6	/* Doctor */
+#define CRW_ASSIGN	7	/* Assign button */
+#define CRW_QUIT	8	/* Quit button */
+#define CRW_NEXT	9	/* Next record area */
+#define CRW_PREV	10	/* Previous record area */
+#define CRW_OPTIONS	11	/* the image button (leave) */
+
 WORD dlgrun();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();
 
@@ -43,7 +57,7 @@ WORD item;
 {
 	WORD k;
 
-	k = DLGet(0, 0x24) - 1;
+	k = DLGet(CRW_POSTS, DA_W) - CRW_CAPTAIN;
 	k = POST_CREW_AT(k + k);
 	if (k >= 0) {
 		pers_cur = k / CR_SIZE;
@@ -57,10 +71,10 @@ WORD item;
 {
 	WORD k;
 
-	k = DLGet(0, 0x24) - 1;
+	k = DLGet(CRW_POSTS, DA_W) - CRW_CAPTAIN;
 	game_state_set_word(k + k + GS_POSTS, pers_cur * CR_SIZE);
 	crew_show_assignments();
-	DLItem(k < 5 ? k + 2 : 1, DM_RUN);
+	DLItem(k < 5 ? k + 2 : CRW_CAPTAIN, DM_RUN);	/* the radio of the next post */
 }
 
 WORD crew_assignment_screen()
@@ -83,19 +97,19 @@ WORD crew_assignment_screen()
 		    0);
 		dlgadd(DI_RADIO, AT_MID(-18), AT_MID(-62), "Engineer", DA_H, 6, DA_CALL, crew_select_position, DA_KEY, 'e',
 		    DI_RADIO, AT_MID(-12), AT_MID(-62), "Communications", DA_CALL, crew_select_position, DA_KEY, 'o',
-		    DI_RADIO, AT_MID(-6), AT_MID(-62), "Doctor", DA_H, 0xa, DA_CALL, crew_select_position, DA_KEY, 'd',
+		    DI_RADIO, AT_MID(-6), AT_MID(-62), "Doctor", DA_H, 10, DA_CALL, crew_select_position, DA_KEY, 'd',
 		    0);
 		dlgadd(DI_BUTTON, AT_FAR(-9), AT_MID(-68), "Assign", DA_CALL, crew_assign_selected, DA_KEY, '@', DA_KEY2, 'a',
 		    DI_BUTTON, AT_FAR(-9), AT_MID(44), "Quit", DA_KEY, 'q', DS_CLOSE,
-		    DI_AREA, AT_MID(2), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, K_RIGHT,
-		    DI_AREA, AT_MID(2), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, K_LEFT,
+		    DI_AREA, AT_MID(2), AT_MID(-16), 4, 32, DA_CALL, pers_next_record, DA_KEY, K_RIGHT,
+		    DI_AREA, AT_MID(2), AT_MID(24), 4, 32, DA_CALL, pers_prev_record, DA_KEY, K_LEFT,
 		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
 		crew_show_assignments();
 		dlgdraw(-1);
 		palette_reset();
 		setshow(-1);
-		r = (dlgrun(0L, NULL) == 8);
+		r = (dlgrun(0L, NULL) == CRW_QUIT);
 	} else {
 		msgopen(AT_FAR(-11), 2);
 		msgcolr(-2);

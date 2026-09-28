@@ -52,8 +52,8 @@ VOID cm_greet()
 	if (comm_phase != PH_HAILED)
 		comm_phase = PH_CONTACT;
 	bridge_menu_item_pair(&menu_comm, 0, 1, 0);
-	if (bridge_get_menu_id() == 4)
-		bridge_set_menu(4);
+	if (bridge_get_menu_id() == MENU_COMM)
+		bridge_set_menu(MENU_COMM);
 	if (comm_unanswered_calls >= 2 && comm_unanswered_calls <= 4)
 		comm_change_attitude(comm_unanswered_calls * comm_unanswered_calls);
 }

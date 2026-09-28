@@ -14,6 +14,13 @@
 #include "coords.h"
 #include "tiles.h"
 
+/* the items of the Trade Depot dialog; Buy / Sell / Scan are also the modes of trade_depot_screen */
+#define TRD_EXIT	0	/* Exit button */
+#define TRD_BUY		1	/* Buy button (For Sale) */
+#define TRD_SELL	2	/* Sell button (Ship Hold) */
+#define TRD_SCAN	3	/* Scan button (Artifact Analysis) */
+#define TRD_OPTIONS	4	/* the image button (leave) */
+
 WORD dlgrun();
 BYTE trade_depot_screen();
 
@@ -38,24 +45,24 @@ WORD trade_starport_screen()
 		palette_reset();
 		choice = dlgrun(0L, NULL);
 		msgclose();
-		if (choice > 0 && choice < 4) {
+		if (choice > TRD_EXIT && choice < TRD_OPTIONS) {
 			switch (choice) {
-			case 1:
+			case TRD_BUY:
 				screen_title("For Sale");
 				break;
-			case 2:
+			case TRD_SELL:
 				screen_title("Ship Hold");
 				break;
-			case 3:
+			case TRD_SCAN:
 				screen_title("Artifact Analysis");
 				break;
 			}
 			more = trade_depot_screen(choice);
 			msgclose();
-			choice = 4;
+			choice = TRD_OPTIONS;
 		} else
 			more = 0;
 	} while (more);
 	bank_log_transaction(4, game_state_get_long(GS_CREDITS) - credits0);
-	return choice == 4 ? 0 : 8;
+	return choice == TRD_OPTIONS ? 0 : 8;
 }

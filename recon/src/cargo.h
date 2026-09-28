@@ -39,6 +39,14 @@ extern BYTE cargo_action;	/* D:BEA0 the cargo screen's mode (CA_*): which two in
 #define CA_DEBRIS	4		/* picking up the debris of an encounter */
 #define CA_GROUND	5		/* the terrain vehicle and the ground */
 extern BYTE cargo_dlgmode;	/* D:1057 message goes into a dialog panel instead of the bottom line */
+/* items of the cargo / trade dialog (cargo_ui_run_dialog); CGI_SCAN exists only in the transfer screen (cargo_dlgmode) */
+#define CGI_EXIT	0		/* "Exit" button, closes the dialog */
+#define CGI_PGUP	1		/* up arrow: cargo_ui_page(CGI_PGUP) */
+#define CGI_PGDOWN	2		/* down arrow: cargo_ui_page(CGI_PGDOWN) */
+#define CGI_LIST	3		/* click area over the list rows: cargo_ui_click */
+#define CGI_OPTIONS	4		/* '#' options button (disabled), closes the dialog */
+#define CGI_ACTION	5		/* the mode's action: Drop / Take (transfer), Buy, Sell or Scan (trade depot) */
+#define CGI_SCAN	6		/* transfer screen only: Scan / Read (cargo_ui_read_item) */
 /* the two list panes of the cargo / trade screen; index 2 is the highlighted row's private copy (pane 2) */
 extern WORD *cargo_first[];	/* D:9290 [list] first record of list 0 / 1 */
 extern WORD *cargo_last[];	/* D:9298 [list] end position of list 0 / 1 */

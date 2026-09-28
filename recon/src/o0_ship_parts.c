@@ -2,8 +2,9 @@
  * o0_ship_parts.c - Ship Configuration, part 1: the part chooser dialog and the price display.
  *
  * Original: O00.OVL code hunk, O0:0x3452..0x3882 (1072 bytes, two functions; strings and the price table in the data hunk: +s).
- * The chooser (Buy and Sell share it): radio group of the parts (item 2: 1 Cargo Pods, 2 Engines, 3 Shielding, 4 Armor,
- * 5 Missile Launcher, 6 Laser Cannon), radio group of the classes 1..5 (item 9), an action button (the label passed in) and Done.
+ * The chooser (Buy and Sell share it; items SPI_* in port.h): radio group of the parts (SPI_PARTS: 1 Cargo Pods, 2 Engines,
+ * 3 Shielding, 4 Armor, 5 Missile Launcher, 6 Laser Cannon), radio group of the classes 1..5 (SPI_CLASSES), an action button
+ * (SPI_ACTION, the label passed in) and Done.
  * shipbuying (D:9DE8) says whether the chooser is in Buy mode (-1) or Sell mode (0).
  *
  *   O0:3452  ship_parts_dialog   build the dialog; the action button calls ship_transaction    (Ghidra: shipcfg_build_parts_dialog)
@@ -66,7 +67,7 @@ WORD item;
 	WORD part, k, price;
 	BYTE ok;
 
-	part = DLGet(2, 0x24);
+	part = DLGet(SPI_PARTS, DA_W);
 	if (part <= 1) {
 		if (shipbuying)
 			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= 500) ? 1 : 0;
@@ -74,7 +75,7 @@ WORD item;
 			ok = (gs_pods && cargo_free_ship_hold() >= 500) ? 1 : 0;
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, ok ? "500" : "   ");
 		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), CLR_WHITE);
-		DLItem(9, DS_DISABLED);
+		DLItem(SPI_CLASSES, DS_DISABLED);
 	} else {
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, "   ");
 		part -= 2;
@@ -84,13 +85,13 @@ WORD item;
 				price = partprice[part][k];
 				if (gsdata[part + part + 4] == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {
 					ok = -1;
-					DLItem(k + 10, DC_DISABLED);
+					DLItem(k + SPI_CLASS1, DC_DISABLED);
 					if (k == 0)
-						DLItem(k + 10, DM_RUN);
+						DLItem(k + SPI_CLASS1, DM_RUN);
 				} else
-					DLItem(k + 10, DS_DISABLED);
+					DLItem(k + SPI_CLASS1, DS_DISABLED);
 			} else {
-				DLItem(9, DS_DISABLED);
+				DLItem(SPI_CLASSES, DS_DISABLED);
 				if (gsdata[part + part + 4] == k + 1) {
 					price = (LONG) partprice[part][k] * gsdata[part + part + 5] / 105;
 					ok = -1;
@@ -100,7 +101,7 @@ WORD item;
 			prntat((k << 2) + AT_MID(6), AT_MID(-20), TX_INVERSE, price ? "%4d00" : "      ", price);
 		}
 	}
-	DLItem(1, ok ? 0x18 : 0x10);
+	DLItem(SPI_ACTION, ok ? DC_DISABLED : DS_DISABLED);
 }
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */

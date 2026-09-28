@@ -865,6 +865,34 @@ things. All of these compile to the same code:
 The one-off tick counts (`timrd() + 0x48` ...) stay hex. Checks: every module's assembly is identical, the relink is
 IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
 
+**The dialog items named (done).** A dialog numbers its items from 0 in `dlgadd` order after `dlgnew`. Every item of
+every dialog now has a name, and `DLItem`, `dlgeach`, `DLGet`, the `case` labels and the tests on `dlghit()` / `dlgrun()`
+results use it. There are no numeric item indices left outside the toolkit itself. The prefixes:
+- `BRI_*`: the Bridge (six command buttons, station and crew text, Options, the eight-way pad, cruise, the ship's log).
+- `CGI_*`: the cargo screens.
+- `TVI_*`: the terrain vehicle (buttons, the nine-area pad, Look / Scan / Cargo / Weapon, the weapon radio group, cruise
+  and auto-pickup).
+- The Starport dialogs:
+  - `PSI_*`: personnel;
+  - `PSR_*`: the race of a new crew member;
+  - `PTR_*`: training;
+  - `CRW_*`: crew assignment;
+  - `SPI_*`: the ship part chooser;
+  - `SCF_*`: ship configuration;
+  - `TRD_*`: trade;
+  - `OMI_*`: the Operations messages.
+- `OPT_*` / `SLT_*`: the Options menu and the game-slot dialog.
+- `GMI_*`: the Galactic Map.
+
+Other literals in the same code were named too:
+- The raw dialog codes are `DS_DISABLED` / `DC_DISABLED` / `DS_HIDDEN` / `DA_W`.
+- The Bridge's menu ids are `MENU_*`.
+- The `DI_AREA` heights and widths are decimal.
+- The terrain vehicle's pad offset to the key codes is `TV_PAD_KEY`.
+
+Mouse pointer tiles (`DA_CURSOR`) keep their numbers. Checks: every module's assembly is identical, the relink is
+IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 
@@ -909,6 +937,8 @@ the name checks; each one was confirmed against the code.
 * `planet_draw_block_borders` (o2_terrain.c) sets `hasd = viewdim[0][0] != y` without the `- 1` the column test has. On
   the bottom row of the close view it reads the terrain row below the view, so stray contour segments can appear.
 * The crash report (o1_land_check.c) prints "in system %d" with both galaxy coordinates as arguments, so only x appears.
+* The Galactic Map's K_DOWN scroll area (o1_galmap_ui.c) has a stray `57` after its size; `dlgadd` knows no tag 57 and
+  skips it.
 * The conversation's Question command tests `cur_mood` where Statement tests `player_mood` (o1_comm.c). It has no
   visible effect, because the talk menu is only reached after a posture has been chosen.
 

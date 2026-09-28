@@ -6,6 +6,55 @@
 #define PORT_H
 #include "sf.h"
 
+/* the items of the dialogs shared by several starport files (numbered in the order of the dlgadd calls) */
+/* Personnel main dialog (o0_personnel.c; Train button also in pers_show_record) */
+#define PSI_ADD		0	/* Add button */
+#define PSI_TRAIN	1	/* Train button */
+#define PSI_DELETE	2	/* Delete button */
+#define PSI_EXIT	3	/* Exit button */
+#define PSI_NEXT	4	/* Next record area */
+#define PSI_PREV	5	/* Previous record area */
+#define PSI_OPTIONS	6	/* the image button (leave) */
+/* Personnel race dialog of a new crew member (o0_personnel.c; pers_init_new_crew: race = item - PSR_HUMAN) */
+#define PSR_OK		0	/* OK button */
+#define PSR_RACES	1	/* radio group of the races */
+#define PSR_HUMAN	2	/* the race radios, in race order: Human */
+#define PSR_VELOX	3	/* Velox */
+#define PSR_THRYNN	4	/* Thrynn */
+#define PSR_ELOWAN	5	/* Elowan */
+#define PSR_ANDROID	6	/* Android */
+#define PSR_OPTIONS	7	/* the image button (leave) */
+/* Personnel training dialog (o0_personnel.c, o0_pers_train.c; skilldone[] is indexed by these item numbers) */
+#define PTR_SKILLS	0	/* radio group of the skills (DA_VAR skilldone) */
+#define PTR_SKILL1	1	/* the skill radios: Science */
+#define PTR_SKILL2	2	/* Navigation */
+#define PTR_SKILL3	3	/* Engineering */
+#define PTR_SKILL4	4	/* Communications */
+#define PTR_SKILL5	5	/* Medicine */
+#define PTR_DONE	6	/* Done button */
+#define PTR_OPTIONS	7	/* the image button (leave) */
+#define PTR_ONCE	8	/* Once button */
+#define PTR_FULLY	9	/* Fully button */
+#define PTR_NEXT	10	/* Next record area */
+#define PTR_PREV	11	/* Previous record area */
+/* Ship Configuration part chooser (o0_ship_parts.c, o0_ship_buy.c) */
+#define SPI_DONE	0	/* Done button */
+#define SPI_ACTION	1	/* the action button (Buy / Sell) */
+#define SPI_PARTS	2	/* radio group of the parts (di_w: 1 Cargo Pods .. 6 Laser Cannon) */
+#define SPI_PODS	3	/* the part radios: Cargo Pods */
+#define SPI_ENGINES	4	/* Engines */
+#define SPI_SHIELDS	5	/* Shielding */
+#define SPI_ARMOR	6	/* Armor */
+#define SPI_MISSILES	7	/* Missile Launcher */
+#define SPI_LASER	8	/* Laser Cannon */
+#define SPI_CLASSES	9	/* radio group of the classes (di_w: 1 .. 5) */
+#define SPI_CLASS1	10	/* the class radios Class 1 .. Class 5 */
+#define SPI_CLASS2	11
+#define SPI_CLASS3	12
+#define SPI_CLASS4	13
+#define SPI_CLASS5	14
+#define SPI_OPTIONS	15	/* the image button (leave) */
+
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o0_pers_panel.c */
 extern VOID pers_draw_frame(), pers_next_record(), pers_prev_record();

@@ -4,7 +4,7 @@
  * Original: O00.OVL code hunk, O0:0x1FFA..0x25A4 (1450 bytes, three functions; strings in the data hunk: +s).
  * pers_init_new_crew ends with a `bsr.b' to pers_show_record (same source file).
  *
- *   O0:1FFA  pers_init_new_crew  race = item - 2, vitality 100, the five skills from the racial table; redraw
+ *   O0:1FFA  pers_init_new_crew  race = item - PSR_HUMAN, vitality 100, the five skills from the racial table; redraw
  *                                                                                         (Ghidra: personnel_init_new_crew)
  *   O0:2074  pers_skill_cap      highest value a skill can be trained to for a race (0 when the race cannot learn):
  *                                base 0 -> 100, 10 -> 150, 30 -> 200, 50 -> 250            (personnel_skill_cap)
@@ -34,7 +34,7 @@ WORD item;
 	WORD off, race, i;
 
 	off = pers_cur * CR_SIZE;
-	race = item - 2;
+	race = item - PSR_HUMAN;
 	gsdata[off + GS_CREW + CR_RACE] = race;
 	gsdata[off + GS_CREW + CR_VITALITY] = 100;
 	for (i = 0; i < 5; i++)
@@ -91,22 +91,22 @@ BYTE trainbtn;
 		prntat(y0 + 58, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
 		prntat(y0 + 58, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
 		if (trainbtn)
-			DLItem(1, DS_DISABLED);
+			DLItem(PSI_TRAIN, DS_DISABLED);
 		if (game_state_get_long(GS_CREDITS) >= 300) {
 			k = CREW_SCIENCE;
 			do {
 				if (gsdata[k + off] < pers_skill_cap(race, k - CREW_SCIENCE)) {
-					if (trainbtn && DLGet(1, 0x10)) {
-						DLItem(1, DC_DISABLED);
-						skilldone[0] = k - (CREW_SCIENCE - 1);
+					if (trainbtn && DLGet(PSI_TRAIN, DS_DISABLED)) {
+						DLItem(PSI_TRAIN, DC_DISABLED);
+						skilldone[0] = k - (CREW_SCIENCE - PTR_SKILL1);
 					}
-					skilldone[k - (CREW_SCIENCE - 1)] = 0;
+					skilldone[k - (CREW_SCIENCE - PTR_SKILL1)] = 0;
 				} else
-					skilldone[k - (CREW_SCIENCE - 1)] = 1;
+					skilldone[k - (CREW_SCIENCE - PTR_SKILL1)] = 1;
 				k++;
 			} while (k <= CREW_MEDICINE);
 		}
 		if (trainbtn)
-			DLItem(1, DM_DRAW);
+			DLItem(PSI_TRAIN, DM_DRAW);
 	}
 }

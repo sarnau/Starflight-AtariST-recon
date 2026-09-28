@@ -15,6 +15,7 @@
  *
  * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag / value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.
+ * The items of cargo_ui_run_dialog are named CGI_* (cargo.h); dlgrun returns the closing item (CGI_EXIT / CGI_OPTIONS).
  * cargo_top / cargo_bot / cargo_left / cargo_right / cargo_y3 (D:92C0..92C8) are the screen rectangle of the cargo panel.
  */
 #include "sf.h"
@@ -220,9 +221,9 @@ BYTE cargo_ui_run_dialog()
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
 		break;
 	}
-	DLItem(5, DS_DISABLED);
+	DLItem(CGI_ACTION, DS_DISABLED);
 	if (cargo_dlgmode)
-		DLItem(6, DS_DISABLED);
+		DLItem(CGI_SCAN, DS_DISABLED);
 	if (cargo_action == CA_GROUND || cargo_action == CA_DEBRIS) {
 		cargo_ui_unhilite();
 		cargo_hilrow = 2;
@@ -232,7 +233,7 @@ BYTE cargo_ui_run_dialog()
 	dlgdraw(-1);
 	scrflip();
 	setshow(-1);
-	return dlgrun(0L, NULL) != 4;
+	return dlgrun(0L, NULL) != CGI_OPTIONS;
 }
 
 BYTE trade_depot_screen(mode)
@@ -248,7 +249,7 @@ BYTE mode;
 	cargo_ui_set_mode(mode);
 	cargo_ui_redraw();
 	if (cargo_onepage)
-		dlgeach(1, 2, DS_DISABLED);
+		dlgeach(CGI_PGUP, CGI_PGDOWN, DS_DISABLED);
 	return cargo_ui_run_dialog();
 }
 
@@ -272,7 +273,7 @@ BYTE mode;
 	setshow(-1);
 	cargo_ui_redraw();
 	if (cargo_onepage)
-		dlgeach(1, 2, DS_DISABLED);
+		dlgeach(CGI_PGUP, CGI_PGDOWN, DS_DISABLED);
 	scrcopy();
 	setshow(0);
 	fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);

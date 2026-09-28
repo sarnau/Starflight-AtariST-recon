@@ -6,7 +6,7 @@
  *   O0:3FA6  shipcfg_screen   Buy, Sell (part chooser), Repair (all parts to 100 %), Name (ISS name), Exit; logs the change of the
  *                             balance as a Ship Configuration transaction (bank type 3); returns 8 after Exit
  *                                                                                          (Ghidra: shipcfg_screen)
- * Dialog results: 0 Buy, 1 Sell, 2 Repair, 3 Name, 4 Exit, 5 the image button (leave).  shipbuying (D:9DE8) is the chooser mode.
+ * Dialog items / results SCF_*: Buy, Sell, Repair, Name, Exit, the image button (leave).  shipbuying (D:9DE8) is the chooser mode.
  */
 #include "sf.h"
 #include "dlgitem.h"
@@ -18,6 +18,13 @@
 #include "colours.h"
 #include "tiles.h"
 
+/* the items of the Ship Configuration dialog */
+#define SCF_BUY		0	/* Buy button */
+#define SCF_SELL	1	/* Sell button */
+#define SCF_REPAIR	2	/* Repair button */
+#define SCF_NAME	3	/* Name button */
+#define SCF_EXIT	4	/* Exit button */
+#define SCF_OPTIONS	5	/* the image button (leave) */
 
 WORD dlgrun();
 LONG ship_repair_cost();
@@ -57,31 +64,31 @@ WORD shipcfg_screen()
 		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (!(cost = ship_repair_cost()))
-			DLItem(2, DS_DISABLED);
+			DLItem(SCF_REPAIR, DS_DISABLED);
 		dlgdraw(-1);
 		TPallette(TG_SCREEN, PORT_SHIP_PALETTE, -1, 0);
 		setshow(-1);
 		choice = dlgrun(0L, NULL);
-		if (choice < 4)
+		if (choice < SCF_EXIT)
 			fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), CLR_WHITE);
 		switch (choice) {
-		case 0:
+		case SCF_BUY:
 			ship_parts_dialog("Buy");
 			prntat(AT_MID(-34), AT_MID(-66), TX_INVERSE, "Select Purchase");
 			shipbuying = -1;
 			ship_show_prices();
 			if (dlgrun(0L, NULL))
-				choice = 5;
+				choice = SCF_OPTIONS;
 			break;
-		case 1:
+		case SCF_SELL:
 			ship_parts_dialog("Sell");
 			prntat(AT_MID(-34), AT_MID(-66), TX_INVERSE, "Select Sale Item");
 			shipbuying = 0;
 			ship_show_prices();
 			if (dlgrun(0L, NULL))
-				choice = 5;
+				choice = SCF_OPTIONS;
 			break;
-		case 2:
+		case SCF_REPAIR:
 			ship_show_repairs(cost);
 			if (cost > game_state_get_long(GS_CREDITS)) {
 				msgfront("You can't afford it!");
@@ -104,7 +111,7 @@ WORD shipcfg_screen()
 			}
 			ship_show_balance();
 			break;
-		case 3:
+		case SCF_NAME:
 			if (inpline("Name: ISS", name, 13))
 				game_state_set_string(GS_SHIPNAME, 14, name);
 			scrcopy();
@@ -114,12 +121,12 @@ WORD shipcfg_screen()
 			setshow(-1);
 			break;
 		}
-		if (choice < 4) {
+		if (choice < SCF_EXIT) {
 			scrcopy();
 			setshow(0);
 		}
-	} while (choice < 4);
+	} while (choice < SCF_EXIT);
 	msgclose();
 	bank_log_transaction(3, game_state_get_long(GS_CREDITS) - credits0);
-	return choice == 4 ? 8 : 0;
+	return choice == SCF_EXIT ? 8 : 0;
 }

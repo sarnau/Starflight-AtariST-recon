@@ -154,6 +154,24 @@ VOID save_save_game(), save_load_game();
 LONG dlgrun();
 VOID new_game();
 
+/* the items of the Options dialog (the choice returned) */
+#define OPT_RESUME	0	/* RESUME button */
+#define OPT_SAVE	1	/* SAVE button */
+#define OPT_LOAD	2	/* LOAD button */
+#define OPT_NEW		3	/* NEW button */
+#define OPT_QUIT	4	/* QUIT button */
+#define OPT_SOUND	5	/* SOUND ON check box */
+/* the items of the game slot dialog that follows */
+#define SLT_SLOTS	0	/* radio group of the slots (DA_VAR saveslot: the item chosen) */
+#define SLT_GAME1	1	/* the slot radios Game 1 .. Game 5 */
+#define SLT_GAME2	2
+#define SLT_GAME3	3
+#define SLT_GAME4	4
+#define SLT_GAME5	5
+#define SLT_NOSAVE	6	/* DON'T SAVE GAME radio */
+#define SLT_OK		7	/* SAVE button (relabelled LOAD / NEW / QUIT) */
+#define SLT_CANCEL	8	/* CANCEL button */
+
 VOID sndtoggle()
 {
 	soundon = !soundon;
@@ -213,10 +231,10 @@ BYTE cansave;
 			    DI_BUTTON, AT_MID(12), AT_MID(-12), "QUIT", DS_CLOSE, DA_KEY, 'q', 0);
 			dlgadd(DI_CHECK, AT_MID(24), AT_MID(-18), "SOUND ON", DA_CALL, sndtoggle, DA_KEY, K_CTRL('S'), 0);
 			if (soundon)
-				DLItem(5, DS_ON);
+				DLItem(OPT_SOUND, DS_ON);
 			if (gameover) {
 				start_song(SONG_GAME_OVER);
-				dlgeach(0, 1, DS_DISABLED);
+				dlgeach(OPT_RESUME, OPT_SAVE, DS_DISABLED);
 				prntat(AT_MID(-30), AT_MID(-36), INK(CLR_RED, CLR_WHITE), "    GAME OVER:");
 				switch (gameover) {
 				case 1:
@@ -246,7 +264,7 @@ BYTE cansave;
 				}
 			}
 			if (!cansave)
-				DLItem(1, DS_DISABLED);
+				DLItem(OPT_SAVE, DS_DISABLED);
 			dlgdraw(-1);
 			palette_reset();
 			choice = dlgrun(0L, NULL);
@@ -255,7 +273,7 @@ BYTE cansave;
 				return 1;
 			}
 		} else
-			choice = 2;
+			choice = OPT_LOAD;
 		screen_title("Options");
 		dlgnew();
 		dlgadd(DI_RADIOGRP, 6, DA_VAR, &saveslot,
@@ -268,30 +286,30 @@ BYTE cansave;
 		dlgadd(DI_BUTTON, AT_FAR(-19), AT_MID(-32), "SAVE", DS_EXIT, DA_KEY, '@',
 		    DI_BUTTON, AT_FAR(-19), AT_MID(4), "CANCEL", DS_EXIT, DA_CALL, menuexit_set, DA_KEY, '#', 0);
 		switch (choice) {
-		case 1:
+		case OPT_SAVE:
 			prntat(AT_MID(-22), AT_MID(-30), INK(CLR_RED, CLR_WHITE), " SAVE GAME AS ");
-			DLItem(6, DS_HIDDEN);
+			DLItem(SLT_NOSAVE, DS_HIDDEN);
 			break;
-		case 2:
+		case OPT_LOAD:
 			prntat(AT_MID(-22), AT_MID(-28), INK(CLR_RED, CLR_WHITE), "   LOAD GAME   ");
-			DLItem(7, DA_TEXT, "LOAD");
-			DLItem(6, DS_HIDDEN);
+			DLItem(SLT_OK, DA_TEXT, "LOAD");
+			DLItem(SLT_NOSAVE, DS_HIDDEN);
 			if (gs_mode == GM_NONE)
-				DLItem(8, DS_DISABLED);
+				DLItem(SLT_CANCEL, DS_DISABLED);
 			break;
-		case 3:
+		case OPT_NEW:
 			prntat(AT_MID(-22), AT_MID(-28), INK(CLR_RED, CLR_WHITE), "CREATE NEW GAME");
-			DLItem(7, DA_TEXT, "NEW");
-			DLItem(6, DS_HIDDEN);
+			DLItem(SLT_OK, DA_TEXT, "NEW");
+			DLItem(SLT_NOSAVE, DS_HIDDEN);
 			break;
-		case 4:
+		case OPT_QUIT:
 			prntat(AT_MID(-22), AT_MID(-30), INK(CLR_RED, CLR_WHITE), "  SAVE GAME AS ");
 			if (gameover || !cansave) {
-				dlgeach(1, 5, DS_DISABLED);
-				saveslot = 6;
-				DLItem(6, DS_ON);
+				dlgeach(SLT_GAME1, SLT_GAME5, DS_DISABLED);
+				saveslot = SLT_NOSAVE;
+				DLItem(SLT_NOSAVE, DS_ON);
 			}
-			DLItem(7, DA_TEXT, "QUIT");
+			DLItem(SLT_OK, DA_TEXT, "QUIT");
 			break;
 		}
 		dlgdraw(-1);
@@ -302,28 +320,28 @@ BYTE cansave;
 			dlgrun(0L, NULL);
 			if (!menuexit) {
 				switch (choice) {
-				case 1:
-					save_save_game(saveslot - 1);
+				case OPT_SAVE:
+					save_save_game(saveslot - SLT_GAME1);
 					break;
-				case 2:
+				case OPT_LOAD:
 					flushbridge();
-					save_load_game(saveslot - 1);
+					save_load_game(saveslot - SLT_GAME1);
 					break;
-				case 3:
+				case OPT_NEW:
 					flushbridge();
 					setshow(-1);
 					tw_init(AT_MID(38), AT(4), 2, 38, 1, -1);
 					tw_setcursor(0, 10);
 					if (confirm("Discard Game %d?", saveslot))
-						new_game(saveslot - 1);
+						new_game(saveslot - SLT_GAME1);
 					else
 						done = 0;
 					tw_clear();
 					tw_noop();
 					break;
-				case 4:
-					if (saveslot <= 5)
-						save_save_game(saveslot - 1);
+				case OPT_QUIT:
+					if (saveslot <= SLT_GAME5)
+						save_save_game(saveslot - SLT_GAME1);
 					break;
 				}
 			}
@@ -334,13 +352,13 @@ BYTE cansave;
 	end_code = 0;
 	timer_set_deadline(0, timrd() + t);
 	switch (choice) {
-	case 1:
+	case OPT_SAVE:
 		return 1;
-	case 2:
+	case OPT_LOAD:
 		return 0;
-	case 3:
+	case OPT_NEW:
 		return 0;
-	case 4:
+	case OPT_QUIT:
 		return -1;
 	}
 }

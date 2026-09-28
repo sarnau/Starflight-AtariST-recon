@@ -24,6 +24,13 @@
 #include "colours.h"
 #include "tiles.h"
 
+/* the items of the Messages dialog */
+#define OMI_OPTIONS	0	/* the image button (leave) */
+#define OMI_PREV	1	/* Prev. button (first of the four buttons) */
+#define OMI_REPEAT	2	/* Repeat button */
+#define OMI_NEXT	3	/* Next button */
+#define OMI_EXIT	4	/* Exit button (last of the four buttons) */
+
 extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
 WORD btx_size(), dlgrun();
@@ -62,8 +69,8 @@ WORD n;
 	BYTE key;
 	BYTE more;
 
-	nonew = DLGet(3, 0x10);
-	dlgeach(1, 4, DS_DISABLED);
+	nonew = DLGet(OMI_NEXT, DS_DISABLED);
+	dlgeach(OMI_PREV, OMI_EXIT, DS_DISABLED);
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	if (ops_curmsg < 0 || nonew)
 		tw_rule();
@@ -125,9 +132,9 @@ VOID ops_update_buttons()
 
 	idx = gs_msgnext;
 	flag = ((ops_curmsg < 0 && idx > 0) || ops_find_prev_header(idx) > 0) ? 0 : 1;
-	ops_set_item_disabled(1, flag);
+	ops_set_item_disabled(OMI_PREV, flag);
 	flag = (ops_curmsg < 0) ? 1 : 0;
-	ops_set_item_disabled(2, flag);
+	ops_set_item_disabled(OMI_REPEAT, flag);
 	if (idx < btx_size(8)) {
 		btx_text(8, idx, buf);
 		buf[2] = 0;
@@ -143,8 +150,8 @@ VOID ops_update_buttons()
 			flag = 1;
 	} else
 		flag = 1;
-	ops_set_item_disabled(3, flag);
-	ops_set_item_disabled(4, 0);
+	ops_set_item_disabled(OMI_NEXT, flag);
+	ops_set_item_disabled(OMI_EXIT, 0);
 	if (flag && ops_curmsg >= 0)
 		tw_printf("   *** End of Messages ***\n");
 	tw_reset_line_count();
@@ -170,11 +177,11 @@ WORD ops_messages_screen()
 	    0);
 	ops_curmsg = -1;
 	ops_update_buttons();
-	if (DLGet(3, 0x10))
+	if (DLGet(OMI_NEXT, DS_DISABLED))
 		tw_printf("   There are no new messages.\n");
 	else {
 		setshow(-1);
-		dlgeach(1, 4, DS_DISABLED);
+		dlgeach(OMI_PREV, OMI_EXIT, DS_DISABLED);
 		dlgdraw(0);
 		ops_next_cb();
 	}

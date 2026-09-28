@@ -567,9 +567,9 @@ BYTE mode;
  *
  *   C:04998  cargo_ui_redraw        (re)build the whole list screen: list ends, the visible rows and the highlight, the headings
  *                                   ("Item Volume Cost" / "Value"), the account balance, the buttons     (Ghidra: cargo_ui_redraw)
- *   C:04D56  cargo_ui_draw_buttons  enable and label the Scan / Read / Take / Drop buttons (dialog items 5 and 6) for the
+ *   C:04D56  cargo_ui_draw_buttons  enable and label the Scan / Read / Take / Drop buttons (dialog items CGI_ACTION / CGI_SCAN) for the
  *                                   highlighted record                                                    (cargo_ui_draw_buttons)
- *   C:04ED2  cargo_ui_page          page the list: 1 up, 2 down; scrolls both scan panes                  (cargo_ui_page)
+ *   C:04ED2  cargo_ui_page          page the list: dir = the item, CGI_PGUP / CGI_PGDOWN; scrolls both panes (cargo_ui_page)
  *
  * Evidence of one file: cargo_ui_redraw -> cargo_ui_draw_buttons is `bsr.b`.
  */
@@ -584,7 +584,7 @@ BYTE cargo_show[][10] = {
 	{ 1, 1, 1, 1, 0, 0, 1, 0, 1, 1 }
 };
 
-/* D:1056 1 bytes - initial 0; if set the two pad dialog items 1..2 are disabled in the cargo screens */
+/* D:1056 1 bytes - initial 0; if set the two scroll dialog items CGI_PGUP..CGI_PGDOWN are disabled in the cargo screens */
 BYTE cargo_onepage = 0;
 
 /* D:1057 1 bytes - cargo screen layout flag: -1 transfer screen / 0 trade depot (initial 0) */
@@ -688,9 +688,9 @@ VOID cargo_ui_redraw()
 	if (!cargo_dlgmode) {
 		trade_show_balance();
 		if (cargo_rowkind[2] == 2)
-			DLItem(5, DC_DISABLED);
+			DLItem(CGI_ACTION, DC_DISABLED);
 		else
-			DLItem(5, DS_DISABLED);
+			DLItem(CGI_ACTION, DS_DISABLED);
 	} else
 		cargo_ui_draw_buttons();
 }
@@ -699,51 +699,51 @@ VOID cargo_ui_draw_buttons()
 {
 	cargo_set_cursor(cargo_pcur[2]);
 	if (cargo_rowkind[2] != 2) {
-		DLItem(6, DS_DISABLED);
-		DLItem(5, DS_DISABLED);
+		DLItem(CGI_SCAN, DS_DISABLED);
+		DLItem(CGI_ACTION, DS_DISABLED);
 		return;
 	}
-	DLItem(5, DC_DISABLED);
+	DLItem(CGI_ACTION, DC_DISABLED);
 	switch (cargo_cur_type()) {
 	case OBJ_ARTIFACT:
 	case OBJ_CREATURE:
 	case OBJ_SPECIMEN:
-		DLItem(6, DA_TEXT, "Scan");
-		DLItem(6, DA_KEY, 's');
+		DLItem(CGI_SCAN, DA_TEXT, "Scan");
+		DLItem(CGI_SCAN, DA_KEY, 's');
 		break;
 	case OBJ_MESSAGE:
 	case OBJ_BIODATA:
-		DLItem(6, DA_TEXT, "Read");
-		DLItem(6, DA_KEY, 'r');
+		DLItem(CGI_SCAN, DA_TEXT, "Read");
+		DLItem(CGI_SCAN, DA_KEY, 'r');
 		break;
 	}
 	if (cargo_action == CA_DEBRIS || cargo_action == CA_GROUND) {
 		if (!cargo_panelist[2]) {
-			DLItem(5, DA_TEXT, "Take");
-			DLItem(5, DA_KEY, 't');
+			DLItem(CGI_ACTION, DA_TEXT, "Take");
+			DLItem(CGI_ACTION, DA_KEY, 't');
 		} else {
-			DLItem(5, DA_TEXT, "Drop");
-			DLItem(5, DA_KEY, 'd');
+			DLItem(CGI_ACTION, DA_TEXT, "Drop");
+			DLItem(CGI_ACTION, DA_KEY, 'd');
 		}
 	}
 	if (cargo_cur_type() >= 3 || (cargo_cur_type() == OBJ_ARTIFACT && game_state_bit_test(GS_ANALYSED, cargo_cur_item())))
-		DLItem(6, DC_DISABLED);
+		DLItem(CGI_SCAN, DC_DISABLED);
 	else
-		DLItem(6, DS_DISABLED);
+		DLItem(CGI_SCAN, DS_DISABLED);
 }
 
 VOID cargo_ui_page(dir)
 BYTE dir;
 {
 	cargo_ui_unhilite();
-	if (dir == 2) {
+	if (dir == CGI_PGDOWN) {
 		cargo_ui_scroll_button(HALVES(4), 0);
 		cargo_ui_scroll_button(HALVES(4), 1);
 		cargo_scroll++;
 		if (cargo_scroll > cargo_nrows)
 			cargo_scroll = 0;
 	}
-	if (dir == 1) {
+	if (dir == CGI_PGUP) {
 		cargo_ui_scroll_button(HALVES(-4), 0);
 		cargo_ui_scroll_button(HALVES(-4), 1);
 		cargo_scroll--;
@@ -755,9 +755,9 @@ BYTE dir;
 	cargo_panelist[2] = cargo_panelist[0];
 	if (!cargo_dlgmode) {
 		if (cargo_rowkind[2] == 2)
-			DLItem(5, DC_DISABLED);
+			DLItem(CGI_ACTION, DC_DISABLED);
 		else
-			DLItem(5, DS_DISABLED);
+			DLItem(CGI_ACTION, DS_DISABLED);
 	} else
 		cargo_ui_draw_buttons();
 }
@@ -768,7 +768,7 @@ BYTE dir;
  *
  * Original: STARFLT.AGO hunk 0, C:0x4F84..0x518A.
  *
- *   C:04F84  cargo_ui_click        cargo_ui_click(dbl): move the highlight to the row under the mouse (dbl = 0: keep the row), redraw
+ *   C:04F84  cargo_ui_click        cargo_ui_click(dbl): move the highlight to the row under the mouse (dbl = 0: keep the row; the dialog passes CGI_LIST), redraw
  *                                  the rows and buttons; a second click on the same row runs the mode's action: 0/4/5 cargo_ui_action,
  *                                  1 trade_buy, 2 trade_sell, 3 trade_scan_artifact                     (Ghidra: cargo_ui_click)
  *   C:050EE  cargo_tv_has_biodata  inventory 2 already holds Bio_Data (type 8) of the current item; restores the cursor in inventory 3
@@ -802,9 +802,9 @@ BYTE dbl;
 	cargo_ui_draw_row(0, 2, 2);
 	if (!cargo_dlgmode) {
 		if (cargo_rowkind[2] == 2)
-			DLItem(5, DC_DISABLED);
+			DLItem(CGI_ACTION, DC_DISABLED);
 		else
-			DLItem(5, DS_DISABLED);
+			DLItem(CGI_ACTION, DS_DISABLED);
 	} else
 		cargo_ui_draw_buttons();
 	if (dbl && oldrow == cargo_hilrow) {
@@ -884,9 +884,9 @@ VOID cargo_ui_read_item()
 		return;
 	if (cargo_cur_type() == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
 		return;
-	dlgeach(0, 5, DS_DISABLED);
+	dlgeach(CGI_EXIT, CGI_ACTION, DS_DISABLED);
 	if (cargo_dlgmode)
-		DLItem(6, DS_DISABLED);
+		DLItem(CGI_SCAN, DS_DISABLED);
 	dlgdraw(-1);
 	txtpos(cargo_top, cargo_left);
 	cargo_ui_draw_row(1, 2, 2);
@@ -979,9 +979,9 @@ VOID cargo_ui_read_item()
 		break;
 	}
 	kbwait();
-	dlgeach(0, 5, DC_DISABLED);
+	dlgeach(CGI_EXIT, CGI_ACTION, DC_DISABLED);
 	if (cargo_dlgmode)
-		DLItem(6, DC_DISABLED);
+		DLItem(CGI_SCAN, DC_DISABLED);
 	dlgdraw(-1);
 	cargo_ui_redraw();
 }
@@ -1009,9 +1009,9 @@ BYTE inpanel, ask_all;
 	LONG avail;
 	BYTE buf[9];
 
-	dlgeach(0, 5, DS_DISABLED);
+	dlgeach(CGI_EXIT, CGI_ACTION, DS_DISABLED);
 	if (inpanel)
-		DLItem(6, DS_DISABLED);
+		DLItem(CGI_SCAN, DS_DISABLED);
 	dlgdraw(-1);
 	if (inpanel) {
 		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
@@ -1049,9 +1049,9 @@ BYTE inpanel, ask_all;
 		msgclose();
 	else
 		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), CLR_WHITE);
-	dlgeach(0, 5, DC_DISABLED);
+	dlgeach(CGI_EXIT, CGI_ACTION, DC_DISABLED);
 	if (inpanel)
-		DLItem(6, DC_DISABLED);
+		DLItem(CGI_SCAN, DC_DISABLED);
 	dlgdraw(-1);
 	return vol;
 }

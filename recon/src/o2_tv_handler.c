@@ -10,8 +10,10 @@
  *                         changes; -3 opens the Options menu (menu_options), -4 the cargo screen, 2 leaves.  Returns the exit
  *                         code D:A13A.                                                                 (Ghidra: tv_handler)
  *
- * dlgadd(tag, ...) lists: tag 1 button, 4 check box, 5 area, 3 radio; then item-specific tags: 0x25 image, 0x27 text, 0x22
- * call, 0x20 key, 0x14 / 0x16 / 0x11 flag bits, 0x29 cursor, 0x23 variable (see dlglist.c).  The address D:0BE4 is the overlay
+ * The dlgadd() lists (see dlglist.c) add the items 0..22 in the order of the TVI_* names of o2_tv.c: TVI_OPTIONS, TVI_EMBARK,
+ * TVI_ZOOM_OUT, TVI_ICON_KEY, TVI_ZOOM_IN, the pad areas TVI_PAD_NE .. TVI_PAD_CENTRE (DA_CURSOR: their mouse pointer tiles),
+ * TVI_LOOK, TVI_SCAN, TVI_CARGO, TVI_WEAPON, the radio group TVI_WEAPONS with TVI_LASER and TVI_STUNNER, TVI_CRUISE and
+ * TVI_PICKUP.  The address D:0BE4 is the overlay
  * entry stub of tv_autopickup_toggle (the call-back of the last check box; its code is in another module), declared as data here
  * because the verifier stubs a declared function as a code symbol.
  */
@@ -83,16 +85,16 @@ BYTE land;
 		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_KEY), DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, '?',
 		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_IN), DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, '<',
 		    0);
-		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, 6,
-		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, 7,
-		    DI_AREA, AT(42), AT(50), 0x18, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_KP3, DA_CURSOR, 8,
-		    DI_AREA, AT(42), AT(32), 0x18, 0x12, DA_CALL, tv_direction_command, DA_KEY, K_DOWN, DA_CURSOR, 9,
-		    DI_AREA, AT(42), AT(4), 0x18, 0x1c, DA_CALL, tv_direction_command, DA_KEY, K_KP1, DA_CURSOR, 10,
+		dlgadd(DI_AREA, AT(6), AT(50), 22, 26, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, 6,
+		    DI_AREA, AT(28), AT(50), 14, 26, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, 7,
+		    DI_AREA, AT(42), AT(50), 24, 26, DA_CALL, tv_direction_command, DA_KEY, K_KP3, DA_CURSOR, 8,
+		    DI_AREA, AT(42), AT(32), 24, 18, DA_CALL, tv_direction_command, DA_KEY, K_DOWN, DA_CURSOR, 9,
+		    DI_AREA, AT(42), AT(4), 24, 28, DA_CALL, tv_direction_command, DA_KEY, K_KP1, DA_CURSOR, 10,
 		    0);
-		dlgadd(DI_AREA, AT(28), AT(4), 0xe, 0x1c, DA_CALL, tv_direction_command, DA_KEY, K_LEFT, DA_CURSOR, 11,
-		    DI_AREA, AT(6), AT(4), 0x16, 0x1c, DA_CALL, tv_direction_command, DA_KEY, K_KP7, DA_CURSOR, 12,
-		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, tv_direction_command, DA_KEY, K_UP, DA_CURSOR, 13,
-		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, tv_direction_command, DA_KEY, K_KP5, DA_CURSOR, 5,
+		dlgadd(DI_AREA, AT(28), AT(4), 14, 28, DA_CALL, tv_direction_command, DA_KEY, K_LEFT, DA_CURSOR, 11,
+		    DI_AREA, AT(6), AT(4), 22, 28, DA_CALL, tv_direction_command, DA_KEY, K_KP7, DA_CURSOR, 12,
+		    DI_AREA, AT(6), AT(32), 22, 18, DA_CALL, tv_direction_command, DA_KEY, K_UP, DA_CURSOR, 13,
+		    DI_AREA, AT(28), AT(32), 14, 18, DA_CALL, tv_direction_command, DA_KEY, K_KP5, DA_CURSOR, 5,
 		    0);
 		dlgadd(DI_BUTTON, AT_FAR(-6), AT_MID(-72), "Look", DA_CALL, tv_look_mode_enter, DS_EXIT, DA_KEY, 'l',
 		    DI_BUTTON, AT_FAR(-6), AT_MID(-32), "Scan", DA_CALL, tv_scan_mode_enter, DS_EXIT, DA_KEY, 's',

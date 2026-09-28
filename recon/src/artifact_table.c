@@ -21,26 +21,26 @@
 extern struct artrec *artifact_iter;	/* D:92CC */
 
 
-VOID artifact_table_add(kind, x, y, sub, d, e, f, g)
-WORD kind, x, y, sub, d, e, f, g;
+VOID artifact_table_add(kind, x, y, sub, obj_y, flags, type, obj_kind)
+WORD kind, x, y, sub, obj_y, flags, type, obj_kind;
 {
-	register BYTE *p, *end;
+	register struct artrec *p, *end;
 
-	p = (BYTE *) (gsdata + GS_ARTIFACTS);
-	end = (BYTE *) (gsdata + GS_ARTIFACTS_END);
-	while (*p && p < end)
-		p += 8;
+	p = (struct artrec *) (gsdata + GS_ARTIFACTS);
+	end = (struct artrec *) (gsdata + GS_ARTIFACTS_END);
+	while (p->ar_kind && p < end)
+		p++;
 	if (p < end) {
-		p[0] = kind;
-		p[1] = x;
-		p[2] = y;
-		p[3] = sub;
-		p[4] = d;
+		p->ar_kind = kind;
+		p->ar_x = x;
+		p->ar_y = y;
+		p->ar_sub = sub;
+		p->ar_obj_y = obj_y;
 		if (sub & 0x100)
-			e += 0x40;
-		p[5] = e;
-		p[6] = f;
-		p[7] = g;
+			flags += 0x40;
+		p->ar_flags = flags;
+		p->ar_type = type;
+		p->ar_obj_kind = obj_kind;
 	}
 }
 

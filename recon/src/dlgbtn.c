@@ -17,12 +17,6 @@
 #include "txt.h"
 #include "coords.h"
 
-/* the toolkit's uninitialized data, in the image's order (D:9706..9A0E); used by dlglist.c */
-extern struct dlgitem dlgitems[NDLGITEM];	/* D:9706 */
-extern WORD ndlg;				/* D:9A06 */
-extern BYTE dlglive;				/* D:9A08 */
-extern BYTE dlgdrwn;				/* D:9A09 */
-extern LONG btntime;				/* D:9A0A  auto-repeat deadline of a held button */
 
 WORD dlgbtn(item, action, y, x)
 struct dlgitem *item;

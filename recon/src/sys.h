@@ -9,6 +9,9 @@
 /* functions (moved here from the declarations repeated in the C sources) */
 /* ctype.c */
 extern WORD isalpha(), isdigit(), tolower(), toupper();
+#ifndef CTYPE_C
+extern WORD stricmp();		/* defined BYTE (ctype.c); its callers use it as a WORD */
+#endif
 /* doprnt.c */
 extern VOID doprnt();
 /* fileio.c */
@@ -62,5 +65,11 @@ extern VOID a4enter(), a4leave();
 /* mem.c */
 extern BYTE *grpaddr[17];
 extern BYTE grpslot[16];
+
+/* the group table (mem.c, grpkill.c) and the random seed (sysinit.c, rand2.c) */
+extern BYTE grpname[16][14];		/* D:95F6 */
+extern BYTE grplru[16];			/* D:96E6 */
+extern WORD grpnum;			/* D:96F6 */
+extern LONG rseed;			/* D:C380 */
 
 #endif

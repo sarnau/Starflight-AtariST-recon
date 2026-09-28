@@ -17,9 +17,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE tmform[4];
-extern BYTE tmmask[256];
-extern BYTE tmplane[4][64];
 
 VOID newpal();
 

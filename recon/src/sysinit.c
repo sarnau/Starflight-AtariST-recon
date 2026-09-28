@@ -128,7 +128,6 @@ WORD n;
  */
 LONG Random();
 
-extern LONG rseed;
 extern WORD txtclr;
 extern WORD txtx;
 extern WORD txty;

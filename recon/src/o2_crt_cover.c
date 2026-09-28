@@ -8,9 +8,9 @@
  *                                        " snail-like", " bear-like" ...      (Ghidra: creature_pick_animal_covering)
  */
 #include "sf.h"
+#include "sys.h"
 #include "creature.h"
 
-WORD stricmp();
 
 BYTE *creature_pick_animal_likeness(s, n)
 struct species *s;

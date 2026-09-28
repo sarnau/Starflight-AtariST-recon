@@ -20,7 +20,6 @@
 #include "gs.h"
 
 extern BYTE paltab[];		/* D:2A66 */
-extern BYTE *palrow;			/* D:9330 */
 
 BYTE pg_mineral_density();
 WORD pg_kind_mass();

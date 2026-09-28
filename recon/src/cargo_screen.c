@@ -38,7 +38,6 @@ extern VOID cargo_ui_read_item(), cargo_ui_page();
 extern VOID cargo_ui_set_mode();
 extern VOID cargo_ui_layout_depot(), cargo_ui_layout_columns(), cargo_ui_layout_transfer();
 extern VOID trade_msg_insufficient_funds();
-extern WORD dlgrun();
 extern VOID debrisfrom();
 
 VOID artifact_set_egg_armed(v)

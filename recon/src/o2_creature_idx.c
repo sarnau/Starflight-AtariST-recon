@@ -13,11 +13,11 @@
  * kind_index calls niche_is_plant of the creature description module (o2_cg_body.c).
  */
 #include "sf.h"
+#include "sys.h"
 #include "creature.h"
 #include "txt.h"
 #include "gs.h"
 
-WORD stricmp();
 
 WORD creature_shape_to_index(s)
 BYTE *s;

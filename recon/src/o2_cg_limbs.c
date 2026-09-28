@@ -13,7 +13,6 @@
 #include "creature.h"
 #include "sys.h"
 
-extern WORD stricmp();
 extern VOID roll_flyer();
 
 VOID pick_flight_organ(sp)

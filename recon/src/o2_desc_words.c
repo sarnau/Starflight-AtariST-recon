@@ -20,7 +20,6 @@
 #include "sf.h"
 #include "sys.h"
 
-WORD stricmp();
 
 BYTE creature_weapon_uncounted(w)
 BYTE *w;

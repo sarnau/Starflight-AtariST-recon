@@ -33,7 +33,7 @@
 
 extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
-WORD btx_size(), dlgrun();
+WORD btx_size();
 VOID tw_rule();
 
 WORD ops_find_prev_header();

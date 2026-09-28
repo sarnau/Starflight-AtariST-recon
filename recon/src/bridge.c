@@ -2244,7 +2244,6 @@ WORD prev;
  * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see analysis/30-game-architecture.md.
  * Strings are compiled into the data hunk (cflags +S).
  */
-extern WORD dlgrun();
 extern VOID bridge_set_from_surface(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
 extern WORD bridge_idle_cb();
 extern VOID bridge_pad_center();

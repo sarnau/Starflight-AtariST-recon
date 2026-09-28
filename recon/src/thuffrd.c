@@ -18,7 +18,7 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE *dbbase, *tdtable;
+extern BYTE *dbbase;
 
 VOID Tconv(), unhuff();
 

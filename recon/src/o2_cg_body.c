@@ -14,7 +14,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern WORD stricmp();
 
 BYTE niche_is_plant(niche)
 BYTE niche;

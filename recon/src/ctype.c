@@ -16,6 +16,7 @@
  *   C:1C0FC  stricmp    case-insensitive equality, true if equal   (lib_stricmp, 152 callers)
  *   C:1C160  strigt     case-insensitive a > b -> -1, else 0       (lib_strigt, dead)
  */
+#define CTYPE_C				/* sys.h: no WORD declaration of stricmp here */
 #include "sf.h"
 #include "sys.h"
 

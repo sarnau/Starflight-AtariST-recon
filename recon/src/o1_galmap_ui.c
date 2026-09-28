@@ -33,7 +33,6 @@
 #define GMI_RIGHT	4	/* scroll area K_RIGHT (right half) */
 #define GMI_DONE	5	/* the Done image button */
 
-extern WORD dlgrun();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
 extern WORD hyper_map_click_cb();
 extern BYTE hyper_map_in_bounds();

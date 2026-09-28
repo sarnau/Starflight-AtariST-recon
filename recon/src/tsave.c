@@ -19,7 +19,6 @@
 #include "txt.h"
 #include "gfx.h"
 
-extern WORD tsavgrp;
 
 
 WORD Twrite(fd)

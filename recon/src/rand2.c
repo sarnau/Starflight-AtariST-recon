@@ -10,7 +10,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern LONG rseed;
 
 extern LONG rseed2;
 

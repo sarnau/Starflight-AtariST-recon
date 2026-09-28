@@ -20,7 +20,6 @@
 #include "colours.h"
 #include "tiles.h"
 
-WORD dlgrun();
 VOID pers_clear_buttons();
 VOID pers_init_new_crew();
 VOID pers_update_train_buttons(), pers_train_once(), pers_train_fully();

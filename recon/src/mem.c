@@ -32,13 +32,9 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE grpname[16][14];
-extern BYTE grplru[16];
-extern WORD grpnum;
 extern BYTE *grpend;
 
 VOID getfilename();
-WORD stricmp();
 BYTE grppurg();
 
 LONG lmin(a, b)

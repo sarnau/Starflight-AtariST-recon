@@ -38,7 +38,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-WORD stricmp();
 
 char *cg_sizeword[] = {
 	" tiny", " small", " big", " large", " very large", " huge", " massive", " humongous", " gargantuan"
@@ -210,7 +209,6 @@ struct species *sp;
 		sp->sp_icon = creature_icon_animal(sp);
 }
 
-WORD stricmp();
 BYTE creature_is_colour_word();
 
 BYTE creature_is_colour_word(s)

@@ -21,7 +21,6 @@
 #define TRD_SCAN	3	/* Scan button (Artifact Analysis) */
 #define TRD_OPTIONS	4	/* the image button (leave) */
 
-WORD dlgrun();
 BYTE trade_depot_screen();
 
 WORD trade_starport_screen()

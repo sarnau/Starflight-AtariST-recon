@@ -184,4 +184,6 @@ extern BYTE viewmode;		/* D:C37E  view/zoom mode */
 /* v limited to lo..hi (the landing view, o1_land.c / o1_land.c) */
 #define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
 
+extern BYTE *palrow;			/* D:9330 the terrain palette row (plnpal.c, plncache.c) */
+
 #endif

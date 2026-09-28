@@ -35,7 +35,6 @@
 #define CRW_PREV	10	/* Previous record area */
 #define CRW_OPTIONS	11	/* the image button (leave) */
 
-WORD dlgrun();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();
 
 VOID crew_show_assignments()

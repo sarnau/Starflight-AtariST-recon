@@ -160,9 +160,6 @@ BYTE msgbeepf = -1;
 BYTE msg_pad = 0;
 
 extern WORD msggrp;
-extern WORD msgy[5];
-extern WORD msgx[5];
-extern WORD msgclr[5];
 extern BYTE msgbeepf;
 extern WORD msgtile;
 

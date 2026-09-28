@@ -893,6 +893,24 @@ Other literals in the same code were named too:
 Mouse pointer tiles (`DA_CURSOR`) keep their numbers. Checks: every module's assembly is identical, the relink is
 IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
 
+**Duplicate declarations removed (done).** Ten `extern`s in `.c` files repeated what a header they include already
+declares: `msgx` / `msgy` / `msgclr`, `comm_distress_call`, `comm_reset_state`, `cur_planet_num`, `cur_planet_orbit`,
+`curplanet_rec`, `curstar_rec`, `scrpal`, and four functions in plncache.c. They are gone.
+
+The names that several `.c` files declared themselves now have one declaration in the fitting header:
+- dlgitem.h: `dlgitems`, `ndlg`, `dlglive`, `dlgdrwn`, `btntime`, `dlgrun`;
+- sys.h: `grpname`, `grplru`, `grpnum`, `rseed`, `stricmp`;
+- gfx.h: `tsavgrp`, `tdtable`, `tmform`, `tmmask`, `tmplane`;
+- planet.h: `palrow`.
+
+Two declarations keep the types of the original compile:
+- `stricmp` is defined `BYTE` in ctype.c, but every caller reads it as a `WORD`. sys.h declares it `WORD` except in
+  ctype.c (`CTYPE_C`).
+- main.c reads `dlgrun`'s result as a `LONG`. dlgitem.h's `WORD` declaration is skipped there (`DLGRUN_LONG`).
+
+No name is declared in more than one `.c` file any more. Checks: 177 modules are identical and 27 differ only in the
+order of their `public` directives; the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

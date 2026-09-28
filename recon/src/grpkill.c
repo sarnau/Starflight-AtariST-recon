@@ -15,9 +15,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern BYTE grpname[16][14];
-extern BYTE grplru[16];
-extern WORD grpnum;
 
 
 VOID lmove(src, dst, len)

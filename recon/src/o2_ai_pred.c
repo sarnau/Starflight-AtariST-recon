@@ -24,7 +24,6 @@
 BYTE tvshot_ai = 0;			/* D:80E2 a shot was fired */
 BYTE tvlaser = 0;			/* D:80E3 it was the laser (else the stunner) */
 
-WORD stricmp();
 
 WORD creature_species_count_get()
 {

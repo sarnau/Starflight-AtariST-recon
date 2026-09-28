@@ -32,11 +32,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern struct dlgitem dlgitems[];
-extern WORD ndlg;
-extern BYTE dlglive;
-extern BYTE dlgdrwn;
-extern LONG btntime;
 
 extern VOID mspos();
 

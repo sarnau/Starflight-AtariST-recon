@@ -16,7 +16,6 @@
 #include "creature.h"
 #include "sys.h"
 
-WORD stricmp();
 
 BYTE *creature_pick_plant_body(sp)
 struct species *sp;

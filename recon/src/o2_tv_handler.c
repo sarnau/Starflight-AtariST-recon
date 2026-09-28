@@ -34,7 +34,6 @@ extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
 VOID loadblock();
 VOID sys_set_planet_palette(), cargo_screen(), planet_scan_init();
-WORD dlgrun();
 VOID tv_activate(), cargo_take_egg_and_device_to_tv(), tv_select_default_weapon(), tv_enter_mode();
 VOID tv_zoom_in();
 VOID tv_zoom_out();

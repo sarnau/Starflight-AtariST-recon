@@ -104,6 +104,9 @@ extern WORD dlgradg();
 /* dlglist.c */
 extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach();
 extern WORD dlghit(), DLGet();
+#ifndef DLGRUN_LONG
+extern WORD dlgrun();		/* main.c reads its result as a LONG (DLGRUN_LONG) */
+#endif
 /* dlgproc.c */
 extern WORD dlgproc();
 /* dlgradio.c */
@@ -112,6 +115,11 @@ extern WORD dlgradio();
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */
 extern struct dlgitem *dlgbase;
+extern struct dlgitem dlgitems[NDLGITEM];	/* D:9706 the items */
+extern WORD ndlg;			/* D:9A06 their number */
+extern BYTE dlglive;			/* D:9A08 */
+extern BYTE dlgdrwn;			/* D:9A09 */
+extern LONG btntime;			/* D:9A0A auto-repeat deadline of a held button */
 extern WORD (*dlgtype[])();
 
 #endif

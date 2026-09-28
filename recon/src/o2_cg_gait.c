@@ -15,7 +15,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-extern WORD stricmp();
 
 VOID pick_gait(sp, grav)
 struct species *sp;

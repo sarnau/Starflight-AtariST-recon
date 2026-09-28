@@ -25,7 +25,6 @@ BYTE scrinit_pad = 0;
 /* D:2F9E 32 bytes */
 WORD scrpal[16] = { 0, 1911, 305, 83, 865, 6, 839, 1792, 1856, 1889, 819, 1365, 801, 1330, 1285, 1603 };
 
-extern WORD scrpal[16];
 
 VOID scrinit()
 {

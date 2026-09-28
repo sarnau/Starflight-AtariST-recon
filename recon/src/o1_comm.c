@@ -457,7 +457,7 @@ VOID comm_end_if_comm_off()
  */
 extern BYTE comm_just_hailed;
 extern BYTE comm_link_ended();
-extern WORD comm_hail(), comm_distress_call(), comm_send_hail(), comm_talk_menu_select(), comm_end();
+extern WORD comm_hail(), comm_send_hail(), comm_talk_menu_select(), comm_end();
 extern VOID comm_script_poll(), comm_player_topic(), comm_player_answer();
 
 BYTE sub_mood[] = { MOOD_FRIENDLY, MOOD_HOSTILE, MOOD_OBSEQUIOUS };
@@ -913,7 +913,7 @@ BYTE comm_can_leave()
  *   8408  comm_finish   'finicomm': the alien race's attitude in the game state = half the change of this session, ... ;
  *                       free the phrase texts, the comm memory, reset the state
  */
-extern VOID comm_free_text(), comm_reset_state();
+extern VOID comm_free_text();
 
 VOID comm_finish()
 {

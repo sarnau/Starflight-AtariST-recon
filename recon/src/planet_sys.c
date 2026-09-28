@@ -337,11 +337,6 @@ WORD planet_get_map_seed()
  *            record matches the galaxy coordinates (D:A730/A731), then the planet list of the star until the orbit (D:AD25)
  *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)     (Ghidra: sys_locate_current_star)
  */
-extern WORD cur_planet_num;	/* D:A1B0 */
-extern WORD cur_planet_orbit;	/* D:A1B2 */
-extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
-extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
-
 
 VOID sys_locate_current_star()
 {

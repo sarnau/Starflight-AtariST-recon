@@ -26,7 +26,6 @@
 #define SCF_EXIT	4	/* Exit button */
 #define SCF_OPTIONS	5	/* the image button (leave) */
 
-WORD dlgrun();
 LONG ship_repair_cost();
 VOID ship_parts_dialog(), ship_show_repairs();
 

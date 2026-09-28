@@ -144,4 +144,11 @@ extern WORD scrpal[];
 extern WORD scrrez;
 extern BYTE scrshow;
 
+/* the tile library's work areas (tlib.c, tmouse.c, tsave.c, thuffrd.c) */
+extern WORD tsavgrp;			/* D:93A2 */
+extern BYTE *tdtable;			/* D:93A4 */
+extern BYTE tmform[4];			/* D:93AE */
+extern BYTE tmmask[256];		/* D:93B2 */
+extern BYTE tmplane[4][64];		/* D:94B2 */
+
 #endif

@@ -2,6 +2,7 @@
  * main.c - one source file of the original (one object: the calls between its parts are short branches,
  * its data one block).  Its parts, in address order: main, menu, uiutil, gametime, arena.
  */
+#define DLGRUN_LONG			/* dlgitem.h: this file declares dlgrun LONG, as the original did */
 #include "sf.h"
 #include "gs.h"
 #include "cargo.h"

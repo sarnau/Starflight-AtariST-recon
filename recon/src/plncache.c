@@ -101,7 +101,6 @@ WORD py, px, slot, seed;
  *   C:10ADA  curidle    (planet_cursor_idle_timer)         true once every 0x24 ticks
  * The colour index of drawmap is the elevation macro (e - 0x6a) / 20 clamped to 0..7 expanded in place.
  */
-extern BYTE *palrow;		/* D:9330 */
 extern LONG curtime;			/* D:9338 */
 
 VOID frame_v();
@@ -244,8 +243,7 @@ BYTE acrespread[8] = { 34, 20, 13, 9, 6, 6, 6, 0 };
 extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
 extern WORD newx, newy;		/* D:2A5A, D:2A5C */
 
-VOID curcross(), curbox(), curmouse(), planet_artifact_flash(), ship_set_map_pos(), tv_set_pos();
-BYTE curidle();
+VOID curcross(), curbox(), curmouse();
 
 VOID cursel(ppy, ppx)
 WORD *ppy, *ppx;

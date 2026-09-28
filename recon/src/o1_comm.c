@@ -466,7 +466,7 @@ WORD comm_poll(kclass, psub)
 WORD kclass;
 WORD *psub;
 {
-	WORD sub, r, oldc364;
+	WORD sub, r, unanswered0;
 
 	sub = *psub;
 	r = -1;
@@ -476,7 +476,7 @@ WORD *psub;
 			return MENU_CREW;
 		return -1;
 	}
-	oldc364 = comm_unanswered_calls;
+	unanswered0 = comm_unanswered_calls;
 	if (sub < 0 && !comm_awaiting_posture && comm_state != CS_WAIT) {
 		cm_update();
 		if (comm_get_ended()) {
@@ -508,7 +508,7 @@ WORD *psub;
 		}
 		if (sub >= 0)
 			comm_end_if_comm_off();
-		else if (!oldc364 && comm_unanswered_calls) {
+		else if (!unanswered0 && comm_unanswered_calls) {
 			if (comm_link_active())
 				r = MENU_TALK;
 			else

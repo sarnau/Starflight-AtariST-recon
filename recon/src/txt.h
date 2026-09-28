@@ -62,4 +62,12 @@ extern WORD winy;
 #define K_DELETE	0x10a
 #define K_F1		0x110
 
+/* the control keys keyget() passes on as ASCII */
+#define K_BACKSPACE	8
+#define K_TAB		9
+#define K_LINEFEED	10
+#define K_RETURN	13
+#define K_ESC		27
+#define K_CTRL(c)	((c) & 0x1f)	/* Ctrl + a letter: K_CTRL('S') */
+
 #endif

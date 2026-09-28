@@ -68,7 +68,7 @@ BYTE seltarget()
 		key = keyget();
 	else
 		key = 0;
-	while (!mouschk(7, &my, &mx) && key != 13) {
+	while (!mouschk(7, &my, &mx) && key != K_RETURN) {
 		unscale(AT(36), AT(40), my, mx, &my, &mx);
 		best = 10;
 		for (i = 1; i <= nalien; i++) {

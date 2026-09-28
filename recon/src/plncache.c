@@ -269,26 +269,26 @@ WORD *ppy, *ppx;
 			break;
 		if (kbd_stat()) {
 			switch (key = keyget()) {
-			case 0x102:
+			case K_RIGHT:
 				kbdx++;
 				break;
-			case 0x106:
+			case K_LEFT:
 				kbdx--;
 				break;
-			case 0x108:
+			case K_UP:
 				kbdy--;
 				break;
-			case 0x104:
+			case K_DOWN:
 				kbdy++;
 				break;
-			case 13:
+			case K_RETURN:
 				break;
 			default:
 				bonk();
 				break;
 			}
 		}
-		if (key == 13)
+		if (key == K_RETURN)
 			break;
 		curmouse(&a, &b);
 		if (a == pa && b == pb) {

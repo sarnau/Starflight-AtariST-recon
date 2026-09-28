@@ -90,13 +90,13 @@ BYTE flag;
 		prntat(y0 + 0x3a, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
 		prntat(y0 + 0x3a, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
 		if (flag)
-			DLItem(1, 0x10);
+			DLItem(1, DS_DISABLED);
 		if (game_state_get_long(GS_CREDITS) >= 300) {
 			k = 0x31;
 			do {
 				if (gsdata[k + off] < pers_skill_cap(race, k - CREW_SCIENCE)) {
 					if (flag && DLGet(1, 0x10)) {
-						DLItem(1, 0x18);
+						DLItem(1, DC_DISABLED);
 						skillok[0] = k - 0x30;
 					}
 					skillok[k - 0x30] = 0;
@@ -106,6 +106,6 @@ BYTE flag;
 			} while (k <= 0x35);
 		}
 		if (flag)
-			DLItem(1, 1);
+			DLItem(1, DM_DRAW);
 	}
 }

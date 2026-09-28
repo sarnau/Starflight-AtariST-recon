@@ -59,14 +59,14 @@ WORD max, xoff;
 			bonk();
 		if (kbd_stat()) {
 			switch (key = keyget()) {
-			case 27:
+			case K_ESC:
 			case '`':
 				moudraw();
 				ret = 0;
 				run = 0;
 				break;
-			case 10:
-			case 13:
+			case K_LINEFEED:
+			case K_RETURN:
 				if (first) {
 					n = strlen(buf);
 					first = 0;
@@ -78,8 +78,8 @@ WORD max, xoff;
 				} else
 					bonk();
 				break;
-			case 8:
-			case 0x106:
+			case K_BACKSPACE:
+			case K_LEFT:
 				if (first) {
 					prntat(msgy[msgdepth], x0 - 2, msgclr[msgdepth], "%* ", strlen(buf) + 1);
 					*p = 0;
@@ -94,7 +94,7 @@ WORD max, xoff;
 				}
 				break;
 			default:
-				if (key < 0x20 || key > 0x7e || n >= max)
+				if (key < ' ' || key > '~' || n >= max)
 					bonk();
 				else {
 					if (first) {

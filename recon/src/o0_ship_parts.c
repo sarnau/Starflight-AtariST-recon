@@ -73,7 +73,7 @@ WORD item;
 			ok = (gs_pods && cargo_free_ship_hold() >= 500) ? 1 : 0;
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, ok ? "500" : "   ");
 		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), CLR_WHITE);
-		DLItem(9, 0x10);
+		DLItem(9, DS_DISABLED);
 	} else {
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, "   ");
 		part -= 2;
@@ -83,13 +83,13 @@ WORD item;
 				price = partprice[part][k];
 				if (gsdata[part + part + 4] == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {
 					ok = -1;
-					DLItem(k + 10, 0x18);
+					DLItem(k + 10, DC_DISABLED);
 					if (k == 0)
-						DLItem(k + 10, 4);
+						DLItem(k + 10, DM_RUN);
 				} else
-					DLItem(k + 10, 0x10);
+					DLItem(k + 10, DS_DISABLED);
 			} else {
-				DLItem(9, 0x10);
+				DLItem(9, DS_DISABLED);
 				if (gsdata[part + part + 4] == k + 1) {
 					price = (LONG) partprice[part][k] * gsdata[part + part + 5] / 105;
 					ok = -1;

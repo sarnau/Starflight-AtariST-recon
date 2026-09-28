@@ -62,7 +62,7 @@ WORD n;
 	BYTE more;
 
 	held = DLGet(3, 0x10);
-	dlgeach(1, 4, 0x10);
+	dlgeach(1, 4, DS_DISABLED);
 	Tmouse(TG_ALWAYS, 3);
 	if (ops_curmsg < 0 || held)
 		tw_rule();
@@ -173,7 +173,7 @@ WORD ops_messages_screen()
 		tw_printf("   There are no new messages.\n");
 	else {
 		setshow(-1);
-		dlgeach(1, 4, 0x10);
+		dlgeach(1, 4, DS_DISABLED);
 		dlgdraw(0);
 		ops_next_cb();
 	}

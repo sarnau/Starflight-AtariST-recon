@@ -70,13 +70,13 @@ LONG unused;
 		if (kbd_stat()) {
 			key = keyget();
 			key = tolower(key);
-			if (key == 0x1b || key == 'n') {
+			if (key == K_ESC || key == 'n') {
 				yesno = 0;
 				done = -1;
 			} else if (key == 'y') {
 				yesno = -1;
 				done = -1;
-			} else if (key == 0x0d)
+			} else if (key == K_RETURN)
 				done = -1;
 			else
 				bonk();

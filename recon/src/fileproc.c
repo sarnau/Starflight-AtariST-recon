@@ -262,7 +262,7 @@ WORD args;
 		if (kbd_stat()) {
 			key = keyget();
 			key = tolower(key);
-			if (key == 27 || key == '`' || key == 'n') {
+			if (key == K_ESC || key == '`' || key == 'n') {
 				key = 0;
 				break;
 			}

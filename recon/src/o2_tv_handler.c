@@ -75,34 +75,34 @@ BYTE land;
 		abtwait();
 		setshow(0);
 		dlgnew();
-		dlgadd(DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, 0x34, DA_CALL, tv_request_options_menu, DS_EXIT, DA_KEY, 0x23,
-		    DI_BUTTON, AT_MID(19), AT(27), NULL, DA_IMG, 0x81, DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 0x65, DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, AT(9), AT_MID(-4), NULL, DA_IMG, 0x140, DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, 0x3e,
+		dlgadd(DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, 0x34, DA_CALL, tv_request_options_menu, DS_EXIT, DA_KEY, '#',
+		    DI_BUTTON, AT_MID(19), AT(27), NULL, DA_IMG, 0x81, DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, AT(9), AT_MID(-4), NULL, DA_IMG, 0x140, DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, '>',
 		    0);
-		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, 0x144, DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, 0x3f,
-		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, 0x142, DA_CALL, tv_zoom_out, DS_EXIT, DA_KEY, 0x3c,
+		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, 0x144, DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, '?',
+		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, 0x142, DA_CALL, tv_zoom_out, DS_EXIT, DA_KEY, '<',
 		    0);
-		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, tv_direction_command, DA_KEY, 0x101, DA_CURSOR, 6,
-		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, tv_direction_command, DA_KEY, 0x102, DA_CURSOR, 7,
-		    DI_AREA, AT(42), AT(50), 0x18, 0x1a, DA_CALL, tv_direction_command, DA_KEY, 0x103, DA_CURSOR, 8,
-		    DI_AREA, AT(42), AT(32), 0x18, 0x12, DA_CALL, tv_direction_command, DA_KEY, 0x104, DA_CURSOR, 9,
-		    DI_AREA, AT(42), AT(4), 0x18, 0x1c, DA_CALL, tv_direction_command, DA_KEY, 0x105, DA_CURSOR, 10,
+		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, 6,
+		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, 7,
+		    DI_AREA, AT(42), AT(50), 0x18, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_KP3, DA_CURSOR, 8,
+		    DI_AREA, AT(42), AT(32), 0x18, 0x12, DA_CALL, tv_direction_command, DA_KEY, K_DOWN, DA_CURSOR, 9,
+		    DI_AREA, AT(42), AT(4), 0x18, 0x1c, DA_CALL, tv_direction_command, DA_KEY, K_KP1, DA_CURSOR, 10,
 		    0);
-		dlgadd(DI_AREA, AT(28), AT(4), 0xe, 0x1c, DA_CALL, tv_direction_command, DA_KEY, 0x106, DA_CURSOR, 11,
-		    DI_AREA, AT(6), AT(4), 0x16, 0x1c, DA_CALL, tv_direction_command, DA_KEY, 0x107, DA_CURSOR, 12,
-		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, tv_direction_command, DA_KEY, 0x108, DA_CURSOR, 13,
-		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, tv_direction_command, DA_KEY, 0x100, DA_CURSOR, 5,
+		dlgadd(DI_AREA, AT(28), AT(4), 0xe, 0x1c, DA_CALL, tv_direction_command, DA_KEY, K_LEFT, DA_CURSOR, 11,
+		    DI_AREA, AT(6), AT(4), 0x16, 0x1c, DA_CALL, tv_direction_command, DA_KEY, K_KP7, DA_CURSOR, 12,
+		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, tv_direction_command, DA_KEY, K_UP, DA_CURSOR, 13,
+		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, tv_direction_command, DA_KEY, K_KP5, DA_CURSOR, 5,
 		    0);
-		dlgadd(DI_BUTTON, AT_FAR(-6), AT_MID(-72), "Look", DA_CALL, tv_look_mode_enter, DS_EXIT, DA_KEY, 0x6c,
-		    DI_BUTTON, AT_FAR(-6), AT_MID(-32), "Scan", DA_CALL, tv_scan_mode_enter, DS_EXIT, DA_KEY, 0x73,
-		    DI_BUTTON, AT_FAR(-6), AT_MID(8), "Cargo", DA_CALL, tv_cargo_button, DS_EXIT, DA_KEY, 0x63,
-		    DI_BUTTON, AT_FAR(-6), AT_MID(48), "Weapon", DA_CALL, tv_weapon_mode_enter, DS_EXIT, DA_KEY, 0x77,
+		dlgadd(DI_BUTTON, AT_FAR(-6), AT_MID(-72), "Look", DA_CALL, tv_look_mode_enter, DS_EXIT, DA_KEY, 'l',
+		    DI_BUTTON, AT_FAR(-6), AT_MID(-32), "Scan", DA_CALL, tv_scan_mode_enter, DS_EXIT, DA_KEY, 's',
+		    DI_BUTTON, AT_FAR(-6), AT_MID(8), "Cargo", DA_CALL, tv_cargo_button, DS_EXIT, DA_KEY, 'c',
+		    DI_BUTTON, AT_FAR(-6), AT_MID(48), "Weapon", DA_CALL, tv_weapon_mode_enter, DS_EXIT, DA_KEY, 'w',
 		    DI_RADIOGRP, 2, DA_VAR, &tvweapon,
-		    DI_RADIO, AT_FAR(-6), AT_MID(-70), "Laser", DA_KEY, 0x6c, DS_HIDDEN,
-		    DI_RADIO, AT_FAR(-6), AT_MID(-38), "Stunner", DA_KEY, 0x73, DS_HIDDEN,
+		    DI_RADIO, AT_FAR(-6), AT_MID(-70), "Laser", DA_KEY, 'l', DS_HIDDEN,
+		    DI_RADIO, AT_FAR(-6), AT_MID(-38), "Stunner", DA_KEY, 's', DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, tv_cruise_toggle, DS_EXIT, DA_KEY, 9, 0);
-		dlgadd(DI_CHECK, AT(50), AT_MID(-4), NULL, DA_IMG, 0x146, DA_CALL, tv_autopickup_toggle, DS_EXIT, DA_KEY, 0x61, 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, tv_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
+		dlgadd(DI_CHECK, AT(50), AT_MID(-4), NULL, DA_IMG, 0x146, DA_CALL, tv_autopickup_toggle, DS_EXIT, DA_KEY, 'a', 0);
 		tv_enter_mode(prev);
 		planet_set_scan_msg_flag(-1);
 		setshow(0);

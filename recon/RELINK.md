@@ -574,6 +574,15 @@ and `DLItem()` / `dlgeach()`, which take a message's value as two `WORD`s and ha
 (`DLItem(7, DA_TEXT, "LOAD")`): one `LONG` would push it with one `move.l` instead of two `move.w`. Every module's assembly
 identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; no compiler diagnostic left.
 
+**Named values used where they were still numbers (done).** Values that had a name already but were written as numbers:
+the messages of `DLItem()` and `dlgeach()` (`DS_DISABLED`, `DC_HIDDEN`, `DM_RUN`, `DA_TEXT` ... -- 118 calls, e.g.
+`DLItem(8, 0x10)` → `DLItem(8, DS_DISABLED)`) and `dlgarea()`'s `DM_HIT`; the keys of `DA_KEY` as characters (`'s'`, `'#'`)
+or `K_` names (the terrain vehicle's direction areas `K_KP9` .. `K_KP5`); the direction commands `tv_move_step()` gets and
+`cursel()`'s cursor keys (`K_UP` ...); `bridge_mode_is_flight()`'s `BM_SYSTEM` / `BM_HYPER`. `txt.h` also names the control
+keys keyget() passes on as ASCII (`K_BACKSPACE`, `K_TAB`, `K_LINEFEED`, `K_RETURN`, `K_ESC`, `K_CTRL('S')` for the sound
+toggle) and `inpline()` accepts `' '` .. `'~'`. 173 values in 22 files; every module's assembly identical; relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

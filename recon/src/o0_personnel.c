@@ -52,10 +52,10 @@ WORD personnel_screen()
 		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (gsdata[GS_CREW + 24 * CR_SIZE])
-			DLItem(0, 0x10);
-		DLItem(1, 0x10);
+			DLItem(0, DS_DISABLED);
+		DLItem(1, DS_DISABLED);
 		if (pers_cur < 0)
-			DLItem(2, 0x10);
+			DLItem(2, DS_DISABLED);
 		else
 			pers_show_record(-1);
 		dlgdraw(-1);

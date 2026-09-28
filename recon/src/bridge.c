@@ -206,12 +206,12 @@ BYTE term;
 
 VOID bridge_hide_pad()
 {
-	dlgeach(9, 0x11, 0x11);
+	dlgeach(9, 0x11, DS_HIDDEN);
 }
 
 VOID bridge_show_pad()
 {
-	dlgeach(9, 0x11, 0x19);
+	dlgeach(9, 0x11, DC_HIDDEN);
 }
 
 VOID bridge_station_captain()
@@ -365,7 +365,7 @@ VOID bridge_cmd_launch()
 			return;
 		}
 		pad_repeat = 0;
-		DLItem(8, 0x10);
+		DLItem(8, DS_DISABLED);
 		setmap(elevmap, planet_get_gravity_raw(), 0, 0);
 		if (viewport)
 			leavesurf();
@@ -383,7 +383,7 @@ VOID bridge_cmd_launch()
 		rotstep(-1);
 		abort_enable(-1);
 		abtwait();
-		DLItem(8, 0x18);
+		DLItem(8, DC_DISABLED);
 		bridge_set_menu(1);
 		tw_clear();
 		tw_printf("Launch completed, Captain.\n");
@@ -399,10 +399,10 @@ VOID bridge_cmd_launch()
 			tw_printf("Launch Cancelled.\n");
 			return;
 		}
-		dlgeach(1, 5, 0x10);
-		DLItem(8, 0x10);
+		dlgeach(1, 5, DS_DISABLED);
+		DLItem(8, DS_DISABLED);
 		dock_launch();
-		DLItem(8, 0x18);
+		DLItem(8, DC_DISABLED);
 		gs_mode = GM_BRIDGE;
 		gs_sub = BM_HOME_ORBIT;
 		hidecoords(0);
@@ -620,13 +620,13 @@ VOID bridge_cmd_ships_log()
 	log_active = -1;
 	abtwait();
 	bridge_log_clear_panel();
-	dlgeach(0, 8, 0x10);
-	dlgeach(9, 0x11, 0x11);
-	DLItem(0x13, 0x19);
-	DLItem(0x14, 0x19);
-	DLItem(0x15, 0x19);
-	DLItem(6, 0x11);
-	DLItem(7, 0x11);
+	dlgeach(0, 8, DS_DISABLED);
+	dlgeach(9, 0x11, DS_HIDDEN);
+	DLItem(0x13, DC_HIDDEN);
+	DLItem(0x14, DC_HIDDEN);
+	DLItem(0x15, DC_HIDDEN);
+	DLItem(6, DS_HIDDEN);
+	DLItem(7, DS_HIDDEN);
 	padinit();
 	padopen();
 }
@@ -641,14 +641,14 @@ VOID bridge_log_exit()
 	fillrec(AT_MID(17), AT(20), AT_MID(25), AT(76), CLR_BLUE);
 	scrflip();
 	setshow(-1);
-	dlgeach(0, 8, 0x18);
+	dlgeach(0, 8, DC_DISABLED);
 	if (gs_sub == BM_SYSTEM || gs_sub == BM_HYPER || gs_sub == BM_ENCOUNTER)
-		dlgeach(9, 0x11, 0x19);
-	DLItem(0x13, 0x11);
-	DLItem(0x14, 0x11);
-	DLItem(0x15, 0x11);
-	DLItem(6, 0x19);
-	DLItem(7, 0x19);
+		dlgeach(9, 0x11, DC_HIDDEN);
+	DLItem(0x13, DS_HIDDEN);
+	DLItem(0x14, DS_HIDDEN);
+	DLItem(0x15, DS_HIDDEN);
+	DLItem(6, DC_HIDDEN);
+	DLItem(7, DC_HIDDEN);
 	bridge_set_menu(1);
 	tw_clear();
 }
@@ -671,7 +671,7 @@ WORD item, key;
 	if (DLGet(0x14, 0x11))
 		return 0;
 	if (key == 0x1b) {
-		DLItem(0x13, 4);
+		DLItem(0x13, DM_RUN);
 		return -1;
 	}
 	padkey(key, 0, 0);
@@ -805,16 +805,16 @@ VOID bridge_cmd_select_site()
 	if (heat_level)
 		tw_printf("Captain, the computer seems to be overheated; I can't select a landing site.\n");
 	else {
-		DLItem(1, 0x10);
-		DLItem(2, 0x10);
-		DLItem(8, 0x10);
+		DLItem(1, DS_DISABLED);
+		DLItem(2, DS_DISABLED);
+		DLItem(8, DS_DISABLED);
 		Tmouse(TG_ALWAYS, 4);
 		sitechoose(&y, &x);
 		land_store_site(y, x);
 		tv_set_pos2(y, x);
-		DLItem(8, 0x18);
-		DLItem(1, 0x18);
-		DLItem(2, 0x18);
+		DLItem(8, DC_DISABLED);
+		DLItem(1, DC_DISABLED);
+		DLItem(2, DC_DISABLED);
 	}
 }
 
@@ -825,10 +825,10 @@ VOID bridge_cmd_descend()
 	if (heat_level)
 		tw_printf("Captain, the computer seems to be overheated; we can't land.\n");
 	else {
-		DLItem(0, 0x10);
-		DLItem(1, 0x10);
-		DLItem(2, 0x10);
-		DLItem(8, 0x10);
+		DLItem(0, DS_DISABLED);
+		DLItem(1, DS_DISABLED);
+		DLItem(2, DS_DISABLED);
+		DLItem(8, DS_DISABLED);
 		dlgdraw();
 		land_enter_surface_data();
 		bridge_disable_cruise_btn();
@@ -841,11 +841,11 @@ VOID bridge_cmd_descend()
 			if ((BYTE) landsurf(0))
 				gs_sub = BM_LANDED;
 			else {
-				DLItem(8, 0x18);
+				DLItem(8, DC_DISABLED);
 				if (over_get())
-					DLItem(8, 4);
+					DLItem(8, DM_RUN);
 				else
-					DLItem(2, 0x18);
+					DLItem(2, DC_DISABLED);
 				land_leave_surface_data();
 			}
 		} else {
@@ -853,11 +853,11 @@ VOID bridge_cmd_descend()
 				gs_sub = BM_LANDED;
 				Tmouse(TG_ALWAYS, 3);
 			} else {
-				DLItem(8, 0x18);
+				DLItem(8, DC_DISABLED);
 				if (over_get())
-					DLItem(8, 4);
+					DLItem(8, DM_RUN);
 				else
-					DLItem(2, 0x18);
+					DLItem(2, DC_DISABLED);
 				land_leave_surface_data();
 			}
 		}
@@ -981,7 +981,7 @@ VOID bridge_cmd_cruise_toggle()
 BYTE bridge_mode_is_flight(m)
 WORD m;
 {
-	return (m == 2 || m == 3);
+	return (m == BM_SYSTEM || m == BM_HYPER);
 }
 
 VOID bridge_request_options()
@@ -1448,7 +1448,7 @@ VOID bridge_leave_encounter()
 	if (gs_sub == BM_ORBIT) {
 		if (comm_can_leave()) {
 			if (cruise_on)
-				DLItem(0x12, 4);
+				DLItem(0x12, DM_RUN);
 			bridge_set_menu(0);
 			tw_printf("Initiating Orbital Maneuver...\n");
 		} else if (gs_sub == BM_ORBIT)
@@ -1489,7 +1489,7 @@ VOID ship_hull_heat_damage()
 		default:
 			tw_printf("ahhhhh!!!!!\n");
 			over_set(4);
-			DLItem(8, 4);
+			DLItem(8, DM_RUN);
 			break;
 		}
 	}
@@ -1538,7 +1538,7 @@ WORD mode;
 			enc_set_move_delay(3);
 			leave_enc = 0;
 			if (over_get())
-				DLItem(8, 4);
+				DLItem(8, DM_RUN);
 			else
 				bridge_leave_encounter();
 		}
@@ -1597,7 +1597,7 @@ WORD dir;
 				if (!gs_dock && game_time >= 1)
 					gs_dock = -1;
 				if (cruise_on)
-					DLItem(0x12, 4);
+					DLItem(0x12, DM_RUN);
 				bridge_draw_status_panel(-1);
 				scrcopy();
 				dockanim();
@@ -1612,7 +1612,7 @@ WORD dir;
 				gs_sub = BM_ORBIT;
 				if (!enc_check_fixed()) {
 					if (cruise_on)
-						DLItem(0x12, 4);
+						DLItem(0x12, DM_RUN);
 					if (bridge_get_menu_id())
 						bridge_cmd_bridge();
 					tw_printf("Initiating Orbital Maneuver...\n");
@@ -1626,12 +1626,12 @@ WORD dir;
 
 VOID bridge_disable_cruise_btn()
 {
-	DLItem(0x12, 0x10);
+	DLItem(0x12, DS_DISABLED);
 }
 
 VOID bridge_enable_cruise_btn()
 {
-	DLItem(0x12, 0x18);
+	DLItem(0x12, DC_DISABLED);
 }
 
 VOID bridge_move_step(dir)
@@ -1746,7 +1746,7 @@ WORD prev;
 		scan_stellar_parameters(0);
 	}
 	bridge_show_pad();
-	DLItem(0x12, 0x18);
+	DLItem(0x12, DC_DISABLED);
 	refresh1302 = -1;
 	if (panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER) {
 		sysdraw(-1, 0);
@@ -1842,8 +1842,8 @@ WORD prev;
 			}
 			tw_printf_sel(0, "Safe landing, Captain.\n");
 		}
-		DLItem(1, 0x18);
-		DLItem(8, 0x18);
+		DLItem(1, DC_DISABLED);
+		DLItem(8, DC_DISABLED);
 		bridge_menu_select(-1, 0, 1);
 		dlgdraw(-1);
 		sys_set_star_palette();
@@ -1881,7 +1881,7 @@ WORD prev;
 VOID bridge_enter_homeorbit_mode(prev)
 WORD prev;
 {
-	DLItem(0x12, 0x10);
+	DLItem(0x12, DS_DISABLED);
 	bridge_hide_pad();
 	heading = 4;
 	if (prev == PREV_NEW)
@@ -1966,7 +1966,7 @@ WORD mode;
 		bridge_enter_landed_mode(last_mode);
 		break;
 	case BM_COMM:
-		DLItem(0x12, 0x18);
+		DLItem(0x12, DC_DISABLED);
 		dlgdraw(-1);
 		if (last_mode == PREV_REDRAW) {
 			bridge_draw_status_panel(0);
@@ -1980,9 +1980,9 @@ WORD mode;
 			galcoords();
 		}
 		bridge_show_pad();
-		DLItem(0x12, 0x18);
+		DLItem(0x12, DC_DISABLED);
 		if (cur_menu == 3 && weapons_armed)
-			DLItem(4, 0x18);
+			DLItem(4, DC_DISABLED);
 		dlgdraw(-1);
 		TPallette(TG_MAP, 0, -1, 0);
 		break;
@@ -2033,7 +2033,7 @@ WORD bridge_idle_cb()
 		else {
 			if (underway() && !(BYTE) clock_tick(mode)) {
 				sys_star_flare_kills_ship();
-				DLItem(8, 4);
+				DLItem(8, DM_RUN);
 			}
 			timer_poll(-1);
 			if (cruise_on && cruise_dir != -1)
@@ -2260,9 +2260,9 @@ BYTE from_planet;
 		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, 13, DS_HIDDEN,
 		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, 5, DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, 9, 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
 		if (cruise_on)
-			DLItem(0x12, 0x12);
+			DLItem(0x12, DS_ON);
 		dlgadd(DI_BUTTON, AT_MID(19), AT(25), NULL, DA_IMG, 0x81, DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
 		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DA_KEY, '#', 0);
 		dlgadd(DI_KEY, bridge_log_key, DS_HIDDEN, 0);
@@ -2528,8 +2528,8 @@ BYTE *title;
 
 	item = 6;
 	fillrec(AT_MID(17), AT(20), AT_MID(25), AT(76), CLR_BLUE);
-	DLItem(item, 0x27, name);
-	DLItem(item + 1, 0x27, title);
+	DLItem(item, DA_TEXT, name);
+	DLItem(item + 1, DA_TEXT, title);
 }
 
 VOID bridge_set_menu(id)
@@ -2571,18 +2571,18 @@ struct menu *menu;
 	rec = menu->mn_rec;
 	for (i = 0, j = 0; i < n && j < 6; rec++, i++) {
 		if (rec->mr_state >= 0) {
-			DLItem(j, 0x20, rec->mr_key);
-			DLItem(j, 0x22, rec->mr_call);
-			DLItem(j, 0x27, rec->mr_text);
+			DLItem(j, DA_KEY, rec->mr_key);
+			DLItem(j, DA_CALL, rec->mr_call);
+			DLItem(j, DA_TEXT, rec->mr_text);
 			DLItem(j, rec->mr_state ? 0x10 : 0x18);
 			j++;
 		}
 	}
 	while (j < 6) {
-		DLItem(j, 0x10);
-		DLItem(j, 0x20, 0);
-		DLItem(j, 0x22, NULL);
-		DLItem(j, 0x27, NULL);
+		DLItem(j, DS_DISABLED);
+		DLItem(j, DA_KEY, 0);
+		DLItem(j, DA_CALL, NULL);
+		DLItem(j, DA_TEXT, NULL);
 		j++;
 	}
 }

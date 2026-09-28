@@ -45,7 +45,7 @@ VOID pers_update_train_buttons()
 		sel = 0;
 	DLItem(8, sel ? DC_DISABLED : DS_DISABLED);
 	DLItem(9, sel ? DC_DISABLED : DS_DISABLED);
-	DLItem(skillok[0], 4);
+	DLItem(skillok[0], DM_RUN);
 	dlgdraw();
 }
 

@@ -59,7 +59,7 @@ WORD item;
 	k = DLGet(0, 0x24) - 1;
 	game_state_set_word(k + k + GS_POSTS, pers_cur * CR_SIZE);
 	crew_show_assignments();
-	DLItem(k < 5 ? k + 2 : 1, 4);
+	DLItem(k < 5 ? k + 2 : 1, DM_RUN);
 }
 
 WORD crew_assignment_screen()

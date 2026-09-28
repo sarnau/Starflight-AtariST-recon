@@ -192,36 +192,36 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 0x65, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
-		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 0x65, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
 	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, 0x37, DA_CALL, cargo_ui_page, DA_KEY, K_UP,
 	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, 0x39, DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
 	    DI_AREA, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, 0x34, DA_KEY, 0x23, DS_CLOSE, DS_DISABLED, 0);
+		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
 	else
-		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, 0x34, DA_KEY, 0x23, DS_CLOSE, DS_DISABLED, 0);
+		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
 	switch (cargo_action) {
 	case 0:
 	case 4:
 	case 5:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 0x70, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 0x73, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
 	case 1:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 0x62, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
 		break;
 	case 2:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Sell", DA_CALL, trade_sell, DA_KEY, 0x73, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Sell", DA_CALL, trade_sell, DA_KEY, 's', 0);
 		break;
 	case 3:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 0x73, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
 		break;
 	}
-	DLItem(5, 0x10);
+	DLItem(5, DS_DISABLED);
 	if (cargo_dlgmode)
-		DLItem(6, 0x10);
+		DLItem(6, DS_DISABLED);
 	if (cargo_action == 5 || cargo_action == 4) {
 		cargo_ui_unhilite();
 		cargo_hilrow = 2;
@@ -247,7 +247,7 @@ BYTE mode;
 	cargo_ui_set_mode(mode);
 	cargo_ui_redraw();
 	if (cargo_flag1056)
-		dlgeach(1, 2, 0x10);
+		dlgeach(1, 2, DS_DISABLED);
 	return cargo_ui_run_dialog();
 }
 
@@ -271,7 +271,7 @@ BYTE mode;
 	setshow(-1);
 	cargo_ui_redraw();
 	if (cargo_flag1056)
-		dlgeach(1, 2, 0x10);
+		dlgeach(1, 2, DS_DISABLED);
 	scrcopy();
 	setshow(0);
 	fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);

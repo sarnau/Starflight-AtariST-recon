@@ -151,7 +151,7 @@ WORD x;
 					sel = hit;
 				now = (hit == sel) ? (BYTE) -1 : 0;
 			} else
-				now = dlgarea(item, 2, r, c) ? (BYTE) -1 : 0;
+				now = dlgarea(item, DM_HIT, r, c) ? (BYTE) -1 : 0;
 			if (on != now) {
 				if (item->di_call)
 					(*item->di_call)(AM_MARK, sel, (WORD) on);

@@ -56,7 +56,7 @@ WORD shipcfg_screen()
 		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (!(cost = ship_repair_cost()))
-			DLItem(2, 0x10);
+			DLItem(2, DS_DISABLED);
 		dlgdraw(-1);
 		TPallette(TG_SCREEN, 6, -1, 0);
 		setshow(-1);

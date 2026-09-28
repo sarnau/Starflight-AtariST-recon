@@ -751,36 +751,36 @@ VOID tv_click_to_direction()
 	case -1:
 		switch (sy) {
 		case -1:
-			cmd = 0x107;
+			cmd = K_KP7;
 			break;
 		case 0:
-			cmd = 0x106;
+			cmd = K_LEFT;
 			break;
 		case 1:
-			cmd = 0x105;
+			cmd = K_KP1;
 			break;
 		}
 		break;
 	case 0:
 		switch (sy) {
 		case -1:
-			cmd = 0x108;
+			cmd = K_UP;
 			break;
 		case 1:
-			cmd = 0x104;
+			cmd = K_DOWN;
 			break;
 		}
 		break;
 	case 1:
 		switch (sy) {
 		case -1:
-			cmd = 0x101;
+			cmd = K_KP9;
 			break;
 		case 0:
-			cmd = 0x102;
+			cmd = K_RIGHT;
 			break;
 		case 1:
-			cmd = 0x103;
+			cmd = K_KP3;
 			break;
 		}
 		break;

@@ -209,7 +209,7 @@ BYTE flag;
 			    DI_BUTTON, AT_MID(-4), AT_MID(-12), "LOAD", DS_CLOSE, DA_KEY, 'l',
 			    DI_BUTTON, AT_MID(4), AT_MID(-12), "NEW", DS_CLOSE, DA_KEY, 'n',
 			    DI_BUTTON, AT_MID(12), AT_MID(-12), "QUIT", DS_CLOSE, DA_KEY, 'q', 0);
-			dlgadd(DI_CHECK, AT_MID(24), AT_MID(-18), "SOUND ON", DA_CALL, sndtoggle, DA_KEY, 19, 0);
+			dlgadd(DI_CHECK, AT_MID(24), AT_MID(-18), "SOUND ON", DA_CALL, sndtoggle, DA_KEY, K_CTRL('S'), 0);
 			if (soundon)
 				DLItem(5, DS_ON);
 			if (gameover) {

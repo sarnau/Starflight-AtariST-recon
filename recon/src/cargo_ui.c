@@ -687,9 +687,9 @@ VOID cargo_ui_redraw()
 	if (!cargo_dlgmode) {
 		trade_show_balance();
 		if (cargo_rowkind[2] == 2)
-			DLItem(5, 0x18);
+			DLItem(5, DC_DISABLED);
 		else
-			DLItem(5, 0x10);
+			DLItem(5, DS_DISABLED);
 	} else
 		cargo_ui_draw_buttons();
 }
@@ -698,37 +698,37 @@ VOID cargo_ui_draw_buttons()
 {
 	cargo_set_cursor(cargo_pcur[2]);
 	if (cargo_rowkind[2] != 2) {
-		DLItem(6, 0x10);
-		DLItem(5, 0x10);
+		DLItem(6, DS_DISABLED);
+		DLItem(5, DS_DISABLED);
 		return;
 	}
-	DLItem(5, 0x18);
+	DLItem(5, DC_DISABLED);
 	switch (cargo_cur_type()) {
 	case 2:
 	case 6:
 	case 9:
-		DLItem(6, 0x27, "Scan");
-		DLItem(6, 0x20, 's');
+		DLItem(6, DA_TEXT, "Scan");
+		DLItem(6, DA_KEY, 's');
 		break;
 	case 3:
 	case 8:
-		DLItem(6, 0x27, "Read");
-		DLItem(6, 0x20, 'r');
+		DLItem(6, DA_TEXT, "Read");
+		DLItem(6, DA_KEY, 'r');
 		break;
 	}
 	if (cargo_action == 4 || cargo_action == 5) {
 		if (!cargo_panelist[2]) {
-			DLItem(5, 0x27, "Take");
-			DLItem(5, 0x20, 't');
+			DLItem(5, DA_TEXT, "Take");
+			DLItem(5, DA_KEY, 't');
 		} else {
-			DLItem(5, 0x27, "Drop");
-			DLItem(5, 0x20, 'd');
+			DLItem(5, DA_TEXT, "Drop");
+			DLItem(5, DA_KEY, 'd');
 		}
 	}
 	if (cargo_cur_type() >= 3 || (cargo_cur_type() == 2 && game_state_bit_test(GS_ANALYSED, cargo_cur_item())))
-		DLItem(6, 0x18);
+		DLItem(6, DC_DISABLED);
 	else
-		DLItem(6, 0x10);
+		DLItem(6, DS_DISABLED);
 }
 
 VOID cargo_ui_page(dir)
@@ -754,9 +754,9 @@ BYTE dir;
 	cargo_panelist[2] = cargo_panelist[0];
 	if (!cargo_dlgmode) {
 		if (cargo_rowkind[2] == 2)
-			DLItem(5, 0x18);
+			DLItem(5, DC_DISABLED);
 		else
-			DLItem(5, 0x10);
+			DLItem(5, DS_DISABLED);
 	} else
 		cargo_ui_draw_buttons();
 }
@@ -801,9 +801,9 @@ BYTE dbl;
 	cargo_ui_draw_row(0, 2, 2);
 	if (!cargo_dlgmode) {
 		if (cargo_rowkind[2] == 2)
-			DLItem(5, 0x18);
+			DLItem(5, DC_DISABLED);
 		else
-			DLItem(5, 0x10);
+			DLItem(5, DS_DISABLED);
 	} else
 		cargo_ui_draw_buttons();
 	if (dbl && oldrow == cargo_hilrow) {
@@ -883,9 +883,9 @@ VOID cargo_ui_read_item()
 		return;
 	if (cargo_cur_type() == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
 		return;
-	dlgeach(0, 5, 0x10);
+	dlgeach(0, 5, DS_DISABLED);
 	if (cargo_dlgmode)
-		DLItem(6, 0x10);
+		DLItem(6, DS_DISABLED);
 	dlgdraw(-1);
 	txtpos(cargo_top, cargo_left);
 	cargo_ui_draw_row(1, 2, 2);
@@ -978,9 +978,9 @@ VOID cargo_ui_read_item()
 		break;
 	}
 	kbwait();
-	dlgeach(0, 5, 0x18);
+	dlgeach(0, 5, DC_DISABLED);
 	if (cargo_dlgmode)
-		DLItem(6, 0x18);
+		DLItem(6, DC_DISABLED);
 	dlgdraw(-1);
 	cargo_ui_redraw();
 }
@@ -1008,9 +1008,9 @@ BYTE inpanel, ask_all;
 	LONG avail;
 	BYTE buf[9];
 
-	dlgeach(0, 5, 0x10);
+	dlgeach(0, 5, DS_DISABLED);
 	if (inpanel)
-		DLItem(6, 0x10);
+		DLItem(6, DS_DISABLED);
 	dlgdraw(-1);
 	if (inpanel) {
 		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
@@ -1048,9 +1048,9 @@ BYTE inpanel, ask_all;
 		msgclose();
 	else
 		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), CLR_WHITE);
-	dlgeach(0, 5, 0x18);
+	dlgeach(0, 5, DC_DISABLED);
 	if (inpanel)
-		DLItem(6, 0x18);
+		DLItem(6, DC_DISABLED);
 	dlgdraw(-1);
 	return vol;
 }

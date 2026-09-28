@@ -166,7 +166,7 @@ WORD key_to_building()
 	while (kbd_stat()) {
 		key = keyget();
 		key = (BYTE) toupper(key);
-		if (key == 0x1b)
+		if (key == K_ESC)
 			return -1;
 		for (p = starport_bldg, i = 1; i <= 8; i++, p++) {
 			if (key == *p->b_name)

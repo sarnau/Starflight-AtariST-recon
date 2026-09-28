@@ -1,19 +1,6 @@
 module,src,unit,start,end,cflags
-o1_enc_alien,o1_enc_alien.c,O1,0x46B0,0x4988,+x3
-o1_combat_shot,o1_combat_shot.c,O1,0x4988,0x5228,+x3
-o1_combat_dmg,o1_combat_dmg.c,O1,0x5228,0x5C3E,+x3
-o1_combat_hit,o1_combat_hit.c,O1,0x5C3E,0x6232,+x3
-o1_enc_move,o1_enc_move.c,O1,0x6232,0x677C,+x3
-o1_enc_ai,o1_enc_ai.c,O1,0x677C,0x6AFA,+x3
-o1_combat_fire,o1_combat_fire.c,O1,0x6AFA,0x6F78,+x3
+o1_combat,o1_combat.c,O1,0x46B0,0x6F78,+x3
 o1_enc_tick,o1_enc_tick.c,O1,0x6F78,0x7086,+x3
-o1_comm_state,o1_comm_state.c,O1,0x7086,0x7172,+x3
-o1_comm_mood,o1_comm_mood.c,O1,0x7172,0x73A0,+x3
-o1_comm_talk,o1_comm_talk.c,O1,0x73A0,0x7806,+x3 +S
-o1_comm_poll,o1_comm_poll.c,O1,0x7806,0x7AF6,+x3 +S
-o1_comm_load,o1_comm_load.c,O1,0x7AF6,0x7E4A,+x3 +S
-o1_enc_vessels,o1_enc_vessels.c,O1,0x7E4A,0x812E,+x3 +S
-o1_comm_init,o1_comm_init.c,O1,0x812E,0x8408,+x3 +S
-o1_comm_finish,o1_comm_finish.c,O1,0x8408,0x851C,+x3 +S
+o1_comm,o1_comm.c,O1,0x7086,0x851C,+x3 +S
 o1_comm_phrases,o1_comm_phrases.c,O1,0x851C,0x88DE,+x3 +S
 o1_comm_misc,o1_comm_misc.c,O1,0x88DE,0x8998,+x3

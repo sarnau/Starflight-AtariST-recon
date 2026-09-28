@@ -106,22 +106,20 @@ extern VOID cm_update();
 extern VOID cm_babble(), cm_pick_phrase();
 /* o1_comm_e.c */
 extern VOID cm_speak();
-/* o1_comm_init.c */
+/* o1_comm.c */
 extern VOID comm_set_mem_active();
 /* o1_comm_misc.c */
 extern VOID comm_schedule_next_line(), comm_start_patience_timer();
-/* o1_comm_mood.c */
+/* o1_comm.c */
 extern VOID comm_update_mood();
-/* o1_comm_state.c */
 extern VOID comm_select_player_side();
 extern BYTE comm_get_ended(), comm_link_active();
-/* o1_comm_talk.c */
 extern VOID comm_end_if_comm_off();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o1_comm_phrases.c */
 extern WORD comm_line_len;
-/* o1_comm_talk.c */
+/* o1_comm.c */
 extern BYTE comm_alien_shields_raised;		/* D:527A */
 extern BYTE comm_alien_weapons_armed;		/* D:527B */
 extern BYTE comm_player_fired;
@@ -156,5 +154,8 @@ extern BYTE *commmem;
 extern BYTE *commmem2;
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD player_str;
+
+extern WORD crew_races;			/* D:5276 bit mask of the races in the crew (1 << race) */
+#define crew_races_low	(*((BYTE *) &crew_races + 1))	/* D:5277 its low byte: 0 human, 2 Thrynn, 3 Elowan */
 
 #endif

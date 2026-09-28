@@ -1,0 +1,564 @@
+/*
+ * o1_ship.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: o1_ship_a, o1_ship_b, o1_ship_c, o1_ship_d.
+ */
+#include "sf.h"
+#include "bridge.h"
+#include "gs.h"
+#include "txt.h"
+#include "comm.h"
+#include "enc.h"
+#include "cargo.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+
+/*
+ * o1_ship_a: ship status queries: damaged crew / components, component names and where their efficiency lives.
+ *
+ * Original: O01.OVL (unit O1), 0x2CE4..0x2E7E.  Strings inline in the code (no +Q).
+ * D:A1CC is the game-state record of the ship: a table of six words at +0x248 holds the offsets of the crew records
+ * (health byte at record +0x36); the seven ship components keep their efficiency (0..100) at the offsets of
+ * ship_component_eff_offset.
+ *
+ *   O1:2CE4  ship_repair_heal_reset       clear the repair / heal targets (D:5214, D:5216) and the selection
+ *   O1:2CFC  ship_any_crew_injured        true if any of the six crew has 0 < health < 100
+ *   O1:2D52  ship_any_component_damaged   true if any of the seven components has 0 < efficiency < 100
+ *   O1:2D9A  ship_component_name          index 0..6 -> "Hull" "Engine" "Sensor" "Comm" "Shield" "Missile" "Laser"
+ *   O1:2E30  ship_component_eff_offset    component -> offset of its efficiency byte in the game-state record
+ */
+/* data moved here from the data-only modules of the relink */
+/* D:5214 2 bytes */
+WORD repair_target = 0;
+
+/* D:5216 2 bytes */
+WORD heal_target = 0;
+
+
+VOID ship_repair_heal_reset()
+{
+	repair_target = 0;
+	heal_target = 0;
+	ui_set_list_sel(0);
+}
+
+BYTE ship_any_crew_injured()
+{
+	WORD i;
+
+	for (i = 0x248; i <= 0x252; i += 2) {
+		if (gsdata[*(WORD *) (gsdata + i) + CREW_VITALITY] < 100 && gsdata[*(WORD *) (gsdata + i) + CREW_VITALITY] > 0)
+			return -1;
+	}
+	return 0;
+}
+
+BYTE ship_any_component_damaged()
+{
+	WORD i;
+
+	for (i = 0; i <= 6; i++) {
+		if (gsdata[ship_component_eff_offset(i)] < 100 && gsdata[ship_component_eff_offset(i)] > 0)
+			return -1;
+	}
+	return 0;
+}
+
+BYTE *ship_component_name(n)
+WORD n;
+{
+	switch (n) {
+	case 0:
+		return "Hull";
+	case 1:
+		return "Engine";
+	case 2:
+		return "Sensor";
+	case 3:
+		return "Comm";
+	case 4:
+		return "Shield";
+	case 5:
+		return "Missile";
+	case 6:
+		return "Laser";
+	}
+}
+
+WORD ship_component_eff_offset(n)
+WORD n;
+{
+	switch (n) {
+	case 0:
+		return 9;
+	case 1:
+		return 5;
+	case 2:
+		return 0x56a;
+	case 3:
+		return 0xf;
+	case 4:
+		return 7;
+	case 5:
+		return 0xb;
+	case 6:
+		return 0xd;
+	}
+}
+
+/*
+ * o1_ship_b: the component and crew status lines of the REPAIR / HEAL panels.
+ *
+ * Original: O01.OVL (unit O1), 0x2E7E..0x324C.  Strings inline in the code (no +Q).
+ * gs = D:A1CC, the ship's game-state record (see o1_ship.c).  The component bytes are addressed as gs[n] here: the
+ * efficiency of component c is gs[ship_component_eff_offset(c)]; gs[4], gs[6], gs[0xA], gs[0xC] are the "class" bytes of
+ * engine, shield, missile, laser.  The bytes D:BC2C..BC31 (engine_off, shield_off, missile_off, laser_off, comm_off, sensor_off) mark a component as switched off.
+ *
+ *   O1:2E7E  ship_print_component_status  name; armor class / points or class; efficiency; "Current Functionality: ..."
+ *   O1:312C  ship_print_crew_status       name is injured / not injured / dead, vitality, durability
+ */
+VOID ship_print_component_status(comp)
+WORD comp;
+{
+	BYTE res;
+
+	res = 1;
+	tw_clear();
+	tw_printf("%s\n", ship_component_name(comp));
+	switch (comp) {
+	case 0:
+		tw_printf("Armor Class: %d\n", gs_armor);
+		tw_printf("Armor Points: %d\n", armor);
+		break;
+	case 1:
+		tw_printf("Class: %d\n", gs_engine);
+		if (engine_off)
+			res = 0;
+		if (eng_hp <= 0)
+			res = -1;
+		break;
+	case 2:
+		if (sens_off)
+			res = 0;
+		if (gs_sensor_cond <= 0)
+			res = -1;
+		break;
+	case 3:
+		if (comm_off)
+			res = 0;
+		if (comm_hp <= 0)
+			res = -1;
+		break;
+	case 4:
+		tw_printf("Class: %d\n", gs_shield);
+		if (shield_off)
+			res = 0;
+		if (gs_shield_cond <= 0)
+			res = -1;
+		if (gs_shield == 0)
+			res = -2;
+		break;
+	case 5:
+		tw_printf("Class: %d\n", gs_missile);
+		if (miss_off)
+			res = 0;
+		if (gs_missile_cond <= 0)
+			res = -1;
+		if (gs_missile == 0)
+			res = -2;
+		break;
+	case 6:
+		tw_printf("Class: %d\n", laser_class);
+		if (laser_off)
+			res = 0;
+		if (gs_laser_cond <= 0)
+			res = -1;
+		if (laser_class == 0)
+			res = -2;
+		break;
+	}
+	if (res != -2)
+		tw_printf("Efficiency: %3d%\n", gsdata[ship_component_eff_offset(comp)]);
+	switch (res) {
+	case 1:
+		tw_printf("Current Functionality: Operative\n");
+		break;
+	case 0:
+		tw_printf("Current Functionality: INOPERATIVE\n");
+		break;
+	case -1:
+		tw_printf("Current Functionality: DESTROYED\n");
+		break;
+	}
+}
+
+VOID ship_print_crew_status(who)
+WORD who;
+{
+	WORD health;
+
+	tw_clear();
+	health = gsdata[*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_VITALITY];
+	tw_printf("%s ", game_state_ptr(*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_NAME));
+	if (health < 100 && health > 0)
+		tw_printf("is injured, ");
+	if (health == 100)
+		tw_printf("is not injured, ");
+	if (health <= 0)
+		tw_printf("is dead, ");
+	tw_printf("has a vitality of %3d, ", health);
+	tw_printf("and a durability of %2d\n", crew_race_stat(who * 22, 7));
+}
+
+/*
+ * o1_ship_c: the REPAIR panel: gauges, selection, starting a repair, the material request and the repair tick.
+ *
+ * Original: O01.OVL (unit O1), 0x324C..0x3A30.  Strings inline in the code (no +Q).  The two select_prev/next functions
+ * reach ship_show_selection_status with a bsr.b, so this range is one file (the HEAL panel functions of the next file
+ * share the small select helpers, see o1_ship.c).
+ * Repair state: repair_target (D:5214) = component being repaired + 1 (0 none).  gs (D:A1CC) is the ship's game-state record;
+ * for repair_target t the material asked for is kept in gs[0x1A64 + 2t] (element id) and gs[0x1A65 + 2t] (amount, 0.1 m^3),
+ * comp_item[c] (D:5218) is the offset of one more gs byte per component that is cleared when the component is repaired.
+ *
+ *   O1:324C  ship_repair_screen        the REPAIR panel: seven gauges, redrawn at most every 0x48 ticks
+ *   O1:33E4  ship_show_selection_status   status of the selected component (panel 0) or crew member
+ *   O1:3410  ship_repair_select_prev / 343A ship_repair_select_next   (wrap 0..6)
+ *   O1:3464  ship_heal_select_prev / 3492 ship_heal_select_next       (wrap 1..6)
+ *   O1:34C0  ship_engineer_skill       the engineer's engineering skill byte
+ *   O1:34DC  ship_repair_begin         start repairing the selected component; estimate the time
+ *   O1:36EA  ship_repair_use_material  ask for / take the material of a repair step
+ *   O1:3914  ship_repair_tick          raise the efficiency; "Repairing %s" / "%s repaired"
+ */
+/* data moved here from the data-only modules of the relink */
+/* D:5218 14 bytes */
+WORD comp_item[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
+
+/* D:5226 4 bytes */
+LONG repair_next = 0;
+
+/* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
+BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
+
+extern WORD comp_item[];		/* D:5218 */
+extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */
+extern LONG repair_next;		/* D:5226 */
+extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
+extern WORD bridge_get_panel_list_kind();
+extern WORD ship_engineer_skill();
+extern BYTE ship_repair_use_material();
+
+VOID ship_repair_screen()
+{
+	WORD i, col, eff;
+
+	if (timrd() < repair_next)
+		return;
+	repair_next = timrd() + 0x48;
+	scrcopy();
+	setshow(0);
+	bridge_set_panel_kind(2);
+	Tdraw(0x1f42, 0x2ee0, 1, 3);
+	txtfgbg(7, 1);
+	txtpos(0x1f44, 0x2ef8);
+	txtprnt("REPAIR");
+	txtfgbg(0, 1);
+	for (i = 0; i <= 6; i++) {
+		if (ui_get_list_sel() == i)
+			col = -1;
+		else
+			col = -2;
+		prntat(i * 4 + 0x1f48, 0x2f04 - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
+		eff = gsdata[ship_component_eff_offset(i)];
+		if (eff == 100)
+			col = 5;
+		else if (i == 0 || gsdata[comp_item[i]] == 0)
+			col = 4;
+		else
+			col = 2;
+		fillrec(i * 4 + 0x1f49, 0x2f0d, i * 4 + 0x1f4b, eff * 2 / 7 + 0x2f0d, col);
+	}
+	txtfgbg(0, 6);
+	scrflip();
+	setshow(-1);
+}
+
+VOID ship_show_selection_status()
+{
+	if (bridge_get_panel_list_kind() == 0)
+		ship_print_component_status(ui_get_list_sel());
+	else
+		ship_print_crew_status(ui_get_list_sel() - 1);
+}
+
+VOID ship_repair_select_prev()
+{
+	ui_set_list_sel(ui_get_list_sel() - 1);
+	if (ui_get_list_sel() < 0)
+		ui_set_list_sel(6);
+	ship_show_selection_status();
+}
+
+VOID ship_repair_select_next()
+{
+	ui_set_list_sel(ui_get_list_sel() + 1);
+	if (ui_get_list_sel() > 6)
+		ui_set_list_sel(0);
+	ship_show_selection_status();
+}
+
+VOID ship_heal_select_prev()
+{
+	ui_set_list_sel(ui_get_list_sel() - 1);
+	if (ui_get_list_sel() < 1)
+		ui_set_list_sel(6);
+	ship_show_selection_status();
+}
+
+VOID ship_heal_select_next()
+{
+	ui_set_list_sel(ui_get_list_sel() + 1);
+	if (ui_get_list_sel() > 6)
+		ui_set_list_sel(1);
+	ship_show_selection_status();
+}
+
+WORD ship_engineer_skill()
+{
+	return gsdata[engineer_off + CREW_ENGINEERING];
+}
+
+VOID ship_repair_begin()
+{
+	WORD comp, eff, hours, need;
+	BYTE item;
+	BYTE *nm;
+
+	need = 0;
+	item = 0;
+	if (!ship_any_component_damaged()) {
+		tw_clear();
+		tw_printf("No components damaged\n");
+		return;
+	}
+	tw_clear();
+	comp = ui_get_list_sel();
+	eff = gsdata[ship_component_eff_offset(comp)];
+	if (eff >= 100) {
+		tw_printf("%s is not damaged\n", ship_component_name(comp));
+		return;
+	}
+	if (eff <= 0) {
+		tw_printf("%s is destroyed\n", ship_component_name(comp));
+		return;
+	}
+	if (eff < 100) {
+		repair_target = comp + 1;
+		item = gsdata[repair_target * 2 + GS_REPAIR];
+		need = gsdata[repair_target * 2 + (GS_REPAIR + 1)];
+		if (item) {
+			nm = mineral_name(item);
+			tw_clear();
+			if (cargo_hold_amount(1, item) < need) {
+				tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
+				repair_target = 0;
+				return;
+			}
+		}
+		hours = (100 - eff) / (ship_engineer_skill() / 25) + 1;
+		tw_printf("Beginning repairs on %s\n", ship_component_name(comp));
+		tw_printf("Estimated Repair Time: %d hours\n", hours);
+	}
+	txtfgbg(0, 6);
+}
+
+BYTE ship_repair_use_material()
+{
+	WORD unused;
+	WORD need;
+	BYTE item;
+	BYTE *nm;
+
+	need = 0;
+	item = 0;
+	if (!rand(ship_engineer_skill() / 50) || gsdata[repair_target * 2 + GS_REPAIR]) {
+		item = gsdata[repair_target * 2 + GS_REPAIR];
+		need = gsdata[repair_target * 2 + (GS_REPAIR + 1)];
+		if (!item) {
+			item = repair_items[rand(5)];
+			need = rand(90) + 1;
+		}
+		nm = mineral_name(item);
+		tw_clear();
+		if (cargo_hold_amount(1, item) < need) {
+			tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
+			gsdata[repair_target * 2 + GS_REPAIR] = item;
+			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
+			repair_target = 0;
+			return 0;
+		}
+		if (!confirm("Captain, can I have %d.%d m^3 of %s for repairs?", need / 10, need % 10, mineral_name(item))) {
+			gsdata[repair_target * 2 + GS_REPAIR] = item;
+			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
+			tw_printf("Repairs halted.\n");
+			repair_target = 0;
+			return 0;
+		}
+		cargo_find(1, item);
+		cargo_remove_volume(need);
+		gsdata[repair_target * 2 + GS_REPAIR] = 0;
+		gsdata[repair_target * 2 + (GS_REPAIR + 1)] = 0;
+	}
+	return -1;
+}
+
+VOID ship_repair_tick()
+{
+	if (!repair_target || !ship_repair_use_material())
+		return;
+	gsdata[ship_component_eff_offset(repair_target - 1)] =
+	    max(1, ship_engineer_skill() / 25) + gsdata[ship_component_eff_offset(repair_target - 1)];
+	tw_printf("Repairing %s\n", ship_component_name(repair_target - 1));
+	if (gsdata[ship_component_eff_offset(repair_target - 1)] >= 100) {
+		gsdata[ship_component_eff_offset(repair_target - 1)] = 100;
+		if (comp_item[repair_target - 1])
+			gsdata[comp_item[repair_target - 1]] = 0;
+		tw_printf("%s repaired\n", ship_component_name(repair_target - 1));
+		repair_target = 0;
+	}
+}
+
+/*
+ * o1_ship_d: the HEAL panel: crew health bars, starting a treatment, the healing tick.
+ *
+ * Original: O01.OVL (unit O1), 0x3A30..0x3FE4.  Strings inline in the code (no +Q).
+ * gs = D:A1CC (the ship's game-state record): the word at gs[0x248 + 2*n] is the offset of crew member n's record (name at
+ * +0x22, health byte at +0x36); heal_target (D:5216) = crew member being treated + 1 (0 none), so the crew word of the
+ * target is gs[0x246 + 2*heal_target].  The doctor's skill byte is gs[doctor_off + 0x35].
+ *
+ *   O1:3A30  ship_heal_screen   the HEAL panel: six health bars, redrawn at most every 0x48 ticks
+ *   O1:3C4C  ship_heal_begin    start treating the selected crew member
+ *   O1:3DBE  ship_heal_tick     heal the target (and, more slowly, the other crew that share a record) using the doctor's skill
+ */
+/* data moved here from the data-only modules of the relink */
+/* D:5230 4 bytes */
+LONG heal_next = 0;
+
+extern LONG heal_next;			/* D:5230 */
+extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
+
+VOID ship_heal_screen()
+{
+	WORD i, col, k, eff;
+	BYTE *name;
+	BYTE buf[10];
+
+	if (timrd() < heal_next)
+		return;
+	heal_next = timrd() + 0x48;
+	scrcopy();
+	setshow(0);
+	Tdraw(0x1f42, 0x2ee0, 1, 3);
+	txtfgbg(7, 1);
+	txtpos(0x1f46, 0x2ef8);
+	txtprnt("HEAL");
+	txtfgbg(0, 1);
+	for (i = 0; i <= 5; i++) {
+		if (gsdata[*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY]) {
+			if (ui_get_list_sel() - 1 == i)
+				col = -1;
+			else
+				col = -2;
+			name = game_state_ptr(*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_NAME);
+			if (strlen(name) <= 9)
+				prntat(i * 4 + 0x1f4c, 0x2f08 - strlen(name) * 4, col, "%s:", name);
+			else {
+				for (k = 0; k < 9; k++)
+					buf[k] = name[k];
+				buf[9] = 0;
+				prntat(i * 4 + 0x1f4c, 0x2ee4, col, "%s:", buf);
+			}
+			eff = gsdata[*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY];
+			if (eff == 100)
+				col = 5;
+			else if (eff >= 50)
+				col = 4;
+			else
+				col = 2;
+			fillrec(i * 4 + 0x1f4d, 0x2f0d, i * 4 + 0x1f4f, eff * 2 / 7 + 0x2f0d, col);
+		}
+	}
+	txtfgbg(0, 6);
+	scrflip();
+	setshow(-1);
+}
+
+VOID ship_heal_begin()
+{
+	WORD who, health;
+	BYTE *name;
+
+	if (!ship_any_crew_injured()) {
+		tw_clear();
+		tw_printf("No crew members injured\n");
+		return;
+	}
+	tw_clear();
+	who = ui_get_list_sel() - 1;
+	health = gsdata[*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_VITALITY];
+	name = game_state_ptr(*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_NAME);
+	if (health >= 100) {
+		tw_printf("%s is not injured\n", name);
+		return;
+	}
+	if (health <= 0) {
+		tw_printf("%s is dead\n", name);
+		return;
+	}
+	if (*(WORD *) &gsdata[heal_target * 2 + (GS_POSTS - 2)] == *(WORD *) &gsdata[who * 2 + GS_POSTS])
+		tw_printf("Already treating %s. \n", name);
+	else if (health < 100) {
+		tw_printf("Beginning treatment of %s\n", name);
+		heal_target = who + 1;
+	}
+	txtfgbg(0, 6);
+}
+
+VOID ship_heal_tick()
+{
+	WORD off, amt, i, j;
+	BYTE *name;
+
+	amt = gsdata[doctor_off + CREW_MEDICINE];
+	amt = (amt + 0x19) * 2 / 50;
+	if (heal_target) {
+		off = *(WORD *) &gsdata[heal_target * 2 + (GS_POSTS - 2)] + CREW_VITALITY;
+		name = game_state_ptr(*(WORD *) &gsdata[heal_target * 2 + (GS_POSTS - 2)] + CREW_NAME);
+		if (gsdata[off]) {
+			gsdata[off] = gsdata[off] + amt;
+			tw_printf("Healing %s\n", name);
+			if (gsdata[off] >= 100) {
+				gsdata[off] = 100;
+				tw_printf("%s is healed\n", name);
+				heal_target = 0;
+			}
+		}
+	}
+	amt = (amt + 1) / 2;
+	for (i = 0; i <= 5; i++) {
+		if (heal_target - 1 == i)
+			continue;
+		for (j = 0; j < i && *(WORD *) &gsdata[i + i + GS_POSTS] != *(WORD *) &gsdata[j + j + GS_POSTS]; j++)
+			;
+		if (j < i)
+			continue;
+		off = *(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY;
+		if (gsdata[off] > 0 && gsdata[off] < 100) {
+			gsdata[off] = gsdata[off] + amt;
+			if (gsdata[off] >= 100) {
+				gsdata[off] = 100;
+				name = game_state_ptr(*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_NAME);
+				tw_printf("%s is healed\n", name);
+			}
+		}
+	}
+}

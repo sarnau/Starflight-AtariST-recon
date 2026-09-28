@@ -12,7 +12,7 @@ extern BYTE *drwbyte();
 extern VOID clprec(), drwline();
 /* drwmove.c */
 extern VOID drwmove();
-/* fillrec.c */
+/* screen.c */
 extern VOID fillrec();
 /* gfx_edge.c */
 extern VOID gfx_edge_trace();
@@ -22,54 +22,43 @@ extern VOID gfx_ellipse_v();
 extern VOID gfx_ellipse_v2();
 /* gfx_fill.c */
 extern WORD gfx_fill_scanlines();
-/* mouclik.c */
+/* mouse.c */
 extern BYTE mouclik();
 extern VOID moupos();
-/* moudraw.c */
 extern VOID moudraw();
-/* mouhide.c */
 extern VOID mouhide();
-/* mouplot.c */
 extern VOID mourest();
-/* mourimg.c */
 extern VOID mourimg();
-/* mouschk.c */
 extern WORD mouschk();
-/* mouse.c */
 extern BYTE mouflag();
 extern VOID moudef();
-/* mouvbl.c */
+/* mouse.c */
 extern WORD mouscrx(), mouscry();
 /* msinput.c */
 extern WORD getmous(), kbget();
 extern BYTE msclick(), kbstat();
-/* numplan.c */
+/* screen.c */
 extern WORD numplan();
 extern VOID setplan();
-/* scalrel.c */
+/* keyget.c */
 extern VOID scalrel();
-/* scrback.c */
+/* screen.c */
 extern BYTE scrback();
-/* scrcopy.c */
 extern VOID scrcopy();
-/* scrdiss.c */
 extern VOID scrdiss(), setshow();
-/* scrflip.c */
 extern VOID scrfcpy(), scrflip();
-/* scrlrec.c */
 extern VOID scrlrec();
-/* scrrect.c */
+/* keyget.c */
 extern VOID scrfull();
 /* scrsave.c */
 extern VOID savrect(), resrect();
-/* scrsize.c */
+/* screen.c */
 extern WORD scrhigh();
-/* scrwide.c */
 extern WORD scrwide(), pixshft();
-/* setclip.c */
+/* keyget.c */
 extern WORD setvbl();
 extern VOID setclip();
-/* setpal.c */
+/* screen.c */
 extern VOID setpal();
 /* tblit.c */
 extern BYTE Tblit();
@@ -86,10 +75,10 @@ extern VOID Tmouse(), TPallette();
 extern VOID Trect();
 /* tsave.c */
 extern VOID Tfree();
-/* uiutil.c */
+/* main.c */
 extern VOID tickbeep(), screen_title(), palette_reset(), abort_enable();
 extern WORD check_abort();
-/* unscale.c */
+/* keyget.c */
 extern VOID unscale();
 
 /* variables (moved here from the declarations repeated in the C sources) */

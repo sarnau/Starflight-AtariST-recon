@@ -1,5 +1,4 @@
 module,src,unit,start,end,cflags
-tlib,tlib.c,C,12CF8,12EE4,+x3
 thuffrd,thuffrd.c,C,12EE4,1316C,+x3
 tlbread,tlbread.c,C,1316C,133A2,+x3
 tload,tload.c,C,133A2,134F6,+x3

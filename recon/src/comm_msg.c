@@ -31,7 +31,6 @@ BYTE *thrynn_msg_elowan_aboard = "Ssso you arrre friendss withh the Elllowann. O
 /* D:216E 144 bytes */
 BYTE *thrynn_msg_elowan_ally = "Our inntelligenccce inndicatess that you havve allied with the Ellowannn. Unlesss you change your minnd we mussst conssider you our ennemy.";
 
-extern BYTE crew_races_low;			/* D:5277  race bits of the crew aboard: 0 human, 2 Thrynn, 3 Elowan */
 extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */
 extern UBYTE ally_flags2;		/* D:B3C1  bit 7 Elowan ally */
 extern BYTE *elowan_msg_thrynn_aboard;	/* D:1F80 */

@@ -1,14 +1,7 @@
 module,src,unit,start,end,cflags
 o2_trigger,o2_trigger.c,O2,0x0,0x8,+x3
 o2_tv_iconkey,o2_tv_iconkey.c,O2,0x8,0x1E6,+x3 +Q
-o2_tv_util,o2_tv_util.c,O2,0x1E6,0x446,+x3
-o2_tv_ui,o2_tv_ui.c,O2,0x446,0x878,+x3
-o2_tv_cruise,o2_tv_cruise.c,O2,0x878,0xE94,+x3
-o2_tv_cmds,o2_tv_cmds.c,O2,0xE94,0x1066,+x3
-o2_tv_status,o2_tv_status.c,O2,0x1066,0x11C8,+x3
-o2_crew_vitality,o2_crew_vitality.c,O2,0x11C8,0x1388,+x3
-o2_tv_loop,o2_tv_loop.c,O2,0x1388,0x16A2,+x3
-o2_tv_screen,o2_tv_screen.c,O2,0x16A2,0x1AEE,+x3
+o2_tv,o2_tv.c,O2,0x1E6,0x1AEE,+x3
 o2_tv_handler,o2_tv_handler.c,O2,0x1AEE,0x215A,+x3
 o2_planet_desc,o2_planet_desc.c,O2,0x215A,0x23EC,+x3 +Q
 o2_planet_dir,o2_planet_dir.c,O2,0x23EC,0x247A,+x3

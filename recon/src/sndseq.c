@@ -1,5 +1,100 @@
 /*
- * sndseq.c - the song sequencer: song library loader and the idle-hook step that plays the five voice slots.
+ * sndseq.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: sndidle, sndseq.
+ */
+#include "sf.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
+
+/*
+ * sndidle: the sound driver's init/shutdown, the slot bookkeeping and the idle hook.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x12642..0x1273C (250 bytes, seven functions).  Omega's sndseq.c has the same
+ * functions from sndterm on (there sndinit sits in prntat.c and grpinit/grpterm follow; Starflight's grpinit/grpterm
+ * come after the song sequencer, see tlib.c).  Same MicroMagic ST toolkit.
+ *
+ *   C:12642  sndinit   hardware init, clear the 5 voice slots, no current song, sound on, no idle hook   (Ghidra: snd_init)
+ *   C:1267A  sndterm   stop every sound and switch the chip off                          (snd_term)
+ *   C:12688  sndstop   song = -1, clear the 5 slots, mute everything                     (snd_stop)
+ *   C:126B6  sndbusy   number of slots in use                                            (snd_busy)
+ *   C:126EA  sndclik   sound on/off flag; off mutes, on with more than one voice busy turns the key click off  (snd_set_enable)
+ *   C:12710  idle_tick run the idle hook with the 200 Hz count                           (lib_idle_tick)
+ *   C:12722  idletim   call the hook at C3D0 (the song sequencer step) if one is installed (lib_idletim)
+ *
+ * Data (defined in the sequencer module): sndslot[5] (struct slot in snd.h; when != 0: busy), cursong (D:C3CC),
+ * clickon (D:C3CE), idleptr (D:C3D0).  The "bsr.b" calls inside this module (sndterm->sndstop, sndclik->sndbusy,
+ * idle_tick->idletim) show sndterm..idletim are one compilation unit.
+ */
+extern WORD cursong;
+extern BYTE clickon;
+extern LONG (*idleptr)();
+
+VOID sndreset(), snd_all_off();
+
+VOID sndinit()
+{
+	register WORD i;
+
+	sndreset();
+	for (i = 0; i < 5; i++)
+		sndslot[i].when = 0L;
+	cursong = -1;
+	clickon = -1;
+	idleptr = 0L;
+}
+
+VOID sndterm()
+{
+	sndstop();
+	snd_all_off();
+}
+
+VOID sndstop()
+{
+	register WORD i;
+
+	cursong = -1;
+	for (i = 0; i < 5; i++)
+		sndslot[i].when = 0L;
+	snd_mute_all();
+}
+
+BYTE sndbusy()
+{
+	register WORD i;
+	register WORD n;
+
+	for (i = n = 0; i < 5; i++)
+		if (sndslot[i].when)
+			n++;
+	return n;
+}
+
+VOID sndclik(flag)
+BYTE flag;
+{
+	clickon = flag;
+	if (!flag)
+		snd_mute_all();
+	else if (sndbusy() > 1)
+		snd_keyclick_off();
+}
+
+VOID idle_tick()
+{
+	idletim(rhz200());
+}
+
+VOID idletim(now)
+LONG now;
+{
+	if (idleptr)
+		(*idleptr)(now);
+}
+
+/*
+ * sndseq: the song sequencer: song library loader and the idle-hook step that plays the five voice slots.
  * Starflight specific (Omega's ST toolkit has no song files).
  *
  * Original: STARFLT.AGO hunk 0, C:0x1273C..0x12CC6 (1418 bytes, eight functions, inline strings).
@@ -18,13 +113,8 @@
  * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
  * A voice slot (14 bytes): due time, event pointer, ticks per beat, fraction, volume, state (0 idle,1 sounding,2 tied,3 off).
  * sndstep is guarded by the byte counter D:2AD2 against reentrancy.  The slot array and cursong/clickon/idleptr are used by
- * sndidle.c and defined here.
+ * sndseq.c and defined here.
  */
-#include "sf.h"
-#include "snd.h"
-#include "sys.h"
-#include "txt.h"
-
 /* data moved here from the data-only modules of the relink */
 /* D:2AD2 2 bytes */
 BYTE sndguard = 2;
@@ -39,9 +129,6 @@ struct song {
 	UWORD voiceoff[1];
 };
 
-extern WORD cursong;
-extern BYTE clickon;
-extern LONG (*idleptr)();
 extern BYTE sndguard;
 extern BYTE *songbuf;
 extern struct songhdr songhdr;

@@ -119,19 +119,17 @@ WORD combat_cmp_sign();
 VOID combat_delete_projectile(), combat_shot_extend_target(), combat_shot_advance();
 
 /* functions (moved here from the declarations repeated in the C sources) */
-/* o1_combat_hit.c */
+/* o1_combat.c */
 extern VOID combat_apply_hit();
-/* o1_enc_a.c */
+/* o1_enc.c */
 extern VOID enc_end();
 extern BYTE enc_fixed_row_orbit_match();
-/* o1_enc_alien.c */
+/* o1_combat.c */
 extern WORD enc_alien_size();
-/* o1_enc_c.c */
+/* o1_enc.c */
 extern BYTE enc_move_and_detect();
-/* o1_enc_d.c */
 extern WORD enc_ship_count(), enc_get_race();
 extern VOID enc_get_flags(), enc_print_motion_detected();
-/* o1_enc_e.c */
 extern VOID enc_create_ship(), enc_begin();
 /* o1_enc_view.c */
 extern VOID enc2scr();

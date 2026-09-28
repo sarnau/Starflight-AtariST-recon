@@ -1,3 +1,1 @@
 module,src,unit,start,end,cflags
-kbwait,kbwait.c,C,0x115E6,0x116E0,+x3
-rand,rand.c,C,0x116E0,0x11878,+x3

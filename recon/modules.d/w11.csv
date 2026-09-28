@@ -1,6 +1,4 @@
 module,src,unit,start,end,cflags
-bridge_main,bridge_main.c,C,0xB7C6,0xBDCA,+x3 +S
-bridge_menu,bridge_menu.c,C,0xBDCA,0xC3F0,+x3 +S
 cargo_util,cargo_util.c,C,0xC3F0,0xC4EE,+x3 +S
 comm_msg,comm_msg.c,C,0xC4EE,0xC5B0,+x3 +S
 comm_orbit,comm_orbit.c,C,0xC5B0,0xC7BA,+x3 +S

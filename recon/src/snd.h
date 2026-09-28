@@ -8,10 +8,9 @@
 /* snd.c */
 extern VOID snd_keyclick_off(), snd_mute_all(), sndfrq();
 extern LONG rhz200(), timrd();
-/* sndidle.c */
+/* sndseq.c */
 extern VOID sndstop(), sndclik(), idle_tick(), idletim();
 extern BYTE sndbusy();
-/* sndseq.c */
 extern VOID start_song();
 
 /* variables (moved here from the declarations repeated in the C sources) */

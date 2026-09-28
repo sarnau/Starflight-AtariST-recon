@@ -495,6 +495,21 @@ the same addresses, tested module by module); `struct hdr` of the song library i
 `tv_unused_word` the never-referenced word at D:A138 (now in `globals.c`). Verified: every module's code identical (the `global`
 lines aside); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
 
+**One C file per source file of the original (done).** `tools/filegroups.py` had found 24 runs of reconstructed modules that are
+ONE source file in the original (calls between them are `jsr d(pc)` although the callee has a jump-table stub, data blocks share
+one object's padding), and the relink compiled each piece and concatenated their assembly into one object (`grp_*`). They are
+one file each now, the pieces in address order, each behind its own header comment (the address ranges, the Ghidra names), one
+include block, repeated declarations once: `main.c` (main, menu, uiutil, gametime, arena); `txtwin.c` (yesno, txtwin1, txtwin2, txtwin3); `cargo.c` (cargo_inv, cargo_rec, cargo_edit, cargo_name); `cargo_ui.c` (cargo_ui1, cargo_tenths, cargo_row, cargo_ui2, cargo_ui3, cargo_ui4, cargo_click, cargo_read, cargo_prompt, cargo_move, cargo_xfer); `save_state.c` (save_state, crew_bank); `planet_sys.c` (tv_pos, sys_flare, planet_sys, sys_locate, crew_skill); `bridge.c` (game_vars, bridge_land, bridge_sci, bridge_nav, bridge_stat, bridge_panel, bridge_enc, bridge_enter, bridge_idle, bridge_init, bridge_main, bridge_menu); `plncache.c` (plnacre2, plndraw, plnsite, gfxframe, plncache); `sysinit.c` (sysinit, kbwait, rand, txtprnt); `fileproc.c` (fileproc, msg); `sndseq.c` (sndidle, sndseq); `tlib.c` (grpmem, tlib); `mouse.c` (mouplot, mousvec, mouvbl, mouinit, mouhide, moudraw, mourimg, mouschk, mouclik, mouse); `keyget.c` (keyget, unscale, scalrel, cprot, svblvec, setclip, scrrect); `screen.c` (fillrec, cpyrect, scrlrec, scrflip, scrcopy, scrdiss, scrback, setpal, scrsize, scrwide, numplan); `o1_enc.c` (o1_enc_a, o1_enc_b, o1_enc_c, o1_enc_d, o1_enc_e); `o1_ship.c` (o1_ship_a, o1_ship_b, o1_ship_c, o1_ship_d); `o1_combat.c` (o1_enc_alien, o1_combat_shot, o1_combat_dmg, o1_combat_hit, o1_enc_move, o1_enc_ai, o1_combat_fire); `o1_comm.c` (o1_comm_state, o1_comm_mood, o1_comm_talk, o1_comm_poll, o1_comm_load, o1_enc_vessels, o1_comm_init, o1_comm_finish); `o1_hyper_view.c` (o1_hyper_c, o1_hyper_d, o1_hyper_e, o1_hyper_f); `o1_land.c` (o1_land_b, o1_land_c, o1_land_d, o1_land_e, o1_land_f, o1_land_g, o1_land_anim, o1_land_view); `o1_dock.c` (o1_dock_code, o1_dock_gfx, o1_dock_launch); `o2_tv.c` (o2_tv_util, o2_tv_ui, o2_tv_cruise, o2_tv_cmds, o2_tv_status, o2_crew_vitality, o2_tv_loop, o2_tv_screen); `o2_terrain.c` (o2_tv_fuel, o2_tv_dir, o2_tv_pickup, o2_terr_cell, o2_terr_view, o2_terr_contour, o2_terr_draw, o2_terr_load, o2_terr_scroll, o2_terr_redraw, o2_tv_move, o2_terr_mark). 120 modules became 24; every file compiles to exactly the content the
+concatenated object had, in the same segments (compared line by line, label numbers and segment directives aside), with one
+set of options: `+x3`, or `+x3 +S` where any piece put its strings into the data hunk (the others have none; `o1_enc_a`'s
+`+Q` changed nothing). The conversation file needed its two data views to agree, which separate files had hidden:
+`crew_races` is the WORD `o1_comm_load` uses (D:5276; `crew_races_low` in comm.h is its low byte, what `comm_msg.c` tests) and
+`vbuf` the `struct vrec *` `o1_enc_vessels` uses (D:5280), each followed by its never-referenced bytes. `prep.py` must not
+name an address after a symbol the linker defines: with fewer modules referring to D:914C, `__H1_end` had outvoted `saveslot`.
+`file_groups.json` is empty (the tool that finds groups stays). Comments naming the old files say the new ones. Verified:
+relink from an empty build dir IDENTICAL (210 objects instead of 331); `verify.py --all` 204 modules, 0 mismatches; the only
+diagnostics are the two `xbios` warnings.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

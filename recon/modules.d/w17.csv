@@ -1,11 +1,7 @@
 module,src,unit,start,end,cflags
-o1_land_anim,o1_land_anim.c,O1,0xCE9C,0xD3A6,+x3
-o1_land_view,o1_land_view.c,O1,0xD3A6,0xD94A,+x3
 o1_land_surf,o1_land_surf.c,O1,0xD94A,0xDC94,+x3
 o1_planet_acres,o1_planet_acres.c,O1,0xDC94,0xDD56,+x3
-o1_dock_code,o1_dock_code.c,O1,0xDD56,0xE072,+x3 +S
-o1_dock_gfx,o1_dock_gfx.c,O1,0xE072,0xE4E4,+x3
-o1_dock_launch,o1_dock_launch.c,O1,0xE4E4,0xE8F0,+x3 +S
+o1_dock,o1_dock.c,O1,0xDD56,0xE8F0,+x3 +S
 o1_pad_draw,o1_pad_draw.c,O1,0xF51A,0xF6A4,+x3
 o1_pad_ataraxia,o1_pad_ataraxia.c,O1,0xF01E,0xF51A,+x3
 o1_pad_key,o1_pad_key.c,O1,0xE8F0,0xF01E,+x3

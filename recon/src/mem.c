@@ -2,7 +2,7 @@
  * mem.c - the FAR-memory group allocator: long min/max/alloc, group setup, reserve, fill, drop, look up.
  *
  * Original: STARFLT.AGO hunk 0, C:0x147AA..0x14D70 (1478 bytes, 15 functions, five inline strings).  In Omega this is
- * the tail of txtrule.c (lmin, lmax, lalloc, grpsetup) prepended to grpmem.c; Starflight's group table has 16 groups
+ * the tail of txtrule.c (lmin, lmax, lalloc, grpsetup) prepended to tlib.c; Starflight's group table has 16 groups
  * (Omega: 30), 14-byte file names, and the BYTE tables below.
  *
  *   C:147AA  lmin      smaller of two longs (register params)                 (Ghidra: lib_lmin)

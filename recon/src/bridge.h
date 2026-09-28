@@ -109,26 +109,20 @@ extern struct planet *curplanet;	/* D:A1AC */
 extern WORD cur_planet_num, planseed_x;	/* D:A1B0 D:A1B2 */
 
 /* functions (moved here from the declarations repeated in the C sources) */
-/* bridge_menu.c */
+/* bridge.c */
 extern VOID bridge_menu_item_pair();
-/* bridge_nav.c */
 extern VOID bridge_refresh_nav_menu2(), bridge_request_options();
-/* bridge_panel.c */
 extern VOID bridge_refresh_panel_and_menu();
-/* bridge_sci.c */
 extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
-/* bridge_stat.c */
 /* o1_scan_c.c */
 extern VOID scan_draw_sensor_box();
 /* o1_scan_f.c */
 extern VOID ship_burn_fuel();
-/* o1_ship_a.c */
+/* o1_ship.c */
 extern BYTE ship_any_crew_injured();
 extern BYTE *ship_component_name();
 extern WORD ship_component_eff_offset();
-/* o1_ship_b.c */
 extern VOID ship_print_component_status(), ship_print_crew_status();
-/* o1_ship_c.c */
 extern VOID ship_repair_select_next(), ship_heal_select_next();
 
 /* variables (moved here from the declarations repeated in the C sources) */

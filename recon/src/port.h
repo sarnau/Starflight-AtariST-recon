@@ -15,9 +15,8 @@ extern VOID pers_show_record();
 extern VOID ship_show_prices();
 /* o0_ship_b.c */
 extern VOID ship_show_balance(), ship_draw_stats();
-/* o1_dock_code.c */
+/* o1_dock.c */
 extern BYTE seccheck();
-/* o1_dock_gfx.c */
 extern VOID warpfx();
 
 /* variables (moved here from the declarations repeated in the C sources) */

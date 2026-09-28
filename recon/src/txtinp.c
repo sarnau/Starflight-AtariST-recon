@@ -1,6 +1,6 @@
 /*
  * txtinp.c - the line editor on the message strip and the number prompt built on it.
- * Starflight specific (nothing like it in Omega's toolkit); it uses the message strip state of msg.c.
+ * Starflight specific (nothing like it in Omega's toolkit); it uses the message strip state of fileproc.c.
  *
  * Original: STARFLT.AGO hunk 0, C:0x11A96..0x11F96 (1280 bytes, two functions, inline strings).
  *

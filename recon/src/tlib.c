@@ -1,5 +1,40 @@
 /*
- * tlib.c - the head of the tile library.
+ * tlib.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: grpmem, tlib.
+ */
+#include "sf.h"
+#include "gfx.h"
+#include "sys.h"
+#include "txt.h"
+
+/*
+ * grpmem: group (tile) memory setup and teardown.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x12CC6..0x12CF8 (50 bytes, two functions).  Omega's sndseq.c ends with the same pair
+ * (grpinit: grpsetup + Tnoclip; grpterm: Tdrop(0) + grpclear); Starflight's grpinit also sets the split rows.
+ *
+ *   C:12CC6  grpinit  grpinit(pages): set up group memory (C:14848), clip to the whole screen (C:12E86), split rows 8 (C:13FB8)
+ *                                                                                        (Ghidra: mem_grp_init)
+ *   C:12CE4  grpterm  drop every loaded group and clear group memory                       (mem_grp_term)
+ */
+VOID grpsetup(), Tsplit(), Tdrop(), grpclear();
+
+VOID grpinit(pages)
+WORD pages;
+{
+	grpsetup(pages);
+	Tnoclip();
+	Tsplit(8);
+}
+
+VOID grpterm()
+{
+	Tdrop(0L);
+	grpclear();
+}
+
+/*
+ * tlib: the head of the tile library.
  *
  * Original: STARFLT.AGO hunk 0, C:0x12CF8..0x12EE4 (492 bytes, twelve functions).  Same module as Omega's tlib.c
  * (MicroMagic ST toolkit); in Starflight the code is at 0x12CF8 and the inline strings follow the functions that use them.
@@ -20,11 +55,6 @@
  * Differences from Omega: DBInit here also remembers the size in a second word; TDecode's Fsize/Fread use plain WORD
  * lengths; toffset is [8][97] longs (group*0x184 + tile*4).
  */
-#include "sf.h"
-#include "gfx.h"
-#include "sys.h"
-#include "txt.h"
-
 VOID *lalloc();
 LONG Fsize();
 VOID scrrect();

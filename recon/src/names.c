@@ -2,7 +2,7 @@
  * names.c - names and small tables: crew races, planet gases, minerals, artifacts, creature body shapes.
  *
  * Original: STARFLT.AGO hunk 0, C:0x25D4..0x2ECA (2294 bytes).  Ghidra names in brackets.  The tables are initialised
- * global data (the race name table racename D:0CAE, whose strings start at C:25D4, is declared at the end of txtwin3.c); the compiler puts their string constants into the code, in front of the next function (so the order of
+ * global data (the race name table racename D:0CAE, whose strings start at C:25D4, is declared at the end of txtwin.c); the compiler puts their string constants into the code, in front of the next function (so the order of
  * the strings in the code is the order of the declarations here).  Data offsets: racestat D:0CD6, gasname D:0D04,
  * mineralname D:0D60, mineralprice D:0DBC, artname D:0DEA, arttab D:0EBA, creaturename D:0F8A.  The creature body-shape names
  * end the module; their accessor (creature_type_name, C:2ECA) is the first function of the next module.
@@ -21,7 +21,7 @@
 #include "sf.h"
 #include "gs.h"
 
-extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin3.c */
+extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
 
 
 BYTE racestat[45] = {

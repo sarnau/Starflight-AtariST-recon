@@ -6,10 +6,10 @@
 #define SYS_H
 #include "sf.h"
 
-/* arena.c */
+/* main.c */
 extern VOID arena_reset(), over_set(), mainview_clip(), mainview_fill();
 extern VOID *arena_alloc();
-/* cprot.c */
+/* keyget.c */
 extern VOID Bell();
 /* ctype.c */
 extern WORD isalpha(), isdigit(), tolower(), toupper();
@@ -37,7 +37,7 @@ extern WORD atoi(), memchr();
 extern VOID memmove_src2dest(), memset();
 /* minmax.c */
 extern WORD abs(), max(), min();
-/* rand.c */
+/* sysinit.c */
 extern VOID bonk(), clrscrn(), txtfgbg();
 extern WORD rand();
 /* rand2.c */

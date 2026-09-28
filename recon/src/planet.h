@@ -84,9 +84,8 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 };
 
 /* functions (moved here from the declarations repeated in the C sources) */
-/* o1_land_b.c */
+/* o1_land.c */
 extern VOID land_starfield(), land_cursor_hide();
-/* o1_land_e.c */
 extern LONG sin_deg();
 /* o2_planet_dir.c */
 extern VOID planet_dir_vector();
@@ -98,20 +97,14 @@ extern VOID planet_add_object();
 extern VOID planet_populate_box();
 /* o2_pln_view.c */
 extern VOID planet_calc_neighbour_acres();
-/* o2_terr_cell.c */
+/* o2_terrain.c */
 extern BYTE planet_cell_is_land(), planet_cell_out_of_view(), planet_pixel_to_map_cell();
 extern VOID planet_view_to_map(), planet_map_to_view();
-/* o2_terr_contour.c */
 extern VOID gfx_fill_cell();
-/* o2_terr_draw.c */
 extern VOID planet_draw_view_rect();
-/* o2_terr_load.c */
 extern VOID planet_set_scan_msg_flag();
-/* o2_terr_mark.c */
 extern VOID planet_redraw_cell_at(), tv_update_cursor_box();
-/* o2_terr_redraw.c */
 extern VOID planet_redraw_view();
-/* o2_terr_view.c */
 extern VOID tv_draw_coordinates(), tv_draw_center_marker();
 extern WORD tv_get_view_mode();
 /* o2_weather.c */
@@ -120,9 +113,8 @@ extern BYTE weather_is_calm();
 extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_from_origin(), sys_get_planet_num(),
 	planet_get_word6();
 extern VOID planet_print_gravity();
-/* plnacre2.c */
-extern VOID acreblock(), acreblockw();
 /* plncache.c */
+extern VOID acreblock(), acreblockw();
 extern VOID latlong();
 /* plnfrac.c */
 extern UBYTE midcell();
@@ -140,10 +132,10 @@ extern WORD cmp3(), terrainat();
 extern UBYTE *terrainptr();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* o1_land_view.c */
+/* o1_land.c */
 extern UBYTE land_row9[];		/* D:57AD 9 projected row positions */
 extern UBYTE land_tab9[9][9];		/* D:575C 9 x 9 projected corner table */
-/* o2_terr_cell.c */
+/* o2_terrain.c */
 extern WORD acrewin[][2];		/* D:9126 9128 */
 extern BYTE cellsize[3][2];		/* D:9120  origin (cells) of each acre cache slot */
 extern BYTE scan_msg;		/* D:9147 */
@@ -164,7 +156,7 @@ extern WORD scalea;		/* D:9334 screen height */
 extern WORD scaleb;		/* D:9336 screen width */
 extern BYTE viewmode;		/* D:C37E  view/zoom mode */
 
-/* v limited to lo..hi (the landing view, o1_land_view.c / o1_land_d.c) */
+/* v limited to lo..hi (the landing view, o1_land.c / o1_land.c) */
 #define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
 
 #endif

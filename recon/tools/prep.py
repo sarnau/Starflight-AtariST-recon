@@ -45,9 +45,10 @@ def truth_names(refs):
 
 
 def pick(names):
-    """canonical name among the names of one offset: most used, not an address-derived name, then alphabetical"""
+    """canonical name among the names of one offset: never a symbol the linker defines (`__H1_end` ...), then most used, not an
+    address-derived name, then alphabetical"""
     def key(n):
-        return (-len(set(names[n])), 1 if ADDR_NAME.match(n) else 0, n)
+        return (1 if n.startswith('__H') else 0, -len(set(names[n])), 1 if ADDR_NAME.match(n) else 0, n)
     return sorted(names, key=key)[0]
 
 

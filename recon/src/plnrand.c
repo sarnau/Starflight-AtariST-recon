@@ -10,7 +10,7 @@
  */
 #include "sf.h"
 
-extern UWORD lseed;		/* D:2A5E, initialised data of plnsite.c */
+extern UWORD lseed;		/* D:2A5E, initialised data of plncache.c */
 
 UWORD lrand()
 {

@@ -1,5 +1,146 @@
 /*
- * planet_sys.c - latitude zones, the fuel tick, integer square roots, the gravity read-out, planet record getters.
+ * planet_sys.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: tv_pos, sys_flare, planet_sys, sys_locate, crew_skill.
+ */
+#include "sf.h"
+#include "tv.h"
+#include "gfx.h"
+#include "gs.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
+#include "planet.h"
+#include "bridge.h"
+#include "cargo.h"
+#include "hyper.h"
+
+/*
+ * tv_pos: the terrain vehicle's map position (two words) and the "mark" word of the bridge.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x72AE..0x7366 (184 bytes, six functions).  Starflight game code.
+ *
+ *   C:072AE  tv_get_pos      (&x, &y) = D:BEA2, D:BEA4                                             (Ghidra: tv_get_pos)
+ *   C:072C6  tv_get_pos2     (&x, &y) = D:BEA6, D:BEA8: the second position                        (tv_get_pos2)
+ *   C:072DE  tv_set_pos2     (x, y)                                                                (tv_set_pos2)
+ *   C:072F2  tv_set_pos      (x, y) clamped to 0..0x47f (the map is 0x480 units); x is then moved by one
+ *                            depending on whether pos2.x is 0x480                                  (tv_set_pos)
+ *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 0x320 - 4 * galaxy y)
+ */
+extern WORD flare_date;	/* D:92D0 */
+
+VOID tv_get_pos(px, py)
+WORD *px, *py;
+{
+	*px = tv_x;
+	*py = tv_y;
+}
+
+VOID tv_get_pos2(px, py)
+WORD *px, *py;
+{
+	*px = shipmx;
+	*py = shipmy;
+}
+
+VOID tv_set_pos2(x, y)
+WORD x, y;
+{
+	shipmx = x;
+	shipmy = y;
+}
+
+VOID tv_set_pos(x, y)
+WORD x, y;
+{
+	tv_y = y <= 0 ? 0 : (y >= 0x47f ? 0x47f : y);
+	tv_x = x <= 0 ? 0 : (x >= 0x47f ? 0x47f : x);
+	if (shipmx != 0x480)
+		tv_x++;
+	else
+		tv_x--;
+}
+
+VOID sys_set_flare_date(v)
+WORD v;
+{
+	flare_date = v;
+}
+
+WORD sys_get_flare_date()
+{
+	return flare_date;
+}
+
+/*
+ * sys_flare: the star flare that destroys the ship.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x7366..0x7534 (462 bytes, two functions, inline strings).  Starflight game code.
+ *
+ *   C:07366  sys_flare_flash            flash the main view through the colour sequence 0 3 2 3 4 1 3 4 1, three rounds,
+ *                                       5 ticks per colour, then restore the draw page                       (Ghidra: sys_flare_flash)
+ *   C:07430  sys_star_flare_kills_ship  flash, message "Star System %d %d Flared on Stardate ..." and "The ISS %s and Crew
+ *                                       were incinerated.", game over reason 1                               (sys_star_flare_kills_ship)
+ */
+VOID sys_flare_flash()
+{
+	BYTE save;
+	WORD n, i, colour;
+	LONG t;
+
+	save = scrback();
+	setshow(-1);
+	t = timrd();
+	for (n = 3; --n >= 0;) {
+		for (i = 0; i <= 8; i++) {
+			switch (i) {
+			case 0:
+				colour = 0;
+				break;
+			case 1:
+			case 3:
+			case 6:
+				colour = 3;
+				break;
+			case 2:
+				colour = 2;
+				break;
+			case 4:
+			case 7:
+				colour = 4;
+				break;
+			case 5:
+			case 8:
+				colour = 1;
+				break;
+			}
+			mainview_fill(colour);
+			while (timrd() < t + 5)
+				;
+			t = timrd();
+		}
+	}
+	setshow(save);
+}
+
+VOID sys_star_flare_kills_ship()
+{
+	WORD x, y, z;
+
+	sys_flare_flash();
+	mainview_fill(0);
+	panelfill(0);
+	if (gs_sub == 2 || gs_sub == 4)
+		bridge_set_panel_kind(6);
+	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
+	date_decode(-1, &x, &y, &z);
+	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
+	tw_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(GS_SHIPNAME));
+	tw_more();
+	over_set(1);
+}
+
+/*
+ * planet_sys: latitude zones, the fuel tick, integer square roots, the gravity read-out, planet record getters.
  *
  * Original: STARFLT.AGO hunk 0, C:0x7534..0x795C (1064 bytes, 12 functions, inline strings).  Starflight game code.
  *
@@ -16,16 +157,6 @@
  *   C:07906  sys_set_star_palette  TPallette(1, 4 + class - 1, -1, -1)                                     (sys_set_star_palette)
  *   C:07940  sys_get_planet_num     D:A1B0                                                                  (sys_get_word_21b2)
  */
-#include "sf.h"
-#include "planet.h"
-#include "bridge.h"
-#include "cargo.h"
-#include "gfx.h"
-#include "gs.h"
-#include "sys.h"
-#include "tv.h"
-#include "txt.h"
-
 /* data moved here from the data-only modules of the relink */
 /* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe */
 BYTE fuel_counter = 0;
@@ -192,4 +323,140 @@ WORD sys_get_planet_num()
 WORD planet_get_word6()
 {
 	return curplanet->pl_key;
+}
+
+/*
+ * sys_locate: find the star and planet records of the ship's galaxy position.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x795C..0x7A90 (308 bytes, one function).  Starflight game code.
+ *
+ *   C:0795C  sys_locate_current_star  walks the star list (overlay 1 iterator: 04456 start, 04482 valid, 0454e next) until the
+ *            record matches the galaxy coordinates (D:A730/A731), then the planet list of the star until the orbit (D:AD25)
+ *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)     (Ghidra: sys_locate_current_star)
+ */
+extern WORD cur_planet_num;	/* D:A1B0 */
+extern WORD planseed_x;	/* D:A1B2 */
+extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
+extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
+
+
+VOID sys_locate_current_star()
+{
+	UBYTE *pb, *pa;
+	WORD x, y, orb;
+
+	x = gal_x;
+	y = gal_y;
+	orb = planet_orbit;
+	for (hyper_star_iter_first(&pa, &pb, &cur_planet_num, &planseed_x);
+	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &planseed_x) && (pa[0] != x || pa[1] != y);
+	    hyper_star_iter_next(&pa, &pb, &cur_planet_num, &planseed_x))
+		;
+	if (planseed_x < 1)
+		hyper_star_next_planet(&pa, &pb, &cur_planet_num, &planseed_x);
+	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
+	    hyper_star_next_planet(&pa, &pb, &cur_planet_num, &planseed_x))
+		;
+	memmove_src2dest(pb, curplanet_rec, 12);
+	memmove_src2dest(pa, curstar_rec, 12);
+}
+
+/*
+ * crew_skill: crew skills by station and the replacement of dead officers.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x7A90..0x7DB8 (808 bytes, five functions, inline strings).  Starflight game code.  The error
+ * text names "heal-ov.c" (the doctor's overlay has a copy of the skill lookup).
+ *
+ * The state block holds six station words at 0x248 (Captain, Science, Navigator, Engineer, Comm, Doctor; the value is the byte
+ * offset of that officer's 22-byte crew record, relative to the block), so a station is addressed here by its byte offset
+ * 0, 2, ..., 10.  Each crew record: +0x22 name, +0x31..+0x35 the five skills, +0x36 the health (0 = dead).
+ *
+ *   C:07A90  crew_get_skill(skill 1..5, station)   skill value; error "Invalid skill in heal-ov.c"      (Ghidra: crew_get_skill)
+ *   C:07BB4  crew_find_best(skill, &station)       best living officer for a skill; returns found       (crew_find_best)
+ *   C:07C4A  crew_announce_replacement(a, b)       "%s has been replaced by %s."                        (crew_announce_replacement)
+ *   C:07CC0  crew_replace_officer(a, b)            station a gets station b's officer; redraw in mode 5 (crew_replace_officer)
+ *   C:07D0C  crew_fill_vacant_posts                replace every dead officer of stations 1..5 and the captain (crew_fill_vacant_posts)
+ */
+WORD crew_get_skill(skill, station)
+UBYTE skill, station;
+{
+	switch (skill) {
+	case 1:
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_SCIENCE];
+	case 2:
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_NAVIGATION];
+	case 3:
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_ENGINEERING];
+	case 4:
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_COMMUNICATION];
+	case 5:
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_MEDICINE];
+	default:
+		Error("Invalid skill in heal-ov.c");
+	}
+}
+
+BYTE crew_find_best(skill, pstation)
+BYTE skill;
+BYTE *pstation;
+{
+	UBYTE off;
+	WORD sk;
+	BYTE best, i, found;
+
+	off = 0;
+	best = 0;
+	found = 0;
+	*pstation = 0;
+	for (i = 0; i <= 5; i++) {
+		if (gsdata[*(WORD *) &gsdata[off + GS_POSTS] + CREW_VITALITY] > 0) {
+			sk = crew_get_skill(skill, off);
+			if (sk >= best) {
+				found = -1;
+				best = sk;
+				*pstation = off;
+			}
+		}
+		off += 2;
+	}
+	return found;
+}
+
+VOID crew_announce_replacement(a, b)
+BYTE a, b;
+{
+	tw_reset_line_count();
+	tw_printf("%s has been replaced by %s.\n",
+	    game_state_ptr(*(WORD *) &gsdata[a + GS_POSTS] + CREW_NAME),
+	    game_state_ptr(*(WORD *) &gsdata[b + GS_POSTS] + CREW_NAME));
+}
+
+VOID crew_replace_officer(a, b)
+BYTE a, b;
+{
+	crew_announce_replacement(a, b);
+	game_state_set_word(a + GS_POSTS, *(WORD *) &gsdata[b + GS_POSTS]);
+	if (gs_sub == 5)
+		crew_draw_vitality_panel();
+}
+
+BYTE crew_fill_vacant_posts()
+{
+	UBYTE off, station, skill;
+	BYTE flag;
+
+	flag = 0;
+	off = 2;
+	for (skill = 1; skill <= 5; skill++) {
+		if (gsdata[*(WORD *) &gsdata[off + GS_POSTS] + CREW_VITALITY] <= 0) {
+			if (crew_find_best(skill, &station))
+				crew_replace_officer(off, station);
+			else
+				flag = -1;
+		}
+		off += 2;
+	}
+	if (gsdata[capt_slot[POST_CAPTAIN] + CREW_VITALITY] <= 0 && !flag)
+		crew_replace_officer(0, 2);
+	return flag;
 }

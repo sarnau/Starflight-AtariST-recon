@@ -1,0 +1,2671 @@
+/*
+ * bridge.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: game_vars, bridge_land, bridge_sci, bridge_nav, bridge_stat, bridge_panel, bridge_enc, bridge_enter, bridge_idle, bridge_init, bridge_main, bridge_menu.
+ */
+#include "sf.h"
+#include "bridge.h"
+#include "cargo.h"
+#include "dlgitem.h"
+#include "gs.h"
+#include "planet.h"
+#include "sys.h"
+#include "txt.h"
+#include "gfx.h"
+#include "tv.h"
+#include "enc.h"
+#include "artifact.h"
+#include "creature.h"
+#include "snd.h"
+#include "comm.h"
+
+/*
+ * game_vars: small game-state variables and accessors, the terrain vehicle's cargo buffers, the crew station buttons of the
+ * bridge and the planet-destroyed event.  Compiled with +S: the string constants live in the DATA hunk (D:106F..D:1190).
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x871C..0x8B30 (1044 bytes, 36 functions).  Starflight game code.  Whether all of these
+ * belong to one source file is not provable (the first function that uses a string constant is cargo_tv_init).
+ *
+ *   C:0871C  ship_heat_reset / C:0872C game_var_1066_is_zero / C:087CC bridge_set_panel_kind / C:087DA bridge_get_panel_kind
+ *   C:08742  bridge_set_from_surface / bridge_get_from_surface, C:0885E enc_set/get_alien_present, C:0887A bridge_set/get_menu_id
+ *   C:0875E  cargo_tv_inited / C:0876C cargo_tv_init (1000 and 200 byte buffers from the arena) / C:087B2 cargo_tv_free
+ *   C:087E8  ui_set_list_sel / ui_get_list_sel / C:08802 bridge_get_panel_list_kind
+ *   C:0880E  bridge_crew_name(slot)     name of the crew member of a station (state block word 0x248 + 2 * slot, + 0x22)
+ *   C:08834  bridge_ship_name           the ship name (state block +0x10) or " --- "
+ *   C:08896  lib_copy_string(dst, src, terminate)   memmove of strlen bytes; optionally NUL; returns the length
+ *   C:088D4  bridge_hide_pad / C:088EE bridge_show_pad   dialog items 9..17 hidden / shown
+ *   C:08908..08A1A  bridge_station_captain / science / navigator / engineer / comm / doctor    (station button handlers)
+ *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet at 0xB6C
+ */
+/* data moved here from the data-only modules of the relink */
+/* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
+BYTE flash_state = 0;
+
+/* D:1061 1 bytes - Cargo requested from the Bridge (also w11 req_cargo) */
+BYTE want_cargo = 0;
+
+/* D:1062 1 bytes - Ship's Log mode active */
+BYTE log_active = 0;
+
+/* D:1063 1 bytes - Options requested (also w11 req_options) */
+BYTE want_options = 0;
+
+/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site / Descend refuse); w9 flag_1064 */
+BYTE heat_level = 0;
+
+/* D:1065 1 bytes - counts 0..3 between the heat messages; w9 flag_1065 */
+BYTE heat_wait = 0;
+
+/* D:1066 1 byte - side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel */
+BYTE panel_kind = 0;
+
+/* D:1067 1 byte - alignment, never referenced */
+BYTE panel_kind_pad = 0;
+
+/* D:1068 2 bytes - comm action selected by the conversation menu entries (4 hail/distress 8 statement.. 9 posture 10 topic 11 yes/no); w9 word_1068 */
+WORD comm_kind = -1;
+
+/* D:106A 2 bytes - menu to select next in bridge_idle_cb / -1 none (set to -1 by bridge_end_comm and after use) */
+WORD comm_pending = -1;
+
+/* D:106C 2 bytes - argument of the comm action (menu item); w9 word_106c */
+WORD comm_arg = -1;
+
+/* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free); w9 tv_inited */
+BYTE cargo_tv_ready = 0;
+
+extern BYTE alien_present;	/* D:9310 */
+extern BYTE bridge_from_surface;		/* D:9311 */
+extern WORD panel_list_kind;	/* D:92F6 */
+extern WORD list_sel;		/* D:92F8 */
+extern WORD list_sel2;		/* D:92FA */
+extern UBYTE *tv_buf1;		/* D:9312 */
+extern UBYTE *tv_buf2;		/* D:9316 */
+
+extern VOID enc_clear_race();
+
+VOID ship_heat_reset()
+{
+	heat_level = 0;
+	heat_wait = 0;
+}
+
+BYTE game_var_1066_is_zero()
+{
+	return panel_kind == 0;
+}
+
+VOID bridge_set_from_surface(v)
+BYTE v;
+{
+	bridge_from_surface = v;
+}
+
+BYTE bridge_get_from_surface()
+{
+	return bridge_from_surface;
+}
+
+BYTE cargo_tv_inited()
+{
+	return cargo_tv_ready;
+}
+
+VOID cargo_tv_init()
+{
+	tv_buf1 = arena_alloc(1000, "inittvinven1");
+	tv_buf2 = arena_alloc(200, "initTVinven2");
+	cargo_init_buffers(tv_buf1, 1000, tv_buf2, 200);
+	cargo_tv_ready = -1;
+}
+
+VOID cargo_tv_free()
+{
+	arena_reset(tv_buf1, "finitvinven");
+	cargo_tv_ready = 0;
+}
+
+VOID bridge_set_panel_kind(v)
+BYTE v;
+{
+	panel_kind = v;
+}
+
+BYTE bridge_get_panel_kind()
+{
+	return panel_kind;
+}
+
+VOID ui_set_list_sel(v)
+WORD v;
+{
+	list_sel = v;
+}
+
+WORD ui_get_list_sel()
+{
+	return list_sel;
+}
+
+WORD bridge_get_panel_list_kind()
+{
+	return panel_list_kind;
+}
+
+BYTE *bridge_crew_name(slot)
+WORD slot;
+{
+	return game_state_ptr(*(WORD *) &gsdata[slot * 2 + GS_POSTS] + CREW_NAME);
+}
+
+BYTE *bridge_ship_name()
+{
+	BYTE *p;
+
+	p = game_state_ptr(GS_SHIPNAME);
+	if (!*p)
+		return " --- ";
+	return p;
+}
+
+VOID enc_set_alien_present(v)
+BYTE v;
+{
+	alien_present = v;
+}
+
+BYTE enc_get_alien_present()
+{
+	return alien_present;
+}
+
+VOID bridge_set_menu_id(v)
+BYTE v;
+{
+	cur_menu = v;
+}
+
+BYTE bridge_get_menu_id()
+{
+	return cur_menu;
+}
+
+WORD lib_copy_string(dst, src, term)
+BYTE *dst, *src;
+BYTE term;
+{
+	WORD n;
+
+	n = strlen(src);
+	memmove_src2dest(src, dst, n);
+	if (term)
+		dst[n] = 0;
+	return n;
+}
+
+VOID bridge_hide_pad()
+{
+	dlgeach(9, 0x11, 0x11);
+}
+
+VOID bridge_show_pad()
+{
+	dlgeach(9, 0x11, 0x19);
+}
+
+VOID bridge_station_captain()
+{
+	bridge_set_station_title("Captain", bridge_crew_name(0));
+	bridge_set_menu(1);
+}
+
+VOID bridge_station_science()
+{
+	bridge_set_station_title("Scientist", bridge_crew_name(1));
+	bridge_set_menu(2);
+}
+
+VOID bridge_station_navigator()
+{
+	bridge_set_station_title("Navigator", bridge_crew_name(2));
+	bridge_set_menu(3);
+}
+
+VOID bridge_station_engineer()
+{
+	bridge_set_station_title("Engineer", bridge_crew_name(3));
+	bridge_set_menu(6);
+	panel_refresh = panel_kind == 0;
+	panel_kind = 2;
+	ship_repair_screen();
+	panel_list_kind = 0;
+	list_sel = -1;
+	ship_repair_select_next();
+	list_sel2 = -1;
+}
+
+VOID bridge_station_comm()
+{
+	bridge_set_station_title("Communications", bridge_crew_name(4));
+	comm_kind = 0;
+	comm_arg = 4;
+	if ((BYTE) comm_bridge_link_active())
+		bridge_set_menu(8);
+	else
+		bridge_set_menu(4);
+}
+
+VOID bridge_station_doctor()
+{
+	bridge_set_station_title("Doctor", bridge_crew_name(5));
+	bridge_set_menu(5);
+	panel_refresh = panel_kind == 0;
+	panel_kind = 1;
+	ship_heal_screen();
+	panel_list_kind = 1;
+	list_sel = 0;
+	ship_heal_select_next();
+	list_sel2 = -1;
+}
+
+VOID bridge_planet_destroyed_event()
+{
+	WORD n;
+
+	enc_clear_race(sys_get_planet_num());
+	tw_reset_line_count();
+	switch (sys_get_planet_num()) {
+	case 0x27:
+		break;
+	case 0x25:
+		tw_printf("Captain, I felt a tremor as if millions of voices ");
+		tw_printf("cried out and were suddenly silenced.\n");
+		break;
+	case 0x28:
+		tw_printf("Captain, all alien communications in the vicinity have ceased.\n");
+		break;
+	}
+	n = 0;
+	while (*(WORD *) &gsdata[n * 2 + GS_OBLITERATED])
+		n++;
+	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_x << 8) + gal_y);
+	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
+	sysinit_o1(0xb);
+	tw_printf("The planet has been obliterated...\n");
+	kbtime(5);
+}
+
+/*
+ * bridge_land: Bridge: the Black Egg blast, going down to / leaving a planet surface, and the Captain's Launch, Land, Disembark,
+ * Cargo, Log Planet and Bridge commands.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x8B30..0x8F44 (1044 bytes, 11 functions).  Starflight game code (nothing to port).
+ * Strings are in the DATA hunk (compiled with +S); the module defines flash_shown (D:124C, initialised 0, between the strings of
+ * land_draw_latlong and bridge_cmd_disembark).
+ *
+ *   C:08B30  bridge_black_egg_blast      after launch with the Black Egg armed: planet destroyed, or "not destroyed"  (Ghidra: bridge_black_egg_blast)
+ *   C:08BC2  land_enter_surface_data     free the galaxy map, allocate the acre cache, creature db, TV inventory   (land_enter_surface_data)
+ *   C:08BDA  land_leave_surface_data     the reverse                                                               (land_leave_surface_data)
+ *   C:08BF2  bridge_cmd_launch           Captain: Launch (landed: "Open Viewport?", "Confirm Launch?"; in a docked pad: launch)  (bridge_cmd_launch)
+ *   C:08D64  land_draw_latlong           the "Lat. Long." readout                                                  (land_draw_latlong)
+ *   C:08E08  bridge_cmd_land             Captain: Land                                                             (bridge_cmd_land)
+ *   C:08E62  bridge_cmd_disembark        Captain: Disembark                                                        (bridge_cmd_disembark)
+ *   C:08ED4  bridge_cmd_cargo / 08EE2 bridge_cmd_log_planet / 08EEE bridge_cmd_bridge
+ *
+ * How the call arguments were read: arguments are pushed right to left, so the LAST push before a call is the first argument;
+ * a no-argument getter (planet_get_gravity_raw, planet_get_word6) called between the pushes belongs to the outer call.
+ */
+VOID bridge_black_egg_blast()
+{
+	if (game_black_egg_sequence()) {
+		bridge_planet_destroyed_event();
+		scrcopy();
+		setshow(0);
+		panel_kind = 3;
+		sysdraw(-1, 0);
+		gs_sub = 2;
+		bridge_draw_status_panel(0);
+		systick(-1, 0);
+		TPallette(0, 0, -1, 0);
+		setshow(-1);
+	} else {
+		mainview_fill(in_nebula ? 5 : 0);
+		land_starfield(rand());
+		tw_printf("Crystal Planet damaged, but not destroyed.\n");
+	}
+	artifact_set_egg_prompt(0);
+	scrcopy();
+}
+
+VOID land_enter_surface_data()
+{
+	hyper_gm_fini();
+	acresinit();
+	creature_db_init();
+	cargo_tv_init();
+}
+
+VOID land_leave_surface_data()
+{
+	cargo_tv_free();
+	creature_db_fini();
+	acresfini();
+	hyper_gm_init();
+}
+
+VOID bridge_cmd_launch()
+{
+	BYTE viewport;
+
+	if (gs_sub == 5) {
+		viewport = confirm("Open Viewport?");
+		if (!confirm("Confirm Launch?")) {
+			tw_printf("Launch Cancelled.\n");
+			return;
+		}
+		pad_repeat = 0;
+		DLItem(8, 0x10);
+		setmap(elevmap, planet_get_gravity_raw(), 0, 0);
+		if (viewport)
+			leavesurf();
+		else {
+			scrcopy();
+			setshow(0);
+			mainview_fill(in_nebula ? 5 : 0);
+			land_starfield(rand());
+			scrflip();
+			setshow(-1);
+		}
+		gs_sub = 4;
+		land_leave_surface_data();
+		abort_enable(0);
+		rotstep(-1);
+		abort_enable(-1);
+		abtwait();
+		DLItem(8, 0x18);
+		bridge_set_menu(1);
+		tw_clear();
+		tw_printf("Launch completed, Captain.\n");
+		if (artifact_get_egg_prompt())
+			bridge_black_egg_blast();
+		abtwait();
+		if (bridge_get_from_surface()) {
+			scrcopy();
+			bridge_ret = 2;
+		}
+	} else {
+		if (!confirm("Confirm Launch?")) {
+			tw_printf("Launch Cancelled.\n");
+			return;
+		}
+		dlgeach(1, 5, 0x10);
+		DLItem(8, 0x10);
+		dock_launch();
+		DLItem(8, 0x18);
+		gs_mode = 2;
+		gs_sub = 9;
+		hidecoords(0);
+		bridge_set_menu(1);
+	}
+}
+
+VOID land_draw_latlong()
+{
+	WORD lon, lat, lat_n, lon_w;
+
+	bridge_set_panel_kind(4);
+	panelfill(1);
+	drawlegend();
+	drawmap();
+	lat = site_lat;
+	lon = site_lon;
+	latlong(&lat, &lon, &lat_n, &lon_w);
+	prntat(0x1f5d, 0x2eec, -2, "Lat.   Long.");
+	prntat(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat,
+	    lat == 0 ? ' ' : (lat_n ? 'N' : 'S'), lon,
+	    lon == 0 ? ' ' : (lon_w ? 'W' : 'E'));
+}
+
+BYTE flash_shown = 0;		/* D:124C: "artifact flash message shown" (see bridge_panel) */
+
+VOID bridge_cmd_land()
+{
+	WORD y, x;
+
+	tv_get_pos2(&y, &x);
+	tv_set_pos(y, x);
+	if (panel_kind != 4) {
+		scrcopy();
+		setshow(0);
+		land_draw_latlong();
+		scrflip();
+		setshow(-1);
+	}
+	flash_shown = 0;
+	bridge_set_menu(7);
+	abtwait();
+}
+
+VOID bridge_cmd_disembark()
+{
+	WORD y, x;
+
+	if (gs_sub == 5 && gs_tv_lost) {
+		tw_printf("Your Ship is no longer equipped with a\n");
+		tw_printf("terrain vehicle.\n");
+	} else
+		switch (gs_sub) {
+		case 5:
+			tv_get_pos2(&y, &x);
+			tv_set_pos(y, x);
+			bridge_ret = bridge_get_from_surface() ? 6 : 3;
+			break;
+		case 10:
+			bridge_ret = 1;
+			break;
+		}
+}
+
+VOID bridge_cmd_cargo()
+{
+	want_cargo = -1;
+}
+
+VOID bridge_cmd_log_planet()
+{
+	planet_log_colonization();
+}
+
+VOID bridge_cmd_bridge()
+{
+	if (gs_sub == 2) {
+		if (panel_kind != 3) {
+			sysdraw(-1, -1);
+			panel_kind = 3;
+		}
+	} else if (panel_kind)
+		bridge_draw_status_panel(-1);
+	bridge_set_station_title("ISS", bridge_ship_name());
+	bridge_set_menu(0);
+}
+
+/*
+ * bridge_sci: Bridge: the sensor target, the Science officer's commands (Sensors, Analysis, Status), Navigator's Leave Orbit and
+ * StarMap, and the Ship's Log mode.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x8F44..0x9376 (1074 bytes, 15 functions).  Starflight game code.
+ *
+ *   C:08F44  bridge_get_sensor_target / 08F52 bridge_set_sensor_target
+ *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill = gsdata[post word + 0x31]]
+ *   C:08FBA  bridge_cmd_sensors / 0902A bridge_cmd_analysis / 09060 bridge_cmd_status (a switch whose cases are all empty)
+ *   C:090C6  bridge_cmd_leave_orbit / 09102 bridge_cmd_starmap / 09110 bridge_show_starmap
+ *   C:0914A  bridge_log_clear_panel, 09184 bridge_cmd_ships_log (bsr.b to the former: same module), 091FE bridge_log_exit,
+ *            092C8 bridge_log_click, 0932E bridge_log_key
+ */
+BYTE bridge_get_sensor_target()
+{
+	return sensor_target;
+}
+
+VOID bridge_set_sensor_target(t)
+BYTE t;
+{
+	sensor_target = t;
+}
+
+WORD crew_sci_skill_high()
+{
+	return gsdata[capt_slot[POST_SCIENCE] + CREW_SCIENCE] > 150;
+}
+
+BYTE crew_sci_skill_roll()
+{
+	return gsdata[capt_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200);
+}
+
+VOID bridge_cmd_sensors()
+{
+	WORD m;
+
+	m = gs_sub;
+	if (m != 4 && m != 5 && m != 6) {
+		tw_printf("There's nothing to scan\n");
+		scan_set_reading_valid(0);
+	} else {
+		scan_set_reading_valid(-1);
+		if (m == 4 || m == 5)
+			scan_planet();
+		else
+			scan_select_target();
+		panel_kind = 5;
+		bridge_set_menu(2);
+	}
+}
+
+VOID bridge_cmd_analysis()
+{
+	if (scan_get_reading_valid()) {
+		if (gs_sub == 4 || gs_sub == 5)
+			scan_planet_analysis();
+		else
+			scan_encounter_analysis();
+	} else
+		tw_printf("I need a current sensor reading.\n");
+}
+
+VOID bridge_cmd_status()
+{
+	if (panel_kind) {
+		panel_refresh = -1;
+		bridge_draw_status_panel(-1);
+		bridge_menu_select(-1, -1, 2);
+	} else
+		switch (gs_sub) {
+		case 3:
+		case 6:
+		case 7:
+		case 9:
+		case 10:
+			break;
+		case 5:
+			break;
+		case 2:
+		case 4:
+			break;
+		default:
+			break;
+		}
+}
+
+VOID bridge_cmd_leave_orbit()
+{
+	switch (gs_sub) {
+	case 4:
+		tw_printf("Leaving Orbit...\n");
+		break;
+	case 9:
+		break;
+	}
+	gs_sub = 2;
+	bridge_set_menu(3);
+	scan_set_reading_valid(0);
+}
+
+VOID bridge_cmd_starmap()
+{
+	want_starmap = -1;
+}
+
+VOID bridge_show_starmap()
+{
+	if (!hidecoordsf)
+		hyper_show_map(gal_x, gal_y, -1);
+	else
+		tw_printf("I can't get a fix on our position.\n");
+	last_mode = -2;
+}
+
+VOID bridge_log_clear_panel()
+{
+	scrcopy();
+	setshow(0);
+	fillrec(0x1f83, 0x1f54, 0x1f8b, 0x2edc, 6);
+	scrflip();
+	setshow(-1);
+}
+
+VOID bridge_cmd_ships_log()
+{
+	log_active = -1;
+	abtwait();
+	bridge_log_clear_panel();
+	dlgeach(0, 8, 0x10);
+	dlgeach(9, 0x11, 0x11);
+	DLItem(0x13, 0x19);
+	DLItem(0x14, 0x19);
+	DLItem(0x15, 0x19);
+	DLItem(6, 0x11);
+	DLItem(7, 0x11);
+	padinit();
+	padopen();
+}
+
+VOID bridge_log_exit()
+{
+	log_active = 0;
+	padnop();
+	ataraxia();
+	scrcopy();
+	setshow(0);
+	fillrec(0x2ef1, 0x1f54, 0x2ef9, 0x1f8c, 6);
+	scrflip();
+	setshow(-1);
+	dlgeach(0, 8, 0x18);
+	if (gs_sub == 2 || gs_sub == 3 || gs_sub == 6)
+		dlgeach(9, 0x11, 0x19);
+	DLItem(0x13, 0x11);
+	DLItem(0x14, 0x11);
+	DLItem(0x15, 0x11);
+	DLItem(6, 0x19);
+	DLItem(7, 0x19);
+	bridge_set_menu(1);
+	tw_clear();
+}
+
+VOID bridge_log_click()
+{
+	WORD y, x;
+
+	moupos(&y, &x);
+	unscale(0x2efa, 0x1f44, y, x, &y, &x);
+	if (y >= 0 && y < 0x18 && x >= 0 && x < 0x98)
+		padkey(0, y, x);
+	else
+		bonk();
+}
+
+WORD bridge_log_key(item, key)
+WORD item, key;
+{
+	if (DLGet(0x14, 0x11))
+		return 0;
+	if (key == 0x1b) {
+		DLItem(0x13, 4);
+		return -1;
+	}
+	padkey(key, 0, 0);
+	return -1;
+}
+
+/*
+ * bridge_nav: Bridge: Navigator's shield and weapon commands, the communication menu entries, Landing menu (Select Site,
+ * Descend, Abort), Cruise Control toggle and the hotkey helpers.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x9376..0x9970 (1530 bytes, 32 functions).  Starflight game code.
+ *
+ *   C:09376  bridge_cmd_raise_shield / lower_shield / refresh_nav_menu / shields_drop_magnetic / refresh_nav_menu2 (identical twin)
+ *   C:09478  bridge_cmd_arm_weapon / disarm_weapon / fire_weapon
+ *   C:09566  comm_cmd_hail, respond (same code), distress
+ *   C:095BC  land_store_site, 095DE bridge_cmd_select_site (bsr.b to the former: same module), 09670 bridge_cmd_descend, 097A6 abort
+ *   C:097C0  the conversation menu entries: each stores (comm_kind, comm_arg) - 8 statement/question/posture/terminate,
+ *            10 topics, 9 postures, 11 yes/no
+ *   C:098E4  bridge_pad_center, 098F2 bridge_cmd_cruise_toggle, 0992A bridge_mode_is_flight, 0994A bridge_request_options
+ */
+VOID bridge_cmd_raise_shield()
+{
+	if (in_nebula) {
+		tw_printf("Captain, we can't raise the shields in a nebula.\n");
+		return;
+	}
+	if (gs_shield) {
+		shields_up = 1;
+		tw_printf("Shields raised.\n");
+		bridge_menu_select(-1, -1, 3);
+	} else if (gs_shield_cond)
+		tw_printf("Shields destroyed.\n");
+	else
+		tw_printf("Ship doesn't have shields.\n");
+}
+
+VOID bridge_cmd_lower_shield()
+{
+	shields_up = 0;
+	tw_printf("Shields lowered.\n");
+	bridge_menu_select(-1, -1, 3);
+}
+
+VOID bridge_refresh_nav_menu()
+{
+	if (bridge_get_menu_id() == 3)
+		bridge_menu_select(-1, -1, 3);
+}
+
+VOID bridge_shields_drop_magnetic()
+{
+	shields_up = 0;
+	tw_printf("Shields have gone down due to magnetic disturbance.\n");
+	if (bridge_get_menu_id() == 3)
+		bridge_menu_select(-1, -1, 3);
+}
+
+VOID bridge_refresh_nav_menu2()
+{
+	if (bridge_get_menu_id() == 3)
+		bridge_menu_select(-1, -1, 3);
+}
+
+VOID bridge_cmd_arm_weapon()
+{
+	if (!laser_off || !miss_off) {
+		weapons_armed = 1;
+		tw_printf("Weapons armed.\n");
+		if (cargo_hold_amount(2, 10) && gs_sub == 6) {
+			ship_set_cloak(-1);
+			tw_printf("Cloaking device now active.\n");
+		}
+		bridge_menu_select(-1, -1, 3);
+	} else if (gs_laser_cond || gs_missile_cond)
+		tw_printf("Weapons destroyed.\n");
+	else
+		tw_printf("Captain, we have no weapons!\n");
+}
+
+VOID bridge_cmd_disarm_weapon()
+{
+	weapons_armed = 0;
+	tw_printf("Weapons disarmed.\n");
+	if ((BYTE) ship_get_cloak()) {
+		tw_printf("Cloaking device now inactive.\n");
+		ship_set_cloak(0);
+	}
+	bridge_menu_select(-1, -1, 3);
+}
+
+VOID bridge_cmd_fire_weapon()
+{
+	if (!cargo_hold_amount(1, 6))
+		tw_printf("You are Out of Fuel!\n");
+	else
+		combat_player_fire();
+}
+
+VOID comm_cmd_hail()
+{
+	comm_kind = 4;
+	comm_arg = 0;
+}
+
+VOID comm_cmd_respond()
+{
+	comm_kind = 4;
+	comm_arg = 0;
+}
+
+VOID comm_cmd_distress()
+{
+	if ((gs_sub == 6 || gs_sub == 7) && enc_any_alien_alive()) {
+		comm_kind = 4;
+		comm_arg = 1;
+	} else
+		comm_distress_call();
+}
+
+VOID land_store_site(a, b)
+WORD a, b;
+{
+	game_state_set_word(GS_SITE_LAT, a);
+	game_state_set_word(GS_SITE_LON, b);
+}
+
+VOID bridge_cmd_select_site()
+{
+	WORD y, x;
+
+	if (heat_level)
+		tw_printf("Captain, the computer seems to be overheated; I can't select a landing site.\n");
+	else {
+		DLItem(1, 0x10);
+		DLItem(2, 0x10);
+		DLItem(8, 0x10);
+		Tmouse(0, 4);
+		sitechoose(&y, &x);
+		land_store_site(y, x);
+		tv_set_pos2(y, x);
+		DLItem(8, 0x18);
+		DLItem(1, 0x18);
+		DLItem(2, 0x18);
+	}
+}
+
+VOID bridge_cmd_descend()
+{
+	WORD lat, lon;
+
+	if (heat_level)
+		tw_printf("Captain, the computer seems to be overheated; we can't land.\n");
+	else {
+		DLItem(0, 0x10);
+		DLItem(1, 0x10);
+		DLItem(2, 0x10);
+		DLItem(8, 0x10);
+		dlgdraw();
+		land_enter_surface_data();
+		bridge_disable_cruise_btn();
+		tw_clear();
+		pad_repeat = 0;
+		lat = site_lat;
+		lon = site_lon;
+		loadblock(planet_get_word6(), lat, lon, 0);
+		if (confirm("Open Viewport?")) {
+			if ((BYTE) landsurf(0))
+				gs_sub = 5;
+			else {
+				DLItem(8, 0x18);
+				if (over_get())
+					DLItem(8, 4);
+				else
+					DLItem(2, 0x18);
+				land_leave_surface_data();
+			}
+		} else {
+			if ((BYTE) landsurf(-1)) {
+				gs_sub = 5;
+				Tmouse(0, 3);
+			} else {
+				DLItem(8, 0x18);
+				if (over_get())
+					DLItem(8, 4);
+				else
+					DLItem(2, 0x18);
+				land_leave_surface_data();
+			}
+		}
+	}
+}
+
+VOID bridge_cmd_abort_landing()
+{
+	bridge_draw_status_panel(-1);
+	bridge_set_menu(1);
+}
+
+VOID comm_cmd_statement()
+{
+	comm_kind = 8;
+	comm_arg = 0;
+}
+
+VOID comm_cmd_question()
+{
+	comm_kind = 8;
+	comm_arg = 1;
+}
+
+VOID comm_cmd_posture()
+{
+	comm_kind = 8;
+	comm_arg = 2;
+}
+
+VOID comm_cmd_terminate()
+{
+	comm_kind = 8;
+	comm_arg = 3;
+}
+
+VOID comm_topic_themselves()
+{
+	comm_kind = 10;
+	comm_arg = 0;
+}
+
+VOID comm_topic_other_races()
+{
+	comm_kind = 10;
+	comm_arg = 1;
+}
+
+VOID comm_topic_old_empire()
+{
+	comm_kind = 10;
+	comm_arg = 2;
+}
+
+VOID comm_topic_ancients()
+{
+	comm_kind = 10;
+	comm_arg = 3;
+}
+
+VOID comm_topic_general_info()
+{
+	comm_kind = 10;
+	comm_arg = 4;
+}
+
+VOID comm_posture_friendly()
+{
+	comm_kind = 9;
+	comm_arg = 0;
+}
+
+VOID comm_posture_hostile()
+{
+	comm_kind = 9;
+	comm_arg = 1;
+}
+
+VOID comm_posture_obsequious()
+{
+	comm_kind = 9;
+	comm_arg = 2;
+}
+
+VOID comm_answer_yes()
+{
+	comm_kind = 11;
+	comm_arg = 0;
+}
+
+VOID comm_answer_no()
+{
+	comm_kind = 11;
+	comm_arg = 1;
+}
+
+VOID comm_answer_terminate()
+{
+	comm_kind = 11;
+	comm_arg = 2;
+}
+
+VOID bridge_pad_center()
+{
+	cruise_dir = -1;
+}
+
+VOID bridge_cmd_cruise_toggle()
+{
+	if (!cruise_on) {
+		cruise_on = -1;
+		cruise_dir = -1;
+		tw_reset_line_count();
+		tw_printf("Cruise Control Engaged\nUse Mouse to Select Direction\n");
+	} else {
+		cruise_on = 0;
+		tw_printf("Cruise Control Disengaged\n");
+	}
+}
+
+BYTE bridge_mode_is_flight(m)
+WORD m;
+{
+	return (m == 2 || m == 3);
+}
+
+VOID bridge_request_options()
+{
+	if (bridge_get_menu_id() == 5 || bridge_get_menu_id() == 6)
+		bridge_cmd_bridge();
+	want_options = -1;
+}
+
+/*
+ * bridge_stat: ship condition percentages and the STATUS side panel of the Bridge (damage %, cargo %, shield and power bars,
+ * ENERGY line with the fuel warnings, DATE/DAMAGE/CARGO/ENERGY/SHIELDS/WEAP panel).
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x9970..0x9F08 (1432 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ *
+ *   C:09970  ship_damage_percent            100 - mean condition of armor, engines, sensors, communications and the installed shield / missile / laser
+ *   C:099F0  cargo_used_percent             used cargo of the hold in percent of the pod capacity
+ *   C:09A18  bridge_draw_shield_bar         14-step bar of the shield energy (0 when down, in a nebula or without shields)
+ *   C:09AAC  bridge_draw_power_bar          14-step bar of armor condition and armor points
+ *   C:09B24  bridge_shields_up              getter (shields_up)
+ *   C:09B32  bridge_weapons_armed           getter (weapons_armed)
+ *   C:09B40  bridge_draw_energy_line        ENERGY: fuel amount (%3d.%1d) or NONE; "Fuel Supply Low!/Critical!/You are Out of Fuel!" once each
+ *   C:09C92  bridge_draw_status_values      the values of the STATUS panel (date, damage, cargo, energy, shields, weapons, bars)
+ *   C:09E10  bridge_draw_status_panel       the STATUS panel labels; sets panel_kind = 0
+ *
+ * The module defines fuel_low_warned / fuel_crit_warned (D:1549 / D:154A, initialised 0, between the strings of bridge_cmd_cruise_toggle
+ * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is day.hour-month-year.
+ */
+extern WORD cargo_used_volume_cur();			/* C:2FE6 used cargo (inventory 0) */
+
+WORD ship_damage_percent()
+{
+	WORD sum, count;
+
+	sum = gs_armor_cond + eng_hp + gs_sensor_cond + comm_hp;
+	count = 4;
+	if (gs_shield) {
+		sum += gs_shield_cond;
+		count++;
+	}
+	if (gs_missile) {
+		sum += gs_missile_cond;
+		count++;
+	}
+	if (laser_class) {
+		sum += gs_laser_cond;
+		count++;
+	}
+	sum = sum / count;
+	return 100 - sum;
+}
+
+WORD cargo_used_percent()
+{
+	cargo_select(0);
+	return (UWORD) cargo_used_volume_cur() / (gs_pods * 5 + 5);
+}
+
+VOID bridge_draw_shield_bar()
+{
+	LONG t;
+	WORD n;
+
+	if (!in_nebula && bridge_shields_up() && gs_shield) {
+		t = (LONG) shield_energy * 14;
+		t = t / 12500;
+		n = t;
+		n = min(n, 14);
+	} else
+		n = 0;
+	fillrec(0x1f51, 0x2ee9, 0x1f5f, 0x2eeb, 1);
+	fillrec(0x1f5d - n + 2, 0x2ee9, 0x1f5f, 0x2eeb, 2);
+}
+
+VOID bridge_draw_power_bar()
+{
+	WORD n;
+
+	n = (gs_armor_cond * 2 * 14 + armor * 14) / 0x6a4;
+	n = min(n, 14);
+	fillrec(0x1f51, 0x2ef4, 0x1f5f, 0x2ef6, 1);
+	fillrec(0x1f5d - n + 2, 0x2ef4, 0x1f5f, 0x2ef6, 2);
+}
+
+BYTE bridge_shields_up()
+{
+	return shields_up;
+}
+
+BYTE bridge_weapons_armed()
+{
+	return weapons_armed;
+}
+
+BYTE fuel_low_warned = 0;		/* D:1549 */
+BYTE fuel_crit_warned = 0;		/* D:154A */
+
+VOID bridge_draw_energy_line(y, x)
+WORD y, x;
+{
+	WORD fuel2, fuel, colour, cap;
+
+	cap = ship_get_fuel_burn();
+	cargo_select(0);
+	fuel = cargo_hold_amount(1, 6);
+	if (fuel < cap / 9)
+		colour = 0x12;
+	else
+		colour = -2;
+	if (fuel) {
+		fuel_out = 0;
+		prntat(y, x, colour, "%3d.%1d", fuel / 10, fuel % 10);
+		fuel2 = cargo_hold_amount(1, 6);
+		if (!fuel_low_warned && fuel2 < cap * 19) {
+			bonk();
+			fuel_low_warned = -1;
+			tw_printf("Fuel Supply Low!\n");
+			tw_redraw_buffer();
+		} else if (!fuel_crit_warned && fuel2 < cap * 9) {
+			bonk();
+			fuel_crit_warned = -1;
+			tw_printf("Fuel Supply Critical!\n");
+			tw_redraw_buffer();
+		} else {
+			if (fuel2 > cap * 19)
+				fuel_low_warned = 0;
+			if (fuel2 > cap * 9)
+				fuel_crit_warned = 0;
+		}
+	} else {
+		prntat(y, x, colour, "NONE ");
+		if (!fuel_out) {
+			tw_printf("You are Out of Fuel!\n");
+			tw_redraw_buffer();
+			fuel_out = -1;
+		}
+	}
+}
+
+VOID bridge_draw_status_values(flip)
+BYTE flip;
+{
+	WORD year, month, day;
+
+	if (flip) {
+		scrcopy();
+		setshow(0);
+	}
+	date_decode(-1, &year, &month, &day);
+	prntat(0x1f4a, 0x2ef8, -2, "%02d.%02d-%02d-%04d", day, clock_hour, month, year);
+	prntat(0x1f50, 0x2f18, -2, "%3d%%", ship_damage_percent());
+	prntat(0x1f54, 0x2f18, -2, "%3d%%", cargo_used_percent());
+	bridge_draw_energy_line(0x1f58, 0x2f18);
+	if (gs_shield) {
+		if (bridge_shields_up())
+			prntat(0x1f5c, 0x2f1c, -2, "UP  ");
+		else
+			prntat(0x1f5c, 0x2f1c, -2, "DOWN");
+	} else
+		prntat(0x1f5c, 0x2f1c, -2, "NONE");
+	if ((laser_class && !laser_off) || (gs_missile && !miss_off)) {
+		if (bridge_weapons_armed())
+			prntat(0x1f60, 0x2f10, -2, "ARMED  ");
+		else
+			prntat(0x1f60, 0x2f10, -2, "UNARMED");
+	} else
+		prntat(0x1f60, 0x2f10, -2, "NONE");
+	bridge_draw_shield_bar();
+	bridge_draw_power_bar();
+	if (flip) {
+		scrflip();
+		setshow(-1);
+	}
+}
+
+VOID bridge_draw_status_panel(flip)
+BYTE flip;
+{
+	if (flip) {
+		scrcopy();
+		setshow(0);
+	}
+	fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, 1);
+	Tdraw(0x1f42, 0x2ee2, 1, 14);
+	prntat(0x1f44, 0x2efc, -2, "STATUS");
+	prntat(0x1f4a, 0x2ee4, -2, "DATE:");
+	prntat(0x1f50, 0x2efc, -2, "DAMAGE:");
+	prntat(0x1f54, 0x2efc, -2, "CARGO:");
+	prntat(0x1f58, 0x2efc, -2, "ENERGY:");
+	prntat(0x1f5c, 0x2efc, -2, "SHIELDS:");
+	prntat(0x1f60, 0x2efc, -2, "WEAP:");
+	bridge_draw_status_values(0);
+	if (flip) {
+		scrflip();
+		setshow(-1);
+	}
+	panel_kind = 0;
+}
+
+/*
+ * bridge_panel: the side panel refresh of the Bridge, the flashing of the Crystal Orb / Red Cylinder on the planet map, the race
+ * table and the alien tile libraries and music of an encounter, the start and end of a conversation.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x9F08..0xA474 (1388 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ *
+ *   C:09F08  planet_artifact_flash          planet map: flash the Crystal Orb (planet 0x17) or a Red Cylinder found by scanning the surface items
+ *   C:0A094  bridge_update_side_panel       per-tick refresh of the side panel according to mode and panel_kind
+ *   C:0A15E  bridge_reload_alien_tiles      reload and draw the tile library of the current alien race (TLB group 4)
+ *   C:0A1DA  bridge_load_alien_race         load the race tile library, start the music of the race (switch 0..14)
+ *   C:0A386  bridge_start_comm              if a conversation is available: mode 7, load the race, hide the pad
+ *   C:0A3A4  bridge_end_comm                conversation over: back to encounter mode 6
+ *   C:0A40E  bridge_refresh_panel_and_menu  redraw the STATUS panel unless a special panel is up, re-select the current menu
+ *
+ * The module defines racetlb[] (D:164C, 15 pointers, strings follow at D:1688; the alien tile library names -- not
+ * txtwin.c's racename[], the race names), between the strings of planet_artifact_flash and
+ * those of bridge_load_alien_race.  flash_shown (D:124C) lives in bridge_land.
+ */
+VOID planet_artifact_flash()
+{
+	WORD kind, y, x, idx, oa, oc;
+	LONG aux;
+
+	flash_state = !flash_state;
+	cargo_select(0);
+	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(2, 2)) {
+		coordmap(0x113, 0x2d0, &y, &x);
+		fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
+		if (!flash_shown) {
+			tw_printf("The Crystal Orb is flashing.\n");
+			flash_shown = -1;
+		}
+	}
+	if (cargo_hold_amount(2, 11) && sys_get_planet_num() != 0x17) {
+		for (idx = 0; idx < 0x120; idx++) {
+			artifact_table_rewind();
+			for (; artifact_table_find(gal_x, gal_y, planet_orbit, idx, &kind, &aux, &y, &x);) {
+				if (kind == 2 || kind == 3) {
+					creature_box_to_xy(idx, &oc, &oa);
+					coordmap(oc + y, oa + x, &y, &x);
+					fillrec(y, x, y + 1, x + 1, flash_state ? 2 : 1);
+					if (!flash_shown) {
+						tw_printf("The Red Cylinder is flashing.\n");
+						flash_shown = -1;
+					}
+				}
+			}
+		}
+	}
+}
+
+VOID bridge_update_side_panel(mode)
+WORD mode;
+{
+	setshow(-1);
+	switch (mode) {
+	case 2:
+	case 4:
+		switch (panel_kind) {
+		case 0:
+			bridge_draw_status_values(-1);
+			break;
+		case 1:
+			ship_heal_screen();
+			break;
+		case 2:
+			ship_repair_screen();
+			break;
+		case 3:
+			break;
+		case 4:
+			if (curidle())
+				planet_artifact_flash();
+			break;
+		default:
+			break;
+		}
+		break;
+	case 3:
+	case 5:
+	case 6:
+	case 7:
+	case 9:
+	case 10:
+		switch (panel_kind) {
+		case 0:
+			bridge_draw_status_values(-1);
+			break;
+		case 1:
+			ship_heal_screen();
+			break;
+		case 2:
+			ship_repair_screen();
+			break;
+		default:
+			break;
+		}
+		break;
+	default:
+		break;
+	}
+}
+
+BYTE *racetlb[] = {		/* D:164C */
+	"VELOXI", "SPEMIN", "THRYNN", "ELOWAN", "MECHAN", "GAZURTOI", "UHLEK", "NOMAD",
+	"MYSTERIO", "ENTERPRIZE", "MINSTREL", "VPROBE", "STARPORTS", "DERELICT", "POLICE"
+};
+
+VOID bridge_reload_alien_tiles()
+{
+	abtwait();
+	if (alien_race >= 0) {
+		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racetlb[alien_race], 4);
+		Tdraw(0x1f46, 0x1f44, 4, 1);
+		TPallette(4, 0, -1, 0);
+		Tfree(4);
+	} else {
+		scrflip();
+		enc_tick();
+	}
+}
+
+VOID bridge_load_alien_race()
+{
+	WORD race;
+
+	race = enc_get_race() - 1;
+	if (race == 6 || race == 9 || race == 12 || race == 13) {
+		alien_race = -1;
+		gs_walk_y = -1;
+	} else if (race <= 20) {
+		gs_walk_y = race;
+		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], 4);
+		scrcopy();
+		setshow(0);
+		Tdraw(0x1f46, 0x1f44, 4, 1);
+		TPallette(4, 0, -1, 0);
+		setshow(-1);
+		Tfree(4);
+		alien_race = race;
+	}
+	switch (race) {
+	case 0:
+		start_song(8);
+		break;
+	case 1:
+		start_song(13);
+		break;
+	case 2:
+		start_song(7);
+		break;
+	case 3:
+		start_song(10);
+		break;
+	case 4:
+		start_song(12);
+		break;
+	case 5:
+		start_song(11);
+		break;
+	case 6:
+		break;
+	case 7:
+		start_song(4);
+		break;
+	case 8:
+		start_song(9);
+		break;
+	case 9:
+		break;
+	case 10:
+		start_song(2);
+		break;
+	case 11:
+		start_song(5);
+		break;
+	case 12:
+		break;
+	case 13:
+		break;
+	case 14:
+		start_song(3);
+		break;
+	default:
+		Error("no music for %d", race);
+		break;
+	}
+}
+
+VOID bridge_start_comm()
+{
+	if ((BYTE) comm_bridge_link_active()) {
+		gs_sub = 7;
+		bridge_load_alien_race();
+		bridge_hide_pad();
+	}
+}
+
+VOID bridge_end_comm()
+{
+	sndstop();
+	comm_reset_state();
+	if (alien_race >= 0) {
+		scrcopy();
+		setshow(0);
+		mainview_fill(in_nebula ? 5 : 0);
+		TPallette(2, 0, -1, 0);
+	}
+	enc_tick();
+	bridge_show_pad();
+	setshow(-1);
+	comm_pending = -1;
+	bridge_set_menu(0);
+	gs_sub = 6;
+}
+
+VOID bridge_refresh_panel_and_menu(flag)
+BYTE flag;
+{
+	if (panel_kind && panel_kind != 1 && panel_kind != 2)
+		bridge_draw_status_panel(flag);
+	scrcopy();
+	TPallette(2, 0, 0);
+	bridge_menu_select(-1, flag, bridge_get_menu_id());
+	if (flag)
+		scrcopy();
+	comm_kind = 0;
+}
+
+/*
+ * bridge_enc: leaving an encounter, hull heat, the per-tick handler of the Bridge modes, the result of a system-flight step, the
+ * direction pad step and the cruise button helpers.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0xA474..0xAB3E (1738 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ *
+ *   C:0A474  bridge_leave_encounter         "Leaving Encounter...": cloak off, back to hyperspace (random position) or the saved mode
+ *   C:0A5B6  ship_hull_heat_damage          escalating hull heat messages near a star (temperature increasing / glowing red / melting / death)
+ *   C:0A640  bridge_poll_mode               per-tick handler of the current mode (switch on 0..10)
+ *   C:0A804  sys_step_result                result of a system-flight step: leaving the system, docking at the starport, orbiting a planet
+ *   C:0A950  bridge_disable_cruise_btn      dialog item 0x12 disabled
+ *   C:0A966  bridge_enable_cruise_btn       dialog item 0x12 enabled
+ *   C:0A97C  bridge_move_step               one ship step: dir = pad item 9..16 (or 8+direction); engines, fuel, mode 2/3/6 specific
+ *   C:0AAC0  bridge_pad_button_cb           callback of the 8 direction pad buttons (item, y, x)
+ *   C:0AB02  planet_setup_current           clear the scratch records, current star / planet pointers, generate the planet
+ *
+ * The module defines leave_enc (D:17B4, initialised 0, between the strings of ship_hull_heat_damage and those of the mode handler).
+ */
+VOID bridge_leave_encounter()
+{
+	tw_printf("Leaving Encounter...\n");
+	if ((BYTE) ship_get_cloak()) {
+		tw_printf("Cloaking device now inactive.\n");
+		ship_set_cloak(0);
+	}
+	if (enc_hyper) {
+		gal_y = rand(250);
+		gal_x = rand(220);
+		gs_sub = 3;
+		hyper_view_origin();
+		refresh1303 = -1;
+	} else
+		gs_sub = (BYTE) enc_get_saved_mode();
+	if (bridge_get_menu_id() == 4 || bridge_get_menu_id() >= 8)
+		bridge_set_menu(0);
+	if (gs_sub == 4) {
+		if (comm_can_leave()) {
+			if (cruise_on)
+				DLItem(0x12, 4);
+			bridge_set_menu(0);
+			tw_printf("Initiating Orbital Maneuver...\n");
+		} else if (gs_sub == 4)
+			gs_sub = 2;
+	}
+	scan_set_reading_valid(0);
+	scrcopy();
+	setshow(0);
+	switch (gs_sub) {
+	case 2:
+		systick(-1, 0);
+		TPallette(0, 0, -1, 0);
+		break;
+	case 3:
+		hyper_step_check(-1, refresh1304, 0);
+		TPallette(2, 0, -1, 0);
+		break;
+	}
+	setshow(-1);
+	bridge_set_menu(bridge_get_menu_id());
+}
+
+VOID ship_hull_heat_damage()
+{
+	if (!heat_wait) {
+		heat_level++;
+		tw_printf("The Hull ");
+		switch (heat_level) {
+		case 1:
+			tw_printf("temperature is increasing!\n");
+			break;
+		case 2:
+			tw_printf("is glowing red!\n");
+			break;
+		case 3:
+			tw_printf("is melting!\n");
+			break;
+		default:
+			tw_printf("ahhhhh!!!!!\n");
+			over_set(4);
+			DLItem(8, 4);
+			break;
+		}
+	}
+	heat_wait++;
+	if (heat_wait > 3)
+		heat_wait = 0;
+}
+
+BYTE leave_enc = 0;			/* D:17B4 */
+
+VOID bridge_poll_mode(mode)
+WORD mode;
+{
+	BYTE alien;
+
+	setshow(-1);
+	dlghit();
+	switch (mode) {
+	case 2:
+		systick(refresh1302, -1);
+		break;
+	case 4:
+		rotstep(-1);
+		if (sys_get_planet_num() == 0x17) {
+			cargo_select(0);
+			if (!cargo_hold_amount(2, 1))
+				ship_hull_heat_damage();
+		}
+		break;
+	case 3:
+		if (enc_hyper) {
+			hyper_travel_step(heading + 8);
+			enc_hyper = 0;
+		}
+		hyper_step_check(refresh1303, refresh1304, -1);
+		galcoords();
+		break;
+	case 6:
+		alien = ship_any_component_damaged();
+		if (enc_any_alien_alive())
+			comm_pending = comm_poll(comm_kind, &comm_arg);
+		if ((BYTE) enc_tick() && !leave_enc)
+			bridge_start_comm();
+		else {
+			enc_end();
+			enc_set_move_delay(3);
+			leave_enc = 0;
+			if (over_get())
+				DLItem(8, 4);
+			else
+				bridge_leave_encounter();
+		}
+		if (!alien && ship_any_component_damaged() && bridge_get_menu_id() == 6)
+			bridge_menu_select(-1, -1, 6);
+		break;
+	case 1:
+	case 5:
+	case 9:
+	case 10:
+		break;
+	case 7:
+		comm_pending = comm_poll(comm_kind, &comm_arg);
+		if (comm_get_ended()) {
+			bridge_end_comm();
+			if (comm_can_leave()) {
+				pad_repeat = 0;
+				if (confirm("Leave Encounter?"))
+					leave_enc = -1;
+				scrcopy();
+			}
+		}
+		break;
+	default:
+		Error("illegal mode in pollmain");
+		break;
+	}
+	if (!enc_get_alien_present() && alien_race >= 0)
+		alien_race = -1;
+}
+
+VOID sys_step_result(dir)
+WORD dir;
+{
+	WORD res;
+
+	res = sysmove(dir - 8);
+	switch (res) {
+	case 0:
+		break;
+	case -1:
+		tw_printf("Leaving system...\n");
+		tw_redraw_buffer();
+		gs_sub = 3;
+		break;
+	default:
+		tw_reset_line_count();
+		refresh1302 = -1;
+		bridge_poll_mode(2);
+		refresh1302 = 0;
+		planet_orbit = res;
+		if (gal_x == 100 && gal_y == 125 && res == 3 && comm_starport_reachable()) {
+			tw_reset_line_count();
+			pad_repeat = 0;
+			if (confirm("Dock With Starport?")) {
+				if (!gs_dock && game_time >= 1)
+					gs_dock = -1;
+				if (cruise_on)
+					DLItem(0x12, 4);
+				bridge_draw_status_panel(-1);
+				scrcopy();
+				dockanim();
+				gs_sub = 10;
+				if (bridge_get_menu_id())
+					bridge_cmd_bridge();
+				scrcopy();
+			}
+		} else {
+			pad_repeat = 0;
+			if (confirm("Orbit Planet?")) {
+				gs_sub = 4;
+				if (!enc_check_fixed()) {
+					if (cruise_on)
+						DLItem(0x12, 4);
+					if (bridge_get_menu_id())
+						bridge_cmd_bridge();
+					tw_printf("Initiating Orbital Maneuver...\n");
+					scrcopy();
+				}
+			}
+		}
+		break;
+	}
+}
+
+VOID bridge_disable_cruise_btn()
+{
+	DLItem(0x12, 0x10);
+}
+
+VOID bridge_enable_cruise_btn()
+{
+	DLItem(0x12, 0x18);
+}
+
+VOID bridge_move_step(dir)
+WORD dir;
+{
+	timer_event(-1);
+	timer_event(0);
+	if (!gs_engine || engine_off)
+		return;
+	if (!cargo_hold_amount(1, 6)) {
+		if (dir)
+			tw_printf("You are Out of Fuel!\n");
+		return;
+	}
+	switch (gs_sub) {
+	case 2:
+		sys_step_result(dir);
+		if (hidecoordsf)
+			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
+		if (panel_kind == 3)
+			sysdraw(0, -1);
+		galcoords();
+		break;
+	case 3:
+		if (hidecoordsf)
+			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
+		hyper_travel_step(dir);
+		galcoords();
+		break;
+	case 7:
+		break;
+	case 6:
+		enc_move_player(dir - 8);
+		break;
+	default:
+		break;
+	}
+}
+
+VOID bridge_pad_button_cb(item, y, x)
+WORD item, y, x;
+{
+	if (cruise_on)
+		cruise_dir = item;
+	else {
+		bridge_move_step(item);
+		if (y >= 0) {
+			pad_repeat = -1;
+			pad_item = item;
+		} else
+			while (kbd_stat())
+				keyget();
+	}
+}
+
+VOID planet_setup_current()
+{
+	memmove_src2dest(curstar_rec, starrec, 12);
+	curstar = (struct star *) starrec;
+	curplanet = (struct planet *) planrec;
+	planet_generate(planseed_x, cur_planet_num, curplanet_rec);
+}
+
+/*
+ * bridge_enter: the Bridge mode switch handlers: entering system flight (2), orbit (4), landed (5), hyperspace (3), the orbit of
+ * the home planet after launch (9) and the docked pad (10).  Each gets the previous mode (-2 first entry, -1 from init).
+ *
+ * Original: STARFLT.AGO hunk 0, C:0xAB3E..0xB0F2 (1460 bytes, 6 functions).  Starflight game code.
+ *
+ *   C:0AB3E  bridge_enter_system_mode    C:0AC98 bridge_enter_orbit_mode     C:0AE30 bridge_enter_landed_mode
+ *   C:0AF08  bridge_enter_hyper_mode     C:0AFCE bridge_enter_homeorbit_mode C:0B04A bridge_enter_pad_mode
+ *
+ * The jump tables of the first switches cover the previous-mode range -2..13; bridge_enter_system_mode needs at least seven case
+ * labels for the compiler to build a table, the seventh (case 12) is a guess (all unlisted values share the default body).
+ */
+extern VOID orbitdraw();
+
+VOID bridge_enter_system_mode(prev)
+WORD prev;
+{
+	BYTE h;
+
+	hour_changed();
+	mainview_fill(in_nebula ? 5 : 0);
+	switch (prev) {
+	case -1:
+		dlghit();
+		sysinit_o1(11);
+	case 4:
+	case 9:
+		bridge_enable_cruise_btn();
+		break;
+	case 3:
+		h = heading;
+		h = (h + 4) % 8;
+		if (!h)
+			h = 8;
+		sysinit_o1(h);
+		break;
+	case -2:
+	case 12:		/* a 7th label is needed for the compiler to build a jump table; its value is a guess */
+	case 13:
+	default:
+		break;
+	}
+	systick(-1, 0);
+	galcoords();
+	if (prev != -2 && prev != 13) {
+		tw_printf_sel(0, "Commencing system travel...\n");
+		if (prev == 4)
+			tw_printf_sel(0, "Outside Orbital Range.\n");
+		scan_stellar_parameters(0);
+	}
+	bridge_show_pad();
+	DLItem(0x12, 0x18);
+	refresh1302 = -1;
+	if (panel_kind != 1 && panel_kind != 2) {
+		sysdraw(-1, 0);
+		panel_kind = 3;
+	}
+	bridge_menu_select(-1, 0, bridge_get_menu_id());
+	dlgdraw(-1);
+	TPallette(0, 0, -1, 0);
+}
+
+VOID bridge_enter_orbit_mode(prev)
+WORD prev;
+{
+	if (prev != -2)
+		ship_heat_reset();
+	bridge_disable_cruise_btn();
+	bridge_hide_pad();
+	if (prev == 2 || prev == 6)
+		land_store_site(0x240, 0x240);
+	tv_set_pos2(site_lat, site_lon);
+	switch (prev) {
+	case 2:
+	case 6:
+		if (panel_kind == 3)
+			bridge_draw_status_panel(0);
+		sys_locate_current_star();
+		planet_setup_current();
+		mapbuild(planet_get_word6());
+		setmap(elevmap, planet_get_gravity_raw(), -1);
+		abort_enable(0);
+		rotstep(0);
+		abort_enable(-1);
+		abtwait();
+		break;
+	case -1:
+		sys_locate_current_star();
+		sysinit_o1(10);
+		planet_setup_current();
+		mapbuild(planet_get_word6());
+	case -2:
+		dlghit();
+		setmap(elevmap, planet_get_gravity_raw(), -1);
+		abort_enable(0);
+		rotstep(0);
+		abort_enable(-1);
+		abtwait();
+		galcoords();
+		if (panel_kind == 4)
+			land_draw_latlong();
+		else
+			bridge_draw_status_panel(0);
+		break;
+	case 12:
+	case 13:
+		break;
+	case 5:
+		sysinit_o1(10);
+		break;
+	default:
+		Error("illegal mode in switchmode");
+		break;
+	}
+	bridge_hide_pad();
+	refresh1302 = -1;
+	dlgdraw(-1);
+	abtwait();
+	sys_set_star_palette();
+	if (prev == 2 || prev == 6)
+		tw_printf("...Orbit Established.\n");
+}
+
+VOID bridge_enter_landed_mode(prev)
+WORD prev;
+{
+	bridge_disable_cruise_btn();
+	bridge_hide_pad();
+	if (prev != 4 && prev != 11 && prev != -2 && prev != 13)
+		Error("bad surf mode %d", prev);
+	if (prev != 13) {
+		land_draw_latlong();
+		orbitdraw(0);
+		bridge_draw_status_panel(0);
+		galcoords();
+		if (prev == 4) {
+			tw_clear_nh();
+			if (shields_up) {
+				shields_up = 0;
+				tw_printf_sel(0, "Shields lowered.\n");
+			}
+			if (weapons_armed) {
+				weapons_armed = 0;
+				tw_printf_sel(0, "Weapons disarmed.\n");
+			}
+			tw_printf_sel(0, "Safe landing, Captain.\n");
+		}
+		DLItem(1, 0x18);
+		DLItem(8, 0x18);
+		bridge_menu_select(-1, 0, 1);
+		dlgdraw(-1);
+		sys_set_star_palette();
+	}
+}
+
+VOID bridge_enter_hyper_mode(prev)
+WORD prev;
+{
+	hour_changed();
+	switch (prev) {
+	case -2:
+	case -1:
+		dlghit();
+		bridge_draw_status_panel(0);
+		galcoords();
+		break;
+	default:
+		break;
+	}
+	if (prev != 6)
+		hyper_view_origin();
+	refresh1303 = -1;
+	if (panel_kind != 1 && panel_kind != 2)
+		bridge_draw_status_panel(0);
+	hyper_step_check(refresh1303, refresh1304, 0);
+	if (prev != -2 && prev != 13)
+		tw_printf_sel(0, "Commencing inter-stellar travel\n");
+	bridge_show_pad();
+	bridge_menu_select(-1, 0, bridge_get_menu_id());
+	dlgdraw(-1);
+	TPallette(2, 0, -1, 0);
+}
+
+VOID bridge_enter_homeorbit_mode(prev)
+WORD prev;
+{
+	DLItem(0x12, 0x10);
+	bridge_hide_pad();
+	heading = 4;
+	if (prev == -1)
+		sysinit_o1(10);
+	if (prev == -1 || prev == -2) {
+		dlghit();
+		bridge_draw_status_panel(0);
+		galcoords();
+		mainview_fill(0);
+		land_starfield(rand());
+	}
+	dlgdraw(-1);
+	TPallette(0, 0, -1, 0);
+}
+
+VOID bridge_enter_pad_mode(prev)
+WORD prev;
+{
+	bridge_hide_pad();
+	if (prev != 2) {
+		sysinit_o1(10);
+		hyper_view_origin();
+		galcoords();
+		TLoad('B', "launch", 3);
+		doorsclosed();
+		Tfree(3);
+		bridge_draw_status_panel(0);
+		tw_clear_nh();
+		tw_reset_line_count();
+		tw_printf_sel(0, "Ship computer activated.\n");
+		tw_printf_sel(0, "Initiating pre-launch procedures.\n");
+		tw_reset_line_count();
+		tw_printf_sel(0, "Standing by to launch, Captain.\n");
+	}
+	dlgdraw(-1);
+	TLoad('B', "launch", 3);
+	TPallette(3, 0, -1, 0);
+	Tfree(3);
+}
+
+/*
+ * bridge_idle: the Bridge mode dispatcher and the dialog idle callback of the Bridge.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0xB0F2..0xB494 (930 bytes, 5 functions).  Starflight game code.  Defines tick_last (D:19B2, LONG,
+ * initialised 0) between the strings of bridge_switch_mode and those of bridge_init.
+ *
+ *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then last_mode = mode
+ *   C:0B286  bridge_tick_always          always true: forces the per-pass flag refresh1304
+ *   C:0B290  bridge_tick_timer           true every 60 ticks (0.3 s) of the timer: forces refresh1303
+ *   C:0B2B8  bridge_reset_to_home        galaxy position (100, 125), orbit 3
+ *   C:0B2D2  bridge_idle_cb              the dialog idle callback of the Bridge (mode change, log mode, cruise, pad repeat, refresh,
+ *                                        per-mode tick); returns 8 to leave the dialog (game over), else bridge_ret
+ */
+VOID bridge_switch_mode(mode)
+WORD mode;
+{
+	if (!arenaflag && mode != 5)
+		Error("gm not init %d", mode);
+	if (scrback()) {
+		scrcopy();
+		setshow(0);
+	}
+	tw_redraw_buffer();
+	dlghit();
+	switch (mode) {
+	case 2:
+		bridge_enter_system_mode(last_mode);
+		break;
+	case 4:
+		bridge_enter_orbit_mode(last_mode);
+		break;
+	case 3:
+		bridge_enter_hyper_mode(last_mode);
+		break;
+	case 9:
+		bridge_enter_homeorbit_mode(last_mode);
+		break;
+	case 10:
+		bridge_enter_pad_mode(last_mode);
+		break;
+	case 5:
+		bridge_enter_landed_mode(last_mode);
+		break;
+	case 7:
+		DLItem(0x12, 0x18);
+		dlgdraw(-1);
+		if (last_mode == -2) {
+			bridge_draw_status_panel(0);
+			bridge_reload_alien_tiles();
+			galcoords();
+		}
+		break;
+	case 6:
+		if (last_mode == -2 || (panel_kind != 1 && panel_kind != 2 && panel_kind)) {
+			bridge_draw_status_panel(0);
+			galcoords();
+		}
+		bridge_show_pad();
+		DLItem(0x12, 0x18);
+		if (cur_menu == 3 && weapons_armed)
+			DLItem(4, 0x18);
+		dlgdraw(-1);
+		TPallette(2, 0, -1, 0);
+		break;
+	default:
+		Error("Bad Brg Mode: %d to %d", last_mode, mode);
+		break;
+	}
+	last_mode = mode;
+	setshow(-1);
+	scrcopy();
+}
+
+BYTE bridge_tick_always()
+{
+	return -1;
+}
+
+LONG tick_last = 0;			/* D:19B2 */
+
+BYTE bridge_tick_timer()
+{
+	if (timrd() > tick_last + 60) {
+		tick_last = timrd();
+		return -1;
+	}
+	return 0;
+}
+
+VOID bridge_reset_to_home()
+{
+	gal_y = 125;
+	gal_x = 100;
+	planet_orbit = 3;
+}
+
+WORD bridge_idle_cb()
+{
+	WORD mode, x, y;
+
+	tw_reset_line_count();
+	do {
+		setshow(-1);
+		mode = gs_sub;
+		if (mode != last_mode)
+			bridge_switch_mode(mode);
+		else if (log_active)
+			padkey(-1, 0, 0);
+		else {
+			if (underway() && !(BYTE) clock_tick(mode)) {
+				sys_star_flare_kills_ship();
+				DLItem(8, 4);
+			}
+			timer_poll(-1);
+			if (cruise_on && cruise_dir != -1)
+				bridge_move_step(cruise_dir);
+			if (pad_repeat && (BYTE) moubutn() && !mouclik(&x, &y)) {
+				x = dlghit();
+				if (x >= 9 && x <= 16)
+					pad_item = x;
+				else if (x == 17)
+					pad_item = -1;
+				if (pad_item >= 0)
+					bridge_move_step(pad_item);
+			} else
+				pad_repeat = 0;
+		}
+		if (!log_active) {
+			if (bridge_tick_always())
+				refresh1304 = -1;
+			if (bridge_tick_timer())
+				refresh1303 = -1;
+			bridge_update_side_panel(mode);
+			if (!(WORD) stamp_get())
+				bridge_poll_mode(mode);
+			if (refresh1302)
+				refresh1302 = 0;
+			if (refresh1303)
+				refresh1303 = 0;
+			if (refresh1304)
+				refresh1304 = 0;
+			if (comm_pending >= 0) {
+				comm_kind = comm_pending;
+				bridge_set_menu(comm_pending);
+				comm_pending = -1;
+			}
+			if ((WORD) stamp_get()) {
+				bridge_reset_to_home();
+				bridge_ret = 1;
+			}
+			if (over_get())
+				return 8;
+		}
+	} while (pad_repeat && bridge_ret == -2 && !want_cargo && !want_starmap && !want_options && !log_active);
+	return bridge_ret;
+}
+
+/*
+ * bridge_init: initialisation of the Bridge from the previous main state (-2 first entry; 0..7 the state it comes from).
+ *
+ * Original: STARFLT.AGO hunk 0, C:0xB494..0xB7C6 (818 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ *
+ *   C:0B494  bridge_init                    set the mode (gs_sub), last_mode and side panel from the state we come from; titles; refresh flags; enter the mode
+ */
+VOID bridge_init(prev)
+WORD prev;
+{
+	abort_enable(0);
+	enc_hyper = 0;
+	panel_refresh = (gs_sub != 5);
+	switch (prev) {
+	case 1:
+		gs_sub = 10;
+		last_mode = -1;
+		if (gs_sub != 2)
+			panel_kind = 0;
+		else
+			panel_kind = 3;
+		break;
+	case 3:
+	case 6:
+		gs_sub = 5;
+		last_mode = 11;
+		break;
+	case 0:
+		last_mode = -1;
+		if (gs_sub != 2)
+			panel_kind = 0;
+		else
+			panel_kind = 3;
+		scan_set_reading_valid(0);
+		break;
+	case 5:
+		last_mode = 12;
+		break;
+	case 2:
+		last_mode = -1;
+		if (gs_sub != 2)
+			panel_kind = 0;
+		else
+			panel_kind = 3;
+		break;
+	case -2:
+		last_mode = -2;
+		break;
+	case 7:
+		last_mode = 13;
+		break;
+	default:
+		Error("Invalid initp in init bridge:%d.", prev);
+		break;
+	}
+	refresh1304 = -1;
+	refresh1303 = -1;
+	refresh1302 = -1;
+	if (last_mode != -2 && last_mode != 13)
+		cruise_on = 0;
+	if (gs_sub != 5) {
+		arena_init("initbridge");
+		hyper_gm_init();
+	}
+	if (prev != 5 && prev != 7) {
+		Tdraw(0x1f40, 0x1f40, 1, 0);
+		Tdraw(0x1f42, 0x2ee0, 1, 3);
+	}
+	if (last_mode == -1) {
+		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
+		bridge_set_station_title("ISS", bridge_ship_name());
+	} else {
+		bridge_menu_select(-1, 0, bridge_get_menu_id());
+		switch (bridge_get_menu_id()) {
+		case 1:
+		case 7:
+			bridge_set_station_title("Captain", bridge_crew_name(0));
+			break;
+		case 2:
+			bridge_set_station_title("Scientist", bridge_crew_name(1));
+			break;
+		case 3:
+			bridge_set_station_title("Navigator", bridge_crew_name(2));
+			break;
+		case 4:
+		case 8:
+		case 9:
+		case 10:
+		case 11:
+			bridge_set_station_title("Communications", bridge_crew_name(4));
+			break;
+		case 5:
+			bridge_set_station_title("Doctor", bridge_crew_name(5));
+			break;
+		case 6:
+			bridge_set_station_title("Engineer", bridge_crew_name(3));
+			break;
+		default:
+			bridge_set_station_title("ISS", bridge_ship_name());
+			break;
+		}
+	}
+	bridge_unused_word = 0;
+	bridge_ret = -2;
+	if (prev != -2 && prev != 5) {
+		tw_setup(0x2efa, 0x1f44, 6, 0x26, 1, -1);
+		tw_clear_nh();
+		alien_race = -1;
+		gs_walk_y = -1;
+		ship_set_fuel_burn(7 - gs_engine);
+		cargo_select(0);
+		if (cargo_hold_amount(2, 7))
+			ship_set_fuel_burn(ship_get_fuel_burn() / 2);
+	}
+	bridge_switch_mode(gs_sub);
+	pad_repeat = 0;
+	abort_enable(-1);
+}
+
+/*
+ * bridge_main: the Bridge screen: builds the dialog (crew stations, direction pad, Options / Cruise / Log items) and runs it.
+ * Game code, not toolkit.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0xB7C6..0xBDCA (1540 bytes, one function).
+ *
+ *   C:0B7C6  bridge_main  bridge_main(prev, from_planet): the handler of main states 2/5 (Ghidra: bridge_main).  Loads the tile
+ *                         libraries "stars" and "ship", builds the dialog, runs it until a request flag is set (Cargo, Options,
+ *                         StarMap) or the return code D:930C changes, handles the request, repeats while the code is -2.
+ *
+ * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see analysis/30-game-architecture.md.
+ * Strings are compiled into the data hunk (cflags +S).
+ */
+extern WORD dlgrun();
+extern VOID bridge_set_from_surface(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
+extern WORD bridge_idle_cb();
+extern VOID bridge_pad_center();
+extern VOID bridge_pad_button_cb();
+extern WORD bridge_log_key();
+extern VOID bridge_log_exit();
+extern VOID bridge_log_click();
+extern VOID bridge_cmd_cruise_toggle();
+
+WORD bridge_main(prev, from_planet)
+WORD prev;
+BYTE from_planet;
+{
+	BYTE cruise;
+	WORD mode;
+
+	abtwait();
+	TLoad('B', "stars", 2);
+	TLoad('B', "ship", 1);
+	bridge_set_from_surface(from_planet);
+	sys_set_flare_date(800 - (gal_y << 2));
+	timers_init(5, 1, 720, 1000);
+	do {
+		setshow(0);
+		dlgnew();
+		dlgadd(1, 0x1f68, 0x2ee8, "Captain", 0x25, 0x113, 0x20, 'c', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_captain,
+		    1, 0x1f6e, 0x2ee8, "Science Officer", 0x25, 0x113, 0x20, 's', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_science,
+		    1, 0x1f74, 0x2ee8, "Navigator", 0x25, 0x113, 0x20, 'n', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_navigator,
+		    1, 0x1f7a, 0x2ee8, "Engineer", 0x25, 0x113, 0x20, 'e', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_engineer,
+		    0);
+		dlgadd(1, 0x1f80, 0x2ee8, "Communications", 0x25, 0x113, 0x20, 'o', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_comm,
+		    1, 0x1f86, 0x2ee8, "Doctor", 0x25, 0x113, 0x20, 'd', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_doctor,
+		    6, 0x2ef1, 0x1f54, "ISS", 0x26, 0x60,
+		    6, 0x2ef5, 0x1f54, game_state_ptr(GS_SHIPNAME), 0x26, 0x60,
+		    1, 0x2ef8, 0x1f44, 0L, 0x25, 0x34, 0x22, bridge_request_options, 0x14, 0x20, '#',
+		    0);
+		dlgadd(5, 0x1f46, 0x1f72, 0x16, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x101, 0x29, 6, 0x11,
+		    5, 0x1f5c, 0x1f72, 0xe, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x102, 0x29, 7, 0x11,
+		    5, 0x1f6a, 0x1f72, 0x18, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x103, 0x29, 8, 0x11,
+		    0);
+		dlgadd(5, 0x1f6a, 0x1f60, 0x18, 0x12, 0x22, bridge_pad_button_cb, 0x20, 0x104, 0x29, 9, 0x11,
+		    5, 0x1f6a, 0x1f44, 0x18, 0x1c, 0x22, bridge_pad_button_cb, 0x20, 0x105, 0x29, 10, 0x11,
+		    0);
+		dlgadd(5, 0x1f5c, 0x1f44, 0xe, 0x1c, 0x22, bridge_pad_button_cb, 0x20, 0x106, 0x29, 11, 0x11,
+		    5, 0x1f46, 0x1f44, 0x16, 0x1c, 0x22, bridge_pad_button_cb, 0x20, 0x107, 0x29, 12, 0x11,
+		    5, 0x1f46, 0x1f60, 0x16, 0x12, 0x22, bridge_pad_button_cb, 0x20, 0x108, 0x29, 13, 0x11,
+		    5, 0x1f5c, 0x1f60, 0xe, 0x12, 0x22, bridge_pad_center, 0x20, 0x100, 0x29, 5, 0x11,
+		    0);
+		dlgadd(4, 0x1f79, 0x2edc, 0L, 0x25, 0x89, 0x22, bridge_cmd_cruise_toggle, 0x14, 0x20, 9, 0);
+		if (cruise_on)
+			DLItem(0x12, 0x12);
+		dlgadd(1, 0x2ef3, 0x1f59, 0L, 0x25, 0x81, 0x27, "  Exit Log", 0x22, bridge_log_exit, 0x14, 0x11, 0x16,
+		    0x26, 0x60, 0x20, '#', 0);
+		dlgadd(7, bridge_log_key, 0x11, 0);
+		dlgadd(5, 0x2efa, 0x1f44, 0x2efe, 0x1f48, 0x22, bridge_log_click, 0x11, 0);
+		bridge_init(prev);
+		while (bridge_ret == -2 && !want_cargo && !want_starmap && !want_options)
+			dlgrun(0L, bridge_idle_cb);
+		dlgend();
+		if (want_cargo) {
+			cargo_screen_open();
+			tw_init(0x2efa, 0x1f44, 6, 0x26, 1, -1);
+			want_cargo = 0;
+			prev = 7;
+		} else if (want_options) {
+			cruise_on = 0;
+			mode = gs_sub;
+			if (mode == 5 || mode == 6 || mode == 7)
+				cruise = 0;
+			else
+				cruise = -1;
+			switch (menu_options(cruise)) {
+			case -1:
+				bridge_ret = -1;
+				break;
+			case 0:
+				bridge_ret = gs_mode + 7;
+				break;
+			case 1:
+				prev = -2;
+				break;
+			default:
+				Error("bad saverestore");
+			}
+			want_options = 0;
+		} else if (want_starmap) {
+			bridge_show_starmap();
+			want_starmap = 0;
+			prev = -2;
+		}
+	} while (bridge_ret == -2);
+	tw_noop();
+	Tfree(2);
+	Tfree(1);
+	return (bridge_ret);
+}
+
+/*
+ * bridge_menu: the Bridge command menus: station title, menu selection, enabling of menu items, filling the six menu buttons.
+ * Game code.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0xBDCA..0xC3F0 (1574 bytes).
+ *
+ *   C:0BDCA  bridge_set_station_title  clear the name/title strip and set text items 6 (name) and 7 (title)  (Ghidra: bridge_set_station_title)
+ *   C:0BE18  bridge_set_menu           bridge_menu_select(id, redraw both)                                    (bridge_set_menu)
+ *   C:0BE32  bridge_menu_item_enable   menu->rec[idx].state = flag ? 0 : 2                                   (bridge_menu_item_enable)
+ *   C:0BE5C  bridge_menu_item_pair     show item i (flag) or its alternative j (hidden)                       (bridge_menu_item_pair)
+ *   C:0BEA8  bridge_menu_draw          copy the visible records into dialog items 0..5, blank the rest        (bridge_menu_draw)
+ *   C:0BFA2  bridge_menu_select        select menu 0..11 (0 crew list, 1 Captain, 2 Science, 3 Navigator, 4 Comm, 5 Doctor,
+ *                                      6 Engineer, 7 Landing, 8 Statement/Question, 9 Posture, 10 Topics, 11 Yes/No), enable
+ *                                      its items from ship mode and flags, redraw                              (bridge_menu_select)
+ */
+/* data moved here from the data-only modules of the relink */
+extern VOID bridge_cmd_cargo();
+extern VOID bridge_cmd_disembark();
+extern VOID bridge_cmd_land();
+extern VOID bridge_cmd_launch();
+extern VOID bridge_cmd_log_planet();
+extern VOID bridge_cmd_ships_log();
+extern VOID bridge_cmd_analysis();
+extern VOID bridge_cmd_sensors();
+extern VOID bridge_cmd_status();
+extern VOID bridge_cmd_arm_weapon();
+extern VOID bridge_cmd_disarm_weapon();
+extern VOID bridge_cmd_fire_weapon();
+extern VOID bridge_cmd_leave_orbit();
+extern VOID bridge_cmd_lower_shield();
+extern VOID bridge_cmd_raise_shield();
+extern VOID bridge_cmd_starmap();
+extern VOID ship_repair_begin();
+extern VOID ship_repair_click_select();
+extern VOID ship_repair_select_prev();
+extern VOID comm_cmd_distress();
+extern VOID comm_cmd_hail();
+extern VOID comm_cmd_respond();
+extern VOID comm_cmd_posture();
+extern VOID comm_cmd_question();
+extern VOID comm_cmd_statement();
+extern VOID comm_cmd_terminate();
+extern VOID ship_heal_begin();
+extern VOID ship_heal_click_select();
+extern VOID ship_heal_select_prev();
+extern VOID bridge_cmd_abort_landing();
+extern VOID bridge_cmd_descend();
+extern VOID bridge_cmd_select_site();
+extern VOID comm_topic_ancients();
+extern VOID comm_topic_general_info();
+extern VOID comm_topic_old_empire();
+extern VOID comm_topic_other_races();
+extern VOID comm_topic_themselves();
+extern VOID comm_posture_friendly();
+extern VOID comm_posture_hostile();
+extern VOID comm_posture_obsequious();
+extern VOID comm_answer_no();
+extern VOID comm_answer_terminate();
+extern VOID comm_answer_yes();
+
+/* D:1A90 137 bytes */
+struct menurec menu_crew_items[] = {
+	{ "Captain", 'c', 0, 0, bridge_station_captain },
+	{ "Science Officer", 's', 0, 0, bridge_station_science },
+	{ "Navigator", 'n', 0, 0, bridge_station_navigator },
+	{ "Engineer", 'e', 0, 0, bridge_station_engineer },
+	{ "Communications", 'o', 0, 0, bridge_station_comm },
+	{ "Doctor", 'd', 0, 0, bridge_station_doctor }
+};
+
+/* D:1B1A 2 bytes */
+struct menu menu_crew = { 6, 0, menu_crew_items };
+
+/* D:1B20 141 bytes */
+struct menurec menu_captain_items[] = {
+	{ "Launch", 'l', 0, 0, bridge_cmd_launch },
+	{ "Land", 'l', 0, -1, bridge_cmd_land },
+	{ "Disembark", 'd', 0, 0, bridge_cmd_disembark },
+	{ "Cargo", 'c', 0, 0, bridge_cmd_cargo },
+	{ "Log Planet", 'p', 0, 0, bridge_cmd_log_planet },
+	{ "Ship's Log", 's', 0, 0, bridge_cmd_ships_log },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
+};
+
+/* D:1BAE 2 bytes */
+struct menu menu_captain = { 7, 0, menu_captain_items };
+
+/* D:1BB4 79 bytes */
+struct menurec menu_science_items[] = {
+	{ "Sensors", 'n', 0, 0, bridge_cmd_sensors },
+	{ "Analysis", 'a', 0, 0, bridge_cmd_analysis },
+	{ "Status", 's', 0, 0, bridge_cmd_status },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
+};
+
+/* D:1C04 2 bytes */
+struct menu menu_science = { 4, 0, menu_science_items };
+
+/* D:1C0A 186 bytes */
+struct menurec menu_navigator_items[] = {
+	{ "Leave Orbit", 'o', 0, 0, bridge_cmd_leave_orbit },
+	{ "StarMap", 's', 0, 0, bridge_cmd_starmap },
+	{ "Raise Shield", 'r', 0, 0, bridge_cmd_raise_shield },
+	{ "Lower Shield", 'l', 0, -1, bridge_cmd_lower_shield },
+	{ "Arm Weapon", 'a', 0, 0, bridge_cmd_arm_weapon },
+	{ "Disarm Weapon", 'd', 0, -1, bridge_cmd_disarm_weapon },
+	{ "Fire Weapon", 32, 0, 0, bridge_cmd_fire_weapon },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
+};
+
+/* D:1CC4 2 bytes */
+struct menu menu_navigator = { 8, 0, menu_navigator_items };
+
+/* D:1CCA 89 bytes */
+struct menurec menu_engineer_items[] = {
+	{ "Up", 'u', 0, 0, ship_repair_select_prev },
+	{ "Down", 'd', 0, 0, ship_repair_select_next },
+	{ "Select", 's', 0, 0, ship_repair_click_select },
+	{ "Repair", 'r', 0, 0, ship_repair_begin },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
+};
+
+/* D:1D24 2 bytes */
+struct menu menu_engineer = { 5, 0, menu_engineer_items };
+
+/* D:1D2A 77 bytes */
+struct menurec menu_comm_items[] = {
+	{ "Hail", 'h', 0, -1, comm_cmd_hail },
+	{ "Respond", 'r', 0, 0, comm_cmd_respond },
+	{ "Distress", 'd', 0, 0, comm_cmd_distress },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
+};
+
+/* D:1D78 2 bytes - argument block of game_0be5c */
+struct menu menu_comm = { 4, 0, menu_comm_items };
+
+/* D:1D7E 85 bytes */
+struct menurec menu_talk_items[] = {
+	{ "Statement", 's', 0, 0, comm_cmd_statement },
+	{ "Question", 'q', 0, 0, comm_cmd_question },
+	{ "Posture", 'p', 0, 0, comm_cmd_posture },
+	{ "Terminate", 't', 0, 0, comm_cmd_terminate }
+};
+
+/* D:1DD4 2 bytes */
+struct menu menu_talk = { 4, 0, menu_talk_items };
+
+/* D:1DDA 88 bytes */
+struct menurec menu_doctor_items[] = {
+	{ "Up", 'u', 0, 0, ship_heal_select_prev },
+	{ "Down", 'd', 0, 0, ship_heal_select_next },
+	{ "Select", 's', 0, 0, ship_heal_click_select },
+	{ "Treat", 't', 0, 0, ship_heal_begin },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
+};
+
+/* D:1E32 2 bytes */
+struct menu menu_doctor = { 5, 0, menu_doctor_items };
+
+/* D:1E38 62 bytes */
+struct menurec menu_landing_items[] = {
+	{ "Select Site", 's', 0, 0, bridge_cmd_select_site },
+	{ "Descend", 'd', 0, 0, bridge_cmd_descend },
+	{ "Abort", 'a', 0, 0, bridge_cmd_abort_landing }
+};
+
+/* D:1E76 2 bytes */
+struct menu menu_landing = { 3, 0, menu_landing_items };
+
+/* D:1E7C 120 bytes */
+struct menurec menu_topics_items[] = {
+	{ "Themselves", 't', 0, 0, comm_topic_themselves },
+	{ "Other Races", 'r', 0, 0, comm_topic_other_races },
+	{ "Old Empire", 'e', 0, 0, comm_topic_old_empire },
+	{ "The Ancients", 'a', 0, 0, comm_topic_ancients },
+	{ "General Info", 'g', 0, 0, comm_topic_general_info }
+};
+
+/* D:1EF4 2 bytes */
+struct menu menu_topics = { 5, 0, menu_topics_items };
+
+/* D:1EFA 64 bytes */
+struct menurec menu_posture_items[] = {
+	{ "Friendly", 'f', 0, 0, comm_posture_friendly },
+	{ "Hostile", 'h', 0, 0, comm_posture_hostile },
+	{ "Obsequious", 'o', 0, 0, comm_posture_obsequious }
+};
+
+/* D:1F3A 2 bytes */
+struct menu menu_posture = { 3, 0, menu_posture_items };
+
+/* D:1F40 53 bytes */
+struct menurec menu_yesno_items[] = {
+	{ "Yes", 'y', 0, 0, comm_answer_yes },
+	{ "No", 'n', 0, 0, comm_answer_no },
+	{ "Terminate", 't', 0, 0, comm_answer_terminate }
+};
+
+/* D:1F76 2 bytes */
+struct menu menu_yesno = { 3, 0, menu_yesno_items };
+
+/* D:1F7C 4 bytes */
+WORD (*comm_handler)() = 0;
+
+extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_doctor, menu_engineer;
+extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
+
+
+extern VOID bridge_set_menu_id();
+extern VOID bridge_menu_item_enable(), bridge_menu_draw();
+
+VOID bridge_set_station_title(name, title)
+BYTE *name;
+BYTE *title;
+{
+	WORD item;
+
+	item = 6;
+	fillrec(0x2ef1, 0x1f54, 0x2ef9, 0x1f8c, 6);
+	DLItem(item, 0x27, name);
+	DLItem(item + 1, 0x27, title);
+}
+
+VOID bridge_set_menu(id)
+WORD id;
+{
+	bridge_menu_select(-1, -1, id);
+}
+
+VOID bridge_menu_item_enable(menu, idx, flag)
+struct menu *menu;
+WORD idx;
+WORD flag;
+{
+	menu->mn_rec[idx].mr_state = flag ? 0 : 2;
+}
+
+VOID bridge_menu_item_pair(menu, i, j, flag)
+struct menu *menu;
+WORD i;
+WORD j;
+BYTE flag;
+{
+	WORD v;
+
+	v = flag ? 0 : -1;
+	menu->mn_rec[i].mr_state = v;
+	menu->mn_rec[j].mr_state = -1 - v;
+}
+
+VOID bridge_menu_draw(menu)
+struct menu *menu;
+{
+	struct menurec *rec;
+	WORD n;
+	WORD i;
+	WORD j;
+
+	n = menu->mn_count;
+	rec = menu->mn_rec;
+	for (i = 0, j = 0; i < n && j < 6; rec++, i++) {
+		if (rec->mr_state >= 0) {
+			DLItem(j, 0x20, rec->mr_key);
+			DLItem(j, 0x22, rec->mr_call);
+			DLItem(j, 0x27, rec->mr_text);
+			DLItem(j, rec->mr_state ? 0x10 : 0x18);
+			j++;
+		}
+	}
+	while (j < 6) {
+		DLItem(j, 0x10);
+		DLItem(j, 0x20, 0);
+		DLItem(j, 0x22, 0L);
+		DLItem(j, 0x27, 0L);
+		j++;
+	}
+}
+
+VOID bridge_menu_select(redraw_items, redraw_dlg, id)
+BYTE redraw_items;
+BYTE redraw_dlg;
+WORD id;
+{
+	struct menu *menu;
+
+	bridge_set_menu_id(id);
+	switch (id) {
+	case 1:
+		menu = &menu_captain;
+		bridge_menu_item_pair(menu, 0, 1, gs_sub == 5 || gs_sub == 10);
+		if (gs_sub != 5 && gs_sub != 4 && gs_sub != 10)
+			bridge_menu_item_enable(menu, 1, 0);
+		bridge_menu_item_enable(menu, 2, gs_sub == 5 || gs_sub == 10);
+		bridge_menu_item_enable(menu, 4, gs_sub == 5 || gs_sub == 4);
+		break;
+	case 2:
+		menu = &menu_science;
+		bridge_menu_item_enable(menu, 0, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
+		bridge_menu_item_enable(menu, 1, (gs_sub == 4 || gs_sub == 6 || gs_sub == 5) && !sens_off);
+		bridge_menu_item_enable(menu, 2, panel_kind != 0);
+		break;
+	case 3:
+		menu = &menu_navigator;
+		bridge_menu_item_enable(menu, 0, gs_sub == 9 || gs_sub == 4);
+		bridge_menu_item_enable(menu, 1, gs_sub != 5);
+		if (in_nebula || !cargo_hold_amount(1, 6)) {
+			bridge_menu_item_pair(menu, 2, 3, -1);
+			bridge_menu_item_enable(menu, 2, 0);
+		} else {
+			bridge_menu_item_pair(menu, 2, 3, -1);
+			bridge_menu_item_enable(menu, 2, -1);
+			bridge_menu_item_pair(menu, 2, 3, !shields_up);
+			if (!shields_up)
+				bridge_menu_item_enable(menu, 2, gs_shield_cond && gs_shield);
+		}
+		bridge_menu_item_pair(menu, 4, 5, !weapons_armed);
+		if (!weapons_armed)
+			bridge_menu_item_enable(menu, 4, (laser_class && !laser_off) || (gs_missile && !miss_off));
+		bridge_menu_item_enable(menu, 6, (gs_sub == 6 || gs_sub == 7) && weapons_armed);
+		break;
+	case 4:
+		menu = &menu_comm;
+		bridge_menu_item_pair(menu, 0, 1, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == 6 || gs_sub == 7)));
+		if (comm_alien_lines || comm_unanswered_calls)
+			bridge_menu_item_enable(menu, 1, gs_sub == 6 || gs_sub == 7);
+		else
+			bridge_menu_item_enable(menu, 0, gs_sub == 6 || gs_sub == 7);
+		break;
+	case 8:
+		menu = &menu_talk;
+		break;
+	case 5:
+		menu = &menu_doctor;
+		bridge_menu_item_enable(menu, 3, ship_any_crew_injured());
+		break;
+	case 6:
+		menu = &menu_engineer;
+		bridge_menu_item_enable(menu, 3, ship_any_component_damaged());
+		break;
+	case 7:
+		menu = &menu_landing;
+		break;
+	case 9:
+		menu = &menu_posture;
+		break;
+	case 10:
+		menu = &menu_topics;
+		break;
+	case 11:
+		menu = &menu_yesno;
+		break;
+	case 0:
+	default:
+		menu = &menu_crew;
+		bridge_menu_item_enable(menu, 4, !comm_off);
+		break;
+	}
+	if (redraw_items)
+		bridge_menu_draw(menu);
+	if (redraw_dlg)
+		dlgdraw(0);
+}

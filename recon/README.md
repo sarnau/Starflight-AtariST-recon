@@ -96,11 +96,11 @@ includes the headers of what it uses, and declares locally only what no other mo
 |---|---|---|
 | `gs.h` | the saved-game block (GS, D:A1CC, 0x1C00 bytes): every field the linker knows by name, in offset order, and the names of the rest of its layout (`GS_*` regions, posts, crew record `CR_*` / `CREW_*`, bank ledger `TR_*`) | resident game code, the Starport (O0), the Bridge |
 | `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct acreobj` (an object of an acre), `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
-| `bridge.h` | the Bridge: its functions, overlay entries, its globals, the command menu records, the ship status and notepad (includes `gs.h`) | `bridge_*.c` and their callers |
+| `bridge.h` | the Bridge: its functions, overlay entries, its globals, the command menu records, the ship status and notepad (includes `gs.h`) | `bridge.c` and its callers |
 | `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state | the O1 conversation code, the resident dialogue scripts |
 | `enc.h` | the encounter: ship slots (`struct alien`, and `struct ship` for the same slots seen from D:D0AC), vessel types, encounter records, shots | O1 encounter and combat |
 | `creature.h` | `struct species`, the ecology's zone records (includes `planet.h`) | O2 creatures and ecology |
-| `hyper.h` | hyperspace: nebulae, flux gates, the map state (includes `planet.h`, `gs.h`) | `o1_hyper_*.c` |
+| `hyper.h` | hyperspace: nebulae, flux gates, the map state (includes `planet.h`, `gs.h`) | `o1_hyper_*.c` (`o1_hyper_view.c` ...) |
 | `cargo.h` | the cargo inventories and the record cursor | cargo engine, cargo / trade UI |
 | `dlgitem.h` | the dialog toolkit's item, messages, tags and flags (as Omega's `dialog.h`), and its functions | the dialog toolkit, dialog users |
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
@@ -108,8 +108,8 @@ includes the headers of what it uses, and declares locally only what no other mo
 | `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts | drawing code, every screen |
 | `txt.h` | text windows, the message strip, keyboard, yes / no, BTX text resources | every screen that prints |
 | `snd.h` | the sound driver | callers of the music and effects |
-| `port.h` | the Starport (O0) and the docking / launch of O1 | `o0_*.c`, `o1_dock_*.c` and their callers |
-| `tv.h` | the terrain vehicle (O2) | `o2_tv_*.c` and their callers |
+| `port.h` | the Starport (O0) and the docking / launch of O1 | `o0_*.c`, `o1_dock.c` and their callers |
+| `tv.h` | the terrain vehicle (O2) | `o2_tv.c`, `o2_terrain.c` and their callers |
 
 They replace the headers each worker had written for its own modules. Where several workers had reconstructed the same record, it is
 one struct now: fields named by the strongest evidence (a name table the code prints through, the game's own messages, the globals a
@@ -124,7 +124,8 @@ source (`tools/changecheck.py`); `tools/dupdecl.py` lists declarations that repe
 recon/README.md          this file
 recon/setup.sh           one-time toolchain setup
 recon/modules.csv        manifest of verified/in-progress modules       (+ modules.d/*.csv: one manifest per worker)
-recon/src/               reconstructed source   (.c K&R C for Aztec, .a68 hand-written assembly) and the subsystem headers (*.h)
+recon/src/               reconstructed source, one .c per source file of the original (K&R C for Aztec; .a68 hand-written assembly),
+                         globals.c (the uninitialised variables) and the subsystem headers (*.h)
 recon/include/           sf.h (the basic types)
 recon/tools/             az, vamos_run.py, verify.py, orig.py, omega_map.py, setup_aztec.py
 recon/aztec36/  .venv/  work/     generated, not committed

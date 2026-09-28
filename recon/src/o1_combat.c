@@ -1,0 +1,1081 @@
+/*
+ * o1_combat.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: o1_enc_alien, o1_combat_shot, o1_combat_dmg, o1_combat_hit, o1_enc_move, o1_enc_ai, o1_combat_fire.
+ */
+#include "enc.h"
+#include "snd.h"
+#include "bridge.h"
+#include "gs.h"
+#include "sys.h"
+#include "comm.h"
+#include "gfx.h"
+#include "txt.h"
+#include "cargo.h"
+
+/*
+ * o1_enc_alien: accessors of the encounter's ship slots (struct alien, D:D0AA, 24 bytes each) and the vessel type table.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x46B0..0x4988 (728 bytes).  bsr.b from enc_any_alien_alive to enc_slot_alive.
+ *
+ *   46B0  enc_stagger_alien_actions          next-action time of every alien slot = now + slot * 0x24 + type delay * 0x24 + 0x90
+ *   473C  enc_alien_size          size word of the slot's vessel type
+ *   476E  scan_alien_cargo        the four cargo element ids of a ship slot (6 = fuel)
+ *   4854  enc_alien_type_name     SCOUT / WARSHIP / TRANSPORT / UNKNOWN
+ *   48DE  enc_alien_type          the slot's type byte
+ *   4900  enc_slot_alive          hit points > 0
+ *   4928  enc_alien_shield_class  (shield + 199) / 200
+ *   4952  enc_any_alien_alive     any alien slot 1..nalien alive
+ */
+VOID enc_stagger_alien_actions()
+{
+	BYTE i;
+
+	for (i = 1; i <= nalien; i++)
+		aliens[i].al_time = timrd() + i * 0x24 + vtypes[aliens[i].al_type].vs_delay * 0x24 + 0x90;
+}
+
+WORD enc_alien_size(slot)
+BYTE slot;
+{
+	return vtypes[aliens[slot].al_type].vs_size;
+}
+
+VOID scan_alien_cargo(out, slot)
+BYTE *out;
+BYTE slot;
+{
+	out[0] = aliens[slot].al_has[0] ? 6 : 0;
+	out[1] = aliens[slot].al_has[1] ? aliens[slot].al_item[0] : 0;
+	out[2] = aliens[slot].al_has[2] ? aliens[slot].al_item[1] : 0;
+	out[3] = aliens[slot].al_has[3] ? aliens[slot].al_item[2] : 0;
+}
+
+BYTE *enc_alien_type_name(slot)
+BYTE slot;
+{
+	BYTE *p;
+
+	switch (aliens[slot].al_type) {
+	case 1:
+		p = "SCOUT";
+		break;
+	case 2:
+		p = "WARSHIP";
+		break;
+	case 0:
+		p = "TRANSPORT";
+		break;
+	case 3:
+		p = "UNKNOWN";
+		break;
+	}
+	return p;
+}
+
+WORD enc_alien_type(slot)
+BYTE slot;
+{
+	return aliens[slot].al_type;
+}
+
+BYTE enc_slot_alive(slot)
+BYTE slot;
+{
+	return aliens[slot].al_hp > 0;
+}
+
+WORD enc_alien_shield_class(slot)
+BYTE slot;
+{
+	return (aliens[slot].al_shield + 199) / 200;
+}
+
+BYTE enc_any_alien_alive()
+{
+	BYTE i;
+
+	for (i = 1; i <= nalien; i++)
+		if (enc_slot_alive(i))
+			return -1;
+	return 0;
+}
+
+/*
+ * o1_combat_shot: the shots of the encounter (combat) screen: geometry, the shot table and explosions.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x4988..0x5228 (2208 bytes).
+ *
+ *   4988  combat_dist_to_player  Chebyshev distance of a slot to the player (slot 0)
+ *   49F6  combat_cmp_sign        1 / 0 / -1
+ *   4A1C  combat_dir_frame       frame from the sign of a direction (3x3 table), or the current slot's frame
+ *   4A98  combat_draw_projectiles  draw / erase-and-delete every shot
+ *   4B56  combat_shot_step_vector  per-tick step of the current shot
+ *   4D20  combat_shot_advance
+ *   4D6C  enc_delay_next_action         next action time of the current slot
+ *   4DD0  combat_spawn_projectile
+ *   4F66  combat_shot_extend_target      end point = start + delta
+ *   4FCE  combat_delete_projectile
+ *   502C  combat_dist
+ *   505E  combat_shot_explode    hit everything within 9 (full) / 15 (partial)
+ *   513E  combat_shot_collide
+ */
+extern BYTE dir_frame_tab[];
+extern VOID drawshot(), eraseshot();
+
+WORD combat_dist_to_player(slot)
+BYTE slot;
+{
+	WORD px, py, x, y;
+
+	px = aliens[0].al_x;
+	py = aliens[0].al_y;
+	x = aliens[slot].al_x;
+	y = aliens[slot].al_y;
+	return max(abs(x - px), abs(y - py));
+}
+
+WORD combat_cmp_sign(a, b)
+WORD a, b;
+{
+	return b > a ? 1 : b == a ? 0 : -1;
+}
+
+BYTE combat_dir_frame(dx, dy)
+WORD dx, dy;
+{
+	WORD r;
+
+	r = 0;
+	if (dx >= -1 && dx <= 1 && dy >= -1 && dy <= 1) {
+		r = dir_frame_tab[(LONG) (dx + 1) * 3 + (dy + 1)];
+		if (dx == 0 && dy == 0)
+			r = aliens[cur_alien].al_frame;
+	}
+	return r;
+}
+
+VOID combat_draw_projectiles()
+{
+	for (cur_shot = 0; cur_shot < 20; cur_shot++) {
+		if (!shots[cur_shot].sh_class)
+			continue;
+		if (shot_done[cur_shot]) {
+			eraseshot(shots[cur_shot].sh_x, shots[cur_shot].sh_y);
+			combat_delete_projectile();
+		} else
+			drawshot(shots[cur_shot].sh_x, shots[cur_shot].sh_y,
+			    !shots[cur_shot].sh_owner ? 2 : 6, shots[cur_shot].sh_class);
+	}
+}
+
+VOID combat_shot_step_vector()
+{
+	WORD dx, dy, sx, sy;
+
+	dx = shots[cur_shot].sh_tx - shots[cur_shot].sh_x;
+	dy = shots[cur_shot].sh_ty - shots[cur_shot].sh_y;
+	if (abs(dx) > abs(dy * 2)) {
+		sx = dx / abs(dx);
+		sy = 0;
+	} else if (abs(dy) > abs(dx * 2)) {
+		sx = 0;
+		sy = dy / abs(dy);
+	} else {
+		sx = dx ? dx / abs(dx) : 0;
+		sy = dy ? dy / abs(dy) : 0;
+	}
+	sx = shots[cur_shot].sh_speed * sx / 3;
+	sy = shots[cur_shot].sh_speed * sy / 3;
+	if (abs(dx) <= shots[cur_shot].sh_speed / 3)
+		sx = dx;
+	if (abs(dy) <= shots[cur_shot].sh_speed / 3)
+		sy = dy;
+	shots[cur_shot].sh_sx = sx;
+	shots[cur_shot].sh_sy = sy;
+}
+
+VOID combat_shot_advance()
+{
+	combat_shot_step_vector();
+	shots[cur_shot].sh_x += shots[cur_shot].sh_sx;
+	shots[cur_shot].sh_y += shots[cur_shot].sh_sy;
+}
+
+VOID enc_delay_next_action()
+{
+	aliens[cur_alien].al_time = timrd() + vtypes[aliens[cur_alien].al_type].vs_delay * 0x24;
+}
+
+VOID combat_spawn_projectile(x, y, tx, ty, owner, class)
+WORD x, y, tx, ty;
+BYTE owner, class;
+{
+	WORD i;
+
+	i = 0;
+	while (i <= nshot && shots[i].sh_class)
+		i++;
+	if (i < 20) {
+		if (owner == 1) {
+			laser_flag = -1;
+			ship_burn_fuel(5);
+		} else
+			enc_delay_next_action();
+		shots[i].sh_owner = owner;
+		shots[i].sh_class = class;
+		shots[i].sh_tx = tx;
+		shots[i].sh_ty = ty;
+		shots[i].sh_dx = tx - x;
+		shots[i].sh_dy = ty - y;
+		shots[i].sh_x = x;
+		shots[i].sh_y = y;
+		if (owner == 1)
+			shots[i].sh_speed = shipaccel() + 6;
+		else
+			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vs_shotspd + 6;
+		shot_count[shots[i].sh_owner]++;
+		if (i >= nshot)
+			nshot++;
+	}
+}
+
+VOID combat_shot_extend_target()
+{
+	shots[cur_shot].sh_tx = shots[cur_shot].sh_x + shots[cur_shot].sh_dx;
+	shots[cur_shot].sh_ty = shots[cur_shot].sh_y + shots[cur_shot].sh_dy;
+}
+
+VOID combat_delete_projectile()
+{
+	shot_count[shots[cur_shot].sh_owner]--;
+	memset(&shots[cur_shot], 20, 0);
+	shot_done[cur_shot] = 0;
+	if (nshot == cur_shot)
+		nshot--;
+}
+
+WORD combat_dist(x1, y1, x2, y2)
+WORD x1, y1, x2, y2;
+{
+	return max(abs(x2 - x1), abs(y2 - y1));
+}
+
+VOID combat_shot_explode()
+{
+	BYTE i;
+	WORD d;
+
+	for (i = 0; i <= nalien; i++)
+		if (!i || (i && enc_slot_alive(i))) {
+			d = combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[i].al_x, aliens[i].al_y);
+			if (d <= 9)
+				combat_apply_hit(1, i);
+			else if (d <= 15)
+				combat_apply_hit(2, i);
+		}
+	shot_done[cur_shot] = -1;
+}
+
+BYTE combat_shot_collide()
+{
+	WORD i;
+	BYTE hit;
+
+	hit = 0;
+	if (!shots[cur_shot].sh_owner) {
+		if (combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[0].al_x, aliens[0].al_y) <= 15) {
+			combat_shot_explode();
+			hit = -1;
+		}
+	} else
+		for (i = 1; !hit && i <= nalien; i++)
+			if (aliens[i].al_hp > 0)
+				if (combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[i].al_x, aliens[i].al_y) <= 6) {
+					combat_shot_explode();
+					hit = -1;
+				}
+	return hit;
+}
+
+/*
+ * o1_combat_dmg: damage to the player's ship in an encounter: hull, engines, sensors, communications, missiles, lasers,
+ * crew and shields, and the base damage of the weapon classes.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x5228..0x5942 (1818 bytes).  Every damage function takes a pointer to the damage still
+ * to be distributed, takes some of it (at least 10 points, a random amount up to the damage) and reports "destroyed" / "disabled".
+ *
+ *   5228  combat_damage_hull      'SHIP DESTROYED!!!' ends the game (end code 5)
+ *   52B2  combat_damage_engines   537C sensors, 5446 comm, 551E missile, 55EA laser, 5840 shield: same shape
+ *   56B0  combat_damage_crew      wounds / kills crew members; 'CREW DECEASED!!' ends the game (end code 2)
+ *   590A  combat_laser_damage     base damage of a laser class    (table D:5242)
+ *   5926  combat_missile_damage   base damage of a missile class  (table D:524E)
+ *   5942  combat_hit_alien        the player's weapon hits an alien slot
+ */
+/* data moved here from the data-only modules of the relink */
+/* D:5236 2 bytes - cleared at the end of menu_options (unknown use) */
+WORD end_code = 0;
+
+/* D:5238 10 bytes - 3x3 direction to frame table (initialised data) */
+BYTE dir_frame_tab[10] = { 6, 5, 4, 7, 0, 3, 0, 1, 2, 0 };
+
+/* D:5242 12 bytes - base damage per laser class (initialised) */
+WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
+
+/* D:524E 14 bytes - base damage per missile class (initialised) */
+WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
+
+extern WORD laser_dmg_tab[], missile_dmg_tab[];
+extern BYTE enc_reduce_population();
+
+VOID combat_damage_hull(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = gs_armor_cond;
+	if (dmg >= hp) {
+		tw_printf("SHIP DESTROYED!!!\n");
+		end_code = 5;
+		over_set(end_code);
+		bridge_request_options();
+		*pdmg = 0;
+		return;
+	} else {
+		gs_armor_cond = hp - dmg;
+		*pdmg -= dmg;
+	}
+}
+
+VOID combat_damage_engines(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = eng_hp;
+	if (!hp)
+		return;
+	if (hp <= dmg) {
+		dmg = hp;
+		tw_printf("Engines destroyed!\n");
+	}
+	eng_hp = hp - dmg;
+	if (!engine_off) {
+		if (rand(100) >= hp - dmg) {
+			engine_off = -1;
+			if (hp - dmg > 0)
+				tw_printf("Engines disabled!\n");
+		}
+	}
+	*pdmg -= dmg;
+}
+
+VOID combat_damage_sensors(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = gs_sensor_cond;
+	if (!hp)
+		return;
+	if (hp <= dmg) {
+		dmg = hp;
+		tw_printf("Sensors destroyed!\n");
+	}
+	gs_sensor_cond = hp - dmg;
+	if (!sens_off) {
+		if (rand(100) >= hp - dmg) {
+			sens_off = -1;
+			if (hp - dmg > 0)
+				tw_printf("Sensors disabled!\n");
+		}
+	}
+	*pdmg -= dmg;
+}
+
+VOID combat_damage_comm(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = comm_hp;
+	if (!hp)
+		return;
+	if (hp <= dmg) {
+		dmg = hp;
+		tw_printf("Communications destroyed!\n");
+	}
+	comm_hp = hp - dmg;
+	if (!comm_off) {
+		if (rand(100) >= hp - dmg) {
+			comm_off = -1;
+			if (hp - dmg > 0)
+				tw_printf("Communications disabled!\n");
+		}
+	}
+	*pdmg -= dmg;
+}
+
+VOID combat_damage_missile(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = gs_missile_cond;
+	if (!hp)
+		return;
+	if (hp <= dmg) {
+		dmg = hp;
+		tw_printf("Missiles destroyed!\n");
+	}
+	gs_missile_cond = hp - dmg;
+	if (!miss_off) {
+		if (rand(100) >= hp - dmg) {
+			miss_off = -1;
+			if (hp - dmg > 0)
+				tw_printf("Missiles disabled!\n");
+		}
+	}
+	*pdmg -= dmg;
+}
+
+VOID combat_damage_laser(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = gs_laser_cond;
+	if (!hp)
+		return;
+	if (hp <= dmg) {
+		dmg = hp;
+		tw_printf("Lasers destroyed!\n");
+	}
+	gs_laser_cond = hp - dmg;
+	if (!laser_off) {
+		if (rand(100) >= hp - dmg) {
+			laser_off = -1;
+			if (hp - dmg > 0)
+				tw_printf("Laser disabled!\n");
+		}
+	}
+	*pdmg -= dmg;
+}
+
+VOID combat_damage_crew(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, i, wound, n;
+
+	dmg = rand(*pdmg) + 1;
+	dmg = max(5, dmg);
+	*pdmg -= dmg;
+	for (i = 0; gsdata[i * CR_SIZE + CREW_NAME]; i++) {
+		if (rand(100) < 0x45) {
+			n = i * 0x16 + 0x36;
+			wound = dmg / max(1, crew_race_stat(i * 0x16, 7));
+			wound = max(5, wound);
+			if (gsdata[n] <= wound) {
+				tw_printf("%s is dead!\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
+				gsdata[n] = 0;
+				if (crew_fill_vacant_posts()) {
+					tw_printf("\nCREW DECEASED!!\n");
+					end_code = 2;
+					over_set(end_code);
+					*pdmg = 0;
+					return;
+				}
+			} else {
+				gsdata[n] = gsdata[n] - wound;
+				tw_reset_line_count();
+				tw_printf("%s is wounded\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
+			}
+		}
+	}
+}
+
+VOID combat_damage_shield(pdmg)
+WORD *pdmg;
+{
+	WORD dmg, hp;
+
+	dmg = rand(*pdmg) + 1;
+	if (dmg < 10)
+		dmg = 10;
+	hp = gs_shield_cond;
+	if (!hp)
+		return;
+	if (hp <= dmg) {
+		dmg = hp;
+		tw_printf("Shields destroyed!\n");
+	}
+	gs_shield_cond = hp - dmg;
+	if (!shield_off) {
+		if (rand(100) >= hp - dmg) {
+			shield_off = -1;
+			if (hp - dmg > 0)
+				tw_printf("Shields disabled!\n");
+		}
+	}
+	*pdmg -= dmg;
+}
+
+WORD combat_laser_damage(class)
+BYTE class;
+{
+	return laser_dmg_tab[class];
+}
+
+WORD combat_missile_damage(class)
+BYTE class;
+{
+	return missile_dmg_tab[class];
+}
+
+VOID combat_hit_alien(div, slot)
+BYTE div, slot;
+{
+	WORD dmg;
+
+	if (div) {
+		dmg = vtypes[aliens[slot].al_type].vs_missile ? combat_missile_damage(shots[cur_shot].sh_class) / div : 0;
+		tw_reset_line_count();
+		if (shots[cur_shot].sh_class == 6)
+			tw_printf("Alien hit by Plasma Bolt!\n");
+		else
+			tw_printf("Alien hit by class %d missile!\n", shots[cur_shot].sh_class);
+	} else {
+		dmg = (60 - combat_dist_to_player(slot)) * combat_laser_damage(laser_class) / 60 + combat_laser_damage(laser_class) / 2;
+		dmg = max(dmg, 0);
+		tw_reset_line_count();
+		tw_printf("Alien hit by class %d laser!\n", laser_class);
+	}
+	tw_reset_line_count();
+	if (!dmg)
+		tw_printf("Alien hit, but took no damage!!\n");
+	if (dmg >= aliens[slot].al_shield || !comm_alien_shields_raised || in_nebula) {
+		if (comm_alien_shields_raised && !in_nebula) {
+			dmg -= aliens[slot].al_shield;
+			aliens[slot].al_shield = 0;
+		}
+		aliens[slot].al_hp -= min(dmg, aliens[slot].al_hp);
+		if (!enc_slot_alive(slot)) {
+			setshow(-1);
+			tw_reset_line_count();
+			tw_printf("alien vessel destroyed\n");
+			setshow(0);
+			aliens[slot].al_frame = 8;
+			enc_reduce_population(1);
+			alien_str -= vtypes[aliens[slot].al_type].vs_str;
+			comm_update_mood();
+		}
+	} else
+		aliens[slot].al_shield -= dmg;
+}
+
+/*
+ * o1_combat_hit: shots hitting the player, the hit dispatcher, the per-tick shot mover and the alien's facing.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x5C3E..0x6232 (1520 bytes).
+ *
+ *   5C3E  combat_hit_player      an alien shot / laser hits the player: shield energy, then armor, then random components
+ *   5FB8  combat_apply_hit       hit on an alien slot or (slot 0) on the player
+ *   5FEC  combat_step_projectiles  move every shot, collide, delete
+ *   61AA  enc_alien_face_player  set the current slot's frame from the direction to (x,y)
+ */
+extern WORD ship_damage_percent();
+extern BYTE inview();
+extern VOID combat_damage_hull(), combat_damage_engines(), combat_damage_sensors(), combat_damage_comm();
+extern VOID combat_damage_missile(), combat_damage_laser(), combat_damage_crew(), combat_damage_shield();
+extern VOID combat_hit_alien();
+extern BYTE combat_shot_collide();
+
+VOID combat_hit_player(div)
+BYTE div;
+{
+	WORD dmg;
+	BYTE cls;
+
+	if (end_code || enc_hyper)
+		return;
+	if (div) {
+		cls = shots[cur_shot].sh_class;
+		dmg = combat_missile_damage(cls) / div;
+		tw_reset_line_count();
+		if (cls == 6)
+			tw_printf("Plasma Bolt Hit!\n", dmg);
+		else
+			tw_printf("Class %d Missile Hit!\n", cls);
+	} else {
+		cls = vtypes[aliens[cur_alien].al_type].vs_laser;
+		dmg = (60 - combat_dist_to_player(cur_alien)) * combat_laser_damage(cls) / 60 + combat_laser_damage(cls) / 2;
+		dmg = dmg / (laser_deflect ? 4 : 1);
+		dmg = max(dmg, 0);
+		tw_reset_line_count();
+		tw_printf("Class %d laser hit!\n", cls);
+		if (laser_deflect)
+			tw_printf("Laser partially deflected.\n");
+	}
+	if (gs_shield && shield_energy && shields_up && !shield_off && !in_nebula) {
+		if (dmg >= shield_energy)
+			game_state_set_word(GS_SHIELDEN, 0);
+		else
+			game_state_set_word(GS_SHIELDEN, shield_energy - dmg);
+	} else {
+		if (dmg >= armor) {
+			dmg -= armor;
+			game_state_set_word(GS_ARMORPTS, 0);
+			while (dmg > 0 && !end_code) {
+				tw_reset_line_count();
+				switch (rand(8)) {
+				case 0:
+					combat_damage_hull(&dmg);
+					break;
+				case 1:
+					combat_damage_engines(&dmg);
+					break;
+				case 2:
+					combat_damage_sensors(&dmg);
+					break;
+				case 3:
+					combat_damage_comm(&dmg);
+					break;
+				case 4:
+					combat_damage_missile(&dmg);
+					break;
+				case 5:
+					combat_damage_laser(&dmg);
+					break;
+				case 6:
+					combat_damage_crew(&dmg);
+					break;
+				case 7:
+					combat_damage_shield(&dmg);
+					break;
+				}
+				if (cargo_hold_amount(2, 13) && ship_damage_percent() > 0x28 && !end_code && !enc_hyper) {
+					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
+					enc_hyper = -1;
+					hidecoords(gsdata[crew_nav + CREW_NAVIGATION] / 2 <= rand(100));
+					return;
+				}
+			}
+		} else
+			game_state_set_word(GS_ARMORPTS, armor - dmg);
+	}
+}
+
+VOID combat_apply_hit(mode, slot)
+BYTE mode, slot;
+{
+	if (slot)
+		combat_hit_alien(mode, slot);
+	else
+		combat_hit_player(mode);
+}
+
+VOID combat_step_projectiles()
+{
+	BYTE i;
+
+	for (cur_shot = 0; cur_shot < 20; cur_shot++) {
+		if (shots[cur_shot].sh_class == 6) {
+			if (shots[cur_shot].sh_speed > 0x18)
+				shots[cur_shot].sh_speed = 0x18;
+			else
+				shots[cur_shot].sh_speed += 2;
+		}
+		for (i = 0; i <= 3 && shots[cur_shot].sh_class && !shot_done[cur_shot]; i++) {
+			if (shots[cur_shot].sh_class == 6) {
+				shots[cur_shot].sh_tx = aliens[0].al_x;
+				shots[cur_shot].sh_ty = aliens[0].al_y;
+				if (ship_cloak) {
+					shots[cur_shot].sh_tx += (rand(7) - 3) * 15;
+					shots[cur_shot].sh_ty += (rand(7) - 3) * 15;
+				}
+			}
+			if (!end_code && !combat_shot_collide() && !end_code) {
+				if (!inview(shots[cur_shot].sh_x, shots[cur_shot].sh_y)) {
+					combat_delete_projectile();
+					i = 6;
+				}
+				if (shots[cur_shot].sh_x == shots[cur_shot].sh_tx && shots[cur_shot].sh_y == shots[cur_shot].sh_ty)
+					combat_shot_extend_target();
+				combat_shot_advance();
+			}
+		}
+	}
+}
+
+VOID enc_alien_face_player(x, y)
+WORD x, y;
+{
+	WORD sx, sy;
+
+	if (enc_slot_alive(cur_alien)) {
+		sx = combat_cmp_sign(x, aliens[cur_alien].al_x);
+		sy = combat_cmp_sign(y, aliens[cur_alien].al_y);
+		aliens[cur_alien].al_frame = combat_dir_frame(sx, sy);
+	}
+}
+
+/*
+ * o1_enc_move: what an alien ship does in one action: fire a missile or a laser, approach, retreat, wander.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x6232..0x677C (1354 bytes).  cur_alien (D:D36D) is the slot being worked on,
+ * slot 0 is the player.
+ *
+ *   6232  combat_alien_fire_missile  shot from the alien to the player with aim jitter (larger when the player is cloaked)
+ *   6324  combat_alien_fire_laser    laser: instant hit on the player unless the cloak fools it
+ *   639C  enc_alien_approach         one step towards the player
+ *   6504  enc_alien_retreat          one step away from the player
+ *   6656  enc_alien_wander           random heading change and a step
+ */
+VOID combat_alien_fire_missile()
+{
+	BYTE cls, jx, jy;
+
+	jx = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
+	jy = ship_cloak ? (rand(7) - 3) * 15 : (rand(3) - 1) * 15;
+	cls = vtypes[aliens[cur_alien].al_type].vs_missile_class;
+	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
+	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
+	fire_flag = -1;
+	fire_time = timer_fires(-1);
+}
+
+VOID combat_alien_fire_laser()
+{
+	if (ship_cloak && rand(4))
+		al_state[cur_alien] = 1;
+	else
+		al_state[cur_alien] = 2;
+	if (al_state[cur_alien] == 2)
+		combat_apply_hit(0, 0);
+	enc_delay_next_action();
+	fire_flag = -1;
+	fire_time = timer_fires(-1);
+}
+
+VOID enc_alien_approach()
+{
+	WORD sx, sy, ox, oy;
+
+	if (aliens[cur_alien].al_x == aliens[0].al_x && aliens[cur_alien].al_y == aliens[0].al_y) {
+		sx = rand(3);
+		sy = rand(3);
+	} else {
+		sx = combat_cmp_sign(aliens[0].al_x, aliens[cur_alien].al_x);
+		sy = combat_cmp_sign(aliens[0].al_y, aliens[cur_alien].al_y);
+	}
+	ox = aliens[cur_alien].al_x;
+	oy = aliens[cur_alien].al_y;
+	aliens[cur_alien].al_x += vtypes[aliens[cur_alien].al_type].vs_shotspd * sx;
+	aliens[cur_alien].al_y += vtypes[aliens[cur_alien].al_type].vs_shotspd * sy;
+	enc_alien_face_player(ox, oy);
+}
+
+VOID enc_alien_retreat()
+{
+	WORD ax, ay, sx, sy, adx, ady;
+
+	ax = aliens[cur_alien].al_x;
+	ay = aliens[cur_alien].al_y;
+	adx = max(1, abs(aliens[0].al_x - ax));
+	ady = max(1, abs(aliens[0].al_y - ay));
+	sx = combat_cmp_sign(aliens[0].al_x, ax);
+	sy = combat_cmp_sign(aliens[0].al_y, ay);
+	if (adx * 3 <= ady)
+		sx = 0;
+	if (ady * 3 <= adx)
+		sy = 0;
+	aliens[cur_alien].al_x -= vtypes[aliens[cur_alien].al_type].vs_shotspd * sx;
+	aliens[cur_alien].al_y -= vtypes[aliens[cur_alien].al_type].vs_shotspd * sy;
+	enc_alien_face_player(ax, ay);
+}
+
+VOID enc_alien_wander()
+{
+	BYTE h;
+
+	if (!enc_slot_alive(cur_alien))
+		return;
+	aliens[cur_alien].al_frame += rand(3) - 1;
+	aliens[cur_alien].al_frame = aliens[cur_alien].al_frame & 7;
+	h = aliens[cur_alien].al_frame;
+	if (h >= 0 && h <= 2)
+		aliens[cur_alien].al_x++;
+	if (h >= 4 && h <= 6)
+		aliens[cur_alien].al_x--;
+	if (h >= 2 && h <= 4)
+		aliens[cur_alien].al_y++;
+	if (h == 6 || h == 7 || h == 0)
+		aliens[cur_alien].al_y--;
+}
+
+/*
+ * o1_enc_ai: the alien AI: choose an action for every live alien; target acquisition of the player.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x677C..0x6AFA (894 bytes).
+ *
+ *   677C  enc_alien_ai_step      decide for cur_alien: 0 fire missile, 1 laser, 2 approach, 3 retreat, else wander
+ *   69E8  enc_alien_ai_all       run it for every live alien slot
+ *   6A9A  combat_acquire_target  target_slot = nearest alien in the firing arc
+ *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill
+ */
+extern WORD nearest();
+extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_approach(), enc_alien_retreat(), enc_alien_wander();
+
+VOID enc_alien_ai_step()
+{
+	BYTE b1, b2, b3, b4, b5, b6, b7, b8;
+	WORD action;
+
+	action = -1;
+	fire_flag = (comm_player_fired || fire_flag) && mood >= 8;
+	b1 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
+	b2 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
+	b3 = 0;
+	b4 = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
+	b5 = aliens[cur_alien].al_time <= timrd();
+	b8 = combat_dist_to_player(cur_alien) <= 30 && !b2;
+	b6 = combat_dist_to_player(cur_alien) < 60;
+	b7 = combat_dist_to_player(cur_alien) < 90;
+	if (fire_flag || mood == 16 || (b3 && mood == 8)) {
+		if (b2 && b5 && b6)
+			action = 1;
+		else if (b1 && b4 && b7)
+			action = 0;
+	}
+	if (mood >= 8 && ((b1 && !b7) || (b2 && !b6)))
+		action = 3;
+	if (b8 || (mood == 1 && !comm_alien->cr_flag) || (comm_get_ended() && mood == 2) ||
+	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != 15))
+		action = 2;
+	switch (action) {
+	case 0:
+		combat_alien_fire_missile();
+		break;
+	case 1:
+		combat_alien_fire_laser();
+		break;
+	case 2:
+		enc_alien_approach();
+		break;
+	case 3:
+		enc_alien_retreat();
+		break;
+	default:
+		enc_alien_wander();
+	}
+}
+
+VOID enc_alien_ai_all()
+{
+	for (cur_alien = 1; cur_alien <= nalien && !end_code; cur_alien++)
+		if (enc_slot_alive(cur_alien)) {
+			enc_alien_ai_step();
+			if (aliens[cur_alien].al_shield < vtypes[aliens[cur_alien].al_type].vs_shield)
+				vtypes[aliens[cur_alien].al_type].vs_shield += 5;
+		}
+	cur_alien = -1;
+}
+
+VOID combat_acquire_target()
+{
+	target_slot = nearest(-1);
+}
+
+WORD combat_aim_error_fine()
+{
+	return rand(250 - gsdata[crew_nav + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
+}
+
+/*
+ * o1_combat_fire: the player's fire command and the encounter set-up / per-move helpers.
+ *
+ * Original: O01.OVL hunk 4 (O1), offsets 0x6AFA..0x6F78 (1150 bytes).
+ *
+ *   6AFA  combat_fire_laser        instant laser hit on the locked target
+ *   6B2E  combat_aim_error         random signed aim error, better with a good navigator
+ *   6B92  combat_player_fire       fire command: weapon available / target / armed / fuel; laser or missile
+ *   6D84  comm_react_if_aliens_alive          alien comm reactions when aliens are alive
+ *   6D9C  enc_clear_combat_state   clear the shot table and counters
+ *   6DD6  enc_init_combat          set-up for a new encounter: laser deflection, cloak
+ *   6E6E  enc_move_player          one drift step of the player's slot in direction 0..8, at most every 0x24 ticks
+ */
+/* data moved here from the data-only modules of the relink */
+/* D:525C 4 bytes - enc_move_player: next allowed step */
+LONG next_move_time = 0;
+
+extern BYTE combat_flag_unused;
+extern LONG next_move_time;
+extern VOID cm_announce();
+
+VOID combat_fire_laser()
+{
+	combat_apply_hit(0, target_slot);
+	laser_flag = -1;
+	ship_burn_fuel(1);
+	fire_time = timer_fires(-1);
+	comm_player_fired = -1;
+}
+
+BYTE combat_aim_error()
+{
+	WORD e;
+
+	e = gsdata[crew_nav + CREW_NAVIGATION];
+	e = (250 - e) / 25;
+	e = rand(e + 1);
+	e = rand(2) ? e : -e;
+	return e;
+}
+
+VOID combat_player_fire()
+{
+	WORD r;
+	BYTE mis, las;
+	WORD tx, ty;
+
+	r = -1;
+	mis = gs_missile && !miss_off;
+	las = laser_class && !laser_off;
+	cargo_select(0);
+	if (cargo_hold_amount(1, 6)) {
+		if (weapons_armed) {
+			if (laser_flag)
+				return;
+			combat_acquire_target();
+			if (target_slot) {
+				comm_player_fired = -1;
+				if (las && combat_dist_to_player(target_slot) < 60)
+					combat_fire_laser();
+				else if (mis && shot_count[1] < 10) {
+					tx = aliens[target_slot].al_x + combat_aim_error();
+					ty = aliens[target_slot].al_y + combat_aim_error();
+					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, 1, gs_missile);
+					target_slot = -1;
+					fire_time = timer_fires(-1);
+				} else if (las)
+					combat_fire_laser();
+				else
+					r = 0;
+			} else
+				r = 1;
+		} else
+			r = 2;
+	} else
+		r = 3;
+	switch (r) {
+	case 0:
+		tw_printf("Weapon not available.\n");
+		break;
+	case 1:
+		tw_printf("No target present.\n");
+		break;
+	case 2:
+		tw_printf("Weapons not armed.\n");
+		break;
+	case 3:
+		tw_printf("Out of fuel!\n");
+		break;
+	default:
+		break;
+	}
+}
+
+VOID comm_react_if_aliens_alive()
+{
+	if (enc_any_alien_alive()) {
+		cm_announce();
+		cm_react();
+	}
+}
+
+VOID enc_clear_combat_state()
+{
+	memset(shots, 0x1a4, 0);
+	nshot = 0;
+	shot_count[1] = 0;
+	shot_count[0] = 0;
+	fire_time = timer_fires(-1);
+	combat_flag_unused = 0;
+	target_slot = 0;
+}
+
+VOID enc_init_combat()
+{
+	memset(shots, 0x1a4, 0);
+	nshot = 0;
+	shot_count[1] = 0;
+	shot_count[0] = 0;
+	combat_flag_unused = 0;
+	fire_flag = 0;
+	fire_time = timer_fires(-1);
+	laser_deflect = cargo_hold_amount(2, 6);
+	ship_cloak = cargo_hold_amount(2, 10) && weapons_armed;
+	if (ship_cloak)
+		tw_printf("Cloaking device now active.\n");
+}
+
+VOID enc_move_player(dir)
+WORD dir;
+{
+	WORD step;
+
+	if (timrd() < next_move_time)
+		return;
+	next_move_time = timrd() + 0x24;
+	step = shipaccel();
+	switch (dir) {
+	case 1:
+		aliens[0].al_x += step;
+		aliens[0].al_y -= step;
+		break;
+	case 2:
+		aliens[0].al_x += step;
+		break;
+	case 3:
+		aliens[0].al_x += step;
+		aliens[0].al_y += step;
+		break;
+	case 4:
+		aliens[0].al_y += step;
+		break;
+	case 5:
+		aliens[0].al_x -= step;
+		aliens[0].al_y += step;
+		break;
+	case 6:
+		aliens[0].al_x -= step;
+		break;
+	case 7:
+		aliens[0].al_x -= step;
+		aliens[0].al_y -= step;
+		break;
+	case 8:
+		aliens[0].al_y -= step;
+		break;
+	default:
+		Error("bad dir in enctrmove");
+	}
+	heading = (dir & 7) ? dir & 7 : 8;
+}

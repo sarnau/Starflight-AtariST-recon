@@ -1,5 +1,15 @@
 /*
- * keyget.c - the keyboard layer: status, reading a key, the shift test, and the logical-to-pixel coordinate scaler.
+ * keyget.c - one source file of the original (one object: the calls between its parts are short branches,
+ * its data one block).  Its parts, in address order: keyget, unscale, scalrel, cprot, svblvec, setclip, scrrect.
+ */
+#include "sf.h"
+#include "gfx.h"
+#include "snd.h"
+#include "sys.h"
+#include "txt.h"
+
+/*
+ * keyget: the keyboard layer: status, reading a key, the shift test, and the logical-to-pixel coordinate scaler.
  *
  * Original: STARFLT.AGO hunk 0, C:0x1830C..0x18698 (908 bytes, six functions).  Omega splits this over kbd.c and keyget.c
  * (keyget.c also holds scalexy there); the `bsr.b` from keyget to kbd_stat shows that Starflight's kbd_stat is in the same
@@ -20,11 +30,6 @@
  * scalexy: up to 1000 is pixels; 1000..3000 cells from 2000, 3000..5000 cells from the far edge (4000), 5000..7000 cells from
  * the centre (6000); above 7000 the same three in half cells (8000, 10000, 12000).  A cell is 8 pixels, 4 in low resolution.
  */
-#include "sf.h"
-#include "gfx.h"
-#include "snd.h"
-#include "sys.h"
-
 #define K_KP5		256
 #define K_KP9		257
 #define K_RIGHT		258
@@ -178,4 +183,216 @@ WORD *rx;
 		*rx = (x - 2000) * scale;
 	else
 		*rx = x;
+}
+
+/*
+ * unscale: pixels back to a logical extent.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x18698..0x1873C (164 bytes, one function).  Omega's keyget.c.
+ *
+ *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded away from zero   (Ghidra: gfx_unscale)
+ */
+VOID unscale(y, x, y2, x2, ry, rx)
+WORD y;
+WORD x;
+WORD y2;
+WORD x2;
+WORD *ry;
+WORD *rx;
+{
+	WORD sy;
+	WORD sx;
+	WORD scale;
+
+	scale = iscolor ? 4 : 8;
+	sy = scale;
+	if (y > 7000)
+		sy = sy >> 1;
+	sx = scale;
+	if (x > 7000)
+		sx = sx >> 1;
+	scalexy(y, x, &y, &x);
+	y2 -= y;
+	if (y2 < 0)
+		y2 -= sy - 1;
+	*ry = y2 / sy;
+	x2 -= x;
+	if (x2 < 0)
+		x2 -= sx - 1;
+	*rx = x2 / sx;
+}
+
+/*
+ * scalrel: a logical corner plus a logical extent, in pixels.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x1873C..0x18810 (212 bytes, one function).  Omega's keyget.c (operand order of the sums
+ * differs: the scaled extent is added to the corner from the left here).
+ *
+ *   C:1873C  scalrel   (y,x) corner and (dy,dx) extent, both logical: pixel corner of the far side   (Ghidra: gfx_scalrel)
+ */
+VOID scalrel(y, x, dy, dx, ry, rx)
+WORD y;
+WORD x;
+WORD dy;
+WORD dx;
+WORD *ry;
+WORD *rx;
+{
+	WORD scale;
+
+	scale = iscolor ? 4 : 8;
+	scalexy(y, x, &y, &x);
+	if (dy > 3000)
+		*ry = (dy - 4000) * (scale >> 1) + y;
+	else if (dy > 1000)
+		*ry = (dy - 2000) * scale + y;
+	else
+		*ry = y + dy;
+	if (dx > 3000)
+		*rx = (dx - 4000) * (scale >> 1) + x;
+	else if (dx > 1000)
+		*rx = (dx - 2000) * scale + x;
+	else
+		*rx = x + dx;
+}
+
+/*
+ * cprot: XBIOS Random, the bell, and the (empty) copy-protection check.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x18810..0x1883C (44 bytes, three functions).  Omega's keyget.c holds the same three
+ * (Random, Bell, chkorig); in Starflight chkorig is an empty stub (the disk check is gone), called from vidinit before the
+ * stack is moved.
+ *
+ *   C:18810  Random    XBIOS Random() (function 0x11)                    (Ghidra: lib_xbios_random)
+ *   C:18822  Bell      ring the bell through conout(7)                   (lib_bell)
+ *   C:18834  chkorig   empty                                             (init_copyprot_stub)
+ */
+VOID conout();
+
+LONG Random()
+{
+	return (xbios(0x11));
+}
+
+VOID Bell()
+{
+	conout(7);
+}
+
+VOID chkorig()
+{
+}
+
+/*
+ * svblvec: the Supexec half of setvbl().
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x1883C..0x18890 (84 bytes, one function).  Omega's keyget.c.
+ *
+ *   C:1883C  svblvec   mvslot == -1: nothing; slot >= 0: empty that slot of the VBL queue ($456, $454 entries); other
+ *                      negative: install mvfunc in the first free slot and return its index; -1 when none is free   (Ghidra: sys_svblvec)
+ *
+ * The loop is a `while` with the increments in the body (Aztec compiles a `for` with the test at the bottom, so Omega's
+ * `for (...; --n >= 0; vbl++, i++)` does not reproduce it).
+ */
+#define NVBLS		(*(WORD *) 0x454)
+#define VBLQUEUE	(*(LONG **) 0x456)
+
+
+WORD svblvec()
+{
+	register LONG *vbl;
+	register WORD n;
+	register WORD i;
+
+	if (mvslot == -1)
+		return (0);
+	n = NVBLS;
+	vbl = VBLQUEUE;
+	if (mvslot >= 0) {
+		vbl[mvslot] = 0L;
+	} else {
+		i = 0;
+		while (--n >= 0) {
+			if (*vbl == 0L) {
+				*vbl = mvfunc;
+				return (i);
+			}
+			vbl++;
+			i++;
+		}
+	}
+	return (-1);
+}
+
+/*
+ * setclip: the VBL slot setter and the clipping rectangle.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x18890..0x18946 (182 bytes, two functions).  Omega's keyget.c.
+ *
+ *   C:18890  setvbl    park slot and handler in mvslot/mvfunc, run svblvec() under Supexec   (Ghidra: sys_setvbl)
+ *   C:188B2  setclip   logical rectangle -> pixel clip window, trimmed to the screen; an empty one is stored as zeros   (gfx_setclip)
+ *
+ * The clip window is cliptop/cliplft/clipbot/cliprgt (D:C372, D:C376, D:C374, D:C378).
+ */
+WORD svblvec();
+
+WORD setvbl(slot, fn)
+WORD slot;
+LONG fn;
+{
+	mvslot = slot;
+	mvfunc = fn;
+	return (xbios(0x26, svblvec));
+}
+
+VOID setclip(y1, x1, y2, x2)
+WORD y1;
+WORD x1;
+WORD y2;
+WORD x2;
+{
+	scalexy(y1, x1, &cliptop, &cliplft);
+	scalexy(y2, x2, &clipbot, &cliprgt);
+	if (cliptop < 0)
+		cliptop = 0;
+	if (cliplft < 0)
+		cliplft = 0;
+	if (clipbot > scrhigh())
+		clipbot = scrhigh();
+	if (cliprgt > scrwide())
+		cliprgt = scrwide();
+	if (cliptop >= clipbot || cliplft >= cliprgt)
+		cliptop = cliplft = clipbot = cliprgt = 0;
+}
+
+/*
+ * scrrect: the clip window: whole screen, or intersected with a rectangle.
+ *
+ * Original: STARFLT.AGO hunk 0, C:0x18946..0x189FE (184 bytes, two functions).  Omega's keyget.c (Omega's scrfull is called
+ * scrnoclip in this build's stubs; the name comes from the caller list of the Ghidra project).
+ *
+ *   C:18946  scrfull   clip window = the whole screen                                      (Ghidra: gfx_scrfull)
+ *   C:18966  scrrect   intersect the clip window with a logical rectangle (empty -> zeros) (gfx_scrrect)
+ */
+VOID scrfull()
+{
+	cliptop = cliplft = 0;
+	clipbot = scrhigh();
+	cliprgt = scrwide();
+}
+
+VOID scrrect(y1, x1, y2, x2)
+WORD y1;
+WORD x1;
+WORD y2;
+WORD x2;
+{
+	scalexy(y1, x1, &y1, &x1);
+	scalexy(y2, x2, &y2, &x2);
+	cliptop = max(cliptop, y1);
+	cliplft = max(cliplft, x1);
+	clipbot = min(clipbot, y2);
+	cliprgt = min(cliprgt, x2);
+	if (cliptop >= clipbot || cliplft >= cliprgt)
+		cliptop = cliplft = clipbot = cliprgt = 0;
 }

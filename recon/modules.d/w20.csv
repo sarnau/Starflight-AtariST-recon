@@ -8,15 +8,4 @@ o2_creature_f,o2_creature_f.c,O2,0xBB1E,0xC0BA,+x3 +S
 o2_creature_g,o2_creature_g.c,O2,0xC0BA,0xC33A,+x3 +S
 o2_planet_life,o2_planet_life.c,O2,0xC33A,0xC6AC,+x3 +S
 o2_crew_heal,o2_crew_heal.c,O2,0xC6AC,0xC9CE,+x3
-o2_tv_fuel,o2_tv_fuel.c,O2,0xC9CE,0xCBD0,+x3
-o2_tv_dir,o2_tv_dir.c,O2,0xCBD0,0xCE1A,+x3
-o2_tv_pickup,o2_tv_pickup.c,O2,0xCE1A,0xCEB8,+x3
-o2_terr_cell,o2_terr_cell.c,O2,0xCEB8,0xD1EE,+x3
-o2_terr_view,o2_terr_view.c,O2,0xD1EE,0xD5A8,+x3
-o2_terr_contour,o2_terr_contour.c,O2,0xD5A8,0xDD84,+x3
-o2_terr_load,o2_terr_load.c,O2,0xDE84,0xE2B4,+x3
-o2_terr_draw,o2_terr_draw.c,O2,0xDD84,0xDE84,+x3
-o2_terr_scroll,o2_terr_scroll.c,O2,0xE2B4,0xEA22,+x3
-o2_terr_redraw,o2_terr_redraw.c,O2,0xEA22,0xF08C,+x3
-o2_tv_move,o2_tv_move.c,O2,0xF08C,0xF316,+x3
-o2_terr_mark,o2_terr_mark.c,O2,0xF316,0xF92A,+x3
+o2_terrain,o2_terrain.c,O2,0xC9CE,0xF92A,+x3

@@ -1,10 +1,7 @@
 module,src,unit,start,end,cflags
-sysinit,sysinit.c,C,0x11582,0x115E6,+x3
-txtprnt,txtprnt.c,C,0x11878,0x11A96,+x3
-fileproc,fileproc.c,C,0x11FEC,0x122BA,+x3
-msg,msg.c,C,0x122BA,0x12642,+x3
-sndidle,sndidle.c,C,0x12642,0x1273C,+x3
-sndseq,sndseq.c,C,0x1273C,0x12CC6,+x3
-grpmem,grpmem.c,C,0x12CC6,0x12CF8,+x3
+sysinit,sysinit.c,C,0x11582,0x11A96,+x3
+fileproc,fileproc.c,C,0x11FEC,0x12642,+x3
+sndseq,sndseq.c,C,0x12642,0x12CC6,+x3
+tlib,tlib.c,C,0x12CC6,12EE4,+x3
 txtinp,txtinp.c,C,0x11A96,0x11F96,+x3
 rand2,rand2.c,C,0x11F96,0x11FEC,+x3

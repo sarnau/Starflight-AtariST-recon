@@ -21,8 +21,8 @@
  * map columns (48 columns, the range wraps at 0x480).
  *
  *   C:10558  acregenerate (Ghidra: planet_acre_generate)  take the four map values around (py, px) (columns wrap, rows clamp),
- *                                                          put them into the corners of the 25 x 25 grid at buf, interpolate the
- *                                                          edges (acreedges), set the centre to the corner average, then fill
+ *                                                          put them into the corners of the 49 x 25 grid at buf, interpolate the
+ *                                                          edges (acreedges), set the centre to the average of the edge midpoints, then fill
  *   C:106EC  acreblock    (planet_acre_block_gen)          one block: align the coordinates, seed, clear a grid, generate, store to a slot
  *   C:10760  acreblockw   (planet_acre_gen_wrap)           the same after wrapping a negative px
  */
@@ -366,7 +366,7 @@ WORD y0, x0, y1, x1, colour;
  *
  * Original: STARFLT.AGO hunk 0, C:0x10E7A..0x11264 (1002 bytes, inline error strings).
  * Slots 0..3 hold the 2 x 2 block around the position, slots 4..7 are single acres loaded when the ship moves out of the block.
- * acreorg[slot] is the planet position (y, x) of the acre's corner, 0x7fff = empty.
+ * acrewin[slot] is the planet position (y, x) of the acre's corner, 0x7fff = empty.
  *
  *   C:10E7A  cachereset (Ghidra: planet_acre_cache_reset)   all origins empty
  *   C:10EB6  loadblock  (planet_acre_load_block)            choose the block origin from the position and the per-mode acre size,

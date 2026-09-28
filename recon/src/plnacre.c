@@ -1,5 +1,5 @@
 /*
- * plnacre.c - the acre (surface detail) generator: a 25 x 25 byte grid filled by the same midpoint-displacement recursion as the
+ * plnacre.c - the acre (surface detail) generator: a 49 x 25 byte grid filled by the same midpoint-displacement recursion as the
  * planet map (plnfrac.c) but with the grid behind a pointer, stride 25, and the spread table indexed by the recursion depth.
  * The four grid edges are interpolated first with a random sequence seeded from the acre position (so neighbouring acres share
  * their border), the corner values come from the planet map.  Starflight specific.

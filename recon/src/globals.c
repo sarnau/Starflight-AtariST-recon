@@ -357,7 +357,7 @@ BYTE planrec[30];		/* D:A18A */
 struct star *curstar;		/* D:A1A8 */
 struct planet *curplanet;		/* D:A1AC */
 WORD cur_planet_num;		/* D:A1B0 */
-WORD planseed_x;		/* D:A1B2 */
+WORD cur_planet_orbit;		/* D:A1B2 */
 UBYTE curplanet_rec[12];		/* D:A1B4 */
 UBYTE curstar_rec[12];		/* D:A1C0 */
 UBYTE gsdata[1];		/* D:A1CC */

@@ -38,7 +38,7 @@
 #define SHIP_SCREEN	0		/* the Bridge screen */
 #define SHIP_BAR	1		/* the wide bar button, 2 lit */
 #define SHIP_WINDOW	3		/* the view window's frame */
-#define SHIP_PALETTE	4		/* the palettes by star class: SHIP_PALETTE + class - 1 */
+#define SHIP_PALETTE	4		/* the palettes by planet class: SHIP_PALETTE + class - 1 (class 0 as 1) */
 #define SHIP_CHECK	9		/* the small check box */
 #define SHIP_GAUGE	14		/* the shield / armor gauge */
 #define SHIP_BUTTON	15		/* the button, 16 lit */

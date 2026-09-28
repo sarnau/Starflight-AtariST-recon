@@ -24,7 +24,7 @@ extern WORD clock_tick();
 extern VOID galcoords();
 extern VOID arena_init(), tw_setup();
 extern VOID artifact_set_egg_prompt(), tv_set_pos2(), tv_set_pos(), sys_star_flare_kills_ship();
-extern VOID sys_set_star_palette(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock();
+extern VOID sys_set_planet_palette(), drawmap(), drawlegend(), coordmap(), sitechoose(), loadblock();
 extern VOID land_enter_surface_data(), land_leave_surface_data(), creature_db_init(), creature_db_fini();
 extern VOID cargo_tv_init(), cargo_tv_free(), ship_heat_reset(), sys_locate_current_star(), mapbuild(), planet_generate();
 extern VOID bridge_disable_cruise_btn(), bridge_enable_cruise_btn(), bridge_cmd_bridge(), bridge_draw_status_panel();
@@ -151,7 +151,7 @@ extern BYTE starrec[], planrec[];	/* D:A17E D:A18A */
 extern UBYTE curstar_rec[], curplanet_rec[];	/* D:A1C0 D:A1B4 */
 extern struct star *curstar;		/* D:A1A8 */
 extern struct planet *curplanet;	/* D:A1AC */
-extern WORD cur_planet_num, planseed_x;	/* D:A1B0 D:A1B2 */
+extern WORD cur_planet_num, cur_planet_orbit;	/* D:A1B0 D:A1B2 */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* bridge.c */

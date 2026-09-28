@@ -136,7 +136,7 @@ BYTE n;
 			for (j = 0; j <= 7; j++) {
 				bits = z->zl_slot[j] & 0xe;
 				if (bits) {
-					if (niche_test(bits)) {
+					if (niche_is_plant(bits)) {
 						z->zl_producers_left += z->zl_cnt[j];
 						z->zl_producer_total += z->zl_cnt[j];
 					} else {

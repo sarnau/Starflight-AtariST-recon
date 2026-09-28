@@ -1,13 +1,13 @@
 /*
  * o2_planet_life.c - generating the life of a planet: parts of all species, ecosystem, the latitude listing.
  *
- * Original: O02.OVL code, O2:0xC33A..0xC6AC (882 bytes, string constants in the data segment: +S).  bsr.b: set_life_zone ->
- * any_level_flag and generate_life -> gen_descriptions, so these functions are one file.
+ * Original: O02.OVL code, O2:0xC33A..0xC6AC (882 bytes, string constants in the data segment: +S).  bsr.b: gen_carpet_lifeform ->
+ * zone_has_carpet and generate_life -> gen_descriptions, so these functions are one file.
  *
- *   O2:0C33A  any_level_flag       OR of bit 0 of the 8 level slots of the current latitude record   (Ghidra: eco_any_level_flag)
- *   O2:0C394  set_life_zone        planet life zone = rand2(8) if any level is set, else -1            (planet_set_life_zone)
+ *   O2:0C33A  zone_has_carpet       a level of the current latitude record has the carpet niche (bit 0)(Ghidra: eco_any_level_flag)
+ *   O2:0C394  gen_carpet_lifeform   pl_carpet = rand2(8) (lifeword[]) if a level has the carpet, else -1(planet_set_life_zone)
  *   O2:0C3C0  gen_species_parts    all descriptive parts of one species                                (creature_gen_species_parts)
- *   O2:0C42C  gen_all_species      gen_species_parts for the species groups 0..n                       (creature_gen_all_species)
+ *   O2:0C42C  gen_all_species      gen_species_parts for each run of variants (sp_variant_last + 1)    (creature_gen_all_species)
  *   O2:0C47A  gen_shapes_covering  body shape and covering per species group, copied to its variants   (creature_gen_shapes_and_covering)
  *   O2:0C566  gen_descriptions     shapes then parts for all species of the planet   (planet_generate_creature_descriptions)
  *   O2:0C588  generate_life        ecosystem, life zone, message "Auto Sampling Devices Activated."     (planet_generate_life)
@@ -22,13 +22,13 @@
 
 extern WORD eco_generate_planet_life();
 extern VOID planet_reset_special_count(), creature_print_life_summary();
-extern BYTE any_level_flag();
-extern VOID set_life_zone(), gen_species_parts(), gen_all_species(), gen_shapes_covering(), gen_descriptions();
-extern VOID gen_size_class(), gen_colour_range(), pick_weapon_organ(), gen_head_part(), pick_flight_organ(), pick_mobility();
-extern VOID pick_locomotion(), gen_feet_cilia(), gen_locomotion(), pick_surface_pattern();
-extern char *pick_plant_organ(), *pick_body_shape(), *pick_covering();
+extern BYTE zone_has_carpet();
+extern VOID gen_carpet_lifeform(), gen_species_parts(), gen_all_species(), gen_shapes_covering(), gen_descriptions();
+extern VOID gen_size_class(), gen_colour_range(), pick_weapon_organ(), gen_head_count(), pick_flight_organ(), pick_mobility();
+extern VOID pick_locomotion(), gen_limb_count(), gen_locomotion(), pick_surface_pattern();
+extern char *pick_head_part(), *pick_body_shape(), *pick_covering();
 
-BYTE any_level_flag()
+BYTE zone_has_carpet()
 {
 	BYTE flag;
 	WORD n;
@@ -43,9 +43,9 @@ BYTE any_level_flag()
 	return flag;
 }
 
-VOID set_life_zone()
+VOID gen_carpet_lifeform()
 {
-	if (any_level_flag())
+	if (zone_has_carpet())
 		curplanet->pl_carpet = rand2(8);
 	else
 		curplanet->pl_carpet = -1;
@@ -57,12 +57,12 @@ struct species *sp;
 	gen_size_class(sp);
 	gen_colour_range(sp);
 	pick_weapon_organ(sp);
-	sp->sp_head = pick_plant_organ(sp);
-	gen_head_part(sp);
+	sp->sp_head = pick_head_part(sp);
+	gen_head_count(sp);
 	pick_flight_organ(sp);
 	pick_mobility(sp);
 	pick_locomotion(sp);
-	gen_feet_cilia(sp);
+	gen_limb_count(sp);
 	gen_locomotion(sp);
 	pick_surface_pattern(sp);
 }
@@ -121,7 +121,7 @@ VOID gen_descriptions()
 VOID generate_life()
 {
 	curplanet->pl_nspecies = eco_generate_planet_life();
-	set_life_zone();
+	gen_carpet_lifeform();
 	tw_printf("Auto Sampling Devices Activated.\n");
 	if (curplanet->pl_nspecies)
 		gen_descriptions();

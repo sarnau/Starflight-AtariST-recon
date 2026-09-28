@@ -55,7 +55,7 @@ WORD py, px;
 	WORD slot;
 
 	slot = nextslot();
-	acreblock(planet_get_word6(), py, px, slot);
+	acreblock(planet_get_map_seed(), py, px, slot);
 	if (px < 0)
 		px += 0x480;
 	if (px >= 0x480)

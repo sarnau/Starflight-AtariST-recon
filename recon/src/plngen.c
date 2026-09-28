@@ -6,26 +6,26 @@
  * Original: STARFLT.AGO hunk 0, C:0xEECC..0xF544 (1656 bytes).  bsr.b calls prove the neighbours EECC/EF32/EF4E/EF68, F014/F03E,
  * F2E2/F304, F360/F3C0 belong together; the rest is one file by subsystem.  The string is in star_color_index.
  *
- *   C:0EECC  pg_hydro         planet_gen_hydro_random    hydrosphere bytes when the life flag is set
- *   C:0EF32  pg_atmos         planet_gen_atmos_random    atmosphere = rand2(5), then pg_hydro
- *   C:0EF4E  pg_hydro_only    planet_gen_hydro_random2   hydro = rand2(5)
- *   C:0EF68  pg_by_class      planet_gen_by_class        dispatch on the planet class
- *   C:0EFAC  pg_kind_mass   planet_gen_temperature     random temperature between two per-star-class tables
- *   C:0EFFC  pg_mass          planet_gen_mass            rand2(225) + 30
- *   C:0F014  pg_material      planet_gen_rand_material   rand2(n)+1 but never 6
- *   C:0F03E  pg_composition   planet_gen_composition     three material numbers
- *   C:0F0AE  pg_size          planet_gen_f0ae            size class from the orbit distance
- *   C:0F144  pg_density       planet_gen_f144            density class from the size class
- *   C:0F190  pg_clamp_class   planet_gen_clamp_class     2-v clamped to 0..5
- *   C:0F1BC  star_color_index planet's star colour letter -> 1..7 (error text "unknown starptr->color: %d")
- *   C:0F250  pg_zone_classes  planet_gen_zone_classes    zone classes from the star colour and the orbit slot
- *   C:0F2E2  pg_zone_average  (zone1 + zone2) / 2
- *   C:0F304  pg_pick_a        planet_gen_pick_a          table pick by average zone class (life?)
- *   C:0F360  pg_pick_b        planet_gen_pick_b          table pick, second family
- *   C:0F3C0  pg_set_life      planet_gen_set_1a          pl_life (repeat until non-zero when the planet has a size)
- *   C:0F3F0  pg_set_special   planet_gen_set_1b          pl_special (repeat until non-zero for class 2)
- *   C:0F428  pg_special_types planet_gen_special_types   fixed settings for special planet types 0x12..0x38
- *   C:0F516  pg_finish        planet_gen_finish          all steps in order
+ *   C:0EECC  pg_land_colors        surface and ground colours (pl_color1 / pl_color2); cratered rock without an atmosphere
+ *   C:0EF32  pg_ocean_colors       the ocean colour (pl_ocean = rand2(5)), then pg_land_colors
+ *   C:0EF4E  pg_snow_color         the snow colour (pl_color1 = rand2(5))
+ *   C:0EF68  pg_by_class           the colours by planet class
+ *   C:0EFAC  pg_kind_mass          a random mass (gravity x 100) in the range of the mass kind (kind_mass_min / _max)
+ *   C:0EFFC  pg_mineral_density    rand2(225) + 30 -> pl_min
+ *   C:0F014  pg_material           rand2(n)+1 but never 6
+ *   C:0F03E  pg_composition        three material numbers
+ *   C:0F0AE  pg_atmos_density      the atmospheric density from the mass (pl_mass / 70, +-1), >= 1 with life
+ *   C:0F144  pg_weather            the global weather from the density
+ *   C:0F190  pg_temp_zone          orbit minus the star's heat -> temperature zone 0 (sub-arctic) .. 5 (inferno)
+ *   C:0F1BC  star_color_index      planet's star colour letter -> 1..7 (error text "unknown starptr->color: %d")
+ *   C:0F250  pg_zone_classes       the lowest and highest temperature zone from the star colour and the orbit slot
+ *   C:0F2E2  pg_zone_average       (zone1 + zone2) / 2
+ *   C:0F304  pg_pick_hydro         a hydrosphere substance by the average temperature zone (plngen_hydro_*)
+ *   C:0F360  pg_pick_atmos         an atmosphere composition by the average zone (plngen_atmos_*)
+ *   C:0F3C0  pg_set_atmos          pl_atmos: picked until non-zero when there is an atmosphere (pl_density), else 0
+ *   C:0F3F0  pg_set_hydro          pl_hydro: picked, until non-zero for class 2 (liquid)
+ *   C:0F428  pg_hydro_atmos        water and a breathable atmosphere for some planets and the life-bearing ones, else the above
+ *   C:0F516  pg_finish             all steps in order
  */
 #include "sf.h"
 #include "planet.h"
@@ -40,22 +40,22 @@ WORD kind_mass_min[] = { 1, 50, 90, 110, 1000, 101, 100 };
 /* D:2A1C 14 bytes - maximum mass per planet kind */
 WORD kind_mass_max[] = { 50, 90, 110, 1000, 10000, 102, 101 };
 
-/* D:2A2A 7 bytes - pg_pick_a table for average zone class 5 (initial 00 07 09 0a 0b 0c 0d) */
+/* D:2A2A 7 bytes - pg_pick_hydro table for average zone class 5 (initial 00 07 09 0a 0b 0c 0d) */
 BYTE plngen_hydro_hot[] = { 0, 7, 9, 10, 11, 12, 13 };
 
-/* D:2A31 7 bytes - pg_pick_a table for the other classes (initial 00 05 05 05 06 07 08) */
+/* D:2A31 7 bytes - pg_pick_hydro table for the other classes (initial 00 05 05 05 06 07 08) */
 BYTE plngen_hydro_mid[] = { 0, 5, 5, 5, 6, 7, 8 };
 
-/* D:2A38 5 bytes - pg_pick_a table for average zone class 0 (initial 00 01 02 03 04) */
+/* D:2A38 5 bytes - pg_pick_hydro table for average zone class 0 (initial 00 01 02 03 04) */
 BYTE plngen_hydro_cold[] = { 0, 1, 2, 3, 4 };
 
-/* D:2A3D 7 bytes - pg_pick_b table for class 5 (initial 0e 15 16 0c 07 0d 00) */
+/* D:2A3D 7 bytes - pg_pick_atmos table for class 5 (initial 0e 15 16 0c 07 0d 00) */
 BYTE plngen_atmos_hot[] = { 14, 21, 22, 12, 7, 13, 0 };
 
-/* D:2A44 9 bytes - pg_pick_b table for the other classes (initial 0f 10 11 0f 12 13 14 00 0f) */
+/* D:2A44 9 bytes - pg_pick_atmos table for the other classes (initial 0f 10 11 0f 12 13 14 00 0f) */
 BYTE plngen_atmos_mid[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
 
-/* D:2A4D 5 bytes - pg_pick_b table for class 0 (initial 0e 0c 07 06 00) */
+/* D:2A4D 5 bytes - pg_pick_atmos table for class 0 (initial 0e 0c 07 06 00) */
 BYTE plngen_atmos_cold[] = { 14, 12, 7, 6, 0 };
 
 
@@ -64,10 +64,10 @@ extern BYTE plngen_hydro_cold[], plngen_hydro_hot[], plngen_hydro_mid[];
 extern BYTE plngen_atmos_cold[], plngen_atmos_hot[], plngen_atmos_mid[];
 
 BYTE pg_material(), pg_zone_average(), star_color_index();
-BYTE pg_pick_a(), pg_pick_b();
-VOID pg_hydro(), pg_atmos(), pg_hydro_only(), pg_set_life(), pg_set_special();
+BYTE pg_pick_hydro(), pg_pick_atmos();
+VOID pg_land_colors(), pg_ocean_colors(), pg_snow_color(), pg_set_atmos(), pg_set_hydro();
 
-VOID pg_hydro()
+VOID pg_land_colors()
 {
 	if (curplanet->pl_atmos) {
 		curplanet->pl_color1 = rand2(5);
@@ -81,13 +81,13 @@ VOID pg_hydro()
 	}
 }
 
-VOID pg_atmos()
+VOID pg_ocean_colors()
 {
 	curplanet->pl_ocean = rand2(5);
-	pg_hydro();
+	pg_land_colors();
 }
 
-VOID pg_hydro_only()
+VOID pg_snow_color()
 {
 	curplanet->pl_color1 = rand2(5);
 }
@@ -99,15 +99,15 @@ BYTE cls;
 	case 1:
 		break;
 	case 2:
-		pg_atmos();
+		pg_ocean_colors();
 		break;
 	case 3:
-		pg_hydro_only();
+		pg_snow_color();
 		break;
 	case 4:
 		break;
 	case 5:
-		pg_hydro();
+		pg_land_colors();
 		break;
 	default:
 		break;
@@ -120,7 +120,7 @@ BYTE t;
 	return kind_mass_min[t] + rand2(kind_mass_max[t] - kind_mass_min[t]);
 }
 
-BYTE pg_mass()
+BYTE pg_mineral_density()
 {
 	return rand2(225) + 30;
 }
@@ -151,7 +151,7 @@ VOID pg_composition()
 	}
 }
 
-VOID pg_size()
+VOID pg_atmos_density()
 {
 	BYTE v;
 
@@ -165,7 +165,7 @@ VOID pg_size()
 	curplanet->pl_density = min(v, 5);
 }
 
-VOID pg_density()
+VOID pg_weather()
 {
 	BYTE v;
 
@@ -175,7 +175,7 @@ VOID pg_density()
 	curplanet->pl_weather = max(0, v);
 }
 
-BYTE pg_clamp_class(v)
+BYTE pg_temp_zone(v)
 BYTE v;
 {
 	if (v < -2)
@@ -213,11 +213,11 @@ VOID pg_zone_classes()
 	BYTE c;
 
 	c = star_color_index(curstar->st_class);
-	curplanet->pl_zone1 = pg_clamp_class(curplanet->pl_orbit - c);
+	curplanet->pl_zone1 = pg_temp_zone(curplanet->pl_orbit - c);
 	if (curplanet->pl_density)
-		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_orbit - 2 - c);
+		curplanet->pl_zone2 = pg_temp_zone(curplanet->pl_orbit - 2 - c);
 	else
-		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_orbit - 4 - c);
+		curplanet->pl_zone2 = pg_temp_zone(curplanet->pl_orbit - 4 - c);
 }
 
 BYTE pg_zone_average()
@@ -225,7 +225,7 @@ BYTE pg_zone_average()
 	return ((BYTE) curplanet->pl_zone2 + (BYTE) curplanet->pl_zone1) >> 1;
 }
 
-BYTE pg_pick_a()
+BYTE pg_pick_hydro()
 {
 	if (pg_zone_average() == 0)
 		return plngen_hydro_cold[rand2(5)];
@@ -234,7 +234,7 @@ BYTE pg_pick_a()
 	return plngen_hydro_mid[rand2(7)];
 }
 
-BYTE pg_pick_b()
+BYTE pg_pick_atmos()
 {
 	if (pg_zone_average() == 0)
 		return plngen_atmos_cold[rand2(5)];
@@ -243,27 +243,27 @@ BYTE pg_pick_b()
 	return plngen_atmos_mid[rand2(9)];
 }
 
-VOID pg_set_life()
+VOID pg_set_atmos()
 {
 	if (curplanet->pl_density) {
 		do {
-			curplanet->pl_atmos = pg_pick_b();
+			curplanet->pl_atmos = pg_pick_atmos();
 		} while (!curplanet->pl_atmos);
 	} else
 		curplanet->pl_atmos = 0;
 }
 
-VOID pg_set_special()
+VOID pg_set_hydro()
 {
 	if (curplanet->pl_class == 2) {
 		do {
-			curplanet->pl_hydro = pg_pick_a();
+			curplanet->pl_hydro = pg_pick_hydro();
 		} while (!curplanet->pl_hydro);
 	} else
-		curplanet->pl_hydro = pg_pick_a();
+		curplanet->pl_hydro = pg_pick_hydro();
 }
 
-VOID pg_special_types()
+VOID pg_hydro_atmos()
 {
 	switch (curplanet->pl_type) {
 	case 0x12:
@@ -292,11 +292,11 @@ VOID pg_special_types()
 		if (curplanet->pl_bio) {
 			curplanet->pl_hydro = 5;
 			do
-				pg_set_life();
+				pg_set_atmos();
 			while (!curplanet->pl_atmos);
 		} else {
-			pg_set_special();
-			pg_set_life();
+			pg_set_hydro();
+			pg_set_atmos();
 		}
 		break;
 	}
@@ -305,9 +305,9 @@ VOID pg_special_types()
 VOID pg_finish()
 {
 	pg_composition();
-	pg_size();
-	pg_density();
+	pg_atmos_density();
+	pg_weather();
 	pg_zone_classes();
-	pg_special_types();
+	pg_hydro_atmos();
 	pg_by_class(curplanet->pl_class);
 }

@@ -254,7 +254,7 @@ VOID comm_distress_fee()
 	WORD dist;
 	LONG fee;
 
-	dist = hyper_dist_from_origin(gal_x, gal_y);
+	dist = hyper_dist_from_home(gal_x, gal_y);
 	fee = dist / 5;
 	fee *= mineral_price(MIN_ENDURIUM, 0);
 	if (fee < 15000)

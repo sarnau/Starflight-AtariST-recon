@@ -29,8 +29,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 				   hydrosphere rules of the generator */
 	WORD pl_mass;		/* +02 surface gravity x 100, also the mass (the scan: x 6 = 10^19 tons); random in the range of pl_kind;
 				   / 70 gives the atmospheric density, / 15 and / 100 the creatures' size and flight */
-	WORD pl_seed;		/* +04 seed of the private random sequence (star position, orbit) */
-	WORD pl_key;		/* +06 random non-zero word */
+	WORD pl_seed;		/* +04 seed of the private random sequence (the star's x and the orbit) */
+	WORD pl_mapseed;	/* +06 seed of the elevation map and the acres, random non-zero (0 would mean earth.dat) */
 	UBYTE pl_bio;		/* +08 biological density 0..255 (template planets only; cleared after the flare); non-zero: life */
 	UBYTE pl_min;		/* +09 mineral density, readout 0..255 (the generator: rand2(225) + 30) */
 	UBYTE pl_ruins;		/* +0A chance of ruins of the ancient kind (cleared by the generator) */
@@ -123,8 +123,8 @@ extern WORD tv_get_view_mode();
 /* o2_weather.c */
 extern BYTE weather_is_calm();
 /* planet_sys.c */
-extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_from_origin(), sys_get_planet_num(),
-	planet_get_word6();
+extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_from_home(), sys_get_planet_num(),
+	planet_get_map_seed();
 extern VOID planet_print_gravity();
 /* plncache.c */
 extern VOID acreblock(), acreblockw(), latlong();
@@ -149,12 +149,12 @@ extern UBYTE land_row9[];		/* D:57AD 9 projected row positions */
 extern UBYTE land_tab9[9][9];		/* D:575C 9 x 9 projected corner table */
 /* o2_terrain.c */
 extern WORD acrewin[][2];		/* D:9126 9128 */
-extern BYTE cellsize[3][2];		/* D:9120  origin (cells) of each acre cache slot */
+extern BYTE cellsize[3][2];		/* D:9120  the pixel size of a view cell per view mode */
 extern BYTE scan_msg;		/* D:9147 */
 extern BYTE viewdim[3][2];		/* D:911A */
 /* uninitialised (globals.c) */
 extern BYTE *acrecache;		/* D:C37A  the allocated block */
-extern UBYTE *acregrid;		/* D:932C, the 25 x 25 grid being generated */
+extern UBYTE *acregrid;		/* D:932C, the 49 x 25 grid being generated */
 extern WORD acrex;		/* D:D424 */
 extern WORD acrey;		/* D:D426 */
 extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */

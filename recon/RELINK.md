@@ -679,6 +679,24 @@ readings held; these did not, and are corrected (the names too where the name sa
 The header comments no longer tell how several drafts were merged; `notes/w*.md` keep that history. Every module's assembly
 identical (the renamed functions and tables with `--as`); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Second name check: the planet generator and the creature generator (done).** Names the first round guessed and nobody had
+flagged, checked against what the code does. The planet generator's steps were named after other fields than they write:
+`pg_hydro` / `pg_atmos` / `pg_hydro_only` set the land, ocean and snow colours (`pg_land_colors` / `pg_ocean_colors` /
+`pg_snow_color`), `pg_size` the atmospheric density (`pg_atmos_density`), `pg_density` the weather (`pg_weather`), `pg_mass` the
+mineral density (`pg_mineral_density`), `pg_set_life` / `pg_set_special` / `pg_pick_a` / `pg_pick_b` the atmosphere and
+hydrosphere (`pg_set_atmos` / `pg_set_hydro` / `pg_pick_hydro` / `pg_pick_atmos`); `pg_clamp_class` is `pg_temp_zone`,
+`pg_special_types` `pg_hydro_atmos`; `planseed_x` is the orbit (`cur_planet_orbit`), `pl_key` the map seed (`pl_mapseed`,
+`planet_get_map_seed`), `sys_set_star_palette` sets the planet class's palette, `hyper_dist_from_origin` measures from home
+(100, 125). The acre grid is 49 x 25, `cellsize` a view cell's pixel size. The creature generator: `niche_test` is
+`niche_is_plant` (the producer bit), `sp_name` the size word (`sp_body_sizeword`), `pick_symmetry` a part count
+(`pick_part_count`), `sp_feet` / `sp_flyclass` the limb and flight organ counts (`sp_limbn` / `sp_flightn`, like `sp_headn`),
+`creature_gen_size_class` the body build from gravity, `creature_pick_hard_surface` / `creature_pick_skin` / `pick_plant_organ`
+the animal body word, a covering test, the head part for every species, the two bilateral icon pickers plants and animals,
+the carpet lifeform's functions (`zone_has_carpet`, `gen_carpet_lifeform`), `size_mod` the density modifier (`dens_mod`),
+`creature_gen_stat_34/33` the hit points and stamina. 37 names in 30 files, the file headers with them. Every module's
+assembly identical (the renamed functions and tables with `--as`); relink IDENTICAL; `verify.py --all` 204 modules, 0
+mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

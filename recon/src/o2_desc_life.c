@@ -3,7 +3,7 @@
  *
  * Original: O02.OVL (hunk 5) code offsets 0x775A..0x7B2C (978 bytes, one function).  Strings in the data hunk (+S).
  *
- *   O2:0775A  creature_print_life_summary  "<name> <body> <niche>s with <legs>, <arms> and <parts>." printed with msg_printf
+ *   O2:0775A  creature_print_life_summary  "<size> <colour> <body> <niche>s with <limbs>, <flight organs> and <weapon>." (msg_printf)
  */
 #include "sf.h"
 #include "creature.h"
@@ -20,12 +20,12 @@ struct species *s;
 	BYTE buf[400];
 
 	strcpy(desctext, "");
-	strcat(desctext, s->sp_name);
+	strcat(desctext, s->sp_body_sizeword);
 	if (s->sp_body_colour && *s->sp_body_colour)
 		desc_append_part(desctext, s->sp_body_colour);
 	desc_append_separator(desctext);
 	if (!s->sp_body || !*s->sp_body) {
-		if (!(stricmp(s->sp_shape, " bilateral") && niche_test(s->sp_niche)))
+		if (!(stricmp(s->sp_shape, " bilateral") && niche_is_plant(s->sp_niche)))
 			strcat(desctext, s->sp_shape);
 	} else
 		strcat(desctext, s->sp_body);
@@ -36,11 +36,11 @@ struct species *s;
 		memset(buf, 400, 0);
 		if (s->sp_limb && *s->sp_limb) {
 			if (!stricmp(s->sp_limb, " feet") && !stricmp(s->sp_limb, " cilia"))
-				desc_append_plural_s(s->sp_limb, s->sp_feet);
+				desc_append_plural_s(s->sp_limb, s->sp_limbn);
 			if (!buf[0])
-				desc_append_count(s->sp_feet, desctext, s->sp_limb);
+				desc_append_count(s->sp_limbn, desctext, s->sp_limb);
 			else {
-				desc_append_count(s->sp_feet, desctext, buf);
+				desc_append_count(s->sp_limbn, desctext, buf);
 				strcat(desctext, buf);
 			}
 			desc_append_part(desctext, s->sp_limb);
@@ -52,8 +52,8 @@ struct species *s;
 				else
 					strcat(desctext, " and");
 			}
-			desc_append_plural_s(s->sp_flight, s->sp_flyclass);
-			desc_append_count(s->sp_flyclass, desctext, s->sp_flight);
+			desc_append_plural_s(s->sp_flight, s->sp_flightn);
+			desc_append_count(s->sp_flightn, desctext, s->sp_flight);
 			desc_append_part(desctext, s->sp_flight);
 		}
 		if (s->sp_weapon && *s->sp_weapon) {

@@ -31,7 +31,7 @@
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
 VOID loadblock();
-VOID sys_set_star_palette(), cargo_screen(), planet_scan_init();
+VOID sys_set_planet_palette(), cargo_screen(), planet_scan_init();
 WORD dlgrun();
 VOID tv_activate(), cargo_transfer_specimens(), tv_select_default_weapon(), tv_enter_mode();
 VOID tv_zoom_out();
@@ -63,7 +63,7 @@ BYTE land;
 		planet_scan_init();
 	tw_printf("Initiating Hull Integrity Check.\n");
 	timrd();
-	loadblock(planet_get_word6(), y, x, -1);
+	loadblock(planet_get_map_seed(), y, x, -1);
 	tw_printf("Hull Check Complete.\n");
 	tw_reset_line_count();
 	timrd();
@@ -112,7 +112,7 @@ BYTE land;
 			fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);
 		tv_update_embark_button();
 		dlgdraw(-1);
-		sys_set_star_palette();
+		sys_set_planet_palette();
 		setshow(-1);
 		tvwalking = 0;
 		while (tvexit == GM_STAY)

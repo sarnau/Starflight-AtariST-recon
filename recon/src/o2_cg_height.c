@@ -1,8 +1,8 @@
 /*
- * o2_cg_height.c - creature generator: height, size words of the parts, intelligence and the default name.
+ * o2_cg_height.c - creature generator: height, size words of the parts, intelligence and the body's size word.
  * Strings and the height tables are in the data hunk (+Q).  struct species: creature.h.
  * Height tables (cm, 10 size classes): cg_hmax0 D:6A0A, cg_hmin0 D:6A1E (niche & 3 == 0), cg_hmax1 D:6A32, cg_hmin1 D:6A46
- * (niche & 3 != 0).  cg_sizeword[] (D:666C, " tiny" ... " gargantuan") is defined in o2_cg_size.c.
+ * (niche & 3 != 0).  cg_sizeword[] (D:666C, " tiny" ... " gargantuan") is defined in o2_cg_gen.c.
  *
  * Original: O02.OVL, O2:0x4AB0..0x4D86 (726 bytes).  bsr.b: part_size_words -> part_size_word.
  *
@@ -10,7 +10,7 @@
  *   O2:4B88  creature_gen_part_size_word  (size, part, &out): a random size word up to `size' for an existing part, else "" (creature_gen_part_texture)
  *   O2:4BC2  creature_gen_part_size_words the size words of the four parts (+0x22 -> +0x9E, +0x1C -> +0x86, +0x18 -> +0x56, +0x14 -> +0x6E) (creature_gen_part_textures)
  *   O2:4C56  creature_gen_intelligence    sp_intelligence by niche (2 4 6 8 10 12 14); message otherwise                  (creature_gen_intelligence)
- *   O2:4D4E  creature_gen_default_name    sp_b2 = cg_sizeword[size - 1]                                          (creature_gen_default_name)
+ *   O2:4D4E  creature_gen_body_sizeword    sp_body_sizeword = cg_sizeword[size - 1]                                    (creature_gen_body_sizeword)
  */
 #include "sf.h"
 #include "creature.h"
@@ -104,7 +104,7 @@ struct species *sp;
 	}
 }
 
-VOID creature_gen_default_name(sp)
+VOID creature_gen_body_sizeword(sp)
 struct species *sp;
 {
 	BYTE s;
@@ -112,5 +112,5 @@ struct species *sp;
 	s = (BYTE) sp->sp_size - 1;
 	if (s <= 0)
 		s = 0;
-	sp->sp_name = cg_sizeword[s];
+	sp->sp_body_sizeword = cg_sizeword[s];
 }

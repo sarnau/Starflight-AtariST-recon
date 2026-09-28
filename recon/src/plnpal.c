@@ -22,7 +22,7 @@
 extern BYTE paltab[];		/* D:2A66 */
 extern BYTE *palrow;			/* D:9330 */
 
-BYTE pg_mass();
+BYTE pg_mineral_density();
 WORD pg_kind_mass();
 VOID pg_finish();
 
@@ -47,9 +47,9 @@ struct planet *src;
 		curplanet->pl_ruins = 0;
 		curplanet->pl_specchance = 0;
 		do {
-			curplanet->pl_key = rand2(20000);
-		} while (!curplanet->pl_key);
-		curplanet->pl_min = pg_mass();
+			curplanet->pl_mapseed = rand2(20000);
+		} while (!curplanet->pl_mapseed);
+		curplanet->pl_min = pg_mineral_density();
 	}
 	pg_finish();
 }

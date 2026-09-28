@@ -10,7 +10,7 @@
  *                                            (creature_species_kind_index)
  *   O2:342C  creature_specimen_mass          mass of a specimen from niche, intelligence, size, gravity of the star system,
  *                                            reduced for a special place / flagA / dead ones      (creature_specimen_mass)
- * kind_index calls niche_test of the creature description module (o2_cg_body.c).
+ * kind_index calls niche_is_plant of the creature description module (o2_cg_body.c).
  */
 #include "sf.h"
 #include "creature.h"
@@ -90,7 +90,7 @@ WORD i;
 
 	sp = creature_species_ptr(i);
 	if (!sp->sp_body || !*sp->sp_body) {
-		if (!(stricmp(sp->sp_shape, " bilateral") && niche_test((UBYTE) sp->sp_niche)))
+		if (!(stricmp(sp->sp_shape, " bilateral") && niche_is_plant((UBYTE) sp->sp_niche)))
 			return creature_shape_to_index(sp->sp_shape);
 		return 14;
 	}
@@ -114,7 +114,7 @@ BYTE flagA, flagB;
 		mass = 50;
 	mass += (WORD) (UBYTE) sp->sp_intelligence / 10;
 	mass *= sp->sp_size;
-	mass *= hyper_dist_from_origin(gal_x, gal_y) / 13 + 1;
+	mass *= hyper_dist_from_home(gal_x, gal_y) / 13 + 1;
 	if (gal_x == 100 && gal_y == 125)
 		mass /= 10;
 	if (flagA)

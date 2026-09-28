@@ -317,7 +317,7 @@ VOID bridge_planet_destroyed_event()
  *   C:08ED4  bridge_cmd_cargo / 08EE2 bridge_cmd_log_planet / 08EEE bridge_cmd_bridge
  *
  * How the call arguments were read: arguments are pushed right to left, so the LAST push before a call is the first argument;
- * a no-argument getter (planet_get_gravity_raw, planet_get_word6) called between the pushes belongs to the outer call.
+ * a no-argument getter (planet_get_gravity_raw, planet_get_map_seed) called between the pushes belongs to the outer call.
  */
 VOID bridge_black_egg_blast()
 {
@@ -839,7 +839,7 @@ VOID bridge_cmd_descend()
 		pad_repeat = 0;
 		lat = site_lat;
 		lon = site_lon;
-		loadblock(planet_get_word6(), lat, lon, 0);
+		loadblock(planet_get_map_seed(), lat, lon, 0);
 		if (confirm("Open Viewport?")) {
 			if ((BYTE) landsurf(0))
 				gs_sub = BM_LANDED;
@@ -1695,7 +1695,7 @@ VOID planet_setup_current()
 	memmove_src2dest(curstar_rec, starrec, 12);
 	curstar = (struct star *) starrec;
 	curplanet = (struct planet *) planrec;
-	planet_generate(planseed_x, cur_planet_num, curplanet_rec);
+	planet_generate(cur_planet_orbit, cur_planet_num, curplanet_rec);
 }
 
 /*
@@ -1777,7 +1777,7 @@ WORD prev;
 			bridge_draw_status_panel(0);
 		sys_locate_current_star();
 		planet_setup_current();
-		mapbuild(planet_get_word6());
+		mapbuild(planet_get_map_seed());
 		setmap(elevmap, planet_get_gravity_raw(), -1);
 		abort_enable(0);
 		rotstep(0);
@@ -1788,7 +1788,7 @@ WORD prev;
 		sys_locate_current_star();
 		sysinit_o1(SYS_AT_ORBIT);
 		planet_setup_current();
-		mapbuild(planet_get_word6());
+		mapbuild(planet_get_map_seed());
 	case PREV_REDRAW:
 		dlghit();
 		setmap(elevmap, planet_get_gravity_raw(), -1);
@@ -1816,7 +1816,7 @@ WORD prev;
 	refresh1302 = -1;
 	dlgdraw(-1);
 	abtwait();
-	sys_set_star_palette();
+	sys_set_planet_palette();
 	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
 		tw_printf("...Orbit Established.\n");
 }
@@ -1849,7 +1849,7 @@ WORD prev;
 		DLItem(8, DC_DISABLED);
 		bridge_menu_select(-1, 0, 1);
 		dlgdraw(-1);
-		sys_set_star_palette();
+		sys_set_planet_palette();
 	}
 }
 

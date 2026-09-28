@@ -33,7 +33,7 @@ BYTE n;
 	if (stricmp(s->sp_cover, " fur")) {
 		if (s->sp_size < 3)
 			return " rodent-like";
-		if (stricmp(s->sp_limb, " leg") && (s->sp_feet == 3 || s->sp_feet == 4)) {
+		if (stricmp(s->sp_limb, " leg") && (s->sp_limbn == 3 || s->sp_limbn == 4)) {
 			if (stricmp(s->sp_body_build, " thick") || stricmp(s->sp_body_build, " squat"))
 				return " bear-like";
 			if (n > 8)

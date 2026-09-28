@@ -23,11 +23,11 @@
 #include "sys.h"
 #include "bridge.h"
 
-BYTE creature_gen_size_class();
-VOID creature_gen_stat_34();
-VOID creature_gen_default_name();
+BYTE creature_gen_body_build();
+VOID creature_gen_hit_points();
+VOID creature_gen_body_sizeword();
 VOID creature_gen_aggression();
-VOID creature_gen_stat_33();
+VOID creature_gen_stamina();
 VOID creature_gen_icon();
 VOID creature_gen_height();
 VOID creature_gen_float_rating();
@@ -37,7 +37,7 @@ VOID creature_gen_intelligence();
 VOID creature_gen_part_size_words();
 VOID creature_gen_part_colours();
 VOID creature_gen_body_colour();
-BYTE *creature_pick_plant_body(), *creature_pick_hard_surface(), *creature_animal_covering();
+BYTE *creature_pick_plant_body(), *creature_pick_animal_body(), *creature_animal_covering();
 BYTE planet_cell_is_midland();
 
 UBYTE ncreatures = 0;			/* D:7A28 */
@@ -78,7 +78,7 @@ BYTE n;
 	if (s->sp_niche & 3)
 		s->sp_body = creature_pick_plant_body(s);
 	else {
-		p = creature_pick_hard_surface(s);
+		p = creature_pick_animal_body(s);
 		if (*p == 0)
 			s->sp_body = creature_animal_covering(s, n);
 		else
@@ -91,11 +91,11 @@ struct species *s;
 {
 	BYTE size;
 
-	creature_gen_default_name(s);
-	size = creature_gen_size_class(s);
+	creature_gen_body_sizeword(s);
+	size = creature_gen_body_build(s);
 	creature_gen_aggression(s);
-	creature_gen_stat_34(s);
-	creature_gen_stat_33(s);
+	creature_gen_hit_points(s);
+	creature_gen_stamina(s);
 	creature_gen_float_rating(s);
 	creature_gen_icon(s);
 	creature_gen_height(s);
@@ -139,10 +139,10 @@ struct species *s, *base;
 		if (!s->sp_variant_last && i) {
 			s->sp_pattern = base->sp_pattern;
 			s->sp_limb = base->sp_limb;
-			s->sp_feet = base->sp_feet;
+			s->sp_limbn = base->sp_limbn;
 			s->sp_loco = base->sp_loco;
 			s->sp_flight = base->sp_flight;
-			s->sp_flyclass = base->sp_flyclass;
+			s->sp_flightn = base->sp_flightn;
 			s->sp_flying = base->sp_flying;
 			s->sp_head = base->sp_head;
 			s->sp_headn = base->sp_headn;

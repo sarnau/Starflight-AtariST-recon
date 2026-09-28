@@ -17,7 +17,7 @@ struct species {
 	BYTE *sp_cover;		/* +06 covering ("scales", "feathery", "fur", "mucousy", "skin" ...) */
 	UBYTE sp_zone;		/* +0A latitude zone the species lives in */
 	UBYTE sp_size;		/* +0B size class */
-	BYTE sp_niche;		/* +0C niche bits (plant 1/2, animal ...) */
+	BYTE sp_niche;		/* +0C niche (nichetbl[niche >> 1]): 0 carpet, 2 producer, 4 herbivore, 8 carnivore, 12 omnivore; bit 1: a plant */
 	BYTE sp_col_lo;		/* +0D colour index, lower */
 	BYTE sp_col_hi;		/* +0E colour index, upper */
 	UBYTE sp_weaponn;	/* +0F how many of the weapon organ the description names: 1 ("a stinger"), 0 an uncounted plural ("claws") */
@@ -25,12 +25,12 @@ struct species {
 	BYTE *sp_weapon;	/* +14 weapon organ word */
 	BYTE *sp_head;		/* +18 head / body part word */
 	BYTE *sp_flight;	/* +1C wing / float sac word */
-	UBYTE sp_headn;		/* +20 symmetry index / count of the head part +18 */
-	UBYTE sp_flyclass;	/* +21 flying class (count of the part +1C) */
+	UBYTE sp_headn;		/* +20 how many of the head part +18 (pick_part_count; 255 "many") */
+	UBYTE sp_flightn;	/* +21 how many of the flight organ +1C (2 or 4 wings, 1 float sac) */
 	BYTE *sp_limb;		/* +22 limb word ("leg", "feet", "tentacle", "pseudopod", "cilia" ...) */
 	BYTE *sp_loco;		/* +26 locomotion word ("mobile", "sessile", "walking" ...) */
 	BYTE *sp_flying;	/* +2A movement words (" flying", " floating") */
-	UBYTE sp_feet;		/* +2E symmetry index of the feet / count of the limbs +22, 0 = none */
+	UBYTE sp_limbn;		/* +2E how many of the limb +22 (pick_part_count; 255 "many"), 0 none */
 	BYTE sp_variant_first;	/* +2F own index at the start of its variant run (never read) */
 	UBYTE sp_variant_last;	/* +30 last species index of this base's variant run (0 on variant records) */
 	BYTE sp_speed;		/* +31 movement class (0 sessile, 1 oozing ... 7 walking, 10 leaping) */
@@ -76,7 +76,7 @@ struct species {
 	BYTE *sp_body_shade;
 	BYTE sp_spare_body[4];
 	BYTE *sp_body;		/* +AE chosen body word */
-	BYTE *sp_name;		/* +B2 species name */
+	BYTE *sp_body_sizeword;	/* +B2 the size word of the description (" tiny" .. " gargantuan") */
 };
 
 /* per latitude zone ("level") record of the ecology, creature_class_ptr(i), 0x1C bytes */
@@ -118,7 +118,7 @@ extern struct zenv *creature_class_aux_ptr();
 extern VOID creature_obj_clear_busy();
 extern BYTE creature_obj_walks(), creature_mood_high(), creature_adjacent_to_tv(), creature_has_hp();
 /* o2_cg_body.c */
-extern BYTE niche_test();
+extern BYTE niche_is_plant();
 /* o2_desc_words.c */
 extern BYTE creature_part_needs_no_s();
 extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count();

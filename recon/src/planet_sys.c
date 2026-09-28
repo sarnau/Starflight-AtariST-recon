@@ -151,17 +151,17 @@ VOID sys_star_flare_kills_ship()
  *                                  planet's zone range (record bytes +0x10/+0x11)                           (Ghidra: planet_lat_zone)
  *   C:07628  ship_fuel_tick        hourly: in space use one Endurium (cargo_hold_amount(1, 6)) while the shields are up, else
  *                                  "You are Out of Fuel!"; on a planet the crew replacement check          (ship_fuel_tick)
- *   C:076DE  planet_get_gravity_raw / C:076EE planet_get_class / C:0794C planet_get_word6   record getters
+ *   C:076DE  planet_get_gravity_raw / C:076EE planet_get_class / C:0794C planet_get_map_seed   record getters
  *   C:07700  lib_isqrt_long        Newton iteration on a long (n < 4 -> 1)                                 (lib_isqrt_long)
  *   C:07772  lib_isqrt_word        Newton iteration on a word, register variables                          (lib_isqrt_word)
- *   C:077C2  hyper_dist_from_origin isqrt((a-100)^2 + (b-125)^2)                                          (hyper_dist_from_origin)
+ *   C:077C2  hyper_dist_from_home isqrt((a-100)^2 + (b-125)^2)                                          (hyper_dist_from_home)
  *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 3.2 G only the
  *                                  square root of the excess is shown (x10)                                (planet_print_gravity)
- *   C:07906  sys_set_star_palette  TPallette(1, 4 + class - 1, -1, -1)                                     (sys_set_star_palette)
+ *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)                              (sys_set_planet_palette)
  *   C:07940  sys_get_planet_num     D:A1B0                                                                  (sys_get_word_21b2)
  */
 /* data moved here from the data-only modules of the relink */
-/* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ov1_03dbe */
+/* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */
 BYTE fuel_counter = 0;
 
 /* D:105D 1 bytes */
@@ -271,7 +271,7 @@ register WORD n;
 	return 1;
 }
 
-WORD hyper_dist_from_origin(a, b)
+WORD hyper_dist_from_home(a, b)
 WORD a, b;
 {
 	WORD dy, dx;
@@ -306,7 +306,7 @@ VOID planet_print_gravity()
 		tw_printf("Not Certain\n");
 }
 
-VOID sys_set_star_palette()
+VOID sys_set_planet_palette()
 {
 	WORD c;
 
@@ -323,9 +323,9 @@ WORD sys_get_planet_num()
 	return cur_planet_num;
 }
 
-WORD planet_get_word6()
+WORD planet_get_map_seed()
 {
-	return curplanet->pl_key;
+	return curplanet->pl_mapseed;
 }
 
 /*
@@ -338,7 +338,7 @@ WORD planet_get_word6()
  *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)     (Ghidra: sys_locate_current_star)
  */
 extern WORD cur_planet_num;	/* D:A1B0 */
-extern WORD planseed_x;	/* D:A1B2 */
+extern WORD cur_planet_orbit;	/* D:A1B2 */
 extern UBYTE curplanet_rec[];	/* D:A1B4, 12 bytes */
 extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
 
@@ -351,14 +351,14 @@ VOID sys_locate_current_star()
 	x = gal_x;
 	y = gal_y;
 	orb = planet_orbit;
-	for (hyper_star_iter_first(&pa, &pb, &cur_planet_num, &planseed_x);
-	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &planseed_x) && (pa[0] != x || pa[1] != y);
-	    hyper_star_iter_next(&pa, &pb, &cur_planet_num, &planseed_x))
+	for (hyper_star_iter_first(&pa, &pb, &cur_planet_num, &cur_planet_orbit);
+	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && (pa[0] != x || pa[1] != y);
+	    hyper_star_iter_next(&pa, &pb, &cur_planet_num, &cur_planet_orbit))
 		;
-	if (planseed_x < 1)
-		hyper_star_next_planet(&pa, &pb, &cur_planet_num, &planseed_x);
-	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &planseed_x) && pa[0] == x && pa[1] == y && planseed_x != orb;
-	    hyper_star_next_planet(&pa, &pb, &cur_planet_num, &planseed_x))
+	if (cur_planet_orbit < 1)
+		hyper_star_next_planet(&pa, &pb, &cur_planet_num, &cur_planet_orbit);
+	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && pa[0] == x && pa[1] == y && cur_planet_orbit != orb;
+	    hyper_star_next_planet(&pa, &pb, &cur_planet_num, &cur_planet_orbit))
 		;
 	memmove_src2dest(pb, curplanet_rec, 12);
 	memmove_src2dest(pa, curstar_rec, 12);

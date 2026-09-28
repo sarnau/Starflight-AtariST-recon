@@ -865,7 +865,7 @@ WORD dx, dy;
 	WORD k;
 	WORD v;
 
-	v = planet_get_word6();
+	v = planet_get_map_seed();
 	x1 = (dx > 0 ? 0x60 : -0x30) + ax;
 	y1 = (dy > 0 ? 0x30 : -0x18) + ay;
 	k = (dx * 2 + dy + 3) / 2;
@@ -886,7 +886,7 @@ WORD dx;
 	WORD h;
 	WORD v;
 
-	v = planet_get_word6();
+	v = planet_get_map_seed();
 	x1 = (dx > 0 ? 0x60 : -0x30) + ax;
 	h = dx + 1 >> 1;
 	planet_copy_acre_block2(dx + 2, 2 - dx);
@@ -904,7 +904,7 @@ WORD dy;
 	WORD h;
 	WORD v;
 
-	v = planet_get_word6();
+	v = planet_get_map_seed();
 	y1 = (dy > 0 ? 0x30 : -0x18) + ay;
 	h = dy + 1 >> 1;
 	planet_copy_acre_block(h, 1 - h);

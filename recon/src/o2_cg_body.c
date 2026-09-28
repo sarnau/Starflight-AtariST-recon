@@ -4,7 +4,7 @@
  * Original: O02.OVL code, O2:0xA886..0xAB9E, string constants in the DATA segment (compiled with +S; the words start with a
  * blank because the caller concatenates them).
  *
- *   O2:0A886  niche_test       -1 unless the niche value is a multiple of 4        (Ghidra: eco_niche_test_a886)
+ *   O2:0A886  niche_is_plant       -1 unless the niche value is a multiple of 4        (Ghidra: eco_niche_test_a886)
  *   O2:0A8A6  pick_body_shape  body shape word by niche and a 0..99 roll            (creature_pick_body_shape)
  *   O2:0A95A  pick_covering    covering word by niche, body shape and a roll         (creature_pick_covering)
  *
@@ -16,7 +16,7 @@
 
 extern WORD stricmp();
 
-BYTE niche_test(niche)
+BYTE niche_is_plant(niche)
 BYTE niche;
 {
 	if (niche % 4)
@@ -30,7 +30,7 @@ BYTE niche;
 	BYTE roll;
 
 	roll = rand2(100);
-	if (!niche_test(niche)) {
+	if (!niche_is_plant(niche)) {
 		if (roll < 10)
 			return " amorphous";
 		if (roll < 20)
@@ -58,7 +58,7 @@ char *shape;
 {
 	BYTE roll;
 
-	if (!niche_test(niche)) {
+	if (!niche_is_plant(niche)) {
 		roll = rand2(100);
 		if (stricmp(shape, " bilateral")) {
 			if (roll < 10)

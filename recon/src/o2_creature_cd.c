@@ -1,18 +1,18 @@
 /*
- * o2_creature_cd.c - the creature generator: weapon and plant organs, symmetry, head part, the "can fly" roll.
+ * o2_creature_cd.c - the creature generator: the weapon organ, the head part, part counts, the "can fly" roll.
  *
  * Original: O02.OVL code, O2:0xADA6..0xB642 (2204 bytes, string constants in the data segment: +S).  One module because of the DATA:
- * the word tables grav_mod / size_mod (D:8444, D:8450) start at an even address after 52 bytes of strings that begin at the odd
+ * the word tables grav_mod / dens_mod (D:8444, D:8450) start at an even address after 52 bytes of strings that begin at the odd
  * address D:840F; the assembler's alignment is relative to the start of the object, so an object that started at D:840F would
- * not have the pad byte at D:8443.  The strings of pick_symmetry therefore belong to a file that began before them.
+ * not have the pad byte at D:8443.  The strings of pick_part_count therefore belong to a file that began before them.
  *
  *   O2:0ADA6  pick_weapon_organ  weapon word by niche and roll (thorns, poison sac, acid sac | mandible teeth beak claws quills
- *                                pincer tusk horn stinger); sets the "armed" flag                 (Ghidra: creature_pick_weapon_organ)
- *   O2:0AFD0  pick_plant_organ   plant / sensory organ word by niche and roll (returns the word)  (creature_pick_plant_organ)
- *   O2:0B21A  pick_symmetry      index 0..12 (32767 = none) for a body shape word and a roll     (creature_pick_symmetry)
- *   O2:0B50A  gen_head_part      count / symmetry of the head part of a species                  (creature_gen_head_part)
- *   O2:0B5AA  roll_flyer         *flag = -1 when the roll (gravity, planet size) says the species can fly  (creature_roll_flyer)
- * Initialised data: grav_mod[6] D:8444 and size_mod[5] D:8450 between gen_head_part and roll_flyer.
+ *                                pincer tusk horn stinger); sets its count sp_weaponn           (Ghidra: creature_pick_weapon_organ)
+ *   O2:0AFD0  pick_head_part   the head part word by niche and roll (leaves ..., snout, eye, tail ...)(creature_pick_plant_organ)
+ *   O2:0B21A  pick_part_count  how many of a part (0..12) for a body shape and a roll; 32767 "many"(creature_pick_symmetry)
+ *   O2:0B50A  gen_head_count   sp_headn, how many of the head part                          (creature_gen_head_part)
+ *   O2:0B5AA  roll_flyer         *flag = -1 when the roll (gravity, atmospheric density) says the species can fly  (creature_roll_flyer)
+ * Initialised data: grav_mod[6] D:8444 and dens_mod[5] D:8450 between gen_head_count and roll_flyer.
  */
 #include "creature.h"
 #include "sys.h"
@@ -27,7 +27,7 @@ struct species *sp;
 	BYTE roll;
 
 	roll = rand2(100);
-	if (niche_test(sp->sp_niche)) {
+	if (niche_is_plant(sp->sp_niche)) {
 		if (roll < 20)
 			sp->sp_weapon = "";
 		else if (roll < 50)
@@ -91,13 +91,13 @@ struct species *sp;
 		sp->sp_weaponn = 0;
 }
 
-char *pick_plant_organ(sp)
+char *pick_head_part(sp)
 struct species *sp;
 {
 	BYTE roll;
 
 	roll = rand2(100);
-	if (niche_test(sp->sp_niche)) {
+	if (niche_is_plant(sp->sp_niche)) {
 		if (roll < 5)
 			return " protrusion";
 		if (roll < 20)
@@ -164,7 +164,7 @@ struct species *sp;
 	}
 }
 
-WORD pick_symmetry(shape)
+WORD pick_part_count(shape)
 char *shape;
 {
 	BYTE roll;
@@ -272,7 +272,7 @@ char *shape;
 		return 1;
 }
 
-VOID gen_head_part(sp)
+VOID gen_head_count(sp)
 struct species *sp;
 {
 	WORD s;
@@ -281,18 +281,18 @@ struct species *sp;
 		if (creature_part_is_single(sp->sp_head))
 			sp->sp_headn = 1;
 		else if (creature_part_needs_no_s(sp->sp_head)) {
-			s = pick_symmetry(sp->sp_shape);
+			s = pick_part_count(sp->sp_shape);
 			if (s && s < 16)
 				s++;
 			sp->sp_headn = s;
 		} else
-			sp->sp_headn = pick_symmetry(sp->sp_shape);
+			sp->sp_headn = pick_part_count(sp->sp_shape);
 	} else
 		sp->sp_headn = 0;
 }
 
 WORD grav_mod[6] = { 30, 10, 0, -30, -100, -100 };
-WORD size_mod[5] = { -50, 0, 20, 40, 50 };
+WORD dens_mod[5] = { -50, 0, 20, 40, 50 };
 
 VOID roll_flyer(sp, flag)
 struct species *sp;
@@ -305,7 +305,7 @@ BYTE *flag;
 
 	i = min(curplanet->pl_mass / 100, 5);
 	a = grav_mod[i];
-	b = size_mod[(UBYTE) curplanet->pl_density - 1];
+	b = dens_mod[(UBYTE) curplanet->pl_density - 1];
 	sum = b + a;
 	sum = max(0, sum);
 	if (rand2(100) < sum)

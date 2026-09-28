@@ -18,7 +18,7 @@ extern BYTE *adjtbl[];
 
 WORD stricmp();
 VOID desc_article_upper(), desc_article_lower();
-BYTE creature_pick_skin();
+BYTE creature_cover_is_mass_noun();
 
 BYTE *creature_describe_species(o, w)
 struct acreobj *o;
@@ -31,19 +31,19 @@ WORD w;
 
 	s = creature_species_ptr(o->ao_kind);
 	strcpy(desctext, "");
-	desc_article_upper(desctext, s->sp_name);
-	strcat(desctext, s->sp_name);
+	desc_article_upper(desctext, s->sp_body_sizeword);
+	strcat(desctext, s->sp_body_sizeword);
 	if (rand(100) < 40) {
 		desc_append_separator(desctext);
 		strcat(desctext, s->sp_body_build);
 	}
 	desc_append_separator(desctext);
 	if (!s->sp_body || !*s->sp_body) {
-		if (!(stricmp(s->sp_shape, " bilateral") && niche_test(s->sp_niche)))
+		if (!(stricmp(s->sp_shape, " bilateral") && niche_is_plant(s->sp_niche)))
 			strcat(desctext, s->sp_shape);
 	} else
 		strcat(desctext, s->sp_body);
-	if (niche_test(s->sp_niche))
+	if (niche_is_plant(s->sp_niche))
 		strcat(desctext, " lifeform");
 	else
 		strcat(desctext, " creature");
@@ -58,7 +58,7 @@ WORD w;
 			desc_append_part(buf, s->sp_body_shade);
 			desc_append_part(buf, s->sp_body_colour);
 		}
-		if (!creature_part_needs_no_s(s->sp_cover) && !creature_pick_skin(s->sp_cover)) {
+		if (!creature_part_needs_no_s(s->sp_cover) && !creature_cover_is_mass_noun(s->sp_cover)) {
 			if (!buf[0])
 				desc_article_lower(desctext, s->sp_cover);
 			else
@@ -85,11 +85,11 @@ WORD w;
 		}
 		desc_append_part(buf, s->sp_limb_form);
 		if (!stricmp(s->sp_limb, " feet") && !stricmp(s->sp_limb, " cilia"))
-			desc_append_plural_s(s->sp_limb, s->sp_feet);
+			desc_append_plural_s(s->sp_limb, s->sp_limbn);
 		if (!buf[0])
-			desc_append_count(s->sp_feet, desctext, s->sp_limb);
+			desc_append_count(s->sp_limbn, desctext, s->sp_limb);
 		else {
-			desc_append_count(s->sp_feet, desctext, buf);
+			desc_append_count(s->sp_limbn, desctext, buf);
 			strcat(desctext, buf);
 		}
 		desc_append_part(desctext, s->sp_limb);
@@ -111,11 +111,11 @@ WORD w;
 			desc_append_part(buf, s->sp_flight_colour);
 		}
 		desc_append_part(buf, s->sp_flight_form);
-		desc_append_plural_s(s->sp_flight, s->sp_flyclass);
+		desc_append_plural_s(s->sp_flight, s->sp_flightn);
 		if (!buf[0])
-			desc_append_count(s->sp_flyclass, desctext, s->sp_flight);
+			desc_append_count(s->sp_flightn, desctext, s->sp_flight);
 		else {
-			desc_append_count(s->sp_flyclass, desctext, buf);
+			desc_append_count(s->sp_flightn, desctext, buf);
 			strcat(desctext, buf);
 		}
 		desc_append_part(desctext, s->sp_flight);

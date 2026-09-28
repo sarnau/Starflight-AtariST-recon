@@ -8,7 +8,7 @@
  *   O2:06210  creature_weapon_uncounted   is the word thorns / teeth / claws / quills
  *   O2:06266  creature_part_is_single     is the word mane / crest / shell / head / snout / bazwango / tail / stem / head
  *   O2:06314  creature_part_is_plural     teeth / cilia / feet
- *   O2:06358  creature_pick_skin          skin / armor / fur / hair
+ *   O2:06358  creature_cover_is_mass_noun          skin / armor / fur / hair
  *   O2:063AE  creature_part_needs_no_s    ends in s or is a plural word
  *   O2:063EC  desc_append_plural_s        add "s" unless already plural or count 1
  *   O2:06416  desc_append_separator       strcat(buf, "")
@@ -48,7 +48,7 @@ BYTE *w;
 	return 0;
 }
 
-BYTE creature_pick_skin(w)
+BYTE creature_cover_is_mass_noun(w)
 BYTE *w;
 {
 	if (stricmp(" skin", w) || stricmp(" armor", w) || stricmp(" fur", w) || stricmp(" hair", w))

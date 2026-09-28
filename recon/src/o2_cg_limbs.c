@@ -27,7 +27,7 @@ struct species *sp;
 	else
 		small = 0;
 	roll_flyer(sp, &fly);
-	if (!niche_test(sp->sp_niche) && small) {
+	if (!niche_is_plant(sp->sp_niche) && small) {
 		if (fly) {
 			if (rand2(100) < 80) {
 				sp->sp_flight = " wing";
@@ -36,30 +36,30 @@ struct species *sp;
 				sp->sp_flight = " float sac";
 				sp->sp_flying = " floating";
 			}
-			sp->sp_flyclass = (BYTE) (rand2(2) + 1) << 1;
+			sp->sp_flightn = (BYTE) (rand2(2) + 1) << 1;
 		} else {
 			sp->sp_flight = sp->sp_flying = "";
-			sp->sp_flyclass = 0;
+			sp->sp_flightn = 0;
 		}
 	} else if (small) {
 		if (fly) {
 			if (rand2(2)) {
 				sp->sp_flight = " float sac";
 				sp->sp_flying = " floating";
-				sp->sp_flyclass = 1;
+				sp->sp_flightn = 1;
 			} else {
 				sp->sp_flight = sp->sp_flying = "";
-				sp->sp_flyclass = 0;
+				sp->sp_flightn = 0;
 				sp->sp_loco = " sessile";
 			}
 		} else {
 			sp->sp_flight = sp->sp_flying = "";
-			sp->sp_flyclass = 0;
+			sp->sp_flightn = 0;
 			sp->sp_loco = " sessile";
 		}
 	} else {
 		sp->sp_flight = sp->sp_flying = "";
-		sp->sp_flyclass = 0;
+		sp->sp_flightn = 0;
 		sp->sp_loco = " sessile";
 	}
 }
@@ -69,7 +69,7 @@ struct species *sp;
 {
 	WORD limit;
 
-	if (niche_test(sp->sp_niche)) {
+	if (niche_is_plant(sp->sp_niche)) {
 		if (sp->sp_niche == 2)
 			limit = rand(10);
 		else
@@ -146,20 +146,20 @@ char *shape;
 VOID pick_locomotion(sp)
 struct species *sp;
 {
-	if (!niche_test(sp->sp_niche))
+	if (!niche_is_plant(sp->sp_niche))
 		sp->sp_limb = pick_limb(sp->sp_shape);
 	else if (stricmp(sp->sp_loco, " mobile")) {
 		if (rand2(100) < 35) {
 			sp->sp_loco = " sessile";
 			sp->sp_speed = 0;
 			sp->sp_limb = "";
-			sp->sp_feet = 0;
+			sp->sp_limbn = 0;
 		} else
 			sp->sp_limb = " tentacle";
 	} else {
 		sp->sp_loco = " sessile";
 		sp->sp_speed = 0;
 		sp->sp_limb = "";
-		sp->sp_feet = 0;
+		sp->sp_limbn = 0;
 	}
 }

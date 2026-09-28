@@ -155,7 +155,7 @@ struct species *sp;
 VOID pick_roll_style(sp)
 struct species *sp;
 {
-	if (!sp->sp_feet) {
+	if (!sp->sp_limbn) {
 		if (stricmp(sp->sp_shape, " spherical")) {
 			sp->sp_speed = 5;
 			sp->sp_loco = " rolling";
@@ -185,7 +185,7 @@ struct species *sp;
 VOID gen_locomotion(sp)
 struct species *sp;
 {
-	if (niche_test(sp->sp_niche))
+	if (niche_is_plant(sp->sp_niche))
 		set_mobile_sessile(sp);
 	else
 		pick_roll_style(sp);

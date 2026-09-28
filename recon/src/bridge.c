@@ -220,25 +220,25 @@ VOID bridge_show_pad()
 VOID bridge_station_captain()
 {
 	bridge_set_station_title("Captain", bridge_crew_name(0));
-	bridge_set_menu(1);
+	bridge_set_menu(MENU_CAPTAIN);
 }
 
 VOID bridge_station_science()
 {
 	bridge_set_station_title("Scientist", bridge_crew_name(1));
-	bridge_set_menu(2);
+	bridge_set_menu(MENU_SCIENCE);
 }
 
 VOID bridge_station_navigator()
 {
 	bridge_set_station_title("Navigator", bridge_crew_name(2));
-	bridge_set_menu(3);
+	bridge_set_menu(MENU_NAVIGATOR);
 }
 
 VOID bridge_station_engineer()
 {
 	bridge_set_station_title("Engineer", bridge_crew_name(3));
-	bridge_set_menu(6);
+	bridge_set_menu(MENU_ENGINEER);
 	panel_refresh = panel_kind == PANEL_STATUS;
 	panel_kind = PANEL_ENGINEER;
 	ship_repair_screen();
@@ -251,18 +251,18 @@ VOID bridge_station_engineer()
 VOID bridge_station_comm()
 {
 	bridge_set_station_title("Communications", bridge_crew_name(4));
-	comm_kind = 0;
+	comm_kind = MENU_CREW;
 	comm_arg = 4;
 	if ((BYTE) comm_bridge_link_active())
-		bridge_set_menu(8);
+		bridge_set_menu(MENU_TALK);
 	else
-		bridge_set_menu(4);
+		bridge_set_menu(MENU_COMM);
 }
 
 VOID bridge_station_doctor()
 {
 	bridge_set_station_title("Doctor", bridge_crew_name(5));
-	bridge_set_menu(5);
+	bridge_set_menu(MENU_DOCTOR);
 	panel_refresh = panel_kind == PANEL_STATUS;
 	panel_kind = PANEL_DOCTOR;
 	ship_heal_screen();
@@ -387,7 +387,7 @@ VOID bridge_cmd_launch()
 		abort_enable(-1);
 		abtwait();
 		DLItem(8, DC_DISABLED);
-		bridge_set_menu(1);
+		bridge_set_menu(MENU_CAPTAIN);
 		tw_clear();
 		tw_printf("Launch completed, Captain.\n");
 		if (artifact_get_egg_prompt())
@@ -409,7 +409,7 @@ VOID bridge_cmd_launch()
 		gs_mode = GM_BRIDGE;
 		gs_sub = BM_HOME_ORBIT;
 		hidecoords(0);
-		bridge_set_menu(1);
+		bridge_set_menu(MENU_CAPTAIN);
 	}
 }
 
@@ -446,7 +446,7 @@ VOID bridge_cmd_land()
 		setshow(-1);
 	}
 	flash_shown = 0;
-	bridge_set_menu(7);
+	bridge_set_menu(MENU_LANDING);
 	abtwait();
 }
 
@@ -490,7 +490,7 @@ VOID bridge_cmd_bridge()
 	} else if (panel_kind)
 		bridge_draw_status_panel(-1);
 	bridge_set_station_title("ISS", bridge_ship_name());
-	bridge_set_menu(0);
+	bridge_set_menu(MENU_CREW);
 }
 
 /*
@@ -542,7 +542,7 @@ VOID bridge_cmd_sensors()
 		else
 			scan_select_target();
 		panel_kind = PANEL_SENSORS;
-		bridge_set_menu(2);
+		bridge_set_menu(MENU_SCIENCE);
 	}
 }
 
@@ -591,7 +591,7 @@ VOID bridge_cmd_leave_orbit()
 		break;
 	}
 	gs_sub = BM_SYSTEM;
-	bridge_set_menu(3);
+	bridge_set_menu(MENU_NAVIGATOR);
 	scan_set_reading_valid(0);
 }
 
@@ -652,7 +652,7 @@ VOID bridge_log_exit()
 	DLItem(0x15, DS_HIDDEN);
 	DLItem(6, DC_HIDDEN);
 	DLItem(7, DC_HIDDEN);
-	bridge_set_menu(1);
+	bridge_set_menu(MENU_CAPTAIN);
 	tw_clear();
 }
 
@@ -775,21 +775,21 @@ VOID bridge_cmd_fire_weapon()
 
 VOID comm_cmd_hail()
 {
-	comm_kind = 4;
-	comm_arg = 0;
+	comm_kind = MENU_COMM;
+	comm_arg = CMD_HAIL;
 }
 
 VOID comm_cmd_respond()
 {
-	comm_kind = 4;
-	comm_arg = 0;
+	comm_kind = MENU_COMM;
+	comm_arg = CMD_HAIL;
 }
 
 VOID comm_cmd_distress()
 {
 	if ((gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && enc_any_alien_alive()) {
-		comm_kind = 4;
-		comm_arg = 1;
+		comm_kind = MENU_COMM;
+		comm_arg = CMD_DISTRESS;
 	} else
 		comm_distress_call();
 }
@@ -870,97 +870,97 @@ VOID bridge_cmd_descend()
 VOID bridge_cmd_abort_landing()
 {
 	bridge_draw_status_panel(-1);
-	bridge_set_menu(1);
+	bridge_set_menu(MENU_CAPTAIN);
 }
 
 VOID comm_cmd_statement()
 {
-	comm_kind = 8;
-	comm_arg = 0;
+	comm_kind = MENU_TALK;
+	comm_arg = CMD_STATEMENT;
 }
 
 VOID comm_cmd_question()
 {
-	comm_kind = 8;
-	comm_arg = 1;
+	comm_kind = MENU_TALK;
+	comm_arg = CMD_QUESTION;
 }
 
 VOID comm_cmd_posture()
 {
-	comm_kind = 8;
-	comm_arg = 2;
+	comm_kind = MENU_TALK;
+	comm_arg = CMD_POSTURE;
 }
 
 VOID comm_cmd_terminate()
 {
-	comm_kind = 8;
-	comm_arg = 3;
+	comm_kind = MENU_TALK;
+	comm_arg = CMD_TERMINATE;
 }
 
 VOID comm_topic_themselves()
 {
-	comm_kind = 10;
-	comm_arg = 0;
+	comm_kind = MENU_TOPICS;
+	comm_arg = CMD_THEMSELVES;
 }
 
 VOID comm_topic_other_races()
 {
-	comm_kind = 10;
-	comm_arg = 1;
+	comm_kind = MENU_TOPICS;
+	comm_arg = CMD_OTHER_RACES;
 }
 
 VOID comm_topic_old_empire()
 {
-	comm_kind = 10;
-	comm_arg = 2;
+	comm_kind = MENU_TOPICS;
+	comm_arg = CMD_OLD_EMPIRE;
 }
 
 VOID comm_topic_ancients()
 {
-	comm_kind = 10;
-	comm_arg = 3;
+	comm_kind = MENU_TOPICS;
+	comm_arg = CMD_ANCIENTS;
 }
 
 VOID comm_topic_general_info()
 {
-	comm_kind = 10;
-	comm_arg = 4;
+	comm_kind = MENU_TOPICS;
+	comm_arg = CMD_GENERAL_INFO;
 }
 
 VOID comm_posture_friendly()
 {
-	comm_kind = 9;
-	comm_arg = 0;
+	comm_kind = MENU_POSTURE;
+	comm_arg = CMD_FRIENDLY;
 }
 
 VOID comm_posture_hostile()
 {
-	comm_kind = 9;
-	comm_arg = 1;
+	comm_kind = MENU_POSTURE;
+	comm_arg = CMD_HOSTILE;
 }
 
 VOID comm_posture_obsequious()
 {
-	comm_kind = 9;
-	comm_arg = 2;
+	comm_kind = MENU_POSTURE;
+	comm_arg = CMD_OBSEQUIOUS;
 }
 
 VOID comm_answer_yes()
 {
-	comm_kind = 11;
-	comm_arg = 0;
+	comm_kind = MENU_YESNO;
+	comm_arg = CMD_YES;
 }
 
 VOID comm_answer_no()
 {
-	comm_kind = 11;
-	comm_arg = 1;
+	comm_kind = MENU_YESNO;
+	comm_arg = CMD_NO;
 }
 
 VOID comm_answer_terminate()
 {
-	comm_kind = 11;
-	comm_arg = 2;
+	comm_kind = MENU_YESNO;
+	comm_arg = CMD_ANSWER_TERMINATE;
 }
 
 VOID bridge_pad_center()
@@ -1039,7 +1039,7 @@ WORD ship_damage_percent()
 
 WORD cargo_used_percent()
 {
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	return (UWORD) cargo_used_volume_cur() / (gs_pods * 5 + 5);
 }
 
@@ -1088,7 +1088,7 @@ WORD y, x;
 	WORD fuel2, fuel, colour, cap;
 
 	cap = ship_get_fuel_burn();
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	fuel = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
 	if (fuel < cap / 9)
 		colour = 0x12;
@@ -1208,7 +1208,7 @@ VOID planet_artifact_flash()
 	LONG aux;
 
 	flash_state = !flash_state;
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (sys_get_planet_num() == 0x17 && cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_CONE)) {
 		coordmap(0x113, 0x2d0, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
@@ -1396,7 +1396,7 @@ VOID bridge_end_comm()
 	bridge_show_pad();
 	setshow(-1);
 	comm_pending = -1;
-	bridge_set_menu(0);
+	bridge_set_menu(MENU_CREW);
 	gs_sub = BM_ENCOUNTER;
 }
 
@@ -1410,7 +1410,7 @@ BYTE flag;
 	bridge_menu_select(-1, flag, bridge_get_menu_id());
 	if (flag)
 		scrcopy();
-	comm_kind = 0;
+	comm_kind = MENU_CREW;
 }
 
 /*
@@ -1447,12 +1447,12 @@ VOID bridge_leave_encounter()
 	} else
 		gs_sub = (BYTE) enc_get_saved_mode();
 	if (bridge_get_menu_id() == 4 || bridge_get_menu_id() >= 8)
-		bridge_set_menu(0);
+		bridge_set_menu(MENU_CREW);
 	if (gs_sub == BM_ORBIT) {
 		if (comm_can_leave()) {
 			if (cruise_on)
 				DLItem(0x12, DM_RUN);
-			bridge_set_menu(0);
+			bridge_set_menu(MENU_CREW);
 			tw_printf("Initiating Orbital Maneuver...\n");
 		} else if (gs_sub == BM_ORBIT)
 			gs_sub = BM_SYSTEM;
@@ -1517,7 +1517,7 @@ WORD mode;
 	case BM_ORBIT:
 		rotstep(-1);
 		if (sys_get_planet_num() == 0x17) {
-			cargo_select(0);
+			cargo_select(INV_HOLD);
 			if (!cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB))
 				ship_hull_heat_damage();
 		}
@@ -1984,7 +1984,7 @@ WORD mode;
 		}
 		bridge_show_pad();
 		DLItem(0x12, DC_DISABLED);
-		if (cur_menu == 3 && weapons_armed)
+		if (cur_menu == MENU_NAVIGATOR && weapons_armed)
 			DLItem(4, DC_DISABLED);
 		dlgdraw(-1);
 		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
@@ -2192,7 +2192,7 @@ WORD prev;
 		alien_race = -1;
 		gs_walk_y = -1;
 		ship_set_fuel_burn(7 - gs_engine);
-		cargo_select(0);
+		cargo_select(INV_HOLD);
 		if (cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT))
 			ship_set_fuel_burn(ship_get_fuel_burn() / 2);
 	}
@@ -2599,7 +2599,7 @@ WORD id;
 
 	bridge_set_menu_id(id);
 	switch (id) {
-	case 1:
+	case MENU_CAPTAIN:
 		menu = &menu_captain;
 		bridge_menu_item_pair(menu, 0, 1, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
 		if (gs_sub != BM_LANDED && gs_sub != BM_ORBIT && gs_sub != BM_DOCKED)
@@ -2607,13 +2607,13 @@ WORD id;
 		bridge_menu_item_enable(menu, 2, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
 		bridge_menu_item_enable(menu, 4, gs_sub == BM_LANDED || gs_sub == BM_ORBIT);
 		break;
-	case 2:
+	case MENU_SCIENCE:
 		menu = &menu_science;
 		bridge_menu_item_enable(menu, 0, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
 		bridge_menu_item_enable(menu, 1, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
 		bridge_menu_item_enable(menu, 2, panel_kind != PANEL_STATUS);
 		break;
-	case 3:
+	case MENU_NAVIGATOR:
 		menu = &menu_navigator;
 		bridge_menu_item_enable(menu, 0, gs_sub == BM_HOME_ORBIT || gs_sub == BM_ORBIT);
 		bridge_menu_item_enable(menu, 1, gs_sub != BM_LANDED);
@@ -2632,7 +2632,7 @@ WORD id;
 			bridge_menu_item_enable(menu, 4, (laser_class && !laser_off) || (gs_missile && !miss_off));
 		bridge_menu_item_enable(menu, 6, (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && weapons_armed);
 		break;
-	case 4:
+	case MENU_COMM:
 		menu = &menu_comm;
 		bridge_menu_item_pair(menu, 0, 1, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)));
 		if (comm_alien_lines || comm_unanswered_calls)
@@ -2640,30 +2640,30 @@ WORD id;
 		else
 			bridge_menu_item_enable(menu, 0, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
 		break;
-	case 8:
+	case MENU_TALK:
 		menu = &menu_talk;
 		break;
-	case 5:
+	case MENU_DOCTOR:
 		menu = &menu_doctor;
 		bridge_menu_item_enable(menu, 3, ship_any_crew_injured());
 		break;
-	case 6:
+	case MENU_ENGINEER:
 		menu = &menu_engineer;
 		bridge_menu_item_enable(menu, 3, ship_any_component_damaged());
 		break;
-	case 7:
+	case MENU_LANDING:
 		menu = &menu_landing;
 		break;
-	case 9:
+	case MENU_POSTURE:
 		menu = &menu_posture;
 		break;
-	case 10:
+	case MENU_TOPICS:
 		menu = &menu_topics;
 		break;
-	case 11:
+	case MENU_YESNO:
 		menu = &menu_yesno;
 		break;
-	case 0:
+	case MENU_CREW:
 	default:
 		menu = &menu_crew;
 		bridge_menu_item_enable(menu, 4, !comm_off);

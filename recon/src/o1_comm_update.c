@@ -97,11 +97,11 @@ VOID cm_timers()
 	e = (comm_unanswered_calls < 3);
 	if (!comm_link_active()) {
 		if (b && a && !comm_flagged_mood1_latch && (mood != MOOD_OBSEQUIOUS || cm_flagged())) {
-			if (comm_phase == 0)
+			if (comm_phase == PH_NONE)
 				ev = 1;
-			else if (comm_phase == 1)
+			else if (comm_phase == PH_HAILED)
 				ev = 2;
-			else if (comm_phase == 2 && c && e)
+			else if (comm_phase == PH_CONTACT && c && e)
 				ev = 1;
 		}
 	} else {

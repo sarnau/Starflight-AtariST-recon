@@ -8,7 +8,7 @@
  *   O2:0965C  creature_pick_step        adjust the step (*pdc, *pdr) so it ends on land, with random detours
  *   O2:097F2  creature_move_to          move the current creature's object inside its acre; redraw old and new cell
  *   O2:0986C  creature_step             one step towards (dir != 0) or away from (dir == 0) the TV or the shot target
- *   O2:09966  creature_flee_step        flee: clear the chase flag, step twice while the mode is 1
+ *   O2:09966  creature_flee_step        flee: clear the attack flag, step twice while flying (MOVE_FLY)
  *   O2:099D4  creature_approach_step    approach: step (twice in mode 1); the busy flag is set and cleared again (an original quirk)
  *   O2:09A2A  creature_wander_step      random step; in mode 1 70% a second step
  *   O2:09B46  creature_hp_decrease / 09B7E creature_stamina_decrease / 09BA0 creature_stamina_regen
@@ -102,7 +102,7 @@ BYTE dir, tgt;
 		dr *= -1;
 		dc *= -1;
 	}
-	if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_is_idle())
+	if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_walks())
 		creature_pick_step(crc, crr, &dc, &dr);
 	r = crr + dr;
 	c = crc + dc;
@@ -115,10 +115,10 @@ BYTE dir, tgt;
 
 VOID creature_flee_step()
 {
-	if (planet_cell_is_land(crc, crr) || !creature_obj_is_idle()) {
+	if (planet_cell_is_land(crc, crr) || !creature_obj_walks()) {
 		curobj->ao_flags = curobj->ao_flags & 0xfe;
 		creature_step(-1, 0);
-		if (curobj->ao_mode == 1 && !creature_adjacent_to_tv())
+		if (curobj->ao_mode == MOVE_FLY && !creature_adjacent_to_tv())
 			creature_step(-1, 0);
 		creature_obj_set_busy();
 	} else
@@ -128,9 +128,9 @@ VOID creature_flee_step()
 VOID creature_approach_step(v)
 BYTE v;
 {
-	if (planet_cell_is_land(crc, crr) || !creature_obj_is_idle()) {
+	if (planet_cell_is_land(crc, crr) || !creature_obj_walks()) {
 		creature_step(0, v);
-		if (curobj->ao_mode == 1)
+		if (curobj->ao_mode == MOVE_FLY)
 			creature_step(0, v);
 		creature_obj_set_busy();
 	}
@@ -142,17 +142,17 @@ VOID creature_wander_step()
 	WORD dr, dc, r, c;
 
 	curobj->ao_flags = (curobj->ao_flags | 2) & 0xfe;
-	if (planet_cell_is_land(crc, crr) || !creature_obj_is_idle()) {
+	if (planet_cell_is_land(crc, crr) || !creature_obj_walks()) {
 		do {
 			dc = rand(3) - 1;
 			dr = rand(3) - 1;
 		} while (dc == 0 && dr == 0);
-		if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_is_idle())
+		if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_walks())
 			creature_pick_step(crc, crr, &dc, &dr);
 		r = crr + dr;
 		c = crc + dc;
 		creature_move_to(c, r);
-		if (curobj->ao_mode == 1 && rand(100) < 70) {
+		if (curobj->ao_mode == MOVE_FLY && rand(100) < 70) {
 			r += dr;
 			c += dc;
 			creature_move_to(c, r);
@@ -196,7 +196,7 @@ BYTE creature_attack_hit_test()
 	WORD r;
 
 	r = rand(100);
-	cargo_select(2);
+	cargo_select(INV_TV);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_FLAT_DEVICE))
 		r = r * 10;
 	return ((WORD) (cursp->sp_aggression + cursp->sp_intelligence) >> 1) > r;

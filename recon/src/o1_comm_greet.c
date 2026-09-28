@@ -49,8 +49,8 @@ VOID cm_greet()
 	comm_unanswered_calls++;
 	comm_start_patience_timer();
 	comm_schedule_next_line();
-	if (comm_phase != 1)
-		comm_phase = 2;
+	if (comm_phase != PH_HAILED)
+		comm_phase = PH_CONTACT;
 	bridge_menu_item_pair(&menu_comm, 0, 1, 0);
 	if (bridge_get_menu_id() == 4)
 		bridge_set_menu(4);

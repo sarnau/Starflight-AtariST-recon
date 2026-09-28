@@ -31,7 +31,7 @@ BYTE debristo()
 	any = 0;
 	debrisbuf = arena_alloc(0xc8, "neardebr");
 	cargo_init_buffers(debrisbuf, 0xc8, arena_alloc(0, "neardeb2"), 0);
-	cargo_select(2);
+	cargo_select(INV_TV);
 	cargo_set_no_merge(-1);
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
@@ -63,7 +63,7 @@ VOID debrisfrom()
 	BYTE i;
 	WORD n;
 
-	cargo_select(2);
+	cargo_select(INV_TV);
 	for (i = 1; i <= nalien; i++) {
 		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (cargo_find(OBJ_MINERAL, MIN_ENDURIUM)) {

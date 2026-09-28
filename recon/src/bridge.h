@@ -89,7 +89,7 @@ extern BYTE panel_kind;			/* D:1066 what the side panel shows: */
 #define PANEL_PLANET_MAP 4		/* the planet map (landing, the artifact flash) */
 #define PANEL_SENSORS	5		/* the sensor read-out */
 #define PANEL_FLARE	6		/* cleared by a star flare */
-extern WORD comm_kind;			/* D:1068 comm action (menu 4, 8, 9, 10, 11) */
+extern WORD comm_kind;			/* D:1068 the menu of the last conversation command (MENU_*; comm_arg its CMD_*) */
 extern WORD comm_pending;		/* D:106A menu to select next, -1 none */
 extern WORD comm_arg;			/* D:106C comm action argument */
 extern BYTE arenaflag;			/* D:5234 */
@@ -110,7 +110,37 @@ extern WORD bridge_ret;			/* D:930C the Bridge's result: the next main mode (GM_
 #define BINIT_OPTIONS	(-2)		/* bridge_init(): back from the Options menu (the other entries are main modes) */
 #define BINIT_CARGO	7		/* bridge_init(): back from the Cargo screen */
 extern WORD alien_race;			/* D:930E race of the loaded alien tile library, -1 none */
-extern BYTE cur_menu;			/* D:931A current command menu id */
+extern BYTE cur_menu;			/* D:931A current command menu id (MENU_*) */
+#define MENU_CREW	0		/* the Bridge's command menus (bridge_set_menu): the crew, */
+#define MENU_CAPTAIN	1		/* the stations, */
+#define MENU_SCIENCE	2
+#define MENU_NAVIGATOR	3
+#define MENU_COMM	4		/* Hail / Respond / Distress */
+#define MENU_DOCTOR	5
+#define MENU_ENGINEER	6
+#define MENU_LANDING	7
+#define MENU_TALK	8		/* and the conversation: Statement / Question / Posture / Terminate, */
+#define MENU_POSTURE	9
+#define MENU_TOPICS	10
+#define MENU_YESNO	11
+/* a conversation command is (comm_kind, comm_arg): the menu it came from and the entry */
+#define CMD_HAIL	0		/* MENU_COMM: Hail and Respond */
+#define CMD_DISTRESS	1
+#define CMD_STATEMENT	0		/* MENU_TALK */
+#define CMD_QUESTION	1
+#define CMD_POSTURE	2
+#define CMD_TERMINATE	3
+#define CMD_FRIENDLY	0		/* MENU_POSTURE (sub_mood[] turns them into MOOD_*) */
+#define CMD_HOSTILE	1
+#define CMD_OBSEQUIOUS	2
+#define CMD_THEMSELVES	0		/* MENU_TOPICS */
+#define CMD_OTHER_RACES	1
+#define CMD_OLD_EMPIRE	2
+#define CMD_ANCIENTS	3
+#define CMD_GENERAL_INFO 4
+#define CMD_YES		0		/* MENU_YESNO */
+#define CMD_NO		1
+#define CMD_ANSWER_TERMINATE 2
 extern BYTE sensor_target;		/* D:931B */
 extern BYTE fuel_out;			/* D:931C "out of fuel" reported */
 extern BYTE enc_hyper;			/* D:BEAE encounter started from hyperspace */

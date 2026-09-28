@@ -117,18 +117,18 @@ VOID cargo_unload_tv_to_ship()
 	WORD qty;
 
 	cargo_ui_set_view(0);
-	cargo_select(2);
+	cargo_select(INV_TV);
 	while (cargo_has_more()) {
 		cat = cargo_cur_type();
 		sub = cargo_cur_item();
 		qty = cargo_cur_volume();
 		if (cat == OBJ_SPECIMEN || cat == OBJ_BIODATA) {
-			cargo_move_record(2, 0, cat, sub);
+			cargo_move_record(INV_TV, INV_HOLD, cat, sub);
 			continue;
 		}
-		cargo_select(0);
+		cargo_select(INV_HOLD);
 		cargo_add(cat, sub, qty);
-		cargo_select(2);
+		cargo_select(INV_TV);
 		cargo_remove_cur();
 	}
 }
@@ -483,8 +483,8 @@ BYTE tv_check_cargo_overload()
 	WORD mass;
 	WORD room;
 
-	mass = cargo_used_volume(2);
-	room = gs_pods * 500 + 500 - cargo_used_volume(0);
+	mass = cargo_used_volume(INV_TV);
+	room = gs_pods * 500 + 500 - cargo_used_volume(INV_HOLD);
 	if (mass > room) {
 		tw_printf("Terrain vehicle overloaded.\nDrop %d.%dm3 to embark\n",
 		    (mass - room) / 10, (mass - room) % 10);
@@ -1035,18 +1035,18 @@ VOID cargo_transfer_specimens()
 {
 	WORD n;
 
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_EGG)) {
 		n = cargo_cur_volume();
 		cargo_remove_cur();
-		cargo_select(2);
+		cargo_select(INV_TV);
 		cargo_add(OBJ_ARTIFACT, ART_BLACK_EGG, n);
 	}
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_FLAT_DEVICE)) {
 		n = cargo_cur_volume();
 		cargo_remove_cur();
-		cargo_select(2);
+		cargo_select(INV_TV);
 		cargo_add(OBJ_ARTIFACT, ART_FLAT_DEVICE, n);
 	}
 }

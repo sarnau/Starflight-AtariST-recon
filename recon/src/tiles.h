@@ -62,8 +62,8 @@
 #define STARS_BLINK	72		/* a star of the hyperspace view, two blink frames */
 
 /* ICONS.TLB (TG_MAP on the surface); each icon at full size and IC_SMALL further on at the small scale */
-#define IC_CHASE	17		/* a creature chasing */
-#define IC_FLEE		18		/* a creature fleeing */
+#define IC_FLYING	17		/* a flying creature */
+#define IC_FLOATING	18		/* a floating creature */
 #define IC_DEAD		19		/* a dead creature */
 #define IC_SPECIMEN	20		/* a specimen */
 #define IC_MINERAL	21		/* a mineral deposit (blank) */

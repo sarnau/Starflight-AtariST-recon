@@ -47,7 +47,7 @@ WORD y, x;
 
 	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return;
-	cargo_select(3);
+	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
 	x = x % 48;
 	y = y % 96;
@@ -97,7 +97,7 @@ WORD y, x;
 	kind = 0;
 	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return 0;
-	cargo_select(3);
+	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
 	x = x % 48;
 	y = y % 96;

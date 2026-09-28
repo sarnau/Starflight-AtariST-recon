@@ -119,7 +119,7 @@ VOID trade_buy()
 		}
 		cargo_remove_cur();
 	}
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	cargo_add(type, item, vol);
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - price);
 	cargo_ui_redraw();
@@ -158,7 +158,7 @@ VOID trade_sell()
 		cargo_remove_cur();
 		if (type == OBJ_ARTIFACT) {
 			price /= 2;
-			cargo_select(1);
+			cargo_select(INV_DEPOT);
 			cargo_add(type, item);
 		}
 	}
@@ -204,26 +204,26 @@ BYTE cargo_ui_run_dialog()
 	else
 		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
 	switch (cargo_action) {
-	case 0:
-	case 4:
-	case 5:
+	case CA_CARGO:
+	case CA_DEBRIS:
+	case CA_GROUND:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
-	case 1:
+	case CA_BUY:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
 		break;
-	case 2:
+	case CA_SELL:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Sell", DA_CALL, trade_sell, DA_KEY, 's', 0);
 		break;
-	case 3:
+	case CA_ANALYZE:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
 		break;
 	}
 	DLItem(5, DS_DISABLED);
 	if (cargo_dlgmode)
 		DLItem(6, DS_DISABLED);
-	if (cargo_action == 5 || cargo_action == 4) {
+	if (cargo_action == CA_GROUND || cargo_action == CA_DEBRIS) {
 		cargo_ui_unhilite();
 		cargo_hilrow = 2;
 		cargo_ui_click(0);
@@ -261,12 +261,12 @@ BYTE mode;
 	txtfgbg(0, 1);
 	if (mode == 1) {
 		if (gs_sub == BM_ENCOUNTER && debristo())
-			cargo_ui_set_mode(4);
+			cargo_ui_set_mode(CA_DEBRIS);
 		else
-			cargo_ui_set_mode(0);
+			cargo_ui_set_mode(CA_CARGO);
 	}
 	if (mode == 3)
-		cargo_ui_set_mode(5);
+		cargo_ui_set_mode(CA_GROUND);
 	tw_set_rows(6);
 	tw_clear();
 	setshow(-1);
@@ -278,12 +278,12 @@ BYTE mode;
 	fillrec(AT(67), AT(4), AT(75), AT(74), CLR_BLUE);
 	cargo_ui_run_dialog();
 	if (mode == 3) {
-		cargo_select(3);
+		cargo_select(INV_GROUND);
 		while (cargo_has_more())
 			cargo_remove_cur();
 	}
 	dlgend();
-	if (cargo_action == 4)
+	if (cargo_action == CA_DEBRIS)
 		debrisfrom();
 	scrcopy();
 	setshow(0);

@@ -45,7 +45,7 @@ WORD comm_thrynn_offer_buy_artifact()
 	WORD count;
 
 	if (orbit_tries == 0) {
-		cargo_select(0);
+		cargo_select(INV_HOLD);
 		count = 0;
 		do {
 			if (cargo_cur_type() == OBJ_ARTIFACT)
@@ -56,7 +56,7 @@ WORD comm_thrynn_offer_buy_artifact()
 			return;
 	}
 	count = 0;
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	do {
 		if (cargo_cur_type() == OBJ_ARTIFACT) {
 			if (orbit_tries == count)

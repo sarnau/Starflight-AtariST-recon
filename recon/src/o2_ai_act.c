@@ -13,7 +13,7 @@
  *   O2:09F6C  creature_apply_weapon_effects  resolve a shot on the creature: laser hurts / kills, stunner stuns, else scares
  *   O2:0A0AA  creature_apply_weapon_effects_alt  unreferenced variant without the kill part (same messages)
  *   O2:0A188  creature_kill_if_hp_zero    O2:0A19C creature_regen_if_alive
- *   O2:0A1B8  creature_ai_set_mode        idle <-> flying / floating / chase by the flag bits
+ *   O2:0A1B8  creature_ai_set_mode        walking <-> flying / floating by the flag bits
  *   O2:0A246  creature_ai_update          one AI update of the current creature
  *   O2:0A278  creature_at_map_edge / 0A298 creature_in_active_range   (within 12 rows x 18 columns of the TV)
  */
@@ -34,7 +34,7 @@ BYTE creature_at_map_edge();
 WORD creature_attack_rounds(), creature_attack_strength();
 VOID creature_msg_attacking(), creature_msg_misses(), creature_kill(), creature_hp_decrease(), creature_stamina_decrease();
 VOID creature_stamina_regen(), creature_mood_increase(), creature_mood_decrease(), creature_approach_step();
-VOID creature_flee_step(), creature_wander_step(), creature_set_mode0(), creature_set_mode1(), creature_set_mode2();
+VOID creature_flee_step(), creature_wander_step(), creature_set_walking(), creature_set_flying(), creature_set_floating();
 VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wake(), creature_ai_set_mode();
 BYTE creature_ai_aggressive(), creature_attack_hit_test();
 VOID creature_kill_if_hp_zero();
@@ -52,7 +52,7 @@ VOID creature_attack_crew()
 	curobj->ao_flags = curobj->ao_flags | 1;
 	curobj->ao_flags = curobj->ao_flags | 0x40;
 	if (planet_cell_is_land(crc, crr))
-		creature_set_mode0();
+		creature_set_walking();
 	rounds = creature_attack_rounds();
 	for (k = 1; k <= rounds && !(BYTE) check_abort(3); k++) {
 		crew = crew_random_slot_offset();
@@ -115,9 +115,9 @@ BYTE creature_ai_aggressive()
 			r = -1;
 		} else if (creature_mood_low() || (!creature_mood_medium() && creature_roll_10pct())) {
 			if (creature_species_can_fly())
-				creature_set_mode1();
+				creature_set_flying();
 			else if (creature_species_can_float())
-				creature_set_mode2();
+				creature_set_floating();
 			if (creature_species_speed()) {
 				creature_approach_step(0);
 				r = -1;
@@ -141,8 +141,8 @@ VOID creature_apply_weapon_effects()
 		if (creature_mood_high())
 			creature_mood_increase();
 		creature_kill_if_hp_zero();
-		if (!creature_has_hp() && !creature_obj_is_idle())
-			creature_set_mode0();
+		if (!creature_has_hp() && !creature_obj_walks())
+			creature_set_walking();
 		return;
 	}
 	if (creature_hit_by_stunner()) {
@@ -150,8 +150,8 @@ VOID creature_apply_weapon_effects()
 			creature_stamina_decrease();
 			if (creature_stamina_depleted()) {
 				tw_printf("You have stunned the creature.\n");
-				if (!creature_obj_is_idle())
-					creature_set_mode0();
+				if (!creature_obj_walks())
+					creature_set_walking();
 			} else
 				tw_printf("You have not stunned the creature.\n");
 		}
@@ -201,17 +201,17 @@ VOID creature_regen_if_alive()
 
 VOID creature_ai_set_mode()
 {
-	if (creature_obj_is_idle()) {
+	if (creature_obj_walks()) {
 		if (creature_obj_flag_bit4() && !creature_stamina_depleted() && creature_has_hp()) {
 			if (creature_species_can_fly() && creature_roll_move())
-				creature_set_mode1();
+				creature_set_flying();
 			else if (creature_species_can_float() && (creature_species_niche_bit1() || creature_roll_move_b()))
-				creature_set_mode2();
+				creature_set_floating();
 		}
 	} else if (creature_obj_flag_bit1() && creature_roll_flee() && planet_cell_is_land())
-		creature_set_mode0();
+		creature_set_walking();
 	else if (creature_obj_flag_bit0() && planet_cell_is_land())
-		creature_set_mode0();
+		creature_set_walking();
 }
 
 VOID creature_ai_update()

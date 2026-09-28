@@ -102,7 +102,7 @@ WORD land_endurium()
 {
 	WORD n;
 
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	n = 0;
 	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM))
 		n = cargo_cur_volume();

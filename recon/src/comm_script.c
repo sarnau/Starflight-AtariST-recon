@@ -107,7 +107,7 @@ WORD arg;
 		comm_state = CS_RUN;
 		orbit_tries = 0;
 	}
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (comm_state == CS_WAIT) {
 		if ((r = comm_script_poll_answer(arg)) >= 0 && comm_handler)
 			(*comm_handler)(r);

@@ -36,8 +36,8 @@ WORD n;
 
 VOID cargo_init_holds()
 {
-	cargo_inv[0] = (WORD *) game_state_ptr(GS_HOLD);
-	cargo_inv[1] = (WORD *) game_state_ptr(GS_DEPOT);
+	cargo_inv[INV_HOLD] = (WORD *) game_state_ptr(GS_HOLD);
+	cargo_inv[INV_DEPOT] = (WORD *) game_state_ptr(GS_DEPOT);
 }
 
 VOID cargo_init_buffers(bufa, sizea, bufb, sizeb)
@@ -46,12 +46,12 @@ UWORD sizea;
 WORD *bufb;
 UWORD sizeb;
 {
-	cargo_inv[2] = bufa;
+	cargo_inv[INV_TV] = bufa;
 	memset(bufa, sizea, 0);
 	bufa[0] = (sizea - 6) >> 1;
 	bufa[1] = 0;
 	bufa[2] = 0;
-	cargo_inv[3] = bufb;
+	cargo_inv[INV_GROUND] = bufb;
 	memset(bufb, sizeb, 0);
 	bufb[0] = (sizeb - 6) >> 1;
 	bufb[1] = 0;
@@ -266,7 +266,7 @@ BYTE type, item;
 WORD cargo_hold_amount(type, item)
 BYTE type, item;
 {
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (cargo_find(type, item)) {
 		if (type == OBJ_MINERAL)
 			return cargo_cur_volume();
@@ -322,7 +322,7 @@ WORD qty;
 {
 	WORD vol, n;
 
-	if (type == OBJ_MINERAL && qty == 0 && cargo_cur != 1)
+	if (type == OBJ_MINERAL && qty == 0 && cargo_cur != INV_DEPOT)
 		return 0;
 	vol = 0;
 	if (!cargo_find(type, item) || (type != OBJ_MINERAL && type != OBJ_MESSAGE) || (type == OBJ_MINERAL && cargo_get_no_merge())) {

@@ -90,14 +90,14 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_DEAD);
 					else {
 						switch (obj->ao_mode) {
-						case 0:
+						case MOVE_WALK:
 							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, (UBYTE) sp->sp_icon + OFS);
 							break;
-						case 1:
-							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_CHASE);
+						case MOVE_FLY:
+							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_FLYING);
 							break;
-						case 2:
-							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_FLEE);
+						case MOVE_FLOAT:
+							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_FLOATING);
 							break;
 						default:
 							Error("error : move_mode = %d\n", obj->ao_mode);

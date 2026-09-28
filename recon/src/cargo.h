@@ -5,7 +5,7 @@
  * An inventory is a buffer: header of three words {cap, used, vol} followed by `used` words of packed, type-sorted records:
  * the first byte of a record is its type (1 mineral, 2 artifact, 3 message, 6 creature, 8 bio data, 9 specimen), the second the item.
  * cap = capacity in words, used = words in use, vol = the used volume (tenths of m^3).
- * Four inventories: 0 ship hold, 1 starport depot, 2 terrain vehicle, 3 planet surface.
+ * Four inventories (INV_*): the ship's hold, the Starport depot, the terrain vehicle, the ground under it.
  */
 #ifndef CARGO_H
 #define CARGO_H
@@ -15,7 +15,11 @@
 extern WORD *cargo_inv[];		/* D:9272 four inventory buffers: [0] cap, [1] used, [2] vol, then the records */
 extern WORD *cargo_cursor;		/* D:926A current record (WORD pointer: the code scales by 2) */
 extern WORD *cargo_end;			/* D:926E end of the current inventory's records */
-extern BYTE cargo_cur;			/* D:9282 selected inventory 0..3 */
+extern BYTE cargo_cur;			/* D:9282 the selected inventory (INV_*) */
+#define INV_HOLD	0		/* the ship's hold (GS_HOLD) */
+#define INV_DEPOT	1		/* the Starport's depot (GS_DEPOT) */
+#define INV_TV		2		/* the terrain vehicle; in space, the debris of an encounter */
+#define INV_GROUND	3		/* what lies on the ground under the terrain vehicle */
 extern BYTE cargo_no_merge;		/* D:9283 flag consulted by cargo_add for types 1 (merge) */
 
 /* layout of the cargo / trade list on the screen (units of the 8000-wide coordinate space) */
@@ -26,7 +30,13 @@ extern WORD cargo_bot;		/* D:92C2 y below the last row: rows * 4 + top */
 extern WORD cargo_left;		/* D:92C4 x of the list */
 extern WORD cargo_right;	/* D:92C6 x right of the list: cols * 4 + left */
 extern WORD cargo_y3;		/* D:92C8 y of the line under (depot) or above (transfer) the list */
-extern BYTE cargo_action;	/* D:BEA0 the cargo screen mode / button action (0..5) */
+extern BYTE cargo_action;	/* D:BEA0 the cargo screen's mode (CA_*): which two inventories it lists */
+#define CA_CARGO	0		/* the ship's cargo */
+#define CA_BUY		1		/* the Trade Depot: buying (the depot), */
+#define CA_SELL		2		/* selling (the hold), */
+#define CA_ANALYZE	3		/* analysing an artifact */
+#define CA_DEBRIS	4		/* picking up the debris of an encounter */
+#define CA_GROUND	5		/* the terrain vehicle and the ground */
 extern BYTE cargo_dlgmode;	/* D:1057 message goes into a dialog panel instead of the bottom line */
 /* the two list panes of the cargo / trade screen; index 2 is the highlighted row's private copy (pane 2) */
 extern WORD *cargo_first[];	/* D:9290 [list] first record of list 0 / 1 */

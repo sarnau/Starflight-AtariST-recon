@@ -58,7 +58,7 @@ struct acreobj *o;
 BYTE creature_obj_mode_zero(o)
 struct acreobj *o;
 {
-	return (o->ao_mode == 0);
+	return (o->ao_mode == MOVE_WALK);
 }
 
 WORD creature_obj_collectable(o)
@@ -163,7 +163,7 @@ struct acreobj *o;
 struct species *s;
 {
 	o->ao_hp = s->sp_hit_points;
-	o->ao_mode = 0;
+	o->ao_mode = MOVE_WALK;
 	o->ao_w4 = s->sp_volume;
 	o->ao_mood = s->sp_aggression;
 	o->ao_flags = 0;

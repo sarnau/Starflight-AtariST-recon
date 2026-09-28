@@ -82,7 +82,10 @@ extern struct commrec *comm_alien;	/* D:C36C the alien's race record */
 extern WORD attitude;		/* D:C370 attitude 0..100 */
 extern WORD player_word, alien_word;	/* D:D3A0, D:D3A2 current topic of the two sides */
 extern WORD comm_player_spoke;		/* D:D3A6 the player has said something (not only hailed) */
-extern WORD comm_phase;		/* D:D3AA 0 none, 1 hailed (the player is being addressed), 2 alien contact */
+extern WORD comm_phase;		/* D:D3AA the stage of the contact (PH_*) */
+#define PH_NONE		0
+#define PH_HAILED	1		/* the player is being addressed */
+#define PH_CONTACT	2		/* the alien has spoken */
 extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed with ph_enc_mask */
 extern WORD comm_talk_pct;		/* D:D3AE the alien's chance in percent to speak on a tick (strength * numer / denom) */
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */

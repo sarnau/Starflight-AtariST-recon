@@ -65,6 +65,10 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define OBJ_BIODATA	8		/* cargo only: bio data */
 #define OBJ_SPECIMEN	9
 
+#define MOVE_WALK	0		/* ao_mode: a creature walking (stuck when in water), */
+#define MOVE_FLY	1		/* flying (two steps a move), */
+#define MOVE_FLOAT	2		/* floating */
+
 struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, message, ruin, creature ...), from the
 				   resident acre lists (game_0834c, game_084c4 / 08506 / 08520) */
 	UBYTE ao_type;		/* +00 1 mineral, 2 item, 3 message, 4 special, 5 ruin, 6 creature, 8 / 9 cargo records */
@@ -74,7 +78,7 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 	WORD ao_w4;		/* +04 quantity / creature energy */
 	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */
-	BYTE ao_mode;		/* +08 creature mode 0 idle, 1 chase, 2 flee */
+	BYTE ao_mode;		/* +08 a creature's movement (MOVE_*) */
 	BYTE ao_stamina;	/* +09 */
 	UBYTE ao_mood;		/* +0A */
 	UBYTE ao_flags;		/* +0B bit0 attacking, bit2 edge, bit4 busy, bit5 hit, bit6 aware */

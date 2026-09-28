@@ -26,7 +26,7 @@ VOID cm_react()
 	if (!cm_weapon_warned && weapons_armed) {
 		comm_change_attitude(10);
 		cm_weapon_warned = -1;
-	} else if (comm_phase == 1 && !(player_mood & comm_postures_reacted) && player_mood) {
+	} else if (comm_phase == PH_HAILED && !(player_mood & comm_postures_reacted) && player_mood) {
 		comm_change_attitude(comm_posture_att_change());
 		comm_postures_reacted |= player_mood;
 	} else if (player_word == 13) {
@@ -53,19 +53,19 @@ VOID cm_choose()
 		if (!comm_get_ended()) {
 			switch (mood) {
 			case 2:
-				t = (comm_phase == 1) ? 0 : 1;
+				t = (comm_phase == PH_HAILED) ? 0 : 1;
 				break;
 			case 4:
-				t = (comm_phase == 1) ? 2 : 3;
+				t = (comm_phase == PH_HAILED) ? 2 : 3;
 				break;
 			case 8:
-				t = (comm_phase == 1) ? 4 : 5;
+				t = (comm_phase == PH_HAILED) ? 4 : 5;
 				break;
 			case 16:
 				comm_talk_pct = 0;
 				break;
 			case 1:
-				t = (comm_phase == 1) ? 6 : 7;
+				t = (comm_phase == PH_HAILED) ? 6 : 7;
 				break;
 			}
 		} else {

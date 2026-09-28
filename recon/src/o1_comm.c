@@ -47,12 +47,12 @@ BYTE comm_get_ended()
 
 BYTE comm_link_active()
 {
-	return (comm_alien_lines || comm_phase == 2) && (comm_player_spoke || comm_phase == 1) && !comm_ended;
+	return (comm_alien_lines || comm_phase == PH_CONTACT) && (comm_player_spoke || comm_phase == PH_HAILED) && !comm_ended;
 }
 
 BYTE comm_link_ended()
 {
-	return (comm_alien_lines || comm_phase == 2) && (comm_player_spoke || comm_phase == 1) && comm_ended;
+	return (comm_alien_lines || comm_phase == PH_CONTACT) && (comm_player_spoke || comm_phase == PH_HAILED) && comm_ended;
 }
 
 WORD comm_bridge_link_active()
@@ -278,8 +278,8 @@ WORD t;
 VOID comm_player_answer(a)
 WORD a;
 {
-	if (a == 0 || a == 1) {
-		comm_change_attitude(a == 0 ? comm_question_alt[1] : comm_question_alt[0]);
+	if (a == CMD_YES || a == CMD_NO) {
+		comm_change_attitude(a == CMD_YES ? comm_question_alt[1] : comm_question_alt[0]);
 		comm_print_yes_no(a);
 	} else {
 		comm_change_attitude((BYTE) mood * 2);
@@ -292,30 +292,30 @@ WORD choice;
 {
 	WORD r;
 
-	r = 8;
+	r = MENU_TALK;
 	switch (choice) {
-	case 0:
+	case CMD_STATEMENT:
 		if (player_mood == MOOD_NONE)
-			r = 9;
+			r = MENU_POSTURE;
 		else {
 			player_word = 13;
 			comm_player_say();
-			r = 8;
+			r = MENU_TALK;
 		}
 		break;
-	case 1:
+	case CMD_QUESTION:
 		if (cur_mood == MOOD_NONE)
-			r = 9;
+			r = MENU_POSTURE;
 		else
-			r = 10;
+			r = MENU_TOPICS;
 		break;
-	case 2:
-		r = 9;
+	case CMD_POSTURE:
+		r = MENU_POSTURE;
 		break;
-	case 3:
+	case CMD_TERMINATE:
 		comm_set_ended(-1);
 		comm_change_attitude((BYTE) mood * 2);
-		r = 0;
+		r = MENU_CREW;
 		break;
 	}
 	return r;
@@ -330,7 +330,7 @@ WORD choice;
 		if (choice >= 0)
 			tickbeep();
 		comm_select_player_side();
-		r = 11;
+		r = MENU_YESNO;
 	} else
 		r = comm_talk_menu_action(choice);
 	return r;
@@ -342,15 +342,15 @@ WORD comm_hail()
 
 	r = -1;
 	if (comm_ship_comm_ok()) {
-		if (comm_phase == 2 && enc_any_alien_alive())
+		if (comm_phase == PH_CONTACT && enc_any_alien_alive())
 			player_word = 2;
 		else {
 			tw_clear();
-			comm_phase = 1;
+			comm_phase = PH_HAILED;
 			player_word = 1;
 			comm_update_mood();
 		}
-		r = 9;
+		r = MENU_POSTURE;
 	} else
 		comm_set_ended(-1);
 	return r;
@@ -360,12 +360,12 @@ WORD comm_send_hail()
 {
 	WORD r;
 
-	r = 4;
+	r = MENU_COMM;
 	comm_player_say();
-	if (comm_phase == 2) {
+	if (comm_phase == PH_CONTACT) {
 		comm_statement_react = -1;
 		comm_unanswered_calls = 0;
-		r = 8;
+		r = MENU_TALK;
 	}
 	comm_end_if_comm_off();
 	return r;
@@ -410,7 +410,7 @@ WORD comm_distress_call()
 				comm_set_ended(-1);
 				comm_distress_rescued = -1;
 				in_nebula = 0;
-				r = 0;
+				r = MENU_CREW;
 			}
 		} else
 			tw_printf("There is no response.\n");
@@ -425,7 +425,7 @@ WORD comm_end()
 {
 	comm_set_ended(-1);
 	tw_redraw_buffer();
-	return 0;
+	return MENU_CREW;
 }
 
 BYTE comm_no_alien_contact()
@@ -434,9 +434,9 @@ BYTE comm_no_alien_contact()
 
 	if (!comm_alien_ships) {
 		comm_alien_lines = 0;
-		comm_phase = 0;
+		comm_phase = PH_NONE;
 	}
-	r = comm_phase != 2;
+	r = comm_phase != PH_CONTACT;
 	return r;
 }
 
@@ -472,8 +472,8 @@ WORD *psub;
 	r = -1;
 	if (comm_link_ended()) {
 		*psub = -1;
-		if (kclass && kclass != 4)
-			return 0;
+		if (kclass && kclass != MENU_COMM)
+			return MENU_CREW;
 		return -1;
 	}
 	oldc364 = comm_unanswered_calls;
@@ -489,17 +489,17 @@ WORD *psub;
 		}
 	}
 	switch (kclass) {
-	case 4:
+	case MENU_COMM:
 		switch (sub) {
-		case 0:
+		case CMD_HAIL:
 			r = comm_hail();
-			comm_just_hailed = r == 9;
+			comm_just_hailed = r == MENU_POSTURE;
 			break;
-		case 1:
+		case CMD_DISTRESS:
 			r = comm_distress_call();
 			break;
 		case 2:
-			r = 0;
+			r = MENU_CREW;
 			break;
 		case -1:
 			break;
@@ -510,16 +510,16 @@ WORD *psub;
 			comm_end_if_comm_off();
 		else if (!oldc364 && comm_unanswered_calls) {
 			if (comm_link_active())
-				r = 8;
+				r = MENU_TALK;
 			else
-				r = 4;
+				r = MENU_COMM;
 			kclass = -1;
 		} else if (comm_link_active()) {
 			comm_end_if_comm_off();
-			r = 8;
+			r = MENU_TALK;
 		}
 		break;
-	case 9:
+	case MENU_POSTURE:
 		if (sub >= 0) {
 			comm_awaiting_statement = 0;
 			player_mood = sub_mood[sub];
@@ -527,40 +527,40 @@ WORD *psub;
 				r = comm_send_hail();
 				comm_just_hailed = 0;
 			} else
-				r = comm_link_active() ? 8 : 4;
+				r = comm_link_active() ? MENU_TALK : MENU_COMM;
 		}
 		break;
-	case 8:
+	case MENU_TALK:
 		if (sub < 0 && !comm_state) {
 			comm_script_poll(sub);
 			comm_awaiting_answer = comm_state == CS_WAIT;
 		}
 		r = comm_talk_menu_select(sub);
 		break;
-	case 10:
+	case MENU_TOPICS:
 		if (comm_awaiting_answer) {
 			if (sub >= 0)
 				tickbeep();
 			comm_select_player_side();
-			r = 11;
+			r = MENU_YESNO;
 		} else if (sub >= 0) {
 			comm_player_topic(sub);
-			r = 8;
+			r = MENU_TALK;
 		}
 		break;
-	case 11:
+	case MENU_YESNO:
 		if (sub >= 0) {
 			if (comm_state == CS_WAIT) {
 				comm_script_poll(sub);
 				if (comm_state == CS_WAIT) {
 					comm_awaiting_answer = -1;
-					r = 11;
+					r = MENU_YESNO;
 					break;
 				}
-				r = 8;
+				r = MENU_TALK;
 			} else {
 				comm_player_answer(sub);
-				r = 8;
+				r = MENU_TALK;
 			}
 			comm_unanswered_calls = 0;
 			comm_awaiting_answer = 0;
@@ -568,17 +568,17 @@ WORD *psub;
 		} else if (comm_reply_deadline < timer_fires(-1) && comm_unanswered_calls >= 3) {
 			comm_change_attitude((BYTE) mood * 2);
 			comm_awaiting_answer = 0;
-			r = 8;
+			r = MENU_TALK;
 			comm_awaiting_statement = 0;
 		}
 		break;
 	default:
 		if (comm_link_active())
-			r = 8;
+			r = MENU_TALK;
 	}
 	if (comm_link_ended())
 		r = comm_end();
-	if (r == 9)
+	if (r == MENU_POSTURE)
 		comm_awaiting_statement = -1;
 	if (kclass == r)
 		r = -1;
@@ -652,7 +652,7 @@ WORD comm_init_player()
 	comm_subjects_closed = comm_postures_reacted = comm_player_fired = 0;
 	comm_asked_topic = 0;
 	player_word = 0;
-	comm_phase = 0;
+	comm_phase = PH_NONE;
 	player_mood = MOOD_NONE;
 	strcpy(comm_captain_name, game_state_ptr(capt_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < 6; i++)
@@ -838,7 +838,7 @@ VOID comm_reset_state()
 	comm_talk_pct = 0;
 	comm_alien_lines = 0;
 	comm_player_spoke = 0;
-	comm_phase = 0;
+	comm_phase = PH_NONE;
 	bridge_menu_item_pair(&menu_comm, 0, 0, -1);
 	dlgdraw();
 	comm_state = CS_START;
@@ -850,7 +850,7 @@ VOID comm_reset_session()
 	comm_talk_pct = 0;
 	comm_alien_lines = 0;
 	comm_player_spoke = 0;
-	comm_phase = 0;
+	comm_phase = PH_NONE;
 	bridge_menu_item_pair(&menu_comm, 0, 1, -1);
 	comm_state = CS_START;
 }

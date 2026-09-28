@@ -279,7 +279,7 @@ WORD acre, y, x;
 
 	planet_add_object(acre, y, x, OBJ_ARTIFACT, ART_TV_DEBRIS, 2000, 0);
 	gs_tv_lost = -1;
-	cargo_select(2);
+	cargo_select(INV_TV);
 	while (cargo_has_more()) {
 		what = cargo_cur_type();
 		id = cargo_cur_item();

@@ -96,7 +96,7 @@ WORD n;
 	if (fuel_tenths > 10) {
 		units = fuel_tenths / 10;
 		fuel_tenths = fuel_tenths % 10;
-		cargo_select(0);
+		cargo_select(INV_HOLD);
 		if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) >= units)
 			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -units);
 		else if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM))

@@ -51,7 +51,7 @@ BYTE v;
 
 WORD cargo_tv_percent_full()
 {
-	return (cargo_used_volume(2) * 2 + 5) / 10;
+	return (cargo_used_volume(INV_TV) * 2 + 5) / 10;
 }
 
 VOID cargo_tv_print_percent_full()
@@ -491,7 +491,7 @@ VOID trade_sync_depot_stock()
 	BYTE i, item;
 	WORD vol;
 
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	for (i = 0; i <= 5; i++) {
 		switch (i) {
 		case 0:
@@ -513,12 +513,12 @@ VOID trade_sync_depot_stock()
 			item = 19;
 			break;
 		}
-		cargo_select(0);
+		cargo_select(INV_HOLD);
 		if (cargo_find(OBJ_MINERAL, item + 1))
 			vol = cargo_cur_volume();
 		else
 			vol = 0;
-		cargo_select(1);
+		cargo_select(INV_DEPOT);
 		if (cargo_find(OBJ_MINERAL, item + 1))
 			cargo_remove_cur();
 		cargo_add(OBJ_MINERAL, item + 1, vol);
@@ -530,29 +530,29 @@ BYTE mode;
 {
 	cargo_action = mode;
 	switch (cargo_action) {
-	case 0:
-		cargo_listinv[0] = 0;
-		cargo_listinv[1] = 0;
+	case CA_CARGO:
+		cargo_listinv[0] = INV_HOLD;
+		cargo_listinv[1] = INV_HOLD;
 		break;
-	case 1:
-		cargo_listinv[0] = 1;
-		cargo_listinv[1] = 1;
+	case CA_BUY:
+		cargo_listinv[0] = INV_DEPOT;
+		cargo_listinv[1] = INV_DEPOT;
 		break;
-	case 2:
-		cargo_listinv[0] = 0;
-		cargo_listinv[1] = 0;
+	case CA_SELL:
+		cargo_listinv[0] = INV_HOLD;
+		cargo_listinv[1] = INV_HOLD;
 		break;
-	case 3:
-		cargo_listinv[0] = 0;
-		cargo_listinv[1] = 1;
+	case CA_ANALYZE:
+		cargo_listinv[0] = INV_HOLD;
+		cargo_listinv[1] = INV_DEPOT;
 		break;
-	case 4:
-		cargo_listinv[1] = 0;
-		cargo_listinv[0] = 2;
+	case CA_DEBRIS:
+		cargo_listinv[1] = INV_HOLD;
+		cargo_listinv[0] = INV_TV;
 		break;
-	case 5:
-		cargo_listinv[1] = 2;
-		cargo_listinv[0] = 3;
+	case CA_GROUND:
+		cargo_listinv[1] = INV_TV;
+		cargo_listinv[0] = INV_GROUND;
 		break;
 	}
 	cargo_scroll = 0;
@@ -717,7 +717,7 @@ VOID cargo_ui_draw_buttons()
 		DLItem(6, DA_KEY, 'r');
 		break;
 	}
-	if (cargo_action == 4 || cargo_action == 5) {
+	if (cargo_action == CA_DEBRIS || cargo_action == CA_GROUND) {
 		if (!cargo_panelist[2]) {
 			DLItem(5, DA_TEXT, "Take");
 			DLItem(5, DA_KEY, 't');
@@ -809,18 +809,18 @@ BYTE dbl;
 		cargo_ui_draw_buttons();
 	if (dbl && oldrow == cargo_hilrow) {
 		switch (cargo_action) {
-		case 0:
-		case 4:
-		case 5:
+		case CA_CARGO:
+		case CA_DEBRIS:
+		case CA_GROUND:
 			cargo_ui_action();
 			break;
-		case 1:
+		case CA_BUY:
 			trade_buy();
 			break;
-		case 2:
+		case CA_SELL:
 			trade_sell();
 			break;
-		case 3:
+		case CA_ANALYZE:
 			trade_scan_artifact();
 			break;
 		}
@@ -834,9 +834,9 @@ BYTE cargo_tv_has_biodata()
 
 	cargo_get_cursor(&save);
 	item = cargo_cur_item();
-	cargo_select(2);
+	cargo_select(INV_TV);
 	found = cargo_find(OBJ_BIODATA, item);
-	cargo_select(3);
+	cargo_select(INV_GROUND);
 	cargo_set_cursor(save);
 	return found;
 }
@@ -848,9 +848,9 @@ BYTE cargo_tv_has_specimen()
 
 	cargo_get_cursor(&save);
 	item = cargo_cur_item();
-	cargo_select(2);
+	cargo_select(INV_TV);
 	found = cargo_find(OBJ_SPECIMEN, item);
-	cargo_select(3);
+	cargo_select(INV_GROUND);
 	cargo_set_cursor(save);
 	return found;
 }
@@ -1153,7 +1153,7 @@ VOID cargo_xfer_to_inv2()
 		cargo_remove_cur();
 		return;
 	case OBJ_SPECIMEN:
-		cargo_move_record(0, 2, type, item);
+		cargo_move_record(INV_HOLD, INV_TV, type, item);
 		return;
 	case OBJ_MINERAL:
 		vol = cargo_prompt_volume(-1, -1);
@@ -1163,7 +1163,7 @@ VOID cargo_xfer_to_inv2()
 		vol = cargo_cur_volume();
 		cargo_remove_cur();
 	}
-	cargo_select(2);
+	cargo_select(INV_TV);
 	cargo_add(type, item, vol);
 }
 
@@ -1180,7 +1180,7 @@ VOID cargo_xfer_to_ship_hold()
 			cargo_msg_no_room_hold(0);
 			return;
 		}
-		cargo_move_record(2, 0, type, item);
+		cargo_move_record(INV_TV, INV_HOLD, type, item);
 		return;
 	case OBJ_MINERAL:
 		vol = cargo_cur_volume();
@@ -1198,7 +1198,7 @@ VOID cargo_xfer_to_ship_hold()
 		}
 		cargo_remove_cur();
 	}
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	cargo_add(type, item, vol);
 }
 
@@ -1220,7 +1220,7 @@ VOID cargo_xfer_drop_surface()
 	case OBJ_SPECIMEN:
 		shape = cargo_cur_shape();
 		value = cargo_cur_value();
-		cargo_move_record(2, 3, type, item);
+		cargo_move_record(INV_TV, INV_GROUND, type, item);
 		planet_add_object(box, x, y, type, item, vol, value);
 		return;
 	case OBJ_MINERAL:
@@ -1233,7 +1233,7 @@ VOID cargo_xfer_drop_surface()
 		vol = cargo_cur_volume();
 		cargo_remove_cur();
 	}
-	cargo_select(3);
+	cargo_select(INV_GROUND);
 	cargo_add(type, item, vol);
 	planet_add_object(box, x, y, type, item, vol, 0);
 }
@@ -1269,7 +1269,7 @@ WORD cargo_xfer_take_surface()
 			cargo_msg_no_room_hold(-1);
 			return 0;
 		}
-		cargo_move_record(3, 2, OBJ_SPECIMEN, item);
+		cargo_move_record(INV_GROUND, INV_TV, OBJ_SPECIMEN, item);
 		planet_del_object(box, x, y, type, item, vol);
 		return 0;
 	case OBJ_MINERAL:
@@ -1298,7 +1298,7 @@ WORD cargo_xfer_take_surface()
 		cargo_remove_cur();
 	}
 	planet_del_object(box, x, y, type, item, vol);
-	cargo_select(2);
+	cargo_select(INV_TV);
 	cargo_add(type, item, type == OBJ_MESSAGE ? game_time : vol);
 	return vol;
 }
@@ -1309,12 +1309,12 @@ VOID cargo_ui_action()
 		return;
 	cargo_ui_select_pane(2);
 	switch (cargo_action) {
-	case 0:
+	case CA_CARGO:
 		cargo_ui_drop_item();
 		if (bridge_panel_is_status())
 			bridge_draw_status_values();
 		break;
-	case 4:
+	case CA_DEBRIS:
 		if (cargo_to_tv)
 			cargo_xfer_to_inv2();
 		else
@@ -1322,7 +1322,7 @@ VOID cargo_ui_action()
 		if (bridge_panel_is_status())
 			bridge_draw_status_values();
 		break;
-	case 5:
+	case CA_GROUND:
 		if (cargo_to_tv)
 			cargo_xfer_drop_surface();
 		else

@@ -118,7 +118,7 @@ extern struct zlife *creature_class_ptr();
 extern struct zenv *creature_class_aux_ptr();
 /* o2_ai_pred.c */
 extern VOID creature_obj_clear_busy();
-extern BYTE creature_obj_is_idle(), creature_mood_high(), creature_adjacent_to_tv(), creature_has_hp();
+extern BYTE creature_obj_walks(), creature_mood_high(), creature_adjacent_to_tv(), creature_has_hp();
 /* o2_cg_body.c */
 extern BYTE niche_test();
 /* o2_desc_words.c */

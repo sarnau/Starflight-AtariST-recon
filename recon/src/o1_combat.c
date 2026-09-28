@@ -961,7 +961,7 @@ VOID combat_player_fire()
 	r = -1;
 	mis = gs_missile && !miss_off;
 	las = laser_class && !laser_off;
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 		if (weapons_armed) {
 			if (laser_flag)

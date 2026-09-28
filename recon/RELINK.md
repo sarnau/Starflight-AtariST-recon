@@ -630,6 +630,19 @@ three thresholds: `MOOD_FRIENDLY` (below all), `MOOD_NEUTRAL` (shields up), `MOO
 are the same bits (`sub_mood[]`), `MOOD_NONE` before one is chosen. About 110 values in 20 files; every module's assembly
 identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Cargo inventories, the Bridge's menus and conversation commands, contact phases, creature movement (done).** `cargo.h` names
+the four inventories `cargo_select()` works on: `INV_HOLD`, `INV_DEPOT`, `INV_TV` (in space the debris of an encounter),
+`INV_GROUND` (what lies under the terrain vehicle), and the cargo screen's modes `CA_*` (the two inventories it lists).
+`bridge.h` names the command menus `MENU_*` (`bridge_set_menu()`, `cur_menu`); a conversation command is the menu it came
+from and its entry, `(comm_kind, comm_arg)` = `(MENU_TALK, CMD_QUESTION)`, and `comm_poll()` answers with the menu to show
+next. `comm.h` names `comm_phase` (`PH_NONE` / `PH_HAILED` / `PH_CONTACT`). A creature's `ao_mode` is how it moves, not
+what it does: 0 walks (stuck in water), 1 flies (two steps a move), 2 floats -- `o2_desc_species.c` prints " flying" /
+" floating" for 1 and 2, and the surface icons 17 / 18 are a flying and a floating creature. The draft's comment said
+"idle, chase, flee"; `MOVE_WALK` / `MOVE_FLY` / `MOVE_FLOAT`, the icons `IC_FLYING` / `IC_FLOATING` (were IC_CHASE /
+IC_FLEE), and `creature_set_walking` / `_flying` / `_floating`, `creature_obj_walks` (were creature_set_mode0..2,
+creature_obj_is_idle). Every module's assembly identical (the renamed functions with `--as`); relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

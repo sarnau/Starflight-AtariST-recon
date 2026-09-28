@@ -10,7 +10,7 @@
  *   O2:08F8A  creature_species_count_get   O2:08F96 tv_shot_fired_get   O2:08FA4 tv_shot_fired_clear
  *   O2:08FB0  tv_set_target_cell           O2:08FC4 tv_set_shot_flags
  *   O2:08FE4  creature_obj_set_busy / O2:08FFA creature_obj_clear_busy   (flag bit 4)
- *   O2:09018  creature_set_mode1 / 09038 mode2 / 09058 mode0   set the mode and redraw the cell (ov2_0f316)
+ *   O2:09018  creature_set_flying / 09038 mode2 / 09058 mode0   set the mode and redraw the cell (ov2_0f316)
  *   O2:09076  creature_kill                "You have killed the creature."
  *   O2:090D0..09630  the predicates (is_idle, within3_of_tv, tv_shot_is_laser/stunner, dumb/smart, mood levels, hit_by_*,
  *                    at_target, adjacent_to_tv, near_tv, notices_tv, niche bits, flag bits, has_hp/stamina, can_fly/float,
@@ -68,21 +68,21 @@ VOID creature_obj_clear_busy()
 	curobj->ao_flags = curobj->ao_flags & 0xef;
 }
 
-VOID creature_set_mode1()
+VOID creature_set_flying()
 {
-	curobj->ao_mode = 1;
+	curobj->ao_mode = MOVE_FLY;
 	planet_redraw_cell_at(crc, crr);
 }
 
-VOID creature_set_mode2()
+VOID creature_set_floating()
 {
-	curobj->ao_mode = 2;
+	curobj->ao_mode = MOVE_FLOAT;
 	planet_redraw_cell_at(crc, crr);
 }
 
-VOID creature_set_mode0()
+VOID creature_set_walking()
 {
-	curobj->ao_mode = 0;
+	curobj->ao_mode = MOVE_WALK;
 	planet_redraw_cell_at(crc, crr);
 }
 
@@ -91,14 +91,14 @@ VOID creature_kill()
 	creature_obj_clear_busy();
 	curobj->ao_hp = 0;
 	curobj->ao_stamina = 0;
-	curobj->ao_mode = 0;
+	curobj->ao_mode = MOVE_WALK;
 	tw_printf("You have killed the creature.\n");
 	planet_redraw_cell_at(crc, crr);
 }
 
-BYTE creature_obj_is_idle()
+BYTE creature_obj_walks()
 {
-	return (curobj->ao_mode == 0);
+	return (curobj->ao_mode == MOVE_WALK);
 }
 
 BYTE creature_within3_of_tv()
@@ -203,7 +203,7 @@ BYTE creature_adjacent_to_tv()
 
 BYTE creature_near_tv()
 {
-	if (creature_obj_is_idle())
+	if (creature_obj_walks())
 		return (abs(tvr - crr) <= 5 && abs(tvc - crc) <= 5);
 	return (abs(tvr - crr) <= 8 && abs(tvc - crc) <= 8);
 }

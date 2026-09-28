@@ -16,6 +16,7 @@
 #include "comm.h"
 #include "gs.h"
 #include "sys.h"
+#include "bridge.h"
 
 extern UBYTE comm_race;			/* D:C366 */
 
@@ -40,12 +41,12 @@ WORD ans;
 	if (ans < 0)
 		r = timer_fires(-1) > comm_reply_deadline ? REPLY_TIMEOUT : REPLY_NONE;
 	else {
-		r = ans == 0 ? REPLY_YES : REPLY_NO;
-		if (ans >= 2) {
+		r = ans == CMD_YES ? REPLY_YES : REPLY_NO;
+		if (ans >= CMD_ANSWER_TERMINATE) {
 			comm_set_ended(-1);
 			comm_state = CS_DONE;
 		} else {
-			comm_change_attitude(ans == 0 ? reply_no : reply_yes);
+			comm_change_attitude(ans == CMD_YES ? reply_no : reply_yes);
 			comm_print_yes_no(ans);
 		}
 	}

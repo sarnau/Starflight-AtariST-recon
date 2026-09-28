@@ -457,7 +457,7 @@ WORD gate;
 	WORD n;
 
 	n = gsdata[crew_nav + CREW_NAVIGATION];
-	cargo_select(0);
+	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RING_DEVICE) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
 	else if (n > 0x96)

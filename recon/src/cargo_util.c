@@ -22,7 +22,7 @@ extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
 WORD cargo_free_space()
 {
-	return (gs_pods * 500 + 500 - cargo_used_volume(0));
+	return (gs_pods * 500 + 500 - cargo_used_volume(INV_HOLD));
 }
 
 BYTE txt_is_vowel(c)

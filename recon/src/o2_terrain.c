@@ -1353,16 +1353,16 @@ VOID minerals_autopickup_run()
 		if (v = minerals_pickup_at_cell(tv_x, tv_y)) {
 			pickup_busy = -1;
 			tw_printf("Autopickup:\n");
-			cargo_select(3);
+			cargo_select(INV_GROUND);
 			do {
 				v = cargo_cur_item();
 				qty = cargo_xfer_take_surface();
-				cargo_select(3);
+				cargo_select(INV_GROUND);
 				tw_printf("  %d.%d cubic meters of %s.\n", qty / 10, qty % 10, mineral_name(v));
 			} while (cargo_has_more() && cargo_free_tv() > 0 &&
 			    cargo_free_ship_hold() + cargo_free_tv() - 500 > 0);
 			cargo_tv_print_percent_full();
-			cargo_select(3);
+			cargo_select(INV_GROUND);
 			while (cargo_has_more())
 				cargo_remove_cur();
 			pickup_busy = 0;

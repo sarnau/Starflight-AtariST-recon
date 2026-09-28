@@ -79,5 +79,5 @@ VOID combat_acquire_target()
 
 WORD combat_aim_error_fine()
 {
-	return rand(250 - gsdata[crew_nav + 0x32]) / 50 * (rand(2) ? -1 : 1);
+	return rand(250 - gsdata[crew_nav + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
 }

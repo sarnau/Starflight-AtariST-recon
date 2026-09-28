@@ -196,13 +196,13 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	dmg = max(5, dmg);
 	*pdmg -= dmg;
-	for (i = 0; gsdata[i * 0x16 + 0x22]; i++) {
+	for (i = 0; gsdata[i * CR_SIZE + CREW_NAME]; i++) {
 		if (rand(100) < 0x45) {
 			n = i * 0x16 + 0x36;
 			wound = dmg / max(1, crew_race_stat(i * 0x16, 7));
 			wound = max(5, wound);
 			if (gsdata[n] <= wound) {
-				tw_printf("%s is dead!\n", game_state_ptr(i * 0x16 + 0x22));
+				tw_printf("%s is dead!\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
 				gsdata[n] = 0;
 				if (crew_fill_vacant_posts()) {
 					tw_printf("\nCREW DECEASED!!\n");
@@ -214,7 +214,7 @@ WORD *pdmg;
 			} else {
 				gsdata[n] = gsdata[n] - wound;
 				tw_reset_line_count();
-				tw_printf("%s is wounded\n", game_state_ptr(i * 0x16 + 0x22));
+				tw_printf("%s is wounded\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
 			}
 		}
 	}

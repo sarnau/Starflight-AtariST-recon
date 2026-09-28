@@ -90,7 +90,7 @@ VOID trade_buy()
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	price = (UWORD) cargo_cur_value();
-	funds = game_state_get_long(0x1e);
+	funds = game_state_get_long(GS_CREDITS);
 	if (funds <= 0)
 		return;
 	if (type == 1) {
@@ -118,7 +118,7 @@ VOID trade_buy()
 	}
 	cargo_select(0);
 	cargo_add(type, item, vol);
-	game_state_set_long(0x1e, game_state_get_long(0x1e) - price);
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - price);
 	cargo_ui_redraw();
 }
 
@@ -133,7 +133,7 @@ VOID trade_sell()
 	cargo_ui_select_pane(2);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
-	if (type == 2 && !game_state_bit_test(0x55b, cargo_cur_item())) {
+	if (type == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
 		fillrec(0x2708, 0x1f44, 0x270d, 0x270c, 1);
 		prntat(0x2709, 0x1f44, -2, "Artifact must be analyzed before sale.");
 		kbwait();
@@ -159,7 +159,7 @@ VOID trade_sell()
 			cargo_add(type, item);
 		}
 	}
-	game_state_set_long(0x1e, game_state_get_long(0x1e) + price);
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + price);
 	cargo_ui_redraw();
 }
 
@@ -168,7 +168,7 @@ VOID trade_scan_artifact()
 	if (cargo_active != 2)
 		return;
 	cargo_ui_select_pane(2);
-	if (game_state_bit_test(0x55b, cargo_cur_item())) {
+	if (game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
 		cargo_ui_read_item();
 		return;
 	}
@@ -177,12 +177,12 @@ VOID trade_scan_artifact()
 		return;
 	}
 	fillrec(0x2708, 0x1f44, 0x270d, 0x2704, 1);
-	if (game_state_get_long(0x1e) < 500) {
+	if (game_state_get_long(GS_CREDITS) < 500) {
 		trade_msg_insufficient_funds();
 		return;
 	}
-	game_state_bit_set(0x55b, cargo_cur_item());
-	game_state_set_long(0x1e, game_state_get_long(0x1e) - 500);
+	game_state_bit_set(GS_ANALYSED, cargo_cur_item());
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 500);
 	cargo_ui_read_item();
 }
 

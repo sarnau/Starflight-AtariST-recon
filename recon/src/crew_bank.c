@@ -27,8 +27,8 @@ WORD idx;
 	WORD i, off;
 
 	off = idx * 22;
-	memmove_src2dest(gsdata + 0x38 + off, gsdata + 0x22 + off, (25 - idx - 1) * 22);
-	memset(gsdata + 0x232, 22, 0);
+	memmove_src2dest(gsdata + (GS_CREW + CR_SIZE) + off, gsdata + GS_CREW + off, (NCREW - idx - 1) * CR_SIZE);
+	memset(gsdata + (GS_CREW + (NCREW - 1) * CR_SIZE), CR_SIZE, 0);
 	for (i = 0x248; i <= 0x252; i += 2) {
 		if (*(WORD *) (gsdata + i) == off)
 			game_state_set_word(i, -1);
@@ -42,14 +42,14 @@ VOID bank_apply_interest()
 	LONG amount;
 
 	if (game_time > bank_date) {
-		amount = game_state_get_long(0x1e) * 12;
+		amount = game_state_get_long(GS_CREDITS) * 12;
 		amount /= 100;
 		amount *= (LONG) (game_time - bank_date);
 		amount /= 300;
 		if (amount > 0) {
 			bank_log_transaction(5, amount);
-			game_state_set_word(0x562, game_time);
-			game_state_set_long(0x1e, game_state_get_long(0x1e) + amount);
+			game_state_set_word(GS_BANKDATE, game_time);
+			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + amount);
 		}
 	}
 }
@@ -65,11 +65,11 @@ LONG amount;
 	if (type != 5)
 		bank_apply_interest();
 	if (bank_count >= 9)
-		memmove_src2dest(gsdata + 0x25c, gsdata + 0x254, 0x40);
+		memmove_src2dest(gsdata + (GS_TRANS + TR_SIZE), gsdata + GS_TRANS, (NTRANS - 1) * TR_SIZE);
 	else
-		game_state_byte_add(0x29c, 1);
+		game_state_byte_add(GS_NTRANS, 1);
 	off = (bank_count - 1) << 3;
-	gsdata[off + 0x254] = type;
-	game_state_set_word(off + 0x256, game_time);
-	game_state_set_long(off + 0x258, amount);
+	gsdata[off + GS_TRANS] = type;
+	game_state_set_word(off + (GS_TRANS + TR_DATE), game_time);
+	game_state_set_long(off + (GS_TRANS + TR_AMOUNT), amount);
 }

@@ -31,12 +31,12 @@ BYTE t;
 
 WORD crew_sci_skill_high()
 {
-	return gsdata[capt_slot[1] + 0x31] > 150;
+	return gsdata[capt_slot[POST_SCIENCE] + CREW_SCIENCE] > 150;
 }
 
 BYTE crew_sci_skill_roll()
 {
-	return gsdata[capt_slot[1] + 0x31] > rand(200);
+	return gsdata[capt_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200);
 }
 
 VOID bridge_cmd_sensors()

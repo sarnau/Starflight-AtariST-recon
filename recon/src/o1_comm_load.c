@@ -37,7 +37,7 @@ WORD comm_load_alien()
 	comm_alien_lines = 0;
 	comm_talk_pct = comm_alien->cr_str;
 	attitude = comm_alien->cr_attitude;
-	tmp = gsdata[enc_get_race() + 0x11f1];
+	tmp = gsdata[enc_get_race() + GS_ATTITUDE];
 	if (tmp & 0x80)
 		tmp -= 0x100;
 	comm_change_attitude(tmp);
@@ -73,10 +73,10 @@ WORD comm_init_player()
 	player_word = 0;
 	comm_phase = 0;
 	player_mood = 0;
-	strcpy(comm_captain_name, game_state_ptr(capt_slot[0] + 0x22));
+	strcpy(comm_captain_name, game_state_ptr(capt_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < 6; i++)
-		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + 0x248] + 0x37];
-	strcpy(comm_ship_name, game_state_ptr(0x10));
+		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + GS_POSTS] + CREW_RACE];
+	strcpy(comm_ship_name, game_state_ptr(GS_SHIPNAME));
 	if (!(player_rec = comm_load_phrases(0x10, &commmem))) {
 		Error("initpcomm returning FALSE");
 		return 0;
@@ -90,8 +90,8 @@ VOID comm_calc_translate_skill()
 {
 	WORD r, b;
 
-	comm_translate_skill = gsdata[comm_officer_slot + 0x34];
-	comm_officer_race = gsdata[comm_officer_slot + 0x37];
+	comm_translate_skill = gsdata[comm_officer_slot + CREW_COMMUNICATION];
+	comm_officer_race = gsdata[comm_officer_slot + CREW_RACE];
 	switch (comm_race_id) {
 	case 8:
 		r = 1;

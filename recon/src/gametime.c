@@ -189,7 +189,7 @@ WORD *py, *pm, *pd;
 VOID date_advance(n)
 WORD n;
 {
-	game_state_set_word(0x29e, game_time + n);
+	game_state_set_word(GS_GAMETIME, game_time + n);
 }
 
 WORD clock_tick(m)

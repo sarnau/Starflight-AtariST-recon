@@ -48,7 +48,7 @@ VOID game_victory_message()
 	abtwait();
 	Tfree(4);
 	game_won = -1;
-	game_state_set_word(0xcf4, game_time);
+	game_state_set_word(GS_ENDDATE, game_time);
 	kbtime(20);
 	kbchk();
 	tw_clear();

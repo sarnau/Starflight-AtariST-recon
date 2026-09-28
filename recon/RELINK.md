@@ -455,6 +455,21 @@ only ever clears and tests the first long -- that is `when`, so it is the sequen
 Verified: every module's assembly identical; relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0
 mismatches; diagnostics unchanged.
 
+**The saved-game block's offsets named (done).** The code addressed the saved-game block (`gsdata`, D:A1CC) with 124 literal
+offsets and more computed ones (`gsdata[*(WORD *) &gsdata[i * 2 + 0x248] + 0x36]`). `gs.h` names the whole layout now: the block
+size, the regions (`GS_ARTIFACTS` .. `GS_ARTIFACTS_END`, the artifact-analysed bits `GS_ANALYSED`, the depot and hold cargo
+lists `GS_DEPOT` / `GS_HOLD`, `GS_OBLITERATED`, `GS_ENCOUNTERS`, the race attitudes `GS_ATTITUDE`, `GS_FLUXGATES`,
+`GS_PHRASE_USES`, `GS_NOTEPAD`, `GS_DEBT`, `GS_REPAIR` ...), the offsets of fields the accessors write (`GS_GAMETIME`,
+`GS_BANKDATE`, `GS_SITE_LON` ...), the posts (`POST_CAPTAIN` .. `POST_DOCTOR`), the crew record (`CR_NAME`, the five skills,
+`CR_VITALITY`, `CR_RACE`; `CREW_*` = `GS_CREW + CR_*` from a crew offset) and the bank ledger entry (`TR_TYPE`, `TR_DATE`,
+`TR_AMOUNT`). Every literal became its name: a macro expanding to the same constant (a parenthesised sum of constants is folded,
+tested), so the code is the same by construction. The bytes at +0x002..+0x00F are read through their globals (`gs_engine`,
+`gs_armor_cond` ...) and the navigator's / doctor's post words through `capt_slot[]` -- the same addresses, other symbols. The
+walker bytes had their names swapped: the concourse reads +0x002 as the first (y) coordinate, so it is `gs_walk_y`, +0x003
+`gs_walk_x` (read as `(UBYTE)`, as before). Left as numbers: values (0x7fff, the depot capacities, attitudes, skill limits) and
+the byte counts read from the data files. Verified: every module's code identical (the two `capt_slot` users reference that
+symbol now); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

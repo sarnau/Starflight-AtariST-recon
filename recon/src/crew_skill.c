@@ -23,15 +23,15 @@ UBYTE skill, station;
 {
 	switch (skill) {
 	case 1:
-		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x31];
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_SCIENCE];
 	case 2:
-		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x32];
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_NAVIGATION];
 	case 3:
-		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x33];
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_ENGINEERING];
 	case 4:
-		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x34];
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_COMMUNICATION];
 	case 5:
-		return gsdata[*(WORD *) &gsdata[station + 0x248] + 0x35];
+		return gsdata[*(WORD *) &gsdata[station + GS_POSTS] + CREW_MEDICINE];
 	default:
 		Error("Invalid skill in heal-ov.c");
 	}
@@ -50,7 +50,7 @@ BYTE *pstation;
 	found = 0;
 	*pstation = 0;
 	for (i = 0; i <= 5; i++) {
-		if (gsdata[*(WORD *) &gsdata[off + 0x248] + 0x36] > 0) {
+		if (gsdata[*(WORD *) &gsdata[off + GS_POSTS] + CREW_VITALITY] > 0) {
 			sk = crew_get_skill(skill, off);
 			if (sk >= best) {
 				found = -1;
@@ -68,15 +68,15 @@ BYTE a, b;
 {
 	tw_reset_line_count();
 	tw_printf("%s has been replaced by %s.\n",
-	    game_state_ptr(*(WORD *) &gsdata[a + 0x248] + 0x22),
-	    game_state_ptr(*(WORD *) &gsdata[b + 0x248] + 0x22));
+	    game_state_ptr(*(WORD *) &gsdata[a + GS_POSTS] + CREW_NAME),
+	    game_state_ptr(*(WORD *) &gsdata[b + GS_POSTS] + CREW_NAME));
 }
 
 VOID crew_replace_officer(a, b)
 BYTE a, b;
 {
 	crew_announce_replacement(a, b);
-	game_state_set_word(a + 0x248, *(WORD *) &gsdata[b + 0x248]);
+	game_state_set_word(a + GS_POSTS, *(WORD *) &gsdata[b + GS_POSTS]);
 	if (gs_sub == 5)
 		crew_draw_vitality_panel();
 }
@@ -89,7 +89,7 @@ BYTE crew_fill_vacant_posts()
 	flag = 0;
 	off = 2;
 	for (skill = 1; skill <= 5; skill++) {
-		if (gsdata[*(WORD *) &gsdata[off + 0x248] + 0x36] <= 0) {
+		if (gsdata[*(WORD *) &gsdata[off + GS_POSTS] + CREW_VITALITY] <= 0) {
 			if (crew_find_best(skill, &station))
 				crew_replace_officer(off, station);
 			else
@@ -97,7 +97,7 @@ BYTE crew_fill_vacant_posts()
 		}
 		off += 2;
 	}
-	if (gsdata[capt_slot[0] + 0x36] <= 0 && !flag)
+	if (gsdata[capt_slot[POST_CAPTAIN] + CREW_VITALITY] <= 0 && !flag)
 		crew_replace_officer(0, 2);
 	return flag;
 }

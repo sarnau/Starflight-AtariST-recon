@@ -76,7 +76,7 @@ WORD delta;
 	if (comm_race_id == 3) {
 		if (mood == 2) {
 			attitude = 1;
-			gsdata[enc_get_race() + 0x11f1] = 0xd1;
+			gsdata[enc_get_race() + GS_ATTITUDE] = 0xd1;
 			comm_time = timer_fires(-1);
 			comm_mechan_pacified = -1;
 		} else

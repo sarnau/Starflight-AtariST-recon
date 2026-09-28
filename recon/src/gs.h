@@ -15,8 +15,8 @@
 
 extern UBYTE gsdata[];			/* +0x000 D:A1CC the block; gsdata[0] is the main mode / resume target */
 extern UBYTE gs_sub;			/* +0x001 D:A1CD sub-screen: Starport screen 1..8, Bridge mode 2..10 */
-extern BYTE gs_walk_x;			/* +0x002 D:A1CE Starport walker x (the Bridge stores the encounter race here) */
-extern BYTE gs_walky;			/* +0x003 D:A1CF Starport walker y */
+extern BYTE gs_walk_y;			/* +0x002 D:A1CE Starport walker y, first coordinate (the Bridge stores the encounter race here) */
+extern BYTE gs_walk_x;			/* +0x003 D:A1CF Starport walker x */
 extern UBYTE gs_engine, eng_hp;		/* +0x004 D:A1D0 engine class (0 = none), +0x005 condition (percent) */
 extern UBYTE gs_shield, gs_shield_cond;	/* +0x006 shield class, +0x007 condition */
 extern UBYTE gs_armor, gs_armor_cond;	/* +0x008 armor (hull) class, +0x009 condition */
@@ -53,7 +53,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define CR_SIZE		0x16
 #define GS_POSTS	0x248		/* 6 WORDs: crew record offset per post (capt_slot[]) */
 #define GS_TRANS	0x254		/* bank ring: 9 x 8 bytes {type, pad, WORD date, LONG amount} */
-#define gs_ntrans	GSB(0x29c)	/* number of bank transactions in the ring */
+#define gs_ntrans	GSB(GS_NTRANS)	/* number of bank transactions in the ring */
 #define gs_msgnext	GSB(0x2a0)	/* Operations: record number of the next message */
 #define gs_msghigh	GSB(0x2a1)	/* Operations: highest message record shown so far */
 #define GS_ARMORPTS	0x566		/* WORD armor points (armor) */
@@ -62,6 +62,70 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define gs_sunstable	GSB(0xb75)	/* sun-stable event: pays 500,000 MU once */
 #define GS_EVAL		0xb76		/* 10 planet evaluation records (struct plog) */
 #define GS_EVALDONE	0xc8e		/* bit array: planets already evaluated */
+
+/* the rest of the block's layout, by offset */
+#define GS_SIZE		0x1c00		/* the whole block: the saved game */
+#define gs_mode		gsdata[0]	/* +0x000 main mode / resume target (0x7f: no game) */
+#define GS_ENGINE	0x004		/* the class / condition byte pairs: engine, shield, armor, missile, laser (gs_engine ..) */
+#define GS_PODS		0x00e		/* cargo pods (gs_pods) */
+#define NCREW		25		/* crew records at GS_CREW */
+#define GS_TRANS_END	(GS_TRANS + NTRANS * TR_SIZE)
+#define NTRANS		9		/* bank ledger entries at GS_TRANS */
+#define GS_NTRANS	0x29c		/* number of ledger entries (gs_ntrans) */
+#define GS_GAMETIME	0x29e		/* WORD game_time */
+#define GS_ARTIFACTS	0x2a2		/* the artifact placement table (artifax.dat; struct artrec, artifact.h) .. GS_ARTIFACTS_END */
+#define GS_ARTIFACTS_END 0x55a
+#define GS_ANALYSED	0x55b		/* bit array: artifact n analysed (may be sold) */
+#define GS_BANKDATE	0x562		/* WORD bank_date: day of the last interest payment */
+#define GS_DEPOT	0x56c		/* the Starport depot's cargo list (cargo_inv[1]): WORD capacity, used words, used volume, entries */
+#define GS_HOLD		0x5ec		/* the ship hold's cargo list (cargo_inv[0]), the same layout */
+#define GS_SYS_X	0xb5a		/* WORD ship position in the star system, kept while on a planet */
+#define GS_SYS_Y	0xb5c
+#define GS_OBLITERATED	0xb6c		/* 3 WORDs: galaxy position (x << 8 | y) of each obliterated planet, 0 = none */
+#define GS_OBLIT_ORBIT	0xb72		/* 3 bytes: its orbit */
+#define GS_ENDDATE	0xcf4		/* WORD enddate (0x7fff in a new game) */
+#define GS_ENCOUNTERS	0xcf6		/* the encounter instances (encntrs.dat; struct encinst) */
+#define GS_ATTITUDE	0x11f1		/* attitude byte per race, indexed by race 1.. */
+#define GS_FLUXGATES	0x1202		/* bit array: flux gate segments discovered */
+#define GS_PHRASE_USES	0x120a		/* WORD usage counter of each phrase alternative */
+#define GS_NOTEPAD	0x1612		/* the Bridge notepad: 28 lines of 39 bytes */
+#define GS_DEBT		0x1a56		/* LONG pending debt (the costs of a distress-call rescue) */
+#define GS_SITE_LON	0x1a5a		/* WORD site_lon */
+#define GS_SITE_LAT	0x1a5c		/* WORD site_lat */
+#define GS_REPAIR	0x1a64		/* per ship component 2 bytes: repair material item, amount still needed */
+
+/* the posts: index into capt_slot[] */
+#define POST_CAPTAIN	0
+#define POST_SCIENCE	1
+#define POST_NAVIGATOR	2
+#define POST_ENGINEER	3
+#define POST_COMM	4
+#define POST_DOCTOR	5
+
+/* a crew record (CR_SIZE bytes) */
+#define CR_NAME		0x00		/* 15 bytes */
+#define CR_SCIENCE	0x0f		/* the five skills */
+#define CR_NAVIGATION	0x10
+#define CR_ENGINEERING	0x11
+#define CR_COMMUNICATION 0x12
+#define CR_MEDICINE	0x13
+#define CR_VITALITY	0x14		/* 0 dead .. 100 */
+#define CR_RACE		0x15
+/* a crew field in the block from a crew offset (capt_slot[], the roster: record number * CR_SIZE) */
+#define CREW_NAME	(GS_CREW + CR_NAME)
+#define CREW_SCIENCE	(GS_CREW + CR_SCIENCE)
+#define CREW_NAVIGATION	(GS_CREW + CR_NAVIGATION)
+#define CREW_ENGINEERING (GS_CREW + CR_ENGINEERING)
+#define CREW_COMMUNICATION (GS_CREW + CR_COMMUNICATION)
+#define CREW_MEDICINE	(GS_CREW + CR_MEDICINE)
+#define CREW_VITALITY	(GS_CREW + CR_VITALITY)
+#define CREW_RACE	(GS_CREW + CR_RACE)
+
+/* a bank ledger entry (TR_SIZE bytes) */
+#define TR_SIZE		8
+#define TR_TYPE		0		/* BYTE kind */
+#define TR_DATE		2		/* WORD day */
+#define TR_AMOUNT	4		/* LONG amount */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* crew_bank.c */

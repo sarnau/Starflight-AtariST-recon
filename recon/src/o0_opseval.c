@@ -48,7 +48,7 @@ VOID ops_evaluations_report()
 	struct plog *rec;
 
 	fined = 0;
-	credits0 = game_state_get_long(0x1e);
+	credits0 = game_state_get_long(GS_CREDITS);
 	pages = 0;
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; pages < 10 && rec->pg_sy > 0; rec++) {
@@ -137,7 +137,7 @@ VOID ops_evaluations_report()
 		tw_printf("SUBJECT: Loss of Terrain Vehicle\n");
 		tw_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
 		tw_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
-		game_state_set_long(0x1e, game_state_get_long(0x1e) - 10000);
+		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 10000);
 		gs_tv_lost = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
@@ -168,7 +168,7 @@ VOID ops_evaluations_report()
 		tw_printf("Our token bonus of 500,000 MU will allow you to live in luxury here on Arth for many years ");
 		tw_printf("to come, although we\tsuspect that you may use it to further your explorations.\n");
 		tw_printf("Once again, thank you!\n");
-		game_state_set_long(0x1e, game_state_get_long(0x1e) + 500000L);
+		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + 500000L);
 		gs_sunstable = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
@@ -176,7 +176,7 @@ VOID ops_evaluations_report()
 	}
 	if (pages)
 		ops_pop_message_window();
-	bank_log_transaction(6, game_state_get_long(0x1e) - credits0);
+	bank_log_transaction(6, game_state_get_long(GS_CREDITS) - credits0);
 	if (fined)
 		gs_warned = 1;
 	sndstop();

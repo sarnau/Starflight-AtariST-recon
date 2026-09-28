@@ -36,7 +36,7 @@ VOID cargo_ui_read_item()
 	cargo_ui_select_pane(2);
 	if (cargo_rowkind[2] != 2)
 		return;
-	if (cargo_cur_type() == 2 && !game_state_bit_test(0x55b, cargo_cur_item()))
+	if (cargo_cur_type() == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
 		return;
 	dlgeach(0, 5, 0x10);
 	if (cargo_dlgmode)

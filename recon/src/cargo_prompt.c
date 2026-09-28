@@ -46,7 +46,7 @@ BYTE inpanel, ask_all;
 		col = 12;
 	}
 	if (!ask_all || !confirm_at(y, col, "ALL?     ")) {
-		avail = game_state_get_long(30) / (LONG) ((UWORD) cargo_cur_value() / 10);
+		avail = game_state_get_long(GS_CREDITS) / (LONG) ((UWORD) cargo_cur_value() / 10);
 		avail = avail > (LONG) cargo_free_ship_hold() ? (LONG) cargo_free_ship_hold() : avail;
 		if (!ask_all && !inpanel)
 			format_tenths((WORD) avail, buf);

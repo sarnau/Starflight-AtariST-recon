@@ -122,8 +122,8 @@ VOID comm_cmd_distress()
 VOID land_store_site(a, b)
 WORD a, b;
 {
-	game_state_set_word(0x1a5c, a);
-	game_state_set_word(0x1a5a, b);
+	game_state_set_word(GS_SITE_LAT, a);
+	game_state_set_word(GS_SITE_LON, b);
 }
 
 VOID bridge_cmd_select_site()

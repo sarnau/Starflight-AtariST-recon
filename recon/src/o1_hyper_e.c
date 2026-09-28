@@ -55,9 +55,9 @@ WORD gate;
 {
 	WORD n;
 
-	n = gsdata[crew_nav + 0x32];
+	n = gsdata[crew_nav + CREW_NAVIGATION];
 	cargo_select(0);
-	if (cargo_hold_amount(2, 8) || game_state_bit_test(0x1202, gate))
+	if (cargo_hold_amount(2, 8) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
 	else if (n > 0x96)
 		n = max((n - 0x96) * 6 / 100 + 1, 1);

@@ -112,7 +112,7 @@ WORD prev;
 		tw_setup(0x2efa, 0x1f44, 6, 0x26, 1, -1);
 		tw_clear_nh();
 		alien_race = -1;
-		gs_walk_x = -1;
+		gs_walk_y = -1;
 		ship_set_fuel_burn(7 - gs_engine);
 		cargo_select(0);
 		if (cargo_hold_amount(2, 7))

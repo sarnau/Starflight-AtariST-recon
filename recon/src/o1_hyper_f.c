@@ -75,7 +75,7 @@ BYTE hyper_flux_entered()
 		if (dx <= 11 && dy <= 11) {
 			gal_y = p->fx_y2;
 			gal_x = p->fx_x2;
-			game_state_bit_set(0x1202, i);
+			game_state_bit_set(GS_FLUXGATES, i);
 			return -1;
 		}
 	}
@@ -97,7 +97,7 @@ WORD dir;
 		warpfx();
 		bridge_enable_cruise_btn();
 		hyper_view_origin();
-		hidecoords((gsdata[crew_nav + 0x32] >> 1) <= rand(100) ? 1 : 0);
+		hidecoords((gsdata[crew_nav + CREW_NAVIGATION] >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case 1:
 		tw_reset_line_count();

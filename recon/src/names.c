@@ -37,9 +37,9 @@ WORD crew_race_of(idx)
 WORD idx;
 {
 	if (idx >= 0x248)
-		idx = gsdata[*(WORD *) &gsdata[idx] + 0x37];
+		idx = gsdata[*(WORD *) &gsdata[idx] + CREW_RACE];
 	else if (idx > 5)
-		idx = gsdata[idx + 0x37];
+		idx = gsdata[idx + CREW_RACE];
 	return idx;
 }
 

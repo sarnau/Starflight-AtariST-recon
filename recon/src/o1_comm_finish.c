@@ -19,7 +19,7 @@ VOID comm_finish()
 	WORD t;
 	BYTE u;
 
-	t = gsdata[enc_get_race() + 0x11f1];
+	t = gsdata[enc_get_race() + GS_ATTITUDE];
 	if (t & 0x80)
 		t -= 0x100;
 	u = max(0, comm_alien->cr_attitude + t);
@@ -27,11 +27,11 @@ VOID comm_finish()
 	u = attitude - u;
 	u = u / 2;
 	u += t;
-	gsdata[enc_get_race() + 0x11f1] = u;
+	gsdata[enc_get_race() + GS_ATTITUDE] = u;
 	if (enc_get_race() == 15 && enc_visible)
-		gsdata[enc_get_race() + 0x11f1] = u + 6;
+		gsdata[enc_get_race() + GS_ATTITUDE] = u + 6;
 	if (enc_get_race() == 6 && mood == 16)
-		gsdata[enc_get_race() + 0x11f1] = 100;
+		gsdata[enc_get_race() + GS_ATTITUDE] = 100;
 	comm_free_text(comm_race_id);
 	comm_free_text(0x10);
 	enc_set_alien_present(0);

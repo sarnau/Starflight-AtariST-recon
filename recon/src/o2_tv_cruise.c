@@ -63,7 +63,7 @@ VOID tv_out_of_fuel()
 		tw_reset_line_count();
 		tw_printf("Your Terrain Vehicle has run out of\n");
 		tw_printf("fuel, Captain %s. You must walk back to your ship!\n",
-		    game_state_ptr(capt_slot[0] + 0x22));
+		    game_state_ptr(capt_slot[POST_CAPTAIN] + CREW_NAME));
 		kbtime(15);
 		if (cruiseon)
 			DLItem(21, DM_RUN);

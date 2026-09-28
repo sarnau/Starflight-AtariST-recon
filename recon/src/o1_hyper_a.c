@@ -61,7 +61,7 @@ BYTE flag;
 	fillrec(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb, 0);
 	setclip(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb);
 	for (i = 0, p = hy_flux; i < 0x40; i++, p++) {
-		if (!game_state_bit_test(0x1202, i))
+		if (!game_state_bit_test(GS_FLUXGATES, i))
 			continue;
 		x1 = p->fx_x1;
 		y1 = p->fx_y1;

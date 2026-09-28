@@ -36,7 +36,7 @@ BYTE ship_any_crew_injured()
 	WORD i;
 
 	for (i = 0x248; i <= 0x252; i += 2) {
-		if (gsdata[*(WORD *) (gsdata + i) + 0x36] < 100 && gsdata[*(WORD *) (gsdata + i) + 0x36] > 0)
+		if (gsdata[*(WORD *) (gsdata + i) + CREW_VITALITY] < 100 && gsdata[*(WORD *) (gsdata + i) + CREW_VITALITY] > 0)
 			return -1;
 	}
 	return 0;

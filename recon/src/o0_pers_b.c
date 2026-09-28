@@ -32,10 +32,10 @@ WORD item;
 
 	off = pers_cur * CR_SIZE;
 	race = item - 2;
-	gsdata[off + GS_CREW + 0x15] = race;
-	gsdata[off + GS_CREW + 0x14] = 100;
+	gsdata[off + GS_CREW + CR_RACE] = race;
+	gsdata[off + GS_CREW + CR_VITALITY] = 100;
 	for (i = 0; i < 5; i++)
-		gsdata[off + i + GS_CREW + 0x0f] = crew_race_stat(race, i);
+		gsdata[off + i + GS_CREW + CR_SCIENCE] = crew_race_stat(race, i);
 	pers_show_record(0);
 }
 
@@ -65,16 +65,16 @@ BYTE flag;
 	y0 = pers_wide ? 0x2ebc : 0x2ee2;
 	prntat(y0, 0x2ec0, 0x97, "%2d", pers_cur + 1);
 	off = pers_cur * CR_SIZE;
-	race = gsdata[off + 0x37];
+	race = gsdata[off + CREW_RACE];
 	if (race >= 5)
 		race = -1;
-	prntat(y0 + 6, 0x2e9c, 0x97, "%s%( %)", game_state_ptr(off + 0x22), 14 - strlen(game_state_ptr(off + 0x22)));
-	prntat(y0 + 0xe, 0x2edc, 0x97, "%3d", gsdata[off + 0x31]);
-	prntat(y0 + 0x12, 0x2edc, 0x97, "%3d", gsdata[off + 0x32]);
-	prntat(y0 + 0x16, 0x2edc, 0x97, "%3d", gsdata[off + 0x33]);
-	prntat(y0 + 0x1a, 0x2edc, 0x97, "%3d", gsdata[off + 0x34]);
-	prntat(y0 + 0x1e, 0x2edc, 0x97, "%3d", gsdata[off + 0x35]);
-	prntat(y0 + 6, 0x2f0c, 0x97, "%3d", gsdata[off + 0x36]);
+	prntat(y0 + 6, 0x2e9c, 0x97, "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
+	prntat(y0 + 0xe, 0x2edc, 0x97, "%3d", gsdata[off + CREW_SCIENCE]);
+	prntat(y0 + 0x12, 0x2edc, 0x97, "%3d", gsdata[off + CREW_NAVIGATION]);
+	prntat(y0 + 0x16, 0x2edc, 0x97, "%3d", gsdata[off + CREW_ENGINEERING]);
+	prntat(y0 + 0x1a, 0x2edc, 0x97, "%3d", gsdata[off + CREW_COMMUNICATION]);
+	prntat(y0 + 0x1e, 0x2edc, 0x97, "%3d", gsdata[off + CREW_MEDICINE]);
+	prntat(y0 + 6, 0x2f0c, 0x97, "%3d", gsdata[off + CREW_VITALITY]);
 	prntat((pers_wide ? 0xa : 0xe) + y0, 0x2f08, 0x97, race >= 0 ? crew_race_string(race, 0) : "       ");
 	prntat((pers_wide ? 0xe : 0x16) + y0, 0x2f1c, 0x97, race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
 	prntat((pers_wide ? 0x12 : 0x1e) + y0, 0x2f1c, 0x97, race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
@@ -92,7 +92,7 @@ BYTE flag;
 		if (game_state_get_long(GS_CREDITS) >= 300) {
 			k = 0x31;
 			do {
-				if (gsdata[k + off] < pers_skill_cap(race, k - 0x31)) {
+				if (gsdata[k + off] < pers_skill_cap(race, k - CREW_SCIENCE)) {
 					if (flag && DLGet(1, 0x10)) {
 						DLItem(1, 0x18);
 						skillok[0] = k - 0x30;

@@ -26,8 +26,8 @@ WORD kind, x, y, sub, d, e, f, g;
 {
 	register BYTE *p, *end;
 
-	p = (BYTE *) (gsdata + 0x2a2);
-	end = (BYTE *) (gsdata + 0x55a);
+	p = (BYTE *) (gsdata + GS_ARTIFACTS);
+	end = (BYTE *) (gsdata + GS_ARTIFACTS_END);
 	while (*p && p < end)
 		p += 8;
 	if (p < end) {
@@ -46,7 +46,7 @@ WORD kind, x, y, sub, d, e, f, g;
 
 VOID artifact_table_rewind()
 {
-	artifact_iter = (struct artrec *) (gsdata + 0x2a2);
+	artifact_iter = (struct artrec *) (gsdata + GS_ARTIFACTS);
 }
 
 BYTE artifact_table_find(kind, x, y, sub, ptype, pdata, pd, pflags)
@@ -81,7 +81,7 @@ WORD kind, x, y, type;
 		artifact_iter++;
 	}
 	if (artifact_iter->ar_kind)
-		memmove_src2dest(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gsdata + 0x55a) - (BYTE *) (artifact_iter + 1)));
+		memmove_src2dest(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gsdata + GS_ARTIFACTS_END) - (BYTE *) (artifact_iter + 1)));
 }
 
 BYTE artifact_table_find_simple(kind, x, y, type, pdata)

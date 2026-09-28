@@ -26,14 +26,14 @@ WORD comp;
 	tw_printf("%s\n", ship_component_name(comp));
 	switch (comp) {
 	case 0:
-		tw_printf("Armor Class: %d\n", gsdata[8]);
+		tw_printf("Armor Class: %d\n", gs_armor);
 		tw_printf("Armor Points: %d\n", armor);
 		break;
 	case 1:
-		tw_printf("Class: %d\n", gsdata[4]);
+		tw_printf("Class: %d\n", gs_engine);
 		if (engine_off)
 			res = 0;
-		if (gsdata[5] <= 0)
+		if (eng_hp <= 0)
 			res = -1;
 		break;
 	case 2:
@@ -45,34 +45,34 @@ WORD comp;
 	case 3:
 		if (comm_off)
 			res = 0;
-		if (gsdata[0xf] <= 0)
+		if (comm_hp <= 0)
 			res = -1;
 		break;
 	case 4:
-		tw_printf("Class: %d\n", gsdata[6]);
+		tw_printf("Class: %d\n", gs_shield);
 		if (shield_off)
 			res = 0;
-		if (gsdata[7] <= 0)
+		if (gs_shield_cond <= 0)
 			res = -1;
-		if (gsdata[6] == 0)
+		if (gs_shield == 0)
 			res = -2;
 		break;
 	case 5:
-		tw_printf("Class: %d\n", gsdata[0xa]);
+		tw_printf("Class: %d\n", gs_missile);
 		if (miss_off)
 			res = 0;
-		if (gsdata[0xb] <= 0)
+		if (gs_missile_cond <= 0)
 			res = -1;
-		if (gsdata[0xa] == 0)
+		if (gs_missile == 0)
 			res = -2;
 		break;
 	case 6:
-		tw_printf("Class: %d\n", gsdata[0xc]);
+		tw_printf("Class: %d\n", laser_class);
 		if (laser_off)
 			res = 0;
-		if (gsdata[0xd] <= 0)
+		if (gs_laser_cond <= 0)
 			res = -1;
-		if (gsdata[0xc] == 0)
+		if (laser_class == 0)
 			res = -2;
 		break;
 	}
@@ -97,8 +97,8 @@ WORD who;
 	WORD health;
 
 	tw_clear();
-	health = gsdata[*(WORD *) &gsdata[who * 2 + 0x248] + 0x36];
-	tw_printf("%s ", game_state_ptr(*(WORD *) &gsdata[who * 2 + 0x248] + 0x22));
+	health = gsdata[*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_VITALITY];
+	tw_printf("%s ", game_state_ptr(*(WORD *) &gsdata[who * 2 + GS_POSTS] + CREW_NAME));
 	if (health < 100 && health > 0)
 		tw_printf("is injured, ");
 	if (health == 100)

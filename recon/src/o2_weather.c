@@ -64,7 +64,7 @@ WORD weather_damage_roll()
 WORD crew_get_vitality_by_offset(off)
 WORD off;
 {
-	return gsdata[*(WORD *) &gsdata[off] + 0x36];
+	return gsdata[*(WORD *) &gsdata[off] + CREW_VITALITY];
 }
 
 char *hitname[] = { "Lightning strikes", "Lightning strikes", "A boulder strikes", "Hail bombards", "Gale winds rock",
@@ -80,7 +80,7 @@ BYTE tv;
 		tw_printf("Terrain Vehicle!\n");
 	else
 		tw_printf("crew!\n");
-	tw_printf("%s is ", game_state_ptr(*(WORD *) &gsdata[slot] + 0x22));
+	tw_printf("%s is ", game_state_ptr(*(WORD *) &gsdata[slot] + CREW_NAME));
 	if (crew_get_vitality_by_offset(slot)) {
 		if (tv)
 			tw_printf("injured again!\n");
@@ -108,7 +108,7 @@ VOID weather_strike_crew_or_tv()
 		hurt = -1;
 	else
 		hurt = 0;
-	gsdata[*(WORD *) &gsdata[slot] + 0x36] = min(100, max(0, v - dmg));
+	gsdata[*(WORD *) &gsdata[slot] + CREW_VITALITY] = min(100, max(0, v - dmg));
 	weather_report_crew_hit(slot, hurt);
 	crew_fill_vacant_posts();
 }

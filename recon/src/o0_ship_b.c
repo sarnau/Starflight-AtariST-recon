@@ -44,7 +44,7 @@ WORD item;
 	}
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + (shipbuying ? -price : price));
 	if (part <= 1)
-		game_state_byte_add(0xe, shipbuying ? 1 : -1);
+		game_state_byte_add(GS_PODS, shipbuying ? 1 : -1);
 	else {
 		part += part - 4;
 		if (shipbuying) {
@@ -86,7 +86,7 @@ VOID ship_draw_stats()
 	prntat(0x2ebe, 0x2ef8, -2, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
 	prntat(0x2ec4, 0x2f18, -2, "%d ", gs_pods);
 	for (i = 0; i < 10; i += 2)
-		prntat(i + i + 0x2eca, 0x2f10, -2, classname[gsdata[i + 4]]);
+		prntat(i + i + 0x2eca, 0x2f10, -2, classname[gsdata[i + GS_ENGINE]]);
 	prntat(0x2efa, 0x2f00, -2, "%3d", shipmass());
 	prntat(0x2efe, 0x2f1c, -2, "%2d", shipaccel());
 	prntat(0x2f04, 0x2f0c, -2, "%3d.%01d", cargo_hold_amount(1, 6) / 10, cargo_hold_amount(1, 6) % 10);

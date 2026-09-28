@@ -274,7 +274,7 @@ WORD dir;
 				hit = i + 1;
 		}
 	}
-	game_state_set_word(0xb5a, shipx);
-	game_state_set_word(0xb5c, shipy);
+	game_state_set_word(GS_SYS_X, shipx);
+	game_state_set_word(GS_SYS_Y, shipy);
 	return hit;
 }

@@ -45,7 +45,7 @@ WORD enc_tick()
 	comm_react_if_aliens_alive();
 	if (timrd() > t_regen) {
 		if (shield_energy < gs_shield * gs_shield * 500)
-			game_state_set_word(0x568, shield_energy + 20);
+			game_state_set_word(GS_SHIELDEN, shield_energy + 20);
 		t_regen = timrd() + 0x2d0;
 	}
 	if (timrd() > t_laser) {

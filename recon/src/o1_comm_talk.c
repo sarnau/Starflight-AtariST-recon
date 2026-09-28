@@ -102,8 +102,8 @@ VOID comm_distress_fee()
 	fee *= mineral_price(6, 0);
 	if (fee < 15000)
 		fee = 15000;
-	game_state_set_long(0x1a56, fee);
-	game_state_set_long(0x1e, game_state_get_long(0x1e) - fee);
+	game_state_set_long(GS_DEBT, fee);
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - fee);
 	bank_log_transaction(6, -fee);
 }
 
@@ -223,7 +223,7 @@ BYTE comm_starport_reachable()
 
 BYTE comm_at_home()
 {
-	if (gsdata[0] == 1 || gs_sub == 9 || gs_sub == 10)
+	if (gs_mode == 1 || gs_sub == 9 || gs_sub == 10)
 		return -1;
 	return 0;
 }

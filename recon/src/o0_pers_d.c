@@ -64,7 +64,7 @@ WORD personnel_screen()
 		case 0:
 			for (pers_cur = 0; gsdata[pers_cur * CR_SIZE + GS_CREW]; pers_cur++)
 				;
-			gsdata[pers_cur * CR_SIZE + GS_CREW + 0x15] = -1;
+			gsdata[pers_cur * CR_SIZE + GS_CREW + CR_RACE] = -1;
 			pers_show_record(0);
 			off = pers_cur * CR_SIZE;
 			pers_clear_panel();

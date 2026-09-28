@@ -173,7 +173,7 @@ VOID cargo_ui_draw_buttons()
 			DLItem(5, 0x20, 'd');
 		}
 	}
-	if (cargo_cur_type() >= 3 || (cargo_cur_type() == 2 && game_state_bit_test(0x55b, cargo_cur_item())))
+	if (cargo_cur_type() >= 3 || (cargo_cur_type() == 2 && game_state_bit_test(GS_ANALYSED, cargo_cur_item())))
 		DLItem(6, 0x18);
 	else
 		DLItem(6, 0x10);

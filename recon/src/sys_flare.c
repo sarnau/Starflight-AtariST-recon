@@ -68,7 +68,7 @@ VOID sys_star_flare_kills_ship()
 	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
 	date_decode(-1, &x, &y, &z);
 	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
-	tw_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(0x10));
+	tw_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(GS_SHIPNAME));
 	tw_more();
 	over_set(1);
 }

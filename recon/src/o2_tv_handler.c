@@ -124,7 +124,7 @@ BYTE land;
 				tvexit = -1;
 				break;
 			case 0:
-				tvexit = gsdata[0] + 7;
+				tvexit = gs_mode + 7;
 				break;
 			case 1:
 				prev = -3;

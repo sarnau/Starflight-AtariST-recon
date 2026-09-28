@@ -52,8 +52,8 @@ BYTE arg;
 		wy = 8;
 		wx = 0;
 	} else {
-		wy = gsdata[2];
-		wx = gsdata[3];
+		wy = (UBYTE) gs_walk_y;
+		wx = (UBYTE) gs_walk_x;
 		if (wy > 0x7f)
 			wy -= 0x100;
 		if (wx > 0x7f)
@@ -156,8 +156,8 @@ BYTE arg;
 			;
 		t = timrd();
 	} while (!clicked || !bld);
-	gsdata[2] = wy;
-	gsdata[3] = wx;
+	gs_walk_y = wy;
+	gs_walk_x = wx;
 	msgclose();
 	return bld;
 }

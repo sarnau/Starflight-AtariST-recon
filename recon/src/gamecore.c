@@ -29,12 +29,12 @@ extern WORD curstate;		/* D:915A */
 
 LONG stamp_get()
 {
-	return game_state_get_long(0x1a56);
+	return game_state_get_long(GS_DEBT);
 }
 
 VOID stamp_clear()
 {
-	game_state_set_long(0x1a56, 0L);
+	game_state_set_long(GS_DEBT, 0L);
 }
 
 VOID panelfill(colour)
@@ -95,7 +95,7 @@ WORD fh;
 {
 	if (Fread(fh, enctypes, 0xcc) != 0xcc)
 		return 0;
-	encinst = (struct encinst *) game_state_ptr(0xcf6);
+	encinst = (struct encinst *) game_state_ptr(GS_ENCOUNTERS);
 	return -1;
 }
 

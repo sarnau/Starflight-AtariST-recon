@@ -83,7 +83,7 @@ VOID enc_end()
 	bridgedirty_clear();
 	cap = gs_shield * gs_shield * 500;
 	if (shield_energy < cap && !shield_off)
-		game_state_set_word(0x568, cap);
+		game_state_set_word(GS_SHIELDEN, cap);
 }
 
 VOID enc_scatter_at_star()

@@ -248,14 +248,14 @@ WORD dir;
 	case 2:
 		sys_step_result(dir);
 		if (hidecoordsf)
-			hidecoords(gsdata[capt_slot[2] + 0x32] / 10 <= rand(100));
+			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
 		if (panel_kind == 3)
 			sysdraw(0, -1);
 		galcoords();
 		break;
 	case 3:
 		if (hidecoordsf)
-			hidecoords(gsdata[capt_slot[2] + 0x32] / 10 <= rand(100));
+			hidecoords(gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
 		hyper_travel_step(dir);
 		galcoords();
 		break;

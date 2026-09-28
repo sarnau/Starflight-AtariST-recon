@@ -25,7 +25,7 @@ LONG ship_repair_cost()
 		if (k != 8 && (cls = gsdata[k]))
 			total += (LONG) partprice[(k - 4) >> 1][cls - 1] * (LONG) (100 - gsdata[k + 1]) * 105 / 100;
 	}
-	total += (LONG) (100 - gsdata[9]) * 250;
+	total += (LONG) (100 - gs_armor_cond) * 250;
 	total += (LONG) (200 - gs_sensor_cond - comm_hp) * 100;
 	if (gs_armor)
 		total += (LONG) max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2;
@@ -37,17 +37,17 @@ LONG total;
 {
 	prntat(0x2ebe, 0x2ea0, -2, "Cost to Repair");
 	prntat(0x2ec6, 0x2e98, -2, "Engines:  %6l",
-	    gs_engine ? (LONG) partprice[0][gs_engine - 1] * (100 - gsdata[5]) * 105 / 100 : 0);
+	    gs_engine ? (LONG) partprice[0][gs_engine - 1] * (100 - eng_hp) * 105 / 100 : 0);
 	prntat(0x2eca, 0x2e98, -2, "Shields:  %6l",
-	    gs_shield ? (LONG) partprice[1][gs_shield - 1] * (100 - gsdata[7]) * 105 / 100 : 0);
+	    gs_shield ? (LONG) partprice[1][gs_shield - 1] * (100 - gs_shield_cond) * 105 / 100 : 0);
 	prntat(0x2ece, 0x2e98, -2, "Armor:    %6d", max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2);
 	prntat(0x2ed2, 0x2e98, -2, "Missiles: %6l",
-	    gs_missile ? (LONG) partprice[3][gs_missile - 1] * (100 - gsdata[0xb]) * 105 / 100 : 0);
+	    gs_missile ? (LONG) partprice[3][gs_missile - 1] * (100 - gs_missile_cond) * 105 / 100 : 0);
 	prntat(0x2ed6, 0x2e98, -2, "Lasers:   %6l",
-	    laser_class ? (LONG) partprice[4][laser_class - 1] * (100 - gsdata[0xd]) * 105 / 100 : 0);
+	    laser_class ? (LONG) partprice[4][laser_class - 1] * (100 - gs_laser_cond) * 105 / 100 : 0);
 	prntat(0x2eda, 0x2e98, -2, "Sensors:  %6d", (100 - gs_sensor_cond) * 100);
 	prntat(0x2ede, 0x2e98, -2, "Comm:     %6d", (100 - comm_hp) * 100);
-	prntat(0x2ee2, 0x2e98, -2, "Hull:     %6d", (100 - gsdata[9]) * 250);
+	prntat(0x2ee2, 0x2e98, -2, "Hull:     %6d", (100 - gs_armor_cond) * 250);
 	prntat(0x2ee6, 0x2ec0, -2, "------");
 	prntat(0x2eea, 0x2e98, -2, "Total:    %6l", total);
 	prntat(0x2ef6, 0x2e98, -2, "Current Balance:");

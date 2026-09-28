@@ -54,11 +54,11 @@ BYTE **argv;
 		setstate(state);
 		switch (state) {
 		case 0:
-			gsdata[0] = prev;
+			gs_mode = prev;
 			if (menu_options(-1) < 0)
 				next = -1;
 			else
-				next = (UBYTE) gsdata[0];
+				next = (UBYTE) gs_mode;
 			break;
 		case 1:
 		case 4:
@@ -69,7 +69,7 @@ BYTE **argv;
 			break;
 		case 2:
 		case 5:
-			gsdata[0] = 2;
+			gs_mode = 2;
 			ovl1_load_trigger();
 			next = bridge_main(prev, state == 5);
 			ovunload(ovl1_load_trigger);
@@ -80,7 +80,7 @@ BYTE **argv;
 			break;
 		case 3:
 		case 6:
-			gsdata[0] = 3;
+			gs_mode = 3;
 			ovl2();
 			next = tv_handler(prev, state == 6);
 			ovunload(ovl2);

@@ -40,7 +40,7 @@ VOID padinit()
 {
 	WORD i;
 
-	notepad = (BYTE (*)[39]) game_state_ptr(0x1612);
+	notepad = (BYTE (*)[39]) game_state_ptr(GS_NOTEPAD);
 	if (!notepad[0][0]) {
 		memset(notepad, 0x444, 0x20);
 		for (i = 0; i < 28; i++)

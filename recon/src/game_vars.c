@@ -143,14 +143,14 @@ WORD bridge_get_panel_list_kind()
 BYTE *bridge_crew_name(slot)
 WORD slot;
 {
-	return game_state_ptr(*(WORD *) &gsdata[slot * 2 + 0x248] + 0x22);
+	return game_state_ptr(*(WORD *) &gsdata[slot * 2 + GS_POSTS] + CREW_NAME);
 }
 
 BYTE *bridge_ship_name()
 {
 	BYTE *p;
 
-	p = game_state_ptr(0x10);
+	p = game_state_ptr(GS_SHIPNAME);
 	if (!*p)
 		return " --- ";
 	return p;
@@ -274,10 +274,10 @@ VOID bridge_planet_destroyed_event()
 		break;
 	}
 	n = 0;
-	while (*(WORD *) &gsdata[n * 2 + 0xb6c])
+	while (*(WORD *) &gsdata[n * 2 + GS_OBLITERATED])
 		n++;
-	game_state_set_word(n * 2 + 0xb6c, (gal_x << 8) + gal_y);
-	gsdata[n + 0xb72] = planet_orbit;
+	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_x << 8) + gal_y);
+	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
 	sysinit_o1(0xb);
 	tw_printf("The planet has been obliterated...\n");
 	kbtime(5);

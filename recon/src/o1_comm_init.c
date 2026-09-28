@@ -38,7 +38,7 @@ VOID comm_calc_player_strength()
 			if (gsdata[i + 1])
 				s += gsdata[i] & 7;
 		for (i = 0, t = 0; i < 5; i++)
-			t += gsdata[i + capt_slot[0] + 0x31];
+			t += gsdata[i + capt_slot[POST_CAPTAIN] + CREW_SCIENCE];
 		s *= (t >= 1000 ? 2 : 1);
 	}
 	player_str = s;

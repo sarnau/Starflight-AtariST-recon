@@ -76,7 +76,7 @@ VOID flushbridge()
 {
 	WORD m;
 
-	m = (UBYTE) gsdata[0];
+	m = (UBYTE) gs_mode;
 	if (m != 1 && m != 4 && m != 3 && m != 6 && m != 0x7f) {
 		if (bridgedirty)
 			enc_end();
@@ -94,7 +94,7 @@ BYTE flag;
 
 	t = timer_remaining(0);
 	do {
-		if (gsdata[0] != 0x7f) {
+		if (gs_mode != 0x7f) {
 			screen_title("Options");
 			dlgnew();
 			menuexit_clear();
@@ -168,7 +168,7 @@ BYTE flag;
 			prntat(0x2eca, 0x2ec4, 18, "   LOAD GAME   ");
 			DLItem(7, DA_TEXT, "LOAD");
 			DLItem(6, DS_HIDDEN);
-			if (gsdata[0] == 0x7f)
+			if (gs_mode == 0x7f)
 				DLItem(8, DS_DISABLED);
 			break;
 		case 3:
@@ -240,7 +240,7 @@ BYTE flag;
 BYTE artifax_cb(fh)
 WORD fh;
 {
-	return Fread(fh, (LONG) game_state_ptr(0x2a2), 0x290) == 0x290;
+	return Fread(fh, (LONG) game_state_ptr(GS_ARTIFACTS), 0x290) == 0x290;
 }
 
 WORD encntrs_cb(fh)
@@ -248,7 +248,7 @@ WORD fh;
 {
 	if (Fseek(fh, 0xccL, 0) < 0)
 		return 0;
-	if (Fread(fh, (LONG) game_state_ptr(0xcf6), 0x4f8) != 0x4f8)
+	if (Fread(fh, (LONG) game_state_ptr(GS_ENCOUNTERS), 0x4f8) != 0x4f8)
 		return 0;
 	return -1;
 }
@@ -260,35 +260,35 @@ WORD slot;
 
 	save_clear_state();
 	cargo_init_holds();
-	gsdata[0] = 4;
+	gs_mode = 4;
 	gs_sub = 8;
-	gs_walk_x = 6;
-	gs_walky = 0xc2;
+	gs_walk_y = 6;
+	gs_walk_x = 0xc2;
 	gs_engine = 1;
 	eng_hp = 100;
 	gs_armor_cond = 100;
 	comm_hp = 100;
 	gs_sensor_cond = 100;
-	game_state_set_long(0x1e, 12000L);
+	game_state_set_long(GS_CREDITS, 12000L);
 	bank_log_transaction(2, -200L);
 	for (i = 0x248; i <= 0x252; i += 2)
 		game_state_set_word(i, -1);
-	game_state_bit_set(0x55b, 4);
-	game_state_bit_set(0x55b, 5);
-	game_state_bit_set(0x55b, 50);
-	game_state_bit_set(0x55b, 51);
+	game_state_bit_set(GS_ANALYSED, 4);
+	game_state_bit_set(GS_ANALYSED, 5);
+	game_state_bit_set(GS_ANALYSED, 50);
+	game_state_bit_set(GS_ANALYSED, 51);
 	gal_x = 100;
 	gal_y = 125;
 	planet_orbit = 3;
 	heading = 8;
-	game_state_set_word(0xcf4, 0x7fff);
+	game_state_set_word(GS_ENDDATE, 0x7fff);
 	fileproc('A', "artifax.dat", 0, artifax_cb);
-	game_state_set_word(0x56c, 61);
-	game_state_set_word(0x56e, 0);
-	game_state_set_word(0x570, 0);
-	game_state_set_word(0x5ec, 0x2b1);
-	game_state_set_word(0x5ee, 0);
-	game_state_set_word(0x5f0, 0);
+	game_state_set_word(GS_DEPOT, 61);
+	game_state_set_word((GS_DEPOT + 2), 0);
+	game_state_set_word((GS_DEPOT + 4), 0);
+	game_state_set_word(GS_HOLD, 0x2b1);
+	game_state_set_word((GS_HOLD + 2), 0);
+	game_state_set_word((GS_HOLD + 4), 0);
 	cargo_select(0);
 	cargo_add(1, 6, 200);
 	cargo_select(1);

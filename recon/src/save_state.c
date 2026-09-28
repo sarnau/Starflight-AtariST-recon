@@ -23,7 +23,7 @@
 
 VOID save_clear_state()
 {
-	memset(gsdata, 0x1c00, 0);
+	memset(gsdata, GS_SIZE, 0);
 }
 
 VOID save_noop_hook()
@@ -33,7 +33,7 @@ VOID save_noop_hook()
 BYTE save_read_state_cb(fh)
 WORD fh;
 {
-	return Fread(fh, gsdata, 0x1c00) == 0x1c00 ? 1 : 0;
+	return Fread(fh, gsdata, GS_SIZE) == GS_SIZE ? 1 : 0;
 }
 
 VOID save_load_game(slot)
@@ -51,7 +51,7 @@ WORD slot;
 BYTE save_write_state_cb(fh)
 WORD fh;
 {
-	return Fwrite(fh, gsdata, 0x1c00) == 0x1c00 ? 1 : 0;
+	return Fwrite(fh, gsdata, GS_SIZE) == GS_SIZE ? 1 : 0;
 }
 
 VOID save_save_game(slot)

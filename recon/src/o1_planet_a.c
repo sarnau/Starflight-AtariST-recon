@@ -38,7 +38,7 @@ WORD a, b, c;
 	struct plog *log;
 
 	i = 0;
-	log = (struct plog *) game_state_ptr(0xb76);
+	log = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; log->pg_sy > 0 && i < 10; log++) {
 		i++;
 		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
@@ -61,13 +61,13 @@ BYTE planet_is_logged()
 	WORD i;
 
 	i = 0;
-	log = (struct plog *) game_state_ptr(0xb76);
+	log = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; log->pg_sy > 0 && i < 10; log++) {
 		i++;
 		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
 			return -1;
 	}
-	if (game_state_bit_test(0xc8e, planet_global_index(gal_x, gal_y, planet_orbit)))
+	if (game_state_bit_test(GS_EVALDONE, planet_global_index(gal_x, gal_y, planet_orbit)))
 		return -1;
 	return 0;
 }
@@ -78,7 +78,7 @@ struct plog **pp;
 	WORD i;
 
 	i = 0;
-	*pp = (struct plog *) game_state_ptr(0xb76);
+	*pp = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; (*pp)->pg_sy > 0; (*pp)++)
 		i++;
 	if (i >= 10)
@@ -93,10 +93,10 @@ struct plog *e;
 	WORD n;
 	LONG v;
 
-	old = game_state_get_long(0x1e);
+	old = game_state_get_long(GS_CREDITS);
 	if (e->pg_flags == 0) {
 		v = (LONG) e->pg_score * 5000;
-		game_state_set_long(0x1e, game_state_get_long(0x1e) + v);
+		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + v);
 	} else {
 		n = 0;
 		if (e->pg_flags & 1)
@@ -112,13 +112,13 @@ struct plog *e;
 		if (e->pg_flags & 0x20)
 			n++;
 		if (!colony_free)
-			game_state_set_long(0x1e, game_state_get_long(0x1e) - 100);
+			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 100);
 		else {
 			v = (LONG) n * 10000;
-			game_state_set_long(0x1e, game_state_get_long(0x1e) - v);
+			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - v);
 		}
 	}
-	bank_log_transaction(6, game_state_get_long(0x1e) - old);
+	bank_log_transaction(6, game_state_get_long(GS_CREDITS) - old);
 }
 
 VOID planet_log_colonization()

@@ -26,7 +26,7 @@ VOID ship_heal_click_select()
 	tw_printf("Select Crew Member.\n");
 	sel = ui_get_list_sel() - 1;
 	for (i = 0; i <= 5; i++) {
-		name = game_state_ptr(*(WORD *) &gsdata[i * 2 + 0x248] + 0x22);
+		name = game_state_ptr(*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_NAME);
 		lens[i] = min(9, strlen(name));
 		for (j = 0; j < lens[i]; j++)
 			names[i][j] = name[j];

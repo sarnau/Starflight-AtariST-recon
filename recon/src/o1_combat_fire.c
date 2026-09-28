@@ -41,7 +41,7 @@ BYTE combat_aim_error()
 {
 	WORD e;
 
-	e = gsdata[crew_nav + 0x32];
+	e = gsdata[crew_nav + CREW_NAVIGATION];
 	e = (250 - e) / 25;
 	e = rand(e + 1);
 	e = rand(2) ? e : -e;

@@ -32,8 +32,8 @@ WORD n;
 
 VOID cargo_init_holds()
 {
-	cargo_inv[0] = (WORD *) game_state_ptr(0x5ec);
-	cargo_inv[1] = (WORD *) game_state_ptr(0x56c);
+	cargo_inv[0] = (WORD *) game_state_ptr(GS_HOLD);
+	cargo_inv[1] = (WORD *) game_state_ptr(GS_DEPOT);
 }
 
 VOID cargo_init_buffers(bufa, sizea, bufb, sizeb)

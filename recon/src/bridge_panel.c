@@ -138,9 +138,9 @@ VOID bridge_load_alien_race()
 	race = enc_get_race() - 1;
 	if (race == 6 || race == 9 || race == 12 || race == 13) {
 		alien_race = -1;
-		gs_walk_x = -1;
+		gs_walk_y = -1;
 	} else if (race <= 20) {
-		gs_walk_x = race;
+		gs_walk_y = race;
 		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], 4);
 		scrcopy();
 		setshow(0);

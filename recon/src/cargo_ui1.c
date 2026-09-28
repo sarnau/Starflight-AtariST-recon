@@ -77,7 +77,7 @@ BYTE pane;
 
 VOID trade_show_balance()
 {
-	prntat(0x2704, 0x1f44, -2, "Your account balance is: %7l Mu ", game_state_get_long(30));
+	prntat(0x2704, 0x1f44, -2, "Your account balance is: %7l Mu ", game_state_get_long(GS_CREDITS));
 }
 
 VOID trade_msg_insufficient_funds()

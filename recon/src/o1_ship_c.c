@@ -121,7 +121,7 @@ VOID ship_heal_select_next()
 
 WORD ship_engineer_skill()
 {
-	return gsdata[engineer_off + 0x33];
+	return gsdata[engineer_off + CREW_ENGINEERING];
 }
 
 VOID ship_repair_begin()
@@ -150,8 +150,8 @@ VOID ship_repair_begin()
 	}
 	if (eff < 100) {
 		repair_target = comp + 1;
-		item = gsdata[repair_target * 2 + 0x1a64];
-		need = gsdata[repair_target * 2 + 0x1a65];
+		item = gsdata[repair_target * 2 + GS_REPAIR];
+		need = gsdata[repair_target * 2 + (GS_REPAIR + 1)];
 		if (item) {
 			nm = mineral_name(item);
 			tw_clear();
@@ -177,9 +177,9 @@ BYTE ship_repair_use_material()
 
 	need = 0;
 	item = 0;
-	if (!rand(ship_engineer_skill() / 50) || gsdata[repair_target * 2 + 0x1a64]) {
-		item = gsdata[repair_target * 2 + 0x1a64];
-		need = gsdata[repair_target * 2 + 0x1a65];
+	if (!rand(ship_engineer_skill() / 50) || gsdata[repair_target * 2 + GS_REPAIR]) {
+		item = gsdata[repair_target * 2 + GS_REPAIR];
+		need = gsdata[repair_target * 2 + (GS_REPAIR + 1)];
 		if (!item) {
 			item = repair_items[rand(5)];
 			need = rand(90) + 1;
@@ -188,22 +188,22 @@ BYTE ship_repair_use_material()
 		tw_clear();
 		if (cargo_hold_amount(1, item) < need) {
 			tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
-			gsdata[repair_target * 2 + 0x1a64] = item;
-			gsdata[repair_target * 2 + 0x1a65] = need;
+			gsdata[repair_target * 2 + GS_REPAIR] = item;
+			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
 			repair_target = 0;
 			return 0;
 		}
 		if (!confirm("Captain, can I have %d.%d m^3 of %s for repairs?", need / 10, need % 10, mineral_name(item))) {
-			gsdata[repair_target * 2 + 0x1a64] = item;
-			gsdata[repair_target * 2 + 0x1a65] = need;
+			gsdata[repair_target * 2 + GS_REPAIR] = item;
+			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
 			tw_printf("Repairs halted.\n");
 			repair_target = 0;
 			return 0;
 		}
 		cargo_find(1, item);
 		cargo_remove_volume(need);
-		gsdata[repair_target * 2 + 0x1a64] = 0;
-		gsdata[repair_target * 2 + 0x1a65] = 0;
+		gsdata[repair_target * 2 + GS_REPAIR] = 0;
+		gsdata[repair_target * 2 + (GS_REPAIR + 1)] = 0;
 	}
 	return -1;
 }

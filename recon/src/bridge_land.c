@@ -113,7 +113,7 @@ VOID bridge_cmd_launch()
 		DLItem(8, 0x10);
 		dock_launch();
 		DLItem(8, 0x18);
-		gsdata[0] = 2;
+		gs_mode = 2;
 		gs_sub = 9;
 		hidecoords(0);
 		bridge_set_menu(1);

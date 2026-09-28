@@ -112,7 +112,7 @@ BYTE tv_at_ship()
 
 BYTE tv_nav_skill_high()
 {
-	return gsdata[*(WORD *) &gsdata[0x24c] + 0x32] > 0xc7;
+	return gsdata[capt_slot[POST_NAVIGATOR] + CREW_NAVIGATION] > 0xc7;
 }
 
 BYTE tv_nav_lost()

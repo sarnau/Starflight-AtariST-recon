@@ -50,13 +50,13 @@ BYTE div;
 	}
 	if (gs_shield && shield_energy && shields_up && !shield_off && !in_nebula) {
 		if (dmg >= shield_energy)
-			game_state_set_word(0x568, 0);
+			game_state_set_word(GS_SHIELDEN, 0);
 		else
-			game_state_set_word(0x568, shield_energy - dmg);
+			game_state_set_word(GS_SHIELDEN, shield_energy - dmg);
 	} else {
 		if (dmg >= armor) {
 			dmg -= armor;
-			game_state_set_word(0x566, 0);
+			game_state_set_word(GS_ARMORPTS, 0);
 			while (dmg > 0 && !end_code) {
 				tw_reset_line_count();
 				switch (rand(8)) {
@@ -88,12 +88,12 @@ BYTE div;
 				if (cargo_hold_amount(2, 13) && ship_damage_percent() > 0x28 && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
-					hidecoords(gsdata[crew_nav + 0x32] / 2 <= rand(100));
+					hidecoords(gsdata[crew_nav + CREW_NAVIGATION] / 2 <= rand(100));
 					return;
 				}
 			}
 		} else
-			game_state_set_word(0x566, armor - dmg);
+			game_state_set_word(GS_ARMORPTS, armor - dmg);
 	}
 }
 

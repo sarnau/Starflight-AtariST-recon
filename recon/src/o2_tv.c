@@ -183,7 +183,7 @@ VOID cargo_unload_tv_to_ship()
  *   O2:0554  tv_ui_show_all_buttons           show them (unreferenced)
  *   O2:056E  tv_ui_show_action_buttons        show the buttons Look, Scan, Cargo, Weapon (TVI_ACTION_FIRST .. TVI_ACTION_LAST)
  *   O2:0588  tv_ui_hide_action_buttons        hide them
- *   O2:05A2  tv_ui_disable_buttons_2_4        disable the zoom out and zoom in buttons (TVI_ZOOM_OUT, TVI_ZOOM_IN)
+ *   O2:05A2  tv_ui_disable_zoom_buttons        disable the zoom out and zoom in buttons (TVI_ZOOM_OUT, TVI_ZOOM_IN)
  *   O2:05C4  tv_ui_disable_cruise_pickup      disable the Cruise and Auto-Pickup check boxes (TVI_CRUISE, TVI_PICKUP)
  *   O2:05E6  tv_ui_update_cruise_pickup       enable them; set them ON from cruiseon / tv_autopickup_get()
  *   O2:0632  tv_look_mode_enter               Look button: TVM_LOOK, "Select Target With Cursor", TVI_EMBARK = "Exit Look"
@@ -242,7 +242,7 @@ VOID tv_ui_hide_action_buttons()
 	dlgeach(TVI_ACTION_FIRST, TVI_ACTION_LAST, DS_HIDDEN);
 }
 
-VOID tv_ui_disable_buttons_2_4()
+VOID tv_ui_disable_zoom_buttons()
 {
 	DLItem(TVI_ZOOM_OUT, DS_DISABLED);
 	DLItem(TVI_ZOOM_IN, DS_DISABLED);
@@ -279,7 +279,7 @@ VOID tv_look_mode_enter()
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
 	tv_ui_hide_action_buttons();
-	tv_ui_disable_buttons_2_4();
+	tv_ui_disable_zoom_buttons();
 	tv_ui_disable_cruise_pickup();
 	DLItem(TVI_EMBARK, DA_TEXT, "Exit Look");
 	DLItem(TVI_EMBARK, DC_DISABLED);
@@ -302,7 +302,7 @@ VOID tv_scan_mode_enter()
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
 	tv_ui_hide_action_buttons();
-	tv_ui_disable_buttons_2_4();
+	tv_ui_disable_zoom_buttons();
 	tv_ui_disable_cruise_pickup();
 	DLItem(TVI_EMBARK, DA_TEXT, "Exit Scan");
 	DLItem(TVI_EMBARK, DC_DISABLED);
@@ -326,7 +326,7 @@ VOID tv_weapon_mode_enter()
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
 	tv_ui_hide_action_buttons();
-	tv_ui_disable_buttons_2_4();
+	tv_ui_disable_zoom_buttons();
 	tv_ui_disable_cruise_pickup();
 	DLItem(TVI_WEAPONS, DC_HIDDEN);
 	DLItem(TVI_LASER, DC_HIDDEN);
@@ -408,7 +408,7 @@ VOID tv_out_of_fuel()
 	}
 	tv_ui_hide_direction_pad();
 	dlgeach(TVI_ACTION_FIRST, TVI_ACTION_LAST, DS_DISABLED);
-	tv_ui_disable_buttons_2_4();
+	tv_ui_disable_zoom_buttons();
 	DLItem(TVI_ICON_KEY, DS_DISABLED);
 	DLItem(TVI_CRUISE, DS_DISABLED);
 	DLItem(TVI_PICKUP, DS_DISABLED);
@@ -467,7 +467,7 @@ VOID tv_icon_key_button()
 	tviconkey = -1;
 	Tmouse(TG_ALWAYS, AL_BLANK);
 	tv_show_icon_key_screen();
-	tw_init(AT_MID(26), AT(4), 4, 0x26, 1, -1);
+	tw_init(AT_MID(26), AT(4), 4, 38, 1, -1);
 	setshow(0);
 	tv_redraw_screen(2);
 	if (scrback()) {
@@ -620,7 +620,7 @@ VOID tv_cargo_button()
 
 	tw_reset_line_count();
 	tv_ui_hide_action_buttons();
-	tv_ui_disable_buttons_2_4();
+	tv_ui_disable_zoom_buttons();
 	tv_ui_disable_cruise_pickup();
 	DLItem(TVI_ICON_KEY, DS_DISABLED);
 	tv_get_pos(&y, &x);
@@ -699,7 +699,7 @@ VOID tv_planet_palette()
  *   O2:1276  crew_get_vitality_slot                                                                                  (crew_get_vitality_slot)
  *   O2:12A8  crew_get_name_slot                                                                                      (crew_get_name_slot)
  *   O2:12D8  crew_draw_vitality_panel  ENTRY: name and vitality of the six crew members                              (crew_draw_vitality_panel)
- *   O2:1380  nullproc_o2               empty                                                                         (tv_fn_1380_o2)
+ *   O2:1380  tv_idle_nop               empty                                                                         (tv_fn_1380_o2)
  * crew_get_name_slot -> crew_draw_vitality_panel is a bsr.b: one source file.
  */
 WORD crew_draw_vitality_value(y, v)
@@ -739,7 +739,7 @@ VOID crew_draw_vitality_panel()
 
 	prntat(AT(41), AT_MID(8), TX_INVERSE, "  CREW VITALITY  ");
 	y = AT(48);
-	for (i = 0; i <= 5; i++) {
+	for (i = 0; i <= POST_DOCTOR; i++) {
 		prntat(y, AT_MID(4), TX_INVERSE, "..............");
 		prntat(y, AT_MID(4), TX_INVERSE, "%s", crew_get_name_slot(i));
 		crew_draw_vitality_value(y, crew_get_vitality_slot(i));
@@ -747,7 +747,7 @@ VOID crew_draw_vitality_panel()
 	}
 }
 
-VOID nullproc_o2()
+VOID tv_idle_nop()
 {
 }
 
@@ -766,7 +766,7 @@ VOID nullproc_o2()
 WORD creature_ai_tick_neighbourhood();
 VOID tv_resolve_shot_at_target(), tv_flash_item_markers();
 BYTE tv_draw_status_values();
-VOID tv_cursor_update(), nullproc_o2(), weather_tick();
+VOID tv_cursor_update(), tv_idle_nop(), weather_tick();
 
 VOID tv_walk_step_to_ship()
 {
@@ -902,7 +902,7 @@ WORD tv_idle_callback()
 			tvexit = GM_OPTIONS;
 			return 0;
 		}
-		nullproc_o2();
+		tv_idle_nop();
 	} while (tvrepeat && tvexit == GM_STAY);
 	return -1;
 }
@@ -987,17 +987,17 @@ BYTE erase;
 		case TVM_WEAPON:
 			tw_set_rows_nh(6);
 			dlgeach(TVI_WEAPONS, TVI_LASER, DC_HIDDEN);
-			tv_ui_disable_buttons_2_4();
+			tv_ui_disable_zoom_buttons();
 			DLItem(TVI_WEAPON, DM_RUN);
 			break;
 		case TVM_LOOK:
 			tw_set_rows_nh(6);
-			tv_ui_disable_buttons_2_4();
+			tv_ui_disable_zoom_buttons();
 			DLItem(TVI_LOOK, DM_RUN);
 			break;
 		case TVM_SCAN:
 			tw_set_rows_nh(6);
-			tv_ui_disable_buttons_2_4();
+			tv_ui_disable_zoom_buttons();
 			DLItem(TVI_SCAN, DM_RUN);
 			break;
 		case TVM_WALK:

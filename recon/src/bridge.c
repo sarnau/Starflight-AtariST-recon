@@ -324,7 +324,7 @@ VOID bridge_planet_destroyed_event()
 		n++;
 	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_y << 8) + gal_x);
 	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
-	sysinit_o1(SYS_AT_SAVED);
+	sysenter(SYS_AT_SAVED);
 	tw_printf("The planet has been obliterated...\n");
 	kbtime(5);
 }
@@ -748,7 +748,7 @@ VOID bridge_cmd_lower_shield()
 	bridge_menu_select(-1, -1, MENU_NAVIGATOR);
 }
 
-VOID bridge_refresh_nav_menu()
+VOID bridge_nav_menu_nebula_left()
 {
 	if (bridge_get_menu_id() == MENU_NAVIGATOR)
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
@@ -762,7 +762,7 @@ VOID bridge_shields_drop_magnetic()
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
 }
 
-VOID bridge_refresh_nav_menu2()
+VOID bridge_nav_menu_shields_down()
 {
 	if (bridge_get_menu_id() == MENU_NAVIGATOR)
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
@@ -1752,7 +1752,7 @@ WORD prev;
 	switch (prev) {
 	case PREV_NEW:
 		dlghit();
-		sysinit_o1(SYS_AT_SAVED);
+		sysenter(SYS_AT_SAVED);
 	case BM_ORBIT:
 	case BM_HOME_ORBIT:
 		bridge_enable_cruise_btn();
@@ -1762,7 +1762,7 @@ WORD prev;
 		h = (h + 4) % 8;
 		if (!h)
 			h = 8;
-		sysinit_o1(h);
+		sysenter(h);
 		break;
 	case PREV_REDRAW:
 	case PREV_EMBARK:		/* a 7th label is needed for the compiler to build a jump table; its value is a guess */
@@ -1816,7 +1816,7 @@ WORD prev;
 		break;
 	case PREV_NEW:
 		sys_locate_current_star();
-		sysinit_o1(SYS_AT_ORBIT);
+		sysenter(SYS_AT_ORBIT);
 		planet_setup_current();
 		mapbuild(planet_get_map_seed());
 	case PREV_REDRAW:
@@ -1836,7 +1836,7 @@ WORD prev;
 	case PREV_CARGO:
 		break;
 	case BM_LANDED:
-		sysinit_o1(SYS_AT_ORBIT);
+		sysenter(SYS_AT_ORBIT);
 		break;
 	default:
 		Error("illegal mode in switchmode");
@@ -1918,7 +1918,7 @@ WORD prev;
 	bridge_hide_pad();
 	heading = 4;
 	if (prev == PREV_NEW)
-		sysinit_o1(SYS_AT_ORBIT);
+		sysenter(SYS_AT_ORBIT);
 	if (prev == PREV_NEW || prev == PREV_REDRAW) {
 		dlghit();
 		bridge_draw_status_panel(0);
@@ -1935,7 +1935,7 @@ WORD prev;
 {
 	bridge_hide_pad();
 	if (prev != BM_SYSTEM) {
-		sysinit_o1(SYS_AT_ORBIT);
+		sysenter(SYS_AT_ORBIT);
 		hyper_place_ship();
 		galcoords();
 		TLoad('B', "launch", TG_LAUNCH);

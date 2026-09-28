@@ -2,9 +2,9 @@
  * plnterr.c - terrain lookup at a planet position through the acre cache.
  * Starflight specific.
  *
- * Original: STARFLT.AGO hunk 0, C:0x11264..0x11582 (798 bytes, one inline error string).  bsr.b: slotin -> cmp3, loadslot -> nextslot.
+ * Original: STARFLT.AGO hunk 0, C:0x11264..0x11582 (798 bytes, one inline error string).  bsr.b: slotin -> rangecmp, loadslot -> nextslot.
  *
- *   C:11264  cmp3       (Ghidra: planet_cmp3)               -1 / 0 / 1: v below lo / inside / above hi
+ *   C:11264  rangecmp       (Ghidra: planet_cmp3)               -1 / 0 / 1: v below lo / inside / above hi
  *   C:1128A  slotin     (planet_acre_slot_contains)         does position (py, px) lie inside the acre of cache slot k (48 x 24 units)
  *   C:112E2  nextslot   (planet_acre_next_slot)             round robin over the single-acre slots 4..7
  *   C:11300  loadslot   (planet_acre_load_slot)             generate the acre around (py, px) into the next slot, record its origin
@@ -26,7 +26,7 @@ extern WORD nextcnt; /* D:2AA8 */
 BYTE slotin();
 BYTE *blockptr(), *slotptr(), *loadslot();
 
-WORD cmp3(lo, hi, v)
+WORD rangecmp(lo, hi, v)
 WORD lo, hi, v;
 {
 	if (v < lo)
@@ -39,7 +39,7 @@ WORD lo, hi, v;
 BYTE slotin(py, px, k)
 WORD py, px, k;
 {
-	return !cmp3(0, 47, py - acrewin[k][0]) && !cmp3(0, 23, px - acrewin[k][1]);
+	return !rangecmp(0, 47, py - acrewin[k][0]) && !rangecmp(0, 23, px - acrewin[k][1]);
 }
 
 WORD nextslot()

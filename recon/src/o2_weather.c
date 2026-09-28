@@ -99,7 +99,7 @@ VOID weather_strike_crew_or_tv()
 	BYTE was_injured;
 
 	slot_off = crew_random_slot_offset();
-	dmg = max(1, weather_damage_roll() / crew_race_stat(slot_off, 7));
+	dmg = max(1, weather_damage_roll() / crew_race_stat(slot_off, RSTAT_DURABILITY));
 	v = abs(tv_terrain_cost_get() * 3);
 	v = max(1, v / max(1, wefficiency));
 	dmg = dmg * v;

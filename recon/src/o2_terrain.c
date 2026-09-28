@@ -99,7 +99,7 @@ WORD tv_calc_distance_to_ship()
 	dy = tv_y - shipmy;
 	dy = dy * dy;
 	dx = abs(tv_x - shipmx);
-	dx2 = min(dx, 1152 - dx);
+	dx2 = min(dx, SURF_W - dx);
 	dx2 = dx2 * dx2;
 	return lib_isqrt_long(dy + dx2);
 }
@@ -188,7 +188,7 @@ WORD y, x;
 		} else {
 			planet_dir_vector(shipmx, shipmy, tv_x, tv_y, &dx, &dy);
 			dist = tv_calc_distance_to_ship();
-			if (abs(shipmx - tv_x) > 576)
+			if (abs(shipmx - tv_x) > SURF_W / 2)
 				dx = -dx;
 			prntat(y + 4, x - 4, TX_INVERSE, "%s", planet_direction_name(dx, dy));
 			prntat(y, x, TX_INVERSE, "%5d km", dist);
@@ -265,11 +265,12 @@ VOID tv_autopickup_toggle()
  */
 BYTE viewdim[3][2] = { {15, 9}, {30, 18}, {60, 36} };
 BYTE cellsize[3][2] = { {4, 8}, {2, 4}, {1, 2} };
-WORD acrewin[8][2] = {		/* D:9126 origin (map cells) of the terrain window of each acre-cache slot, 0x7FFF = empty:
-				   [0] moves in steps of 0x30 (the terrain view calls it x, the acre cache y), [1] in steps of 0x18 and
-				   wraps at 1152 map columns; slot 0 is the loaded view */
-	{ 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff },
-	{ 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff } };
+WORD acrewin[CACHE_SLOTS][2] = {	/* D:9126 origin (map cells) of the terrain window of each acre-cache slot, ACREWIN_EMPTY:
+				   [0] the row, in steps of ACRE_H, [1] the column, in steps of ACRE_W, wrapping at SURF_W map
+				   columns; slot 0 is the loaded view */
+	{ ACREWIN_EMPTY, ACREWIN_EMPTY }, { ACREWIN_EMPTY, ACREWIN_EMPTY }, { ACREWIN_EMPTY, ACREWIN_EMPTY },
+	{ ACREWIN_EMPTY, ACREWIN_EMPTY }, { ACREWIN_EMPTY, ACREWIN_EMPTY }, { ACREWIN_EMPTY, ACREWIN_EMPTY },
+	{ ACREWIN_EMPTY, ACREWIN_EMPTY }, { ACREWIN_EMPTY, ACREWIN_EMPTY } };
 BYTE autopickup = 0;			/* D:9146 auto mineral pickup engaged (used by o2_tv_pickup) */
 BYTE scan_msg = -1;			/* D:9147 show "Scanning new terrain ..." (used by o2_terr_load / o2_terr_scroll) */
 WORD box_y = -1;			/* D:9148 view cell of the cursor box drawn last, -1 = none (o2_terr_mark) */
@@ -329,9 +330,9 @@ WORD *my, *mx;
 	*my = vy + tv_y - viewdim[viewmode][0] / 2;
 	*mx = vx + tv_x - viewdim[viewmode][1] / 2;
 	if (*mx < 0)
-		*mx += 1152;
-	if (*mx >= 1152)
-		*mx -= 1152;
+		*mx += SURF_W;
+	if (*mx >= SURF_W)
+		*mx -= SURF_W;
 }
 
 VOID planet_map_to_view(my, mx, vy, vx)
@@ -385,10 +386,10 @@ WORD dy, dx;
 	tv_y += dy;
 	tv_x += dx;
 	if (tv_x < 0)
-		tv_x += 1152;
-	if (tv_x >= 1152)
-		tv_x -= 1152;
-	return tv_y >= 0 && tv_y < 1152;
+		tv_x += SURF_W;
+	if (tv_x >= SURF_W)
+		tv_x -= SURF_W;
+	return tv_y >= 0 && tv_y < SURF_H;
 }
 
 VOID tv_draw_coordinates(my, mx)
@@ -492,7 +493,7 @@ WORD tv_get_view_mode()
 /*
  * o2_terr_contour: drawing the terrain view (zoom level 0, VM_NEAR): cell colours, elevation contour lines and block borders.
  *
- * Original: O02.OVL code, O2:0xD5A8..0xDE84 (2268 bytes, no strings).  The terrain window is a byte array with 48 bytes per
+ * Original: O02.OVL code, O2:0xD5A8..0xDE84 (2268 bytes, no strings).  The terrain window is a byte array with 48 bytes (CACHE_ROW) per
  * row; a cell's elevation byte is turned into a level 0..7 (planet_elev_to_level) and each level has a palette colour
  * (planet_level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels differ.
  * D:D424 / D:D426 (contour_w / contour_h) hold a quarter of a view cell in device pixels (the segments' thickness).
@@ -590,9 +591,9 @@ UBYTE *p;
 	if (viewmode)
 		return;
 	n = viewdim[VM_NEAR][1];
-	p -= 0x30;
-	p2 = p + 0x30;
-	p3 = p2 + 0x30;
+	p -= CACHE_ROW;
+	p2 = p + CACHE_ROW;
+	p3 = p2 + CACHE_ROW;
 	a = elev_level(*p);
 	c = elev_level(*p2);
 	e = elev_level(*p3);
@@ -638,7 +639,7 @@ UBYTE *p;
 	b = elev_level(p[1]);
 	e = elev_level(p[2]);
 	for (i = 1; i < n; i++) {
-		p += 0x30;
+		p += CACHE_ROW;
 		c = elev_level(p[0]);
 		d = elev_level(p[1]);
 		f = elev_level(p[2]);
@@ -675,7 +676,7 @@ UBYTE *p;
 	nx = viewdim[VM_NEAR][1];
 	for (i = 1; i < ny; i++) {
 		q1 = p;
-		q2 = q1 + 0x30;
+		q2 = q1 + CACHE_ROW;
 		a = elev_level(*q1);
 		c = elev_level(*q2);
 		for (j = 1; j < nx; j++) {
@@ -689,7 +690,7 @@ UBYTE *p;
 			a = b;
 			c = d;
 		}
-		p += 0x30;
+		p += CACHE_ROW;
 	}
 }
 
@@ -721,17 +722,17 @@ UBYTE *p;
 	if (x) {
 		l = elev_level(p[-1]);
 		if (hasu)
-			nw = elev_level(p[-0x31]);
+			nw = elev_level(p[-(CACHE_ROW + 1)]);
 	}
 	if (viewdim[VM_NEAR][1] - 1 != x) {
 		r = elev_level(p[1]);
 		if (hasd)
-			se = elev_level(p[0x31]);
+			se = elev_level(p[CACHE_ROW + 1]);
 	}
 	if (hasu)
-		u = elev_level(p[-0x30]);
+		u = elev_level(p[-CACHE_ROW]);
 	if (hasd)
-		d = elev_level(p[0x30]);
+		d = elev_level(p[CACHE_ROW]);
 	if (u == l && cur != nw)
 		gfx_draw_contour_segment(y, x, u, 0);
 	if (r == d && cur != se)
@@ -804,43 +805,43 @@ WORD vy, vx;
  * acres, each 48 rows of 24 bytes (block offsets 0, 24, 2304, 2328); block numbers are 0..3 (bit 1 = lower, bit 0 = right).
  * The loaders shift the blocks the scroll keeps and fill the new ones (acreblockw loads an acre, planet_populate_box populates it).
  *
- *   O2:0DE84  planet_copy_acre_block   copy one 0x30 x 0x18 block to another ("Invalid MoveAcre %d %d")       (Ghidra: planet_copy_acre_block)
- *   O2:0DF64  planet_copy_acre_block2  copy one 0x900-byte block ("Invalid Move2Acre %d %d")                 (planet_copy_acre_block2)
+ *   O2:0DE84  planet_copy_acre   copy one 48 x 24 acre to another ("Invalid MoveAcre %d %d")       (Ghidra: planet_copy_acre)
+ *   O2:0DF64  planet_copy_acre_row  copy one row of two acres, CACHE_LOWER bytes ("Invalid Move2Acre %d %d")                 (planet_copy_acre_row)
  *   O2:0DFFA  planet_scanning_msg      "Scanning new terrain ..." on the message strip                       (planet_scanning_msg)
  *   O2:0E04E  planet_load_diagonal     window moved diagonally by (dx, dy)                                    (planet_load_diagonal)
  *   O2:0E160  planet_load_vertical   window moved vertically (a new row of blocks)                          (planet_load_vertical)
  *   O2:0E1FE  planet_load_horizontal window moved horizontally (a new column of blocks)                   (planet_load_horizontal)
  *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: D:9147 = show "Scanning new terrain ..."                       (planet_set_scan_msg_flag)
  */
-VOID planet_copy_acre_block(a, b)
+VOID planet_copy_acre(a, b)
 WORD a, b;
 {
 	WORD i;
 	BYTE *src;
 	BYTE *dst;
 
-	if (a < 0 || a >= 4 || b < 0 || b >= 4)
+	if (a < 0 || a >= CACHE_BLOCK_SLOTS || b < 0 || b >= CACHE_BLOCK_SLOTS)
 		Error("Invalid MoveAcre %d %d", a, b);
-	src = acrecache + ((a & 2 ? 0x900 : 0) + (a & 1 ? 0x18 : 0));
-	dst = acrecache + ((b & 2 ? 0x900 : 0) + (b & 1 ? 0x18 : 0));
-	for (i = 0x30; --i >= 0;) {
-		memmove_src2dest(src, dst, 0x18);
-		dst += 0x30;
-		src += 0x30;
+	src = acrecache + ((a & 2 ? CACHE_LOWER : 0) + (a & 1 ? ACRE_W : 0));
+	dst = acrecache + ((b & 2 ? CACHE_LOWER : 0) + (b & 1 ? ACRE_W : 0));
+	for (i = ACRE_H; --i >= 0;) {
+		memmove_src2dest(src, dst, ACRE_W);
+		dst += CACHE_ROW;
+		src += CACHE_ROW;
 	}
 }
 
-VOID planet_copy_acre_block2(a, b)
+VOID planet_copy_acre_row(a, b)
 WORD a, b;
 {
 	BYTE *src;
 	BYTE *dst;
 
-	if (a < 0 || a >= 4 || b < 0 || b >= 4)
+	if (a < 0 || a >= CACHE_BLOCK_SLOTS || b < 0 || b >= CACHE_BLOCK_SLOTS)
 		Error("Invalid Move2Acre %d %d", a, b);
-	dst = acrecache + (b & 2 ? 0x900 : 0);
-	src = acrecache + (a & 2 ? 0x900 : 0);
-	memmove_src2dest(src, dst, 0x900);
+	dst = acrecache + (b & 2 ? CACHE_LOWER : 0);
+	src = acrecache + (a & 2 ? CACHE_LOWER : 0);
+	memmove_src2dest(src, dst, CACHE_LOWER);
 }
 
 VOID planet_scanning_msg()
@@ -866,15 +867,15 @@ WORD dy, dx;
 	WORD v;
 
 	v = planet_get_map_seed();
-	y1 = (dy > 0 ? 96 : -48) + ay;
-	x1 = (dx > 0 ? 48 : -24) + ax;
+	y1 = (dy > 0 ? 2 * ACRE_H : -ACRE_H) + ay;
+	x1 = (dx > 0 ? 2 * ACRE_W : -ACRE_W) + ax;
 	k = (dy * 2 + dx + 3) / 2;
-	planet_copy_acre_block(k, 3 - k);
-	acreblockw((dy > 0 ? 48 : 0) + ay, x1, (k + 2) % 4, v);
-	acreblockw(y1, (dx > 0 ? 24 : 0) + ax, (5 - k) % 4, v);
+	planet_copy_acre(k, 3 - k);
+	acreblockw((dy > 0 ? ACRE_H : 0) + ay, x1, (k + 2) % 4, v);
+	acreblockw(y1, (dx > 0 ? ACRE_W : 0) + ax, (5 - k) % 4, v);
 	acreblockw(y1, x1, k, v);
-	planet_populate_box((dy > 0 ? 48 : 0) + ay, x1);
-	planet_populate_box(y1, (dx > 0 ? 24 : 0) + ax);
+	planet_populate_box((dy > 0 ? ACRE_H : 0) + ay, x1);
+	planet_populate_box(y1, (dx > 0 ? ACRE_W : 0) + ax);
 	planet_populate_box(y1, x1);
 }
 
@@ -887,13 +888,13 @@ WORD dy;
 	WORD v;
 
 	v = planet_get_map_seed();
-	y1 = (dy > 0 ? 96 : -48) + ay;
+	y1 = (dy > 0 ? 2 * ACRE_H : -ACRE_H) + ay;
 	h = dy + 1 >> 1;
-	planet_copy_acre_block2(dy + 2, 2 - dy);
+	planet_copy_acre_row(dy + 2, 2 - dy);
 	acreblockw(y1, ax, h << 1, v);
-	acreblockw(y1, ax + 24, (h << 1) + 1, v);
+	acreblockw(y1, ax + ACRE_W, (h << 1) + 1, v);
 	planet_populate_box(y1, ax);
-	planet_populate_box(y1, ax + 24);
+	planet_populate_box(y1, ax + ACRE_W);
 }
 
 VOID planet_load_horizontal(ay, ax, dx)
@@ -905,14 +906,14 @@ WORD dx;
 	WORD v;
 
 	v = planet_get_map_seed();
-	x1 = (dx > 0 ? 48 : -24) + ax;
+	x1 = (dx > 0 ? 2 * ACRE_W : -ACRE_W) + ax;
 	h = dx + 1 >> 1;
-	planet_copy_acre_block(h, 1 - h);
-	planet_copy_acre_block(h + 2, 3 - h);
+	planet_copy_acre(h, 1 - h);
+	planet_copy_acre(h + 2, 3 - h);
 	acreblockw(ay, x1, h, v);
-	acreblockw(ay + 48, x1, h + 2, v);
+	acreblockw(ay + ACRE_H, x1, h + 2, v);
 	planet_populate_box(ay, x1);
-	planet_populate_box(ay + 48, x1);
+	planet_populate_box(ay + ACRE_H, x1);
 }
 
 VOID planet_set_scan_msg_flag(f)
@@ -929,7 +930,7 @@ BYTE f;
  * the part around the TV (tv_y, tv_x).  planet_draw_objects draws the objects of a range of cells (row, column, rows, columns, top, left, cell size,
  * zoom level).
  *
- *   O2:0E2B4  planet_scroll_window          move the window by (dx * 0x30, dy * 0x18) and load the new terrain    (Ghidra: planet_scroll_window)
+ *   O2:0E2B4  planet_scroll_window          move the window by dy acres (ACRE_H rows) and dx acres (ACRE_W columns), load the new terrain    (Ghidra: planet_scroll_window)
  *   O2:0E35C  planet_scroll_to              scroll so that the map cell (y, x) is inside (planet_cmp3 clamps)  (planet_scroll_to)
  *   O2:0E3FA  planet_calc_visible_blocks    sizes and counts of the visible strips of the window blocks   (planet_calc_visible_blocks)
  *   O2:0E4E4  planet_draw_column_cells      one column of view cells from the terrain bytes            (planet_draw_column_cells)
@@ -952,12 +953,12 @@ WORD dy, dx;
 	if (dy || dx) {
 		oy = acrewin[0][0];
 		ox = acrewin[0][1];
-		acrewin[0][0] += dy * 48;
-		acrewin[0][1] += dx * 24;
+		acrewin[0][0] += dy * ACRE_H;
+		acrewin[0][1] += dx * ACRE_W;
 		if (acrewin[0][1] < 0)
-			acrewin[0][1] += 1152;
-		if (acrewin[0][1] >= 1152)
-			acrewin[0][1] -= 1152;
+			acrewin[0][1] += SURF_W;
+		if (acrewin[0][1] >= SURF_W)
+			acrewin[0][1] -= SURF_W;
 		if (scan_msg)
 			planet_scanning_msg();
 		if (dy) {
@@ -976,12 +977,12 @@ WORD y, x;
 	WORD sy;
 	WORD sx;
 
-	sy = cmp3(0, 96 - viewdim[viewmode][0], y - acrewin[0][0]);
+	sy = rangecmp(0, 2 * ACRE_H - viewdim[viewmode][0], y - acrewin[0][0]);
 	if (x < 0)
-		x += 1152;
+		x += SURF_W;
 	x -= acrewin[0][1];
-	if ((sx = -cmp3(-1100, 1100, x)) == 0)
-		sx = cmp3(0, 48 - viewdim[viewmode][1], x);
+	if ((sx = -rangecmp(-1100, 1100, x)) == 0)
+		sx = rangecmp(0, 2 * ACRE_W - viewdim[viewmode][1], x);
 	planet_scroll_window(sy, sx);
 }
 
@@ -991,12 +992,12 @@ WORD *pw, *ph, *ny, *nx;
 {
 	WORD t;
 
-	if ((t = y % 48) < 0)
-		t += 0x30;
-	*ph = 0x30 - t;
-	if ((t = x % 24) < 0)
-		t += 0x18;
-	*pw = 0x18 - t;
+	if ((t = y % ACRE_H) < 0)
+		t += ACRE_H;
+	*ph = ACRE_H - t;
+	if ((t = x % ACRE_W) < 0)
+		t += ACRE_W;
+	*pw = ACRE_W - t;
 	*nx = 1;
 	*ny = 1;
 	if (*ph < viewdim[viewmode][0])
@@ -1022,7 +1023,7 @@ UBYTE *p;
 	n = viewdim[viewmode][0];
 	for (i = 0; i < n; i++) {
 		gfx_fill_cell(i, k, elev_color(*p));
-		p += 0x30;
+		p += CACHE_ROW;
 	}
 }
 
@@ -1080,7 +1081,7 @@ UBYTE *p;
 	n = viewdim[viewmode][1];
 	if (k) {
 		y += k;
-		p += k * 0x30;
+		p += k * CACHE_ROW;
 	}
 	planet_draw_row_cells(k, p);
 	planet_contour_horizontal(k, p);
@@ -1120,9 +1121,9 @@ WORD dy, dx;
 	cy = tv_y - ny / 2;
 	cx = tv_x - nx / 2;
 	if (cx < 0)
-		cx += 1152;
-	if (cx >= 1152)
-		cx -= 1152;
+		cx += SURF_W;
+	if (cx >= SURF_W)
+		cx -= SURF_W;
 	planet_calc_visible_blocks(cy, cx, &pw, &ph, &ny, &nx);
 	setshow(0);
 	p = terrainptr(cy, cx);
@@ -1143,7 +1144,7 @@ WORD y0, x0;
 	WORD step;
 	UBYTE *q;
 
-	step = p < (UBYTE *) acrecache + 0x1200 ? 0x30 : 0x18;
+	step = p < (UBYTE *) acrecache + CACHE_BLOCK ? CACHE_ROW : ACRE_W;
 	for (j = 0; j < nj; j++) {
 		q = p;
 		for (i = 0; i < ni; i++)
@@ -1155,8 +1156,8 @@ WORD y0, x0;
 /*
  * o2_terr_redraw: complete redraw of the terrain view, block by block.
  *
- * Original: O02.OVL code, O2:0xEA22..0xF08C (1642 bytes, no strings).  The view is drawn in pieces that follow the window's 0x30 x 0x18
- * acre blocks (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per direction, ny / nx);
+ * Original: O02.OVL code, O2:0xEA22..0xF08C (1642 bytes, no strings).  The view is drawn in pieces that follow the window's 48 x 24
+ * acres (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per direction, ny / nx);
  * zoom level 2 (VM_FAR, the widest view) uses redraw_blocks_a, VM_NEAR and VM_MID draw every cell, then the objects with redraw_blocks_b.
  *
  *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)  (Ghidra: planet_redraw_block_at)
@@ -1182,14 +1183,14 @@ WORD oy, ox;
 	UBYTE *p;
 
 	p = terrainptr(y, x);
-	if ((ty = y % 48) < 0)
-		ty += 48;
-	if ((tx = x % 24) < 0)
-		tx += 24;
+	if ((ty = y % ACRE_H) < 0)
+		ty += ACRE_H;
+	if ((tx = x % ACRE_W) < 0)
+		tx += ACRE_W;
 	a = viewdim[viewmode][0] - oy;
 	b = viewdim[viewmode][1] - ox;
-	a = min(a, 48 - ty);
-	b = min(b, 24 - tx);
+	a = min(a, ACRE_H - ty);
+	b = min(b, ACRE_W - tx);
 	planet_draw_cells_span(p, a, b, oy, ox);
 	h = cellsize[viewmode][0];
 	w = cellsize[viewmode][1];
@@ -1207,16 +1208,16 @@ WORD ny, nx;
 		planet_redraw_block_at(y + ph, x, ph, 0);
 		planet_redraw_block_at(y + ph, x + pw, ph, pw);
 		if (ny == 3) {
-			planet_redraw_block_at(y + ph + 48, x, ph + 48, 0);
-			planet_redraw_block_at(y + ph + 48, x + pw, ph + 48, pw);
+			planet_redraw_block_at(y + ph + ACRE_H, x, ph + ACRE_H, 0);
+			planet_redraw_block_at(y + ph + ACRE_H, x + pw, ph + ACRE_H, pw);
 			if (nx == 3) {
-				planet_redraw_block_at(y, x + pw + 24, 0, pw + 24);
-				planet_redraw_block_at(y + ph, x + pw + 24, ph, pw + 24);
-				planet_redraw_block_at(y + ph + 48, x + pw + 24, ph + 48, pw + 24);
+				planet_redraw_block_at(y, x + pw + ACRE_W, 0, pw + ACRE_W);
+				planet_redraw_block_at(y + ph, x + pw + ACRE_W, ph, pw + ACRE_W);
+				planet_redraw_block_at(y + ph + ACRE_H, x + pw + ACRE_W, ph + ACRE_H, pw + ACRE_W);
 			}
 		} else if (nx == 3) {
-			planet_redraw_block_at(y, x + pw + 24, 0, pw + 24);
-			planet_redraw_block_at(y + ph, x + pw + 24, ph, pw + 24);
+			planet_redraw_block_at(y, x + pw + ACRE_W, 0, pw + ACRE_W);
+			planet_redraw_block_at(y + ph, x + pw + ACRE_W, ph, pw + ACRE_W);
 		}
 	}
 }
@@ -1266,7 +1267,7 @@ WORD y, x;
 		q = p1;
 		for (j = 0; j < nx; j++)
 			gfx_fill_cell(i, j, elev_color(*q++));
-		p1 += 0x30;
+		p1 += CACHE_ROW;
 	}
 	planet_contour_block(p0, y, x);
 }

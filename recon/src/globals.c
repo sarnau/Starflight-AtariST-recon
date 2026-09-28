@@ -292,7 +292,7 @@ WORD wtop;		/* D:A0BE */
 WORD wbot;		/* D:A0C0 */
 WORD wcx;		/* D:A0C2 */
 WORD wcy;		/* D:A0C4 */
-BYTE (*notepad)[39];		/* D:A0C6 */
+BYTE (*notepad)[NOTE_LINE];		/* D:A0C6 */
 WORD padrow;		/* D:A0CA */
 WORD padcol;		/* D:A0CC */
 WORD padline;		/* D:A0CE */

@@ -42,21 +42,22 @@ WORD py, px;
 		row = 0;
 		row2 = 0;
 	}
-	if (row >= 23) {
-		row = 23;
-		row2 = 0x17;
+	if (row >= MAP_H - 1) {
+		row = MAP_H - 1;
+		row2 = MAP_H - 1;
 	}
 	if (col < 0)
-		col += 48;
-	if (col >= 48)
-		col -= 48;
-	col2 = (col + 1) % 48;
+		col += MAP_W;
+	if (col >= MAP_W)
+		col -= MAP_W;
+	col2 = (col + 1) % MAP_W;
 	c0 = acregrid[0] = elevmap[row * 48L + col];
-	c1 = acregrid[24] = elevmap[row * 48L + col2];
-	c2 = acregrid[1200] = elevmap[row2 * 48L + col];
-	c3 = acregrid[0x4c8] = elevmap[row2 * 48L + col2];
+	c1 = acregrid[ACRE_W] = elevmap[row * 48L + col2];
+	c2 = acregrid[ACRE_H * ACREGRID_W] = elevmap[row2 * 48L + col];
+	c3 = acregrid[ACRE_H * ACREGRID_W + ACRE_W] = elevmap[row2 * 48L + col2];
 	acreedges(py, px, c0, c1, c2, c3);
-	acregrid[0x264] = (acregrid[0xc] + acregrid[0x258] + acregrid[0x4bc] + acregrid[0x270]) >> 2;
+	acregrid[ACRE_H / 2 * ACREGRID_W + ACRE_W / 2] = (acregrid[ACRE_W / 2] + acregrid[ACRE_H / 2 * ACREGRID_W] +
+	    acregrid[ACRE_H * ACREGRID_W + ACRE_W / 2] + acregrid[ACRE_H / 2 * ACREGRID_W + ACRE_W]) >> 2;
 	seedacre(py, px);
 	acrefill(c0, c1, c2, c3);
 }
@@ -64,15 +65,15 @@ WORD py, px;
 VOID acreblock(seed, py, px, slot)
 WORD seed, py, px, slot;
 {
-	UBYTE buf[0x4c9];
+	UBYTE buf[ACREGRID_SIZE];
 
 	if (px < 0)
-		px += 1152;
+		px += SURF_W;
 	planseed = seed;
 	lsrand(seed);
-	px = px / 24 * 24;
-	py = py / 48 * 48;
-	memset(buf, 0x4c9, 0);
+	px = px / ACRE_W * ACRE_W;
+	py = py / ACRE_H * ACRE_H;
+	memset(buf, ACREGRID_SIZE, 0);
 	acregenerate(buf, py, px);
 	acrestore(buf, slot);
 }
@@ -81,7 +82,7 @@ VOID acreblockw(py, px, slot, seed)
 WORD py, px, slot, seed;
 {
 	if (px < 0)
-		px += 1152;
+		px += SURF_W;
 	acreblock(seed, py, px, slot);
 }
 
@@ -111,8 +112,8 @@ VOID drawmap()
 	WORD row, col, v;
 
 	select_palette();
-	for (row = 0; row < 24; row++) {
-		for (col = 0; col < 48; col++) {
+	for (row = 0; row < MAP_H; row++) {
+		for (col = 0; col < MAP_W; col++) {
 			v = elevmap[row * 48L + col];
 			v = palrow[(v - 0x6a) / 20 <= 0 ? 0 : ((v - 0x6a) / 20 >= 7 ? 7 : (v - 0x6a) / 20)];
 			fillrec(row + AT(4), col + AT_MID(10), row + AT(5), col + AT_MID(11), v);
@@ -165,23 +166,23 @@ WORD *py, *px;
 	moupos(&my, &mx);
 	ly = my;
 	lx = mx;
-	mx = min((WORD) (lx * 1152 / scaleb), 1151);
-	my = ly * 1152 / scalea;
+	mx = min((WORD) (lx * SURF_W / scaleb), SURF_W - 1);
+	my = ly * SURF_H / scalea;
 	mx += kbdx * 3;
 	my += kbdy * 6;
-	if (my >= 576)
+	if (my >= SURF_H / 2)
 		my += 7;
-	if (mx > 576)
+	if (mx > SURF_W / 2)
 		mx += 3;
-	*py = max(0, min(my, 1151));
-	*px = max(0, min(mx, 1151));
+	*py = max(0, min(my, SURF_H - 1));
+	*px = max(0, min(mx, SURF_W - 1));
 }
 
 VOID coordmap(y, x, oy, ox)
 WORD y, x, *oy, *ox;
 {
-	*oy = (y + 23) / 48 + AT(4);
-	*ox = (x + 11) / 24 + AT_MID(10);
+	*oy = (y + (ACRE_H / 2 - 1)) / ACRE_H + AT(4);
+	*ox = (x + (ACRE_W / 2 - 1)) / ACRE_W + AT_MID(10);
 }
 
 BYTE curidle()
@@ -217,16 +218,16 @@ WORD kbdx = 0;
 WORD kbdy = 0;
 
 /* D:2A56 2 bytes - site cursor: map cell column drawn last (initial 24) */
-WORD oldx = 24;
+WORD oldx = MAP_W / 2;
 
 /* D:2A58 2 bytes - site cursor: map cell row drawn last (initial 12) */
-WORD oldy = 12;
+WORD oldy = MAP_H / 2;
 
 /* D:2A5A 2 bytes - site cursor: map cell column now (scratch) */
-WORD newx = 24;
+WORD newx = MAP_W / 2;
 
 /* D:2A5C 2 bytes - site cursor: map cell row now (scratch) */
-WORD newy = 12;
+WORD newy = MAP_H / 2;
 
 /* D:2A5E 8 bytes - seed of the local LCG lseed = lseed*0x7abd+0x1b0f (initial 0xFFFB) */
 UWORD lseed[4] = { 65531, 1546, 270, 1280 };
@@ -298,8 +299,8 @@ WORD *ppy, *ppx;
 		latlong(&lat, &lon, &ns, &ew);
 		prntat(AT(33), AT_MID(12), TX_INVERSE, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
 		    lon, lon == 0 ? ' ' : (ew ? 'W' : 'E'));
-		newy = (a + 0x17) / 0x30;
-		newx = (b + 0xb) / 0x18;
+		newy = (a + (ACRE_H / 2 - 1)) / ACRE_H;
+		newx = (b + (ACRE_W / 2 - 1)) / ACRE_W;
 		if (oldx != newx || oldy != newy) {
 			setshow(0);
 			scrcopy();
@@ -324,8 +325,8 @@ WORD *ppy, *ppx;
 {
 	WORD b, a;
 
-	b = 576;
-	a = 576;
+	b = SURF_W / 2;
+	a = SURF_H / 2;
 	tw_clear();
 	tw_printf("Move mouse to choose site,\n");
 	tw_printf("then press any mouse button.\n");
@@ -364,13 +365,13 @@ WORD y0, x0, y1, x1, colour;
  *
  * Original: STARFLT.AGO hunk 0, C:0x10E7A..0x11264 (1002 bytes, inline error strings).
  * Slots 0..3 hold the 2 x 2 block around the position, slots 4..7 are single acres loaded when the ship moves out of the block.
- * acrewin[slot] is the planet position (y, x) of the acre's corner, 0x7fff = empty.
+ * acrewin[slot] is the planet position (y, x) of the acre's corner, ACREWIN_EMPTY (0x7fff) = empty.
  *
  *   C:10E7A  cachereset (Ghidra: planet_acre_cache_reset)   all origins empty
  *   C:10EB6  loadblock  (planet_acre_load_block)            choose the block origin from the position and the per-mode acre size,
  *                                                           generate the four acres (acreblockw), optionally hand each to an overlay
  *                                                           function (planet_populate_box)
- *   C:1103C  posacre    (planet_pos_to_acre)                y / 0x30, x / 0x18
+ *   C:1103C  posacre    (planet_pos_to_acre)                y / ACRE_H, x / ACRE_W: the map cell
  *   C:11064  latlong    (planet_pos_to_latlong)             planet position -> degrees (latitude 0..90, longitude 0..180) + flags
  *                                                           (1 = north / west side); the arguments are pointers, updated in place
  *   C:11106  blockptr   (planet_acre_block_ptr)             pointer into the 2 x 2 block (flags bit 1 = lower row, bit 0 = right column)
@@ -380,9 +381,9 @@ VOID cachereset()
 {
 	WORD i;
 
-	for (i = 0; i < 8; i++) {
-		acrewin[i][1] = 0x7fff;
-		acrewin[i][0] = 0x7fff;
+	for (i = 0; i < CACHE_SLOTS; i++) {
+		acrewin[i][1] = ACREWIN_EMPTY;
+		acrewin[i][0] = ACREWIN_EMPTY;
 	}
 }
 
@@ -393,17 +394,17 @@ BYTE flag;
 	WORD i, j, slot, y0, x0;
 
 	if (py < 0)
-		py -= 48;
-	y0 = py / 48 * 48;
+		py -= ACRE_H;
+	y0 = py / ACRE_H * ACRE_H;
 	if (py - y0 < viewdim[viewmode][0] / 2)
-		y0 -= 48;
-	x0 = px / 24 * 24;
+		y0 -= ACRE_H;
+	x0 = px / ACRE_W * ACRE_W;
 	if (px - x0 < viewdim[viewmode][1] / 2)
-		x0 -= 24;
+		x0 -= ACRE_W;
 	if (x0 < 0)
-		x0 += 1152;
-	if (x0 >= 1152)
-		x0 -= 1152;
+		x0 += SURF_W;
+	if (x0 >= SURF_W)
+		x0 -= SURF_W;
 	cachereset();
 	acrewin[0][0] = y0;
 	py = y0;
@@ -414,11 +415,11 @@ BYTE flag;
 		for (j = 0; j < 2; j++) {
 			slot = i * 2 + j;
 			acreblockw(y0, x0, slot, seed);
-			x0 += 24;
-			if (x0 >= 1152)
-				x0 -= 1152;
+			x0 += ACRE_W;
+			if (x0 >= SURF_W)
+				x0 -= SURF_W;
 		}
-		y0 += 48;
+		y0 += ACRE_H;
 	}
 	if (!flag)
 		return;
@@ -427,19 +428,19 @@ BYTE flag;
 		x0 = px;
 		for (j = 0; j < 2; j++) {
 			planet_populate_box(y0, x0);
-			x0 += 24;
-			if (x0 >= 1152)
-				x0 -= 1152;
+			x0 += ACRE_W;
+			if (x0 >= SURF_W)
+				x0 -= SURF_W;
 		}
-		y0 += 48;
+		y0 += ACRE_H;
 	}
 }
 
 VOID posacre(y, x, oy, ox)
 WORD y, x, *oy, *ox;
 {
-	*oy = y / 48;
-	*ox = x / 24;
+	*oy = y / ACRE_H;
+	*ox = x / ACRE_W;
 }
 
 VOID latlong(pa, pb, pns, pew)
@@ -449,8 +450,8 @@ WORD *pa, *pb, *pns, *pew;
 
 	t1 = *pa;
 	t2 = *pb;
-	t1 -= 576;
-	t2 -= 576;
+	t1 -= SURF_H / 2;
+	t2 -= SURF_W / 2;
 	if (*pns = t1 < 0)
 		t1 = -t1;
 	else
@@ -459,8 +460,8 @@ WORD *pa, *pb, *pns, *pew;
 		t2 = -t2;
 	else
 		t2++;
-	*pa = min(0x5a, t1 * 5 / 0x20);
-	*pb = min(0xb4, t2 * 5 / 0x10);
+	*pa = min(90, t1 * 5 / 32);
+	*pb = min(180, t2 * 5 / 16);
 }
 
 BYTE *blockptr(flags, y, x)
@@ -468,13 +469,13 @@ WORD flags, y, x;
 {
 	WORD o1, o2;
 
-	if ((y = y % 48) < 0)
-		y += 48;
-	if ((x = x % 24) < 0)
-		x += 24;
-	o1 = (flags & 2 ? 2304 : 0) + y * 2 * 24;
-	o2 = (flags & 1 ? 24 : 0) + x % 24;
-	if (o1 + o2 < 0 || o1 + o2 >= 0x1200)
+	if ((y = y % ACRE_H) < 0)
+		y += ACRE_H;
+	if ((x = x % ACRE_W) < 0)
+		x += ACRE_W;
+	o1 = (flags & 2 ? CACHE_LOWER : 0) + y * 2 * ACRE_W;
+	o2 = (flags & 1 ? ACRE_W : 0) + x % ACRE_W;
+	if (o1 + o2 < 0 || o1 + o2 >= CACHE_BLOCK)
 		Error("Invalid acre offset %d", o1 + o2);
 	return (LONG) o1 + o2 + acrecache;
 }
@@ -482,11 +483,11 @@ WORD flags, y, x;
 BYTE *slotptr(slot, y, x)
 WORD slot, y, x;
 {
-	if ((y = y % 48) < 0)
-		y += 48;
-	if ((x = x % 24) < 0)
-		x += 24;
-	if (slot < 0 || slot >= 8)
+	if ((y = y % ACRE_H) < 0)
+		y += ACRE_H;
+	if ((x = x % ACRE_W) < 0)
+		x += ACRE_W;
+	if (slot < 0 || slot >= CACHE_SLOTS)
 		Error("Invalid acre %d", slot);
-	return (LONG) (slot * 1152) + (LONG) (y * 24) + x + acrecache;
+	return (LONG) (slot * ACRE_SIZE) + (LONG) (y * ACRE_W) + x + acrecache;
 }

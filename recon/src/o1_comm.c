@@ -791,7 +791,7 @@ VOID comm_calc_player_strength()
 		for (i = 6, s = 0; i <= 12; i += 2)
 			if (gsdata[i + 1])
 				s += gsdata[i] & 7;
-		for (i = 0, t = 0; i < 5; i++)
+		for (i = 0, t = 0; i < NSKILLS; i++)
 			t += gsdata[i + post_slot[POST_CAPTAIN] + CREW_SCIENCE];
 		s *= (t >= 1000 ? 2 : 1);
 	}

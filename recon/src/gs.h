@@ -114,7 +114,10 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_ATTITUDE	0x11f1		/* attitude byte per race, indexed by race 1.. */
 #define GS_FLUXGATES	0x1202		/* bit array: flux gate segments discovered */
 #define GS_PHRASE_USES	0x120a		/* WORD usage counter of each phrase alternative */
-#define GS_NOTEPAD	0x1612		/* the Bridge notepad: 28 lines of 39 bytes */
+#define GS_NOTEPAD	0x1612		/* the Bridge notepad: NOTE_LINES lines of NOTE_LINE bytes */
+#define NOTE_LINES	28		/* notepad lines */
+#define NOTE_LINE	39		/* bytes per notepad line: NOTE_COLS characters and a NUL */
+#define NOTE_COLS	38		/* characters per notepad line */
 #define GS_DEBT		0x1a56		/* LONG the towing fee of a distress-call rescue, already charged; shown and cleared at Operations */
 #define GS_SITE_LON	0x1a5a		/* WORD site_lon */
 #define GS_SITE_LAT	0x1a5c		/* WORD site_lat */
@@ -144,6 +147,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define CR_MEDICINE	0x13
 #define CR_VITALITY	0x14		/* 0 dead .. 100 */
 #define CR_RACE		0x15
+#define NSKILLS		5		/* the skills CR_SCIENCE .. CR_MEDICINE */
 /* a crew field in the block from a crew offset (post_slot[], the roster: record number * CR_SIZE) */
 #define CREW_NAME	(GS_CREW + CR_NAME)
 #define CREW_SCIENCE	(GS_CREW + CR_SCIENCE)
@@ -182,6 +186,12 @@ extern LONG timer_remaining();
 extern BYTE timer_poll();
 /* names.c */
 extern WORD crew_race_stat(), mineral_price(), artifact_attr();
+/* crew_race_stat(who, n): the racial table racestat[], NRSTAT bytes per crew race; n 0 .. NSKILLS - 1 the base skills */
+#define RSTAT_HEIGHT	5		/* BCD-like: high nibble metres, low nibble tenths */
+#define RSTAT_WEIGHT	6		/* KG */
+#define RSTAT_DURABILITY 7		/* damage to vitality is divided by it */
+#define RSTAT_LEARN	8		/* learn rate (0: cannot be trained) */
+#define NRSTAT		9
 extern BYTE *mineral_name(), *artifact_name();
 /* o2_crew_heal.c */
 extern WORD crew_random_slot_offset();

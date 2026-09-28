@@ -8,7 +8,7 @@
  *
  *   C:0FE1C  acrefrac   (Ghidra: planet_acre_fractal_rec)   the recursion (y, x, height, width, four corners, depth)
  *   C:101E0  acrefill   (planet_acre_fill_center)           run it over the whole grid in two halves (rows 0..24 and 24..48 of the
- *                                                            corner pairs) starting from the grid values at 0x258 / 0x270
+ *                                                            corner pairs) starting from the grid values at the left / right edge midpoints (row 24)
  *   C:1024E  edgerow    (planet_acre_edge_row)              interpolate a row of the grid between two end values (recursive bisection)
  *   C:1032E  edgecol    (planet_acre_edge_col)              the same for a column (the depth is not increased here)
  *   C:10406  acreedges  (planet_acre_edges)                 acreedges(py, px, c, d, e, f): the four edges (corner values c d / e f /
@@ -39,7 +39,7 @@ WORD depth;
 	r = acrespread[depth];
 	if (h >= 3) {
 		hh = h / 2;
-		ma = acreset(p = acregrid + (y + hh) * 25 + x, c0, c2, r);
+		ma = acreset(p = acregrid + (y + hh) * ACREGRID_W + x, c0, c2, r);
 		mc = acreset(p + w - 1, c1, c3, r);
 	} else {
 		hh = 1;
@@ -48,10 +48,10 @@ WORD depth;
 	}
 	if (w >= 3) {
 		ww = w / 2;
-		m9 = acreset(p = acregrid + y * 25 + x + ww, c0, c1, r);
-		mb = acreset(p + (h - 1) * 25, c2, c3, r);
+		m9 = acreset(p = acregrid + y * ACREGRID_W + x + ww, c0, c1, r);
+		mb = acreset(p + (h - 1) * ACREGRID_W, c2, c3, r);
 		if (h >= 3) {
-			md = acreset(p + hh * 25, ma, mc, r);
+			md = acreset(p + hh * ACREGRID_W, ma, mc, r);
 			if (h == 3) {
 				hh = 2;
 				md = mb;
@@ -95,10 +95,10 @@ WORD c0, c1, c2, c3;
 {
 	WORD a, b;
 
-	a = acregrid[0x258];
-	b = acregrid[0x270];
-	acrefrac(0, 0, 25, 25, c0, c1, a, b, 0);
-	acrefrac(0x18, 0, 25, 25, a, b, c2, c3, 0);
+	a = acregrid[ACRE_H / 2 * ACREGRID_W];
+	b = acregrid[ACRE_H / 2 * ACREGRID_W + ACRE_W];
+	acrefrac(0, 0, ACRE_H / 2 + 1, ACREGRID_W, c0, c1, a, b, 0);
+	acrefrac(ACRE_H / 2, 0, ACRE_H / 2 + 1, ACREGRID_W, a, b, c2, c3, 0);
 }
 
 VOID edgerow(row, lo, hi, va, vb, depth)
@@ -108,7 +108,7 @@ WORD row, lo, hi, va, vb, depth;
 
 	mid = (lo + hi) / 2;
 	v = acremid(va, vb, acrespread[depth]);
-	v = *(acregrid + row * 25 + mid) = v <= 1 ? 1 : (v >= 255 ? 255 : v);
+	v = *(acregrid + row * ACREGRID_W + mid) = v <= 1 ? 1 : (v >= 255 ? 255 : v);
 	if (hi - mid > 1) {
 		edgerow(row, mid, hi, v, vb, depth + 1);
 		if (mid - lo > 1)
@@ -123,7 +123,7 @@ WORD lo, hi, col, va, vb, depth;
 
 	mid = (lo + hi) / 2;
 	v = acremid(va, vb, acrespread[depth]);
-	v = *(acregrid + mid * 25 + col) = v <= 1 ? 1 : (v >= 255 ? 255 : v);
+	v = *(acregrid + mid * ACREGRID_W + col) = v <= 1 ? 1 : (v >= 255 ? 255 : v);
 	if (hi - mid > 1) {
 		edgecol(mid, hi, col, v, vb, depth);
 		if (mid - lo > 1)
@@ -135,13 +135,13 @@ VOID acreedges(py, px, c, d, e, f)
 WORD py, px, c, d, e, f;
 {
 	seedacre(py, px);
-	edgerow(0, 0, 0x18, c, d, 2);
-	seedacre(py + 48, px);
-	edgerow(0x30, 0, 0x18, e, f, 2);
+	edgerow(0, 0, ACRE_W, c, d, 2);
+	seedacre(py + ACRE_H, px);
+	edgerow(ACRE_H, 0, ACRE_W, e, f, 2);
 	seedacre(py, px);
-	edgecol(0, 0x30, 0, c, e, 2);
-	seedacre(py, px >= 1128 ? 0 : px + 24);
-	edgecol(0, 0x30, 0x18, d, f, 2);
+	edgecol(0, ACRE_H, 0, c, e, 2);
+	seedacre(py, px >= SURF_W - ACRE_W ? 0 : px + ACRE_W);
+	edgecol(0, ACRE_H, ACRE_W, d, f, 2);
 }
 
 VOID acrestore(src, slot)
@@ -151,16 +151,16 @@ WORD slot;
 	WORD rows, stride;
 	BYTE *dst;
 
-	if (slot < 4) {
-		dst = (slot & 2 ? 0x900 : 0) + (slot & 1 ? 0x18 : 0) + acrecache;
-		stride = 0x30;
+	if (slot < CACHE_BLOCK_SLOTS) {
+		dst = (slot & 2 ? CACHE_LOWER : 0) + (slot & 1 ? ACRE_W : 0) + acrecache;
+		stride = CACHE_ROW;
 	} else {
-		dst = slot * 0x480 + acrecache;
-		stride = 0x18;
+		dst = slot * ACRE_SIZE + acrecache;
+		stride = ACRE_W;
 	}
-	for (rows = 0x30; --rows >= 0;) {
-		memmove_src2dest(src, dst, 0x18);
+	for (rows = ACRE_H; --rows >= 0;) {
+		memmove_src2dest(src, dst, ACRE_W);
 		dst += stride;
-		src += 0x19;
+		src += ACREGRID_W;
 	}
 }

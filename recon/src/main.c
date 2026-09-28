@@ -32,7 +32,7 @@
  */
 VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), msgcur();
 VOID dlgterm(), grpterm();
-VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
+VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2_load_trigger();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
 VOID ovunload(), timers_clear(), encload(), setstate();
 WORD starport_main_loop(), bridge_main(), tv_handler();
 
@@ -95,9 +95,9 @@ BYTE **argv;
 		case GM_SURFACE:
 		case GM_SURFACE_RETURN:
 			gs_mode = GM_SURFACE;
-			ovl2();
+			ovl2_load_trigger();
 			next = tv_handler(prev, state == GM_SURFACE_RETURN);
-			ovunload(ovl2);
+			ovunload(ovl2_load_trigger);
 			if (next > GM_LOADED) {
 				state = GM_OPTIONS;
 				next -= GM_LOADED;

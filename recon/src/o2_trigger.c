@@ -6,6 +6,6 @@
  */
 #include "sf.h"
 
-VOID ovl2()
+VOID ovl2_load_trigger()
 {
 }

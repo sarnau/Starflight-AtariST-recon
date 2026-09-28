@@ -21,11 +21,12 @@
 #include "sf.h"
 #include "gs.h"
 #include "items.h"
+#include "race.h"
 
 extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
 
 
-BYTE racestat[45] = {
+BYTE racestat[NCRACE * NRSTAT] = {
 	50, 30, 30, 30, 30, 32, 80, 6, 9,
 	30, 50, 50, 0, 0, 16, 60, 8, 6,
 	30, 30, 30, 50, 0, 21, 80, 6, 7,
@@ -53,7 +54,7 @@ WORD who, n;
 WORD crew_race_stat(who, n)
 WORD who, n;
 {
-	return racestat[(LONG) crew_race_of(who) * 9 + n];
+	return racestat[(LONG) crew_race_of(who) * NRSTAT + n];
 }
 
 char *gasname[23] = {

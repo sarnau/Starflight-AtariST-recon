@@ -209,7 +209,8 @@ WORD who;
 	if (health <= 0)
 		tw_printf("is dead, ");
 	tw_printf("has a vitality of %3d, ", health);
-	tw_printf("and a durability of %2d\n", crew_race_stat(who * 22, 7));
+	/* who is a post, but who * CR_SIZE is the record of roster entry who (and post 0 gives race 0): the original's slip */
+	tw_printf("and a durability of %2d\n", crew_race_stat(who * CR_SIZE, RSTAT_DURABILITY));
 }
 
 /*
@@ -466,7 +467,7 @@ VOID ship_heal_screen()
 	txtpos(AT(6), AT_MID(24));
 	txtprnt("HEAL");
 	txtfgbg(0, 1);
-	for (i = 0; i <= 5; i++) {
+	for (i = 0; i <= POST_DOCTOR; i++) {
 		if (gsdata[POST_CREW(i) + CREW_VITALITY]) {
 			if (ui_get_list_sel() - 1 == i)
 				col = -1;
@@ -548,7 +549,7 @@ VOID ship_heal_tick()
 		}
 	}
 	amt = (amt + 1) / 2;
-	for (i = 0; i <= 5; i++) {
+	for (i = 0; i <= POST_DOCTOR; i++) {
 		if (heal_target - 1 == i)
 			continue;
 		for (j = 0; j < i && POST_CREW_AT(i + i) != POST_CREW_AT(j + j); j++)

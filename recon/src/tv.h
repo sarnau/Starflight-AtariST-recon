@@ -12,7 +12,7 @@ extern BYTE tv_crew_in_vehicle(), tv_at_ship(), tv_nav_lost(), tv_move_step(), t
 /* o2_tv.c */
 extern VOID tv_update_embark_button(), tv_out_of_fuel(), tv_cruise_suspend(), tv_cruise_resume(), tv_embark_button(),
 	tv_update_buttons(), tv_redraw_screen(), tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(),
-	tv_ui_show_direction_pad(), tv_ui_disable_buttons_2_4();
+	tv_ui_show_direction_pad(), tv_ui_disable_zoom_buttons();
 extern BYTE tv_draw_energy_gauge(), tv_is_targeting_mode();
 /* planet_sys.c */
 extern VOID tv_get_pos(), ship_get_map_pos(), sys_set_flare_date();

@@ -49,8 +49,8 @@ extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hype
 extern WORD comm_distress_call();
 extern VOID comm_reset_state(), hyper_show_map(), hyper_place_ship(), hyper_step_check(), hyper_travel_step(), rotstep(), setmap(), leavesurf();
 extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
-extern VOID sysinit_o1(), sysdraw(), systick();
-/* sysinit_o1(dir): where the ship enters the star system -- 1 .. 8 the edge of that heading (out of hyperspace), or */
+extern VOID sysenter(), sysdraw(), systick();
+/* sysenter(dir): where the ship enters the star system -- 1 .. 8 the edge of that heading (out of hyperspace), or */
 #define SYS_AT_ORBIT	10		/* at the orbit of planet_orbit (leaving orbit) */
 #define SYS_AT_SAVED	11		/* at the saved position */
 
@@ -157,7 +157,7 @@ extern WORD cur_planet_num, cur_planet_orbit;	/* D:A1B0 D:A1B2 */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* bridge.c */
-extern VOID bridge_menu_item_pair(), bridge_refresh_nav_menu2(), bridge_request_options(), bridge_refresh_panel_and_menu();
+extern VOID bridge_menu_item_pair(), bridge_nav_menu_shields_down(), bridge_request_options(), bridge_refresh_panel_and_menu();
 extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
 /* o1_scan_analysis.c */
 extern VOID scan_draw_sensor_box();
@@ -172,7 +172,8 @@ extern VOID ship_print_component_status(), ship_print_crew_status(), ship_repair
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */
 extern WORD heal_target;		/* D:5216 */
-extern BYTE (*notepad)[39];		/* D:A0C6 */
+extern BYTE (*notepad)[NOTE_LINE];	/* D:A0C6 */
+#define PAD_ROWS	6		/* notepad lines shown on the screen (padrow 0 .. PAD_ROWS - 1) */
 extern WORD repair_target;		/* D:5214 */
 extern BYTE sens_off;		/* D:BC31 */
 

@@ -10,7 +10,7 @@
  *   C:13E24  Tdraw13     composite tile of records {UBYTE tile; UBYTE pad; WORD dy; WORD dx}   (tlb_draw13)
  *   C:13E98  Tdrawp      tile in pixels: locate, hotspot, dispatch on the type          (tlb_drawp)
  *   C:13F50  Tdraw       logical position: scalexy, then Tdrawp (14 callers)            (tlb_draw)
- *   C:13F84  Tdraw2      byte-identical copy of Tdraw (dead; name invented)             (tlb_draw_dup)
+ *   C:13F84  Tdraw_dup      byte-identical copy of Tdraw (dead; name invented)             (tlb_draw_dup)
  *   C:13FB8  Tsplit      set splitrows = (numplan == 1 ? 2n : n)  (Starflight only)     (tlb_set_split_rows)
  *   C:13FDE  pixfrac     sub-pixel remainder of a column                                (tlb_pixfrac)
  *
@@ -121,7 +121,7 @@ WORD tile;
 	Tdrawp(y, x, group, tile);
 }
 
-VOID Tdraw2(y, x, group, tile)
+VOID Tdraw_dup(y, x, group, tile)
 WORD y;
 WORD x;
 WORD group;

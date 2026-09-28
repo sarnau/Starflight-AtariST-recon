@@ -9,7 +9,7 @@
  *   O1:0F6A4  starclassget  the current star's class (1..7, also its colour)                                 (Ghidra: sys_get_star_tile)
  *   O1:0F6B0  sysload      find the star record, its class and the planet colours; a planet the Black Egg destroyed
  *                          (GS_OBLITERATED, oblit_pos1..3 / oblit_orbit1..3) is blanked                             (sys_load_star_planets)
- *   O1:0F87C  sysinit_o1   place the planets on random orbit positions and the ship by entry direction (1..8, SYS_AT_ORBIT
+ *   O1:0F87C  sysenter   place the planets on random orbit positions and the ship by entry direction (1..8, SYS_AT_ORBIT
  *                          the orbit planet_orbit, SYS_AT_SAVED the saved position); "illegal dir in system init"                (sys_init)
  *   O1:0FAE0  sysdraw      sysdraw(full, show): the whole view (star, orbits, planets, ship marker) or the ship only  (sys_draw)
  *   O1:0FD54  systick      one tick of system flight: encounter check ("Scanners Indicate Unidentified Object!"), the
@@ -86,7 +86,7 @@ VOID sysload()
 	sys_set_flare_date(800 - (gal_x << 2));
 }
 
-VOID sysinit_o1(dir)
+VOID sysenter(dir)
 WORD dir;
 {
 	WORD i, a, b, c, r, d, k;

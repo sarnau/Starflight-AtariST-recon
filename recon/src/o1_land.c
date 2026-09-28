@@ -18,15 +18,15 @@
  *
  * Original: O01.OVL O1:0xBD10..0xBEF6.
  *
- *   O1:BD10  land_dot2            a 2x2 dot                                                                (gfx_plot_dot2)
+ *   O1:BD10  land_dot2x2            a 2x2 dot                                                                (gfx_plot_dot2)
  *   O1:BD3C  land_starfield       30 random dots (colour 0..14) inside the sky window, from a seed         (gfx_draw_starfield)
  *   O1:BDD0  land_clip     clip drawing to the main view (true) or back to the full screen       (gfx_cursor_hide_show)
  *   O1:BDE8  land_patch      copy an 8x8 patch of the planet's surface bytes (with wrap around) through a
  *                            colour conversion into a buffer                                          (land_fn_bde8_o1)
  */
-extern VOID land_dot2();
+extern VOID land_dot2x2();
 
-VOID land_dot2(y, x, c)
+VOID land_dot2x2(y, x, c)
 WORD y, x, c;
 {
 	fillrec(y, x, y + 1, x + 1, c);
@@ -42,7 +42,7 @@ WORD seed;
 	scalexy(AT(60), AT(72), &h, &w);
 	mainview_clip();
 	for (i = 0; i < 30; i++)
-		land_dot2(rand2(h) + y0, rand2(w) + x0, max(0, rand2(25) - 10));
+		land_dot2x2(rand2(h) + y0, rand2(w) + x0, max(0, rand2(25) - 10));
 	scrfull();
 }
 
@@ -65,7 +65,7 @@ WORD flags, row, col;
 	register WORD dx, dy, wrap;
 
 	dx = (flags & 1) ? 1 : -1;
-	dy = (flags & 2) ? 48 : -48;
+	dy = (flags & 2) ? MAP_W : -MAP_W;
 	wrap = (((flags & 2) >> 1) ^ (row >= 0)) ? 0 : 1;
 	row = (row >= 0) ? row - 1 : -row;
 	i = 0;
@@ -84,8 +84,8 @@ WORD flags, row, col;
 			*dst++ = elev_color(*q);
 			q += dx;
 			x += dx;
-			if (x < 0 || x >= 48) {
-				q -= (flags & 1) ? 0x30 : -0x30;
+			if (x < 0 || x >= MAP_W) {
+				q -= (flags & 1) ? MAP_W : -MAP_W;
 				x = 24;
 			}
 			j++;
@@ -218,9 +218,9 @@ WORD lat, lon, zoom;
 	WORD k, h, y, x;
 
 	zoom = CLAMP(zoom, 1, 25);
-	lat = CLAMP(lat, 0, 23);
-	lon = CLAMP(lon, 0, 47);
-	base = (LONG) (lat * 48) + lon + mapptr;
+	lat = CLAMP(lat, 0, MAP_H - 1);
+	lon = CLAMP(lon, 0, MAP_W - 1);
+	base = (LONG) (lat * MAP_W) + lon + mapptr;
 	lat -= 11;
 	land_clip(-1);
 	for (k = 0; k < 4; k++) {
@@ -722,17 +722,17 @@ WORD y, x;
  * o1_land_view: the zooming globe view of the planet map (the "Locking in topography net" approach and the departure).
  *
  * Original: O01.OVL hunk 3, O1:0xD3A6..0xD94A (1444 bytes, seven functions).
- * The globe view has a position (viewy: the row, 48 units each, 24 rows; viewx: the column, 24 units each, 48 columns that
- * wrap around) and a zoom
+ * The globe view has a position (viewy: the map row, ACRE_H = 48 planet units each, MAP_H = 24 rows; viewx: the map column,
+ * ACRE_W = 24 units each, MAP_W = 48 columns that wrap around) and a zoom
  * step (0..10 from the gravity, 15 after zooming in) whose size comes from zoomdiv[].  Zoom clamps are written as a macro that repeats its argument.
  *
  *   O1:0D3A6  zoomin_steps    from the current view: the frame count and the steps towards (y, x)       (Ghidra: land_fn_d3a6_o1)
  *   O1:0D490  zoomin     render frames while approaching the target view ("Locking in topography net.")  (land_fn_d490_o1)
- *   O1:0D5E0  zoomout_steps  the frame count and steps of the departure (towards row 576)                               (land_fn_d5e0_o1)
+ *   O1:0D5E0  zoomout_steps  the frame count and steps of the departure (towards row 576, SURF_H / 2)                               (land_fn_d5e0_o1)
  *   O1:0D684  zoomout    render frames while leaving                                              (land_fn_d684_o1)
  *   O1:0D836  rotstep    draw the globe and move the view one column                               (land_rotate_step)
  *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw (land_set_planet_map)
- *   O1:0D942  nop1       empty                                                                      (land_nop)
+ *   O1:0D942  land_nop       empty                                                                      (land_nop)
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5754 2 bytes */
@@ -775,14 +775,14 @@ WORD *py, *px, *pdy, *pdx, *pdz, *psz, *pn;
 {
 	WORD n, k, dy, dx, sz;
 
-	*py = viewy * 48;
+	*py = viewy * ACRE_H;
 	dy = y - *py;
-	*px = viewx * 24;
+	*px = viewx * ACRE_W;
 	dx = x - *px;
 	sz = zoomdiv[zoomstep];
 	k = sz - 1;
 	*psz = sz << 4;
-	n = max(k, abs(dx / 24));
+	n = max(k, abs(dx / ACRE_W));
 	*pn = n = CLAMP(n, 10, 20);
 	*pdy = dy / (n - 2);
 	*pdx = dx / (n - 2);
@@ -800,7 +800,7 @@ WORD y, x;
 	stop = n - 2;
 	for (i = 0; i < n; i++) {
 		Tmouse(TG_ALWAYS, AL_BUSY);
-		if ((BYTE) land_globe(py / 48, px / 24, sz / 16))
+		if ((BYTE) land_globe(py / ACRE_H, px / ACRE_W, sz / 16))
 			scrflip();
 		else {
 			setshow(-1);
@@ -809,18 +809,18 @@ WORD y, x;
 		sz -= dz;
 		if (i < stop) {
 			px += dx;
-			if (px >= 1152)
+			if (px >= SURF_W)
 				px = 0;
 			if (px < 0)
-				px = 1151;
+				px = SURF_W - 1;
 			py += dy;
 		}
 	}
-	viewy = y / 48;
-	viewx = x / 24;
+	viewy = y / ACRE_H;
+	viewx = x / ACRE_W;
 	zoomstep = 15;
 	zoomsize = zoomdiv[zoomstep];
-	if ((BYTE) land_globe(y / 48, x / 24, zoomsize))
+	if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, zoomsize))
 		scrflip();
 	setshow(-1);
 }
@@ -831,7 +831,7 @@ WORD *pdy, *pdz, *pn;
 {
 	WORD n, k, dy;
 
-	dy = 576 - y;
+	dy = SURF_H / 2 - y;
 	k = zoomdiv[CLAMP(land_size_step(zoomgrav), 0, 10)] - 1;
 	*pn = n = CLAMP(k, 10, 20);
 	*pdy = -dy / (n - 2);
@@ -848,7 +848,7 @@ WORD y, x;
 	zoomout_steps(y, &dy, &dz, &n);
 	sz = 0x10;
 	for (i = 0; i < n; i++) {
-		if ((BYTE) land_globe(y / 48, x / 24, sz / 16))
+		if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, sz / 16))
 			scrflip();
 		else {
 			setshow(-1);
@@ -856,10 +856,10 @@ WORD y, x;
 		}
 		sz = min(sz + dz, 0xf0);
 		if (i > 2) {
-			x += 24;
+			x += ACRE_W;
 			if (x < 0)
-				x += 1152;
-			y = CLAMP(y - dy, 0, 1151);
+				x += SURF_W;
+			y = CLAMP(y - dy, 0, SURF_H - 1);
 			if (in_nebula)
 				mainview_fill(CLR_LTGREEN);
 			else
@@ -875,9 +875,9 @@ WORD y, x;
 	else
 		mainview_fill(CLR_BLACK);
 	land_starfield(land_starfield_seed);
-	if ((BYTE) land_globe(y / 48, x / 24, zoomsize))
+	if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, zoomsize))
 		scrflip();
-	viewx = x / 24;
+	viewx = x / ACRE_W;
 	setshow(-1);
 }
 
@@ -895,7 +895,7 @@ BYTE show;
 	}
 	viewx--;
 	if (viewx < 0)
-		viewx = 47;
+		viewx = MAP_W - 1;
 	if (show) {
 		scrflip();
 		setshow(-1);
@@ -908,8 +908,8 @@ WORD grav;
 BYTE redraw;
 {
 	zoomgrav == grav;
-	viewy = 12;
-	if (viewx < 0 || viewx >= 48)
+	viewy = MAP_H / 2;
+	if (viewx < 0 || viewx >= MAP_W)
 		viewx = 10;
 	zoomgrav = grav;
 	zoomstep = land_size_step(grav);
@@ -926,6 +926,6 @@ BYTE redraw;
 	}
 }
 
-VOID nop1()
+VOID land_nop()
 {
 }

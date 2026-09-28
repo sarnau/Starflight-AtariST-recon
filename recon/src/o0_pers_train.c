@@ -56,7 +56,7 @@ VOID pers_train_once()
 
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
-	rate = crew_race_stat(race, 8);
+	rate = crew_race_stat(race, RSTAT_LEARN);
 	cap = pers_skill_cap(race, skilldone[0] - PTR_SKILL1);
 	off += skilldone[0] - PTR_SKILL1;
 	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
@@ -80,7 +80,7 @@ VOID pers_train_fully()
 
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
-	rate = crew_race_stat(race, 8);
+	rate = crew_race_stat(race, RSTAT_LEARN);
 	cap = pers_skill_cap(race, skilldone[0] - PTR_SKILL1);
 	off += skilldone[0] - PTR_SKILL1;
 	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;

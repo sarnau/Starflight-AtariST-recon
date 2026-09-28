@@ -47,8 +47,8 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 	UBYTE vs_str;		/* +08 strength points */
 	BYTE vs_speed;		/* +09 movement step; shots fly at speed + 6 */
 	BYTE vs_delay;		/* +0A action delay in COMBAT_TICKs */
-	BYTE vs_missile;	/* +0B vulnerable to missiles */
-	BYTE vs_spare_before_laser;		/* +0C */
+	BYTE vs_missile_vuln;	/* +0B vulnerable to missiles */
+	BYTE vs_laser_vuln;		/* +0C vulnerable to lasers (VESSELS.DAT: 0 only in records whose +0B is 0 too); never tested on the ST */
 	BYTE vs_laser;		/* +0D laser class */
 	BYTE vs_missile_class;		/* +0E the class of missile the alien fires (0 none) */
 	BYTE vs_endurium;		/* +0F Endurium it carries (-> al_qty[0]) */
@@ -61,7 +61,7 @@ struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (th
 	WORD vr_size, vr_hp;
 	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 flags, +6 race (vs_race), +7 type (vs_type) */
 	UBYTE vr_str;		/* +08 strength (vs_str) */
-	BYTE vr_shotspd, vr_delay, vr_missile_vuln, vr_spare_before_laser, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
+	BYTE vr_shotspd, vr_delay, vr_missile_vuln, vr_laser_vuln, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
 	BYTE vr_fuel_cargo[7];
 };
 

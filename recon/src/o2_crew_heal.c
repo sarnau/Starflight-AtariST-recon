@@ -38,7 +38,7 @@ VOID crew_clear_injured_list()
 {
 	BYTE i;
 
-	for (i = 0; i <= 5; i++)
+	for (i = 0; i <= NPOSTS - 1; i++)
 		injured[i] = -1;
 }
 
@@ -47,7 +47,7 @@ WORD slot;
 {
 	BYTE i;
 
-	for (i = 0; i <= 5; i++) {
+	for (i = 0; i <= NPOSTS - 1; i++) {
 		if (injured[i] == slot)
 			break;
 		if (injured[i] == -1) {
@@ -62,7 +62,7 @@ VOID crew_build_injured_list()
 	BYTE i;
 
 	crew_clear_injured_list();
-	for (i = 0; i <= 10; i += 2) {
+	for (i = 0; i <= 2 * POST_DOCTOR; i += 2) {
 		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY])
 			crew_add_injured(POST_CREW_AT(i));
 	}
@@ -72,7 +72,7 @@ BYTE crew_all_full_health()
 {
 	BYTE i;
 
-	for (i = 0; i <= 10; i += 2) {
+	for (i = 0; i <= 2 * POST_DOCTOR; i += 2) {
 		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY] != 100)
 			return 0;
 	}
@@ -93,7 +93,7 @@ VOID crew_heal_tick()
 
 	crew_build_injured_list();
 	if (!crew_all_full_health()) {
-		for (i = 0; i <= 5; i++) {
+		for (i = 0; i <= NPOSTS - 1; i++) {
 			if (injured[i] != -1) {
 				v = gsdata[injured[i] + CREW_VITALITY];
 				if (v > 0 && v < 100) {
@@ -131,7 +131,7 @@ VOID crew_check_all_dead()
 			dead = 0;
 		i++;
 		y += 4;
-	} while (i <= 5);
+	} while (i <= POST_DOCTOR);
 	if (dead) {
 		tw_printf("Crew Deceased!\n");
 		over_set(3);

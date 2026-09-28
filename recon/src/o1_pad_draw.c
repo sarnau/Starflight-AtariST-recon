@@ -9,7 +9,7 @@
  *   O1:0F51A  paddraw    clear the text area and draw the six lines                (Ghidra: bridge_notepad_draw)
  *   O1:0F578  padcursor  if the cursor is shown, xor the old and the new cursor rectangle    (bridge_fn_f578_o1)
  *   O1:0F5FE  padrow_step  row + delta; leaving the six rows scrolls the text area          (bridge_notepad_step_row)
- *   O1:0F676  padcol_step  column + delta, wrapping 0..0x25                                  (bridge_notepad_step_col)
+ *   O1:0F676  padcol_step  column + delta, wrapping 0..37                                    (bridge_notepad_step_col)
  */
 #include "sf.h"
 #include "gfx.h"
@@ -24,7 +24,7 @@ VOID paddraw()
 	WORD i;
 
 	fillrec(AT_MID(26), AT(4), AT_MID(50), AT(156), CLR_WHITE);
-	for (i = 0; i < 6; i++)
+	for (i = 0; i < PAD_ROWS; i++)
 		prntat(i * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[i]);
 }
 
@@ -43,13 +43,13 @@ WORD padrow_step(row, d)
 WORD row, d;
 {
 	row += d;
-	if (row < 0 || row >= 6) {
+	if (row < 0 || row >= PAD_ROWS) {
 		if (row < 0) {
 			scrlrec(AT_MID(26), AT(4), AT_MID(50), AT(156), HALVES(-4), 0, CLR_WHITE);
 			row = 0;
 		} else {
 			scrlrec(AT_MID(26), AT(4), AT_MID(50), AT(156), HALVES(4), 0, CLR_WHITE);
-			row = 5;
+			row = PAD_ROWS - 1;
 		}
 	}
 	return row;
@@ -60,8 +60,8 @@ WORD col, d;
 {
 	col += d;
 	if (col < 0)
-		col = 37;
-	else if (col >= 38)
+		col = NOTE_COLS - 1;
+	else if (col >= NOTE_COLS)
 		col = 0;
 	return col;
 }

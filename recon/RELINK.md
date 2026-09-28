@@ -966,6 +966,36 @@ mismatches.
 Checks: 199 modules are identical and 5 differ only in the order of their `public` directives; the relink is IDENTICAL,
 and `verify.py --all` reports 204 modules, 0 mismatches.
 
+**Terrain geometry, crew records, notepad, numbered names (done).**
+- **Terrain geometry** (planet.h; latitude = row, longitude = column):
+  - `MAP_W` / `MAP_H` (48 x 24): the planet map;
+  - `ACRE_H` / `ACRE_W` (48 x 24 terrain units per acre);
+  - `SURF_H` / `SURF_W` (1152 each);
+  - the acre cache: `CACHE_ROW` (48, the 2 x 2 block's row step), `CACHE_LOWER`, `CACHE_BLOCK`, `CACHE_SLOTS`,
+    `ACREWIN_EMPTY`;
+  - the generator's `ACREGRID_*` (49 x 25).
+
+  About 260 literals, neighbour offsets like `p[-(CACHE_ROW + 1)]` among them. `elevmap[row * 48L + col]` keeps its
+  long literal.
+- **Crew records:** `i * CR_SIZE + CREW_VITALITY`, the race stats `RSTAT_HEIGHT` / `WEIGHT` / `DURABILITY` / `LEARN`
+  (`NRSTAT` per race), `NSKILLS`, and the post loops up to `POST_DOCTOR`.
+- **Notepad:** `NOTE_LINES` (28), `NOTE_LINE` (39), `NOTE_COLS` (38), `PAD_ROWS` (6). The text pane widths are
+  decimal, and `K_ESC` / `K_BACKSPACE` / `K_RETURN` replace raw key codes.
+- **Numbered function names:**
+  - renamed: `land_nop`, `dock_nop`, `rangecmp` (was cmp3), `land_dot2x2`, `planet_copy_acre` /
+    `planet_copy_acre_row` (the original's MoveAcre / Move2Acre), `cargo_xfer_from_ship_hold`,
+    `bridge_nav_menu_nebula_left` / `bridge_nav_menu_shields_down` (identical twins, named by their callers),
+    `streakview_inset`, `tv_ui_disable_zoom_buttons`, `sysenter` (was sysinit_o1), `tv_idle_nop`,
+    `ovl2_load_trigger`, `Tdraw_dup`;
+  - kept, because the name is Omega's or the number means something: `stub1` / `stub2`, `Fseek128`, `rhz200` /
+    `shz200`, `rand2`, `snd_stub1` / `snd_stub2`, `scan_split_pow10`.
+- **Spare fields:** checked field by field; all are unread. One of them holds data: the vessel record's +0C is
+  `vs_laser_vuln`, the partner of `vs_missile_vuln` (+0B). VESSELS.DAT sets it, but the ST combat code never tests it.
+  `bridge_unused_word` is only written.
+
+Checks: every module's assembly is identical (renamed symbols with `--as`), the relink is IDENTICAL, and
+`verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 
@@ -1013,6 +1043,8 @@ the name checks; each one was confirmed against the code.
 * The Galactic Map's K_DOWN scroll area (o1_galmap_ui.c) has a stray `57` after its size; `dlgadd` knows no tag 57 and
   skips it.
 * The terrain vehicle's mode `TVM_NOPAD` (4) is tested but never set; it would fall into `Error("undef p_mode")`.
+* The vessel records carry a laser-vulnerability flag (`vs_laser_vuln`, +0C) next to the missile one, but the laser
+  hit (o1_combat.c) never tests it: every alien takes laser damage.
 * The conversation's Question command tests `cur_mood` where Statement tests `player_mood` (o1_comm.c). It has no
   visible effect, because the talk menu is only reached after a posture has been chosen.
 

@@ -45,7 +45,7 @@ WORD item;
 WORD pers_skill_cap(race, skill)
 WORD race, skill;
 {
-	if (crew_race_stat(race, 8) == 0)
+	if (crew_race_stat(race, RSTAT_LEARN) == 0)
 		return 0;
 	switch (crew_race_stat(race, skill)) {
 	case 0:
@@ -79,17 +79,17 @@ BYTE trainbtn;
 	prntat(y0 + 30, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_MEDICINE]);
 	prntat(y0 + 6, AT_MID(44), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_VITALITY]);
 	prntat((pers_tall ? 10 : 14) + y0, AT_MID(40), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 0) : "       ");
-	prntat((pers_tall ? 14 : 22) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
-	prntat((pers_tall ? 18 : 30) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
+	prntat((pers_tall ? 14 : 22) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, RSTAT_DURABILITY));
+	prntat((pers_tall ? 18 : 30) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, RSTAT_LEARN));
 	if (pers_tall) {
 		fillrec(y0 + 24, AT_MID(16), y0 + 72, AT_MID(68), CLR_GREY);
 		Tdraw(y0 + 24, AT_MID(16), TG_SCREEN, race);
 		prntat(y0 + 46, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 1) : "         ");
-		k = crew_race_stat(race, 5);
+		k = crew_race_stat(race, RSTAT_HEIGHT);
 		prntat(y0 + 52, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d.%d" : "   ", k >> 4, k & 0xf);
 		prntat(y0 + 52, AT_MID(-12), INK(CLR_BLACK, CLR_GREY), "M");
-		prntat(y0 + 58, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
-		prntat(y0 + 58, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
+		prntat(y0 + 58, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, RSTAT_WEIGHT));
+		prntat(y0 + 58, (crew_race_stat(race, RSTAT_WEIGHT) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
 		if (trainbtn)
 			DLItem(PSI_TRAIN, DS_DISABLED);
 		if (game_state_get_long(GS_CREDITS) >= 300) {

@@ -63,6 +63,30 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define GRAV_SOFT	800		/* above 8.00 G the effective gravity grows with the square root */
 
 /*
+ * The surface geometry.  Rows are the latitude (planet y, py), columns the longitude (planet x, px, wrapping around).
+ * The planet map (elevmap, mapptr) has one elevation byte per map cell; each map cell is one acre of terrain bytes, one
+ * byte per planet unit, generated on demand into the acre cache (acrecache, plncache.c): slots 0..3 are the 2 x 2 block
+ * around the position (slot bit 1 = lower row, bit 0 = right column), stored as 96 rows of CACHE_ROW bytes, slots 4..7
+ * single acres of ACRE_H rows of ACRE_W bytes after it.  acrewin[slot] holds each slot's origin (py, px).
+ */
+#define MAP_W		48		/* planet map columns (a row of elevmap is 48 bytes) */
+#define MAP_H		24		/* planet map rows */
+#define ACRE_H		48		/* terrain rows of an acre: planet y units per map row */
+#define ACRE_W		24		/* terrain columns of an acre: planet x units per map column */
+#define ACRE_SIZE	(ACRE_H * ACRE_W)	/* 1152 bytes: one single-acre slot 4..7 */
+#define SURF_H		(MAP_H * ACRE_H)	/* 1152 terrain rows, pole to pole: py 0..1151 */
+#define SURF_W		(MAP_W * ACRE_W)	/* 1152 terrain columns around the planet: px wraps here */
+#define CACHE_ROW	(2 * ACRE_W)	/* 48 bytes: row stride of the 2 x 2 block (two acres side by side) */
+#define CACHE_LOWER	(ACRE_H * CACHE_ROW)	/* 2304 (0x900): offset of the block's lower acres (slots 2, 3), one row of acres */
+#define CACHE_BLOCK	(2 * CACHE_LOWER)	/* 4608 (0x1200): the whole 2 x 2 block; slot n >= 4 starts at n * ACRE_SIZE */
+#define CACHE_BLOCK_SLOTS 4		/* slots 0..3: the 2 x 2 block (block numbers) */
+#define CACHE_SLOTS	8		/* slots 4..7: single acres */
+#define ACREWIN_EMPTY	0x7fff		/* acrewin[] origin of an empty slot */
+#define ACREGRID_W	(ACRE_W + 1)	/* 25: the generator's grid (acregrid) has one more column, the right neighbour's edge, */
+#define ACREGRID_H	(ACRE_H + 1)	/* 49: and one more row, the lower neighbour's edge */
+#define ACREGRID_SIZE	(ACREGRID_H * ACREGRID_W)	/* 1225 bytes */
+
+/*
  * The galaxy's planet numbers (pl_type, cur_planet_num, sys_get_planet_num()): the 1-based record of galaxy.dat's planet
  * block (66 records of 12 bytes).  1..0x11 are the generic kinds (only kind and class are used, the rest is random);
  * PLANET_TEMPLATE..0x3F are the hand-made planets, each at exactly one orbit of one star (0x40..0x42 are unused copies).
@@ -195,7 +219,7 @@ extern UWORD lrand();
 extern VOID lsrand();
 extern WORD lrange();
 /* plnterr.c */
-extern WORD cmp3(), terrainat();
+extern WORD rangecmp(), terrainat();
 extern UBYTE *terrainptr();
 
 /* variables (moved here from the declarations repeated in the C sources) */

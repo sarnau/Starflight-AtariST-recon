@@ -207,7 +207,7 @@ VOID ship_fuel_tick()
 				else {
 					tw_printf("You are Out of Fuel!  The Shields have Gone Down!!\n");
 					shields_up = 0;
-					bridge_refresh_nav_menu2();
+					bridge_nav_menu_shields_down();
 				}
 			}
 			if (fuel_counter++ >= 7) {

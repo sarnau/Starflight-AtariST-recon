@@ -376,16 +376,16 @@ VOID warpfx()
  *   O1:0E4E4  dockanim     Closing Docking Bay Doors: the doors slide together over a star field   (Ghidra: dock_docking_anim)
  *   O1:0E5E0  doorsopen    the doors slide apart in front of the streak background                 (dock_fn_e5e0_o1)
  *   O1:0E6A4  streakview   the streak view rectangle (from the main area) and the first streaks    (gfx_fn_e6a4_o1)
- *   O1:0E73E   streakview2 the same, after shrinking the rectangle (dead: the call recomputes it)   (gfx_fn_e73e_o1)
+ *   O1:0E73E   streakview_inset the same, after shrinking the rectangle (dead: the call recomputes it)   (gfx_fn_e73e_o1)
  *   O1:0E792  doorsclosed  draw both closed doors                                                     (dock_draw_doors_closed)
  *   O1:0E7CE  prelaunch    "Pre-Launch procedures complete." "Standing by to initiate launch."        (dock_prelaunch_done)
  *   O1:0E812  launchdoors  Opening Docking Bay Doors, Commencing Launch Sequence, Leaving Starport   (dock_open_doors_launch)
- *   O1:0E874  nop2         empty                                                                        (dock_nop)
+ *   O1:0E874  dock_nop         empty                                                                        (dock_nop)
  *   O1:0E87C  dock_launch  the launch sequence; with the flag it runs the security check first (D:AD22 = check failed)
  *                                                                                                       (dock_launch)
  */
 extern VOID streakinitb(), streakstep(), launch_countdown();
-extern VOID streakview2(), doorsclosed();
+extern VOID streakview_inset(), doorsclosed();
 
 VOID dockanim()
 {
@@ -393,7 +393,7 @@ VOID dockanim()
 	WORD i;
 
 	TLoad('B', "launch", TG_LAUNCH);
-	streakview2();
+	streakview_inset();
 	tw_clear();
 	tw_printf("Closing Docking Bay Doors\n");
 	setshow(0);
@@ -463,7 +463,7 @@ VOID streakview()
 		streakinitb(i);
 }
 
-VOID streakview2()
+VOID streakview_inset()
 {
 	scalexy(AT(6), AT(4), &wtop, &wleft);
 	scalexy(AT(66), AT(76), &wbot, &wright);
@@ -483,7 +483,7 @@ VOID doorsclosed()
 
 VOID prelaunch()
 {
-	streakview2();
+	streakview_inset();
 	setshow(0);
 	scrcopy();
 	doorsclosed();
@@ -508,7 +508,7 @@ VOID launchdoors()
 	TPallette(TG_ALWAYS, AL_PALETTE, -1);
 }
 
-VOID nop2()
+VOID dock_nop()
 {
 }
 

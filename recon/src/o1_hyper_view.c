@@ -520,7 +520,7 @@ WORD hyper_in_nebula()
 extern WORD hyper_in_nebula();
 extern WORD hyper_move_ship();
 extern VOID streakview();
-extern VOID bridge_shields_drop_magnetic(), bridge_refresh_nav_menu();
+extern VOID bridge_shields_drop_magnetic(), bridge_nav_menu_nebula_left();
 
 BYTE hyper_star_reached()
 {
@@ -615,8 +615,8 @@ WORD dir;
 			if (shields_up)
 				bridge_shields_drop_magnetic();
 			else
-				bridge_refresh_nav_menu2();
+				bridge_nav_menu_shields_down();
 		} else
-			bridge_refresh_nav_menu();
+			bridge_nav_menu_nebula_left();
 	}
 }

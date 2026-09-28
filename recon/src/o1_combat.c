@@ -492,8 +492,8 @@ WORD *pdmg;
 	*pdmg -= dmg;
 	for (i = 0; gsdata[i * CR_SIZE + CREW_NAME]; i++) {
 		if (rand(100) < 0x45) {
-			n = i * 0x16 + 0x36;
-			wound = dmg / max(1, crew_race_stat(i * 0x16, 7));
+			n = i * CR_SIZE + CREW_VITALITY;
+			wound = dmg / max(1, crew_race_stat(i * CR_SIZE, RSTAT_DURABILITY));
 			wound = max(5, wound);
 			if (gsdata[n] <= wound) {
 				tw_printf("%s is dead!\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
@@ -558,7 +558,7 @@ BYTE div, slot;
 	WORD dmg;
 
 	if (div) {
-		dmg = vtypes[aliens[slot].al_type].vs_missile ? combat_missile_damage(shots[cur_shot].sh_class) / div : 0;
+		dmg = vtypes[aliens[slot].al_type].vs_missile_vuln ? combat_missile_damage(shots[cur_shot].sh_class) / div : 0;
 		tw_reset_line_count();
 		if (shots[cur_shot].sh_class == MISSILE_PLASMA)
 			tw_printf("Alien hit by Plasma Bolt!\n");

@@ -1125,7 +1125,7 @@ BYTE from, to, type, item;
  *
  * Original: STARFLT.AGO hunk 0, C:0x5CB4..0x6234 (five functions, one inline string).  Starflight game code (no toolkit source).
  *
- *   C:05CB4  cargo_xfer_to_inv2       hold -> TV: move the current record (or an asked-for volume of a mineral)    (Ghidra: cargo_xfer_to_inv2)
+ *   C:05CB4  cargo_xfer_from_ship_hold       hold -> TV: move the current record (or an asked-for volume of a mineral)    (Ghidra: cargo_xfer_from_ship_hold)
  *   C:05D5A  cargo_xfer_to_ship_hold  TV -> hold, limited by the free hold volume                                 (cargo_xfer_to_ship_hold)
  *   C:05E38  cargo_xfer_drop_surface  TV -> planet surface (inventory 3 + marker record of the surface overlay)   (cargo_xfer_drop_surface)
  *   C:05F7C  cargo_xfer_take_surface  surface -> TV, capacity checks; returns the volume taken                    (cargo_xfer_take_surface)
@@ -1141,7 +1141,7 @@ extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_ca
 extern VOID planet_del_object();
 extern VOID cargo_ui_drop_item();
 
-VOID cargo_xfer_to_inv2()
+VOID cargo_xfer_from_ship_hold()
 {
 	BYTE type, item;
 	WORD vol;
@@ -1317,7 +1317,7 @@ VOID cargo_ui_action()
 		break;
 	case CA_DEBRIS:
 		if (cargo_to_tv)
-			cargo_xfer_to_inv2();
+			cargo_xfer_from_ship_hold();
 		else
 			cargo_xfer_to_ship_hold();
 		if (bridge_panel_is_status())

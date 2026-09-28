@@ -4,14 +4,14 @@
  * Original: O01.OVL hunk 3, O1:0xE8F0..0xF01E (1838 bytes, four functions, inline strings).
  *
  *   O1:0E8F0  padinit   get the buffer from the game state (resource 0x1612: 28 lines of 39 characters; a fresh buffer
- *                       is filled with blanks and each of the 28 lines ends in a NUL at offset 0x26)    (Ghidra: bridge_notepad_init_buf)
+ *                       is filled with blanks and each of the 28 lines ends in a NUL at offset 38)    (Ghidra: bridge_notepad_init_buf)
  *   O1:0E942  padnop    empty                                                                            (bridge_notepad_nop)
  *   O1:0E94A  padopen   reset cursor and line, draw the text, show the cursor                             (bridge_notepad_open)
  *   O1:0E9A8  padkey    padkey(key, y, x): blink the cursor every 18 ticks, then handle one key (0 = mouse click at y,x;
  *                       < 0 = nothing): arrows 0x102 right 0x104 down 0x106 left 0x108 up, 8 backspace, 13 return, else a
  *                       character                                                                          (bridge_notepad_key)
  *
- * Cursor state: padrow (0..5, screen row), padcol (0..0x25), padline (0..0x1b, line in the buffer), padblink (cursor shown),
+ * Cursor state: padrow (0..5, screen row), padcol (0..37), padline (0..27, line in the buffer), padblink (cursor shown),
  * padtime (tick of the last blink); oldrow/oldcol are the position before the key.
  */
 #include "sf.h"
@@ -42,11 +42,11 @@ VOID padinit()
 {
 	WORD i;
 
-	notepad = (BYTE (*)[39]) game_state_ptr(GS_NOTEPAD);
+	notepad = (BYTE (*)[NOTE_LINE]) game_state_ptr(GS_NOTEPAD);
 	if (!notepad[0][0]) {
-		memset(notepad, 0x444, 0x20);
-		for (i = 0; i < 28; i++)
-			notepad[i][0x26] = 0;
+		memset(notepad, NOTE_LINES * NOTE_LINE, ' ');
+		for (i = 0; i < NOTE_LINES; i++)
+			notepad[i][NOTE_COLS] = 0;
 	}
 }
 
@@ -104,19 +104,19 @@ WORD key, y, x;
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
 		case K_DOWN:
-			if (padline >= 0x1b) {
+			if (padline >= NOTE_LINES - 1) {
 				bonk();
 				break;
 			}
 			padline++;
 			padrow = padrow_step(padrow, 1);
-			if (oldrow == 5) {
+			if (oldrow == PAD_ROWS - 1) {
 				prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 				padcursor(padblink, oldrow - 1, oldcol, padrow, padcol);
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
-		case 8:
+		case K_BACKSPACE:
 		case K_LEFT:
 			if (padcol == 0 && padline == 0) {
 				bonk();
@@ -134,24 +134,24 @@ WORD key, y, x;
 					padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
-			if (key == 8) {
+			if (key == K_BACKSPACE) {
 				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_WHITE);
 				padblink = 0;
 				prntat(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), TX_INVERSE, " ");
-				notepad[padline][padcol] = 0x20;
+				notepad[padline][padcol] = ' ';
 				padtime = timrd();
 			}
 			break;
 		case K_RIGHT:
-			if (padcol == 0x25 && padline == 0x1b) {
+			if (padcol == NOTE_COLS - 1 && padline == NOTE_LINES - 1) {
 				bonk();
 				break;
 			}
 			padcol = padcol_step(padcol, 1);
-			if (oldcol == 0x25) {
+			if (oldcol == NOTE_COLS - 1) {
 				padrow = padrow_step(padrow, 1);
 				padline++;
-				if (oldrow == 5) {
+				if (oldrow == PAD_ROWS - 1) {
 					prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 					padcursor(padblink, oldrow - 1, oldcol, padrow, padcol);
 				} else
@@ -159,12 +159,12 @@ WORD key, y, x;
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
-		case 13:
+		case K_RETURN:
 			padcol = 0;
-			if (padline < 0x1b) {
+			if (padline < NOTE_LINES - 1) {
 				padrow = padrow_step(padrow, 1);
 				padline++;
-				if (oldrow == 5) {
+				if (oldrow == PAD_ROWS - 1) {
 					prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 					padcursor(padblink, oldrow - 1, oldcol, padrow, padcol);
 				} else
@@ -175,12 +175,12 @@ WORD key, y, x;
 		default:
 			prntat(oldrow * 4 + AT_MID(26), oldcol * 4 + AT(4), TX_INVERSE, "%c", key);
 			notepad[padline][oldcol] = key;
-			if (oldcol != 0x25 || padline != 0x1b) {
+			if (oldcol != NOTE_COLS - 1 || padline != NOTE_LINES - 1) {
 				padcol = padcol_step(padcol, 1);
 				if (padcol < oldcol) {
 					padrow = padrow_step(padrow, 1);
 					padline++;
-					if (oldrow == 5)
+					if (oldrow == PAD_ROWS - 1)
 						prntat(oldrow * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[padline]);
 				}
 			}

@@ -87,7 +87,7 @@ WORD n;
 		if (kbchk()) {
 			tw_reset_line_count();
 			if (kbd_stat()) {
-				if ((key = keyget()) == 0x1b) {
+				if ((key = keyget()) == K_ESC) {
 					more = 0;
 					tw_printf("   *** Cancelled ***\n");
 				}

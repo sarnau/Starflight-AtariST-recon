@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""w6_asm.py - verify.py extension for hand-written assembly modules (no `link a5`).
+"""asmverify.py - verify.py extension for hand-written assembly modules (no `link a5`).
 
-  w6_asm.py --all                      the assembly modules of worker 6 (ASM_ROWS below)
-  w6_asm.py MODULE [MODULE ...]      rows from modules.csv/modules.d (src *.a68/*.asm/*.s)      [--show: side by side]
-  w6_asm.py --ad-hoc SRC UNIT START END [CFLAGS]   (same without a manifest row; module name = SRC basename)
+  asmverify.py --all                   the assembly modules of link_extra.csv (verify.py cannot verify them)
+  asmverify.py MODULE [MODULE ...]   rows from modules.csv/modules.d/link_extra.csv (src *.a68)  [--show: side by side]
+  asmverify.py --ad-hoc SRC UNIT START END [CFLAGS]   (same without a manifest row; module name = SRC basename)
 
 Reuses verify.norm() and the original-bytes loader; replaces verify.build()/module_span()/compare():
   * build2(): `as` the source, then link  vstubs.o  module.o  vend.o  c.lib  with the real `ln -T`.  vstubs.o defines a stub for
     every external symbol the source uses (code stub if it is the target of jsr/bsr/jmp, 64 bytes of data otherwise; names with
-    any number of leading underscores, not the linker's own __Hn_org/__Hn_end); vend.o defines `w6_end` right behind the module,
+    any number of leading underscores, not the linker's own __Hn_org/__Hn_end); vend.o defines `asm_end` right behind the module,
     so the module's exact length is known (verify.py cannot tell where a module ends when it has no `link a5` function).
   * compare_asm(): walks `link a5`-less code linearly (see below).
 verify.compare() walks `link a5` functions.  Here both byte strings are disassembled linearly instruction by
@@ -31,7 +31,7 @@ LINKER_SYMS = re.compile(r'^__H\d+_(org|end)$')
 def build2(row):
     """-> (module bytes, {symbol: offset in module})"""
     src = os.path.join(RECON, 'src', row['src'])
-    work = tempfile.mkdtemp(prefix='w6a_')
+    work = tempfile.mkdtemp(prefix='asmv_')
     for h in os.listdir(os.path.join(RECON, 'src')):
         if h.endswith(('.h', '.i', '.inc')):
             shutil.copy(os.path.join(RECON, 'src', h), work)
@@ -50,7 +50,7 @@ def build2(row):
     undefined = sorted(u for u in used if u not in labels and not LINKER_SYMS.match(u))
     stubs = ['\tpublic\t_main', '_main\trts']
     for u in undefined:
-        if u in called:
+        if u in called and u != '_main':
             stubs += ['\tpublic\t' + u, u, '\trts']
     stubs += ['\tdseg']
     for u in undefined:
@@ -58,7 +58,7 @@ def build2(row):
             stubs += ['\tpublic\t' + u, u, '\tds.b\t64']
     stubs += ['\tend']
     open(os.path.join(work, 'vstubs.asm'), 'w').write('\n'.join(stubs) + '\n')
-    open(os.path.join(work, 'vend.asm'), 'w').write('\tpublic\tw6_end\nw6_end\trts\n\tend\n')
+    open(os.path.join(work, 'vend.asm'), 'w').write('\tpublic\tasm_end\nasm_end\trts\n\tend\n')
     az(work, 'as', 'vstubs.asm')
     az(work, 'as', 'vend.asm')
     rc, out = az(work, 'ln', '-T', '-o', 'vout', 'vstubs.o', base + '.o', 'vend.o', 'az:lib/c.lib')
@@ -74,19 +74,19 @@ def build2(row):
         m = re.match(r'\s*([0-9a-f]{8})\s+(\S+)', line)
         if m and in_code:
             sym[m.group(2)] = int(m.group(1), 16)
-    if 'w6_end' not in sym:
-        raise RuntimeError('no w6_end in symbol table')
+    if 'asm_end' not in sym:
+        raise RuntimeError('no asm_end in symbol table')
     mine_syms = [a for n, a in sym.items() if n in labels or n.lstrip('_') in labels]
-    first = min(mine_syms) if mine_syms else sym['w6_end']
+    first = min(mine_syms) if mine_syms else sym['asm_end']
     shutil.rmtree(work, ignore_errors=True)
-    return exe[first:sym['w6_end']], {n: a - first for n, a in sym.items() if first <= a < sym['w6_end']}
+    return exe[first:sym['asm_end']], {n: a - first for n, a in sym.items() if first <= a < sym['asm_end']}
 
 
 def stream(buf, wild=()):
     """[(addr, size, text, masked, bytes)] linear disassembly; undecodable 2-byte words become 'dc.w'.
     Extra masking beyond verify.norm(): an absolute-long address of jmp/jsr/lea/pea with any number of digits (the module sits at
     another address in the test link), and the immediate of the instructions at the module offsets in `wild` (operands the
-    linker computes from segment sizes, e.g. crt0's BSS length; declared in the source as  `; w6-mask: 0e 1a`)."""
+    linker computes from segment sizes, e.g. crt0's BSS length; declared in the source as  `; asm-mask: 0e 1a`)."""
     out, pos = [], 0
     while pos < len(buf):
         got = list(md.disasm(buf[pos:pos + 12], pos, 1))
@@ -133,7 +133,7 @@ def run(row, show=False):
     orig = original(unit)[start:end]
     mine, funcs = build2(row)
     wild = set()
-    for m in re.finditer(r'^;\s*w6-mask:(.*)$', open(os.path.join(RECON, 'src', row['src'])).read(), re.M):
+    for m in re.finditer(r'^;\s*asm-mask:(.*)$', open(os.path.join(RECON, 'src', row['src'])).read(), re.M):
         wild |= {int(x, 16) for x in m.group(1).split()}
     verdict, detail, _ = compare_asm(orig, mine, wild)
     print('%-14s %-14s %s:%05X..%05X (%4d B)  %s' % (row['module'], row['src'], unit, start, end, end - start, verdict))
@@ -162,21 +162,17 @@ def run(row, show=False):
     return verdict
 
 
-# the assembly modules of worker 6 (kept here, not in modules.d, because verify.py cannot verify them)
-ASM_ROWS = """module,src,unit,start,end,cflags
-gfxasm,gfxasm.a68,C,1A30C,1A898,
-a4glue,a4glue.a68,C,1C1D4,1C1EA,
-crt0,crt0.a68,C,1C1EA,1C264,
-ovlmgr,ovlmgr.a68,C,1628,175E,
-"""
+def extra_rows():
+    """the assembly modules of link_extra.csv (not in modules.d, because verify.py cannot verify them)"""
+    import csv
+    return [r for r in csv.DictReader(open(os.path.join(RECON, 'link_extra.csv'))) if r['src'].endswith('.a68')]
 
 
 def main():
     args = [a for a in sys.argv[1:] if a != '--show']
     show = '--show' in sys.argv
     if args and args[0] == '--all':
-        import csv, io
-        rows = list(csv.DictReader(io.StringIO(ASM_ROWS)))
+        rows = extra_rows()
         return 1 if any([run(r, show) == 'MISMATCH' for r in rows]) else 0
     show = '--show' in sys.argv
     if args and args[0] == '--ad-hoc':
@@ -185,6 +181,7 @@ def main():
                    cflags=' '.join(args[5:]))
         return 0 if run(row, show) != 'MISMATCH' else 1
     mods = load_modules()
+    mods.update((r['module'], r) for r in extra_rows())
     bad = 0
     for n in args:
         if run(mods[n], show) == 'MISMATCH':

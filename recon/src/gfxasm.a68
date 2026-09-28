@@ -12,7 +12,7 @@
 ; small-data base (_nplanes, _linewds:
 ; number of planes and screen line width in words, defined by the screen module).
 ;
-; Verify with:  python3 recon/tools/w6_asm.py gfxasm      (tools/verify.py cannot: no
+; Verify with:  python3 recon/tools/asmverify.py gfxasm      (tools/verify.py cannot: no
 ; `link a5` functions)
 ;
 ;   C:1A30C  _dblbits    (Ghidra: gfx_dblbits)      double every bit of a byte into a word

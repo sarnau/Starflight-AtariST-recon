@@ -7,7 +7,7 @@
 
 Module order = the order in the original: resident modules by address (unit C), then the overlay segments +o1/+o2/+o3 =
 units O0/O1/O2, each by address.  Rows come from the verifier manifests (`recon/modules.csv`, `modules.d/*.csv`) plus
-`recon/link_extra.csv` (assembly modules that only tools/w6_asm.py verifies, the loader entry stub ...).
+`recon/link_extra.csv` (assembly modules that only tools/asmverify.py verifies, the loader entry stub ...).
 The aliasing of symbol names between workers is done in tools/symmap.py (applied to the .asm before it is assembled).
 """
 import csv, json, os, re, shutil, subprocess, sys, tempfile

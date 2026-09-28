@@ -8,7 +8,7 @@
  *
  * Original: O02.OVL, O2:0x438C..0x4AB0 (1828 bytes).  One source file: the string data of creature_gen_float_rating /
  * creature_icon_elongated and of creature_gen_icon / creature_is_colour_word follow each other without alignment padding in the
- * data hunk (proved by tools/w18_datacheck.py: a module boundary after an odd-sized pool shows as a pad byte), and bsr.b joins
+ * data hunk (proved by comparing the data hunk: a module boundary after an odd-sized pool shows as a pad byte), and bsr.b joins
  * part_builds -> part_build and stat_34 / stat_33 -> calc_stat.
  *
  *   O2:438C  creature_gen_size_class    size class from the planet temperature word: sp_volume = 1..13, sp_body_build = build word  (Ghidra: creature_gen_size_class)

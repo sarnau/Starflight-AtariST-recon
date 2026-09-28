@@ -3,15 +3,20 @@
  *
  * Original: O01.OVL (unit O1), 0x43B6..0x46B0.  Strings inline in the code (no +Q).
  * hyper_star_iter_first reaches hyper_star_next_planet (0x44A6) with a bsr.b, so the galaxy-map functions of 0x43B6..0x4482
- * and the iterator module of 0x44A6..0x46B0 (worker w15's o1_hyper_star) are ONE file; this module is that union (the
- * functions from 0x44A6 on are w15's, copied here so that the module verifies as a whole).
+ * and the star iterator of 0x44A6..0x46B0 are ONE file.
  *
  *   O1:43B6  hyper_gm_is_loaded       the galaxy map is loaded (D:5234)
  *   O1:43C4  hyper_gm_init            GMInit: allocate 0x11D8 bytes, split into stars / sections, read galaxy.dat
  *   O1:4434  hyper_gm_fini            gmfini: free the galaxy map memory
  *   O1:4456  hyper_star_iter_first    first star, then its first planet
  *   O1:4482  hyper_star_iter_valid    the star pointer is still inside the 270 records
- *   (0x44A6.. see o1_hyper_star.c of w15: next_planet, iter_next, star_tile, sys_planet_tile, hyper_gm_read_cb, cloak)
+ *   O1:44A6  hyper_star_next_planet   advance (star, planet iterator) to the next planet of the star, else to the next star
+ *   O1:454E  hyper_star_iter_next     advance to the next star
+ *   O1:4574  hyper_star_tile          spectral class letter -> tile index (switch 'A'..'O')
+ *   O1:45DC  sys_planet_tile          planet type -> tile index
+ *   O1:4626  hyper_gm_read_cb         disk callback reading the four sections of galaxy.dat
+ *   O1:4694  ship_set_cloak           set the cloak flag
+ *   O1:46A2  ship_get_cloak           the cloak flag
  */
 #include "sf.h"
 #include "planet.h"

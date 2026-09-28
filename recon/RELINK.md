@@ -107,7 +107,7 @@ What the relink had to learn on the way (all verified by the identical result):
 | `bssmaster` | nothing any more: `src/globals.c` defines the uninitialised variables (see "The uninitialised variables in C" below) | 0 |
 | aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 0 — every source says the canonical name |
 | file groups | `file_groups.json` | 24 groups |
-| the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/w6_asm.py`) | |
+| the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/asmverify.py --all`, `syscall.a68` by `verify.py`) | |
 
 **Moving the uninitialised variables (tried, not safe).** This is *not* the same move as for the initialised data, even though it
 looks like it should be. `ln` allocates a `global _x,n` in order of **first appearance during linking**, and "appearance" turns
@@ -544,11 +544,19 @@ coordinates: what reaches `fillrec()`'s colour or `txtcolr()`'s ink, through par
 `0x60`); the concourse and the credits keep their numbers but the special inks. Every module's assembly identical; relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Leftover tooling (done).** The first reconstruction round's per-worker scripts (`tools/w1_cc.sh` .. `tools/w20_verify.py`, 64
+files, and an empty `tools/10_orig.py`) are deleted; nothing of the build or the checks used them, and `notes/w*.md` (which
+mention them) are the history of that round -- the scripts are in the git history. The one still needed, `w6_asm.py`, is
+`tools/asmverify.py`: `--all` verifies the `.a68` rows of `link_extra.csv` (gfxasm, a4glue, init, crt0, ovlmgr -- init was
+missing before, and failed because its `jsr _main` made the stub object define `_main` twice); `syscall.a68` has a `link a5`-less
+row in `modules.d/w7.csv` that `verify.py` checks. The source's mask marker is `; asm-mask:`. The orphan `src/o1_hyper_star.c`
+(a worker's draft of the star iterator, never built; its functions are in `o1_hyper_gm.c`) is deleted too.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),
 `prep.py` (aliases, gap objects when needed), `gap2c.py` (gap data → C), `owners.py` / `mover.py` (data → the owning sources),
 `bssnames.py` / `codenames.py` / `datanames.py` (workers' guessed spellings → the canonical one, where safe), `funcsweep.py` (every
 function name, `--data` every data name, verified batch by batch), `asmcheck.py` (a module's assembly against a baseline: for changes that must not change code), `changecheck.py` (relink plus the compiler diagnostics of every source the working-tree changes affect, against HEAD), `dupdecl.py` (declarations that repeat or contradict a shared header), `filegroups.py`, `relink_diff.py [--details MODULE]` (per-module comparison of the
-linked code with the original), `datadiff.py MODULE` (data of a module against the original), `stubcmp.py`, `pack.py`.
+linked code with the original), `datadiff.py MODULE` (data of a module against the original), `asmverify.py` (the hand-written assembly modules), `stubcmp.py`, `pack.py`.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

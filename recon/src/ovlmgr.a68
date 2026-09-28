@@ -6,7 +6,7 @@
 ;        a4 loader table
 ; (code base + 8), a3 segment data table node, a2 hunk data table, a1 segment jump table (the
 ;        8-byte entry stubs).
-; w6-mask: 26 44 f0
+; asm-mask: 26 44 f0
 ;
 ;   C:01628  _segload    force a segment in from C: ovload(stub)  (no caller)   (Ghidra: no name)
 ;   C:0163A  _ovmgr      target of every entry stub's bsr.w: load the overlay, patch its

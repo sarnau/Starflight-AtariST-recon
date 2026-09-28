@@ -7,9 +7,9 @@
 ; objects do not both define `.begin`.  Neither changes a byte.  Assembled by the same
 ; `as` it reproduces the original bytes
 ; (analysis/70).  Two operands are computed by the linker (BSS length, address of the data
-; hunk); w6_asm.py masks them.
-; w6-mask: 0e
-; Verified with tools/w6_asm.py.
+; hunk); asmverify.py masks them.
+; asm-mask: 0e
+; Verified with tools/asmverify.py.
 ; Copyright (C) 1986,1987 by Manx Software Systems, Inc.
 ;
 

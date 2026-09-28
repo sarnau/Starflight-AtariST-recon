@@ -21,6 +21,7 @@
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern WORD heal_rate;			/* D:A176 */
 
@@ -123,7 +124,7 @@ VOID crew_check_all_dead()
 	BYTE dead;
 
 	dead = -1;
-	y = 0x1f70;
+	y = AT(48);
 	i = 0;
 	do {
 		if (crew_draw_vitality_value(y, crew_get_vitality(i)))

@@ -28,6 +28,7 @@
 #include "sys.h"
 #include "tv.h"
 #include "txt.h"
+#include "coords.h"
 
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
@@ -162,30 +163,30 @@ BYTE full, show;
 		setshow(0);
 	}
 	if (full) {
-		setclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
-		fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, skycolor_var);
-		a = 0x2f08;
-		b = 0x1f54;
+		setclip(AT(3), AT_MID(4), AT(37), AT_MID(76));
+		fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), skycolor_var);
+		a = AT_MID(40);
+		b = AT(20);
 		gfx_ellipse_v(b, a, 3, 3, startile);
 		for (i = 0; i < 8; i++) {
 			if (planets[i]) {
-				gfx_ellipse_v2(b, a, orbb[i] + 0xfa0, orba[i] + 0xfa0, 9);
+				gfx_ellipse_v2(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, 9);
 				if (numplan() == 1 && pixshft() == 3)
-					gfx_ellipse_v(orby[i] + 0x1f43, orbx[i] + 0x2ee4, 2, 2, 1);
+					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, 1);
 				else
-					gfx_ellipse_v(orby[i] + 0x1f43, orbx[i] + 0x2ee4, 2, 2, planets[i]);
+					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, planets[i]);
 			}
 		}
 		shipcx = shipx / 0x2d;
 		shipcy = shipy / 0x2d;
-		gfx_ellipse_v(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
+		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, 0x81);
 		scrfull();
 	} else if (shipdirty) {
-		setclip(0x1f43, 0x2ee4, 0x1f65, 0x2f2c);
-		gfx_ellipse_v(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
+		setclip(AT(3), AT_MID(4), AT(37), AT_MID(76));
+		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, 0x81);
 		shipcx = shipx / 0x2d;
 		shipcy = shipy / 0x2d;
-		gfx_ellipse_v(shipcy + 0x1f43, shipcx + 0x2ee4, 1, 1, 0x81);
+		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, 0x81);
 		shipdirty = 0;
 		scrfull();
 	}
@@ -222,22 +223,22 @@ BYTE full, show;
 				for (k = 0; k < 3; k++) {
 					px = rand2(0x48) + i * 0x48 - (shipx - ax * 0x48);
 					py = rand2(0x3c) + j * 0x3c - (shipy - ay * 0x3c);
-					scalexy(px + 0x1f44, py + 0x1f46, &u, &v);
+					scalexy(px + AT(4), py + AT(6), &u, &v);
 					fillrec(v, u, v + 1, u + 1, 1);
 				}
 			}
-		ax = 0x654 - shipx;
+		ax = CELL(-380) - shipx;
 		ay = 0x313 - shipy;
 		if (ax > -0x90 && ax < 0x90 && ay > -0x78 && ay < 0x78)
-			gfx_ellipse_v(ay + 0x1f64, ax + 0x1f68, 0xfdc, 0xfe8, startile);
+			gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), startile);
 		for (i = 0; i < 8; i++)
 			if (planets[i]) {
 				ax = orbx[i] * 0x2d + 0x16 - shipx;
 				ay = orby[i] * 0x2d + 0x16 - shipy;
 				if (ax > -0x48 && ax < 0x48 && ay > -0x3c && ay < 0x3c)
-					gfx_ellipse_v(ay + 0x1f64, ax + 0x1f68, 0xfb4, 0xfb8, planets[i]);
+					gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
-		Tdraw(0x1f64, 0x1f68, 2, heading + 1);
+		Tdraw(AT(36), AT(40), 2, heading + 1);
 		sysredraw = 0;
 		scrfull();
 	}

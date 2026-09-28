@@ -12,6 +12,7 @@
 #include "gfx.h"
 #include "planet.h"
 #include "txt.h"
+#include "coords.h"
 
 VOID planet_describe();
 WORD palette_entry();
@@ -33,41 +34,41 @@ VOID tv_show_icon_key_screen()
 	WORD x;
 
 	screen_title("ICON KEY");
-	y = 0x1f4e;
+	y = AT(14);
 	for (i = 0; i < 15; i++) {
-		Tdraw(y + 4, 0x2ea4, 2, i);
-		prntat(y, 0x2eb0, -2, iconname[i]);
+		Tdraw(y + 4, AT_MID(-60), 2, i);
+		prntat(y, AT_MID(-48), -2, iconname[i]);
 		y += 5;
 	}
 	scrflip();
 	msgfront("Hit Any Key to Continue");
 	kbwait();
 	screen_title("ICON KEY");
-	y = 0x1f4e;
+	y = AT(14);
 	for (i = 15; i <= 26; i++) {
-		Tdraw(y + 4, 0x2eb4, 2, i);
-		prntat(y, 0x2ec0, -2, iconname[i]);
+		Tdraw(y + 4, AT_MID(-44), 2, i);
+		prntat(y, AT_MID(-32), -2, iconname[i]);
 		y += 5;
 	}
-	fillrec(0x26f7, 0x2e9f, 0x2701, 0x2f21, 0);
-	x = 0x2ea0;
+	fillrec(AT_FAR(-25), AT_MID(-65), AT_FAR(-15), AT_MID(65), 0);
+	x = AT_MID(-64);
 	for (i = 0; i < 8; i++) {
-		fillrec(0x26f8, x, 0x2700, x + 0x10, palette_entry(i));
+		fillrec(AT_FAR(-24), x, AT_FAR(-16), x + 0x10, palette_entry(i));
 		x += 0x10;
 	}
-	prntat(0x2702, 0x2e98, -2, "Low . . . . . Elevation . . . . High");
+	prntat(AT_FAR(-14), AT_MID(-72), -2, "Low . . . . . Elevation . . . . High");
 	scrflip();
 	msgfront("Hit Any Key to Continue");
 	kbwait();
 	screen_title("PLANET ANALYSIS");
 	scrflip();
-	tw_init(0x1f4e, 0x1f44, 0x13, 0x26, 1, 0);
+	tw_init(AT(14), AT(4), 0x13, 0x26, 1, 0);
 	planet_describe();
 	msgfront("Hit Any Key to Continue");
 	kbwait();
 	screen_title("LIFE SUMMARY");
 	scrflip();
-	tw_init(0x1f4e, 0x1f44, 0x13, 0x26, 1, 0);
+	tw_init(AT(14), AT(4), 0x13, 0x26, 1, 0);
 	setshow(-1);
 	list_life_at_latitude(planet_lat_zone());
 	msgfront("Hit Any Key to Continue");

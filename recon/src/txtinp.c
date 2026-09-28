@@ -19,6 +19,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 BYTE inpline(prompt, buf, max, xoff)
 BYTE *prompt;
@@ -35,12 +36,12 @@ WORD max, xoff;
 	p = buf;
 	n = 0;
 	setshow(-1);
-	scalrel(msgy[msgdepth], 0x1798 - msgx[msgdepth], 0x7d2, 0, &a, &c);
+	scalrel(msgy[msgdepth], CELL_MID(40) - msgx[msgdepth], CELLS(2), 0, &a, &c);
 	if (prompt) {
-		fillrec(msgy[msgdepth], msgx[msgdepth] + 0x1748, a, c, msgclr[msgdepth] == -1 ? 0 : 1);
-		prntat(msgy[msgdepth], msgx[msgdepth] + 0x1748, msgclr[msgdepth], "%s", prompt);
+		fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), a, c, msgclr[msgdepth] == -1 ? 0 : 1);
+		prntat(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), msgclr[msgdepth], "%s", prompt);
 	}
-	x0 = msgx[msgdepth] + 0x174a;
+	x0 = msgx[msgdepth] + CELL_MID(-38);
 	if (prompt)
 		x0 += strlen(prompt) * 2;
 	else

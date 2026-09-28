@@ -14,6 +14,7 @@
 #include "tv.h"
 #include "comm.h"
 #include "bridge.h"
+#include "coords.h"
 
 /*
  * cargo_ui1: the layout of the cargo / trade list, the TV fill gauge, the account balance and the "no room" messages.
@@ -53,13 +54,13 @@ WORD cargo_tv_percent_full()
 
 VOID cargo_tv_print_percent_full()
 {
-	prntat(0x1f58, 0x2f08, -2, "%3d%% full", cargo_tv_percent_full());
+	prntat(AT(24), AT_MID(40), -2, "%3d%% full", cargo_tv_percent_full());
 }
 
 VOID cargo_ui_layout_depot()
 {
 	cargo_rows = 12;
-	cargo_top = 0x1f5a;
+	cargo_top = AT(26);
 	cargo_bot = cargo_rows * 4 + cargo_top;
 	cargo_y3 = cargo_bot + 6;
 }
@@ -67,7 +68,7 @@ VOID cargo_ui_layout_depot()
 VOID cargo_ui_layout_transfer()
 {
 	cargo_rows = 5;
-	cargo_top = 0x1f90;
+	cargo_top = AT(80);
 	cargo_bot = cargo_rows * 4 + cargo_top;
 	cargo_y3 = cargo_top - 11;
 }
@@ -75,7 +76,7 @@ VOID cargo_ui_layout_transfer()
 VOID cargo_ui_layout_columns()
 {
 	cargo_cols = 36;
-	cargo_left = 0x1f44;
+	cargo_left = AT(4);
 	cargo_right = cargo_cols * 4 + cargo_left;
 }
 
@@ -88,7 +89,7 @@ BYTE pane;
 
 VOID trade_show_balance()
 {
-	prntat(0x2704, 0x1f44, -2, "Your account balance is: %7l Mu ", game_state_get_long(GS_CREDITS));
+	prntat(AT_FAR(-12), AT(4), -2, "Your account balance is: %7l Mu ", game_state_get_long(GS_CREDITS));
 }
 
 VOID trade_msg_insufficient_funds()
@@ -97,10 +98,10 @@ VOID trade_msg_insufficient_funds()
 		fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, 1);
 		prntat(cargo_top + 4, cargo_left, -2, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
 	} else
-		prntat(0x2709, 0x1f44, -2, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
+		prntat(AT_FAR(-7), AT(4), -2, "%36s", "CANCELLED: INSUFFICIENT FUNDS");
 	kbwait();
 	if (!cargo_dlgmode)
-		fillrec(0x2709, 0x1f44, 0x270d, 0x1fbc, 1);
+		fillrec(AT_FAR(-7), AT(4), AT_FAR(-3), AT(124), 1);
 }
 
 VOID cargo_msg_no_room_hold(check)
@@ -115,7 +116,7 @@ BYTE check;
 		prntat(cargo_top + 4, cargo_left, -2, "There isn't enough room in the");
 		prntat(cargo_top + 8, cargo_left, -2, "  ship's hold, Captain.");
 	} else
-		prntat(0x2709, 0x1f45, -2, "There isn't enough room in the hold.");
+		prntat(AT_FAR(-7), AT(5), -2, "There isn't enough room in the hold.");
 	kbwait();
 }
 
@@ -734,15 +735,15 @@ BYTE dir;
 {
 	cargo_ui_unhilite();
 	if (dir == 2) {
-		cargo_ui_scroll_button(0xfa4, 0);
-		cargo_ui_scroll_button(0xfa4, 1);
+		cargo_ui_scroll_button(HALVES(4), 0);
+		cargo_ui_scroll_button(HALVES(4), 1);
 		cargo_scroll++;
 		if (cargo_scroll > cargo_nrows)
 			cargo_scroll = 0;
 	}
 	if (dir == 1) {
-		cargo_ui_scroll_button(0xf9c, 0);
-		cargo_ui_scroll_button(0xf9c, 1);
+		cargo_ui_scroll_button(HALVES(-4), 0);
+		cargo_ui_scroll_button(HALVES(-4), 1);
 		cargo_scroll--;
 		if (cargo_scroll < 0)
 			cargo_scroll = cargo_nrows;
@@ -1019,8 +1020,8 @@ BYTE inpanel, ask_all;
 		y = cargo_top + 8;
 		col = 12;
 	} else {
-		fillrec(0x2708, 0x1f44, 0x270d, 0x2704, 1);
-		y = 0x2709;
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), 1);
+		y = AT_FAR(-7);
 		col = 12;
 	}
 	if (!ask_all || !confirm_at(y, col, "ALL?     ")) {
@@ -1045,7 +1046,7 @@ BYTE inpanel, ask_all;
 	if (inpanel)
 		msgclose();
 	else
-		fillrec(0x2708, 0x1f44, 0x270d, 0x2704, 1);
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), 1);
 	dlgeach(0, 5, 0x18);
 	if (inpanel)
 		DLItem(6, 0x18);

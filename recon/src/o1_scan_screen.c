@@ -19,6 +19,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern VOID scan_planet_screen(), scan_print_composition();
 extern WORD scan_split_pow10();
@@ -114,15 +115,15 @@ BYTE slot;
 	scrcopy();
 	setshow(0);
 	panelfill(1);
-	fillrec(0x1f4a, 0x2f05, 0x1f65, 0x2f2c, 0);
-	Tdraw(0x1f49, 0x2f04, grp, tile);
+	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), 0);
+	Tdraw(AT(9), AT_MID(36), grp, tile);
 	size = enc_alien_size(slot);
 	scan_split_pow10(&size, &exp);
 	scan_draw_sensor_box(0, (BYTE) size, exp, bio, val);
 	scrflip();
 	scrcopy();
-	Tdraw(0x1f49, 0x2f04, grp, tile);
-	Tdraw(0x1f49, 0x2f04, grp, tile + d);
+	Tdraw(AT(9), AT_MID(36), grp, tile);
+	Tdraw(AT(9), AT_MID(36), grp, tile + d);
 	setshow(-1);
 	t = timrd();
 	i = 0;

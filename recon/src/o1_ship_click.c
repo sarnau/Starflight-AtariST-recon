@@ -14,6 +14,7 @@
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 VOID ship_heal_click_select()
 {
@@ -34,11 +35,11 @@ VOID ship_heal_click_select()
 	}
 	do {
 		moupos(&my, &mx);
-		unscale(0x1f42, 0x2ee4, my, mx, &my, &mx);
+		unscale(AT(2), AT_MID(4), my, mx, &my, &mx);
 		nw = (my - 10) / 4;
 		if (nw != sel && nw >= 0 && nw <= 5) {
-			prntat(nw * 4 + 0x1f4c, 0x2f08 - lens[nw] * 4, -1, "%s:", names[nw]);
-			prntat(sel * 4 + 0x1f4c, 0x2f08 - lens[sel] * 4, -2, "%s:", names[sel]);
+			prntat(nw * 4 + AT(12), AT_MID(40) - lens[nw] * 4, -1, "%s:", names[nw]);
+			prntat(sel * 4 + AT(12), AT_MID(40) - lens[sel] * 4, -2, "%s:", names[sel]);
 			sel = nw;
 			ui_set_list_sel(sel + 1);
 			ship_print_crew_status(sel);
@@ -58,13 +59,13 @@ VOID ship_repair_click_select()
 		lens[i] = strlen(ship_component_name(i));
 	do {
 		moupos(&my, &mx);
-		unscale(0x1f42, 0x2ee4, my, mx, &my, &mx);
+		unscale(AT(2), AT_MID(4), my, mx, &my, &mx);
 		nw = (my - 6) / 4;
 		if (nw >= 0 && nw <= 6 && mx >= 0) {
 			Tmouse(0, 1);
 			if (nw != sel) {
-				prntat(nw * 4 + 0x1f48, 0x2f04 - lens[nw] * 4, -1, "%s:", ship_component_name(nw));
-				prntat(sel * 4 + 0x1f48, 0x2f04 - lens[sel] * 4, -2, "%s:", ship_component_name(sel));
+				prntat(nw * 4 + AT(8), AT_MID(36) - lens[nw] * 4, -1, "%s:", ship_component_name(nw));
+				prntat(sel * 4 + AT(8), AT_MID(36) - lens[sel] * 4, -2, "%s:", ship_component_name(sel));
 				sel = nw;
 				ui_set_list_sel(sel);
 				ship_print_component_status(sel);

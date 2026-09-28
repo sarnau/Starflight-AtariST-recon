@@ -11,12 +11,13 @@
 #include "sf.h"
 #include "enc.h"
 #include "sys.h"
+#include "coords.h"
 
 VOID enc2scr(px, py)
 WORD *px, *py;
 {
-	*px = (*px - arena[0].ar_x) * 2 / 3 / zoom + 0x1f68;
-	*py = (*py - arena[0].ar_y) * 2 / 3 / zoom + 0x1f64;
+	*px = (*px - arena[0].ar_x) * 2 / 3 / zoom + AT(40);
+	*py = (*py - arena[0].ar_y) * 2 / 3 / zoom + AT(36);
 }
 
 BYTE inview(x, y)

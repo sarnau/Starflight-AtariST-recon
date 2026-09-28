@@ -12,6 +12,7 @@
 #include "gfx.h"
 #include "snd.h"
 #include "sys.h"
+#include "coords.h"
 
 /*
  * o1_ship_a: ship status queries: damaged crew / components, component names and where their efficiency lives.
@@ -257,9 +258,9 @@ VOID ship_repair_screen()
 	scrcopy();
 	setshow(0);
 	bridge_set_panel_kind(PANEL_ENGINEER);
-	Tdraw(0x1f42, 0x2ee0, 1, 3);
+	Tdraw(AT(2), AT_MID(0), 1, 3);
 	txtfgbg(7, 1);
-	txtpos(0x1f44, 0x2ef8);
+	txtpos(AT(4), AT_MID(24));
 	txtprnt("REPAIR");
 	txtfgbg(0, 1);
 	for (i = 0; i <= 6; i++) {
@@ -267,7 +268,7 @@ VOID ship_repair_screen()
 			col = -1;
 		else
 			col = -2;
-		prntat(i * 4 + 0x1f48, 0x2f04 - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
+		prntat(i * 4 + AT(8), AT_MID(36) - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
 		eff = gsdata[ship_component_eff_offset(i)];
 		if (eff == 100)
 			col = 5;
@@ -275,7 +276,7 @@ VOID ship_repair_screen()
 			col = 4;
 		else
 			col = 2;
-		fillrec(i * 4 + 0x1f49, 0x2f0d, i * 4 + 0x1f4b, eff * 2 / 7 + 0x2f0d, col);
+		fillrec(i * 4 + AT(9), AT_MID(45), i * 4 + AT(11), eff * 2 / 7 + AT_MID(45), col);
 	}
 	txtfgbg(0, 6);
 	scrflip();
@@ -457,9 +458,9 @@ VOID ship_heal_screen()
 	heal_next = timrd() + 0x48;
 	scrcopy();
 	setshow(0);
-	Tdraw(0x1f42, 0x2ee0, 1, 3);
+	Tdraw(AT(2), AT_MID(0), 1, 3);
 	txtfgbg(7, 1);
-	txtpos(0x1f46, 0x2ef8);
+	txtpos(AT(6), AT_MID(24));
 	txtprnt("HEAL");
 	txtfgbg(0, 1);
 	for (i = 0; i <= 5; i++) {
@@ -470,12 +471,12 @@ VOID ship_heal_screen()
 				col = -2;
 			name = game_state_ptr(*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_NAME);
 			if (strlen(name) <= 9)
-				prntat(i * 4 + 0x1f4c, 0x2f08 - strlen(name) * 4, col, "%s:", name);
+				prntat(i * 4 + AT(12), AT_MID(40) - strlen(name) * 4, col, "%s:", name);
 			else {
 				for (k = 0; k < 9; k++)
 					buf[k] = name[k];
 				buf[9] = 0;
-				prntat(i * 4 + 0x1f4c, 0x2ee4, col, "%s:", buf);
+				prntat(i * 4 + AT(12), AT_MID(4), col, "%s:", buf);
 			}
 			eff = gsdata[*(WORD *) &gsdata[i * 2 + GS_POSTS] + CREW_VITALITY];
 			if (eff == 100)
@@ -484,7 +485,7 @@ VOID ship_heal_screen()
 				col = 4;
 			else
 				col = 2;
-			fillrec(i * 4 + 0x1f4d, 0x2f0d, i * 4 + 0x1f4f, eff * 2 / 7 + 0x2f0d, col);
+			fillrec(i * 4 + AT(13), AT_MID(45), i * 4 + AT(15), eff * 2 / 7 + AT_MID(45), col);
 		}
 	}
 	txtfgbg(0, 6);

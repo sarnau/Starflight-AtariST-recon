@@ -11,6 +11,7 @@
 #include "gfx.h"
 #include "snd.h"
 #include "cargo.h"
+#include "coords.h"
 
 /*
  * o2_tv_fuel: the Terrain Vehicle's fuel, terrain cost and navigation state.
@@ -342,7 +343,7 @@ WORD *vx, *vy;
 BYTE planet_pixel_to_view_cell(px, py)
 WORD *px, *py;
 {
-	unscale(0x1f46, 0x1f44, *px, *py, px, py);
+	unscale(AT(6), AT(4), *px, *py, px, py);
 	*px = *px / cellsize[viewmode][0];
 	*py = *py / cellsize[viewmode][1];
 	if (*px >= 0 && *px < viewdim[viewmode][0] && *py >= 0 && *py < viewdim[viewmode][1])
@@ -398,7 +399,7 @@ WORD mx, my;
 	WORD py;
 	WORD px;
 
-	scalexy(0x1f41, 0x1f54, &py, &px);
+	scalexy(AT(1), AT(20), &py, &px);
 	lat = mx;
 	lon = my;
 	latlong(&lat, &lon, &north, &west);
@@ -414,11 +415,11 @@ VOID tv_draw_center_marker()
 {
 	WORD x;
 
-	x = (viewdim[viewmode][0] / 2 + 1) * cellsize[viewmode][0] + 0x1f46;
+	x = (viewdim[viewmode][0] / 2 + 1) * cellsize[viewmode][0] + AT(6);
 	if (viewmode == 2)
 		x++;
 	setshow(0);
-	Tdraw(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + 0x1f44, 2,
+	Tdraw(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + AT(4), 2,
 	    (tv_crew_in_vehicle() ? 0x1a : 0x1e) + (viewmode == 0 ? 0 : 0x20));
 	setshow(-1);
 }
@@ -426,8 +427,8 @@ VOID tv_draw_center_marker()
 VOID tv_get_view_origin_px(ox, oy)
 WORD *ox, *oy;
 {
-	*ox = viewdim[viewmode][0] / 2 * cellsize[viewmode][0] + 0x1f46;
-	*oy = viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + (cellsize[viewmode][1] >> 1) + 0x1f44;
+	*ox = viewdim[viewmode][0] / 2 * cellsize[viewmode][0] + AT(6);
+	*oy = viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + (cellsize[viewmode][1] >> 1) + AT(4);
 }
 
 VOID tv_set_view_mode_clamped(v)
@@ -515,7 +516,7 @@ WORD dir;
 	WORD sx;
 
 	colour = level_color(colour);
-	scalexy(cellsize[viewmode][0] * x + 0x1f46, cellsize[viewmode][1] * y + 0x1f44, &sy, &sx);
+	scalexy(cellsize[viewmode][0] * x + AT(6), cellsize[viewmode][1] * y + AT(4), &sy, &sx);
 	if (dir & 2)
 		sy += 3 * acrey;
 	if (dir & 1)
@@ -750,8 +751,8 @@ WORD colour;
 
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
-	px = x * w + 0x1f46;
-	py = y * h + 0x1f44;
+	px = x * w + AT(6);
+	py = y * h + AT(4);
 	fillrec(px, py, px + w, py + h, colour);
 }
 
@@ -780,7 +781,7 @@ WORD mx, my;
 	e = *(p = terrainptr(mx, my));
 	gfx_fill_cell(x, y, elev_color(e));
 	planet_draw_block_borders(x, y, p);
-	planet_draw_objects(mx, my, 1, 1, x * w + 0x1f46, y * h + 0x1f44, w, h, viewmode);
+	planet_draw_objects(mx, my, 1, 1, x * w + AT(6), y * h + AT(4), w, h, viewmode);
 	setshow(-1);
 }
 
@@ -1043,10 +1044,10 @@ UBYTE *p;
 	}
 	planet_draw_column_cells(k, p);
 	planet_contour_vertical(k, p);
-	k = cellsize[viewmode][1] * k + 0x1f44;
-	planet_draw_objects(x, y, min(n, e), 1, 0x1f46, k, w, h, viewmode);
+	k = cellsize[viewmode][1] * k + AT(4);
+	planet_draw_objects(x, y, min(n, e), 1, AT(6), k, w, h, viewmode);
 	if (cnt > 1)
-		planet_draw_objects(x + e, y, n - e, 1, e * w + 0x1f46, k, w, h, viewmode);
+		planet_draw_objects(x + e, y, n - e, 1, e * w + AT(6), k, w, h, viewmode);
 }
 
 VOID planet_draw_row_cells(k, p)
@@ -1081,17 +1082,17 @@ UBYTE *p;
 	}
 	planet_draw_row_cells(k, p);
 	planet_contour_horizontal(k, p);
-	planet_draw_objects(x, y, 1, min(e, n), k * w + 0x1f46, 0x1f44, w, h, viewmode);
+	planet_draw_objects(x, y, 1, min(e, n), k * w + AT(6), AT(4), w, h, viewmode);
 	if (cnt > 1)
-		planet_draw_objects(x, y + e, 1, n - e, k * w + 0x1f46, e * h + 0x1f44, w, h, viewmode);
+		planet_draw_objects(x, y + e, 1, n - e, k * w + AT(6), e * h + AT(4), w, h, viewmode);
 }
 
 VOID gfx_clear_view_rect(x, y)
 WORD x, y;
 {
 	setshow(0);
-	scrlrec(0x1f46, 0x1f44, 0x1f82, 0x1f8c, cellsize[viewmode][0] * x + 0xfa0,
-	    cellsize[viewmode][1] * y + 0xfa0, 0);
+	scrlrec(AT(6), AT(4), AT(66), AT(76), cellsize[viewmode][0] * x + EX_HALF,
+	    cellsize[viewmode][1] * y + EX_HALF, 0);
 }
 
 VOID planet_redraw_after_scroll(dx, dy)
@@ -1190,7 +1191,7 @@ WORD ox, oy;
 	planet_draw_cells_span(p, a, b, ox, oy);
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
-	planet_draw_objects(x, y, a, b, ox * w + 0x1f46, oy * h + 0x1f44, w, h, viewmode);
+	planet_draw_objects(x, y, a, b, ox * w + AT(6), oy * h + AT(4), w, h, viewmode);
 }
 
 VOID planet_redraw_blocks_a(x, y, pw, ph, nx, ny)
@@ -1235,13 +1236,13 @@ WORD nx, ny;
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
 	planet_map_to_view(x, y, &vx, &vy);
-	planet_draw_objects(x, y, min(vw, pw), min(vh, ph), 0x1f46, 0x1f44, w, h, viewmode);
+	planet_draw_objects(x, y, min(vw, pw), min(vh, ph), AT(6), AT(4), w, h, viewmode);
 	if (ny > 1)
-		planet_draw_objects(x, y + ph, min(vw, pw), vh - ph, 0x1f46, ph * h + 0x1f44, w, h, viewmode);
+		planet_draw_objects(x, y + ph, min(vw, pw), vh - ph, AT(6), ph * h + AT(4), w, h, viewmode);
 	if (nx > 1) {
-		planet_draw_objects(x + pw, y, vw - pw, min(ph, vh), pw * w + 0x1f46, 0x1f44, w, h, viewmode);
+		planet_draw_objects(x + pw, y, vw - pw, min(ph, vh), pw * w + AT(6), AT(4), w, h, viewmode);
 		if (ny > 1)
-			planet_draw_objects(x + pw, y + ph, vw - pw, vh - ph, pw * w + 0x1f46, ph * h + 0x1f44, w, h, viewmode);
+			planet_draw_objects(x + pw, y + ph, vw - pw, vh - ph, pw * w + AT(6), ph * h + AT(4), w, h, viewmode);
 	}
 }
 
@@ -1392,7 +1393,7 @@ WORD cmd;
 		tv_fuel_consume_move();
 	tv_calc_terrain_cost();
 	minerals_autopickup_run();
-	if (!tv_draw_energy_gauge(0x1f50, 0x2f08) && !on_foot)
+	if (!tv_draw_energy_gauge(AT(16), AT_MID(40)) && !on_foot)
 		tv_out_of_fuel();
 	timer_event(0);
 	return -1;
@@ -1444,7 +1445,7 @@ WORD x, y;
 		if (shipmy == y && shipmx == x) {
 			w = cellsize[viewmode][0];
 			h = cellsize[viewmode][1];
-			gfx_draw_object_icon(vx * w + 0x1f46, vy * h + 0x1f44, w, h, viewmode, 0x19);
+			gfx_draw_object_icon(vx * w + AT(6), vy * h + AT(4), w, h, viewmode, 0x19);
 		}
 		scrflip();
 		if (tv_is_targeting_mode()) {
@@ -1477,7 +1478,7 @@ WORD vx, vy;
 	if (tv_y == my && tv_x == mx)
 		tv_draw_center_marker();
 	if (shipmy == my && shipmx == mx)
-		gfx_draw_object_icon(vx * w + 0x1f46, vy * h + 0x1f44, w, h, viewmode, 0x19);
+		gfx_draw_object_icon(vx * w + AT(6), vy * h + AT(4), w, h, viewmode, 0x19);
 	scrflip();
 }
 
@@ -1502,9 +1503,9 @@ WORD mx, my;
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
 	if (viewmode <= 1)
-		gfx_draw_object_icon(vx * w + 0x1f46, vy * h + 0x1f44, w, h, viewmode, icon);
+		gfx_draw_object_icon(vx * w + AT(6), vy * h + AT(4), w, h, viewmode, icon);
 	else {
-		scalexy(vx * w + w + 0x1f46, vy * h + 0x1f44, &vx, &vy);
+		scalexy(vx * w + w + AT(6), vy * h + AT(4), &vx, &vy);
 		fillrec(vx, vy, vx + 1, vy + 1, marker_color);
 	}
 }
@@ -1513,8 +1514,8 @@ VOID planet_view_cell_to_pixel(px, py)
 WORD *px, *py;
 {
 	planet_pixel_to_view_cell(px, py);
-	*px = cellsize[viewmode][0] * *px + cellsize[viewmode][0] / 2 + 0x1f46;
-	*py = cellsize[viewmode][1] * *py + cellsize[viewmode][1] / 2 + 0x1f44;
+	*px = cellsize[viewmode][0] * *px + cellsize[viewmode][0] / 2 + AT(6);
+	*py = cellsize[viewmode][1] * *py + cellsize[viewmode][1] / 2 + AT(4);
 }
 
 VOID gfx_draw_cursor_box(x, y)
@@ -1534,8 +1535,8 @@ WORD x, y;
 
 	w = cellsize[viewmode][0];
 	h = cellsize[viewmode][1];
-	px = x * w + 0x1f46;
-	py = y * h + 0x1f44;
+	px = x * w + AT(6);
+	py = y * h + AT(4);
 	px2 = px + w;
 	py2 = py + h;
 	scalexy(px, py, &a, &b);

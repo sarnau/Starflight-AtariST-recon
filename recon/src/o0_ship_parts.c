@@ -21,6 +21,7 @@
 #include "gfx.h"
 #include "port.h"
 #include "txt.h"
+#include "coords.h"
 
 VOID ship_transaction();
 
@@ -28,24 +29,24 @@ VOID ship_parts_dialog(label)
 BYTE *label;
 {
 	dlgnew();
-	dlgadd(DI_BUTTON, 0x2700, 0x2ec8, "Done", DA_KEY, 'd', DS_CLOSE,
-	    DI_BUTTON, 0x2700, 0x2e98, label, DA_CALL, ship_transaction, DA_KEY, '@',
+	dlgadd(DI_BUTTON, AT_FAR(-16), AT_MID(-24), "Done", DA_KEY, 'd', DS_CLOSE,
+	    DI_BUTTON, AT_FAR(-16), AT_MID(-72), label, DA_CALL, ship_transaction, DA_KEY, '@',
 	    DI_RADIOGRP, 6,
-	    DI_RADIO, 0x2ec6, 0x2e96, "Cargo Pods..", DA_CALL, ship_show_prices, DA_KEY, 'c',
-	    DI_RADIO, 0x2ecc, 0x2e96, "Engines", DA_H, 2, DA_CALL, ship_show_prices, DA_KEY, 'e',
-	    DI_RADIO, 0x2ed0, 0x2e96, "Shielding", DA_CALL, ship_show_prices, DA_KEY, 's',
+	    DI_RADIO, AT_MID(-26), AT_MID(-74), "Cargo Pods..", DA_CALL, ship_show_prices, DA_KEY, 'c',
+	    DI_RADIO, AT_MID(-20), AT_MID(-74), "Engines", DA_H, 2, DA_CALL, ship_show_prices, DA_KEY, 'e',
+	    DI_RADIO, AT_MID(-16), AT_MID(-74), "Shielding", DA_CALL, ship_show_prices, DA_KEY, 's',
 	    0);
-	dlgadd(DI_RADIO, 0x2ed4, 0x2e96, "Armor", DA_H, 6, DA_CALL, ship_show_prices, DA_KEY, 'a',
-	    DI_RADIO, 0x2ed8, 0x2e96, "Missile Launcher", DA_CALL, ship_show_prices, DA_KEY, 'm',
-	    DI_RADIO, 0x2edc, 0x2e96, "Laser Cannon", DA_CALL, ship_show_prices, DA_KEY, 'l',
+	dlgadd(DI_RADIO, AT_MID(-12), AT_MID(-74), "Armor", DA_H, 6, DA_CALL, ship_show_prices, DA_KEY, 'a',
+	    DI_RADIO, AT_MID(-8), AT_MID(-74), "Missile Launcher", DA_CALL, ship_show_prices, DA_KEY, 'm',
+	    DI_RADIO, AT_MID(-4), AT_MID(-74), "Laser Cannon", DA_CALL, ship_show_prices, DA_KEY, 'l',
 	    0);
 	dlgadd(DI_RADIOGRP, 5,
-	    DI_RADIO, 0x2ee6, 0x2e9e, "Class 1...", DA_KEY, '1',
-	    DI_RADIO, 0x2eea, 0x2e9e, "Class 2...", DA_KEY, '2',
-	    DI_RADIO, 0x2eee, 0x2e9e, "Class 3...", DA_KEY, '3',
-	    DI_RADIO, 0x2ef2, 0x2e9e, "Class 4...", DA_KEY, '4',
-	    DI_RADIO, 0x2ef6, 0x2e9e, "Class 5...", DA_KEY, '5',
-	    DI_BUTTON, 0x1f48, 0x2e90, (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+	    DI_RADIO, AT_MID(6), AT_MID(-66), "Class 1...", DA_KEY, '1',
+	    DI_RADIO, AT_MID(10), AT_MID(-66), "Class 2...", DA_KEY, '2',
+	    DI_RADIO, AT_MID(14), AT_MID(-66), "Class 3...", DA_KEY, '3',
+	    DI_RADIO, AT_MID(18), AT_MID(-66), "Class 4...", DA_KEY, '4',
+	    DI_RADIO, AT_MID(22), AT_MID(-66), "Class 5...", DA_KEY, '5',
+	    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 	    0);
 }
 
@@ -69,11 +70,11 @@ WORD item;
 			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= 500) ? 1 : 0;
 		else
 			ok = (gs_pods && cargo_free_ship_hold() >= 500) ? 1 : 0;
-		prntat(0x2ec6, 0x2ed0, -2, ok ? "500" : "   ");
-		fillrec(0x2ee6, 0x2ecc, 0x2efa, 0x2ee4, 1);
+		prntat(AT_MID(-26), AT_MID(-16), -2, ok ? "500" : "   ");
+		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), 1);
 		DLItem(9, 0x10);
 	} else {
-		prntat(0x2ec6, 0x2ed0, -2, "   ");
+		prntat(AT_MID(-26), AT_MID(-16), -2, "   ");
 		part -= 2;
 		ok = 0;
 		for (k = 0; k < 5; k++) {
@@ -94,7 +95,7 @@ WORD item;
 				} else
 					price = 0;
 			}
-			prntat((k << 2) + 0x2ee6, 0x2ecc, -2, price ? "%4d00" : "      ", price);
+			prntat((k << 2) + AT_MID(6), AT_MID(-20), -2, price ? "%4d00" : "      ", price);
 		}
 	}
 	DLItem(1, ok ? 0x18 : 0x10);

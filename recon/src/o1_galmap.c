@@ -14,6 +14,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern VOID hyper_map_labels(), hyper_map_dialog(), hyper_map_frame();
 
@@ -42,8 +43,8 @@ UBYTE vx, vy;
 BYTE mark;
 {
 	screen_title("Galactic Map");
-	fillrec(0x1f4c, 0x1f44, 0x270c, 0x270c, 1);
-	fillrec(0x1f4c, 0x1f50, 0x1f90, 0x1fdc, 9);
+	fillrec(AT(12), AT(4), AT_FAR(-4), AT_FAR(-4), 1);
+	fillrec(AT(12), AT(16), AT(80), AT(156), 9);
 	hyper_map_view(vx, vy, mark);
 }
 
@@ -58,8 +59,8 @@ BYTE flag;
 	struct flux *p;
 	BYTE rem;
 
-	fillrec(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb, 0);
-	setclip(0x1f4d, 0x1f51, 0x1f8f, 0x1fdb);
+	fillrec(AT(13), AT(17), AT(79), AT(155), 0);
+	setclip(AT(13), AT(17), AT(79), AT(155));
 	for (i = 0, p = hy_flux; i < 0x40; i++, p++) {
 		if (!game_state_bit_test(GS_FLUXGATES, i))
 			continue;
@@ -75,7 +76,7 @@ BYTE flag;
 			continue;
 		if (vy + 0x8c < y1 && vy + 0x8c < y2)
 			continue;
-		drwline(0x1f90 - (x1 - vx), y1 - vy + 0x1f50, 0x1f90 - (x2 - vx), y2 - vy + 0x1f50, 1);
+		drwline(AT(80) - (x1 - vx), y1 - vy + AT(16), AT(80) - (x2 - vx), y2 - vy + AT(16), 1);
 	}
 	q = hy_stars;
 	for (n = 0; q->st_x < vx; n++, q++)
@@ -90,7 +91,7 @@ BYTE flag;
 		if (q->st_y >= vy + 0x8c)
 			continue;
 		s = hyper_star_tile(q);
-		gfx_ellipse_v(0x1f90 - (q->st_x - vx), q->st_y - vy + 0x1f50, 1, 1, s);
+		gfx_ellipse_v(AT(80) - (q->st_x - vx), q->st_y - vy + AT(16), 1, 1, s);
 	}
 	r = hy_neb;
 	if (vx <= 10)
@@ -117,21 +118,21 @@ BYTE flag;
 			continue;
 		if (y - rad >= vy + 0x8c)
 			continue;
-		gfx_ellipse_v(0x1f90 - (x - vx), y - vy + 0x1f50, rad + 0xfa0, rad + 0xfa0, 5);
+		gfx_ellipse_v(AT(80) - (x - vx), y - vy + AT(16), rad + EX_HALF, rad + EX_HALF, 5);
 	}
 	if (flag && vx <= hy_px && hy_px < vx + 0x44 && vy <= hy_py && hy_py < vy + 0x8c)
-		Tblit(0x1f90 - min(hy_px - vx, 0x43), max(hy_py - vy, 1) + 0x1f50, 2, 0x32, 2);
+		Tblit(AT(80) - min(hy_px - vx, 0x43), max(hy_py - vy, 1) + AT(16), 2, 0x32, 2);
 	scrfull();
-	y = 0x1f50;
-	n = 0x1f90;
+	y = AT(16);
+	n = AT(80);
 	for (t = 5, s = 1; t < 0x44; t += 5, s++) {
 		x = n - t;
 		fillrec(x, y, x + 1, (rem = s % 5) ? y + 2 : y + 4, 9);
 		if (!rem)
 			prntat(x - 2, y - 12, -2, "%3d", vx + t);
 	}
-	x = 0x1f90;
-	n = 0x1f50;
+	x = AT(80);
+	n = AT(16);
 	for (t = 5, s = 1; t < 0x8c; t += 5, s++) {
 		y = n + t;
 		fillrec((rem = s % 5) ? x - 2 : x - 4, y, x, y + 1, 9);

@@ -15,6 +15,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern VOID scan_planet_mass_sci();
 
@@ -26,7 +27,7 @@ WORD y, x, r, n, m;
 
 	setshow(-1);
 	scalexy(y, x, &y, &x);
-	scalrel(y, x, 0xfa1, 0xfa1, &ry, &rx);
+	scalrel(y, x, HALVES(1), HALVES(1), &ry, &rx);
 	r = (ry - y) * r;
 	d = r + r;
 	r2 = r * r;
@@ -73,12 +74,12 @@ WORD sel;
 	scrcopy();
 	setshow(0);
 	panelfill(1);
-	fillrec(0x1f4a, 0x2f05, 0x1f65, 0x2f2c, 0);
-	Tdraw(0x1f49, 0x2f04, 4, k);
+	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), 0);
+	Tdraw(AT(9), AT_MID(36), 4, k);
 	scan_planet_mass_sci(&mant, &ex);
 	scan_draw_sensor_box(-1, mant, ex, curplanet->pl_bio * 100 / 255, curplanet->pl_min * 100 / 255);
 	scrflip();
-	scan_draw_beam_anim(0x1f57, 0x2f18, (k == 2 ? 1 : 0) + k * 2 + 7, curplanet->pl_bio << 2, curplanet->pl_min << 2);
+	scan_draw_beam_anim(AT(23), AT_MID(56), (k == 2 ? 1 : 0) + k * 2 + 7, curplanet->pl_bio << 2, curplanet->pl_min << 2);
 	scrcopy();
 	Tfree(4);
 }

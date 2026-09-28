@@ -9,6 +9,7 @@
 #include "gfx.h"
 #include "snd.h"
 #include "txt.h"
+#include "coords.h"
 
 /*
  * plnacre2: generating one acre block into the acre cache (driver of plnacre.c).
@@ -85,7 +86,7 @@ WORD py, px, slot, seed;
 
 /*
  * plndraw: drawing the planet overview map (48 x 24 cells of 1 x 1 virtual unit) and the site cursor helpers.
- * Starflight specific (worker w12).  Virtual coordinates: the map occupies rows 0x1f44.. and columns 0x2eea.. of the game's
+ * Starflight specific (worker w12).  Virtual coordinates: the map occupies rows AT(4).. and columns AT_MID(10).. of the game's
  * virtual screen space (fillrec / gfx_frame_v scale them).
  *
  * Original: STARFLT.AGO hunk 0, C:0x1078A..0x10B02 (888 bytes).
@@ -114,10 +115,10 @@ VOID drawmap()
 		for (col = 0; col < 0x30; col++) {
 			v = elevmap[row * 48L + col];
 			v = palrow[(v - 0x6a) / 20 <= 0 ? 0 : ((v - 0x6a) / 20 >= 7 ? 7 : (v - 0x6a) / 20)];
-			fillrec(row + 0x1f44, col + 0x2eea, row + 0x1f45, col + 0x2eeb, v);
+			fillrec(row + AT(4), col + AT_MID(10), row + AT(5), col + AT_MID(11), v);
 		}
 	}
-	frame_v(0x1f44, 0x2eea, 0x1f5c, 0x2f1a, 0);
+	frame_v(AT(4), AT_MID(10), AT(28), AT_MID(58), 0);
 }
 
 VOID drawlegend()
@@ -125,34 +126,34 @@ VOID drawlegend()
 	WORD i, y, v;
 
 	select_palette();
-	y = 0x1f44;
-	frame_v(0x1f44, 0x2f22, 0x1f5c, 0x2f2a, 0);
+	y = AT(4);
+	frame_v(AT(4), AT_MID(66), AT(28), AT_MID(74), 0);
 	for (i = 0; i < 8; i++, y += 3) {
 		v = *(palrow + 7 - i);
-		fillrec(y, 0x2f22, y + 3, 0x2f2a, v);
+		fillrec(y, AT_MID(66), y + 3, AT_MID(74), v);
 	}
 }
 
 VOID curcross(y, x)
 WORD y, x;
 {
-	y += 0x1f44;
-	x += 0x2eea;
-	fillrec(0x1f44, x, 0x1f5c, x + 1, 0x82);
-	fillrec(y, 0x2eea, y + 1, 0x2f1a, 0x82);
+	y += AT(4);
+	x += AT_MID(10);
+	fillrec(AT(4), x, AT(28), x + 1, 0x82);
+	fillrec(y, AT_MID(10), y + 1, AT_MID(58), 0x82);
 }
 
 VOID curbox(y0, x0, y1, x1)
 WORD y0, x0, y1, x1;
 {
-	y0 += 0x1f44;
-	x0 += 0x2eea;
-	fillrec(0x1f44, x0, 0x1f5c, x0 + 1, 0x82);
-	fillrec(y0, 0x2eea, y0 + 1, 0x2f1a, 0x82);
-	y1 += 0x1f44;
-	x1 += 0x2eea;
-	fillrec(0x1f44, x1, 0x1f5c, x1 + 1, 0x82);
-	fillrec(y1, 0x2eea, y1 + 1, 0x2f1a, 0x82);
+	y0 += AT(4);
+	x0 += AT_MID(10);
+	fillrec(AT(4), x0, AT(28), x0 + 1, 0x82);
+	fillrec(y0, AT_MID(10), y0 + 1, AT_MID(58), 0x82);
+	y1 += AT(4);
+	x1 += AT_MID(10);
+	fillrec(AT(4), x1, AT(28), x1 + 1, 0x82);
+	fillrec(y1, AT_MID(10), y1 + 1, AT_MID(58), 0x82);
 }
 
 VOID curmouse(py, px)
@@ -179,8 +180,8 @@ WORD *py, *px;
 VOID coordmap(y, x, oy, ox)
 WORD y, x, *oy, *ox;
 {
-	*oy = (y + 0x17) / 0x30 + 0x1f44;
-	*ox = (x + 0xb) / 0x18 + 0x2eea;
+	*oy = (y + 0x17) / 0x30 + AT(4);
+	*ox = (x + 0xb) / 0x18 + AT_MID(10);
 }
 
 BYTE curidle()
@@ -296,7 +297,7 @@ WORD *ppy, *ppx;
 		lat = a;
 		lon = b;
 		latlong(&lat, &lon, &ns, &ew);
-		prntat(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
+		prntat(AT(33), AT_MID(12), -2, "%2d%c x %3d%c", lat, lat == 0 ? ' ' : (ns ? 'N' : 'S'),
 		    lon, lon == 0 ? ' ' : (ew ? 'W' : 'E'));
 		newy = (a + 0x17) / 0x30;
 		newx = (b + 0xb) / 0x18;

@@ -13,6 +13,7 @@
 #include "gfx.h"
 #include "creature.h"
 #include "planet.h"
+#include "coords.h"
 
 /*
  * o2_tv_util: terrain vehicle (TV) small helpers: date, energy gauge, activation, cargo unload.
@@ -168,7 +169,7 @@ VOID tv_ui_enable_direction_buttons()
 
 VOID tv_draw_weapon_frame()
 {
-	fillrec(0x2f0a, 0x1f44, 0x2f12, 0x1fdc, 1);
+	fillrec(AT_MID(42), AT(4), AT_MID(50), AT(156), 1);
 }
 
 VOID tv_ui_hide_direction_pad()
@@ -356,7 +357,7 @@ VOID tv_out_of_fuel()
 		if (tv_autopickup_get())
 			DLItem(22, DM_RUN);
 		tv_change_zoom(0);
-		prntat(0x1f58, 0x2f08, -2, "%3d%% full", 0);
+		prntat(AT(24), AT_MID(40), -2, "%3d%% full", 0);
 		tv_abandon_cargo_at_cell(cell, cy, cx);
 		planet_set_scan_msg_flag(0);
 	} else {
@@ -426,7 +427,7 @@ VOID tv_icon_key_button()
 	tvbusy = -1;
 	Tmouse(0, 4);
 	tv_show_icon_key_screen();
-	tw_init(0x2efa, 0x1f44, 4, 0x26, 1, -1);
+	tw_init(AT_MID(26), AT(4), 4, 0x26, 1, -1);
 	setshow(0);
 	tv_redraw_screen(2);
 	if (scrback()) {
@@ -614,24 +615,24 @@ VOID tv_cursor_update()
 BYTE tv_draw_status_values(ship)
 BYTE ship;
 {
-	tv_print_date(0x1f4c, 0x2f04, -2);
-	tv_draw_efficiency(0x1f54, 0x2f08);
+	tv_print_date(AT(12), AT_MID(36), -2);
+	tv_draw_efficiency(AT(20), AT_MID(40));
 	if (ship)
 		cargo_tv_print_percent_full();
-	tv_draw_ship_distance(0x1f5c, 0x2f08);
-	if (tv_draw_energy_gauge(0x1f50, 0x2f08))
+	tv_draw_ship_distance(AT(28), AT_MID(40));
+	if (tv_draw_energy_gauge(AT(16), AT_MID(40)))
 		return -1;
 	return 0;
 }
 
 VOID tv_draw_status_panel()
 {
-	prntat(0x1f45, 0x2ef8, -2, "STATUS");
-	prntat(0x1f4c, 0x2ee4, -2, "Date  :");
-	prntat(0x1f50, 0x2ee4, -2, "Energy:");
-	prntat(0x1f54, 0x2ee4, -2, "Effic.:");
-	prntat(0x1f58, 0x2ee4, -2, "Cargo :");
-	prntat(0x1f5c, 0x2ee4, -2, "Ship  :");
+	prntat(AT(5), AT_MID(24), -2, "STATUS");
+	prntat(AT(12), AT_MID(4), -2, "Date  :");
+	prntat(AT(16), AT_MID(4), -2, "Energy:");
+	prntat(AT(20), AT_MID(4), -2, "Effic.:");
+	prntat(AT(24), AT_MID(4), -2, "Cargo :");
+	prntat(AT(28), AT_MID(4), -2, "Ship  :");
 	tv_draw_status_values(-1);
 }
 
@@ -665,13 +666,13 @@ WORD crew_draw_vitality_value(y, v)
 WORD y, v;
 {
 	if (v >= 100)
-		prntat(y, 0x2f1c, -2, "100%%");
+		prntat(y, AT_MID(60), -2, "100%%");
 	else if (v >= 10)
-		prntat(y, 0x2f1c, -2, ".%2d%%", v);
+		prntat(y, AT_MID(60), -2, ".%2d%%", v);
 	else if (v >= 1)
-		prntat(y, 0x2f1c, -2, "..%1d%%", v);
+		prntat(y, AT_MID(60), -2, "..%1d%%", v);
 	else {
-		prntat(y, 0x2f1c, -2, "Dead");
+		prntat(y, AT_MID(60), -2, "Dead");
 		return 0;
 	}
 	return -1;
@@ -696,11 +697,11 @@ VOID crew_draw_vitality_panel()
 	WORD i;
 	WORD y;
 
-	prntat(0x1f69, 0x2ee8, -2, "  CREW VITALITY  ");
-	y = 0x1f70;
+	prntat(AT(41), AT_MID(8), -2, "  CREW VITALITY  ");
+	y = AT(48);
 	for (i = 0; i <= 5; i++) {
-		prntat(y, 0x2ee4, -2, "..............");
-		prntat(y, 0x2ee4, -2, "%s", crew_get_name_slot(i));
+		prntat(y, AT_MID(4), -2, "..............");
+		prntat(y, AT_MID(4), -2, "%s", crew_get_name_slot(i));
 		crew_draw_vitality_value(y, crew_get_vitality_slot(i));
 		y += 4;
 	}
@@ -923,7 +924,7 @@ BYTE erase;
 			tv_ui_enable_direction_buttons();
 			if (tvmode == 1) {
 				dlgeach(18, 19, DS_HIDDEN);
-				fillrec(0x2f0a, 0x1f44, 0x2f12, 0x1fdc, 1);
+				fillrec(AT_MID(42), AT(4), AT_MID(50), AT(156), 1);
 			}
 		} else if (tvmode == 4)
 			tv_ui_show_direction_pad();
@@ -978,9 +979,9 @@ WORD mode;
 {
 	WORD y, x;
 
-	Tdraw(0x1f40, 0x1f40, 1, 0);
-	Tdraw(0x1f42, 0x2ee0, 1, 3);
-	Tdraw(0x1f66, 0x2ee0, 1, 3);
+	Tdraw(AT(0), AT(0), 1, 0);
+	Tdraw(AT(2), AT_MID(0), 1, 3);
+	Tdraw(AT(38), AT_MID(0), 1, 3);
 	crew_draw_vitality_panel();
 	tv_draw_status_panel();
 	tv_get_pos(&y, &x);

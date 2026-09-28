@@ -22,6 +22,7 @@
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 BYTE *crew_race_string();
 
@@ -62,31 +63,31 @@ BYTE flag;
 {
 	WORD y0, race, off, k;
 
-	y0 = pers_wide ? 0x2ebc : 0x2ee2;
-	prntat(y0, 0x2ec0, 0x97, "%2d", pers_cur + 1);
+	y0 = pers_wide ? AT_MID(-36) : AT_MID(2);
+	prntat(y0, AT_MID(-32), 0x97, "%2d", pers_cur + 1);
 	off = pers_cur * CR_SIZE;
 	race = gsdata[off + CREW_RACE];
 	if (race >= 5)
 		race = -1;
-	prntat(y0 + 6, 0x2e9c, 0x97, "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
-	prntat(y0 + 0xe, 0x2edc, 0x97, "%3d", gsdata[off + CREW_SCIENCE]);
-	prntat(y0 + 0x12, 0x2edc, 0x97, "%3d", gsdata[off + CREW_NAVIGATION]);
-	prntat(y0 + 0x16, 0x2edc, 0x97, "%3d", gsdata[off + CREW_ENGINEERING]);
-	prntat(y0 + 0x1a, 0x2edc, 0x97, "%3d", gsdata[off + CREW_COMMUNICATION]);
-	prntat(y0 + 0x1e, 0x2edc, 0x97, "%3d", gsdata[off + CREW_MEDICINE]);
-	prntat(y0 + 6, 0x2f0c, 0x97, "%3d", gsdata[off + CREW_VITALITY]);
-	prntat((pers_wide ? 0xa : 0xe) + y0, 0x2f08, 0x97, race >= 0 ? crew_race_string(race, 0) : "       ");
-	prntat((pers_wide ? 0xe : 0x16) + y0, 0x2f1c, 0x97, race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
-	prntat((pers_wide ? 0x12 : 0x1e) + y0, 0x2f1c, 0x97, race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
+	prntat(y0 + 6, AT_MID(-68), 0x97, "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
+	prntat(y0 + 0xe, AT_MID(-4), 0x97, "%3d", gsdata[off + CREW_SCIENCE]);
+	prntat(y0 + 0x12, AT_MID(-4), 0x97, "%3d", gsdata[off + CREW_NAVIGATION]);
+	prntat(y0 + 0x16, AT_MID(-4), 0x97, "%3d", gsdata[off + CREW_ENGINEERING]);
+	prntat(y0 + 0x1a, AT_MID(-4), 0x97, "%3d", gsdata[off + CREW_COMMUNICATION]);
+	prntat(y0 + 0x1e, AT_MID(-4), 0x97, "%3d", gsdata[off + CREW_MEDICINE]);
+	prntat(y0 + 6, AT_MID(44), 0x97, "%3d", gsdata[off + CREW_VITALITY]);
+	prntat((pers_wide ? 0xa : 0xe) + y0, AT_MID(40), 0x97, race >= 0 ? crew_race_string(race, 0) : "       ");
+	prntat((pers_wide ? 0xe : 0x16) + y0, AT_MID(60), 0x97, race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
+	prntat((pers_wide ? 0x12 : 0x1e) + y0, AT_MID(60), 0x97, race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
 	if (pers_wide) {
-		fillrec(y0 + 0x18, 0x2ef0, y0 + 0x48, 0x2f24, 9);
-		Tdraw(y0 + 0x18, 0x2ef0, 1, race);
-		prntat(y0 + 0x2e, 0x2ec4, 0x97, race >= 0 ? crew_race_string(race, 1) : "         ");
+		fillrec(y0 + 0x18, AT_MID(16), y0 + 0x48, AT_MID(68), 9);
+		Tdraw(y0 + 0x18, AT_MID(16), 1, race);
+		prntat(y0 + 0x2e, AT_MID(-28), 0x97, race >= 0 ? crew_race_string(race, 1) : "         ");
 		k = crew_race_stat(race, 5);
-		prntat(y0 + 0x34, 0x2ec4, 0x97, race >= 0 ? "%d.%d" : "   ", k >> 4, k & 0xf);
-		prntat(y0 + 0x34, 0x2ed4, 0x90, "M");
-		prntat(y0 + 0x3a, 0x2ec4, 0x97, race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
-		prntat(y0 + 0x3a, (crew_race_stat(race, 6) > 100 ? 4 : 0) + 0x2ed0, 0x90, "KG ");
+		prntat(y0 + 0x34, AT_MID(-28), 0x97, race >= 0 ? "%d.%d" : "   ", k >> 4, k & 0xf);
+		prntat(y0 + 0x34, AT_MID(-12), 0x90, "M");
+		prntat(y0 + 0x3a, AT_MID(-28), 0x97, race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
+		prntat(y0 + 0x3a, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), 0x90, "KG ");
 		if (flag)
 			DLItem(1, 0x10);
 		if (game_state_get_long(GS_CREDITS) >= 300) {

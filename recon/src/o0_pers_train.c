@@ -20,10 +20,11 @@
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 VOID pers_clear_panel()
 {
-	fillrec(0x2704, 0x2e92, 0x270e, 0x2f2e, 1);
+	fillrec(AT_FAR(-12), AT_MID(-78), AT_FAR(-2), AT_MID(78), 1);
 }
 
 VOID pers_update_train_buttons()
@@ -67,7 +68,7 @@ VOID pers_train_once()
 		gsdata[off + CREW_SCIENCE] = cap;
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * 300);
 	pers_show_record(0);
-	prntat(0x26fc, 0x2e9c, 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
+	prntat(AT_FAR(-20), AT_MID(-68), 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 	pers_update_train_buttons();
 }
 
@@ -90,7 +91,7 @@ VOID pers_train_fully()
 		gsdata[off + CREW_SCIENCE] = cap;
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * 300);
 	pers_show_record(0);
-	prntat(0x26fc, 0x2e9c, 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
+	prntat(AT_FAR(-20), AT_MID(-68), 0x90, "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 	pers_update_train_buttons();
 }
 

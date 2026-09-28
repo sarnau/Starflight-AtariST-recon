@@ -23,6 +23,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern WORD curstate;		/* D:915A */
 
@@ -40,7 +41,7 @@ VOID stamp_clear()
 VOID panelfill(colour)
 WORD colour;
 {
-	fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, colour);
+	fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), colour);
 }
 
 VOID hidecoords(v)
@@ -52,9 +53,9 @@ BYTE v;
 VOID galcoords()
 {
 	if (!hidecoordsf)
-		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", gal_y, gal_x);
+		prntat(AT(1), AT(24), -2, "%3d  %3d", gal_y, gal_x);
 	else
-		prntat(0x1f41, 0x1f58, -2, "%3d  %3d", rand(0xfb), rand(0xdd));
+		prntat(AT(1), AT(24), -2, "%3d  %3d", rand(0xfb), rand(0xdd));
 }
 
 WORD shipmass()

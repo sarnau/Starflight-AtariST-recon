@@ -20,6 +20,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "gs.h"
+#include "coords.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */
@@ -36,13 +37,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case 1:
-		Tblit(0x1f64, 0x1f68, 2, heading + 1, 2);
+		Tblit(AT(36), AT(40), 2, heading + 1, 2);
 		break;
 	case 2:
-		Tblit(0x1f64, 0x1f68, 2, heading + 0x1f, 2);
+		Tblit(AT(36), AT(40), 2, heading + 0x1f, 2);
 		break;
 	case 4:
-		Tblit(0x1f64, 0x1f68, 2, heading + 0x30, 2);
+		Tblit(AT(36), AT(40), 2, heading + 0x30, 2);
 		break;
 	}
 }
@@ -167,8 +168,8 @@ VOID beams()
 		x = arena[target_slot].ar_x;
 		y = arena[target_slot].ar_y;
 		enc2scr(&x, &y);
-		sx = 0x1f68;
-		sy = 0x1f64;
+		sx = AT(40);
+		sy = AT(36);
 		stepdir(&sx, &sy, heading);
 		drwline(sy, sx, y, x, 6);
 		target_slot = 0;
@@ -177,8 +178,8 @@ VOID beams()
 		if (al_state[i]) {
 			x = arena[i].ar_x;
 			y = arena[i].ar_y;
-			sx = 0x1f68;
-			sy = 0x1f64;
+			sx = AT(40);
+			sy = AT(36);
 			if (al_state[i] == 1) {
 				sx += (rand(3) - 1) * 5;
 				sy += (rand(3) - 1) * 5;

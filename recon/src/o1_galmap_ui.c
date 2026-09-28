@@ -20,6 +20,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern WORD dlgrun();
 extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(), hyper_map_print_dist(), hyper_map_print_fuel();
@@ -29,10 +30,10 @@ extern BYTE hyper_map_in_bounds();
 VOID hyper_map_labels(a, b)
 UBYTE a, b;
 {
-	prntat(0x1f97, 0x1f50, -2, "Destination");
-	prntat(0x1f97, 0x1f85, -2, "Start Pos");
-	prntat(0x1f97, 0x1fb2, -2, "Dist");
-	prntat(0x1f97, 0x1fc8, -2, "Fuel");
+	prntat(AT(87), AT(16), -2, "Destination");
+	prntat(AT(87), AT(69), -2, "Start Pos");
+	prntat(AT(87), AT(114), -2, "Dist");
+	prntat(AT(87), AT(136), -2, "Fuel");
 	hyper_map_print_coords(0x10, a, b);
 	hyper_map_print_coords(0x41, a, b);
 	hyper_map_print_dist(0);
@@ -44,12 +45,12 @@ VOID hyper_map_dialog()
 	hy_clky = 0;
 	hy_clkx = 0;
 	dlgnew();
-	dlgadd(1, 0x1f48, 0x2e90, 0L, 0x25, 0x34, 0x20, 0x23, 0x14, 0x15,
-	    5, 0x1f4d, 0x1f79, 0x21, 0x3b, 0x22, hyper_map_scroll_cb, 0x20, 0x108, 0x29, 0xd,
-	    5, 0x1f6e, 0x1f79, 0x21, 0x3b, 0x39, 0x22, hyper_map_scroll_cb, 0x20, 0x104, 0x29, 9, 0);
-	dlgadd(5, 0x1f4d, 0x1f51, 0x43, 0x45, 0x22, hyper_map_scroll_cb, 0x20, 0x106, 0x29, 0xb,
-	    5, 0x1f4d, 0x1f96, 0x43, 0x45, 0x22, hyper_map_scroll_cb, 0x20, 0x102, 0x29, 7,
-	    1, 0x26f8, 0x2e94, 0L, 0x25, 0x91, 0x20, 0x2a, 0x15, 0x14, 0);
+	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), 0L, DA_IMG, 0x34, DA_KEY, 0x23, DS_EXIT, DS_CLOSE,
+	    DI_AREA, AT(13), AT(57), 0x21, 0x3b, DA_CALL, hyper_map_scroll_cb, DA_KEY, 0x108, DA_CURSOR, 0xd,
+	    DI_AREA, AT(46), AT(57), 0x21, 0x3b, 0x39, DA_CALL, hyper_map_scroll_cb, DA_KEY, 0x104, DA_CURSOR, 9, 0);
+	dlgadd(DI_AREA, AT(13), AT(17), 0x43, 0x45, DA_CALL, hyper_map_scroll_cb, DA_KEY, 0x106, DA_CURSOR, 0xb,
+	    DI_AREA, AT(13), AT(86), 0x43, 0x45, DA_CALL, hyper_map_scroll_cb, DA_KEY, 0x102, DA_CURSOR, 7,
+	    DI_BUTTON, AT_FAR(-24), AT_MID(-76), 0L, DA_IMG, 0x91, DA_KEY, 0x2a, DS_CLOSE, DS_EXIT, 0);
 	dlgrun(0L, hyper_map_click_cb);
 }
 
@@ -59,7 +60,7 @@ WORD hyper_map_click_cb()
 	LONG dx, dy;
 
 	moupos(&x, &y);
-	unscale(0x1f40, 0x1f40, x, y, &x, &y);
+	unscale(AT(0), AT(0), x, y, &x, &y);
 	if (hyper_map_in_bounds(x, y)) {
 		if (hy_clkx == x && hy_clky == y)
 			return -1;
@@ -91,21 +92,21 @@ WORD *px, *py;
 VOID hyper_map_print_coords(col, a, b)
 WORD col, a, b;
 {
-	col += 0x1f40;
-	prntat(0x1f9c, col + 4, -2, "%3d x %3d", b, a);
+	col += CO_HALF;
+	prntat(AT(92), col + 4, -2, "%3d x %3d", b, a);
 }
 
 VOID hyper_map_print_dist(d)
 WORD d;
 {
-	prntat(0x1f9c, 0x1fb6, -2, "%3d", d);
+	prntat(AT(92), AT(118), -2, "%3d", d);
 }
 
 VOID hyper_map_print_fuel(d)
 UWORD d;
 {
 	d = (7 - gs_engine) * d * 2 / (cargo_hold_amount(2, 7) ? 50 : 25);
-	prntat(0x1f9c, 0x1fcc, -2, "%3d", d);
+	prntat(AT(92), AT(140), -2, "%3d", d);
 }
 
 VOID hyper_map_scroll_cb(item)

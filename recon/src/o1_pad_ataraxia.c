@@ -16,6 +16,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "bridge.h"
+#include "coords.h"
 
 struct tri {
 	WORD t_y[3];
@@ -52,8 +53,8 @@ VOID ataraxia()
 	col = rand(15) + 1;
 	tri[0].t_colour = col;
 	for (i = 0; i < 3; i++) {
-		tri[0].t_y[i] = rand(60) + 0x1f46;
-		tri[0].t_x[i] = rand(72) + 0x1f44;
+		tri[0].t_y[i] = rand(60) + AT(6);
+		tri[0].t_x[i] = rand(72) + AT(4);
 		do {
 			dx[i] = rand(5) - 2;
 			dy[i] = rand(5) - 2;
@@ -61,8 +62,8 @@ VOID ataraxia()
 	}
 	for (j = 1; j < 8; j++)
 		for (i = 0; i < 3; i++) {
-			tri[j].t_y[i] = 0x1f46;
-			tri[j].t_x[i] = 0x1f44;
+			tri[j].t_y[i] = AT(6);
+			tri[j].t_x[i] = AT(4);
 		}
 	mainview_fill(0);
 	prev = tri;
@@ -82,9 +83,9 @@ VOID ataraxia()
 		}
 		cur->t_colour = col;
 		for (i = 0; i < 3; i++) {
-			if ((dy[i] < 0 && prev->t_y[i] < 0x1f46 - dy[i]) || (dy[i] > 0 && prev->t_y[i] >= 0x1f82 - dy[i]))
+			if ((dy[i] < 0 && prev->t_y[i] < AT(6) - dy[i]) || (dy[i] > 0 && prev->t_y[i] >= AT(66) - dy[i]))
 				dy[i] = -dy[i];
-			if ((dx[i] < 0 && prev->t_x[i] < 0x1f44 - dx[i]) || (dx[i] > 0 && prev->t_x[i] >= 0x1f8c - dx[i]))
+			if ((dx[i] < 0 && prev->t_x[i] < AT(4) - dx[i]) || (dx[i] > 0 && prev->t_x[i] >= AT(76) - dx[i]))
 				dx[i] = -dx[i];
 			cur->t_y[i] = prev->t_y[i] + dy[i];
 			cur->t_x[i] = prev->t_x[i] + dx[i];

@@ -7,6 +7,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 /*
  * fileproc: open/create/delete a file with a retry-on-error disk prompt.
@@ -143,7 +144,7 @@ WORD msgdepth = 0;
 WORD msggrp = -1;
 
 /* D:2AB2 10 bytes */
-WORD msgy[5] = { 9996, 0, 0, 0, 0 };
+WORD msgy[5] = { AT_FAR(-4), 0, 0, 0, 0 };
 
 /* D:2ABC 10 bytes */
 WORD msgx[5] = { 0, 0, 0, 0, 0 };
@@ -207,11 +208,11 @@ BYTE *argp;
 	WORD w, h;
 	BYTE buf[80];
 
-	scalrel(msgy[msgdepth], 0x1798 - msgx[msgdepth], 0x7d2, 0, &w, &h);
-	fillrec(msgy[msgdepth], msgx[msgdepth] + 0x1748, w, h, msgclr[msgdepth] == -1 ? 0 : 1);
+	scalrel(msgy[msgdepth], CELL_MID(40) - msgx[msgdepth], CELLS(2), 0, &w, &h);
+	fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), w, h, msgclr[msgdepth] == -1 ? 0 : 1);
 	sprintf(buf, "%r", fmt, argp);
 	buf[0x28 - msgx[msgdepth]] = 0;
-	prntat(msgy[msgdepth], 0x1770 - strlen(buf), msgclr[msgdepth], buf);
+	prntat(msgy[msgdepth], CO_CELLMID - strlen(buf), msgclr[msgdepth], buf);
 }
 
 VOID msg(fmt, args)
@@ -271,7 +272,7 @@ WORD args;
 			bonk();
 		}
 		clicked = (BYTE) mouschk(7, &y, &x);
-		unscale(msgy[msgdepth], msgx[msgdepth] + 0x1748, y, x, &y, &x);
+		unscale(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), y, x, &y, &x);
 		inside = y >= 0 && y < 4 && x >= 0 && x < 0x50 - 2 * msgx[msgdepth];
 		if (clicked) {
 			key = inside;

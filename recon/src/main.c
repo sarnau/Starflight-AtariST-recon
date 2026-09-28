@@ -12,6 +12,7 @@
 #include "dlgitem.h"
 #include "enc.h"
 #include "tv.h"
+#include "coords.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -202,42 +203,42 @@ BYTE flag;
 			screen_title("Options");
 			dlgnew();
 			menuexit_clear();
-			dlgadd(DI_BUTTON, 0x2ecc, 0x2ed4, "RESUME", DS_CLOSE, DA_KEY, 'r',
-			    DI_BUTTON, 0x2ed4, 0x2ed4, "SAVE", DS_CLOSE, DA_KEY, 's',
-			    DI_BUTTON, 0x2edc, 0x2ed4, "LOAD", DS_CLOSE, DA_KEY, 'l',
-			    DI_BUTTON, 0x2ee4, 0x2ed4, "NEW", DS_CLOSE, DA_KEY, 'n',
-			    DI_BUTTON, 0x2eec, 0x2ed4, "QUIT", DS_CLOSE, DA_KEY, 'q', 0);
-			dlgadd(DI_CHECK, 0x2ef8, 0x2ece, "SOUND ON", DA_CALL, sndtoggle, DA_KEY, 19, 0);
+			dlgadd(DI_BUTTON, AT_MID(-20), AT_MID(-12), "RESUME", DS_CLOSE, DA_KEY, 'r',
+			    DI_BUTTON, AT_MID(-12), AT_MID(-12), "SAVE", DS_CLOSE, DA_KEY, 's',
+			    DI_BUTTON, AT_MID(-4), AT_MID(-12), "LOAD", DS_CLOSE, DA_KEY, 'l',
+			    DI_BUTTON, AT_MID(4), AT_MID(-12), "NEW", DS_CLOSE, DA_KEY, 'n',
+			    DI_BUTTON, AT_MID(12), AT_MID(-12), "QUIT", DS_CLOSE, DA_KEY, 'q', 0);
+			dlgadd(DI_CHECK, AT_MID(24), AT_MID(-18), "SOUND ON", DA_CALL, sndtoggle, DA_KEY, 19, 0);
 			if (soundon)
 				DLItem(5, DS_ON);
 			if (gameover) {
 				start_song(6);
 				dlgeach(0, 1, DS_DISABLED);
-				prntat(0x2ec2, 0x2ebc, 18, "    GAME OVER:");
+				prntat(AT_MID(-30), AT_MID(-36), 18, "    GAME OVER:");
 				switch (gameover) {
 				case 1:
-					prntat(0x2ec6, 0x1f54, 18, "  SHIP INCINERATED IN FLARE");
+					prntat(AT_MID(-26), AT(20), 18, "  SHIP INCINERATED IN FLARE");
 					break;
 				case 2:
-					prntat(0x2ec6, 0x1f54, 18, "      CREW DIED IN COMBAT");
+					prntat(AT_MID(-26), AT(20), 18, "      CREW DIED IN COMBAT");
 					break;
 				case 3:
-					prntat(0x2ec6, 0x1f54, 18, "   CREW DIED ON PLANETSIDE");
+					prntat(AT_MID(-26), AT(20), 18, "   CREW DIED ON PLANETSIDE");
 					break;
 				case 4:
-					prntat(0x2ec6, 0x1f54, 18, "         HULL MELTED");
+					prntat(AT_MID(-26), AT(20), 18, "         HULL MELTED");
 					break;
 				case 5:
-					prntat(0x2ec6, 0x1f54, 18, "  SHIP DESTROYED IN COMBAT");
+					prntat(AT_MID(-26), AT(20), 18, "  SHIP DESTROYED IN COMBAT");
 					break;
 				case 6:
-					prntat(0x2ec6, 0x1f54, 18, "         OUT OF FUEL");
+					prntat(AT_MID(-26), AT(20), 18, "         OUT OF FUEL");
 					break;
 				case 7:
-					prntat(0x2ec6, 0x1f54, 18, "SHIP CRUSHED BY HIGH GRAVITY");
+					prntat(AT_MID(-26), AT(20), 18, "SHIP CRUSHED BY HIGH GRAVITY");
 					break;
 				case 8:
-					prntat(0x2ec6, 0x1f54, 18, "         OUT OF FUEL");
+					prntat(AT_MID(-26), AT(20), 18, "         OUT OF FUEL");
 					break;
 				}
 			}
@@ -255,33 +256,33 @@ BYTE flag;
 		screen_title("Options");
 		dlgnew();
 		dlgadd(DI_RADIOGRP, 6, DA_VAR, &saveslot,
-		    DI_RADIO, 0x2ed4, 0x2ed2, "Game 1", DA_KEY, '1', DA_IMG, 21,
-		    DI_RADIO, 0x2eda, 0x2ed2, "Game 2", DA_KEY, '2', DA_IMG, 21,
-		    DI_RADIO, 0x2ee0, 0x2ed2, "Game 3", DA_KEY, '3', DA_IMG, 21,
-		    DI_RADIO, 0x2ee6, 0x2ed2, "Game 4", DA_KEY, '4', DA_IMG, 21,
-		    DI_RADIO, 0x2eec, 0x2ed2, "Game 5", DA_KEY, '5', DA_IMG, 21,
-		    DI_RADIO, 0x2ef2, 0x2ebe, "DON'T SAVE GAME", DA_KEY, 'd', DA_IMG, 21, 0);
-		dlgadd(DI_BUTTON, 0x26fd, 0x2ec0, "SAVE", DS_EXIT, DA_KEY, '@',
-		    DI_BUTTON, 0x26fd, 0x2ee4, "CANCEL", DS_EXIT, DA_CALL, menuexit_set, DA_KEY, '#', 0);
+		    DI_RADIO, AT_MID(-12), AT_MID(-14), "Game 1", DA_KEY, '1', DA_IMG, 21,
+		    DI_RADIO, AT_MID(-6), AT_MID(-14), "Game 2", DA_KEY, '2', DA_IMG, 21,
+		    DI_RADIO, AT_MID(0), AT_MID(-14), "Game 3", DA_KEY, '3', DA_IMG, 21,
+		    DI_RADIO, AT_MID(6), AT_MID(-14), "Game 4", DA_KEY, '4', DA_IMG, 21,
+		    DI_RADIO, AT_MID(12), AT_MID(-14), "Game 5", DA_KEY, '5', DA_IMG, 21,
+		    DI_RADIO, AT_MID(18), AT_MID(-34), "DON'T SAVE GAME", DA_KEY, 'd', DA_IMG, 21, 0);
+		dlgadd(DI_BUTTON, AT_FAR(-19), AT_MID(-32), "SAVE", DS_EXIT, DA_KEY, '@',
+		    DI_BUTTON, AT_FAR(-19), AT_MID(4), "CANCEL", DS_EXIT, DA_CALL, menuexit_set, DA_KEY, '#', 0);
 		switch (choice) {
 		case 1:
-			prntat(0x2eca, 0x2ec2, 18, " SAVE GAME AS ");
+			prntat(AT_MID(-22), AT_MID(-30), 18, " SAVE GAME AS ");
 			DLItem(6, DS_HIDDEN);
 			break;
 		case 2:
-			prntat(0x2eca, 0x2ec4, 18, "   LOAD GAME   ");
+			prntat(AT_MID(-22), AT_MID(-28), 18, "   LOAD GAME   ");
 			DLItem(7, DA_TEXT, "LOAD");
 			DLItem(6, DS_HIDDEN);
 			if (gs_mode == 0x7f)
 				DLItem(8, DS_DISABLED);
 			break;
 		case 3:
-			prntat(0x2eca, 0x2ec4, 18, "CREATE NEW GAME");
+			prntat(AT_MID(-22), AT_MID(-28), 18, "CREATE NEW GAME");
 			DLItem(7, DA_TEXT, "NEW");
 			DLItem(6, DS_HIDDEN);
 			break;
 		case 4:
-			prntat(0x2eca, 0x2ec2, 18, "  SAVE GAME AS ");
+			prntat(AT_MID(-22), AT_MID(-30), 18, "  SAVE GAME AS ");
 			if (gameover || !flag) {
 				dlgeach(1, 5, DS_DISABLED);
 				saveslot = 6;
@@ -308,7 +309,7 @@ BYTE flag;
 				case 3:
 					flushbridge();
 					setshow(-1);
-					tw_init(0x2f06, 0x1f44, 2, 38, 1, -1);
+					tw_init(AT_MID(38), AT(4), 2, 38, 1, -1);
 					tw_setcursor(0, 10);
 					if (confirm("Discard Game %d?", saveslot))
 						new_game(saveslot - 1);
@@ -451,10 +452,10 @@ BYTE *s;
 {
 	setshow(0);
 	clrscrn(1);
-	Tdraw(0x1f40, 0x1f40, 0, 54);
-	Tdraw(0x1f48, 0x2e90, 0, 52);
-	tiletext(0x1f48, 0x2ea0, s);
-	msgopen(0x2709, 2);
+	Tdraw(AT(0), AT(0), 0, 54);
+	Tdraw(AT(8), AT_MID(-80), 0, 52);
+	tiletext(AT(8), AT_MID(-64), s);
+	msgopen(AT_FAR(-7), 2);
 	msgcolr(-2);
 }
 
@@ -723,7 +724,7 @@ WORD day_changed()
  *   C:01420  arena_reset   set the arena pointer (release everything above it)                                   (mem_arena_reset)
  *   C:0142E  over_set      GAME OVER cause 1..8 shown by the Options menu                                        (game_set_over_reason)
  *   C:0143C  over_get                                                                                            (game_get_over_reason)
- *   C:0144A  mainview_clip set the clip rectangle to the main view (0x1F46, 0x1F44, 0x1F82, 0x1F8C)              (gfx_clear_main_area)
+ *   C:0144A  mainview_clip set the clip rectangle to the main view (AT(6), AT(4), AT(66), AT(76))              (gfx_clear_main_area)
  *   C:01468  mainview_fill fill the main view rectangle with a colour                                            (gfx_fill_main_area)
  */
 extern BYTE arenaflag;		/* D:5234 cleared by arena_init */
@@ -768,11 +769,11 @@ BYTE over_get()
 
 VOID mainview_clip()
 {
-	setclip(0x1f46, 0x1f44, 0x1f82, 0x1f8c);
+	setclip(AT(6), AT(4), AT(66), AT(76));
 }
 
 VOID mainview_fill(colour)
 WORD colour;
 {
-	fillrec(0x1f46, 0x1f44, 0x1f82, 0x1f8c, colour);
+	fillrec(AT(6), AT(4), AT(66), AT(76), colour);
 }

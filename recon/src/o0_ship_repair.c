@@ -14,6 +14,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "port.h"
+#include "coords.h"
 
 LONG ship_repair_cost()
 {
@@ -35,21 +36,21 @@ LONG ship_repair_cost()
 VOID ship_show_repairs(total)
 LONG total;
 {
-	prntat(0x2ebe, 0x2ea0, -2, "Cost to Repair");
-	prntat(0x2ec6, 0x2e98, -2, "Engines:  %6l",
+	prntat(AT_MID(-34), AT_MID(-64), -2, "Cost to Repair");
+	prntat(AT_MID(-26), AT_MID(-72), -2, "Engines:  %6l",
 	    gs_engine ? (LONG) partprice[0][gs_engine - 1] * (100 - eng_hp) * 105 / 100 : 0);
-	prntat(0x2eca, 0x2e98, -2, "Shields:  %6l",
+	prntat(AT_MID(-22), AT_MID(-72), -2, "Shields:  %6l",
 	    gs_shield ? (LONG) partprice[1][gs_shield - 1] * (100 - gs_shield_cond) * 105 / 100 : 0);
-	prntat(0x2ece, 0x2e98, -2, "Armor:    %6d", max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2);
-	prntat(0x2ed2, 0x2e98, -2, "Missiles: %6l",
+	prntat(AT_MID(-18), AT_MID(-72), -2, "Armor:    %6d", max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2);
+	prntat(AT_MID(-14), AT_MID(-72), -2, "Missiles: %6l",
 	    gs_missile ? (LONG) partprice[3][gs_missile - 1] * (100 - gs_missile_cond) * 105 / 100 : 0);
-	prntat(0x2ed6, 0x2e98, -2, "Lasers:   %6l",
+	prntat(AT_MID(-10), AT_MID(-72), -2, "Lasers:   %6l",
 	    laser_class ? (LONG) partprice[4][laser_class - 1] * (100 - gs_laser_cond) * 105 / 100 : 0);
-	prntat(0x2eda, 0x2e98, -2, "Sensors:  %6d", (100 - gs_sensor_cond) * 100);
-	prntat(0x2ede, 0x2e98, -2, "Comm:     %6d", (100 - comm_hp) * 100);
-	prntat(0x2ee2, 0x2e98, -2, "Hull:     %6d", (100 - gs_armor_cond) * 250);
-	prntat(0x2ee6, 0x2ec0, -2, "------");
-	prntat(0x2eea, 0x2e98, -2, "Total:    %6l", total);
-	prntat(0x2ef6, 0x2e98, -2, "Current Balance:");
-	prntat(0x2efc, 0x2ec0, -2, "%6l", game_state_get_long(GS_CREDITS));
+	prntat(AT_MID(-6), AT_MID(-72), -2, "Sensors:  %6d", (100 - gs_sensor_cond) * 100);
+	prntat(AT_MID(-2), AT_MID(-72), -2, "Comm:     %6d", (100 - comm_hp) * 100);
+	prntat(AT_MID(2), AT_MID(-72), -2, "Hull:     %6d", (100 - gs_armor_cond) * 250);
+	prntat(AT_MID(6), AT_MID(-32), -2, "------");
+	prntat(AT_MID(10), AT_MID(-72), -2, "Total:    %6l", total);
+	prntat(AT_MID(22), AT_MID(-72), -2, "Current Balance:");
+	prntat(AT_MID(28), AT_MID(-32), -2, "%6l", game_state_get_long(GS_CREDITS));
 }

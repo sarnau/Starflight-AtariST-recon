@@ -12,7 +12,7 @@
  *                                 number (see building_at, o0_walk.c); the walker position is saved in GS+2 / GS+3
  *                                                                                   (Ghidra: starport_concourse)
  * The argument says the walker starts at (8, 0) (in front of the Docking Bay ...); otherwise it resumes from GS+2/GS+3.
- * Coordinates: wy / wx are the walker's logical offsets from the screen centre (0x2EE0), first / second coordinate of the walk
+ * Coordinates: wy / wx are the walker's logical offsets from the screen centre (AT_MID(0)), first / second coordinate of the walk
  * polygon.  Rectangles: r1..r4 the bounds of the walker sprite as drawn now (Trect), p1..p4 those of the last frame.
  */
 #include "sf.h"
@@ -22,6 +22,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "port.h"
+#include "coords.h"
 
 extern struct {
 	WORD	n;
@@ -42,10 +43,10 @@ BYTE arg;
 	BYTE clicked, blink, beep;
 
 	setshow(0);
-	Tdraw(0x1f40, 0x1f40, 1, 0x1e);
+	Tdraw(AT(0), AT(0), 1, 0x1e);
 	TPallette(1, 0x1d, -1, 0);
 	moudef(0L);
-	msgopen(0x1f40, 0);
+	msgopen(AT(0), 0);
 	scrcopy();
 	building_at(-1000, -1000);
 	if (arg) {
@@ -67,7 +68,7 @@ BYTE arg;
 	beep = 0;
 	t = timrd();
 	moupos(&my, &mx);
-	unscale(0x2ee0, 0x2ee0, my, mx, &my, &mx);
+	unscale(AT_MID(0), AT_MID(0), my, mx, &my, &mx);
 	do {
 		if (r1) {
 			if (p1) {
@@ -82,11 +83,11 @@ BYTE arg;
 				u4 = r4;
 			}
 			Tclip(u1, u2, u3, u4);
-			Tdraw(0x1f40, 0x1f40, 1, 0x1e);
+			Tdraw(AT(0), AT(0), 1, 0x1e);
 			Tnoclip();
 		}
 		clicked = mouschk(7, &cy, &cx);
-		unscale(0x2ee0, 0x2ee0, cy, cx, &cy, &cx);
+		unscale(AT_MID(0), AT_MID(0), cy, cx, &cy, &cx);
 		if (cy == my && cx == mx) {
 			cy = wy;
 			cx = wx;
@@ -112,9 +113,9 @@ BYTE arg;
 		}
 		anim++;
 		blink = anim & 8;
-		Tdraw(0x1f5b, 0x1f88, 1, blink ? 0x33 : 0x39);
-		Tdraw(0x1f68, 0x1f48, 1, blink ? 0x38 : 0x32);
-		Tdraw(0x1f69, 0x1fd0, 1, blink ? 0x3a : 0x34);
+		Tdraw(AT(27), AT(72), 1, blink ? 0x33 : 0x39);
+		Tdraw(AT(40), AT(8), 1, blink ? 0x38 : 0x32);
+		Tdraw(AT(41), AT(144), 1, blink ? 0x3a : 0x34);
 		frame++;
 		dir = walk_direction(wy, wx, wy + dwy, wx + dwx);
 		if (dir)
@@ -135,11 +136,11 @@ BYTE arg;
 		p2 = r2;
 		p3 = r3;
 		p4 = r4;
-		Trect(wy + 0x2ee0, wx + 0x2ee0, 1, dir, &r1, &r2, &r3, &r4);
-		Tblit(wy + 0x2ee0, wx + 0x2ee0, 1, dir, 2);
-		Tdraw(0x1f87, 0x1fc0, 1, blink ? 0x35 : 0x3b);
-		Tdraw(0x1f88, 0x1f50, 1, blink ? 0x31 : 0x37);
-		Tdraw(0x1f90, 0x1f88, 1, blink ? 0x3c : 0x36);
+		Trect(wy + CO_HALFMID, wx + CO_HALFMID, 1, dir, &r1, &r2, &r3, &r4);
+		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, 1, dir, 2);
+		Tdraw(AT(71), AT(128), 1, blink ? 0x35 : 0x3b);
+		Tdraw(AT(72), AT(16), 1, blink ? 0x31 : 0x37);
+		Tdraw(AT(80), AT(72), 1, blink ? 0x3c : 0x36);
 		bld = building_at(wy, wx);
 		scrflip();
 		if (beep) {

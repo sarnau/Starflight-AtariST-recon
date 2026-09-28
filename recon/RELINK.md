@@ -517,6 +517,20 @@ diagnostics are the two `xbios` warnings.
 they are named for what they hold now: `o0_pers_a` -> `o0_pers_panel`, `o0_pers_b` -> `o0_pers_record`, `o0_pers_c` -> `o0_pers_train`, `o0_pers_d` -> `o0_personnel`, `o0_ship_a` -> `o0_ship_parts`, `o0_ship_b` -> `o0_ship_buy`, `o0_ship_c` -> `o0_ship_repair`, `o0_ship_d` -> `o0_shipconf`, `o1_comm_a` -> `o1_comm_greet`, `o1_comm_b` -> `o1_comm_reply`, `o1_comm_c` -> `o1_comm_update`, `o1_comm_d` -> `o1_comm_pick`, `o1_comm_e` -> `o1_comm_speak`, `o1_game_a` -> `o1_endgame`, `o1_hyper_a` -> `o1_galmap`, `o1_hyper_b` -> `o1_galmap_ui`, `o1_land_a` -> `o1_land_check`, `o1_planet_a` -> `o1_planet_log`, `o1_scan_a` -> `o1_scan_mass`, `o1_scan_b` -> `o1_scan_report`, `o1_scan_c` -> `o1_scan_analysis`, `o1_scan_d` -> `o1_scan_beam`, `o1_scan_e` -> `o1_scan_screen`, `o1_scan_f` -> `o1_scan_select`, `o1_ship_e` -> `o1_ship_click`, `o2_creature_a` -> `o2_cg_body`, `o2_creature_b` -> `o2_cg_size`, `o2_creature_e` -> `o2_cg_limbs`, `o2_creature_f` -> `o2_cg_gait`, `o2_creature_g` -> `o2_cg_surface`, `o2_eco_a` -> `o2_eco_zones`, `o2_eco_b` -> `o2_eco_slots`, `o2_eco_c` -> `o2_eco_clear`, `o2_eco_d` -> `o2_eco_species`, `o2_eco_e` -> `o2_eco_gen`. (Where this document tells older history, the new names stand in for the old ones.)
 The module names in the manifests follow; relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**Screen coordinates with Omega's macros (done).** Starflight's toolkit is Omega's: `scalexy()` / `scalrel()` decode the same
+logical coordinates (pixels up to 1000; whole cells from 2000 / 4000 / 6000 counted from the top-left, bottom-right or centre;
+half cells from 8000 / 10000 / 12000; a cell 8 pixels, 4 in low resolution). `src/coords.h` is Omega's `coords.h` (plus
+`CELLS()`, a whole-cell extent), and the code says `AT(20)`, `AT_FAR(-8)`, `AT_MID(21)`, `HALVES(6)` where it said `0x1f54`,
+`0x2708`, `0x2ef5`, `0xfa6` -- 1,380 values in 54 files. Which values are coordinates came from the code, not from their
+size: the parameters that reach `scalexy()` / `scalrel()` (followed through every call and through the globals and locals
+that carry them: `prntat`, `fillrec`, `tw_init`, `msgopen`, the text window, the message strip ...), the item positions of
+the `dlgadd()` lists (whose tags are named now: `DI_BUTTON`, `DA_CALL` ...), and a few computed positions by hand. A value
+that is a base plus an operand is the macro of that operand (`AT(c)` for `0x1f40 + c`), a base inside a longer sum its name
+(`EX_HALF + ...`, the same evaluation order). Numbers in those ranges that are not coordinates stay numbers (the byte counts
+0x2ee0 / 0x2418, the projection limits of the landing view, masks). One `DI_AREA` of the Bridge log passes corner
+coordinates where the height and width belong -- `AT_MID(30), AT(8)` -- in the original too; it makes the area unbounded.
+Verified: every module's assembly identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

@@ -106,6 +106,7 @@ includes the headers of what it uses, and declares locally only what no other mo
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
 | `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
 | `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts | drawing code, every screen |
+| `coords.h` | the toolkit's logical screen coordinates (Omega's `coords.h`): `AT()` / `AT_FAR()` / `AT_MID()` half cells from the top-left, bottom-right or centre, `CELL*()` whole cells, `HALVES()` / `CELLS()` extents | every call with a screen position |
 | `txt.h` | text windows, the message strip, keyboard, yes / no, BTX text resources | every screen that prints |
 | `snd.h` | the sound driver | callers of the music and effects |
 | `port.h` | the Starport (O0) and the docking / launch of O1 | `o0_*.c`, `o1_dock.c` and their callers |

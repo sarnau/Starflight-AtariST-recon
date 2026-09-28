@@ -8,6 +8,7 @@
 #include "txt.h"
 #include "gs.h"
 #include "snd.h"
+#include "coords.h"
 
 /*
  * yesno: the modal Yes/No question of the message window.
@@ -81,7 +82,7 @@ LONG unused;
 		}
 		if (!done) {
 			done = (BYTE) mouschk(7, &x, &y);
-			unscale(0x1f40, 0x1f40, x, y, &x, &y);
+			unscale(AT(0), AT(0), x, y, &x, &y);
 			ry = y % 14;
 			rx = x % 14;
 			if (ry == 0 || ry == 7)
@@ -433,7 +434,7 @@ WORD maxlen;
 		maxlen = winw - 1;
 	if (twcol + maxlen >= winw)
 		tw_newline(-1);
-	msgopen(twrow * 4 + winy, (winx - 0x1f40) / 2);
+	msgopen(twrow * 4 + winy, (winx - CO_HALF) / 2);
 	msgcolr(-2);
 	r = inpline(0L, buf, maxlen, twcol * 2);
 	msgclose();
@@ -586,7 +587,7 @@ BYTE hide;
 		while (timrd() < lasttick + 3)
 			idle_tick();
 		lasttick = timrd();
-		scrlrec(winy, winx, winh * 4 + winy, winw * 4 + winx, 0xfa1, 0, wincol);
+		scrlrec(winy, winx, winh * 4 + winy, winw * 4 + winx, HALVES(1), 0, wincol);
 	} while (++i < 4);
 	twrow--;
 	if (hide)

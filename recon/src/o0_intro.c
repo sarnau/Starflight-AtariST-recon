@@ -16,6 +16,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 VOID play_song();
 
@@ -29,35 +30,35 @@ VOID credits_slides()
 		return;
 	play_song(0);
 	setshow(0);
-	Tdraw(8000, 8000, 0, 1);
+	Tdraw(AT(0), AT(0), 0, 1);
 	TPallette(0, 0, -1, 0);
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(8000, 8000, 0, 1);
-	Tdraw(11994, 12000, 0, 2);
+	Tdraw(AT(0), AT(0), 0, 1);
+	Tdraw(AT_MID(-6), AT_MID(0), 0, 2);
 	scrflip();
 	kbtime(50);
 	if (kbchk())
 		return;
-	Tdraw(8000, 8000, 0, 1);
+	Tdraw(AT(0), AT(0), 0, 1);
 	scrflip();
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(8000, 8000, 0, 1);
-	Tdraw(11994, 12000, 0, 3);
+	Tdraw(AT(0), AT(0), 0, 1);
+	Tdraw(AT_MID(-6), AT_MID(0), 0, 3);
 	scrflip();
 	kbtime(50);
 	if (kbchk())
 		return;
-	Tdraw(8000, 8000, 0, 1);
+	Tdraw(AT(0), AT(0), 0, 1);
 	scrflip();
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(8000, 8000, 0, 1);
-	Tdraw(11994, 12000, 0, 4);
+	Tdraw(AT(0), AT(0), 0, 1);
+	Tdraw(AT_MID(-6), AT_MID(0), 0, 4);
 	scrflip();
 	kbtime(50);
 }
@@ -68,8 +69,8 @@ VOID title_animation()
 	WORD frame;
 
 	setshow(0);
-	Tdraw(8000, 8000, 0, 6);
-	Tdraw(12000, 11940, 0, 14);
+	Tdraw(AT(0), AT(0), 0, 6);
+	Tdraw(AT_MID(0), AT_MID(-60), 0, 14);
 	TPallette(0, 5, -1, 0);
 	scrcopy();
 	t = timrd();
@@ -77,7 +78,7 @@ VOID title_animation()
 	frame = 0;
 	setshow(0);
 	while (!kbchk() && t < end) {
-		Tdraw(12000, 11940, 0, frame + 7);
+		Tdraw(AT_MID(0), AT_MID(-60), 0, frame + 7);
 		frame++;
 		if (frame >= 8)
 			frame = 0;
@@ -92,27 +93,27 @@ VOID legal_notice()
 {
 	setshow(0);
 	clrscrn(0);
-	prntat(11950, 11952, -1, "INTERSTEL POLICE WARNING");
-	prntat(11958, 11924, -1, "As  provided by the Galactic Treaty of");
-	prntat(11962, 11924, -1, "4410,  this  computer software product");
-	prntat(11966, 11924, -1, "is  hereby  declared  the Intellectual");
-	prntat(11970, 11924, -1, "Property of the Human authors,  Binary");
-	prntat(11974, 11924, -1, "Systems.   All  rights  are henceforth");
-	prntat(11978, 11924, -1, "reserved in space and time.");
-	prntat(11986, 11924, -1, "Provision   for   the   protection  of");
-	prntat(11990, 11924, -1, "Intellectual Property is covered under");
-	prntat(11994, 11924, -1, "Section  8.9.1A-F  of  the  Intangible");
-	prntat(11998, 11924, -1, "Property Act of 4506,  ratified by all");
-	prntat(12002, 11924, -1, "beings except the Gazurtoid.");
-	prntat(12010, 11924, -1, "Included in  Section  8.9.1A-C  is the");
-	prntat(12014, 11924, -1, "provision   for   Interstel  Corporate");
-	prntat(12018, 11924, -1, "Police to enforce the law.");
-	prntat(12026, 11924, -1, "WARNING:   Any   being   caught   with");
-	prntat(12030, 11924, -1, "an   unauthorized   copy   or  version");
-	prntat(12034, 11924, -1, "of  this   software  product  will  be");
-	prntat(12038, 11924, -1, "punished   by    Interstel   Corporate");
-	prntat(12042, 11924, -1, "Police.   Punishment  may  include the");
-	prntat(12046, 11924, -1, "destruction of the offending being.");
+	prntat(AT_MID(-50), AT_MID(-48), -1, "INTERSTEL POLICE WARNING");
+	prntat(AT_MID(-42), AT_MID(-76), -1, "As  provided by the Galactic Treaty of");
+	prntat(AT_MID(-38), AT_MID(-76), -1, "4410,  this  computer software product");
+	prntat(AT_MID(-34), AT_MID(-76), -1, "is  hereby  declared  the Intellectual");
+	prntat(AT_MID(-30), AT_MID(-76), -1, "Property of the Human authors,  Binary");
+	prntat(AT_MID(-26), AT_MID(-76), -1, "Systems.   All  rights  are henceforth");
+	prntat(AT_MID(-22), AT_MID(-76), -1, "reserved in space and time.");
+	prntat(AT_MID(-14), AT_MID(-76), -1, "Provision   for   the   protection  of");
+	prntat(AT_MID(-10), AT_MID(-76), -1, "Intellectual Property is covered under");
+	prntat(AT_MID(-6), AT_MID(-76), -1, "Section  8.9.1A-F  of  the  Intangible");
+	prntat(AT_MID(-2), AT_MID(-76), -1, "Property Act of 4506,  ratified by all");
+	prntat(AT_MID(2), AT_MID(-76), -1, "beings except the Gazurtoid.");
+	prntat(AT_MID(10), AT_MID(-76), -1, "Included in  Section  8.9.1A-C  is the");
+	prntat(AT_MID(14), AT_MID(-76), -1, "provision   for   Interstel  Corporate");
+	prntat(AT_MID(18), AT_MID(-76), -1, "Police to enforce the law.");
+	prntat(AT_MID(26), AT_MID(-76), -1, "WARNING:   Any   being   caught   with");
+	prntat(AT_MID(30), AT_MID(-76), -1, "an   unauthorized   copy   or  version");
+	prntat(AT_MID(34), AT_MID(-76), -1, "of  this   software  product  will  be");
+	prntat(AT_MID(38), AT_MID(-76), -1, "punished   by    Interstel   Corporate");
+	prntat(AT_MID(42), AT_MID(-76), -1, "Police.   Punishment  may  include the");
+	prntat(AT_MID(46), AT_MID(-76), -1, "destruction of the offending being.");
 	scrflip();
 	abtwait();
 	sndstop();

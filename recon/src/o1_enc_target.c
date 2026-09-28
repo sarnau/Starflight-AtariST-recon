@@ -17,6 +17,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "gs.h"
+#include "coords.h"
 
 extern VOID cross();
 
@@ -67,7 +68,7 @@ BYTE seltarget()
 	else
 		key = 0;
 	while (!mouschk(7, &my, &mx) && key != 13) {
-		unscale(0x1f64, 0x1f68, my, mx, &my, &mx);
+		unscale(AT(36), AT(40), my, mx, &my, &mx);
 		best = 10;
 		for (i = 1; i <= nalien; i++) {
 			x = (arena[i].ar_x - arena[0].ar_x) * 2 / 3 / zoom;

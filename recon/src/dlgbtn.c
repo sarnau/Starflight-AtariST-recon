@@ -15,6 +15,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 /* the toolkit's uninitialized data, in the image's order (D:9706..9A0E); used by dlglist.c */
 extern struct dlgitem dlgitems[NDLGITEM];	/* D:9706 */
@@ -56,10 +57,10 @@ WORD x;
 				    item->di_img ? IMG_SET(item->di_img) : 0,
 				    item->di_img ? IMG_NUM(item->di_img) : IMG_BUTTON,
 				    &r, &c, &r2, &c2);
-				unscale(0x1f40, 0x1f40, r, c, &r, &c);
-				unscale(0x1f40 + r, 0x1f40 + c, r2, c2, &r2, &c2);
-				scalrel(0, 0x1f40 + c, 0,
-				    0xfa0 + (c2 >> 1) - strlen(item->di_text) * 2,
+				unscale(AT(0), AT(0), r, c, &r, &c);
+				unscale(AT(r), AT(c), r2, c2, &r2, &c2);
+				scalrel(0, AT(c), 0,
+				    EX_HALF + (c2 >> 1) - strlen(item->di_text) * 2,
 				    &r, &c);
 			}
 			scalexy(item->di_y, c, &r, &c);

@@ -17,6 +17,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
@@ -30,9 +31,9 @@ VOID dock_report_requirement(building, reason)
 WORD building, reason;
 {
 	screen_title("Docking Bay");
-	prntat(0x2ecc, 0x2ecc - strlen(dockbldg[building]) * 2, -2, "Report to %s", dockbldg[building]);
+	prntat(AT_MID(-20), AT_MID(-20) - strlen(dockbldg[building]) * 2, -2, "Report to %s", dockbldg[building]);
 	if (reason != 1)
-		prntat(0x2ed4, 0x2ede - strlen(dockwhy[reason]) * 2, -2, "%s.", dockwhy[reason]);
+		prntat(AT_MID(-12), AT_MID(-2) - strlen(dockwhy[reason]) * 2, -2, "%s.", dockwhy[reason]);
 	palette_reset();
 	kbwait();
 	msgclose();
@@ -69,21 +70,21 @@ WORD dock_docking_bay_screen()
 		dock_report_requirement(3, 4);
 		return 8;
 	}
-	msgopen(0x1f40, 0);
+	msgopen(AT(0), 0);
 	setshow(0);
-	Tdraw(0x1f40, 0x1f40, 1, 0x1e);
-	Tblit(0x2ee8, 0x2ee0, 1, 0x1f, 2);
+	Tdraw(AT(0), AT(0), 1, 0x1e);
+	Tblit(AT_MID(8), AT_MID(0), 1, 0x1f, 2);
 	msg("Docking Bay");
 	scrflip();
 	kbtime(10);
-	Tdraw(0x1f40, 0x1f40, 1, 0x1e);
-	Tdraw(0x1f74, 0x1f78, 1, 0x3d);
-	Tblit(0x2ee8, 0x2ee0, 1, 0x1f, 2);
+	Tdraw(AT(0), AT(0), 1, 0x1e);
+	Tdraw(AT(52), AT(56), 1, 0x3d);
+	Tblit(AT_MID(8), AT_MID(0), 1, 0x1f, 2);
 	msg("Docking Bay");
 	scrflip();
 	scrcopy();
-	Tdraw(0x1f40, 0x1f40, 1, 0x1e);
-	Tdraw(0x1f74, 0x1f78, 1, 0x3d);
+	Tdraw(AT(0), AT(0), 1, 0x1e);
+	Tdraw(AT(52), AT(56), 1, 0x3d);
 	mourest();
 	msg("Docking Bay");
 	w = 0x90;

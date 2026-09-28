@@ -17,6 +17,7 @@
 #include "creature.h"
 #include "snd.h"
 #include "comm.h"
+#include "coords.h"
 
 /*
  * game_vars: small game-state variables and accessors, the terrain vehicle's cargo buffers, the crew station buttons of the
@@ -419,8 +420,8 @@ VOID land_draw_latlong()
 	lat = site_lat;
 	lon = site_lon;
 	latlong(&lat, &lon, &lat_n, &lon_w);
-	prntat(0x1f5d, 0x2eec, -2, "Lat.   Long.");
-	prntat(0x1f61, 0x2eec, -2, "%2d%c x %3d%c", lat,
+	prntat(AT(29), AT_MID(12), -2, "Lat.   Long.");
+	prntat(AT(33), AT_MID(12), -2, "%2d%c x %3d%c", lat,
 	    lat == 0 ? ' ' : (lat_n ? 'N' : 'S'), lon,
 	    lon == 0 ? ' ' : (lon_w ? 'W' : 'E'));
 }
@@ -608,7 +609,7 @@ VOID bridge_log_clear_panel()
 {
 	scrcopy();
 	setshow(0);
-	fillrec(0x1f83, 0x1f54, 0x1f8b, 0x2edc, 6);
+	fillrec(AT(67), AT(20), AT(75), AT_MID(-4), 6);
 	scrflip();
 	setshow(-1);
 }
@@ -636,7 +637,7 @@ VOID bridge_log_exit()
 	ataraxia();
 	scrcopy();
 	setshow(0);
-	fillrec(0x2ef1, 0x1f54, 0x2ef9, 0x1f8c, 6);
+	fillrec(AT_MID(17), AT(20), AT_MID(25), AT(76), 6);
 	scrflip();
 	setshow(-1);
 	dlgeach(0, 8, 0x18);
@@ -656,7 +657,7 @@ VOID bridge_log_click()
 	WORD y, x;
 
 	moupos(&y, &x);
-	unscale(0x2efa, 0x1f44, y, x, &y, &x);
+	unscale(AT_MID(26), AT(4), y, x, &y, &x);
 	if (y >= 0 && y < 0x18 && x >= 0 && x < 0x98)
 		padkey(0, y, x);
 	else
@@ -1050,8 +1051,8 @@ VOID bridge_draw_shield_bar()
 		n = min(n, 14);
 	} else
 		n = 0;
-	fillrec(0x1f51, 0x2ee9, 0x1f5f, 0x2eeb, 1);
-	fillrec(0x1f5d - n + 2, 0x2ee9, 0x1f5f, 0x2eeb, 2);
+	fillrec(AT(17), AT_MID(9), AT(31), AT_MID(11), 1);
+	fillrec(AT(29) - n + 2, AT_MID(9), AT(31), AT_MID(11), 2);
 }
 
 VOID bridge_draw_power_bar()
@@ -1060,8 +1061,8 @@ VOID bridge_draw_power_bar()
 
 	n = (gs_armor_cond * 2 * 14 + armor * 14) / 0x6a4;
 	n = min(n, 14);
-	fillrec(0x1f51, 0x2ef4, 0x1f5f, 0x2ef6, 1);
-	fillrec(0x1f5d - n + 2, 0x2ef4, 0x1f5f, 0x2ef6, 2);
+	fillrec(AT(17), AT_MID(20), AT(31), AT_MID(22), 1);
+	fillrec(AT(29) - n + 2, AT_MID(20), AT(31), AT_MID(22), 2);
 }
 
 BYTE bridge_shields_up()
@@ -1129,24 +1130,24 @@ BYTE flip;
 		setshow(0);
 	}
 	date_decode(-1, &year, &month, &day);
-	prntat(0x1f4a, 0x2ef8, -2, "%02d.%02d-%02d-%04d", day, clock_hour, month, year);
-	prntat(0x1f50, 0x2f18, -2, "%3d%%", ship_damage_percent());
-	prntat(0x1f54, 0x2f18, -2, "%3d%%", cargo_used_percent());
-	bridge_draw_energy_line(0x1f58, 0x2f18);
+	prntat(AT(10), AT_MID(24), -2, "%02d.%02d-%02d-%04d", day, clock_hour, month, year);
+	prntat(AT(16), AT_MID(56), -2, "%3d%%", ship_damage_percent());
+	prntat(AT(20), AT_MID(56), -2, "%3d%%", cargo_used_percent());
+	bridge_draw_energy_line(AT(24), AT_MID(56));
 	if (gs_shield) {
 		if (bridge_shields_up())
-			prntat(0x1f5c, 0x2f1c, -2, "UP  ");
+			prntat(AT(28), AT_MID(60), -2, "UP  ");
 		else
-			prntat(0x1f5c, 0x2f1c, -2, "DOWN");
+			prntat(AT(28), AT_MID(60), -2, "DOWN");
 	} else
-		prntat(0x1f5c, 0x2f1c, -2, "NONE");
+		prntat(AT(28), AT_MID(60), -2, "NONE");
 	if ((laser_class && !laser_off) || (gs_missile && !miss_off)) {
 		if (bridge_weapons_armed())
-			prntat(0x1f60, 0x2f10, -2, "ARMED  ");
+			prntat(AT(32), AT_MID(48), -2, "ARMED  ");
 		else
-			prntat(0x1f60, 0x2f10, -2, "UNARMED");
+			prntat(AT(32), AT_MID(48), -2, "UNARMED");
 	} else
-		prntat(0x1f60, 0x2f10, -2, "NONE");
+		prntat(AT(32), AT_MID(48), -2, "NONE");
 	bridge_draw_shield_bar();
 	bridge_draw_power_bar();
 	if (flip) {
@@ -1162,15 +1163,15 @@ BYTE flip;
 		scrcopy();
 		setshow(0);
 	}
-	fillrec(0x1f43, 0x2ee4, 0x1f65, 0x2f2c, 1);
-	Tdraw(0x1f42, 0x2ee2, 1, 14);
-	prntat(0x1f44, 0x2efc, -2, "STATUS");
-	prntat(0x1f4a, 0x2ee4, -2, "DATE:");
-	prntat(0x1f50, 0x2efc, -2, "DAMAGE:");
-	prntat(0x1f54, 0x2efc, -2, "CARGO:");
-	prntat(0x1f58, 0x2efc, -2, "ENERGY:");
-	prntat(0x1f5c, 0x2efc, -2, "SHIELDS:");
-	prntat(0x1f60, 0x2efc, -2, "WEAP:");
+	fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), 1);
+	Tdraw(AT(2), AT_MID(2), 1, 14);
+	prntat(AT(4), AT_MID(28), -2, "STATUS");
+	prntat(AT(10), AT_MID(4), -2, "DATE:");
+	prntat(AT(16), AT_MID(28), -2, "DAMAGE:");
+	prntat(AT(20), AT_MID(28), -2, "CARGO:");
+	prntat(AT(24), AT_MID(28), -2, "ENERGY:");
+	prntat(AT(28), AT_MID(28), -2, "SHIELDS:");
+	prntat(AT(32), AT_MID(28), -2, "WEAP:");
 	bridge_draw_status_values(0);
 	if (flip) {
 		scrflip();
@@ -1292,7 +1293,7 @@ VOID bridge_reload_alien_tiles()
 	abtwait();
 	if (alien_race >= 0) {
 		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racetlb[alien_race], 4);
-		Tdraw(0x1f46, 0x1f44, 4, 1);
+		Tdraw(AT(6), AT(4), 4, 1);
 		TPallette(4, 0, -1, 0);
 		Tfree(4);
 	} else {
@@ -1314,7 +1315,7 @@ VOID bridge_load_alien_race()
 		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], 4);
 		scrcopy();
 		setshow(0);
-		Tdraw(0x1f46, 0x1f44, 4, 1);
+		Tdraw(AT(6), AT(4), 4, 1);
 		TPallette(4, 0, -1, 0);
 		setshow(-1);
 		Tfree(4);
@@ -2142,8 +2143,8 @@ WORD prev;
 		hyper_gm_init();
 	}
 	if (prev != 5 && prev != 7) {
-		Tdraw(0x1f40, 0x1f40, 1, 0);
-		Tdraw(0x1f42, 0x2ee0, 1, 3);
+		Tdraw(AT(0), AT(0), 1, 0);
+		Tdraw(AT(2), AT_MID(0), 1, 3);
 	}
 	if (last_mode == PREV_NEW) {
 		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
@@ -2182,7 +2183,7 @@ WORD prev;
 	bridge_unused_word = 0;
 	bridge_ret = -2;
 	if (prev != -2 && prev != 5) {
-		tw_setup(0x2efa, 0x1f44, 6, 0x26, 1, -1);
+		tw_setup(AT_MID(26), AT(4), 6, 0x26, 1, -1);
 		tw_clear_nh();
 		alien_race = -1;
 		gs_walk_y = -1;
@@ -2235,43 +2236,43 @@ BYTE from_planet;
 	do {
 		setshow(0);
 		dlgnew();
-		dlgadd(1, 0x1f68, 0x2ee8, "Captain", 0x25, 0x113, 0x20, 'c', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_captain,
-		    1, 0x1f6e, 0x2ee8, "Science Officer", 0x25, 0x113, 0x20, 's', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_science,
-		    1, 0x1f74, 0x2ee8, "Navigator", 0x25, 0x113, 0x20, 'n', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_navigator,
-		    1, 0x1f7a, 0x2ee8, "Engineer", 0x25, 0x113, 0x20, 'e', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_engineer,
+		dlgadd(DI_BUTTON, AT(40), AT_MID(8), "Captain", DA_IMG, 0x113, DA_KEY, 'c', DS_ALT, DA_COLOR, 0x60, DS_EXIT, DA_CALL, bridge_station_captain,
+		    DI_BUTTON, AT(46), AT_MID(8), "Science Officer", DA_IMG, 0x113, DA_KEY, 's', DS_ALT, DA_COLOR, 0x60, DS_EXIT, DA_CALL, bridge_station_science,
+		    DI_BUTTON, AT(52), AT_MID(8), "Navigator", DA_IMG, 0x113, DA_KEY, 'n', DS_ALT, DA_COLOR, 0x60, DS_EXIT, DA_CALL, bridge_station_navigator,
+		    DI_BUTTON, AT(58), AT_MID(8), "Engineer", DA_IMG, 0x113, DA_KEY, 'e', DS_ALT, DA_COLOR, 0x60, DS_EXIT, DA_CALL, bridge_station_engineer,
 		    0);
-		dlgadd(1, 0x1f80, 0x2ee8, "Communications", 0x25, 0x113, 0x20, 'o', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_comm,
-		    1, 0x1f86, 0x2ee8, "Doctor", 0x25, 0x113, 0x20, 'd', 0x16, 0x26, 0x60, 0x14, 0x22, bridge_station_doctor,
-		    6, 0x2ef1, 0x1f54, "ISS", 0x26, 0x60,
-		    6, 0x2ef5, 0x1f54, game_state_ptr(GS_SHIPNAME), 0x26, 0x60,
-		    1, 0x2ef8, 0x1f44, 0L, 0x25, 0x34, 0x22, bridge_request_options, 0x14, 0x20, '#',
+		dlgadd(DI_BUTTON, AT(64), AT_MID(8), "Communications", DA_IMG, 0x113, DA_KEY, 'o', DS_ALT, DA_COLOR, 0x60, DS_EXIT, DA_CALL, bridge_station_comm,
+		    DI_BUTTON, AT(70), AT_MID(8), "Doctor", DA_IMG, 0x113, DA_KEY, 'd', DS_ALT, DA_COLOR, 0x60, DS_EXIT, DA_CALL, bridge_station_doctor,
+		    DI_TEXT, AT_MID(17), AT(20), "ISS", DA_COLOR, 0x60,
+		    DI_TEXT, AT_MID(21), AT(20), game_state_ptr(GS_SHIPNAME), DA_COLOR, 0x60,
+		    DI_BUTTON, AT_MID(24), AT(4), 0L, DA_IMG, 0x34, DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
 		    0);
-		dlgadd(5, 0x1f46, 0x1f72, 0x16, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x101, 0x29, 6, 0x11,
-		    5, 0x1f5c, 0x1f72, 0xe, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x102, 0x29, 7, 0x11,
-		    5, 0x1f6a, 0x1f72, 0x18, 0x1a, 0x22, bridge_pad_button_cb, 0x20, 0x103, 0x29, 8, 0x11,
+		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x101, DA_CURSOR, 6, DS_HIDDEN,
+		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x102, DA_CURSOR, 7, DS_HIDDEN,
+		    DI_AREA, AT(42), AT(50), 0x18, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x103, DA_CURSOR, 8, DS_HIDDEN,
 		    0);
-		dlgadd(5, 0x1f6a, 0x1f60, 0x18, 0x12, 0x22, bridge_pad_button_cb, 0x20, 0x104, 0x29, 9, 0x11,
-		    5, 0x1f6a, 0x1f44, 0x18, 0x1c, 0x22, bridge_pad_button_cb, 0x20, 0x105, 0x29, 10, 0x11,
+		dlgadd(DI_AREA, AT(42), AT(32), 0x18, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x104, DA_CURSOR, 9, DS_HIDDEN,
+		    DI_AREA, AT(42), AT(4), 0x18, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x105, DA_CURSOR, 10, DS_HIDDEN,
 		    0);
-		dlgadd(5, 0x1f5c, 0x1f44, 0xe, 0x1c, 0x22, bridge_pad_button_cb, 0x20, 0x106, 0x29, 11, 0x11,
-		    5, 0x1f46, 0x1f44, 0x16, 0x1c, 0x22, bridge_pad_button_cb, 0x20, 0x107, 0x29, 12, 0x11,
-		    5, 0x1f46, 0x1f60, 0x16, 0x12, 0x22, bridge_pad_button_cb, 0x20, 0x108, 0x29, 13, 0x11,
-		    5, 0x1f5c, 0x1f60, 0xe, 0x12, 0x22, bridge_pad_center, 0x20, 0x100, 0x29, 5, 0x11,
+		dlgadd(DI_AREA, AT(28), AT(4), 0xe, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x106, DA_CURSOR, 11, DS_HIDDEN,
+		    DI_AREA, AT(6), AT(4), 0x16, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x107, DA_CURSOR, 12, DS_HIDDEN,
+		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x108, DA_CURSOR, 13, DS_HIDDEN,
+		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, bridge_pad_center, DA_KEY, 0x100, DA_CURSOR, 5, DS_HIDDEN,
 		    0);
-		dlgadd(4, 0x1f79, 0x2edc, 0L, 0x25, 0x89, 0x22, bridge_cmd_cruise_toggle, 0x14, 0x20, 9, 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), 0L, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, 9, 0);
 		if (cruise_on)
 			DLItem(0x12, 0x12);
-		dlgadd(1, 0x2ef3, 0x1f59, 0L, 0x25, 0x81, 0x27, "  Exit Log", 0x22, bridge_log_exit, 0x14, 0x11, 0x16,
-		    0x26, 0x60, 0x20, '#', 0);
-		dlgadd(7, bridge_log_key, 0x11, 0);
-		dlgadd(5, 0x2efa, 0x1f44, 0x2efe, 0x1f48, 0x22, bridge_log_click, 0x11, 0);
+		dlgadd(DI_BUTTON, AT_MID(19), AT(25), 0L, DA_IMG, 0x81, DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
+		    DA_COLOR, 0x60, DA_KEY, '#', 0);
+		dlgadd(DI_KEY, bridge_log_key, DS_HIDDEN, 0);
+		dlgadd(DI_AREA, AT_MID(26), AT(4), AT_MID(30), AT(8), DA_CALL, bridge_log_click, DS_HIDDEN, 0);
 		bridge_init(prev);
 		while (bridge_ret == -2 && !want_cargo && !want_starmap && !want_options)
 			dlgrun(0L, bridge_idle_cb);
 		dlgend();
 		if (want_cargo) {
 			cargo_screen_open();
-			tw_init(0x2efa, 0x1f44, 6, 0x26, 1, -1);
+			tw_init(AT_MID(26), AT(4), 6, 0x26, 1, -1);
 			want_cargo = 0;
 			prev = 7;
 		} else if (want_options) {
@@ -2525,7 +2526,7 @@ BYTE *title;
 	WORD item;
 
 	item = 6;
-	fillrec(0x2ef1, 0x1f54, 0x2ef9, 0x1f8c, 6);
+	fillrec(AT_MID(17), AT(20), AT_MID(25), AT(76), 6);
 	DLItem(item, 0x27, name);
 	DLItem(item + 1, 0x27, title);
 }

@@ -18,6 +18,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern VOID dlgbox();
 
@@ -54,7 +55,7 @@ WORD x;
 			n = strlen(item->di_text);
 		else
 			n = 0;
-		scalrel(r, c, 0xfa4, 0xfa8 + ((item->di_h + n) << 2), &r, &c);
+		scalrel(r, c, HALVES(4), HALVES(8) + ((item->di_h + n) << 2), &r, &c);
 		return (y < r && x < c);
 	case DM_RUN:
 		for (n = 0, p = item; p->di_proc != dlgtype[1]; p--)

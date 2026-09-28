@@ -20,6 +20,7 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
@@ -153,17 +154,17 @@ WORD ops_messages_screen()
 
 	screen_title("Messages");
 	date_decode(-1, &y, &m, &d);
-	prntat(0x1f41, 0x2ee4, 0x60, "%02d-%02d-%04d", d, m, y);
+	prntat(AT(1), AT_MID(4), 0x60, "%02d-%02d-%04d", d, m, y);
 	palette_reset();
-	tw_init(0x1f4e, 0x1f44, 0x12, 0x26, 1, 0);
+	tw_init(AT(14), AT(4), 0x12, 0x26, 1, 0);
 	btx_load(0x41, "optext", 8);
 	dlgnew();
-	dlgadd(DI_BUTTON, 0x1f48, 0x2e90, (BYTE *) 0,
+	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0,
 	    DA_IMG, 0x34, DA_KEY, '#', DS_EXIT, DS_CLOSE,
-	    DI_BUTTON, 0x2707, 0x2e98, "Prev.", DA_CALL, ops_prev_cb, DA_KEY, 'p',
-	    DI_BUTTON, 0x2707, 0x2ec0, "Repeat", DA_CALL, ops_repeat_cb, DA_KEY, 'r',
-	    DI_BUTTON, 0x2707, 0x2ee8, "Next", DA_CALL, ops_next_cb, DA_KEY, 'n',
-	    DI_BUTTON, 0x2707, 0x2f10, "Exit", DA_KEY, 'e', DS_EXIT, DS_CLOSE,
+	    DI_BUTTON, AT_FAR(-9), AT_MID(-72), "Prev.", DA_CALL, ops_prev_cb, DA_KEY, 'p',
+	    DI_BUTTON, AT_FAR(-9), AT_MID(-32), "Repeat", DA_CALL, ops_repeat_cb, DA_KEY, 'r',
+	    DI_BUTTON, AT_FAR(-9), AT_MID(8), "Next", DA_CALL, ops_next_cb, DA_KEY, 'n',
+	    DI_BUTTON, AT_FAR(-9), AT_MID(48), "Exit", DA_KEY, 'e', DS_EXIT, DS_CLOSE,
 	    0);
 	ops_curmsg = -1;
 	ops_update_buttons();

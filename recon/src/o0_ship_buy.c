@@ -20,6 +20,7 @@
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"
@@ -83,21 +84,21 @@ VOID ship_draw_stats()
 	WORD i;
 
 	ship_show_balance();
-	prntat(0x2ebe, 0x2ef8, -2, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
-	prntat(0x2ec4, 0x2f18, -2, "%d ", gs_pods);
+	prntat(AT_MID(-34), AT_MID(24), -2, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
+	prntat(AT_MID(-28), AT_MID(56), -2, "%d ", gs_pods);
 	for (i = 0; i < 10; i += 2)
-		prntat(i + i + 0x2eca, 0x2f10, -2, classname[gsdata[i + GS_ENGINE]]);
-	prntat(0x2efa, 0x2f00, -2, "%3d", shipmass());
-	prntat(0x2efe, 0x2f1c, -2, "%2d", shipaccel());
-	prntat(0x2f04, 0x2f0c, -2, "%3d.%01d", cargo_hold_amount(1, 6) / 10, cargo_hold_amount(1, 6) % 10);
-	fillrec(0x2ede, 0x2ee8, 0x2efa, 0x2f2c, 1);
-	Tdraw(0x2ede, 0x2ee8, 1, 7);
+		prntat(i + i + AT_MID(-22), AT_MID(48), -2, classname[gsdata[i + GS_ENGINE]]);
+	prntat(AT_MID(26), AT_MID(32), -2, "%3d", shipmass());
+	prntat(AT_MID(30), AT_MID(60), -2, "%2d", shipaccel());
+	prntat(AT_MID(36), AT_MID(44), -2, "%3d.%01d", cargo_hold_amount(1, 6) / 10, cargo_hold_amount(1, 6) % 10);
+	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), 1);
+	Tdraw(AT_MID(-2), AT_MID(8), 1, 7);
 	if (gs_shield)
-		Tdraw(0x2ede, 0x2ee8, 1, 10);
+		Tdraw(AT_MID(-2), AT_MID(8), 1, 10);
 	if (gs_missile)
-		Tdraw(0x2ede, 0x2ee8, 1, 8);
+		Tdraw(AT_MID(-2), AT_MID(8), 1, 8);
 	if (laser_class)
-		Tdraw(0x2ede, 0x2ee8, 1, 9);
+		Tdraw(AT_MID(-2), AT_MID(8), 1, 9);
 	for (i = gs_pods; i > 0; i--)
-		Tdraw(0x2ede, 0x2ee8, 1, i + 10);
+		Tdraw(AT_MID(-2), AT_MID(8), 1, i + 10);
 }

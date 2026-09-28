@@ -12,6 +12,7 @@
 #include "gs.h"
 #include "gfx.h"
 #include "txt.h"
+#include "coords.h"
 
 VOID bank_apply_interest();
 
@@ -28,12 +29,12 @@ WORD bank_screen()
 
 	bank_apply_interest();
 	screen_title("Bank");
-	prntat(0x2ebe, 0x2ea0, -2, "Date");
-	fillrec(0x2ec2, 0x2ea0, 0x2ec3, 0x2eb0, 0);
-	prntat(0x2ebe, 0x2ec8, -2, "Transaction");
-	fillrec(0x2ec2, 0x2ec8, 0x2ec3, 0x2ef4, 0);
-	prntat(0x2ebe, 0x2f14, -2, "Amt.");
-	fillrec(0x2ec2, 0x2f14, 0x2ec3, 0x2f24, 0);
+	prntat(AT_MID(-34), AT_MID(-64), -2, "Date");
+	fillrec(AT_MID(-30), AT_MID(-64), AT_MID(-29), AT_MID(-48), 0);
+	prntat(AT_MID(-34), AT_MID(-24), -2, "Transaction");
+	fillrec(AT_MID(-30), AT_MID(-24), AT_MID(-29), AT_MID(20), 0);
+	prntat(AT_MID(-34), AT_MID(52), -2, "Amt.");
+	fillrec(AT_MID(-30), AT_MID(52), AT_MID(-29), AT_MID(68), 0);
 	for (off = 0, i = 0; i < gs_ntrans; i++, off += 8) {
 		amt = game_state_get_long(off + GS_TRANS + 4);
 		if (amt < 0) {
@@ -42,10 +43,10 @@ WORD bank_screen()
 		} else
 			sign = '+';
 		date_decode(*(WORD *) &gsdata[off + GS_TRANS + 2], &y, &m, &d);
-		prntat(i * 6 + 0x2ec6, 0x2e94, -2, "%02d-%02d-%4d %s%7l%c", d, m, y, banktype[gsdata[off + GS_TRANS]], amt, sign);
+		prntat(i * 6 + AT_MID(-26), AT_MID(-76), -2, "%02d-%02d-%4d %s%7l%c", d, m, y, banktype[gsdata[off + GS_TRANS]], amt, sign);
 	}
-	prntat(0x2efc, 0x2eb4, -2, "( Interest Rate: %2d%% )", 12);
-	prntat(0x2f02, 0x2ec0, -2, "Account Balance....%7l", game_state_get_long(GS_CREDITS));
+	prntat(AT_MID(28), AT_MID(-44), -2, "( Interest Rate: %2d%% )", 12);
+	prntat(AT_MID(34), AT_MID(-32), -2, "Account Balance....%7l", game_state_get_long(GS_CREDITS));
 	palette_reset();
 	msgfront("Click mouse to leave Bank.");
 	kbwait();

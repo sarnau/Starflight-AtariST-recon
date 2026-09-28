@@ -11,6 +11,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "port.h"
+#include "coords.h"
 
 /*
  * o1_hyper_c: the hyperspace local view and the ship's movement (Starflight overlay O1).
@@ -71,7 +72,7 @@ BYTE all, flip;
 			hyper_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
 	hyper_stars(c0, r0, c1, r1, ox, oy);
 	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
-	Tdraw(0x1f64, 0x1f68, 2, heading + 1);
+	Tdraw(AT(36), AT(40), 2, heading + 1);
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -331,7 +332,7 @@ WORD i, j, x0, y0;
 		x = x0 - rand2(0x1c);
 		y = rand2(0x1c) + y0;
 		if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
-			scalexy(x + 0x1f46, y + 0x1f44, &x, &y);
+			scalexy(x + AT(6), y + AT(4), &x, &y);
 			fillrec(x, y, x + 1, y + 1, 1);
 		}
 	}
@@ -372,7 +373,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		dx = r->nb_x - c0;
 		dy = r->nb_y - r0;
-		gfx_ellipse_v(ox + 0x1f46 - dx * 0x1c - 0xe, dy * 0x1c + oy + 0x1f52, rad * 0x1c + 0xfa0, rad * 0x1c + 0xfa0, 5);
+		gfx_ellipse_v(ox + AT(6) - dx * 0x1c - 0xe, dy * 0x1c + oy + AT(18), rad * 0x1c + EX_HALF, rad * 0x1c + EX_HALF, 5);
 	}
 	scrfull();
 }
@@ -398,7 +399,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		if (q->st_y > r1)
 			continue;
-		Tblit(ox + 0x1f38 - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + 0x1f52, 2, hy_blink + 0x48, 2);
+		Tblit(ox + AT(-8) - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + AT(18), 2, hy_blink + 0x48, 2);
 	}
 	Tnoclip();
 }
@@ -440,7 +441,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			x = rand(0x15) + x0;
 			y = rand(0x15) + y0;
 			if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
-				scalexy(x + 0x1f46, y + 0x1f44, &x, &y);
+				scalexy(x + AT(6), y + AT(4), &x, &y);
 				fillrec(x, y, x + 1, y + 1, 1);
 			}
 		}

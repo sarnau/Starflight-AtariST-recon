@@ -17,6 +17,7 @@
 #include "port.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 WORD dlgrun();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();
@@ -30,7 +31,7 @@ VOID crew_show_assignments()
 		rec = *(WORD *) &gsdata[i + i + GS_POSTS];
 		if (rec >= 0) {
 			name = game_state_ptr(rec + GS_CREW);
-			prntat(i * 6 + 0x2ebc, 0x2ef0, -2, "%s%( %)", name, 14 - strlen(name));
+			prntat(i * 6 + AT_MID(-36), AT_MID(16), -2, "%s%( %)", name, 14 - strlen(name));
 		}
 	}
 }
@@ -74,19 +75,19 @@ WORD crew_assignment_screen()
 		pers_show_record(0);
 		dlgnew();
 		dlgadd(DI_RADIOGRP, 6,
-		    DI_RADIO, 0x2ebc, 0x2ea2, "Captain", DA_H, 8, DA_CALL, crew_select_position, DA_KEY, 'c',
-		    DI_RADIO, 0x2ec2, 0x2ea2, "Science Officer", DA_CALL, crew_select_position, DA_KEY, 's',
-		    DI_RADIO, 0x2ec8, 0x2ea2, "Navigator", DA_H, 4, DA_CALL, crew_select_position, DA_KEY, 'n',
+		    DI_RADIO, AT_MID(-36), AT_MID(-62), "Captain", DA_H, 8, DA_CALL, crew_select_position, DA_KEY, 'c',
+		    DI_RADIO, AT_MID(-30), AT_MID(-62), "Science Officer", DA_CALL, crew_select_position, DA_KEY, 's',
+		    DI_RADIO, AT_MID(-24), AT_MID(-62), "Navigator", DA_H, 4, DA_CALL, crew_select_position, DA_KEY, 'n',
 		    0);
-		dlgadd(DI_RADIO, 0x2ece, 0x2ea2, "Engineer", DA_H, 6, DA_CALL, crew_select_position, DA_KEY, 'e',
-		    DI_RADIO, 0x2ed4, 0x2ea2, "Communications", DA_CALL, crew_select_position, DA_KEY, 'o',
-		    DI_RADIO, 0x2eda, 0x2ea2, "Doctor", DA_H, 0xa, DA_CALL, crew_select_position, DA_KEY, 'd',
+		dlgadd(DI_RADIO, AT_MID(-18), AT_MID(-62), "Engineer", DA_H, 6, DA_CALL, crew_select_position, DA_KEY, 'e',
+		    DI_RADIO, AT_MID(-12), AT_MID(-62), "Communications", DA_CALL, crew_select_position, DA_KEY, 'o',
+		    DI_RADIO, AT_MID(-6), AT_MID(-62), "Doctor", DA_H, 0xa, DA_CALL, crew_select_position, DA_KEY, 'd',
 		    0);
-		dlgadd(DI_BUTTON, 0x2707, 0x2e9c, "Assign", DA_CALL, crew_assign_selected, DA_KEY, '@', DA_KEY2, 'a',
-		    DI_BUTTON, 0x2707, 0x2f0c, "Quit", DA_KEY, 'q', DS_CLOSE,
-		    DI_AREA, 0x2ee2, 0x2ed0, 4, 0x20, DA_CALL, pers_next_record, DA_KEY, 0x102,
-		    DI_AREA, 0x2ee2, 0x2ef8, 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, 0x106,
-		    DI_BUTTON, 0x1f48, 0x2e90, (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+		dlgadd(DI_BUTTON, AT_FAR(-9), AT_MID(-68), "Assign", DA_CALL, crew_assign_selected, DA_KEY, '@', DA_KEY2, 'a',
+		    DI_BUTTON, AT_FAR(-9), AT_MID(44), "Quit", DA_KEY, 'q', DS_CLOSE,
+		    DI_AREA, AT_MID(2), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, 0x102,
+		    DI_AREA, AT_MID(2), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, 0x106,
+		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		crew_show_assignments();
 		dlgdraw(-1);
@@ -94,7 +95,7 @@ WORD crew_assignment_screen()
 		setshow(-1);
 		r = (dlgrun(0L, 0L) == 8);
 	} else {
-		msgopen(0x2705, 2);
+		msgopen(AT_FAR(-11), 2);
 		msgcolr(-2);
 		msg("Please report to Personnel: There are");
 		msgclose();

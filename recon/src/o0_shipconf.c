@@ -14,6 +14,7 @@
 #include "gfx.h"
 #include "port.h"
 #include "txt.h"
+#include "coords.h"
 
 
 WORD dlgrun();
@@ -28,30 +29,30 @@ WORD shipcfg_screen()
 
 	credits0 = game_state_get_long(GS_CREDITS);
 	screen_title("Ship Construction");
-	fillrec(0x2707, 0x1f44, 0x2708, 0x270c, 7);
-	fillrec(0x1f4e, 0x2ee5, 0x2706, 0x2ee6, 7);
-	prntat(0x2ebe, 0x2ee8, -2, "ISS");
-	prntat(0x2ec4, 0x2ee8, -2, "Cargo Pods:");
-	prntat(0x2eca, 0x2ee8, -2, "Engines:");
-	prntat(0x2ece, 0x2ee8, -2, "Shields:");
-	prntat(0x2ed2, 0x2ee8, -2, "Armor:");
-	prntat(0x2ed6, 0x2ee8, -2, "Missiles:");
-	prntat(0x2eda, 0x2ee8, -2, "Lasers:");
-	prntat(0x2efa, 0x2ee8, -2, "Mass:     Tons");
-	prntat(0x2efe, 0x2ee8, -2, "Acceleration:   G");
-	prntat(0x2f04, 0x2ee8, -2, "Endurium:      M");
-	prntat(0x2f02, 0x2f28, -2, "3");
+	fillrec(AT_FAR(-9), AT(4), AT_FAR(-8), AT_FAR(-4), 7);
+	fillrec(AT(14), AT_MID(5), AT_FAR(-10), AT_MID(6), 7);
+	prntat(AT_MID(-34), AT_MID(8), -2, "ISS");
+	prntat(AT_MID(-28), AT_MID(8), -2, "Cargo Pods:");
+	prntat(AT_MID(-22), AT_MID(8), -2, "Engines:");
+	prntat(AT_MID(-18), AT_MID(8), -2, "Shields:");
+	prntat(AT_MID(-14), AT_MID(8), -2, "Armor:");
+	prntat(AT_MID(-10), AT_MID(8), -2, "Missiles:");
+	prntat(AT_MID(-6), AT_MID(8), -2, "Lasers:");
+	prntat(AT_MID(26), AT_MID(8), -2, "Mass:     Tons");
+	prntat(AT_MID(30), AT_MID(8), -2, "Acceleration:   G");
+	prntat(AT_MID(36), AT_MID(8), -2, "Endurium:      M");
+	prntat(AT_MID(34), AT_MID(72), -2, "3");
 	ship_draw_stats();
 	do {
-		fillrec(0x2ebc, 0x2e92, 0x2f08, 0x2ee4, 1);
-		prntat(0x2ec0, 0x2e98, -2, "Select Transaction");
+		fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), 1);
+		prntat(AT_MID(-32), AT_MID(-72), -2, "Select Transaction");
 		dlgnew();
-		dlgadd(DI_BUTTON, 0x2ece, 0x2eb0, "Buy", DA_KEY, 'b', DS_CLOSE,
-		    DI_BUTTON, 0x2ed6, 0x2eb0, "Sell", DA_KEY, 's', DS_CLOSE,
-		    DI_BUTTON, 0x2ede, 0x2eb0, "Repair", DA_KEY, 'r', DS_CLOSE,
-		    DI_BUTTON, 0x2ee6, 0x2eb0, "Name", DA_KEY, 'n', DS_CLOSE,
-		    DI_BUTTON, 0x2eee, 0x2eb0, "Exit", DA_KEY, 'e', DS_CLOSE,
-		    DI_BUTTON, 0x1f48, 0x2e90, (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+		dlgadd(DI_BUTTON, AT_MID(-18), AT_MID(-48), "Buy", DA_KEY, 'b', DS_CLOSE,
+		    DI_BUTTON, AT_MID(-10), AT_MID(-48), "Sell", DA_KEY, 's', DS_CLOSE,
+		    DI_BUTTON, AT_MID(-2), AT_MID(-48), "Repair", DA_KEY, 'r', DS_CLOSE,
+		    DI_BUTTON, AT_MID(6), AT_MID(-48), "Name", DA_KEY, 'n', DS_CLOSE,
+		    DI_BUTTON, AT_MID(14), AT_MID(-48), "Exit", DA_KEY, 'e', DS_CLOSE,
+		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (!(cost = ship_repair_cost()))
 			DLItem(2, 0x10);
@@ -60,11 +61,11 @@ WORD shipcfg_screen()
 		setshow(-1);
 		choice = dlgrun(0L, 0L);
 		if (choice < 4)
-			fillrec(0x2ebc, 0x2e92, 0x2f08, 0x2ee4, 1);
+			fillrec(AT_MID(-36), AT_MID(-78), AT_MID(40), AT_MID(4), 1);
 		switch (choice) {
 		case 0:
 			ship_parts_dialog("Buy");
-			prntat(0x2ebe, 0x2e9e, -2, "Select Purchase");
+			prntat(AT_MID(-34), AT_MID(-66), -2, "Select Purchase");
 			shipbuying = -1;
 			ship_show_prices();
 			if (dlgrun(0L, 0L))
@@ -72,7 +73,7 @@ WORD shipcfg_screen()
 			break;
 		case 1:
 			ship_parts_dialog("Sell");
-			prntat(0x2ebe, 0x2e9e, -2, "Select Sale Item");
+			prntat(AT_MID(-34), AT_MID(-66), -2, "Select Sale Item");
 			shipbuying = 0;
 			ship_show_prices();
 			if (dlgrun(0L, 0L))
@@ -85,7 +86,7 @@ WORD shipcfg_screen()
 				kbwait();
 			} else {
 				msg("");
-				if (confirm_at(0x2709, 0x1f44, "Repair the entire ship?")) {
+				if (confirm_at(AT_FAR(-7), AT(4), "Repair the entire ship?")) {
 					game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - cost);
 					for (k = 4; k <= 12; k += 2)
 						gsdata[k + 1] = 100;

@@ -15,6 +15,7 @@
 #include "gfx.h"
 #include "port.h"
 #include "txt.h"
+#include "coords.h"
 
 
 
@@ -22,33 +23,33 @@ VOID pers_draw_frame()
 {
 	WORD y0, y1, ph, pw;
 
-	y0 = pers_wide ? 0x2ebc : 0x2ee2;
+	y0 = pers_wide ? AT_MID(-36) : AT_MID(2);
 	y1 = (pers_wide ? 0x4a : 0x24) + y0;
-	fillrec(y0 + 4, 0x2e96, y1, 0x2f2a, 9);
-	scalrel(y0 + 4, 0x2e96, 1, 1, &ph, &pw);
-	fillrec(y0 + 4, 0x2e96, ph, 0x2f2a, 0);
-	fillrec(y0 + 4, 0x2e96, y1, pw, 0);
-	scalrel(y1, 0x2f2a, 0xf9f, 0xf9f, &ph, &pw);
-	fillrec(ph, 0x2e96, y1, 0x2f2a, 0);
-	fillrec(y0 + 4, pw, y1, 0x2f2a, 0);
-	Tdraw(y0, 0x2ea0, 1, 5);
-	prntat(y0, 0x2ea8, 0x90, "File #");
-	prntat(y0, 0x2ed8, 0x90, "Next");
-	prntat(y0, 0x2ef8, 0x90, "Previous");
-	prntat(y0 + 10, 0x2e9c, 0x90, "Skills:");
-	prntat(y0 + 0xe, 0x2ea0, 0x90, "Science       :");
-	prntat(y0 + 0x12, 0x2ea0, 0x90, "Navigation    :");
-	prntat(y0 + 0x16, 0x2ea0, 0x90, "Engineering   :");
-	prntat(y0 + 0x1a, 0x2ea0, 0x90, "Communications:");
-	prntat(y0 + 0x1e, 0x2ea0, 0x90, "Medicine      :");
-	prntat(y0 + 6, 0x2ee8, 0x90, "Vitality:   %%");
-	prntat((pers_wide ? 0xa : 0xe) + y0, 0x2ef0, 0x90, "Race:");
-	prntat((pers_wide ? 0xe : 0x16) + y0, 0x2ef0, 0x90, "Durability:");
-	prntat((pers_wide ? 0x12 : 0x1e) + y0, 0x2ef0, 0x90, "Lrn. Rate :");
+	fillrec(y0 + 4, AT_MID(-74), y1, AT_MID(74), 9);
+	scalrel(y0 + 4, AT_MID(-74), 1, 1, &ph, &pw);
+	fillrec(y0 + 4, AT_MID(-74), ph, AT_MID(74), 0);
+	fillrec(y0 + 4, AT_MID(-74), y1, pw, 0);
+	scalrel(y1, AT_MID(74), HALVES(-1), HALVES(-1), &ph, &pw);
+	fillrec(ph, AT_MID(-74), y1, AT_MID(74), 0);
+	fillrec(y0 + 4, pw, y1, AT_MID(74), 0);
+	Tdraw(y0, AT_MID(-64), 1, 5);
+	prntat(y0, AT_MID(-56), 0x90, "File #");
+	prntat(y0, AT_MID(-8), 0x90, "Next");
+	prntat(y0, AT_MID(24), 0x90, "Previous");
+	prntat(y0 + 10, AT_MID(-68), 0x90, "Skills:");
+	prntat(y0 + 0xe, AT_MID(-64), 0x90, "Science       :");
+	prntat(y0 + 0x12, AT_MID(-64), 0x90, "Navigation    :");
+	prntat(y0 + 0x16, AT_MID(-64), 0x90, "Engineering   :");
+	prntat(y0 + 0x1a, AT_MID(-64), 0x90, "Communications:");
+	prntat(y0 + 0x1e, AT_MID(-64), 0x90, "Medicine      :");
+	prntat(y0 + 6, AT_MID(8), 0x90, "Vitality:   %%");
+	prntat((pers_wide ? 0xa : 0xe) + y0, AT_MID(16), 0x90, "Race:");
+	prntat((pers_wide ? 0xe : 0x16) + y0, AT_MID(16), 0x90, "Durability:");
+	prntat((pers_wide ? 0x12 : 0x1e) + y0, AT_MID(16), 0x90, "Lrn. Rate :");
 	if (pers_wide) {
-		prntat(y0 + 0x2e, 0x2e9c, 0x90, "Type    :");
-		prntat(y0 + 0x34, 0x2e9c, 0x90, "Avg. Ht.:");
-		prntat(y0 + 0x3a, 0x2e9c, 0x90, "Avg. Wt.:");
+		prntat(y0 + 0x2e, AT_MID(-68), 0x90, "Type    :");
+		prntat(y0 + 0x34, AT_MID(-68), 0x90, "Avg. Ht.:");
+		prntat(y0 + 0x3a, AT_MID(-68), 0x90, "Avg. Wt.:");
 	}
 }
 

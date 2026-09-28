@@ -12,6 +12,7 @@
 #include "dlgitem.h"
 #include "planet.h"
 #include "enc.h"
+#include "coords.h"
 
 /*
  * o1_dock_code: the security code of the launch procedure (the copy protection: a code-sheet lookup).
@@ -406,8 +407,8 @@ VOID dockanim()
 	t = timrd();
 	i = 30;
 	do {
-		Tdraw(0x1f64 - i, 0x1f44, 3, 1);
-		Tdraw(i + 0x1f64, 0x1f44, 3, 2);
+		Tdraw(AT(36) - i, AT(4), 3, 1);
+		Tdraw(i + AT(36), AT(4), 3, 2);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -434,8 +435,8 @@ VOID doorsopen()
 		mainview_fill(0);
 		for (j = 0; j <= 0x58; j += 4)
 			streakstep(j, wcx, wcy, 0);
-		Tdraw(0x1f64 - i, 0x1f44, 3, 1);
-		Tdraw(i + 0x1f64, 0x1f44, 3, 2);
+		Tdraw(AT(36) - i, AT(4), 3, 1);
+		Tdraw(i + AT(36), AT(4), 3, 2);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -449,9 +450,9 @@ VOID streakview()
 {
 	WORD i;
 
-	scalexy(0x1f46, 0x1f44, &wtop, &wleft);
-	scalexy(0x1f82, 0x1f8c, &wbot, &wright);
-	scalexy(0x1f64, 0x1f8c, &wcy, &wright);
+	scalexy(AT(6), AT(4), &wtop, &wleft);
+	scalexy(AT(66), AT(76), &wbot, &wright);
+	scalexy(AT(36), AT(76), &wcy, &wright);
 	wcx = (wleft + wright) >> 1;
 	warprange = (wbot - wcy) * 0x43;
 	warplimit = (wbot - wcy) * 3;
@@ -462,9 +463,9 @@ VOID streakview()
 
 VOID streakview2()
 {
-	scalexy(0x1f46, 0x1f44, &wtop, &wleft);
-	scalexy(0x1f82, 0x1f8c, &wbot, &wright);
-	scalexy(0x1f64, 0x1f8c, &wcy, &wright);
+	scalexy(AT(6), AT(4), &wtop, &wleft);
+	scalexy(AT(66), AT(76), &wbot, &wright);
+	scalexy(AT(36), AT(76), &wcy, &wright);
 	wright--;
 	wbot--;
 	streakview();
@@ -473,8 +474,8 @@ VOID streakview2()
 VOID doorsclosed()
 {
 	mainview_clip();
-	Tdraw(0x1f64, 0x1f44, 3, 1);
-	Tdraw(0x1f64, 0x1f44, 3, 2);
+	Tdraw(AT(36), AT(4), 3, 1);
+	Tdraw(AT(36), AT(4), 3, 2);
 	Tnoclip();
 }
 
@@ -499,7 +500,7 @@ VOID launchdoors()
 	snd_mute_all();
 	tw_printf("Commencing Launch Sequence\n");
 	kbtime(7);
-	pulses(0x1f64, 0x1f68);
+	pulses(AT(36), AT(40));
 	tw_printf("Leaving Starport...\n");
 	scrcopy();
 	TPallette(0, 0, -1);

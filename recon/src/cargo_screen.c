@@ -24,6 +24,7 @@
 #include "gs.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
@@ -65,7 +66,7 @@ WORD x, y;
 	setshow(-1);
 	txtpos(cargo_top, cargo_left);
 	fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, 1);
-	if (confirm_at(cargo_top + 8, 0x1f44, "Arm the Black Egg?")) {
+	if (confirm_at(cargo_top + 8, AT(4), "Arm the Black Egg?")) {
 		artifact_set_egg_prompt(-1);
 		if (abs(x - 0x113) + abs(y - 0x2d0) < 10)
 			artifact_set_egg_armed(-1);
@@ -134,10 +135,10 @@ VOID trade_sell()
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	if (type == 2 && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
-		fillrec(0x2708, 0x1f44, 0x270d, 0x270c, 1);
-		prntat(0x2709, 0x1f44, -2, "Artifact must be analyzed before sale.");
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), 1);
+		prntat(AT_FAR(-7), AT(4), -2, "Artifact must be analyzed before sale.");
 		kbwait();
-		fillrec(0x2708, 0x1f44, 0x270d, 0x270c, 1);
+		fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-4), 1);
 		return;
 	}
 	price = (UWORD) cargo_cur_value();
@@ -172,11 +173,11 @@ VOID trade_scan_artifact()
 		cargo_ui_read_item();
 		return;
 	}
-	if (!confirm_at(0x2709, 0x1f44, "Scan artifact (500MU charge)? ")) {
+	if (!confirm_at(AT_FAR(-7), AT(4), "Scan artifact (500MU charge)? ")) {
 		cargo_ui_redraw();
 		return;
 	}
-	fillrec(0x2708, 0x1f44, 0x270d, 0x2704, 1);
+	fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), 1);
 	if (game_state_get_long(GS_CREDITS) < 500) {
 		trade_msg_insufficient_funds();
 		return;
@@ -190,31 +191,31 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(1, cargo_y3, cargo_left + 0x38, "Exit", 0x15, 0x20, 0x65, 0x25, 0x8f, 0x26, 0x60, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 0x65, DA_IMG, 0x8f, DA_COLOR, 0x60, 0);
 	else
-		dlgadd(1, cargo_y3, cargo_right - 0x1c, "Exit", 0x15, 0x20, 0x65, 0);
-	dlgadd(1, cargo_top, cargo_right, 0L, 0x25, 0x37, 0x22, cargo_ui_page, 0x20, 0x108,
-	    1, cargo_bot - 6, cargo_right, 0L, 0x25, 0x39, 0x22, cargo_ui_page, 0x20, 0x104,
-	    5, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, 0x22, cargo_ui_click, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 0x65, 0);
+	dlgadd(DI_BUTTON, cargo_top, cargo_right, 0L, DA_IMG, 0x37, DA_CALL, cargo_ui_page, DA_KEY, 0x108,
+	    DI_BUTTON, cargo_bot - 6, cargo_right, 0L, DA_IMG, 0x39, DA_CALL, cargo_ui_page, DA_KEY, 0x104,
+	    DI_AREA, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
 	if (cargo_dlgmode)
-		dlgadd(1, cargo_top - 6, 0x1f44, 0L, 0x25, 0x34, 0x20, 0x23, 0x15, 0x10, 0);
+		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), 0L, DA_IMG, 0x34, DA_KEY, 0x23, DS_CLOSE, DS_DISABLED, 0);
 	else
-		dlgadd(1, 0x1f48, 0x2e90, 0L, 0x25, 0x34, 0x20, 0x23, 0x15, 0x10, 0);
+		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), 0L, DA_IMG, 0x34, DA_KEY, 0x23, DS_CLOSE, DS_DISABLED, 0);
 	switch (cargo_action) {
 	case 0:
 	case 4:
 	case 5:
-		dlgadd(1, cargo_y3, cargo_left + 0x10, "Drop", 0x22, cargo_ui_action, 0x20, 0x70, 0x25, 0x8f, 0x26, 0x60,
-		    1, cargo_y3, cargo_left + 0x24, "Scan", 0x22, cargo_ui_read_item, 0x20, 0x73, 0x25, 0x8f, 0x26, 0x60, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 0x70, DA_IMG, 0x8f, DA_COLOR, 0x60,
+		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 0x73, DA_IMG, 0x8f, DA_COLOR, 0x60, 0);
 		break;
 	case 1:
-		dlgadd(1, cargo_y3, cargo_left + 0xc, "Buy", 0x22, trade_buy, 0x20, 0x62, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 0x62, 0);
 		break;
 	case 2:
-		dlgadd(1, cargo_y3, cargo_left + 0xc, "Sell", 0x22, trade_sell, 0x20, 0x73, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Sell", DA_CALL, trade_sell, DA_KEY, 0x73, 0);
 		break;
 	case 3:
-		dlgadd(1, cargo_y3, cargo_left + 0xc, "Scan", 0x22, trade_scan_artifact, 0x20, 0x73, 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 0x73, 0);
 		break;
 	}
 	DLItem(5, 0x10);
@@ -241,7 +242,7 @@ BYTE mode;
 	scrcopy();
 	setshow(0);
 	txtfgbg(0, 1);
-	fillrec(0x2702, 0x1f44, 0x2703, 0x270c, 9);
+	fillrec(AT_FAR(-14), AT(4), AT_FAR(-13), AT_FAR(-4), 9);
 	cargo_ui_set_mode(mode);
 	cargo_ui_redraw();
 	if (cargo_flag1056)
@@ -272,7 +273,7 @@ BYTE mode;
 		dlgeach(1, 2, 0x10);
 	scrcopy();
 	setshow(0);
-	fillrec(0x1f83, 0x1f44, 0x1f8b, 0x1f8a, 6);
+	fillrec(AT(67), AT(4), AT(75), AT(74), 6);
 	cargo_ui_run_dialog();
 	if (mode == 3) {
 		cargo_select(3);
@@ -284,7 +285,7 @@ BYTE mode;
 		debrisfrom();
 	scrcopy();
 	setshow(0);
-	fillrec(0x1f83, 0x1f50, 0x1f8b, 0x1f90, 6);
+	fillrec(AT(67), AT(16), AT(75), AT(80), 6);
 	tw_clear_nh();
 	scrflip();
 	setshow(-1);
@@ -294,7 +295,7 @@ BYTE mode;
 VOID cargo_screen_open()
 {
 	setshow(0);
-	Tdraw(0x1f40, 0x1f40, 1, 0);
+	Tdraw(AT(0), AT(0), 1, 0);
 	cargo_screen(1);
 	msgclose();
 }

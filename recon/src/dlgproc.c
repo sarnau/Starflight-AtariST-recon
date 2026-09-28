@@ -14,6 +14,7 @@
 #include "dlgitem.h"
 #include "gfx.h"
 #include "txt.h"
+#include "coords.h"
 
 extern BYTE keymatch();
 extern WORD dlgbtn(), dlgchk(), dlgarea(), txtitem(), kbditem();
@@ -57,7 +58,7 @@ WORD shape;
 			else
 				ink = TX_INVERSE;
 		}
-		scalrel(item->di_y, item->di_x, 0, 0xfa6, &py, &px);
+		scalrel(item->di_y, item->di_x, 0, HALVES(6), &py, &px);
 		prntat(py, px, ink, item->di_text);
 	}
 }

@@ -12,6 +12,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "planet.h"
+#include "coords.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5946 2 bytes */
@@ -31,7 +32,7 @@ VOID acresinit()
 {
 	viewmode = 0;
 	marker_hidden = 0;
-	scalexy(cellsize[viewmode][0] + 0x1f40, cellsize[viewmode][1] + 0x1f40, &acrey, &acrex);
+	scalexy(cellsize[viewmode][0] + CO_HALF, cellsize[viewmode][1] + CO_HALF, &acrey, &acrex);
 	acrey /= 4;
 	acrex /= 4;
 	acrecache = arena_alloc(0x2418, "InitAcres");

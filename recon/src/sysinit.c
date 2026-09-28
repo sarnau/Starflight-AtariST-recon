@@ -8,6 +8,7 @@
 #include "sndfrq.h"
 #include "txt.h"
 #include "sys.h"
+#include "coords.h"
 
 /*
  * sysinit: start-up and shutdown of the ST toolkit subsystems.
@@ -311,9 +312,9 @@ WORD args;
 
 	back = scrback();
 	setshow(-1);
-	fillrec(0xf9e, 0x7d0, 0xfa0, 0xfa0, 1);
+	fillrec(CELL_FAR(-2), CELL(0), CELL_FAR(0), CELL_FAR(0), 1);
 	txtcolr(-2);
-	txtpos(0xf9e, 0x7d0);
+	txtpos(CELL_FAR(-2), CELL(0));
 	txtprnt("Error: %r", fmt, &args);
 	Bell();
 	abtwait();
@@ -327,6 +328,6 @@ WORD args;
 	}
 	abtwait();
 	txtcolr(-1);
-	fillrec(0xf9e, 0x7d0, 0xfa0, 0xfa0, 0);
+	fillrec(CELL_FAR(-2), CELL(0), CELL_FAR(0), CELL_FAR(0), 0);
 	setshow(back);
 }

@@ -19,6 +19,7 @@
 #include "gs.h"
 #include "txt.h"
 #include "comm.h"
+#include "coords.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:4B9D 1 bytes */
@@ -115,32 +116,32 @@ WORD mant, exp;
 {
 	WORD w;
 
-	prntat(0x1f45, 0x2ee6, 0x15, "MASS:");
+	prntat(AT(5), AT_MID(6), 0x15, "MASS:");
 	if (crew_sci_skill_roll()) {
 		if (exp >= 10)
 			w = 2;
 		else
 			w = 0;
-		prntat(0x1f4a, w + w + 0x2ef6, -2, "%2d", exp);
-		prntat(0x1f4b, 0x2ee6, -2, " %1dx10", mant);
-		prntat(0x1f4f, 0x2ee6, -2, " TONS");
+		prntat(AT(10), w + w + AT_MID(22), -2, "%2d", exp);
+		prntat(AT(11), AT_MID(6), -2, " %1dx10", mant);
+		prntat(AT(15), AT_MID(6), -2, " TONS");
 	} else
-		prntat(0x1f4c, 0x2eee, -2, "???");
+		prntat(AT(12), AT_MID(14), -2, "???");
 }
 
 VOID scan_draw_sensor_box(mineral, mant, mexp, bio, val)
 BYTE mineral;
 WORD mant, mexp, bio, val;
 {
-	prntat(0x1f45, 0x2f0a, -2, "SENSORS");
+	prntat(AT(5), AT_MID(42), -2, "SENSORS");
 	scan_draw_mass(mant, mexp);
-	prntat(0x1f55, 0x2ee6, 0x15, "BIO:");
-	prntat(0x1f55, 0x2ef6, -2, "%d", bio);
+	prntat(AT(21), AT_MID(6), 0x15, "BIO:");
+	prntat(AT(21), AT_MID(22), -2, "%d", bio);
 	if (mineral) {
-		prntat(0x1f5d, 0x2ee6, 0x15, "MIN:");
-		prntat(0x1f5d, 0x2ef6, -2, "%d", val);
+		prntat(AT(29), AT_MID(6), 0x15, "MIN:");
+		prntat(AT(29), AT_MID(22), -2, "%d", val);
 	} else {
-		prntat(0x1f5b, 0x2ee6, 0x15, "ENERGY:");
-		prntat(0x1f5f, 0x2ef6, -2, "%3d", val);
+		prntat(AT(27), AT_MID(6), 0x15, "ENERGY:");
+		prntat(AT(31), AT_MID(22), -2, "%3d", val);
 	}
 }

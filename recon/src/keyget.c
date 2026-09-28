@@ -7,6 +7,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 /*
  * keyget: the keyboard layer: status, reading a key, the shift test, and the logical-to-pixel coordinate scaler.
@@ -20,7 +21,7 @@
  *   C:1831C  kbd_stat    idle_tick, then Bconstat(CON) & 0xff                           (ui_kbd_stat)
  *   C:1833E  keyget      wait for a key; fold scan codes into the K_* values             (ui_key_get)
  *   C:184AA  shift_held  Kbshift(-1) & 3 (no caller)                                     (ui_shift_held)
- *   C:184D0  scalexy     logical coordinate -> pixels (see coords in Omega's coords.h)   (gfx_scalexy)
+ *   C:184D0  scalexy     logical coordinate -> pixels (coords.h)   (gfx_scalexy)
  *
  * keyget: ASCII as is, DEL as K_DELETE (0x10a), cursor keys as K_RIGHT/K_DOWN/K_LEFT/K_UP (0x102/0x104/0x106/0x108), F1..F10
  * as 0x110.., keypad digits (scan code above the down arrow) as the compass keys 0x100..0x109.  Aztec compiles the two
@@ -150,37 +151,37 @@ WORD *rx;
 {
 	WORD scale;
 
-	scale = iscolor ? 4 : 8;
-	if (y > 7000) {
-		if (y > 9000) {
-			if (y > 11000)
-				*ry = (y - 12000) * (scale >> 1) + (scrhigh() >> 1);
+	scale = iscolor ? CELLPX_LOW : CELLPX;
+	if (y > CO_HALF - CO_SPAN) {
+		if (y > CO_HALFFAR - CO_SPAN) {
+			if (y > CO_HALFMID - CO_SPAN)
+				*ry = (y - CO_HALFMID) * (scale >> 1) + (scrhigh() >> 1);
 			else
-				*ry = (y - 10000) * (scale >> 1) + scrhigh();
+				*ry = (y - CO_HALFFAR) * (scale >> 1) + scrhigh();
 		} else
-			*ry = (y - 8000) * (scale >> 1);
-	} else if (y > 5000)
-		*ry = (y - 6000) * scale + (scrhigh() >> 1);
-	else if (y > 3000)
-		*ry = (y - 4000) * scale + scrhigh();
-	else if (y > 1000)
-		*ry = (y - 2000) * scale;
+			*ry = (y - CO_HALF) * (scale >> 1);
+	} else if (y > CO_CELLMID - CO_SPAN)
+		*ry = (y - CO_CELLMID) * scale + (scrhigh() >> 1);
+	else if (y > CO_CELLFAR - CO_SPAN)
+		*ry = (y - CO_CELLFAR) * scale + scrhigh();
+	else if (y > CO_CELL - CO_SPAN)
+		*ry = (y - CO_CELL) * scale;
 	else
 		*ry = y;
-	if (x > 7000) {
-		if (x > 9000) {
-			if (x > 11000)
-				*rx = (x - 12000) * (scale >> 1) + (scrwide() >> 1);
+	if (x > CO_HALF - CO_SPAN) {
+		if (x > CO_HALFFAR - CO_SPAN) {
+			if (x > CO_HALFMID - CO_SPAN)
+				*rx = (x - CO_HALFMID) * (scale >> 1) + (scrwide() >> 1);
 			else
-				*rx = (x - 10000) * (scale >> 1) + scrwide();
+				*rx = (x - CO_HALFFAR) * (scale >> 1) + scrwide();
 		} else
-			*rx = (x - 8000) * (scale >> 1);
-	} else if (x > 5000)
-		*rx = (x - 6000) * scale + scrwide() / 2;
-	else if (x > 3000)
-		*rx = (x - 4000) * scale + scrwide();
-	else if (x > 1000)
-		*rx = (x - 2000) * scale;
+			*rx = (x - CO_HALF) * (scale >> 1);
+	} else if (x > CO_CELLMID - CO_SPAN)
+		*rx = (x - CO_CELLMID) * scale + scrwide() / 2;
+	else if (x > CO_CELLFAR - CO_SPAN)
+		*rx = (x - CO_CELLFAR) * scale + scrwide();
+	else if (x > CO_CELL - CO_SPAN)
+		*rx = (x - CO_CELL) * scale;
 	else
 		*rx = x;
 }
@@ -204,12 +205,12 @@ WORD *rx;
 	WORD sx;
 	WORD scale;
 
-	scale = iscolor ? 4 : 8;
+	scale = iscolor ? CELLPX_LOW : CELLPX;
 	sy = scale;
-	if (y > 7000)
+	if (y > CO_HALF - CO_SPAN)
 		sy = sy >> 1;
 	sx = scale;
-	if (x > 7000)
+	if (x > CO_HALF - CO_SPAN)
 		sx = sx >> 1;
 	scalexy(y, x, &y, &x);
 	y2 -= y;
@@ -240,18 +241,18 @@ WORD *rx;
 {
 	WORD scale;
 
-	scale = iscolor ? 4 : 8;
+	scale = iscolor ? CELLPX_LOW : CELLPX;
 	scalexy(y, x, &y, &x);
-	if (dy > 3000)
-		*ry = (dy - 4000) * (scale >> 1) + y;
-	else if (dy > 1000)
-		*ry = (dy - 2000) * scale + y;
+	if (dy > EX_HALF - CO_SPAN)
+		*ry = (dy - EX_HALF) * (scale >> 1) + y;
+	else if (dy > EX_CELL - CO_SPAN)
+		*ry = (dy - EX_CELL) * scale + y;
 	else
 		*ry = y + dy;
-	if (dx > 3000)
-		*rx = (dx - 4000) * (scale >> 1) + x;
-	else if (dx > 1000)
-		*rx = (dx - 2000) * scale + x;
+	if (dx > EX_HALF - CO_SPAN)
+		*rx = (dx - EX_HALF) * (scale >> 1) + x;
+	else if (dx > EX_CELL - CO_SPAN)
+		*rx = (dx - EX_CELL) * scale + x;
 	else
 		*rx = x + dx;
 }

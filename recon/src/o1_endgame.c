@@ -14,6 +14,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "coords.h"
 
 extern BYTE game_won;			/* D:AD41 */
 extern VOID sys_flare_flash();
@@ -31,7 +32,7 @@ VOID game_victory_message()
 	start_song(1);
 	scrcopy();
 	setshow(0);
-	Tdraw(0x1f46, 0x1f44, 4, 1);
+	Tdraw(AT(6), AT(4), 4, 1);
 	TPallette(4, 0, -1, 0);
 	setshow(-1);
 	tw_reset_line_count();

@@ -8,6 +8,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "gs.h"
+#include "coords.h"
 
 /*
  * o1_land_b: the landing view: star sky, cursor hiding, terrain patch copy (Starflight overlay O1).
@@ -34,8 +35,8 @@ WORD seed;
 	WORD i, w, h, x0, y0;
 
 	rand2seed(seed);
-	scalexy(0x1f40, 0x1f40, &x0, &y0);
-	scalexy(0x1f7c, 0x1f88, &w, &h);
+	scalexy(AT(0), AT(0), &x0, &y0);
+	scalexy(AT(60), AT(72), &w, &h);
 	mainview_clip();
 	for (i = 0; i < 30; i++)
 		land_dot2(rand2(w) + x0, rand2(h) + y0, max(0, rand2(25) - 10));
@@ -121,10 +122,10 @@ WORD flags, row, col;
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					gfx_fill_quad_v(ra[0] / div + 0x1f64, rb[0] / div + 0x1f68,
-					    ra[0] / div + 0x1f64, rb[1] / div + 0x1f68,
-					    ra[1] / div + 0x1f64, rb[10] / div + 0x1f68,
-					    ra[1] / div + 0x1f64, rb[9] / div + 0x1f68, *rc++);
+					gfx_fill_quad_v(ra[0] / div + AT(36), rb[0] / div + AT(40),
+					    ra[0] / div + AT(36), rb[1] / div + AT(40),
+					    ra[1] / div + AT(36), rb[10] / div + AT(40),
+					    ra[1] / div + AT(36), rb[9] / div + AT(40), *rc++);
 					rb++;
 				}
 				ra++;
@@ -135,10 +136,10 @@ WORD flags, row, col;
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					gfx_fill_quad_v(0x1f64 - ra[0] / div, rb[0] / div + 0x1f68,
-					    0x1f64 - ra[1] / div, rb[9] / div + 0x1f68,
-					    0x1f64 - ra[1] / div, rb[10] / div + 0x1f68,
-					    0x1f64 - ra[0] / div, rb[1] / div + 0x1f68, *rc++);
+					gfx_fill_quad_v(AT(36) - ra[0] / div, rb[0] / div + AT(40),
+					    AT(36) - ra[1] / div, rb[9] / div + AT(40),
+					    AT(36) - ra[1] / div, rb[10] / div + AT(40),
+					    AT(36) - ra[0] / div, rb[1] / div + AT(40), *rc++);
 					rb++;
 				}
 				ra++;
@@ -151,10 +152,10 @@ WORD flags, row, col;
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					gfx_fill_quad_v(ra[0] / div + 0x1f64, 0x1f68 - rb[0] / div,
-					    ra[1] / div + 0x1f64, 0x1f68 - rb[9] / div,
-					    ra[1] / div + 0x1f64, 0x1f68 - rb[10] / div,
-					    ra[0] / div + 0x1f64, 0x1f68 - rb[1] / div, *rc++);
+					gfx_fill_quad_v(ra[0] / div + AT(36), AT(40) - rb[0] / div,
+					    ra[1] / div + AT(36), AT(40) - rb[9] / div,
+					    ra[1] / div + AT(36), AT(40) - rb[10] / div,
+					    ra[0] / div + AT(36), AT(40) - rb[1] / div, *rc++);
 					rb++;
 				}
 				ra++;
@@ -165,10 +166,10 @@ WORD flags, row, col;
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < 8; j++) {
-					gfx_fill_quad_v(0x1f64 - ra[0] / div, 0x1f68 - rb[0] / div,
-					    0x1f64 - ra[0] / div, 0x1f68 - rb[1] / div,
-					    0x1f64 - ra[1] / div, 0x1f68 - rb[10] / div,
-					    0x1f64 - ra[1] / div, 0x1f68 - rb[9] / div, *rc++);
+					gfx_fill_quad_v(AT(36) - ra[0] / div, AT(40) - rb[0] / div,
+					    AT(36) - ra[0] / div, AT(40) - rb[1] / div,
+					    AT(36) - ra[1] / div, AT(40) - rb[10] / div,
+					    AT(36) - ra[1] / div, AT(40) - rb[9] / div, *rc++);
 					rb++;
 				}
 				ra++;
@@ -226,8 +227,8 @@ WORD lat, lon, zoom;
 		}
 	}
 	if (zoom > 4) {
-		scalexy(0x1f64, 0x1f68, &x, &y);
-		scalexy(0x1f65, 0x1f69, &k, &h);
+		scalexy(AT(36), AT(40), &x, &y);
+		scalexy(AT(37), AT(41), &k, &h);
 		k -= x;
 		h -= y;
 		land_seg(x, y, k, h, zoom);
@@ -585,8 +586,8 @@ WORD altmin, altmax;
 
 VOID skyband()
 {
-	fillrec(0x1f46, 0x1f44, 0x1f55, 0x1f8c, land_atmosphere_color());
-	fillrec(0x1f55, 0x1f44, 0x1f82, 0x1f8c, elev_color(backdrop));
+	fillrec(AT(6), AT(4), AT(21), AT(76), land_atmosphere_color());
+	fillrec(AT(21), AT(4), AT(66), AT(76), elev_color(backdrop));
 }
 
 VOID altrange(px, py, grid, pmin, pmax)

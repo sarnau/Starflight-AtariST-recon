@@ -11,6 +11,7 @@
 #include "gs.h"
 #include "gfx.h"
 #include "txt.h"
+#include "coords.h"
 
 WORD dlgrun();
 BYTE trade_depot_screen();
@@ -25,11 +26,11 @@ WORD trade_starport_screen()
 	do {
 		screen_title("Trade Depot");
 		dlgnew();
-		dlgadd(DI_BUTTON, 0x2eea, 0x2ed0, "Exit", DS_CLOSE, DA_KEY, 'e',
-		    DI_BUTTON, 0x2ecc, 0x2ed0, "Buy", DS_CLOSE, DA_KEY, 'b',
-		    DI_BUTTON, 0x2ed6, 0x2ed0, "Sell", DS_CLOSE, DA_KEY, 's',
-		    DI_BUTTON, 0x2ee0, 0x2ed0, "Scan", DS_CLOSE, DA_KEY, 'a',
-		    DI_BUTTON, 0x1f48, 0x2e90, (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+		dlgadd(DI_BUTTON, AT_MID(10), AT_MID(-16), "Exit", DS_CLOSE, DA_KEY, 'e',
+		    DI_BUTTON, AT_MID(-20), AT_MID(-16), "Buy", DS_CLOSE, DA_KEY, 'b',
+		    DI_BUTTON, AT_MID(-10), AT_MID(-16), "Sell", DS_CLOSE, DA_KEY, 's',
+		    DI_BUTTON, AT_MID(0), AT_MID(-16), "Scan", DS_CLOSE, DA_KEY, 'a',
+		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		dlgdraw(-1);
 		setshow(-1);

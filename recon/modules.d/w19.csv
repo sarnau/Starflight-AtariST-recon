@@ -6,11 +6,11 @@ o2_desc_words,o2_desc_words.c,O2,0x6210,0x65DE,+x3 +S
 o2_desc_species,o2_desc_species.c,O2,0x65DE,0x70F2,+x3 +S
 o2_desc_look,o2_desc_look.c,O2,0x70F2,0x775A,+x3 +S
 o2_desc_life,o2_desc_life.c,O2,0x775A,0x7B2C,+x3 +S
-o2_eco_a,o2_eco_a.c,O2,0x7B2C,0x8144,+x3
-o2_eco_b,o2_eco_b.c,O2,0x8144,0x8734,+x3
-o2_eco_c,o2_eco_c.c,O2,0x8734,0x89A8,+x3
-o2_eco_d,o2_eco_d.c,O2,0x89A8,0x8D00,+x3
-o2_eco_e,o2_eco_e.c,O2,0x8D00,0x8F8A,+x3
+o2_eco_zones,o2_eco_zones.c,O2,0x7B2C,0x8144,+x3
+o2_eco_slots,o2_eco_slots.c,O2,0x8144,0x8734,+x3
+o2_eco_clear,o2_eco_clear.c,O2,0x8734,0x89A8,+x3
+o2_eco_species,o2_eco_species.c,O2,0x89A8,0x8D00,+x3
+o2_eco_gen,o2_eco_gen.c,O2,0x8D00,0x8F8A,+x3
 o2_ai_pred,o2_ai_pred.c,O2,0x8F8A,0x965C,+x3
 o2_ai_move,o2_ai_move.c,O2,0x965C,0x9C96,+x3
 o2_ai_act,o2_ai_act.c,O2,0x9C96,0xA2EC,+x3

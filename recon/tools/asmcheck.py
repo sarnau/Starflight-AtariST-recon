@@ -6,7 +6,7 @@ change to headers or declarations that keeps a module's code therefore leaves it
 faster than a relink, and it points at the module (and the line) that changed.  Diagnostics are compared too: `relink.sh` does
 not compile strictly (the compiler writes assembly after an error), so a new error must be caught here.
 
-  asmcheck.py baseline SRC...            store the assembly of the working tree's SRC (e.g. o1_comm_d.c)
+  asmcheck.py baseline SRC...            store the assembly of the working tree's SRC (e.g. o1_comm_pick.c)
   asmcheck.py baseline-head SRC...       store the assembly of SRC as committed: HEAD's source with HEAD's headers
   asmcheck.py check [SRC...] [--as X=Y]  compile again and compare (default: every module of the baseline)
 

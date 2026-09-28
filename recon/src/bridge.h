@@ -114,9 +114,9 @@ extern VOID bridge_menu_item_pair();
 extern VOID bridge_refresh_nav_menu2(), bridge_request_options();
 extern VOID bridge_refresh_panel_and_menu();
 extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
-/* o1_scan_c.c */
+/* o1_scan_analysis.c */
 extern VOID scan_draw_sensor_box();
-/* o1_scan_f.c */
+/* o1_scan_select.c */
 extern VOID ship_burn_fuel();
 /* o1_ship.c */
 extern BYTE ship_any_crew_injured();

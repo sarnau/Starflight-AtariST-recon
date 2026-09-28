@@ -181,10 +181,10 @@ unrelated declaration elsewhere in the file, nothing in the same function — so
 `gm_loaded → arenaflag` (`o1_hyper_gm.c`) was the same self-aliasing pattern as `game_vars.c`: `arenaflag[2]` is the real
 definition, `gm_loaded` a redundant scalar `extern` for the same D:5234, so it became `arenaflag[0]` (the second byte is
 likewise unreferenced padding — confirmed against `arena.c`'s own `extern BYTE arenaflag;`, also scalar). `min16 → min`
-(`o1_comm_d.c`, `o1_enc_d.c`) needed more care: in `o1_enc_d.c` the call sites for `min16` sit in the SAME functions as a
+(`o1_comm_pick.c`, `o1_enc_d.c`) needed more care: in `o1_enc_d.c` the call sites for `min16` sit in the SAME functions as a
 local `WORD min, max, ...;` — a blind rename would have had `min(max, min - pop)` try to call its own local variable, so the
 two local `min`s were renamed to `mn` first (a variable name never affects compiled bytes) before substituting the call.
-`o1_comm_d.c`'s own local `min` lives in an unrelated function that never calls `min16`, so no collision there. Confirmed
+`o1_comm_pick.c`'s own local `min` lives in an unrelated function that never calls `min16`, so no collision there. Confirmed
 byte-identical; `aliases.json` is down to 485 — the same-file-declared cases needing a plain rename are now all resolved; what
 was left was the header-declared names and the pointer-offset ones (`_thrynn_msg_artifact+12` and friends) noted above.
 
@@ -328,7 +328,7 @@ affected module compiled to the same code with the same diagnostics. The rest we
 * the 14 conversation handlers (`comm_elowan.c`, `comm_msg.c`, `comm_police.c`, `comm_thrynn1.c`, `comm_veloxi1.c`,
   `comm_veloxi2.c`) are `WORD`: they go into comm_script.c's `WORD (*)()` table, and its 14 "invalid ptr/ptr assignment" warnings
   are gone; `check_abort`, `confirm_at` (yesno.c), `btx_text`, `main` (`WORD` in main.c, startup.c, vidinit.c) and `dlgrun` in
-  `o1_hyper_b.c` (a statement call) too;
+  `o1_galmap_ui.c` (a statement call) too;
 * `lalloc()`, `alloc()` and `group_get_ptr()` return `VOID *` like `arena_alloc()` (a `(BYTE *)` where a caller adds an offset);
   tlib.c's `LONG lalloc()` and its "ptr/int conversion" warning went; `game_state_ptr()` is `BYTE *`, `game_state_get_long()` `LONG`;
 * the draw-address accessors of drwaddr.c return pointers instead of `LONG`: `drwbyte()` the `BYTE *` draw address, `drwaddr()` a
@@ -353,7 +353,7 @@ empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnost
 forward declarations now); `dlgadd()` reads the pointers of its variadic list as what they are (`*((WORD (**)()) ap)++`,
 `*((WORD **) ap)++`, `*((BYTE **) ap)++` instead of `*((LONG *) ap)++`) and `dlgproc()`'s argument union has pointer members
 next to its `LONG`; `mouplot.c` / `mourimg.c` say `(WORD *)` for the screen pages and the saved mouse image, `scrinit.c` casts
-the Line-A stub `linea[]` to the function pointer it calls, and the two pointer-to-seed truncations of `o1_comm_e.c` /
+the Line-A stub `linea[]` to the function pointer it calls, and the two pointer-to-seed truncations of `o1_comm_speak.c` /
 `o1_comm_load.c` go through `(LONG)`. Left: `mouinit.c` `kbdvbas = (LONG *) xbios(0x22)` and `scrinit.c`
 `scrdraw = (BYTE *) xbios(3)`: Aztec warns on any cast of a `LONG` call result to a pointer (tried `(LONG)`, `+ 0`, `| 0`,
 `(VOID *)`), and Omega's own source has the same two lines (`(LONG *) Kbdvbase()`, `scrdraw = Logbase()`), so the original
@@ -509,6 +509,10 @@ name an address after a symbol the linker defines: with fewer modules referring 
 `file_groups.json` is empty (the tool that finds groups stays). Comments naming the old files say the new ones. Verified:
 relink from an empty build dir IDENTICAL (210 objects instead of 331); `verify.py --all` 204 modules, 0 mismatches; the only
 diagnostics are the two `xbios` warnings.
+
+**File names (done).** 35 files were named by a chunk letter (`o1_scan_a` .. `o1_scan_f`); each is a source file of its own, so
+they are named for what they hold now: `o0_pers_a` -> `o0_pers_panel`, `o0_pers_b` -> `o0_pers_record`, `o0_pers_c` -> `o0_pers_train`, `o0_pers_d` -> `o0_personnel`, `o0_ship_a` -> `o0_ship_parts`, `o0_ship_b` -> `o0_ship_buy`, `o0_ship_c` -> `o0_ship_repair`, `o0_ship_d` -> `o0_shipconf`, `o1_comm_a` -> `o1_comm_greet`, `o1_comm_b` -> `o1_comm_reply`, `o1_comm_c` -> `o1_comm_update`, `o1_comm_d` -> `o1_comm_pick`, `o1_comm_e` -> `o1_comm_speak`, `o1_game_a` -> `o1_endgame`, `o1_hyper_a` -> `o1_galmap`, `o1_hyper_b` -> `o1_galmap_ui`, `o1_land_a` -> `o1_land_check`, `o1_planet_a` -> `o1_planet_log`, `o1_scan_a` -> `o1_scan_mass`, `o1_scan_b` -> `o1_scan_report`, `o1_scan_c` -> `o1_scan_analysis`, `o1_scan_d` -> `o1_scan_beam`, `o1_scan_e` -> `o1_scan_screen`, `o1_scan_f` -> `o1_scan_select`, `o1_ship_e` -> `o1_ship_click`, `o2_creature_a` -> `o2_cg_body`, `o2_creature_b` -> `o2_cg_size`, `o2_creature_e` -> `o2_cg_limbs`, `o2_creature_f` -> `o2_cg_gait`, `o2_creature_g` -> `o2_cg_surface`, `o2_eco_a` -> `o2_eco_zones`, `o2_eco_b` -> `o2_eco_slots`, `o2_eco_c` -> `o2_eco_clear`, `o2_eco_d` -> `o2_eco_species`, `o2_eco_e` -> `o2_eco_gen`. (Where this document tells older history, the new names stand in for the old ones.)
+The module names in the manifests follow; relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
 ## Tools (all under `recon/tools/`)
 

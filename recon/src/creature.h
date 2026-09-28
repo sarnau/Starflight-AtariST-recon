@@ -119,14 +119,14 @@ extern struct zenv *creature_class_aux_ptr();
 /* o2_ai_pred.c */
 extern VOID creature_obj_clear_busy();
 extern BYTE creature_obj_is_idle(), creature_mood_high(), creature_adjacent_to_tv(), creature_has_hp();
-/* o2_creature_a.c */
+/* o2_cg_body.c */
 extern BYTE niche_test();
 /* o2_desc_words.c */
 extern BYTE creature_part_needs_no_s();
 extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* o2_eco_a.c */
+/* o2_eco_zones.c */
 extern WORD eco_consumer_group_size;
 extern WORD eco_consumer_groups;
 extern WORD eco_consumer_niches;

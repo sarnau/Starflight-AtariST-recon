@@ -6,13 +6,13 @@ o0_trade,o0_trade.c,O0,0x119E,0x131E,+x3 +s
 o0_bank,o0_bank.c,O0,0x131E,0x14D0,+x3 +s
 o0_dock,o0_dock.c,O0,0x14D0,0x17C2,+x3 +s
 o0_walk,o0_walk.c,O0,0x17C2,0x1CAA,+x3 +s
-o0_pers_a,o0_pers_a.c,O0,0x1CAA,0x1FFA,+x3 +s
-o0_pers_b,o0_pers_b.c,O0,0x1FFA,0x25A4,+x3 +s
-o0_pers_c,o0_pers_c.c,O0,0x25A4,0x29F6,+x3 +s
-o0_pers_d,o0_pers_d.c,O0,0x29F6,0x30A8,+x3 +s
+o0_pers_panel,o0_pers_panel.c,O0,0x1CAA,0x1FFA,+x3 +s
+o0_pers_record,o0_pers_record.c,O0,0x1FFA,0x25A4,+x3 +s
+o0_pers_train,o0_pers_train.c,O0,0x25A4,0x29F6,+x3 +s
+o0_personnel,o0_personnel.c,O0,0x29F6,0x30A8,+x3 +s
 o0_crew,o0_crew.c,O0,0x30A8,0x3452,+x3 +s
-o0_ship_a,o0_ship_a.c,O0,0x3452,0x3882,+x3 +s
-o0_ship_b,o0_ship_b.c,O0,0x3882,0x3C70,+x3 +s
-o0_ship_c,o0_ship_c.c,O0,0x3C70,0x3FA6,+x3 +s
-o0_ship_d,o0_ship_d.c,O0,0x3FA6,0x4462,+x3 +s
+o0_ship_parts,o0_ship_parts.c,O0,0x3452,0x3882,+x3 +s
+o0_ship_buy,o0_ship_buy.c,O0,0x3882,0x3C70,+x3 +s
+o0_ship_repair,o0_ship_repair.c,O0,0x3C70,0x3FA6,+x3 +s
+o0_shipconf,o0_shipconf.c,O0,0x3FA6,0x4462,+x3 +s
 o0_concourse,o0_concourse.c,O0,0x4462,0x4946,+x3

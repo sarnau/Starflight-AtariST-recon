@@ -96,15 +96,15 @@ extern WORD comm_thrynn_offer_buy_artifact();
 extern WORD comm_veloxi_ask_focusing_stone();
 /* comm_veloxi2.c */
 extern WORD comm_veloxi_demand_tribute();
-/* o1_comm_a.c */
+/* o1_comm_greet.c */
 extern WORD cm_flagged();
-/* o1_comm_b.c */
+/* o1_comm_reply.c */
 extern VOID cm_react();
-/* o1_comm_c.c */
+/* o1_comm_update.c */
 extern VOID cm_update();
-/* o1_comm_d.c */
+/* o1_comm_pick.c */
 extern VOID cm_babble(), cm_pick_phrase();
-/* o1_comm_e.c */
+/* o1_comm_speak.c */
 extern VOID cm_speak();
 /* o1_comm.c */
 extern VOID comm_set_mem_active();

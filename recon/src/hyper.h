@@ -34,7 +34,7 @@ extern BYTE hy_redraw;		/* D:D420 the local view needs a redraw */
 extern BYTE hy_blink;		/* D:5750 toggles at every redraw */
 
 /* functions (moved here from the declarations repeated in the C sources) */
-/* o1_hyper_a.c */
+/* o1_galmap.c */
 extern VOID hyper_map_view();
 /* o1_hyper_view.c */
 extern BYTE hyper_star_reached(), hyper_flux_entered();

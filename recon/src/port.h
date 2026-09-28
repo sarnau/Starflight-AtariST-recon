@@ -6,27 +6,27 @@
 #define PORT_H
 #include "sf.h"
 
-/* o0_pers_a.c */
+/* o0_pers_panel.c */
 extern VOID pers_draw_frame(), pers_next_record(), pers_prev_record();
-/* o0_pers_b.c */
+/* o0_pers_record.c */
 extern WORD pers_skill_cap();
 extern VOID pers_show_record();
-/* o0_ship_a.c */
+/* o0_ship_parts.c */
 extern VOID ship_show_prices();
-/* o0_ship_b.c */
+/* o0_ship_buy.c */
 extern VOID ship_show_balance(), ship_draw_stats();
 /* o1_dock.c */
 extern BYTE seccheck();
 extern VOID warpfx();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* o0_pers_a.c */
+/* o0_pers_panel.c */
 extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_wide;		/* D:9DDA */
 extern WORD skillok[];		/* D:9DDC */
-/* o0_ship_a.c */
-extern WORD partprice[5][5];		/* D:458A (o0_ship_a) */
-/* o0_ship_d.c */
+/* o0_ship_parts.c */
+extern WORD partprice[5][5];		/* D:458A (o0_ship_parts) */
+/* o0_shipconf.c */
 extern BYTE shipbuying;		/* D:9DE8 */
 /* uninitialised (bssmaster) */
 extern WORD warplimit;		/* D:A0B6 */

@@ -21,7 +21,6 @@
 #include "comm.h"
 
 /* data moved here from the data-only modules of the relink */
-struct menurec_init { BYTE *s0; LONG v1; VOID (*f2)(); };
 extern VOID bridge_cmd_cargo();
 extern VOID bridge_cmd_disembark();
 extern VOID bridge_cmd_land();
@@ -67,145 +66,145 @@ extern VOID comm_answer_terminate();
 extern VOID comm_answer_yes();
 
 /* D:1A90 137 bytes */
-struct menurec_init menu_crew_items[] = {
-	{ "Captain", 1660944384L, bridge_station_captain },
-	{ "Science Officer", 1929379840L, bridge_station_science },
-	{ "Navigator", 1845493760L, bridge_station_navigator },
-	{ "Engineer", 1694498816L, bridge_station_engineer },
-	{ "Communications", 1862270976L, bridge_station_comm },
-	{ "Doctor", 1677721600L, bridge_station_doctor }
+struct menurec menu_crew_items[] = {
+	{ "Captain", 'c', 0, 0, bridge_station_captain },
+	{ "Science Officer", 's', 0, 0, bridge_station_science },
+	{ "Navigator", 'n', 0, 0, bridge_station_navigator },
+	{ "Engineer", 'e', 0, 0, bridge_station_engineer },
+	{ "Communications", 'o', 0, 0, bridge_station_comm },
+	{ "Doctor", 'd', 0, 0, bridge_station_doctor }
 };
 
 /* D:1B1A 2 bytes */
-struct menu menu_crew = { 6, 0, (struct menurec *) menu_crew_items };
+struct menu menu_crew = { 6, 0, menu_crew_items };
 
 /* D:1B20 141 bytes */
-struct menurec_init menu_captain_items[] = {
-	{ "Launch", 1811939328L, bridge_cmd_launch },
-	{ "Land", 1812004863L, bridge_cmd_land },
-	{ "Disembark", 1677721600L, bridge_cmd_disembark },
-	{ "Cargo", 1660944384L, bridge_cmd_cargo },
-	{ "Log Planet", 1879048192L, bridge_cmd_log_planet },
-	{ "Ship's Log", 1929379840L, bridge_cmd_ships_log },
-	{ "Bridge", 1644167168L, bridge_cmd_bridge }
+struct menurec menu_captain_items[] = {
+	{ "Launch", 'l', 0, 0, bridge_cmd_launch },
+	{ "Land", 'l', 0, -1, bridge_cmd_land },
+	{ "Disembark", 'd', 0, 0, bridge_cmd_disembark },
+	{ "Cargo", 'c', 0, 0, bridge_cmd_cargo },
+	{ "Log Planet", 'p', 0, 0, bridge_cmd_log_planet },
+	{ "Ship's Log", 's', 0, 0, bridge_cmd_ships_log },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1BAE 2 bytes */
-struct menu menu_captain = { 7, 0, (struct menurec *) menu_captain_items };
+struct menu menu_captain = { 7, 0, menu_captain_items };
 
 /* D:1BB4 79 bytes */
-struct menurec_init menu_science_items[] = {
-	{ "Sensors", 1845493760L, bridge_cmd_sensors },
-	{ "Analysis", 1627389952L, bridge_cmd_analysis },
-	{ "Status", 1929379840L, bridge_cmd_status },
-	{ "Bridge", 1644167168L, bridge_cmd_bridge }
+struct menurec menu_science_items[] = {
+	{ "Sensors", 'n', 0, 0, bridge_cmd_sensors },
+	{ "Analysis", 'a', 0, 0, bridge_cmd_analysis },
+	{ "Status", 's', 0, 0, bridge_cmd_status },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1C04 2 bytes */
-struct menu menu_science = { 4, 0, (struct menurec *) menu_science_items };
+struct menu menu_science = { 4, 0, menu_science_items };
 
 /* D:1C0A 186 bytes */
-struct menurec_init menu_navigator_items[] = {
-	{ "Leave Orbit", 1862270976L, bridge_cmd_leave_orbit },
-	{ "StarMap", 1929379840L, bridge_cmd_starmap },
-	{ "Raise Shield", 1912602624L, bridge_cmd_raise_shield },
-	{ "Lower Shield", 1812004863L, bridge_cmd_lower_shield },
-	{ "Arm Weapon", 1627389952L, bridge_cmd_arm_weapon },
-	{ "Disarm Weapon", 1677787135L, bridge_cmd_disarm_weapon },
-	{ "Fire Weapon", 536870912L, bridge_cmd_fire_weapon },
-	{ "Bridge", 1644167168L, bridge_cmd_bridge }
+struct menurec menu_navigator_items[] = {
+	{ "Leave Orbit", 'o', 0, 0, bridge_cmd_leave_orbit },
+	{ "StarMap", 's', 0, 0, bridge_cmd_starmap },
+	{ "Raise Shield", 'r', 0, 0, bridge_cmd_raise_shield },
+	{ "Lower Shield", 'l', 0, -1, bridge_cmd_lower_shield },
+	{ "Arm Weapon", 'a', 0, 0, bridge_cmd_arm_weapon },
+	{ "Disarm Weapon", 'd', 0, -1, bridge_cmd_disarm_weapon },
+	{ "Fire Weapon", 32, 0, 0, bridge_cmd_fire_weapon },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1CC4 2 bytes */
-struct menu menu_navigator = { 8, 0, (struct menurec *) menu_navigator_items };
+struct menu menu_navigator = { 8, 0, menu_navigator_items };
 
 /* D:1CCA 89 bytes */
-struct menurec_init menu_engineer_items[] = {
-	{ "Up", 1962934272L, ship_repair_select_prev },
-	{ "Down", 1677721600L, ship_repair_select_next },
-	{ "Select", 1929379840L, ship_repair_click_select },
-	{ "Repair", 1912602624L, ship_repair_begin },
-	{ "Bridge", 1644167168L, bridge_cmd_bridge }
+struct menurec menu_engineer_items[] = {
+	{ "Up", 'u', 0, 0, ship_repair_select_prev },
+	{ "Down", 'd', 0, 0, ship_repair_select_next },
+	{ "Select", 's', 0, 0, ship_repair_click_select },
+	{ "Repair", 'r', 0, 0, ship_repair_begin },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1D24 2 bytes */
-struct menu menu_engineer = { 5, 0, (struct menurec *) menu_engineer_items };
+struct menu menu_engineer = { 5, 0, menu_engineer_items };
 
 /* D:1D2A 77 bytes */
-struct menurec_init menu_comm_items[] = {
-	{ "Hail", 1744895999L, comm_cmd_hail },
-	{ "Respond", 1912602624L, comm_cmd_respond },
-	{ "Distress", 1677721600L, comm_cmd_distress },
-	{ "Bridge", 1644167168L, bridge_cmd_bridge }
+struct menurec menu_comm_items[] = {
+	{ "Hail", 'h', 0, -1, comm_cmd_hail },
+	{ "Respond", 'r', 0, 0, comm_cmd_respond },
+	{ "Distress", 'd', 0, 0, comm_cmd_distress },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1D78 2 bytes - argument block of game_0be5c */
-struct menu menu_comm = { 4, 0, (struct menurec *) menu_comm_items };
+struct menu menu_comm = { 4, 0, menu_comm_items };
 
 /* D:1D7E 85 bytes */
-struct menurec_init menu_talk_items[] = {
-	{ "Statement", 1929379840L, comm_cmd_statement },
-	{ "Question", 1895825408L, comm_cmd_question },
-	{ "Posture", 1879048192L, comm_cmd_posture },
-	{ "Terminate", 1946157056L, comm_cmd_terminate }
+struct menurec menu_talk_items[] = {
+	{ "Statement", 's', 0, 0, comm_cmd_statement },
+	{ "Question", 'q', 0, 0, comm_cmd_question },
+	{ "Posture", 'p', 0, 0, comm_cmd_posture },
+	{ "Terminate", 't', 0, 0, comm_cmd_terminate }
 };
 
 /* D:1DD4 2 bytes */
-struct menu menu_talk = { 4, 0, (struct menurec *) menu_talk_items };
+struct menu menu_talk = { 4, 0, menu_talk_items };
 
 /* D:1DDA 88 bytes */
-struct menurec_init menu_doctor_items[] = {
-	{ "Up", 1962934272L, ship_heal_select_prev },
-	{ "Down", 1677721600L, ship_heal_select_next },
-	{ "Select", 1929379840L, ship_heal_click_select },
-	{ "Treat", 1946157056L, ship_heal_begin },
-	{ "Bridge", 1644167168L, bridge_cmd_bridge }
+struct menurec menu_doctor_items[] = {
+	{ "Up", 'u', 0, 0, ship_heal_select_prev },
+	{ "Down", 'd', 0, 0, ship_heal_select_next },
+	{ "Select", 's', 0, 0, ship_heal_click_select },
+	{ "Treat", 't', 0, 0, ship_heal_begin },
+	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1E32 2 bytes */
-struct menu menu_doctor = { 5, 0, (struct menurec *) menu_doctor_items };
+struct menu menu_doctor = { 5, 0, menu_doctor_items };
 
 /* D:1E38 62 bytes */
-struct menurec_init menu_landing_items[] = {
-	{ "Select Site", 1929379840L, bridge_cmd_select_site },
-	{ "Descend", 1677721600L, bridge_cmd_descend },
-	{ "Abort", 1627389952L, bridge_cmd_abort_landing }
+struct menurec menu_landing_items[] = {
+	{ "Select Site", 's', 0, 0, bridge_cmd_select_site },
+	{ "Descend", 'd', 0, 0, bridge_cmd_descend },
+	{ "Abort", 'a', 0, 0, bridge_cmd_abort_landing }
 };
 
 /* D:1E76 2 bytes */
-struct menu menu_landing = { 3, 0, (struct menurec *) menu_landing_items };
+struct menu menu_landing = { 3, 0, menu_landing_items };
 
 /* D:1E7C 120 bytes */
-struct menurec_init menu_topics_items[] = {
-	{ "Themselves", 1946157056L, comm_topic_themselves },
-	{ "Other Races", 1912602624L, comm_topic_other_races },
-	{ "Old Empire", 1694498816L, comm_topic_old_empire },
-	{ "The Ancients", 1627389952L, comm_topic_ancients },
-	{ "General Info", 1728053248L, comm_topic_general_info }
+struct menurec menu_topics_items[] = {
+	{ "Themselves", 't', 0, 0, comm_topic_themselves },
+	{ "Other Races", 'r', 0, 0, comm_topic_other_races },
+	{ "Old Empire", 'e', 0, 0, comm_topic_old_empire },
+	{ "The Ancients", 'a', 0, 0, comm_topic_ancients },
+	{ "General Info", 'g', 0, 0, comm_topic_general_info }
 };
 
 /* D:1EF4 2 bytes */
-struct menu menu_topics = { 5, 0, (struct menurec *) menu_topics_items };
+struct menu menu_topics = { 5, 0, menu_topics_items };
 
 /* D:1EFA 64 bytes */
-struct menurec_init menu_posture_items[] = {
-	{ "Friendly", 1711276032L, comm_posture_friendly },
-	{ "Hostile", 1744830464L, comm_posture_hostile },
-	{ "Obsequious", 1862270976L, comm_posture_obsequious }
+struct menurec menu_posture_items[] = {
+	{ "Friendly", 'f', 0, 0, comm_posture_friendly },
+	{ "Hostile", 'h', 0, 0, comm_posture_hostile },
+	{ "Obsequious", 'o', 0, 0, comm_posture_obsequious }
 };
 
 /* D:1F3A 2 bytes */
-struct menu menu_posture = { 3, 0, (struct menurec *) menu_posture_items };
+struct menu menu_posture = { 3, 0, menu_posture_items };
 
 /* D:1F40 53 bytes */
-struct menurec_init menu_yesno_items[] = {
-	{ "Yes", 2030043136L, comm_answer_yes },
-	{ "No", 1845493760L, comm_answer_no },
-	{ "Terminate", 1946157056L, comm_answer_terminate }
+struct menurec menu_yesno_items[] = {
+	{ "Yes", 'y', 0, 0, comm_answer_yes },
+	{ "No", 'n', 0, 0, comm_answer_no },
+	{ "Terminate", 't', 0, 0, comm_answer_terminate }
 };
 
 /* D:1F76 2 bytes */
-struct menu menu_yesno = { 3, 0, (struct menurec *) menu_yesno_items };
+struct menu menu_yesno = { 3, 0, menu_yesno_items };
 
 /* D:1F7C 4 bytes */
 WORD (*comm_handler)() = 0;

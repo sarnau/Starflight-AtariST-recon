@@ -76,16 +76,6 @@ def aliased(base, asm, module):
     return symmap.apply(module, asm)
 
 
-def rename_symbols(module, asm, table):
-    if module == 'crt0':                                              # Manx's startup: its entry point is not the program's (init.a68's)
-        asm = re.sub(r'^\tentry\t.*\n', '', asm, flags=re.M)
-    m = table.get(module)
-    if not m:
-        return asm
-    pat = re.compile(r'(?<![A-Za-z0-9_.])(' + '|'.join(re.escape(k) for k in sorted(m, key=len, reverse=True)) + r')(?![A-Za-z0-9_.])')
-    return pat.sub(lambda x: m[x.group(1)], asm)
-
-
 def stage0_one(row, strict=False):
     """cc/as one module WITHOUT any rewriting -> build/asm0, build/obj0 (input of the symbol analysis)"""
     if row.get('gen'):
@@ -108,9 +98,7 @@ def stage0_one(row, strict=False):
             if strict and re.search(r'\bERROR \d+', cc.stdout + cc.stderr):
                 return row['module'], 'compiler errors:\n' + '\n'.join(l for l in (cc.stdout + cc.stderr).splitlines() if 'ERROR' in l)
             asmname = base + '.asm'
-        import json
-        asm = rename_symbols(row['module'], open(os.path.join(work, asmname)).read(), json.load(open(os.path.join(RECON, 'symbol_renames.json'))))
-        open(os.path.join(work, asmname), 'w').write(asm)
+        asm = open(os.path.join(work, asmname)).read()
         r = subprocess.run([AZ, 'as', asmname], env=env, capture_output=True, text=True)
         obj = os.path.join(work, base + '.o')
         if not os.path.exists(obj):

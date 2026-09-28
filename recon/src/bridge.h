@@ -62,7 +62,7 @@ struct menurec {
 	BYTE	mr_key;			/* +4  */
 	BYTE	mr_pad;			/* +5  */
 	WORD	mr_state;		/* +6  */
-	WORD	(*mr_call)();		/* +8  */
+	VOID	(*mr_call)();		/* +8  the command, called through the dialog item */
 };
 struct menu {
 	BYTE	mn_count;		/* +0  */

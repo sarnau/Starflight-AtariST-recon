@@ -1,7 +1,10 @@
 ;:ts=8
 ; crt0.a68 - Starflight's dead Aztec startup: STARFLT.AGO hunk 0, C:0x1C1EA..0x1C264 (the
 ; startup and _geta4).
-; Unchanged copy of Manx's aztec36/libsrc/sysio/crt0.a68 (3.6a); assembled by the same
+; Manx's aztec36/libsrc/sysio/crt0.a68 (3.6a) with two changes for Starflight's link, where
+; init.a68's `.begin` is the program's entry point and this startup is dead code: the
+; `entry .begin` line is gone and the label is `.begin_crt0` (Manx: `.begin`), so the two
+; objects do not both define `.begin`.  Neither changes a byte.  Assembled by the same
 ; `as` it reproduces the original bytes
 ; (analysis/70).  Two operands are computed by the linker (BSS length, address of the data
 ; hunk); w6_asm.py masks them.
@@ -19,9 +22,8 @@
 
 
 	mc68881
-	entry	.begin
-	public	.begin
-.begin
+	public	.begin_crt0
+.begin_crt0
 	bsr	_geta4			;get A4
 	lea	__H1_end,a1
 	lea	__H2_org,a2

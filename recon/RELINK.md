@@ -53,10 +53,11 @@ compares the linked code per module, `tools/pack.py` the packed files.
 * **Names.** The workers named things independently. Every reference is mapped to the name of the definition at the same address
   (code) or offset (data); 5 names were defined twice and 2 used for both code and data (`symbol_renames.json`, which renamed
   them in the later module's compiler output). All of those are resolved in the source now -- the module that was renamed says
-  the name the build gave it -- except crt0's `.begin`: the original took Manx's crt0.o from c.lib, where init.a68's `.begin`
-  overrides it silently; linked as an object, crt0 needs the rename (as a one-module library, tried, `ln` still reports `.begin
-  multiply defined` once it links the member for `_geta4`). Undefined-everywhere data gets its name from the most used name of
-  the offset.
+  the name the build gave it -- and the file is gone. The last one was crt0's `.begin`: the original took Manx's crt0.o from
+  c.lib, where init.a68's `.begin` overrides it silently; linked as an object (as a one-module library, tried, `ln` still reports
+  `.begin multiply defined` once it links the member for `_geta4`), crt0 cannot define it too, so `crt0.a68` calls its label
+  `.begin_crt0` and drops its `entry` line (which `relink.py` used to delete) -- the two changes to Manx's copy, neither of them a
+  byte. Undefined-everywhere data gets its name from the most used name of the offset.
 
 ## The initialised data is C source in the files that own it
 
@@ -469,6 +470,12 @@ walker bytes had their names swapped: the concourse reads +0x002 as the first (y
 `gs_walk_x` (read as `(UBYTE)`, as before). Left as numbers: values (0x7fff, the depot capacities, attitudes, skill limits) and
 the byte counts read from the data files. Verified: every module's code identical (the two `capt_slot` users reference that
 symbol now); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
+
+**The bridge menus as `struct menurec` (done).** The twelve command menus were initialised through a second struct,
+`struct menurec_init { BYTE *s0; LONG v1; VOID (*f2)(); }`, and cast to `struct menurec *`: the `LONG` was the key, pad and state
+of the real record packed into one number (`1812004863L` = key 'l', pad 0, state -1). They are `struct menurec` now, written
+field by field (`{ "Land", 'l', 0, -1, bridge_cmd_land }`), and `mr_call` is `VOID (*)()`, what the commands are. The same
+bytes (the assembly spells them `dc.b` / `dc.w` instead of one `dc.l`); relink IDENTICAL.
 
 ## Tools (all under `recon/tools/`)
 

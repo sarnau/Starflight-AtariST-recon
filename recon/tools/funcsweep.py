@@ -12,8 +12,7 @@ which is simply what the source would have said had the worker known the right n
 
 A candidate needs:
   * exactly one canonical target for the old name across all modules;
-  * the old name defined by NO module (else renaming it would redirect that module's own definition and its other callers)
-    and not involved in symbol_renames.json;
+  * the old name defined by NO module (else renaming it would redirect that module's own definition and its other callers);
   * every reference under the old name, in every module's compiled code (refs.json), resolving to that one target function.
 The substitution skips comments (a worker's name in a comment documents where it came from) and string / character literals.
 
@@ -77,10 +76,6 @@ def plan(kind='func'):
         resolve = lambda x, t: canon.get(t[1]) if t and t[0] == 'D' else repr(t)
     aliases = json.load(open(os.path.join(relink.BUILD, 'symmap', 'aliases.json')))['modules']
     refs = json.load(open(os.path.join(relink.BUILD, 'symmap', 'refs.json')))
-    renamed = set()
-    for m, t in json.load(open(os.path.join(RECON, 'symbol_renames.json'))).items():
-        if isinstance(t, dict):
-            renamed |= set(t) | set(t.values())
     targets = collections.defaultdict(set)
     for m, d in aliases.items():
         for old, new in d.items():
@@ -99,9 +94,6 @@ def plan(kind='func'):
             continue
         if old in defined:
             skipped.append((old, new, 'the old name is itself defined by a module'))
-            continue
-        if old in renamed or new in renamed:
-            skipped.append((old, new, 'involved in symbol_renames.json'))
             continue
         bad = []
         for m, v in refs.items():

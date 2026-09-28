@@ -102,7 +102,7 @@ BYTE tile;
 	if (!(data = Tlocate(group, tile, &hdr)))
 		return;
 	x -= hdr.th_x;
-	if ((hdr.th_type & 15) == 13)
+	if ((hdr.th_type & TT_KIND) == 13)
 		Tdraw13(y, x, &hdr, data, group);
 	else if ((hdr.th_type & 10) == 8)
 		Tdraw8(y, x, &hdr, data, group);

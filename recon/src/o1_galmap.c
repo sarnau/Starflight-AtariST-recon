@@ -123,7 +123,7 @@ BYTE flag;
 		gfx_fill_ellipse_v(AT(80) - (y - vy), x - vx + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
 	if (flag && vy <= hy_py && hy_py < vy + 68 && vx <= hy_px && hy_px < vx + 140)
-		Tblit(AT(80) - min(hy_py - vy, 67), max(hy_px - vx, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, 2);
+		Tblit(AT(80) - min(hy_py - vy, 67), max(hy_px - vx, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, TB_MASKED);
 	scrfull();
 	x = AT(16);
 	n = AT(80);

@@ -6,8 +6,8 @@
  * first, creature_box_more(p) valid, creature_record_next(p) next, creature_record_delete(acre, p) delete, creature_record_alloc(acre, 0) new object.
  * The object types are described in planet.h (struct acreobj).
  *
- *   O2:2AAC  planet_object_remove_exact  remove the mineral (type 1) with this kind and exact quantity   (Ghidra: planet_object_remove_exact)
- *   O2:2B6E  planet_object_remove        remove / decrement an object of a type (type 4 matches a message request)  (planet_object_remove)
+ *   O2:2AAC  planet_object_remove_exact  remove the mineral (OBJ_MINERAL) with this kind and exact quantity   (Ghidra: planet_object_remove_exact)
+ *   O2:2B6E  planet_object_remove        remove / decrement an object of a type (OBJ_SPECIAL matches an OBJ_MESSAGE request)  (planet_object_remove)
  *   O2:2D2C  planet_del_object           ENTRY DelP: try the cell and its neighbours (3 x 3)     (planet_del_object)
  *   O2:2E92  planet_add_object           ENTRY AddP: add an object of (type, kind, a, b) at a cell        (planet_add_object)
  */
@@ -118,7 +118,7 @@ WORD acre, y, x, type, kind, a, b;
 	struct acreobj *p;
 
 	p = creature_record_alloc(acre, 0);
-	if (type == 0)
+	if (type == OBJ_NONE)
 		Error("AddP %d %d %d", kind, a, b);
 	p->ao_type = type;
 	p->ao_kind = kind;

@@ -38,7 +38,7 @@ UBYTE mode;
 	if (scrback())
 		mouhide(y, x, y + rows, x + (w << pixshft()));
 	switch (mode) {
-	case 0:
+	case TT_PLAIN:
 		if (!(w & 1)) {
 			for (plane = 0; plane < nplane; plane++) {
 				setplan(plane);
@@ -48,7 +48,7 @@ UBYTE mode;
 			}
 			break;
 		}
-	case 1:
+	case TT_PLAIN_B:
 		for (plane = 0; plane < nplane; plane++) {
 			setplan(plane);
 			drwmove(y, x);
@@ -56,7 +56,7 @@ UBYTE mode;
 			data += rowsz;
 		}
 		break;
-	case 2:
+	case TT_MASKED:
 		if (!(w & 1)) {
 			mask = data;
 			for (plane = 0; plane < nplane; plane++) {
@@ -67,7 +67,7 @@ UBYTE mode;
 			}
 			break;
 		}
-	case 3:
+	case TT_MASKED_B:
 		mask = data;
 		for (plane = 0; plane < nplane; plane++) {
 			data += rowsz;

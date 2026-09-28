@@ -250,7 +250,7 @@ BYTE plain, place, pane;
 		break;
 	}
 	switch (cargo_rowkind[pane]) {
-	case 2:
+	case ROW_ITEM:
 		w = cargo_cur_volume() / 10;
 		f = cargo_cur_volume() - w * 10;
 		if ((cargo_cur_type() == OBJ_ARTIFACT || (cargo_cur_type() == OBJ_MINERAL && cargo_cur_item() != MIN_ENDURIUM))
@@ -259,7 +259,7 @@ BYTE plain, place, pane;
 		else
 			value = (UWORD) cargo_cur_value();
 		if (cargo_cur_type() == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
-			if (cargo_action >= 3)
+			if (cargo_action >= CA_ANALYZE)
 				txtprnt("  %22s%4d.%1d ?????", cargo_cur_name(), w, f);
 			else
 				txtprnt(" %22s %4d.%1d ?????", cargo_cur_name(), w, f);
@@ -267,34 +267,34 @@ BYTE plain, place, pane;
 			switch (cargo_cur_type()) {
 			case OBJ_MESSAGE:
 			case OBJ_CREATURE:
-				if (cargo_action >= 3)
+				if (cargo_action >= CA_ANALYZE)
 					txtprnt("  %34s", cargo_cur_name());
 				else
 					txtprnt(" %35s", cargo_cur_name());
 				break;
 			case OBJ_BIODATA:
-				if (cargo_action >= 3)
+				if (cargo_action >= CA_ANALYZE)
 					txtprnt("  %23s      %5d", cargo_cur_name(), value);
 				else
 					txtprnt(" %23s       %5d", cargo_cur_name(), value);
 				break;
 			default:
-				if (cargo_action >= 3)
+				if (cargo_action >= CA_ANALYZE)
 					txtprnt("  %22s%4d.%1d %5u", cargo_cur_name(), w, f, value);
 				else
 					txtprnt(" %22s %4d.%1d %5u", cargo_cur_name(), w, f, value);
 			}
 		break;
-	case 1:
-		if (cargo_action >= 3)
+	case ROW_TYPE:
+		if (cargo_action >= CA_ANALYZE)
 			txtprnt(" %35s", cargo_type_name());
 		else
 			txtprnt("%36s", cargo_type_name());
 		break;
-	case 0:
+	case ROW_HEADING:
 		txtprnt("%36s", invname[cargo_invtab[cargo_action][cargo_panelist[pane]]]);
 		break;
-	case 3:
+	case ROW_END:
 		txtprnt("%36s", "[End of Inventory]");
 		break;
 	}
@@ -314,7 +314,8 @@ BYTE plain, place, pane;
  *                                        (skips record types the current mode does not list)              (cargo_ui_next_item)
  *   C:044E2  cargo_ui_prev_item          the same backwards                                               (cargo_ui_prev_item)
  *
- * The row kinds (cargo_rowkind[pane]): 0 inventory heading, 1 type heading, 2 item row, 3 end-of-inventory marker.
+ * The row kinds (cargo_rowkind[pane], ROW_*): ROW_HEADING inventory heading, ROW_TYPE type heading, ROW_ITEM item row,
+ * ROW_END end-of-inventory marker.
  */
 extern BYTE cargo_prev();
 extern VOID cargo_ui_toggle_list();
@@ -357,7 +358,7 @@ BYTE pane;
 	BYTE old, new;
 
 	old = cargo_cur_type();
-	if (cargo_rowkind[pane] >= 2) {
+	if (cargo_rowkind[pane] >= ROW_ITEM) {
 		if (!cargo_has_more()) {
 			cargo_ui_toggle_list(pane);
 			while (cargo_has_more() && !cargo_show[cargo_action][cargo_cur_type()] && cargo_next())
@@ -368,28 +369,28 @@ BYTE pane;
 	}
 	new = cargo_cur_type();
 	switch (cargo_rowkind[pane]) {
-	case 0:
+	case ROW_HEADING:
 		if (cargo_has_more())
-			cargo_rowkind[pane] = 1;
+			cargo_rowkind[pane] = ROW_TYPE;
 		else
-			cargo_rowkind[pane] = 3;
+			cargo_rowkind[pane] = ROW_END;
 		break;
-	case 1:
-		cargo_rowkind[pane] = 2;
+	case ROW_TYPE:
+		cargo_rowkind[pane] = ROW_ITEM;
 		break;
-	case 2:
+	case ROW_ITEM:
 		cargo_get_cursor(&cargo_pcur[pane]);
 		if (cargo_has_more() && old != new)
-			cargo_rowkind[pane] = 1;
+			cargo_rowkind[pane] = ROW_TYPE;
 		else if (!cargo_has_more())
-			cargo_rowkind[pane] = 3;
+			cargo_rowkind[pane] = ROW_END;
 		break;
-	case 3:
+	case ROW_END:
 		cargo_get_cursor(&cargo_pcur[pane]);
-		if (cargo_action >= 3)
-			cargo_rowkind[pane] = 0;
+		if (cargo_action >= CA_ANALYZE)
+			cargo_rowkind[pane] = ROW_HEADING;
 		else if (cargo_has_more())
-			cargo_rowkind[pane] = 1;
+			cargo_rowkind[pane] = ROW_TYPE;
 		break;
 	}
 }
@@ -410,46 +411,46 @@ BYTE pane;
 	}
 	new = cargo_cur_type();
 	switch (cargo_rowkind[pane]) {
-	case 0:
+	case ROW_HEADING:
 		cargo_get_cursor(&cargo_pcur[pane]);
-		cargo_rowkind[pane] = 3;
+		cargo_rowkind[pane] = ROW_END;
 		break;
-	case 1:
+	case ROW_TYPE:
 		if (!cargo_has_more()) {
-			if (cargo_action >= 3) {
-				cargo_rowkind[pane] = 0;
+			if (cargo_action >= CA_ANALYZE) {
+				cargo_rowkind[pane] = ROW_HEADING;
 				if (flag)
 					cargo_ui_toggle_list(pane);
 				cargo_set_cursor(cargo_pcur[pane]);
 			} else {
-				cargo_rowkind[pane] = 3;
+				cargo_rowkind[pane] = ROW_END;
 				cargo_get_cursor(&cargo_pcur[pane]);
 			}
 		} else {
 			cargo_get_cursor(&cargo_pcur[pane]);
-			cargo_rowkind[pane] = 2;
+			cargo_rowkind[pane] = ROW_ITEM;
 		}
 		break;
-	case 2:
+	case ROW_ITEM:
 		if (!cargo_has_more() || old != new) {
 			if (flag)
 				cargo_ui_toggle_list(pane);
 			cargo_set_cursor(cargo_pcur[pane]);
-			cargo_rowkind[pane] = 1;
+			cargo_rowkind[pane] = ROW_TYPE;
 		} else
 			cargo_get_cursor(&cargo_pcur[pane]);
 		break;
-	case 3:
+	case ROW_END:
 		if (cargo_has_more()) {
-			cargo_rowkind[pane] = 2;
+			cargo_rowkind[pane] = ROW_ITEM;
 			cargo_get_cursor(&cargo_pcur[pane]);
-		} else if (cargo_action >= 3) {
-			cargo_rowkind[pane] = 0;
+		} else if (cargo_action >= CA_ANALYZE) {
+			cargo_rowkind[pane] = ROW_HEADING;
 			if (flag)
 				cargo_ui_toggle_list(pane);
 			cargo_set_cursor(cargo_pcur[pane]);
 		} else {
-			cargo_rowkind[pane] = 3;
+			cargo_rowkind[pane] = ROW_END;
 			cargo_get_cursor(&cargo_pcur[pane]);
 		}
 		break;
@@ -616,23 +617,23 @@ VOID cargo_ui_redraw()
 	while (cargo_next())
 		;
 	cargo_get_cursor(&cargo_last[1]);
-	if (cargo_action >= 3)
+	if (cargo_action >= CA_ANALYZE)
 		cargo_panelist[0] = 0;
 	else
 		cargo_panelist[0] = 1;
 	cargo_select(cargo_listinv[cargo_panelist[0]]);
 	cargo_get_cursor(&cargo_pcur[0]);
-	cargo_rowkind[0] = 2;
+	cargo_rowkind[0] = ROW_ITEM;
 	if (cargo_has_more() && !cargo_show[cargo_action][cargo_cur_type()])
 		cargo_ui_next_item(0);
-	if (cargo_action >= 3)
-		cargo_rowkind[0] = 0;
+	if (cargo_action >= CA_ANALYZE)
+		cargo_rowkind[0] = ROW_HEADING;
 	else if (cargo_has_more())
-		cargo_rowkind[0] = 1;
+		cargo_rowkind[0] = ROW_TYPE;
 	else
-		cargo_rowkind[0] = 3;
+		cargo_rowkind[0] = ROW_END;
 	cargo_nrows = 1;
-	while (!cargo_panelist[0] || cargo_rowkind[0] != 3) {
+	while (!cargo_panelist[0] || cargo_rowkind[0] != ROW_END) {
 		cargo_ui_next_item(0);
 		cargo_nrows++;
 	}
@@ -650,15 +651,15 @@ VOID cargo_ui_redraw()
 	cargo_select(cargo_listinv[0]);
 	cargo_get_cursor(&cargo_pcur[1]);
 	cargo_panelist[1] = 0;
-	cargo_rowkind[1] = 2;
+	cargo_rowkind[1] = ROW_ITEM;
 	if (cargo_has_more() && !cargo_show[cargo_action][cargo_cur_type()])
 		cargo_ui_next_item(1);
-	if (cargo_action >= 3)
-		cargo_rowkind[1] = 0;
+	if (cargo_action >= CA_ANALYZE)
+		cargo_rowkind[1] = ROW_HEADING;
 	else if (cargo_has_more())
-		cargo_rowkind[1] = 1;
+		cargo_rowkind[1] = ROW_TYPE;
 	else
-		cargo_rowkind[1] = 3;
+		cargo_rowkind[1] = ROW_END;
 	for (i = 1; i <= cargo_scroll; i++)
 		cargo_ui_next_item(1);
 	cargo_get_cursor(&cargo_pcur[0]);
@@ -687,7 +688,7 @@ VOID cargo_ui_redraw()
 		cargo_ui_click(0);
 	if (!cargo_dlgmode) {
 		trade_show_balance();
-		if (cargo_rowkind[2] == 2)
+		if (cargo_rowkind[2] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
 		else
 			DLItem(CGI_ACTION, DS_DISABLED);
@@ -698,7 +699,7 @@ VOID cargo_ui_redraw()
 VOID cargo_ui_draw_buttons()
 {
 	cargo_set_cursor(cargo_pcur[2]);
-	if (cargo_rowkind[2] != 2) {
+	if (cargo_rowkind[2] != ROW_ITEM) {
 		DLItem(CGI_SCAN, DS_DISABLED);
 		DLItem(CGI_ACTION, DS_DISABLED);
 		return;
@@ -754,7 +755,7 @@ BYTE dir;
 	cargo_rowkind[2] = cargo_rowkind[0];
 	cargo_panelist[2] = cargo_panelist[0];
 	if (!cargo_dlgmode) {
-		if (cargo_rowkind[2] == 2)
+		if (cargo_rowkind[2] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
 		else
 			DLItem(CGI_ACTION, DS_DISABLED);
@@ -801,7 +802,7 @@ BYTE dbl;
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
 	cargo_ui_draw_row(0, 2, 2);
 	if (!cargo_dlgmode) {
-		if (cargo_rowkind[2] == 2)
+		if (cargo_rowkind[2] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
 		else
 			DLItem(CGI_ACTION, DS_DISABLED);
@@ -880,7 +881,7 @@ VOID cargo_ui_read_item()
 	WORD year, month, day;
 
 	cargo_ui_select_pane(2);
-	if (cargo_rowkind[2] != 2)
+	if (cargo_rowkind[2] != ROW_ITEM)
 		return;
 	if (cargo_cur_type() == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
 		return;

@@ -20,8 +20,9 @@
  *
  * disk is a disk letter ('A'..); it indexes drvmap[] (D:2AAA, bytes, 4 entries: which physical drive currently holds
  * that logical disk, 0 = use the name as given, else the drive letter is prefixed as "X:name").
- * mode: 0 read, 1 open-then-recreate, 2 read/write, 3 delete, 4 create.  After Fopen/Fcreate the callback proc(fh)
- * is called (if not NULL) and must return non-zero for success; then the file is closed (and deleted for mode 3).
+ * mode (FA_*, sys.h): FA_READ read, FA_RECREATE open-then-recreate, FA_UPDATE read/write, FA_DELETE delete, FA_CREATE
+ * create.  After Fopen/Fcreate the callback proc(fh) is called (if not NULL) and must return non-zero for success; then
+ * the file is closed (and deleted for FA_DELETE).
  * On failure: "Disk read error"/"Disk write error" (msgfront), bonk, kbwait, and after two failed rounds a prompt
  * "Please put disk %c in the drive"; key Q quits (systerm, Pterm(1)), C cancels, ? reports Error("Problem on '%s'");
  * any other key retries with the next drive (drvmap[i] cycles 0,1,2; 2 = drive B only if drive_is_available(1)).
@@ -57,25 +58,25 @@ BYTE (*proc)();
 			strcpy(path + 2, name);
 		} else
 			strcpy(path, name);
-		if (mode != 4) {
-			if ((fh = Fopen(path, mode == 3 ? 0 : mode)) < 0)
+		if (mode != FA_CREATE) {
+			if ((fh = Fopen(path, mode == FA_DELETE ? 0 : mode)) < 0)
 				goto fail;
 		}
-		if (mode == 1) {
+		if (mode == FA_RECREATE) {
 			Fclose(fh);
 			fh = Fcreate(path, 512);
-		} else if (mode == 4)
+		} else if (mode == FA_CREATE)
 			fh = Fcreate(path, 512);
 		if (fh >= 0 && (!proc || (*proc)(fh))) {
 			Fclose(fh);
-			if (mode == 3)
+			if (mode == FA_DELETE)
 				Fdelete(path);
 			setshow(show);
 			return;
 		}
 		if (fh >= 0)
 			Fclose(fh);
-		if (mode == 0)
+		if (mode == FA_READ)
 			msgfront("Disk read error");
 		else
 			msgfront("Disk write error");

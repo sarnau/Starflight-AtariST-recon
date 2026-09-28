@@ -1,5 +1,5 @@
 /*
- * tblit.c - the clipped tile blitter.  DEAD CODE (no caller), like Omega's.
+ * tblit.c - the clipped tile blitter (Omega's has no caller; here the combat view, the star map and the Starport draw with it).
  *
  * Original: STARFLT.AGO hunk 0, C:0x14008..0x14364 (860 bytes, one function).  Same module as Omega's tblit.c
  * (MicroMagic ST toolkit).
@@ -51,8 +51,8 @@ BYTE mode;
 	if (y >= clipbot || y + hdr.th_rows <= cliptop || x >= cliprgt ||
 	    x + (w << pixshft()) <= cliplft)
 		return 0;
-	nplanes = (hdr.th_type & 0x80) ? 1 : numplan();
-	if ((hdr.th_type & 15) > 3)
+	nplanes = (hdr.th_type & TT_ONEPLANE) ? 1 : numplan();
+	if ((hdr.th_type & TT_KIND) > TT_MASKED_B)
 		return 0;
 	rowsz = hdr.th_rows * w;
 	if (y < cliptop)
@@ -87,7 +87,7 @@ BYTE mode;
 			mouhide(y, x, y + hdr.th_rows, x + (w << pixshft()));
 		bitoff = pixfrac(x);
 		hit = 0;
-		if (mode && mode != 2) {
+		if (mode && mode != TB_MASKED) {
 			drwmove(y, x);
 			for (plane = 0; plane < numplan(); plane++) {
 				setplan(plane);
@@ -96,7 +96,7 @@ BYTE mode;
 		} else {
 			drwmove(y, x);
 			mask = data;
-			if (hdr.th_type & 2)
+			if (hdr.th_type & TT_MASKED)
 				data += rowsz;
 			for (plane = 0; plane < nplanes; plane++) {
 				setplan(plane);

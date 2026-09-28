@@ -261,7 +261,7 @@ VOID comm_distress_fee()
 		fee = 15000;
 	game_state_set_long(GS_DEBT, fee);
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - fee);
-	bank_log_transaction(6, -fee);
+	bank_log_transaction(TRT_OPERATIONS, -fee);
 }
 
 BYTE topic_result[] = { 7, 8, 10, 11, 9 };
@@ -729,7 +729,7 @@ VOID enc_load_vessel_types()
 
 	count = 0;
 	vbuf = arena_alloc(0x42, "iapwr");
-	fileproc('B', "vessels.dat", 0, enc_read_vessel_records_cb);
+	fileproc('B', "vessels.dat", FA_READ, enc_read_vessel_records_cb);
 	for (i = 0; i < 3; i++)
 		recs[i] = 0;
 	for (i = 0; i <= 2; i++)

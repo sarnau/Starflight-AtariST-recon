@@ -8,7 +8,7 @@
  *   O1:1504  planet_global_index        index of the current planet in the galaxy's planet iteration (-1 if it is in the log)
  *   O1:160E  planet_is_logged           true if the current planet is in the log or marked in the bitmap
  *   O1:16AA  planet_log_find_free       first free log entry via *pp; 0 if the log is full
- *   O1:16F0  planet_log_pay           pay the reward or fine (GS_CREDITS, bank entry 6) for a new log entry
+ *   O1:16F0  planet_log_pay           pay the reward or fine (GS_CREDITS, bank entry TRT_OPERATIONS) for a new log entry
  *   O1:1802  planet_log_colonization    "Recommend this planet for colonization?" ... "Name of this Planet: "
  *   O1:18EC  planet_rate_colonization   suitability flag bits and score from the planet record
  * Ghidra names: planet_global_index, planet_is_logged, planet_log_find_free, planet_fn_16f0_o1, planet_log_colonization,
@@ -117,7 +117,7 @@ struct plog *e;
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - v);
 		}
 	}
-	bank_log_transaction(6, game_state_get_long(GS_CREDITS) - old);
+	bank_log_transaction(TRT_OPERATIONS, game_state_get_long(GS_CREDITS) - old);
 }
 
 VOID planet_log_colonization()

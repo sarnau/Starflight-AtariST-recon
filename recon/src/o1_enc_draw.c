@@ -39,13 +39,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case ZOOM_NEAR:
-		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP, TB_MASKED);
 		break;
 	case ZOOM_MID:
-		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_M, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_M, TB_MASKED);
 		break;
 	case ZOOM_FAR:
-		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_S, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_S, TB_MASKED);
 		break;
 	}
 }
@@ -56,13 +56,13 @@ BYTE frame;
 {
 	switch (zoom) {
 	case ZOOM_NEAR:
-		Tblit(y, x, TG_MAP, frame + STARS_ALIEN, 2);
+		Tblit(y, x, TG_MAP, frame + STARS_ALIEN, TB_MASKED);
 		break;
 	case ZOOM_MID:
-		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_M, 2);
+		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_M, TB_MASKED);
 		break;
 	case ZOOM_FAR:
-		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_S, 2);
+		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_S, TB_MASKED);
 		break;
 	}
 }
@@ -75,13 +75,13 @@ BYTE colour, kind;
 	if (kind == MISSILE_PLASMA) {
 		switch (zoom) {
 		case ZOOM_NEAR:
-			Tblit(y, x, TG_MAP, STARS_PLASMA, 2);
+			Tblit(y, x, TG_MAP, STARS_PLASMA, TB_MASKED);
 			break;
 		case ZOOM_MID:
-			Tblit(y, x, TG_MAP, STARS_PLASMA_M, 2);
+			Tblit(y, x, TG_MAP, STARS_PLASMA_M, TB_MASKED);
 			break;
 		case ZOOM_FAR:
-			Tblit(y, x, TG_MAP, STARS_PLASMA_S, 2);
+			Tblit(y, x, TG_MAP, STARS_PLASMA_S, TB_MASKED);
 			break;
 		}
 	} else {
@@ -96,13 +96,13 @@ WORD x, y;
 	enc2scr(&x, &y);
 	switch (zoom) {
 	case ZOOM_NEAR:
-		Tblit(y, x, TG_MAP, STARS_ERASE, 2);
+		Tblit(y, x, TG_MAP, STARS_ERASE, TB_MASKED);
 		break;
 	case ZOOM_MID:
-		Tblit(y, x, TG_MAP, STARS_ERASE_M, 2);
+		Tblit(y, x, TG_MAP, STARS_ERASE_M, TB_MASKED);
 		break;
 	case ZOOM_FAR:
-		Tblit(y, x, TG_MAP, STARS_ERASE_S, 2);
+		Tblit(y, x, TG_MAP, STARS_ERASE_S, TB_MASKED);
 		break;
 	}
 }

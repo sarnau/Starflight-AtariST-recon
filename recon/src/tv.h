@@ -20,18 +20,27 @@ extern WORD sys_get_flare_date();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o2_tv.c */
-extern WORD cruisedir;		/* D:613C */
+extern WORD cruisedir;		/* D:613C the cruise direction (a pad item TVI_PAD_*) or: */
+#define TV_NODIR	(-1)		/* cruisedir / tvdir: no direction (cruise stopped, no pad held) */
 extern BYTE cruiseon;		/* D:613E */
 extern BYTE tvatship;		/* D:613B */
 extern BYTE tviconkey;		/* D:613A */
-extern WORD tvdir;		/* D:A140 */
+extern WORD tvdir;		/* D:A140 the pad item held down (repeat stepping), or TV_NODIR */
 extern WORD tvexit;		/* D:A13A the terrain vehicle's result: the next main mode (GM_*), GM_QUIT, GM_STAY, or: */
 #define TV_OPTIONS	(-3)		/* the Options menu asked for (and, as tv_enter_mode()'s mode, back from it) */
 #define TV_CARGO	(-4)		/* the Cargo screen asked for (and back from it) */
-extern WORD tvmode;		/* D:A13C */
+extern WORD tvmode;		/* D:A13C the mode of the surface screen: */
+#define TVM_DRIVE	0		/* normal driving: the pad moves the TV (or sets the cruise direction) */
+#define TVM_WEAPON	1		/* Weapon button: targeting, a pad click fires the weapon tvweapon at the mouse cell */
+#define TVM_SCAN	2		/* Scan button: targeting, a pad click scans the mouse cell */
+#define TVM_LOOK	3		/* Look button: targeting, a pad click describes the mouse cell */
+#define TVM_NOPAD	4		/* never set: leaving it shows the direction pad again (tv_update_buttons) */
+#define TVM_WALK	6		/* out of fuel: the crew walks back to the ship on foot, then embarks */
 extern BYTE tvshot;		/* D:6142 */
 extern BYTE tvrepeat;		/* D:A13E a direction button is held: keep stepping */
-extern WORD tvweapon;		/* D:6140 */
+extern WORD tvweapon;		/* D:6140 the selected weapon (the radio group, 1-based button index): */
+#define TVW_LASER	1		/* the "Laser" radio button */
+#define TVW_STUNNER	2		/* the "Stunner" radio button (the default) */
 /* uninitialised (globals.c) */
 extern BYTE on_foot;		/* D:A178 */
 extern BYTE pickup_busy;		/* D:D42C */

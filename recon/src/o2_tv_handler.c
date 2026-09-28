@@ -7,8 +7,8 @@
  *                         "icons", runs the hull check, builds the dialog (Options, Embark, zoom in / out, icon key, nine
  *                         direction pad areas, Look, Scan, Cargo, Weapon, the Laser / Stunner radio pair, the cruise check
  *                         boxes), enters the mode `prev' and runs the dialog with tv_idle_callback until the exit code
- *                         changes; -3 opens the Options menu (menu_options), -4 the cargo screen, 2 leaves.  Returns the exit
- *                         code D:A13A.                                                                 (Ghidra: tv_handler)
+ *                         changes; TV_OPTIONS opens the Options menu (menu_options), TV_CARGO the cargo screen, GM_BRIDGE
+ *                         leaves.  Returns the exit code D:A13A.                                       (Ghidra: tv_handler)
  *
  * The dlgadd() lists (see dlglist.c) add the items 0..22 in the order of the TVI_* names of o2_tv.c: TVI_OPTIONS, TVI_EMBARK,
  * TVI_ZOOM_OUT, TVI_ICON_KEY, TVI_ZOOM_IN, the pad areas TVI_PAD_NE .. TVI_PAD_CENTRE (DA_CURSOR: their mouse pointer tiles),

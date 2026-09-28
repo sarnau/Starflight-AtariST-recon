@@ -54,6 +54,10 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 };
 
 /* planets the story singles out (sys_get_planet_num()); the last three by what destroying them with the Black Egg prints */
+/* land_crash_message's type */
+#define CRASH_NOFUEL	1		/* out of fuel: the emergency locator transmission */
+#define CRASH_GRAVITY	2		/* (any other type) crushed by extreme gravity */
+
 /* terrain heights (0..255) and the gravity (pl_mass, gravity x 100) */
 #define ELEV_SEA	125		/* above: land (below: water or ice) */
 #define ELEV_HIGH	205		/* below it and above ELEV_SEA: the midlands */
@@ -66,6 +70,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define PLANET_COMMS	0x28		/* "all alien communications in the vicinity have ceased" (the Uhlek Brain World?) */
 
 /* an acre object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
+#define OBJ_NONE	0		/* invalid: planet_add_object() reports "AddP", planet_draw_objects() "BAD ICON class = 0" */
 #define OBJ_MINERAL	1		/* a mineral deposit; ao_kind the element */
 #define OBJ_ARTIFACT	2		/* an artifact; ao_kind its number */
 #define OBJ_MESSAGE	3		/* a message; picked up, an OBJ_SPECIAL becomes one */
@@ -179,7 +184,12 @@ extern BYTE marker_hidden;		/* D:D422 */
 extern WORD planseed;		/* D:932A */
 extern WORD scalea;		/* D:9334 screen height */
 extern WORD scaleb;		/* D:9336 screen width */
-extern BYTE viewmode;		/* D:C37E  view/zoom mode */
+extern BYTE viewmode;		/* D:C37E  zoom level of the terrain view (VM_*): the index of viewdim[] / cellsize[] */
+#define VM_NEAR		0		/* 15 x 9 cells of 4 x 8: contours, full-size icons (acresinit, the TV's start) */
+#define VM_MID		1		/* 30 x 18 cells of 2 x 4: small icons, no contours */
+#define VM_FAR		2		/* 60 x 36 cells of 1 x 2: objects as dots, the TV cannot move, full redraw only */
+#define VM_ZOOM_OUT	(-1)		/* tv_change_zoom() argument: viewmode + 1 (more cells, smaller) */
+#define VM_ZOOM_IN	(-2)		/* tv_change_zoom() argument: viewmode - 1 */
 
 /* v limited to lo..hi (the landing view, o1_land.c / o1_land.c) */
 #define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))

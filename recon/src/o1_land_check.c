@@ -7,8 +7,8 @@
  *   O1:B99A  land_space_color      5 inside a nebula, else 0                                           (land_space_color)
  *   O1:B9AE  land_get_starfield_seed              returns the word at D:9FCC                                          (land_fn_b9ae_o1)
  *   O1:B9BA  land_computers_down      always 0: the "Computers not responding." failure is disabled             (land_computers_down)
- *   O1:B9C4  land_crash_message     1: the emergency locator transmission after a crash, repeated until a key;
- *                                   else: crushed by extreme gravity                                     (land_crash_message)
+ *   O1:B9C4  land_crash_message     CRASH_NOFUEL: the emergency locator transmission after a crash, repeated until a
+ *                                   key; else (CRASH_GRAVITY): crushed by extreme gravity                (land_crash_message)
  *   O1:BB26  land_fuel_needed       fuel needed to land from the gravity value / 40                      (land_fuel_needed)
  *   O1:BB6C  land_gravity_crushes   gravity value above 0x31F                                            (land_gravity_crushes)
  *   O1:BB86  land_endurium          Endurium (fuel) in the ship's hold                                   (land_endurium_count)
@@ -59,10 +59,12 @@ BYTE land_computers_down()
 	return 0;
 }
 
+/* land_crash_message(type): the caller (o1_land_surf.c) passes nofuel ? 1 : 2 */
+
 VOID land_crash_message(type)
 WORD type;
 {
-	if (type == 1) {
+	if (type == CRASH_NOFUEL) {
 		over_set(6);
 		kbtime(15);
 		while (!kbd_stat() && !mouflag()) {

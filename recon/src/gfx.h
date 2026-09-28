@@ -28,6 +28,10 @@ extern VOID gfx_fill_ellipse_v();
 extern VOID gfx_draw_ellipse_v();
 /* gfx_fill.c */
 extern WORD gfx_fill_scanlines();
+/* gfx_fill_scanlines' mode: which edge array is read at the index + off */
+#define FS_ALIGNED	0	/* neither: left[i], right[i] */
+#define FS_LEFT_OFF	(-1)	/* left[i + off], right[i] */
+#define FS_RIGHT_OFF	1	/* left[i], right[i + off] (any other value) */
 /* keyget.c */
 extern VOID scalrel(), scrfull(), setclip(), unscale();
 extern WORD setvbl();
@@ -75,6 +79,23 @@ struct tilehdr {
 	UBYTE th_width;
 	UBYTE th_type;
 };
+
+/* tilehdr.th_type: the bit TT_ONEPLANE and the kind in the low nibble (TT_KIND); by Trender / Tplane / Tdrawp */
+#define TT_ONEPLANE	0x80	/* the tile has one plane (else numplan() planes) */
+#define TT_KIND		15	/* mask: the kind */
+#define TT_PLAIN	0	/* plain planes, word blitter (byte blitter for an odd width) */
+#define TT_PLAIN_B	1	/* plain planes, byte blitter */
+#define TT_MASKED	2	/* a mask, then the planes, word blitter; also the bit set in both masked kinds */
+#define TT_MASKED_B	3	/* a mask, then the planes, byte blitter */
+#define TT_RLE		5	/* run-length compressed rows (Trle) */
+#define TT_PACKED	7	/* run-length packed: two-word header (Tdim), rleplot per plane */
+#define TT_TALL		14	/* a tall tile: a masked top and a plain bottom of 36 rows, one plane each */
+#define TT_SPLIT	15	/* a split tile: a masked top and a plain bottom of splitrows rows */
+
+/* Tblit's mode */
+#define TB_COPY		0	/* copy the planes (bltcopy) */
+#define TB_HIT		1	/* hit-test (blthit, a stub); any other value but TB_COPY and TB_MASKED too */
+#define TB_MASKED	2	/* draw the planes through the mask (bltshift) */
 
 /* a corner of the filled triangle / quadrangle (gfx_tri.c, gfx_quad.c) */
 struct pt {

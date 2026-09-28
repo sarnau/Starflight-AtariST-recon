@@ -114,7 +114,7 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 				gfx_edge_trace(0, right, pb, pc, -1);
 				y = ya;
 				n1 = yc - ya + 1;
-				gfx_fill_scanlines(0, 1, 0, n1, left, right, y, colour);
+				gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, colour);
 			}
 		} else {
 			gfx_edge_trace(-1, left, pa, pc, -1);
@@ -122,17 +122,17 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 			y = ya;
 			if (yc > yb) {
 				n1 = yb - ya + 1;
-				y = gfx_fill_scanlines(0, 1, 0, n1, left, right, y, colour);
+				y = gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, colour);
 				gfx_edge_trace(0, right, pb, pc, 0);
 				n2 = yc - yb;
-				gfx_fill_scanlines(-1, 1, n1, n2, left, right, y, colour);
+				gfx_fill_scanlines(FS_LEFT_OFF, 1, n1, n2, left, right, y, colour);
 			} else {
 				n1 = yc - ya + 1;
-				y = gfx_fill_scanlines(0, 1, 0, n1, left, right, y, colour);
+				y = gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, colour);
 				if (yb > yc) {
 					gfx_edge_trace(-1, left, pb, pc, 0);
 					n2 = yb - yc;
-					gfx_fill_scanlines(1, 1, n1, n2, left, right, y, colour);
+					gfx_fill_scanlines(FS_RIGHT_OFF, 1, n1, n2, left, right, y, colour);
 				}
 			}
 		}

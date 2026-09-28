@@ -911,6 +911,38 @@ Two declarations keep the types of the original compile:
 No name is declared in more than one `.c` file any more. Checks: 177 modules are identical and 27 differ only in the
 order of their `public` directives; the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
 
+**The state values named (done).** The values of the state variables still compared as bare numbers have names:
+- **Terrain vehicle:**
+  - `tvmode`: `TVM_DRIVE`, `TVM_WEAPON`, `TVM_SCAN`, `TVM_LOOK`, `TVM_NOPAD` (never set) and `TVM_WALK` (out of fuel);
+  - `tvweapon`: `TVW_LASER`, `TVW_STUNNER`;
+  - `TV_NODIR` for no direction.
+- **Planet map zoom:** `viewmode` is `VM_NEAR` / `VM_MID` / `VM_FAR`, and `tv_change_zoom` also takes `VM_ZOOM_OUT` /
+  `VM_ZOOM_IN`. `OBJ_NONE` is the invalid object type.
+- **Cargo list:** its rows are `ROW_HEADING`, `ROW_TYPE`, `ROW_ITEM`, `ROW_END`.
+- **Bank ledger types:** `TRT_PERSONNEL`, `TRT_PURCHASE`, `TRT_SHIPCONF`, `TRT_TRADE`, `TRT_INTEREST`,
+  `TRT_OPERATIONS`. The ledger walk uses `TR_SIZE` / `TR_AMOUNT`.
+- **File modes:** `fileproc`'s modes take Omega's names `FA_READ`, `FA_RECREATE`, `FA_UPDATE`, `FA_DELETE`, `FA_CREATE`
+  at every call.
+- **Crash messages:** `CRASH_NOFUEL` / `CRASH_GRAVITY`.
+- **Song sequencer:** the voice states are `VS_GAP`, `VS_SOUNDING`, `VS_TIED`, `VS_SILENT`; the voice modes are
+  `VOICE_NORMAL`, `VOICE_LOUD`, `VOICE_NOISE`.
+- **Tile library:**
+  - tile kinds `TT_*` (`TT_ONEPLANE`, `TT_KIND`, `TT_PLAIN`, `TT_MASKED`, `TT_RLE`, `TT_PACKED`, `TT_TALL`,
+    `TT_SPLIT` ...);
+  - `Tblit` modes `TB_COPY`, `TB_HIT`, `TB_MASKED`;
+  - scan-line fill modes `FS_ALIGNED`, `FS_LEFT_OFF`, `FS_RIGHT_OFF`.
+
+  The composite kinds 8, 10 and 13 keep their numbers.
+- **Existing names:** `curstate` holds `GM_*` values and the Bridge's `mode` holds `BM_*` values; the cargo list's
+  `cargo_action >= 3` is `>= CA_ANALYZE`.
+
+Two comments were wrong and are fixed:
+- tblit.c was marked dead code, but `Tblit` has 17 callers.
+- grpwcb.c's mode 1 is "recreate", not "create".
+
+Checks: every module's assembly is identical, the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0
+mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 
@@ -957,6 +989,7 @@ the name checks; each one was confirmed against the code.
 * The crash report (o1_land_check.c) prints "in system %d" with both galaxy coordinates as arguments, so only x appears.
 * The Galactic Map's K_DOWN scroll area (o1_galmap_ui.c) has a stray `57` after its size; `dlgadd` knows no tag 57 and
   skips it.
+* The terrain vehicle's mode `TVM_NOPAD` (4) is tested but never set; it would fall into `Error("undef p_mode")`.
 * The conversation's Question command tests `cur_mood` where Statement tests `player_mood` (o1_comm.c). It has no
   visible effect, because the talk menu is only reached after a posture has been chosen.
 

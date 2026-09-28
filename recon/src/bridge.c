@@ -1971,7 +1971,7 @@ WORD prev;
 VOID bridge_switch_mode(mode)
 WORD mode;
 {
-	if (!arenaflag && mode != 5)
+	if (!arenaflag && mode != BM_LANDED)
 		Error("gm not init %d", mode);
 	if (scrback()) {
 		scrcopy();

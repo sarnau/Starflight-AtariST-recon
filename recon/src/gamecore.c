@@ -12,7 +12,7 @@
  *   C:00180  shipmass       ship mass from the equipment                    (ship_calc_mass)
  *   C:001E2  shipaccel      500 * engine class / mass                       (ship_calc_acceleration)
  *   C:00204  setstate       remember the top-level state number             (game_set_state)
- *   C:00212  isplanet       state is 3 or 6 (planet surface)                (game_state_is_planet)
+ *   C:00212  isplanet       state is GM_SURFACE or GM_SURFACE_RETURN        (game_state_is_planet)
  *   C:00232  encread        file callback: the first 0xCC bytes of ENCNTRS.DAT   (enc_read_encntrs_cb)
  *   C:00266  encload        open ENCNTRS.DAT                                (enc_load_encntrs_dat)
  *
@@ -26,7 +26,7 @@
 #include "coords.h"
 #include "colours.h"
 
-extern WORD curstate;		/* D:915A */
+extern WORD curstate;		/* D:915A the main loop's GM_* state (setstate) */
 
 
 LONG debt_get()
@@ -89,7 +89,7 @@ WORD s;
 
 BYTE isplanet()
 {
-	return curstate == 3 || curstate == 6;
+	return curstate == GM_SURFACE || curstate == GM_SURFACE_RETURN;
 }
 
 WORD encread(fh)
@@ -103,7 +103,7 @@ WORD fh;
 
 VOID encload()
 {
-	fileproc('A', "encntrs.dat", 0, encread);
+	fileproc('A', "encntrs.dat", FA_READ, encread);
 	enc_cur_type = -1;
 	enc_cur_inst = -1;
 }

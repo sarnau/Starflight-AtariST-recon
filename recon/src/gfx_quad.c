@@ -108,17 +108,17 @@ WORD color;
 				y = t0;
 				if (t3 > t2) {
 					n1 = t2 - t1 + 1;
-					y = gfx_fill_scanlines(0, 1, 0, n1, left, right, y, color);
+					y = gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, color);
 					gfx_edge_trace(0, right, p2, p3, 0);
 					n2 = t3 - t2;
-					gfx_fill_scanlines(-1, 1, n1, n2, left, right, y, color);
+					gfx_fill_scanlines(FS_LEFT_OFF, 1, n1, n2, left, right, y, color);
 				} else {
 					n1 = t3 - t0 + 1;
-					y = gfx_fill_scanlines(0, 1, 0, n1, left, right, y, color);
+					y = gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, color);
 					if (t2 > t3) {
 						gfx_edge_trace(-1, left, p2, p3, 0);
 						n2 = t2 - t3;
-						gfx_fill_scanlines(1, 1, n1, n2, left, right, y, color);
+						gfx_fill_scanlines(FS_RIGHT_OFF, 1, n1, n2, left, right, y, color);
 					}
 				}
 			}
@@ -128,43 +128,43 @@ WORD color;
 			y = t0;
 			if (t3 > t1) {
 				n1 = t1 - t0 + 1;
-				y = gfx_fill_scanlines(0, 1, 0, n1, left, right, y, color);
+				y = gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, color);
 				gfx_edge_trace(0, right, p1, p2, 0);
 				if (t2 > t3) {
 					n2 = t3 - t1;
-					y = gfx_fill_scanlines(-1, 1, n1, n2, left, right, y, color);
+					y = gfx_fill_scanlines(FS_LEFT_OFF, 1, n1, n2, left, right, y, color);
 					gfx_edge_trace(-1, left, p2, p3, 0);
 					n1 = t2 - t3;
-					gfx_fill_scanlines(1, 1, n2, n1, left, right, y, color);
+					gfx_fill_scanlines(FS_RIGHT_OFF, 1, n2, n1, left, right, y, color);
 				} else {
 					gfx_edge_trace(0, right, p1, p2, 0);
 					n2 = t2 - t1;
-					y = gfx_fill_scanlines(-1, 1, n1, n2, left, right, y, color);
+					y = gfx_fill_scanlines(FS_LEFT_OFF, 1, n1, n2, left, right, y, color);
 					if (t3 > t2) {
 						gfx_edge_trace(0, right, p2, p3, 0);
 						n2 += n1;
 						n1 = t3 - t2;
-						gfx_fill_scanlines(-1, 1, n2, n1, left, right, y, color);
+						gfx_fill_scanlines(FS_LEFT_OFF, 1, n2, n1, left, right, y, color);
 					}
 				}
 			} else {
 				n1 = t3 - t0 + 1;
-				y = gfx_fill_scanlines(0, 1, 0, n1, left, right, y, color);
+				y = gfx_fill_scanlines(FS_ALIGNED, 1, 0, n1, left, right, y, color);
 				gfx_edge_trace(-1, left, p3, p2, 0);
 				if (t2 > t1) {
 					n2 = t1 - t3;
-					y = gfx_fill_scanlines(1, 1, n1, n2, left, right, y, color);
+					y = gfx_fill_scanlines(FS_RIGHT_OFF, 1, n1, n2, left, right, y, color);
 					gfx_edge_trace(0, right, p1, p2, 0);
 					n1 = t2 - t1;
-					gfx_fill_scanlines(-1, 1, n2, n1, left, right, y, color);
+					gfx_fill_scanlines(FS_LEFT_OFF, 1, n2, n1, left, right, y, color);
 				} else {
 					n2 = t2 - t3;
-					y = gfx_fill_scanlines(1, 1, n1, n2, left, right, y, color);
+					y = gfx_fill_scanlines(FS_RIGHT_OFF, 1, n1, n2, left, right, y, color);
 					if (t1 > t2) {
 						gfx_edge_trace(-1, left, p2, p1, 0);
 						n2 += n1;
 						n1 = t1 - t2;
-						gfx_fill_scanlines(1, 1, n2, n1, left, right, y, color);
+						gfx_fill_scanlines(FS_RIGHT_OFF, 1, n2, n1, left, right, y, color);
 					}
 				}
 			}

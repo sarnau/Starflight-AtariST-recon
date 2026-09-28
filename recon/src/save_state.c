@@ -16,7 +16,7 @@
  *   C:06BFE  save_read_state_cb   fileproc callback: read the block, true when complete            (save_read_state_cb)
  *   C:06C26  save_load_game      slot 0 = "game.dat", n = "gameN.dat"                              (save_load_game)
  *   C:06C82  save_write_state_cb  fileproc callback: write the block                                (save_write_state_cb)
- *   C:06CAA  save_save_game      same names, mode 2                                                (save_save_game)
+ *   C:06CAA  save_save_game      same names, FA_UPDATE                                            (save_save_game)
  *   C:06D08  game_state_ptr         address of a byte offset in the block                            (game_state_ptr)
  *   C:06D1C  game_state_set_string      copy a string to an offset, NUL at offset+max-1                   (game_state_set_string)
  *   C:06D54  game_state_get_long / game_state_set_long / game_state_set_word                                              (game_state_get_long ...)
@@ -49,7 +49,7 @@ WORD slot;
 		sprintf(path, "game%d.dat", slot);
 	else
 		strcpy(path, "game.dat");
-	fileproc('A', path, 0, save_read_state_cb);
+	fileproc('A', path, FA_READ, save_read_state_cb);
 }
 
 BYTE save_write_state_cb(fh)
@@ -67,7 +67,7 @@ WORD slot;
 		sprintf(path, "game%d.dat", slot);
 	else
 		strcpy(path, "game.dat");
-	fileproc('A', path, 2, save_write_state_cb);
+	fileproc('A', path, FA_UPDATE, save_write_state_cb);
 }
 
 BYTE *game_state_ptr(off)
@@ -149,7 +149,7 @@ WORD off, delta;
  *                                rest down, clear the last one, and fix the six station words at 0x248..0x252 (-1 for the
  *                                deleted record, minus 22 for later ones)                                (Ghidra: crew_delete_record)
  *   C:06F32  bank_apply_interest 12% per 300-day year on the credits (long at 0x1e) for the days since the word at 0x562;
- *                                logged as transaction type 5                                          (bank_apply_interest)
+ *                                logged as transaction TRT_INTEREST                                    (bank_apply_interest)
  *   C:06FC8  bank_log_transaction bank_log_transaction(type, amount): 8-byte records {byte type, word date, long amount} at
  *                                gamestate+0x254, count at 0x29c (max 9: then the log scrolls)          (bank_log_transaction)
  *
@@ -185,7 +185,7 @@ VOID bank_apply_interest()
 		amount *= (LONG) (game_time - bank_date);
 		amount /= 300;
 		if (amount > 0) {
-			bank_log_transaction(5, amount);
+			bank_log_transaction(TRT_INTEREST, amount);
 			game_state_set_word(GS_BANKDATE, game_time);
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + amount);
 		}
@@ -200,7 +200,7 @@ LONG amount;
 
 	if (amount == 0)
 		return;
-	if (type != 5)
+	if (type != TRT_INTEREST)
 		bank_apply_interest();
 	if (bank_count >= 9)
 		memmove_src2dest(gsdata + (GS_TRANS + TR_SIZE), gsdata + GS_TRANS, (NTRANS - 1) * TR_SIZE);

@@ -79,7 +79,7 @@ BYTE *dest;
 	glbdest = dest;
 	strcpy(path, filename);
 	addext(path, "GLB", (BYTE) -1);
-	fileproc(disk, path, 0, glb_read_cb);
+	fileproc(disk, path, FA_READ, glb_read_cb);
 	return (glbsize);
 }
 

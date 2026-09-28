@@ -138,7 +138,7 @@ BYTE docked;
 		p3 = r3;
 		p4 = r4;
 		Trect(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, &r1, &r2, &r3, &r4);
-		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, 2);
+		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, TB_MASKED);
 		Tdraw(AT(71), AT(128), TG_SCREEN, blink ? PORT_LIGHT + 4 : PORT_LIGHT_DIM + 4);
 		Tdraw(AT(72), AT(16), TG_SCREEN, blink ? PORT_LIGHT : PORT_LIGHT_DIM);
 		Tdraw(AT(80), AT(72), TG_SCREEN, blink ? PORT_LIGHT_DIM + 5 : PORT_LIGHT + 5);

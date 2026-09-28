@@ -4,7 +4,7 @@
  * Original: O00.OVL code hunk, O0:0x3FA6..0x4462 (1212 bytes, one function; strings in the data hunk: +s).
  *
  *   O0:3FA6  shipcfg_screen   Buy, Sell (part chooser), Repair (all parts to 100 %), Name (ISS name), Exit; logs the change of the
- *                             balance as a Ship Configuration transaction (bank type 3); returns 8 after Exit
+ *                             balance as a Ship Configuration transaction (TRT_SHIPCONF); returns 8 after Exit
  *                                                                                          (Ghidra: shipcfg_screen)
  * Dialog items / results SCF_*: Buy, Sell, Repair, Name, Exit, the image button (leave).  shipbuying (D:9DE8) is the chooser mode.
  */
@@ -126,6 +126,6 @@ WORD shipcfg_screen()
 		}
 	} while (choice < SCF_EXIT);
 	msgclose();
-	bank_log_transaction(3, game_state_get_long(GS_CREDITS) - credits0);
+	bank_log_transaction(TRT_SHIPCONF, game_state_get_long(GS_CREDITS) - credits0);
 	return choice == SCF_EXIT ? 8 : 0;
 }

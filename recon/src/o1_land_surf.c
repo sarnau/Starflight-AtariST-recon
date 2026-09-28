@@ -54,7 +54,7 @@ BYTE manual;
 		descend(y, x);
 	abort_enable(-1);
 	if (nofuel || bad) {
-		land_crash_message(nofuel ? 1 : 2);
+		land_crash_message(nofuel ? CRASH_NOFUEL : CRASH_GRAVITY);
 		return 0;
 	}
 	return -1;

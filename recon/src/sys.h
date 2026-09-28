@@ -16,8 +16,17 @@ extern WORD stricmp();		/* defined BYTE (ctype.c); its callers use it as a WORD 
 extern VOID doprnt();
 /* fileio.c */
 extern VOID addext(), appendsep();
+/* fopensearch(name, mode, type, resolved): type = where to look after the name as given ("A:" and ...) */
+#define FSRCH_ETC	1		/* ... A:\etc */
+#define FSRCH_BIN	2		/* ... A:\bin (any other type: A: only) */
 /* fileproc.c */
 extern VOID fileproc();
+/* fileproc(disk, name, mode, proc): mode (the names of Omega's fileact.h) */
+#define FA_READ		0		/* Fopen to read */
+#define FA_RECREATE	1		/* Fopen to write (the file must exist), close, Fcreate it afresh */
+#define FA_UPDATE	2		/* Fopen to read and write */
+#define FA_DELETE	3		/* Fopen to read; after proc, Fdelete the file */
+#define FA_CREATE	4		/* Fcreate (no Fopen) */
 /* gemdos.c */
 extern VOID Pterm();
 extern VOID *alloc();

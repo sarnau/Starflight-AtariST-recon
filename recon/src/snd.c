@@ -91,10 +91,10 @@ VOID sndreset()
 	snd_on = -1;
 	snd_mute_all();
 	snd_set_register(0xf8, 0x87);
-	vmode[3] = 0;
-	vmode[2] = 0;
-	vmode[1] = 0;
-	vmode[0] = 0;
+	vmode[3] = VOICE_NORMAL;
+	vmode[2] = VOICE_NORMAL;
+	vmode[1] = VOICE_NORMAL;
+	vmode[0] = VOICE_NORMAL;
 	noisev = -1;
 }
 
@@ -114,7 +114,7 @@ WORD voice, mode;
 {
 	if (voice >= 0 && voice <= 3)
 		vmode[voice] = mode;
-	if (mode == 7)
+	if (mode == VOICE_NOISE)
 		noisev = voice;
 	else if (voice == noisev)
 		noisev = -1;
@@ -175,9 +175,9 @@ WORD chan, note, vol;
 		else if (note)
 			freq = (UWORD) freq >> note;
 	}
-	if (vmode[chan] == 7)
+	if (vmode[chan] == VOICE_NOISE)
 		return;
-	if (vmode[chan] == 4)
+	if (vmode[chan] == VOICE_LOUD)
 		vol = min(127, vol + vol);
 	if (chan == 3) {
 		if (noisev >= 0 && noisev < 3)

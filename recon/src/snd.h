@@ -46,6 +46,17 @@ struct slot {
 
 extern struct slot sndslot[];		/* the five voice slots (sndseq.c) */
 
+/* slot.state: what the voice is doing (sndstep) */
+#define VS_GAP		0		/* the one-tick gap before a repeated note: the note is cut one tick early */
+#define VS_SOUNDING	1		/* a note sounds */
+#define VS_TIED		2		/* a note tied to the next one: the next note is not struck again */
+#define VS_SILENT	3		/* nothing sounds (a rest, a voice mode change, the end of the voice); < VS_SILENT: must be cut */
+
+/* vmode[voice]: a voice's mode, set by the song event 0x81 (snd_set_voice_mode); other values have no effect */
+#define VOICE_NORMAL	0		/* as it is (sndreset) */
+#define VOICE_LOUD	4		/* the note volume doubled, at most 127 (sndnote) */
+#define VOICE_NOISE	7		/* the voice's channel carries voice 3, the noise voice (noisev); its own notes are dropped */
+
 /* the header of the song library file, 10 bytes (sndseq.c) */
 struct songhdr {
 	WORD w[4];

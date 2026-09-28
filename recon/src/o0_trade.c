@@ -62,6 +62,6 @@ WORD trade_starport_screen()
 		} else
 			more = 0;
 	} while (more);
-	bank_log_transaction(4, game_state_get_long(GS_CREDITS) - credits0);
+	bank_log_transaction(TRT_TRADE, game_state_get_long(GS_CREDITS) - credits0);
 	return choice == TRD_OPTIONS ? 0 : 8;
 }

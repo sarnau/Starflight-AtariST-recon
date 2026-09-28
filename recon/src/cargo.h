@@ -56,7 +56,11 @@ extern BYTE cargo_panelist[];	/* D:92AE [pane 0..2] which list the pane shows */
 extern WORD cargo_lastrow;		/* D:92B2 index of the last visible row */
 extern WORD cargo_nrows;		/* D:92B4 */
 extern WORD cargo_ybot;		/* D:92B6 */
-extern BYTE cargo_rowkind[];	/* D:92B8 [pane 0..2] what the pane's current row is: 0 heading, 1 type heading, 2 item, 3 end marker */
+extern BYTE cargo_rowkind[];	/* D:92B8 [pane 0..2] what the pane's current row is (ROW_*) */
+#define ROW_HEADING	0		/* the inventory heading (only in the modes CA_ANALYZE and up) */
+#define ROW_TYPE	1		/* a record type heading */
+#define ROW_ITEM	2		/* an item row */
+#define ROW_END		3		/* the "[End of Inventory]" marker */
 extern BYTE cargo_show[][10];	/* D:101A [mode][record type] type is listed in this mode */
 extern WORD cargo_hilrow;	/* D:105A row of the highlighted item (0 = none) */
 extern WORD cargo_scroll;	/* D:1058 index of the first visible row */

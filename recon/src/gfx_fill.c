@@ -36,7 +36,7 @@ register WORD *right;
 register WORD y;
 WORD color;
 {
-	if (mode == 0) {
+	if (mode == FS_ALIGNED) {
 		while (i <= end) {
 			if (y >= cliptop) {
 				if (y < clipbot) {
@@ -56,7 +56,7 @@ WORD color;
 				}
 			}
 		}
-	} else if (mode == -1) {
+	} else if (mode == FS_LEFT_OFF) {
 		while (i <= end) {
 			if (y >= cliptop) {
 				if (y < clipbot) {

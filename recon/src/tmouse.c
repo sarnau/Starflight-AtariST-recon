@@ -40,7 +40,7 @@ WORD tile;
 	memmove_src2dest(p, tmmask, n);
 	p += size;
 	for (i = 0; i < numplan(); i++) {
-		if (i == 0 || !(hdr.th_type & 0x80))
+		if (i == 0 || !(hdr.th_type & TT_ONEPLANE))
 			memmove_src2dest(p, tmplane[i], n);
 		else
 			memset(tmplane[i], n, 0);
@@ -61,7 +61,7 @@ BYTE mode;
 
 	if (!(p = Tlocate(group, tile, &hdr)))
 		return;
-	if ((hdr.th_type & 15) != 10) {
+	if ((hdr.th_type & TT_KIND) != 10) {
 		Error("Invalid TPallette call %d %d", group, tile);
 		return;
 	}

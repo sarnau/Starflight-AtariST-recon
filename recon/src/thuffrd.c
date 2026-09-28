@@ -36,20 +36,20 @@ WORD group;
 		if (!(data = Tlocate(group, i, &hdr)))
 			return;
 		rows = hdr.th_rows;
-		switch (hdr.th_type & 15) {
-		case 2:
-		case 3:
+		switch (hdr.th_type & TT_KIND) {
+		case TT_MASKED:
+		case TT_MASKED_B:
 			p = data;
 			data += rows * hdr.th_width;
 			Tconv(data, p, rows * hdr.th_width);
 			break;
-		case 15:
+		case TT_SPLIT:
 			p = data;
 			n = hdr.th_width * (rows - splitrows);
 			data += n;
 			Tconv(data, p, n);
 			break;
-		case 14:
+		case TT_TALL:
 			p = data;
 			n = hdr.th_width * (rows - 36);
 			data += n;

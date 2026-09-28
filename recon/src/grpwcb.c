@@ -7,7 +7,7 @@
  *   C:14D70  grpwcb   fileproc write callback: copies slot wrslot out of FAR memory through a 512-byte buffer and
  *                     Fwrites it; 0 on a short write, else -1                          (Ghidra: mem_grp_write_cb)
  *   C:14E1A  grpwrit  check the group number (0..15) and that it is loaded, point wrslot at its slot and hand grpwcb to
- *                     fileproc in mode 1 (create).  No caller in the game (dead).       (mem_grp_save)
+ *                     fileproc in mode FA_RECREATE (open, then create afresh).  No caller in the game (dead).       (mem_grp_save)
  *
  * wrslot is D:96FC (mem.c owns D:95B2..96FA).  The two strings repeat group_get_ptr's; Aztec does not pool literals.
  */
@@ -52,5 +52,5 @@ BYTE grp;
 	if (grpslot[grp] < 0)
 		Error("Refrencing a non-loaded group (%d)", grp);
 	wrslot = grpslot[grp];
-	fileproc(disk, name, 1, grpwcb);
+	fileproc(disk, name, FA_RECREATE, grpwcb);
 }

@@ -36,8 +36,8 @@ WORD bank_screen()
 	fillrec(AT_MID(-30), AT_MID(-24), AT_MID(-29), AT_MID(20), CLR_BLACK);
 	prntat(AT_MID(-34), AT_MID(52), TX_INVERSE, "Amt.");
 	fillrec(AT_MID(-30), AT_MID(52), AT_MID(-29), AT_MID(68), CLR_BLACK);
-	for (off = 0, i = 0; i < gs_ntrans; i++, off += 8) {
-		amt = game_state_get_long(off + GS_TRANS + 4);
+	for (off = 0, i = 0; i < gs_ntrans; i++, off += TR_SIZE) {
+		amt = game_state_get_long(off + GS_TRANS + TR_AMOUNT);
 		if (amt < 0) {
 			sign = '-';
 			amt = -amt;

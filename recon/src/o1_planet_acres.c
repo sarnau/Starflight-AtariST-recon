@@ -30,7 +30,7 @@ WORD acresready()
 
 VOID acresinit()
 {
-	viewmode = 0;
+	viewmode = VM_NEAR;
 	marker_hidden = 0;
 	scalexy(cellsize[viewmode][0] + CO_HALF, cellsize[viewmode][1] + CO_HALF, &contour_h, &contour_w);
 	contour_h /= 4;

@@ -224,7 +224,7 @@ BYTE *name;
 WORD group;
 {
 	if (!grpresrv(name, group))
-		fileproc(disk, name, 0, grpappf);
+		fileproc(disk, name, FA_READ, grpappf);
 }
 
 VOID *group_get_ptr(group)

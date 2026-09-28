@@ -113,7 +113,7 @@ LONG now;
  * { WORD tempo (bpm * 128); BYTE vol; UBYTE nvoice; WORD voiceoff[5]; } (14 bytes) followed by the voices' event streams, two bytes per event
  * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
  * A voice slot (14 bytes): due time (200 Hz count; 0 = free), event pointer, rate (note-length units per tick), frac,
- * volume, state (0 the one-tick gap before a repeated note, 1 sounding, 2 tied, 3 silent).
+ * volume, state (VS_GAP the one-tick gap before a repeated note, VS_SOUNDING, VS_TIED, VS_SILENT; snd.h).
  * sndstep is guarded by the byte counter D:2AD2 against reentrancy.  The slot array and cursong/clickon/idleptr are used by
  * sndseq.c and defined here.
  */
@@ -190,7 +190,7 @@ BYTE *name;
 
 	strcpy(path, name);
 	addext(path, "slb", -1);
-	fileproc(disk, path, 0, mlibread);
+	fileproc(disk, path, FA_READ, mlibread);
 	idleptr = (LONG (*)()) sndstep;
 }
 
@@ -221,7 +221,7 @@ LONG when;
 		when = rhz200();
 	for (i = 0; i < p->nvoice; i++) {
 		sndslot[i].vol = p->vol;
-		sndslot[i].state = 3;
+		sndslot[i].state = VS_SILENT;
 		sndslot[i].rate = rate;
 		sndslot[i].ptr = q + p->voiceoff[i];
 		sndslot[i].frac = 0;
@@ -257,19 +257,19 @@ LONG now;
 	done = 0;
 	for (v = 0, s = sndslot; v < 5; v++, s++) {
 		if (s->when && s->when <= now) {
-			if (s->state == 0) {
+			if (s->state == VS_GAP) {
 				if (clickon)
 					sndnote(v, 0, -1);
-				s->state = 3;
+				s->state = VS_SILENT;
 				s->when++;
 			} else {
 				ev = s->ptr;
 				while (ev[0] > 0x80 && ev[0] != 0xff) {
 					switch (ev[0]) {
 					case 0x81:
-						if (clickon && s->state < 3)
+						if (clickon && s->state < VS_SILENT)
 							sndnote(v, 0, -1);
-						s->state = 3;
+						s->state = VS_SILENT;
 						snd_set_voice_mode(v, ev[1]);
 						break;
 					case 0x84:
@@ -287,29 +287,29 @@ LONG now;
 						s->frac -= s->rate;
 					}
 					if (ev[0] == 0x80) {
-						if (clickon && s->state < 3)
+						if (clickon && s->state < VS_SILENT)
 							sndnote(v, 0, -1);
-						s->state = 3;
+						s->state = VS_SILENT;
 					} else {
-						if (s->state != 2 && clickon) {
-							if (s->state < 3)
+						if (s->state != VS_TIED && clickon) {
+							if (s->state < VS_SILENT)
 								sndnote(v, 0, -1);
 							sndnote(v, ev[0], s->vol);
 						}
 						if (ev[1] & 0x40)
-							s->state = 2;
+							s->state = VS_TIED;
 						else if (*s->ptr == s->ptr[2]) {
 							s->when--;
-							s->state = 0;
+							s->state = VS_GAP;
 						} else
-							s->state = 1;
+							s->state = VS_SOUNDING;
 					}
 					s->ptr += 2;
 				} else {
 					s->when = 0;
-					if (clickon && s->state < 3)
+					if (clickon && s->state < VS_SILENT)
 						sndnote(v, 0, -1);
-					s->state = 3;
+					s->state = VS_SILENT;
 					done = -1;
 				}
 			}

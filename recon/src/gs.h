@@ -156,7 +156,13 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 
 /* a bank ledger entry (TR_SIZE bytes) */
 #define TR_SIZE		8
-#define TR_TYPE		0		/* BYTE kind */
+#define TR_TYPE		0		/* BYTE kind (TRT_*): the index into banktype[], the Bank screen's names (o0_bank.c) */
+#define TRT_PERSONNEL	1		/* "Personnel": the Personnel office (crew training) */
+#define TRT_PURCHASE	2		/* "Game Purchase": the -200 of a new game */
+#define TRT_SHIPCONF	3		/* "Ship Configuration": buying, selling and repairing ship parts */
+#define TRT_TRADE	4		/* "Trade Depot": buying and selling cargo */
+#define TRT_INTEREST	5		/* "Interest": bank_apply_interest */
+#define TRT_OPERATIONS	6		/* "Operations": the Operations report, planet log rewards and fines, the distress-call towing fee */
 #define TR_DATE		2		/* WORD day */
 #define TR_AMOUNT	4		/* LONG amount */
 

@@ -5,7 +5,7 @@
  * ("A:", "\etc", "\bin") sits after fopensearch.  `fs_sep` (D:37F4, initialised '\\') is this file's data: which separator this
  * TOS answers with; fsdrive.c sets it, appendsep() writes it.
  *
- *   C:1B2B6  fopensearch  try name, then A: / \etc / \bin by type   (Ghidra: file_open_search)
+ *   C:1B2B6  fopensearch  try name, then A: / \etc / \bin by type (FSRCH_*)  (Ghidra: file_open_search)
  *   C:1B3F2  Fsize        file length via Fseek(0,end) and back     (file_size)
  *   C:1B440  addext       append ".ext" if none (or forced)         (file_addext)
  *   C:1B4C6  appendsep    add a path separator if missing           (file_append_sep)
@@ -37,10 +37,10 @@ BYTE *resolved;
 	for (q = paths; *q; q++)
 		if (*q == ';')
 			*q = '\0';
-	if (type == 1) {
+	if (type == FSRCH_ETC) {
 		strcpy(++q, "\\etc");
 		q += 4;
-	} else if (type == 2) {
+	} else if (type == FSRCH_BIN) {
 		strcpy(++q, "\\bin");
 		q += 4;
 	}

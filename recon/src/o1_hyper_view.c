@@ -402,7 +402,7 @@ WORD r0, c0, r1, c1, oy, ox;
 			continue;
 		if (q->st_x > c1)
 			continue;
-		Tblit(oy + AT(-8) - (q->st_y - r0) * 28, (q->st_x - c0) * 28 + ox + AT(18), TG_MAP, hy_blink + STARS_BLINK, 2);
+		Tblit(oy + AT(-8) - (q->st_y - r0) * 28, (q->st_x - c0) * 28 + ox + AT(18), TG_MAP, hy_blink + STARS_BLINK, TB_MASKED);
 	}
 	Tnoclip();
 }

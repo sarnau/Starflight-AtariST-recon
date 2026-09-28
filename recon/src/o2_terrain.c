@@ -245,7 +245,7 @@ VOID tv_autopickup_toggle()
  * o2_terr_cell: the terrain view of the Terrain Vehicle: terrain classes of a cell and view <-> map <-> pixel conversions.
  *
  * Original: O02.OVL code, O2:0xCEB8..0xD1EE (822 bytes, no strings).  The view shows a window of viewdim[viewmode] cells centred on the
- * TV position (tv_y, tv_x); viewmode 0..2 = zoom levels (15x9, 30x18, 60x36 cells of 4x8, 2x4, 1x2 pixels, cellsize[]).  The map is
+ * TV position (tv_y, tv_x); viewmode VM_NEAR / VM_MID / VM_FAR = zoom levels 0..2 (15x9, 30x18, 60x36 cells of 4x8, 2x4, 1x2 pixels, cellsize[]).  The map is
  * 1152 columns wide and wraps horizontally (rows are the latitude, columns the longitude).  Module data (initialised): viewdim D:911A, cellsize D:9120, acrewin D:9126 (the origins of the terrain
  * windows of the eight acre-cache slots, 0x7FFF = empty; slot 0 is the loaded view, the O2 code reads only that one).  The
  * initialised globals of the whole vehicle file (C6AC..F92A: injured D:910A, terrain_cost D:9118, viewdim ... box_x D:914A) are one run
@@ -371,10 +371,10 @@ WORD *py, *px;
  *   O2:0D1EE  planet_move_center     tv_y += dy, tv_x += dx (the column wraps); -1 while the row is on the map    (Ghidra: planet_move_center)
  *   O2:0D236  tv_draw_coordinates    ENTRY: "%2d%c x %3d%c" latitude / longitude of a map cell, scrambled without navigation
  *                                                                                                           (tv_draw_coordinates)
- *   O2:0D354  tv_draw_center_marker  ENTRY: the TV icon (26, in the vehicle; 30 on foot) at the centre of the view      (tv_draw_center_marker)
+ *   O2:0D354  tv_draw_center_marker  ENTRY: the TV icon (IC_TV_CREW in the vehicle, IC_CREW on foot) at the view centre (tv_draw_center_marker)
  *   O2:0D418  tv_get_view_origin_px  ENTRY: pixel position of the centre cell                                  (tv_get_view_origin_px)
- *   O2:0D4AC  tv_set_view_mode_clamped ENTRY: viewmode = v clamped to 0..2                                    (tv_set_view_mode_clamped)
- *   O2:0D4D2  tv_change_zoom         ENTRY: -2 zoom in / -1 zoom out (viewmode + 1: smaller cells) / 0..2 absolute; redraws the view when it changed  (tv_change_zoom)
+ *   O2:0D4AC  tv_set_view_mode_clamped ENTRY: viewmode = v clamped to VM_NEAR..VM_FAR                                    (tv_set_view_mode_clamped)
+ *   O2:0D4D2  tv_change_zoom         ENTRY: VM_ZOOM_IN (-2) / VM_ZOOM_OUT (-1, viewmode + 1: smaller cells) / VM_NEAR..VM_FAR absolute; redraws the view when it changed  (tv_change_zoom)
  *   O2:0D57E  tv_set_view_mode       ENTRY                                                                    (tv_set_view_mode)
  *   O2:0D58C  tv_set_marker_hidden   ENTRY                                                                    (tv_set_marker_hidden)
  *   O2:0D59A  tv_get_view_mode       ENTRY                                                                    (tv_get_view_mode)
@@ -418,11 +418,11 @@ VOID tv_draw_center_marker()
 	WORD y;
 
 	y = (viewdim[viewmode][0] / 2 + 1) * cellsize[viewmode][0] + AT(6);
-	if (viewmode == 2)
+	if (viewmode == VM_FAR)
 		y++;
 	setshow(0);
 	Tdraw(y, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + AT(4), TG_MAP,
-	    (tv_crew_in_vehicle() ? IC_TV_CREW : IC_CREW) + (viewmode == 0 ? 0 : IC_SMALL));
+	    (tv_crew_in_vehicle() ? IC_TV_CREW : IC_CREW) + (viewmode == VM_NEAR ? 0 : IC_SMALL));
 	setshow(-1);
 }
 
@@ -436,7 +436,7 @@ WORD *oy, *ox;
 VOID tv_set_view_mode_clamped(v)
 WORD v;
 {
-	viewmode = v <= 0 ? 0 : (v >= 2 ? 2 : v);
+	viewmode = v <= VM_NEAR ? VM_NEAR : (v >= VM_FAR ? VM_FAR : v);
 }
 
 BYTE tv_change_zoom(arg)
@@ -446,19 +446,19 @@ WORD arg;
 
 	old = viewmode;
 	switch (arg) {
-	case 0:
-	case 1:
-	case 2:
+	case VM_NEAR:
+	case VM_MID:
+	case VM_FAR:
 		viewmode = arg;
 		break;
-	case -1:
+	case VM_ZOOM_OUT:
 		viewmode++;
 		break;
-	case -2:
+	case VM_ZOOM_IN:
 		viewmode--;
 		break;
 	}
-	viewmode = viewmode <= 0 ? 0 : (viewmode >= 2 ? 2 : viewmode);
+	viewmode = viewmode <= VM_NEAR ? VM_NEAR : (viewmode >= VM_FAR ? VM_FAR : viewmode);
 	if (viewmode != old) {
 		if (scrback()) {
 			setshow(0);
@@ -490,7 +490,7 @@ WORD tv_get_view_mode()
 }
 
 /*
- * o2_terr_contour: drawing the terrain view (zoom level 0): cell colours, elevation contour lines and block borders.
+ * o2_terr_contour: drawing the terrain view (zoom level 0, VM_NEAR): cell colours, elevation contour lines and block borders.
  *
  * Original: O02.OVL code, O2:0xD5A8..0xDE84 (2268 bytes, no strings).  The terrain window is a byte array with 48 bytes per
  * row; a cell's elevation byte is turned into a level 0..7 (planet_elev_to_level) and each level has a palette colour
@@ -500,7 +500,7 @@ WORD tv_get_view_mode()
  *   O2:0D5A8  gfx_draw_contour_segment  fill a thin rectangle on one edge of a cell (dir bit 1 / 0 = far side)     (Ghidra: gfx_draw_contour_segment)
  *   O2:0D658  planet_edge_mask          which edges of a 2x2 block carry a contour (1 2 4 8, diagonals 6 and 9)     (planet_edge_mask)
  *   O2:0D6F8  gfx_draw_contour_edges    the segments for the mask bits of a 2x2 block                           (gfx_draw_contour_edges)
- *   O2:0D78A  planet_contour_horizontal contours along one row of the window (zoom level 0 only)               (planet_contour_horizontal)
+ *   O2:0D78A  planet_contour_horizontal contours along one row of the window (VM_NEAR only)               (planet_contour_horizontal)
  *   O2:0D8F4  planet_contour_vertical   contours along one column                                            (planet_contour_vertical)
  *   O2:0DA42  planet_contour_block      contours of the whole window                                          (planet_contour_block)
  *   O2:0DB52  planet_draw_block_borders borders of one cell against its four neighbours                       (planet_draw_block_borders)
@@ -589,7 +589,7 @@ UBYTE *p;
 
 	if (viewmode)
 		return;
-	n = viewdim[0][1];
+	n = viewdim[VM_NEAR][1];
 	p -= 0x30;
 	p2 = p + 0x30;
 	p3 = p2 + 0x30;
@@ -632,7 +632,7 @@ UBYTE *p;
 
 	if (viewmode)
 		return;
-	n = viewdim[0][0];
+	n = viewdim[VM_NEAR][0];
 	p--;
 	a = elev_level(p[0]);
 	b = elev_level(p[1]);
@@ -671,8 +671,8 @@ UBYTE *p;
 
 	if (viewmode)
 		return;
-	ny = viewdim[0][0];
-	nx = viewdim[0][1];
+	ny = viewdim[VM_NEAR][0];
+	nx = viewdim[VM_NEAR][1];
 	for (i = 1; i < ny; i++) {
 		q1 = p;
 		q2 = q1 + 0x30;
@@ -717,13 +717,13 @@ UBYTE *p;
 	se = -9;
 	cur = elev_level(*p);
 	hasu = y != 0;
-	hasd = viewdim[0][0] != y;
+	hasd = viewdim[VM_NEAR][0] != y;
 	if (x) {
 		l = elev_level(p[-1]);
 		if (hasu)
 			nw = elev_level(p[-0x31]);
 	}
-	if (viewdim[0][1] - 1 != x) {
+	if (viewdim[VM_NEAR][1] - 1 != x) {
 		r = elev_level(p[1]);
 		if (hasd)
 			se = elev_level(p[0x31]);
@@ -937,7 +937,7 @@ BYTE f;
  *   O2:0E66A  planet_draw_row_cells         one row of view cells                                      (planet_draw_row_cells)
  *   O2:0E6C2  planet_redraw_horizontal_edge redraw the strip above / below the scroll                  (planet_redraw_horizontal_edge)
  *   O2:0E7E4  gfx_clear_view_rect           scrscroll the view rectangle to background               (gfx_clear_view_rect)
- *   O2:0E848  planet_redraw_after_scroll    redraw the exposed strips after a scroll by (dx, dy) (not at zoom level 2)  (planet_redraw_after_scroll)
+ *   O2:0E848  planet_redraw_after_scroll    redraw the exposed strips after a scroll by (dx, dy) (not at VM_FAR)  (planet_redraw_after_scroll)
  *   O2:0E996  planet_draw_cells_span        draw a span of view cells from the terrain bytes            (planet_draw_cells_span)
  */
 extern VOID planet_scanning_msg(), planet_load_diagonal(), planet_load_vertical(), planet_load_horizontal();
@@ -1003,7 +1003,7 @@ WORD *pw, *ph, *ny, *nx;
 		*ny = 2;
 	if (*pw < viewdim[viewmode][1])
 		*nx = 2;
-	if (viewmode == 2) {
+	if (viewmode == VM_FAR) {
 		if (*ph <= 13)
 			*ny = 3;
 		if (*pw <= 13)
@@ -1110,7 +1110,7 @@ WORD dy, dx;
 	WORD b;
 	UBYTE *p;
 
-	if (viewmode == 2)
+	if (viewmode == VM_FAR)
 		return;
 	gfx_clear_view_rect(dy, dx);
 	ny = viewdim[viewmode][0];
@@ -1157,10 +1157,10 @@ WORD y0, x0;
  *
  * Original: O02.OVL code, O2:0xEA22..0xF08C (1642 bytes, no strings).  The view is drawn in pieces that follow the window's 0x30 x 0x18
  * acre blocks (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per direction, ny / nx);
- * zoom level 2 (whole map overview) uses redraw_blocks_a, levels 0 and 1 draw every cell, then the objects with redraw_blocks_b.
+ * zoom level 2 (VM_FAR, the widest view) uses redraw_blocks_a, VM_NEAR and VM_MID draw every cell, then the objects with redraw_blocks_b.
  *
  *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)  (Ghidra: planet_redraw_block_at)
- *   O2:0EB5C  planet_redraw_blocks_a     up to 3 x 3 pieces (zoom level 2)                                       (planet_redraw_blocks_a)
+ *   O2:0EB5C  planet_redraw_blocks_a     up to 3 x 3 pieces (VM_FAR)                                       (planet_redraw_blocks_a)
  *   O2:0ED1E  planet_redraw_blocks_b     the objects of up to 2 x 2 pieces                                       (planet_redraw_blocks_b)
  *   O2:0EEFC  planet_redraw_all_cells    every cell of the view, then the contours                               (planet_redraw_all_cells)
  *   O2:0EFB6  planet_redraw_view         ENTRY: full redraw of the terrain view                                  (planet_redraw_view)
@@ -1284,7 +1284,7 @@ VOID planet_redraw_view()
 	cx = tv_x - viewdim[viewmode][1] / 2;
 	planet_calc_visible_blocks(cy, cx, &pw, &ph, &ny, &nx);
 	setshow(0);
-	if (viewmode != 2) {
+	if (viewmode != VM_FAR) {
 		planet_redraw_all_cells(cy, cx);
 		planet_redraw_blocks_b(cy, cx, pw, ph, ny, nx);
 	} else
@@ -1376,7 +1376,7 @@ WORD cmd;
 	WORD dy;
 	WORD dx;
 
-	if (viewmode == 2)
+	if (viewmode == VM_FAR)
 		return 0;
 	if (!planet_dir_to_delta(cmd, &dy, &dx))
 		return 0;
@@ -1404,13 +1404,13 @@ WORD cmd;
 /*
  * o2_terr_mark: markers on the terrain view: redraw of one cell with the vehicle / ship marks, object marker, cursor box.
  *
- * Original: O02.OVL code, O2:0xF316..0xF92C (1558 bytes, no strings).  D:A17C marker_color alternates between 3 and 4;
+ * Original: O02.OVL code, O2:0xF316..0xF92C (1558 bytes, no strings).  D:A17C marker_color alternates between CLR_ORANGE and CLR_YELLOW;
  * D:9148 / 914A box_y / box_x (defined in o2_terr_cell) are the view cell of the cursor box drawn last (-1 = none).
  *
  *   O2:0F316  planet_redraw_cell_at     ENTRY: redraw the view cell that shows map cell (y, x) with the TV / ship marks and the cursor box   (Ghidra: planet_redraw_cell_at)
  *   O2:0F492  planet_redraw_view_cell   redraw a given view cell (map cell my, mx) with the marks                                   (planet_redraw_view_cell)
- *   O2:0F54C  tv_toggle_marker_color    marker_color 3 <-> 4                                                                        (tv_toggle_marker_color)
- *   O2:0F56A  tv_draw_object_marker     the object icon at a map cell (zoom 0/1) or a 2x2 dot in marker_color                        (tv_draw_object_marker)
+ *   O2:0F54C  tv_toggle_marker_color    marker_color CLR_ORANGE <-> CLR_YELLOW                                                                        (tv_toggle_marker_color)
+ *   O2:0F56A  tv_draw_object_marker     the object icon at a map cell (VM_NEAR / VM_MID) or a 2x2 dot in marker_color                        (tv_draw_object_marker)
  *   O2:0F650  planet_view_cell_to_pixel ENTRY: view cell (in / out) -> pixel of its centre                                           (planet_view_cell_to_pixel)
  *   O2:0F6E6  gfx_draw_cursor_box       four corner ticks (colour 0x86) around a view cell                                            (gfx_draw_cursor_box)
  *   O2:0F868  tv_update_cursor_box      ENTRY: erase the old box and draw the new one at the pixel (args -1: erase only, -2: redraw)   (tv_update_cursor_box)
@@ -1447,7 +1447,7 @@ WORD y, x;
 		if (shipmx == x && shipmy == y) {
 			h = cellsize[viewmode][0];
 			w = cellsize[viewmode][1];
-			gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, 25);
+			gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, IC_TV);
 		}
 		scrflip();
 		if (tv_is_targeting_mode()) {
@@ -1480,13 +1480,13 @@ WORD vy, vx;
 	if (tv_x == mx && tv_y == my)
 		tv_draw_center_marker();
 	if (shipmx == mx && shipmy == my)
-		gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, 25);
+		gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, IC_TV);
 	scrflip();
 }
 
 VOID tv_toggle_marker_color()
 {
-	if (marker_color == 3)
+	if (marker_color == CLR_ORANGE)
 		marker_color = CLR_YELLOW;
 	else
 		marker_color = CLR_ORANGE;
@@ -1504,7 +1504,7 @@ WORD my, mx;
 	planet_map_to_view(my, mx, &vy, &vx);
 	h = cellsize[viewmode][0];
 	w = cellsize[viewmode][1];
-	if (viewmode <= 1)
+	if (viewmode <= VM_MID)
 		gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, icon);
 	else {
 		scalexy(vy * h + h + AT(6), vx * w + AT(4), &vy, &vx);

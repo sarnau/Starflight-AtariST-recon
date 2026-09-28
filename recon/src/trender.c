@@ -46,20 +46,20 @@ UBYTE type;
 	if (y >= clipbot || y + rows <= cliptop || x >= cliprgt ||
 	    x + (width << pixshft()) <= cliplft)
 		return;
-	planes = (type & 0x80) ? 1 : numplan();
-	type &= 15;
-	if (type == 14) {
+	planes = (type & TT_ONEPLANE) ? 1 : numplan();
+	type &= TT_KIND;
+	if (type == TT_TALL) {
 		if (rows > 36)
-			Trender(data, rows - 36, width, y, x, 130);
-		Trender(data + 2 * width * (rows - 36), 36, width, y + rows - 36, x, 128);
+			Trender(data, rows - 36, width, y, x, TT_ONEPLANE | TT_MASKED);
+		Trender(data + 2 * width * (rows - 36), 36, width, y + rows - 36, x, TT_ONEPLANE | TT_PLAIN);
 		return;
 	}
-	if (type == 15) {
+	if (type == TT_SPLIT) {
 		top = splitrows;
 		switch (planes) {
 		case 1:
 			size = 2 * width * (rows - top);
-			i = 0x80;
+			i = TT_ONEPLANE;
 			break;
 		case 4:
 			i = 0;
@@ -67,7 +67,7 @@ UBYTE type;
 			break;
 		}
 		if (rows > top)
-			Trender(data, rows - top, width, y, x, i + 2);
+			Trender(data, rows - top, width, y, x, i + TT_MASKED);
 		Trender(data + size, top, width, y + rows - top, x, i);
 		return;
 	}
@@ -89,7 +89,7 @@ UBYTE type;
 	y += top;
 	x = max(x, cliplft);
 	rows -= top;
-	if (type == 7) {
+	if (type == TT_PACKED) {
 		rle = Tdim(data, &hdr, &size);
 		data = rle + hdr;
 		if (scrback())
@@ -104,7 +104,7 @@ UBYTE type;
 			moudraw();
 		return;
 	}
-	if (type == 5) {
+	if (type == TT_RLE) {
 		Trle(y, x, rows, width, planes, top, skipl, skipr, data);
 		return;
 	}

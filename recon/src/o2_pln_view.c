@@ -14,6 +14,7 @@
 #include "gfx.h"
 #include "tv.h"
 #include "items.h"
+#include "planet.h"
 
 extern WORD nbacre0;
 
@@ -104,7 +105,7 @@ VOID tv_flash_item_markers()
 					}
 				}
 				if (o->ao_type == OBJ_ARTIFACT) {
-					if (phase <= 1) {
+					if (phase <= VM_MID) {
 						cy = o->ao_y + ro;
 						cx = o->ao_x + co;
 						if (!planet_cell_out_of_view(cy, cx)) {

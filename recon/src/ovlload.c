@@ -50,7 +50,7 @@ LONG n;
 		n >>= 3;
 		ovbuf = hunktab[n + 3];
 		sprintf(name, "O%02d.OVL", (WORD) n);
-		fileproc(n ? 'B' : 'A', name, 0, ovl_read_cb);
+		fileproc(n ? 'B' : 'A', name, FA_READ, ovl_read_cb);
 	} else {
 		if (Fseek((WORD) fh, filepos + 12, 0) < 0)
 			return 0;

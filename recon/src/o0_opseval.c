@@ -179,7 +179,7 @@ VOID ops_evaluations_report()
 	}
 	if (pages)
 		ops_pop_message_window();
-	bank_log_transaction(6, game_state_get_long(GS_CREDITS) - credits0);
+	bank_log_transaction(TRT_OPERATIONS, game_state_get_long(GS_CREDITS) - credits0);
 	if (warnednow)
 		gs_warned = 1;
 	sndstop();

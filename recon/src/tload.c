@@ -30,7 +30,7 @@ BYTE group;
 	addext(path, "TLB", (BYTE) -1);
 	if (!grpresrv(path, group)) {
 		tcurgrp = group;
-		fileproc(disk, path, 0, Tlbread);
+		fileproc(disk, path, FA_READ, Tlbread);
 		Tconvgrp(group);
 	} else {
 		memmove_src2dest(group_get_ptr(group), sizes, sizeof(sizes));

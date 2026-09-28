@@ -2248,17 +2248,17 @@ BYTE from_planet;
 		    DI_TEXT, AT_MID(21), AT(20), game_state_ptr(GS_SHIPNAME), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_BUTTON, AT_MID(24), AT(4), 0L, DA_IMG, 0x34, DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
 		    0);
-		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x101, DA_CURSOR, 6, DS_HIDDEN,
-		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x102, DA_CURSOR, 7, DS_HIDDEN,
-		    DI_AREA, AT(42), AT(50), 0x18, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x103, DA_CURSOR, 8, DS_HIDDEN,
+		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP9, DA_CURSOR, 6, DS_HIDDEN,
+		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7, DS_HIDDEN,
+		    DI_AREA, AT(42), AT(50), 0x18, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP3, DA_CURSOR, 8, DS_HIDDEN,
 		    0);
-		dlgadd(DI_AREA, AT(42), AT(32), 0x18, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x104, DA_CURSOR, 9, DS_HIDDEN,
-		    DI_AREA, AT(42), AT(4), 0x18, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x105, DA_CURSOR, 10, DS_HIDDEN,
+		dlgadd(DI_AREA, AT(42), AT(32), 0x18, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, K_DOWN, DA_CURSOR, 9, DS_HIDDEN,
+		    DI_AREA, AT(42), AT(4), 0x18, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP1, DA_CURSOR, 10, DS_HIDDEN,
 		    0);
-		dlgadd(DI_AREA, AT(28), AT(4), 0xe, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x106, DA_CURSOR, 11, DS_HIDDEN,
-		    DI_AREA, AT(6), AT(4), 0x16, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x107, DA_CURSOR, 12, DS_HIDDEN,
-		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, 0x108, DA_CURSOR, 13, DS_HIDDEN,
-		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, bridge_pad_center, DA_KEY, 0x100, DA_CURSOR, 5, DS_HIDDEN,
+		dlgadd(DI_AREA, AT(28), AT(4), 0xe, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, K_LEFT, DA_CURSOR, 11, DS_HIDDEN,
+		    DI_AREA, AT(6), AT(4), 0x16, 0x1c, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP7, DA_CURSOR, 12, DS_HIDDEN,
+		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, 13, DS_HIDDEN,
+		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, 5, DS_HIDDEN,
 		    0);
 		dlgadd(DI_CHECK, AT(57), AT_MID(-4), 0L, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, 9, 0);
 		if (cruise_on)

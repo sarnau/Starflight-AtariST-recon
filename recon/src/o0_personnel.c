@@ -47,8 +47,8 @@ WORD personnel_screen()
 		    DI_BUTTON, AT_FAR(-9), AT_MID(8), "Delete", DA_KEY, 'd', DS_CLOSE,
 		    DI_BUTTON, AT_FAR(-9), AT_MID(48), "Exit", DA_KEY, 'e', DS_CLOSE,
 		    0);
-		dlgadd(DI_AREA, AT_MID(-36), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, 0x102, DA_KEY2, 'n',
-		    DI_AREA, AT_MID(-36), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, 0x106, DA_KEY2, 'p',
+		dlgadd(DI_AREA, AT_MID(-36), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, K_RIGHT, DA_KEY2, 'n',
+		    DI_AREA, AT_MID(-36), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, K_LEFT, DA_KEY2, 'p',
 		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (gsdata[GS_CREW + 24 * CR_SIZE])
@@ -113,8 +113,8 @@ WORD personnel_screen()
 			    DI_BUTTON, AT_FAR(-9), AT_MID(-20), "Once", DA_KEY, 'o', DA_CALL, pers_train_once,
 			    DI_BUTTON, AT_FAR(-9), AT_MID(12), "Fully", DA_KEY, 'f', DA_CALL, pers_train_fully,
 			    0);
-			dlgadd(DI_AREA, AT_MID(-36), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_train, DA_KEY, 0x102, DA_KEY2, 'n',
-			    DI_AREA, AT_MID(-36), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_train, DA_KEY, 0x106, DA_KEY2, 'p',
+			dlgadd(DI_AREA, AT_MID(-36), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_train, DA_KEY, K_RIGHT, DA_KEY2, 'n',
+			    DI_AREA, AT_MID(-36), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_train, DA_KEY, K_LEFT, DA_KEY2, 'p',
 			    0);
 			pers_update_train_buttons();
 			if (dlgrun(0L, 0L) == 7)

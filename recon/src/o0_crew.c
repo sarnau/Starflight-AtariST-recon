@@ -86,8 +86,8 @@ WORD crew_assignment_screen()
 		    0);
 		dlgadd(DI_BUTTON, AT_FAR(-9), AT_MID(-68), "Assign", DA_CALL, crew_assign_selected, DA_KEY, '@', DA_KEY2, 'a',
 		    DI_BUTTON, AT_FAR(-9), AT_MID(44), "Quit", DA_KEY, 'q', DS_CLOSE,
-		    DI_AREA, AT_MID(2), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, 0x102,
-		    DI_AREA, AT_MID(2), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, 0x106,
+		    DI_AREA, AT_MID(2), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, K_RIGHT,
+		    DI_AREA, AT_MID(2), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, K_LEFT,
 		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
 		    0);
 		crew_show_assignments();

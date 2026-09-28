@@ -9,8 +9,8 @@
  */
 #include "sf.h"
 #include "sys.h"
+#include "txt.h"
 
-#define K_SPECIAL	0x100
 #define DK_ANY		'*'
 #define DK_ESC		'#'
 #define DK_RETURN	'@'

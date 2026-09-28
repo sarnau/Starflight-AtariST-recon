@@ -90,7 +90,7 @@ WORD key, y, x;
 	oldcol = padcol;
 	if (key) {
 		switch (key) {
-		case 0x108:
+		case K_UP:
 			if (padline == 0) {
 				bonk();
 				break;
@@ -103,7 +103,7 @@ WORD key, y, x;
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
-		case 0x104:
+		case K_DOWN:
 			if (padline >= 0x1b) {
 				bonk();
 				break;
@@ -117,7 +117,7 @@ WORD key, y, x;
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
 		case 8:
-		case 0x106:
+		case K_LEFT:
 			if (padcol == 0 && padline == 0) {
 				bonk();
 				break;
@@ -142,7 +142,7 @@ WORD key, y, x;
 				padtime = timrd();
 			}
 			break;
-		case 0x102:
+		case K_RIGHT:
 			if (padcol == 0x25 && padline == 0x1b) {
 				bonk();
 				break;

@@ -195,8 +195,8 @@ BYTE cargo_ui_run_dialog()
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 0x65, DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
 		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 0x65, 0);
-	dlgadd(DI_BUTTON, cargo_top, cargo_right, 0L, DA_IMG, 0x37, DA_CALL, cargo_ui_page, DA_KEY, 0x108,
-	    DI_BUTTON, cargo_bot - 6, cargo_right, 0L, DA_IMG, 0x39, DA_CALL, cargo_ui_page, DA_KEY, 0x104,
+	dlgadd(DI_BUTTON, cargo_top, cargo_right, 0L, DA_IMG, 0x37, DA_CALL, cargo_ui_page, DA_KEY, K_UP,
+	    DI_BUTTON, cargo_bot - 6, cargo_right, 0L, DA_IMG, 0x39, DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
 	    DI_AREA, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
 	if (cargo_dlgmode)
 		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), 0L, DA_IMG, 0x34, DA_KEY, 0x23, DS_CLOSE, DS_DISABLED, 0);

@@ -1317,24 +1317,24 @@ WORD *pdx, *pdy;
 	*pdy = 0;
 	*pdx = 0;
 	switch (cmd) {
-	case 0x107:
+	case K_KP7:
 		*pdx = -1;
-	case 0x106:
+	case K_LEFT:
 		*pdy = -1;
 		break;
-	case 0x103:
+	case K_KP3:
 		*pdx = 1;
-	case 0x102:
+	case K_RIGHT:
 		*pdy = 1;
 		break;
-	case 0x101:
+	case K_KP9:
 		*pdy = 1;
-	case 0x108:
+	case K_UP:
 		*pdx = -1;
 		break;
-	case 0x105:
+	case K_KP1:
 		*pdy = -1;
-	case 0x104:
+	case K_DOWN:
 		*pdx = 1;
 		break;
 	default:

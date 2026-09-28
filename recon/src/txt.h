@@ -46,4 +46,20 @@ extern WORD winw;
 extern WORD winx;
 extern WORD winy;
 
+/* keyget()'s codes above the characters: the eight directions and the centre as on the numeric keypad (the arrow keys give
+ * the codes of 8, 4, 6 and 2), keypad 0, Delete, and the function keys K_F1 .. K_F1 + 9 */
+#define K_SPECIAL	0x100		/* the first of them */
+#define K_KP5		0x100		/*  K_KP7  K_UP    K_KP9  */
+#define K_KP9		0x101		/*  K_LEFT K_KP5   K_RIGHT */
+#define K_RIGHT		0x102		/*  K_KP1  K_DOWN  K_KP3  */
+#define K_KP3		0x103
+#define K_DOWN		0x104
+#define K_KP1		0x105
+#define K_LEFT		0x106
+#define K_KP7		0x107
+#define K_UP		0x108
+#define K_KP0		0x109
+#define K_DELETE	0x10a
+#define K_F1		0x110
+
 #endif

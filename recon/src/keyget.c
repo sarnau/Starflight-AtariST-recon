@@ -31,18 +31,6 @@
  * scalexy: up to 1000 is pixels; 1000..3000 cells from 2000, 3000..5000 cells from the far edge (4000), 5000..7000 cells from
  * the centre (6000); above 7000 the same three in half cells (8000, 10000, 12000).  A cell is 8 pixels, 4 in low resolution.
  */
-#define K_KP5		256
-#define K_KP9		257
-#define K_RIGHT		258
-#define K_KP3		259
-#define K_DOWN		260
-#define K_KP1		261
-#define K_LEFT		262
-#define K_KP7		263
-#define K_UP		264
-#define K_KP0		265
-#define K_DELETE	266
-#define K_F1		272
 
 #define SC_F1		0x3b
 #define SC_F2		0x3c

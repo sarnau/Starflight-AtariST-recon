@@ -292,7 +292,7 @@ VOID bridge_planet_destroyed_event()
 	n = 0;
 	while (*(WORD *) &gsdata[n * 2 + GS_OBLITERATED])
 		n++;
-	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_x << 8) + gal_y);
+	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_y << 8) + gal_x);
 	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
 	sysinit_o1(SYS_AT_SAVED);
 	tw_printf("The planet has been obliterated...\n");
@@ -603,7 +603,7 @@ VOID bridge_cmd_starmap()
 VOID bridge_show_starmap()
 {
 	if (!hidecoordsf)
-		hyper_show_map(gal_x, gal_y, -1);
+		hyper_show_map(gal_y, gal_x, -1);
 	else
 		tw_printf("I can't get a fix on our position.\n");
 	last_mode = PREV_REDRAW;
@@ -1220,7 +1220,7 @@ VOID planet_artifact_flash()
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RED_CYLINDER) && sys_get_planet_num() != PLANET_CRYSTAL) {
 		for (idx = 0; idx < 0x120; idx++) {
 			artifact_table_rewind();
-			for (; artifact_table_find(gal_x, gal_y, planet_orbit, idx, &kind, &aux, &y, &x);) {
+			for (; artifact_table_find(gal_y, gal_x, planet_orbit, idx, &kind, &aux, &y, &x);) {
 				if (kind == OBJ_ARTIFACT || kind == OBJ_MESSAGE) {
 					creature_box_to_xy(idx, &oc, &oa);
 					coordmap(oc + y, oa + x, &y, &x);
@@ -1439,8 +1439,8 @@ VOID bridge_leave_encounter()
 		ship_set_cloak(0);
 	}
 	if (enc_hyper) {
-		gal_y = rand(250);
-		gal_x = rand(220);
+		gal_x = rand(250);
+		gal_y = rand(220);
 		gs_sub = BM_HYPER;
 		hyper_place_ship();
 		refresh1303 = -1;
@@ -1593,7 +1593,7 @@ WORD dir;
 		bridge_poll_mode(BM_SYSTEM);
 		refresh1302 = 0;
 		planet_orbit = res;
-		if (gal_x == 100 && gal_y == 125 && res == 3 && comm_starport_reachable()) {
+		if (gal_y == 100 && gal_x == 125 && res == 3 && comm_starport_reachable()) {
 			tw_reset_line_count();
 			pad_repeat = 0;
 			if (confirm("Dock With Starport?")) {
@@ -1934,7 +1934,7 @@ WORD prev;
  *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then last_mode = mode
  *   C:0B286  bridge_tick_always          always true: forces the per-pass flag refresh1304
  *   C:0B290  bridge_tick_timer           true every 60 ticks (0.3 s) of the timer: forces refresh1303
- *   C:0B2B8  bridge_reset_to_home        galaxy position (100, 125), orbit 3
+ *   C:0B2B8  bridge_reset_to_home        galaxy position x 125, y 100, orbit 3
  *   C:0B2D2  bridge_idle_cb              the dialog idle callback of the Bridge (mode change, log mode, cruise, pad repeat, refresh,
  *                                        per-mode tick); returns 8 to leave the dialog (game over), else bridge_ret
  */
@@ -2016,8 +2016,8 @@ BYTE bridge_tick_timer()
 
 VOID bridge_reset_to_home()
 {
-	gal_y = 125;
-	gal_x = 100;
+	gal_x = 125;
+	gal_y = 100;
 	planet_orbit = 3;
 }
 
@@ -2235,7 +2235,7 @@ BYTE from_planet;
 	TLoad('B', "stars", TG_MAP);
 	TLoad('B', "ship", TG_SCREEN);
 	bridge_set_from_surface(from_planet);
-	sys_set_flare_date(800 - (gal_y << 2));
+	sys_set_flare_date(800 - (gal_x << 2));
 	timers_init(5, 1, 720, 1000);
 	do {
 		setshow(0);

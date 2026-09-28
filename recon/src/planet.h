@@ -15,8 +15,8 @@
 #include "sf.h"
 
 struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:D35C); D:A1A8 curstar points at one */
-	UBYTE st_x;		/* +00 galaxy x (the generator's seed byte) */
-	UBYTE st_y;		/* +01 galaxy y */
+	UBYTE st_y;		/* +00 galaxy y (the generator's seed byte) */
+	UBYTE st_x;		/* +01 galaxy x */
 	BYTE st_class;		/* +02 spectral class / colour letter 'A' 'B' 'F' 'G' 'K' 'M' 'O' */
 	UBYTE st_orbits;	/* +03 bit n-1 set: orbit n has a planet */
 	BYTE st_planet[8];	/* +04 planet number of each orbit */
@@ -98,9 +98,9 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 	WORD pg_score;		/* +02 colonisation rating (<= 8: suitable, more: optimal) */
 	BYTE pg_name[16];	/* +04 name given by the player (12 characters) */
 	WORD pg_time;		/* +14 game date of the entry */
-	UBYTE pg_sy;		/* +16 star position, compared with / set from D:A731 gal_y; 0 = entry unused (Operations prints it
+	UBYTE pg_sx;		/* +16 star position, compared with / set from D:A731 gal_x; 0 = entry unused (Operations prints it
 				   first, "SYSTEM: %d %d") */
-	UBYTE pg_sx;		/* +17 star position, compared with / set from D:A730 gal_x */
+	UBYTE pg_sy;		/* +17 star position, compared with / set from D:A730 gal_y */
 	UBYTE pg_orbit;		/* +18 orbit number (D:AD25 planet_orbit) */
 	BYTE pg_align_pad;
 	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */

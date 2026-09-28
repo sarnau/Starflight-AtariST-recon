@@ -101,10 +101,10 @@ VOID enc_scatter_at_star()
 {
 	struct enctype *q;
 	struct encinst *p;
-	WORD idx, i, lim, cnt, sx, sy;
+	WORD idx, i, lim, cnt, sy, sx;
 
-	sy = gal_y;
 	sx = gal_x;
+	sy = gal_y;
 	p = (struct encinst *) ((BYTE *) encinst + 0x2c4);
 	cnt = 0xb1;
 	i = 0xb1;
@@ -115,7 +115,7 @@ VOID enc_scatter_at_star()
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
 			enc_cur_type = idx;
-			if ((p->ei_flags & 0x8000) && p->ei_x == sx && p->ei_y == sy) {
+			if ((p->ei_flags & 0x8000) && p->ei_y == sy && p->ei_x == sx) {
 				p->ei_flags &= 0xf81f;
 				p->ei_flags |= rand(8) << 8;
 				p->ei_flags |= rand(8) << 5;
@@ -183,14 +183,14 @@ BYTE enc_check_fixed()
 {
 	struct enctype *q;
 	struct encinst *p;
-	WORD i, idx, lim, cnt, sx, sy;
+	WORD i, idx, lim, cnt, sy, sx;
 	BYTE found;
 
 	found = 0;
 	if (enc_get_race() == RACE_MECHAN && comm_mechan_pacified)
 		return 0;
-	sy = gal_y;
 	sx = gal_x;
+	sy = gal_y;
 	p = (struct encinst *) ((BYTE *) encinst + 0x4c8);
 	cnt = 0x132;
 	i = 0x132;
@@ -200,7 +200,7 @@ BYTE enc_check_fixed()
 	for (; !found && idx < lim; idx++, q++) {
 		cnt += q->et_count;
 		for (; !found && i < cnt; i++, p++) {
-			if (!found && (p->ei_flags & 0x8000) && p->ei_x == sx && p->ei_y == sy && enc_fixed_row_orbit_match(idx)) {
+			if (!found && (p->ei_flags & 0x8000) && p->ei_y == sy && p->ei_x == sx && enc_fixed_row_orbit_match(idx)) {
 				enc_cur_inst = i;
 				enc_cur_type = idx;
 				found = -1;
@@ -234,8 +234,6 @@ BYTE enc_move_delay = 0;
 /* D:5213 1 bytes */
 BYTE enc_move_phase = 0;
 
-extern UBYTE star_x;			/* D:A730 */
-extern UBYTE star_y;			/* D:A731 */
 extern WORD crew_sci_skill_high();
 
 VOID enc_set_move_delay(n)
@@ -244,14 +242,14 @@ BYTE n;
 	enc_move_delay = n;
 }
 
-BYTE enc_move_and_detect(px, py, tb, ta, mode, fast)
-WORD px, py;
+BYTE enc_move_and_detect(py, px, tb, ta, mode, fast)
+WORD py, px;
 UWORD tb, ta, mode;
 BYTE fast;
 {
 	struct enctype *q;
 	struct encinst *p;
-	UWORD a, b, y8, x8;
+	UWORD a, b, x8, y8;
 	WORD idx, found, i, lim, cnt, u, v, mva, mvb;
 
 	found = -1;
@@ -293,9 +291,9 @@ BYTE fast;
 			if (enc_get_race() == RACE_POLICE && !police_alert)
 				continue;
 			if (mode == 0x9000) {
-				if (p->ei_x != px)
-					continue;
 				if (p->ei_y != py)
+					continue;
+				if (p->ei_x != px)
 					continue;
 				a = (p->ei_flags & 0x700) >> 8;
 				b = (p->ei_flags & 0xe0) >> 5;
@@ -331,17 +329,17 @@ BYTE fast;
 			} else {
 				a = (p->ei_flags & 0x700) >> 8;
 				b = (p->ei_flags & 0xe0) >> 5;
-				y8 = p->ei_y << 3;
 				x8 = p->ei_x << 3;
-				u = y8 - (py << 3) + a - ta;
-				v = x8 - (px << 3) + b - tb;
-				if (abs(u) > 0x40 || abs(v) > 0x40) {
+				y8 = p->ei_y << 3;
+				u = x8 - (px << 3) + a - ta;
+				v = y8 - (py << 3) + b - tb;
+				if (abs(u) > 64 || abs(v) > 64) {
 					if (!police_alert)
 						continue;
 					if (enc_get_race() != RACE_POLICE)
 						continue;
 				}
-				if (abs(u) <= 0x40 && abs(v) <= 0x40 && crew_sci_skill_high())
+				if (abs(u) <= 64 && abs(v) <= 64 && crew_sci_skill_high())
 					enc_print_motion_detected(u / 8, v / 8);
 				if (fast || enc_get_race() == RACE_POLICE) {
 					mva = -u * 4 / 5;
@@ -354,18 +352,18 @@ BYTE fast;
 					mva = -u;
 				if (abs(v + mvb) < 8)
 					mvb = -v;
-				y8 = y8 + a + mva;
-				x8 = x8 + b + mvb;
-				a = y8 & 7;
-				b = x8 & 7;
-				if ((enc_cur_inst == -1 || !rand(3)) && (py << 3) + ta == y8 && (px << 3) + tb == x8) {
+				x8 = x8 + a + mva;
+				y8 = y8 + b + mvb;
+				a = x8 & 7;
+				b = y8 & 7;
+				if ((enc_cur_inst == -1 || !rand(3)) && (px << 3) + ta == x8 && (py << 3) + tb == y8) {
 					enc_cur_inst = i;
 					found = idx;
 				}
-				y8 = y8 >> 3;
 				x8 = x8 >> 3;
-				p->ei_y = y8;
+				y8 = y8 >> 3;
 				p->ei_x = x8;
+				p->ei_y = y8;
 				p->ei_flags &= 0xf81f;
 				p->ei_flags |= (a << 8) | (b << 5);
 			}

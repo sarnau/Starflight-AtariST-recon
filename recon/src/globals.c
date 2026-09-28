@@ -258,14 +258,14 @@ BYTE comm_just_hailed;		/* D:9FAE */
 BYTE comm_awaiting_posture;		/* D:9FAF */
 struct cdesc *comm_desc;		/* D:9FB0 */
 struct phrase *comm_last_spoken_alt;		/* D:9FB4 */
-UBYTE hy_px;		/* D:9FB8 */
-UBYTE hy_py;		/* D:9FB9 */
-UBYTE hy_vx;		/* D:9FBA */
-UBYTE hy_vy;		/* D:9FBB */
+UBYTE hy_py;		/* D:9FB8 */
+UBYTE hy_px;		/* D:9FB9 */
+UBYTE hy_vy;		/* D:9FBA */
+UBYTE hy_vx;		/* D:9FBB */
 BYTE hy_mark;		/* D:9FBC */
 BYTE hy_mark_pad;		/* D:9FBD alignment */
-WORD hy_clkx;		/* D:9FBE */
-WORD hy_clky;		/* D:9FC0 */
+WORD hy_clky;		/* D:9FBE */
+WORD hy_clkx;		/* D:9FC0 */
 BYTE hy_prev_neb;		/* D:9FC2 */
 BYTE hy_prev_neb_pad;		/* D:9FC3 alignment */
 UBYTE *mapptr;		/* D:9FC4 */
@@ -389,8 +389,8 @@ BYTE gs_tv_lost;		/* D:A469 */
 WORD game_time;		/* D:A46A */
 BYTE gs_artifact_area[706];		/* D:A46C +0x2A0: Operations message numbers (gs_msgnext, gs_msghigh), the artifact table (GS_ARTIFACTS), the analysed bits (GS_ANALYSED) */
 WORD bank_date;		/* D:A72E */
-UBYTE gal_x;		/* D:A730 */
-UBYTE gal_y;		/* D:A731 */
+UBYTE gal_y;		/* D:A730 */
+UBYTE gal_x;		/* D:A731 */
 WORD armor;		/* D:A732 */
 WORD shield_energy;		/* D:A734 */
 UBYTE gs_sensor_cond;		/* D:A736 */
@@ -534,10 +534,10 @@ BYTE *comm_question_alt;		/* D:D414 */
 BYTE cm_shields_noticed;		/* D:D418 */
 BYTE cm_weapons_noticed;		/* D:D419 */
 BYTE cm_weapon_warned_spare[2];		/* D:D41A never referenced */
-UBYTE hy_cx;		/* D:D41C */
-UBYTE hy_cy;		/* D:D41D */
-BYTE hy_sx;		/* D:D41E */
-BYTE hy_sy;		/* D:D41F */
+UBYTE hy_cy;		/* D:D41C */
+UBYTE hy_cx;		/* D:D41D */
+BYTE hy_sy;		/* D:D41E */
+BYTE hy_sx;		/* D:D41F */
 BYTE hy_redraw;		/* D:D420 */
 BYTE hy_redraw_pad;		/* D:D421 alignment */
 BYTE marker_hidden;		/* D:D422 */

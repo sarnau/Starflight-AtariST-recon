@@ -49,7 +49,7 @@ WORD dock_docking_bay_screen()
 	struct plog *rec;
 
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
-	if (rec->pg_sy > 0 || gs_tv_lost || debt_get() || gs_sunstable) {
+	if (rec->pg_sx > 0 || gs_tv_lost || debt_get() || gs_sunstable) {
 		dock_report_requirement(0, 0);
 		return 8;
 	}

@@ -38,7 +38,7 @@ struct planet *src;
 		if (sys_get_flare_date() - game_time <= 0)
 			curplanet->pl_bio = 0;
 	} else {
-		curplanet->pl_seed = (curstar->st_x << 7) + curstar->st_x + (slot << 4);
+		curplanet->pl_seed = (curstar->st_y << 7) + curstar->st_y + (slot << 4);
 		rand2seed(curplanet->pl_seed);
 		curplanet->pl_kind = src->pl_kind;
 		curplanet->pl_class = src->pl_class;

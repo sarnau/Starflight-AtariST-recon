@@ -54,7 +54,7 @@ VOID ops_evaluations_report()
 	credits0 = game_state_get_long(GS_CREDITS);
 	pages = 0;
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; pages < 10 && rec->pg_sy > 0; rec++) {
+	for (; pages < 10 && rec->pg_sx > 0; rec++) {
 		if (pages == 0)
 			ops_evaluations_header();
 		else {
@@ -66,7 +66,7 @@ VOID ops_evaluations_report()
 		date_decode(rec->pg_time, &y, &m, &d);
 		tw_printf("RECOMMENDATION: %d\n", pages);
 		tw_printf("DATE: %02d-%02d-%04d\n", d, m, y);
-		tw_printf("SYSTEM: %d %d\n", rec->pg_sy, rec->pg_sx);
+		tw_printf("SYSTEM: %d %d\n", rec->pg_sx, rec->pg_sy);
 		tw_printf("ORBIT: %d\n", rec->pg_orbit);
 		tw_printf("NAME: %s\n", rec->pg_name);
 		tw_printf("EVALUATION: ");
@@ -127,7 +127,7 @@ VOID ops_evaluations_report()
 			}
 		}
 		game_state_bit_set(GS_EVALDONE, rec->pg_index);
-		rec->pg_sy = 0;
+		rec->pg_sx = 0;
 	}
 	if (pages) {
 		msgfront("Click mouse to continue");

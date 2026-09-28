@@ -27,7 +27,7 @@
  *   C:072DE  ship_set_map_pos     (y, x)                                                                (ship_set_map_pos)
  *   C:072F2  tv_set_pos      (y, x) clamped to 0..1151 (the map is 1152 units); y is then moved by one
  *                            depending on whether the ship's y is 1152                                 (tv_set_pos)
- *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 0x320 - 4 * galaxy y)
+ *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 800 - 4 * galaxy x)
  */
 extern WORD flare_date;	/* D:92D0 */
 
@@ -134,7 +134,7 @@ VOID sys_star_flare_kills_ship()
 	panelfill(CLR_BLACK);
 	if (gs_sub == BM_SYSTEM || gs_sub == BM_ORBIT)
 		bridge_set_panel_kind(PANEL_FLARE);
-	tw_printf("Star System %d %d Flared on Stardate", gal_y, gal_x);
+	tw_printf("Star System %d %d Flared on Stardate", gal_x, gal_y);
 	date_decode(-1, &x, &y, &z);
 	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
 	tw_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(GS_SHIPNAME));
@@ -271,20 +271,20 @@ register WORD n;
 	return 1;
 }
 
-WORD hyper_dist_from_home(a, b)
-WORD a, b;
+WORD hyper_dist_from_home(y, x)
+WORD y, x;
 {
-	WORD dy, dx;
+	WORD dx, dy;
 
-	dy = b - 125;
-	if (dy < 0)
-		dy *= -1;
-	dy = dy * dy;
-	dx = a - 100;
+	dx = x - 125;
 	if (dx < 0)
 		dx *= -1;
 	dx = dx * dx;
-	return lib_isqrt_word(dy + dx);
+	dy = y - 100;
+	if (dy < 0)
+		dy *= -1;
+	dy = dy * dy;
+	return lib_isqrt_word(dx + dy);
 }
 
 VOID planet_print_gravity()
@@ -346,18 +346,18 @@ extern UBYTE curstar_rec[];	/* D:A1C0, 12 bytes */
 VOID sys_locate_current_star()
 {
 	UBYTE *pb, *pa;
-	WORD x, y, orb;
+	WORD y, x, orb;
 
-	x = gal_x;
 	y = gal_y;
+	x = gal_x;
 	orb = planet_orbit;
 	for (hyper_star_iter_first(&pa, &pb, &cur_planet_num, &cur_planet_orbit);
-	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && (pa[0] != x || pa[1] != y);
+	    hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && (pa[0] != y || pa[1] != x);
 	    hyper_star_iter_next(&pa, &pb, &cur_planet_num, &cur_planet_orbit))
 		;
 	if (cur_planet_orbit < 1)
 		hyper_star_next_planet(&pa, &pb, &cur_planet_num, &cur_planet_orbit);
-	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && pa[0] == x && pa[1] == y && cur_planet_orbit != orb;
+	for (; hyper_star_iter_valid(&pa, &pb, &cur_planet_num, &cur_planet_orbit) && pa[0] == y && pa[1] == x && cur_planet_orbit != orb;
 	    hyper_star_next_planet(&pa, &pb, &cur_planet_num, &cur_planet_orbit))
 		;
 	memmove_src2dest(pb, curplanet_rec, 12);

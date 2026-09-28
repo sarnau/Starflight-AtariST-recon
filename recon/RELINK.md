@@ -768,6 +768,22 @@ module matches: Omega has one file per module, and screen.c, sysinit.c and sndse
 call `drwmove` "setdraw" or `scrback` "getshow". Every module's assembly is identical (renamed symbols with `--as`); the
 relink is IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
 
+**The galaxy axes (done).** The galaxy had its axes swapped, as the planet surface had. The first coordinate byte of a
+star (D:A730, +0 of a star record) is the vertical axis. The game prints it second, and Arth is "125 x 100". Several
+things in the code show this:
+- the local view and the Galactic Map draw it as a row, and the map grows upwards;
+- `hyper_cell_stars` hands it to `fillrec` as the top;
+- `o1_sys.c` pairs it with the ship's `shipy`;
+- a new game rolls it with `rand(220)` against 250 for the other.
+
+Every name of the family now says so: `gal_x` / `gal_y`, `st_x` / `st_y`, `nb_*`, `fx_*`, `ar_gx` / `ar_gy`,
+`pg_sx` / `pg_sy`, `ei_x` / `ei_y`, `cd_gx` / `cd_gy`, and the hyperspace globals `hy_px`, `hy_vx`, `hy_cx`, `hy_sx`
+and `hy_clkx` with their partners. The locals of every function that holds such a coordinate follow, including the
+view's column / row starts. The Galactic Map's labels and coordinate printer take (y, x) and print "x x y". The unused
+duplicate externs `star_x` / `star_y` in o1_enc.c are gone. The loop limits and extents in this code are now decimal.
+Every module's assembly is identical (the global symbols swapped with `--as` through temporary names); the relink is
+IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

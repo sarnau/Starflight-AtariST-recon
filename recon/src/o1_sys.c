@@ -60,11 +60,11 @@ VOID sysload()
 {
 	BYTE *planet;
 	UBYTE *rec;
-	WORD sx, sy, e, n, key;
+	WORD sy, sx, e, n, key;
 
-	sx = gal_x;
 	sy = gal_y;
-	for (hyper_star_iter_first(&rec, &planet, &e, &n); hyper_star_iter_valid(&rec, &planet, &e, &n) && (rec[0] != sx || rec[1] != sy); hyper_star_iter_next(&rec, &planet, &e, &n))
+	sx = gal_x;
+	for (hyper_star_iter_first(&rec, &planet, &e, &n); hyper_star_iter_valid(&rec, &planet, &e, &n) && (rec[0] != sy || rec[1] != sx); hyper_star_iter_next(&rec, &planet, &e, &n))
 		;
 	starclass = hyper_star_class(rec);
 	if (in_nebula)
@@ -74,16 +74,16 @@ VOID sysload()
 	memset(planets, 0x10, 0);
 	if (n < 1)
 		hyper_star_next_planet(&rec, &planet, &e, &n);
-	for (; hyper_star_iter_valid(&rec, &planet, &e, &n) && rec[0] == sx && rec[1] == sy; hyper_star_next_planet(&rec, &planet, &e, &n))
+	for (; hyper_star_iter_valid(&rec, &planet, &e, &n) && rec[0] == sy && rec[1] == sx; hyper_star_next_planet(&rec, &planet, &e, &n))
 		planets[n - 1] = sys_planet_color(planet);
-	key = (sx << 8) + sy;
+	key = (sy << 8) + sx;
 	if (key == oblit_pos1)
 		planets[oblit_orbit1 - 1] = 0;
 	if (key == oblit_pos2)
 		planets[oblit_orbit2 - 1] = 0;
 	if (key == oblit_pos3)
 		planets[oblit_orbit3 - 1] = 0;
-	sys_set_flare_date(800 - (gal_y << 2));
+	sys_set_flare_date(800 - (gal_x << 2));
 }
 
 VOID sysinit_o1(dir)
@@ -209,7 +209,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 1575, shipx * 8 / 3240, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_y, gal_x, shipy * 8 / 1575, shipx * 8 / 3240, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);

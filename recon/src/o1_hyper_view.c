@@ -44,7 +44,7 @@ extern BYTE hy_step_started;		/* D:5751 */
 VOID hyper_local_view(all, flip)
 BYTE all, flip;
 {
-	WORD i, j, ax, ay, ox, oy, c0, r0, c1, r1;
+	WORD i, j, ay, ax, oy, ox, r0, c0, r1, c1;
 
 	if (!all && !hy_redraw)
 		return;
@@ -55,26 +55,26 @@ BYTE all, flip;
 	hy_redraw = 0;
 	mainview_fill(CLR_BLACK);
 	hy_blink = 1 - hy_blink;
-	ax = hy_cx * 28 + hy_sx;
 	ay = hy_cy * 28 + hy_sy;
-	if (ax <= 30)
-		c0 = 0;
-	else
-		c0 = (ax - 30) / 28;
-	if (ay <= 36)
+	ax = hy_cx * 28 + hy_sx;
+	if (ay <= 30)
 		r0 = 0;
 	else
-		r0 = (ay - 36) / 28;
-	c1 = (ax + 30) / 28;
-	r1 = (ay + 36) / 28;
-	ox = 30 - c0 * 28 + ax;
-	oy = r0 * 28 + 36 - ay;
-	hyper_nebulae(c0, r0, c1, r1, ox, oy);
-	for (i = c0; i <= c1; i++)
-		for (j = r0; j <= r1; j++)
-			hyper_cell_stars(i, j, ox - (i - c0) * 28, (j - r0) * 28 + oy);
-	hyper_stars(c0, r0, c1, r1, ox, oy);
-	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
+		r0 = (ay - 30) / 28;
+	if (ax <= 36)
+		c0 = 0;
+	else
+		c0 = (ax - 36) / 28;
+	r1 = (ay + 30) / 28;
+	c1 = (ax + 36) / 28;
+	oy = 30 - r0 * 28 + ay;
+	ox = c0 * 28 + 36 - ax;
+	hyper_nebulae(r0, c0, r1, c1, oy, ox);
+	for (i = r0; i <= r1; i++)
+		for (j = c0; j <= c1; j++)
+			hyper_cell_stars(i, j, oy - (i - r0) * 28, (j - c0) * 28 + ox);
+	hyper_stars(r0, c0, r1, c1, oy, ox);
+	hyper_flux_gates(r0, c0, r1, c1, oy, ox);
 	Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
 	if (flip) {
 		scrflip();
@@ -84,42 +84,42 @@ BYTE all, flip;
 
 VOID hyper_place_ship()
 {
-	hy_sy = 0;
 	hy_sx = 0;
-	hy_cy = gal_y;
+	hy_sy = 0;
 	hy_cx = gal_x;
+	hy_cy = gal_y;
 	switch (heading) {
 	case 7:
-		hy_sy += 0;
-		hy_sx += 28;
+		hy_sx += 0;
+		hy_sy += 28;
 		break;
 	case 6:
-		hy_sy += 0;
-		hy_sx += 14;
+		hy_sx += 0;
+		hy_sy += 14;
 		break;
 	case 5:
-		hy_sy += 0;
 		hy_sx += 0;
+		hy_sy += 0;
 		break;
 	case 8:
-		hy_sy += 14;
-		hy_sx += 28;
+		hy_sx += 14;
+		hy_sy += 28;
 		break;
 	case 3:
-		hy_sy += 28;
-		hy_sx += 0;
+		hy_sx += 28;
+		hy_sy += 0;
 		break;
 	case 2:
-		hy_sy += 28;
-		hy_sx += 14;
+		hy_sx += 28;
+		hy_sy += 14;
 		break;
 	case 1:
-		hy_sy += 28;
 		hy_sx += 28;
+		hy_sy += 28;
 		break;
 	case 4:
-		hy_sy += 14;
-		hy_sx += 0;
+		hy_sx += 14;
+		hy_sy += 0;
 		break;
 	}
 	hy_prev_neb = in_nebula;
@@ -136,7 +136,7 @@ BYTE a, unused, b;
 {
 	hyper_local_view(a, b);
 	if ((BYTE) hour_changed()) {
-		if (enc_move_and_detect(hy_cx, hy_cy, hy_sx * 10 / 35, hy_sy * 10 / 35, 0, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, 0, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
 			enc_begin();
 			bridge_refresh_panel_and_menu(-1);
@@ -152,150 +152,150 @@ WORD dir;
 	hy_step_started = -1;
 	switch (dir) {
 	case 1:
-		if (hy_cx == 219 && hy_sx == 27)
+		if (hy_cy == 219 && hy_sy == 27)
 			return 0;
-		if (hy_cy == 249 && hy_sy == 27)
+		if (hy_cx == 249 && hy_sx == 27)
 			return 0;
+		hy_sy += 3;
+		if (hy_sy >= 28) {
+			hy_cy++;
+			if (hy_cy < 220)
+				hy_sy -= 28;
+			else {
+				hy_cy--;
+				hy_sy = 27;
+			}
+		}
 		hy_sx += 3;
 		if (hy_sx >= 28) {
 			hy_cx++;
-			if (hy_cx < 220)
+			if (hy_cx < 250)
 				hy_sx -= 28;
 			else {
 				hy_cx--;
 				hy_sx = 27;
 			}
 		}
-		hy_sy += 3;
-		if (hy_sy >= 28) {
-			hy_cy++;
-			if (hy_cy < 250)
-				hy_sy -= 28;
-			else {
-				hy_cy--;
-				hy_sy = 27;
-			}
-		}
 		break;
 	case 2:
-		if (hy_cy == 249 && hy_sy == 27)
+		if (hy_cx == 249 && hy_sx == 27)
 			return 0;
-		hy_sy += 4;
-		if (hy_sy >= 28) {
-			hy_cy++;
-			if (hy_cy < 250)
-				hy_sy -= 28;
+		hy_sx += 4;
+		if (hy_sx >= 28) {
+			hy_cx++;
+			if (hy_cx < 250)
+				hy_sx -= 28;
 			else {
-				hy_cy--;
-				hy_sy = 27;
+				hy_cx--;
+				hy_sx = 27;
 			}
 		}
 		break;
 	case 3:
-		if (!hy_cx && !hy_sx)
-			return 0;
-		if (hy_cy == 249 && hy_sy == 27)
-			return 0;
-		hy_sx -= 3;
-		if (hy_sx < 0) {
-			if (hy_cx > 0) {
-				hy_cx--;
-				hy_sx += 28;
-			} else
-				hy_sx = 0;
-		}
-		hy_sy += 3;
-		if (hy_sy >= 28) {
-			hy_cy++;
-			if (hy_cy < 250)
-				hy_sy -= 28;
-			else {
-				hy_cy--;
-				hy_sy = 27;
-			}
-		}
-		break;
-	case 4:
-		if (!hy_cx && !hy_sx)
-			return 0;
-		hy_sx -= 4;
-		if (hy_sx < 0) {
-			if (hy_cx > 0) {
-				hy_cx--;
-				hy_sx += 28;
-			} else
-				hy_sx = 0;
-		}
-		break;
-	case 5:
-		if (!hy_cx && !hy_sx)
-			return 0;
 		if (!hy_cy && !hy_sy)
 			return 0;
-		hy_sx -= 3;
-		if (hy_sx < 0) {
-			if (hy_cx > 0) {
-				hy_cx--;
-				hy_sx += 28;
-			} else
-				hy_sx = 0;
-		}
+		if (hy_cx == 249 && hy_sx == 27)
+			return 0;
 		hy_sy -= 3;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy = 27;
+				hy_sy += 28;
 			} else
 				hy_sy = 0;
 		}
+		hy_sx += 3;
+		if (hy_sx >= 28) {
+			hy_cx++;
+			if (hy_cx < 250)
+				hy_sx -= 28;
+			else {
+				hy_cx--;
+				hy_sx = 27;
+			}
+		}
 		break;
-	case 6:
+	case 4:
 		if (!hy_cy && !hy_sy)
 			return 0;
 		hy_sy -= 4;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy = 27;
+				hy_sy += 28;
 			} else
 				hy_sy = 0;
 		}
 		break;
-	case 7:
-		if (hy_cx == 219 && hy_sx == 27)
-			return 0;
+	case 5:
 		if (!hy_cy && !hy_sy)
 			return 0;
-		hy_sx += 3;
-		if (hy_sx >= 28) {
-			hy_cx++;
-			if (hy_cx < 220)
-				hy_sx -= 28;
-			else {
-				hy_cx--;
-				hy_sx = 27;
-			}
-		}
+		if (!hy_cx && !hy_sx)
+			return 0;
 		hy_sy -= 3;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy = 27;
+				hy_sy += 28;
 			} else
 				hy_sy = 0;
 		}
-		break;
-	case 8:
-		if (hy_cx == 219 && hy_sx == 27)
-			return 0;
-		hy_sx += 4;
-		if (hy_sx >= 28) {
-			hy_cx++;
-			if (hy_cx < 220)
-				hy_sx -= 28;
-			else {
+		hy_sx -= 3;
+		if (hy_sx < 0) {
+			if (hy_cx > 0) {
 				hy_cx--;
 				hy_sx = 27;
+			} else
+				hy_sx = 0;
+		}
+		break;
+	case 6:
+		if (!hy_cx && !hy_sx)
+			return 0;
+		hy_sx -= 4;
+		if (hy_sx < 0) {
+			if (hy_cx > 0) {
+				hy_cx--;
+				hy_sx = 27;
+			} else
+				hy_sx = 0;
+		}
+		break;
+	case 7:
+		if (hy_cy == 219 && hy_sy == 27)
+			return 0;
+		if (!hy_cx && !hy_sx)
+			return 0;
+		hy_sy += 3;
+		if (hy_sy >= 28) {
+			hy_cy++;
+			if (hy_cy < 220)
+				hy_sy -= 28;
+			else {
+				hy_cy--;
+				hy_sy = 27;
+			}
+		}
+		hy_sx -= 3;
+		if (hy_sx < 0) {
+			if (hy_cx > 0) {
+				hy_cx--;
+				hy_sx = 27;
+			} else
+				hy_sx = 0;
+		}
+		break;
+	case 8:
+		if (hy_cy == 219 && hy_sy == 27)
+			return 0;
+		hy_sy += 4;
+		if (hy_sy >= 28) {
+			hy_cy++;
+			if (hy_cy < 220)
+				hy_sy -= 28;
+			else {
+				hy_cy--;
+				hy_sy = 27;
 			}
 		}
 		break;
@@ -305,8 +305,8 @@ WORD dir;
 		heading = dir;
 		hy_redraw = -1;
 	}
-	gal_x = hy_cx;
 	gal_y = hy_cy;
+	gal_x = hy_cx;
 	if (hyper_star_reached())
 		return 1;
 	if (hyper_flux_entered())
@@ -323,86 +323,86 @@ WORD dir;
  *   O1:AFF8  hyper_nebulae       nebula discs in the visible range                                  (hyper_draw_nebulae)
  *   O1:B132  hyper_stars         stars in view as blinking 2x2 tiles                                (hyper_draw_stars)
  */
-VOID hyper_cell_stars(i, j, x0, y0)
-WORD i, j, x0, y0;
+VOID hyper_cell_stars(i, j, y0, x0)
+WORD i, j, y0, x0;
 {
-	WORD x, y;
+	WORD y, x;
 	register WORD n, cnt;
 
 	rand2seed((i << 8) | j);
 	cnt = rand2(3);
 	for (n = 0; n < cnt; n++) {
-		x = x0 - rand2(28);
-		y = rand2(28) + y0;
-		if (x >= 0 && x < 60 && y >= 0 && y < 72) {
-			scalexy(x + AT(6), y + AT(4), &x, &y);
-			fillrec(x, y, x + 1, y + 1, CLR_WHITE);
+		y = y0 - rand2(28);
+		x = rand2(28) + x0;
+		if (y >= 0 && y < 60 && x >= 0 && x < 72) {
+			scalexy(y + AT(6), x + AT(4), &y, &x);
+			fillrec(y, x, y + 1, x + 1, CLR_WHITE);
 		}
 	}
 }
 
-VOID hyper_nebulae(c0, r0, c1, r1, ox, oy)
-WORD c0, r0, c1, r1, ox, oy;
+VOID hyper_nebulae(r0, c0, r1, c1, oy, ox)
+WORD r0, c0, r1, c1, oy, ox;
 {
-	WORD dx, dy;
+	WORD dy, dx;
 	register struct nebula *r;
 	register WORD i, n, k, rad;
 
 	r = hy_neb;
-	if (c0 <= 10)
+	if (r0 <= 10)
 		n = 0;
 	else
-		for (n = 0; n < 70 && r->nb_x + 10 <= c0; n++, r++)
+		for (n = 0; n < 70 && r->nb_y + 10 <= r0; n++, r++)
 			;
-	if (n == 0x46)
+	if (n == 70)
 		return;
-	if (c1 >= 0xd1)
-		k = 0x46;
+	if (r1 >= 209)
+		k = 70;
 	else
-		for (k = n; k < 70 && (WORD) r->nb_x - 10 <= c1; k++, r++)
+		for (k = n; k < 70 && (WORD) r->nb_y - 10 <= r1; k++, r++)
 			;
 	mainview_clip();
 	i = n;
 	r = hy_neb + n;
 	for (; i < k; i++, r++) {
 		rad = r->nb_rad;
-		if (r->nb_x + rad < c0)
-			continue;
-		if ((WORD) r->nb_x - rad > c1)
-			continue;
-		if ((WORD) r->nb_y + rad < r0)
+		if (r->nb_y + rad < r0)
 			continue;
 		if ((WORD) r->nb_y - rad > r1)
 			continue;
-		dx = r->nb_x - c0;
+		if ((WORD) r->nb_x + rad < c0)
+			continue;
+		if ((WORD) r->nb_x - rad > c1)
+			continue;
 		dy = r->nb_y - r0;
-		gfx_ellipse_v(ox + AT(6) - dx * 28 - 14, dy * 28 + oy + AT(18), rad * 28 + EX_HALF, rad * 28 + EX_HALF, CLR_LTGREEN);
+		dx = r->nb_x - c0;
+		gfx_ellipse_v(oy + AT(6) - dy * 28 - 14, dx * 28 + ox + AT(18), rad * 28 + EX_HALF, rad * 28 + EX_HALF, CLR_LTGREEN);
 	}
 	scrfull();
 }
 
-VOID hyper_stars(c0, r0, c1, r1, ox, oy)
-WORD c0, r0, c1, r1, ox, oy;
+VOID hyper_stars(r0, c0, r1, c1, oy, ox)
+WORD r0, c0, r1, c1, oy, ox;
 {
 	register struct star *q;
 	register WORD i, k, m;
 
 	q = hy_stars;
-	for (i = 0; i < 270 && q->st_x < c0; i++, q++)
+	for (i = 0; i < 270 && q->st_y < r0; i++, q++)
 		;
-	if (i == 0x10e)
+	if (i == 270)
 		return;
-	for (k = i; k < 270 && q->st_x <= c1; k++, q++)
+	for (k = i; k < 270 && q->st_y <= r1; k++, q++)
 		;
 	mainview_clip();
 	m = i;
 	q = hy_stars + i;
 	for (; m < k; m++, q++) {
-		if (q->st_y < r0)
+		if (q->st_x < c0)
 			continue;
-		if (q->st_y > r1)
+		if (q->st_x > c1)
 			continue;
-		Tblit(ox + AT(-8) - (q->st_x - c0) * 28, (q->st_y - r0) * 28 + oy + AT(18), TG_MAP, hy_blink + STARS_BLINK, 2);
+		Tblit(oy + AT(-8) - (q->st_y - r0) * 28, (q->st_x - c0) * 28 + ox + AT(18), TG_MAP, hy_blink + STARS_BLINK, 2);
 	}
 	Tnoclip();
 }
@@ -416,36 +416,36 @@ WORD c0, r0, c1, r1, ox, oy;
  *   O1:B372  hyper_flux_dots      number of dots: 21 with the Ring Device or if the gate is known, else from the navigator's skill  (hyper_flux_dot_count)
  *   O1:B3FC  hyper_in_nebula      -1 if the ship is inside a nebula disc (radius * 28)                   (hyper_check_in_nebula)
  */
-VOID hyper_flux_gates(c0, r0, c1, r1, ox, oy)
-WORD c0, r0, c1, r1, ox, oy;
+VOID hyper_flux_gates(r0, c0, r1, c1, oy, ox)
+WORD r0, c0, r1, c1, oy, ox;
 {
-	WORD cnt, m, x0, y0, x, y;
+	WORD cnt, m, y0, x0, y, x;
 	register struct flux *p;
 	register WORD i, n, k;
 
 	p = hy_flux;
-	for (i = 0; i < 64 && p->fx_x1 < c0; i++, p++)
+	for (i = 0; i < 64 && p->fx_y1 < r0; i++, p++)
 		;
-	if (i == 0x40)
+	if (i == 64)
 		return;
-	for (n = i; n < 64 && p->fx_x1 <= c1; n++, p++)
+	for (n = i; n < 64 && p->fx_y1 <= r1; n++, p++)
 		;
 	k = i;
 	p = hy_flux + i;
 	for (; k < n; k++, p++) {
-		if (p->fx_y1 < r0)
+		if (p->fx_x1 < c0)
 			continue;
-		if (p->fx_y1 > r1)
+		if (p->fx_x1 > c1)
 			continue;
 		cnt = hyper_flux_dots(k);
-		x0 = ox - 14 - (p->fx_x1 - c0) * 28 - 10;
-		y0 = (p->fx_y1 - r0) * 28 + oy + 4;
+		y0 = oy - 14 - (p->fx_y1 - r0) * 28 - 10;
+		x0 = (p->fx_x1 - c0) * 28 + ox + 4;
 		for (m = 0; m < cnt; m++) {
-			x = rand(21) + x0;
 			y = rand(21) + y0;
-			if (x >= 0 && x < 60 && y >= 0 && y < 72) {
-				scalexy(x + AT(6), y + AT(4), &x, &y);
-				fillrec(x, y, x + 1, y + 1, CLR_WHITE);
+			x = rand(21) + x0;
+			if (y >= 0 && y < 60 && x >= 0 && x < 72) {
+				scalexy(y + AT(6), x + AT(4), &y, &x);
+				fillrec(y, x, y + 1, x + 1, CLR_WHITE);
 			}
 		}
 	}
@@ -470,38 +470,38 @@ WORD gate;
 WORD hyper_in_nebula()
 {
 	WORD n, k, i, rad;
-	LONG dx, dy;
+	LONG dy, dx;
 	register struct nebula *r;
 
 	r = hy_neb;
-	if (hy_cx <= 10)
+	if (hy_cy <= 10)
 		n = 0;
 	else
-		for (n = 0; n < 70 && r->nb_x + 10 < hy_cx; n++, r++)
+		for (n = 0; n < 70 && r->nb_y + 10 < hy_cy; n++, r++)
 			;
-	if (n == 0x46)
+	if (n == 70)
 		return 0;
-	if (hy_cx >= 209)
-		k = 0x46;
+	if (hy_cy >= 209)
+		k = 70;
 	else
-		for (k = n; k < 70 && (WORD) r->nb_x - 10 <= (WORD) hy_cx; k++, r++)
+		for (k = n; k < 70 && (WORD) r->nb_y - 10 <= (WORD) hy_cy; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;
 	for (; i < k; i++, r++) {
 		rad = r->nb_rad;
-		if (r->nb_x + rad < hy_cx)
-			continue;
-		if (r->nb_x - rad > hy_cx)
-			continue;
 		if (r->nb_y + rad < hy_cy)
 			continue;
 		if (r->nb_y - rad > hy_cy)
 			continue;
-		rad *= 0x1c;
-		dx = abs((r->nb_x - hy_cx) * 28 + 14 - hy_sx);
+		if (r->nb_x + rad < hy_cx)
+			continue;
+		if (r->nb_x - rad > hy_cx)
+			continue;
+		rad *= 28;
 		dy = abs((r->nb_y - hy_cy) * 28 + 14 - hy_sy);
-		if ((UWORD) lib_isqrt_long(dx * dx + dy * dy) < rad)
+		dx = abs((r->nb_x - hy_cx) * 28 + 14 - hy_sx);
+		if ((UWORD) lib_isqrt_long(dy * dy + dx * dx) < rad)
 			return -1;
 	}
 	return 0;
@@ -525,26 +525,26 @@ extern VOID bridge_shields_drop_magnetic(), bridge_refresh_nav_menu();
 BYTE hyper_star_reached()
 {
 	WORD n, k, i;
-	LONG dx, dy;
+	LONG dy, dx;
 	register struct star *q;
 
 	q = hy_stars;
-	for (n = 0; n < 270 && q->st_x + 1 <= hy_cx; n++, q++)
+	for (n = 0; n < 270 && q->st_y + 1 <= hy_cy; n++, q++)
 		;
-	if (n == 0x10e)
+	if (n == 270)
 		return 0;
-	for (k = n; k < 270 && q->st_x - 1 <= hy_cx; k++, q++)
+	for (k = n; k < 270 && q->st_y - 1 <= hy_cy; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
 	for (; i <= k; i++, q++) {
-		if (q->st_y + 1 <= hy_cy)
+		if (q->st_x + 1 <= hy_cx)
 			continue;
-		if ((WORD) q->st_y - 1 > (WORD) hy_cy)
+		if ((WORD) q->st_x - 1 > (WORD) hy_cx)
 			continue;
-		dx = abs((q->st_x - hy_cx) * 28 + 14 - hy_sx);
 		dy = abs((q->st_y - hy_cy) * 28 + 14 - hy_sy);
-		if ((UWORD) lib_isqrt_long(dx * dx + dy * dy) < 12)
+		dx = abs((q->st_x - hy_cx) * 28 + 14 - hy_sx);
+		if ((UWORD) lib_isqrt_long(dy * dy + dx * dx) < 12)
 			return -1;
 	}
 	return 0;
@@ -554,27 +554,27 @@ BYTE hyper_flux_entered()
 {
 	struct flux *p;
 	WORD i, n, k;
-	LONG dx, dy;
+	LONG dy, dx;
 
 	p = hy_flux;
-	for (n = 0; n < 64 && p->fx_x1 + 1 <= hy_cx; n++, p++)
+	for (n = 0; n < 64 && p->fx_y1 + 1 <= hy_cy; n++, p++)
 		;
-	if (n == 0x40)
+	if (n == 64)
 		return 0;
-	for (k = n; k < 64 && p->fx_x1 - 1 <= hy_cx; k++, p++)
+	for (k = n; k < 64 && p->fx_y1 - 1 <= hy_cy; k++, p++)
 		;
 	i = n;
 	p = hy_flux + n;
-	for (; i < 0x40; i++, p++) {
-		if (p->fx_y1 + 1 <= hy_cy)
+	for (; i < 64; i++, p++) {
+		if (p->fx_x1 + 1 <= hy_cx)
 			continue;
-		if ((WORD) p->fx_y1 - 1 > (WORD) hy_cy)
+		if ((WORD) p->fx_x1 - 1 > (WORD) hy_cx)
 			continue;
-		dx = abs((p->fx_x1 - hy_cx) * 28 + 14 - hy_sx);
 		dy = abs((p->fx_y1 - hy_cy) * 28 + 14 - hy_sy);
-		if (dx <= 11 && dy <= 11) {
-			gal_y = p->fx_y2;
+		dx = abs((p->fx_x1 - hy_cx) * 28 + 14 - hy_sx);
+		if (dy <= 11 && dx <= 11) {
 			gal_x = p->fx_x2;
+			gal_y = p->fx_y2;
 			game_state_bit_set(GS_FLUXGATES, i);
 			return -1;
 		}
@@ -604,7 +604,7 @@ WORD dir;
 		tw_printf("Commencing System Penetration...\n");
 		scrcopy();
 		gs_sub = BM_SYSTEM;
-		if (gal_y == 125 && gal_x == 100)
+		if (gal_x == 125 && gal_y == 100)
 			hidecoords(0);
 		break;
 	}

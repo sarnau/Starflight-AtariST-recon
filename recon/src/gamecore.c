@@ -54,7 +54,7 @@ BYTE v;
 VOID galcoords()
 {
 	if (!hidecoordsf)
-		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", gal_y, gal_x);
+		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", gal_x, gal_y);
 	else
 		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", rand(0xfb), rand(0xdd));
 }

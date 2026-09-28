@@ -20,42 +20,42 @@
 
 extern VOID hyper_map_labels(), hyper_map_dialog(), hyper_map_frame();
 
-VOID hyper_show_map(px, py, mark)
-UBYTE px, py;
+VOID hyper_show_map(py, px, mark)
+UBYTE py, px;
 BYTE mark;
 {
 	scrcopy();
 	setshow(0);
-	hy_px = px;
 	hy_py = py;
+	hy_px = px;
 	hy_mark = mark;
-	hy_vx = min(157, max(0, hy_px - 34));
-	hy_vy = min(115, max(0, hy_py - 70));
-	hy_vx -= hy_vx % 5;
+	hy_vy = min(157, max(0, hy_py - 34));
+	hy_vx = min(115, max(0, hy_px - 70));
 	hy_vy -= hy_vy % 5;
-	hyper_map_frame(hy_vx, hy_vy, mark);
-	hyper_map_labels(hy_px, hy_py);
+	hy_vx -= hy_vx % 5;
+	hyper_map_frame(hy_vy, hy_vx, mark);
+	hyper_map_labels(hy_py, hy_px);
 	scrflip();
 	setshow(-1);
 	hyper_map_dialog();
 }
 
-VOID hyper_map_frame(vx, vy, mark)
-UBYTE vx, vy;
+VOID hyper_map_frame(vy, vx, mark)
+UBYTE vy, vx;
 BYTE mark;
 {
 	screen_title("Galactic Map");
 	fillrec(AT(12), AT(4), AT_FAR(-4), AT_FAR(-4), CLR_WHITE);
 	fillrec(AT(12), AT(16), AT(80), AT(156), CLR_GREY);
-	hyper_map_view(vx, vy, mark);
+	hyper_map_view(vy, vx, mark);
 }
 
-VOID hyper_map_view(vx, vy, flag)
-UBYTE vx, vy;
+VOID hyper_map_view(vy, vx, flag)
+UBYTE vy, vx;
 BYTE flag;
 {
-	WORD i, n, k, x, y, s, t, rad;
-	UWORD x1, y1, x2, y2;
+	WORD i, n, k, y, x, s, t, rad;
+	UWORD y1, x1, y2, x2;
 	struct nebula *r;
 	struct star *q;
 	struct flux *p;
@@ -66,79 +66,79 @@ BYTE flag;
 	for (i = 0, p = hy_flux; i < 64; i++, p++) {
 		if (!game_state_bit_test(GS_FLUXGATES, i))
 			continue;
-		x1 = p->fx_x1;
 		y1 = p->fx_y1;
-		x2 = p->fx_x2;
+		x1 = p->fx_x1;
 		y2 = p->fx_y2;
-		if (x1 < vx && x2 < vx)
-			continue;
-		if (vx + 68 < x1 && vx + 68 < x2)
-			continue;
+		x2 = p->fx_x2;
 		if (y1 < vy && y2 < vy)
 			continue;
-		if (vy + 140 < y1 && vy + 140 < y2)
+		if (vy + 68 < y1 && vy + 68 < y2)
 			continue;
-		drwline(AT(80) - (x1 - vx), y1 - vy + AT(16), AT(80) - (x2 - vx), y2 - vy + AT(16), CLR_WHITE);
+		if (x1 < vx && x2 < vx)
+			continue;
+		if (vx + 140 < x1 && vx + 140 < x2)
+			continue;
+		drwline(AT(80) - (y1 - vy), x1 - vx + AT(16), AT(80) - (y2 - vy), x2 - vx + AT(16), CLR_WHITE);
 	}
 	q = hy_stars;
-	for (n = 0; q->st_x < vx; n++, q++)
+	for (n = 0; q->st_y < vy; n++, q++)
 		;
-	for (k = n; k < 270 && q->st_x < vx + 68; k++, q++)
+	for (k = n; k < 270 && q->st_y < vy + 68; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
 	for (; i < k; i++, q++) {
-		if (vy > q->st_y)
+		if (vx > q->st_x)
 			continue;
-		if (q->st_y >= vy + 140)
+		if (q->st_x >= vx + 140)
 			continue;
 		s = hyper_star_class(q);
-		gfx_ellipse_v(AT(80) - (q->st_x - vx), q->st_y - vy + AT(16), 1, 1, s);
+		gfx_ellipse_v(AT(80) - (q->st_y - vy), q->st_x - vx + AT(16), 1, 1, s);
 	}
 	r = hy_neb;
-	if (vx <= 10)
+	if (vy <= 10)
 		n = 0;
 	else
-		for (n = 0; r->nb_x + 10 < vx; n++, r++)
+		for (n = 0; r->nb_y + 10 < vy; n++, r++)
 			;
-	if (vx == 157)
-		k = 0x46;
+	if (vy == 157)
+		k = 70;
 	else
-		for (k = n; k < 70 && (WORD) r->nb_x - 10 < (WORD) vx + 68; k++, r++)
+		for (k = n; k < 70 && (WORD) r->nb_y - 10 < (WORD) vy + 68; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;
 	for (; i < k; i++, r++) {
 		rad = r->nb_rad;
-		x = r->nb_x;
-		if (x + rad <= vx)
-			continue;
-		if (x - rad >= vx + 68)
-			continue;
 		y = r->nb_y;
-		if (vy >= y + rad)
+		if (y + rad <= vy)
 			continue;
-		if (y - rad >= vy + 140)
+		if (y - rad >= vy + 68)
 			continue;
-		gfx_ellipse_v(AT(80) - (x - vx), y - vy + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
+		x = r->nb_x;
+		if (vx >= x + rad)
+			continue;
+		if (x - rad >= vx + 140)
+			continue;
+		gfx_ellipse_v(AT(80) - (y - vy), x - vx + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
-	if (flag && vx <= hy_px && hy_px < vx + 68 && vy <= hy_py && hy_py < vy + 140)
-		Tblit(AT(80) - min(hy_px - vx, 67), max(hy_py - vy, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, 2);
+	if (flag && vy <= hy_py && hy_py < vy + 68 && vx <= hy_px && hy_px < vx + 140)
+		Tblit(AT(80) - min(hy_py - vy, 67), max(hy_px - vx, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, 2);
 	scrfull();
-	y = AT(16);
+	x = AT(16);
 	n = AT(80);
-	for (t = 5, s = 1; t < 0x44; t += 5, s++) {
-		x = n - t;
-		fillrec(x, y, x + 1, (rem = s % 5) ? y + 2 : y + 4, CLR_GREY);
+	for (t = 5, s = 1; t < 68; t += 5, s++) {
+		y = n - t;
+		fillrec(y, x, y + 1, (rem = s % 5) ? x + 2 : x + 4, CLR_GREY);
 		if (!rem)
-			prntat(x - 2, y - 12, TX_INVERSE, "%3d", vx + t);
+			prntat(y - 2, x - 12, TX_INVERSE, "%3d", vy + t);
 	}
-	x = AT(80);
+	y = AT(80);
 	n = AT(16);
-	for (t = 5, s = 1; t < 0x8c; t += 5, s++) {
-		y = n + t;
-		fillrec((rem = s % 5) ? x - 2 : x - 4, y, x, y + 1, CLR_GREY);
+	for (t = 5, s = 1; t < 140; t += 5, s++) {
+		x = n + t;
+		fillrec((rem = s % 5) ? y - 2 : y - 4, x, y, x + 1, CLR_GREY);
 		if (!rem)
-			prntat(x, y - 5, TX_INVERSE, "%3d", vy + t);
+			prntat(y, x - 5, TX_INVERSE, "%3d", vx + t);
 	}
 }

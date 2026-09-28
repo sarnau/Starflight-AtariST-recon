@@ -254,7 +254,7 @@ VOID comm_distress_fee()
 	WORD dist;
 	LONG fee;
 
-	dist = hyper_dist_from_home(gal_x, gal_y);
+	dist = hyper_dist_from_home(gal_y, gal_x);
 	fee = dist / 5;
 	fee *= mineral_price(MIN_ENDURIUM, 0);
 	if (fee < 15000)
@@ -863,8 +863,8 @@ BYTE comm_init_encounter()
 	enc_desc.cd_special_enc = enc_type_special_flag();
 	enc_desc.cd_race_id = enc_race_comm_id(enc_get_race());
 	enc_desc.cd_ship_count = (BYTE) enc_ship_count();
-	enc_desc.cd_gy = gal_y;
 	enc_desc.cd_gx = gal_x;
+	enc_desc.cd_gy = gal_y;
 	enc_desc.cd_zero_before_ships = 0;
 	enc_desc.cd_zero_after_ships = 0;
 	enc_desc.cd_ship_count_copy = enc_desc.cd_ship_count;

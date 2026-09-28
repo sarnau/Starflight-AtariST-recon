@@ -42,7 +42,7 @@ struct commrec {		/* 0x56 bytes: the communication record of one race */
 
 struct cdesc {			/* encounter descriptor handed to the communication code (D:5468, 12 bytes) */
 	BYTE cd_special_enc, cd_race_id;
-	WORD cd_gy, cd_gx;
+	WORD cd_gx, cd_gy;
 	BYTE cd_zero_before_ships, cd_ship_count, cd_zero_after_ships, cd_ship_count_copy;
 	WORD cd_spare_tail;
 };

@@ -1,11 +1,11 @@
 /* artifact.h - one entry of the artifact placement table in the game state block (GS_ARTIFACTS .. GS_ARTIFACTS_END, 8 bytes
- * each): an object lying on a planet -- where the story placed it, or where the player put it down.  A zero galaxy x ends the
+ * each): an object lying on a planet -- where the story placed it, or where the player put it down.  A zero galaxy y ends the
  * table.  Users: artifact_table.c, the planet's population (o2_pln_pop.c), putting objects down (o2_planet_obj.c). */
 #ifndef ARTIFACT_H
 #define ARTIFACT_H
 struct artrec {
-	UBYTE ar_gx;		/* +0  the star's galaxy x; 0 = end of table */
-	UBYTE ar_gy;		/* +1  its galaxy y */
+	UBYTE ar_gy;		/* +0  the star's galaxy y; 0 = end of table */
+	UBYTE ar_gx;		/* +1  its galaxy x */
 	UBYTE ar_orbit;		/* +2  the planet's orbit */
 	UBYTE ar_acre;		/* +3  the acre (its low 8 bits) */
 	BYTE ar_oy;		/* +4  the object's ao_y in the acre */

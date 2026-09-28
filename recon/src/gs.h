@@ -41,7 +41,7 @@ extern UBYTE gs_pods, comm_hp;		/* +0x00E cargo pods (max 16), +0x00F communicat
 extern WORD post_slot[];		/* +0x248 D:A414 crew record offset of each post (GS_POSTS) */
 extern BYTE gs_tv_lost;			/* +0x29D D:A469 terrain vehicle lost: supplemental evaluation (a fine) pending */
 extern WORD game_time;			/* +0x29E D:A46A game date in days */
-extern UBYTE gal_x, gal_y;		/* +0x564 D:A730, +0x565 D:A731 galaxy position (home 100, 125) */
+extern UBYTE gal_y, gal_x;		/* +0x564 D:A730, +0x565 D:A731 galaxy position, y grows upwards (home: x 125, y 100) */
 extern WORD armor;			/* +0x566 D:A732 armor points, full = class * 300 (GS_ARMORPTS) */
 extern WORD shield_energy;		/* +0x568 D:A734 shield energy, full = class * class * 500 (GS_SHIELDEN) */
 extern UBYTE gs_sensor_cond;		/* +0x56A D:A736 sensors condition */
@@ -107,7 +107,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_HOLD		0x5ec		/* the ship hold's cargo list (cargo_inv[0]), the same layout */
 #define GS_SYS_X	0xb5a		/* WORD ship position in the star system, kept while on a planet */
 #define GS_SYS_Y	0xb5c
-#define GS_OBLITERATED	0xb6c		/* 3 WORDs: galaxy position (x << 8 | y) of each obliterated planet, 0 = none */
+#define GS_OBLITERATED	0xb6c		/* 3 WORDs: galaxy position (y << 8 | x) of each obliterated planet, 0 = none */
 #define GS_OBLIT_ORBIT	0xb72		/* 3 bytes: its orbit */
 #define GS_ENDDATE	0xcf4		/* WORD enddate (0x7fff in a new game) */
 #define GS_ENCOUNTERS	0xcf6		/* the encounter instances (encntrs.dat; struct encinst) */

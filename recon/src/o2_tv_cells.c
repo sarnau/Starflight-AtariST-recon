@@ -57,8 +57,8 @@ WORD y, x;
 				if (creature_obj_mode_zero(p)) {
 					cargo_add(OBJ_CREATURE, p->ao_kind, 0);
 					cargo_get_cursor(&q);
-					q->f3 = gal_y;
-					q->f2 = gal_x;
+					q->f3 = gal_x;
+					q->f2 = gal_y;
 					q->f4 = planet_orbit;
 					q->f8 = game_time;
 					q->f5 = acre & 0xff;

@@ -67,8 +67,8 @@ struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (th
 
 struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *encinst (D:BE98) */
 	UWORD ei_flags;		/* +00 bit 15 active; bits 8..10 and 5..7 sub-cell offsets (see enc_scatter_at_star) */
-	UBYTE ei_y;		/* +02 star position */
-	UBYTE ei_x;		/* +03 star position */
+	UBYTE ei_x;		/* +02 star position x */
+	UBYTE ei_y;		/* +03 star position y */
 };
 
 struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entries) */

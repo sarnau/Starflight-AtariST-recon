@@ -28,8 +28,8 @@ WORD fuel_tenths = 0;
 extern BYTE colony_free;		/* D:A737 */
 extern VOID planet_rate_colonization();
 
-WORD planet_global_index(a, b, c)
-WORD a, b, c;
+WORD planet_global_index(y, x, c)
+WORD y, x, c;
 {
 	WORD j, i;
 	BYTE *p8;
@@ -39,17 +39,17 @@ WORD a, b, c;
 
 	i = 0;
 	log = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; log->pg_sy > 0 && i < 10; log++) {
+	for (; log->pg_sx > 0 && i < 10; log++) {
 		i++;
-		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
+		if (log->pg_sx == gal_x && log->pg_sy == gal_y && log->pg_orbit == planet_orbit)
 			return -1;
 	}
 	j = 0;
 	c = planet_orbit;
-	b = gal_y;
-	a = gal_x;
+	x = gal_x;
+	y = gal_y;
 	for (hyper_star_iter_first(&star, &p8, &w, &orb);
-	    hyper_star_iter_valid(&star, &p8, &w, &orb) && (*star != a || star[1] != b || orb != c);
+	    hyper_star_iter_valid(&star, &p8, &w, &orb) && (*star != y || star[1] != x || orb != c);
 	    j++, hyper_star_next_planet(&star, &p8, &w, &orb))
 		;
 	return j;
@@ -62,12 +62,12 @@ BYTE planet_is_logged()
 
 	i = 0;
 	log = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; log->pg_sy > 0 && i < 10; log++) {
+	for (; log->pg_sx > 0 && i < 10; log++) {
 		i++;
-		if (log->pg_sy == gal_y && log->pg_sx == gal_x && log->pg_orbit == planet_orbit)
+		if (log->pg_sx == gal_x && log->pg_sy == gal_y && log->pg_orbit == planet_orbit)
 			return -1;
 	}
-	if (game_state_bit_test(GS_EVALDONE, planet_global_index(gal_x, gal_y, planet_orbit)))
+	if (game_state_bit_test(GS_EVALDONE, planet_global_index(gal_y, gal_x, planet_orbit)))
 		return -1;
 	return 0;
 }
@@ -79,7 +79,7 @@ struct plog **pp;
 
 	i = 0;
 	*pp = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; (*pp)->pg_sy > 0; (*pp)++)
+	for (; (*pp)->pg_sx > 0; (*pp)++)
 		i++;
 	if (i >= 10)
 		return 0;
@@ -135,9 +135,9 @@ VOID planet_log_colonization()
 		else {
 			tw_clear();
 			planet_rate_colonization(e, &e->pg_score);
-			e->pg_index = planet_global_index(e->pg_sx, e->pg_sy, e->pg_orbit);
-			e->pg_sy = gal_y;
+			e->pg_index = planet_global_index(e->pg_sy, e->pg_sx, e->pg_orbit);
 			e->pg_sx = gal_x;
+			e->pg_sy = gal_y;
 			e->pg_orbit = planet_orbit;
 			tw_input("Name of this Planet: ", e->pg_name, 12);
 			e->pg_time = game_time;

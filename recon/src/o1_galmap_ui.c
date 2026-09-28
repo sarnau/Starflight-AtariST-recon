@@ -30,23 +30,23 @@ extern VOID hyper_map_scroll_cb(), hyper_map_coords(), hyper_map_print_coords(),
 extern WORD hyper_map_click_cb();
 extern BYTE hyper_map_in_bounds();
 
-VOID hyper_map_labels(a, b)
-UBYTE a, b;
+VOID hyper_map_labels(y, x)
+UBYTE y, x;
 {
 	prntat(AT(87), AT(16), TX_INVERSE, "Destination");
 	prntat(AT(87), AT(69), TX_INVERSE, "Start Pos");
 	prntat(AT(87), AT(114), TX_INVERSE, "Dist");
 	prntat(AT(87), AT(136), TX_INVERSE, "Fuel");
-	hyper_map_print_coords(0x10, a, b);
-	hyper_map_print_coords(0x41, a, b);
+	hyper_map_print_coords(16, y, x);
+	hyper_map_print_coords(65, y, x);
 	hyper_map_print_dist(0);
 	hyper_map_print_fuel(0);
 }
 
 VOID hyper_map_dialog()
 {
-	hy_clky = 0;
 	hy_clkx = 0;
+	hy_clky = 0;
 	dlgnew();
 	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_EXIT, DS_CLOSE,
 	    DI_AREA, AT(13), AT(57), 0x21, 0x3b, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_UP, DA_CURSOR, 0xd,
@@ -59,44 +59,44 @@ VOID hyper_map_dialog()
 
 WORD hyper_map_click_cb()
 {
-	WORD x, y, dist;
-	LONG dx, dy;
+	WORD y, x, dist;
+	LONG dy, dx;
 
-	moupos(&x, &y);
-	unscale(AT(0), AT(0), x, y, &x, &y);
-	if (hyper_map_in_bounds(x, y)) {
-		if (hy_clkx == x && hy_clky == y)
+	moupos(&y, &x);
+	unscale(AT(0), AT(0), y, x, &y, &x);
+	if (hyper_map_in_bounds(y, x)) {
+		if (hy_clky == y && hy_clkx == x)
 			return -1;
-		hy_clkx = x;
 		hy_clky = y;
-		hyper_map_coords(&x, &y);
-		hyper_map_print_coords(16, x, y);
-		dx = abs(x - hy_px);
+		hy_clkx = x;
+		hyper_map_coords(&y, &x);
+		hyper_map_print_coords(16, y, x);
 		dy = abs(y - hy_py);
-		hyper_map_print_dist(dist = lib_isqrt_long(dx * dx + dy * dy));
+		dx = abs(x - hy_px);
+		hyper_map_print_dist(dist = lib_isqrt_long(dy * dy + dx * dx));
 		hyper_map_print_fuel(dist);
 	}
 	return -1;
 }
 
-BYTE hyper_map_in_bounds(x, y)
-WORD x, y;
+BYTE hyper_map_in_bounds(y, x)
+WORD y, x;
 {
-	return (12 < x && x < 80 && 16 < y && y < 156) ? 1 : 0;
+	return (12 < y && y < 80 && 16 < x && x < 156) ? 1 : 0;
 }
 
-VOID hyper_map_coords(px, py)
-WORD *px, *py;
+VOID hyper_map_coords(py, px)
+WORD *py, *px;
 {
-	*px = hy_vx + (68 - (*px - 12));
-	*py = hy_vy + *py - 16;
+	*py = hy_vy + (68 - (*py - 12));
+	*px = hy_vx + *px - 16;
 }
 
-VOID hyper_map_print_coords(col, a, b)
-WORD col, a, b;
+VOID hyper_map_print_coords(col, y, x)
+WORD col, y, x;
 {
 	col += CO_HALF;
-	prntat(AT(92), col + 4, TX_INVERSE, "%3d x %3d", b, a);
+	prntat(AT(92), col + 4, TX_INVERSE, "%3d x %3d", x, y);
 }
 
 VOID hyper_map_print_dist(d)
@@ -117,23 +117,23 @@ WORD item;
 {
 	switch (item) {
 	case 1:
-		hy_vx = min(hy_vx + 40, 157);
+		hy_vy = min(hy_vy + 40, 157);
 		break;
 	case 2:
-		hy_vx = max(hy_vx - 40, 0);
+		hy_vy = max(hy_vy - 40, 0);
 		break;
 	case 3:
-		hy_vy = max(hy_vy - 70, 0);
+		hy_vx = max(hy_vx - 70, 0);
 		break;
 	case 4:
-		hy_vy = min(hy_vy + 70, 115);
+		hy_vx = min(hy_vx + 70, 115);
 		break;
 	}
-	hy_vx -= hy_vx % 5;
 	hy_vy -= hy_vy % 5;
+	hy_vx -= hy_vx % 5;
 	scrcopy();
 	setshow(0);
-	hyper_map_view(hy_vx, hy_vy, hy_mark);
+	hyper_map_view(hy_vy, hy_vx, hy_mark);
 	scrflip();
 	setshow(-1);
 }

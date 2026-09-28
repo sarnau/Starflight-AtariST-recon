@@ -114,8 +114,8 @@ BYTE flagA, flagB;
 		mass = 50;
 	mass += (WORD) (UBYTE) sp->sp_intelligence / 10;
 	mass *= sp->sp_size;
-	mass *= hyper_dist_from_home(gal_x, gal_y) / 13 + 1;
-	if (gal_x == 100 && gal_y == 125)
+	mass *= hyper_dist_from_home(gal_y, gal_x) / 13 + 1;
+	if (gal_y == 100 && gal_x == 125)
 		mass /= 10;
 	if (flagA)
 		mass /= 8;

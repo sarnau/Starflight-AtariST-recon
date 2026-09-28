@@ -485,7 +485,7 @@ uninitialised global with its declared type, in memory order, linked first (`dat
 program never names as `_pad` (alignment) / `_spare`, and the unnamed regions of the saved-game block by what gs.h says they hold
 (`gs_ship_crew`, `gs_bank_ledger`, `gs_artifact_area`, `gs_cargo_lists`, `gs_planet_evals`, `gs_encounter_area`,
 `gs_gates_phrases_notes` ...). It emits the `global` lines `bssmaster` had, in the same order and at the same addresses (checked
-before linking: no variable moved, no multi-byte one at an odd address, the end at D:D430). The 72 definitions the modules
+before linking: no variable moved, the end at D:D430; `ln` does not align them, a 15-byte name buffer sits at D:D3C9). The 72 definitions the modules
 still had (`tlbhdr`, the `grp*` tables, the sound driver's slots ...) are `extern` now or come from their header -- the relink no
 longer rewrites a module's `global` lines into references (`strip_global` is gone from `prep.py` / `symmap.py`), and `prep.py`
 generates no `bssmaster`. Three things came out on the way: `aliens` / `arena` (D:D0AA / D:D0AC) were two symbols over one

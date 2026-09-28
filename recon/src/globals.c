@@ -115,8 +115,7 @@ UBYTE *tv_buf2;		/* D:9316 */
 BYTE cur_menu;		/* D:931A */
 BYTE sensor_target;		/* D:931B */
 BYTE fuel_out;		/* D:931C */
-BYTE fuel_out_pad;		/* D:931D alignment */
-BYTE fuel_out_spare[4];		/* D:931E never referenced */
+BYTE fuel_out_spare[5];		/* D:931D never referenced */
 BYTE reply_no;		/* D:9322 */
 BYTE reply_yes;		/* D:9323 */
 UBYTE orbit_tries;		/* D:9324 */
@@ -513,11 +512,9 @@ WORD comm_subjects_closed;		/* D:D3B4 */
 WORD comm_translate_skill;		/* D:D3B6 */
 WORD comm_time;		/* D:D3B8 */
 BYTE comm_alien_name[15];		/* D:D3BA */
-BYTE comm_alien_ship_name[1];		/* D:D3C9 */
-BYTE comm_alien_ship_name_spare[14];		/* D:D3CA never referenced */
+BYTE comm_alien_ship_name[15];		/* D:D3C9 */
 BYTE comm_captain_name[15];		/* D:D3D8 */
-BYTE comm_ship_name[1];		/* D:D3E7 */
-BYTE comm_ship_name_spare[14];		/* D:D3E8 never referenced */
+BYTE comm_ship_name[15];		/* D:D3E7 */
 BYTE comm_question_react[1];		/* D:D3F6 */
 BYTE comm_statement_react;		/* D:D3F7 */
 BYTE comm_alien_distress;		/* D:D3F8 */
@@ -550,5 +547,4 @@ WORD acrey;		/* D:D426 */
 WORD oldrow;		/* D:D428 */
 WORD oldcol;		/* D:D42A */
 BYTE pickup_busy;		/* D:D42C */
-BYTE pickup_busy_pad;		/* D:D42D alignment */
-BYTE pickup_busy_spare[2];		/* D:D42E never referenced */
+BYTE pickup_busy_spare[3];		/* D:D42D never referenced */

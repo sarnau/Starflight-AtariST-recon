@@ -47,7 +47,10 @@ compares the linked code per module, `tools/pack.py` the packed files.
   compiler emits an uninitialised global as `global _x,n`; `ln` allocates them in order of first appearance, size = the largest
   declaration, `n >= 2` aligned to an even address. `+S`/`+Q` (strings in the data hunk) is used for the game code, the toolkit keeps
   strings inline. **The objects of the original have odd sizes; the linker does not align objects** (our assembler rounds the data
-  size up to even in the object header; the relink writes the exact size, `patch_data_size`). **`ds 0` (alignment) was absolute in
+  size up to even in the object header; the relink writes the exact size, `patch_data_size`, for 18 objects). That is the original
+  assembler's behaviour, not the source's: neither `as` (no option for it) nor `cc` without `-A` gives an odd size, and it is not a sign
+  of objects that were one file (as an odd boundary inside one object would be) -- `drwchar.c`'s data ends odd in front of
+  `console.c`'s with the assembly module `gfxasm` linked between them, which no C file can contain. **`ds 0` (alignment) was absolute in
   the original's assembler** (even *address*), relative to the object in ours: an object (group) whose data starts at an odd address and uses
   `ds 0` starts one byte earlier here; that byte is the last of the object in front, which loses it (`prepend`/`trim`).
 * **Names.** The workers named things independently. Every reference is mapped to the name of the definition at the same address

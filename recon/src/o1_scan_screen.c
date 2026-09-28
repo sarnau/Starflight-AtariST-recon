@@ -120,7 +120,7 @@ BYTE slot;
 	panelfill(CLR_WHITE);
 	fillrec(AT(10), AT_MID(37), AT(37), AT_MID(76), CLR_BLACK);
 	Tdraw(AT(9), AT_MID(36), grp, tile);
-	size = enc_alien_size(slot);
+	size = enc_alien_mass(slot);
 	scan_split_pow10(&size, &exp);
 	scan_draw_sensor_box(0, (BYTE) size, exp, bio, val);
 	scrflip();

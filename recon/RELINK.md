@@ -996,6 +996,39 @@ and `verify.py --all` reports 204 modules, 0 mismatches.
 Checks: every module's assembly is identical (renamed symbols with `--as`), the relink is IDENTICAL, and
 `verify.py --all` reports 204 modules, 0 mismatches.
 
+**Cross-checked with the manuals, the cluebook, the PC data tables and starflt.com (done).** docs/ holds the manual, an
+alternative edition, the cluebook (OCR) and a spreadsheet of the PC version's data; starflt.com (unofficial) was used as
+secondary evidence only. The ST data files agree with the PC tables almost record for record: 270 stars, 70 nebulae, 64
+flux records, 318 encounters (the ST moves the Interstel Police to type 26), 25 vessels, the racial stats, part prices,
+missile damage, the 22 elements and 51 artifacts. The ST laser damage table is a third of the PC's. Changes:
+- **Vessels:** `vs_size` is `vs_mass` (tons: the scan's MASS); `vr_*` split into its fields; units (tenths of a m^3) and
+  the PC's field names in the comments.
+- **Artifacts:** `artifact_attr` attr 0 is the ARTTEXT.BTX entry. The Crystal Cone, not the Orb, shows the control nexus
+  (`NEXUS_Y` / `NEXUS_X`). The Dodecahedron draws encounters: `enc_move_and_detect`'s `lure`. The Black Box does
+  nothing.
+- **Planets:**
+  - renamed after their names in the data: `PLANET_ELAN`, `PLANET_SPHEXI`, `PLANET_UHLEK_BRAIN`, `PLANET_NOAH9_WRECK`;
+  - comment fixes: 0x23 is the Old Empire base (not the Noah 9 camp), the planet reports are the Nomad probe's (not the
+    Minstrels'), 0x3D is the Crystal Cone planet;
+  - MSGTEXT is cited 0-based throughout, and the generic planet kinds are named in the comment.
+- **Encounters:** `et_flags` decoded (the vessel-type bits, the fleet size, the homeworld flag, a fixed type's orbit);
+  `ei_flags` bits 11..14 count the losses; `enc_fleet_size(ptotal, patonce)`.
+- **Galaxy:** `hyper_star_class` returns the manual's spectral chart colours (`CLR_*`), and the flux records are 32 gates
+  from both ends.
+- **Mechanics in the comments:** fuel in hundredths of a m^3; the shields burn 0.01 m^3 an hour; the landing fuel is only
+  checked; `GRAV_CRUSH` (7.99 G); the communication bonus (+50 / +50, the manual says 25 / 50); the towing fee in
+  Endurium prices; Arth's flare day 300; the Endurium price dates; the colonization gravity limits in decimal; the repair
+  minerals as `MIN_*`.
+- **The game's own words:**
+  - `GS_SHIPS_LOG` / `LOG_*` (the Ship's Log);
+  - `GS_DISABLED` / `NDISABLED` (components disabled by damage);
+  - `player_posture`.
+- **Merged:** `game_won` and `gs_sunstable` were one byte (D:AD41); it is now one global, `gs_sunstable`.
+- **Fixed:** `reply_yes` / `reply_no` had swapped comments.
+
+The bug list above now records the documents' verdicts. Checks: every module's assembly is identical (renamed symbols
+with `--as`), the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 
@@ -1004,16 +1037,22 @@ the name checks; each one was confirmed against the code.
 * `planet_contour_block(p)` takes one argument; o2_terrain.c calls it with three (`p0, y, x`). The extra two are ignored.
 * `setmap` starts with `zoomgrav == alt;`, a comparison without effect (o1_land.c); the assignment follows a few lines later.
 * The combat AI raises the vessel type's maximum shield (`vs_shield += 5`) whenever an alien of that type is below it
-  (o1_combat.c `enc_alien_ai_all`). The alien's own shield (`al_shield`) was probably meant, so every later ship of the
-  type starts stronger.
+  (o1_combat.c `enc_alien_ai_all`), so every later ship of the type starts stronger. This is probably intended: players
+  describe enemy ships that "increase in defensive power as you attack them" (starflt.com, unofficial). Against that, the player's own shield recharge makes the same
+  test on the right variable.
 * `bridge_cmd_launch` (bridge.c) calls `dock_launch()` without its `check` argument, so whether the launch-code check
-  runs depends on a stale stack word.
+  runs depends on a stale stack word. The manual says the security code is
+  needed to leave the Starport, so the check was meant on every launch.
 * The gravity read-out prints `"%d.%d G"` with the hundredths (planet_sys.c `planet_print_gravity`): 1.05 G shows as
-  "1.5 G".
+  "1.5 G". The manual quotes every gravity with one
+  decimal (0.7 .. 1.3, 2.0, 8.0), which supports tenths being meant.
 * `pers_next_record` (o0_pers_panel.c, o0_pers_train.c) steps on while `pers_cur < 25`, so from the last record (24) it
   reads a record 25 past the end of the 25 crew records.
 * `ship_print_crew_status` (o1_ship.c) asks `crew_race_stat(who * 22, 7)` for the durability. `who` is a post number, and
-  `who * 22` addresses the crew record numbered `who`, not the officer at that post.
+  `who * 22` addresses the crew record numbered `who`, not the officer at that post. This is the Doctor's Examine; durability is a racial
+  stat in the manual. The combat crew damage (`combat_damage_crew`, o1_combat.c) makes the same mistake: it passes
+  `i * CR_SIZE` for roster record `i`, so record 0 is read as race 0 (Human durability 6) whatever its race, and it
+  walks the whole roster rather than the six posts.
 * `artifact_table_remove` takes (y, x, orbit, type). `planet_object_remove` (o2_planet_obj.c) passes the kind as a fifth
   argument, which is ignored, so picking up an item removes the first record of that type on the planet, whatever its kind.
   The wrong object can vanish, and the one picked up can come back when the acre is rebuilt. The `OBJ_MESSAGE` branch also
@@ -1026,7 +1065,8 @@ the name checks; each one was confirmed against the code.
   skill 25 (an untrained Elowan is enough) divides by zero, which traps. The progress step later guards the same
   quotient with `max(1, ...)`.
 * `trade_sell` (cargo_screen.c) halves an artifact's price twice, so it sells for a quarter of its value. The depot then
-  asks the full value to buy it back.
+  asks the full value to buy it back. The PC version paid half (starflt.com: the Ellipsoid, worth
+  30,000, sells for 15,000).
 * `zoomout` (o1_land.c) wraps the longitude with `x += 24; if (x < 0) x += 1152;`, a test that can never be true
   (`x >= 1152` was meant). Leaving a planet from far east stops the globe from turning, and the start column can exceed
   47.
@@ -1044,7 +1084,8 @@ the name checks; each one was confirmed against the code.
   skips it.
 * The terrain vehicle's mode `TVM_NOPAD` (4) is tested but never set; it would fall into `Error("undef p_mode")`.
 * The vessel records carry a laser-vulnerability flag (`vs_laser_vuln`, +0C) next to the missile one, but the laser
-  hit (o1_combat.c) never tests it: every alien takes laser damage.
+  hit (o1_combat.c) never tests it. It is 0 only in the records where +0B is 0 too, so testing it would make those
+  ships immune to everything: probably an unused field rather than a bug.
 * The conversation's Question command tests `cur_mood` where Statement tests `player_mood` (o1_comm.c). It has no
   visible effect, because the talk menu is only reached after a posture has been chosen.
 

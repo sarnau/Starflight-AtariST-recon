@@ -60,8 +60,8 @@ WORD col, d;
 {
 	col += d;
 	if (col < 0)
-		col = NOTE_COLS - 1;
-	else if (col >= NOTE_COLS)
+		col = LOG_COLS - 1;
+	else if (col >= LOG_COLS)
 		col = 0;
 	return col;
 }

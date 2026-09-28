@@ -22,7 +22,7 @@ struct flux {
 
 extern struct star *hy_stars;	/* D:D35C star records, sorted by y */
 extern struct nebula *hy_neb;	/* D:D360 nebula records, sorted by y */
-extern struct flux *hy_flux;	/* D:D364 flux gate records (64) */
+extern struct flux *hy_flux;	/* D:D364 flux gate records: 64 one-way records, 32 gates listed from both ends; sorted by fx_y1 */
 extern UBYTE hy_py;		/* D:9FB8 map position y of the ship (the "Start Pos") */
 extern UBYTE hy_px;		/* D:9FB9 map position x */
 extern UBYTE hy_vy;		/* D:9FBA map view origin y */

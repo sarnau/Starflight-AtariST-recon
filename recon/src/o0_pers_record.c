@@ -7,7 +7,8 @@
  *   O0:1FFA  pers_init_new_crew  race = item - PSR_HUMAN, vitality 100, the five skills from the racial table; redraw
  *                                                                                         (Ghidra: personnel_init_new_crew)
  *   O0:2074  pers_skill_cap      highest value a skill can be trained to for a race (0 when the race cannot learn):
- *                                base 0 -> 100, 10 -> 150, 30 -> 200, 50 -> 250            (personnel_skill_cap)
+ *                                base 0 -> 100, 10 -> 150, 30 -> 200, 50 -> 250 (the manual's Inherent Aptitude:
+ *                                Poor, Average, Good, Excellent)            (personnel_skill_cap)
  *   O0:20D8  pers_show_record    draw the current record: number, name, skills, vitality, race, durability, learn rate (and,
  *                                on the wide panel, type, height, weight and the race picture); mark which skills can still be
  *                                trained in skilldone[]                                      (personnel_show_record)

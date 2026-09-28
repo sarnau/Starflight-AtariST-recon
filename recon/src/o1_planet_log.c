@@ -160,11 +160,11 @@ WORD *flags, *score;
 		*flags |= 2;
 	else
 		(*score)++;
-	if (curplanet->pl_mass > 0x45)
+	if (curplanet->pl_mass > 69)
 		(*score)++;
-	if (curplanet->pl_mass < 0x83)
+	if (curplanet->pl_mass < 131)
 		(*score)++;
-	if (curplanet->pl_mass > 0xc8)
+	if (curplanet->pl_mass > 200)
 		*flags |= 4;
 	if (curplanet->pl_weather < 3)
 		(*score)++;

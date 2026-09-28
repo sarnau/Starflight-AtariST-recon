@@ -39,34 +39,39 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 };
 
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
-	WORD vs_size;		/* +00 */
-	WORD vs_hp;		/* +02 maximum hit points */
-	WORD vs_shield;		/* +04 maximum shield points; raised by 5 whenever an alien of the type is below it (enc_alien_ai_all: likely meant al_shield += 5) */
+	WORD vs_mass;		/* +00 mass in metric tons (the scan's MASS; relative size = shipmass() / it) */
+	WORD vs_hp;		/* +02 maximum hit points (the PC data sheets: "Armor Points") */
+	WORD vs_shield;		/* +04 maximum shield points; grows by 5 per AI step while an alien of the type is below it (the aliens adapt:
+				   reinforcements built from vtypes[] arrive stronger; vtypes[] is reloaded from vessels.dat per encounter) */
 	BYTE vs_race;		/* +06 race (-> al_race) */
-	BYTE vs_type;		/* +07 vessel type (-> al_type) */
-	UBYTE vs_str;		/* +08 strength points */
+	BYTE vs_type;		/* +07 vessel type (-> al_type): 0 transport, 1 scout, 2 warship, 3 other */
+	UBYTE vs_str;		/* +08 strength points (the PC data sheets call +08 "Energy" and +09 "Bio") */
 	BYTE vs_speed;		/* +09 movement step; shots fly at speed + 6 */
 	BYTE vs_delay;		/* +0A action delay in COMBAT_TICKs */
 	BYTE vs_missile_vuln;	/* +0B vulnerable to missiles */
 	BYTE vs_laser_vuln;		/* +0C vulnerable to lasers (VESSELS.DAT: 0 only in records whose +0B is 0 too); never tested on the ST */
 	BYTE vs_laser;		/* +0D laser class */
 	BYTE vs_missile_class;		/* +0E the class of missile the alien fires (0 none) */
-	BYTE vs_endurium;		/* +0F Endurium it carries (-> al_qty[0]) */
+	BYTE vs_endurium;		/* +0F Endurium it carries, in tenths of a cubic metre (-> al_qty[0]) */
 	BYTE vs_item[3];	/* +10 cargo element ids (-> al_item) */
-	BYTE vs_qty[3];		/* +13 amounts of the items it carries (-> al_qty[1..3]) */
+	BYTE vs_qty[3];		/* +13 amounts of the items it carries, tenths of a cubic metre (-> al_qty[1..3]) */
 };
 
 struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (the same bytes as struct vessel, but
 				   read bytewise: +5 is read as a flag byte although struct vessel's +4 is a WORD) */
-	WORD vr_size, vr_hp;
-	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 flags, +6 race (vs_race), +7 type (vs_type) */
+	WORD vr_mass, vr_hp;
+	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 the low byte of the shield points, read as a "has shields" flag (no record's
+							   shield is a multiple of 256), +6 race (vs_race), +7 type (vs_type) */
 	UBYTE vr_str;		/* +08 strength (vs_str) */
-	BYTE vr_shotspd, vr_delay, vr_missile_vuln, vr_laser_vuln, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
-	BYTE vr_fuel_cargo[7];
+	BYTE vr_speed, vr_delay, vr_missile_vuln, vr_laser_vuln, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
+	BYTE vr_endurium;	/* +0F (vs_endurium) */
+	BYTE vr_item[3];	/* +10 (vs_item) */
+	BYTE vr_qty[3];		/* +13 (vs_qty) */
 };
 
 struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *encinst (D:BE98) */
-	UWORD ei_flags;		/* +00 bit 15 active; bits 8..10 and 5..7 sub-cell offsets (see enc_scatter_at_star) */
+	UWORD ei_flags;		/* +00 bit 15 active; bits 11..14 ships destroyed so far (enc_count_losses); bits 8..10 and 5..7
+				   sub-cell offsets (see enc_scatter_at_star) */
 	UBYTE ei_x;		/* +02 star position x */
 	UBYTE ei_y;		/* +03 star position y */
 };
@@ -75,7 +80,8 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 #define COMBAT_TICK	0x24
 
 /* the three groups of encounter types (enctypes[]) and the first instance (encinst[]) of each */
-#define ET_HYPER	0		/* types 0..26: the roamers of hyperspace, instances 0..176 */
+#define ET_HYPER	0		/* types 0..26: the roamers of hyperspace, instances 0..176 (type 26, instance 176: the
+				   Interstel Police, a 255,255 placeholder; the PC data keep it as their last record) */
 #define ET_SYSTEM	27		/* types 27..38: in star systems, instances 177..305 */
 #define ET_FIXED	39		/* types 39..50: fixed at one orbit of one star, instances 306.. */
 #define ET_END		51
@@ -86,7 +92,10 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 #define ENC_MOVE_SYSTEM	0x9000		/* the encounters of the current star system */
 
 struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entries) */
-	UWORD et_flags;		/* +00 bits 0..3 race, bit 4..7 kind flags (0x10 0x20 0x40 0x80), 0x100..0x700 size class, 0x800 */
+	UWORD et_flags;		/* +00 bits 0..3 race; which vessel types come: 0x10 one special vessel (vtypes[3]), 0x20 transports
+				   (vtypes[0]), 0x40 warships (vtypes[2]), 0x80 scouts (vtypes[1]); 0x100..0x700 the fleet size class
+				   (enc_fleet_size); 0x800 the homeworld fleets (fixed types 44..47); bits 12..15 a fixed type's orbit
+				   (enc_fixed_row_orbit_match; 9 for the system types) */
 	UBYTE et_count;		/* +02 number of instances of this type */
 	BYTE et_spare;
 };
@@ -139,7 +148,7 @@ VOID combat_delete_projectile(), combat_shot_extend_target(), combat_shot_advanc
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_combat.c */
 extern VOID combat_apply_hit();
-extern WORD enc_alien_size();
+extern WORD enc_alien_mass();
 /* o1_enc.c */
 extern VOID enc_end(), enc_get_flags(), enc_print_motion_detected(), enc_create_ship(), enc_begin();
 extern BYTE enc_fixed_row_orbit_match(), enc_move_and_detect();

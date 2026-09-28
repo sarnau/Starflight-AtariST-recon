@@ -292,7 +292,7 @@ WORD wtop;		/* D:A0BE */
 WORD wbot;		/* D:A0C0 */
 WORD wcx;		/* D:A0C2 */
 WORD wcy;		/* D:A0C4 */
-BYTE (*notepad)[NOTE_LINE];		/* D:A0C6 */
+BYTE (*notepad)[LOG_LINE];		/* D:A0C6 */
 WORD padrow;		/* D:A0CA */
 WORD padcol;		/* D:A0CC */
 WORD padline;		/* D:A0CE */
@@ -413,13 +413,13 @@ WORD oblit_pos3;		/* D:AD3C */
 UBYTE oblit_orbit1;		/* D:AD3E */
 UBYTE oblit_orbit2;		/* D:AD3F */
 UBYTE oblit_orbit3;		/* D:AD40 */
-BYTE game_won;		/* D:AD41 */
+BYTE gs_sunstable;		/* D:AD41 */
 BYTE gs_planet_evals[382];		/* D:AD42 +0xB76: the planet evaluation records (GS_EVAL) and their done bits (GS_EVALDONE) */
 WORD enddate;		/* D:AEC0 */
 BYTE gs_encounter_area[1278];		/* D:AEC2 +0xCF6: the encounter instances (GS_ENCOUNTERS) and the first race attitudes (GS_ATTITUDE) */
 UBYTE ally_flags1;		/* D:B3C0 */
 UBYTE ally_flags2;		/* D:B3C1 */
-BYTE gs_gates_phrases_notes[2148];		/* D:B3C2 +0x11F6: the other race attitudes, the flux gate bits (GS_FLUXGATES), the phrase usage counters (GS_PHRASE_USES), the notepad (GS_NOTEPAD), the debt (GS_DEBT) */
+BYTE gs_gates_phrases_notes[2148];		/* D:B3C2 +0x11F6: the other race attitudes, the flux gate bits (GS_FLUXGATES), the phrase usage counters (GS_PHRASE_USES), the notepad (GS_SHIPS_LOG), the debt (GS_DEBT) */
 WORD site_lon;		/* D:BC26 */
 WORD site_lat;		/* D:BC28 */
 BYTE comm_mechan_pacified;		/* D:BC2A */

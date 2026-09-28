@@ -17,7 +17,6 @@
 #include "coords.h"
 #include "tiles.h"
 
-extern BYTE game_won;			/* D:AD41 */
 extern VOID sys_flare_flash();
 extern BYTE artifact_get_egg_armed();
 
@@ -49,7 +48,7 @@ VOID game_victory_message()
 	tw_redraw_buffer();
 	abtwait();
 	Tfree(TG_PICTURE);
-	game_won = -1;
+	gs_sunstable = -1;
 	game_state_set_word(GS_ENDDATE, game_time);
 	kbtime(20);
 	kbchk();
@@ -85,7 +84,7 @@ BYTE game_black_egg_sequence()
 			res = 0;
 	} else
 		res = -1;
-	if (sys_get_planet_num() == PLANET_VOICES)
+	if (sys_get_planet_num() == PLANET_ELAN)
 		egg_fired = -1;
 	return res;
 }

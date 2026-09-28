@@ -460,8 +460,8 @@ WORD gate;
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RING_DEVICE) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
-	else if (n > 0x96)
-		n = max((n - 0x96) * 6 / 100 + 1, 1);
+	else if (n > 150)
+		n = max((n - 150) * 6 / 100 + 1, 1);
 	else
 		n = 0;
 	return n * 3;

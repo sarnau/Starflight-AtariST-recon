@@ -309,13 +309,13 @@ VOID bridge_planet_destroyed_event()
 	enc_clear_race(sys_get_planet_num());
 	tw_reset_line_count();
 	switch (sys_get_planet_num()) {
-	case PLANET_SILENT:
+	case PLANET_SPHEXI:
 		break;
-	case PLANET_VOICES:
+	case PLANET_ELAN:
 		tw_printf("Captain, I felt a tremor as if millions of voices ");
 		tw_printf("cried out and were suddenly silenced.\n");
 		break;
-	case PLANET_COMMS:
+	case PLANET_UHLEK_BRAIN:
 		tw_printf("Captain, all alien communications in the vicinity have ceased.\n");
 		break;
 	}
@@ -1215,12 +1215,13 @@ BYTE flip;
 }
 
 /*
- * bridge_panel: the side panel refresh of the Bridge, the flashing of the Crystal Orb / Red Cylinder on the planet map, the race
+ * bridge_panel: the side panel refresh of the Bridge, with the Crystal Cone the flashing of the Crystal Planet's control nexus, the Red Cylinder's finds on the planet map, the race
  * table and the alien tile libraries and music of an encounter, the start and end of a conversation.
  *
  * Original: STARFLT.AGO hunk 0, C:0x9F08..0xA474 (1388 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
  *
- *   C:09F08  planet_artifact_flash          planet map: flash the Crystal Orb (planet 0x17) or a Red Cylinder found by scanning the surface items
+ *   C:09F08  planet_artifact_flash          planet map: with the Crystal Cone in the hold flash the Crystal Planet's control nexus (275,720) (the game's message names
+ *                                           the Orb); with the Red Cylinder flash the artifacts it finds by scanning the surface items
  *   C:0A094  bridge_update_side_panel       per-tick refresh of the side panel according to mode and panel_kind
  *   C:0A15E  bridge_reload_alien_tiles      reload and draw the tile library of the current alien race (TLB group 4)
  *   C:0A1DA  bridge_load_alien_race         load the race tile library, start the music of the race (switch 0..14)
@@ -1240,7 +1241,7 @@ VOID planet_artifact_flash()
 	flash_state = !flash_state;
 	cargo_select(INV_HOLD);
 	if (sys_get_planet_num() == PLANET_CRYSTAL && cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_CONE)) {
-		coordmap(275, 720, &y, &x);
+		coordmap(NEXUS_Y, NEXUS_X, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 		if (!flash_shown) {
 			tw_printf("The Crystal Orb is flashing.\n");

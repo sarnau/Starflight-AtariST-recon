@@ -64,7 +64,7 @@ VOID scan_encounter_analysis()
 		return;
 	}
 	if (crew_sci_skill_roll()) {
-		size = enc_alien_size(bridge_get_sensor_target());
+		size = enc_alien_mass(bridge_get_sensor_target());
 		mine = shipmass();
 		if (mine > size) {
 			ratio = mine / size;

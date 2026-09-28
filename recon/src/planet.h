@@ -23,7 +23,8 @@ struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:
 };
 
 struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the current one */
-	UBYTE pl_kind;		/* +00 mass kind 0..6: index of the mass range tables kind_mass_min / kind_mass_max */
+	UBYTE pl_kind;		/* +00 mass kind: 0 small, 1 medium, 2 large, 3 huge, 4 gas giant; 5 the Crystal Planet, 6 Earth (templates);
+				   index of the mass range tables kind_mass_min / kind_mass_max */
 	UBYTE pl_class;		/* +01 planet class 0..5: the surface type (0 smooth, 1 none, 2 oceans, 3 plains and snow, 4 volcanic,
 				   5 sand; the scan's names: crystalline, gas, liquid, frozen, molten, rock); selects the atmosphere /
 				   hydrosphere rules of the generator */
@@ -53,6 +54,10 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 	BYTE pl_orbit;		/* +1C orbit number / slot */
 };
 
+/* the Crystal Planet's control nexus: the Crystal Cone shows it, the Black Egg must be armed within 10 of it */
+#define NEXUS_Y		275
+#define NEXUS_X		720
+
 /* land_crash_message's type */
 #define CRASH_NOFUEL	1		/* out of fuel: the emergency locator transmission */
 #define CRASH_GRAVITY	2		/* (any other type) crushed by extreme gravity */
@@ -60,6 +65,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 /* terrain heights (0..255) and the gravity (pl_mass, gravity x 100) */
 #define ELEV_SEA	125		/* above: land (below: water or ice) */
 #define ELEV_HIGH	205		/* below it and above ELEV_SEA: the midlands */
+#define GRAV_CRUSH	799		/* above it the ship is crushed on landing */
 #define GRAV_SOFT	800		/* above 8.00 G the effective gravity grows with the square root */
 
 /*
@@ -88,47 +94,62 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 
 /*
  * The galaxy's planet numbers (pl_type, cur_planet_num, sys_get_planet_num()): the 1-based record of galaxy.dat's planet
- * block (66 records of 12 bytes).  1..0x11 are the generic kinds (only kind and class are used, the rest is random);
- * PLANET_TEMPLATE..0x3F are the hand-made planets, each at exactly one orbit of one star (0x40..0x42 are unused copies).
- * Identified by the star (x,y) and orbit that own the number in galaxy.dat's star table, the objects ARTIFAX.DAT places
- * there, the fixed encounters of ENCNTRS.DAT and the game texts that name those coordinates.  Planet "n" of a system in
- * the texts counts the occupied orbits.  Other templates: 0x13 Mardan 2 (217,88 orbit 2), 0x16 Phlegmak ruins with a
- * Black Egg (238,189 / 6), 0x18 New Scotland (180,124 / 3: MSGTEXT 22-26, the Rod Device), 0x19 the Staff's downspin ice
- * planet (180,120 / 4), 0x1B the Tesseract (18,50 / 8), 0x1F / 0x3A / 0x3F Arth's orbits 5 / 3 (Arth) / 1, 0x20 (123,101 / 2),
- * 0x23 the Empire base and the Noah 9 camp (143,115 / 5: MSGTEXT 35, a Black Egg), 0x26 the City of the Ancients (56,144 / 3:
- * the innermost planet, in a nebula in Spemin space, 15 ruins), 0x2D the molten 59980GJ (149,133 / 1), 0x30 34762RM
- * (163,119 / 4), 0x34 78964TL (94,42 / 5), 0x39 47298BG (179,195 / 6), 0x3C 4823789PR (17,213 / 3) (the Minstrel reports),
- * 0x3D the Crystal Cone (20,198 / 3), 0x3E Mars (215,86 / 4: MSGTEXT 14 "Mars Polar Station").
+ * block (66 records of 12 bytes).  1..0x11 are the generic kinds: 1-4 molten, 5-8 rock, 9-12 liquid, 13-16 frozen (each
+ * small, medium, large, huge), 17 gas giant (only kind and class are used, the rest is random).  PLANET_TEMPLATE..0x3F are
+ * the hand-made planets, each at exactly one orbit of one star (0x40..0x42 are unused copies of 0x3E).  Identified by the
+ * star (x,y) and orbit that own the number in galaxy.dat's star table, the objects ARTIFAX.DAT places there, the fixed
+ * encounters of ENCNTRS.DAT, the game texts that name those coordinates, and the PC data tables (docs/sf1data.xls), which
+ * agree with galaxy.dat star for star.  Planet "n" of a system in the texts counts the occupied orbits.  MSGTEXT [n] is
+ * the 0-based entry of MSGTEXT.BTX (ARTIFAX's message kind is n + 1).
+ * Other templates: 0x13 Mardan 2 (217,88 orbit 2), 0x16 recent ruins with a Black Egg (238,189 / 6), 0x18 New Scotland
+ * (180,124 / 3: MSGTEXT [21..25], the Rod Device), 0x19 the Old Empire base, the Staff's downspin ice planet (180,120 / 4:
+ * MSGTEXT [26], the Institute report), 0x1B the Tesseract (18,50 / 8), 0x1F Arth's orbit 5 (MSGTEXT [31], the Black Egg
+ * microfilm), 0x20 (123,101 / 2: the Starport notice's "second planet of the neighboring K-class system", MSGTEXT [32]),
+ * 0x23 the Old Empire base in Veloxi territory (143,115 / 5, 28N X 4E: a Black Egg, MSGTEXT [34] the reconnaissance report
+ * to Mardan 2), 0x26 the City of the Ancients (56,144 / 3: the innermost planet, in a nebula in Spemin space, 15 ruins),
+ * 0x29 (164,85 / 7), 0x2A Gaal (164,85 / 8: MSGTEXT [38] "Gaal Memorial Research Station"), 0x2B Akteron 6, the Institute
+ * (165,84 / 8: MSGTEXT [39] Project Teleport), 0x31 (144,44 / 1: the cluebook's "potential colony world at 144,44"),
+ * 0x33 (177,11 / 3), 0x36 (52,56 / 1), 0x37 (45,151 / 2), 0x3A Arth (125,100 / 3, the Starport), 0x3B the former Uhlek
+ * homeworld (7,118 / 7), the Nomad probe's planet reports (MINSTREL.BTX [11..16]): 0x2D the molten 59980GJ
+ * (149,133 / 1), 0x30 34762RM (163,119 / 4), 0x34 78964TL (94,42 / 5), 0x39 47298BG (179,195 / 6), 0x3C 4823789PR
+ * (17,213 / 3).  0x3D..0x3F are generic rock planets in the PC data: 0x3D the Crystal Cone planet (20,198 / 3, the first
+ * planet; the cluebook: "The first planet of the system 20,198 contained the crystal cone"), 0x3E Mars (215,86 / 4:
+ * MSGTEXT [13] the "Starflight Navigational Research Station" sign, the Ring Device at 90N X 0), 0x3F Arth's innermost
+ * planet (125,100 / 1; no text).
  */
 #define PLANET_TEMPLATE	0x12		/* the first hand-made planet: from here the 12 record bytes are copied (plnpal.c) */
-#define PLANET_EARTH	0x12		/* 215,86 orbit 3 (Sol): map seed 0, the map is earth.dat; MSGTEXT 1-13 lie there */
-#define PLANET_MARDAN4	0x14		/* 217,88 orbit 4: the "Mardan 4 Mining Station" signs (MSGTEXT 18, 19) lie there */
+#define PLANET_EARTH	0x12		/* 215,86 orbit 3 (Sol): map seed 0, the map is earth.dat; MSGTEXT [0..12] lie there */
+#define PLANET_MARDAN4	0x14		/* 217,88 orbit 4: the "Mardan 4 Mining Station" signs (MSGTEXT [17..19]) lie there */
 #define PLANET_PHLEGMAK_BASE 0x15	/* 234,20 orbit 4, the 2nd planet: a Black Egg at 35S X 99E, the Veloxi's "Phlegmak base at
 					   35S X 99E on second planet in handle of Axe" */
 #define PLANET_CRYSTAL	0x17		/* the Crystal Planet (192,152 orbit 5, the Veloxi's Great Egg): hull heat in orbit without the
-					   Crystal Orb, the Egg's target */
-#define PLANET_ELOWAN_HOME 0x1a		/* 129,33 orbit 2: "The orange star of our birth, at 129,33 ... upon the second planet did
-					   we dwell" (Elowan); the Thrynn's fixed encounter */
-#define PLANET_HARRISON	0x1c		/* Harrison's Base, 81,98 orbit 1: "relocated at 44S X 137W on the first planet of System
-					   81,98" (MSGTEXT 22), the Ellipsoid there */
-#define PLANET_KOANN3	0x1d		/* Koann-3, 112,200 orbit 5 (3rd planet): the Red Cylinder at 59N X 64W (Thrynn, MSGTEXT 27) */
-#define PLANET_GAZ_NEBULA 0x1e		/* 68,66 orbit 1, in a nebula: the Gazurtoid's fixed encounter, the Shimmering Ball ("in a
-					   Gazurtoid nebula"), the stolen cloak's trail (MSGTEXT 33) */
-#define PLANET_COLONY_CTRL 0x21		/* 118,146 orbit 5: "Colony Control at 16S X 20W, Planet 4, System 118,146" (MSGTEXT 32) */
+					   Crystal Orb, the Egg's target; the Crystal Cone shows its control nexus */
+#define PLANET_ELOWAN_HOME 0x1a		/* the Elowan's former homeworld, 129,33 orbit 2: "The orange star of our birth, at 129,33 ...
+					   upon the second planet did we dwell, and they upon the fourth" (the Thrynn: their homeworld
+					   and fixed encounter are orbit 4 of the same star) */
+#define PLANET_HARRISON	0x1c		/* Harrison's secondary base, 81,98 orbit 1: "relocated at 44S X 137W on the first planet of
+					   System 81,98" (MSGTEXT [22]), the Ellipsoid there */
+#define PLANET_KOANN3	0x1d		/* Koann-3, 112,200 orbit 5 (3rd planet): the Red Cylinder at 59N X 64W (Thrynn, MSGTEXT [27]) */
+#define PLANET_GAZ_NEBULA 0x1e		/* 68,66 orbit 1, in a nebula: ancient and recent ruins, the Gazurtoid's fixed encounter, the
+					   Shimmering Ball ("in a Gazurtoid nebula"), the stolen cloak's trail (MSGTEXT [33]) */
+#define PLANET_COLONY_CTRL 0x21		/* 118,146 orbit 5: "Colony Control at 16S X 20W, Planet 4, System 118,146" (MSGTEXT [32]);
+					   recent ruins, the Dodecahedron at 16S X 20W */
 #define PLANET_HEAVEN	0x22		/* Heaven, 145,107 orbit 4: the Mechans' terraformed "colony world of Heaven, the 4th planet";
 					   destroying it ends their encounters */
-#define PLANET_DERELICT	0x24		/* 175,94 orbit 3: the system of the Noah 9 derelict (its fixed encounter, the distress call) */
-#define PLANET_VOICES	0x25		/* Elan, 148,63 orbit 4, the Elowan's young: "millions of voices ... suddenly silenced" */
-#define PLANET_SILENT	0x27		/* Sphexi, 132,165 orbit 1, the Veloxi's sacred planet (the Crystal Orb): destroyed without
-					   a message */
-#define PLANET_COMMS	0x28		/* the Uhlek Brain World, 55,32 orbit 4 (Spemin: "the life-bearing planet in the system 55,32"):
-					   "all alien communications in the vicinity have ceased" */
+#define PLANET_NOAH9_WRECK 0x24		/* Lasthope, the Noah 9 wreck site, 175,94 orbit 3: the derelict's fixed encounter, the
+					   distress call, the Noah 9 log (MSGTEXT [35..37]) at 22N X 97W */
+#define PLANET_ELAN	0x25		/* Elan, the Elowan homeworld, 148,63 orbit 4: "millions of voices ... suddenly silenced" */
+#define PLANET_SPHEXI	0x27		/* Sphexi, 132,165 orbit 1, the Veloxi's sacred planet (the Crystal Orb, the Most Magnificent
+					   Hexagon): destroyed without a message */
+#define PLANET_UHLEK_BRAIN 0x28		/* the Uhlek Brain World (the Uhl Mind Ganglion), 55,32 orbit 4 (Spemin: "the life-bearing planet
+					   in the system 55,32"): "all alien communications in the vicinity have ceased" */
 #define PLANET_CORNER	0x2c		/* 249,0 orbit 2, the galaxy's corner: tiny (0.03 G), mineral density and ruins 255; no text */
 #define PLANET_VELOXI_STUDY4 0x2e	/* 149,133 orbit 4 and 5: "many interesting lifes on planets in 149,133 system.  Veloxi is */
 #define PLANET_VELOXI_STUDY5 0x2f	/* study" */
-#define PLANET_T32_ICE	0x32		/* 78,123 orbit 3: a frozen planet with life; no text */
-#define PLANET_67826AK	0x35		/* 163,46 orbit 6: the Minstrels' "PLANET 67826AK - THIRD PLANET OF FOUR - 163,46" */
-#define PLANET_SPEMIN_OCEAN 0x38	/* 105,165 orbit 5: an ocean world with life in Spemin space (their encounters); no text */
+#define PLANET_T32_ICE	0x32		/* 78,123 orbit 3: a frozen planet with life; no text (starflt.com lists it colonizable) */
+#define PLANET_67826AK	0x35		/* 163,46 orbit 6: the Nomad probe's "PLANET 67826AK - THIRD PLANET OF FOUR - 163,46" */
+#define PLANET_SPEMIN_OCEAN 0x38	/* 105,165 orbit 5: an ocean world with life in Spemin space (their encounters); no text
+					   (starflt.com lists it colonizable) */
 
 /* an acre object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
 #define OBJ_NONE	0		/* invalid: planet_add_object() reports "AddP", planet_draw_objects() "BAD ICON class = 0" */

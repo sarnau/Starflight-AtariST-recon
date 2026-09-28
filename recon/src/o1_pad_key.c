@@ -42,11 +42,11 @@ VOID padinit()
 {
 	WORD i;
 
-	notepad = (BYTE (*)[NOTE_LINE]) game_state_ptr(GS_NOTEPAD);
+	notepad = (BYTE (*)[LOG_LINE]) game_state_ptr(GS_SHIPS_LOG);
 	if (!notepad[0][0]) {
-		memset(notepad, NOTE_LINES * NOTE_LINE, ' ');
-		for (i = 0; i < NOTE_LINES; i++)
-			notepad[i][NOTE_COLS] = 0;
+		memset(notepad, LOG_LINES * LOG_LINE, ' ');
+		for (i = 0; i < LOG_LINES; i++)
+			notepad[i][LOG_COLS] = 0;
 	}
 }
 
@@ -104,7 +104,7 @@ WORD key, y, x;
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			break;
 		case K_DOWN:
-			if (padline >= NOTE_LINES - 1) {
+			if (padline >= LOG_LINES - 1) {
 				bonk();
 				break;
 			}
@@ -143,12 +143,12 @@ WORD key, y, x;
 			}
 			break;
 		case K_RIGHT:
-			if (padcol == NOTE_COLS - 1 && padline == NOTE_LINES - 1) {
+			if (padcol == LOG_COLS - 1 && padline == LOG_LINES - 1) {
 				bonk();
 				break;
 			}
 			padcol = padcol_step(padcol, 1);
-			if (oldcol == NOTE_COLS - 1) {
+			if (oldcol == LOG_COLS - 1) {
 				padrow = padrow_step(padrow, 1);
 				padline++;
 				if (oldrow == PAD_ROWS - 1) {
@@ -161,7 +161,7 @@ WORD key, y, x;
 			break;
 		case K_RETURN:
 			padcol = 0;
-			if (padline < NOTE_LINES - 1) {
+			if (padline < LOG_LINES - 1) {
 				padrow = padrow_step(padrow, 1);
 				padline++;
 				if (oldrow == PAD_ROWS - 1) {
@@ -175,7 +175,7 @@ WORD key, y, x;
 		default:
 			prntat(oldrow * 4 + AT_MID(26), oldcol * 4 + AT(4), TX_INVERSE, "%c", key);
 			notepad[padline][oldcol] = key;
-			if (oldcol != NOTE_COLS - 1 || padline != NOTE_LINES - 1) {
+			if (oldcol != LOG_COLS - 1 || padline != LOG_LINES - 1) {
 				padcol = padcol_step(padcol, 1);
 				if (padcol < oldcol) {
 					padrow = padrow_step(padrow, 1);

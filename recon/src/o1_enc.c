@@ -24,7 +24,7 @@
  * the instances from 0xB1 (byte offset 0x2C4).  D:BE9C is the "current type" and D:BE9E the "current instance" of the
  * encounter code (enc_get_race reads them); the loops here borrow D:BE9C as their loop variable and restore it.
  *
- *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (PLANET_HEAVEN: Mechan, PLANET_COMMS: Uhlek)
+ *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (PLANET_HEAVEN: Mechan, PLANET_UHLEK_BRAIN: Uhlek)
  *   O1:1D2E  enc_end                   leaving an encounter: comm finish, clear the combat state, top up the shield energy
  *   O1:1D76  enc_scatter_at_star       new random sub-cell position for the active zone-B encounters at the current star
  *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter type 39..50 (ET_FIXED..)
@@ -43,7 +43,7 @@ WORD what;
 	case PLANET_HEAVEN:
 		race = RACE_MECHAN;
 		break;
-	case PLANET_COMMS:
+	case PLANET_UHLEK_BRAIN:
 		race = RACE_UHLEK;
 		break;
 	default:
@@ -225,7 +225,9 @@ BYTE enc_check_fixed()
  *   O1:205C  enc_set_move_delay     byte D:5212 counts down; no encounter moves while it is non-zero
  *   O1:206A  enc_move_and_detect    move every roaming encounter one step toward the ship (ENC_MOVE_HYPER = hyperspace map cells,
  *                                   ENC_MOVE_SYSTEM = inside a star system), report "Motion detected", returns true if one reached
- *                                   the target position (its instance goes to enc_cur_inst)
+ *                                   the target position (its instance goes to enc_cur_inst); lure (the Dodecahedron in the hold, whose
+ *                                   transmitter "attracts the attention of anyone in the area") makes them close in faster (two sub-cells a step
+ *                                   in a system; in hyperspace four fifths of the distance instead of half, as the police do)
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5212 1 bytes */
@@ -242,10 +244,10 @@ BYTE n;
 	enc_move_delay = n;
 }
 
-BYTE enc_move_and_detect(py, px, tb, ta, mode, fast)
+BYTE enc_move_and_detect(py, px, tb, ta, mode, lure)
 WORD py, px;
 UWORD tb, ta, mode;
-BYTE fast;
+BYTE lure;
 {
 	struct enctype *q;
 	struct encinst *p;
@@ -304,20 +306,20 @@ BYTE fast;
 				scrcopy();
 				if (a < ta) {
 					a++;
-					if (fast && a < ta)
+					if (lure && a < ta)
 						a++;
 				} else if (a > ta) {
 					a--;
-					if (fast && a > ta)
+					if (lure && a > ta)
 						a--;
 				}
 				if (b < tb) {
 					b++;
-					if (fast && b < tb)
+					if (lure && b < tb)
 						b++;
 				} else if (b > tb) {
 					b--;
-					if (fast && b > tb)
+					if (lure && b > tb)
 						b--;
 				}
 				if ((enc_cur_inst == -1 || !rand(3)) && a == ta && b == tb) {
@@ -341,7 +343,7 @@ BYTE fast;
 				}
 				if (abs(u) <= 64 && abs(v) <= 64 && crew_sci_skill_high())
 					enc_print_motion_detected(u / 8, v / 8);
-				if (fast || enc_get_race() == RACE_POLICE) {
+				if (lure || enc_get_race() == RACE_POLICE) {
 					mva = -u * 4 / 5;
 					mvb = -v * 4 / 5;
 				} else {
@@ -378,8 +380,8 @@ BYTE fast;
  *
  * Original: O01.OVL (unit O1), 0x253E..0x28C0.  This file keeps its string inline in the code (no +Q).
  * An encounter instance word: bit 15 active, bits 11..14 the ships of that encounter destroyed so far;
- * the type record word (enctypes[], D:BDCC): bits 0..3 race, 0x10/0x20/0x40/0x80 kind flags (selects the vessel type used
- * for the ships), 0x700 size class (see enc_fleet_size), 0x800 another flag.  The ship slots are D:D0AA (24 bytes each,
+ * the type record word (enctypes[], D:BDCC): bits 0..3 race, 0x10/0x20/0x40/0x80 which vessel types come (special,
+ * transports, warships, scouts: vtypes[3], [0], [2], [1]), 0x700 size class (see enc_fleet_size), 0x800 the homeworld fleets.  The ship slots are D:D0AA (24 bytes each,
  * slot 0 the player); D:D35A is the number of alien slots in use, D:5274 the number of alien ships.
  *
  *   O1:253E  enc_spawn_reinforcements          create alien ship slots (enc_create_ship) for the current encounter; true if new ships arrived
@@ -523,37 +525,37 @@ extern VOID bridgedirty_set();
 extern VOID enc_init_combat();
 extern BYTE comm_init_encounter();
 
-VOID enc_fleet_size(pmin, pmax)
-WORD *pmin, *pmax;
+VOID enc_fleet_size(ptotal, patonce)
+WORD *ptotal, *patonce;
 {
 	switch (enctypes[enc_cur_type].et_flags & 0x700) {
 	case 0x100:
-		*pmin = 1;
-		*pmax = 1;
+		*ptotal = 1;
+		*patonce = 1;
 		break;
 	case 0x200:
-		*pmin = 3;
-		*pmax = 3;
+		*ptotal = 3;
+		*patonce = 3;
 		break;
 	case 0x300:
-		*pmin = 6;
-		*pmax = 3;
+		*ptotal = 6;
+		*patonce = 3;
 		break;
 	case 0x400:
-		*pmin = 8;
-		*pmax = 6;
+		*ptotal = 8;
+		*patonce = 6;
 		break;
 	case 0x500:
-		*pmin = 8;
-		*pmax = 8;
+		*ptotal = 8;
+		*patonce = 8;
 		break;
 	case 0x600:
-		*pmin = 0x7fff;
-		*pmax = 8;
+		*ptotal = 0x7fff;
+		*patonce = 8;
 		break;
 	case 0x700:
-		*pmin = 0x7fff;
-		*pmax = 10;
+		*ptotal = 0x7fff;
+		*patonce = 10;
 		break;
 	}
 }

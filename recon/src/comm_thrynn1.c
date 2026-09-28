@@ -1,5 +1,6 @@
 /*
- * comm_thrynn1.c - Thrynn script: buy plutonium, sell the invulnerability device.
+ * comm_thrynn1.c - Thrynn script: buy plutonium, sell the "invulnerability" device (the Black Box: it has no effect in the code;
+ * its ARTTEXT entry is a joke).
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xC89C..0xCA52 (438 bytes).
  *
  *   C:0C89C  comm_thrynn_offer_buy_plutonium   if >= 30 plutonium (item 0xf): offer 84% of the load in energy crystals (item 6)  (Ghidra: comm_thrynn_offer_buy_plutonium)

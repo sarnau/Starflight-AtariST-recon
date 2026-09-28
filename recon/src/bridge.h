@@ -172,7 +172,7 @@ extern VOID ship_print_component_status(), ship_print_crew_status(), ship_repair
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */
 extern WORD heal_target;		/* D:5216 */
-extern BYTE (*notepad)[NOTE_LINE];	/* D:A0C6 */
+extern BYTE (*notepad)[LOG_LINE];	/* D:A0C6 */
 #define PAD_ROWS	6		/* notepad lines shown on the screen (padrow 0 .. PAD_ROWS - 1) */
 extern WORD repair_target;		/* D:5214 */
 extern BYTE sens_off;		/* D:BC31 */

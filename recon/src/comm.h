@@ -48,11 +48,11 @@ struct cdesc {			/* encounter descriptor handed to the communication code (D:546
 };
 
 extern WORD (*comm_handler)();	/* D:1F7C answer handler of the pending question (dialogue scripts) */
-extern WORD player_mood;	/* D:5270 */
+extern WORD player_posture;	/* D:5270 */
 extern BYTE comm_ended;		/* D:527F conversation is over */
 extern struct cdesc enc_desc;	/* D:5468 */
-extern BYTE reply_yes;			/* D:9322 comm_change_attitude argument for the "no" reply */
-extern BYTE reply_no;			/* D:9323 ... for the "yes" reply */
+extern BYTE reply_yes;			/* D:9322 comm_change_attitude argument for the "yes" reply */
+extern BYTE reply_no;			/* D:9323 ... for the "no" reply */
 extern WORD orbit_number;		/* D:9326 also a scratch quantity of the Thrynn plutonium offer */
 extern WORD trade_pay;			/* D:9328 payment of the Thrynn plutonium offer */
 extern struct cdesc *comm_desc;	/* D:9FB0 */

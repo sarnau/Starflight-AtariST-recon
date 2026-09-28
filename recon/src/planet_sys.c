@@ -149,19 +149,19 @@ VOID sys_star_flare_kills_ship()
  *
  *   C:07534  planet_lat_zone       zone 0..n of the terrain vehicle's map position, symmetric about 576, from the
  *                                  planet's zone range (record bytes +0x10/+0x11)                           (Ghidra: planet_lat_zone)
- *   C:07628  ship_fuel_tick        hourly: in space use one Endurium (cargo_hold_amount(1, 6)) while the shields are up, else
+ *   C:07628  ship_fuel_tick        hourly: in space burn 0.01 m^3 of Endurium (cargo_hold_amount(1, 6)) while the shields are up, else
  *                                  "You are Out of Fuel!"; on a planet the crew replacement check          (ship_fuel_tick)
  *   C:076DE  planet_get_gravity_raw / C:076EE planet_get_class / C:0794C planet_get_map_seed   record getters
  *   C:07700  lib_isqrt_long        Newton iteration on a long (n < 4 -> 1)                                 (lib_isqrt_long)
  *   C:07772  lib_isqrt_word        Newton iteration on a word, register variables                          (lib_isqrt_word)
  *   C:077C2  hyper_dist_from_home isqrt((a-100)^2 + (b-125)^2)                                          (hyper_dist_from_home)
- *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 3.2 G only the
+ *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 8.0 G (GRAV_SOFT) only the
  *                                  square root of the excess is shown (x10)                                (planet_print_gravity)
  *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)                              (sys_set_planet_palette)
  *   C:07940  sys_get_planet_num     D:A1B0                                                                  (sys_get_word_21b2)
  */
 /* data moved here from the data-only modules of the relink */
-/* D:105C 2 bytes - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */
+/* D:105C 1 byte (D:105D pad) - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */
 BYTE fuel_counter = 0;
 
 /* D:105D 1 bytes */

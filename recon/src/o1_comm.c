@@ -72,7 +72,7 @@ VOID comm_select_alien_side()
 VOID comm_select_player_side()
 {
 	cm_tab = player_rec;
-	cur_mood = player_mood;
+	cur_mood = player_posture;
 	cm_subject = player_word;
 	comm_alien_speaking = 0;
 	cm_cur = player_list;
@@ -168,14 +168,14 @@ WORD delta;
  *
  *   73A0  comm_print_speaker_header   'TRANSMITTING:' / 'RECEIVING:'
  *   73DA  comm_print_yes_no           the player's answer
- *   7402  comm_distress_fee           charge for the rescue (distance to the home star / 5 x price factor, at least 15000)
+ *   7402  comm_distress_fee           charge for the rescue (distance to the home star / 5 x the current Endurium price, at least 15000)
  *   7498  comm_player_topic           topic menu -> conversation subject
  *   74C2  comm_player_answer          YES (0) / NO (1) change the attitude by the alien's answer bytes; other: leave
  *   751C  comm_talk_menu_action             menu choice -> result code (8/9/10) and side switches
  *   75AC  comm_talk_menu_select             dispatch (D:D3FA set: back to the player's side)
  *   75E2  comm_hail                   start contact
  *   763A  comm_send_hail
- *   766C  comm_starport_reachable             -1 while game_time or enddate is below 300 (a46a / aec0)
+ *   766C  comm_starport_reachable             -1 while game_time or enddate is below 300, Arth's flare day (800 - 4 * 125) (a46a / aec0)
  *   768A  comm_at_home                at the starport
  *   76B0  comm_distress_call          Emergency Distress Call
  *   779E  comm_end
@@ -184,7 +184,7 @@ WORD delta;
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5270 2 bytes */
-WORD player_mood = MOOD_NONE;
+WORD player_posture = MOOD_NONE;
 
 /* D:5272 2 bytes */
 WORD comm_postures_reacted = 0;
@@ -295,7 +295,7 @@ WORD choice;
 	r = MENU_TALK;
 	switch (choice) {
 	case CMD_STATEMENT:
-		if (player_mood == MOOD_NONE)
+		if (player_posture == MOOD_NONE)
 			r = MENU_POSTURE;
 		else {
 			player_word = 13;
@@ -522,7 +522,7 @@ WORD *psub;
 	case MENU_POSTURE:
 		if (sub >= 0) {
 			comm_awaiting_posture = 0;
-			player_mood = sub_mood[sub];
+			player_posture = sub_mood[sub];
 			if (comm_just_hailed) {
 				r = comm_send_hail();
 				comm_just_hailed = 0;
@@ -653,7 +653,7 @@ WORD comm_init_player()
 	comm_asked_topic = 0;
 	player_word = 0;
 	comm_phase = PH_NONE;
-	player_mood = MOOD_NONE;
+	player_posture = MOOD_NONE;
 	strcpy(comm_captain_name, game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < 6; i++)
 		crew_races |= 1 << gsdata[POST_CREW_AT(i + i) + CREW_RACE];
@@ -686,6 +686,7 @@ VOID comm_calc_translate_skill()
 	default:
 		r = -1;
 	}
+	/* +50 if any crew member is of the race, +50 more if the officer is (the manual says 25 / 50) */
 	b = ((((1 << r) & crew_races) > 0) + (comm_officer_race == r)) * 50;
 	b += (comm_race_id == COMM_SPEMIN && cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB)) * 250;
 	comm_translate_skill = min(250, lib_isqrt_word(b + comm_translate_skill) * 167 / 10);

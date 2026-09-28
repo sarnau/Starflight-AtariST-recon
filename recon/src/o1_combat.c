@@ -21,7 +21,7 @@
  * Original: O01.OVL hunk 4 (O1), offsets 0x46B0..0x4988 (728 bytes).  bsr.b from enc_any_alien_alive to enc_slot_alive.
  *
  *   46B0  enc_stagger_alien_actions          next-action time of every alien slot = now + slot * 0x24 + type delay * 0x24 + 0x90
- *   473C  enc_alien_size          size word of the slot's vessel type
+ *   473C  enc_alien_mass          size word of the slot's vessel type
  *   476E  scan_alien_cargo        the four cargo element ids of a ship slot (6 = fuel)
  *   4854  enc_alien_type_name     SCOUT / WARSHIP / TRANSPORT / UNKNOWN
  *   48DE  enc_alien_type          the slot's type byte
@@ -37,10 +37,10 @@ VOID enc_stagger_alien_actions()
 		aliens[i].al_time = timrd() + i * COMBAT_TICK + vtypes[aliens[i].al_type].vs_delay * COMBAT_TICK + 4 * COMBAT_TICK;
 }
 
-WORD enc_alien_size(slot)
+WORD enc_alien_mass(slot)
 BYTE slot;
 {
-	return vtypes[aliens[slot].al_type].vs_size;
+	return vtypes[aliens[slot].al_type].vs_mass;
 }
 
 VOID scan_alien_cargo(out, slot)
@@ -321,7 +321,7 @@ WORD end_code = 0;
 /* D:5238 10 bytes - 3x3 direction to frame table (initialised data) */
 BYTE dir_frame_tab[10] = { 6, 5, 4, 7, 0, 3, 0, 1, 2, 0 };
 
-/* D:5242 12 bytes - base damage per laser class (initialised) */
+/* D:5242 12 bytes - base damage per laser class (initialised): one third of the PC's table; the ST formula peaks at 1.5x */
 WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
 
 /* D:524E 14 bytes - base damage per missile class (initialised) */

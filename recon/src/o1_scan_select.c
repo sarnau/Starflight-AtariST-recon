@@ -4,9 +4,10 @@
  * Original: O01.OVL (unit O1), 0x133A..0x1504.  Strings in the data hunk (+Q).
  *
  *   O1:133A  scan_select_target    "Select Sensor Target.": pick an encounter slot, work out its readings, scan and report
- *   O1:146C  ship_get_fuel_burn    fuel units per hyperspace move (D:9DEC)
+ *   O1:146C  ship_get_fuel_burn    hundredths of a m^3 of Endurium per hyperspace step: 7 - engine class, halved with the
+ *                                  Tesseract (D:9DEC)
  *   O1:1478  ship_set_fuel_burn
- *   O1:1486  ship_burn_fuel        add n tenths of a fuel unit; every 10 carry into the Endurium (mineral 6) in the cargo
+ *   O1:1486  ship_burn_fuel        add n hundredths of a m^3; every 10 take one cargo unit (0.1 m^3) of Endurium
  */
 #include "sf.h"
 #include "cargo.h"

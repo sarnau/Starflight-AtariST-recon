@@ -98,7 +98,7 @@ WORD shipcfg_screen()
 					game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - cost);
 					for (k = GS_ENGINE; k <= GS_ENGINE + 8; k += 2)
 						gsdata[k + 1] = 100;
-					for (k = GS_OFFLINE; k <= GS_OFFLINE + NOFFLINE - 1; k++)
+					for (k = GS_DISABLED; k <= GS_DISABLED + NDISABLED - 1; k++)
 						gsdata[k] = 0;
 					gs_sensor_cond = 100;
 					comm_hp = 100;

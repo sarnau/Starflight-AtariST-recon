@@ -47,6 +47,8 @@ extern WORD shield_energy;		/* +0x568 D:A734 shield energy, full = class * class
 extern UBYTE gs_sensor_cond;		/* +0x56A D:A736 sensors condition */
 extern BYTE gs_warned;			/* +0x56B D:A737 the first colonization fine was a warning; the next ones are heavy */
 extern BYTE weapons_armed;		/* +0xB54 D:AD20 */
+extern BYTE gs_sunstable;		/* +0xB75 D:AD41 the Crystal Planet destroyed, the sun stable: the game is won; Operations pays
+					   500,000 MU once and clears it */
 extern BYTE shields_up;			/* +0xB55 D:AD21 */
 extern UBYTE clock_hour;		/* +0xB57 D:AD23 */
 extern UBYTE heading;			/* +0xB58 D:AD24 ship heading 1..8 */
@@ -74,7 +76,6 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define gs_msghigh	GSB(0x2a1)	/* Operations: highest message record shown so far */
 #define GS_ARMORPTS	0x566		/* WORD armor points (armor) */
 #define GS_SHIELDEN	0x568		/* WORD shield energy (shield_energy) */
-#define gs_sunstable	GSB(0xb75)	/* sun-stable event: pays 500,000 MU once */
 #define GS_EVAL		0xb76		/* 10 planet evaluation records (struct plog) */
 #define GS_EVALDONE	0xc8e		/* bit array: planets already evaluated */
 
@@ -96,7 +97,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_PODS		0x00e		/* cargo pods (gs_pods) */
 #define NCREW		25		/* crew records at GS_CREW */
 #define GS_TRANS_END	(GS_TRANS + NTRANS * TR_SIZE)
-#define NTRANS		9		/* bank ledger entries at GS_TRANS */
+#define NTRANS		9		/* bank ledger entries at GS_TRANS (the manual says 10) */
 #define GS_NTRANS	0x29c		/* number of ledger entries (gs_ntrans) */
 #define GS_GAMETIME	0x29e		/* WORD game_time */
 #define GS_ARTIFACTS	0x2a2		/* the artifact placement table (artifax.dat; struct artrec, artifact.h) .. GS_ARTIFACTS_END */
@@ -109,20 +110,21 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_SYS_Y	0xb5c
 #define GS_OBLITERATED	0xb6c		/* 3 WORDs: galaxy position (y << 8 | x) of each obliterated planet, 0 = none */
 #define GS_OBLIT_ORBIT	0xb72		/* 3 bytes: its orbit */
-#define GS_ENDDATE	0xcf4		/* WORD enddate (0x7fff in a new game) */
+#define GS_ENDDATE	0xcf4		/* WORD enddate: the day the Crystal Planet was destroyed (0x7fff: not yet); stops the flares
+					   and the Endurium price rises */
 #define GS_ENCOUNTERS	0xcf6		/* the encounter instances (encntrs.dat; struct encinst) */
 #define GS_ATTITUDE	0x11f1		/* attitude byte per race, indexed by race 1.. */
 #define GS_FLUXGATES	0x1202		/* bit array: flux gate segments discovered */
 #define GS_PHRASE_USES	0x120a		/* WORD usage counter of each phrase alternative */
-#define GS_NOTEPAD	0x1612		/* the Bridge notepad: NOTE_LINES lines of NOTE_LINE bytes */
-#define NOTE_LINES	28		/* notepad lines */
-#define NOTE_LINE	39		/* bytes per notepad line: NOTE_COLS characters and a NUL */
-#define NOTE_COLS	38		/* characters per notepad line */
+#define GS_SHIPS_LOG	0x1612		/* the Ship's Log (the Bridge's notepad): LOG_LINES lines of LOG_LINE bytes */
+#define LOG_LINES	28		/* notepad lines */
+#define LOG_LINE	39		/* bytes per notepad line: LOG_COLS characters and a NUL */
+#define LOG_COLS	38		/* characters per notepad line */
 #define GS_DEBT		0x1a56		/* LONG the towing fee of a distress-call rescue, already charged; shown and cleared at Operations */
 #define GS_SITE_LON	0x1a5a		/* WORD site_lon */
 #define GS_SITE_LAT	0x1a5c		/* WORD site_lat */
-#define GS_OFFLINE	0x1a60		/* 6 bytes: a component switched off (engine_off, shield_off, miss_off, laser_off, comm_off, sens_off) */
-#define NOFFLINE	6
+#define GS_DISABLED	0x1a60		/* 6 bytes: a component disabled by damage ("Laser disabled!": engine_off, shield_off, miss_off, laser_off, comm_off, sens_off) */
+#define NDISABLED	6
 #define GS_REPAIR	0x1a64		/* per ship component 2 bytes: repair material item, amount still needed */
 
 /* the posts: index into post_slot[] */

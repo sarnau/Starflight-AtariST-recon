@@ -8,6 +8,8 @@
 #ifndef RACE_H
 #define RACE_H
 
+/* VESSELS.DAT's race byte uses RACE_*; the PC version's vessel data numbers the races like COMM_* instead */
+
 #define RACE_VELOXI	1
 #define RACE_SPEMIN	2
 #define RACE_THRYNN	3

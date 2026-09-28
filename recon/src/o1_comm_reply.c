@@ -26,9 +26,9 @@ VOID cm_react()
 	if (!cm_weapons_noticed && weapons_armed) {
 		comm_change_attitude(10);
 		cm_weapons_noticed = -1;
-	} else if (comm_phase == PH_HAILED && !(player_mood & comm_postures_reacted) && player_mood) {
+	} else if (comm_phase == PH_HAILED && !(player_posture & comm_postures_reacted) && player_posture) {
 		comm_change_attitude(comm_posture_att_change());
-		comm_postures_reacted |= player_mood;
+		comm_postures_reacted |= player_posture;
 	} else if (player_word == 13) {
 		comm_change_attitude(comm_posture_att_change() / (BYTE) comm_player_spoke);
 		player_word = 0;

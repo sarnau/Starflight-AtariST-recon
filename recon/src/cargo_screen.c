@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x6234..0x6BDE (2474 bytes, 13 functions, inline strings).  Starflight game code.
  *
  *   C:06234  artifact_set_egg_armed / artifact_get_egg_armed / artifact_get_egg_prompt / artifact_set_egg_prompt   two byte flags (artifact_*_egg_*)
- *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the target (275, 720)   (artifact_black_egg_arm)
+ *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the control nexus (NEXUS_Y, NEXUS_X)   (artifact_black_egg_arm)
  *   C:06334  trade_buy       price = volume * unit value / 10; funds and hold checks                       (trade_buy)
  *   C:06464  trade_sell      artifacts must be analysed first; half the value for non-minerals            (trade_sell)
  *   C:06604  trade_scan_artifact      500 MU charge, then the analysed bit 0x55b+item is set                        (trade_scan_artifact)
@@ -28,6 +28,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "planet.h"
 
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
@@ -70,7 +71,7 @@ WORD y, x;
 	fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 	if (confirm_at(cargo_top + 8, AT(4), "Arm the Black Egg?")) {
 		artifact_set_egg_prompt(-1);
-		if (abs(y - 275) + abs(x - 720) < 10)
+		if (abs(y - NEXUS_Y) + abs(x - NEXUS_X) < 10)
 			artifact_set_egg_armed(-1);
 		else
 			artifact_set_egg_armed(0);

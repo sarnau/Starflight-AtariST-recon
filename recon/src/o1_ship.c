@@ -14,6 +14,7 @@
 #include "sys.h"
 #include "coords.h"
 #include "tiles.h"
+#include "items.h"
 
 /*
  * o1_ship_a: ship status queries: damaged crew / components, component names and where their efficiency lives.
@@ -235,13 +236,13 @@ WORD who;
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5218 14 bytes */
-WORD comp_offflag[] = { 0, GS_OFFLINE + 0, GS_OFFLINE + 5, GS_OFFLINE + 4, GS_OFFLINE + 1, GS_OFFLINE + 2, GS_OFFLINE + 3 };	/* engine, sensors, comms, shield, missile, laser */
+WORD comp_offflag[] = { 0, GS_DISABLED + 0, GS_DISABLED + 5, GS_DISABLED + 4, GS_DISABLED + 1, GS_DISABLED + 2, GS_DISABLED + 3 };	/* engine, sensors, comms, shield, missile, laser */
 
 /* D:5226 4 bytes */
 LONG repair_next = 0;
 
 /* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
-BYTE repair_items[] = { 1, 4, 12, 16, 20, 0 };
+BYTE repair_items[] = { MIN_ALUMINUM, MIN_COBALT, MIN_MOLYBDENUM, MIN_PROMETHIUM, MIN_TITANIUM, 0 };	/* the manual's repair minerals */
 
 extern WORD comp_offflag[];		/* D:5218 */
 extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */

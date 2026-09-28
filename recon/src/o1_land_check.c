@@ -9,8 +9,8 @@
  *   O1:B9BA  land_computers_down      always 0: the "Computers not responding." failure is disabled             (land_computers_down)
  *   O1:B9C4  land_crash_message     CRASH_NOFUEL: the emergency locator transmission after a crash, repeated until a
  *                                   key; else (CRASH_GRAVITY): crushed by extreme gravity                (land_crash_message)
- *   O1:BB26  land_fuel_needed       fuel needed to land from the gravity value / 40                      (land_fuel_needed)
- *   O1:BB6C  land_gravity_crushes   gravity value above 0x31F                                            (land_gravity_crushes)
+ *   O1:BB26  land_fuel_needed       fuel needed to land: gravity / 40 tenths (0.25 m^3 per G); only checked, never taken                      (land_fuel_needed)
+ *   O1:BB6C  land_gravity_crushes   gravity above GRAV_CRUSH (7.99 G)                                          (land_gravity_crushes)
  *   O1:BB86  land_endurium          Endurium (fuel) in the ship's hold                                   (land_endurium_count)
  *   O1:BBB6  land_check             all pre-landing checks; asks "OK to land anyway?" if one fails       (land_check_conditions)
  */
@@ -97,7 +97,7 @@ WORD land_fuel_needed()
 
 BYTE land_gravity_crushes()
 {
-	return planet_get_gravity_raw() > 0x31f ? 1 : 0;
+	return planet_get_gravity_raw() > GRAV_CRUSH ? 1 : 0;
 }
 
 WORD land_endurium()

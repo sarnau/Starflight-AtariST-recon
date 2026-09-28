@@ -1,17 +1,20 @@
-/* artifact.h - one entry of the artifact placement table in the game state block (gamestate+0x2a2 .. 0x55a, 8 bytes each,
- * a zero kind byte ends the table).  Users: artifact_table.c.  (Worker w9, formerly w9_artrec.h.) */
+/* artifact.h - one entry of the artifact placement table in the game state block (GS_ARTIFACTS .. GS_ARTIFACTS_END, 8 bytes
+ * each): an object lying on a planet -- where the story placed it, or where the player put it down.  A zero galaxy x ends the
+ * table.  Users: artifact_table.c, the planet's population (o2_pln_pop.c), putting objects down (o2_planet_obj.c). */
 #ifndef ARTIFACT_H
 #define ARTIFACT_H
 struct artrec {
-	UBYTE ar_kind;		/* +0  0 = end of table */
-	UBYTE ar_x;		/* +1  */
-	UBYTE ar_y;		/* +2  */
-	UBYTE ar_sub;		/* +3  */
-	BYTE ar_obj_y;		/* +4  */
-	BYTE ar_flags;		/* +5  bit 6 = high bit of the +3 key (0x100), low 6 bits = an output value */
-	BYTE ar_type;		/* +6  */
-	BYTE ar_obj_kind;		/* +7  */
+	UBYTE ar_gx;		/* +0  the star's galaxy x; 0 = end of table */
+	UBYTE ar_gy;		/* +1  its galaxy y */
+	UBYTE ar_orbit;		/* +2  the planet's orbit */
+	UBYTE ar_acre;		/* +3  the acre (its low 8 bits) */
+	BYTE ar_oy;		/* +4  the object's ao_y in the acre */
+	BYTE ar_ox;		/* +5  low 6 bits: the object's ao_x; AR_ACRE8: bit 8 of the acre */
+	BYTE ar_type;		/* +6  the object's type (OBJ_*) */
+	BYTE ar_kind;		/* +7  its kind; + AR_DROPPED for an object the player put down */
 };
+#define AR_ACRE8	0x40		/* ar_ox: the acre is >= 0x100 */
+#define AR_DROPPED	0x33		/* ar_kind above this: put down by the player (kind + AR_DROPPED), no ruin next to it */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* artifact_table.c */

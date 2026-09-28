@@ -616,6 +616,20 @@ artifact 2, the Crystal Cone of the name table. `struct artrec`'s field names ar
 the entry (`artifact_table_add(gal_x, gal_y, orbit, ...)`). 67 values in 29 files; every module's assembly identical; relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The artifact table's fields; conversation states and moods (done).** `struct artrec` (artifact.h) kept a draft's field names
+that did not say what the fields hold: `ar_kind` was the star's galaxy x, `ar_x` / `ar_y` its galaxy y and the orbit, `ar_sub`
+the acre, `ar_obj_y` / `ar_flags` the object's place (its `ao_y`, and its `ao_x` in the low 6 bits with bit 8 of the acre as
+bit 6), and `ar_obj_kind` the kind. They are `ar_gx`, `ar_gy`, `ar_orbit`, `ar_acre`, `ar_oy`, `ar_ox` (`AR_ACRE8`), `ar_type`,
+`ar_kind`, and `artifact_table_add()` / `_find()` / `_find_simple()` / `_remove()` name their parameters the same way. A kind
+above `AR_DROPPED` (0x33) is an object the player put down (`kind + AR_DROPPED`); the others are the story's, and the planet
+builds a ruin next to them. The type the table hands back is an `OBJ_*` (`o2_pln_pop.c`), the Veloxi trade places
+`ART_CRYSTAL_ORB`. `comm.h` names the dialogue script's states `CS_START` / `CS_WAIT` / `CS_RUN` / `CS_DONE`, an answer
+handler's reply `REPLY_NONE` / `NO` / `YES` / `TIMEOUT`, and the moods, one bit each, from the attitude against the race's
+three thresholds: `MOOD_FRIENDLY` (below all), `MOOD_NEUTRAL` (shields up), `MOOD_HOSTILE` (weapons armed), `MOOD_ATTACK`
+(ends the conversation), `MOOD_OBSEQUIOUS` (the player far stronger); the player's postures Friendly / Hostile / Obsequious
+are the same bits (`sub_mood[]`), `MOOD_NONE` before one is chosen. About 110 values in 20 files; every module's assembly
+identical; relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

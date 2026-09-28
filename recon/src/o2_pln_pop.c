@@ -202,7 +202,7 @@ WORD *out;
 	BYTE ok;
 
 	artifact_table_rewind();
-	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->st_x, curstar->st_y, curplanet->pl_orbit, 4, &id)); i++)
+	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->st_x, curstar->st_y, curplanet->pl_orbit, OBJ_SPECIAL, &id)); i++)
 		;
 	if (ok) {
 		if (rand2(2)) {
@@ -297,22 +297,22 @@ WORD acre;
 	struct acreobj *o;
 
 	for (artifact_table_rewind(); artifact_table_find(curstar->st_x, curstar->st_y, curplanet->pl_orbit, acre, &type, &rec, &x, &y);) {
-		if (type == 4)
+		if (type == OBJ_SPECIAL)
 			continue;
 		o = creature_record_alloc(acre, 0);
 		o->ao_type = type;
 		o->ao_kind = *rec;
 		o->ao_x = y;
 		o->ao_y = x;
-		if ((type == 5 && *rec == 2) || *rec == 4) {
+		if ((type == OBJ_RUIN && *rec == 2) || *rec == 4) {
 			minerals_place_near(o->ao_x, o->ao_y, acre);
 			*rec = 6;
-		} else if (type == 3 || type == 2) {
-			if (*rec <= 0x33) {
+		} else if (type == OBJ_MESSAGE || type == OBJ_ARTIFACT) {
+			if (*rec <= AR_DROPPED) {
 				if (!planet_acre_has_ruin_at(acre, x, y))
 					planet_create_ruin_kind3(acre, x, y);
 			} else
-				o->ao_kind -= 0x33;
+				o->ao_kind -= AR_DROPPED;
 		}
 	}
 }

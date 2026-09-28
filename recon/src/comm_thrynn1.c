@@ -52,19 +52,19 @@ WORD comm_thrynn_offer_buy_plutonium()
 WORD comm_thrynn_plutonium_answer(reply)
 WORD reply;
 {
-	comm_state = 2;
-	if (reply == 1) {
+	comm_state = CS_RUN;
+	if (reply == REPLY_YES) {
 		cargo_add(OBJ_MINERAL, MIN_PLUTONIUM, -orbit_number);
 		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, trade_pay);
 		bridge_draw_status_values(-1);
 	} else
-		comm_state = 3;
+		comm_state = CS_DONE;
 	comm_handler = comm_thrynn_offer_buy_artifact;
 }
 
 WORD comm_thrynn_offer_shield_device()
 {
-	if (mood == 2 && !cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_BOX)) {
+	if (mood == MOOD_FRIENDLY && !cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_BOX)) {
 		reply_yes = 0;
 		reply_no = 0;
 		comm_handler = comm_thrynn_shield_device_answer;
@@ -77,7 +77,7 @@ WORD reply;
 {
 	WORD have;
 
-	if (reply == 1) {
+	if (reply == REPLY_YES) {
 		if (cargo_have_at_least(300, 6, &have)) {
 			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -300);
 			cargo_add(OBJ_ARTIFACT, ART_BLACK_BOX);
@@ -92,7 +92,7 @@ WORD reply;
 		cm_expand("Very wellll.");
 	}
 	comm_handler = 0;
-	comm_state = 3;
+	comm_state = CS_DONE;
 }
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */

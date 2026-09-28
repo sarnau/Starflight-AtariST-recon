@@ -40,7 +40,7 @@ WORD comm_police_seize_assets()
 WORD comm_police_arrest_answer(reply)
 WORD reply;
 {
-	if (reply == 1) {
+	if (reply == REPLY_YES) {
 		tw_clear();
 		cm_expand("CREW ARRESTED.");
 		cm_expand("GAME OVER.");
@@ -48,7 +48,7 @@ WORD reply;
 	}
 	comm_alien_say(NULL);
 	comm_handler = 0;
-	comm_state = 3;
+	comm_state = CS_DONE;
 }
 
 WORD comm_police_security_check()
@@ -57,16 +57,16 @@ WORD comm_police_security_check()
 	comm_print_speaker_header(1);
 	cm_expand(police_msg_code.challenge);
 	ticwait(25);
-	comm_state = 2;
+	comm_state = CS_RUN;
 	if (seccheck()) {
 		comm_print_speaker_header(1);
 		cm_expand(police_msg_code.ok);
 		ticwait(25);
-		comm_state = 3;
+		comm_state = CS_DONE;
 		comm_set_ended(-1);
 		attitude = 0;
 		comm_alien->cr_attitude = 0;
-		mood = 2;
+		mood = MOOD_FRIENDLY;
 		enc_visible = 0;
 	}
 }

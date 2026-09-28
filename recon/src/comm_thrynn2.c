@@ -78,14 +78,14 @@ WORD comm_thrynn_offer_buy_artifact()
 		comm_script_ask(buf);
 	} else {
 		comm_handler = 0;
-		comm_state = 3;
+		comm_state = CS_DONE;
 	}
 }
 
 WORD comm_thrynn_artifact_answer(reply)
 WORD reply;
 {
-	if (reply == 1) {
+	if (reply == REPLY_YES) {
 		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, trade_pay);
 		if (cargo_hold_amount(OBJ_ARTIFACT, orbit_number))
 			cargo_remove_cur();
@@ -93,5 +93,5 @@ WORD reply;
 	} else
 		orbit_tries++;
 	comm_handler = comm_thrynn_offer_buy_artifact;
-	comm_state = 2;
+	comm_state = CS_RUN;
 }

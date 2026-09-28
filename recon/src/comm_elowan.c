@@ -31,7 +31,7 @@ WORD comm_elowan_msg_elan_destroyed()
 
 WORD comm_elowan_ask_fuel_need()
 {
-	if (mood == 2) {
+	if (mood == MOOD_FRIENDLY) {
 		reply_yes = 0;
 		reply_no = 0;
 		comm_handler = comm_elowan_fuel_answer;
@@ -58,13 +58,13 @@ WORD reply;
 	WORD idx;
 	WORD have;
 
-	comm_state = 2;
-	if (reply == 1) {
+	comm_state = CS_RUN;
+	if (reply == REPLY_YES) {
 		if (cargo_have_at_least(200, 6, &have)) {
 			comm_change_attitude(8);
 			idx = 0;
 		} else {
-			comm_state = 3;
+			comm_state = CS_DONE;
 			idx = 1;
 			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, min(150, cargo_free_space()));
 			bridge_draw_status_values(-1);
@@ -72,6 +72,6 @@ WORD reply;
 		comm_print_speaker_header(1);
 		cm_expand(elowan_fuel_msgs[idx]);
 	} else
-		comm_state = 3;
+		comm_state = CS_DONE;
 	comm_handler = 0;
 }

@@ -43,7 +43,7 @@ extern BYTE *thrynn_msg_elowan_ally;	/* D:216E */
 VOID comm_alien_say(msg)
 BYTE *msg;
 {
-	comm_state = 3;
+	comm_state = CS_DONE;
 	comm_set_ended(-1);
 	comm_change_attitude(100);
 	if (msg) {

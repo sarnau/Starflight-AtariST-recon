@@ -27,9 +27,9 @@ WORD comm_veloxi_demand_tribute()
 	WORD have;
 	BYTE buf[256];
 
-	if (mood == 4 || mood == 8) {
+	if (mood == MOOD_NEUTRAL || mood == MOOD_HOSTILE) {
 		if (cargo_have_at_least(400, 6, &have)) {
-			sprintf(buf, veloxi_msg_tribute, mood == 8 ? 9 : 3);
+			sprintf(buf, veloxi_msg_tribute, mood == MOOD_HOSTILE ? 9 : 3);
 			reply_no = 0;
 			reply_yes = 100;
 			comm_handler = comm_veloxi_tribute_answer;
@@ -44,12 +44,12 @@ WORD reply;
 	WORD have;
 
 	have = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
-	comm_state = 2;
-	if (reply == 1) {
-		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -min(have, mood == 8 ? 90 : 30));
+	comm_state = CS_RUN;
+	if (reply == REPLY_YES) {
+		cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -min(have, mood == MOOD_HOSTILE ? 90 : 30));
 		bridge_draw_status_values(-1);
 	} else
 		comm_alien_say(NULL);
 	comm_handler = 0;
-	comm_state = 3;
+	comm_state = CS_DONE;
 }

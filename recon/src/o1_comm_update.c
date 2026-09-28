@@ -32,24 +32,24 @@ VOID cm_announce()
 	BYTE buf[60];
 
 	ev = 0;
-	if ((comm_link_active() && cm_flagged() && mood == 1) || comm_flagged_mood1_latch)
+	if ((comm_link_active() && cm_flagged() && mood == MOOD_OBSEQUIOUS) || comm_flagged_mood1_latch)
 		flag = 1;
 	else
 		flag = 0;
-	if (comm_aliens_shielded && !comm_alien_shields_raised && mood != 2 && !flag && comm_race_id != COMM_SPEMIN) {
+	if (comm_aliens_shielded && !comm_alien_shields_raised && mood != MOOD_FRIENDLY && !flag && comm_race_id != COMM_SPEMIN) {
 		comm_alien_shields_raised = -1;
 		ev = 1;
-	} else if (comm_alien_shields_raised && (mood == 2 || flag)) {
+	} else if (comm_alien_shields_raised && (mood == MOOD_FRIENDLY || flag)) {
 		comm_alien_shields_raised = 0;
 		ev = 2;
-	} else if (comm_aliens_armed && !comm_alien_weapons_armed && mood != 2 && mood != 4 && mood != 1 && !flag) {
+	} else if (comm_aliens_armed && !comm_alien_weapons_armed && mood != MOOD_FRIENDLY && mood != MOOD_NEUTRAL && mood != MOOD_OBSEQUIOUS && !flag) {
 		comm_alien_weapons_armed = -1;
 		ev = 3;
-	} else if (comm_alien_weapons_armed && (flag || mood == 2 || mood == 4)) {
+	} else if (comm_alien_weapons_armed && (flag || mood == MOOD_FRIENDLY || mood == MOOD_NEUTRAL)) {
 		comm_alien_weapons_armed = 0;
 		ev = 4;
 	} else if ((!rand(1500) || comm_phrase_mask == 2) && comm_alien_ships > 0 && !comm_alien_distress && cm_talkative()
-	    && comm_alien_ships < 3 && (mood == 16 || mood == 8) && !flag) {
+	    && comm_alien_ships < 3 && (mood == MOOD_ATTACK || mood == MOOD_HOSTILE) && !flag) {
 		comm_alien_distress = -1;
 		ev = 5;
 	} else if (comm_alien_distress && !rand(50 / (comm_alien_ships * 2 + 1))) {
@@ -87,7 +87,7 @@ VOID cm_timers()
 	else
 		a = 0;
 	a &= comm_alien->cr_first ? 1 : 0;
-	a |= (mood == 1) ? 1 : 0;
+	a |= (mood == MOOD_OBSEQUIOUS) ? 1 : 0;
 	a &= (comm_alien_ships > 0) ? 1 : 0;
 	b = (comm_time <= (v = timer_fires(-1)));
 	if (!a)
@@ -96,7 +96,7 @@ VOID cm_timers()
 	d = (comm_alien_lines >= comm_alien_line_limit);
 	e = (comm_unanswered_calls < 3);
 	if (!comm_link_active()) {
-		if (b && a && !comm_flagged_mood1_latch && (mood != 1 || cm_flagged())) {
+		if (b && a && !comm_flagged_mood1_latch && (mood != MOOD_OBSEQUIOUS || cm_flagged())) {
 			if (comm_phase == 0)
 				ev = 1;
 			else if (comm_phase == 1)

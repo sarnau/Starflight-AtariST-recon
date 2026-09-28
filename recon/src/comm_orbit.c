@@ -29,7 +29,7 @@ BYTE *text;
 	comm_print_speaker_header(1);
 	cm_expand(text);
 	comm_reply_deadline = timer_fires(-1) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
-	comm_state = 1;
+	comm_state = CS_WAIT;
 }
 
 WORD comm_script_poll_answer(ans)
@@ -38,12 +38,12 @@ WORD ans;
 	WORD r;
 
 	if (ans < 0)
-		r = timer_fires(-1) > comm_reply_deadline ? 2 : -1;
+		r = timer_fires(-1) > comm_reply_deadline ? REPLY_TIMEOUT : REPLY_NONE;
 	else {
-		r = ans == 0 ? 1 : 0;
+		r = ans == 0 ? REPLY_YES : REPLY_NO;
 		if (ans >= 2) {
 			comm_set_ended(-1);
-			comm_state = 3;
+			comm_state = CS_DONE;
 		} else {
 			comm_change_attitude(ans == 0 ? reply_no : reply_yes);
 			comm_print_yes_no(ans);
@@ -76,13 +76,13 @@ WORD reply;
 	deny = 0;
 	if (orbit_tries < 6) {
 		lucky = orbit_number % 6 == 0;
-		if (comm_state == 3 || reply == 2)
+		if (comm_state == CS_DONE || reply == REPLY_TIMEOUT)
 			deny = -1;
 		else
-			deny = reply == 1 ? !lucky : lucky;
+			deny = reply == REPLY_YES ? !lucky : lucky;
 	}
 	if (deny || orbit_tries >= 5) {
-		comm_state = 3;
+		comm_state = CS_DONE;
 		sprintf(buf, "Permission to orbit %s", deny ? "denied." : "granted.");
 		comm_print_speaker_header(1);
 		cm_expand(buf);
@@ -97,6 +97,6 @@ WORD reply;
 	} else {
 		orbit_tries++;
 		comm_handler = comm_orbit_permission_ask;
-		comm_state = 2;
+		comm_state = CS_RUN;
 	}
 }

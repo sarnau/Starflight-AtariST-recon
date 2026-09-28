@@ -61,9 +61,23 @@ extern BYTE comm_off;		/* D:BC30 ship communications disabled */
 extern WORD comm_alien_lines;		/* D:C362 alien lines since the greeting (re-greets, remarks, answers); limit comm_alien_line_limit */
 extern WORD comm_unanswered_calls;	/* D:C364 greetings / questions the player has not answered yet */
 extern UBYTE comm_race_id;		/* D:C366 alien race / comm id */
-extern BYTE comm_state;			/* D:C367 dialogue script state: 0 start 1 waiting 2 run 3 done */
+extern BYTE comm_state;			/* D:C367 the state of a race's dialogue script (CS_*) */
+#define CS_START	0		/* the script starts */
+#define CS_WAIT		1		/* a question is out, waiting for the answer */
+#define CS_RUN		2		/* running */
+#define CS_DONE		3		/* finished */
+#define REPLY_NONE	(-1)		/* an answer handler's reply (comm_script_poll_answer): none yet, */
+#define REPLY_NO	0
+#define REPLY_YES	1
+#define REPLY_TIMEOUT	2		/* no answer in time */
 extern WORD comm_reply_deadline;	/* D:C368 time by which the player should reply */
-extern WORD mood;		/* D:C36A alien mood, one bit per mood: 1 / 2 / 4 / 8 / 0x10 */
+extern WORD mood;		/* D:C36A the alien's mood, one bit each (MOOD_*); the player's posture uses the same bits */
+#define MOOD_NONE	0		/* the player has chosen no posture yet */
+#define MOOD_OBSEQUIOUS	1		/* the player is far stronger */
+#define MOOD_FRIENDLY	2
+#define MOOD_NEUTRAL	4		/* wary: shields up */
+#define MOOD_HOSTILE	8		/* weapons armed */
+#define MOOD_ATTACK	0x10		/* ends the conversation and attacks */
 extern struct commrec *comm_alien;	/* D:C36C the alien's race record */
 extern WORD attitude;		/* D:C370 attitude 0..100 */
 extern WORD player_word, alien_word;	/* D:D3A0, D:D3A2 current topic of the two sides */

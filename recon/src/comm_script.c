@@ -85,15 +85,15 @@ VOID comm_script_dispatch()
 		list = script_police;
 		break;
 	default:
-		comm_state = 3;
+		comm_state = CS_DONE;
 	}
 	if (list) {
 		if (comm_handler)
 			(*comm_handler)();
-		for (p = list; *p && comm_state == 2; p++)
+		for (p = list; *p && comm_state == CS_RUN; p++)
 			(**p)();
-		if (!*p && comm_state != 1)
-			comm_state = 3;
+		if (!*p && comm_state != CS_WAIT)
+			comm_state = CS_DONE;
 	}
 }
 
@@ -102,22 +102,22 @@ WORD arg;
 {
 	WORD r;
 
-	if (comm_state == 0) {
+	if (comm_state == CS_START) {
 		comm_handler = 0;
-		comm_state = 2;
+		comm_state = CS_RUN;
 		orbit_tries = 0;
 	}
 	cargo_select(0);
-	if (comm_state == 1) {
+	if (comm_state == CS_WAIT) {
 		if ((r = comm_script_poll_answer(arg)) >= 0 && comm_handler)
 			(*comm_handler)(r);
 		else
 			return;
 	}
-	if (comm_state == 3)
+	if (comm_state == CS_DONE)
 		comm_handler = 0;
 	else {
-		comm_state = 2;
+		comm_state = CS_RUN;
 		comm_script_dispatch();
 	}
 }

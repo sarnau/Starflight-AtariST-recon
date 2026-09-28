@@ -104,28 +104,28 @@ VOID comm_update_mood()
 	d = ((player_str - alien_str > 15 && c) || b ? 2 : 0) + a;
 	switch (d) {
 	case 0:
-		mood = 2;
+		mood = MOOD_FRIENDLY;
 		range = &mood_range[2];
 		hidecoords(0);
 		break;
 	case 1:
-		mood = 4;
+		mood = MOOD_NEUTRAL;
 		range = &mood_range[4];
 		break;
 	case 2:
 		if (rand(100) < 3) {
-			mood = 16;
+			mood = MOOD_ATTACK;
 			comm_player_spoke = 0;
 			comm_unanswered_calls = 0;
 			comm_alien_lines = 0;
 			range = 0;
 		} else {
-			mood = 8;
+			mood = MOOD_HOSTILE;
 			range = &mood_range[6];
 		}
 		break;
 	case 3:
-		mood = 16;
+		mood = MOOD_ATTACK;
 		comm_player_spoke = 0;
 		comm_unanswered_calls = 0;
 		comm_alien_lines = 0;
@@ -133,12 +133,12 @@ VOID comm_update_mood()
 		comm_set_ended(-1);
 		break;
 	default:
-		mood = 1;
+		mood = MOOD_OBSEQUIOUS;
 		range = &mood_range[0];
 		hidecoords(0);
 	}
 	comm_alien_line_limit = range ? rand(range[1] - range[0]) + range[0] : 0;
-	if (mood == 16)
+	if (mood == MOOD_ATTACK)
 		for (cur_alien = 1; cur_alien <= 15; cur_alien++)
 			enc_delay_next_action();
 }
@@ -149,7 +149,7 @@ WORD delta;
 	attitude = min(max(attitude + delta, 0), 100);
 	comm_update_mood();
 	if (comm_race_id == COMM_MECHAN) {
-		if (mood == 2) {
+		if (mood == MOOD_FRIENDLY) {
 			attitude = 1;
 			gsdata[enc_get_race() + GS_ATTITUDE] = 0xd1;
 			comm_time = timer_fires(-1);
@@ -184,7 +184,7 @@ WORD delta;
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5270 2 bytes */
-WORD player_mood = 0;
+WORD player_mood = MOOD_NONE;
 
 /* D:5272 2 bytes */
 WORD comm_postures_reacted = 0;
@@ -295,7 +295,7 @@ WORD choice;
 	r = 8;
 	switch (choice) {
 	case 0:
-		if (player_mood == 0)
+		if (player_mood == MOOD_NONE)
 			r = 9;
 		else {
 			player_word = 13;
@@ -304,7 +304,7 @@ WORD choice;
 		}
 		break;
 	case 1:
-		if (cur_mood == 0)
+		if (cur_mood == MOOD_NONE)
 			r = 9;
 		else
 			r = 10;
@@ -460,7 +460,7 @@ extern BYTE comm_link_ended();
 extern WORD comm_hail(), comm_distress_call(), comm_send_hail(), comm_talk_menu_select(), comm_end();
 extern VOID comm_script_poll(), comm_player_topic(), comm_player_answer();
 
-BYTE sub_mood[] = { 2, 8, 1 };
+BYTE sub_mood[] = { MOOD_FRIENDLY, MOOD_HOSTILE, MOOD_OBSEQUIOUS };
 
 WORD comm_poll(kclass, psub)
 WORD kclass;
@@ -477,7 +477,7 @@ WORD *psub;
 		return -1;
 	}
 	oldc364 = comm_unanswered_calls;
-	if (sub < 0 && !comm_awaiting_statement && comm_state != 1) {
+	if (sub < 0 && !comm_awaiting_statement && comm_state != CS_WAIT) {
 		cm_update();
 		if (comm_get_ended()) {
 			*psub = -1;
@@ -533,7 +533,7 @@ WORD *psub;
 	case 8:
 		if (sub < 0 && !comm_state) {
 			comm_script_poll(sub);
-			comm_awaiting_answer = comm_state == 1;
+			comm_awaiting_answer = comm_state == CS_WAIT;
 		}
 		r = comm_talk_menu_select(sub);
 		break;
@@ -550,9 +550,9 @@ WORD *psub;
 		break;
 	case 11:
 		if (sub >= 0) {
-			if (comm_state == 1) {
+			if (comm_state == CS_WAIT) {
 				comm_script_poll(sub);
-				if (comm_state == 1) {
+				if (comm_state == CS_WAIT) {
 					comm_awaiting_answer = -1;
 					r = 11;
 					break;
@@ -637,8 +637,8 @@ WORD comm_load_alien()
 		}
 	} else
 		comm_set_ended(-1);
-	comm_alien_weapons_armed = (x = mood == 8 || mood == 16) && comm_aliens_armed;
-	comm_alien_shields_raised = (x || mood == 4) && comm_race_id != COMM_SPEMIN && comm_aliens_shielded;
+	comm_alien_weapons_armed = (x = mood == MOOD_HOSTILE || mood == MOOD_ATTACK) && comm_aliens_armed;
+	comm_alien_shields_raised = (x || mood == MOOD_NEUTRAL) && comm_race_id != COMM_SPEMIN && comm_aliens_shielded;
 	return -1;
 }
 
@@ -653,7 +653,7 @@ WORD comm_init_player()
 	comm_asked_topic = 0;
 	player_word = 0;
 	comm_phase = 0;
-	player_mood = 0;
+	player_mood = MOOD_NONE;
 	strcpy(comm_captain_name, game_state_ptr(capt_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < 6; i++)
 		crew_races |= 1 << gsdata[*(WORD *) &gsdata[i + i + GS_POSTS] + CREW_RACE];
@@ -841,7 +841,7 @@ VOID comm_reset_state()
 	comm_phase = 0;
 	bridge_menu_item_pair(&menu_comm, 0, 0, -1);
 	dlgdraw();
-	comm_state = 0;
+	comm_state = CS_START;
 }
 
 VOID comm_reset_session()
@@ -852,7 +852,7 @@ VOID comm_reset_session()
 	comm_player_spoke = 0;
 	comm_phase = 0;
 	bridge_menu_item_pair(&menu_comm, 0, 1, -1);
-	comm_state = 0;
+	comm_state = CS_START;
 }
 
 BYTE comm_init_encounter()
@@ -895,7 +895,7 @@ BYTE comm_can_leave()
 {
 	BYTE r;
 
-	r = mood <= 2;
+	r = mood <= MOOD_FRIENDLY;
 	r |= enc_get_race() == RACE_GAZURTOI && attitude <= 1;
 	r |= comm_alien_ships <= 0;
 	r &= comm_orbit_granted || comm_race_id != COMM_VPROBE;
@@ -931,7 +931,7 @@ VOID comm_finish()
 	gsdata[enc_get_race() + GS_ATTITUDE] = u;
 	if (enc_get_race() == RACE_POLICE && enc_visible)
 		gsdata[enc_get_race() + GS_ATTITUDE] = u + 6;
-	if (enc_get_race() == RACE_GAZURTOI && mood == 16)
+	if (enc_get_race() == RACE_GAZURTOI && mood == MOOD_ATTACK)
 		gsdata[enc_get_race() + GS_ATTITUDE] = 100;
 	comm_free_text(comm_race_id);
 	comm_free_text(0x10);

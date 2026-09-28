@@ -133,7 +133,7 @@ WORD acre, y, x, type, kind, a, b;
 	if (type == OBJ_ARTIFACT) {
 		if (kind <= ART_BLACK_BOX || kind == ART_TV_DEBRIS) {
 			artifact_table_rewind();
-			artifact_table_add(gal_x, gal_y, planet_orbit, acre, p->ao_y, p->ao_x, type, kind + 0x33);
+			artifact_table_add(gal_x, gal_y, planet_orbit, acre, p->ao_y, p->ao_x, type, kind + AR_DROPPED);
 			if (kind == ART_BLACK_EGG && tv_crew_in_vehicle())
 				artifact_black_egg_arm(y, x);
 		}

@@ -38,7 +38,7 @@ VOID cm_react()
 	} else if (comm_statement_react) {
 		comm_change_attitude(comm_posture_att_change());
 		comm_statement_react = 0;
-	} else if (comm_player_fired && mood != 16 && attitude != 100) {
+	} else if (comm_player_fired && mood != MOOD_ATTACK && attitude != 100) {
 		enc_stagger_alien_actions();
 		comm_change_attitude(100);
 	}
@@ -69,9 +69,9 @@ VOID cm_choose()
 				break;
 			}
 		} else {
-			if (mood != 1 || !cm_flagged())
+			if (mood != MOOD_OBSEQUIOUS || !cm_flagged())
 				comm_talk_pct = 0;
-			else if (mood == 1 && cm_flagged() && !comm_flagged_mood1_latch) {
+			else if (mood == MOOD_OBSEQUIOUS && cm_flagged() && !comm_flagged_mood1_latch) {
 				comm_talk_pct = 100;
 				comm_set_ended(0);
 			}
@@ -79,7 +79,7 @@ VOID cm_choose()
 	} else {
 		if (comm_alien_lines >= comm_alien_line_limit)
 			comm_talk_pct = 0;
-		else if (cm_flagged() || mood != 1)
+		else if (cm_flagged() || mood != MOOD_OBSEQUIOUS)
 			comm_talk_pct = 70;
 	}
 	if (t >= 0)

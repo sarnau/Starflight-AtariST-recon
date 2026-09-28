@@ -26,7 +26,7 @@ VOID comm_start_patience_timer()
 
 BYTE comm_posture_att_change()
 {
-	return player_mood == 2 ? comm_alien->cr_att[1] : player_mood == 8 ? comm_alien->cr_att[2] : comm_alien->cr_att[0];
+	return player_mood == MOOD_FRIENDLY ? comm_alien->cr_att[1] : player_mood == MOOD_HOSTILE ? comm_alien->cr_att[2] : comm_alien->cr_att[0];
 }
 
 VOID comm_player_say()

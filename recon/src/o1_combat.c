@@ -852,7 +852,7 @@ VOID enc_alien_ai_step()
 	WORD action;
 
 	action = -1;
-	fire_flag = (comm_player_fired || fire_flag) && mood >= 8;
+	fire_flag = (comm_player_fired || fire_flag) && mood >= MOOD_HOSTILE;
 	b1 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	b2 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
 	b3 = 0;
@@ -861,15 +861,15 @@ VOID enc_alien_ai_step()
 	b8 = combat_dist_to_player(cur_alien) <= 30 && !b2;
 	b6 = combat_dist_to_player(cur_alien) < 60;
 	b7 = combat_dist_to_player(cur_alien) < 90;
-	if (fire_flag || mood == 16 || (b3 && mood == 8)) {
+	if (fire_flag || mood == MOOD_ATTACK || (b3 && mood == MOOD_HOSTILE)) {
 		if (b2 && b5 && b6)
 			action = 1;
 		else if (b1 && b4 && b7)
 			action = 0;
 	}
-	if (mood >= 8 && ((b1 && !b7) || (b2 && !b6)))
+	if (mood >= MOOD_HOSTILE && ((b1 && !b7) || (b2 && !b6)))
 		action = 3;
-	if (b8 || (mood == 1 && !comm_alien->cr_flag) || (comm_get_ended() && mood == 2) ||
+	if (b8 || (mood == MOOD_OBSEQUIOUS && !comm_alien->cr_flag) || (comm_get_ended() && mood == MOOD_FRIENDLY) ||
 	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != RACE_POLICE))
 		action = 2;
 	switch (action) {

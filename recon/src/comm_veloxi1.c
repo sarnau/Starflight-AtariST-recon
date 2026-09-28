@@ -30,7 +30,7 @@ extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
 
 WORD comm_veloxi_ask_focusing_stone()
 {
-	if (cargo_hold_amount(OBJ_ARTIFACT, ART_ELLIPSOID) && mood != 1) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_ELLIPSOID) && mood != MOOD_OBSEQUIOUS) {
 		comm_handler = comm_veloxi_stone_answer;
 		comm_script_ask(veloxi_msg_stone);
 		reply_no = -40;
@@ -41,8 +41,8 @@ WORD comm_veloxi_ask_focusing_stone()
 WORD comm_veloxi_stone_answer(reply)
 WORD reply;
 {
-	comm_state = 2;
-	if (reply == 1)
+	comm_state = CS_RUN;
+	if (reply == REPLY_YES)
 		comm_after_trade(0xe);
 	else
 		comm_alien_say(NULL);
@@ -51,7 +51,7 @@ WORD reply;
 
 WORD comm_veloxi_ask_egg()
 {
-	if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB) && mood != 1) {
+	if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB) && mood != MOOD_OBSEQUIOUS) {
 		comm_handler = comm_veloxi_egg_answer;
 		comm_script_ask(veloxi_msg_egg);
 		reply_no = 0;
@@ -62,8 +62,8 @@ WORD comm_veloxi_ask_egg()
 WORD comm_veloxi_egg_answer(reply)
 WORD reply;
 {
-	comm_state = 2;
-	if (reply == 1)
+	comm_state = CS_RUN;
+	if (reply == REPLY_YES)
 		comm_after_trade(1);
 	else
 		comm_alien_say(NULL);

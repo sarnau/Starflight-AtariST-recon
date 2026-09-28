@@ -73,8 +73,8 @@ VOID tv_calc_terrain_cost()
 	WORD e;
 
 	e = terrainat(tv_y, tv_x);
-	if (e > 0x7d)
-		terrain_cost = max(25, (e - 0x7d) * 3 >> 1);
+	if (e > ELEV_SEA)
+		terrain_cost = max(25, (e - ELEV_SEA) * 3 >> 1);
 	else
 		terrain_cost = 0xaa;
 }
@@ -279,7 +279,7 @@ WORD box_x = -1;			/* D:914A */
 BYTE planet_cell_is_land(y, x)
 WORD y, x;
 {
-	return terrainat(y, x) > 125;
+	return terrainat(y, x) > ELEV_SEA;
 }
 
 BYTE planet_cell_is_high(y, x)
@@ -294,7 +294,7 @@ WORD y, x;
 	WORD e;
 
 	e = terrainat(y, x);
-	return e < 0xcd && e > 0x7d;
+	return e < ELEV_HIGH && e > ELEV_SEA;
 }
 
 BYTE planet_cell_out_of_view(y, x)

@@ -49,6 +49,6 @@ WORD item;
 	bridge_draw_status_values(-1);
 	if (comm_race_id == COMM_VELOXI && item == ART_CRYSTAL_ORB) {
 		artifact_table_rewind();
-		artifact_table_add(0xa5, 0x84, 1, 0x3c, 0x5a, 0x2f, OBJ_ARTIFACT, ART_CRYSTAL_ORB);
+		artifact_table_add(165, 132, 1, 60, 90, 47, OBJ_ARTIFACT, ART_CRYSTAL_ORB);
 	}
 }

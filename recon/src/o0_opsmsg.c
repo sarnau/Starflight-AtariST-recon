@@ -158,8 +158,8 @@ WORD ops_messages_screen()
 	date_decode(-1, &y, &m, &d);
 	prntat(AT(1), AT_MID(4), INK(CLR_BLACK, CLR_BLUE), "%02d-%02d-%04d", d, m, y);
 	palette_reset();
-	tw_init(AT(14), AT(4), 0x12, 0x26, 1, 0);
-	btx_load(0x41, "optext", 8);
+	tw_init(AT(14), AT(4), 18, 38, 1, 0);
+	btx_load('A', "optext", 8);
 	dlgnew();
 	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL,
 	    DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_EXIT, DS_CLOSE,

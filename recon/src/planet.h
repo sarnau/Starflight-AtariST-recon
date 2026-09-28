@@ -54,9 +54,15 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 };
 
 /* planets the story singles out (sys_get_planet_num()); the last three by what destroying them with the Black Egg prints */
+/* terrain heights (0..255) and the gravity (pl_mass, gravity x 100) */
+#define ELEV_SEA	125		/* above: land (below: water or ice) */
+#define ELEV_HIGH	205		/* below it and above ELEV_SEA: the midlands */
+#define GRAV_SOFT	800		/* above 8.00 G the effective gravity grows with the square root */
+
 #define PLANET_CRYSTAL	0x17		/* the Crystal Planet: hull heat in orbit without the Crystal Orb, the Egg's target */
 #define PLANET_VOICES	0x25		/* "millions of voices ... suddenly silenced" */
 #define PLANET_SILENT	0x27		/* destroyed without a message */
+#define PLANET_MECHAN	0x22		/* the Mechans' planet: destroying it ends their encounters */
 #define PLANET_COMMS	0x28		/* "all alien communications in the vicinity have ceased" (the Uhlek Brain World?) */
 
 /* an acre object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
@@ -73,6 +79,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define OBJ_CREATURE	6
 #define OBJ_BIODATA	8		/* cargo only: bio data */
 #define OBJ_SPECIMEN	9
+#define OBJ_TV		0x62		/* look targets only (tv_look_describe): the terrain vehicle */
+#define OBJ_SHIP	0x63		/* and the landed ship */
 
 #define MOVE_WALK	0		/* ao_mode: a creature walking (stuck when in water), */
 #define MOVE_FLY	1		/* flying (two steps a move), */

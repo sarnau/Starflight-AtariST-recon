@@ -58,15 +58,15 @@ VOID creature_attack_crew()
 		crew = crew_random_slot_offset();
 		if (creature_attack_hit_test()) {
 			if (!attacked) {
-				creature_msg_attacking(cursp, game_state_ptr(*(WORD *) (gsdata + crew) + CREW_NAME));
+				creature_msg_attacking(cursp, game_state_ptr(GSW(crew) + CREW_NAME));
 				attacked = -1;
 			}
 			dmg = (BYTE) crew_race_stat(crew, 7);
-			dmg = gsdata[*(WORD *) (gsdata + crew) + CREW_VITALITY] - creature_attack_strength() / dmg;
-			gsdata[*(WORD *) (gsdata + crew) + CREW_VITALITY] = max(0, min(dmg, 100));
+			dmg = gsdata[GSW(crew) + CREW_VITALITY] - creature_attack_strength() / dmg;
+			gsdata[GSW(crew) + CREW_VITALITY] = max(0, min(dmg, 100));
 			hurt = -1;
 		} else if (!missed) {
-			creature_msg_misses(cursp, game_state_ptr(*(WORD *) (gsdata + crew) + CREW_NAME));
+			creature_msg_misses(cursp, game_state_ptr(GSW(crew) + CREW_NAME));
 			missed = -1;
 		}
 	}

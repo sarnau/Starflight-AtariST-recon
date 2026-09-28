@@ -46,18 +46,18 @@ WORD enc_tick()
 	if (timrd() > t_regen) {
 		if (shield_energy < gs_shield * gs_shield * 500)
 			game_state_set_word(GS_SHIELDEN, shield_energy + 20);
-		t_regen = timrd() + 0x2d0;
+		t_regen = timrd() + 20 * COMBAT_TICK;
 	}
 	if (timrd() > t_laser) {
-		t_laser = timrd() + 0x24;
+		t_laser = timrd() + COMBAT_TICK;
 		player_fire_lock = 0;
 	}
 	if (timrd() > t_ai) {
-		t_ai = timrd() + 0x24;
+		t_ai = timrd() + COMBAT_TICK;
 		enc_alien_ai_all();
 	}
 	if (timrd() > t_shots) {
-		t_shots = timrd() + 0x24;
+		t_shots = timrd() + COMBAT_TICK;
 		combat_step_projectiles();
 	}
 	encredraw();

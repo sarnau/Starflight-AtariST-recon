@@ -31,7 +31,7 @@ extern WORD crew_draw_vitality_value();
 
 WORD crew_random_slot_offset()
 {
-	return rand(6) * 2 + 0x248;
+	return rand(NPOSTS) * 2 + GS_POSTS;
 }
 
 VOID crew_clear_injured_list()

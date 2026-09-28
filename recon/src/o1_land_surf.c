@@ -104,7 +104,7 @@ BYTE show;
 	skyband();
 	altrange(y, x, grid, &lo, &hi);
 	pitch = 105;
-	netdraw(8, pitch, 0x384L, 4, grid, lo, hi);
+	netdraw(8, pitch, 900L, 4, grid, lo, hi);
 	if (show) {
 		scrflip();
 		setshow(-1);

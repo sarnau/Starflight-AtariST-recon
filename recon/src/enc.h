@@ -46,7 +46,7 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 	BYTE vs_type;		/* +07 vessel type (-> al_type) */
 	UBYTE vs_str;		/* +08 strength points */
 	BYTE vs_speed;		/* +09 movement step; shots fly at speed + 6 */
-	BYTE vs_delay;		/* +0A action delay in 0x24 ticks */
+	BYTE vs_delay;		/* +0A action delay in COMBAT_TICKs */
 	BYTE vs_missile;	/* +0B vulnerable to missiles */
 	BYTE vs_spare_before_laser;		/* +0C */
 	BYTE vs_laser;		/* +0D laser class */
@@ -70,6 +70,9 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 	UBYTE ei_x;		/* +02 star position x */
 	UBYTE ei_y;		/* +03 star position y */
 };
+
+/* the combat step: 36 ticks of the 200 Hz timer (vs_delay counts in these) */
+#define COMBAT_TICK	0x24
 
 /* the three groups of encounter types (enctypes[]) and the first instance (encinst[]) of each */
 #define ET_HYPER	0		/* types 0..26: the roamers of hyperspace, instances 0..176 */

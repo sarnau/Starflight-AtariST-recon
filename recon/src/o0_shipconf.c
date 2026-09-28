@@ -90,9 +90,9 @@ WORD shipcfg_screen()
 				msg("");
 				if (confirm_at(AT_FAR(-7), AT(4), "Repair the entire ship?")) {
 					game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - cost);
-					for (k = 4; k <= 12; k += 2)
+					for (k = GS_ENGINE; k <= GS_ENGINE + 8; k += 2)
 						gsdata[k + 1] = 100;
-					for (k = 0x1a60; k <= 0x1a65; k++)
+					for (k = GS_OFFLINE; k <= GS_OFFLINE + NOFFLINE - 1; k++)
 						gsdata[k] = 0;
 					gs_sensor_cond = 100;
 					comm_hp = 100;

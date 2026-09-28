@@ -144,12 +144,12 @@ WORD y, x;
 	setshow(-1);
 	ship_get_map_pos(&a, &b);
 	if (a == y && b == x) {
-		tv_look_describe(0x63, NULL, acre);
+		tv_look_describe(OBJ_SHIP, NULL, acre);
 		found = -1;
 	}
 	tv_get_pos(&a, &b);
 	if (a == y && b == x) {
-		tv_look_describe(0x62, NULL, acre);
+		tv_look_describe(OBJ_TV, NULL, acre);
 		found = -1;
 	}
 	x = x % 48;

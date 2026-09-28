@@ -379,7 +379,7 @@ WORD slot;
 	gs_sensor_cond = 100;
 	game_state_set_long(GS_CREDITS, 12000L);
 	bank_log_transaction(2, -200L);
-	for (i = 0x248; i <= 0x252; i += 2)
+	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2)
 		game_state_set_word(i, -1);
 	game_state_bit_set(GS_ANALYSED, 4);
 	game_state_bit_set(GS_ANALYSED, 5);

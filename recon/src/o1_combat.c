@@ -34,7 +34,7 @@ VOID enc_stagger_alien_actions()
 	BYTE i;
 
 	for (i = 1; i <= nalien; i++)
-		aliens[i].al_time = timrd() + i * 0x24 + vtypes[aliens[i].al_type].vs_delay * 0x24 + 0x90;
+		aliens[i].al_time = timrd() + i * COMBAT_TICK + vtypes[aliens[i].al_type].vs_delay * COMBAT_TICK + 4 * COMBAT_TICK;
 }
 
 WORD enc_alien_size(slot)
@@ -206,7 +206,7 @@ VOID combat_shot_advance()
 
 VOID enc_delay_next_action()
 {
-	aliens[cur_alien].al_time = timrd() + vtypes[aliens[cur_alien].al_type].vs_delay * 0x24;
+	aliens[cur_alien].al_time = timrd() + vtypes[aliens[cur_alien].al_type].vs_delay * COMBAT_TICK;
 }
 
 VOID combat_spawn_projectile(x, y, tx, ty, owner, class)
@@ -1046,7 +1046,7 @@ WORD dir;
 
 	if (timrd() < next_move_time)
 		return;
-	next_move_time = timrd() + 0x24;
+	next_move_time = timrd() + COMBAT_TICK;
 	step = shipaccel();
 	switch (dir) {
 	case 1:

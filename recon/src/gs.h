@@ -118,6 +118,8 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_DEBT		0x1a56		/* LONG the towing fee of a distress-call rescue, already charged; shown and cleared at Operations */
 #define GS_SITE_LON	0x1a5a		/* WORD site_lon */
 #define GS_SITE_LAT	0x1a5c		/* WORD site_lat */
+#define GS_OFFLINE	0x1a60		/* 6 bytes: a component switched off (engine_off, shield_off, miss_off, laser_off, comm_off, sens_off) */
+#define NOFFLINE	6
 #define GS_REPAIR	0x1a64		/* per ship component 2 bytes: repair material item, amount still needed */
 
 /* the posts: index into post_slot[] */
@@ -127,6 +129,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define POST_ENGINEER	3
 #define POST_COMM	4
 #define POST_DOCTOR	5
+#define NPOSTS		6
 
 /* the crew record offset of the officer at post i (post_slot[i], read through the block) */
 #define POST_CREW(i)	GSW((i) * 2 + GS_POSTS)

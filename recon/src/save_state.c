@@ -87,20 +87,20 @@ BYTE *s;
 LONG game_state_get_long(off)
 WORD off;
 {
-	return *(LONG *) (gsdata + off);
+	return GSL(off);
 }
 
 VOID game_state_set_long(off, v)
 WORD off;
 LONG v;
 {
-	*(LONG *) (gsdata + off) = v;
+	GSL(off) = v;
 }
 
 VOID game_state_set_word(off, v)
 WORD off, v;
 {
-	*(WORD *) (gsdata + off) = v;
+	GSW(off) = v;
 }
 
 WORD game_state_bit_test(off, bit)
@@ -167,11 +167,11 @@ WORD idx;
 	off = idx * 22;
 	memmove_src2dest(gsdata + (GS_CREW + CR_SIZE) + off, gsdata + GS_CREW + off, (NCREW - idx - 1) * CR_SIZE);
 	memset(gsdata + (GS_CREW + (NCREW - 1) * CR_SIZE), CR_SIZE, 0);
-	for (i = 0x248; i <= 0x252; i += 2) {
-		if (*(WORD *) (gsdata + i) == off)
+	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2) {
+		if (GSW(i) == off)
 			game_state_set_word(i, -1);
-		else if (*(WORD *) (gsdata + i) > off)
-			game_state_set_word(i, *(WORD *) (gsdata + i) - 22);
+		else if (GSW(i) > off)
+			game_state_set_word(i, GSW(i) - CR_SIZE);
 	}
 }
 

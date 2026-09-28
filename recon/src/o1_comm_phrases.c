@@ -159,7 +159,7 @@ BYTE **ppool;
 	}
 	grpfree(7);
 	if (hdr.nlists) {
-		btx_load(0x42, comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
+		btx_load('B', comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
 		if (id != 0x10)
 			comm_text = comm_names[id - 1];
 	}

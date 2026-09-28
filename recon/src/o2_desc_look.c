@@ -11,7 +11,7 @@
  *   O2:073F0  creature_print_scan_details       HEIGHT / NICHE / AGGRESSION ANALOG / INTELLIGENCE ANALOG lines
  *   O2:07476  minerals_print_deposit            "%d cubic meter(s) of %s"
  *   O2:074F6..07592  look_print_*               tv, specimen, item, ruin, ship, message, nothing
- *   O2:075A4  tv_describe_object                by object class; 6 creature, 0x62 TV, 9 specimen, 0x63 ship, 5 ruin,
+ *   O2:075A4  tv_describe_object                by object class; 6 creature, OBJ_TV, 9 specimen, OBJ_SHIP, 5 ruin,
  *                                               1 mineral, 2 item, 3/4 message
  *   O2:07668  tv_look_describe / O2:0768A tv_scan_describe
  *   O2:076AE  creature_msg_attacking / O2:07704 creature_msg_misses
@@ -205,13 +205,13 @@ WORD w;
 		else
 			tw_printf("   %s", creature_describe_species(o, w));
 		break;
-	case 0x62:
+	case OBJ_TV:
 		look_print_tv();
 		break;
 	case OBJ_SPECIMEN:
 		look_print_specimen(o);
 		break;
-	case 0x63:
+	case OBJ_SHIP:
 		look_print_ship();
 		break;
 	case OBJ_RUIN:

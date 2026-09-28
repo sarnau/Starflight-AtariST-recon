@@ -838,6 +838,33 @@ IDENTICAL; `verify.py --all` reports 204 modules, 0 mismatches.
 Checks: every module's assembly is identical, the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0
 mismatches.
 
+**The unnamed constants, character codes and angles (done).** Most of the "character codes" turned out to be other
+things. All of these compile to the same code:
+- **Crew posts:**
+  - The loops over `0x248 .. 0x252` run `GS_POSTS .. GS_POSTS + 2 * POST_DOCTOR`, and `rand(6)` is `rand(NPOSTS)`.
+  - `*(WORD *) (gsdata + i)` and `*(LONG *) (gsdata + off)` are `GSW()` / `GSL()`.
+  - A crew record's size is `CR_SIZE`, not 22.
+- **Things that looked like characters:**
+  - The training loop's `0x31 .. 0x35` are the skill bytes `CREW_SCIENCE .. CREW_MEDICINE`.
+  - `btx_load(0x42, ...)` is drive `'B'`, and `key == 0x1b` is `K_ESC`.
+- **Names:**
+  - `PLANET_MECHAN` (0x22) and `PLANET_COMMS` / `RACE_UHLEK` in `enc_clear_race`.
+  - The look targets `OBJ_TV` (0x62) and `OBJ_SHIP` (0x63).
+  - `GS_OFFLINE` / `NOFFLINE`, the six "switched off" bytes `engine_off .. sens_off`. The `comp_offflag[]` table is
+    written as `GS_OFFLINE + n`; `k < GS_OFFLINE + NOFFLINE` compiles differently from the original `<=`, so the loop
+    says `<= ... - 1`.
+  - `ELEV_SEA` (125, land above it) and `ELEV_HIGH` (205) for the terrain heights.
+  - `GRAV_SOFT` (800: above 8 G the effective gravity grows with the square root).
+  - `COMBAT_TICK` (36 ticks, the unit of `vs_delay` and the combat timers).
+- **Decimal now:**
+  - the yaw wrap (360);
+  - the camera distance (900);
+  - text pane sizes (18 x 38);
+  - the Crystal Orb's placement (galaxy 165 / 132, acre 60, 90 / 47).
+
+The one-off tick counts (`timrd() + 0x48` ...) stay hex. Checks: every module's assembly is identical, the relink is
+IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

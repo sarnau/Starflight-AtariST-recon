@@ -293,10 +293,10 @@ VOID planet_print_gravity()
 
 	tw_printf("GRAVITY: ");
 	if (gsdata[sci_slot + CREW_SCIENCE] > rand(200)) {
-		if (curplanet->pl_mass > 0x320) {
-			g = curplanet->pl_mass - 0x320;
+		if (curplanet->pl_mass > GRAV_SOFT) {
+			g = curplanet->pl_mass - GRAV_SOFT;
 			g = lib_isqrt_word(g);
-			g = g * 10 + 0x320;
+			g = g * 10 + GRAV_SOFT;
 		} else
 			g = curplanet->pl_mass;
 		frac = g % 100;

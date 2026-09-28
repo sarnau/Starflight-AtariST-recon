@@ -48,8 +48,8 @@ BYTE ship_any_crew_injured()
 {
 	WORD i;
 
-	for (i = 0x248; i <= 0x252; i += 2) {
-		if (gsdata[*(WORD *) (gsdata + i) + CREW_VITALITY] < 100 && gsdata[*(WORD *) (gsdata + i) + CREW_VITALITY] > 0)
+	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2) {
+		if (gsdata[GSW(i) + CREW_VITALITY] < 100 && gsdata[GSW(i) + CREW_VITALITY] > 0)
 			return -1;
 	}
 	return 0;
@@ -234,7 +234,7 @@ WORD who;
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5218 14 bytes */
-WORD comp_offflag[] = { 0, 6752, 6757, 6756, 6753, 6754, 6755 };
+WORD comp_offflag[] = { 0, GS_OFFLINE + 0, GS_OFFLINE + 5, GS_OFFLINE + 4, GS_OFFLINE + 1, GS_OFFLINE + 2, GS_OFFLINE + 3 };	/* engine, sensors, comms, shield, missile, laser */
 
 /* D:5226 4 bytes */
 LONG repair_next = 0;

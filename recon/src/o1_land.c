@@ -604,14 +604,14 @@ WORD *pmin, *pmax;
 	for (i = 0; i < 11; i++)
 		for (j = 0; j < 11; j++) {
 			v = (UBYTE) terrainat(y + i, x + j);
-			*grid++ = v = max(0x7d, v);
+			*grid++ = v = max(ELEV_SEA, v);
 			if (v < lo)
 				lo = v;
 			if (v > hi)
 				hi = v;
 		}
-	*pmax = max(0x7d, hi);
-	*pmin = max(0x7d, lo);
+	*pmax = max(ELEV_SEA, hi);
+	*pmin = max(ELEV_SEA, lo);
 }
 
 VOID descend(y, x)
@@ -645,7 +645,7 @@ WORD y, x;
 		yoff -= 3;
 		yaw -= 7;
 		if (yaw < 0)
-			yaw += 0x168;
+			yaw += 360;
 		skyband();
 		netdraw(yaw, pitch, dist, yoff, grid, lo, hi);
 		scrflip();
@@ -657,7 +657,7 @@ WORD y, x;
 		pitch -= 5;
 		yaw -= 5;
 		if (yaw < 0)
-			yaw += 0x168;
+			yaw += 360;
 		skyband();
 		netdraw(yaw, pitch, dist, yoff, grid, lo, hi);
 		scrflip();
@@ -680,7 +680,7 @@ WORD y, x;
 	galcoords();
 	altrange(y, x, grid, &lo, &hi);
 	yaw = 8;
-	dist = 0x384;
+	dist = 900;
 	yoff = 4;
 	pitch = 105;
 	skyband(lo);
@@ -692,8 +692,8 @@ WORD y, x;
 		yoff -= 9 - i;
 		pitch -= -5;
 		yaw -= -5;
-		if (yaw > 0x168)
-			yaw -= 0x168;
+		if (yaw > 360)
+			yaw -= 360;
 		skyband();
 		netdraw(yaw, pitch, dist, yoff, grid, lo, hi);
 		scrflip();

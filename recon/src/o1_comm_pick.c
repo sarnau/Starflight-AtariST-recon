@@ -104,7 +104,7 @@ struct phrase *alt;
 		break;
 	}
 	n *= 2;
-	return *(WORD *) (gsdata + (n + GS_PHRASE_USES));
+	return GSW(n + GS_PHRASE_USES);
 }
 
 VOID cm_use(alt)
@@ -149,7 +149,7 @@ struct phrase *alt;
 		break;
 	}
 	n *= 2;
-	game_state_set_word(n + GS_PHRASE_USES, *(WORD *) (gsdata + (n + GS_PHRASE_USES)) + 1);
+	game_state_set_word(n + GS_PHRASE_USES, GSW(n + GS_PHRASE_USES) + 1);
 }
 
 BYTE cm_pick_used()

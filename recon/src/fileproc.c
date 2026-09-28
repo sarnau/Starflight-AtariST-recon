@@ -212,7 +212,7 @@ BYTE *argp;
 	scalrel(msgy[msgdepth], CELL_MID(40) - msgx[msgdepth], CELLS(2), 0, &w, &h);
 	fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), w, h, msgclr[msgdepth] == TX_NORMAL ? CLR_BLACK : CLR_WHITE);
 	sprintf(buf, "%r", fmt, argp);
-	buf[0x28 - msgx[msgdepth]] = 0;
+	buf[40 - msgx[msgdepth]] = 0;
 	prntat(msgy[msgdepth], CO_CELLMID - strlen(buf), msgclr[msgdepth], buf);
 }
 

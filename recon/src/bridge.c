@@ -673,7 +673,7 @@ WORD item, key;
 {
 	if (DLGet(0x14, 0x11))
 		return 0;
-	if (key == 0x1b) {
+	if (key == K_ESC) {
 		DLItem(0x13, DM_RUN);
 		return -1;
 	}
@@ -2187,7 +2187,7 @@ WORD prev;
 	bridge_unused_word = 0;
 	bridge_ret = GM_STAY;
 	if (prev != -2 && prev != 5) {
-		tw_setup(AT_MID(26), AT(4), 6, 0x26, 1, -1);
+		tw_setup(AT_MID(26), AT(4), 6, 38, 1, -1);
 		tw_clear_nh();
 		alien_race = -1;
 		gs_walk_y = -1;
@@ -2276,7 +2276,7 @@ BYTE from_planet;
 		dlgend();
 		if (want_cargo) {
 			cargo_screen_open();
-			tw_init(AT_MID(26), AT(4), 6, 0x26, 1, -1);
+			tw_init(AT_MID(26), AT(4), 6, 38, 1, -1);
 			want_cargo = 0;
 			prev = BINIT_CARGO;
 		} else if (want_options) {

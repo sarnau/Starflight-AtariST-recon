@@ -87,9 +87,9 @@ WORD land_fuel_needed()
 	WORD g;
 
 	g = planet_get_gravity_raw();
-	if (g > 0x320)
-		g = lib_isqrt_long(g - 0x320) * 10 + 0x320;
-	g = g / 0x28;
+	if (g > GRAV_SOFT)
+		g = lib_isqrt_long(g - GRAV_SOFT) * 10 + GRAV_SOFT;
+	g = g / 40;
 	return g;
 }
 

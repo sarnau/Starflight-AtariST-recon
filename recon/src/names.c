@@ -37,7 +37,7 @@ BYTE racestat[45] = {
 WORD crew_race_of(idx)
 WORD idx;
 {
-	if (idx >= 0x248)
+	if (idx >= GS_POSTS)
 		idx = gsdata[GSW(idx) + CREW_RACE];
 	else if (idx > 5)
 		idx = gsdata[idx + CREW_RACE];

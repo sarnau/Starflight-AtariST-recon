@@ -93,18 +93,18 @@ BYTE trainbtn;
 		if (trainbtn)
 			DLItem(1, DS_DISABLED);
 		if (game_state_get_long(GS_CREDITS) >= 300) {
-			k = 0x31;
+			k = CREW_SCIENCE;
 			do {
 				if (gsdata[k + off] < pers_skill_cap(race, k - CREW_SCIENCE)) {
 					if (trainbtn && DLGet(1, 0x10)) {
 						DLItem(1, DC_DISABLED);
-						skilldone[0] = k - 0x30;
+						skilldone[0] = k - (CREW_SCIENCE - 1);
 					}
-					skilldone[k - 0x30] = 0;
+					skilldone[k - (CREW_SCIENCE - 1)] = 0;
 				} else
-					skilldone[k - 0x30] = 1;
+					skilldone[k - (CREW_SCIENCE - 1)] = 1;
 				k++;
-			} while (k <= 0x35);
+			} while (k <= CREW_MEDICINE);
 		}
 		if (trainbtn)
 			DLItem(1, DM_DRAW);

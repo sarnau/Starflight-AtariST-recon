@@ -60,8 +60,8 @@ WORD col, d;
 {
 	col += d;
 	if (col < 0)
-		col = 0x25;
-	else if (col >= 0x26)
+		col = 37;
+	else if (col >= 38)
 		col = 0;
 	return col;
 }

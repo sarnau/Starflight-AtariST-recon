@@ -69,8 +69,8 @@ VOID game_return_to_starport()
 	tw_noop();
 	Tfree(TG_MAP);
 	Tfree(TG_SCREEN);
-	gal_y = 0x7d;
-	gal_x = 0x64;
+	gal_y = 125;
+	gal_x = 100;
 	planet_orbit = 3;
 	gs_sub = BM_STARPORT;
 }

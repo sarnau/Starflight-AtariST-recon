@@ -108,7 +108,7 @@ WORD x0, y0, acre;
 			y++;
 			break;
 		}
-	} while (y < 0 || x < 0 || y >= 0x60 || x >= 0x30);
+	} while (y < 0 || x < 0 || y >= 96 || x >= 48);
 	minerals_create_deposit(6, x, y, acre);
 }
 
@@ -121,8 +121,8 @@ WORD acre;
 		n = rand2((curplanet->pl_min * 3 + 5) / 10);
 		creature_box_to_xy(acre, &yoff, &xoff);
 		for (i = 0; i < n; i++) {
-			x = rand2(0x30);
-			y = rand2(0x60);
+			x = rand2(48);
+			y = rand2(96);
 			if (planet_cell_is_high(y + yoff, x + xoff) || sys_get_planet_num() == PLANET_CRYSTAL)
 				minerals_create_deposit(minerals_pick_kind(), x, y, acre);
 		}
@@ -175,8 +175,8 @@ WORD acre;
 	WORD xoff, yoff;
 	struct acreobj *o;
 
-	*px = rand2(0x30);
-	*py = rand2(0x60);
+	*px = rand2(48);
+	*py = rand2(96);
 	creature_box_to_xy(acre, &yoff, &xoff);
 	if (planet_cell_is_land(*py + yoff, *px + xoff)) {
 		artifact_maybe_place(acre, *px, *py);
@@ -335,11 +335,11 @@ WORD by, bx;
 
 	old = scrback();
 	setshow(-1);
-	if (by >= 0 && by < 0x480) {
+	if (by >= 0 && by < 1152) {
 		if (bx < 0)
-			bx += 0x480;
-		else if (bx >= 0x480)
-			bx -= 0x480;
+			bx += 1152;
+		else if (bx >= 1152)
+			bx -= 1152;
 		if ((BYTE) creature_box_from_xy(by, bx, &acre)) {
 			if (!creature_box_is_marked(acre)) {
 				creature_box_mark(acre);

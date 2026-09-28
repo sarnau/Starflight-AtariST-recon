@@ -38,7 +38,7 @@ BYTE manual;
 	timrd();
 	if (!manual) {
 		tv_get_pos(&y, &x);
-		backdrop = *(mapptr + y / 0x30 * 0x30 + x / 0x18);
+		backdrop = *(mapptr + y / 48 * 48 + x / 24);
 		if (backdrop >= 20)
 			backdrop -= 20;
 		tw_printf("Autopilot engaged. Descending...\n");
@@ -71,7 +71,7 @@ VOID leavesurf()
 	scrflip();
 	setshow(-1);
 	tv_get_pos(&y, &x);
-	backdrop = *(mapptr + y / 0x30 * 0x30 + x / 0x18);
+	backdrop = *(mapptr + y / 48 * 48 + x / 24);
 	if (backdrop >= 20)
 		backdrop -= 20;
 	tw_clear();
@@ -98,12 +98,12 @@ BYTE show;
 		setshow(0);
 	}
 	tv_get_pos(&y, &x);
-	backdrop = *(mapptr + y / 0x30 * 0x30 + x / 0x18);
+	backdrop = *(mapptr + y / 48 * 48 + x / 24);
 	if (backdrop >= 20)
 		backdrop -= 20;
 	skyband();
 	altrange(y, x, grid, &lo, &hi);
-	lat = 0x69;
+	lat = 105;
 	globedraw(8, lat, 0x384L, 4, grid, lo, hi);
 	if (show) {
 		scrflip();

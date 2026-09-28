@@ -730,6 +730,16 @@ cache -- untouched). `planet_load_horizontal` / `_vertical` were exchanged too (
 the edge and contour names were right. Every module's assembly identical (the swapped globals and functions through
 temporary `--as` names); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Coordinates in decimal (done).** Coordinates are written in decimal: the planet map's 1152 / 1151 / 576 (were 0x480 /
+0x47f / 0x240), the star system's ship positions (45, 742, 1485, 1620, 3195), the galactic map's view limits, the screen
+offsets of the personnel panels, the landing and hyperspace views -- 530 literals on lines that use a coordinate, found by
+the coordinate names on the line, plus the ones a name did not reveal (the planet's centre site, the latitude zones, the
+Crystal Cone target (275, 720)). Hex stays for what is not a coordinate: bit masks and flags (next to `&` `|` `^` `~` or a
+shift), byte sizes and offsets (`0x480` bytes of the elevation map), tick counts, sentinels (`0x7fff` empty, `0xfa00`). A
+decimal constant above 32767 is a `long` in this compiler while the hex one is an `unsigned int`: `0x9000` written 36864 pushed
+four bytes instead of two (asmcheck caught it), so such values stay hex. Every module's assembly identical; relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

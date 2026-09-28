@@ -55,9 +55,9 @@ WORD y, x;
 VOID tv_set_pos(y, x)
 WORD y, x;
 {
-	tv_x = x <= 0 ? 0 : (x >= 0x47f ? 0x47f : x);
-	tv_y = y <= 0 ? 0 : (y >= 0x47f ? 0x47f : y);
-	if (shipmy != 0x480)
+	tv_x = x <= 0 ? 0 : (x >= 1151 ? 1151 : x);
+	tv_y = y <= 0 ? 0 : (y >= 1151 ? 1151 : y);
+	if (shipmy != 1152)
 		tv_y++;
 	else
 		tv_y--;
@@ -147,7 +147,7 @@ VOID sys_star_flare_kills_ship()
  *
  * Original: STARFLT.AGO hunk 0, C:0x7534..0x795C (1064 bytes, 12 functions, inline strings).  Starflight game code.
  *
- *   C:07534  planet_lat_zone       zone 0..n of the terrain vehicle's map position, symmetric about 0x240, from the
+ *   C:07534  planet_lat_zone       zone 0..n of the terrain vehicle's map position, symmetric about 576, from the
  *                                  planet's zone range (record bytes +0x10/+0x11)                           (Ghidra: planet_lat_zone)
  *   C:07628  ship_fuel_tick        hourly: in space use one Endurium (cargo_hold_amount(1, 6)) while the shields are up, else
  *                                  "You are Out of Fuel!"; on a planet the crew replacement check          (ship_fuel_tick)
@@ -178,17 +178,17 @@ WORD planet_lat_zone()
 	WORD span, n, z, a, b, step, t;
 
 	tv_get_pos(&a, &b);
-	a = max(0, min(a, 0x480));
+	a = max(0, min(a, 1152));
 	span = curplanet->pl_zone2 - curplanet->pl_zone1 + 1;
-	step = 0x480 / span;
-	if (a < 0x240) {
-		t = 0x240 - a - (step >> 1);
+	step = 1152 / span;
+	if (a < 576) {
+		t = 576 - a - (step >> 1);
 		if (t <= 0)
 			return 0;
 		n = t / step + 1;
 		z = min(span, n * 2 - 1);
 	} else {
-		t = a - 0x240 - (step >> 1);
+		t = a - 576 - (step >> 1);
 		if (t <= 0)
 			return 0;
 		n = t / step + 1;

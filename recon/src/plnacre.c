@@ -136,11 +136,11 @@ WORD py, px, c, d, e, f;
 {
 	seedacre(py, px);
 	edgerow(0, 0, 0x18, c, d, 2);
-	seedacre(py + 0x30, px);
+	seedacre(py + 48, px);
 	edgerow(0x30, 0, 0x18, e, f, 2);
 	seedacre(py, px);
 	edgecol(0, 0x30, 0, c, e, 2);
-	seedacre(py, px >= 0x468 ? 0 : px + 0x18);
+	seedacre(py, px >= 1128 ? 0 : px + 24);
 	edgecol(0, 0x30, 0x18, d, f, 2);
 }
 

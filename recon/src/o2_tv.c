@@ -75,14 +75,14 @@ WORD y, x;
 		prntat(y, x, INK(CLR_RED, CLR_WHITE), "RESERVE");
 	else {
 		if (pct <= 25)
-			col = 0x12;
+			col = 18;
 		else if (pct <= 50) {
 			if (!gaugelow) {
 				bonk();
 				bonk();
 				gaugelow = -1;
 			}
-			col = 0x12;
+			col = 18;
 		} else
 			col = -2;
 		prntat(y, x, col, "%3l%%    ", pct);
@@ -342,8 +342,8 @@ VOID tv_out_of_fuel()
 	tvmode = 6;
 	tv_set_on_foot(-1);
 	if (ay != by || ax != bx) {
-		if (ay >= 0x480)
-			cy = 0x480;
+		if (ay >= 1152)
+			cy = 1152;
 		else if (ay < 0)
 			cy = 1;
 		else

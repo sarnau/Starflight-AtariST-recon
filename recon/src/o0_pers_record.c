@@ -72,24 +72,24 @@ BYTE flag;
 	if (race >= NCRACE)
 		race = -1;
 	prntat(y0 + 6, AT_MID(-68), INK(CLR_DKBLUE, CLR_GREY), "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
-	prntat(y0 + 0xe, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_SCIENCE]);
-	prntat(y0 + 0x12, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_NAVIGATION]);
-	prntat(y0 + 0x16, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_ENGINEERING]);
-	prntat(y0 + 0x1a, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_COMMUNICATION]);
-	prntat(y0 + 0x1e, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_MEDICINE]);
+	prntat(y0 + 14, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_SCIENCE]);
+	prntat(y0 + 18, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_NAVIGATION]);
+	prntat(y0 + 22, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_ENGINEERING]);
+	prntat(y0 + 26, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_COMMUNICATION]);
+	prntat(y0 + 30, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_MEDICINE]);
 	prntat(y0 + 6, AT_MID(44), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_VITALITY]);
-	prntat((pers_wide ? 0xa : 0xe) + y0, AT_MID(40), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 0) : "       ");
-	prntat((pers_wide ? 0xe : 0x16) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
-	prntat((pers_wide ? 0x12 : 0x1e) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
+	prntat((pers_wide ? 10 : 14) + y0, AT_MID(40), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 0) : "       ");
+	prntat((pers_wide ? 14 : 22) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 7));
+	prntat((pers_wide ? 18 : 30) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, 8));
 	if (pers_wide) {
-		fillrec(y0 + 0x18, AT_MID(16), y0 + 0x48, AT_MID(68), CLR_GREY);
-		Tdraw(y0 + 0x18, AT_MID(16), TG_SCREEN, race);
-		prntat(y0 + 0x2e, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 1) : "         ");
+		fillrec(y0 + 24, AT_MID(16), y0 + 72, AT_MID(68), CLR_GREY);
+		Tdraw(y0 + 24, AT_MID(16), TG_SCREEN, race);
+		prntat(y0 + 46, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 1) : "         ");
 		k = crew_race_stat(race, 5);
-		prntat(y0 + 0x34, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d.%d" : "   ", k >> 4, k & 0xf);
-		prntat(y0 + 0x34, AT_MID(-12), INK(CLR_BLACK, CLR_GREY), "M");
-		prntat(y0 + 0x3a, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
-		prntat(y0 + 0x3a, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
+		prntat(y0 + 52, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d.%d" : "   ", k >> 4, k & 0xf);
+		prntat(y0 + 52, AT_MID(-12), INK(CLR_BLACK, CLR_GREY), "M");
+		prntat(y0 + 58, AT_MID(-28), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%d " : "   ", crew_race_stat(race, 6));
+		prntat(y0 + 58, (crew_race_stat(race, 6) > 100 ? 4 : 0) + AT_MID(-16), INK(CLR_BLACK, CLR_GREY), "KG ");
 		if (flag)
 			DLItem(1, DS_DISABLED);
 		if (game_state_get_long(GS_CREDITS) >= 300) {

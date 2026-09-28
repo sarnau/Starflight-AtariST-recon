@@ -274,7 +274,7 @@ WORD args;
 		}
 		clicked = (BYTE) mouschk(7, &y, &x);
 		unscale(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), y, x, &y, &x);
-		inside = y >= 0 && y < 4 && x >= 0 && x < 0x50 - 2 * msgx[msgdepth];
+		inside = y >= 0 && y < 4 && x >= 0 && x < 80 - 2 * msgx[msgdepth];
 		if (clicked) {
 			key = inside;
 			break;

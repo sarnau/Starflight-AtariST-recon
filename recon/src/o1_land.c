@@ -64,7 +64,7 @@ WORD flags, row, col;
 	register WORD dx, dy, wrap;
 
 	dx = (flags & 1) ? 1 : -1;
-	dy = (flags & 2) ? 0x30 : -0x30;
+	dy = (flags & 2) ? 48 : -48;
 	wrap = (((flags & 2) >> 1) ^ (row >= 0)) ? 0 : 1;
 	row = (row >= 0) ? row - 1 : -row;
 	i = 0;
@@ -83,9 +83,9 @@ WORD flags, row, col;
 			*dst++ = elev_color(*q);
 			q += dx;
 			x += dx;
-			if (x < 0 || x >= 0x30) {
+			if (x < 0 || x >= 48) {
 				q -= (flags & 1) ? 0x30 : -0x30;
-				x = 0x18;
+				x = 24;
 			}
 			j++;
 		} while (j < 8);
@@ -219,7 +219,7 @@ WORD lat, lon, zoom;
 	zoom = CLAMP(zoom, 1, 25);
 	lat = CLAMP(lat, 0, 23);
 	lon = CLAMP(lon, 0, 47);
-	base = (LONG) (lat * 0x30) + lon + mapptr;
+	base = (LONG) (lat * 48) + lon + mapptr;
 	lat -= 11;
 	land_cursor_hide(-1);
 	for (k = 0; k < 4; k++) {
@@ -682,7 +682,7 @@ WORD py, px;
 	rot = 8;
 	scale = 0x384;
 	tilt = 4;
-	lat = 0x69;
+	lat = 105;
 	skyband(lo);
 	globedraw(rot, lat, scale, tilt, grid, lo, hi);
 	scrflip();
@@ -775,14 +775,14 @@ WORD *py, *px, *pdy, *pdx, *pz, *pw, *pn;
 {
 	WORD n, k, dy, dx, sz;
 
-	*py = viewy * 0x30;
+	*py = viewy * 48;
 	dy = y - *py;
-	*px = viewx * 0x18;
+	*px = viewx * 24;
 	dx = x - *px;
 	sz = zoomtab[zoomstep];
 	k = sz - 1;
 	*pw = sz << 4;
-	n = max(k, abs(dx / 0x18));
+	n = max(k, abs(dx / 24));
 	*pn = n = CLAMP(n, 10, 20);
 	*pdy = dy / (n - 2);
 	*pdx = dx / (n - 2);
@@ -800,7 +800,7 @@ WORD y, x;
 	stop = n - 2;
 	for (i = 0; i < n; i++) {
 		Tmouse(TG_ALWAYS, AL_BUSY);
-		if ((BYTE) land_globe(py / 0x30, px / 0x18, ze / 0x10))
+		if ((BYTE) land_globe(py / 48, px / 24, ze / 16))
 			scrflip();
 		else {
 			setshow(-1);
@@ -809,18 +809,18 @@ WORD y, x;
 		ze -= dz;
 		if (i < stop) {
 			px += dx;
-			if (px >= 0x480)
+			if (px >= 1152)
 				px = 0;
 			if (px < 0)
-				px = 0x47f;
+				px = 1151;
 			py += dy;
 		}
 	}
-	viewy = y / 0x30;
-	viewx = x / 0x18;
+	viewy = y / 48;
+	viewx = x / 24;
 	zoomstep = 15;
 	zoomsize = zoomtab[zoomstep];
-	if ((BYTE) land_globe(y / 0x30, x / 0x18, zoomsize))
+	if ((BYTE) land_globe(y / 48, x / 24, zoomsize))
 		scrflip();
 	setshow(-1);
 }
@@ -831,7 +831,7 @@ WORD *pdy, *pdz, *pn;
 {
 	WORD n, k, d;
 
-	d = 0x240 - alt;
+	d = 576 - alt;
 	k = zoomtab[CLAMP(land_zoom(zoomalt), 0, 10)] - 1;
 	*pn = n = CLAMP(k, 10, 20);
 	*pdy = -d / (n - 2);
@@ -848,7 +848,7 @@ WORD y, x;
 	zoomstep2(y, &dy, &dz, &n);
 	sz = 0x10;
 	for (i = 0; i < n; i++) {
-		if ((BYTE) land_globe(y / 0x30, x / 0x18, sz / 0x10))
+		if ((BYTE) land_globe(y / 48, x / 24, sz / 16))
 			scrflip();
 		else {
 			setshow(-1);
@@ -856,10 +856,10 @@ WORD y, x;
 		}
 		sz = min(sz + dz, 0xf0);
 		if (i > 2) {
-			x += 0x18;
+			x += 24;
 			if (x < 0)
-				x += 0x480;
-			y = CLAMP(y - dy, 0, 0x47f);
+				x += 1152;
+			y = CLAMP(y - dy, 0, 1151);
 			if (in_nebula)
 				mainview_fill(CLR_LTGREEN);
 			else
@@ -875,9 +875,9 @@ WORD y, x;
 	else
 		mainview_fill(CLR_BLACK);
 	land_starfield(land_starfield_seed);
-	if ((BYTE) land_globe(y / 0x30, x / 0x18, zoomsize))
+	if ((BYTE) land_globe(y / 48, x / 24, zoomsize))
 		scrflip();
-	viewx = x / 0x18;
+	viewx = x / 24;
 	setshow(-1);
 }
 
@@ -895,7 +895,7 @@ BYTE show;
 	}
 	viewx--;
 	if (viewx < 0)
-		viewx = 0x2f;
+		viewx = 47;
 	if (show) {
 		scrflip();
 		setshow(-1);
@@ -908,8 +908,8 @@ WORD alt;
 BYTE redraw;
 {
 	zoomalt == alt;
-	viewy = 0xc;
-	if (viewx < 0 || viewx >= 0x30)
+	viewy = 12;
+	if (viewx < 0 || viewx >= 48)
 		viewx = 10;
 	zoomalt = alt;
 	zoomstep = land_zoom(alt);

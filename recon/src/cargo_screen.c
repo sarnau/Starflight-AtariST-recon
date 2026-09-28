@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x6234..0x6BDE (2474 bytes, 13 functions, inline strings).  Starflight game code.
  *
  *   C:06234  artifact_set_egg_armed / artifact_get_egg_armed / artifact_get_egg_prompt / artifact_set_egg_prompt   two byte flags (artifact_*_egg_*)
- *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the target (0x113, 0x2d0)   (artifact_black_egg_arm)
+ *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the target (275, 720)   (artifact_black_egg_arm)
  *   C:06334  trade_buy       price = volume * unit value / 10; funds and hold checks                       (trade_buy)
  *   C:06464  trade_sell      artifacts must be analysed first; half the value for non-minerals            (trade_sell)
  *   C:06604  trade_scan_artifact      500 MU charge, then the analysed bit 0x55b+item is set                        (trade_scan_artifact)
@@ -70,7 +70,7 @@ WORD y, x;
 	fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 	if (confirm_at(cargo_top + 8, AT(4), "Arm the Black Egg?")) {
 		artifact_set_egg_prompt(-1);
-		if (abs(y - 0x113) + abs(x - 0x2d0) < 10)
+		if (abs(y - 275) + abs(x - 720) < 10)
 			artifact_set_egg_armed(-1);
 		else
 			artifact_set_egg_armed(0);
@@ -193,9 +193,9 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 56, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
-		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 28, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
 	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_UP), DA_CALL, cargo_ui_page, DA_KEY, K_UP,
 	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_DOWN), DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
 	    DI_AREA, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
@@ -207,17 +207,17 @@ BYTE cargo_ui_run_dialog()
 	case CA_CARGO:
 	case CA_DEBRIS:
 	case CA_GROUND:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 16, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, cargo_y3, cargo_left + 36, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
 	case CA_BUY:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
 		break;
 	case CA_SELL:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Sell", DA_CALL, trade_sell, DA_KEY, 's', 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Sell", DA_CALL, trade_sell, DA_KEY, 's', 0);
 		break;
 	case CA_ANALYZE:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
 		break;
 	}
 	DLItem(5, DS_DISABLED);

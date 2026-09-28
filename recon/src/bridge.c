@@ -662,7 +662,7 @@ VOID bridge_log_click()
 
 	moupos(&y, &x);
 	unscale(AT_MID(26), AT(4), y, x, &y, &x);
-	if (y >= 0 && y < 0x18 && x >= 0 && x < 0x98)
+	if (y >= 0 && y < 24 && x >= 0 && x < 152)
 		padkey(0, y, x);
 	else
 		bonk();
@@ -1210,7 +1210,7 @@ VOID planet_artifact_flash()
 	flash_state = !flash_state;
 	cargo_select(INV_HOLD);
 	if (sys_get_planet_num() == PLANET_CRYSTAL && cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_CONE)) {
-		coordmap(0x113, 0x2d0, &y, &x);
+		coordmap(275, 720, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 		if (!flash_shown) {
 			tw_printf("The Crystal Orb is flashing.\n");
@@ -1768,7 +1768,7 @@ WORD prev;
 	bridge_disable_cruise_btn();
 	bridge_hide_pad();
 	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
-		land_store_site(0x240, 0x240);
+		land_store_site(576, 576);
 	tv_set_pos2(site_lat, site_lon);
 	switch (prev) {
 	case BM_SYSTEM:

@@ -82,8 +82,8 @@ WORD y, x;
 		return;
 	if (acre != curacre)
 		return;
-	curobj->ao_x = x % 0x30;
-	curobj->ao_y = y % 0x60;
+	curobj->ao_x = x % 48;
+	curobj->ao_y = y % 96;
 	planet_redraw_cell_at(crr, crc);
 	crc = x;
 	crr = y;
@@ -103,14 +103,14 @@ BYTE dir, tgt;
 		dc *= -1;
 		dr *= -1;
 	}
-	if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
+	if (cursp->sp_intelligence >= 46 && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
 		creature_pick_step(crr, crc, &dr, &dc);
 	c = crc + dc;
 	r = crr + dr;
-	if (c >= 0x480)
-		c -= 0x480;
+	if (c >= 1152)
+		c -= 1152;
 	else if (c < 0)
-		c += 0x480;
+		c += 1152;
 	creature_move_to(r, c);
 }
 
@@ -148,7 +148,7 @@ VOID creature_wander_step()
 			dr = rand(3) - 1;
 			dc = rand(3) - 1;
 		} while (dr == 0 && dc == 0);
-		if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
+		if (cursp->sp_intelligence >= 46 && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
 			creature_pick_step(crr, crc, &dr, &dc);
 		c = crc + dc;
 		r = crr + dr;

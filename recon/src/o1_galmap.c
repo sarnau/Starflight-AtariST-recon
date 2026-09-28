@@ -29,8 +29,8 @@ BYTE mark;
 	hy_px = px;
 	hy_py = py;
 	hy_mark = mark;
-	hy_vx = min(0x9d, max(0, hy_px - 0x22));
-	hy_vy = min(0x73, max(0, hy_py - 0x46));
+	hy_vx = min(157, max(0, hy_px - 34));
+	hy_vy = min(115, max(0, hy_py - 70));
 	hy_vx -= hy_vx % 5;
 	hy_vy -= hy_vy % 5;
 	hyper_map_frame(hy_vx, hy_vy, mark);
@@ -63,7 +63,7 @@ BYTE flag;
 
 	fillrec(AT(13), AT(17), AT(79), AT(155), CLR_BLACK);
 	setclip(AT(13), AT(17), AT(79), AT(155));
-	for (i = 0, p = hy_flux; i < 0x40; i++, p++) {
+	for (i = 0, p = hy_flux; i < 64; i++, p++) {
 		if (!game_state_bit_test(GS_FLUXGATES, i))
 			continue;
 		x1 = p->fx_x1;
@@ -72,25 +72,25 @@ BYTE flag;
 		y2 = p->fx_y2;
 		if (x1 < vx && x2 < vx)
 			continue;
-		if (vx + 0x44 < x1 && vx + 0x44 < x2)
+		if (vx + 68 < x1 && vx + 68 < x2)
 			continue;
 		if (y1 < vy && y2 < vy)
 			continue;
-		if (vy + 0x8c < y1 && vy + 0x8c < y2)
+		if (vy + 140 < y1 && vy + 140 < y2)
 			continue;
 		drwline(AT(80) - (x1 - vx), y1 - vy + AT(16), AT(80) - (x2 - vx), y2 - vy + AT(16), CLR_WHITE);
 	}
 	q = hy_stars;
 	for (n = 0; q->st_x < vx; n++, q++)
 		;
-	for (k = n; k < 0x10e && q->st_x < vx + 0x44; k++, q++)
+	for (k = n; k < 270 && q->st_x < vx + 68; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
 	for (; i < k; i++, q++) {
 		if (vy > q->st_y)
 			continue;
-		if (q->st_y >= vy + 0x8c)
+		if (q->st_y >= vy + 140)
 			continue;
 		s = hyper_star_tile(q);
 		gfx_ellipse_v(AT(80) - (q->st_x - vx), q->st_y - vy + AT(16), 1, 1, s);
@@ -101,10 +101,10 @@ BYTE flag;
 	else
 		for (n = 0; r->nb_x + 10 < vx; n++, r++)
 			;
-	if (vx == 0x9d)
+	if (vx == 157)
 		k = 0x46;
 	else
-		for (k = n; k < 0x46 && (WORD) r->nb_x - 10 < (WORD) vx + 0x44; k++, r++)
+		for (k = n; k < 70 && (WORD) r->nb_x - 10 < (WORD) vx + 68; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;
@@ -113,17 +113,17 @@ BYTE flag;
 		x = r->nb_x;
 		if (x + rad <= vx)
 			continue;
-		if (x - rad >= vx + 0x44)
+		if (x - rad >= vx + 68)
 			continue;
 		y = r->nb_y;
 		if (vy >= y + rad)
 			continue;
-		if (y - rad >= vy + 0x8c)
+		if (y - rad >= vy + 140)
 			continue;
 		gfx_ellipse_v(AT(80) - (x - vx), y - vy + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
-	if (flag && vx <= hy_px && hy_px < vx + 0x44 && vy <= hy_py && hy_py < vy + 0x8c)
-		Tblit(AT(80) - min(hy_px - vx, 0x43), max(hy_py - vy, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, 2);
+	if (flag && vx <= hy_px && hy_px < vx + 68 && vy <= hy_py && hy_py < vy + 140)
+		Tblit(AT(80) - min(hy_px - vx, 67), max(hy_py - vy, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, 2);
 	scrfull();
 	y = AT(16);
 	n = AT(80);

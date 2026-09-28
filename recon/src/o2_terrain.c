@@ -99,7 +99,7 @@ WORD tv_calc_distance_to_ship()
 	dy = tv_y - shipmy;
 	dy = dy * dy;
 	dx = abs(tv_x - shipmx);
-	dx2 = min(dx, 0x480 - dx);
+	dx2 = min(dx, 1152 - dx);
 	dx2 = dx2 * dx2;
 	return lib_isqrt_long(dy + dx2);
 }
@@ -188,7 +188,7 @@ WORD y, x;
 		} else {
 			planet_dir_vector(shipmx, shipmy, tv_x, tv_y, &dx, &dy);
 			dist = tv_calc_distance_to_ship();
-			if (abs(shipmx - tv_x) > 0x240)
+			if (abs(shipmx - tv_x) > 576)
 				dx = -dx;
 			prntat(y + 4, x - 4, TX_INVERSE, "%s", planet_direction_name(dx, dy));
 			prntat(y, x, TX_INVERSE, "%5d km", dist);
@@ -267,7 +267,7 @@ BYTE viewdim[3][2] = { {15, 9}, {30, 18}, {60, 36} };
 BYTE cellsize[3][2] = { {4, 8}, {2, 4}, {1, 2} };
 WORD acrewin[8][2] = {		/* D:9126 origin (map cells) of the terrain window of each acre-cache slot, 0x7FFF = empty:
 				   [0] moves in steps of 0x30 (the terrain view calls it x, the acre cache y), [1] in steps of 0x18 and
-				   wraps at 0x480 map rows (the view: y, the cache: x); slot 0 is the loaded view */
+				   wraps at 1152 map columns; slot 0 is the loaded view */
 	{ 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff },
 	{ 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff }, { 0x7fff, 0x7fff } };
 BYTE autopickup = 0;			/* D:9146 auto mineral pickup engaged (used by o2_tv_pickup) */
@@ -279,13 +279,13 @@ WORD box_x = -1;			/* D:914A */
 BYTE planet_cell_is_land(y, x)
 WORD y, x;
 {
-	return terrainat(y, x) > 0x7d;
+	return terrainat(y, x) > 125;
 }
 
 BYTE planet_cell_is_high(y, x)
 WORD y, x;
 {
-	return terrainat(y, x) >= 0xb9;
+	return terrainat(y, x) >= 185;
 }
 
 BYTE planet_cell_is_midland(y, x)
@@ -329,9 +329,9 @@ WORD *my, *mx;
 	*my = vy + tv_y - viewdim[viewmode][0] / 2;
 	*mx = vx + tv_x - viewdim[viewmode][1] / 2;
 	if (*mx < 0)
-		*mx += 0x480;
-	if (*mx >= 0x480)
-		*mx -= 0x480;
+		*mx += 1152;
+	if (*mx >= 1152)
+		*mx -= 1152;
 }
 
 VOID planet_map_to_view(my, mx, vy, vx)
@@ -385,10 +385,10 @@ WORD dy, dx;
 	tv_y += dy;
 	tv_x += dx;
 	if (tv_x < 0)
-		tv_x += 0x480;
-	if (tv_x >= 0x480)
-		tv_x -= 0x480;
-	return tv_y >= 0 && tv_y < 0x480;
+		tv_x += 1152;
+	if (tv_x >= 1152)
+		tv_x -= 1152;
+	return tv_y >= 0 && tv_y < 1152;
 }
 
 VOID tv_draw_coordinates(my, mx)
@@ -866,15 +866,15 @@ WORD dy, dx;
 	WORD v;
 
 	v = planet_get_map_seed();
-	y1 = (dy > 0 ? 0x60 : -0x30) + ay;
-	x1 = (dx > 0 ? 0x30 : -0x18) + ax;
+	y1 = (dy > 0 ? 96 : -48) + ay;
+	x1 = (dx > 0 ? 48 : -24) + ax;
 	k = (dy * 2 + dx + 3) / 2;
 	planet_copy_acre_block(k, 3 - k);
-	acreblockw((dy > 0 ? 0x30 : 0) + ay, x1, (k + 2) % 4, v);
-	acreblockw(y1, (dx > 0 ? 0x18 : 0) + ax, (5 - k) % 4, v);
+	acreblockw((dy > 0 ? 48 : 0) + ay, x1, (k + 2) % 4, v);
+	acreblockw(y1, (dx > 0 ? 24 : 0) + ax, (5 - k) % 4, v);
 	acreblockw(y1, x1, k, v);
-	planet_populate_box((dy > 0 ? 0x30 : 0) + ay, x1);
-	planet_populate_box(y1, (dx > 0 ? 0x18 : 0) + ax);
+	planet_populate_box((dy > 0 ? 48 : 0) + ay, x1);
+	planet_populate_box(y1, (dx > 0 ? 24 : 0) + ax);
 	planet_populate_box(y1, x1);
 }
 
@@ -887,13 +887,13 @@ WORD dy;
 	WORD v;
 
 	v = planet_get_map_seed();
-	y1 = (dy > 0 ? 0x60 : -0x30) + ay;
+	y1 = (dy > 0 ? 96 : -48) + ay;
 	h = dy + 1 >> 1;
 	planet_copy_acre_block2(dy + 2, 2 - dy);
 	acreblockw(y1, ax, h << 1, v);
-	acreblockw(y1, ax + 0x18, (h << 1) + 1, v);
+	acreblockw(y1, ax + 24, (h << 1) + 1, v);
 	planet_populate_box(y1, ax);
-	planet_populate_box(y1, ax + 0x18);
+	planet_populate_box(y1, ax + 24);
 }
 
 VOID planet_load_horizontal(ay, ax, dx)
@@ -905,14 +905,14 @@ WORD dx;
 	WORD v;
 
 	v = planet_get_map_seed();
-	x1 = (dx > 0 ? 0x30 : -0x18) + ax;
+	x1 = (dx > 0 ? 48 : -24) + ax;
 	h = dx + 1 >> 1;
 	planet_copy_acre_block(h, 1 - h);
 	planet_copy_acre_block(h + 2, 3 - h);
 	acreblockw(ay, x1, h, v);
-	acreblockw(ay + 0x30, x1, h + 2, v);
+	acreblockw(ay + 48, x1, h + 2, v);
 	planet_populate_box(ay, x1);
-	planet_populate_box(ay + 0x30, x1);
+	planet_populate_box(ay + 48, x1);
 }
 
 VOID planet_set_scan_msg_flag(f)
@@ -952,12 +952,12 @@ WORD dy, dx;
 	if (dy || dx) {
 		oy = acrewin[0][0];
 		ox = acrewin[0][1];
-		acrewin[0][0] += dy * 0x30;
-		acrewin[0][1] += dx * 0x18;
+		acrewin[0][0] += dy * 48;
+		acrewin[0][1] += dx * 24;
 		if (acrewin[0][1] < 0)
-			acrewin[0][1] += 0x480;
-		if (acrewin[0][1] >= 0x480)
-			acrewin[0][1] -= 0x480;
+			acrewin[0][1] += 1152;
+		if (acrewin[0][1] >= 1152)
+			acrewin[0][1] -= 1152;
 		if (scan_msg)
 			planet_scanning_msg();
 		if (dy) {
@@ -976,12 +976,12 @@ WORD y, x;
 	WORD sy;
 	WORD sx;
 
-	sy = cmp3(0, 0x60 - viewdim[viewmode][0], y - acrewin[0][0]);
+	sy = cmp3(0, 96 - viewdim[viewmode][0], y - acrewin[0][0]);
 	if (x < 0)
-		x += 0x480;
+		x += 1152;
 	x -= acrewin[0][1];
-	if ((sx = -cmp3(-0x44c, 0x44c, x)) == 0)
-		sx = cmp3(0, 0x30 - viewdim[viewmode][1], x);
+	if ((sx = -cmp3(-1100, 1100, x)) == 0)
+		sx = cmp3(0, 48 - viewdim[viewmode][1], x);
 	planet_scroll_window(sy, sx);
 }
 
@@ -991,10 +991,10 @@ WORD *pw, *ph, *ny, *nx;
 {
 	WORD t;
 
-	if ((t = y % 0x30) < 0)
+	if ((t = y % 48) < 0)
 		t += 0x30;
 	*ph = 0x30 - t;
-	if ((t = x % 0x18) < 0)
+	if ((t = x % 24) < 0)
 		t += 0x18;
 	*pw = 0x18 - t;
 	*nx = 1;
@@ -1120,9 +1120,9 @@ WORD dy, dx;
 	cy = tv_y - ny / 2;
 	cx = tv_x - nx / 2;
 	if (cx < 0)
-		cx += 0x480;
-	if (cx >= 0x480)
-		cx -= 0x480;
+		cx += 1152;
+	if (cx >= 1152)
+		cx -= 1152;
 	planet_calc_visible_blocks(cy, cx, &pw, &ph, &ny, &nx);
 	setshow(0);
 	p = terrainptr(cy, cx);
@@ -1182,14 +1182,14 @@ WORD oy, ox;
 	UBYTE *p;
 
 	p = terrainptr(y, x);
-	if ((ty = y % 0x30) < 0)
-		ty += 0x30;
-	if ((tx = x % 0x18) < 0)
-		tx += 0x18;
+	if ((ty = y % 48) < 0)
+		ty += 48;
+	if ((tx = x % 24) < 0)
+		tx += 24;
 	a = viewdim[viewmode][0] - oy;
 	b = viewdim[viewmode][1] - ox;
-	a = min(a, 0x30 - ty);
-	b = min(b, 0x18 - tx);
+	a = min(a, 48 - ty);
+	b = min(b, 24 - tx);
 	planet_draw_cells_span(p, a, b, oy, ox);
 	h = cellsize[viewmode][0];
 	w = cellsize[viewmode][1];
@@ -1207,16 +1207,16 @@ WORD ny, nx;
 		planet_redraw_block_at(y + ph, x, ph, 0);
 		planet_redraw_block_at(y + ph, x + pw, ph, pw);
 		if (ny == 3) {
-			planet_redraw_block_at(y + ph + 0x30, x, ph + 0x30, 0);
-			planet_redraw_block_at(y + ph + 0x30, x + pw, ph + 0x30, pw);
+			planet_redraw_block_at(y + ph + 48, x, ph + 48, 0);
+			planet_redraw_block_at(y + ph + 48, x + pw, ph + 48, pw);
 			if (nx == 3) {
-				planet_redraw_block_at(y, x + pw + 0x18, 0, pw + 0x18);
-				planet_redraw_block_at(y + ph, x + pw + 0x18, ph, pw + 0x18);
-				planet_redraw_block_at(y + ph + 0x30, x + pw + 0x18, ph + 0x30, pw + 0x18);
+				planet_redraw_block_at(y, x + pw + 24, 0, pw + 24);
+				planet_redraw_block_at(y + ph, x + pw + 24, ph, pw + 24);
+				planet_redraw_block_at(y + ph + 48, x + pw + 24, ph + 48, pw + 24);
 			}
 		} else if (nx == 3) {
-			planet_redraw_block_at(y, x + pw + 0x18, 0, pw + 0x18);
-			planet_redraw_block_at(y + ph, x + pw + 0x18, ph, pw + 0x18);
+			planet_redraw_block_at(y, x + pw + 24, 0, pw + 24);
+			planet_redraw_block_at(y + ph, x + pw + 24, ph, pw + 24);
 		}
 	}
 }
@@ -1447,7 +1447,7 @@ WORD y, x;
 		if (shipmx == x && shipmy == y) {
 			h = cellsize[viewmode][0];
 			w = cellsize[viewmode][1];
-			gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, 0x19);
+			gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, 25);
 		}
 		scrflip();
 		if (tv_is_targeting_mode()) {
@@ -1480,7 +1480,7 @@ WORD vy, vx;
 	if (tv_x == mx && tv_y == my)
 		tv_draw_center_marker();
 	if (shipmx == mx && shipmy == my)
-		gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, 0x19);
+		gfx_draw_object_icon(vy * h + AT(6), vx * w + AT(4), h, w, viewmode, 25);
 	scrflip();
 }
 

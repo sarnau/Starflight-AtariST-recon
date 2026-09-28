@@ -11,7 +11,7 @@
  *   C:1140A  terrainptr (planet_terrain_ptr)                pointer to the terrain byte at (py, px): the 2 x 2 block, else a slot 4..7
  *                                                           that holds it, else a freshly generated one
  *   C:11566  terrainat  (planet_terrain_at)                 the byte
- * The x coordinate wraps at 0x480 (the planet's circumference), the acre origins are kept as near as possible to the position.
+ * The x coordinate wraps at 1152 (the planet's circumference), the acre origins are kept as near as possible to the position.
  */
 #include "sf.h"
 #include "planet.h"
@@ -39,7 +39,7 @@ WORD lo, hi, v;
 BYTE slotin(py, px, k)
 WORD py, px, k;
 {
-	return !cmp3(0, 0x2f, py - acrewin[k][0]) && !cmp3(0, 0x17, px - acrewin[k][1]);
+	return !cmp3(0, 47, py - acrewin[k][0]) && !cmp3(0, 23, px - acrewin[k][1]);
 }
 
 WORD nextslot()
@@ -57,20 +57,20 @@ WORD py, px;
 	slot = nextslot();
 	acreblock(planet_get_map_seed(), py, px, slot);
 	if (px < 0)
-		px += 0x480;
-	if (px >= 0x480)
-		px -= 0x480;
+		px += 1152;
+	if (px >= 1152)
+		px -= 1152;
 	if (py < 0)
-		py -= 0x30;
-	acrewin[slot][0] = py / 0x30 * 0x30;
-	acrewin[slot][1] = px / 0x18 * 0x18;
-	if ((py = py % 0x30) < 0)
-		py += 0x30;
-	if ((px = px % 0x18) < 0)
-		px += 0x18;
+		py -= 48;
+	acrewin[slot][0] = py / 48 * 48;
+	acrewin[slot][1] = px / 24 * 24;
+	if ((py = py % 48) < 0)
+		py += 48;
+	if ((px = px % 24) < 0)
+		px += 24;
 	if (slot < 0 || slot >= 8)
 		Error("Invalid acre %d", slot);
-	return (LONG) (slot * 0x480) + (LONG) (py * 0x18) + px + acrecache;
+	return (LONG) (slot * 1152) + (LONG) (py * 24) + px + acrecache;
 }
 
 UBYTE *terrainptr(py, px)
@@ -80,22 +80,22 @@ WORD py, px;
 	WORD i, dy, dx, x2;
 
 	if (px < 0)
-		px += 0x480;
-	else if (px >= 0x480)
-		px -= 0x480;
+		px += 1152;
+	else if (px >= 1152)
+		px -= 1152;
 	x2 = px;
 	if (acrewin[0][1] - x2 > 1000)
-		x2 += 0x480;
+		x2 += 1152;
 	else if (acrewin[0][1] - x2 < -1000)
-		x2 -= 0x480;
+		x2 -= 1152;
 	if (py >= acrewin[0][0])
-		dy = (py - acrewin[0][0]) / 0x30;
+		dy = (py - acrewin[0][0]) / 48;
 	else
-		dy = -((acrewin[0][0] - py + 0x2f) / 0x30);
+		dy = -((acrewin[0][0] - py + 47) / 48);
 	if (x2 >= acrewin[0][1])
-		dx = (x2 - acrewin[0][1]) / 0x18;
+		dx = (x2 - acrewin[0][1]) / 24;
 	else
-		dx = -((acrewin[0][1] - x2 + 0x17) / 0x18);
+		dx = -((acrewin[0][1] - x2 + 23) / 24);
 	if ((dy == 0 || dy == 1) && (dx == 0 || dx == 1))
 		ptr = blockptr(dy * 2 + dx, py, px);
 	else {

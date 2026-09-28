@@ -226,7 +226,7 @@ VOID creature_ai_update()
 
 BYTE creature_at_map_edge()
 {
-	return (crr <= 2 || crr >= 0x47e);
+	return (crr <= 2 || crr >= 1150);
 }
 
 BYTE creature_in_active_range()

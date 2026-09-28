@@ -83,7 +83,7 @@ VOID sysload()
 		planets[visplan2 - 1] = 0;
 	if (key == visit3)
 		planets[visplan3 - 1] = 0;
-	sys_set_flare_date(0x320 - (gal_y << 2));
+	sys_set_flare_date(800 - (gal_y << 2));
 }
 
 VOID sysinit_o1(dir)
@@ -101,52 +101,52 @@ WORD dir;
 			d = (lib_isqrt_long((LONG) c - (LONG) c * r * r / (a * a)) + 5) / 10;
 			orba[i] = a;
 			orbb[i] = b;
-			orbx[i] = (1 - (rand(2) << 1)) * r + 0x24;
-			orby[i] = (1 - (rand(2) << 1)) * d + 0x11;
+			orbx[i] = (1 - (rand(2) << 1)) * r + 36;
+			orby[i] = (1 - (rand(2) << 1)) * d + 17;
 		}
 	}
 	enc_scatter_at_star();
 	switch (dir) {
 	case SYS_AT_ORBIT:
 		k = planet_orbit - 1;
-		shipx = orbx[k] * 0x2d + 0x14;
-		shipy = orby[k] * 0x2d + 0x28;
+		shipx = orbx[k] * 45 + 20;
+		shipy = orby[k] * 45 + 40;
 		break;
 	case SYS_AT_SAVED:
 		shipx = savex;
 		shipy = savey;
 		break;
 	case 7:
-		shipx = 0x2d;
-		shipy = 0x2d;
+		shipx = 45;
+		shipy = 45;
 		break;
 	case 6:
-		shipx = 0x2d;
-		shipy = 0x2e6;
+		shipx = 45;
+		shipy = 742;
 		break;
 	case 5:
-		shipx = 0x2d;
-		shipy = 0x5cd;
+		shipx = 45;
+		shipy = 1485;
 		break;
 	case 4:
-		shipx = 0x654;
-		shipy = 0x5cd;
+		shipx = 1620;
+		shipy = 1485;
 		break;
 	case 3:
-		shipx = 0xc7b;
-		shipy = 0x5cd;
+		shipx = 3195;
+		shipy = 1485;
 		break;
 	case 2:
-		shipx = 0xc7b;
-		shipy = 0x2e6;
+		shipx = 3195;
+		shipy = 742;
 		break;
 	case 1:
-		shipx = 0xc7b;
-		shipy = 0x2d;
+		shipx = 3195;
+		shipy = 45;
 		break;
 	case 8:
-		shipx = 0x654;
-		shipy = 0x2d;
+		shipx = 1620;
+		shipy = 45;
 		break;
 	default:
 		Error("illegal dir in system init");
@@ -180,15 +180,15 @@ BYTE full, show;
 					gfx_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, planets[i]);
 			}
 		}
-		shipcx = shipx / 0x2d;
-		shipcy = shipy / 0x2d;
+		shipcx = shipx / 45;
+		shipcy = shipy / 45;
 		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		scrfull();
 	} else if (shipdirty) {
 		setclip(AT(3), AT_MID(4), AT(37), AT_MID(76));
 		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
-		shipcx = shipx / 0x2d;
-		shipcy = shipy / 0x2d;
+		shipcx = shipx / 45;
+		shipcy = shipy / 45;
 		gfx_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		shipdirty = 0;
 		scrfull();
@@ -209,7 +209,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 0x627, shipx * 8 / 0xca8, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_x, gal_y, shipy * 8 / 1575, shipx * 8 / 3240, 0x9000, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);
@@ -218,27 +218,27 @@ BYTE full, show;
 	if (full || sysredraw) {
 		mainview_clip();
 		mainview_fill(skycolor_var);
-		ax = shipx / 0x48;
-		ay = shipy / 0x3c;
+		ax = shipx / 72;
+		ay = shipy / 60;
 		for (i = 0; i < 2; i++)
 			for (j = 0; j < 2; j++) {
 				rand2seed(((ay + j) << 7) + ax + i);
 				for (k = 0; k < 3; k++) {
-					px = rand2(0x48) + i * 0x48 - (shipx - ax * 0x48);
-					py = rand2(0x3c) + j * 0x3c - (shipy - ay * 0x3c);
+					px = rand2(72) + i * 72 - (shipx - ax * 72);
+					py = rand2(60) + j * 60 - (shipy - ay * 60);
 					scalexy(px + AT(4), py + AT(6), &u, &v);
 					fillrec(v, u, v + 1, u + 1, CLR_WHITE);
 				}
 			}
 		ax = CELL(-380) - shipx;
-		ay = 0x313 - shipy;
-		if (ax > -0x90 && ax < 0x90 && ay > -0x78 && ay < 0x78)
+		ay = 787 - shipy;
+		if (ax > -144 && ax < 144 && ay > -120 && ay < 120)
 			gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), startile);
 		for (i = 0; i < 8; i++)
 			if (planets[i]) {
-				ax = orbx[i] * 0x2d + 0x16 - shipx;
-				ay = orby[i] * 0x2d + 0x16 - shipy;
-				if (ax > -0x48 && ax < 0x48 && ay > -0x3c && ay < 0x3c)
+				ax = orbx[i] * 45 + 22 - shipx;
+				ay = orby[i] * 45 + 22 - shipy;
+				if (ax > -72 && ax < 72 && ay > -60 && ay < 60)
 					gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
 		Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
@@ -260,21 +260,21 @@ WORD dir;
 	shipdirty = -1;
 	heading = dir;
 	if (dir == 2 || dir == 1 || dir == 3)
-		shipx += 0x30;
+		shipx += 48;
 	if (dir == 6 || dir == 7 || dir == 5)
-		shipx -= 0x30;
+		shipx -= 48;
 	if (dir == 8 || dir == 1 || dir == 7)
-		shipy -= 0x18;
+		shipy -= 24;
 	if (dir == 4 || dir == 3 || dir == 5)
-		shipy += 0x18;
+		shipy += 24;
 	hit = 0;
-	if (shipx < 0 || shipx > 0xca8 || shipy < 0 || shipy > 0x627)
+	if (shipx < 0 || shipx > 3240 || shipy < 0 || shipy > 1575)
 		hit = -1;
 	for (i = 0; i < 8; i++) {
 		if (planets[i]) {
-			ax = orbx[i] * 0x2d - 2;
-			ay = orby[i] * 0x2d + 2;
-			if (shipx > ax && shipx < ax + 0x30 && shipy > ay && shipy < ay + 0x28)
+			ax = orbx[i] * 45 - 2;
+			ay = orby[i] * 45 + 2;
+			if (shipx > ax && shipx < ax + 48 && shipy > ay && shipy < ay + 40)
 				hit = i + 1;
 		}
 	}

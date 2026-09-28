@@ -37,10 +37,10 @@ BYTE hyper_gm_is_loaded()
 
 VOID hyper_gm_init()
 {
-	hy_stars = arena_alloc(0x11d8, "GMInit");
-	hy_neb = (struct nebula *) ((BYTE *) hy_stars + 0xca8);
-	hy_flux = (struct flux *) ((BYTE *) hy_neb + 0x118);
-	hyper_planets = (BYTE *) hy_flux + 0x100;
+	hy_stars = arena_alloc(4568, "GMInit");
+	hy_neb = (struct nebula *) ((BYTE *) hy_stars + 3240);
+	hy_flux = (struct flux *) ((BYTE *) hy_neb + 280);
+	hyper_planets = (BYTE *) hy_flux + 256;
 	fileproc('B', "galaxy.dat", 0, hyper_gm_read_cb);
 	arenaflag[0] = -1;
 }
@@ -151,9 +151,9 @@ BYTE *planet;
 WORD hyper_gm_read_cb(fh)
 WORD fh;
 {
-	if (Fread(fh, hy_stars, 0xca8) != 0xca8 ||
-	    Fread(fh, hy_neb, 0x118) != 0x118 ||
-	    Fread(fh, hy_flux, 0x100) != 0x100 ||
+	if (Fread(fh, hy_stars, 3240) != 3240 ||
+	    Fread(fh, hy_neb, 280) != 280 ||
+	    Fread(fh, hy_flux, 256) != 256 ||
 	    Fread(fh, hyper_planets, 0x318) != 0x318)
 		return 0;
 	return -1;

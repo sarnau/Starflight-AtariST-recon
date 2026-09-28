@@ -178,8 +178,8 @@ WORD i, acre, yoff, xoff;
 	WORD x, y;
 
 	setshow(-1);
-	x = rand2(0x30);
-	y = rand2(0x60);
+	x = rand2(48);
+	y = rand2(96);
 	if (planet_cell_is_midland(y + yoff, x + xoff)) {
 		o = creature_record_alloc(acre, -1);
 		o->ao_type = OBJ_CREATURE;

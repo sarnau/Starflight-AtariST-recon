@@ -129,7 +129,7 @@ WORD row;
 {
 	BYTE orb;
 
-	switch (row - 0x26) {
+	switch (row - 38) {
 	case 1:
 		orb = 1;
 		break;
@@ -568,11 +568,11 @@ BYTE near;
 	aliens[slot].al_type = vt->vs_type;
 	aliens[slot].al_race = vt->vs_race;
 	if (near) {
-		aliens[slot].al_x = aliens[0].al_x + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
-		aliens[slot].al_y = aliens[0].al_y + (rand(0x4b) + 0x4b) * (rand(2) ? 1 : -1);
+		aliens[slot].al_x = aliens[0].al_x + (rand(75) + 75) * (rand(2) ? 1 : -1);
+		aliens[slot].al_y = aliens[0].al_y + (rand(75) + 75) * (rand(2) ? 1 : -1);
 	} else {
-		aliens[slot].al_x = rand(0x96) + aliens[0].al_x - 0x4b;
-		aliens[slot].al_y = rand(0x96) + aliens[0].al_y - 0x4b;
+		aliens[slot].al_x = rand(150) + aliens[0].al_x - 75;
+		aliens[slot].al_y = rand(150) + aliens[0].al_y - 75;
 	}
 	aliens[slot].al_frame = rand(8);
 	aliens[slot].al_hp = vt->vs_hp;

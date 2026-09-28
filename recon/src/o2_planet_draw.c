@@ -46,12 +46,12 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		if (hy < 0)
 			return;
 		y0 = 0;
-	} else if (y0 >= 0x480)
+	} else if (y0 >= 1152)
 		return;
 	if (x0 < 0)
-		x0 += 0x480;
-	else if (x0 >= 0x480)
-		x0 -= 0x480;
+		x0 += 1152;
+	else if (x0 >= 1152)
+		x0 -= 1152;
 	if (!(BYTE) creature_box_from_xy(y0, x0, &acre))
 		return;
 	x0 = x0 % 48;

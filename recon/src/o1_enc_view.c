@@ -25,7 +25,7 @@ WORD x, y;
 {
 	x = (x - arena[0].ar_x) * 2 / 3 / zoom;
 	y = (y - arena[0].ar_y) * 2 / 3 / zoom;
-	if (x >= -0x21 && x <= 0x21 && y >= -0x1b && y <= 0x1b)
+	if (x >= -33 && x <= 33 && y >= -27 && y <= 27)
 		return -1;
 	else
 		return 0;

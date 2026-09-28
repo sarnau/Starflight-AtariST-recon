@@ -58,8 +58,8 @@ BYTE arg;
 		wx = (UBYTE) gs_walk_x;
 		if (wy > 0x7f)
 			wy -= 0x100;
-		if (wx > 0x7f)
-			wx -= 0x100;
+		if (wx > 127)
+			wx -= 256;
 	}
 	r4 = p4 = 0;
 	r3 = p3 = 0;

@@ -50,8 +50,8 @@ UBYTE type;
 	type &= 15;
 	if (type == 14) {
 		if (rows > 36)
-			Trender(data, rows - 36, width, y, x, 0x82);
-		Trender(data + 2 * width * (rows - 36), 36, width, y + rows - 36, x, 0x80);
+			Trender(data, rows - 36, width, y, x, 130);
+		Trender(data + 2 * width * (rows - 36), 36, width, y + rows - 36, x, 128);
 		return;
 	}
 	if (type == 15) {

@@ -958,8 +958,8 @@ VOID cargo_ui_read_item()
 		lon = ((struct crec *) cargo_pcur[2])->f7;
 		lat = ((struct crec *) cargo_pcur[2])->f6;
 		pos = ((lon & 0xc0) << 2) | ((lat & 0x80) << 3) | (pos & 0xff);
-		lon &= 0x3f;
-		lat &= 0x7f;
+		lon &= 63;
+		lat &= 127;
 		creature_box_to_xy(pos, &latsgn, &lonsgn);
 		lon += lonsgn;
 		lat += latsgn;

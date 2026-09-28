@@ -70,7 +70,7 @@ WORD hyper_map_click_cb()
 		hy_clkx = x;
 		hy_clky = y;
 		hyper_map_coords(&x, &y);
-		hyper_map_print_coords(0x10, x, y);
+		hyper_map_print_coords(16, x, y);
 		dx = abs(x - hy_px);
 		dy = abs(y - hy_py);
 		hyper_map_print_dist(dist = lib_isqrt_long(dx * dx + dy * dy));
@@ -82,14 +82,14 @@ WORD hyper_map_click_cb()
 BYTE hyper_map_in_bounds(x, y)
 WORD x, y;
 {
-	return (12 < x && x < 0x50 && 0x10 < y && y < 0x9c) ? 1 : 0;
+	return (12 < x && x < 80 && 16 < y && y < 156) ? 1 : 0;
 }
 
 VOID hyper_map_coords(px, py)
 WORD *px, *py;
 {
-	*px = hy_vx + (0x44 - (*px - 12));
-	*py = hy_vy + *py - 0x10;
+	*px = hy_vx + (68 - (*px - 12));
+	*py = hy_vy + *py - 16;
 }
 
 VOID hyper_map_print_coords(col, a, b)
@@ -117,16 +117,16 @@ WORD item;
 {
 	switch (item) {
 	case 1:
-		hy_vx = min(hy_vx + 0x28, 0x9d);
+		hy_vx = min(hy_vx + 40, 157);
 		break;
 	case 2:
-		hy_vx = max(hy_vx - 0x28, 0);
+		hy_vx = max(hy_vx - 40, 0);
 		break;
 	case 3:
-		hy_vy = max(hy_vy - 0x46, 0);
+		hy_vy = max(hy_vy - 70, 0);
 		break;
 	case 4:
-		hy_vy = min(hy_vy + 0x46, 0x73);
+		hy_vy = min(hy_vy + 70, 115);
 		break;
 	}
 	hy_vx -= hy_vx % 5;

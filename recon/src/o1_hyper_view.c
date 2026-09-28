@@ -55,24 +55,24 @@ BYTE all, flip;
 	hy_redraw = 0;
 	mainview_fill(CLR_BLACK);
 	hy_blink = 1 - hy_blink;
-	ax = hy_cx * 0x1c + hy_sx;
-	ay = hy_cy * 0x1c + hy_sy;
-	if (ax <= 0x1e)
+	ax = hy_cx * 28 + hy_sx;
+	ay = hy_cy * 28 + hy_sy;
+	if (ax <= 30)
 		c0 = 0;
 	else
-		c0 = (ax - 0x1e) / 0x1c;
-	if (ay <= 0x24)
+		c0 = (ax - 30) / 28;
+	if (ay <= 36)
 		r0 = 0;
 	else
-		r0 = (ay - 0x24) / 0x1c;
-	c1 = (ax + 0x1e) / 0x1c;
-	r1 = (ay + 0x24) / 0x1c;
-	ox = 0x1e - c0 * 0x1c + ax;
-	oy = r0 * 0x1c + 0x24 - ay;
+		r0 = (ay - 36) / 28;
+	c1 = (ax + 30) / 28;
+	r1 = (ay + 36) / 28;
+	ox = 30 - c0 * 28 + ax;
+	oy = r0 * 28 + 36 - ay;
 	hyper_nebulae(c0, r0, c1, r1, ox, oy);
 	for (i = c0; i <= c1; i++)
 		for (j = r0; j <= r1; j++)
-			hyper_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
+			hyper_cell_stars(i, j, ox - (i - c0) * 28, (j - r0) * 28 + oy);
 	hyper_stars(c0, r0, c1, r1, ox, oy);
 	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
 	Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
@@ -91,34 +91,34 @@ VOID hyper_view_origin()
 	switch (heading) {
 	case 7:
 		hy_sy += 0;
-		hy_sx += 0x1c;
+		hy_sx += 28;
 		break;
 	case 6:
 		hy_sy += 0;
-		hy_sx += 0xe;
+		hy_sx += 14;
 		break;
 	case 5:
 		hy_sy += 0;
 		hy_sx += 0;
 		break;
 	case 8:
-		hy_sy += 0xe;
-		hy_sx += 0x1c;
+		hy_sy += 14;
+		hy_sx += 28;
 		break;
 	case 3:
-		hy_sy += 0x1c;
+		hy_sy += 28;
 		hy_sx += 0;
 		break;
 	case 2:
-		hy_sy += 0x1c;
-		hy_sx += 0xe;
+		hy_sy += 28;
+		hy_sx += 14;
 		break;
 	case 1:
-		hy_sy += 0x1c;
-		hy_sx += 0x1c;
+		hy_sy += 28;
+		hy_sx += 28;
 		break;
 	case 4:
-		hy_sy += 0xe;
+		hy_sy += 14;
 		hy_sx += 0;
 		break;
 	}
@@ -152,66 +152,66 @@ WORD dir;
 	hy_step_started = -1;
 	switch (dir) {
 	case 1:
-		if (hy_cx == 0xdb && hy_sx == 0x1b)
+		if (hy_cx == 219 && hy_sx == 27)
 			return 0;
-		if (hy_cy == 0xf9 && hy_sy == 0x1b)
+		if (hy_cy == 249 && hy_sy == 27)
 			return 0;
 		hy_sx += 3;
-		if (hy_sx >= 0x1c) {
+		if (hy_sx >= 28) {
 			hy_cx++;
-			if (hy_cx < 0xdc)
-				hy_sx -= 0x1c;
+			if (hy_cx < 220)
+				hy_sx -= 28;
 			else {
 				hy_cx--;
-				hy_sx = 0x1b;
+				hy_sx = 27;
 			}
 		}
 		hy_sy += 3;
-		if (hy_sy >= 0x1c) {
+		if (hy_sy >= 28) {
 			hy_cy++;
-			if (hy_cy < 0xfa)
-				hy_sy -= 0x1c;
+			if (hy_cy < 250)
+				hy_sy -= 28;
 			else {
 				hy_cy--;
-				hy_sy = 0x1b;
+				hy_sy = 27;
 			}
 		}
 		break;
 	case 2:
-		if (hy_cy == 0xf9 && hy_sy == 0x1b)
+		if (hy_cy == 249 && hy_sy == 27)
 			return 0;
 		hy_sy += 4;
-		if (hy_sy >= 0x1c) {
+		if (hy_sy >= 28) {
 			hy_cy++;
-			if (hy_cy < 0xfa)
-				hy_sy -= 0x1c;
+			if (hy_cy < 250)
+				hy_sy -= 28;
 			else {
 				hy_cy--;
-				hy_sy = 0x1b;
+				hy_sy = 27;
 			}
 		}
 		break;
 	case 3:
 		if (!hy_cx && !hy_sx)
 			return 0;
-		if (hy_cy == 0xf9 && hy_sy == 0x1b)
+		if (hy_cy == 249 && hy_sy == 27)
 			return 0;
 		hy_sx -= 3;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
 				hy_cx--;
-				hy_sx += 0x1c;
+				hy_sx += 28;
 			} else
 				hy_sx = 0;
 		}
 		hy_sy += 3;
-		if (hy_sy >= 0x1c) {
+		if (hy_sy >= 28) {
 			hy_cy++;
-			if (hy_cy < 0xfa)
-				hy_sy -= 0x1c;
+			if (hy_cy < 250)
+				hy_sy -= 28;
 			else {
 				hy_cy--;
-				hy_sy = 0x1b;
+				hy_sy = 27;
 			}
 		}
 		break;
@@ -222,7 +222,7 @@ WORD dir;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
 				hy_cx--;
-				hy_sx += 0x1c;
+				hy_sx += 28;
 			} else
 				hy_sx = 0;
 		}
@@ -236,7 +236,7 @@ WORD dir;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
 				hy_cx--;
-				hy_sx += 0x1c;
+				hy_sx += 28;
 			} else
 				hy_sx = 0;
 		}
@@ -244,7 +244,7 @@ WORD dir;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy = 0x1b;
+				hy_sy = 27;
 			} else
 				hy_sy = 0;
 		}
@@ -256,46 +256,46 @@ WORD dir;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy = 0x1b;
+				hy_sy = 27;
 			} else
 				hy_sy = 0;
 		}
 		break;
 	case 7:
-		if (hy_cx == 0xdb && hy_sx == 0x1b)
+		if (hy_cx == 219 && hy_sx == 27)
 			return 0;
 		if (!hy_cy && !hy_sy)
 			return 0;
 		hy_sx += 3;
-		if (hy_sx >= 0x1c) {
+		if (hy_sx >= 28) {
 			hy_cx++;
-			if (hy_cx < 0xdc)
-				hy_sx -= 0x1c;
+			if (hy_cx < 220)
+				hy_sx -= 28;
 			else {
 				hy_cx--;
-				hy_sx = 0x1b;
+				hy_sx = 27;
 			}
 		}
 		hy_sy -= 3;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy = 0x1b;
+				hy_sy = 27;
 			} else
 				hy_sy = 0;
 		}
 		break;
 	case 8:
-		if (hy_cx == 0xdb && hy_sx == 0x1b)
+		if (hy_cx == 219 && hy_sx == 27)
 			return 0;
 		hy_sx += 4;
-		if (hy_sx >= 0x1c) {
+		if (hy_sx >= 28) {
 			hy_cx++;
-			if (hy_cx < 0xdc)
-				hy_sx -= 0x1c;
+			if (hy_cx < 220)
+				hy_sx -= 28;
 			else {
 				hy_cx--;
-				hy_sx = 0x1b;
+				hy_sx = 27;
 			}
 		}
 		break;
@@ -332,9 +332,9 @@ WORD i, j, x0, y0;
 	rand2seed((i << 8) | j);
 	cnt = rand2(3);
 	for (n = 0; n < cnt; n++) {
-		x = x0 - rand2(0x1c);
-		y = rand2(0x1c) + y0;
-		if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
+		x = x0 - rand2(28);
+		y = rand2(28) + y0;
+		if (x >= 0 && x < 60 && y >= 0 && y < 72) {
 			scalexy(x + AT(6), y + AT(4), &x, &y);
 			fillrec(x, y, x + 1, y + 1, CLR_WHITE);
 		}
@@ -352,14 +352,14 @@ WORD c0, r0, c1, r1, ox, oy;
 	if (c0 <= 10)
 		n = 0;
 	else
-		for (n = 0; n < 0x46 && r->nb_x + 10 <= c0; n++, r++)
+		for (n = 0; n < 70 && r->nb_x + 10 <= c0; n++, r++)
 			;
 	if (n == 0x46)
 		return;
 	if (c1 >= 0xd1)
 		k = 0x46;
 	else
-		for (k = n; k < 0x46 && (WORD) r->nb_x - 10 <= c1; k++, r++)
+		for (k = n; k < 70 && (WORD) r->nb_x - 10 <= c1; k++, r++)
 			;
 	mainview_clip();
 	i = n;
@@ -376,7 +376,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		dx = r->nb_x - c0;
 		dy = r->nb_y - r0;
-		gfx_ellipse_v(ox + AT(6) - dx * 0x1c - 0xe, dy * 0x1c + oy + AT(18), rad * 0x1c + EX_HALF, rad * 0x1c + EX_HALF, CLR_LTGREEN);
+		gfx_ellipse_v(ox + AT(6) - dx * 28 - 14, dy * 28 + oy + AT(18), rad * 28 + EX_HALF, rad * 28 + EX_HALF, CLR_LTGREEN);
 	}
 	scrfull();
 }
@@ -388,11 +388,11 @@ WORD c0, r0, c1, r1, ox, oy;
 	register WORD i, k, m;
 
 	q = hy_stars;
-	for (i = 0; i < 0x10e && q->st_x < c0; i++, q++)
+	for (i = 0; i < 270 && q->st_x < c0; i++, q++)
 		;
 	if (i == 0x10e)
 		return;
-	for (k = i; k < 0x10e && q->st_x <= c1; k++, q++)
+	for (k = i; k < 270 && q->st_x <= c1; k++, q++)
 		;
 	mainview_clip();
 	m = i;
@@ -402,7 +402,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		if (q->st_y > r1)
 			continue;
-		Tblit(ox + AT(-8) - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + AT(18), TG_MAP, hy_blink + STARS_BLINK, 2);
+		Tblit(ox + AT(-8) - (q->st_x - c0) * 28, (q->st_y - r0) * 28 + oy + AT(18), TG_MAP, hy_blink + STARS_BLINK, 2);
 	}
 	Tnoclip();
 }
@@ -424,11 +424,11 @@ WORD c0, r0, c1, r1, ox, oy;
 	register WORD i, n, k;
 
 	p = hy_flux;
-	for (i = 0; i < 0x40 && p->fx_x1 < c0; i++, p++)
+	for (i = 0; i < 64 && p->fx_x1 < c0; i++, p++)
 		;
 	if (i == 0x40)
 		return;
-	for (n = i; n < 0x40 && p->fx_x1 <= c1; n++, p++)
+	for (n = i; n < 64 && p->fx_x1 <= c1; n++, p++)
 		;
 	k = i;
 	p = hy_flux + i;
@@ -438,12 +438,12 @@ WORD c0, r0, c1, r1, ox, oy;
 		if (p->fx_y1 > r1)
 			continue;
 		cnt = hyper_flux_dots(k);
-		x0 = ox - 0xe - (p->fx_x1 - c0) * 0x1c - 0xa;
-		y0 = (p->fx_y1 - r0) * 0x1c + oy + 4;
+		x0 = ox - 14 - (p->fx_x1 - c0) * 28 - 10;
+		y0 = (p->fx_y1 - r0) * 28 + oy + 4;
 		for (m = 0; m < cnt; m++) {
-			x = rand(0x15) + x0;
-			y = rand(0x15) + y0;
-			if (x >= 0 && x < 0x3c && y >= 0 && y < 0x48) {
+			x = rand(21) + x0;
+			y = rand(21) + y0;
+			if (x >= 0 && x < 60 && y >= 0 && y < 72) {
 				scalexy(x + AT(6), y + AT(4), &x, &y);
 				fillrec(x, y, x + 1, y + 1, CLR_WHITE);
 			}
@@ -477,14 +477,14 @@ WORD hyper_in_nebula()
 	if (hy_cx <= 10)
 		n = 0;
 	else
-		for (n = 0; n < 0x46 && r->nb_x + 10 < hy_cx; n++, r++)
+		for (n = 0; n < 70 && r->nb_x + 10 < hy_cx; n++, r++)
 			;
 	if (n == 0x46)
 		return 0;
-	if (hy_cx >= 0xd1)
+	if (hy_cx >= 209)
 		k = 0x46;
 	else
-		for (k = n; k < 0x46 && (WORD) r->nb_x - 10 <= (WORD) hy_cx; k++, r++)
+		for (k = n; k < 70 && (WORD) r->nb_x - 10 <= (WORD) hy_cx; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;
@@ -499,8 +499,8 @@ WORD hyper_in_nebula()
 		if (r->nb_y - rad > hy_cy)
 			continue;
 		rad *= 0x1c;
-		dx = abs((r->nb_x - hy_cx) * 0x1c + 0xe - hy_sx);
-		dy = abs((r->nb_y - hy_cy) * 0x1c + 0xe - hy_sy);
+		dx = abs((r->nb_x - hy_cx) * 28 + 14 - hy_sx);
+		dy = abs((r->nb_y - hy_cy) * 28 + 14 - hy_sy);
 		if ((UWORD) lib_isqrt_long(dx * dx + dy * dy) < rad)
 			return -1;
 	}
@@ -529,11 +529,11 @@ BYTE hyper_star_reached()
 	register struct star *q;
 
 	q = hy_stars;
-	for (n = 0; n < 0x10e && q->st_x + 1 <= hy_cx; n++, q++)
+	for (n = 0; n < 270 && q->st_x + 1 <= hy_cx; n++, q++)
 		;
 	if (n == 0x10e)
 		return 0;
-	for (k = n; k < 0x10e && q->st_x - 1 <= hy_cx; k++, q++)
+	for (k = n; k < 270 && q->st_x - 1 <= hy_cx; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
@@ -542,8 +542,8 @@ BYTE hyper_star_reached()
 			continue;
 		if ((WORD) q->st_y - 1 > (WORD) hy_cy)
 			continue;
-		dx = abs((q->st_x - hy_cx) * 0x1c + 0xe - hy_sx);
-		dy = abs((q->st_y - hy_cy) * 0x1c + 0xe - hy_sy);
+		dx = abs((q->st_x - hy_cx) * 28 + 14 - hy_sx);
+		dy = abs((q->st_y - hy_cy) * 28 + 14 - hy_sy);
 		if ((UWORD) lib_isqrt_long(dx * dx + dy * dy) < 12)
 			return -1;
 	}
@@ -557,11 +557,11 @@ BYTE hyper_flux_entered()
 	LONG dx, dy;
 
 	p = hy_flux;
-	for (n = 0; n < 0x40 && p->fx_x1 + 1 <= hy_cx; n++, p++)
+	for (n = 0; n < 64 && p->fx_x1 + 1 <= hy_cx; n++, p++)
 		;
 	if (n == 0x40)
 		return 0;
-	for (k = n; k < 0x40 && p->fx_x1 - 1 <= hy_cx; k++, p++)
+	for (k = n; k < 64 && p->fx_x1 - 1 <= hy_cx; k++, p++)
 		;
 	i = n;
 	p = hy_flux + n;
@@ -570,8 +570,8 @@ BYTE hyper_flux_entered()
 			continue;
 		if ((WORD) p->fx_y1 - 1 > (WORD) hy_cy)
 			continue;
-		dx = abs((p->fx_x1 - hy_cx) * 0x1c + 0xe - hy_sx);
-		dy = abs((p->fx_y1 - hy_cy) * 0x1c + 0xe - hy_sy);
+		dx = abs((p->fx_x1 - hy_cx) * 28 + 14 - hy_sx);
+		dy = abs((p->fx_y1 - hy_cy) * 28 + 14 - hy_sy);
 		if (dx <= 11 && dy <= 11) {
 			gal_y = p->fx_y2;
 			gal_x = p->fx_x2;
@@ -604,7 +604,7 @@ WORD dir;
 		tw_printf("Commencing System Penetration...\n");
 		scrcopy();
 		gs_sub = BM_SYSTEM;
-		if (gal_y == 0x7d && gal_x == 0x64)
+		if (gal_y == 125 && gal_x == 100)
 			hidecoords(0);
 		break;
 	}

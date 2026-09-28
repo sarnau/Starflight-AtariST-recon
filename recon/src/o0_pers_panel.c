@@ -26,7 +26,7 @@ VOID pers_draw_frame()
 	WORD y0, y1, ph, pw;
 
 	y0 = pers_wide ? AT_MID(-36) : AT_MID(2);
-	y1 = (pers_wide ? 0x4a : 0x24) + y0;
+	y1 = (pers_wide ? 74 : 36) + y0;
 	fillrec(y0 + 4, AT_MID(-74), y1, AT_MID(74), CLR_GREY);
 	scalrel(y0 + 4, AT_MID(-74), 1, 1, &ph, &pw);
 	fillrec(y0 + 4, AT_MID(-74), ph, AT_MID(74), CLR_BLACK);
@@ -39,19 +39,19 @@ VOID pers_draw_frame()
 	prntat(y0, AT_MID(-8), INK(CLR_BLACK, CLR_GREY), "Next");
 	prntat(y0, AT_MID(24), INK(CLR_BLACK, CLR_GREY), "Previous");
 	prntat(y0 + 10, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Skills:");
-	prntat(y0 + 0xe, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Science       :");
-	prntat(y0 + 0x12, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Navigation    :");
-	prntat(y0 + 0x16, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Engineering   :");
-	prntat(y0 + 0x1a, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Communications:");
-	prntat(y0 + 0x1e, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Medicine      :");
+	prntat(y0 + 14, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Science       :");
+	prntat(y0 + 18, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Navigation    :");
+	prntat(y0 + 22, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Engineering   :");
+	prntat(y0 + 26, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Communications:");
+	prntat(y0 + 30, AT_MID(-64), INK(CLR_BLACK, CLR_GREY), "Medicine      :");
 	prntat(y0 + 6, AT_MID(8), INK(CLR_BLACK, CLR_GREY), "Vitality:   %%");
-	prntat((pers_wide ? 0xa : 0xe) + y0, AT_MID(16), INK(CLR_BLACK, CLR_GREY), "Race:");
-	prntat((pers_wide ? 0xe : 0x16) + y0, AT_MID(16), INK(CLR_BLACK, CLR_GREY), "Durability:");
-	prntat((pers_wide ? 0x12 : 0x1e) + y0, AT_MID(16), INK(CLR_BLACK, CLR_GREY), "Lrn. Rate :");
+	prntat((pers_wide ? 10 : 14) + y0, AT_MID(16), INK(CLR_BLACK, CLR_GREY), "Race:");
+	prntat((pers_wide ? 14 : 22) + y0, AT_MID(16), INK(CLR_BLACK, CLR_GREY), "Durability:");
+	prntat((pers_wide ? 18 : 30) + y0, AT_MID(16), INK(CLR_BLACK, CLR_GREY), "Lrn. Rate :");
 	if (pers_wide) {
-		prntat(y0 + 0x2e, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Type    :");
-		prntat(y0 + 0x34, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Avg. Ht.:");
-		prntat(y0 + 0x3a, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Avg. Wt.:");
+		prntat(y0 + 46, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Type    :");
+		prntat(y0 + 52, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Avg. Ht.:");
+		prntat(y0 + 58, AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Avg. Wt.:");
 	}
 }
 

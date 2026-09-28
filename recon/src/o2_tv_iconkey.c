@@ -54,8 +54,8 @@ VOID tv_show_icon_key_screen()
 	fillrec(AT_FAR(-25), AT_MID(-65), AT_FAR(-15), AT_MID(65), CLR_BLACK);
 	x = AT_MID(-64);
 	for (i = 0; i < 8; i++) {
-		fillrec(AT_FAR(-24), x, AT_FAR(-16), x + 0x10, palette_entry(i));
-		x += 0x10;
+		fillrec(AT_FAR(-24), x, AT_FAR(-16), x + 16, palette_entry(i));
+		x += 16;
 	}
 	prntat(AT_FAR(-14), AT_MID(-72), TX_INVERSE, "Low . . . . . Elevation . . . . High");
 	scrflip();

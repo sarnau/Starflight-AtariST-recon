@@ -16,6 +16,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 
 WORD dlgrun();
@@ -53,12 +54,12 @@ WORD shipcfg_screen()
 		    DI_BUTTON, AT_MID(-2), AT_MID(-48), "Repair", DA_KEY, 'r', DS_CLOSE,
 		    DI_BUTTON, AT_MID(6), AT_MID(-48), "Name", DA_KEY, 'n', DS_CLOSE,
 		    DI_BUTTON, AT_MID(14), AT_MID(-48), "Exit", DA_KEY, 'e', DS_CLOSE,
-		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (!(cost = ship_repair_cost()))
 			DLItem(2, DS_DISABLED);
 		dlgdraw(-1);
-		TPallette(TG_SCREEN, 6, -1, 0);
+		TPallette(TG_SCREEN, PORT_SHIP_PALETTE, -1, 0);
 		setshow(-1);
 		choice = dlgrun(0L, NULL);
 		if (choice < 4)

@@ -22,6 +22,7 @@
 #include "gs.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */
@@ -38,13 +39,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case 1:
-		Tblit(AT(36), AT(40), TG_MAP, heading + 1, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP, 2);
 		break;
 	case 2:
-		Tblit(AT(36), AT(40), TG_MAP, heading + 0x1f, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_M, 2);
 		break;
 	case 4:
-		Tblit(AT(36), AT(40), TG_MAP, heading + 0x30, 2);
+		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_S, 2);
 		break;
 	}
 }
@@ -55,13 +56,13 @@ BYTE frame;
 {
 	switch (zoom) {
 	case 1:
-		Tblit(y, x, TG_MAP, frame + 0xa, 2);
+		Tblit(y, x, TG_MAP, frame + STARS_ALIEN, 2);
 		break;
 	case 2:
-		Tblit(y, x, TG_MAP, frame + 0x28, 2);
+		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_M, 2);
 		break;
 	case 4:
-		Tblit(y, x, TG_MAP, frame + 0x39, 2);
+		Tblit(y, x, TG_MAP, frame + STARS_ALIEN_S, 2);
 		break;
 	}
 }
@@ -74,13 +75,13 @@ BYTE colour, kind;
 	if (kind == 6) {
 		switch (zoom) {
 		case 1:
-			Tblit(y, x, TG_MAP, 0x43, 2);
+			Tblit(y, x, TG_MAP, STARS_FLASH, 2);
 			break;
 		case 2:
-			Tblit(y, x, TG_MAP, 0x45, 2);
+			Tblit(y, x, TG_MAP, STARS_FLASH_M, 2);
 			break;
 		case 4:
-			Tblit(y, x, TG_MAP, 0x47, 2);
+			Tblit(y, x, TG_MAP, STARS_FLASH_S, 2);
 			break;
 		}
 	} else {
@@ -95,13 +96,13 @@ WORD x, y;
 	enc2scr(&x, &y);
 	switch (zoom) {
 	case 1:
-		Tblit(y, x, TG_MAP, 0x42, 2);
+		Tblit(y, x, TG_MAP, STARS_ERASE, 2);
 		break;
 	case 2:
-		Tblit(y, x, TG_MAP, 0x44, 2);
+		Tblit(y, x, TG_MAP, STARS_ERASE_M, 2);
 		break;
 	case 4:
-		Tblit(y, x, TG_MAP, 0x46, 2);
+		Tblit(y, x, TG_MAP, STARS_ERASE_S, 2);
 		break;
 	}
 }

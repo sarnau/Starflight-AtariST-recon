@@ -19,6 +19,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
@@ -73,19 +74,19 @@ WORD dock_docking_bay_screen()
 	}
 	msgopen(AT(0), 0);
 	setshow(0);
-	Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
-	Tblit(AT_MID(8), AT_MID(0), TG_SCREEN, 0x1f, 2);
+	Tdraw(AT(0), AT(0), TG_SCREEN, PORT_CONCOURSE);
+	Tblit(AT_MID(8), AT_MID(0), TG_SCREEN, PORT_ASTRONAUT, 2);
 	msg("Docking Bay");
 	scrflip();
 	kbtime(10);
-	Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
-	Tdraw(AT(52), AT(56), TG_SCREEN, 0x3d);
-	Tblit(AT_MID(8), AT_MID(0), TG_SCREEN, 0x1f, 2);
+	Tdraw(AT(0), AT(0), TG_SCREEN, PORT_CONCOURSE);
+	Tdraw(AT(52), AT(56), TG_SCREEN, PORT_BAY);
+	Tblit(AT_MID(8), AT_MID(0), TG_SCREEN, PORT_ASTRONAUT, 2);
 	msg("Docking Bay");
 	scrflip();
 	scrcopy();
-	Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
-	Tdraw(AT(52), AT(56), TG_SCREEN, 0x3d);
+	Tdraw(AT(0), AT(0), TG_SCREEN, PORT_CONCOURSE);
+	Tdraw(AT(52), AT(56), TG_SCREEN, PORT_BAY);
 	mourest();
 	msg("Docking Bay");
 	w = 0x90;

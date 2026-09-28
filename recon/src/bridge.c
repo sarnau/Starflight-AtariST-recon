@@ -19,6 +19,7 @@
 #include "comm.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * game_vars: small game-state variables and accessors, the terrain vehicle's cargo buffers, the crew station buttons of the
@@ -291,7 +292,7 @@ VOID bridge_planet_destroyed_event()
 		n++;
 	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_x << 8) + gal_y);
 	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
-	sysinit_o1(0xb);
+	sysinit_o1(SYS_AT_SAVED);
 	tw_printf("The planet has been obliterated...\n");
 	kbtime(5);
 }
@@ -327,10 +328,10 @@ VOID bridge_black_egg_blast()
 		gs_sub = BM_SYSTEM;
 		bridge_draw_status_panel(0);
 		systick(-1, 0);
-		TPallette(TG_ALWAYS, 0, -1, 0);
+		TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
 		setshow(-1);
 	} else {
-		mainview_fill(in_nebula ? 5 : 0);
+		mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
 		land_starfield(rand());
 		tw_printf("Crystal Planet damaged, but not destroyed.\n");
 	}
@@ -372,7 +373,7 @@ VOID bridge_cmd_launch()
 		else {
 			scrcopy();
 			setshow(0);
-			mainview_fill(in_nebula ? 5 : 0);
+			mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
 			land_starfield(rand());
 			scrflip();
 			setshow(-1);
@@ -808,7 +809,7 @@ VOID bridge_cmd_select_site()
 		DLItem(1, DS_DISABLED);
 		DLItem(2, DS_DISABLED);
 		DLItem(8, DS_DISABLED);
-		Tmouse(TG_ALWAYS, 4);
+		Tmouse(TG_ALWAYS, AL_BLANK);
 		sitechoose(&y, &x);
 		land_store_site(y, x);
 		tv_set_pos2(y, x);
@@ -851,7 +852,7 @@ VOID bridge_cmd_descend()
 		} else {
 			if ((BYTE) landsurf(-1)) {
 				gs_sub = BM_LANDED;
-				Tmouse(TG_ALWAYS, 3);
+				Tmouse(TG_ALWAYS, AL_BUSY);
 			} else {
 				DLItem(8, DC_DISABLED);
 				if (over_get())
@@ -1165,7 +1166,7 @@ BYTE flip;
 		setshow(0);
 	}
 	fillrec(AT(3), AT_MID(4), AT(37), AT_MID(76), CLR_WHITE);
-	Tdraw(AT(2), AT_MID(2), TG_SCREEN, 14);
+	Tdraw(AT(2), AT_MID(2), TG_SCREEN, SHIP_GAUGE);
 	prntat(AT(4), AT_MID(28), TX_INVERSE, "STATUS");
 	prntat(AT(10), AT_MID(4), TX_INVERSE, "DATE:");
 	prntat(AT(16), AT_MID(28), TX_INVERSE, "DAMAGE:");
@@ -1294,8 +1295,8 @@ VOID bridge_reload_alien_tiles()
 	abtwait();
 	if (alien_race >= 0) {
 		TLoad(alien_race == 8 || alien_race == 14 ? 'A' : 'B', racetlb[alien_race], TG_PICTURE);
-		Tdraw(AT(6), AT(4), TG_PICTURE, 1);
-		TPallette(TG_PICTURE, 0, -1, 0);
+		Tdraw(AT(6), AT(4), TG_PICTURE, PIC_IMAGE);
+		TPallette(TG_PICTURE, PIC_PALETTE, -1, 0);
 		Tfree(TG_PICTURE);
 	} else {
 		scrflip();
@@ -1316,53 +1317,53 @@ VOID bridge_load_alien_race()
 		TLoad(race == 8 || race == 14 ? 'A' : 'B', racetlb[race], TG_PICTURE);
 		scrcopy();
 		setshow(0);
-		Tdraw(AT(6), AT(4), TG_PICTURE, 1);
-		TPallette(TG_PICTURE, 0, -1, 0);
+		Tdraw(AT(6), AT(4), TG_PICTURE, PIC_IMAGE);
+		TPallette(TG_PICTURE, PIC_PALETTE, -1, 0);
 		setshow(-1);
 		Tfree(TG_PICTURE);
 		alien_race = race;
 	}
 	switch (race) {
 	case 0:
-		start_song(8);
+		start_song(SONG_VELOXI);
 		break;
 	case 1:
-		start_song(13);
+		start_song(SONG_SPEMIN);
 		break;
 	case 2:
-		start_song(7);
+		start_song(SONG_THRYNN);
 		break;
 	case 3:
-		start_song(10);
+		start_song(SONG_ELOWAN);
 		break;
 	case 4:
-		start_song(12);
+		start_song(SONG_MECHAN);
 		break;
 	case 5:
-		start_song(11);
+		start_song(SONG_GAZURTOI);
 		break;
 	case 6:
 		break;
 	case 7:
-		start_song(4);
+		start_song(SONG_NOMAD);
 		break;
 	case 8:
-		start_song(9);
+		start_song(SONG_MYSTERIO);
 		break;
 	case 9:
 		break;
 	case 10:
-		start_song(2);
+		start_song(SONG_MINSTREL);
 		break;
 	case 11:
-		start_song(5);
+		start_song(SONG_FANFARE);
 		break;
 	case 12:
 		break;
 	case 13:
 		break;
 	case 14:
-		start_song(3);
+		start_song(SONG_POLICE);
 		break;
 	default:
 		Error("no music for %d", race);
@@ -1386,8 +1387,8 @@ VOID bridge_end_comm()
 	if (alien_race >= 0) {
 		scrcopy();
 		setshow(0);
-		mainview_fill(in_nebula ? 5 : 0);
-		TPallette(TG_MAP, 0, -1, 0);
+		mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
+		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
 	}
 	enc_tick();
 	bridge_show_pad();
@@ -1403,7 +1404,7 @@ BYTE flag;
 	if (panel_kind && panel_kind != PANEL_DOCTOR && panel_kind != PANEL_ENGINEER)
 		bridge_draw_status_panel(flag);
 	scrcopy();
-	TPallette(TG_MAP, 0, 0);
+	TPallette(TG_MAP, STARS_PALETTE, 0);
 	bridge_menu_select(-1, flag, bridge_get_menu_id());
 	if (flag)
 		scrcopy();
@@ -1460,11 +1461,11 @@ VOID bridge_leave_encounter()
 	switch (gs_sub) {
 	case BM_SYSTEM:
 		systick(-1, 0);
-		TPallette(TG_ALWAYS, 0, -1, 0);
+		TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
 		break;
 	case BM_HYPER:
 		hyper_step_check(-1, refresh1304, 0);
-		TPallette(TG_MAP, 0, -1, 0);
+		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
 		break;
 	}
 	setshow(-1);
@@ -1715,11 +1716,11 @@ WORD prev;
 	BYTE h;
 
 	hour_changed();
-	mainview_fill(in_nebula ? 5 : 0);
+	mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
 	switch (prev) {
 	case PREV_NEW:
 		dlghit();
-		sysinit_o1(11);
+		sysinit_o1(SYS_AT_SAVED);
 	case BM_ORBIT:
 	case BM_HOME_ORBIT:
 		bridge_enable_cruise_btn();
@@ -1754,7 +1755,7 @@ WORD prev;
 	}
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
 	dlgdraw(-1);
-	TPallette(TG_ALWAYS, 0, -1, 0);
+	TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
 }
 
 VOID bridge_enter_orbit_mode(prev)
@@ -1783,7 +1784,7 @@ WORD prev;
 		break;
 	case PREV_NEW:
 		sys_locate_current_star();
-		sysinit_o1(10);
+		sysinit_o1(SYS_AT_ORBIT);
 		planet_setup_current();
 		mapbuild(planet_get_word6());
 	case PREV_REDRAW:
@@ -1803,7 +1804,7 @@ WORD prev;
 	case PREV_CARGO:
 		break;
 	case BM_LANDED:
-		sysinit_o1(10);
+		sysinit_o1(SYS_AT_ORBIT);
 		break;
 	default:
 		Error("illegal mode in switchmode");
@@ -1875,7 +1876,7 @@ WORD prev;
 	bridge_show_pad();
 	bridge_menu_select(-1, 0, bridge_get_menu_id());
 	dlgdraw(-1);
-	TPallette(TG_MAP, 0, -1, 0);
+	TPallette(TG_MAP, STARS_PALETTE, -1, 0);
 }
 
 VOID bridge_enter_homeorbit_mode(prev)
@@ -1885,7 +1886,7 @@ WORD prev;
 	bridge_hide_pad();
 	heading = 4;
 	if (prev == PREV_NEW)
-		sysinit_o1(10);
+		sysinit_o1(SYS_AT_ORBIT);
 	if (prev == PREV_NEW || prev == PREV_REDRAW) {
 		dlghit();
 		bridge_draw_status_panel(0);
@@ -1894,7 +1895,7 @@ WORD prev;
 		land_starfield(rand());
 	}
 	dlgdraw(-1);
-	TPallette(TG_ALWAYS, 0, -1, 0);
+	TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
 }
 
 VOID bridge_enter_pad_mode(prev)
@@ -1902,7 +1903,7 @@ WORD prev;
 {
 	bridge_hide_pad();
 	if (prev != BM_SYSTEM) {
-		sysinit_o1(10);
+		sysinit_o1(SYS_AT_ORBIT);
 		hyper_view_origin();
 		galcoords();
 		TLoad('B', "launch", TG_LAUNCH);
@@ -1918,7 +1919,7 @@ WORD prev;
 	}
 	dlgdraw(-1);
 	TLoad('B', "launch", TG_LAUNCH);
-	TPallette(TG_LAUNCH, 0, -1, 0);
+	TPallette(TG_LAUNCH, LAUNCH_PALETTE, -1, 0);
 	Tfree(TG_LAUNCH);
 }
 
@@ -1984,7 +1985,7 @@ WORD mode;
 		if (cur_menu == 3 && weapons_armed)
 			DLItem(4, DC_DISABLED);
 		dlgdraw(-1);
-		TPallette(TG_MAP, 0, -1, 0);
+		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
 		break;
 	default:
 		Error("Bad Brg Mode: %d to %d", last_mode, mode);
@@ -2143,9 +2144,9 @@ WORD prev;
 		arena_init("initbridge");
 		hyper_gm_init();
 	}
-	if (prev != 5 && prev != 7) {
-		Tdraw(AT(0), AT(0), TG_SCREEN, 0);
-		Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
+	if (prev != GM_BRIDGE_EMBARK && prev != BINIT_CARGO) {
+		Tdraw(AT(0), AT(0), TG_SCREEN, SHIP_SCREEN);
+		Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
 	}
 	if (last_mode == PREV_NEW) {
 		bridge_menu_select(-1, 0, prev == 3 ? 1 : 0);
@@ -2237,16 +2238,16 @@ BYTE from_planet;
 	do {
 		setshow(0);
 		dlgnew();
-		dlgadd(DI_BUTTON, AT(40), AT_MID(8), "Captain", DA_IMG, 0x113, DA_KEY, 'c', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_captain,
-		    DI_BUTTON, AT(46), AT_MID(8), "Science Officer", DA_IMG, 0x113, DA_KEY, 's', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_science,
-		    DI_BUTTON, AT(52), AT_MID(8), "Navigator", DA_IMG, 0x113, DA_KEY, 'n', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_navigator,
-		    DI_BUTTON, AT(58), AT_MID(8), "Engineer", DA_IMG, 0x113, DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_engineer,
+		dlgadd(DI_BUTTON, AT(40), AT_MID(8), "Captain", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'c', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_captain,
+		    DI_BUTTON, AT(46), AT_MID(8), "Science Officer", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 's', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_science,
+		    DI_BUTTON, AT(52), AT_MID(8), "Navigator", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'n', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_navigator,
+		    DI_BUTTON, AT(58), AT_MID(8), "Engineer", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_engineer,
 		    0);
-		dlgadd(DI_BUTTON, AT(64), AT_MID(8), "Communications", DA_IMG, 0x113, DA_KEY, 'o', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_comm,
-		    DI_BUTTON, AT(70), AT_MID(8), "Doctor", DA_IMG, 0x113, DA_KEY, 'd', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_doctor,
+		dlgadd(DI_BUTTON, AT(64), AT_MID(8), "Communications", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'o', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_comm,
+		    DI_BUTTON, AT(70), AT_MID(8), "Doctor", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'd', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_doctor,
 		    DI_TEXT, AT_MID(17), AT(20), "ISS", DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_TEXT, AT_MID(21), AT(20), game_state_ptr(GS_SHIPNAME), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, 0x34, DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
+		    DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
 		    0);
 		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP9, DA_CURSOR, 6, DS_HIDDEN,
 		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, bridge_pad_button_cb, DA_KEY, K_RIGHT, DA_CURSOR, 7, DS_HIDDEN,
@@ -2260,10 +2261,10 @@ BYTE from_planet;
 		    DI_AREA, AT(6), AT(32), 0x16, 0x12, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, 13, DS_HIDDEN,
 		    DI_AREA, AT(28), AT(32), 0xe, 0x12, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, 5, DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
 		if (cruise_on)
 			DLItem(0x12, DS_ON);
-		dlgadd(DI_BUTTON, AT_MID(19), AT(25), NULL, DA_IMG, 0x81, DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
+		dlgadd(DI_BUTTON, AT_MID(19), AT(25), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_BAR), DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
 		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DA_KEY, '#', 0);
 		dlgadd(DI_KEY, bridge_log_key, DS_HIDDEN, 0);
 		dlgadd(DI_AREA, AT_MID(26), AT(4), AT_MID(30), AT(8), DA_CALL, bridge_log_click, DS_HIDDEN, 0);

@@ -11,6 +11,7 @@
 #include "gfx.h"
 #include "txt.h"
 #include "cargo.h"
+#include "colours.h"
 
 /*
  * o1_enc_alien: accessors of the encounter's ship slots (struct alien, D:D0AA, 24 bytes each) and the vessel type table.
@@ -164,7 +165,7 @@ VOID combat_draw_projectiles()
 			combat_delete_projectile();
 		} else
 			drawshot(shots[cur_shot].sh_x, shots[cur_shot].sh_y,
-			    !shots[cur_shot].sh_owner ? 2 : 6, shots[cur_shot].sh_class);
+			    !shots[cur_shot].sh_owner ? CLR_RED : CLR_BLUE, shots[cur_shot].sh_class);
 	}
 }
 

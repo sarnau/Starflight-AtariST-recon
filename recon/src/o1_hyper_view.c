@@ -13,6 +13,7 @@
 #include "port.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * o1_hyper_c: the hyperspace local view and the ship's movement (Starflight overlay O1).
@@ -73,7 +74,7 @@ BYTE all, flip;
 			hyper_cell_stars(i, j, ox - (i - c0) * 0x1c, (j - r0) * 0x1c + oy);
 	hyper_stars(c0, r0, c1, r1, ox, oy);
 	hyper_flux_gates(c0, r0, c1, r1, ox, oy);
-	Tdraw(AT(36), AT(40), TG_MAP, heading + 1);
+	Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -400,7 +401,7 @@ WORD c0, r0, c1, r1, ox, oy;
 			continue;
 		if (q->st_y > r1)
 			continue;
-		Tblit(ox + AT(-8) - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + AT(18), TG_MAP, hy_blink + 0x48, 2);
+		Tblit(ox + AT(-8) - (q->st_x - c0) * 0x1c, (q->st_y - r0) * 0x1c + oy + AT(18), TG_MAP, hy_blink + STARS_BLINK, 2);
 	}
 	Tnoclip();
 }
@@ -589,7 +590,7 @@ WORD dir;
 	switch (r) {
 	case 2:
 		bridge_disable_cruise_btn();
-		Tmouse(TG_ALWAYS, 3);
+		Tmouse(TG_ALWAYS, AL_BUSY);
 		scrcopy();
 		streakview();
 		warpfx();

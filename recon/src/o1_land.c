@@ -10,6 +10,7 @@
 #include "gs.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * o1_land_b: the landing view: star sky, cursor hiding, terrain patch copy (Starflight overlay O1).
@@ -797,7 +798,7 @@ WORD x, y;
 	viewwin(x, y, &px, &py, &dx, &dy, &dz, &ze, &n);
 	stop = n - 2;
 	for (i = 0; i < n; i++) {
-		Tmouse(TG_ALWAYS, 3);
+		Tmouse(TG_ALWAYS, AL_BUSY);
 		if ((BYTE) land_globe(px / 0x30, py / 0x18, ze / 0x10))
 			scrflip();
 		else {

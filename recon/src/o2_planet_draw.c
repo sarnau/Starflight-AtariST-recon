@@ -20,10 +20,11 @@
 #include "tv.h"
 #include "txt.h"
 #include "colours.h"
+#include "tiles.h"
 
 #define YPOS(c)		(((c) - y0 + 1) * dy + sy0)
 #define XPOS(c)		(((c) - x0) * dx + sx0)
-#define OFS		(mode ? 0x20 : 0)
+#define OFS		(mode ? IC_SMALL : 0)
 
 VOID planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode)
 WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
@@ -64,7 +65,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		tx = tx % 48;
 		ty = ty % 96;
 		if (x0 <= tx && tx < x0 + wx && ty >= y0 && ty < y0 + hy)
-			Tdraw(YPOS(ty), XPOS(tx), TG_MAP, OFS + 0x19);
+			Tdraw(YPOS(ty), XPOS(tx), TG_MAP, OFS + IC_TV);
 	}
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_type == 0) {
@@ -85,17 +86,17 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					hidden = 0;
 				if (mode <= 1) {
 					if (hidden)
-						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + 0x13);
+						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_DEAD);
 					else {
 						switch (obj->ao_mode) {
 						case 0:
 							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, (UBYTE) sp->sp_icon + OFS);
 							break;
 						case 1:
-							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + 0x11);
+							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_CHASE);
 							break;
 						case 2:
-							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + 0x12);
+							Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_FLEE);
 							break;
 						default:
 							Error("error : move_mode = %d\n", obj->ao_mode);
@@ -108,7 +109,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				break;
 			case 9:
 				if (mode <= 1)
-					Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + 0x14);
+					Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_SPECIMEN);
 				else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
 					fillrec(ty - 1, tx, ty, tx + 1, CLR_WHITE);
@@ -117,9 +118,9 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 			case 1:
 				if (mode <= 1) {
 					if (p->ao_kind == 6)
-						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + 0x1b);
+						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_ENDURIUM);
 					else
-						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + 0x15);
+						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_MINERAL);
 				} else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
 					if (p->ao_kind == 6)
@@ -130,9 +131,9 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				break;
 			case 5:
 				if (p->ao_kind & 1)
-					icon = 0x17;
+					icon = IC_RUIN_ODD;
 				else
-					icon = 0x18;
+					icon = IC_RUIN_EVEN;
 				Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), TG_MAP, OFS + icon);
 				break;
 			case 3:
@@ -141,7 +142,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				break;
 			case 2:
 			case 7:
-				icon = 0x16;
+				icon = IC_ITEM;
 				if (mode <= 1)
 					Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), TG_MAP, OFS + icon);
 				else {

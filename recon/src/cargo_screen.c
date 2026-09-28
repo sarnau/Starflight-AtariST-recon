@@ -26,6 +26,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
@@ -192,22 +193,22 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x38, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
 		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 0x1c, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
-	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, 0x37, DA_CALL, cargo_ui_page, DA_KEY, K_UP,
-	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, 0x39, DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
+	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_UP), DA_CALL, cargo_ui_page, DA_KEY, K_UP,
+	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_DOWN), DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
 	    DI_AREA, cargo_top, cargo_left, (cargo_row << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
+		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
 	else
-		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
+		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
 	switch (cargo_action) {
 	case 0:
 	case 4:
 	case 5:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, 0x8f, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0x10, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, cargo_y3, cargo_left + 0x24, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
 	case 1:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 0xc, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
@@ -296,7 +297,7 @@ BYTE mode;
 VOID cargo_screen_open()
 {
 	setshow(0);
-	Tdraw(AT(0), AT(0), TG_SCREEN, 0);
+	Tdraw(AT(0), AT(0), TG_SCREEN, SHIP_SCREEN);
 	cargo_screen(1);
 	msgclose();
 }

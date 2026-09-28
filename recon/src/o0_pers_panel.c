@@ -17,6 +17,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 
 
@@ -33,7 +34,7 @@ VOID pers_draw_frame()
 	scalrel(y1, AT_MID(74), HALVES(-1), HALVES(-1), &ph, &pw);
 	fillrec(ph, AT_MID(-74), y1, AT_MID(74), CLR_BLACK);
 	fillrec(y0 + 4, pw, y1, AT_MID(74), CLR_BLACK);
-	Tdraw(y0, AT_MID(-64), TG_SCREEN, 5);
+	Tdraw(y0, AT_MID(-64), TG_SCREEN, PORT_TABS);
 	prntat(y0, AT_MID(-56), INK(CLR_BLACK, CLR_GREY), "File #");
 	prntat(y0, AT_MID(-8), INK(CLR_BLACK, CLR_GREY), "Next");
 	prntat(y0, AT_MID(24), INK(CLR_BLACK, CLR_GREY), "Previous");

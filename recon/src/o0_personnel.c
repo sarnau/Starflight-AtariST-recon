@@ -18,6 +18,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 WORD dlgrun();
 VOID pers_clear_panel();
@@ -49,7 +50,7 @@ WORD personnel_screen()
 		    0);
 		dlgadd(DI_AREA, AT_MID(-36), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, K_RIGHT, DA_KEY2, 'n',
 		    DI_AREA, AT_MID(-36), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, K_LEFT, DA_KEY2, 'p',
-		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
 		if (gsdata[GS_CREW + 24 * CR_SIZE])
 			DLItem(0, DS_DISABLED);
@@ -87,7 +88,7 @@ WORD personnel_screen()
 				    DI_RADIO, AT_FAR(-6), AT_MID(-38), "Elowan", DA_CALL, pers_init_new_crew, DA_KEY, 'e',
 				    DI_RADIO, AT_FAR(-10), AT_MID(-2), "Android", DA_CALL, pers_init_new_crew, DA_KEY, 'a',
 				    0);
-				dlgadd(DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE, 0);
+				dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, 0);
 				if (dlgrun(0L, NULL)) {
 					choice = 4;
 					gsdata[off + GS_CREW] = 0;
@@ -102,14 +103,14 @@ WORD personnel_screen()
 			prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 			dlgnew();
 			dlgadd(DI_RADIOGRP, 5, DA_VAR, skillok,
-			    DI_RADIO, AT_MID(-22), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 's', DA_IMG, 0x15,
-			    DI_RADIO, AT_MID(-18), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'n', DA_IMG, 0x15,
-			    DI_RADIO, AT_MID(-14), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'e', DA_IMG, 0x15,
-			    DI_RADIO, AT_MID(-10), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'c', DA_IMG, 0x15,
+			    DI_RADIO, AT_MID(-22), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 's', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+			    DI_RADIO, AT_MID(-18), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'n', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+			    DI_RADIO, AT_MID(-14), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'e', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+			    DI_RADIO, AT_MID(-10), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'c', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
 			    0);
-			dlgadd(DI_RADIO, AT_MID(-6), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'm', DA_IMG, 0x15,
+			dlgadd(DI_RADIO, AT_MID(-6), AT_MID(-70), "", DA_H, 0x1e, DA_KEY, 'm', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
 			    DI_BUTTON, AT_FAR(-9), AT_MID(44), "Done", DA_KEY, 'd', DS_CLOSE,
-			    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+			    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 			    DI_BUTTON, AT_FAR(-9), AT_MID(-20), "Once", DA_KEY, 'o', DA_CALL, pers_train_once,
 			    DI_BUTTON, AT_FAR(-9), AT_MID(12), "Fully", DA_KEY, 'f', DA_CALL, pers_train_fully,
 			    0);

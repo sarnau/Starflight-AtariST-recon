@@ -22,6 +22,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
@@ -63,7 +64,7 @@ WORD n;
 
 	held = DLGet(3, 0x10);
 	dlgeach(1, 4, DS_DISABLED);
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	if (ops_curmsg < 0 || held)
 		tw_rule();
 	ops_curmsg = n;
@@ -160,8 +161,8 @@ WORD ops_messages_screen()
 	tw_init(AT(14), AT(4), 0x12, 0x26, 1, 0);
 	btx_load(0x41, "optext", 8);
 	dlgnew();
-	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0,
-	    DA_IMG, 0x34, DA_KEY, '#', DS_EXIT, DS_CLOSE,
+	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL,
+	    DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_EXIT, DS_CLOSE,
 	    DI_BUTTON, AT_FAR(-9), AT_MID(-72), "Prev.", DA_CALL, ops_prev_cb, DA_KEY, 'p',
 	    DI_BUTTON, AT_FAR(-9), AT_MID(-32), "Repeat", DA_CALL, ops_repeat_cb, DA_KEY, 'r',
 	    DI_BUTTON, AT_FAR(-9), AT_MID(8), "Next", DA_CALL, ops_next_cb, DA_KEY, 'n',

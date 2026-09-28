@@ -583,6 +583,19 @@ keys keyget() passes on as ASCII (`K_BACKSPACE`, `K_TAB`, `K_LINEFEED`, `K_RETUR
 toggle) and `inpline()` accepts `' '` .. `'~'`. 173 values in 22 files; every module's assembly identical; relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**Tiles, images, songs by name (done).** `src/tiles.h` names the tiles the code draws, per library (a group holds a different
+library by screen: `TG_SCREEN` is STARPORT.TLB in the Starport and SHIP.TLB elsewhere, `TG_MAP` STARS.TLB on the Bridge and
+ICONS.TLB on the surface, `TG_ALWAYS` CREDITS.TLB in the intro), identified in `extracted/tiles/`: pointers (`AL_BUSY`), the
+frame and buttons, the letters (`toupper(c) - ('A' - AL_A)`), the ship and alien sprites by zoom (`heading + STARS_SHIP_M`),
+the surface icons (`OFS + IC_DEAD`, `IC_SMALL`), the concourse lights, the ship picture's parts, the airlock and countdown,
+the palettes. A dialog item's `DA_IMG` is `IMG(group, tile)` (dlgitem.h, `(group) << 7 | tile`, as `IMG_SET` / `IMG_NUM` take
+it apart): `IMG(TG_MAP, STARS_STATION)` for 0x113. `snd.h` names the 14 songs of STARFLT.SLB by where they play (a race's
+theme on the Bridge, `SONG_TITLE`, `SONG_MEDAL`, `SONG_GAME_OVER` ...); `bridge.h` names `sysinit_o1()`'s entry points besides
+the eight headings (`SYS_AT_ORBIT`, `SYS_AT_SAVED`). Also named: six colours in `?:` the colour pass had missed
+(`mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK)`, a shot's colour), `bridge_init()`'s `GM_BRIDGE_EMBARK` / `BINIT_CARGO`,
+and nine `(BYTE *) 0` null pointers are `NULL`. About 210 values in 40 files; every module's assembly identical; relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

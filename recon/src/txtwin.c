@@ -10,6 +10,7 @@
 #include "snd.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * yesno: the modal Yes/No question of the message window.
@@ -66,7 +67,7 @@ LONG unused;
 	f3 = -1;
 	f4 = -1;
 	for (;;) {
-		Tmouse(TG_ALWAYS, yesno ? 0x3f : 0x40);
+		Tmouse(TG_ALWAYS, yesno ? AL_YES : AL_NO);
 		if (kbd_stat()) {
 			key = keyget();
 			key = tolower(key);
@@ -109,7 +110,7 @@ LONG unused;
 		if (done)
 			break;
 	}
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	return yesno;
 }
 
@@ -460,7 +461,7 @@ VOID tw_more()
 		twrow = min(twrow + 1, winh - 1);
 	}
 	tw_puts("--more--");
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	kbwait();
 	timer_set_deadline(0, timrd() + t);
 	twcol -= 8;

@@ -23,6 +23,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 VOID ship_transaction();
 
@@ -47,7 +48,7 @@ BYTE *label;
 	    DI_RADIO, AT_MID(14), AT_MID(-66), "Class 3...", DA_KEY, '3',
 	    DI_RADIO, AT_MID(18), AT_MID(-66), "Class 4...", DA_KEY, '4',
 	    DI_RADIO, AT_MID(22), AT_MID(-66), "Class 5...", DA_KEY, '5',
-	    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+	    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 	    0);
 }
 

@@ -139,10 +139,10 @@ WORD size;
 {
 	BYTE *p;
 
-	if (allocTop == (BYTE *) 0)
+	if (allocTop == NULL)
 		allocTop = get_BSS_top();
 	if (allocTop + size > (BYTE *) &p - 2036)
-		return ((BYTE *) 0);
+		return (NULL);
 	p = allocTop;
 	allocTop += size;
 	return (p);

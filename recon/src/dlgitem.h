@@ -69,6 +69,7 @@
 #define AM_MARK		(-DM_PRESS)
 #define AM_RUN		(-DM_RUN)
 
+#define IMG(set, n)	((set) << 7 | (n))	/* DA_IMG: tile n of the library in group set (tiles.h) */
 #define IMG_SET(i)	((i) >> 7)
 #define IMG_NUM(i)	((i) & 127)
 #define IMG_BUTTON	14

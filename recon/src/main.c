@@ -14,6 +14,7 @@
 #include "tv.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -56,7 +57,7 @@ BYTE **argv;
 	cargo_init_holds();
 	encload();
 	msgcur(0, 1);
-	Tmouse(TG_ALWAYS, 1);
+	Tmouse(TG_ALWAYS, AL_POINTER);
 	moudraw();
 	prev = GM_NONE;
 	state = GM_OPTIONS;
@@ -213,7 +214,7 @@ BYTE flag;
 			if (soundon)
 				DLItem(5, DS_ON);
 			if (gameover) {
-				start_song(6);
+				start_song(SONG_GAME_OVER);
 				dlgeach(0, 1, DS_DISABLED);
 				prntat(AT_MID(-30), AT_MID(-36), INK(CLR_RED, CLR_WHITE), "    GAME OVER:");
 				switch (gameover) {
@@ -257,12 +258,12 @@ BYTE flag;
 		screen_title("Options");
 		dlgnew();
 		dlgadd(DI_RADIOGRP, 6, DA_VAR, &saveslot,
-		    DI_RADIO, AT_MID(-12), AT_MID(-14), "Game 1", DA_KEY, '1', DA_IMG, 21,
-		    DI_RADIO, AT_MID(-6), AT_MID(-14), "Game 2", DA_KEY, '2', DA_IMG, 21,
-		    DI_RADIO, AT_MID(0), AT_MID(-14), "Game 3", DA_KEY, '3', DA_IMG, 21,
-		    DI_RADIO, AT_MID(6), AT_MID(-14), "Game 4", DA_KEY, '4', DA_IMG, 21,
-		    DI_RADIO, AT_MID(12), AT_MID(-14), "Game 5", DA_KEY, '5', DA_IMG, 21,
-		    DI_RADIO, AT_MID(18), AT_MID(-34), "DON'T SAVE GAME", DA_KEY, 'd', DA_IMG, 21, 0);
+		    DI_RADIO, AT_MID(-12), AT_MID(-14), "Game 1", DA_KEY, '1', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+		    DI_RADIO, AT_MID(-6), AT_MID(-14), "Game 2", DA_KEY, '2', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+		    DI_RADIO, AT_MID(0), AT_MID(-14), "Game 3", DA_KEY, '3', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+		    DI_RADIO, AT_MID(6), AT_MID(-14), "Game 4", DA_KEY, '4', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+		    DI_RADIO, AT_MID(12), AT_MID(-14), "Game 5", DA_KEY, '5', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),
+		    DI_RADIO, AT_MID(18), AT_MID(-34), "DON'T SAVE GAME", DA_KEY, 'd', DA_IMG, IMG(TG_ALWAYS, AL_ROUND), 0);
 		dlgadd(DI_BUTTON, AT_FAR(-19), AT_MID(-32), "SAVE", DS_EXIT, DA_KEY, '@',
 		    DI_BUTTON, AT_FAR(-19), AT_MID(4), "CANCEL", DS_EXIT, DA_CALL, menuexit_set, DA_KEY, '#', 0);
 		switch (choice) {
@@ -445,7 +446,7 @@ BYTE *s;
 {
 	for (; *s; s++, x += 8)
 		if (isalpha(*s))
-			Tdraw(y, x, TG_ALWAYS, toupper(*s) - 0x27);
+			Tdraw(y, x, TG_ALWAYS, toupper(*s) - ('A' - AL_A));
 }
 
 VOID screen_title(s)
@@ -453,8 +454,8 @@ BYTE *s;
 {
 	setshow(0);
 	clrscrn(CLR_WHITE);
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 54);
-	Tdraw(AT(8), AT_MID(-80), TG_ALWAYS, 52);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, AL_FRAME);
+	Tdraw(AT(8), AT_MID(-80), TG_ALWAYS, AL_OPTIONS);
 	tiletext(AT(8), AT_MID(-64), s);
 	msgopen(AT_FAR(-7), 2);
 	msgcolr(-2);
@@ -462,7 +463,7 @@ BYTE *s;
 
 VOID palette_reset()
 {
-	TPallette(TG_ALWAYS, 0, -1, -1);
+	TPallette(TG_ALWAYS, AL_PALETTE, -1, -1);
 }
 
 BYTE underway()

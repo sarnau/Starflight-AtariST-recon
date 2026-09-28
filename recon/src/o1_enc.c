@@ -11,6 +11,7 @@
 #include "txt.h"
 #include "comm.h"
 #include "snd.h"
+#include "colours.h"
 
 /*
  * o1_enc_a: encounter bookkeeping: clear a race, leave an encounter, scatter the sub-cell positions, fixed rows.
@@ -607,7 +608,7 @@ VOID enc_begin()
 	bonk();
 	scrcopy();
 	setshow(0);
-	mainview_fill(in_nebula ? 5 : 0);
+	mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
 	scrflip();
 	setshow(-1);
 	bridgedirty_set();

@@ -105,11 +105,12 @@ includes the headers of what it uses, and declares locally only what no other mo
 | `dlgitem.h` | the dialog toolkit's item, messages, tags and flags (as Omega's `dialog.h`), and its functions | the dialog toolkit, dialog users |
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry; the sound driver's voices and periods | one module each |
 | `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
-| `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts | drawing code, every screen |
+| `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts; the five tile-library groups `TG_*` | drawing code, every screen |
+| `tiles.h` | the tiles the code draws, named per library (`AL_*` ALWAYS, `CRED_*`, `SHIP_*`, `STARS_*`, `IC_*` ICONS, `PORT_*` STARPORT, `LAUNCH_*`, `PIC_*`); `DA_IMG` values as `IMG(group, tile)` (dlgitem.h) | every call that draws a tile |
 | `colours.h` | the colours 0..9 every palette of the game shares, with Omega's names where they are Omega's colours (`CLR_WHITE`, `CLR_DKBLUE` ...; 3 is `CLR_ORANGE`), `CLR_XOR`, the text inks `INK(fg, bg)` and `TX_NORMAL` / `TX_INVERSE` / `TX_GREY` | every call with a colour |
 | `coords.h` | the toolkit's logical screen coordinates (Omega's `coords.h`): `AT()` / `AT_FAR()` / `AT_MID()` half cells from the top-left, bottom-right or centre, `CELL*()` whole cells, `HALVES()` / `CELLS()` extents | every call with a screen position |
 | `txt.h` | text windows, the message strip, keyboard, yes / no, BTX text resources | every screen that prints |
-| `snd.h` | the sound driver | callers of the music and effects |
+| `snd.h` | the sound driver; the songs `SONG_*` | callers of the music and effects |
 | `port.h` | the Starport (O0) and the docking / launch of O1 | `o0_*.c`, `o1_dock.c` and their callers |
 | `tv.h` | the terrain vehicle (O2) | `o2_tv.c`, `o2_terrain.c` and their callers |
 

@@ -14,6 +14,7 @@
 #include "enc.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * o1_dock_code: the security code of the launch procedure (the copy protection: a code-sheet lookup).
@@ -319,15 +320,15 @@ WORD a, b;
 	scrcopy();
 	setshow(0);
 	for (i = 4; i >= 0; i--) {
-		Tdraw(a, b, TG_LAUNCH, i + 3);
+		Tdraw(a, b, TG_LAUNCH, i + LAUNCH_DIGIT);
 		scrflip();
 		sndfrq(0, 0x218, 0x7f);
 		ticwait(4);
 		snd_mute_all();
-		Tdraw(a, b, TG_LAUNCH, i + 8);
+		Tdraw(a, b, TG_LAUNCH, i + LAUNCH_DIGIT_S);
 		scrflip();
 		ticwait(3);
-		Tdraw(a, b, TG_LAUNCH, 0xd);
+		Tdraw(a, b, TG_LAUNCH, LAUNCH_DOT);
 		scrflip();
 		ticwait(2);
 		fillrec(a - 2, b - 2, a + 4, b + 2, CLR_BLACK);
@@ -346,7 +347,7 @@ VOID warpfx()
 	WORD col;
 
 	col = in_nebula ? 5 : 0;
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	setshow(0);
 	mainview_clip();
 	f = rand(0x218) + 0x430;
@@ -403,13 +404,13 @@ VOID dockanim()
 	scrcopy();
 	scrflip();
 	sndfrq(0, 0xc90, 0x7f);
-	TPallette(TG_LAUNCH, 0, 0);
+	TPallette(TG_LAUNCH, LAUNCH_PALETTE, 0);
 	mainview_clip();
 	t = timrd();
 	i = 30;
 	do {
-		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, 1);
-		Tdraw(i + AT(36), AT(4), TG_LAUNCH, 2);
+		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, LAUNCH_WARNING);
+		Tdraw(i + AT(36), AT(4), TG_LAUNCH, LAUNCH_AIRLOCK);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -436,8 +437,8 @@ VOID doorsopen()
 		mainview_fill(CLR_BLACK);
 		for (j = 0; j <= 0x58; j += 4)
 			streakstep(j, wcx, wcy, 0);
-		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, 1);
-		Tdraw(i + AT(36), AT(4), TG_LAUNCH, 2);
+		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, LAUNCH_WARNING);
+		Tdraw(i + AT(36), AT(4), TG_LAUNCH, LAUNCH_AIRLOCK);
 		t += 14;
 		while (t > timrd())
 			idle_tick();
@@ -475,8 +476,8 @@ VOID streakview2()
 VOID doorsclosed()
 {
 	mainview_clip();
-	Tdraw(AT(36), AT(4), TG_LAUNCH, 1);
-	Tdraw(AT(36), AT(4), TG_LAUNCH, 2);
+	Tdraw(AT(36), AT(4), TG_LAUNCH, LAUNCH_WARNING);
+	Tdraw(AT(36), AT(4), TG_LAUNCH, LAUNCH_AIRLOCK);
 	Tnoclip();
 }
 
@@ -486,7 +487,7 @@ VOID prelaunch()
 	setshow(0);
 	scrcopy();
 	doorsclosed();
-	TPallette(TG_LAUNCH, 0, -1, 0);
+	TPallette(TG_LAUNCH, LAUNCH_PALETTE, -1, 0);
 	setshow(-1);
 	tw_printf("Pre-Launch procedures complete.\n");
 	tw_printf("Standing by to initiate launch.\n");
@@ -504,7 +505,7 @@ VOID launchdoors()
 	pulses(AT(36), AT(40));
 	tw_printf("Leaving Starport...\n");
 	scrcopy();
-	TPallette(TG_ALWAYS, 0, -1);
+	TPallette(TG_ALWAYS, AL_PALETTE, -1);
 }
 
 VOID nop2()

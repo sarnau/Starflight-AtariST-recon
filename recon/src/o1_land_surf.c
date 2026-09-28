@@ -18,6 +18,7 @@
 #include "tv.h"
 #include "txt.h"
 #include "bridge.h"
+#include "tiles.h"
 
 extern VOID globedraw(), skyband(), altrange(), zoomin(), zoomout();
 extern VOID descend(), ascend(), land_crash_message();
@@ -75,7 +76,7 @@ VOID leavesurf()
 		backdrop -= 20;
 	tw_clear();
 	tw_printf("Leaving planet surface...\n");
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	tw_reset_line_count();
 	ascend(x, y);
 	if (curplanet->pl_atmos) {

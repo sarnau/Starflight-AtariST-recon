@@ -15,6 +15,7 @@
 #include "planet.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * o2_tv_util: terrain vehicle (TV) small helpers: date, energy gauge, activation, cargo unload.
@@ -426,7 +427,7 @@ WORD tv_is_busy()
 VOID tv_icon_key_button()
 {
 	tvbusy = -1;
-	Tmouse(TG_ALWAYS, 4);
+	Tmouse(TG_ALWAYS, AL_BLANK);
 	tv_show_icon_key_screen();
 	tw_init(AT_MID(26), AT(4), 4, 0x26, 1, -1);
 	setshow(0);
@@ -646,7 +647,7 @@ VOID tv_planet_palette()
 		c = 1;
 	else
 		c--;
-	TPallette(TG_SCREEN, c + 4, 0, -1);
+	TPallette(TG_SCREEN, c + SHIP_PALETTE, 0, -1);
 }
 
 /*
@@ -980,9 +981,9 @@ WORD mode;
 {
 	WORD y, x;
 
-	Tdraw(AT(0), AT(0), TG_SCREEN, 0);
-	Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
-	Tdraw(AT(38), AT_MID(0), TG_SCREEN, 3);
+	Tdraw(AT(0), AT(0), TG_SCREEN, SHIP_SCREEN);
+	Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
+	Tdraw(AT(38), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
 	crew_draw_vitality_panel();
 	tv_draw_status_panel();
 	tv_get_pos(&y, &x);

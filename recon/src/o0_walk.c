@@ -28,6 +28,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "port.h"
+#include "tiles.h"
 
 struct bldg {
 	BYTE	b_x1, b_y1, b_x2, b_y2;
@@ -214,7 +215,7 @@ WORD mode, from;
 	while (sub > 0 && sub <= SP_CONCOURSE) {
 		last = sub;
 		if (sub != SP_CONCOURSE)
-			Tmouse(TG_ALWAYS, 1);
+			Tmouse(TG_ALWAYS, AL_POINTER);
 		switch (sub) {
 		case SP_PERSONNEL:
 			sub = personnel_screen();

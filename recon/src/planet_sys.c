@@ -14,6 +14,7 @@
 #include "cargo.h"
 #include "hyper.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * tv_pos: the terrain vehicle's map position (two words) and the "mark" word of the bridge.
@@ -313,7 +314,7 @@ VOID sys_set_star_palette()
 		c = 0;
 	else
 		c--;
-	TPallette(TG_SCREEN, c + 4, -1, -1);
+	TPallette(TG_SCREEN, c + SHIP_PALETTE, -1, -1);
 }
 
 WORD sys_get_planet_num()

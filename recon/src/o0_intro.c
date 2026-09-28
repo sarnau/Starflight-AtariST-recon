@@ -18,6 +18,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 VOID play_song();
 
@@ -29,37 +30,37 @@ VOID credits_slides()
 {
 	if (kbchk())
 		return;
-	play_song(0);
+	play_song(SONG_TITLE);
 	setshow(0);
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
-	TPallette(TG_ALWAYS, 0, -1, 0);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_STARS);
+	TPallette(TG_ALWAYS, CRED_PALETTE, -1, 0);
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
-	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, 2);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_STARS);
+	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, CRED_EA);
 	scrflip();
 	kbtime(50);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_STARS);
 	scrflip();
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
-	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, 3);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_STARS);
+	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, CRED_MICROMAGIC);
 	scrflip();
 	kbtime(50);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_STARS);
 	scrflip();
 	kbtime(5);
 	if (kbchk())
 		return;
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 1);
-	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, 4);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_STARS);
+	Tdraw(AT_MID(-6), AT_MID(0), TG_ALWAYS, CRED_BINARY);
 	scrflip();
 	kbtime(50);
 }
@@ -70,16 +71,16 @@ VOID title_animation()
 	WORD frame;
 
 	setshow(0);
-	Tdraw(AT(0), AT(0), TG_ALWAYS, 6);
-	Tdraw(AT_MID(0), AT_MID(-60), TG_ALWAYS, 14);
-	TPallette(TG_ALWAYS, 5, -1, 0);
+	Tdraw(AT(0), AT(0), TG_ALWAYS, CRED_TITLE);
+	Tdraw(AT_MID(0), AT_MID(-60), TG_ALWAYS, CRED_PLANET + 7);
+	TPallette(TG_ALWAYS, CRED_TITLE_PALETTE, -1, 0);
 	scrcopy();
 	t = timrd();
 	end = t + 4500;
 	frame = 0;
 	setshow(0);
 	while (!kbchk() && t < end) {
-		Tdraw(AT_MID(0), AT_MID(-60), TG_ALWAYS, frame + 7);
+		Tdraw(AT_MID(0), AT_MID(-60), TG_ALWAYS, frame + CRED_PLANET);
 		frame++;
 		if (frame >= 8)
 			frame = 0;

@@ -26,6 +26,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
@@ -54,7 +55,7 @@ BYTE land;
 	timers_init(0x2d0, 2, 0x2d0, 0x3e8);
 	TLoad('B', "ship", TG_SCREEN);
 	TLoad('B', "icons", TG_MAP);
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	cargo_ui_set_view(5);
 	tv_get_pos(&y, &x);
 	setshow(-1);
@@ -66,7 +67,7 @@ BYTE land;
 	tw_printf("Hull Check Complete.\n");
 	tw_reset_line_count();
 	timrd();
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	tv_activate();
 	cargo_transfer_specimens();
 	tv_select_default_weapon();
@@ -75,12 +76,12 @@ BYTE land;
 		abtwait();
 		setshow(0);
 		dlgnew();
-		dlgadd(DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, 0x34, DA_CALL, tv_request_options_menu, DS_EXIT, DA_KEY, '#',
-		    DI_BUTTON, AT_MID(19), AT(27), NULL, DA_IMG, 0x81, DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, AT(9), AT_MID(-4), NULL, DA_IMG, 0x140, DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, '>',
+		dlgadd(DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL, tv_request_options_menu, DS_EXIT, DA_KEY, '#',
+		    DI_BUTTON, AT_MID(19), AT(27), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_BAR), DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, AT(9), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_IN), DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, '>',
 		    0);
-		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, 0x144, DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, '?',
-		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, 0x142, DA_CALL, tv_zoom_out, DS_EXIT, DA_KEY, '<',
+		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_KEY), DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, '?',
+		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_OUT), DA_CALL, tv_zoom_out, DS_EXIT, DA_KEY, '<',
 		    0);
 		dlgadd(DI_AREA, AT(6), AT(50), 0x16, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, 6,
 		    DI_AREA, AT(28), AT(50), 0xe, 0x1a, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, 7,
@@ -101,8 +102,8 @@ BYTE land;
 		    DI_RADIO, AT_FAR(-6), AT_MID(-70), "Laser", DA_KEY, 'l', DS_HIDDEN,
 		    DI_RADIO, AT_FAR(-6), AT_MID(-38), "Stunner", DA_KEY, 's', DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, 0x89, DA_CALL, tv_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
-		dlgadd(DI_CHECK, AT(50), AT_MID(-4), NULL, DA_IMG, 0x146, DA_CALL, tv_autopickup_toggle, DS_EXIT, DA_KEY, 'a', 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL, tv_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
+		dlgadd(DI_CHECK, AT(50), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_PICKUP), DA_CALL, tv_autopickup_toggle, DS_EXIT, DA_KEY, 'a', 0);
 		tv_enter_mode(prev);
 		planet_set_scan_msg_flag(-1);
 		setshow(0);
@@ -117,7 +118,7 @@ BYTE land;
 		while (tvexit == GM_STAY)
 			dlgrun(0L, tv_idle_callback);
 		dlgend();
-		Tmouse(TG_ALWAYS, 3);
+		Tmouse(TG_ALWAYS, AL_BUSY);
 		if (tvexit == GM_BRIDGE)
 			break;
 		if (tvexit == TV_OPTIONS) {
@@ -148,7 +149,7 @@ BYTE land;
 	Tfree(TG_MAP);
 	Tfree(TG_SCREEN);
 	cargo_ui_set_view(0);
-	Tmouse(TG_ALWAYS, 3);
+	Tmouse(TG_ALWAYS, AL_BUSY);
 	abort_enable(0);
 	return tvexit;
 }

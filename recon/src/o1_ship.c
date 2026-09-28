@@ -13,6 +13,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "coords.h"
+#include "tiles.h"
 
 /*
  * o1_ship_a: ship status queries: damaged crew / components, component names and where their efficiency lives.
@@ -258,7 +259,7 @@ VOID ship_repair_screen()
 	scrcopy();
 	setshow(0);
 	bridge_set_panel_kind(PANEL_ENGINEER);
-	Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
+	Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
 	txtfgbg(7, 1);
 	txtpos(AT(4), AT_MID(24));
 	txtprnt("REPAIR");
@@ -458,7 +459,7 @@ VOID ship_heal_screen()
 	heal_next = timrd() + 0x48;
 	scrcopy();
 	setshow(0);
-	Tdraw(AT(2), AT_MID(0), TG_SCREEN, 3);
+	Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
 	txtfgbg(7, 1);
 	txtpos(AT(6), AT_MID(24));
 	txtprnt("HEAL");

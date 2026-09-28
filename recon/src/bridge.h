@@ -52,6 +52,9 @@ extern WORD comm_distress_call();
 extern VOID comm_reset_state(), hyper_show_map(), hyper_view_origin(), hyper_step_check(), hyper_travel_step(), rotstep(), setmap(), leavesurf();
 extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
 extern VOID sysinit_o1(), sysdraw(), systick();
+/* sysinit_o1(dir): where the ship enters the star system -- 1 .. 8 the edge of that heading (out of hyperspace), or */
+#define SYS_AT_ORBIT	10		/* at the orbit of planet_orbit (leaving orbit) */
+#define SYS_AT_SAVED	11		/* at the saved position */
 
 /* ---------------------------------------------------------------- the command menus
  * A menu is { BYTE count; BYTE pad; struct menurec *rec; } (6 bytes, D:1B1A ...); its records are 12 bytes:

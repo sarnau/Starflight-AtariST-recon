@@ -30,6 +30,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 extern WORD startile;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
@@ -105,12 +106,12 @@ WORD dir;
 	}
 	enc_scatter_at_star();
 	switch (dir) {
-	case 10:
+	case SYS_AT_ORBIT:
 		k = planet_orbit - 1;
 		shipx = orbx[k] * 0x2d + 0x14;
 		shipy = orby[k] * 0x2d + 0x28;
 		break;
-	case 11:
+	case SYS_AT_SAVED:
 		shipx = savex;
 		shipy = savey;
 		break;
@@ -239,7 +240,7 @@ BYTE full, show;
 				if (ax > -0x48 && ax < 0x48 && ay > -0x3c && ay < 0x3c)
 					gfx_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
-		Tdraw(AT(36), AT(40), TG_MAP, heading + 1);
+		Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
 		sysredraw = 0;
 		scrfull();
 	}

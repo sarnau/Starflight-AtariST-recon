@@ -13,6 +13,7 @@
 #include "cargo.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 /*
  * o2_tv_fuel: the Terrain Vehicle's fuel, terrain cost and navigation state.
@@ -421,7 +422,7 @@ VOID tv_draw_center_marker()
 		x++;
 	setshow(0);
 	Tdraw(x, viewdim[viewmode][1] / 2 * cellsize[viewmode][1] + AT(4), TG_MAP,
-	    (tv_crew_in_vehicle() ? 0x1a : 0x1e) + (viewmode == 0 ? 0 : 0x20));
+	    (tv_crew_in_vehicle() ? IC_TV_CREW : IC_CREW) + (viewmode == 0 ? 0 : IC_SMALL));
 	setshow(-1);
 }
 

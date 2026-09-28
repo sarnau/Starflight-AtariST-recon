@@ -23,6 +23,7 @@
 #include "txt.h"
 #include "port.h"
 #include "coords.h"
+#include "tiles.h"
 
 extern struct {
 	WORD	n;
@@ -43,8 +44,8 @@ BYTE arg;
 	BYTE clicked, blink, beep;
 
 	setshow(0);
-	Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
-	TPallette(TG_SCREEN, 0x1d, -1, 0);
+	Tdraw(AT(0), AT(0), TG_SCREEN, PORT_CONCOURSE);
+	TPallette(TG_SCREEN, PORT_CONCOURSE_PALETTE, -1, 0);
 	moudef(NULL);
 	msgopen(AT(0), 0);
 	scrcopy();
@@ -83,7 +84,7 @@ BYTE arg;
 				u4 = r4;
 			}
 			Tclip(u1, u2, u3, u4);
-			Tdraw(AT(0), AT(0), TG_SCREEN, 0x1e);
+			Tdraw(AT(0), AT(0), TG_SCREEN, PORT_CONCOURSE);
 			Tnoclip();
 		}
 		clicked = mouschk(7, &cy, &cx);
@@ -113,9 +114,9 @@ BYTE arg;
 		}
 		anim++;
 		blink = anim & 8;
-		Tdraw(AT(27), AT(72), TG_SCREEN, blink ? 0x33 : 0x39);
-		Tdraw(AT(40), AT(8), TG_SCREEN, blink ? 0x38 : 0x32);
-		Tdraw(AT(41), AT(144), TG_SCREEN, blink ? 0x3a : 0x34);
+		Tdraw(AT(27), AT(72), TG_SCREEN, blink ? PORT_LIGHT + 2 : PORT_LIGHT_DIM + 2);
+		Tdraw(AT(40), AT(8), TG_SCREEN, blink ? PORT_LIGHT_DIM + 1 : PORT_LIGHT + 1);
+		Tdraw(AT(41), AT(144), TG_SCREEN, blink ? PORT_LIGHT_DIM + 3 : PORT_LIGHT + 3);
 		frame++;
 		dir = walk_direction(wy, wx, wy + dwy, wx + dwx);
 		if (dir)
@@ -138,9 +139,9 @@ BYTE arg;
 		p4 = r4;
 		Trect(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, &r1, &r2, &r3, &r4);
 		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, 2);
-		Tdraw(AT(71), AT(128), TG_SCREEN, blink ? 0x35 : 0x3b);
-		Tdraw(AT(72), AT(16), TG_SCREEN, blink ? 0x31 : 0x37);
-		Tdraw(AT(80), AT(72), TG_SCREEN, blink ? 0x3c : 0x36);
+		Tdraw(AT(71), AT(128), TG_SCREEN, blink ? PORT_LIGHT + 4 : PORT_LIGHT_DIM + 4);
+		Tdraw(AT(72), AT(16), TG_SCREEN, blink ? PORT_LIGHT : PORT_LIGHT_DIM);
+		Tdraw(AT(80), AT(72), TG_SCREEN, blink ? PORT_LIGHT_DIM + 5 : PORT_LIGHT + 5);
 		bld = building_at(wy, wx);
 		scrflip();
 		if (beep) {

@@ -17,6 +17,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "colours.h"
+#include "tiles.h"
 
 BYTE marker1 = 0x16;
 BYTE marker2 = 0x1b;
@@ -28,7 +29,7 @@ VOID gfx_draw_object_icon(y, x, dy_, unused, mode, icon)
 WORD y, x, dy_, unused, mode;
 UBYTE icon;
 {
-	Tdraw(y + dy_, x, TG_MAP, icon + (mode ? 0x20 : 0));
+	Tdraw(y + dy_, x, TG_MAP, icon + (mode ? IC_SMALL : 0));
 }
 
 WORD tv_next_marker_icon(which)

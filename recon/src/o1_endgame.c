@@ -15,6 +15,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "coords.h"
+#include "tiles.h"
 
 extern BYTE game_won;			/* D:AD41 */
 extern VOID sys_flare_flash();
@@ -29,11 +30,11 @@ VOID game_victory_message()
 	tw_printf("\nIncoming High Priority Message: \n\n");
 	kbtime(15);
 	TLoad('A', "medal", TG_PICTURE);
-	start_song(1);
+	start_song(SONG_MEDAL);
 	scrcopy();
 	setshow(0);
-	Tdraw(AT(6), AT(4), TG_PICTURE, 1);
-	TPallette(TG_PICTURE, 0, -1, 0);
+	Tdraw(AT(6), AT(4), TG_PICTURE, PIC_IMAGE);
+	TPallette(TG_PICTURE, PIC_PALETTE, -1, 0);
 	setshow(-1);
 	tw_reset_line_count();
 	tw_printf("It is with the sincerest gratitude from the people of Arth and the stockholders ");

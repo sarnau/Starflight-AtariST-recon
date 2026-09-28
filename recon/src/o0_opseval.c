@@ -19,6 +19,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 VOID stamp_clear(), tiletext();
 WORD ops_messages_screen();
@@ -74,7 +75,7 @@ VOID ops_evaluations_report()
 				tw_printf("This planet proved to be suitable for colonization.\n");
 			else {
 				tw_printf("Good Work!  You have located an optimal planet.\n");
-				start_song(5);
+				start_song(SONG_FANFARE);
 			}
 			amt = (LONG) rec->pg_score * 5000;
 			tw_printf("You have earned a bonus of %l MU's for this recommendation.\n", amt);
@@ -193,9 +194,9 @@ WORD ops_screen()
 	fillrec(AT_MID(-35), AT_MID(-41), AT_MID(27), AT_MID(-40), CLR_BLACK);
 	fillrec(AT_MID(-35), AT_MID(40), AT_MID(27), AT_MID(41), CLR_BLACK);
 	tiletext(AT_MID(-24), AT_MID(-36), "Interstel");
-	Tdraw(AT_MID(1), AT_MID(0), TG_SCREEN, 0x1c);
+	Tdraw(AT_MID(1), AT_MID(0), TG_SCREEN, PORT_LOGO);
 	prntat(AT_MID(30), AT_MID(-32), TX_INVERSE, "Orbital Division");
-	TPallette(TG_SCREEN, 0x1b, -1, -1);
+	TPallette(TG_SCREEN, PORT_OPS_PALETTE, -1, -1);
 	msgfront("Click mouse to continue");
 	kbwait();
 	msgclose();

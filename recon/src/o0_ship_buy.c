@@ -22,6 +22,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 BYTE *classname[] = {
 	"None   ", "Class 1", "Class 2", "Class 3", "Class 4", "Class 5"
@@ -93,13 +94,13 @@ VOID ship_draw_stats()
 	prntat(AT_MID(30), AT_MID(60), TX_INVERSE, "%2d", shipaccel());
 	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(1, 6) / 10, cargo_hold_amount(1, 6) % 10);
 	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), CLR_WHITE);
-	Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, 7);
+	Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP);
 	if (gs_shield)
-		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, 10);
+		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_SHIELD);
 	if (gs_missile)
-		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, 8);
+		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_MISSILES);
 	if (laser_class)
-		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, 9);
+		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_LASER);
 	for (i = gs_pods; i > 0; i--)
-		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, i + 10);
+		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, i + (PORT_SHIP_POD1 - 1));
 }

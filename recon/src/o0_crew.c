@@ -19,6 +19,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "tiles.h"
 
 WORD dlgrun();
 VOID crew_show_assignments(), crew_select_position(), crew_assign_selected();
@@ -88,7 +89,7 @@ WORD crew_assignment_screen()
 		    DI_BUTTON, AT_FAR(-9), AT_MID(44), "Quit", DA_KEY, 'q', DS_CLOSE,
 		    DI_AREA, AT_MID(2), AT_MID(-16), 4, 0x20, DA_CALL, pers_next_record, DA_KEY, K_RIGHT,
 		    DI_AREA, AT_MID(2), AT_MID(24), 4, 0x20, DA_CALL, pers_prev_record, DA_KEY, K_LEFT,
-		    DI_BUTTON, AT(8), AT_MID(-80), (BYTE *) 0, DA_IMG, 0x34, DA_KEY, '#', DS_CLOSE,
+		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
 		crew_show_assignments();
 		dlgdraw(-1);

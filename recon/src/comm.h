@@ -96,35 +96,31 @@ extern WORD comm_thrynn_offer_buy_artifact();
 extern WORD comm_veloxi_ask_focusing_stone();
 /* comm_veloxi2.c */
 extern WORD comm_veloxi_demand_tribute();
+/* o1_comm.c */
+extern VOID comm_set_mem_active(), comm_update_mood(), comm_select_player_side(), comm_end_if_comm_off();
+extern BYTE comm_get_ended(), comm_link_active();
 /* o1_comm_greet.c */
 extern WORD cm_flagged();
-/* o1_comm_reply.c */
-extern VOID cm_react();
-/* o1_comm_update.c */
-extern VOID cm_update();
-/* o1_comm_pick.c */
-extern VOID cm_babble(), cm_pick_phrase();
-/* o1_comm_speak.c */
-extern VOID cm_speak();
-/* o1_comm.c */
-extern VOID comm_set_mem_active();
 /* o1_comm_misc.c */
 extern VOID comm_schedule_next_line(), comm_start_patience_timer();
-/* o1_comm.c */
-extern VOID comm_update_mood();
-extern VOID comm_select_player_side();
-extern BYTE comm_get_ended(), comm_link_active();
-extern VOID comm_end_if_comm_off();
+/* o1_comm_pick.c */
+extern VOID cm_babble(), cm_pick_phrase();
+/* o1_comm_reply.c */
+extern VOID cm_react();
+/* o1_comm_speak.c */
+extern VOID cm_speak();
+/* o1_comm_update.c */
+extern VOID cm_update();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* o1_comm_phrases.c */
-extern WORD comm_line_len;
 /* o1_comm.c */
 extern BYTE comm_alien_shields_raised;		/* D:527A */
 extern BYTE comm_alien_weapons_armed;		/* D:527B */
 extern BYTE comm_player_fired;
 extern WORD comm_postures_reacted;		/* D:5272 */
-/* uninitialised (bssmaster) */
+/* o1_comm_phrases.c */
+extern WORD comm_line_len;
+/* uninitialised (globals.c) */
 extern BYTE cm_shield_warned;		/* D:D418 */
 extern BYTE cm_weapon_warned;		/* D:D419 */
 extern BYTE comm_alien_distress;

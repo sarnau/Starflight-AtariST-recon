@@ -5,16 +5,16 @@
 #define SND_H
 #include "sf.h"
 
+/* functions (moved here from the declarations repeated in the C sources) */
 /* snd.c */
 extern VOID snd_keyclick_off(), snd_mute_all(), sndfrq();
 extern LONG rhz200(), timrd();
 /* sndseq.c */
-extern VOID sndstop(), sndclik(), idle_tick(), idletim();
+extern VOID sndstop(), sndclik(), idle_tick(), idletim(), start_song();
 extern BYTE sndbusy();
-extern VOID start_song();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern BYTE vblidle;
 
 /* one of the five voice slots of the song sequencer, 14 bytes (sndseq.c); when != 0: the slot is in use */

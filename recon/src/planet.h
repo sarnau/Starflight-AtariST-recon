@@ -99,13 +99,8 @@ extern VOID planet_populate_box();
 extern VOID planet_calc_neighbour_acres();
 /* o2_terrain.c */
 extern BYTE planet_cell_is_land(), planet_cell_out_of_view(), planet_pixel_to_map_cell();
-extern VOID planet_view_to_map(), planet_map_to_view();
-extern VOID gfx_fill_cell();
-extern VOID planet_draw_view_rect();
-extern VOID planet_set_scan_msg_flag();
-extern VOID planet_redraw_cell_at(), tv_update_cursor_box();
-extern VOID planet_redraw_view();
-extern VOID tv_draw_coordinates(), tv_draw_center_marker();
+extern VOID planet_view_to_map(), planet_map_to_view(), gfx_fill_cell(), planet_draw_view_rect(), planet_set_scan_msg_flag(),
+	planet_redraw_cell_at(), tv_update_cursor_box(), planet_redraw_view(), tv_draw_coordinates(), tv_draw_center_marker();
 extern WORD tv_get_view_mode();
 /* o2_weather.c */
 extern BYTE weather_is_calm();
@@ -114,8 +109,7 @@ extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_
 	planet_get_word6();
 extern VOID planet_print_gravity();
 /* plncache.c */
-extern VOID acreblock(), acreblockw();
-extern VOID latlong();
+extern VOID acreblock(), acreblockw(), latlong();
 /* plnfrac.c */
 extern UBYTE midcell();
 /* plnmap.c */
@@ -140,7 +134,7 @@ extern WORD acrewin[][2];		/* D:9126 9128 */
 extern BYTE cellsize[3][2];		/* D:9120  origin (cells) of each acre cache slot */
 extern BYTE scan_msg;		/* D:9147 */
 extern BYTE viewdim[3][2];		/* D:911A */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern BYTE *acrecache;		/* D:C37A  the allocated block */
 extern UBYTE *acregrid;		/* D:932C, the 25 x 25 grid being generated */
 extern WORD acrex;		/* D:D424 */

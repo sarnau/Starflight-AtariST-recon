@@ -5,18 +5,14 @@
 #define TV_H
 #include "sf.h"
 
-/* o2_tv.c */
-extern VOID tv_update_embark_button();
-extern VOID tv_out_of_fuel(), tv_cruise_suspend(), tv_cruise_resume(), tv_embark_button();
+/* functions (moved here from the declarations repeated in the C sources) */
 /* o2_terrain.c */
-extern VOID tv_calc_terrain_cost(), tv_set_on_foot();
-extern BYTE tv_crew_in_vehicle(), tv_at_ship(), tv_nav_lost();
-extern VOID minerals_autopickup_run();
-extern BYTE tv_move_step();
-extern BYTE tv_autopickup_get();
+extern VOID tv_calc_terrain_cost(), tv_set_on_foot(), minerals_autopickup_run();
+extern BYTE tv_crew_in_vehicle(), tv_at_ship(), tv_nav_lost(), tv_move_step(), tv_autopickup_get();
 /* o2_tv.c */
-extern VOID tv_update_buttons(), tv_redraw_screen();
-extern VOID tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(), tv_ui_show_direction_pad(), tv_ui_disable_buttons_2_4();
+extern VOID tv_update_embark_button(), tv_out_of_fuel(), tv_cruise_suspend(), tv_cruise_resume(), tv_embark_button(),
+	tv_update_buttons(), tv_redraw_screen(), tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(),
+	tv_ui_show_direction_pad(), tv_ui_disable_buttons_2_4();
 extern BYTE tv_draw_energy_gauge(), tv_is_targeting_mode();
 /* planet_sys.c */
 extern VOID tv_get_pos(), tv_get_pos2(), sys_set_flare_date();
@@ -34,7 +30,7 @@ extern WORD tvmode;		/* D:A13C */
 extern BYTE tvshot;		/* D:6142 */
 extern BYTE tvwalking;		/* D:A13E */
 extern WORD tvweapon;		/* D:6140 */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern BYTE on_foot;		/* D:A178 */
 extern BYTE pickup_busy;		/* D:D42C */
 extern WORD shipmx;		/* D:BEA6 */

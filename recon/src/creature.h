@@ -134,7 +134,7 @@ extern WORD eco_producer_group_size;
 extern WORD eco_producer_groups;
 extern WORD eco_producer_niches;
 extern WORD nspecies;
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern WORD crc;
 extern WORD crr;
 extern WORD curacre;		/* D:A15C */

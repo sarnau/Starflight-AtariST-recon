@@ -5,6 +5,7 @@
 #define GFX_H
 #include "sf.h"
 
+/* functions (moved here from the declarations repeated in the C sources) */
 /* drwaddr.c */
 extern WORD *drwaddr();
 extern BYTE *drwbyte();
@@ -12,8 +13,6 @@ extern BYTE *drwbyte();
 extern VOID clprec(), drwline();
 /* drwmove.c */
 extern VOID drwmove();
-/* screen.c */
-extern VOID fillrec();
 /* gfx_edge.c */
 extern VOID gfx_edge_trace();
 /* gfx_ella.c */
@@ -22,44 +21,25 @@ extern VOID gfx_ellipse_v();
 extern VOID gfx_ellipse_v2();
 /* gfx_fill.c */
 extern WORD gfx_fill_scanlines();
+/* keyget.c */
+extern VOID scalrel(), scrfull(), setclip(), unscale();
+extern WORD setvbl();
+/* main.c */
+extern VOID tickbeep(), screen_title(), palette_reset(), abort_enable();
+extern WORD check_abort();
 /* mouse.c */
-extern BYTE mouclik();
-extern VOID moupos();
-extern VOID moudraw();
-extern VOID mouhide();
-extern VOID mourest();
-extern VOID mourimg();
-extern WORD mouschk();
-extern BYTE mouflag();
-extern VOID moudef();
-/* mouse.c */
-extern WORD mouscrx(), mouscry();
+extern BYTE mouclik(), mouflag();
+extern VOID moupos(), moudraw(), mouhide(), mourest(), mourimg(), moudef();
+extern WORD mouschk(), mouscrx(), mouscry();
 /* msinput.c */
 extern WORD getmous(), kbget();
 extern BYTE msclick(), kbstat();
 /* screen.c */
-extern WORD numplan();
-extern VOID setplan();
-/* keyget.c */
-extern VOID scalrel();
-/* screen.c */
+extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), scrflip(), scrlrec(), setpal();
+extern WORD numplan(), scrhigh(), scrwide(), pixshft();
 extern BYTE scrback();
-extern VOID scrcopy();
-extern VOID scrdiss(), setshow();
-extern VOID scrfcpy(), scrflip();
-extern VOID scrlrec();
-/* keyget.c */
-extern VOID scrfull();
 /* scrsave.c */
 extern VOID savrect(), resrect();
-/* screen.c */
-extern WORD scrhigh();
-extern WORD scrwide(), pixshft();
-/* keyget.c */
-extern WORD setvbl();
-extern VOID setclip();
-/* screen.c */
-extern VOID setpal();
 /* tblit.c */
 extern BYTE Tblit();
 /* tdraw.c */
@@ -75,11 +55,6 @@ extern VOID Tmouse(), TPallette();
 extern VOID Trect();
 /* tsave.c */
 extern VOID Tfree();
-/* main.c */
-extern VOID tickbeep(), screen_title(), palette_reset(), abort_enable();
-extern WORD check_abort();
-/* keyget.c */
-extern VOID unscale();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* tdraw.c */
@@ -109,7 +84,7 @@ extern struct tlbh tlbhdr[8];
 extern LONG toffset[8][97];
 /* tlib.c */
 extern WORD tcurgrp;
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern WORD clipbot;		/* D:C374 */
 extern WORD cliplft;		/* D:C376 */
 extern WORD cliprgt;		/* D:C378 */

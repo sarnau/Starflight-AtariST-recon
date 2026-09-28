@@ -36,15 +36,15 @@ extern BYTE hy_blink;		/* D:5750 toggles at every redraw */
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_galmap.c */
 extern VOID hyper_map_view();
-/* o1_hyper_view.c */
-extern BYTE hyper_star_reached(), hyper_flux_entered();
 /* o1_hyper_gm.c */
 extern VOID hyper_star_iter_first(), hyper_star_next_planet(), hyper_star_iter_next();
 extern BYTE hyper_star_iter_valid();
 extern WORD hyper_star_tile();
+/* o1_hyper_view.c */
+extern BYTE hyper_star_reached(), hyper_flux_entered();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern BYTE hy_prev_neb;		/* D:9FC2 */
 extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
 

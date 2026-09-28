@@ -61,32 +61,21 @@ struct crec {
 };
 
 /* functions (moved here from the declarations repeated in the C sources) */
-/* cargo_ui.c */
-extern VOID cargo_ui_click();
 /* cargo.c */
-extern BYTE cargo_add();
-extern VOID cargo_remove_cur(), cargo_remove_volume();
-extern VOID cargo_init_holds(), cargo_init_buffers(), game_noop_hook(), cargo_select();
-extern WORD cargo_used_volume(), cargo_free_ship_hold(), cargo_free_tv();
-/* cargo_ui.c */
-extern VOID cargo_move_record();
-/* cargo.c */
+extern BYTE cargo_add(), cargo_cur_type(), cargo_cur_item(), cargo_next(), cargo_has_more(), cargo_find();
+extern VOID cargo_remove_cur(), cargo_remove_volume(), cargo_init_holds(), cargo_init_buffers(), game_noop_hook(),
+	cargo_select(), cargo_set_cursor(), cargo_get_cursor(), cargo_set_no_merge();
+extern WORD cargo_used_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_cur_shape(), cargo_cur_volume(),
+	cargo_cur_value(), cargo_hold_amount();
 extern BYTE *cargo_cur_name();
 /* cargo_ui.c */
+extern VOID cargo_ui_click(), cargo_move_record(), cargo_ui_draw_row(), cargo_ui_set_view(), cargo_tv_print_percent_full(),
+	cargo_ui_select_pane(), cargo_msg_no_room_hold(), cargo_ui_unhilite(), cargo_ui_next_item(), cargo_ui_redraw(),
+	cargo_ui_draw_buttons(), cargo_ui_action();
 extern WORD cargo_prompt_volume();
-/* cargo.c */
-extern BYTE cargo_cur_type(), cargo_cur_item(), cargo_next(), cargo_has_more(), cargo_find();
-extern WORD cargo_cur_shape(), cargo_cur_volume(), cargo_cur_value(), cargo_hold_amount();
-extern VOID cargo_set_cursor(), cargo_get_cursor(), cargo_set_no_merge();
-/* cargo_ui.c */
-extern VOID cargo_ui_draw_row();
-extern VOID cargo_ui_set_view(), cargo_tv_print_percent_full(), cargo_ui_select_pane(), cargo_msg_no_room_hold();
-extern VOID cargo_ui_unhilite(), cargo_ui_next_item();
-extern VOID cargo_ui_redraw(), cargo_ui_draw_buttons();
-extern VOID cargo_ui_action();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern BYTE cargo_active;		/* D:92BA */
 
 #endif

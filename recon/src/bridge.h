@@ -110,9 +110,7 @@ extern WORD cur_planet_num, planseed_x;	/* D:A1B0 D:A1B2 */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* bridge.c */
-extern VOID bridge_menu_item_pair();
-extern VOID bridge_refresh_nav_menu2(), bridge_request_options();
-extern VOID bridge_refresh_panel_and_menu();
+extern VOID bridge_menu_item_pair(), bridge_refresh_nav_menu2(), bridge_request_options(), bridge_refresh_panel_and_menu();
 extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
 /* o1_scan_analysis.c */
 extern VOID scan_draw_sensor_box();
@@ -122,11 +120,10 @@ extern VOID ship_burn_fuel();
 extern BYTE ship_any_crew_injured();
 extern BYTE *ship_component_name();
 extern WORD ship_component_eff_offset();
-extern VOID ship_print_component_status(), ship_print_crew_status();
-extern VOID ship_repair_select_next(), ship_heal_select_next();
+extern VOID ship_print_component_status(), ship_print_crew_status(), ship_repair_select_next(), ship_heal_select_next();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern WORD heal_target;		/* D:5216 */
 extern BYTE (*notepad)[39];		/* D:A0C6 */
 extern WORD repair_target;		/* D:5214 */

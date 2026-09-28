@@ -121,21 +121,16 @@ VOID combat_delete_projectile(), combat_shot_extend_target(), combat_shot_advanc
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_combat.c */
 extern VOID combat_apply_hit();
-/* o1_enc.c */
-extern VOID enc_end();
-extern BYTE enc_fixed_row_orbit_match();
-/* o1_combat.c */
 extern WORD enc_alien_size();
 /* o1_enc.c */
-extern BYTE enc_move_and_detect();
+extern VOID enc_end(), enc_get_flags(), enc_print_motion_detected(), enc_create_ship(), enc_begin();
+extern BYTE enc_fixed_row_orbit_match(), enc_move_and_detect();
 extern WORD enc_ship_count(), enc_get_race();
-extern VOID enc_get_flags(), enc_print_motion_detected();
-extern VOID enc_create_ship(), enc_begin();
 /* o1_enc_view.c */
 extern VOID enc2scr();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern WORD crew_nav;		/* D:A418 */
 extern WORD enc_cur_inst;		/* D:BE9E */
 extern WORD enc_cur_type;		/* D:BE9C */

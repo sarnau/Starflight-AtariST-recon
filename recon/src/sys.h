@@ -6,11 +6,7 @@
 #define SYS_H
 #include "sf.h"
 
-/* main.c */
-extern VOID arena_reset(), over_set(), mainview_clip(), mainview_fill();
-extern VOID *arena_alloc();
-/* keyget.c */
-extern VOID Bell();
+/* functions (moved here from the declarations repeated in the C sources) */
 /* ctype.c */
 extern WORD isalpha(), isdigit(), tolower(), toupper();
 /* doprnt.c */
@@ -26,7 +22,11 @@ extern WORD Fopen(), Fread(), Fwrite();
 extern LONG Fseek();
 /* grpkill.c */
 extern VOID grpdel();
+/* keyget.c */
+extern VOID Bell();
 /* main.c */
+extern VOID arena_reset(), over_set(), mainview_clip(), mainview_fill();
+extern VOID *arena_alloc();
 extern WORD main();
 /* mem.c */
 extern BYTE grpresrv(), group_add_to_group_memory(), grpskip(), grpappf();
@@ -37,9 +37,6 @@ extern WORD atoi(), memchr();
 extern VOID memmove_src2dest(), memset();
 /* minmax.c */
 extern WORD abs(), max(), min();
-/* sysinit.c */
-extern VOID bonk(), clrscrn(), txtfgbg();
-extern WORD rand();
 /* rand2.c */
 extern VOID rand2seed();
 extern WORD rand2();
@@ -51,7 +48,8 @@ extern VOID strcat(), strcpy();
 extern WORD strlen();
 extern BYTE *strchr();
 /* sysinit.c */
-extern VOID systerm();
+extern VOID bonk(), clrscrn(), txtfgbg(), systerm();
+extern WORD rand();
 /* (assembly) */
 extern LONG _lmul(), bios(), gemdos(), xbios();
 extern VOID a4enter(), a4leave();

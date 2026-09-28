@@ -109,7 +109,7 @@ extern WORD dlgproc();
 extern WORD dlgradio();
 
 /* variables (moved here from the declarations repeated in the C sources) */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern struct dlgitem *dlgbase;
 extern WORD (*dlgtype[])();
 

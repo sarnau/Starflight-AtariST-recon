@@ -128,10 +128,6 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define TR_AMOUNT	4		/* LONG amount */
 
 /* functions (moved here from the declarations repeated in the C sources) */
-/* save_state.c */
-extern VOID bank_log_transaction();
-/* planet_sys.c */
-extern BYTE crew_fill_vacant_posts();
 /* bridge.c */
 extern VOID bridge_set_panel_kind(), ui_set_list_sel(), enc_set_alien_present(), bridge_station_captain(),
 	bridge_station_science(), bridge_station_navigator(), bridge_station_engineer(), bridge_station_comm(), bridge_station_doctor();
@@ -142,10 +138,9 @@ extern VOID panelfill(), hidecoords();
 extern WORD shipmass(), shipaccel();
 /* main.c */
 extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode();
-extern WORD timer_fires(), hour_changed();
+extern WORD timer_fires(), hour_changed(), menu_options();
 extern LONG timer_remaining();
 extern BYTE timer_poll();
-extern WORD menu_options();
 /* names.c */
 extern WORD crew_race_stat(), mineral_price(), artifact_attr();
 extern BYTE *mineral_name(), *artifact_name();
@@ -154,9 +149,11 @@ extern WORD crew_random_slot_offset();
 extern VOID crew_check_all_dead();
 /* o2_tv.c */
 extern VOID crew_draw_vitality_panel();
+/* planet_sys.c */
+extern BYTE crew_fill_vacant_posts();
 /* save_state.c */
-extern VOID save_clear_state(), save_noop_hook(), game_state_set_string(), game_state_set_long(), game_state_set_word(),
-	game_state_bit_set(), game_state_byte_add();
+extern VOID bank_log_transaction(), save_clear_state(), save_noop_hook(), game_state_set_string(), game_state_set_long(),
+	game_state_set_word(), game_state_bit_set(), game_state_byte_add();
 extern BYTE *game_state_ptr();
 extern LONG game_state_get_long();
 extern WORD game_state_bit_test();
@@ -165,7 +162,7 @@ extern WORD game_state_bit_test();
 /* names.c */
 extern BYTE *gasname[];		/* D:0D04 atmosphere / hydrosphere names */
 extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
-/* uninitialised (bssmaster) */
+/* uninitialised (globals.c) */
 extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
 extern BYTE egg_fired;		/* D:BC41 */
 extern WORD enddate;		/* D:AEC0 */

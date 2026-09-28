@@ -32,15 +32,6 @@ BYTE sndguard = 2;
 /* D:2AD3 1 bytes */
 BYTE sndseq_pad = 0;
 
-struct slot {
-	LONG when;
-	UBYTE *ptr;
-	UWORD ticks;
-	UWORD frac;
-	UBYTE vol;
-	BYTE state;
-};
-
 struct song {
 	WORD tempo;
 	BYTE vol;

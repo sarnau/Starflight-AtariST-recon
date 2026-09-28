@@ -164,4 +164,7 @@ extern WORD scalea;		/* D:9334 screen height */
 extern WORD scaleb;		/* D:9336 screen width */
 extern BYTE viewmode;		/* D:C37E  view/zoom mode */
 
+/* v limited to lo..hi (the landing view, o1_land_view.c / o1_land_d.c) */
+#define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
+
 #endif

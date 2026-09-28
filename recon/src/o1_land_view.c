@@ -19,7 +19,6 @@
 #include "sys.h"
 #include "gs.h"
 
-#define CLAMP(v, lo, hi)	((v) <= (lo) ? (lo) : ((v) >= (hi) ? (hi) : (v)))
 
 /* data moved here from the data-only modules of the relink */
 /* D:5754 2 bytes */

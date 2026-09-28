@@ -14,14 +14,6 @@
 #include "sys.h"
 #include "txt.h"
 
-struct tilehdr {
-	WORD th_rows;
-	WORD th_y;
-	WORD th_x;
-	UBYTE th_width;
-	UBYTE th_type;
-};
-
 VOID drwpat();
 
 VOID Tfill(y1, x1, y2, x2, group, tile)

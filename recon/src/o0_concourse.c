@@ -21,11 +21,8 @@
 #include "snd.h"
 #include "sys.h"
 #include "txt.h"
+#include "port.h"
 
-struct polypt {
-	BYTE	pp_x, pp_y;
-	WORD	pp_x_intercept;
-};
 extern struct {
 	WORD	n;
 	struct polypt pt[17];

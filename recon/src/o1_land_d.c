@@ -13,7 +13,6 @@
 #include "planet.h"
 #include "txt.h"
 
-#define CLAMP(x, lo, hi)	((x) <= (lo) ? (lo) : (x) >= (hi) ? (hi) : (x))
 
 extern WORD land_draw_patch();
 extern WORD land_nebula_color();

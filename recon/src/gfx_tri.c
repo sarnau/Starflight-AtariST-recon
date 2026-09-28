@@ -17,10 +17,6 @@
 #include "sys.h"
 #include "txt.h"
 
-struct pt {
-	WORD x, y;
-};
-
 
 VOID lib_order_pair();
 

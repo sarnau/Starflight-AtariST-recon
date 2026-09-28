@@ -17,14 +17,6 @@
 #include "sys.h"
 #include "txt.h"
 
-struct tilehdr {
-	WORD th_rows;
-	WORD th_y;
-	WORD th_x;
-	UBYTE th_width;
-	UBYTE th_type;
-};
-
 extern BYTE tmform[4];
 extern BYTE tmmask[256];
 extern BYTE tmplane[4][64];

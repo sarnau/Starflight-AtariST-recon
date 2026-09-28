@@ -18,4 +18,16 @@ extern VOID start_song();
 /* uninitialised (bssmaster) */
 extern BYTE vblidle;
 
+/* one of the five voice slots of the song sequencer, 14 bytes (sndseq.c); when != 0: the slot is in use */
+struct slot {
+	LONG when;
+	UBYTE *ptr;
+	UWORD ticks;
+	UWORD frac;
+	UBYTE vol;
+	BYTE state;
+};
+
+extern struct slot sndslot[];		/* the five voice slots (sndseq.c) */
+
 #endif

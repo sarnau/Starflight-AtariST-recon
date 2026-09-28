@@ -25,14 +25,6 @@
 #include "sys.h"
 #include "txt.h"
 
-struct tilehdr {
-	WORD th_rows;
-	WORD th_y;
-	WORD th_x;
-	UBYTE th_width;
-	UBYTE th_type;
-};
-
 extern BYTE pixmask[];
 WORD splitrows;
 

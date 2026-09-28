@@ -13,15 +13,13 @@
  *   C:12710  idle_tick run the idle hook with the 200 Hz count                           (lib_idle_tick)
  *   C:12722  idletim   call the hook at C3D0 (the song sequencer step) if one is installed (lib_idletim)
  *
- * Data (defined in the sequencer module): sndslot[5] (14 bytes each, first long = event pointer / busy), cursong (D:C3CC),
+ * Data (defined in the sequencer module): sndslot[5] (struct slot in snd.h; when != 0: busy), cursong (D:C3CC),
  * clickon (D:C3CE), idleptr (D:C3D0).  The "bsr.b" calls inside this module (sndterm->sndstop, sndclik->sndbusy,
  * idle_tick->idletim) show sndterm..idletim are one compilation unit.
  */
 #include "sf.h"
 #include "snd.h"
 
-struct slot { LONG size; WORD w[5]; };
-extern struct slot sndslot[];
 extern WORD cursong;
 extern BYTE clickon;
 extern LONG (*idleptr)();
@@ -34,7 +32,7 @@ VOID sndinit()
 
 	sndreset();
 	for (i = 0; i < 5; i++)
-		sndslot[i].size = 0L;
+		sndslot[i].when = 0L;
 	cursong = -1;
 	clickon = -1;
 	idleptr = 0L;
@@ -52,7 +50,7 @@ VOID sndstop()
 
 	cursong = -1;
 	for (i = 0; i < 5; i++)
-		sndslot[i].size = 0L;
+		sndslot[i].when = 0L;
 	snd_mute_all();
 }
 
@@ -62,7 +60,7 @@ BYTE sndbusy()
 	register WORD n;
 
 	for (i = n = 0; i < 5; i++)
-		if (sndslot[i].size)
+		if (sndslot[i].when)
 			n++;
 	return n;
 }

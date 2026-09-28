@@ -96,6 +96,20 @@ extern VOID unscale();
 /* tdraw.c */
 extern WORD splitrows;
 /* tlbread.c */
+/* the header of one tile in a TLB tile library (the tile drawing modules) */
+struct tilehdr {
+	WORD th_rows;
+	WORD th_y;
+	WORD th_x;
+	UBYTE th_width;
+	UBYTE th_type;
+};
+
+/* a corner of the filled triangle / quadrangle (gfx_tri.c, gfx_quad.c) */
+struct pt {
+	WORD x, y;
+};
+
 /* a TLB tile library's file header, one per group (tlbread.c) */
 struct tlbh {
 	LONG tl_magic;

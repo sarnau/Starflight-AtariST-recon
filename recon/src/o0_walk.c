@@ -27,15 +27,11 @@
 #include "gfx.h"
 #include "sys.h"
 #include "txt.h"
+#include "port.h"
 
 struct bldg {
 	BYTE	b_x1, b_y1, b_x2, b_y2;
 	BYTE	*b_name;
-};
-
-struct polypt {
-	BYTE	pp_x, pp_y;
-	WORD	pp_x_intercept;
 };
 
 struct {

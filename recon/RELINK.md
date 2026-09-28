@@ -447,6 +447,14 @@ defined in four modules, is defined once, in `gfx.h`; `menu_comm` is declared in
 at the top of every module are one block now. Verified: every module's code identical but for those two data spellings; relink
 from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
 
+**Types and macros in the headers (done).** Four structs and a macro were still defined in more than one module: `struct tilehdr`
+(six tile modules) and `struct pt` (the filled triangle / quadrangle) are in `gfx.h`, `struct polypt` (the concourse's walk
+polygons) in `port.h`, `CLAMP` (two spellings, the same expression) in `planet.h`. `struct slot` was two views of the same 14-byte
+voice slot: the sequencer's (`when`, `ptr`, `ticks`, `frac`, `vol`, `state`) and `sndidle.c`'s raw `LONG size; WORD w[5]`, which
+only ever clears and tests the first long -- that is `when`, so it is the sequencer's struct in `snd.h` now, with `sndslot`.
+Verified: every module's assembly identical; relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0
+mismatches; diagnostics unchanged.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

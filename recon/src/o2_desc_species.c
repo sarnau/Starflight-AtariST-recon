@@ -26,7 +26,7 @@ WORD w;
 {
 	struct species *s;
 	BYTE buf[400];
-	WORD xoff, yoff;
+	WORD yoff, xoff;
 	BYTE hasparts;
 
 	s = creature_species_ptr(o->ao_kind);
@@ -183,13 +183,13 @@ WORD w;
 	else if (o->ao_stamina <= 0)
 		strcat(desctext, " stunned");
 	else {
-		creature_box_to_xy(w, &xoff, &yoff);
+		creature_box_to_xy(w, &yoff, &xoff);
 		if (o->ao_flags & 1)
 			strcat(desctext, " attacking");
 		else {
 			switch (o->ao_mode) {
 			case 0:
-				if (planet_cell_is_land(o->ao_y + xoff, o->ao_x + yoff)) {
+				if (planet_cell_is_land(o->ao_y + yoff, o->ao_x + xoff)) {
 					if (s->sp_loco && *s->sp_loco)
 						strcat(desctext, s->sp_loco);
 					else

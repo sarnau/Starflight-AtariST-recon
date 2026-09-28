@@ -35,9 +35,9 @@ extern WORD tvweapon;		/* D:6140 */
 /* uninitialised (globals.c) */
 extern BYTE on_foot;		/* D:A178 */
 extern BYTE pickup_busy;		/* D:D42C */
-extern WORD shipmx;		/* D:BEA6 */
-extern WORD shipmy;		/* D:BEA8 */
-extern WORD tv_x;		/* D:BEA2 */
-extern WORD tv_y;		/* D:BEA4 */
+extern WORD shipmy;		/* D:BEA6 */
+extern WORD shipmx;		/* D:BEA8 */
+extern WORD tv_y;		/* D:BEA2 */
+extern WORD tv_x;		/* D:BEA4 */
 
 #endif

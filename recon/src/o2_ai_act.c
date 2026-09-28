@@ -15,7 +15,7 @@
  *   O2:0A188  creature_kill_if_hp_zero    O2:0A19C creature_regen_if_alive
  *   O2:0A1B8  creature_ai_set_mode        walking <-> flying / floating by the flag bits
  *   O2:0A246  creature_ai_update          one AI update of the current creature
- *   O2:0A278  creature_at_map_edge / 0A298 creature_in_active_range   (within 12 rows x 18 columns of the TV)
+ *   O2:0A278  creature_at_map_edge / 0A298 creature_in_active_range   (within 18 rows x 12 columns of the TV)
  */
 #include "sf.h"
 #include "creature.h"
@@ -51,7 +51,7 @@ VOID creature_attack_crew()
 	hurt = 0;
 	curobj->ao_flags = curobj->ao_flags | 1;
 	curobj->ao_flags = curobj->ao_flags | 0x40;
-	if (planet_cell_is_land(crc, crr))
+	if (planet_cell_is_land(crr, crc))
 		creature_set_walking();
 	rounds = creature_attack_rounds();
 	for (k = 1; k <= rounds && !(BYTE) check_abort(3); k++) {
@@ -226,7 +226,7 @@ VOID creature_ai_update()
 
 BYTE creature_at_map_edge()
 {
-	return (crc <= 2 || crc >= 0x47e);
+	return (crr <= 2 || crr >= 0x47e);
 }
 
 BYTE creature_in_active_range()
@@ -235,5 +235,5 @@ BYTE creature_in_active_range()
 		curobj->ao_flags = curobj->ao_flags | 4;
 		return 0;
 	}
-	return (abs(tvr - crr) <= 12 && abs(tvc - crc) <= 18);
+	return (abs(tvc - crc) <= 12 && abs(tvr - crr) <= 18);
 }

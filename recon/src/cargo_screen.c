@@ -62,15 +62,15 @@ BYTE v;
 	egg_prompt = v;
 }
 
-VOID artifact_black_egg_arm(x, y)
-WORD x, y;
+VOID artifact_black_egg_arm(y, x)
+WORD y, x;
 {
 	setshow(-1);
 	txtpos(cargo_top, cargo_left);
 	fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 	if (confirm_at(cargo_top + 8, AT(4), "Arm the Black Egg?")) {
 		artifact_set_egg_prompt(-1);
-		if (abs(x - 0x113) + abs(y - 0x2d0) < 10)
+		if (abs(y - 0x113) + abs(x - 0x2d0) < 10)
 			artifact_set_egg_armed(-1);
 		else
 			artifact_set_egg_armed(0);

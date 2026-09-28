@@ -269,8 +269,8 @@ WORD hy_clky;		/* D:9FC0 */
 BYTE hy_prev_neb;		/* D:9FC2 */
 BYTE hy_prev_neb_pad;		/* D:9FC3 alignment */
 UBYTE *mapptr;		/* D:9FC4 */
-WORD viewx;		/* D:9FC8 */
-WORD viewy;		/* D:9FCA */
+WORD viewy;		/* D:9FC8 */
+WORD viewx;		/* D:9FCA */
 WORD land_starfield_seed;		/* D:9FCC */
 WORD backdrop;		/* D:9FCE */
 LONG land_rot_hx;		/* D:9FD0 */
@@ -329,12 +329,12 @@ WORD prevx;		/* D:A148 */
 WORD prevy;		/* D:A14A */
 BYTE prevy_spare[2];		/* D:A14C never referenced */
 WORD nspecial;		/* D:A14E */
-WORD shotr;		/* D:A150 */
-WORD shotc;		/* D:A152 */
-WORD tvc;		/* D:A154 */
-WORD tvr;		/* D:A156 */
-WORD crr;		/* D:A158 */
-WORD crc;		/* D:A15A */
+WORD shotc;		/* D:A150 */
+WORD shotr;		/* D:A152 */
+WORD tvr;		/* D:A154 */
+WORD tvc;		/* D:A156 */
+WORD crc;		/* D:A158 */
+WORD crr;		/* D:A15A */
 WORD curacre;		/* D:A15C */
 struct acreobj *curobj;		/* D:A15E */
 struct species *cursp;		/* D:A162 */
@@ -440,10 +440,10 @@ WORD enc_cur_type;		/* D:BE9C */
 WORD enc_cur_inst;		/* D:BE9E */
 BYTE cargo_action;		/* D:BEA0 */
 BYTE cargo_action_pad;		/* D:BEA1 alignment */
-WORD tv_x;		/* D:BEA2 */
-WORD tv_y;		/* D:BEA4 */
-WORD shipmx;		/* D:BEA6 */
-WORD shipmy;		/* D:BEA8 */
+WORD tv_y;		/* D:BEA2 */
+WORD tv_x;		/* D:BEA4 */
+WORD shipmy;		/* D:BEA6 */
+WORD shipmx;		/* D:BEA8 */
 BYTE *desctext;		/* D:BEAA */
 BYTE enc_hyper;		/* D:BEAE */
 BYTE enc_hyper_pad;		/* D:BEAF alignment */

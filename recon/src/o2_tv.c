@@ -520,7 +520,7 @@ VOID tv_request_options_menu()
  *   O2:0E94  tv_update_embark_button   item 1 enabled while the TV is at the ship (tv_at_ship), else disabled   (Ghidra: tv_update_embark_button)
  *   O2:0ED2  tv_direction_command      dispatch on the TV mode: idle -> move / cruise direction; weapon -> fire at the
  *                                      mouse cell; scan / look -> describe the cell                                (tv_direction_command)
- *   O2:0FCE  tv_cargo_button           Cargo: pick up what lies on the three columns around the TV               (tv_cargo_button)
+ *   O2:0FCE  tv_cargo_button           Cargo: pick up what lies on the 3 x 3 cells around the TV               (tv_cargo_button)
  */
 VOID tv_cruise_clear_direction(), tv_ui_hide_action_buttons(), tv_ui_disable_cruise_pickup();
 VOID tv_fire_weapon_beam(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell();
@@ -539,7 +539,7 @@ VOID tv_update_embark_button()
 VOID tv_direction_command(cmd, arg)
 WORD cmd, arg;
 {
-	WORD x, y;
+	WORD y, x;
 
 	tw_reset_line_count();
 	switch (tvmode) {
@@ -561,17 +561,17 @@ WORD cmd, arg;
 		}
 		break;
 	case 1:
-		moupos(&x, &y);
+		moupos(&y, &x);
 		tvshot = -1;
-		tv_fire_weapon_beam(tvweapon == 2, x, y);
+		tv_fire_weapon_beam(tvweapon == 2, y, x);
 		break;
 	case 3:
-		moupos(&x, &y);
-		tv_look_scan_at_cell(-1, x, y);
+		moupos(&y, &x);
+		tv_look_scan_at_cell(-1, y, x);
 		break;
 	case 2:
-		moupos(&x, &y);
-		tv_look_scan_at_cell(0, x, y);
+		moupos(&y, &x);
+		tv_look_scan_at_cell(0, y, x);
 		break;
 	}
 }
@@ -808,7 +808,7 @@ WORD n;
 
 WORD tv_idle_callback()
 {
-	WORD x, y;
+	WORD y, x;
 
 	tw_reset_line_count();
 	do {
@@ -850,11 +850,11 @@ WORD tv_idle_callback()
 					tvatship = 0;
 				}
 			}
-		} else if (tvrepeat && (BYTE) moubutn() && !mouclik(&x, &y)) {
-			x = dlghit();
-			if (x >= 5 && x <= 12)
-				tvdir = x;
-			else if (x == 13)
+		} else if (tvrepeat && (BYTE) moubutn() && !mouclik(&y, &x)) {
+			y = dlghit();
+			if (y >= 5 && y <= 12)
+				tvdir = y;
+			else if (y == 13)
 				tvdir = -1;
 			if (tvdir >= 0) {
 				tv_move_step(tvdir + 252);

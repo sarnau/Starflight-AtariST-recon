@@ -1205,10 +1205,10 @@ VOID cargo_xfer_to_ship_hold()
 VOID cargo_xfer_drop_surface()
 {
 	BYTE type, item;
-	WORD vol, value, shape, x, y, box;
+	WORD vol, value, shape, y, x, box;
 
-	tv_get_pos(&x, &y);
-	creature_box_from_xy(x, y, &box);
+	tv_get_pos(&y, &x);
+	creature_box_from_xy(y, x, &box);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	vol = cargo_cur_volume();
@@ -1221,7 +1221,7 @@ VOID cargo_xfer_drop_surface()
 		shape = cargo_cur_shape();
 		value = cargo_cur_value();
 		cargo_move_record(INV_TV, INV_GROUND, type, item);
-		planet_add_object(box, x, y, type, item, vol, value);
+		planet_add_object(box, y, x, type, item, vol, value);
 		return;
 	case OBJ_MINERAL:
 		vol = cargo_prompt_volume(-1, -1);
@@ -1235,17 +1235,17 @@ VOID cargo_xfer_drop_surface()
 	}
 	cargo_select(INV_GROUND);
 	cargo_add(type, item, vol);
-	planet_add_object(box, x, y, type, item, vol, 0);
+	planet_add_object(box, y, x, type, item, vol, 0);
 }
 
 WORD cargo_xfer_take_surface()
 {
 	BYTE type, item;
-	WORD vol, x, y, box;
+	WORD vol, y, x, box;
 	BYTE *rec;
 
-	tv_get_pos(&x, &y);
-	creature_box_from_xy(x, y, &box);
+	tv_get_pos(&y, &x);
+	creature_box_from_xy(y, x, &box);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	vol = cargo_cur_volume();
@@ -1270,7 +1270,7 @@ WORD cargo_xfer_take_surface()
 			return 0;
 		}
 		cargo_move_record(INV_GROUND, INV_TV, OBJ_SPECIMEN, item);
-		planet_del_object(box, x, y, type, item, vol);
+		planet_del_object(box, y, x, type, item, vol);
 		return 0;
 	case OBJ_MINERAL:
 		if (vol > cargo_free_tv()) {
@@ -1297,7 +1297,7 @@ WORD cargo_xfer_take_surface()
 		}
 		cargo_remove_cur();
 	}
-	planet_del_object(box, x, y, type, item, vol);
+	planet_del_object(box, y, x, type, item, vol);
 	cargo_select(INV_TV);
 	cargo_add(type, item, type == OBJ_MESSAGE ? game_time : vol);
 	return vol;

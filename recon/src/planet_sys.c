@@ -22,45 +22,45 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x72AE..0x7366 (184 bytes, six functions).  Starflight game code.
  *
- *   C:072AE  tv_get_pos      (&x, &y) = D:BEA2, D:BEA4                                             (Ghidra: tv_get_pos)
- *   C:072C6  tv_get_pos2     (&x, &y) = D:BEA6, D:BEA8: the second position                        (tv_get_pos2)
- *   C:072DE  tv_set_pos2     (x, y)                                                                (tv_set_pos2)
- *   C:072F2  tv_set_pos      (x, y) clamped to 0..0x47f (the map is 0x480 units); x is then moved by one
- *                            depending on whether pos2.x is 0x480                                  (tv_set_pos)
+ *   C:072AE  tv_get_pos      (&y, &x) = D:BEA2, D:BEA4                                             (Ghidra: tv_get_pos)
+ *   C:072C6  tv_get_pos2     (&y, &x) = D:BEA6, D:BEA8: the ship's position                           (tv_get_pos2)
+ *   C:072DE  tv_set_pos2     (y, x)                                                                (tv_set_pos2)
+ *   C:072F2  tv_set_pos      (y, x) clamped to 0..1151 (the map is 1152 units); y is then moved by one
+ *                            depending on whether the ship's y is 1152                                 (tv_set_pos)
  *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 0x320 - 4 * galaxy y)
  */
 extern WORD flare_date;	/* D:92D0 */
 
-VOID tv_get_pos(px, py)
-WORD *px, *py;
+VOID tv_get_pos(py, px)
+WORD *py, *px;
 {
-	*px = tv_x;
 	*py = tv_y;
+	*px = tv_x;
 }
 
-VOID tv_get_pos2(px, py)
-WORD *px, *py;
+VOID tv_get_pos2(py, px)
+WORD *py, *px;
 {
-	*px = shipmx;
 	*py = shipmy;
+	*px = shipmx;
 }
 
-VOID tv_set_pos2(x, y)
-WORD x, y;
+VOID tv_set_pos2(y, x)
+WORD y, x;
 {
-	shipmx = x;
 	shipmy = y;
+	shipmx = x;
 }
 
-VOID tv_set_pos(x, y)
-WORD x, y;
+VOID tv_set_pos(y, x)
+WORD y, x;
 {
-	tv_y = y <= 0 ? 0 : (y >= 0x47f ? 0x47f : y);
 	tv_x = x <= 0 ? 0 : (x >= 0x47f ? 0x47f : x);
-	if (shipmx != 0x480)
-		tv_x++;
+	tv_y = y <= 0 ? 0 : (y >= 0x47f ? 0x47f : y);
+	if (shipmy != 0x480)
+		tv_y++;
 	else
-		tv_x--;
+		tv_y--;
 }
 
 VOID sys_set_flare_date(v)

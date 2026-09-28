@@ -716,6 +716,20 @@ Endurium was placed. Left for later: the surface map's axes (tv_x / tvc / crc ..
 names say x). 65 names in 28 files, the file headers with them; every module's assembly identical (renamed functions with
 `--as`, the swaps through temporary names); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The surface map's axes (done).** A planet-surface position is (latitude, longitude): the latitude does not wrap (equator
+576) and is the screen row, the longitude wraps at 1152 and is the column -- as `ao_x` / `ao_y` (the acre's column / row, drawn
+at XPOS / YPOS) and the generator's `terrainat(py, px)` always had it. Much of the O2 and landing code had the two the other way
+round: the globals `tv_x` / `tv_y`, `shipmx` / `shipmy`, `viewx` / `viewy`, `box_x` / `box_y` and the creature AI's `crc` /
+`crr`, `tvc` / `tvr`, `shotc` / `shotr` (the letter c on the row); and in 98 functions (`o2_terrain.c` nearly whole, the
+creature movement, the population of an acre, the box helpers, the position accessors, the landing zoom, the cargo transfer
+on the surface) x named the row, with it `w` / `h` (a view cell's `cellsize[0]` is its height), `pw` / `ph`, the block
+borders' `l` / `r` / `u` / `d`. Each function was classified from what its coordinates feed (`fillrec` / `prntat` / `Tdraw` /
+`scalexy` take the row first, `terrainat` the latitude, the longitude is the one that wraps), and the names swapped only
+where they were wrong (1500 identifiers; the functions already right -- `planet_draw_objects`, `planet_dir_vector`, the
+cache -- untouched). `planet_load_horizontal` / `_vertical` were exchanged too (a latitude move loads a new row of blocks);
+the edge and contour names were right. Every module's assembly identical (the swapped globals and functions through
+temporary `--as` names); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

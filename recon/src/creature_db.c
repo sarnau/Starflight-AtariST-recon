@@ -7,7 +7,7 @@
  *
  * Arena layout (offsets from the base, D:92D2):  class table 6 x 28 bytes; class aux 6 x 12 (+0xA8); species 79 x 182 (+0xF0);
  * area D:BEAA (+0x3A1A, 500 bytes, unused here); box bitmap 288 bits = 36 bytes; box index 289 words (start record of each
- * box, index[288] = number of records); records.  The map is 12 x 24 boxes (96 x 48 map units); box = x/96*24 + y/48.
+ * box, index[288] = number of records); records.  The map is 12 x 24 boxes (96 x 48 map units); box = y/96*24 + x/48 (row = latitude, column = longitude).
  *
  *   C:07DB8/07DC6 creature_db_get_ready / set_ready    the "allocated" flag D:105E
  *   C:07DD4  creature_db_init      allocate the arena (mem_arena_alloc), clear it in chunks of 0x7D00   (Ghidra: creature_db_init)
@@ -125,10 +125,10 @@ WORD n;
 WORD creature_box_pick_victim(cur)
 WORD cur;
 {
-	WORD i, ibx, iby, cx, cy, dy, dx, score, best, res, px, py, box;
+	WORD i, ibx, iby, cx, cy, dy, dx, score, best, res, py, px, box;
 
-	tv_get_pos2(&px, &py);
-	creature_box_from_xy(px, py, &box);
+	tv_get_pos2(&py, &px);
+	creature_box_from_xy(py, px, &box);
 	cy = cur / 24;
 	cx = cur % 24;
 	best = 0;
@@ -184,9 +184,9 @@ VOID creature_box_purge(box)
 WORD box;
 {
 	UBYTE *p;
-	WORD x, y, n;
+	WORD y, x, n;
 
-	tv_get_pos(&x, &y);
+	tv_get_pos(&y, &x);
 	n = 0;
 	do {
 		for (p = (UBYTE *) creature_box_first(box); creature_box_more(p); p = (UBYTE *) creature_record_next(p)) {
@@ -300,22 +300,22 @@ register UBYTE *p;
 	return (struct acreobj *) (p + 6);
 }
 
-WORD creature_box_from_xy(x, y, pbox)
-WORD x, y;
+WORD creature_box_from_xy(y, x, pbox)
+WORD y, x;
 WORD *pbox;
 {
-	*pbox = x / 96 * 24 + y / 48;
+	*pbox = y / 96 * 24 + x / 48;
 	if (*pbox < 0 || *pbox > 288)
 		return 0;
 	return -1;
 }
 
-VOID creature_box_to_xy(idx, px, py)
+VOID creature_box_to_xy(idx, py, px)
 WORD idx;
-WORD *px, *py;
+WORD *py, *px;
 {
-	*px = idx / 24 * 96;
-	*py = idx % 24 * 48;
+	*py = idx / 24 * 96;
+	*px = idx % 24 * 48;
 }
 
 struct species *creature_species_ptr(i)
@@ -340,11 +340,11 @@ VOID creature_box_dump(box)
 WORD box;
 {
 	UBYTE *p;
-	WORD x, y;
+	WORD y, x;
 
-	creature_box_to_xy(box, &x, &y);
+	creature_box_to_xy(box, &y, &x);
 	tw_reset_line_count();
-	tw_printf("\t\tBox %d (%d,%d)\tContains: %d chunks\n", box, x, y, box_index[box + 1] - box_index[box]);
+	tw_printf("\t\tBox %d (%d,%d)\tContains: %d chunks\n", box, y, x, box_index[box + 1] - box_index[box]);
 	for (p = (UBYTE *) creature_box_first(box); creature_box_more(p); p = (UBYTE *) creature_record_next(p)) {
 		tw_printf("Class:  %d\t\tSpecies: %d\n", p[0], p[1]);
 		tw_printf("Y: %d\tX: %d\n", p[3], p[2]);

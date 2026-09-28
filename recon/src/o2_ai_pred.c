@@ -3,7 +3,7 @@
  *
  * Original: O02.OVL (hunk 5) code offsets 0x8F8A..0x965C (1746 bytes, 51 functions, three inline strings).
  * The current creature is described by curobj (D:A15E, its acre object) and cursp (D:A162, its species record), its cell
- * by crr / crc (D:A158 / D:A15A), the terrain vehicle by tvr / tvc (D:A156 / D:A154), the last shot target by shotr / shotc
+ * by crc / crr (D:A158 / D:A15A), the terrain vehicle by tvc / tvr (D:A156 / D:A154), the last shot target by shotc / shotr
  * (D:A150 / D:A152); tvshot_ai (D:80E2) says a shot was fired this turn, tvlaser (D:80E3) that it was the laser (else stunner).
  * Species niche bytes are read unsigned here (moveq #0 / move.b), hence the casts.
  *
@@ -41,11 +41,11 @@ VOID tv_shot_fired_clear()
 	tvshot_ai = 0;
 }
 
-VOID tv_set_target_cell(c, r)
-WORD c, r;
+VOID tv_set_target_cell(r, c)
+WORD r, c;
 {
-	shotr = r;
 	shotc = c;
+	shotr = r;
 }
 
 VOID tv_set_shot_flags(w)
@@ -71,19 +71,19 @@ VOID creature_obj_clear_moved()
 VOID creature_set_flying()
 {
 	curobj->ao_mode = MOVE_FLY;
-	planet_redraw_cell_at(crc, crr);
+	planet_redraw_cell_at(crr, crc);
 }
 
 VOID creature_set_floating()
 {
 	curobj->ao_mode = MOVE_FLOAT;
-	planet_redraw_cell_at(crc, crr);
+	planet_redraw_cell_at(crr, crc);
 }
 
 VOID creature_set_walking()
 {
 	curobj->ao_mode = MOVE_WALK;
-	planet_redraw_cell_at(crc, crr);
+	planet_redraw_cell_at(crr, crc);
 }
 
 VOID creature_kill()
@@ -93,7 +93,7 @@ VOID creature_kill()
 	curobj->ao_stamina = 0;
 	curobj->ao_mode = MOVE_WALK;
 	tw_printf("You have killed the creature.\n");
-	planet_redraw_cell_at(crc, crr);
+	planet_redraw_cell_at(crr, crc);
 }
 
 BYTE creature_obj_walks()
@@ -103,7 +103,7 @@ BYTE creature_obj_walks()
 
 BYTE creature_within3_of_tv()
 {
-	return (abs(tvr - crr) < 3 && abs(tvc - crc) < 3);
+	return (abs(tvc - crc) < 3 && abs(tvr - crr) < 3);
 }
 
 BYTE tv_shot_is_laser()
@@ -159,7 +159,7 @@ BYTE creature_roll_10pct()
 
 BYTE creature_hit_by_laser()
 {
-	if (tv_shot_is_laser() && crr == shotr && crc == shotc && tvlaser) {
+	if (tv_shot_is_laser() && crc == shotc && crr == shotr && tvlaser) {
 		curobj->ao_flags = curobj->ao_flags | 0x20;
 		return -1;
 	}
@@ -179,7 +179,7 @@ BYTE creature_roll_10pct_b()
 
 BYTE creature_hit_by_stunner()
 {
-	if (tv_shot_is_stunner() && crr == shotr && crc == shotc && !tvlaser) {
+	if (tv_shot_is_stunner() && crc == shotc && crr == shotr && !tvlaser) {
 		curobj->ao_flags = curobj->ao_flags | 0x20;
 		return -1;
 	}
@@ -193,19 +193,19 @@ BYTE creature_species_speed()
 
 BYTE creature_near_shot()
 {
-	return (abs(shotr - crr) < 2 && abs(shotc - crc) < 2);
+	return (abs(shotc - crc) < 2 && abs(shotr - crr) < 2);
 }
 
 BYTE creature_adjacent_to_tv()
 {
-	return (abs(tvr - crr) < 2 && abs(tvc - crc) < 2);
+	return (abs(tvc - crc) < 2 && abs(tvr - crr) < 2);
 }
 
 BYTE creature_near_tv()
 {
 	if (creature_obj_walks())
-		return (abs(tvr - crr) <= 5 && abs(tvc - crc) <= 5);
-	return (abs(tvr - crr) <= 8 && abs(tvc - crc) <= 8);
+		return (abs(tvc - crc) <= 5 && abs(tvr - crr) <= 5);
+	return (abs(tvc - crc) <= 8 && abs(tvr - crr) <= 8);
 }
 
 BYTE creature_notices_tv()

@@ -170,22 +170,22 @@ struct species *s;
 	o->ao_stamina = s->sp_stamina;
 }
 
-VOID creature_spawn_instance(i, acre, xoff, yoff)
-WORD i, acre, xoff, yoff;
+VOID creature_spawn_instance(i, acre, yoff, xoff)
+WORD i, acre, yoff, xoff;
 {
 	struct acreobj *o;
 	struct species *s;
-	WORD y, x;
+	WORD x, y;
 
 	setshow(-1);
-	y = rand2(0x30);
-	x = rand2(0x60);
-	if (planet_cell_is_midland(x + xoff, y + yoff)) {
+	x = rand2(0x30);
+	y = rand2(0x60);
+	if (planet_cell_is_midland(y + yoff, x + xoff)) {
 		o = creature_record_alloc(acre, -1);
 		o->ao_type = OBJ_CREATURE;
 		o->ao_kind = i;
-		o->ao_x = y;
-		o->ao_y = x;
+		o->ao_x = x;
+		o->ao_y = y;
 		s = creature_species_ptr(i);
 		creature_obj_init(o, s);
 		ncreatures++;
@@ -198,11 +198,11 @@ WORD acre;
 	WORD zone, j, i, cnt;
 	struct species *s, *base;
 	struct zlife *life;
-	WORD xoff, yoff, n;
+	WORD yoff, xoff, n;
 
 	zone = planet_lat_zone();
 	life = creature_zone_ptr(zone);
-	creature_box_to_xy(acre, &xoff, &yoff);
+	creature_box_to_xy(acre, &yoff, &xoff);
 	for (i = 0; i < curplanet->pl_nspecies; i++) {
 		s = creature_species_ptr(i);
 		if (s->sp_zone == zone) {
@@ -212,7 +212,7 @@ WORD acre;
 				base = creature_base_species(i);
 				creature_species_instantiate(i, s, base);
 				for (j = 1; j <= cnt; j++)
-					creature_spawn_instance(i, acre, xoff, yoff);
+					creature_spawn_instance(i, acre, yoff, xoff);
 			}
 		}
 	}

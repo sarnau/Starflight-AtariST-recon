@@ -133,8 +133,8 @@ extern WORD eco_producer_groups;
 extern WORD eco_producer_niches;
 extern WORD nspecies;
 /* uninitialised (globals.c) */
-extern WORD crc;
 extern WORD crr;
+extern WORD crc;
 extern WORD curacre;		/* D:A15C */
 extern struct acreobj *curobj;		/* D:A15E */
 extern struct species *cursp;		/* D:A162 */
@@ -145,9 +145,9 @@ extern WORD nbacre3;
 extern WORD nbtodo1;
 extern WORD nbtodo2;
 extern WORD nbtodo3;
-extern WORD shotc;
 extern WORD shotr;
-extern WORD tvc;
+extern WORD shotc;
 extern WORD tvr;
+extern WORD tvc;
 
 #endif

@@ -8,7 +8,7 @@
  *   O1:0DADC  leavesurf  Leaving planet surface... / Leaving atmosphere...: the take-off animations         (land_leave_surface)
  *   O1:0DBD8  orbitdraw  draw the planet globe (with sky bands) at the ship position                        (orbit_draw_planet)
  *
- * The ship position comes from tv_get_pos(&x, &y); the terrain byte under it (map D:9FC4, 48 rows of 0x30) selects the
+ * The ship position comes from tv_get_pos(&y, &x); the terrain byte under it (map D:9FC4, 24 rows of 48) selects the
  * backdrop colour D:9FCE (a value >= 20 has 20 taken off).
  */
 #include "sf.h"
@@ -28,7 +28,7 @@ extern BYTE land_check();
 WORD landsurf(manual)
 BYTE manual;
 {
-	WORD x, y;
+	WORD y, x;
 	BYTE nofuel, bad;
 
 	if (!land_check(&nofuel, &bad))
@@ -37,13 +37,13 @@ BYTE manual;
 	tw_printf("Landing on Planet...\n");
 	timrd();
 	if (!manual) {
-		tv_get_pos(&x, &y);
-		backdrop = *(mapptr + x / 0x30 * 0x30 + y / 0x18);
+		tv_get_pos(&y, &x);
+		backdrop = *(mapptr + y / 0x30 * 0x30 + x / 0x18);
 		if (backdrop >= 20)
 			backdrop -= 20;
 		tw_printf("Autopilot engaged. Descending...\n");
 		scrcopy();
-		zoomin(x, y);
+		zoomin(y, x);
 		tw_reset_line_count();
 		tw_printf("Entering atmosphere.\n");
 		tw_printf("Locking in topography net.\n");
@@ -51,7 +51,7 @@ BYTE manual;
 	if (nofuel)
 		tw_printf("Out of fuel!  Crash imminent!\n");
 	if (!manual)
-		descend(x, y);
+		descend(y, x);
 	abort_enable(-1);
 	if (nofuel || bad) {
 		land_crash_message(nofuel ? 1 : 2);
@@ -62,7 +62,7 @@ BYTE manual;
 
 VOID leavesurf()
 {
-	WORD x, y;
+	WORD y, x;
 
 	abort_enable(0);
 	scrcopy();
@@ -70,20 +70,20 @@ VOID leavesurf()
 	land_draw_latlong();
 	scrflip();
 	setshow(-1);
-	tv_get_pos(&x, &y);
-	backdrop = *(mapptr + x / 0x30 * 0x30 + y / 0x18);
+	tv_get_pos(&y, &x);
+	backdrop = *(mapptr + y / 0x30 * 0x30 + x / 0x18);
 	if (backdrop >= 20)
 		backdrop -= 20;
 	tw_clear();
 	tw_printf("Leaving planet surface...\n");
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	tw_reset_line_count();
-	ascend(x, y);
+	ascend(y, x);
 	if (curplanet->pl_atmos) {
 		tw_printf("Leaving atmosphere...\n");
 		tw_reset_line_count();
 	}
-	zoomout(x, y);
+	zoomout(y, x);
 	abort_enable(-1);
 }
 
@@ -91,18 +91,18 @@ VOID orbitdraw(show)
 BYTE show;
 {
 	BYTE grid[121];
-	WORD lat, lo, hi, x, y;
+	WORD lat, lo, hi, y, x;
 
 	if (show) {
 		scrcopy();
 		setshow(0);
 	}
-	tv_get_pos(&x, &y);
-	backdrop = *(mapptr + x / 0x30 * 0x30 + y / 0x18);
+	tv_get_pos(&y, &x);
+	backdrop = *(mapptr + y / 0x30 * 0x30 + x / 0x18);
 	if (backdrop >= 20)
 		backdrop -= 20;
 	skyband();
-	altrange(x, y, grid, &lo, &hi);
+	altrange(y, x, grid, &lo, &hi);
 	lat = 0x69;
 	globedraw(8, lat, 0x384L, 4, grid, lo, hi);
 	if (show) {

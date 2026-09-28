@@ -54,13 +54,13 @@ WORD y, x;
 	WORD cx;
 	WORD cy;
 	BYTE oldshow;
-	WORD bx;
 	WORD by;
+	WORD bx;
 
 	tw_reset_line_count();
 	oldshow = scrback();
 	setshow(-1);
-	tv_get_view_origin_px(&bx, &by);
+	tv_get_view_origin_px(&by, &bx);
 	cx = x;
 	cy = y;
 	if (!planet_pixel_to_map_cell(&cy, &cx))
@@ -74,13 +74,13 @@ WORD y, x;
 		scrcopy();
 		sndfrq(0, 0xc90, 0x7f);
 		if (!stun) {
-			drwline(bx, by, y, x, CLR_ORANGE);
+			drwline(by, bx, y, x, CLR_ORANGE);
 			kbtime(1);
-			drwline(bx, by, y, x, CLR_RED);
+			drwline(by, bx, y, x, CLR_RED);
 		} else {
-			drwline(bx, by, y, x, CLR_YELLOW);
+			drwline(by, bx, y, x, CLR_YELLOW);
 			kbtime(1);
-			drwline(bx, by, y, x, CLR_LTGREEN);
+			drwline(by, bx, y, x, CLR_LTGREEN);
 		}
 		kbtime(1);
 		snd_mute_all();

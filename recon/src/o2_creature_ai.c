@@ -2,7 +2,7 @@
  * o2_creature_ai.c - the vehicle (TV) hunts creatures: shot resolution and the AI tick of the neighbourhood.
  *
  * Original: O02.OVL code, O2:0xA688..0xA886 (510 bytes, two functions).  Data names:
- * tvc/tvr the TV position, curacre / curobj / cursp / crr / crc the creature being handled,
+ * tvr/tvc the TV position, curacre / curobj / cursp / crc / crr the creature being handled,
  * nbacre1..3 / nbtodo1..3 the neighbouring acres and their validity.
  *
  *   O2:0A688  tv_resolve_shot_at_target   for the creatures at the shot's acre load their species and apply the weapon effects
@@ -21,19 +21,19 @@ extern VOID creature_apply_weapon_effects(), creature_ai_update();
 VOID tv_resolve_shot_at_target()
 {
 	struct acreobj *p;
-	WORD ro;
 	WORD co;
+	WORD ro;
 	WORD acre;
 
-	tv_get_pos(&tvc, &tvr);
-	if ((BYTE) creature_box_from_xy(shotc, shotr, &acre)) {
-		creature_box_to_xy(acre, &co, &ro);
+	tv_get_pos(&tvr, &tvc);
+	if ((BYTE) creature_box_from_xy(shotr, shotc, &acre)) {
+		creature_box_to_xy(acre, &ro, &co);
 		for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
 			if (p->ao_type == OBJ_CREATURE) {
 				curobj = p;
 				cursp = creature_species_ptr(curobj->ao_kind);
-				crr = curobj->ao_x + ro;
-				crc = curobj->ao_y + co;
+				crc = curobj->ao_x + co;
+				crr = curobj->ao_y + ro;
 				if (creature_near_shot() && creature_has_hp())
 					creature_apply_weapon_effects();
 			}
@@ -44,19 +44,19 @@ VOID tv_resolve_shot_at_target()
 WORD creature_ai_tick_neighbourhood()
 {
 	register struct acreobj *p;
-	WORD ro;
 	WORD co;
+	WORD ro;
 
-	tv_get_pos(&tvc, &tvr);
+	tv_get_pos(&tvr, &tvc);
 	if (nbtodo1 > 0 || nbtodo2 > 0 || nbtodo3 > 0) {
 		if (curacre >= 0 && curacre <= 0x120) {
-			creature_box_to_xy(curacre, &co, &ro);
+			creature_box_to_xy(curacre, &ro, &co);
 			for (p = creature_box_first(curacre); creature_box_more(p); p = creature_record_next(p)) {
 				if (p->ao_type == OBJ_CREATURE) {
 					curobj = p;
 					cursp = creature_species_ptr(curobj->ao_kind);
-					crr = curobj->ao_x + ro;
-					crc = curobj->ao_y + co;
+					crc = curobj->ao_x + co;
+					crr = curobj->ao_y + ro;
 					if (creature_in_active_range() && creature_has_hp() && rand(4))
 						creature_ai_update();
 				}

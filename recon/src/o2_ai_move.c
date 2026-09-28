@@ -2,8 +2,9 @@
  * o2_ai_move.c - creature movement: choosing a step, moving the object, fleeing / approaching / wandering, damage and regen.
  *
  * Original: O02.OVL (hunk 5) code offsets 0x965C..0x9C96 (1594 bytes, 12 functions).  No strings.
- * Cells are (column, row); the creature's cell is (crc, crr), the TV's (tvc, tvr), the shot target (shotc, shotr).
- * planet_dir_vector(row, col, trow, tcol, &drow, &dcol) (an entry of this overlay) gives the step vector towards a cell.
+ * Map cells are (row, column) = (latitude, longitude): the creature's cell is (crr, crc), the TV's (tvr, tvc), the shot
+ * target (shotr, shotc); the column wraps at 1152.  planet_dir_vector(col, row, tcol, trow, &dcol, &drow) (an entry of this
+ * overlay) gives the step vector towards a cell.
  *
  *   O2:0965C  creature_pick_step        adjust the step (*pdc, *pdr) so it ends on land, with random detours
  *   O2:097F2  creature_move_to          move the current creature's object inside its acre; redraw old and new cell
@@ -24,27 +25,27 @@
 
 VOID creature_obj_set_moved();
 
-VOID creature_pick_step(x, y, pa, pb)
-WORD x, y;
+VOID creature_pick_step(y, x, pa, pb)
+WORD y, x;
 WORD *pa, *pb;
 {
 	WORD d1, d2;
 
 	if (*pa == 0) {
-		if (planet_cell_is_land(x + 1, y)) {
+		if (planet_cell_is_land(y + 1, x)) {
 			*pa = 1;
 			*pb = 0;
-		} else if (planet_cell_is_land(x - 1, y)) {
+		} else if (planet_cell_is_land(y - 1, x)) {
 			*pa = -1;
 			*pb = 0;
 		} else {
 			do {
 				d1 = rand(3) - 1;
 				d2 = rand(3) - 1;
-			} while (!planet_cell_is_land(x + d1, y + d2));
+			} while (!planet_cell_is_land(y + d1, x + d2));
 		}
 	} else if (*pb == 0) {
-		if (planet_cell_is_land(x, y + 1)) {
+		if (planet_cell_is_land(y, x + 1)) {
 			*pa = 0;
 			*pb = 1;
 		} else {
@@ -52,70 +53,70 @@ WORD *pa, *pb;
 			*pb = -1;
 		}
 	} else {
-		if (planet_cell_is_land(x + *pa, y)) {
-			if (planet_cell_is_land(x, y + *pb)) {
+		if (planet_cell_is_land(y + *pa, x)) {
+			if (planet_cell_is_land(y, x + *pb)) {
 				if (rand(2))
 					*pb = 0;
 				else
 					*pa = 0;
 			} else
 				*pb = 0;
-		} else if (planet_cell_is_land(x, y + *pb))
+		} else if (planet_cell_is_land(y, x + *pb))
 			*pa = 0;
 		else {
 			do {
 				d1 = rand(3) - 1;
 				d2 = rand(3) - 1;
-			} while (!planet_cell_is_land(x + d1, y + d2));
+			} while (!planet_cell_is_land(y + d1, x + d2));
 		}
 	}
 }
 
-VOID creature_move_to(x, y)
-WORD x, y;
+VOID creature_move_to(y, x)
+WORD y, x;
 {
 	WORD acre;
 	BYTE unused[12];
 
-	if (!(BYTE) creature_box_from_xy(x, y, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &acre))
 		return;
 	if (acre != curacre)
 		return;
-	curobj->ao_x = y % 0x30;
-	curobj->ao_y = x % 0x60;
-	planet_redraw_cell_at(crc, crr);
-	crr = y;
+	curobj->ao_x = x % 0x30;
+	curobj->ao_y = y % 0x60;
+	planet_redraw_cell_at(crr, crc);
 	crc = x;
-	planet_redraw_cell_at(crc, crr);
+	crr = y;
+	planet_redraw_cell_at(crr, crc);
 }
 
 VOID creature_step(dir, tgt)
 BYTE dir, tgt;
 {
-	WORD dr, dc, r, c;
+	WORD dc, dr, c, r;
 
 	if (tgt)
-		planet_dir_vector(crr, crc, shotr, shotc, &dr, &dc);
+		planet_dir_vector(crc, crr, shotc, shotr, &dc, &dr);
 	else
-		planet_dir_vector(crr, crc, tvr, tvc, &dr, &dc);
+		planet_dir_vector(crc, crr, tvc, tvr, &dc, &dr);
 	if (!dir) {
-		dr *= -1;
 		dc *= -1;
+		dr *= -1;
 	}
-	if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_walks())
-		creature_pick_step(crc, crr, &dc, &dr);
-	r = crr + dr;
+	if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
+		creature_pick_step(crr, crc, &dr, &dc);
 	c = crc + dc;
-	if (r >= 0x480)
-		r -= 0x480;
-	else if (r < 0)
-		r += 0x480;
-	creature_move_to(c, r);
+	r = crr + dr;
+	if (c >= 0x480)
+		c -= 0x480;
+	else if (c < 0)
+		c += 0x480;
+	creature_move_to(r, c);
 }
 
 VOID creature_approach_step()
 {
-	if (planet_cell_is_land(crc, crr) || !creature_obj_walks()) {
+	if (planet_cell_is_land(crr, crc) || !creature_obj_walks()) {
 		curobj->ao_flags = curobj->ao_flags & 0xfe;
 		creature_step(-1, 0);
 		if (curobj->ao_mode == MOVE_FLY && !creature_adjacent_to_tv())
@@ -128,7 +129,7 @@ VOID creature_approach_step()
 VOID creature_flee_step(v)
 BYTE v;
 {
-	if (planet_cell_is_land(crc, crr) || !creature_obj_walks()) {
+	if (planet_cell_is_land(crr, crc) || !creature_obj_walks()) {
 		creature_step(0, v);
 		if (curobj->ao_mode == MOVE_FLY)
 			creature_step(0, v);
@@ -139,23 +140,23 @@ BYTE v;
 
 VOID creature_wander_step()
 {
-	WORD dr, dc, r, c;
+	WORD dc, dr, c, r;
 
 	curobj->ao_flags = (curobj->ao_flags | 2) & 0xfe;
-	if (planet_cell_is_land(crc, crr) || !creature_obj_walks()) {
+	if (planet_cell_is_land(crr, crc) || !creature_obj_walks()) {
 		do {
-			dc = rand(3) - 1;
 			dr = rand(3) - 1;
-		} while (dc == 0 && dr == 0);
-		if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crc + dc, crr + dr) && creature_obj_walks())
-			creature_pick_step(crc, crr, &dc, &dr);
-		r = crr + dr;
+			dc = rand(3) - 1;
+		} while (dr == 0 && dc == 0);
+		if (cursp->sp_intelligence >= 0x2e && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
+			creature_pick_step(crr, crc, &dr, &dc);
 		c = crc + dc;
-		creature_move_to(c, r);
+		r = crr + dr;
+		creature_move_to(r, c);
 		if (curobj->ao_mode == MOVE_FLY && rand(100) < 70) {
-			r += dr;
 			c += dc;
-			creature_move_to(c, r);
+			r += dr;
+			creature_move_to(r, c);
 		}
 		creature_obj_set_moved();
 	} else

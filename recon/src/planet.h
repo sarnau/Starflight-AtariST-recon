@@ -2,14 +2,11 @@
  * planet.h - the star, planet and acre-object records, and the planet log (resident planet generator, O1 scan / landing /
  * hyperspace, O2 surface, creatures and weather).  Layouts are recovered from the offsets the code uses.
  *
- * Merged from the views of six workers who each reconstructed the records they needed: w9 (w9_planet.h), w12 (the planet
- * generator, w12_planet.h, notes/w12.md), w14 (sensor scan, colonization: w14_planet.h, notes/w14.md), w16 (hyperspace, the
- * star table), w18 (planet surface: w18_o2.h), w19 / w20 (creatures, ecology: struct oplan / ostar / wplanet / wstar / aobj).
- * Lined up by offset they agree; where they named a byte differently, the name follows the strongest evidence (the scan
- * prints +1A / +1B through the atmosphere / hydrosphere name tables, the game's own error text calls an acre object's +2 "X")
- * and the comment keeps the other readings.
+ * Where the code reads a byte through a name table, the field is named after what the table prints (the scan prints +1A /
+ * +1B through the atmosphere / hydrosphere names, +13 through the density names; the game's own error text calls an acre
+ * object's +2 "X").
  *
- * Some bytes are read signed by some code and unsigned by other code (w14 kept two whole views of the planet record for it):
+ * Some bytes are read signed by some code and unsigned by other code:
  * each field has the type most of its reads compile with, and the other reads cast it -- a (BYTE) / (UBYTE) cast of a field
  * compiles exactly like a field of that type (tested: loads, arithmetic, array indexes, compares, returns).
  */
@@ -26,32 +23,33 @@ struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:
 };
 
 struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the current one */
-	UBYTE pl_kind;		/* +00 star colour class of the orbit (index of the temperature tables) */
+	UBYTE pl_kind;		/* +00 mass kind 0..6: index of the mass range tables kind_mass_min / kind_mass_max */
 	UBYTE pl_class;		/* +01 planet class 0..5: the surface type (0 smooth, 1 none, 2 oceans, 3 plains and snow, 4 volcanic,
-				   5 sand; name table D:4890); selects the atmosphere / hydrosphere rules of the generator */
-	WORD pl_mass;		/* +02 mass basis: x6 = mass in 10^19 tons (scan), gravity x 100 (w9); the generator derives it from
-				   the orbit (w12, w20: temperature basis, /70, /15, /100 give the size and flying classes) */
+				   5 sand; the scan's names: crystalline, gas, liquid, frozen, molten, rock); selects the atmosphere /
+				   hydrosphere rules of the generator */
+	WORD pl_mass;		/* +02 surface gravity x 100, also the mass (the scan: x 6 = 10^19 tons); random in the range of pl_kind;
+				   / 70 gives the atmospheric density, / 15 and / 100 the creatures' size and flight */
 	WORD pl_seed;		/* +04 seed of the private random sequence (star position, orbit) */
 	WORD pl_key;		/* +06 random non-zero word */
-	UBYTE pl_bio;		/* +08 biological density, readout 0..255; non-zero: the planet bears life (w12: "special world") */
+	UBYTE pl_bio;		/* +08 biological density 0..255 (template planets only; cleared after the flare); non-zero: life */
 	UBYTE pl_min;		/* +09 mineral density, readout 0..255 (the generator: rand2(225) + 30) */
 	UBYTE pl_ruins;		/* +0A chance of ruins of the ancient kind (cleared by the generator) */
 	UBYTE pl_specchance;	/* +0B chance of special objects (cleared by the generator) */
-	UBYTE pl_type;		/* +0C planet type 0x12..0x38 */
+	UBYTE pl_type;		/* +0C the planet's number in the galaxy (cur_planet_num); >= 0x12 a template planet */
 	UBYTE pl_comp0;		/* +0D lithosphere: three materials 1..0x16, never 6 unless forced (name table D:0D60) */
 	UBYTE pl_comp1;		/* +0E */
 	UBYTE pl_comp2;		/* +0F */
 	UBYTE pl_zone1;		/* +10 lowest temperature zone (name table D:4968); the first latitude zone of the ecology */
 	UBYTE pl_zone2;		/* +11 highest temperature zone */
-	UBYTE pl_weather;	/* +12 global weather class, index of the storm chance table; 0 none (name table D:49DE; w12: density) */
-	BYTE pl_size;		/* +13 size class 1..5 (the scan: atmospheric density, name table D:48FA) */
+	UBYTE pl_weather;	/* +12 global weather 0..4 (none .. extremely violent), from the density; the storm chance index */
+	BYTE pl_density;	/* +13 atmospheric density 0..5 (densname[]: none .. very thick), from the mass; 0 no atmosphere */
 	WORD pl_nspecies;	/* +14 number of species */
-	BYTE pl_lifezone;	/* +16 life zone / carpet lifeform word index; < 0 none */
-	BYTE pl_ocean;		/* +17 ocean colour index (w12: atmosphere) */
-	BYTE pl_color1;		/* +18 surface / snow colour index, < 0 none (w12: hydrosphere) */
-	BYTE pl_color2;		/* +19 sand colour index (w12: second hydrosphere byte) */
-	BYTE pl_atmos;		/* +1A atmosphere class (name table D:0D04; w12: life) */
-	BYTE pl_hydro;		/* +1B hydrosphere class (name table D:0D04; w12: special) */
+	BYTE pl_carpet;		/* +16 the carpet lifeform's word (lifeword[] "moss-like" ...); < 0 none */
+	BYTE pl_ocean;		/* +17 ocean colour 0..4 (oceancolor[]), ocean worlds only */
+	BYTE pl_color1;		/* +18 surface colour (surfcolor[]), of class 3 the snow colour (snowcolor[]); < 0 no atmosphere */
+	BYTE pl_color2;		/* +19 ground (sandcolor[]): 0..3 sands, 4 rock and dirt, 5 cratered rock (no atmosphere) */
+	BYTE pl_atmos;		/* +1A atmosphere composition (gasname[]); 0 none (no weather); 15 / 16 breathable */
+	BYTE pl_hydro;		/* +1B hydrosphere substance (gasname[]); 0 none, 5 water */
 	BYTE pl_orbit;		/* +1C orbit number / slot */
 };
 
@@ -76,11 +74,11 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define MOVE_FLOAT	2		/* floating */
 
 struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, message, ruin, creature ...), from the
-				   resident acre lists (game_0834c, game_084c4 / 08506 / 08520) */
-	UBYTE ao_type;		/* +00 1 mineral, 2 item, 3 message, 4 special, 5 ruin, 6 creature, 8 / 9 cargo records */
+				   resident acre lists (creature_record_alloc, creature_box_first / _more / creature_record_next) */
+	UBYTE ao_type;		/* +00 OBJ_* */
 	UBYTE ao_kind;		/* +01 kind / item id / species number */
-	UBYTE ao_x;		/* +02 0..47, "X" in the game's own "BAD ICON" message (w19 read it as the row) */
-	UBYTE ao_y;		/* +03 0..95 (w19: the column) */
+	UBYTE ao_x;		/* +02 x in the acre 0..47, drawn at XPOS ("X" in the game's own "BAD ICON" message) */
+	UBYTE ao_y;		/* +03 y in the acre 0..95 */
 	WORD ao_w4;		/* +04 quantity / creature energy */
 	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */

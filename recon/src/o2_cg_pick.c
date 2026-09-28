@@ -8,7 +8,7 @@
  *                                        (tentacles), else 80 % " fungoid"                  (Ghidra: creature_pick_plant_body)
  *   O2:5220  creature_pick_hard_surface  " rock-like" (irregular, hard covering), " starfish-like", " insectoid" (exoskeleton),
  *                                        " spider-like", " humanoid", else ""                (creature_pick_hard_surface)
- * The neighbouring module o2_crt_cover (w19, from 0x53A8) continues this creature generator.
+ * The neighbouring module o2_crt_cover (from O2:53A8) continues this creature generator.
  */
 #include "sf.h"
 #include "creature.h"

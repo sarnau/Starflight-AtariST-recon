@@ -5,8 +5,8 @@
  * Data: adjtbl[20] (D:7AE2, the slang adjectives " bitchin'" ... " grotesque") is defined here between
  * desc_article_upper and desc_append_count (its strings follow it in the data hunk); creature_describe_species uses it.
  *
- *   O2:06210  creature_pick_weapon_part   is the word thorns / teeth / claws / quills
- *   O2:06266  creature_pick_body_part     is the word mane / crest / shell / head / snout / bazwango / tail / stem / head
+ *   O2:06210  creature_weapon_uncounted   is the word thorns / teeth / claws / quills
+ *   O2:06266  creature_part_is_single     is the word mane / crest / shell / head / snout / bazwango / tail / stem / head
  *   O2:06314  creature_part_is_plural     teeth / cilia / feet
  *   O2:06358  creature_pick_skin          skin / armor / fur / hair
  *   O2:063AE  creature_part_needs_no_s    ends in s or is a plural word
@@ -22,7 +22,7 @@
 
 WORD stricmp();
 
-BYTE creature_pick_weapon_part(w)
+BYTE creature_weapon_uncounted(w)
 BYTE *w;
 {
 	if (stricmp(w, " thorns") || stricmp(w, " teeth") || stricmp(w, " claws") || stricmp(w, " quills"))
@@ -30,7 +30,7 @@ BYTE *w;
 	return 0;
 }
 
-BYTE creature_pick_body_part(w)
+BYTE creature_part_is_single(w)
 BYTE *w;
 {
 	if (stricmp(w, " mane") || stricmp(w, " crest") || stricmp(w, " shell") || stricmp(" head") ||

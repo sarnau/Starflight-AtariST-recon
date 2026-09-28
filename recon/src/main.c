@@ -520,7 +520,7 @@ WORD n;
  * clock_tick -> date_advance is a bsr.b (same file).
  */
 /* data moved here from the data-only modules of the relink */
-/* D:0C92 4 bytes - timer stamp of tv_tick_delay_elapsed (w7 tmr0c92 */
+/* D:0C92 4 bytes - timer stamp of tv_tick_delay_elapsed */
 LONG tmr0c92 = 0;
 
 /* D:0C96 2 bytes - last hour reported by hour_changed (init -1) */

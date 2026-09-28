@@ -2,11 +2,9 @@
  * gs.h - the saved-game block "GS" (D:A1CC, 0x1C00 bytes, up to D:BDCC) and the globals inside it.
  * The game addresses the block's fields a4-relative; deeper records through the accessors gsptr / gsgetl / gssetl
  * (game_state_ptr / game_state_get_long / game_state_set_long, C:6D08 / 6D54 / 6D6A).  Offsets from the block start; see
- * analysis/30-game-architecture.md 7.2, notes/w13.md.
+ * analysis/30-game-architecture.md 7.2.
  *
- * Merged from the three workers' views: w7 (w7_gs.h, main / menu / gamecore), w13 (w13_gs.h, the Starport overlay O0: it
- * wrote the block's fields as macros on gsdata[]) and w10 (the Bridge: the GS part of w10_ext.h).  A field the linker knows
- * by name is declared once, as that symbol; the macros remain for the block's other fields and records.
+ * A field the linker knows by name is declared once, as that symbol; the macros name the block's other fields and records.
  */
 #ifndef GS_H
 #define GS_H

@@ -45,37 +45,37 @@
 /* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
 BYTE flash_state = 0;
 
-/* D:1061 1 bytes - Cargo requested from the Bridge (also w11 req_cargo) */
+/* D:1061 1 bytes - Cargo requested from the Bridge */
 BYTE want_cargo = 0;
 
 /* D:1062 1 bytes - Ship's Log mode active */
 BYTE log_active = 0;
 
-/* D:1063 1 bytes - Options requested (also w11 req_options) */
+/* D:1063 1 bytes - Options requested */
 BYTE want_options = 0;
 
-/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site / Descend refuse); w9 flag_1064 */
+/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site / Descend refuse) */
 BYTE heat_level = 0;
 
-/* D:1065 1 bytes - counts 0..3 between the heat messages; w9 flag_1065 */
+/* D:1065 1 bytes - counts 0..3 between the heat messages */
 BYTE heat_wait = 0;
 
-/* D:1066 1 byte - side panel 0 STATUS 1 doctor 2 engineer 3 ISS picture 4 planet map 5 sensor; also w9/w11 side_panel */
+/* D:1066 1 byte - the side panel shown (PANEL_*) */
 BYTE panel_kind = PANEL_STATUS;
 
 /* D:1067 1 byte - alignment, never referenced */
 BYTE panel_kind_pad = 0;
 
-/* D:1068 2 bytes - comm action selected by the conversation menu entries (4 hail/distress 8 statement.. 9 posture 10 topic 11 yes/no); w9 word_1068 */
+/* D:1068 2 bytes - the menu of the last conversation command (MENU_*) */
 WORD comm_kind = -1;
 
 /* D:106A 2 bytes - menu to select next in bridge_idle_cb / -1 none (set to -1 by bridge_end_comm and after use) */
 WORD comm_pending = -1;
 
-/* D:106C 2 bytes - argument of the comm action (menu item); w9 word_106c */
+/* D:106C 2 bytes - its entry (CMD_*; of MENU_CREW the crew post) */
 WORD comm_arg = -1;
 
-/* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free); w9 tv_inited */
+/* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free) */
 BYTE cargo_tv_ready = 0;
 
 extern BYTE alien_present;	/* D:9310 */
@@ -2445,7 +2445,7 @@ struct menurec menu_comm_items[] = {
 	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
-/* D:1D78 2 bytes - argument block of game_0be5c */
+/* D:1D78 2 bytes - argument block of bridge_menu_item_pair */
 struct menu menu_comm = { 4, 0, menu_comm_items };
 
 /* D:1D7E 85 bytes */

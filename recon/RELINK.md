@@ -658,6 +658,27 @@ The scan pictures: a race library's ship silhouettes `PIC_SHIP` (+ n by ship typ
 themselves (1 .. 4) and object type 7. Every module's assembly identical; relink IDENTICAL; `verify.py --all` 204 modules,
 0 mismatches.
 
+**The worker-derived comments audited (done).** 92 comment lines in 36 files still carried the first round's provenance ("Worker
+w17", "w15 ar_7", "w19 read it as the row") or its readings; each meaning was checked against the code that uses it. Most
+readings held; these did not, and are corrected (the names too where the name said the wrong thing):
+* the planet record (`planet.h`): the disputed readings of +02 / +08 / +12 / +17..+1B are the scan's (it prints them through
+  the weather, ocean, surface, sand, gas names); `pl_size` is the atmospheric density 0..5 (`densname[]`), now `pl_density`;
+  `pl_kind` indexes mass ranges, not star colours -- the generator's `pg_temperature` / `tmin` / `tmax` are `pg_kind_mass` /
+  `kind_mass_min` / `kind_mass_max`; `pl_lifezone` is only the carpet lifeform's word, now `pl_carpet`; `pl_type` is the
+  planet's number in the galaxy.
+* the conversation records (`comm.h`): `ph_cur` is the first alternative after loading (not the last); `cr_str` is the alien's
+  base chance to speak, not a strength; `cr_attitude`'s scripts force 100 (the Elowan) or 0 (the police); `cr_flag` decides
+  whether an obsequious alien keeps talking and stands down or falls silent and closes in; `cr_nsyl` is the syllable count
+  range of a babbled word; `cr_att[]` is indexed by the player's posture, not a statement type.
+* the species record (`creature.h`): `sp_armed` was neither "a real weapon" nor "a number of parts": it is how many of the
+  weapon organ the description names -- 1 ("a stinger") or 0 for the words that are always plural (thorns, teeth, claws,
+  quills) -- now `sp_weaponn` like `sp_headn`; `creature_pick_weapon_part` / `creature_pick_body_part` only test a word:
+  `creature_weapon_uncounted` / `creature_part_is_single`.
+* `ao_x` / `ao_y` are the acre's x (0..47, drawn at XPOS) and y (0..95); `comm_kind` / `comm_arg`, `panel_kind` refer to the
+  named sets; comments that still called functions by their stub names (game_0834c, ov2_06162 ...) name them.
+The header comments no longer tell how several drafts were merged; `notes/w*.md` keep that history. Every module's assembly
+identical (the renamed functions and tables with `--as`); relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 ## Tools (all under `recon/tools/`)
 
 `relink.py` (build/link driver), `symmap.py` (references, aliases, symbol table order), `datamap.py` (where every data block lands),

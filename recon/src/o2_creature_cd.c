@@ -19,7 +19,7 @@
 #include "bridge.h"
 
 extern WORD stricmp();
-extern BYTE creature_pick_weapon_part(), creature_pick_body_part();
+extern BYTE creature_weapon_uncounted(), creature_part_is_single();
 
 VOID pick_weapon_organ(sp)
 struct species *sp;
@@ -83,12 +83,12 @@ struct species *sp;
 		}
 	}
 	if (sp->sp_weapon && *sp->sp_weapon) {
-		if (creature_pick_weapon_part(sp->sp_weapon))
-			sp->sp_armed = 0;
+		if (creature_weapon_uncounted(sp->sp_weapon))
+			sp->sp_weaponn = 0;
 		else
-			sp->sp_armed = 1;
+			sp->sp_weaponn = 1;
 	} else
-		sp->sp_armed = 0;
+		sp->sp_weaponn = 0;
 }
 
 char *pick_plant_organ(sp)
@@ -278,7 +278,7 @@ struct species *sp;
 	WORD s;
 
 	if (sp->sp_head && *sp->sp_head) {
-		if (creature_pick_body_part(sp->sp_head))
+		if (creature_part_is_single(sp->sp_head))
 			sp->sp_headn = 1;
 		else if (creature_part_needs_no_s(sp->sp_head)) {
 			s = pick_symmetry(sp->sp_shape);
@@ -305,7 +305,7 @@ BYTE *flag;
 
 	i = min(curplanet->pl_mass / 100, 5);
 	a = grav_mod[i];
-	b = size_mod[(UBYTE) curplanet->pl_size - 1];
+	b = size_mod[(UBYTE) curplanet->pl_density - 1];
 	sum = b + a;
 	sum = max(0, sum);
 	if (rand2(100) < sum)

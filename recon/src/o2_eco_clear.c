@@ -22,7 +22,7 @@ struct species *s;
 	s->sp_col_hi = 0;
 	s->sp_pattern = "";
 	s->sp_weapon = "";
-	s->sp_armed = 0;
+	s->sp_weaponn = 0;
 	s->sp_head = "";
 	s->sp_headn = 0;
 	s->sp_flight = "";

@@ -1,16 +1,14 @@
 /*
  * creature.h - the records of the overlay O2 creature / ecology / planet population code (O2:53A8..C3C0).
- * Layouts are inferred from the offsets the code uses.  Merged from the headers of the two workers who reconstructed this code:
- * w19 (ecology, population, O2:53A8..A688: w19_creature.h) and w20 (the creature description generator, O2:A886..C3C0:
- * w20_creature.h, which named w19's species fields by macros).  Field names are role names where the code shows the role, else
- * <prefix>_<hex offset>.  See notes/w19.md, notes/w20.md.
+ * Layouts are inferred from the offsets the code uses: the ecology and population (O2:53A8..A688) and the creature
+ * description generator (O2:A886..C3C0).  Field names are role names where the code shows the role, else <prefix>_<hex offset>.
  */
 #ifndef CREATURE_H
 #define CREATURE_H
 #include "sf.h"
 #include "planet.h"			/* struct planet, struct star, struct acreobj */
 
-/* the species record, 0xB6 bytes, kept by the resident program (game_085b6(i) returns a pointer to species i).
+/* the species record, 0xB6 bytes, kept by the resident program (creature_species_ptr(i) returns a pointer to species i).
    The pointer fields are text words for the description (all reset to "" by creature_species_record_clear). */
 struct species {
 	BYTE sp_group_first;	/* +00 index of the first species of its group (shape and covering are shared across the group) */
@@ -22,7 +20,7 @@ struct species {
 	BYTE sp_niche;		/* +0C niche bits (plant 1/2, animal ...) */
 	BYTE sp_col_lo;		/* +0D colour index, lower */
 	BYTE sp_col_hi;		/* +0E colour index, upper */
-	UBYTE sp_armed;		/* +0F 1 when the weapon organ is a real weapon (w19 read it as the number of parts of the fourth kind) */
+	UBYTE sp_weaponn;	/* +0F how many of the weapon organ the description names: 1 ("a stinger"), 0 an uncounted plural ("claws") */
 	BYTE *sp_pattern;	/* +10 surface pattern word ("soft", "waxy" ...) */
 	BYTE *sp_weapon;	/* +14 weapon organ word */
 	BYTE *sp_head;		/* +18 head / body part word */

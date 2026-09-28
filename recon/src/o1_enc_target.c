@@ -1,7 +1,7 @@
 /*
  * o1_enc_target.c - the encounter target: the cross marker, interactive target selection, the firing arc and the nearest target.
  *
- * Original: O01.OVL hunk 3, O1:0x109AC..0x10EC4 (1304 bytes, five functions, one jump table).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0x109AC..0x10EC4 (1304 bytes, five functions, one jump table).
  *
  *   O1:109AC  square     n * n                                                               (Ghidra: lib_square)
  *   O1:109BC  cross      draw a cross of size 4 / 2 / 1 (by zoom) at a screen position        (enc_fn_109bc_o1)

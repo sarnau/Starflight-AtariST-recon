@@ -46,9 +46,9 @@ BYTE any_level_flag()
 VOID set_life_zone()
 {
 	if (any_level_flag())
-		curplanet->pl_lifezone = rand2(8);
+		curplanet->pl_carpet = rand2(8);
 	else
-		curplanet->pl_lifezone = -1;
+		curplanet->pl_carpet = -1;
 }
 
 VOID gen_species_parts(sp)

@@ -40,7 +40,7 @@ VOID scan_print_atm_density()
 {
 	tw_printf("ATMOSPHERIC DENSITY: ");
 	if (crew_sci_skill_roll())
-		tw_printf("%s\n", densname[curplanet->pl_size]);
+		tw_printf("%s\n", densname[curplanet->pl_density]);
 	else
 		tw_printf("Not Certain\n");
 }

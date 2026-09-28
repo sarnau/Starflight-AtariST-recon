@@ -1,7 +1,7 @@
 /*
  * o1_enc_view.c - the encounter arena view: arena to screen conversion and the zoom choice.
  *
- * Original: O01.OVL hunk 3, O1:0x101E6..0x1041E (568 bytes, three functions).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0x101E6..0x1041E (568 bytes, three functions).
  *
  *   O1:101E6  enc2scr    convert an arena position (x, y) to a screen position in place      (Ghidra: enc_world_to_screen)
  *   O1:1023A  inview     is the arena point (x, y) on the screen after the zoom               (enc_in_view)

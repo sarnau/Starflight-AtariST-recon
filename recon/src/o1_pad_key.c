@@ -1,7 +1,7 @@
 /*
  * o1_pad_key.c - the bridge notepad: buffer setup, opening the screen and the editor (keys and mouse clicks).
  *
- * Original: O01.OVL hunk 3, O1:0xE8F0..0xF01E (1838 bytes, four functions, inline strings).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0xE8F0..0xF01E (1838 bytes, four functions, inline strings).
  *
  *   O1:0E8F0  padinit   get the buffer from the game state (resource 0x1612: 28 lines of 39 characters; a fresh buffer
  *                       is filled with blanks and the 28 line flag bytes (offset 0x26) are cleared)    (Ghidra: bridge_notepad_init_buf)

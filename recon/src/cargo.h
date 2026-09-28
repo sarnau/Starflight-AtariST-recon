@@ -1,6 +1,5 @@
 /*
- * cargo.h - the cargo inventory buffers and record cursor shared by the cargo engine and the cargo / trade UI (reconstructed
- * by worker w8: formerly w8_cargo.h).
+ * cargo.h - the cargo inventory buffers and record cursor shared by the cargo engine and the cargo / trade UI.
  *
  * An inventory is a buffer: header of three words {cap, used, vol} followed by `used` words of packed, type-sorted records:
  * the first byte of a record is its type (1 mineral, 2 artifact, 3 message, 6 creature, 8 bio data, 9 specimen), the second the item.

@@ -1,6 +1,6 @@
 /*
  * plngen.c - the procedural planet record generator, first half: the derivation steps of one planet.
- * Starflight specific (worker w12).  Every step reads / writes the record behind curplanet (D:A1AC) and uses the private
+ * Starflight specific.  Every step reads / writes the record behind curplanet (D:A1AC) and uses the private
  * random sequence rand2() (so a planet is reproducible from its seed), except one coin toss with rand().
  *
  * Original: STARFLT.AGO hunk 0, C:0xEECC..0xF544 (1656 bytes).  bsr.b calls prove the neighbours EECC/EF32/EF4E/EF68, F014/F03E,
@@ -10,7 +10,7 @@
  *   C:0EF32  pg_atmos         planet_gen_atmos_random    atmosphere = rand2(5), then pg_hydro
  *   C:0EF4E  pg_hydro_only    planet_gen_hydro_random2   hydro = rand2(5)
  *   C:0EF68  pg_by_class      planet_gen_by_class        dispatch on the planet class
- *   C:0EFAC  pg_temperature   planet_gen_temperature     random temperature between two per-star-class tables
+ *   C:0EFAC  pg_kind_mass   planet_gen_temperature     random temperature between two per-star-class tables
  *   C:0EFFC  pg_mass          planet_gen_mass            rand2(225) + 30
  *   C:0F014  pg_material      planet_gen_rand_material   rand2(n)+1 but never 6
  *   C:0F03E  pg_composition   planet_gen_composition     three material numbers
@@ -34,11 +34,11 @@
 #include "bridge.h"
 
 /* data moved here from the data-only modules of the relink */
-/* D:2A0E 14 bytes - minimum temperature per planet kind (initial values 0 1 50 90 110 1000 101) */
-WORD tmin[] = { 1, 50, 90, 110, 1000, 101, 100 };
+/* D:2A0E 14 bytes - minimum mass (gravity x 100) per planet kind */
+WORD kind_mass_min[] = { 1, 50, 90, 110, 1000, 101, 100 };
 
-/* D:2A1C 14 bytes - maximum temperature per planet kind (initial 50 90 110 1000 10000 102 101) */
-WORD tmax[] = { 50, 90, 110, 1000, 10000, 102, 101 };
+/* D:2A1C 14 bytes - maximum mass per planet kind */
+WORD kind_mass_max[] = { 50, 90, 110, 1000, 10000, 102, 101 };
 
 /* D:2A2A 7 bytes - pg_pick_a table for average zone class 5 (initial 00 07 09 0a 0b 0c 0d) */
 BYTE plngen_hydro_hot[] = { 0, 7, 9, 10, 11, 12, 13 };
@@ -59,7 +59,7 @@ BYTE plngen_atmos_mid[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
 BYTE plngen_atmos_cold[] = { 14, 12, 7, 6, 0 };
 
 
-extern WORD tmin[], tmax[];
+extern WORD kind_mass_min[], kind_mass_max[];
 extern BYTE plngen_hydro_cold[], plngen_hydro_hot[], plngen_hydro_mid[];
 extern BYTE plngen_atmos_cold[], plngen_atmos_hot[], plngen_atmos_mid[];
 
@@ -114,10 +114,10 @@ BYTE cls;
 	}
 }
 
-WORD pg_temperature(t)
+WORD pg_kind_mass(t)
 BYTE t;
 {
-	return tmin[t] + rand2(tmax[t] - tmin[t]);
+	return kind_mass_min[t] + rand2(kind_mass_max[t] - kind_mass_min[t]);
 }
 
 BYTE pg_mass()
@@ -162,14 +162,14 @@ VOID pg_size()
 		v--;
 	if (curplanet->pl_bio)
 		v = max(v, 1);
-	curplanet->pl_size = min(v, 5);
+	curplanet->pl_density = min(v, 5);
 }
 
 VOID pg_density()
 {
 	BYTE v;
 
-	v = min(4, curplanet->pl_size);
+	v = min(4, curplanet->pl_density);
 	if (rand2(100) < 50)
 		v--;
 	curplanet->pl_weather = max(0, v);
@@ -214,7 +214,7 @@ VOID pg_zone_classes()
 
 	c = star_color_index(curstar->st_class);
 	curplanet->pl_zone1 = pg_clamp_class(curplanet->pl_orbit - c);
-	if (curplanet->pl_size)
+	if (curplanet->pl_density)
 		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_orbit - 2 - c);
 	else
 		curplanet->pl_zone2 = pg_clamp_class(curplanet->pl_orbit - 4 - c);
@@ -245,7 +245,7 @@ BYTE pg_pick_b()
 
 VOID pg_set_life()
 {
-	if (curplanet->pl_size) {
+	if (curplanet->pl_density) {
 		do {
 			curplanet->pl_atmos = pg_pick_b();
 		} while (!curplanet->pl_atmos);

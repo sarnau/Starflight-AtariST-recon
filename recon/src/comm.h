@@ -3,11 +3,8 @@
  * scripts of the special aliens (comm_*.c): the records and the state they share.
  * D: values are data hunk offsets; names come from the strings and the roles of the code that uses them.
  *
- * Merged from the headers of the three workers who reconstructed this code independently, w15 (loader, state machine, talk:
- * w15_comm.h), w16 (phrase picker: w16_comm.h) and w11 (the resident dialogue scripts: w11_comm.h, which saw comm_alien only as
- * a byte pointer, writing its +4 -- the race record's cr_attitude).  Their structs, lined up by offset, turned out to be the same two records
- * (w15 struct arec / plist / psub, w16 struct alien / ptab / phrase): the fields below keep whatever either side learned, and
- * the signedness every access compiles with.  comm_load_phrases (o1_comm_phrases.c) builds them from PHRSCTRL.DAT in a pool,
+ * The two records are a race's conversation record (struct commrec) and its phrase lists (struct phrase), with
+ * the signedness every access compiles with; comm_load_phrases (o1_comm_phrases.c) builds them from PHRSCTRL.DAT in a pool,
  * with explicit sizes: 0x56 per race record, 0x12 per list entry, 10 per alternative.
  */
 #ifndef COMM_H
@@ -15,30 +12,32 @@
 #include "sf.h"
 
 struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of an entry (the text actually said) is a
-				   10-byte record of the same shape up to +09: +02 its usage counter index, +06 the next alternative */
-	UBYTE ph_subj;		/* +00 subject: the list's kind (w15 pl_kind) */
-	UBYTE ph_enc_mask;		/* +01 mask matched against comm_phrase_mask */
-	UBYTE ph_mood_or_text_id;		/* +02 mask matched against cur_mood; of an alternative: usage counter index / text id (w15 ps_2) */
-	UBYTE ph_count;		/* +03 number of alternatives (w15 pl_count) */
+				   10-byte record of the same shape up to +09: +02 its text number, +06 the next alternative; the
+				   alternatives of a question (subject 14) carry the attitude change of a "no" / "yes" at +00 / +01 */
+	UBYTE ph_subj;		/* +00 subject (cm_subject: 1 greeting, 13 remark, 14 question ...); the lists are grouped by it */
+	UBYTE ph_enc_mask;		/* +01 the encounters it is used in, against comm_phrase_mask (1 normal, 2 special) */
+	UBYTE ph_mood_or_text_id;		/* +02 mood mask against cur_mood; of an alternative: its 1-based text number, also its usage counter */
+	UBYTE ph_count;		/* +03 number of alternatives */
 	UBYTE ph_eff;		/* +04 effect after speaking: 1 end the talk, 2 change attitude */
 	BYTE ph_arg;		/* +05 attitude change */
-	struct phrase *ph_alt;	/* +06 first alternative; of an alternative: the next one (w15 pl_first / ps_next) */
-	struct phrase *ph_cur;	/* +0A chosen alternative; the last one after loading (w15 pl_last) */
-	struct phrase *ph_next;	/* +0E next entry of the list (w15 pl_next) */
+	struct phrase *ph_alt;	/* +06 first alternative; of an alternative: the next one */
+	struct phrase *ph_cur;	/* +0A the alternative to say: the first after loading, cm_pick_used the least used, cm_speak the next */
+	struct phrase *ph_next;	/* +0E next entry of the list */
 };
 
 struct commrec {		/* 0x56 bytes: the communication record of one race */
-	UBYTE cr_str;		/* +00 strength -> D:D3AE comm_talk_pct (w15 ar_0, w16 al_str) */
+	UBYTE cr_str;		/* +00 the alien's base chance in percent to speak on a tick (-> comm_talk_pct, scaled by the phase) */
 	UBYTE cr_hdr_unused[3];
-	UBYTE cr_attitude;	/* +04 initial attitude (w15 ar_4); the dialogue scripts set 100 when appeased, 0 */
-	BYTE cr_flag;		/* +05 (w15 ar_5, w16 al_flag) */
-	UBYTE cr_nsyl;		/* +06 number of syllable classes (w16 al_06[0]) */
-	UBYTE cr_mood[3];	/* +07 mood thresholds of the attitude (w15 ar_7..ar_9) */
-	BYTE cr_att[3];		/* +0A attitude change of the statement types, comm_fn_8934 (w15 ar_a..ar_c) */
+	UBYTE cr_attitude;	/* +04 initial attitude (0 friendly .. 100 hostile), base of the race's saved attitude (comm_finish); the
+				   scripts force 100 (the Elowan, Elan destroyed) or 0 (the police, the code accepted) */
+	BYTE cr_flag;		/* +05 non-zero: obsequious, it keeps talking and stands down (cm_flagged); 0: falls silent, closes in */
+	UBYTE cr_nsyl;		/* +06 syllables of a babbled word or name: rand2(cr_nsyl) + 1 (cm_babble) */
+	UBYTE cr_mood[3];	/* +07 ascending attitude thresholds of MOOD_NEUTRAL / MOOD_HOSTILE / MOOD_ATTACK */
+	BYTE cr_att[3];		/* +0A attitude change for the player's posture: [0] obsequious / none, [1] friendly, [2] hostile */
 	UBYTE cr_align_pad;		/* +0D (the file's header is +00..+0C) */
-	BYTE *cr_text;		/* +0E strings: the syllable table of the race, 32 entries (w15 ar_e, w16 al_syl) */
-	struct phrase *cr_first;	/* +12 first entry of the phrase lists; 0: the race has none (w15 ar_12, w16 al_link / pt_x) */
-	struct phrase *cr_head[16];	/* +16 first entry of each subject (w15 ar_lists, w16 pt_head) */
+	BYTE *cr_text;		/* +0E the race's 32 syllables (NUL-separated); 0: none, no babbled names */
+	struct phrase *cr_first;	/* +12 first entry of the phrase lists; 0: the race has none */
+	struct phrase *cr_head[16];	/* +16 first entry of each subject; 0: none (the alien falls back to subject 5) */
 };
 
 struct cdesc {			/* encounter descriptor handed to the communication code (D:5468, 12 bytes) */

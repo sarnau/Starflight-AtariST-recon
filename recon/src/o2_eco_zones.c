@@ -2,7 +2,7 @@
  * o2_eco_zones.c - the ecology generator, part 1: the six latitude zones ("levels"), their flags and niches.
  *
  * Original: O02.OVL (hunk 5) code offsets 0x7B2C..0x8144 (1560 bytes, 15 functions, one inline string).
- * Zone records: game_085ca(i) -> struct zlife, game_085e2(i) -> struct zenv (resident program).
+ * Zone records: creature_class_ptr(i) -> struct zlife, creature_class_aux_ptr(i) -> struct zenv (resident program).
  * Niche ids: bit 0 = plant (producer) part, 2/4/8 = herbivore / carnivore / omnivore consumer bits.
  *
  *   O2:07B2C  eco_reset_levels         clear all zone records

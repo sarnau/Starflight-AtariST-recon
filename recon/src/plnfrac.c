@@ -1,6 +1,6 @@
 /*
  * plnfrac.c - the planet elevation map (48 x 24 bytes) as a midpoint-displacement fractal.
- * Starflight specific (worker w12).  The map is generated recursively from the four corner values of a rectangle: the edge
+ * Starflight specific.  The map is generated recursively from the four corner values of a rectangle: the edge
  * midpoints and the centre are set (only where still empty) to the average of their neighbours plus a random offset, the range
  * of which shrinks with the recursion depth (table D:2A96), then the four sub-rectangles are treated the same way.
  *

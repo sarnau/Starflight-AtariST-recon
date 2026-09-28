@@ -10,7 +10,7 @@
  *                                            (creature_species_kind_index)
  *   O2:342C  creature_specimen_mass          mass of a specimen from niche, intelligence, size, gravity of the star system,
  *                                            reduced for a special place / flagA / dead ones      (creature_specimen_mass)
- * kind_index calls eco_niche_test_a886 of the creature description module (w20).
+ * kind_index calls niche_test of the creature description module (o2_cg_body.c).
  */
 #include "sf.h"
 #include "creature.h"

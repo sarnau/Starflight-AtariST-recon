@@ -802,7 +802,7 @@ WORD vx, vy;
  *
  * Original: O02.OVL code, O2:0xDE84..0xE2B4 (1072 bytes, inline strings).  The window buffer winbuf (D:C37A) holds 2x2 blocks of
  * acres, each 0x30 columns of 0x18 bytes (block offsets 0, 0x18, 0x900, 0x918); block numbers are 0..3 (bit 1 = lower, bit 0 = right).
- * The loaders shift the blocks the scroll keeps and fill the new ones (game_10760 loads an acre, ov2_06162 populates it).
+ * The loaders shift the blocks the scroll keeps and fill the new ones (acreblockw loads an acre, planet_populate_box populates it).
  *
  *   O2:0DE84  planet_copy_acre_block   copy one 0x30 x 0x18 block to another ("Invalid MoveAcre %d %d")       (Ghidra: planet_copy_acre_block)
  *   O2:0DF64  planet_copy_acre_block2  copy one 0x900-byte block ("Invalid Move2Acre %d %d")                 (planet_copy_acre_block2)
@@ -926,7 +926,7 @@ BYTE f;
  *
  * Original: O02.OVL code, O2:0xE2B4..0xEA22 (1902 bytes, no strings).  bsr.b: planet_redraw_after_scroll -> gfx_clear_view_rect.
  * win_x / win_y (D:9126 / 9128) is the origin of the loaded terrain window in map cells (the map wraps at 0x480 rows); the view shows
- * the part around the TV (tv_x, tv_y).  ov2_03a94 draws the objects of a range of cells (x, y, columns, rows, pixel x, pixel y, cell size,
+ * the part around the TV (tv_x, tv_y).  planet_draw_objects draws the objects of a range of cells (x, y, columns, rows, pixel x, pixel y, cell size,
  * zoom level).
  *
  *   O2:0E2B4  planet_scroll_window          move the window by (dx * 0x30, dy * 0x18) and load the new terrain    (Ghidra: planet_scroll_window)

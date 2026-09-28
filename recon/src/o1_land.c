@@ -100,7 +100,7 @@ WORD flags, row, col;
  * Original: O01.OVL O1:0xBEF6..0xC39A.
  *
  *   O1:BEF6  land_draw_patch   copy the patch through land_patch, then draw its 64 cells as quadrilaterals with
- *                              game_0d60e (polygon fill); four variants mirror the projection in x and / or y
+ *                              gfx_fill_quad_v (polygon fill); four variants mirror the projection in x and / or y
  *                              by the two low bits of the flags.  Returns 0 if interrupted, -1 when done.  (land_fn_bef6_o1)
  */
 extern VOID land_patch(), gfx_fill_quad_v();
@@ -527,7 +527,7 @@ UBYTE *col;
 /*
  * o1_land_anim: the landing and take-off animation of the planet globe (overlay O01, the bridge/planet overlay).
  *
- * Original: O01.OVL hunk 3, O1:0xCE9C..0xD3A6 (1290 bytes, seven functions).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0xCE9C..0xD3A6 (1290 bytes, seven functions).
  *
  *   O1:0CE9C  delay       busy wait of n iterations                               (Ghidra name: lib_delay_loop)
  *   O1:0CEB8  globedraw   set the rotation, project the 11x11 grid, draw the mesh  (land_fn_ceb8_o1)
@@ -721,7 +721,7 @@ WORD px, py;
 /*
  * o1_land_view: the zooming globe view of the planet map (the "Locking in topography net" approach and the departure).
  *
- * Original: O01.OVL hunk 3, O1:0xD3A6..0xD94A (1444 bytes, seven functions).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0xD3A6..0xD94A (1444 bytes, seven functions).
  * The globe view has a position (viewx: 0x30 units per column, viewy: 0x18 units per row, 48 rows wrap around) and a zoom
  * step 0..10 whose size comes from zoomtab[].  Zoom clamps are written as a macro that repeats its argument.
  *

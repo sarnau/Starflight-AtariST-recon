@@ -6,7 +6,7 @@
  *                                             the first pass counts the artifacts and gives up at random   (Ghidra: comm_thrynn_offer_buy_artifact)
  *   C:0CD88  comm_thrynn_artifact_answer      yes: pay the crystals and remove the artifact; no: next artifact  (comm_thrynn_artifact_answer)
  *
- * The cargo list functions (game_02f9e ... game_03312) are cargo_select, cargo_cur_type, cargo_next, cargo_has_more, cargo_cur_item,
+ * The hold is walked with the cargo list functions: cargo_select, cargo_cur_type, cargo_next, cargo_has_more, cargo_cur_item,
  * cargo_cur_value, cargo_cur_volume, cargo_cur_name.
  */
 #include "sf.h"

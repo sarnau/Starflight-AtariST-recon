@@ -1,6 +1,6 @@
 /*
  * plnpal.c - planet record creation and the terrain palette helpers.
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0xF544..0xF740 (508 bytes).
  *
@@ -23,7 +23,7 @@ extern BYTE paltab[];		/* D:2A66 */
 extern BYTE *palrow;			/* D:9330 */
 
 BYTE pg_mass();
-WORD pg_temperature();
+WORD pg_kind_mass();
 VOID pg_finish();
 
 VOID planet_generate(slot, type, src)
@@ -42,7 +42,7 @@ struct planet *src;
 		rand2seed(curplanet->pl_seed);
 		curplanet->pl_kind = src->pl_kind;
 		curplanet->pl_class = src->pl_class;
-		curplanet->pl_mass = pg_temperature(curplanet->pl_kind);
+		curplanet->pl_mass = pg_kind_mass(curplanet->pl_kind);
 		curplanet->pl_bio = 0;
 		curplanet->pl_ruins = 0;
 		curplanet->pl_specchance = 0;

@@ -63,8 +63,8 @@ struct species *s;
 				else
 					desc_append_part(desctext, " and");
 			}
-			desc_append_plural_s(s->sp_weapon, s->sp_armed);
-			desc_append_count(s->sp_armed, desctext, s->sp_weapon);
+			desc_append_plural_s(s->sp_weapon, s->sp_weaponn);
+			desc_append_count(s->sp_weaponn, desctext, s->sp_weapon);
 			desc_append_part(desctext, s->sp_weapon);
 		}
 	} else

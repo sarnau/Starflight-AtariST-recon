@@ -19,7 +19,7 @@
 /*
  * o1_dock_code: the security code of the launch procedure (the copy protection: a code-sheet lookup).
  *
- * Original: O01.OVL hunk 3, O1:0xDD56..0xE072 (796 bytes, six functions).  Worker w17.  Compiled with +S: the string
+ * Original: O01.OVL hunk 3, O1:0xDD56..0xE072 (796 bytes, six functions).  Compiled with +S: the string
  * literals are in the data hunk (D:5CE1..D:5D6E), pooled per source file in order of use.
  *
  * A random place (0..23), artifact (0..23) and race (0..8) are shown from the tables and the player has to type the code
@@ -227,7 +227,7 @@ BYTE seccheck()
 /*
  * o1_dock_gfx: the star streak effect ("warp") of the launch, and the pulsing rectangles.
  *
- * Original: O01.OVL hunk 3, O1:0xE072..0xE4E4 (1138 bytes, five functions, no strings).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0xE072..0xE4E4 (1138 bytes, five functions, no strings).
  * The streaks are in a table of 4-word records st[i..i+3] (i = 0, 4 .. 0x58: 23 streaks): st[i] the depth (it counts down
  * by the speed each step and the streak restarts at 0), st[i+1] / st[i+2] the y / x velocity, st[i+3] the colour.  A streak
  * is drawn as a 2x2 pixel dot at (centre + velocity / depth) and restarts when it leaves the view rectangle (wleft..wright,
@@ -369,7 +369,7 @@ VOID warpfx()
 /*
  * o1_dock_launch: docking and launch of the starport: the bay doors, the pre-launch messages, the launch.
  *
- * Original: O01.OVL hunk 3, O1:0xE4E4..0xE8F0 (1036 bytes, eleven functions).  Worker w17.  Compiled with +S: the strings are
+ * Original: O01.OVL hunk 3, O1:0xE4E4..0xE8F0 (1036 bytes, eleven functions).  Compiled with +S: the strings are
  * in the data hunk (D:5D6F..D:5E44), pooled per source file in order of use.  The tile group 3 holds the door tiles
  * (tile file "launch", resource 0x42); Tdim(x, y, 3, n) draws the door tile n at column x.
  *

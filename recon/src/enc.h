@@ -2,11 +2,8 @@
  * enc.h - the encounter of overlay O1: ship slots, vessel types, encounter records and shots, and the combat globals.
  * Layouts are recovered from the offsets the code uses.
  *
- * Merged from the headers of the three workers who reconstructed this code: w14 (encounter set-up and scan: w14_enc.h,
- * notes/w14.md), w15 (AI, movement, combat: w15_enc.h) and w17 (the arena view, wrecks and salvage: o1_enc.h).  w14's
- * struct eslot and w15's struct alien were the same ship slot, w14's struct vessel and w15's struct vtype the same vessel
- * type record; each is one struct now, with whatever either side learned.  Two further views stay, because the code reads
- * the same bytes through them in a way one struct cannot express: struct ship (arena[], the slots seen from D:D0AC, two
+ * One struct each for the ship slot (struct alien) and the vessel type (struct vtype).  Two further views stay, because the
+ * code reads the same bytes through them in a way one struct cannot express: struct ship (arena[], the slots seen from D:D0AC, two
  * bytes in) and struct vrec (a record of vessels.dat as read, whose +5 is read as a byte although +4 is a WORD).
  */
 #ifndef ENC_H
@@ -15,7 +12,7 @@
 
 struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 0 is the player, 1..nalien the aliens */
 	UBYTE al_type;		/* +00 index into the encounter's vessel type table vtypes[] */
-	BYTE al_race;		/* +01 race, from the vessel type (w14 es_01) */
+	BYTE al_race;		/* +01 race (RACE_*), from the vessel type */
 	WORD al_x;		/* +02 position */
 	WORD al_y;		/* +04 */
 	WORD al_spare_after_y;		/* +06 */
@@ -28,7 +25,7 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 };
 
 struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[] + 2 bytes), as the arena, wreck and
-				   salvage code (w17) addresses them: every offset here is the struct alien offset - 2 */
+				   salvage code addresses them: every offset here is the struct alien offset - 2 */
 	WORD ar_x;		/* +00 (al_x) */
 	WORD ar_y;		/* +02 (al_y) */
 	WORD ar_spare_after_y;		/* +04 (al_spare_after_y) */

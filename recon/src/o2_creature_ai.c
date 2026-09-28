@@ -1,8 +1,8 @@
 /*
  * o2_creature_ai.c - the vehicle (TV) hunts creatures: shot resolution and the AI tick of the neighbourhood.
  *
- * Original: O02.OVL code, O2:0xA688..0xA886 (510 bytes, two functions).  Data names and record layouts follow worker w19
- * (creature.h, notes/w19_data.csv): tvc/tvr the TV position, curacre / curobj / cursp / crr / crc the creature being handled,
+ * Original: O02.OVL code, O2:0xA688..0xA886 (510 bytes, two functions).  Data names:
+ * tvc/tvr the TV position, curacre / curobj / cursp / crr / crc the creature being handled,
  * nbacre1..3 / nbval1..3 the neighbouring acres and their validity.
  *
  *   O2:0A688  tv_resolve_shot_at_target   for the creatures at the shot's acre load their species and apply the weapon effects

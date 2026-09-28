@@ -1,6 +1,6 @@
 /*
  * plnterr.c - terrain lookup at a planet position through the acre cache.
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0x11264..0x11582 (798 bytes, one inline error string).  bsr.b: slotin -> cmp3, loadslot -> nextslot.
  *

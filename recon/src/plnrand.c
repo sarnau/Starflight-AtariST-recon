@@ -1,6 +1,6 @@
 /*
  * plnrand.c - the local random sequence of the planet map generator (a plain 16-bit LCG, reproducible from a seed).
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0xF740..0xF7B0 (112 bytes).  bsr.b from lrange to lrand.
  *

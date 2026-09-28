@@ -1,6 +1,6 @@
 /*
  * gfx_tri.c - the filled triangle in virtual coordinates.
- * Starflight specific (worker w12); uses gfx_edge_trace / gfx_fill_scanlines (gfx_edge.c, gfx_fill.c) and order_pair (C:E6E2).
+ * Starflight specific; uses gfx_edge_trace / gfx_fill_scanlines (gfx_edge.c, gfx_fill.c) and order_pair (C:E6E2).
  *
  * Original: STARFLT.AGO hunk 0, C:0xE716..0xED88 (1650 bytes, one function).
  *

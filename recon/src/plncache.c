@@ -14,7 +14,7 @@
 
 /*
  * plnacre2: generating one acre block into the acre cache (driver of plnacre.c).
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0x10558..0x1078A (562 bytes).
  * Coordinates: (py, px) are planet coordinates, py in units of 48 along the map rows (24 rows) and px in units of 24 along the
@@ -87,7 +87,7 @@ WORD py, px, slot, seed;
 
 /*
  * plndraw: drawing the planet overview map (48 x 24 cells of 1 x 1 virtual unit) and the site cursor helpers.
- * Starflight specific (worker w12).  Virtual coordinates: the map occupies rows AT(4).. and columns AT_MID(10).. of the game's
+ * Starflight specific.  Virtual coordinates: the map occupies rows AT(4).. and columns AT_MID(10).. of the game's
  * virtual screen space (fillrec / gfx_frame_v scale them).
  *
  * Original: STARFLT.AGO hunk 0, C:0x1078A..0x10B02 (888 bytes).
@@ -196,7 +196,7 @@ BYTE curidle()
 
 /*
  * plnsite: interactive landing-site selection on the planet overview map.
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0x10B02..0x10DC2 (704 bytes, inline strings).
  *
@@ -342,7 +342,7 @@ WORD *ppy, *ppx;
 
 /*
  * gfxframe: a rectangular frame in virtual coordinates.
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0x10DC2..0x10E7A (184 bytes).
  *
@@ -362,7 +362,7 @@ WORD y0, x0, y1, x1, colour;
 
 /*
  * plncache: the acre cache: 8 slots of 48 x 24 terrain bytes around the ship's planet position, loaded on demand.
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0x10E7A..0x11264 (1002 bytes, inline error strings).
  * Slots 0..3 hold the 2 x 2 block around the position, slots 4..7 are single acres loaded when the ship moves out of the block.
@@ -371,7 +371,7 @@ WORD y0, x0, y1, x1, colour;
  *   C:10E7A  cachereset (Ghidra: planet_acre_cache_reset)   all origins empty
  *   C:10EB6  loadblock  (planet_acre_load_block)            choose the block origin from the position and the per-mode acre size,
  *                                                           generate the four acres (acreblockw), optionally hand each to an overlay
- *                                                           function (ov2_06162)
+ *                                                           function (planet_populate_box)
  *   C:1103C  posacre    (planet_pos_to_acre)                y / 0x30, x / 0x18
  *   C:11064  latlong    (planet_pos_to_latlong)             planet position -> degrees (latitude 0..90, longitude 0..180) + flags
  *                                                           (1 = north / west side); the arguments are pointers, updated in place

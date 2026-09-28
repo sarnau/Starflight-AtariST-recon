@@ -189,7 +189,7 @@ WORD player_mood = MOOD_NONE;
 /* D:5272 2 bytes */
 WORD comm_postures_reacted = 0;
 
-/* D:5274 2 bytes - aliased: cm_ships (w16) */
+/* D:5274 2 bytes - the number of alien ships (for the conversation) */
 WORD comm_alien_ships = 1;
 
 /* D:5276 2 bytes - bit mask of the races in the crew (1 << race); comm_msg.c reads its low byte, crew_races_low (comm.h) */

@@ -3,7 +3,7 @@
  *
  * Original: O02.OVL (hunk 5) code offsets 0x965C..0x9C96 (1594 bytes, 12 functions).  No strings.
  * Cells are (column, row); the creature's cell is (crc, crr), the TV's (tvc, tvr), the shot target (shotc, shotr).
- * ov2_023ec(row, col, trow, tcol, &drow, &dcol) (an entry of this overlay) gives the step vector towards a cell.
+ * planet_dir_vector(row, col, trow, tcol, &drow, &dcol) (an entry of this overlay) gives the step vector towards a cell.
  *
  *   O2:0965C  creature_pick_step        adjust the step (*pdc, *pdr) so it ends on land, with random detours
  *   O2:097F2  creature_move_to          move the current creature's object inside its acre; redraw old and new cell

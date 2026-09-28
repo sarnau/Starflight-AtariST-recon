@@ -2,7 +2,6 @@
  * o1_enc_debris.c - salvage from the wrecks of an encounter, and the arena redraw.
  *
  * Original: O01.OVL hunk 3, O1:0x10EC4..0x11348 (1156 bytes, three functions, inline strings; end of the overlay code).
- * Worker w17.
  * The cargo of every wreck (a ship with ar_hp == 0) within 15 units is moved into a temporary hold "neardebr" (200 bytes)
  * which the player can take from; what is left is written back into the wrecks' cargo slots ("restdeb").
  *

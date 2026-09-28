@@ -2,7 +2,7 @@
  * o1_planet_log.c - the planet log (recommendations for colonization).
  *
  * Original: O01.OVL (unit O1), 0x1504..0x1A2A.  Strings in the data hunk (+Q).
- * The log lives in the game state (10 entries of 28 bytes, game_06d08(0xb76)); a bitmap at 0xc8e marks the planets of the
+ * The log lives in the game state (10 entries of 28 bytes, game_state_ptr(GS_EVAL)); a bitmap at 0xc8e marks the planets of the
  * galaxy that were logged (indexed by the planet's global index, see planet_global_index).
  *
  *   O1:1504  planet_global_index        index of the current planet in the galaxy's planet iteration (-1 if it is in the log)

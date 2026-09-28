@@ -1,5 +1,5 @@
 /*
- * hyper.h - shared declarations of the hyperspace / galactic map modules (overlay O1; worker w16, formerly w16_hyper.h).
+ * hyper.h - shared declarations of the hyperspace / galactic map modules (overlay O1).
  * Data offsets are data-hunk offsets (D:xxxx).
  */
 #ifndef HYPER_H

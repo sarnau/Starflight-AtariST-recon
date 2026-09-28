@@ -1,6 +1,6 @@
 /*
  * plnmap.c - building the planet elevation map, and the seeding / midpoint helpers of the acre (surface detail) fractal.
- * Starflight specific (worker w12).
+ * Starflight specific.
  *
  * Original: STARFLT.AGO hunk 0, C:0xFC1C..0xFE1C (512 bytes).  The earth.dat callback is in this module because
  * mapbuild takes its address (a pc-relative pea inside the module).

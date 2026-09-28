@@ -1,7 +1,7 @@
 /*
  * o1_planet_acres.c - the memory block of the surface "acres" (tile cache of the planet surface view).
  *
- * Original: O01.OVL hunk 3, O1:0xDC94..0xDD56 (194 bytes, three functions, inline strings).  Worker w17.
+ * Original: O01.OVL hunk 3, O1:0xDC94..0xDD56 (194 bytes, three functions, inline strings).
  *
  *   O1:0DC94  acresready  is the block allocated (flag D:5946)                           (Ghidra: planet_acres_ready)
  *   O1:0DCA2  acresinit   InitAcres: reset the view, work out the origin of the cache from the acre table, allocate 0x2418 bytes

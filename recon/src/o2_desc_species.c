@@ -162,11 +162,11 @@ WORD w;
 			desc_append_part(buf, s->sp_weapon_colour);
 		}
 		desc_append_part(buf, s->sp_weapon_form);
-		desc_append_plural_s(s->sp_weapon, s->sp_armed);
+		desc_append_plural_s(s->sp_weapon, s->sp_weaponn);
 		if (!buf[0])
-			desc_append_count(s->sp_armed, desctext, s->sp_weapon);
+			desc_append_count(s->sp_weaponn, desctext, s->sp_weapon);
 		else {
-			desc_append_count(s->sp_armed, desctext, buf);
+			desc_append_count(s->sp_weaponn, desctext, buf);
 			strcat(desctext, buf);
 		}
 		desc_append_part(desctext, s->sp_weapon);

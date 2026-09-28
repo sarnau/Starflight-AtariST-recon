@@ -1,10 +1,8 @@
 /*
  * bridge.h - the Bridge (command handlers, command menus, status panel, mode switching; C:0x8B30..0xB7C6): the functions of
- * other modules it calls, the overlay entries, its global variables and the command menu records.  Merged from the headers of
- * the two workers who reconstructed it: w10 (w10_ext.h) and w11 (the command menus, w11_bridge.h).
+ * other modules it calls, the overlay entries, its global variables and the command menu records.
  * Data offsets are data-hunk offsets (D:xxxx = 0x7FFE + a4 displacement).  Return types are what the callers show (tst.b / tst.w /
- * move.l after the call).  Functions still called by their stub names (game_XXXXX = C:0xXXXXX, unclassified) are documented in
- * recon/notes/w10.md.  Other workers' names for the same globals are given in recon/notes/w10_data.csv.
+ * move.l after the call).
  */
 #ifndef BRIDGE_H
 #define BRIDGE_H

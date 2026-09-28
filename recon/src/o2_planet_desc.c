@@ -73,8 +73,8 @@ char *lifeword[] = { "moss-like", "grass-like", "fungoid", "lichen-like", "gelat
 
 VOID planet_desc_carpet_lifeform()
 {
-	if (curplanet->pl_lifezone >= 0)
-		tw_printf(" with a %s carpet lifeform", lifeword[curplanet->pl_lifezone]);
+	if (curplanet->pl_carpet >= 0)
+		tw_printf(" with a %s carpet lifeform", lifeword[curplanet->pl_carpet]);
 }
 
 VOID planet_desc_terrain()

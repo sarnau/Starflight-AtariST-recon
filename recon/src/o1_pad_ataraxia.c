@@ -1,8 +1,8 @@
 /*
  * o1_pad_ataraxia.c - the "ataraxia" easter egg of the bridge notepad: a bouncing wireframe triangle with a colour trail.
  *
- * Original: O01.OVL hunk 3, O1:0xF01E..0xF51A (1276 bytes, two functions, inline strings).  Worker w17.
- * When the first characters of the notepad spell "ataraxia" or "ATARAXIA" (game_0ee7c compares a string with the buffer) the
+ * Original: O01.OVL hunk 3, O1:0xF01E..0xF51A (1276 bytes, two functions, inline strings).
+ * When the first characters of the notepad spell "ataraxia" or "ATARAXIA" (prefixmatch compares a string with the buffer) the
  * word is wiped and eight triangles are kept: each frame the oldest one is erased, the newest is moved by its per-vertex
  * velocity (bouncing off the screen area) and drawn in a rotating colour, until a key is pressed.  is_ataraxia is called
  * from the screensaver with a bsr.b, which proves that both are one source file.

@@ -25,7 +25,7 @@
 #include "enc.h"
 
 /* data moved here from the data-only modules of the relink */
-/* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init; w9 gm_loaded */
+/* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init */
 BYTE arenaflag[2] = { 0, 0 };
 
 extern WORD hyper_gm_read_cb();

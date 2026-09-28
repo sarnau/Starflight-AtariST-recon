@@ -149,7 +149,7 @@ struct species *s, *base;
 			s->sp_col_hi = base->sp_col_hi;
 			s->sp_col_lo = base->sp_col_lo;
 			s->sp_weapon = base->sp_weapon;
-			s->sp_armed = base->sp_armed;
+			s->sp_weaponn = base->sp_weaponn;
 			s->sp_size = base->sp_size;
 			s->sp_speed = base->sp_speed;
 		}

@@ -64,7 +64,7 @@ BYTE flag;
 	if (vblidle || (ULONG) &flag < (ULONG) set_keyclick)
 		setkclk();
 	else
-		xbios(X_SUPEXEC, setkclk);
+		Supexec(setkclk);
 }
 
 VOID snd_set_register(data, regno)
@@ -74,7 +74,7 @@ BYTE regno;
 	if (vblidle || (ULONG) &data < (ULONG) snd_set_register)
 		sndwreg(regno & 15, data);
 	else
-		xbios(X_GIACCESS, data, regno);
+		Giaccess(data, regno);
 }
 
 VOID sndreset()
@@ -205,7 +205,7 @@ LONG rhz200()
 	if (vblidle || (ULONG) &stk[1] < (ULONG) rhz200)
 		return (shz200());
 	else
-		return (xbios(X_SUPEXEC, shz200));
+		return (Supexec(shz200));
 }
 
 VOID timinit()

@@ -45,11 +45,11 @@ WORD count;
 {
 	LONG unused[2];
 
-	xbios(X_GIACCESS, 255, 135);
-	xbios(X_XBTIMER, 0, 1, speed, -1L);
+	Giaccess(255, 135);
+	Xbtimer(0, 1, speed, -1L);
 	snd_data = data;
 	snd_size = size;
 	snd_period = speed >> 1;
 	while (--count >= 0)
-		xbios(X_SUPEXEC, snd_playback);
+		Supexec(snd_playback);
 }

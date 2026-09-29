@@ -41,17 +41,17 @@ VOID scrinit()
 	lainit = (BYTE *(*)()) linea;
 	lafonts = (*lainit)();
 	xbios(X_CURSCONF, 0);
-	scrrez = xbios(X_GETREZ);
+	scrrez = Getrez();
 	ismono = (scrrez == 2);
 	scrdraw = Logbase();
 	drawadr = scrdraw;
 	scralt = scrdraw - 32768L;
 	scrshow = -1;
 	for (i = 0; i < 16; i++)
-		scrpal[i] = xbios(X_SETCOLOR, i, scrpal[i]);
+		scrpal[i] = Setcolor(i, scrpal[i]);
 	iscolor = (ismono == 0);
 	if (scrrez == 1)
-		xbios(X_SETSCREEN, -1L, -1L, 0);
+		Setscreen(-1L, -1L, 0);
 	memset(scrdraw, 32000, 0);
 	memset(scralt, 32000, 0);
 	if (ismono) {

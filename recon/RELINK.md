@@ -1362,6 +1362,17 @@ dlgbtn.c's disabled colour is `INK(CLR_GREY, CLR_WHITE)` / `| CLR_GREY` (was 0x1
 decimal (144, 72, 1440, 18). Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The OSBIND.H bindings (done).** sys.h now has the TOS bindings of Atari's OSBIND.H (Alcyon C: `Bconin(a)`,
+`Setscreen(a,b,c)`, `Supexec(fn)`, `Dgetpath(a,b)` ... 86 macros), and the call sites use them instead of
+`gemdos()` / `bios()` / `xbios()` with a `G_` / `B_` / `X_` number: console.c, stdio.c, fsdrive.c, drvavail.c, keyget.c,
+scrinit.c, screxit.c, screen.c, snd.c, snddo.c. Left out of the list: `Physbase`, `Logbase` and `Kbdvbase`, which sys.h
+defines as pointer-returning calls, and the bindings the program has as functions (`Random`, keyget.c; `Fopen`, `Fcreate`,
+`Fread`, `Fwrite`, `Fclose`, `Fdelete`, `Fseek`, `Frename`, `Pterm`, gemdos.c). Those functions, and `Fsize` / `file_read`,
+which call the trap directly, keep a named number (`G_FSEEK` ...), as does `xbios(X_CURSCONF, 0)`, called with one
+argument where `Cursconf` takes two. OSBIND.H's `(int)` casts (Getrez, Cconis, Dgetdrv, Tgetdate, Tgettime, Sversion)
+are left out: fsdrive.c uses Dgetdrv's LONG result, and the cast made its `and.l` / `add.l` word operations. Checks: all
+204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

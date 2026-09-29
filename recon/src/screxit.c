@@ -17,11 +17,11 @@ VOID screxit()
 	memset(scrdraw, 32000, 0);
 	memset(scralt, 32000, 0);
 	for (i = 0; i < 16; i++)
-		scrpal[i] = (WORD) xbios(X_SETCOLOR, i, scrpal[i]);
+		scrpal[i] = (WORD) Setcolor(i, scrpal[i]);
 	if (scrdraw < scralt)
-		xbios(X_SETSCREEN, scralt, scralt, scrrez);
+		Setscreen(scralt, scralt, scrrez);
 	else
-		xbios(X_SETSCREEN, scrdraw, scrdraw, scrrez);
+		Setscreen(scrdraw, scrdraw, scrrez);
 	scrgem = -1;
 }
 

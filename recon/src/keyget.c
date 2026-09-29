@@ -59,7 +59,7 @@ VOID kbd_term()
 BYTE kbd_stat()
 {
 	idle_tick();
-	return (bios(B_BCONSTAT, 2) & 0xffL);
+	return (Bconstat(2) & 0xffL);
 }
 
 WORD keyget()
@@ -70,7 +70,7 @@ WORD keyget()
 
 	while (!kbd_stat())
 		idle_tick();
-	k = bios(B_BCONIN, 2);
+	k = Bconin(2);
 	ch = k & 0xffffL;
 	sc = k >> 16;
 	if (!ch) {
@@ -128,7 +128,7 @@ WORD keyget()
 
 BYTE shift_held()
 {
-	return ((bios(B_KBSHIFT, -1) & 3L) ? -1 : 0);
+	return ((Kbshift(-1) & 3L) ? -1 : 0);
 }
 
 VOID scalexy(y, x, ry, rx)
@@ -330,7 +330,7 @@ VOID (*fn)();
 {
 	mvslot = slot;
 	mvfunc = fn;
-	return (xbios(X_SUPEXEC, svblvec));
+	return (Supexec(svblvec));
 }
 
 VOID setclip(y1, x1, y2, x2)

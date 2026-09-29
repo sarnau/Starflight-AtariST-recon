@@ -86,14 +86,11 @@ extern VOID bonk(), clrscrn(), txtfgbg(), systerm(), sysinit();
 extern WORD rand();
 /* (assembly) */
 extern LONG _lmul(), bios(), gemdos(), xbios();
-/* the TOS system call numbers (gemdos(), bios(), xbios() take them first) */
-#define G_CCONIN	0x01
-#define G_CCONOUT	0x02
-#define G_CRAWIO	0x06
-#define G_CCONRS	0x0a
-#define G_DSETDRV	0x0e
-#define G_DGETDRV	0x19
-#define G_DSETPATH	0x3b
+/* The TOS bindings of Atari's OSBIND.H (Alcyon C), with WORD for int.  Left out: Physbase, Logbase and Kbdvbase (below, as
+ * pointers), and the ones this program defines as functions (Random, keyget.c; Fopen, Fcreate, Fread, Fwrite, Fclose, Fdelete,
+ * Fseek, Frename, Pterm, gemdos.c), which call the trap with these numbers.  OSBIND.H casts Getrez, Cconis, Dgetdrv, Tgetdate,
+ * Tgettime and Sversion to int; the game uses the LONG result (fsdrive.c: and.l / add.l), so the casts are left out. */
+#define G_PTERM		0x4c
 #define G_FCREATE	0x3c
 #define G_FOPEN		0x3d
 #define G_FCLOSE	0x3e
@@ -101,26 +98,101 @@ extern LONG _lmul(), bios(), gemdos(), xbios();
 #define G_FWRITE	0x40
 #define G_FDELETE	0x41
 #define G_FSEEK		0x42
-#define G_DGETPATH	0x47
-#define G_PTERM		0x4c
 #define G_FRENAME	0x56
-#define B_BCONSTAT	0x01
-#define B_BCONIN	0x02
-#define B_DRVMAP	0x0a
-#define B_KBSHIFT	0x0b
-#define X_PHYSBASE	0x02
-#define X_LOGBASE	0x03
-#define X_GETREZ	0x04
-#define X_SETSCREEN	0x05
-#define X_SETPALETTE	0x06
-#define X_SETCOLOR	0x07
-#define X_RANDOM	0x11
-#define X_CURSCONF	0x15
-#define X_GIACCESS	0x1c
-#define X_XBTIMER	0x1f
-#define X_KBDVBASE	0x22
-#define X_VSYNC		0x25
-#define X_SUPEXEC	0x26
+#define X_PHYSBASE	2
+#define X_LOGBASE	3
+#define X_RANDOM	17
+#define X_CURSCONF	21		/* scrinit.c calls it with one argument, so not through Cursconf(a, b) */
+#define X_KBDVBASE	34
+/*	BIOS	(trap13)	*/
+#define	Bconstat(a)	bios(1,a)
+#define	Bconin(a)	bios(2,a)
+#define	Bconout(a,b)	bios(3,a,b)
+#define	Rwabs(a,b,c,d,e)	bios(4,a,b,c,d,e)
+#define	Setexc(a,b)	bios(5,a,b)
+#define Getbpb(dev)	bios(7,dev)		/* not in original */
+#define	Bcostat(a)	bios(8,a)
+#define	Mediach(a)	bios(9,a)
+#define	Drvmap()	bios(10)
+#define	Kbshift(a)	bios(11,a)		/* was Getshift() */
+/*	XBIOS	(trap14)	*/
+#define	Initmous(a,b,c)	xbios(0,a,b,c)
+#define	Getrez()	xbios(4)
+#define	Setscreen(a,b,c)	xbios(5,a,b,c)
+#define	Setpallete(a)	xbios(6,a)
+#define Setpalette(a)	xbios(6,a)	/* correct spelling */
+#define Setcolor(a,b)	xbios(7,a,b)
+#define	Floprd(a,b,c,d,e,f,g)	xbios(8,a,b,c,d,e,f,g)
+#define	Flopwr(a,b,c,d,e,f,g)	xbios(9,a,b,c,d,e,f,g)
+#define	Flopfmt(a,b,c,d,e,f,g,h,i)	xbios(10,a,b,c,d,e,f,g,h,i)
+#define	Midiws(a,b)	xbios(12,a,b)
+#define	Mfpint(a,b)	xbios(13,a,b)
+#define	Iorec(a)	xbios(14,a)
+#define	Rsconf(a,b,c,d,e,f)	xbios(15,a,b,c,d,e,f)
+#define	Keytbl(a,b,c)	xbios(16,a,b,c)
+#define	Protobt(a,b,c,d)	xbios(18,a,b,c,d)
+#define	Flopver(a,b,c,d,e,f,g)	xbios(19,a,b,c,d,e,f,g)
+#define	Cursconf(a,b)	xbios(21,a,b)
+#define	Settime(a)	xbios(22,a)
+#define	Gettime()	xbios(23)
+#define	Bioskeys()	xbios(24)
+#define	Ikbdws(a,b)	xbios(25,a,b)
+#define	Jdisint(a)	xbios(26,a)
+#define	Jenabint(a)	xbios(27,a)
+#define	Giaccess(a,b)	xbios(28,a,b)
+#define	Offgibit(a)	xbios(29,a)
+#define	Ongibit(a)	xbios(30,a)
+#define	Xbtimer(a,b,c,d)	xbios(31,a,b,c,d)
+#define	Dosound(a)	xbios(32,a)
+#define	Setprt(a)	xbios(33,a)
+#define	Kbrate(a,b)	xbios(35,a,b)
+#define Prtblk()	xbios(0x24)
+#define Vsync()		xbios(0x25)
+#define Supexec(fn)	xbios(0x26,fn)	/* not in original */
+#define Puntaes()	xbios(0x27)	/* not in original */
+/*	GEMDOS	(trap1)		*/
+#define	Pterm0()	gemdos(0x0)
+#define	Cconin()	gemdos(0x1)
+#define	Cconout(a)	gemdos(0x2,a)
+#define	Cauxin()	gemdos(0x3)
+#define	Cauxout(a)	gemdos(0x4,a)
+#define	Cprnout(a)	gemdos(0x5,a)
+#define	Crawio(a)	gemdos(0x6,a)
+#define	Crawcin()	gemdos(0x7)
+#define	Cnecin()	gemdos(0x8)
+#define	Cconws(a)	gemdos(0x9,a)
+#define	Cconrs(a)	gemdos(0x0a,a)
+#define	Cconis()	gemdos(0x0b)
+#define	Dsetdrv(a)	gemdos(0x0e,a)
+#define	Cconos()	gemdos(0x10)
+#define	Cprnos()	gemdos(0x11)
+#define	Cauxis()	gemdos(0x12)
+#define	Cauxos()	gemdos(0x13)
+#define	Dgetdrv()	gemdos(0x19)
+#define	Fsetdta(a)	gemdos(0x1a,a)
+#define	Super(a)	gemdos(0x20,a)		/* NOTE:This name may change */
+#define	Tgetdate()	gemdos(0x2a)
+#define	Tsetdate(a)	gemdos(0x2b,a)
+#define	Tgettime()	gemdos(0x2c)
+#define	Tsettime(a)	gemdos(0x2d,a)
+#define	Fgetdta()	gemdos(0x2f)
+#define	Sversion()	gemdos(0x30)
+#define	Ptermres(a,b)	gemdos(0x31,a,b)
+#define	Dfree(a,b)	gemdos(0x36,a,b)
+#define	Dcreate(a)	gemdos(0x39,a)
+#define	Ddelete(a)	gemdos(0x3a,a)
+#define	Dsetpath(a)	gemdos(0x3b,a)
+#define	Fattrib(a,b,c)	gemdos(0x43,a,b,c)
+#define	Fdup(a)		gemdos(0x45,a)
+#define	Fforce(a,b)	gemdos(0x46,a,b)
+#define	Dgetpath(a,b)	gemdos(0x47,a,b)
+#define	Malloc(a)	gemdos(0x48,a)
+#define	Mfree(a)	gemdos(0x49,a)
+#define	Mshrink(a,b)	gemdos(0x4a,0,a,b)	/* NOTE:Null parameter added */
+#define	Pexec(a,b,c,d)	gemdos(0x4b,a,b,c,d)
+#define	Fsfirst(a,b)	gemdos(0x4e,a,b)
+#define	Fsnext()	gemdos(0x4f)
+#define	Fdatime(a,b,c)	gemdos(0x57,a,b,c)
 /* the xbios calls that return an address: xbios called as a function returning that pointer (a cast of the LONG
  * result would be a ptr/int conversion) */
 #define Physbase()	((*(BYTE *(*)()) xbios)(X_PHYSBASE))			/* the physical screen */

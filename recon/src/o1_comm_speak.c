@@ -10,6 +10,7 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "gs.h"
 #include "enc.h"
 #include "gfx.h"
 #include "sys.h"
@@ -101,7 +102,7 @@ BYTE *text;
 			len = p - start;
 			t = (WORD) (LONG) start;
 			if (garble) {
-				if (abs(t * len) % 250 > comm_translate_skill) {
+				if (abs(t * len) % SKILL_MAX > comm_translate_skill) {
 					sum = 0;
 					for (idx = 0; idx < len; idx++)
 						sum += start[idx];

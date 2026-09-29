@@ -107,7 +107,7 @@ VOID weather_strike_crew_or_tv()
 		was_injured = -1;
 	else
 		was_injured = 0;
-	gsdata[GSW(slot_off) + CREW_VITALITY] = min(100, max(0, v - dmg));
+	gsdata[GSW(slot_off) + CREW_VITALITY] = min(VITALITY_FULL, max(0, v - dmg));
 	weather_report_crew_hit(slot_off, was_injured);
 	crew_fill_vacant_posts();
 }

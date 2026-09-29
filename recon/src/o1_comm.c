@@ -675,8 +675,8 @@ VOID comm_calc_translate_skill()
 	}
 	/* +50 if any crew member is of the race, +50 more if the officer is (the manual says 25 / 50) */
 	b = ((((1 << r) & crew_races) > 0) + (comm_officer_race == r)) * 50;
-	b += (comm_race_id == COMM_SPEMIN && cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB)) * 250;
-	comm_translate_skill = min(250, lib_isqrt_word(b + comm_translate_skill) * 167 / 10);
+	b += (comm_race_id == COMM_SPEMIN && cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB)) * SKILL_MAX;
+	comm_translate_skill = min(SKILL_MAX, lib_isqrt_word(b + comm_translate_skill) * 167 / 10);
 }
 
 /*

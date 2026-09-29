@@ -189,6 +189,8 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define CREW_MEDICINE	(GS_CREW + CR_MEDICINE)
 #define CREW_VITALITY	(GS_CREW + CR_VITALITY)
 #define CREW_RACE	(GS_CREW + CR_RACE)
+#define SKILL_MAX	250		/* the top of the skill scale (the best aptitude's cap) */
+#define VITALITY_FULL	100		/* a crew member's full vitality */
 
 /* a bank ledger entry (TR_SIZE bytes) */
 #define TR_SIZE		8

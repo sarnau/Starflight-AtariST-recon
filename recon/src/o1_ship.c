@@ -26,7 +26,7 @@
  * ship_component_eff_offset.
  *
  *   O1:2CE4  ship_repair_heal_reset       clear the repair / heal targets (D:5214, D:5216) and the selection
- *   O1:2CFC  ship_any_crew_injured        true if any of the six crew has 0 < health < 100
+ *   O1:2CFC  ship_any_crew_injured        true if any of the six crew has 0 < health < VITALITY_FULL
  *   O1:2D52  ship_any_component_damaged   true if any of the seven components has 0 < efficiency < 100
  *   O1:2D9A  ship_component_name          index 0..6 -> "Hull" "Engine" "Sensor" "Comm" "Shield" "Missile" "Laser"
  *   O1:2E30  ship_component_eff_offset    component -> offset of its efficiency byte in the game-state record
@@ -51,7 +51,7 @@ BYTE ship_any_crew_injured()
 	WORD i;
 
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2) {
-		if (gsdata[GSW(i) + CREW_VITALITY] < 100 && gsdata[GSW(i) + CREW_VITALITY] > 0)
+		if (gsdata[GSW(i) + CREW_VITALITY] < VITALITY_FULL && gsdata[GSW(i) + CREW_VITALITY] > 0)
 			return -1;
 	}
 	return 0;
@@ -204,9 +204,9 @@ WORD who;
 	tw_clear();
 	health = gsdata[POST_CREW(who) + CREW_VITALITY];
 	tw_printf("%s ", game_state_ptr(POST_CREW(who) + CREW_NAME));
-	if (health < 100 && health > 0)
+	if (health < VITALITY_FULL && health > 0)
 		tw_printf("is injured, ");
-	if (health == 100)
+	if (health == VITALITY_FULL)
 		tw_printf("is not injured, ");
 	if (health <= 0)
 		tw_printf("is dead, ");
@@ -502,7 +502,7 @@ VOID ship_heal_begin()
 	who = ui_get_list_sel() - 1;
 	health = gsdata[POST_CREW(who) + CREW_VITALITY];
 	name = game_state_ptr(POST_CREW(who) + CREW_NAME);
-	if (health >= 100) {
+	if (health >= VITALITY_FULL) {
 		tw_printf("%s is not injured\n", name);
 		return;
 	}
@@ -512,7 +512,7 @@ VOID ship_heal_begin()
 	}
 	if (GSW(heal_target * 2 + (GS_POSTS - 2)) == POST_CREW(who))
 		tw_printf("Already treating %s. \n", name);
-	else if (health < 100) {
+	else if (health < VITALITY_FULL) {
 		tw_printf("Beginning treatment of %s\n", name);
 		heal_target = who + 1;
 	}
@@ -532,8 +532,8 @@ VOID ship_heal_tick()
 		if (gsdata[off]) {
 			gsdata[off] = gsdata[off] + amt;
 			tw_printf("Healing %s\n", name);
-			if (gsdata[off] >= 100) {
-				gsdata[off] = 100;
+			if (gsdata[off] >= VITALITY_FULL) {
+				gsdata[off] = VITALITY_FULL;
 				tw_printf("%s is healed\n", name);
 				heal_target = 0;
 			}
@@ -548,10 +548,10 @@ VOID ship_heal_tick()
 		if (j < i)
 			continue;
 		off = POST_CREW(i) + CREW_VITALITY;
-		if (gsdata[off] > 0 && gsdata[off] < 100) {
+		if (gsdata[off] > 0 && gsdata[off] < VITALITY_FULL) {
 			gsdata[off] = gsdata[off] + amt;
-			if (gsdata[off] >= 100) {
-				gsdata[off] = 100;
+			if (gsdata[off] >= VITALITY_FULL) {
+				gsdata[off] = VITALITY_FULL;
 				name = game_state_ptr(POST_CREW(i) + CREW_NAME);
 				tw_printf("%s is healed\n", name);
 			}

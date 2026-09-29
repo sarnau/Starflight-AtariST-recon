@@ -35,7 +35,7 @@ WORD item;
 	off = pers_cur * CR_SIZE;
 	race = item - PSR_HUMAN;
 	gsdata[off + GS_CREW + CR_RACE] = race;
-	gsdata[off + GS_CREW + CR_VITALITY] = 100;
+	gsdata[off + GS_CREW + CR_VITALITY] = VITALITY_FULL;
 	for (i = 0; i < 5; i++)
 		gsdata[off + i + GS_CREW + CR_SCIENCE] = crew_race_stat(race, i);
 	pers_show_record(0);
@@ -54,7 +54,7 @@ WORD race, skill;
 	case 30:
 		return 200;
 	case 50:
-		return 250;
+		return SKILL_MAX;
 	}
 	return 0;
 }

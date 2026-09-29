@@ -53,7 +53,7 @@ VOID creature_attack_crew()
 			}
 			dmg = (BYTE) crew_race_stat(crew, RSTAT_DURABILITY);
 			dmg = gsdata[GSW(crew) + CREW_VITALITY] - creature_attack_strength() / dmg;
-			gsdata[GSW(crew) + CREW_VITALITY] = max(0, min(dmg, 100));
+			gsdata[GSW(crew) + CREW_VITALITY] = max(0, min(dmg, VITALITY_FULL));
 			hurt = -1;
 		} else if (!missed) {
 			creature_msg_misses(cursp, game_state_ptr(GSW(crew) + CREW_NAME));

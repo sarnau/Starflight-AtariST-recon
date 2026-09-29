@@ -905,7 +905,7 @@ VOID combat_acquire_target()
 
 WORD combat_aim_error_fine()
 {
-	return rand(250 - gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
+	return rand(SKILL_MAX - gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
 }
 
 /*
@@ -939,7 +939,7 @@ BYTE combat_aim_error()
 	WORD e;
 
 	e = gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION];
-	e = (250 - e) / 25;
+	e = (SKILL_MAX - e) / 25;
 	e = rand(e + 1);
 	e = rand(2) ? e : -e;
 	return e;

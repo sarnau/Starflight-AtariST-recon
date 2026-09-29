@@ -69,7 +69,7 @@ BYTE crew_all_full_health()
 	BYTE i;
 
 	for (i = 0; i <= 2 * POST_DOCTOR; i += 2) {
-		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY] != 100)
+		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY] != VITALITY_FULL)
 			return 0;
 	}
 	return -1;
@@ -92,10 +92,10 @@ VOID crew_heal_tick()
 		for (i = 0; i <= NPOSTS - 1; i++) {
 			if (injured[i] != -1) {
 				v = gsdata[injured[i] + CREW_VITALITY];
-				if (v > 0 && v < 100) {
+				if (v > 0 && v < VITALITY_FULL) {
 					v += heal_rate;
-					if (v >= 100) {
-						v = 100;
+					if (v >= VITALITY_FULL) {
+						v = VITALITY_FULL;
 						crew_print_healed(injured[i]);
 					}
 					gsdata[injured[i] + CREW_VITALITY] = v;

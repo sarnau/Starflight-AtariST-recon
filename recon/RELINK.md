@@ -1342,6 +1342,13 @@ cost, `shipmass`'s rounded-up class) and `SHIELD_ENERGY(cls)` (`cls * cls * 500`
 `MIN_ENDURIUM` (was 6, three times) and `MIN_PLUTONIUM` (was 0xf). Checks: all 204 modules' assembly identical to the
 committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The skill scale and full vitality (done).** gs.h names `SKILL_MAX` (250, the top of the skill scale and the best
+aptitude's cap): the combat aiming error, the translator's cap and the Whining Orb's full bonus, the babble test
+`% SKILL_MAX` of `cm_expand`, `pers_skill_cap`; and `VITALITY_FULL` (100): the new crew member, the injured / healed tests
+and clamps of o1_ship.c, o2_crew_heal.c, o2_ai_act.c and o2_weather.c (o1_comm_speak.c now includes gs.h). One-off
+balance thresholds (`science > 150`, `navigation > 199` ...) stay numbers. Checks: all 204 modules' assembly identical to
+the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

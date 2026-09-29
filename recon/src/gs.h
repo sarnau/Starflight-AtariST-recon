@@ -9,6 +9,7 @@
 #define GS_H
 #include "sf.h"
 #include "planet.h"			/* struct plog: the planet evaluation records at GS_EVAL */
+#include "artifact.h"			/* struct artrec: the artifact placement table at GS_ARTIFACTS */
 #include "enc.h"			/* struct encinst: the encounter instances at GS_ENCOUNTERS */
 
 /* gs.sub: the Bridge modes */
@@ -153,8 +154,8 @@ struct gamestate {
 	WORD game_time;		/* +0x29E game date in days */
 	UBYTE msgnext;		/* +0x2A0 Operations: record number of the next message */
 	UBYTE msghigh;		/* +0x2A1 Operations: highest message record shown so far */
-	BYTE artifacts[696];	/* +0x2A2 the artifact placement table (ARTIFAX.DAT; 87 struct artrec, artifact.h) */
-	BYTE artifacts_end;	/* +0x55A */
+	struct artrec artifacts[ARTIFACT_SLOTS];	/* +0x2A2 the artifact placement table (ARTIFAX.DAT, artifact.h) */
+	BYTE artifacts_end;	/* +0x55A the byte after the table (artifact_table_remove moves the records up to it) */
 	BYTE analysed[7];	/* +0x55B bit array: artifact n analysed (may be sold) */
 	WORD bank_date;		/* +0x562 day of the last interest payment */
 	UBYTE gal_y;		/* +0x564 galaxy position, y grows upwards (home: x 125, y 100) */

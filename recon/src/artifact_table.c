@@ -23,8 +23,8 @@ WORD gy, gx, orbit, box, oy, ox, type, kind;
 {
 	register struct artrec *p, *end;
 
-	p = (struct artrec *) gs.artifacts;
-	end = (struct artrec *) &gs.artifacts_end;
+	p = gs.artifacts;
+	end = &gs.artifacts[ARTIFACT_SLOTS];
 	while (p->ar_gy && p < end)
 		p++;
 	if (p < end) {
@@ -43,7 +43,7 @@ WORD gy, gx, orbit, box, oy, ox, type, kind;
 
 VOID artifact_table_rewind()
 {
-	artifact_iter = (struct artrec *) gs.artifacts;
+	artifact_iter = gs.artifacts;
 }
 
 BYTE artifact_table_find(gy, gx, orbit, box, ptype, pkind, poy, pox)

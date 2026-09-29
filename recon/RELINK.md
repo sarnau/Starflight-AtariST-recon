@@ -1475,6 +1475,12 @@ reaching the array through `game_state_ptr(GS_ENCOUNTERS)` (a call in the origin
 identical, 9 public-order (the modules that now see enc.h's declarations); the relink IDENTICAL; `verify.py --all` 204
 modules, 0 mismatches.
 
+**The artifact table as struct artrec records (done).** `gs.artifacts` is `struct artrec artifacts[ARTIFACT_SLOTS]`
+(artifact.h: `ARTIFACT_SLOTS` 87, the room in the saved game; `ARTIFAX_RECS` 82 of them come from ARTIFAX.DAT); gs.h
+includes artifact.h. `artifact_table.c` takes the table without a cast, and `artifact_table_add` ends its search at
+`&gs.artifacts[ARTIFACT_SLOTS]` (the same address as `&gs.artifacts_end`). Checks: `asmcheck.py` 203 modules identical,
+1 public-order; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

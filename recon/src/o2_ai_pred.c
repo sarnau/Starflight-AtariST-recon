@@ -9,12 +9,17 @@
  *
  *   O2:08F8A  creature_species_count_get   O2:08F96 tv_shot_fired_get   O2:08FA4 tv_shot_fired_clear
  *   O2:08FB0  tv_set_target_cell           O2:08FC4 tv_set_shot_flags
- *   O2:08FE4  creature_obj_set_moved / O2:08FFA creature_obj_clear_moved   (flag bit 4)
+ *   O2:08FE4  creature_obj_set_moved / O2:08FFA creature_obj_clear_moved   (AOF_MOVED)
  *   O2:09018  creature_set_flying / 09038 _floating / 09058 creature_set_walking   set the movement, redraw the cell (planet_redraw_cell_at)
  *   O2:09076  creature_kill                "You have killed the creature."
  *   O2:090D0..09630  the predicates (walks, within3_of_tv, tv_shot_is_laser/stunner, dumb/smart, mood levels, hit_by_*,
  *                    at_target, adjacent_to_tv, near_tv, notices_tv, niche bits, flag bits, has_hp/stamina, can_fly/float,
  *                    roll_move / roll_flee) and the mood changes (95F2, 9628)
+ *
+ * Four predicates exist twice in the original, as separate functions with the same body, each copy called from other
+ * places of o2_ai_act.c: creature_has_hp_b, creature_roll_10pct_b, creature_roll_take_off_b (which calls the first copy)
+ * and creature_obj_attacking_b.  The last tests rand(0) || creature_obj_attacking(): rand(0) returns 0 at once without
+ * advancing the seed (rand, sysinit.c), so the call does nothing.
  */
 #include "sf.h"
 #include "creature.h"
@@ -59,12 +64,12 @@ BYTE w;
 
 VOID creature_obj_set_moved()
 {
-	curobj->ao_flags = curobj->ao_flags | 0x10;
+	curobj->ao_flags = curobj->ao_flags | AOF_MOVED;
 }
 
 VOID creature_obj_clear_moved()
 {
-	curobj->ao_flags = curobj->ao_flags & 0xef;
+	curobj->ao_flags = curobj->ao_flags & (UBYTE) ~AOF_MOVED;
 }
 
 VOID creature_set_flying()
@@ -159,7 +164,7 @@ BYTE creature_roll_10pct()
 BYTE creature_hit_by_laser()
 {
 	if (tv_shot_is_laser() && crc == shotc && crr == shotr && tvlaser) {
-		curobj->ao_flags = curobj->ao_flags | 0x20;
+		curobj->ao_flags = curobj->ao_flags | AOF_HIT;
 		return -1;
 	}
 	return 0;
@@ -179,7 +184,7 @@ BYTE creature_roll_10pct_b()
 BYTE creature_hit_by_stunner()
 {
 	if (tv_shot_is_stunner() && crc == shotc && crr == shotr && !tvlaser) {
-		curobj->ao_flags = curobj->ao_flags | 0x20;
+		curobj->ao_flags = curobj->ao_flags | AOF_HIT;
 		return -1;
 	}
 	return 0;
@@ -209,10 +214,10 @@ BYTE creature_near_tv()
 
 BYTE creature_notices_tv()
 {
-	if (!(curobj->ao_flags & 0x40)) {
+	if (!(curobj->ao_flags & AOF_AWARE)) {
 		if ((tv_shot_is_laser() && creature_near_shot() && !creature_species_dumb()) || rand(100) < 10 ||
 		    (creature_species_smart() && creature_near_tv())) {
-			curobj->ao_flags = curobj->ao_flags | 0x40;
+			curobj->ao_flags = curobj->ao_flags | AOF_AWARE;
 			return -1;
 		}
 		return 0;
@@ -242,7 +247,7 @@ BYTE creature_species_is_plant()
 
 BYTE creature_obj_attacking()
 {
-	return curobj->ao_flags & 1;
+	return curobj->ao_flags & AOF_ATTACKING;
 }
 
 BYTE creature_has_hp_b()
@@ -262,7 +267,7 @@ BYTE creature_stamina_depleted()
 
 BYTE creature_obj_moved()
 {
-	return curobj->ao_flags & 0x10;
+	return curobj->ao_flags & AOF_MOVED;
 }
 
 BYTE creature_species_can_fly()
@@ -287,12 +292,12 @@ BYTE creature_roll_take_off_b()
 
 BYTE creature_obj_attacking_b()
 {
-	return (rand(0) || creature_obj_attacking());
+	return (rand(0) || creature_obj_attacking());	/* rand(0) is always 0 */
 }
 
 BYTE creature_obj_wandering()
 {
-	return curobj->ao_flags & 2;
+	return curobj->ao_flags & AOF_WANDERING;
 }
 
 VOID creature_calm()

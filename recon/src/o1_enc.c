@@ -62,7 +62,7 @@ WORD what;
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
 			if (enc_get_race() == race)
-				p->ei_flags = p->ei_flags & 0x7fff;
+				p->ei_flags = p->ei_flags & ~EIF_ACTIVE;
 		}
 	}
 	enc_cur_type = -1;
@@ -77,7 +77,7 @@ WORD what;
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
 			if (enc_get_race() == race)
-				p->ei_flags = p->ei_flags & 0x7fff;
+				p->ei_flags = p->ei_flags & ~EIF_ACTIVE;
 		}
 	}
 	enc_cur_type = save_type;
@@ -114,10 +114,10 @@ VOID enc_scatter_at_star()
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
 			enc_cur_type = idx;
-			if ((p->ei_flags & 0x8000) && p->ei_y == sy && p->ei_x == sx) {
-				p->ei_flags &= 0xf81f;
-				p->ei_flags |= rand(8) << 8;
-				p->ei_flags |= rand(8) << 5;
+			if ((p->ei_flags & EIF_ACTIVE) && p->ei_y == sy && p->ei_x == sx) {
+				p->ei_flags &= ~(EIF_SUB_X | EIF_SUB_Y);
+				p->ei_flags |= rand(8) << EIF_SUB_X_SHIFT;
+				p->ei_flags |= rand(8) << EIF_SUB_Y_SHIFT;
 			}
 		}
 	}
@@ -199,7 +199,7 @@ BYTE enc_check_fixed()
 	for (; !found && idx < lim; idx++, q++) {
 		cnt += q->et_count;
 		for (; !found && i < cnt; i++, p++) {
-			if (!found && (p->ei_flags & 0x8000) && p->ei_y == sy && p->ei_x == sx && enc_fixed_row_orbit_match(idx)) {
+			if (!found && (p->ei_flags & EIF_ACTIVE) && p->ei_y == sy && p->ei_x == sx && enc_fixed_row_orbit_match(idx)) {
 				enc_cur_inst = i;
 				enc_cur_type = idx;
 				found = -1;
@@ -281,7 +281,7 @@ BYTE lure;
 		cnt += q->et_count;
 		for (; i < cnt; i++, p++) {
 			enc_cur_type = idx;
-			if (!(p->ei_flags & 0x8000))
+			if (!(p->ei_flags & EIF_ACTIVE))
 				continue;
 			if (!enc_move_phase && mode != ENC_MOVE_SYSTEM)
 				continue;
@@ -294,8 +294,8 @@ BYTE lure;
 					continue;
 				if (p->ei_x != px)
 					continue;
-				a = (p->ei_flags & 0x700) >> 8;
-				b = (p->ei_flags & 0xe0) >> 5;
+				a = (p->ei_flags & EIF_SUB_X) >> EIF_SUB_X_SHIFT;
+				b = (p->ei_flags & EIF_SUB_Y) >> EIF_SUB_Y_SHIFT;
 				v = b - tb;
 				u = a - ta;
 				if (crew_sci_skill_high())
@@ -323,11 +323,11 @@ BYTE lure;
 					enc_cur_inst = i;
 					found = idx;
 				}
-				p->ei_flags &= 0xf81f;
-				p->ei_flags |= (a << 8) | (b << 5);
+				p->ei_flags &= ~(EIF_SUB_X | EIF_SUB_Y);
+				p->ei_flags |= (a << EIF_SUB_X_SHIFT) | (b << EIF_SUB_Y_SHIFT);
 			} else {
-				a = (p->ei_flags & 0x700) >> 8;
-				b = (p->ei_flags & 0xe0) >> 5;
+				a = (p->ei_flags & EIF_SUB_X) >> EIF_SUB_X_SHIFT;
+				b = (p->ei_flags & EIF_SUB_Y) >> EIF_SUB_Y_SHIFT;
 				x8 = p->ei_x << 3;
 				y8 = p->ei_y << 3;
 				u = x8 - (px << 3) + a - ta;
@@ -363,8 +363,8 @@ BYTE lure;
 				y8 = y8 >> 3;
 				p->ei_x = x8;
 				p->ei_y = y8;
-				p->ei_flags &= 0xf81f;
-				p->ei_flags |= (a << 8) | (b << 5);
+				p->ei_flags &= ~(EIF_SUB_X | EIF_SUB_Y);
+				p->ei_flags |= (a << EIF_SUB_X_SHIFT) | (b << EIF_SUB_Y_SHIFT);
 			}
 		}
 	}
@@ -396,24 +396,24 @@ BYTE enc_spawn_reinforcements()
 	WORD mn, max, save, s, n;
 	UWORD pop, w;
 	struct vessel *tbl;
-	BYTE f80, f40, f20, f10;
+	BYTE scouts, warships, transports, special;
 
 	if (enc_cur_inst < 0)
 		return 0;
 	w = encinst[enc_cur_inst].ei_flags;
-	pop = (w & 0x7800) >> 11;
+	pop = (w & EIF_LOSSES) >> EIF_LOSSES_SHIFT;
 	enc_fleet_size(&mn, &max);
 	save = comm_alien_ships;
 	comm_alien_ships = min(max, mn - pop);
-	enc_get_flags(&f80, &f40, &f20, &f10);
-	if (f10)
-		tbl = &vtypes[3];
-	else if (f40)
-		tbl = &vtypes[2];
-	else if (f80)
-		tbl = &vtypes[1];
+	enc_get_flags(&scouts, &warships, &transports, &special);
+	if (special)
+		tbl = &vtypes[VT_OTHER];
+	else if (warships)
+		tbl = &vtypes[VT_WARSHIP];
+	else if (scouts)
+		tbl = &vtypes[VT_SCOUT];
 	else
-		tbl = &vtypes[0];
+		tbl = &vtypes[VT_TRANSPORT];
 	for (s = nalien + 1; s <= nalien + comm_alien_ships - save && s < 25; s++)
 		enc_create_ship(s, tbl, -1);
 	nalien += comm_alien_ships - save;
@@ -442,7 +442,7 @@ WORD n;
 	if (enc_cur_inst < 0)
 		return 0;
 	p = encinst + enc_cur_inst;
-	pop = (p->ei_flags & 0x7800) >> 11;
+	pop = (p->ei_flags & EIF_LOSSES) >> EIF_LOSSES_SHIFT;
 	enc_fleet_size(&min, &max);
 	pop += n;
 	comm_alien_ships -= n;
@@ -451,10 +451,10 @@ WORD n;
 	else if (pop >= max && min == 0x7fff)
 		pop = 0;
 	if (dead)
-		p->ei_flags &= 0x7fff;
+		p->ei_flags &= ~EIF_ACTIVE;
 	else {
-		p->ei_flags &= 0x87ff;
-		p->ei_flags |= pop << 11;
+		p->ei_flags &= ~EIF_LOSSES;
+		p->ei_flags |= pop << EIF_LOSSES_SHIFT;
 	}
 	return dead;
 }
@@ -466,7 +466,7 @@ WORD enc_ship_count()
 	if (enc_cur_type < 0)
 		return -1;
 	enc_fleet_size(&mn, &max);
-	pop = (encinst[enc_cur_inst].ei_flags & 0x7800) >> 11;
+	pop = (encinst[enc_cur_inst].ei_flags & EIF_LOSSES) >> EIF_LOSSES_SHIFT;
 	if (pop < max)
 		return max - pop;
 	return min(max, mn - pop);
@@ -476,25 +476,25 @@ WORD enc_get_race()
 {
 	if (enc_cur_type < 0)
 		return 0;
-	return enctypes[enc_cur_type].et_flags & 0xf;
+	return enctypes[enc_cur_type].et_flags & ETF_RACE;
 }
 
-VOID enc_get_flags(p80, p40, p20, p10)
-BYTE *p80, *p40, *p20, *p10;
+VOID enc_get_flags(pscouts, pwarships, ptransports, pspecial)
+BYTE *pscouts, *pwarships, *ptransports, *pspecial;
 {
 	if (enc_cur_type < 0)
 		return;
-	*p80 = enctypes[enc_cur_type].et_flags & 0x80;
-	*p40 = enctypes[enc_cur_type].et_flags & 0x40;
-	*p20 = enctypes[enc_cur_type].et_flags & 0x20;
-	*p10 = enctypes[enc_cur_type].et_flags & 0x10;
+	*pscouts = enctypes[enc_cur_type].et_flags & ETF_SCOUTS;
+	*pwarships = enctypes[enc_cur_type].et_flags & ETF_WARSHIPS;
+	*ptransports = enctypes[enc_cur_type].et_flags & ETF_TRANSPORTS;
+	*pspecial = enctypes[enc_cur_type].et_flags & ETF_SPECIAL;
 }
 
 BYTE enc_type_special_flag()
 {
 	if (enc_cur_type < 0)
 		return 0;
-	return (enctypes[enc_cur_type].et_flags & 0x800) >> 8;
+	return (enctypes[enc_cur_type].et_flags & ETF_HOMEWORLD) >> 8;
 }
 
 VOID enc_print_motion_detected(x, y)
@@ -521,32 +521,32 @@ WORD x, y;
 VOID enc_fleet_size(ptotal, patonce)
 WORD *ptotal, *patonce;
 {
-	switch (enctypes[enc_cur_type].et_flags & 0x700) {
-	case 0x100:
+	switch (enctypes[enc_cur_type].et_flags & ETF_SIZE) {
+	case ETF_SIZE_CLASS(1):
 		*ptotal = 1;
 		*patonce = 1;
 		break;
-	case 0x200:
+	case ETF_SIZE_CLASS(2):
 		*ptotal = 3;
 		*patonce = 3;
 		break;
-	case 0x300:
+	case ETF_SIZE_CLASS(3):
 		*ptotal = 6;
 		*patonce = 3;
 		break;
-	case 0x400:
+	case ETF_SIZE_CLASS(4):
 		*ptotal = 8;
 		*patonce = 6;
 		break;
-	case 0x500:
+	case ETF_SIZE_CLASS(5):
 		*ptotal = 8;
 		*patonce = 8;
 		break;
-	case 0x600:
+	case ETF_SIZE_CLASS(6):
 		*ptotal = 0x7fff;
 		*patonce = 8;
 		break;
-	case 0x700:
+	case ETF_SIZE_CLASS(7):
 		*ptotal = 0x7fff;
 		*patonce = 10;
 		break;

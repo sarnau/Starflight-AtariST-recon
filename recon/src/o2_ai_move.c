@@ -116,7 +116,7 @@ BYTE dir, tgt;
 VOID creature_approach_step()
 {
 	if (planet_cell_is_land(crr, crc) || !creature_obj_walks()) {
-		curobj->ao_flags = curobj->ao_flags & 0xfe;
+		curobj->ao_flags = curobj->ao_flags & (UBYTE) ~AOF_ATTACKING;
 		creature_step(-1, 0);
 		if (curobj->ao_mode == MOVE_FLY && !creature_adjacent_to_tv())
 			creature_step(-1, 0);
@@ -141,7 +141,7 @@ VOID creature_wander_step()
 {
 	WORD dc, dr, c, r;
 
-	curobj->ao_flags = (curobj->ao_flags | 2) & 0xfe;
+	curobj->ao_flags = (curobj->ao_flags | AOF_WANDERING) & (UBYTE) ~AOF_ATTACKING;
 	if (planet_cell_is_land(crr, crc) || !creature_obj_walks()) {
 		do {
 			dr = rand(3) - 1;

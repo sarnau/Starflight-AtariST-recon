@@ -1293,6 +1293,19 @@ mass comment said "gravity of the star system" for what is the distance from Art
 `combat_cmp_sign`, `eco_all_zero`) keep `a`, `b`. Checks: all 204 modules' assembly identical to the committed state,
 the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The flag bits of objects and encounters (done).** `ao_flags` (planet.h) is `AOF_ATTACKING`, `AOF_WANDERING`,
+`AOF_EDGE`, `AOF_MOVED`, `AOF_HIT`, `AOF_AWARE`; the three clearing masks are `& (UBYTE) ~AOF_...` (a plain `~` gives the
+signed `-2` / `-17` where the original has `254` / `239`), and the one `(ao_flags >> 2) & 1` keeps its shift with an
+`AOF_EDGE` comment. `ei_flags` (enc.h) is `EIF_ACTIVE`, `EIF_LOSSES` / `EIF_LOSSES_SHIFT` and the sub-cell offsets
+`EIF_SUB_X` / `EIF_SUB_Y` with their shifts (their clearing masks, `~EIF_ACTIVE`, `~EIF_LOSSES`,
+`~(EIF_SUB_X | EIF_SUB_Y)`, are exact in 16-bit ints); `et_flags` is `ETF_RACE`, `ETF_SPECIAL`, `ETF_TRANSPORTS`,
+`ETF_WARSHIPS`, `ETF_SCOUTS`, `ETF_SIZE` (the switch's cases `ETF_SIZE_CLASS(1)` .. `(7)`), `ETF_HOMEWORLD`, `ETF_ORBIT`.
+`enc_get_flags(p80, p40, p20, p10)` and the locals `f80` .. `f10` are named for the vessel types (scouts, warships,
+transports, special), the vessel table is indexed `vtypes[VT_*]`, and o1_comm.c fills `flags[VT_*]`. o2_ai_pred.c's
+header says that four predicates exist twice (`_b`) and that `creature_obj_attacking_b`'s `rand(0)` does nothing (also in
+docs/bugs.md). Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

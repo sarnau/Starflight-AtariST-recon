@@ -76,11 +76,17 @@ struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (th
 };
 
 struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *encinst (D:BE98) */
-	UWORD ei_flags;		/* +00 bit 15 active; bits 11..14 ships destroyed so far (enc_count_losses); bits 8..10 and 5..7
-				   sub-cell offsets (see enc_scatter_at_star) */
+	UWORD ei_flags;		/* +00 EIF_*: active, the losses so far, the sub-cell offsets */
 	UBYTE ei_x;		/* +02 star position x */
 	UBYTE ei_y;		/* +03 star position y */
 };
+#define EIF_ACTIVE	0x8000		/* ei_flags: the instance still exists */
+#define EIF_LOSSES	0x7800		/* the ships destroyed so far (enc_count_losses) */
+#define EIF_LOSSES_SHIFT 11
+#define EIF_SUB_X	0x0700		/* the sub-cell offsets in a star system (enc_scatter_at_star): x */
+#define EIF_SUB_X_SHIFT	8
+#define EIF_SUB_Y	0x00e0		/* and y */
+#define EIF_SUB_Y_SHIFT	5
 
 /* the combat step: 36 ticks of timrd() (75 Hz), about half a second (vs_delay counts in these) */
 #define COMBAT_TICK	0x24
@@ -98,13 +104,19 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 #define ENC_MOVE_SYSTEM	0x9000		/* the encounters of the current star system */
 
 struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entries) */
-	UWORD et_flags;		/* +00 bits 0..3 race; which vessel types come: 0x10 one special vessel (vtypes[3]), 0x20 transports
-				   (vtypes[0]), 0x40 warships (vtypes[2]), 0x80 scouts (vtypes[1]); 0x100..0x700 the fleet size class
-				   (enc_fleet_size); 0x800 the homeworld fleets (fixed types 44..47); bits 12..15 a fixed type's orbit
-				   (enc_fixed_row_orbit_match; 9 for the system types) */
+	UWORD et_flags;		/* +00 ETF_*: race, the vessel types that come, fleet size class, homeworld, orbit */
 	UBYTE et_count;		/* +02 number of instances of this type */
 	BYTE et_spare;
 };
+#define ETF_RACE	0x000f		/* et_flags: the race, RACE_* */
+#define ETF_SPECIAL	0x0010		/* one special vessel comes (vtypes[3]) */
+#define ETF_TRANSPORTS	0x0020		/* transports (vtypes[0]) */
+#define ETF_WARSHIPS	0x0040		/* warships (vtypes[2]) */
+#define ETF_SCOUTS	0x0080		/* scouts (vtypes[1]) */
+#define ETF_SIZE	0x0700		/* the fleet size class 1..7 (enc_fleet_size) */
+#define ETF_SIZE_CLASS(n) ((n) << 8)
+#define ETF_HOMEWORLD	0x0800		/* a homeworld fleet (fixed types 44..47) */
+#define ETF_ORBIT	0xf000		/* a fixed type's orbit (9 for the system types; enc_fixed_row_orbit_match has them as a table) */
 
 struct shot {			/* 20 bytes: one shot in flight; 20 of them (D:9DFA) */
 	WORD sh_x, sh_y;	/* +00 position */

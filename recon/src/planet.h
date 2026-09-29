@@ -256,8 +256,14 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 	BYTE ao_stamina;	/* +09 stun reserve: the stunner takes 10..30, <= 0 stunned; recovers 1 a tick only while stunned,
 				   so it comes back to 1, not to sp_stamina */
 	UBYTE ao_aggression;	/* +0A current aggression (starts at sp_aggression; the scan's "AGGRESSION ANALOG") */
-	UBYTE ao_flags;		/* +0B bit0 attacking, bit1 wandering, bit2 edge, bit4 moved this update, bit5 hit, bit6 aware */
+	UBYTE ao_flags;		/* +0B AOF_* */
 };
+#define AOF_ATTACKING	0x01		/* ao_flags: the creature attacks the vehicle */
+#define AOF_WANDERING	0x02
+#define AOF_EDGE	0x04		/* it stands at the edge of the loaded terrain */
+#define AOF_MOVED	0x10		/* it moved this update */
+#define AOF_HIT		0x20		/* it was hit */
+#define AOF_AWARE	0x40		/* it has noticed the vehicle */
 
 struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of them, GS+0xB76 = GS_EVAL) */
 	WORD pg_flags;		/* +00 the hazards, PGF_*; 0: suitable */

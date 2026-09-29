@@ -39,8 +39,8 @@ VOID creature_attack_crew()
 	attacked = 0;
 	missed = 0;
 	hurt = 0;
-	curobj->ao_flags = curobj->ao_flags | 1;
-	curobj->ao_flags = curobj->ao_flags | 0x40;
+	curobj->ao_flags = curobj->ao_flags | AOF_ATTACKING;
+	curobj->ao_flags = curobj->ao_flags | AOF_AWARE;
 	if (planet_cell_is_land(crr, crc))
 		creature_set_walking();
 	rounds = creature_attack_rounds();
@@ -222,7 +222,7 @@ BYTE creature_at_map_edge()
 BYTE creature_in_active_range()
 {
 	if (creature_at_map_edge()) {
-		curobj->ao_flags = curobj->ao_flags | 4;
+		curobj->ao_flags = curobj->ao_flags | AOF_EDGE;
 		return 0;
 	}
 	return (abs(tvc - crc) <= 12 && abs(tvr - crr) <= 18);

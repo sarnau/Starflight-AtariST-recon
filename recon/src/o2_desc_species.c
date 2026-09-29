@@ -172,13 +172,13 @@ WORD w;
 	strcat(desctext, "  It appears to be");
 	if (o->ao_hp <= 0)
 		strcat(desctext, " dead");
-	else if ((o->ao_flags >> 2) & 1)
+	else if ((o->ao_flags >> 2) & 1)	/* AOF_EDGE */
 		strcat(desctext, " afraid of falling off the edge of the world");
 	else if (o->ao_stamina <= 0)
 		strcat(desctext, " stunned");
 	else {
 		creature_box_to_xy(w, &yoff, &xoff);
-		if (o->ao_flags & 1)
+		if (o->ao_flags & AOF_ATTACKING)
 			strcat(desctext, " attacking");
 		else {
 			switch (o->ao_mode) {

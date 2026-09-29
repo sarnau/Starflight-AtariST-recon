@@ -63,6 +63,7 @@ The list is grouped by what a player would notice. Function names are the recons
 | A new game ([main.c](../recon/src/main.c) `new_game`) | Logs a "Game Purchase" of -200 MU in the bank ledger but sets the balance to 12,000 without deducting it. |
 | Operations ([o0_opseval.c](../recon/src/o0_opseval.c)) | The terrain-vehicle fine's text has a typo: "you ship is no longer equipped with a terrain vehicle". |
 | `creature_box_from_xy` ([creature_db.c](../recon/src/creature_db.c)), `creature_ai_tick_neighbourhood` ([o2_creature_ai.c](../recon/src/o2_creature_ai.c)) | Accept box 288 (`> NBOXES`, `<= NBOXES`), one past the last of the 288 object boxes, whose records would end at `box_index[289]`, past the index. Never reached: the callers only pass rows and columns inside the 1152 x 1152 map, so the box is at most 287. |
+| `creature_obj_attacking_b` ([o2_ai_pred.c](../recon/src/o2_ai_pred.c)) | Tests `rand(0) || creature_obj_attacking()`. `rand(0)` returns 0 without touching the seed, so the call does nothing; the function is a copy of the attacking test, as three other predicates there have copies. |
 | `bridge_load_alien_race` ([bridge.c](../recon/src/bridge.c)) | Loads `racetlb[race - 1]` when `race - 1 <= 20`, but the table has only 15 names. The test is loose, not wrong: the race is the low nibble of the encounter type, 1..15 in `ENCNTRS.DAT`, so the index never passes 14. |
 
 ## Data bugs fixed in a later PC version

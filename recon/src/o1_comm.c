@@ -723,7 +723,7 @@ VOID enc_load_vessel_types()
 	for (i = 0; i <= 2; i++)
 		if (enc_get_race() == vbuf[i].vr_race)
 			recs[vbuf[i].vr_type % 3] = &vbuf[i];
-	enc_get_flags(&flags[1], &flags[2], &flags[0], &flags[3]);
+	enc_get_flags(&flags[VT_SCOUT], &flags[VT_WARSHIP], &flags[VT_TRANSPORT], &flags[VT_OTHER]);
 	for (i = 0; i <= 3; i++)
 		if (flags[i])
 			count++;

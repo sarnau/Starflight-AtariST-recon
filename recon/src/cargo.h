@@ -52,7 +52,8 @@ extern WORD *cargo_first[];	/* D:9290 [list] first record of list 0 / 1 */
 extern WORD *cargo_last[];	/* D:9298 [list] end position of list 0 / 1 */
 extern WORD *cargo_pcur[];	/* D:92A0 [pane 0..2] cursor of the pane's current row */
 extern BYTE cargo_listinv[];	/* D:92AC [list] inventory shown by list 0 / 1 */
-extern BYTE cargo_panelist[];	/* D:92AE [pane 0..2] which list the pane shows */
+extern BYTE cargo_panelist[];	/* D:92AE [pane 0..2] which list the pane shows; [2], the highlighted row's list, also says
+				   which way a transfer goes: 1 hold -> TV / drop, 0 TV -> hold / take */
 extern WORD cargo_lastrow;		/* D:92B2 index of the last visible row */
 extern WORD cargo_nrows;		/* D:92B4 */
 extern WORD cargo_ybot;		/* D:92B6 */
@@ -113,10 +114,8 @@ extern WORD cargo_prompt_volume(), cargo_xfer_take_surface();
 /* cargo.c */
 extern BYTE *invname[];		/* D:0FFA */
 /* uninitialised (globals.c) */
-extern BYTE cargo_active;		/* D:92BA */
 extern BYTE cargo_datebuf[];	/* D:9284 */
 extern BYTE egg_armed;		/* D:92CB */
 extern BYTE egg_prompt;		/* D:92CA */
-extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
 
 #endif

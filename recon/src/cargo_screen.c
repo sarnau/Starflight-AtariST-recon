@@ -79,7 +79,7 @@ VOID trade_buy()
 	WORD vol;
 	LONG price, funds;
 
-	if (cargo_active != 2)
+	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
 	cargo_ui_select_pane(2);
 	type = cargo_cur_type();
@@ -123,7 +123,7 @@ VOID trade_sell()
 	WORD vol;
 	LONG price;
 
-	if (cargo_active != 2)
+	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
 	cargo_ui_select_pane(2);
 	type = cargo_cur_type();
@@ -160,7 +160,7 @@ VOID trade_sell()
 
 VOID trade_scan_artifact()
 {
-	if (cargo_active != 2)
+	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
 	cargo_ui_select_pane(2);
 	if (game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {

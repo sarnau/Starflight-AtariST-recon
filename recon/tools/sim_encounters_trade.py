@@ -149,7 +149,7 @@ class Sim(sfemu.Game):
 
     def buy(self, typ, item, vol):
         """trade_buy from the depot: what it charges"""
-        self.w8(self.sym['cargo_active'], 2)
+        self.w8(self.sym['cargo_rowkind'] + 2, 2)       # cargo_rowkind[2] = ROW_ITEM: a row is highlighted
         self.volume = vol
         self.cursor_to(1, typ, item)
         c = self.credits()
@@ -158,7 +158,7 @@ class Sim(sfemu.Game):
 
     def sell(self, typ, item, vol):
         """trade_sell from the hold: what it pays"""
-        self.w8(self.sym['cargo_active'], 2)
+        self.w8(self.sym['cargo_rowkind'] + 2, 2)       # cargo_rowkind[2] = ROW_ITEM: a row is highlighted
         self.volume = vol
         self.cursor_to(0, typ, item)
         c = self.credits()

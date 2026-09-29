@@ -1247,6 +1247,15 @@ the body types of creaturename[] are `CT_NOTHING` .. `CT_ANEMONE` (creature.h), 
 (`CT_AMOEBOID` and `CT_EWOK` are never produced). Checks: all 204 modules' assembly the same as the committed state
 (152 identical, 52 public-order), the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The cargo panes' third element (done).** `cargo_rowkind[]` and `cargo_panelist[]` were declared with two entries,
+but cargo_ui.c also uses [2], the highlighted row's private copy, and that byte had a name of its own: `cargo_active`
+(D:92BA) is `cargo_rowkind[2]`, `cargo_to_tv` (D:92B0) is `cargo_panelist[2]`. Both arrays are `[3]` now, followed by
+`cargo_rowkind_pad` / `cargo_panelist_pad` (the alignment bytes); the four `cargo_active != 2` read
+`cargo_rowkind[2] != ROW_ITEM`, the two `cargo_to_tv` tests `cargo_panelist[2]`, and sim_encounters_trade.py writes
+`cargo_rowkind + 2`. asmcheck (`--as _cargo_active=_cargo_rowkind+2 --as _cargo_to_tv=_cargo_panelist+2`): cargo_ui.c
+renamed, cargo_screen.c the same instructions with the new reference, globals.c the new sizes of the same bytes; the
+relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches, the trade simulation unchanged.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

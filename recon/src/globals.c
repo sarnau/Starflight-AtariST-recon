@@ -62,15 +62,13 @@ WORD *cargo_first[2];		/* D:9290 */
 WORD *cargo_last[2];		/* D:9298 */
 WORD *cargo_pcur[3];		/* D:92A0 */
 BYTE cargo_listinv[2];		/* D:92AC */
-BYTE cargo_panelist[2];		/* D:92AE */
-BYTE cargo_to_tv;		/* D:92B0 */
-BYTE cargo_to_tv_pad;		/* D:92B1 alignment */
+BYTE cargo_panelist[3];		/* D:92AE */
+BYTE cargo_panelist_pad;		/* D:92B1 alignment */
 WORD cargo_lastrow;		/* D:92B2 */
 WORD cargo_nrows;		/* D:92B4 */
 WORD cargo_ybot;		/* D:92B6 */
-BYTE cargo_rowkind[2];		/* D:92B8 */
-BYTE cargo_active;		/* D:92BA */
-BYTE cargo_active_pad;		/* D:92BB alignment */
+BYTE cargo_rowkind[3];		/* D:92B8 */
+BYTE cargo_rowkind_pad;		/* D:92BB alignment */
 WORD cargo_rows;		/* D:92BC */
 WORD cargo_cols;		/* D:92BE */
 WORD cargo_top;		/* D:92C0 */

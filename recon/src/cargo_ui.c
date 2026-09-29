@@ -1285,7 +1285,7 @@ WORD cargo_xfer_take_surface()
 
 VOID cargo_ui_action()
 {
-	if (cargo_active != 2)
+	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
 	cargo_ui_select_pane(2);
 	switch (cargo_action) {
@@ -1295,7 +1295,7 @@ VOID cargo_ui_action()
 			bridge_draw_status_values();
 		break;
 	case CA_DEBRIS:
-		if (cargo_to_tv)
+		if (cargo_panelist[2])
 			cargo_xfer_from_ship_hold();
 		else
 			cargo_xfer_to_ship_hold();
@@ -1303,7 +1303,7 @@ VOID cargo_ui_action()
 			bridge_draw_status_values();
 		break;
 	case CA_GROUND:
-		if (cargo_to_tv)
+		if (cargo_panelist[2])
 			cargo_xfer_drop_surface();
 		else
 			cargo_xfer_take_surface();

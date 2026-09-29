@@ -24,20 +24,20 @@ VOID ovl1_load_trigger()
 VOID scan_planet_mass_sci(mant, exp)
 BYTE *mant, *exp;
 {
-	BYTE e;
-	ULONG q, m, p;
+	BYTE ex;
+	ULONG rest, mass, pow10;
 
-	e = 0x13;
-	p = 1;
-	m = (LONG) curplanet->pl_mass * 6;
-	q = m / 10;
-	while (q > 0) {
-		e++;
-		p *= 10;
-		q /= 10;
+	ex = 19;			/* shown as MASS: mant x10^ex TONS; mass x 6 x 10^19, one digit kept */
+	pow10 = 1;
+	mass = (LONG) curplanet->pl_mass * 6;
+	rest = mass / 10;
+	while (rest > 0) {
+		ex++;
+		pow10 *= 10;
+		rest /= 10;
 	}
-	*mant = m / p;
-	*exp = e;
+	*mant = mass / pow10;
+	*exp = ex;
 }
 
 VOID scan_print_composition()

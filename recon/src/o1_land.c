@@ -451,16 +451,16 @@ VOID land_project(x, y, z, py, px)
 WORD x, y, z;
 WORD *py, *px;
 {
-	LONG a, b, c;
+	LONG hor, ver, depth;
 
-	a = x * land_rot_hx + y * land_rot_hy;
-	b = x * land_rot_vx + y * land_rot_vy + z * land_rot_vz;
-	c = x * land_rot_dx + y * land_rot_dy + z * land_rot_dz + land_eye_dist;
-	if (c <= 0)
-		c = 1;
-	*px = a * 180 / c + AT(40);
-	b = b * 180 / c;
-	*py = b + b + AT(36);
+	hor = x * land_rot_hx + y * land_rot_hy;
+	ver = x * land_rot_vx + y * land_rot_vy + z * land_rot_vz;
+	depth = x * land_rot_dx + y * land_rot_dy + z * land_rot_dz + land_eye_dist;
+	if (depth <= 0)
+		depth = 1;
+	*px = hor * 180 / depth + AT(40);
+	ver = ver * 180 / depth;
+	*py = ver + ver + AT(36);
 }
 
 VOID land_grid(src, lo, hi, ys, xs)

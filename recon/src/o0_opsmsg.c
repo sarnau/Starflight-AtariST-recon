@@ -159,7 +159,7 @@ VOID ops_update_buttons()
 
 WORD ops_messages_screen()
 {
-	WORD r, y, m, d;
+	WORD choice, y, m, d;
 
 	screen_title("Messages");
 	date_decode(-1, &y, &m, &d);
@@ -185,9 +185,9 @@ WORD ops_messages_screen()
 		dlgdraw(0);
 		ops_next_cb();
 	}
-	r = dlgrun(0L, NULL);
+	choice = dlgrun(0L, NULL);
 	btx_release(8);
 	tw_noop();
 	msgclose();
-	return r;
+	return choice;
 }

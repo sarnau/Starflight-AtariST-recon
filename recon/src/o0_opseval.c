@@ -201,5 +201,5 @@ WORD ops_screen()
 	kbwait();
 	msgclose();
 	ops_evaluations_report();
-	return ops_messages_screen() ? 8 : 0;
+	return ops_messages_screen() ? SP_CONCOURSE : 0;
 }

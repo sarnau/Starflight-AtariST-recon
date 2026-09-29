@@ -175,26 +175,26 @@ extern VOID ship_heal_tick(), ship_repair_tick(), crew_heal_tick();
 
 WORD planet_lat_zone()
 {
-	WORD span, n, z, a, b, step, t;
+	WORD span, band, zone, row, col, step, beyond;
 
-	tv_get_pos(&a, &b);
-	a = max(0, min(a, 1152));
+	tv_get_pos(&row, &col);
+	row = max(0, min(row, SURF_H));
 	span = curplanet->pl_zone2 - curplanet->pl_zone1 + 1;
-	step = 1152 / span;
-	if (a < 576) {
-		t = 576 - a - (step >> 1);
-		if (t <= 0)
+	step = SURF_H / span;
+	if (row < SURF_H / 2) {
+		beyond = SURF_H / 2 - row - (step >> 1);
+		if (beyond <= 0)
 			return 0;
-		n = t / step + 1;
-		z = min(span, n * 2 - 1);
+		band = beyond / step + 1;
+		zone = min(span, band * 2 - 1);
 	} else {
-		t = a - 576 - (step >> 1);
-		if (t <= 0)
+		beyond = row - SURF_H / 2 - (step >> 1);
+		if (beyond <= 0)
 			return 0;
-		n = t / step + 1;
-		z = min(span, n * 2);
+		band = beyond / step + 1;
+		zone = min(span, band * 2);
 	}
-	return z;
+	return zone;
 }
 
 VOID ship_fuel_tick()

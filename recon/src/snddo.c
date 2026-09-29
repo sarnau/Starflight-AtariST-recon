@@ -24,17 +24,17 @@ extern char sndtab[];
 
 VOID snd_playback()
 {
-	register WORD a;
-	register WORD b;
-	register WORD c;
+	register WORD vol_a;
+	register WORD vol_b;
+	register WORD vol_c;
 	register WORD n;
 	register char *port;
 	register char *p;
 	char *tab;
 
-	a = 0x800;
-	b = 0x900;
-	c = 0xa00;
+	vol_a = 0x800;		/* YM register 8 / 9 / 10: channel A / B / C volume, in the high byte */
+	vol_b = 0x900;
+	vol_c = 0xa00;
 	n = snd_size - 1;
 	port = (char *) 0xfffa1fL;
 	p = snd_data;

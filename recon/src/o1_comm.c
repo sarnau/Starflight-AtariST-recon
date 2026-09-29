@@ -92,17 +92,17 @@ extern VOID enc_delay_next_action();
 
 VOID comm_update_mood()
 {
-	WORD a, b, c, d;
+	WORD base_level, outmatched, level_is_2, mood_level;	/* thresholds reached; + 2 (obsequious) when the player is far stronger */
 	WORD *range;
 
-	a = (attitude >= comm_alien->cr_mood[0]) + (attitude >= comm_alien->cr_mood[1]) + (attitude >= comm_alien->cr_mood[2]);
-	if (player_str - alien_str > 5 && a == 3)
-		b = 1;
+	base_level = (attitude >= comm_alien->cr_mood[0]) + (attitude >= comm_alien->cr_mood[1]) + (attitude >= comm_alien->cr_mood[2]);
+	if (player_str - alien_str > 5 && base_level == 3)
+		outmatched = 1;
 	else
-		b = 0;
-	c = a == 2;
-	d = ((player_str - alien_str > 15 && c) || b ? 2 : 0) + a;
-	switch (d) {
+		outmatched = 0;
+	level_is_2 = base_level == 2;
+	mood_level = ((player_str - alien_str > 15 && level_is_2) || outmatched ? 2 : 0) + base_level;
+	switch (mood_level) {
 	case 0:
 		mood = MOOD_FRIENDLY;
 		range = &mood_line_limits[2];

@@ -9,12 +9,11 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "gs.h"
 
 extern BYTE comm_posture_att_change();
 extern VOID comm_talk_pct_calc(), enc_stagger_alien_actions();
 
-extern BYTE shields_up;	/* D:AD21 */
-extern BYTE weapons_armed;	/* D:AD20 */
 extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
 
 VOID cm_react()

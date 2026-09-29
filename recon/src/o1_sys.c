@@ -89,20 +89,20 @@ VOID sysload()
 VOID sysenter(dir)
 WORD dir;
 {
-	WORD i, a, b, c, r, d, k;
+	WORD i, semi_x, semi_y, semi_y_sq, off_x, off_y, k;	/* each orbit an ellipse: a random x offset and the y on it */
 
 	sysload();
 	for (i = 0; i < 8; i++) {
 		if (planets[i]) {
-			a = (i + 1) * 4 + 2;
-			b = (i + 1) * 2;
-			r = rand(a);
-			c = b * b * 100;
-			d = (lib_isqrt_long((LONG) c - (LONG) c * r * r / (a * a)) + 5) / 10;
-			orba[i] = a;
-			orbb[i] = b;
-			orbx[i] = (1 - (rand(2) << 1)) * r + 36;
-			orby[i] = (1 - (rand(2) << 1)) * d + 17;
+			semi_x = (i + 1) * 4 + 2;
+			semi_y = (i + 1) * 2;
+			off_x = rand(semi_x);
+			semi_y_sq = semi_y * semi_y * 100;
+			off_y = (lib_isqrt_long((LONG) semi_y_sq - (LONG) semi_y_sq * off_x * off_x / (semi_x * semi_x)) + 5) / 10;
+			orba[i] = semi_x;
+			orbb[i] = semi_y;
+			orbx[i] = (1 - (rand(2) << 1)) * off_x + 36;
+			orby[i] = (1 - (rand(2) << 1)) * off_y + 17;
 		}
 	}
 	enc_scatter_at_star();

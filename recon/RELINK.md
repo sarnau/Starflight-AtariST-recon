@@ -1124,6 +1124,20 @@ Checks: all 204 modules' assembly identical to the committed state, the relink I
 Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**Single-letter locals with a known meaning (done).** The code wheel's `a`, `b`, `c` are `place`, `artifact`, `race`
+in all five functions (`codehash` reads `(n(n+1) + (race-1)race + 37) mod 307`); `comm_update_mood`'s `base_level`,
+`outmatched`, `level_is_2`, `mood_level`; `cm_alien_turn`'s `wants_to_talk`, `line_due`, `reply_overdue`, `said_enough`,
+`may_call_again`, `now` and its result `TURN_*`; `sysenter`'s orbit ellipse `semi_x`, `semi_y`, `off_x`, `off_y`;
+`planet_lat_zone`'s `row`, `col`, `band`, `zone` (and `SURF_H`); `land_project`'s `hor`, `ver`, `depth`;
+`scan_planet_mass_sci`'s `ex`, `mass`, `rest`, `pow10`; `ops_messages_screen`'s `choice` (and `SP_CONCOURSE` in its
+caller); `snd_playback`'s `vol_a` .. `vol_c`; `scan_draw_beam_anim`'s `bio_dots`, `min_dots`, `diam`, `colour`. The
+geometry code (contours, rectangles, the cursor) keeps its short coordinate names.
+**Declarations:** main.c no longer repeats bridge.h's `arenaflag`; cargo_util.c and o1_comm_reply.c include comm.h /
+gs.h instead of repeating their declarations (o1_comm_reply.c: public-order only).
+
+Checks: all 204 modules' assembly identical to the committed state (one public-order), the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

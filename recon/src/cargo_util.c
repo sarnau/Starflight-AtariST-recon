@@ -16,8 +16,8 @@
 #include "sys.h"
 #include "race.h"
 #include "items.h"
+#include "comm.h"
 
-extern UBYTE comm_race_id;			/* D:C366  race code of the alien in contact */
 
 
 WORD cargo_free_space()

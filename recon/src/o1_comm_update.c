@@ -77,35 +77,40 @@ VOID cm_announce()
 	}
 }
 
+/* what cm_alien_turn does at its end */
+#define TURN_NONE		0
+#define TURN_GREET		1	/* cm_greet */
+#define TURN_ANSWER_HAIL	2	/* cm_answer_hail */
+
 VOID cm_alien_turn()
 {
-	WORD a, ev, b, c, d, e, v;
+	WORD wants_to_talk, turn, line_due, reply_overdue, said_enough, may_call_again, now;
 
-	ev = 0;
+	turn = TURN_NONE;
 	if (rand(100) < comm_talk_pct && !rand(4))
-		a = 1;
+		wants_to_talk = 1;
 	else
-		a = 0;
-	a &= comm_alien->cr_first ? 1 : 0;
-	a |= (mood == MOOD_OBSEQUIOUS) ? 1 : 0;
-	a &= (comm_alien_ships > 0) ? 1 : 0;
-	b = (comm_time <= (v = timer_fires(-1)));
-	if (!a)
+		wants_to_talk = 0;
+	wants_to_talk &= comm_alien->cr_first ? 1 : 0;
+	wants_to_talk |= (mood == MOOD_OBSEQUIOUS) ? 1 : 0;
+	wants_to_talk &= (comm_alien_ships > 0) ? 1 : 0;
+	line_due = (comm_time <= (now = timer_fires(-1)));
+	if (!wants_to_talk)
 		comm_time = max(timer_fires(-1) + 1, comm_time);
-	c = (comm_reply_deadline < v);
-	d = (comm_alien_lines >= comm_alien_line_limit);
-	e = (comm_unanswered_calls < 3);
+	reply_overdue = (comm_reply_deadline < now);
+	said_enough = (comm_alien_lines >= comm_alien_line_limit);
+	may_call_again = (comm_unanswered_calls < 3);
 	if (!comm_link_active()) {
-		if (b && a && !comm_obsequious_stood_down && (mood != MOOD_OBSEQUIOUS || cm_flagged())) {
+		if (line_due && wants_to_talk && !comm_obsequious_stood_down && (mood != MOOD_OBSEQUIOUS || cm_flagged())) {
 			if (comm_phase == PH_NONE)
-				ev = 1;
+				turn = TURN_GREET;
 			else if (comm_phase == PH_HAILED)
-				ev = 2;
-			else if (comm_phase == PH_CONTACT && c && e)
-				ev = 1;
+				turn = TURN_ANSWER_HAIL;
+			else if (comm_phase == PH_CONTACT && reply_overdue && may_call_again)
+				turn = TURN_GREET;
 		}
 	} else {
-		if (b && !comm_asked_topic && a && !comm_awaiting_answer && !d) {
+		if (line_due && !comm_asked_topic && wants_to_talk && !comm_awaiting_answer && !said_enough) {
 			comm_alien_lines++;
 			if (cm_pick_remark_or_question()) {
 				cm_speak();
@@ -126,28 +131,28 @@ VOID cm_alien_turn()
 					comm_unanswered_calls = 1;
 				}
 			}
-		} else if (b) {
-			if (comm_awaiting_answer && c && e) {
+		} else if (line_due) {
+			if (comm_awaiting_answer && reply_overdue && may_call_again) {
 				cm_say(6);
 				comm_start_patience_timer();
 				comm_schedule_next_line();
 				comm_unanswered_calls++;
-			} else if (comm_asked_topic && !d) {
+			} else if (comm_asked_topic && !said_enough) {
 				cm_say(comm_asked_topic);
 				comm_alien_lines++;
 				comm_schedule_next_line();
 				comm_asked_topic = 0;
-			} else if (d && !comm_awaiting_answer) {
+			} else if (said_enough && !comm_awaiting_answer) {
 				cm_say(15);
 				comm_set_ended(-1);
 			}
 		}
-		if (!d && !comm_talk_pct)
+		if (!said_enough && !comm_talk_pct)
 			comm_set_ended(-1);
 	}
-	if (ev == 1)
+	if (turn == TURN_GREET)
 		cm_greet();
-	else if (ev == 2)
+	else if (turn == TURN_ANSWER_HAIL)
 		cm_answer_hail();
 }
 

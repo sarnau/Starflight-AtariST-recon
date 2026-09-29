@@ -749,7 +749,6 @@ WORD day_changed()
  *   C:0144A  mainview_clip set the clip rectangle to the main view (AT(6), AT(4), AT(66), AT(76))              (gfx_clear_main_area)
  *   C:01468  mainview_fill fill the main view rectangle with a colour                                            (gfx_fill_main_area)
  */
-extern BYTE arenaflag;		/* D:5234 cleared by arena_init */
 extern BYTE *arenaptr;		/* D:915C */
 
 BYTE *DBaddr();

@@ -130,22 +130,22 @@ BYTE *s;
 	return v;
 }
 
-VOID codereq(a, b, c)
-WORD a, b, c;
+VOID codereq(place, artifact, race)
+WORD place, artifact, race;
 {
 	tw_reset_line_count();
 	tw_printf(" Security Code for:\n");
-	tw_printf("%s\n", placename[a]);
-	tw_printf("%s\n", artiname[b]);
-	tw_printf("%s\n", code_racename[c]);
+	tw_printf("%s\n", placename[place]);
+	tw_printf("%s\n", artiname[artifact]);
+	tw_printf("%s\n", code_racename[race]);
 }
 
-BYTE codeconf(a, b, c, code)
-WORD a, b, c;
+BYTE codeconf(place, artifact, race, code)
+WORD place, artifact, race;
 LONG code;
 {
 	tw_printf("\nVerifying");
-	codereq(a, b, c);
+	codereq(place, artifact, race);
 	tw_reset_line_count();
 	tw_printf("\n");
 	tw_printf("Code Entered:  %l", code);
@@ -158,8 +158,8 @@ LONG code;
 	return -1;
 }
 
-BYTE readcode(a, b, c, out)
-WORD a, b, c;
+BYTE readcode(place, artifact, race, out)
+WORD place, artifact, race;
 LONG *out;
 {
 	BYTE buf[7];
@@ -169,7 +169,7 @@ LONG *out;
 	tw_printf("Request");
 	do {
 		do {
-			codereq(a, b, c);
+			codereq(place, artifact, race);
 			tw_reset_line_count();
 			tw_printf("\n");
 			tw_input("Code:", buf, 6);
@@ -181,40 +181,40 @@ LONG *out;
 			} else
 				bad = 0;
 		} while (bad);
-	} while (!codeconf(a, b, c, *out));
+	} while (!codeconf(place, artifact, race, *out));
 }
 
-LONG codehash(a, b, c)
-WORD a, b, c;
+LONG codehash(place, artifact, race)
+WORD place, artifact, race;
 {
 	WORD n, t;
 
-	if (a < b)
-		n = a - b + 24;
+	if (place < artifact)
+		n = place - artifact + 24;
 	else
-		n = a - b;
+		n = place - artifact;
 	t = n;
 	t++;
 	t = t * n;
-	n = (c - 1) * c + t;
-	return (n + 0x25) % 0x133;
+	n = (race - 1) * race + t;
+	return (n + 37) % 307;
 }
 
 BYTE seccheck()
 {
-	WORD a, b, c;
-	LONG v;
+	WORD place, artifact, race;
+	LONG code;
 
-	a = rand(24);
-	b = rand(24);
-	c = rand(9);
-	readcode(a, b, c, &v);
-	v = v % 0x133;
-	if (codehash(a, b, c) != v) {
+	place = rand(24);
+	artifact = rand(24);
+	race = rand(9);
+	readcode(place, artifact, race, &code);
+	code = code % 307;
+	if (codehash(place, artifact, race) != code) {
 		if (!confirm("Are you sure?")) {
-			readcode(a, b, c, &v);
-			v = v % 0x133;
-			if (codehash(a, b, c) != v)
+			readcode(place, artifact, race, &code);
+			code = code % 307;
+			if (codehash(place, artifact, race) != code)
 				return 0;
 			else
 				return -1;

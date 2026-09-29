@@ -20,38 +20,38 @@
 
 extern VOID scan_planet_mass_sci();
 
-VOID scan_draw_beam_anim(y, x, r, n, m)
-WORD y, x, r, n, m;
+VOID scan_draw_beam_anim(y, x, r, bio_dots, min_dots)
+WORD y, x, r, bio_dots, min_dots;
 {
 	LONG t;
-	WORD rx, ry, d, r2, c;
+	WORD rx, ry, diam, r2, colour;
 
 	setshow(-1);
 	scalexy(y, x, &y, &x);
 	scalrel(y, x, HALVES(1), HALVES(1), &ry, &rx);
 	r = (ry - y) * r;
-	d = r + r;
+	diam = r + r;
 	r2 = r * r;
 	t = timrd();
-	while (n + m > 0) {
-		ry = rand(d) - r;
-		rx = rand(d) - r;
+	while (bio_dots + min_dots > 0) {
+		ry = rand(diam) - r;
+		rx = rand(diam) - r;
 		if (ry * ry + rx * rx > r2)
 			continue;
-		if (((n + m) & 7) == 0) {
-			sndfrq(0, rand(0x354) + 0x11c, 0x7f);
+		if (((bio_dots + min_dots) & 7) == 0) {
+			sndfrq(0, rand(852) + 284, 0x7f);
 			while (timrd() <= t)
 				;
 			t++;
 		}
-		if (rand(n + m) >= n) {
-			m--;
-			c = rand(2) ? 8 : 9;
+		if (rand(bio_dots + min_dots) >= bio_dots) {
+			min_dots--;
+			colour = rand(2) ? 8 : 9;
 		} else {
-			c = rand(2) ? 5 : 6;
-			n--;
+			colour = rand(2) ? 5 : 6;
+			bio_dots--;
 		}
-		fillrec(y + ry, x + rx, y + ry + 1, x + rx + 1, c);
+		fillrec(y + ry, x + rx, y + ry + 1, x + rx + 1, colour);
 	}
 	sndfrq(0, 0, 0);
 }

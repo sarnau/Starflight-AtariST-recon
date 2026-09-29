@@ -98,17 +98,17 @@ struct plog *e;
 		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + v);
 	} else {
 		n = 0;
-		if (e->pg_flags & 1)
+		if (e->pg_flags & PGF_HEAT)
 			n++;
-		if (e->pg_flags & 2)
+		if (e->pg_flags & PGF_COLD)
 			n++;
-		if (e->pg_flags & 4)
+		if (e->pg_flags & PGF_GRAVITY)
 			n++;
-		if (e->pg_flags & 8)
+		if (e->pg_flags & PGF_STORMS)
 			n++;
-		if (e->pg_flags & 0x10)
+		if (e->pg_flags & PGF_NO_OXYGEN)
 			n++;
-		if (e->pg_flags & 0x20)
+		if (e->pg_flags & PGF_NO_WATER)
 			n++;
 		if (!gs_warned)
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 100);
@@ -133,7 +133,7 @@ VOID planet_log_colonization()
 			tw_printf("This planet has already been logged.\n");
 		else {
 			tw_clear();
-			planet_rate_colonization(e, &e->pg_score);
+			planet_rate_colonization(&e->pg_flags, &e->pg_score);
 			e->pg_index = planet_global_index(e->pg_sy, e->pg_sx, e->pg_orbit);
 			e->pg_sx = gal_x;
 			e->pg_sy = gal_y;
@@ -152,12 +152,12 @@ WORD *flags, *score;
 {
 	*flags = 0;
 	*score = 0;
-	if (curplanet->pl_zone1 > 3)
-		*flags |= 1;
+	if (curplanet->pl_zone1 > TEMP_TROPICAL)
+		*flags |= PGF_HEAT;
 	else
 		(*score)++;
-	if (curplanet->pl_zone2 < 2)
-		*flags |= 2;
+	if (curplanet->pl_zone2 < TEMP_TEMPERATE)
+		*flags |= PGF_COLD;
 	else
 		(*score)++;
 	if (curplanet->pl_mass > 69)
@@ -165,18 +165,18 @@ WORD *flags, *score;
 	if (curplanet->pl_mass < 131)
 		(*score)++;
 	if (curplanet->pl_mass > 200)
-		*flags |= 4;
-	if (curplanet->pl_weather < 3)
+		*flags |= PGF_GRAVITY;
+	if (curplanet->pl_weather < WEATHER_VIOLENT)
 		(*score)++;
-	if (curplanet->pl_weather < 2)
+	if (curplanet->pl_weather < WEATHER_MODERATE)
 		(*score)++;
-	if (curplanet->pl_weather > 2)
-		*flags |= 8;
-	if (curplanet->pl_atmos < GAS_NITROGEN_OXYGEN || curplanet->pl_atmos >= GAS_OXYGEN_CO2 + 1	/* not N/O or O/CO2 */
-	    || curplanet->pl_hydro == GAS_OXYGEN)
-		*flags |= 0x10;
-	if (curplanet->pl_hydro != GAS_WATER || curplanet->pl_atmos == GAS_OXYGEN_HYDROGEN)
-		*flags |= 0x20;
+	if (curplanet->pl_weather > WEATHER_MODERATE)
+		*flags |= PGF_STORMS;
+	if (curplanet->pl_atmos < CHEM_NITROGEN_OXYGEN || curplanet->pl_atmos >= CHEM_OXYGEN_CO2 + 1	/* not N/O or O/CO2 */
+	    || curplanet->pl_hydro == CHEM_OXYGEN)
+		*flags |= PGF_NO_OXYGEN;
+	if (curplanet->pl_hydro != CHEM_WATER || curplanet->pl_atmos == CHEM_OXYGEN_HYDROGEN)
+		*flags |= PGF_NO_WATER;
 	if (curplanet->pl_bio > 0)
 		(*score)++;
 	*score += curplanet->pl_min / 60;

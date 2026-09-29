@@ -81,7 +81,7 @@ whole star table confirms it for all 24 such groups ([planet-survey.md](planet-s
 | +14 | `pl_nspecies` | number of species (set by the life generator, §9) |
 | +16 | `pl_carpet` | the carpet lifeform's word, or -1 |
 | +17..19 | `pl_ocean`, `pl_color1`, `pl_color2` | ocean, surface (or snow) and ground colour indices |
-| +1A, +1B | `pl_atmos`, `pl_hydro` | atmosphere and hydrosphere composition (`gasname[]`) |
+| +1A, +1B | `pl_atmos`, `pl_hydro` | atmosphere and hydrosphere composition (`chemname[]`) |
 | +1C | `pl_orbit` | orbit number |
 
 ### 1.3 The derivation steps ([plngen.c](../recon/src/plngen.c))

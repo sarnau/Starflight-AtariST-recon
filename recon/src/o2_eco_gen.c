@@ -68,28 +68,28 @@ BYTE lo, hi;
 		a = creature_zone_env_ptr(i);
 		b = creature_zone_ptr(i);
 		switch (hi - i) {
-		case 0:
-			a->ze_temp = 0;
+		case TEMP_SUBFREEZING:
+			a->ze_temp = TEMP_SUBFREEZING;
 			b->zl_habitability = -100;
 			break;
-		case 1:
-			a->ze_temp = 1;
+		case TEMP_ARCTIC:
+			a->ze_temp = TEMP_ARCTIC;
 			b->zl_habitability = 20;
 			break;
-		case 2:
-			a->ze_temp = 2;
+		case TEMP_TEMPERATE:
+			a->ze_temp = TEMP_TEMPERATE;
 			b->zl_habitability = 50;
 			break;
-		case 3:
-			a->ze_temp = 3;
+		case TEMP_TROPICAL:
+			a->ze_temp = TEMP_TROPICAL;
 			b->zl_habitability = 70;
 			break;
-		case 4:
-			a->ze_temp = 4;
+		case TEMP_SEARING:
+			a->ze_temp = TEMP_SEARING;
 			b->zl_habitability = 10;
 			break;
-		case 5:
-			a->ze_temp = 5;
+		case TEMP_FURNACE:
+			a->ze_temp = TEMP_FURNACE;
 			b->zl_habitability = -100;
 			break;
 		}

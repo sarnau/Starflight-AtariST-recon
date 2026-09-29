@@ -311,7 +311,7 @@ VOID sys_set_planet_palette()
 	WORD c;
 
 	c = planet_get_class();
-	if (c <= 0)
+	if (c <= CLASS_CRYSTAL)
 		c = 0;
 	else
 		c--;

@@ -37,20 +37,20 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 	UBYTE pl_ruins;		/* +0A chance of ruins of the ancient kind (cleared by the generator) */
 	UBYTE pl_specchance;	/* +0B chance of special objects (cleared by the generator) */
 	UBYTE pl_type;		/* +0C the planet's number in the galaxy (cur_planet_num, PLANET_*); >= PLANET_TEMPLATE hand-made */
-	UBYTE pl_comp0;		/* +0D lithosphere: three materials 1..0x16, never 6 unless forced (name table D:0D60) */
+	UBYTE pl_comp0;		/* +0D lithosphere: three minerals MIN_*, never MIN_ENDURIUM unless forced (mineralname[]) */
 	UBYTE pl_comp1;		/* +0E */
 	UBYTE pl_comp2;		/* +0F */
-	UBYTE pl_zone1;		/* +10 lowest temperature zone (name table D:4968); the first latitude zone of the ecology */
-	UBYTE pl_zone2;		/* +11 highest temperature zone */
-	UBYTE pl_weather;	/* +12 global weather 0..4 (none .. extremely violent), from the density; the storm chance index */
-	BYTE pl_density;	/* +13 atmospheric density 0..5 (densname[]: none .. very thick), from the mass; 0 no atmosphere */
+	UBYTE pl_zone1;		/* +10 the coldest temperature class, TEMP_*; the first latitude zone of the ecology */
+	UBYTE pl_zone2;		/* +11 the hottest temperature class, TEMP_* */
+	UBYTE pl_weather;	/* +12 global weather, WEATHER_*, from the density; the storm chance index */
+	BYTE pl_density;	/* +13 atmospheric density, DENS_*, from the mass; DENS_NONE: no atmosphere */
 	WORD pl_nspecies;	/* +14 number of species */
 	BYTE pl_carpet;		/* +16 the carpet lifeform's word (lifeword[] "moss-like" ...); < 0 none */
 	BYTE pl_ocean;		/* +17 ocean colour 0..4 (oceancolor[]), ocean worlds only */
 	BYTE pl_color1;		/* +18 surface colour (surfcolor[]), of class 3 the snow colour (snowcolor[]); < 0 no atmosphere */
 	BYTE pl_color2;		/* +19 ground (sandcolor[]): 0..3 sands, 4 rock and dirt, 5 cratered rock (no atmosphere) */
-	BYTE pl_atmos;		/* +1A atmosphere composition (gasname[]); 0 none (no weather); 15 / 16 breathable */
-	BYTE pl_hydro;		/* +1B hydrosphere substance (gasname[]); 0 none, 5 water */
+	BYTE pl_atmos;		/* +1A atmosphere composition (chemname[]); 0 none (no weather); 15 / 16 breathable */
+	BYTE pl_hydro;		/* +1B hydrosphere substance (chemname[]); 0 none, 5 water */
 	BYTE pl_orbit;		/* +1C orbit number / slot */
 };
 
@@ -93,12 +93,43 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define ACREGRID_SIZE	(ACREGRID_H * ACREGRID_W)	/* 1225 bytes */
 #define NBOXES		288		/* the object database's boxes: 12 rows x 24 columns of 96 x 48 units (creature_db.c) */
 
-/* gasname[] entries (names.c) that the code tests: pl_atmos and pl_hydro are indices into that table */
-#define GAS_OXYGEN	2
-#define GAS_WATER	5
-#define GAS_NITROGEN_OXYGEN 15
-#define GAS_OXYGEN_CO2	16		/* the other breathable atmosphere */
-#define GAS_OXYGEN_HYDROGEN 21
+/* chemname[] entries (names.c) that the code tests: pl_atmos and pl_hydro are indices into that table */
+#define CHEM_OXYGEN	2
+#define CHEM_WATER	5
+#define CHEM_NITROGEN_OXYGEN 15
+#define CHEM_OXYGEN_CO2	16		/* the other breathable atmosphere */
+#define CHEM_OXYGEN_HYDROGEN 21
+
+/* pl_class, the surface class (surfname[]); it also picks the planet's palette row (paltab) and screen palette */
+#define CLASS_CRYSTAL	0		/* "crystalline": only the Crystal Planet */
+#define CLASS_GAS	1
+#define CLASS_LIQUID	2
+#define CLASS_FROZEN	3
+#define CLASS_MOLTEN	4
+#define CLASS_ROCK	5
+
+/* temperature classes (tempname_planet[]): pl_zone1 the coldest zone, pl_zone2 the hottest, ze_temp a zone's own */
+#define TEMP_SUBFREEZING 0
+#define TEMP_ARCTIC	1
+#define TEMP_TEMPERATE	2
+#define TEMP_TROPICAL	3
+#define TEMP_SEARING	4
+#define TEMP_FURNACE	5
+
+/* pl_weather (wethname[]) */
+#define WEATHER_NONE	0
+#define WEATHER_CALM	1
+#define WEATHER_MODERATE 2
+#define WEATHER_VIOLENT	3
+#define WEATHER_EXTREME	4		/* "extremely violent" */
+
+/* pl_density, the atmospheric density (densname[]) */
+#define DENS_NONE	0
+#define DENS_VERY_THIN	1
+#define DENS_THIN	2
+#define DENS_MODERATE	3
+#define DENS_THICK	4
+#define DENS_VERY_THICK	5
 
 /*
  * The galaxy's planet numbers (pl_type, cur_planet_num, sys_get_planet_num()): the 1-based record of galaxy.dat's planet
@@ -199,7 +230,7 @@ struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, mess
 };
 
 struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of them, GS+0xB76 = GS_EVAL) */
-	WORD pg_flags;		/* +00 hazard / suitability bits: 1 heat 2 cold 4 gravity 8 storms 0x10 no oxygen 0x20 no water */
+	WORD pg_flags;		/* +00 the hazards, PGF_*; 0: suitable */
 	WORD pg_score;		/* +02 colonisation rating (<= 8: suitable, more: optimal) */
 	BYTE pg_name[16];	/* +04 name given by the player (12 characters) */
 	WORD pg_time;		/* +14 game date of the entry */
@@ -210,6 +241,14 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 	BYTE pg_align_pad;
 	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */
 };
+
+/* pg_flags: the hazards planet_rate_colonization finds, in the words of the Operations report (o0_opseval.c) */
+#define PGF_HEAT	0x01		/* "extreme heat": the coldest zone is searing or furnace */
+#define PGF_COLD	0x02		/* "extreme cold": the hottest zone is subfreezing or arctic */
+#define PGF_GRAVITY	0x04		/* "crushing gravity": above 2.00 G */
+#define PGF_STORMS	0x08		/* "violent storms": weather violent or worse */
+#define PGF_NO_OXYGEN	0x10		/* "lack of oxygen": neither N/O nor O/CO2, or an oxygen sea */
+#define PGF_NO_WATER	0x20		/* "lack of water": no water sea, or an oxygen/hydrogen atmosphere */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_land.c */

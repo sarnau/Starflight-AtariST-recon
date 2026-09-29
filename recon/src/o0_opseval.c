@@ -82,35 +82,35 @@ VOID ops_evaluations_report()
 		} else {
 			tw_printf("Due to ");
 			nreason = 0;
-			if (rec->pg_flags & 1) {
+			if (rec->pg_flags & PGF_HEAT) {
 				tw_printf("extreme heat ");
 				nreason++;
 			}
-			if (rec->pg_flags & 2) {
+			if (rec->pg_flags & PGF_COLD) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("extreme cold ");
 				nreason++;
 			}
-			if (rec->pg_flags & 4) {
+			if (rec->pg_flags & PGF_GRAVITY) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("crushing gravity ");
 				nreason++;
 			}
-			if (rec->pg_flags & 8) {
+			if (rec->pg_flags & PGF_STORMS) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("violent storms ");
 				nreason++;
 			}
-			if (rec->pg_flags & 0x10) {
+			if (rec->pg_flags & PGF_NO_OXYGEN) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("lack of oxygen ");
 				nreason++;
 			}
-			if (rec->pg_flags & 0x20) {
+			if (rec->pg_flags & PGF_NO_WATER) {
 				if (nreason)
 					tw_printf("and ");
 				tw_printf("lack of water ");

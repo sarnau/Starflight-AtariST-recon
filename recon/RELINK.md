@@ -1056,6 +1056,23 @@ assembly:
 Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**The planet record's value lists (done).** The fields that hold a class or an index now have named lists, used wherever
+the code compares or assigns them (planet.h):
+- `pl_class`: `CLASS_CRYSTAL` .. `CLASS_ROCK` (surfname[]): the PLANET ANALYSIS switch, `pg_by_class`, the liquid
+  planet's hydrosphere, the palette selection's class 0;
+- `pl_zone1` / `pl_zone2` and `ze_temp`: `TEMP_SUBFREEZING` .. `TEMP_FURNACE` (tempname_planet[]): the colonization
+  rating, `pg_temp_zone`, the hydrosphere and atmosphere picks, the eco zones;
+- `pl_weather`: `WEATHER_NONE` .. `WEATHER_EXTREME`; `pl_density`: `DENS_NONE` .. `DENS_VERY_THICK`;
+- `pl_comp0..2`: the existing `MIN_*` (Endurium, and `MIN_ZINC` as the draw's upper limit);
+- `pg_flags` (the colonization hazards): `PGF_HEAT`, `PGF_COLD`, `PGF_GRAVITY`, `PGF_STORMS`, `PGF_NO_OXYGEN`,
+  `PGF_NO_WATER`, in the words of the Operations report. `planet_log_colonization` passed the whole log entry `e` as
+  the flags pointer; it now passes `&e->pg_flags` (the first field, the same address).
+- Renamed: `gasname[]` -> `chemname[]` (its entries include Water and the metal compounds, which are not gases; the
+  constants are `CHEM_*`), `planet_desc_print_indexed_str` -> `planet_desc_print_chem`.
+
+Checks: all 204 modules' assembly identical to the committed state (`--as` for the two renames), the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -212,7 +212,7 @@ extern WORD game_state_bit_test();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* names.c */
-extern BYTE *gasname[];		/* D:0D04 atmosphere / hydrosphere names */
+extern BYTE *chemname[];		/* D:0D04 atmosphere / hydrosphere names */
 extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
 /* uninitialised (globals.c) */
 extern WORD bank_date;		/* D:A72E = gamestate+0x562 */

@@ -45,7 +45,7 @@ WORD minerals_random_kind()
 {
 	WORD k;
 
-	if (curplanet->pl_comp0 != 6) {
+	if (curplanet->pl_comp0 != MIN_ENDURIUM) {
 		do
 			k = rand2(0x16) + 1;
 		while (k == 6);

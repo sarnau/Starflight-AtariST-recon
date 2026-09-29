@@ -4,9 +4,9 @@
  * hunk shows (each table directly followed by its strings, then the function's literals).
  *
  * Original: O02.OVL, O2:0x215A..0x23EC (658 bytes).  bsr.b calls inside the module (oceans -> surface_color, terrain -> volcanic,
- * atmosphere / hydrosphere -> print_indexed_str, planet_describe -> hydrosphere / terrain_header) prove one file.
+ * atmosphere / hydrosphere -> print_chem, planet_describe -> hydrosphere / terrain_header) prove one file.
  * Data (D:xxxx): surfcolor 6144, sandcolor 6158, oceancolor 61F2, snowcolor 6258, lifeword 630E, tempname_planet 63A0;
- * gasname (D:0D04) is the resident table of atmosphere / hydrosphere class names.
+ * chemname (D:0D04) is the resident table of atmosphere / hydrosphere class names.
  *
  *   O2:215A  planet_desc_surface_color   surface colour (with atmosphere) + sand colour                    (Ghidra: planet_desc_surface_color)
  *   O2:21B6  planet_desc_oceans          "%s oceans and " + surface colour                       (planet_desc_oceans)
@@ -18,7 +18,7 @@
  *   O2:22C8  planet_desc_weather         "WEATHER: " + weather_print_conditions                  (planet_desc_weather)
  *   O2:22DE  planet_desc_temperature     "TEMPERATURE: %s"                                       (planet_desc_temperature)
  *   O2:2316  planet_desc_gravity         resident "GRAVITY: " line                               (planet_desc_gravity)
- *   O2:2322  planet_desc_print_indexed_str  "%s" of gasname[i]                                 (planet_desc_print_indexed_str)
+ *   O2:2322  planet_desc_print_chem  "%s" of chemname[i]                                 (planet_desc_print_chem)
  *   O2:2346  planet_desc_atmosphere      "ATMOSPHERE: " + class                                  (planet_desc_atmosphere)
  *   O2:2366  planet_desc_hydrosphere     "HYDROSPHERE: " + class                                 (planet_desc_hydrosphere)
  *   O2:2386  planet_desc_terrain_header  "TERRAIN: " + terrain body                              (planet_desc_terrain_header)
@@ -80,21 +80,21 @@ VOID planet_desc_carpet_lifeform()
 VOID planet_desc_terrain()
 {
 	switch (curplanet->pl_class) {
-	case 0:
+	case CLASS_CRYSTAL:
 		planet_desc_smooth();
 		break;
-	case 1:
+	case CLASS_GAS:
 		break;
-	case 2:
+	case CLASS_LIQUID:
 		planet_desc_oceans();
 		break;
-	case 3:
+	case CLASS_FROZEN:
 		planet_desc_plains_snow();
 		break;
-	case 4:
+	case CLASS_MOLTEN:
 		planet_desc_volcanic();
 		break;
-	case 5:
+	case CLASS_ROCK:
 		planet_desc_surface_color();
 		break;
 	default:
@@ -125,22 +125,22 @@ VOID planet_desc_gravity()
 	planet_print_gravity();
 }
 
-VOID planet_desc_print_indexed_str(i)
+VOID planet_desc_print_chem(i)
 BYTE i;
 {
-	tw_printf("%s", gasname[i]);
+	tw_printf("%s", chemname[i]);
 }
 
 VOID planet_desc_atmosphere()
 {
 	tw_printf("ATMOSPHERE: ");
-	planet_desc_print_indexed_str(curplanet->pl_atmos);
+	planet_desc_print_chem(curplanet->pl_atmos);
 }
 
 VOID planet_desc_hydrosphere()
 {
 	tw_printf("HYDROSPHERE: ");
-	planet_desc_print_indexed_str(curplanet->pl_hydro);
+	planet_desc_print_chem(curplanet->pl_hydro);
 }
 
 VOID planet_desc_terrain_header()

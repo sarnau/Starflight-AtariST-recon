@@ -681,7 +681,7 @@ VOID tv_planet_palette()
 	WORD c;
 
 	c = planet_get_class();
-	if (c <= 0)
+	if (c <= CLASS_CRYSTAL)
 		c = 1;
 	else
 		c--;

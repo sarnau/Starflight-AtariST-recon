@@ -57,7 +57,7 @@ class Survey(pr.Game):
         self.dbarena = self.alloc(0x7000)              # the creature database arena (creature_db_init lays it out)
         self.acrearena = self.alloc(0x2800)            # the acre cache (acresinit)
         self.rseed = rseed
-        self.names = {t: self.table(t) for t in ('gasname', 'surfname', 'densname', 'tempname_planet', 'nichetbl',
+        self.names = {t: self.table(t) for t in ('chemname', 'surfname', 'densname', 'tempname_planet', 'nichetbl',
                                                  'lifeword', 'mineralname')}
 
     def table(self, name, n=None):
@@ -115,8 +115,8 @@ class Survey(pr.Game):
             'coldest': self.label('tempname_planet', rec[PL_ZONE1]), 'hottest': self.label('tempname_planet', rec[PL_ZONE2]),
             'weather': WEATHER[rec[PL_WEATHER]] if rec[PL_WEATHER] < 5 else rec[PL_WEATHER],
             'density': self.label('densname', rec[PL_DENSITY]),
-            'atmosphere': self.label('gasname', rec[PL_ATMOS]) if rec[PL_ATMOS] else 'none',
-            'hydrosphere': self.label('gasname', rec[PL_HYDRO]) if rec[PL_HYDRO] else 'none',
+            'atmosphere': self.label('chemname', rec[PL_ATMOS]) if rec[PL_ATMOS] else 'none',
+            'hydrosphere': self.label('chemname', rec[PL_HYDRO]) if rec[PL_HYDRO] else 'none',
         }
         flags, score = self.rating()
         r['flags'] = ', '.join(n for b, n in FLAGS if flags & b)

@@ -30,6 +30,7 @@
  */
 #include "sf.h"
 #include "planet.h"
+#include "items.h"
 #include "sys.h"
 #include "txt.h"
 #include "bridge.h"
@@ -97,17 +98,17 @@ VOID pg_by_class(cls)
 BYTE cls;
 {
 	switch (cls) {
-	case 1:
+	case CLASS_GAS:
 		break;
-	case 2:
+	case CLASS_LIQUID:
 		pg_ocean_colors();
 		break;
-	case 3:
+	case CLASS_FROZEN:
 		pg_snow_color();
 		break;
-	case 4:
+	case CLASS_MOLTEN:
 		break;
-	case 5:
+	case CLASS_ROCK:
 		pg_land_colors();
 		break;
 	default:
@@ -133,7 +134,7 @@ BYTE n;
 
 	do {
 		m = rand2(n) + 1;
-	} while (m == 6);
+	} while (m == MIN_ENDURIUM);
 	return m;
 }
 
@@ -141,14 +142,14 @@ VOID pg_composition()
 {
 	BYTE lim;
 
-	lim = 0x16;
+	lim = MIN_ZINC;			/* the last mineral */
 	curplanet->pl_comp0 = pg_material(lim);
 	curplanet->pl_comp1 = pg_material(lim);
 	curplanet->pl_comp2 = pg_material(lim);
 	if (curplanet->pl_type == PLANET_CRYSTAL) {
-		curplanet->pl_comp2 = 6;
-		curplanet->pl_comp1 = 6;
-		curplanet->pl_comp0 = 6;
+		curplanet->pl_comp2 = MIN_ENDURIUM;
+		curplanet->pl_comp1 = MIN_ENDURIUM;
+		curplanet->pl_comp0 = MIN_ENDURIUM;
 	}
 }
 
@@ -156,34 +157,34 @@ VOID pg_atmos_density()
 {
 	BYTE v;
 
-	v = min(curplanet->pl_mass / 70, 5);
+	v = min(curplanet->pl_mass / 70, DENS_VERY_THICK);
 	if (v >= 0 && rand2(100) < 50)
 		v++;
-	if (v >= 2 && rand2(100) < 50)
+	if (v >= DENS_THIN && rand2(100) < 50)
 		v--;
 	if (curplanet->pl_bio)
-		v = max(v, 1);
-	curplanet->pl_density = min(v, 5);
+		v = max(v, DENS_VERY_THIN);
+	curplanet->pl_density = min(v, DENS_VERY_THICK);
 }
 
 VOID pg_weather()
 {
 	BYTE v;
 
-	v = min(4, curplanet->pl_density);
+	v = min(WEATHER_EXTREME, curplanet->pl_density);
 	if (rand2(100) < 50)
 		v--;
-	curplanet->pl_weather = max(0, v);
+	curplanet->pl_weather = max(WEATHER_NONE, v);
 }
 
 BYTE pg_temp_zone(v)
 BYTE v;
 {
 	if (v < -2)
-		return 5;
+		return TEMP_FURNACE;
 	if (v > 1)
-		return 0;
-	return 2 - v;
+		return TEMP_SUBFREEZING;
+	return TEMP_TEMPERATE - v;
 }
 
 BYTE star_color_index(c)
@@ -228,18 +229,18 @@ BYTE pg_zone_average()
 
 BYTE pg_pick_hydro()
 {
-	if (pg_zone_average() == 0)
+	if (pg_zone_average() == TEMP_SUBFREEZING)
 		return plngen_hydro_cold[rand2(5)];
-	if (pg_zone_average() == 5)
+	if (pg_zone_average() == TEMP_FURNACE)
 		return plngen_hydro_hot[rand2(7)];
 	return plngen_hydro_mid[rand2(7)];
 }
 
 BYTE pg_pick_atmos()
 {
-	if (pg_zone_average() == 0)
+	if (pg_zone_average() == TEMP_SUBFREEZING)
 		return plngen_atmos_cold[rand2(5)];
-	if (pg_zone_average() == 5)
+	if (pg_zone_average() == TEMP_FURNACE)
 		return plngen_atmos_hot[rand2(7)];
 	return plngen_atmos_mid[rand2(9)];
 }
@@ -256,7 +257,7 @@ VOID pg_set_atmos()
 
 VOID pg_set_hydro()
 {
-	if (curplanet->pl_class == 2) {
+	if (curplanet->pl_class == CLASS_LIQUID) {
 		do {
 			curplanet->pl_hydro = pg_pick_hydro();
 		} while (!curplanet->pl_hydro);
@@ -269,8 +270,8 @@ VOID pg_hydro_atmos()
 	switch (curplanet->pl_type) {
 	case PLANET_EARTH:
 	case PLANET_HEAVEN:
-		curplanet->pl_hydro = GAS_WATER;
-		curplanet->pl_atmos = GAS_NITROGEN_OXYGEN;
+		curplanet->pl_hydro = CHEM_WATER;
+		curplanet->pl_atmos = CHEM_NITROGEN_OXYGEN;
 		break;
 	case PLANET_MARDAN4:
 	case PLANET_PHLEGMAK_BASE:
@@ -286,12 +287,12 @@ VOID pg_hydro_atmos()
 	case PLANET_T32_ICE:
 	case PLANET_67826AK:
 	case PLANET_SPEMIN_OCEAN:
-		curplanet->pl_hydro = GAS_WATER;
-		curplanet->pl_atmos = rand(2) ? GAS_NITROGEN_OXYGEN : GAS_OXYGEN_CO2;
+		curplanet->pl_hydro = CHEM_WATER;
+		curplanet->pl_atmos = rand(2) ? CHEM_NITROGEN_OXYGEN : CHEM_OXYGEN_CO2;
 		break;
 	default:
 		if (curplanet->pl_bio) {
-			curplanet->pl_hydro = GAS_WATER;
+			curplanet->pl_hydro = CHEM_WATER;
 			do
 				pg_set_atmos();
 			while (!curplanet->pl_atmos);

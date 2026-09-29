@@ -43,8 +43,8 @@ BYTE *mant, *exp;
 VOID scan_print_composition()
 {
 	tw_clear();
-	tw_printf("ATMOSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pl_atmos] : "unknown");
-	tw_printf("HYDROSPHERE: %s\n", crew_sci_skill_roll() ? gasname[curplanet->pl_hydro] : "unknown");
+	tw_printf("ATMOSPHERE: %s\n", crew_sci_skill_roll() ? chemname[curplanet->pl_atmos] : "unknown");
+	tw_printf("HYDROSPHERE: %s\n", crew_sci_skill_roll() ? chemname[curplanet->pl_hydro] : "unknown");
 	tw_printf("LITHOSPHERE: %s\n", crew_sci_skill_roll() ? mineralname[(BYTE) curplanet->pl_comp0] : "unknown");
 	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[(BYTE) curplanet->pl_comp1] : "unknown");
 	tw_printf("             %s\n", crew_sci_skill_roll() ? mineralname[(BYTE) curplanet->pl_comp2] : "unknown");

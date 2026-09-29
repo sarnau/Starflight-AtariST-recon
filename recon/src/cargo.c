@@ -51,12 +51,12 @@ UWORD sizeb;
 {
 	cargo_inv[INV_TV] = bufa;
 	memset(bufa, sizea, 0);
-	bufa[0] = (sizea - 6) >> 1;
+	bufa[0] = CARGO_CAPACITY(sizea);
 	bufa[1] = 0;
 	bufa[2] = 0;
 	cargo_inv[INV_GROUND] = bufb;
 	memset(bufb, sizeb, 0);
-	bufb[0] = (sizeb - 6) >> 1;
+	bufb[0] = CARGO_CAPACITY(sizeb);
 	bufb[1] = 0;
 	bufb[2] = 0;
 }

@@ -80,7 +80,7 @@ WORD *pi;
 		(*pi)++;
 		if ((*ps)->st_orbits & (1 << (*pi - 1))) {
 			*pn = (*ps)->st_planet[*pi - 1];
-			*pp = hyper_planets + (LONG) *pn * 12 - 12;
+			*pp = hyper_planets + (LONG) *pn * GALPLANET_SIZE - GALPLANET_SIZE;
 			return;
 		}
 	}
@@ -153,10 +153,10 @@ BYTE *planet;
 WORD hyper_gm_read_cb(fh)
 WORD fh;
 {
-	if (Fread(fh, hy_stars, 3240) != 3240 ||
-	    Fread(fh, hy_neb, 280) != 280 ||
-	    Fread(fh, hy_flux, 256) != 256 ||
-	    Fread(fh, hyper_planets, 0x318) != 0x318)
+	if (Fread(fh, hy_stars, NSTARS * sizeof(struct star)) != NSTARS * sizeof(struct star) ||
+	    Fread(fh, hy_neb, NNEBULAE * sizeof(struct nebula)) != NNEBULAE * sizeof(struct nebula) ||
+	    Fread(fh, hy_flux, NFLUX * sizeof(struct flux)) != NFLUX * sizeof(struct flux) ||
+	    Fread(fh, hyper_planets, NGALPLANETS * GALPLANET_SIZE) != NGALPLANETS * GALPLANET_SIZE)
 		return 0;
 	return -1;
 }

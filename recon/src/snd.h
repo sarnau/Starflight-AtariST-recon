@@ -12,6 +12,14 @@
 #define YM_VOL		8		/* 8, 9, 10: volume of A, B, C */
 #define YM_WRITE	0x80
 
+/* a song event's first byte (below SE_REST: a note), and its length code */
+#define SE_REST		0x80
+#define SE_VOICE	0x81		/* the voice mode (snd_set_voice_mode) */
+#define SE_VOLUME	0x84
+#define SE_END		0xff		/* the end of the voice's events */
+#define SL_TIE		0x40		/* a length code: the note is tied to the next one */
+#define WHOLE_NOTE	0x6900		/* the length units of a whole note; a length code halves it (notelen) */
+
 /* functions (moved here from the declarations repeated in the C sources) */
 /* console.c */
 extern VOID conout();

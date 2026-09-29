@@ -1384,6 +1384,16 @@ sizes (16, 240), `tw_init(..., 19, 38, ...)`, the arenas (12000, 9240). The terr
 `(e - ELEV_BASE) / ELEV_STEP` (106, 20; planet.h). Checks: all 204 modules' assembly identical to the committed state, the
 relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**Cargo list capacities, song events, the galaxy read (done).** A cargo list's first word is its room in words after the
+three-word header, `CARGO_CAPACITY(bytes)` (gs.h): `new_game` sets the depot's and the hold's with
+`CARGO_CAPACITY(GS_DEPOT_BYTES)` (61; 128 bytes) and `CARGO_CAPACITY(GS_HOLD_BYTES)` (689, was 0x2b1; 1384 bytes), and
+`cargo_init_buffers` computes the vehicle's the same way. snd.h names the song events `SE_REST`, `SE_VOICE`, `SE_VOLUME`,
+`SE_END`, the length code's `SL_TIE` and `WHOLE_NOTE` (0x6900 length units), as docs/music.md describes them; sndseq.c
+uses them. `hyper_gm_read_cb` reads `NSTARS * sizeof(struct star)`, `NNEBULAE * sizeof(struct nebula)`,
+`NFLUX * sizeof(struct flux)` and `NGALPLANETS * GALPLANET_SIZE` (66 records of 12, was 0x318; hyper.h), and the planet
+lookup steps by `GALPLANET_SIZE`. Checks: all 204 modules' assembly identical to the committed state, the relink
+IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

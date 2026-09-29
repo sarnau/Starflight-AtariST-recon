@@ -143,7 +143,7 @@ WORD code;
 	WORD x;
 
 	c = code;
-	len = 0x6900;
+	len = WHOLE_NOTE;
 	len >>= c & 7;
 	if (c & 8) {
 		len >>= 1;
@@ -253,29 +253,29 @@ LONG now;
 				s->when++;
 			} else {
 				ev = s->ptr;
-				while (ev[0] > 0x80 && ev[0] != 0xff) {
+				while (ev[0] > SE_REST && ev[0] != SE_END) {
 					switch (ev[0]) {
-					case 0x81:
+					case SE_VOICE:
 						if (clickon && s->state < VS_SILENT)
 							sndnote(v, 0, -1);
 						s->state = VS_SILENT;
 						snd_set_voice_mode(v, ev[1]);
 						break;
-					case 0x84:
+					case SE_VOLUME:
 						s->vol = ev[1];
 						break;
 					}
 					s->ptr += 2;
 					ev += 2;
 				}
-				if (ev[0] != 0xff) {
+				if (ev[0] != SE_END) {
 					s->when += notelen(ev[1]) / s->rate;
 					s->frac += notelen(ev[1]) % s->rate;
 					if (s->frac >= s->rate) {
 						s->when++;
 						s->frac -= s->rate;
 					}
-					if (ev[0] == 0x80) {
+					if (ev[0] == SE_REST) {
 						if (clickon && s->state < VS_SILENT)
 							sndnote(v, 0, -1);
 						s->state = VS_SILENT;
@@ -285,7 +285,7 @@ LONG now;
 								sndnote(v, 0, -1);
 							sndnote(v, ev[0], s->vol);
 						}
-						if (ev[1] & 0x40)
+						if (ev[1] & SL_TIE)
 							s->state = VS_TIED;
 						else if (*s->ptr == s->ptr[2]) {
 							s->when--;

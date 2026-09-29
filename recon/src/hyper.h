@@ -27,6 +27,8 @@ struct flux {
 #define NSTARS		270		/* star records (hy_stars) */
 #define NNEBULAE	70		/* nebula records (hy_neb) */
 #define NFLUX		64		/* flux gate records (hy_flux) */
+#define NGALPLANETS	66		/* the planet records of GALAXY.DAT (hyper_planets), numbered from 1 */
+#define GALPLANET_SIZE	12		/* bytes of one: the first 12 of struct planet */
 
 extern struct star *hy_stars;	/* D:D35C star records, sorted by y */
 extern struct nebula *hy_neb;	/* D:D360 nebula records, sorted by y */
@@ -60,6 +62,6 @@ extern BYTE hyper_star_reached(), hyper_flux_entered();
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */
 extern BYTE hy_prev_neb;		/* D:9FC2 */
-extern BYTE *hyper_planets;		/* D:D368 0x318 bytes */
+extern BYTE *hyper_planets;		/* D:D368 NGALPLANETS records of GALPLANET_SIZE */
 
 #endif

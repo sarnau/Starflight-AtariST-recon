@@ -136,6 +136,9 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_BANKDATE	0x562		/* WORD bank_date: day of the last interest payment */
 #define GS_DEPOT	0x56c		/* the Starport depot's cargo list (cargo_inv[1]): WORD capacity, used words, used volume, entries */
 #define GS_HOLD		0x5ec		/* the ship hold's cargo list (cargo_inv[0]), the same layout */
+#define GS_DEPOT_BYTES	(GS_HOLD - GS_DEPOT)	/* 128 */
+#define GS_HOLD_BYTES	1384		/* to 0xB54 */
+#define CARGO_CAPACITY(bytes)	(((bytes) - 6) >> 1)	/* a cargo list's first word: its room in words after the 3-word header */
 #define GS_SYS_X	0xb5a		/* WORD ship position in the star system, kept while on a planet */
 #define GS_SYS_Y	0xb5c
 #define GS_OBLITERATED	0xb6c		/* 3 WORDs: galaxy position (y << 8 | x) of each obliterated planet, 0 = none */

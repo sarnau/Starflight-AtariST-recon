@@ -179,7 +179,7 @@ WORD box;
 	n = 0;
 	do {
 		for (p = (UBYTE *) creature_box_first(box); creature_box_more(p); p = (UBYTE *) creature_record_next(p)) {
-			if (*p == 6) {
+			if (*p == OBJ_CREATURE) {
 				creature_record_delete(box, p);
 				break;
 			}
@@ -198,7 +198,7 @@ UBYTE *rec;
 
 	if (box < 0)
 		return;
-	if (*rec == 6) {
+	if (*rec == OBJ_CREATURE) {
 		sign = -1;
 		unit = 2;
 	} else {
@@ -284,7 +284,7 @@ UBYTE *p;
 struct acreobj *creature_record_next(p)
 register UBYTE *p;
 {
-	if (*p == 6)
+	if (*p == OBJ_CREATURE)
 		return (struct acreobj *) (p + 12);
 	return (struct acreobj *) (p + 6);
 }

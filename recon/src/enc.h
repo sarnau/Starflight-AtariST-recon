@@ -177,7 +177,6 @@ extern BYTE inview(), calczoom();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */
-extern WORD crew_nav;		/* D:A418 */
 extern WORD enc_cur_inst;		/* D:BE9E */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern BYTE enc_move_delay;		/* D:5212 */

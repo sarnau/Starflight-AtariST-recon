@@ -667,7 +667,7 @@ BYTE div;
 				if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_PEARL) && ship_damage_percent() > 40 && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
-					hidecoords(gsdata[crew_nav + CREW_NAVIGATION] / 2 <= rand(100));
+					hidecoords(gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 2 <= rand(100));
 					return;
 				}
 			}
@@ -905,7 +905,7 @@ VOID combat_acquire_target()
 
 WORD combat_aim_error_fine()
 {
-	return rand(250 - gsdata[crew_nav + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
+	return rand(250 - gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
 }
 
 /*
@@ -938,7 +938,7 @@ BYTE combat_aim_error()
 {
 	WORD e;
 
-	e = gsdata[crew_nav + CREW_NAVIGATION];
+	e = gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION];
 	e = (250 - e) / 25;
 	e = rand(e + 1);
 	e = rand(2) ? e : -e;

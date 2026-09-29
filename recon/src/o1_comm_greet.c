@@ -42,7 +42,7 @@ VOID cm_greet()
 		return;
 	comm_set_ended(0);
 	tw_clear();
-	cm_say(1);
+	cm_say(SUBJ_GREETING);
 	comm_unanswered_calls++;
 	comm_start_patience_timer();
 	comm_schedule_next_line();
@@ -58,7 +58,7 @@ VOID cm_greet()
 VOID cm_answer_hail()
 {
 	comm_set_ended(0);
-	cm_say(2);
+	cm_say(SUBJ_HAIL_ANSWER);
 	comm_alien_lines++;
 	comm_schedule_next_line();
 }
@@ -77,10 +77,10 @@ WORD cm_pick_remark_or_question()
 	alien_word = (rand(100) < p) ? 14 : 13;
 	comm_select_alien_side();
 	cm_pick_phrase();
-	return (cm_subject != 14);
+	return (cm_subject != SUBJ_QUESTION);
 }
 
 WORD cm_flagged()
 {
-	return (comm_phrase_mask == 1 && comm_alien->cr_flag) ? 1 : 0;
+	return (comm_phrase_mask == PM_NORMAL && comm_alien->cr_flag) ? 1 : 0;
 }

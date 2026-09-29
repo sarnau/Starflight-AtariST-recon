@@ -7,6 +7,8 @@
 #include "planet.h"			/* struct star (the star table's records) */
 #include "gs.h"				/* heading, in_nebula, gal_x / gal_y ...: the saved-game block */
 
+#define HY_SUB		28		/* sub-cells of a galaxy unit in hyperspace (hy_sx, hy_sy 0..27) */
+
 /* hyper_move_ship's result (o1_hyper_view.c) */
 #define HM_MOVED	(-1)		/* the ship moved one step */
 #define HM_BLOCKED	0		/* at the edge of the galaxy: no move */

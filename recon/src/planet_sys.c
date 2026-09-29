@@ -269,11 +269,11 @@ WORD y, x;
 {
 	WORD dx, dy;
 
-	dx = x - 125;
+	dx = x - HOME_X;
 	if (dx < 0)
 		dx *= -1;
 	dx = dx * dx;
-	dy = y - 100;
+	dy = y - HOME_Y;
 	if (dy < 0)
 		dy *= -1;
 	dy = dy * dy;
@@ -285,7 +285,7 @@ VOID planet_print_gravity()
 	WORD g, frac;
 
 	tw_printf("GRAVITY: ");
-	if (gsdata[sci_slot + CREW_SCIENCE] > rand(200)) {
+	if (gsdata[post_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200)) {
 		if (curplanet->pl_mass > GRAV_SOFT) {
 			g = curplanet->pl_mass - GRAV_SOFT;
 			g = lib_isqrt_word(g);

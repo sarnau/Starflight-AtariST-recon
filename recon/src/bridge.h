@@ -220,8 +220,6 @@ extern BYTE padblink;		/* D:A0D0 */
 extern WORD oldrow, oldcol;	/* D:D428, D:D42A */
 extern BYTE scan_valid;			/* D:9DEA */
 extern WORD fuel_burn;			/* D:9DEC */
-extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
-extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
 extern WORD starclass;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
 extern WORD planets[8];		/* D:A0D6 the colour of the planet in each orbit, 0 none */

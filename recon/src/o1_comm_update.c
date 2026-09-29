@@ -40,7 +40,7 @@ VOID cm_announce()
 	} else if (comm_alien_weapons_armed && (flag || mood == MOOD_FRIENDLY || mood == MOOD_NEUTRAL)) {
 		comm_alien_weapons_armed = 0;
 		ev = 4;
-	} else if ((!rand(1500) || comm_phrase_mask == 2) && comm_alien_ships > 0 && !comm_alien_distress && cm_fleet_race()
+	} else if ((!rand(1500) || comm_phrase_mask == PM_SPECIAL) && comm_alien_ships > 0 && !comm_alien_distress && cm_fleet_race()
 	    && comm_alien_ships < 3 && (mood == MOOD_ATTACK || mood == MOOD_HOSTILE) && !flag) {
 		comm_alien_distress = -1;
 		ev = 5;
@@ -125,7 +125,7 @@ VOID cm_alien_turn()
 			}
 		} else if (line_due) {
 			if (comm_awaiting_answer && reply_overdue && may_call_again) {
-				cm_say(6);
+				cm_say(SUBJ_REPEAT);
 				comm_start_patience_timer();
 				comm_schedule_next_line();
 				comm_unanswered_calls++;
@@ -135,7 +135,7 @@ VOID cm_alien_turn()
 				comm_schedule_next_line();
 				comm_asked_topic = 0;
 			} else if (said_enough && !comm_awaiting_answer) {
-				cm_say(15);
+				cm_say(SUBJ_SIGN_OFF);
 				comm_set_ended(-1);
 			}
 		}

@@ -34,6 +34,6 @@ VOID comm_player_say()
 	comm_select_player_side();
 	cm_pick_phrase();
 	cm_speak();
-	comm_player_spoke = player_word != 1;
+	comm_player_spoke = player_word != SUBJ_GREETING;
 	comm_schedule_next_line();
 }

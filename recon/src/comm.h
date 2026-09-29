@@ -13,8 +13,8 @@
 
 struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of an entry (the text actually said) is a
 				   10-byte record of the same shape up to +09: +02 its text number, +06 the next alternative; the
-				   alternatives of a question (subject 14) carry the attitude change of a "no" / "yes" at +00 / +01 */
-	UBYTE ph_subj;		/* +00 subject (cm_subject: 1 greeting, 13 remark, 14 question ...); the lists are grouped by it */
+				   alternatives of a question (SUBJ_QUESTION) carry the attitude change of a "no" / "yes" at +00 / +01 */
+	UBYTE ph_subj;		/* +00 subject (SUBJ_*); the lists are grouped by it */
 	UBYTE ph_enc_mask;		/* +01 the encounters it is used in, against comm_phrase_mask (1 normal, 2 special) */
 	UBYTE ph_mood_or_text_id;		/* +02 mood mask against cur_mood; of an alternative: its 1-based text number, also its usage counter */
 	UBYTE ph_count;		/* +03 number of alternatives */
@@ -37,7 +37,7 @@ struct commrec {		/* 0x56 bytes: the communication record of one race */
 	UBYTE cr_align_pad;		/* +0D (the file's header is +00..+0C) */
 	BYTE *cr_text;		/* +0E the race's 32 syllables (NUL-separated); 0: none, no babbled names */
 	struct phrase *cr_first;	/* +12 first entry of the phrase lists; 0: the race has none */
-	struct phrase *cr_head[16];	/* +16 first entry of each subject; 0: none (the alien falls back to subject 5) */
+	struct phrase *cr_head[16];	/* +16 first entry of each subject; 0: none (the alien falls back to SUBJ_FALLBACK) */
 };
 
 struct cdesc {			/* encounter descriptor handed to the communication code (D:5468, 12 bytes) */
@@ -101,10 +101,26 @@ extern WORD comm_phase;		/* D:D3AA the stage of the contact (PH_*) */
 #define PH_HAILED	1		/* the player hailed first */
 #define PH_CONTACT	2		/* the alien has spoken */
 extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed with ph_enc_mask */
+#define PM_NORMAL	1		/* comm_phrase_mask / ph_enc_mask: a normal encounter */
+#define PM_SPECIAL	2		/* a special (homeworld fleet) encounter */
+
+/* the subjects of the phrase lists (ph_subj, cm_subject, cm_say(), the player's player_word) */
+#define SUBJ_GREETING	1		/* the alien greets / the player hails */
+#define SUBJ_HAIL_ANSWER 2		/* the answer to a hail */
+#define SUBJ_FALLBACK	5		/* used when the race has no list for the subject, or it is closed */
+#define SUBJ_REPEAT	6		/* an unanswered question asked again */
+#define SUBJ_THEMSELVES	7		/* the five topics of the player's questions (comm_asked_topic) */
+#define SUBJ_OTHER_RACES 8
+#define SUBJ_GENERAL	9		/* General Info */
+#define SUBJ_OLD_EMPIRE	10
+#define SUBJ_ANCIENTS	11
+#define SUBJ_REMARK	13		/* the alien's remark, the player's Statement */
+#define SUBJ_QUESTION	14		/* a question; its alternatives carry the attitude change of the answers */
+#define SUBJ_SIGN_OFF	15
 extern WORD comm_talk_pct;		/* D:D3AE the alien's chance in percent to speak on a tick (strength * numer / denom) */
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */
 extern WORD cur_mood;		/* D:D3B2 */
-extern WORD comm_subjects_closed;	/* D:D3B4 bit per subject the alien no longer talks about (10 / 11 close with 20%); cm_prep then uses subject 5 */
+extern WORD comm_subjects_closed;	/* D:D3B4 bit per subject the alien no longer talks about (SUBJ_OLD_EMPIRE / SUBJ_ANCIENTS close with 20%); cm_prep then uses SUBJ_FALLBACK */
 extern BYTE comm_alien_speaking;		/* D:D3FC -1 alien is the speaker, 0 player */
 extern struct commrec *player_rec;	/* D:D400 the player's race record */
 extern struct commrec *cm_tab;	/* D:D404 phrase table of the current side's race */
@@ -199,7 +215,9 @@ extern struct phrase *comm_last_spoken_alt;
 extern BYTE comm_mechan_pacified;		/* D:BC2A */
 extern BYTE comm_orbit_granted;		/* D:BC2B */
 extern BYTE *comm_question_alt;
-extern BYTE comm_question_react[];
+extern BYTE comm_question_react[];	/* D:D3F6, the first of the ten conversation flags: */
+#define NCOMM_FLAGS	10		/* comm_question_react .. comm_alien_has_syllables (D:D3F6..D3FF), cleared with one
+					   memset at the start of a conversation: hence the one-element array */
 extern BYTE comm_ship_name[];
 extern BYTE comm_response_react;
 extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group GRP_ALIEN_TEXT */
@@ -212,7 +230,6 @@ extern WORD player_str;
 extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */
 extern UBYTE ally_flags2;		/* D:B3C1  bit 7 Elowan ally */
 extern BYTE comm_just_hailed;
-extern WORD comm_officer_slot;
 extern WORD comm_officer_race;
 extern BYTE comm_scan_announced;
 

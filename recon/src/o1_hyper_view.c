@@ -150,66 +150,66 @@ WORD dir;
 	hy_step_started = -1;
 	switch (dir) {
 	case HEAD_NE:
-		if (hy_cy == 219 && hy_sy == 27)
+		if (hy_cy == GAL_H - 1 && hy_sy == HY_SUB - 1)
 			return HM_BLOCKED;
-		if (hy_cx == 249 && hy_sx == 27)
+		if (hy_cx == GAL_W - 1 && hy_sx == HY_SUB - 1)
 			return HM_BLOCKED;
 		hy_sy += 3;
-		if (hy_sy >= 28) {
+		if (hy_sy >= HY_SUB) {
 			hy_cy++;
-			if (hy_cy < 220)
-				hy_sy -= 28;
+			if (hy_cy < GAL_H)
+				hy_sy -= HY_SUB;
 			else {
 				hy_cy--;
-				hy_sy = 27;
+				hy_sy = HY_SUB - 1;
 			}
 		}
 		hy_sx += 3;
-		if (hy_sx >= 28) {
+		if (hy_sx >= HY_SUB) {
 			hy_cx++;
-			if (hy_cx < 250)
-				hy_sx -= 28;
+			if (hy_cx < GAL_W)
+				hy_sx -= HY_SUB;
 			else {
 				hy_cx--;
-				hy_sx = 27;
+				hy_sx = HY_SUB - 1;
 			}
 		}
 		break;
 	case HEAD_E:
-		if (hy_cx == 249 && hy_sx == 27)
+		if (hy_cx == GAL_W - 1 && hy_sx == HY_SUB - 1)
 			return HM_BLOCKED;
 		hy_sx += 4;
-		if (hy_sx >= 28) {
+		if (hy_sx >= HY_SUB) {
 			hy_cx++;
-			if (hy_cx < 250)
-				hy_sx -= 28;
+			if (hy_cx < GAL_W)
+				hy_sx -= HY_SUB;
 			else {
 				hy_cx--;
-				hy_sx = 27;
+				hy_sx = HY_SUB - 1;
 			}
 		}
 		break;
 	case HEAD_SE:
 		if (!hy_cy && !hy_sy)
 			return HM_BLOCKED;
-		if (hy_cx == 249 && hy_sx == 27)
+		if (hy_cx == GAL_W - 1 && hy_sx == HY_SUB - 1)
 			return HM_BLOCKED;
 		hy_sy -= 3;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy += 28;
+				hy_sy += HY_SUB;
 			} else
 				hy_sy = 0;
 		}
 		hy_sx += 3;
-		if (hy_sx >= 28) {
+		if (hy_sx >= HY_SUB) {
 			hy_cx++;
-			if (hy_cx < 250)
-				hy_sx -= 28;
+			if (hy_cx < GAL_W)
+				hy_sx -= HY_SUB;
 			else {
 				hy_cx--;
-				hy_sx = 27;
+				hy_sx = HY_SUB - 1;
 			}
 		}
 		break;
@@ -220,7 +220,7 @@ WORD dir;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy += 28;
+				hy_sy += HY_SUB;
 			} else
 				hy_sy = 0;
 		}
@@ -234,7 +234,7 @@ WORD dir;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
 				hy_cy--;
-				hy_sy += 28;
+				hy_sy += HY_SUB;
 			} else
 				hy_sy = 0;
 		}
@@ -242,7 +242,7 @@ WORD dir;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
 				hy_cx--;
-				hy_sx = 27;
+				hy_sx = HY_SUB - 1;
 			} else
 				hy_sx = 0;
 		}
@@ -254,46 +254,46 @@ WORD dir;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
 				hy_cx--;
-				hy_sx = 27;
+				hy_sx = HY_SUB - 1;
 			} else
 				hy_sx = 0;
 		}
 		break;
 	case HEAD_NW:
-		if (hy_cy == 219 && hy_sy == 27)
+		if (hy_cy == GAL_H - 1 && hy_sy == HY_SUB - 1)
 			return HM_BLOCKED;
 		if (!hy_cx && !hy_sx)
 			return HM_BLOCKED;
 		hy_sy += 3;
-		if (hy_sy >= 28) {
+		if (hy_sy >= HY_SUB) {
 			hy_cy++;
-			if (hy_cy < 220)
-				hy_sy -= 28;
+			if (hy_cy < GAL_H)
+				hy_sy -= HY_SUB;
 			else {
 				hy_cy--;
-				hy_sy = 27;
+				hy_sy = HY_SUB - 1;
 			}
 		}
 		hy_sx -= 3;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
 				hy_cx--;
-				hy_sx = 27;
+				hy_sx = HY_SUB - 1;
 			} else
 				hy_sx = 0;
 		}
 		break;
 	case HEAD_N:
-		if (hy_cy == 219 && hy_sy == 27)
+		if (hy_cy == GAL_H - 1 && hy_sy == HY_SUB - 1)
 			return HM_BLOCKED;
 		hy_sy += 4;
-		if (hy_sy >= 28) {
+		if (hy_sy >= HY_SUB) {
 			hy_cy++;
-			if (hy_cy < 220)
-				hy_sy -= 28;
+			if (hy_cy < GAL_H)
+				hy_sy -= HY_SUB;
 			else {
 				hy_cy--;
-				hy_sy = 27;
+				hy_sy = HY_SUB - 1;
 			}
 		}
 		break;
@@ -454,7 +454,7 @@ WORD gate;
 {
 	WORD n;
 
-	n = gsdata[crew_nav + CREW_NAVIGATION];
+	n = gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION];
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RING_DEVICE) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
@@ -591,14 +591,14 @@ WORD dir;
 		warpfx();
 		bridge_enable_cruise_btn();
 		hyper_place_ship();
-		hidecoords((gsdata[crew_nav + CREW_NAVIGATION] >> 1) <= rand(100) ? 1 : 0);
+		hidecoords((gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case HM_STAR:
 		tw_reset_line_count();
 		tw_printf("Commencing System Penetration...\n");
 		scrcopy();
 		gs_sub = BM_SYSTEM;
-		if (gal_x == 125 && gal_y == 100)
+		if (gal_x == HOME_X && gal_y == HOME_Y)
 			hidecoords(0);
 		break;
 	}

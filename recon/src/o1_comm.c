@@ -260,14 +260,14 @@ VOID comm_distress_fee()
 	bank_log_transaction(TRT_OPERATIONS, -fee);
 }
 
-BYTE topic_result[] = { 7, 8, 10, 11, 9 };
+BYTE topic_result[] = { SUBJ_THEMSELVES, SUBJ_OTHER_RACES, SUBJ_OLD_EMPIRE, SUBJ_ANCIENTS, SUBJ_GENERAL };
 
 VOID comm_player_topic(t)
 WORD t;
 {
 	comm_question_react[0] = -1;
 	comm_asked_topic = topic_result[t];
-	player_word = 14;
+	player_word = SUBJ_QUESTION;
 	comm_player_say();
 }
 
@@ -294,7 +294,7 @@ WORD choice;
 		if (player_posture == MOOD_NONE)
 			r = MENU_POSTURE;
 		else {
-			player_word = 13;
+			player_word = SUBJ_REMARK;
 			comm_player_say();
 			r = MENU_TALK;
 		}
@@ -339,11 +339,11 @@ WORD comm_hail()
 	r = -1;
 	if (comm_ship_comm_ok()) {
 		if (comm_phase == PH_CONTACT && enc_any_alien_alive())
-			player_word = 2;
+			player_word = SUBJ_HAIL_ANSWER;
 		else {
 			tw_clear();
 			comm_phase = PH_HAILED;
-			player_word = 1;
+			player_word = SUBJ_GREETING;
 			comm_update_mood();
 		}
 		r = MENU_POSTURE;
@@ -658,8 +658,8 @@ VOID comm_calc_translate_skill()
 {
 	WORD r, b;
 
-	comm_translate_skill = gsdata[comm_officer_slot + CREW_COMMUNICATION];
-	comm_officer_race = gsdata[comm_officer_slot + CREW_RACE];
+	comm_translate_skill = gsdata[post_slot[POST_COMM] + CREW_COMMUNICATION];
+	comm_officer_race = gsdata[post_slot[POST_COMM] + CREW_RACE];
 	switch (comm_race_id) {
 	case COMM_VELOXI:
 		r = CRACE_VELOX;
@@ -771,7 +771,7 @@ VOID comm_calc_player_strength()
 	WORD i, s, t;
 
 	s = 0;
-	if (comm_phrase_mask == 1) {
+	if (comm_phrase_mask == PM_NORMAL) {
 		for (i = 6, s = 0; i <= 12; i += 2)
 			if (gsdata[i + 1])
 				s += gsdata[i] & 7;
@@ -852,10 +852,10 @@ BYTE comm_init_encounter()
 	enc_desc.cd_zero_before_ships = 0;
 	enc_desc.cd_zero_after_ships = 0;
 	enc_desc.cd_ship_count_copy = enc_desc.cd_ship_count;
-	memset(comm_question_react, 10, 0);
+	memset(comm_question_react, NCOMM_FLAGS, 0);	/* comm_question_react .. comm_alien_has_syllables */
 	comm_desc = &enc_desc;
 	comm_mem_init();
-	comm_phrase_mask = comm_desc->cd_special_enc ? 2 : 1;
+	comm_phrase_mask = comm_desc->cd_special_enc ? PM_SPECIAL : PM_NORMAL;
 	comm_race_id = comm_desc->cd_race_id;
 	comm_aliens_shielded = 0;
 	comm_aliens_armed = 0;
@@ -884,7 +884,7 @@ BYTE comm_can_leave()
 	r |= comm_alien_ships <= 0;
 	r &= comm_orbit_granted || comm_race_id != COMM_VPROBE;
 	r &= comm_mechan_pacified || comm_race_id != COMM_MECHAN;
-	r &= comm_phrase_mask != 2;
+	r &= comm_phrase_mask != PM_SPECIAL;
 	return r;
 }
 

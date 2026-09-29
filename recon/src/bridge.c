@@ -1461,8 +1461,8 @@ VOID bridge_leave_encounter()
 		ship_set_cloak(0);
 	}
 	if (enc_hyper) {
-		gal_x = rand(250);
-		gal_y = rand(220);
+		gal_x = rand(GAL_W);
+		gal_y = rand(GAL_H);
 		gs_sub = BM_HYPER;
 		hyper_place_ship();
 		redraw_hyper = -1;
@@ -1615,7 +1615,7 @@ WORD dir;
 		bridge_poll_mode(BM_SYSTEM);
 		redraw_sys = 0;
 		planet_orbit = res;
-		if (gal_y == 100 && gal_x == 125 && res == 3 && comm_starport_reachable()) {
+		if (gal_y == HOME_Y && gal_x == HOME_X && res == HOME_ORBIT && comm_starport_reachable()) {
 			tw_reset_line_count();
 			pad_repeat = 0;
 			if (confirm("Dock With Starport?")) {
@@ -2037,9 +2037,9 @@ BYTE bridge_tick_timer()
 
 VOID bridge_reset_to_home()
 {
-	gal_x = 125;
-	gal_y = 100;
-	planet_orbit = 3;
+	gal_x = HOME_X;
+	gal_y = HOME_Y;
+	planet_orbit = HOME_ORBIT;
 }
 
 WORD bridge_idle_cb()

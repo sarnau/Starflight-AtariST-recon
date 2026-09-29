@@ -205,7 +205,7 @@ VOID cm_prep()
 {
 	WORD x;
 
-	if (cm_subject == 10 || cm_subject == 11) {
+	if (cm_subject == SUBJ_OLD_EMPIRE || cm_subject == SUBJ_ANCIENTS) {
 		if (rand(101) < 20)
 			comm_subjects_closed |= 1 << cm_subject;
 	}
@@ -213,10 +213,10 @@ VOID cm_prep()
 		x = 1;
 	else
 		x = 0;
-	if (comm_alien_speaking && comm_phrase_mask == 2)
-		x |= (cm_subject != 1 && cm_subject != 2 && cm_subject != 5) ? 1 : 0;
+	if (comm_alien_speaking && comm_phrase_mask == PM_SPECIAL)
+		x |= (cm_subject != SUBJ_GREETING && cm_subject != SUBJ_HAIL_ANSWER && cm_subject != SUBJ_FALLBACK) ? 1 : 0;
 	if (comm_alien_speaking && x)
-		cm_subject = 5;
+		cm_subject = SUBJ_FALLBACK;
 }
 
 VOID cm_pick_phrase()

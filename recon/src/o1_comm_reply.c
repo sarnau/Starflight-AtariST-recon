@@ -23,7 +23,7 @@ VOID cm_react()
 	} else if (comm_phase == PH_HAILED && !(player_posture & comm_postures_reacted) && player_posture) {
 		comm_change_attitude(comm_posture_att_change());
 		comm_postures_reacted |= player_posture;
-	} else if (player_word == 13) {
+	} else if (player_word == SUBJ_REMARK) {
 		comm_change_attitude(comm_posture_att_change() / (BYTE) comm_player_spoke);
 		player_word = 0;
 	} else if (comm_asked_topic && comm_question_react[0] == -1) {

@@ -1256,6 +1256,21 @@ but cargo_ui.c also uses [2], the highlighted row's private copy, and that byte 
 renamed, cargo_screen.c the same instructions with the new reference, globals.c the new sizes of the same bytes; the
 relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches, the trade simulation unchanged.
 
+**Posts, conversation flags and subjects, home and galaxy constants (done).** `post_slot` was declared `[1]`, followed by
+`sci_slot`, `crew_nav`, `engineer_off`, `comm_officer_slot` and `doctor_off`, which are its elements 1..5: it is
+`post_slot[6]` now, and the 13 uses of the five names read `post_slot[POST_SCIENCE]` .. `post_slot[POST_DOCTOR]` (the
+headers no longer declare them). `comm_question_react[1]` stays one byte (it is the first of the ten conversation
+flags, and `memset` clears all ten through it): `NCOMM_FLAGS` (comm.h) names the ten and the memset uses it.
+Arth's position and orbit are `HOME_X` / `HOME_Y` / `HOME_ORBIT` and the galaxy's size `GAL_W` / `GAL_H` (gs.h), the
+sub-cells of a unit `HY_SUB` (hyper.h): `hyper_move_ship`'s 42 edge tests, the random hyperspace position of an
+encounter, `hyper_dist_from_home`, and the home tests and assignments of bridge.c, main.c, o1_enc_tick.c,
+o1_hyper_view.c and o2_creature_idx.c. The conversation's subjects are `SUBJ_GREETING` .. `SUBJ_SIGN_OFF` (comm.h;
+`ph_subj`, `cm_subject`, `cm_say`, `player_word`, `comm_asked_topic`, `topic_result[]`) and `comm_phrase_mask` is
+`PM_NORMAL` / `PM_SPECIAL`. creature_db.c tests `OBJ_CREATURE` (was 6). asmcheck (with `--as _sci_slot=_post_slot+2`
+.. `_doctor_off=_post_slot+10`): 198 identical, 2 renamed, the three modules that now refer to `_post_slot+n` with the
+same instructions (PUBLIC), globals.c the new declaration of the same bytes; the relink IDENTICAL, `verify.py --all`
+204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -375,12 +375,7 @@ UBYTE gs_laser_cond;		/* D:A1D9 */
 UBYTE gs_pods;		/* D:A1DA */
 UBYTE comm_hp;		/* D:A1DB */
 BYTE gs_ship_crew[568];		/* D:A1DC +0x010: ship name (GS_SHIPNAME), credits (GS_CREDITS), the crew records (GS_CREW) */
-WORD post_slot[1];		/* D:A414 */
-WORD sci_slot;		/* D:A416 */
-WORD crew_nav;		/* D:A418 */
-WORD engineer_off;		/* D:A41A */
-WORD comm_officer_slot;		/* D:A41C */
-WORD doctor_off;		/* D:A41E */
+WORD post_slot[6];		/* D:A414 the six posts, NPOSTS */
 BYTE gs_bank_ledger[72];		/* D:A420 +0x254: the bank ledger (GS_TRANS, NTRANS entries of TR_SIZE) */
 UBYTE bank_count;		/* D:A468 */
 BYTE gs_tv_lost;		/* D:A469 */
@@ -513,7 +508,7 @@ BYTE comm_alien_name[15];		/* D:D3BA */
 BYTE comm_alien_ship_name[15];		/* D:D3C9 */
 BYTE comm_captain_name[15];		/* D:D3D8 */
 BYTE comm_ship_name[15];		/* D:D3E7 */
-BYTE comm_question_react[1];		/* D:D3F6 */
+BYTE comm_question_react[1];		/* D:D3F6 the first of NCOMM_FLAGS bytes, cleared together (comm.h) */
 BYTE comm_response_react;		/* D:D3F7 */
 BYTE comm_alien_distress;		/* D:D3F8 */
 BYTE comm_scan_announced;		/* D:D3F9 */

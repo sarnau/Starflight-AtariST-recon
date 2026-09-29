@@ -145,7 +145,7 @@ BYTE **ppool;
 				if (prevs)
 					prevs->ph_alt = s2;
 				prevs = s2;
-				if (lst->ph_subj == 14) {
+				if (lst->ph_subj == SUBJ_QUESTION) {
 					sz = 4;
 					memmove_src2dest(p, s2, sz);
 				} else {
@@ -219,7 +219,7 @@ BYTE cm_err_tab[] = "no phrases for this originator";
 /* D:56FE 8 bytes - the seven escape characters of a phrase text */
 BYTE cm_esc[] = "*&%+/()";
 
-/* D:5706 66 bytes - names of the topics 7/8/10/11 (4 pointers) */
+/* D:5706 66 bytes - names of the topics SUBJ_THEMSELVES, _OTHER_RACES, _OLD_EMPIRE, _ANCIENTS (4 pointers) */
 BYTE *cm_topic_names[] = {
 	"your race",
 	"other races",

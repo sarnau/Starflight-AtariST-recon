@@ -63,19 +63,19 @@ BYTE *text;
 			break;
 		case ESC_TOPIC:
 			w = -1;
-			if (comm_asked_topic == 7)
+			if (comm_asked_topic == SUBJ_THEMSELVES)
 				w = 0;
-			else if (comm_asked_topic == 8)
+			else if (comm_asked_topic == SUBJ_OTHER_RACES)
 				w = 1;
-			else if (comm_asked_topic == 10)
+			else if (comm_asked_topic == SUBJ_OLD_EMPIRE)
 				w = 2;
-			else if (comm_asked_topic == 11)
+			else if (comm_asked_topic == SUBJ_ANCIENTS)
 				w = 3;
 			if (w >= 0)
 				rep = cm_topic_names[w];
 			break;
 		case ESC_OPEN:
-			if (comm_asked_topic == 9) {
+			if (comm_asked_topic == SUBJ_GENERAL) {
 				while (*p != ')' && *p)
 					p++;
 				if (*p)

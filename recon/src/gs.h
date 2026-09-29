@@ -43,6 +43,11 @@ extern WORD post_slot[];		/* +0x248 D:A414 crew record offset of each post (GS_P
 extern BYTE gs_tv_lost;			/* +0x29D D:A469 terrain vehicle lost: supplemental evaluation (a fine) pending */
 extern WORD game_time;			/* +0x29E D:A46A game date in days */
 extern UBYTE gal_y, gal_x;		/* +0x564 D:A730, +0x565 D:A731 galaxy position, y grows upwards (home: x 125, y 100) */
+#define GAL_W		250		/* the galaxy: x 0..249 */
+#define GAL_H		220		/* y 0..219 */
+#define HOME_X		125		/* Arth: its star's position and orbit */
+#define HOME_Y		100
+#define HOME_ORBIT	3
 extern WORD armor;			/* +0x566 D:A732 armor points, full = class * 300 (GS_ARMORPTS) */
 extern WORD shield_energy;		/* +0x568 D:A734 shield energy, full = class * class * 500 (GS_SHIELDEN) */
 extern UBYTE gs_sensor_cond;		/* +0x56A D:A736 sensors condition */
@@ -250,7 +255,6 @@ extern WORD fireA, fireB;	/* D:914E, D:9150 */
 extern WORD periodA, periodB;	/* D:9152, D:9154 */
 extern WORD limitA, limitB;	/* D:9156, D:9158 */
 extern WORD heal_rate;			/* D:A176 */
-extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
 extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
 #endif

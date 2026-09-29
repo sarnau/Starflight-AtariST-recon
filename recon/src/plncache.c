@@ -228,8 +228,10 @@ WORD newx = MAP_W / 2;
 /* D:2A5C 2 bytes - site cursor: map cell row now (scratch) */
 WORD newy = MAP_H / 2;
 
-/* D:2A5E 8 bytes - seed of the local LCG lseed = lseed*0x7abd+0x1b0f (initial 0xFFFB) */
-UWORD lseed[4] = { 65531, 1546, 270, 1280 };
+/* D:2A5E 2 bytes - seed of the local LCG lseed = lseed*0x7abd+0x1b0f (initial 0xFFFB) */
+UWORD lseed = 65531;
+/* D:2A60 6 bytes never referenced */
+UWORD lseed_spare[3] = { 1546, 270, 1280 };
 
 /* D:2A66 48 bytes - terrain palette rows: 6 planet classes x 8 colours (elevation level 0..7) */
 BYTE paltab[48] = { 15, 14, 13, 12, 11, 4, 10, 1, 7, 15, 14, 13, 12, 11, 10, 1, 7, 15, 14, 13, 12, 11, 10, 1, 15, 14, 13, 12, 11, 10, 4, 1, 7, 15, 14, 13, 12, 11, 10, 1, 14, 14, 14, 14, 14, 14, 14, 14 };

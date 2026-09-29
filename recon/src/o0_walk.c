@@ -32,11 +32,8 @@ struct bldg {
 	BYTE	*b_name;
 };
 
-struct {
-	WORD	n;
-	struct polypt pt[17];
-} walkpoly = {
-	17, {
+struct walkpoly walkpoly = {
+	NWALKPTS, {
 	{ -7, -14, -7 }, { -7, 14, -9 }, { -3, 37, -14 }, { 3, 58, -40 }, { 12, 70, 82 }, { 17, 65, 52 },
 	{ 25, 50, 40 }, { 28, 40, 33 }, { 32, 7, 32 }, { 32, -7, 33 }, { 28, -40, 39 }, { 25, -51, 51 },
 	{ 18, -65, 83 }, { 12, -71, -59 }, { 6, -65, -24 }, { 0, -52, -12 }, { -4, -35, -9 } }
@@ -101,14 +98,14 @@ WORD y1, x1, y2, x2, c, y, x;
 }
 
 BYTE polygon_test(poly, y, x)
-BYTE *poly;
+struct walkpoly *poly;
 WORD y, x;
 {
 	struct polypt *p;
 	WORD n, y1, x1, c;
 
-	p = (struct polypt *) (poly + 2);
-	for (n = *(WORD *) poly; --n > 0; ) {
+	p = poly->pt;
+	for (n = poly->n; --n > 0; ) {
 		y1 = p->pp_y;
 		x1 = p->pp_x;
 		c = p->pp_y_intercept;
@@ -116,7 +113,7 @@ WORD y, x;
 		if (!edge_test(y1, x1, p->pp_y, p->pp_x, c, y, x))
 			return 0;
 	}
-	return edge_test(p->pp_y, p->pp_x, poly[2], poly[3], p->pp_y_intercept, y, x);	/* the closing edge, back to the first vertex */
+	return edge_test(p->pp_y, p->pp_x, poly->pt[0].pp_y, poly->pt[0].pp_x, p->pp_y_intercept, y, x);	/* the closing edge, back to the first vertex */
 }
 
 WORD building_at(y, x)

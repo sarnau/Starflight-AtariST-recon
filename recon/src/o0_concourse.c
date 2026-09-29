@@ -25,10 +25,6 @@
 #include "coords.h"
 #include "tiles.h"
 
-extern struct {
-	WORD	n;
-	struct polypt pt[17];
-} walkpoly;			/* D:4192 (o0_walk.c) */
 
 
 WORD starport_concourse(docked)

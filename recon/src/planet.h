@@ -354,6 +354,7 @@ extern VOID select_palette();
 extern UWORD lrand();
 extern VOID lsrand();
 extern WORD lrange();
+extern UWORD lseed;		/* D:2A5E (plncache.c) the sequence's seed */
 /* plnterr.c */
 extern WORD rangecmp(), terrainat();
 extern UBYTE *terrainptr();

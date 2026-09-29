@@ -17,8 +17,6 @@
 /* D:2FBF 1 bytes */
 BYTE fontext = 0;
 
-extern WORD lastclr;
-
 WORD drwchar(y, x, c, colors, gray)
 WORD y;
 WORD x;

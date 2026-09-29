@@ -834,6 +834,8 @@ VOID enc_alien_wander()
  *   6A9A  combat_acquire_target  target_slot = nearest alien in the firing arc
  *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill
  */
+/* nearest (o1_enc_target.c) returns a BYTE, but the original calls it as an int function here (no ext.w of the result),
+   so it is declared here and not in enc.h */
 extern WORD nearest();
 
 /* what an alien does this step (enc_alien_ai_step) */

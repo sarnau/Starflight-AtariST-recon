@@ -1498,6 +1498,18 @@ cast. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify
 `&starrec` without a cast. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204
 modules, 0 mismatches.
 
+**Cross-module externs into the headers, with their real types (done).** Data the relink had placed in a module that
+does not use it was declared there with a stand-in type and redeclared by its user:
+`lastclr` (console.c) is `WORD lastclr = 0x0100` (was `BYTE [2] = {1, 0}`), `fllmask` / `flrmask` (mouse.c) are
+`WORD [16]` masks (were `BYTE [32]`), `lseed` (plncache.c) is a `UWORD` followed by `lseed_spare[3]` (never referenced;
+was `UWORD lseed[4]`). Their externs moved from drwchar.c, screen.c and plnrand.c into gfx.h and planet.h. The concourse
+polygon has a type, `struct walkpoly` (port.h, `NWALKPTS` vertices), so o0_concourse.c no longer repeats an untagged
+struct and `polygon_test` reads `poly->n` / `poly->pt` instead of `*(WORD *) poly` / `poly + 2` / `poly[2]`.
+`nearest` stays declared `WORD` in o1_combat.c: it is a `BYTE` function, and making it `WORD` drops an `ext.w` in it
+while declaring it `BYTE` would add one at the call; a comment says so.
+Checks: `asmcheck.py` 199 identical, 2 public-order, 3 with only the data written differently (`dc.w` for `dc.b` pairs,
+a `ds 0` alignment at an address already even); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

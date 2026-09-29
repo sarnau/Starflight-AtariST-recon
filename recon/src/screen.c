@@ -20,7 +20,6 @@
  * nwords whole words and a right part word (flrmask).  Omega's names are the same (drwmove, setplan,
  * drwfill); boxfill is a hand-written assembly routine of the toolkit (C:0x1A586).
  */
-extern WORD fllmask[], flrmask[];
 
 VOID fillrec(y1, x1, y2, x2, colour)
 WORD y1;

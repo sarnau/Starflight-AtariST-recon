@@ -132,6 +132,10 @@ extern VOID vidinit();
 extern VOID drwfill();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* console.c */
+extern WORD lastclr;		/* D:37C0 the colours drwchar's plane masks were last made for */
+/* mouse.c */
+extern WORD fllmask[], flrmask[];	/* D:2F5C D:2F7C the word masks right / left of a pixel (screen.c) */
 /* tdraw.c */
 extern WORD splitrows;
 /* tlbread.c */

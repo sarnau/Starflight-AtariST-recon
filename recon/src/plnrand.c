@@ -9,8 +9,7 @@
  *   C:0F766  lrange   lo + lrand() % (hi - lo), the arguments may come in either order
  */
 #include "sf.h"
-
-extern UWORD lseed;		/* D:2A5E, initialised data of plncache.c */
+#include "planet.h"
 
 UWORD lrand()
 {

@@ -130,5 +130,12 @@ struct polypt {
 	BYTE	pp_y, pp_x;
 	WORD	pp_y_intercept;
 };
+/* the walkable polygon of the concourse */
+#define NWALKPTS	17
+struct walkpoly {
+	WORD	n;		/* the vertices */
+	struct polypt pt[NWALKPTS];
+};
+extern struct walkpoly walkpoly;	/* D:4192 (o0_walk.c) */
 
 #endif

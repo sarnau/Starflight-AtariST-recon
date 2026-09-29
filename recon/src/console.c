@@ -151,8 +151,8 @@ BYTE fontdat[2048] = {		/* 128 glyphs of 16 rows (8 x 16 pixels), from ' ' (0x20
 };
 
 /* data moved here from the data-only modules of the relink */
-/* D:37C0 2 bytes */
-BYTE lastclr[2] = { 1, 0 };
+/* D:37C0 2 bytes - the colours drwchar's plane masks were last made for */
+WORD lastclr = 0x0100;
 
 /* D:37C2 48 bytes */
 BYTE sndtab[48] = { 0, 0, 2, 2, 2, 0, 4, 6, 8, 8, 0, 10, 12, 13, 14, 15, 0, 4, 6, 8, 8, 0, 10, 12, 13, 14, 15, 15, 15, 15, 15, 15, 0, 10, 12, 13, 14, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 15 };

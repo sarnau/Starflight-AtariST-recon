@@ -11,6 +11,20 @@
 #include "sf.h"
 
 
+/* the header of an inventory; the depot's and the hold's lie in the saved game (gs.depot, gs.hold), each followed by its
+   records (gs.depot_rec, gs.hold_rec) */
+struct cargohdr {
+	WORD cl_cap;		/* +0x00 capacity in words */
+	WORD cl_used;		/* +0x02 words in use */
+	WORD cl_vol;		/* +0x04 the used volume (tenths of m^3) */
+};
+#define CL_CAP		offsetof(struct cargohdr, cl_cap)
+#define CL_USED		offsetof(struct cargohdr, cl_used)
+#define CL_VOL		offsetof(struct cargohdr, cl_vol)
+#define DEPOT_ROOM	61		/* the words of records the depot's list has room for (cl_cap) */
+#define HOLD_ROOM	689		/* the hold's */
+#define CARGO_CAPACITY(bytes)	(((bytes) - (WORD) sizeof(struct cargohdr)) >> 1)	/* cl_cap of an inventory buffer of that size */
+
 extern WORD *cargo_inv[];		/* D:9272 four inventory buffers: [0] cap, [1] used, [2] vol, then the records */
 extern WORD *cargo_cursor;		/* D:926A current record (WORD pointer: the code scales by 2) */
 extern WORD *cargo_end;			/* D:926E end of the current inventory's records */

@@ -11,6 +11,7 @@
 #include "planet.h"			/* struct plog: the planet evaluation records at GS_EVAL */
 #include "artifact.h"			/* struct artrec: the artifact placement table at GS_ARTIFACTS */
 #include "enc.h"			/* struct encinst: the encounter instances at GS_ENCOUNTERS */
+#include "cargo.h"			/* struct cargohdr: the cargo lists at GS_DEPOT, GS_HOLD */
 
 /* gs.sub: the Bridge modes */
 #define BM_STARPORT	1		/* at the Starport (set only by dead code) */
@@ -119,9 +120,6 @@ struct trans {
 };
 #define NTRANS		9		/* bank ledger entries in gs.trans (the manual says 10) */
 #define TR_SIZE		((WORD) sizeof(struct trans))
-#define GS_DEPOT_BYTES	128		/* the depot's cargo list */
-#define GS_HOLD_BYTES	1384		/* the hold's */
-#define CARGO_CAPACITY(bytes)	(((bytes) - 6) >> 1)	/* a cargo list's first word: its room in words after the 3-word header */
 #define LOG_LINES	28		/* notepad lines */
 #define LOG_LINE	39		/* bytes per notepad line: LOG_COLS characters and a NUL */
 #define LOG_COLS	38		/* characters per notepad line */
@@ -164,9 +162,10 @@ struct gamestate {
 	WORD shield_energy;	/* +0x568 full = SHIELD_ENERGY(class) */
 	UBYTE sensor_cond;	/* +0x56A sensors condition */
 	BYTE warned;		/* +0x56B the first colonization fine was a warning; the next ones are heavy */
-	BYTE depot[GS_DEPOT_BYTES];	/* +0x56C the Starport depot's cargo list (cargo_inv[INV_DEPOT]): WORD capacity, used words,
-				   used volume, entries */
-	BYTE hold[GS_HOLD_BYTES];	/* +0x5EC the ship hold's cargo list (cargo_inv[INV_HOLD]), the same layout */
+	struct cargohdr depot;	/* +0x56C the Starport depot's cargo list (cargo_inv[INV_DEPOT]): its header (cargo.h), */
+	WORD depot_rec[DEPOT_ROOM];	/* +0x572 its records */
+	struct cargohdr hold;	/* +0x5EC the ship hold's cargo list (cargo_inv[INV_HOLD]) */
+	WORD hold_rec[HOLD_ROOM];	/* +0x5F2 */
 	BYTE weapons_armed;	/* +0xB54 */
 	BYTE shields_up;	/* +0xB55 */
 	BYTE police_alert;	/* +0xB56 */

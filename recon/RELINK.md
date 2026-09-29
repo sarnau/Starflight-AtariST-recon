@@ -1481,6 +1481,14 @@ includes artifact.h. `artifact_table.c` takes the table without a cast, and `art
 `&gs.artifacts[ARTIFACT_SLOTS]` (the same address as `&gs.artifacts_end`). Checks: `asmcheck.py` 203 modules identical,
 1 public-order; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The cargo lists' header as a struct (done).** The depot's and the hold's cargo lists in the saved game are a
+`struct cargohdr` (cargo.h: `cl_cap`, `cl_used`, `cl_vol`) followed by their records: `gs.depot` + `gs.depot_rec[DEPOT_ROOM]`
+(61 words) and `gs.hold` + `gs.hold_rec[HOLD_ROOM]` (689 words), the same 128 and 1384 bytes; `GS_DEPOT_BYTES` /
+`GS_HOLD_BYTES` are gone. The new game sets the headers as `GS_DEPOT + CL_CAP` / `CL_USED` / `CL_VOL` (`offsetof`) with
+the room `DEPOT_ROOM` / `HOLD_ROOM`; `CARGO_CAPACITY`, now in cargo.h, subtracts `sizeof(struct cargohdr)`. gs.h includes
+cargo.h. Checks: `asmcheck.py` 181 modules identical, 23 public-order (the modules that now see cargo.h's declarations);
+the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.structs` gives the same offsets.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -131,6 +131,16 @@ extern VOID vidinit();
 /* wrdfill.c */
 extern VOID drwfill();
 
+/* a mouse cursor form (516 bytes): moudef copies one into gmouse; mouplot draws it (mouse.c) */
+struct mcursor {
+	BYTE mc_hoty;		/* +0x000 the hotspot, subtracted from the pointer position */
+	BYTE mc_hotx;		/* +0x001 */
+	BYTE mc_w;		/* +0x002 Tmouse: 16 by 16 (the cursor code does not read them) */
+	BYTE mc_h;		/* +0x003 */
+	WORD mc_mask[128];	/* +0x004 the mask */
+	WORD mc_image[4][32];	/* +0x104 the image; Tmouse fills it by planes of 16 rows, mouplot reads it as one run of words */
+};
+
 /* variables (moved here from the declarations repeated in the C sources) */
 /* console.c */
 extern WORD lastclr;		/* D:37C0 the colours drwchar's plane masks were last made for */
@@ -213,7 +223,7 @@ extern WORD gmlpy;
 extern WORD gmlrx;
 extern WORD gmlry;
 extern BYTE gmouok;
-extern BYTE gmouse[516];
+extern struct mcursor gmouse;		/* D:9A4C the cursor form in use */
 extern WORD gmousex;
 extern WORD gmousey;
 extern BYTE gmrdbl;
@@ -253,8 +263,6 @@ extern LONG dbsize;
 /* the tile library's work areas (tlib.c, tmouse.c, tsave.c, thuffrd.c) */
 extern WORD tsavgrp;			/* D:93A2 */
 extern BYTE *tdtable;			/* D:93A4 */
-extern BYTE tmform[4];			/* D:93AE */
-extern BYTE tmmask[256];		/* D:93B2 */
-extern BYTE tmplane[4][64];		/* D:94B2 */
+extern struct mcursor tmform;		/* D:93AE the form Tmouse builds from a tile */
 
 #endif

@@ -58,8 +58,8 @@ VOID grpterm()
 /*
  * Data of this file in Omega's tlib.c (the addresses are Starflight's a4-relative data hunk, D:xxxx): dbbase D:2AD4,
  * pixmask D:2AD8, lftmask D:2ADC and rgtmask D:2AFC (used by tblit.c/tdraw.c); the bss of the tile layer: tcurgrp D:93A0
- * (tlbread.c, tload.c), tsavgrp D:93A2 (tsave.c), tdtable D:93A4, splitrows D:93A8 (tdraw.c), dbsize D:93AA, tmform D:93AE,
- * tmmask D:93B2, tmplane D:94B2 (tmouse.c).  Only code and inline strings are verified so far; the order of the bss
+ * (tlbread.c, tload.c), tsavgrp D:93A2 (tsave.c), tdtable D:93A4, splitrows D:93A8 (tdraw.c), dbsize D:93AA, tmform D:93AE
+ * (tmouse.c; with the mask and the planes).  Only code and inline strings are verified so far; the order of the bss
  * variables is not.  tlbhdr D:C3D4 (8 x 10 bytes) and toffset D:C424 (8 x 97 longs) are defined in tlbread.c.
  */
 BYTE *dbbase = 0;

@@ -1523,6 +1523,15 @@ fields are word indices `SK_DEPTH` / `SK_VY` / `SK_VX` / `SK_COLOUR` (port.h, wi
 o1_dock.c), and `st` is declared `WORD st[(NSTREAKS + 1) * STREAK_WORDS]` (96; the last record is never used).
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The mouse cursor form as a struct (done).** `struct mcursor` (gfx.h, 516 bytes): the hotspot `mc_hoty` / `mc_hotx`, the
+size `mc_w` / `mc_h` (Tmouse: 16 by 16; not read), `mc_mask[128]`, `mc_image[4][32]`. `gmouse` (D:9A4C) is one; Tmouse's
+three bss arrays `tmform[4]` / `tmmask[256]` / `tmplane[4][64]` (D:93AE, consecutive) are one `struct mcursor tmform`, its
+`mc_mask` and `mc_image[i]` (the 64-byte plane rows keep their stride). `moudef` takes a `struct mcursor *` and compares in
+a local one; `mouplot` reads the hotspot, mask and image by member instead of `gmouse[0]`, `&gmouse[4]`, `&gmouse[260]`.
+The built-in forms `msarrow` / `mshand` stay `WORD [258]` data. Checks: `asmcheck.py` 202 modules identical; globals.c
+and tmouse.c differ only by the merged symbols (`_tmmask` = `_tmform+4`, `_tmplane` = `_tmform+260`, one 516-byte
+`global`); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -140,9 +140,7 @@ WORD tsavgrp;		/* D:93A2 */
 BYTE *tdtable;		/* D:93A4 */
 WORD splitrows;		/* D:93A8 */
 LONG dbsize;		/* D:93AA */
-BYTE tmform[4];		/* D:93AE */
-BYTE tmmask[256];		/* D:93B2 */
-BYTE tmplane[4][64];		/* D:94B2 */
+struct mcursor tmform;		/* D:93AE */
 BYTE *grpaddr[17];		/* D:95B2 */
 BYTE grpname[16][14];		/* D:95F6 */
 BYTE grpslot[16];		/* D:96D6 */
@@ -190,7 +188,7 @@ WORD gmsavex;		/* D:9A44 */
 WORD gmdrawn;		/* D:9A46 */
 WORD gmsvcnt;		/* D:9A48 */
 WORD gmhide;		/* D:9A4A */
-BYTE gmouse[516];		/* D:9A4C */
+struct mcursor gmouse;		/* D:9A4C */
 BYTE gmimage[256];		/* D:9C50 */
 UWORD gmsvofs;		/* D:9D50 */
 VOID (**kbdvbas)();		/* D:9D52 */

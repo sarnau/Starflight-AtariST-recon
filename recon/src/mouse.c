@@ -17,7 +17,7 @@
  *   C:17976  mourest   drop the cursor nesting count; lift the cursor at zero
  *   C:17998  mouplot   draw the cursor at (y,x), saving the background
  *
- * gmouse is the 516-byte cursor definition (hotspot bytes, pad, 128 words of mask from [4], 128 words of image from [260]).
+ * gmouse is the 516-byte cursor form (struct mcursor, gfx.h: hotspot bytes, size, 128 words of mask, 128 words of image).
  * scrdraw/scralt are the two screen pages (D:D048 / D:D04C), typed as byte pointers: with `LONG base` the address sum compiles
  * differently (the original does `movea.l d0,a3 / adda.l base,a3`, i.e. a byte-pointer plus long).
  * Mono: two words per row; low resolution: eight words (first plane mask+image, the others mask only).
@@ -81,10 +81,10 @@ BYTE front;
 	register WORD *sv;
 	register WORD *save;
 
-	gmsavey = y = y - gmouse[0];
-	gmsavex = x = x - gmouse[1];
-	img = (WORD *) &gmouse[260];
-	msk = (WORD *) &gmouse[4];
+	gmsavey = y = y - gmouse.mc_hoty;
+	gmsavex = x = x - gmouse.mc_hotx;
+	img = gmouse.mc_image[0];
+	msk = gmouse.mc_mask;
 	save = (WORD *) gmimage;
 	rows = scrhigh();
 	if (y > rows - 16)
@@ -242,7 +242,7 @@ VOID mouupd()
 	WORD n;
 
 	if (gmdrawn > 0) {
-		if (mouscry(gmousey) != gmouse[0] + gmsavey || mouscrx(gmousex) != gmouse[1] + gmsavex) {
+		if (mouscry(gmousey) != gmouse.mc_hoty + gmsavey || mouscrx(gmousex) != gmouse.mc_hotx + gmsavex) {
 			n = gmdrawn;
 			gmdrawn = 1;
 			mourest();
@@ -403,7 +403,7 @@ WORD *mp;
 {
 	if (gmdrawn > 0) {
 		memmove_src2dest(gmimage, mp, sizeof(gmimage));
-		mouplot(gmouse[0] + gmsavey, gmouse[1] + gmsavex, 0);
+		mouplot(gmouse.mc_hoty + gmsavey, gmouse.mc_hotx + gmsavex, 0);
 	}
 }
 
@@ -535,33 +535,33 @@ BYTE mouflag()
 }
 
 VOID moudef(mp)
-WORD *mp;
+struct mcursor *mp;
 {
-	WORD mouse[258];
+	struct mcursor mouse;
 	WORD *dp;
 	WORD *sp;
 	WORD i;
 
 	if (mp) {
-		memmove_src2dest(mp, mouse, sizeof(mouse));
+		memmove_src2dest(mp, &mouse, sizeof(mouse));
 		i = 0;
-		dp = &mouse[2];
+		dp = mouse.mc_mask;
 		for (; i < 16; i++)
 			*dp++ ^= -1;
-		dp = (WORD *) gmouse;
-		sp = mouse;
-		i = 258;
+		dp = (WORD *) &gmouse;
+		sp = (WORD *) &mouse;
+		i = sizeof(mouse) / 2;
 		do
 			;
 		while (*dp++ == *sp++ && --i > 0);
 		if (!i)
 			return;
-		memmove_src2dest(mouse, gmouse, sizeof(gmouse));
+		memmove_src2dest(&mouse, &gmouse, sizeof(gmouse));
 	} else {
 		if (ismono || iscolor)
-			memmove_src2dest(msarrow, gmouse, sizeof(gmouse));
+			memmove_src2dest(msarrow, &gmouse, sizeof(gmouse));
 		else
-			memmove_src2dest(mshand, gmouse, sizeof(gmouse));
+			memmove_src2dest(mshand, &gmouse, sizeof(gmouse));
 	}
 	mourest();
 	moudraw();

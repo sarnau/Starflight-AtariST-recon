@@ -9,7 +9,8 @@
  *
  * Tmouse: the header's y/x low bytes become the hotspot, width and height are 16, the first 32 bytes are the mask and each
  * further plane up to numplan() is 32 more; a type with bit 0x80 is a one-plane cursor (only plane 0 copied, others
- * cleared).  tmform (D:93AE, 4 bytes), tmmask (D:93B2, 256) and tmplane (D:94B2, 4 x 64) are bss defined by tlib.c in Omega.
+ * cleared).  tmform (D:93AE, a struct mcursor: the header, the mask at D:93B2, the planes at D:94B2) is bss defined by tlib.c
+ * in Omega (there three arrays tmform, tmmask, tmplane).
  * The mask copy uses n = 32 as in Omega.  memset_n is memset(ptr, count, value) as in Omega's mem.c.
  */
 #include "sf.h"
@@ -31,21 +32,21 @@ WORD tile;
 
 	if (!(p = Tlocate(group, tile, &hdr)))
 		return;
-	tmform[0] = hdr.th_y;
-	tmform[1] = hdr.th_x;
-	tmform[2] = tmform[3] = 16;
+	tmform.mc_hoty = hdr.th_y;
+	tmform.mc_hotx = hdr.th_x;
+	tmform.mc_w = tmform.mc_h = 16;
 	size = hdr.th_width * hdr.th_rows;
 	n = 32;
-	memmove_src2dest(p, tmmask, n);
+	memmove_src2dest(p, tmform.mc_mask, n);
 	p += size;
 	for (i = 0; i < numplan(); i++) {
 		if (i == 0 || !(hdr.th_type & TT_ONEPLANE))
-			memmove_src2dest(p, tmplane[i], n);
+			memmove_src2dest(p, tmform.mc_image[i], n);
 		else
-			memset(tmplane[i], n, 0);
+			memset(tmform.mc_image[i], n, 0);
 		p += size;
 	}
-	moudef(tmform);
+	moudef(&tmform);
 }
 
 VOID TPallette(group, tile, set, mode)

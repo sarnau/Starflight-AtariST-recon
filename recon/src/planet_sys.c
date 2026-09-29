@@ -400,7 +400,7 @@ BYTE *pstation;
 	best = 0;
 	found = 0;
 	*pstation = 0;
-	for (i = 0; i <= 5; i++) {
+	for (i = 0; i <= NPOSTS - 1; i++) {
 		if (gsdata[POST_CREW_AT(off) + CREW_VITALITY] > 0) {
 			sk = crew_get_skill(skill, off);
 			if (sk >= best) {

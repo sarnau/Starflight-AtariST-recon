@@ -9,6 +9,7 @@
 #include "sf.h"
 #include "sys.h"
 #include "gfx.h"
+#include "colours.h"
 
 VOID screxit()
 {
@@ -16,7 +17,7 @@ VOID screxit()
 
 	memset(scrdraw, 32000, 0);
 	memset(scralt, 32000, 0);
-	for (i = 0; i < 16; i++)
+	for (i = 0; i < NCOLOURS; i++)
 		scrpal[i] = (WORD) Setcolor(i, scrpal[i]);
 	if (scrdraw < scralt)
 		Setscreen(scralt, scralt, scrrez);

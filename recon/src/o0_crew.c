@@ -42,7 +42,7 @@ VOID crew_show_assignments()
 	WORD i, rec;
 	BYTE *name;
 
-	for (i = 0; i < 6; i++) {
+	for (i = 0; i < NPOSTS; i++) {
 		rec = POST_CREW_AT(i + i);
 		if (rec >= 0) {
 			name = game_state_ptr(rec + GS_CREW);

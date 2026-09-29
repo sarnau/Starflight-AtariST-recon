@@ -41,10 +41,10 @@ VOID eco_reset_levels()
 	BYTE lev, i;
 	struct zlife *z;
 
-	for (lev = 0; lev <= 5; lev++) {
+	for (lev = 0; lev <= NZONES - 1; lev++) {
 		z = creature_zone_ptr(lev);
 		z->zl_has_carpet = 0;
-		for (i = 0; i <= 7; i++) {
+		for (i = 0; i <= NSLOTS - 1; i++) {
 			z->zl_slot[i] = 0;
 			z->zl_cnt[i] = 0;
 		}

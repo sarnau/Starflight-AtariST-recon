@@ -80,7 +80,8 @@ struct slot {
 	BYTE state;
 };
 
-extern struct slot sndslot[];		/* the five voice slots (sndseq.c) */
+#define NVOICES		5
+extern struct slot sndslot[];		/* the NVOICES voice slots (sndseq.c) */
 
 /* slot.state: what the voice is doing (sndstep) */
 #define VS_GAP		0		/* the one-tick gap before a repeated note: the note is cut one tick early */

@@ -28,7 +28,7 @@ VOID ship_heal_click_select()
 
 	tw_printf("Select Crew Member.\n");
 	sel = ui_get_list_sel() - 1;
-	for (i = 0; i <= 5; i++) {
+	for (i = 0; i <= NPOSTS - 1; i++) {
 		name = game_state_ptr(POST_CREW(i) + CREW_NAME);
 		lens[i] = min(9, strlen(name));
 		for (j = 0; j < lens[i]; j++)
@@ -57,7 +57,7 @@ VOID ship_repair_click_select()
 
 	tw_printf("Select Ship Component.\n");
 	sel = ui_get_list_sel();
-	for (i = 0; i <= 6; i++)
+	for (i = 0; i <= COMP_LASER; i++)
 		lens[i] = strlen(ship_component_name(i));
 	do {
 		moupos(&my, &mx);

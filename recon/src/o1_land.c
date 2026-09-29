@@ -54,6 +54,10 @@ BYTE hide;
 		scrfull();
 }
 
+#define PATCH		8		/* the landing view's patch: 8 x 8 cells (land_patch, land_draw_patch) */
+#define NET_N		11		/* the topography net: 11 x 11 points (altrange, land_grid) */
+#define NET_CELLS	(NET_N - 1)	/* and the cells between them (land_mesh) */
+
 VOID land_patch(src, dst, flags, row, col)
 UBYTE *src;
 BYTE *dst;
@@ -88,10 +92,10 @@ WORD flags, row, col;
 				x = 24;
 			}
 			j++;
-		} while (j < 8);
+		} while (j < PATCH);
 		src += dy;
 		i++;
-	} while (i < 8);
+	} while (i < PATCH);
 }
 
 /*
@@ -110,7 +114,7 @@ UWORD div;
 WORD flags, row, col;
 {
 	WORD i, j;
-	UBYTE buf[64];
+	UBYTE buf[PATCH * PATCH];
 	register UBYTE *ra, *rb, *rc;
 
 	land_patch(src, buf, flags, row, col);
@@ -118,11 +122,11 @@ WORD flags, row, col;
 	rc = buf;
 	if (flags & QUAD_RIGHT) {
 		if (flags & QUAD_LOWER) {
-			for (i = 0; i < 8; i++) {
+			for (i = 0; i < PATCH; i++) {
 				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
-				for (j = 0; j < 8; j++) {
+				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(ra[0] / div + AT(36), rb[0] / div + AT(40),
 					    ra[0] / div + AT(36), rb[1] / div + AT(40),
 					    ra[1] / div + AT(36), rb[10] / div + AT(40),
@@ -132,11 +136,11 @@ WORD flags, row, col;
 				ra++;
 			}
 		} else {
-			for (i = 0; i < 8; i++) {
+			for (i = 0; i < PATCH; i++) {
 				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
-				for (j = 0; j < 8; j++) {
+				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(AT(36) - ra[0] / div, rb[0] / div + AT(40),
 					    AT(36) - ra[1] / div, rb[9] / div + AT(40),
 					    AT(36) - ra[1] / div, rb[10] / div + AT(40),
@@ -148,11 +152,11 @@ WORD flags, row, col;
 		}
 	} else {
 		if (flags & QUAD_LOWER) {
-			for (i = 0; i < 8; i++) {
+			for (i = 0; i < PATCH; i++) {
 				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
-				for (j = 0; j < 8; j++) {
+				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(ra[0] / div + AT(36), AT(40) - rb[0] / div,
 					    ra[1] / div + AT(36), AT(40) - rb[9] / div,
 					    ra[1] / div + AT(36), AT(40) - rb[10] / div,
@@ -162,11 +166,11 @@ WORD flags, row, col;
 				ra++;
 			}
 		} else {
-			for (i = 0; i < 8; i++) {
+			for (i = 0; i < PATCH; i++) {
 				if ((BYTE) check_abort(2))
 					return 0;
 				rb = land_tab9[i];
-				for (j = 0; j < 8; j++) {
+				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(AT(36) - ra[0] / div, AT(40) - rb[0] / div,
 					    AT(36) - ra[0] / div, AT(40) - rb[1] / div,
 					    AT(36) - ra[1] / div, AT(40) - rb[10] / div,
@@ -467,12 +471,12 @@ WORD *ys, *xs;
 	v = hi - lo;
 	s = (v < 30) ? ((v < 10) ? 4 : 3) : ((v > 40) ? 1 : 2);
 	gx = -1475;
-	for (i = 0; i < 11; i++) {
+	for (i = 0; i < NET_N; i++) {
 		gy = -1475;
 		q = src;
 		py = ys;
 		px = xs;
-		for (j = 0; j < 11; j++) {
+		for (j = 0; j < NET_N; j++) {
 			v = *q;
 			v = max(0, v - lo);
 			v = v << s;
@@ -482,10 +486,10 @@ WORD *ys, *xs;
 			px++;
 			gy += 295;
 		}
-		gx += 295;		/* 11 points from -1475 to 1475 */
+		gx += 295;		/* NET_N points from -1475 to 1475 */
 		ys += 12;
 		xs += 12;
-		src += 11;
+		src += NET_N;
 	}
 }
 
@@ -499,11 +503,11 @@ UBYTE *grid;
 	UBYTE *q;
 
 	land_clip(-1);
-	for (i = 0; i < 10; i++) {
+	for (i = 0; i < NET_CELLS; i++) {
 		py = ys;
 		px = xs;
 		q = grid;
-		for (j = 0; j < 10; j++) {
+		for (j = 0; j < NET_CELLS; j++) {
 			land_quad(py[0] + yoff, px[0], py[1] + yoff, px[1], py[13] + yoff, px[13], py[12] + yoff, px[12], *q);
 			q++;
 			py++;
@@ -590,8 +594,8 @@ WORD *pmin, *pmax;
 
 	hi = 0;
 	lo = 2000;
-	for (i = 0; i < 11; i++)
-		for (j = 0; j < 11; j++) {
+	for (i = 0; i < NET_N; i++)
+		for (j = 0; j < NET_N; j++) {
 			v = (UBYTE) terrainat(y + i, x + j);
 			*grid++ = v = max(ELEV_SEA, v);
 			if (v < lo)
@@ -608,7 +612,7 @@ WORD y, x;
 {
 	WORD yaw, pitch, i, yoff, lo, hi;
 	LONG dist;
-	BYTE grid[121];
+	BYTE grid[NET_N * NET_N];
 
 	altrange(y, x, grid, &lo, &hi);
 	scrcopy();
@@ -662,7 +666,7 @@ WORD y, x;
 {
 	WORD yaw, pitch, i, yoff, lo, hi;
 	LONG dist;
-	BYTE grid[121];
+	BYTE grid[NET_N * NET_N];
 
 	scrcopy();
 	setshow(0);

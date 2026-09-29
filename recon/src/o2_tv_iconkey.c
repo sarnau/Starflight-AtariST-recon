@@ -50,7 +50,7 @@ VOID tv_show_icon_key_screen()
 	}
 	fillrec(AT_FAR(-25), AT_MID(-65), AT_FAR(-15), AT_MID(65), CLR_BLACK);
 	x = AT_MID(-64);
-	for (i = 0; i < 8; i++) {
+	for (i = 0; i < ELEV_LEVELS; i++) {
 		fillrec(AT_FAR(-24), x, AT_FAR(-16), x + 16, palette_entry(i));
 		x += 16;
 	}

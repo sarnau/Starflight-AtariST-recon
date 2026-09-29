@@ -36,7 +36,7 @@ WORD item;
 	race = item - PSR_HUMAN;
 	gsdata[off + GS_CREW + CR_RACE] = race;
 	gsdata[off + GS_CREW + CR_VITALITY] = VITALITY_FULL;
-	for (i = 0; i < 5; i++)
+	for (i = 0; i < NSKILLS; i++)
 		gsdata[off + i + GS_CREW + CR_SCIENCE] = crew_race_stat(race, i);
 	pers_show_record(0);
 }

@@ -76,7 +76,7 @@ BYTE **pp;
 WORD *pn;
 WORD *pi;
 {
-	while (*pi < 8) {
+	while (*pi < NORBITS) {
 		(*pi)++;
 		if ((*ps)->st_orbits & (1 << (*pi - 1))) {
 			*pn = (*ps)->st_planet[*pi - 1];

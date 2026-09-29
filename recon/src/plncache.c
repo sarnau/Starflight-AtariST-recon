@@ -128,8 +128,8 @@ VOID drawlegend()
 	select_palette();
 	y = AT(4);
 	frame_v(AT(4), AT_MID(66), AT(28), AT_MID(74), CLR_BLACK);
-	for (i = 0; i < 8; i++, y += 3) {
-		v = *(palrow + 7 - i);
+	for (i = 0; i < ELEV_LEVELS; i++, y += 3) {
+		v = *(palrow + ELEV_LEVELS - 1 - i);
 		fillrec(y, AT_MID(66), y + 3, AT_MID(74), v);
 	}
 }

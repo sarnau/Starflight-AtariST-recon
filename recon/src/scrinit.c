@@ -14,6 +14,7 @@
 #include "sf.h"
 #include "gfx.h"
 #include "sys.h"
+#include "colours.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:2F9C 2 bytes */
@@ -47,7 +48,7 @@ VOID scrinit()
 	drawadr = scrdraw;
 	scralt = scrdraw - 32768L;
 	scrshow = -1;
-	for (i = 0; i < 16; i++)
+	for (i = 0; i < NCOLOURS; i++)
 		scrpal[i] = Setcolor(i, scrpal[i]);
 	iscolor = (ismono == 0);
 	if (scrrez == 1)

@@ -11,6 +11,8 @@
 #ifndef COLOURS_H
 #define COLOURS_H
 
+#define NCOLOURS	16		/* the palette's colours */
+
 #define CLR_BLACK	0
 #define CLR_WHITE	1
 #define CLR_RED		2

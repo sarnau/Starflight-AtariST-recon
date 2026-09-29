@@ -394,7 +394,7 @@ UBYTE *p;
 {
 	WORD i;
 
-	for (i = 0; i < 16; i++) {
+	for (i = 0; i < NCOLOURS; i++) {
 		p++;
 		stpal[i] = ((*p++) / 36) << 8;
 		stpal[i] += ((*p++) / 36) << 4;

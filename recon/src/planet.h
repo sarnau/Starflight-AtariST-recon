@@ -14,12 +14,14 @@
 #define PLANET_H
 #include "sf.h"
 
+#define NORBITS		8		/* the orbits of a star system */
+
 struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:D35C); D:A1A8 curstar points at one */
 	UBYTE st_y;		/* +00 galaxy y (the generator's seed byte) */
 	UBYTE st_x;		/* +01 galaxy x */
 	BYTE st_class;		/* +02 spectral class / colour letter 'A' 'B' 'F' 'G' 'K' 'M' 'O' */
 	UBYTE st_orbits;	/* +03 bit n-1 set: orbit n has a planet */
-	BYTE st_planet[8];	/* +04 planet number of each orbit */
+	BYTE st_planet[NORBITS];	/* +04 planet number of each orbit */
 };
 
 struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the current one */
@@ -66,6 +68,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define ELEV_SEA	125		/* above: land (below: water or ice) */
 #define ELEV_BASE	106		/* the terrain colours: level (e - ELEV_BASE) / ELEV_STEP, clamped to 0..7 */
 #define ELEV_STEP	20
+#define ELEV_LEVELS	8		/* the terrain colours of a planet */
 #define ELEV_HIGH	205		/* below it and above ELEV_SEA: the midlands */
 #define GRAV_CRUSH	799		/* above it the ship is crushed on landing */
 #define GRAV_SOFT	800		/* above 8.00 G the effective gravity grows with the square root */

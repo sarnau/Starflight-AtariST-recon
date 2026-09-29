@@ -72,7 +72,7 @@ BYTE n;
 		a = creature_zone_env_ptr(i);
 		z = creature_zone_ptr(i);
 		if (z->zl_habitability > 0) {
-			for (j = 0; j <= 7; j++) {
+			for (j = 0; j <= NSLOTS - 1; j++) {
 				bits = z->zl_slot[j];
 				if (bits & 0xe) {
 					m = min(a->ze_cap / 10, 5);
@@ -90,7 +90,7 @@ struct zlife *z;
 	BYTE sum, i;
 
 	sum = 0;
-	for (i = 0; i <= 7; i++)
+	for (i = 0; i <= NSLOTS - 1; i++)
 		sum += z->zl_cnt[i];
 	return sum;
 }
@@ -132,7 +132,7 @@ BYTE n;
 		z = creature_zone_ptr(lev);
 		if (z->zl_habitability > 0) {
 			z->zl_has_carpet = 0;
-			for (j = 0; j <= 7; j++) {
+			for (j = 0; j <= NSLOTS - 1; j++) {
 				bits = z->zl_slot[j] & 0xe;
 				if (bits) {
 					if (niche_is_plant(bits)) {

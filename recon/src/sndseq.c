@@ -33,7 +33,7 @@ VOID sndinit()
 	register WORD i;
 
 	sndreset();
-	for (i = 0; i < 5; i++)
+	for (i = 0; i < NVOICES; i++)
 		sndslot[i].when = 0L;
 	cursong = SONG_NONE;
 	clickon = -1;
@@ -51,7 +51,7 @@ VOID sndstop()
 	register WORD i;
 
 	cursong = SONG_NONE;
-	for (i = 0; i < 5; i++)
+	for (i = 0; i < NVOICES; i++)
 		sndslot[i].when = 0L;
 	snd_mute_all();
 }
@@ -61,7 +61,7 @@ BYTE sndbusy()
 	register WORD i;
 	register WORD n;
 
-	for (i = n = 0; i < 5; i++)
+	for (i = n = 0; i < NVOICES; i++)
 		if (sndslot[i].when)
 			n++;
 	return n;

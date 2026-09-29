@@ -1419,6 +1419,15 @@ Captain's `MI_LAUNCH` / `MI_LAND` / `MI_DISEMBARK` / `MI_CARGO` / `MI_LOG_PLANET
 32). o2_tv.c tests `mode != TV_OPTIONS` (was -3). Checks: all 204 modules' assembly identical to the committed state, the
 relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**Loop bounds that are counts (done).** The posts loops use `NPOSTS` (`i < NPOSTS`, `i <= NPOSTS - 1`), the new crew
+member's skills `NSKILLS`, the component names `COMP_LASER`. New counts: `NORBITS` (8, planet.h; `st_planet[NORBITS]`,
+o1_sys.c's four planet loops, the orbit walk of o1_hyper_gm.c), `NSLOTS` (8, creature.h; `zl_slot[]`, `zl_cnt[]` and the
+ecology's slot loops, with `NZONES - 1` for its levels), `ELEV_LEVELS` (8, the terrain colours of the legend and the icon
+key), `NCOLOURS` (16, colours.h; the palette loops of scrinit.c, screxit.c, screen.c), `NVOICES` (5, snd.h; the
+sequencer's slot loops). o1_land.c names `PATCH` (8 x 8 cells, `buf[PATCH * PATCH]` and its loops), `NET_N` (11 x 11
+points, `grid[NET_N * NET_N]`) and `NET_CELLS`. Checks: all 204 modules' assembly identical to the committed state, the
+relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

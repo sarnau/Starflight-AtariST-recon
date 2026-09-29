@@ -79,6 +79,7 @@ struct species {
 	BYTE *sp_body_sizeword;	/* +B2 the size word of the description (" tiny" .. " gargantuan") */
 };
 
+#define NSLOTS		8		/* the niche slots of a latitude zone (zl_slot, zl_cnt) */
 #define NZONES		6		/* latitude zone records in the arena (struct zlife, struct zenv) */
 #define NSPECIES	79		/* species records in the arena */
 
@@ -149,7 +150,7 @@ struct species {
 /* per latitude zone ("level") record of the ecology, creature_zone_ptr(i), 0x1C bytes */
 struct zlife {
 	WORD zl_habitability;	/* +00 habitability by temperature (-100 subfreezing .. 70 .. -100 furnace); > 0 inhabited */
-	BYTE zl_slot[8];	/* +02 niche id of each slot (0 = free) */
+	BYTE zl_slot[NSLOTS];	/* +02 niche id of each slot (0 = free) */
 	BYTE zl_has_carpet;	/* +0A niche bit 1: a carpet lifeform (always when the capacity is below 15) */
 	BYTE zl_has_producers;	/* +0B niche bit 2 */
 	BYTE zl_has_herbivores;	/* +0C niche bit 4 */
@@ -158,7 +159,7 @@ struct zlife {
 	UBYTE zl_consumer_total;		/* +0F */
 	BYTE zl_producers_left;	/* +10 producer slots still to fill (counts down) */
 	BYTE zl_consumers_left;	/* +11 consumer slots still to fill (counts down) */
-	BYTE zl_cnt[8];		/* +12 count of species per slot */
+	BYTE zl_cnt[NSLOTS];	/* +12 count of species per slot */
 	UBYTE zl_abundance;	/* +1A variants per slot, then how many creatures spawn: rand(3n + 1) per species and box */
 };
 

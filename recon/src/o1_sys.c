@@ -82,7 +82,7 @@ WORD dir;
 	WORD i, semi_x, semi_y, semi_y_sq, off_x, off_y, k;	/* each orbit an ellipse: a random x offset and the y on it */
 
 	sysload();
-	for (i = 0; i < 8; i++) {
+	for (i = 0; i < NORBITS; i++) {
 		if (planets[i]) {
 			semi_x = (i + 1) * 4 + 2;
 			semi_y = (i + 1) * 2;
@@ -161,7 +161,7 @@ BYTE full, show;
 		a = AT_MID(40);
 		b = AT(20);
 		gfx_fill_ellipse_v(b, a, 3, 3, starclass);
-		for (i = 0; i < 8; i++) {
+		for (i = 0; i < NORBITS; i++) {
 			if (planets[i]) {
 				gfx_draw_ellipse_v(b, a, orbb[i] + EX_HALF, orba[i] + EX_HALF, CLR_GREY);
 				if (numplan() == 1 && pixshft() == 3)
@@ -224,7 +224,7 @@ BYTE full, show;
 		ay = 787 - shipy;
 		if (ax > -2 * VIEW_HW && ax < 2 * VIEW_HW && ay > -2 * VIEW_HH && ay < 2 * VIEW_HH)
 			gfx_fill_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), starclass);
-		for (i = 0; i < 8; i++)
+		for (i = 0; i < NORBITS; i++)
 			if (planets[i]) {
 				ax = orbx[i] * SYSMAP_UNIT + 22 - shipx;
 				ay = orby[i] * SYSMAP_UNIT + 22 - shipy;
@@ -260,7 +260,7 @@ WORD dir;
 	hit = 0;
 	if (shipx < 0 || shipx > SYSMAP_W || shipy < 0 || shipy > SYSMAP_H)
 		hit = -1;
-	for (i = 0; i < 8; i++) {
+	for (i = 0; i < NORBITS; i++) {
 		if (planets[i]) {
 			ax = orbx[i] * SYSMAP_UNIT - 2;
 			ay = orby[i] * SYSMAP_UNIT + 2;

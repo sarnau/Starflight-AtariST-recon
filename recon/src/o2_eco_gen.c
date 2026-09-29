@@ -43,7 +43,7 @@ WORD k;
 	struct zenv *a;
 	BYTE lev;
 
-	for (lev = 0; lev <= 5; lev++) {
+	for (lev = 0; lev <= NZONES - 1; lev++) {
 		a = creature_zone_env_ptr(lev);
 		b = creature_zone_ptr(lev);
 		if (a) {

@@ -30,7 +30,7 @@ BYTE zone_has_carpet()
 	flag = 0;
 	n = planet_lat_zone();
 	p = creature_zone_ptr(n);
-	for (i = 0; i < 8; i++)
+	for (i = 0; i < NSLOTS; i++)
 		flag = ((UBYTE) p->zl_slot[i] & 1) | flag;
 	return flag;
 }

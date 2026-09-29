@@ -448,7 +448,7 @@ WORD n;
 	comm_alien_ships -= n;
 	if (pop >= min)
 		dead = -1;
-	else if (pop >= max && min == 0x7fff)
+	else if (pop >= max && min == FLEET_ENDLESS)
 		pop = 0;
 	if (dead)
 		p->ei_flags &= ~EIF_ACTIVE;
@@ -510,7 +510,7 @@ WORD x, y;
  * Original: O01.OVL (unit O1), 0x28C0..0x2CE4.  No strings.  enc_begin reaches enc_save_mode with a bsr.b, so the mode
  * accessors and enc_begin are in this file.
  *
- *   O1:28C0  enc_fleet_size  the fleet's total ships (0x7fff endless) and the most present at once, from the size class (0x700)
+ *   O1:28C0  enc_fleet_size  the fleet's total ships (FLEET_ENDLESS) and the most present at once, from the size class (0x700)
  *   O1:29A4  enc_create_ship       fill ship slot n from vessel type record vt; near the player (flag) or at random
  *   O1:2C38  enc_save_mode         remember the bridge sub-mode (D:9DEE)
  *   O1:2C46  enc_get_saved_mode
@@ -543,11 +543,11 @@ WORD *ptotal, *patonce;
 		*patonce = 8;
 		break;
 	case ETF_SIZE_CLASS(6):
-		*ptotal = 0x7fff;
+		*ptotal = FLEET_ENDLESS;
 		*patonce = 8;
 		break;
 	case ETF_SIZE_CLASS(7):
-		*ptotal = 0x7fff;
+		*ptotal = FLEET_ENDLESS;
 		*patonce = 10;
 		break;
 	}

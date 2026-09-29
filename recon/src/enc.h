@@ -116,6 +116,7 @@ struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entr
 #define ETF_SCOUTS	0x0080		/* scouts (vtypes[1]) */
 #define ETF_SIZE	0x0700		/* the fleet size class 1..7 (enc_fleet_size) */
 #define ETF_SIZE_CLASS(n) ((n) << 8)
+#define FLEET_ENDLESS	0x7fff		/* enc_fleet_size's total of the size classes 6 and 7: the fleet never runs out */
 #define ETF_HOMEWORLD	0x0800		/* a homeworld fleet (fixed types 44..47) */
 #define ETF_ORBIT	0xf000		/* a fixed type's orbit (9 for the system types; enc_fixed_row_orbit_match has them as a table) */
 

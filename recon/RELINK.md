@@ -1541,6 +1541,11 @@ strings and `PH_FILE_BYTES` (`offsetof(struct phrase, ph_alt)`, 6) per list entr
 maps a character with ' ' and `FONT_GLYPHS` (were 32 / 96), and `fontdat` is sized from them (console.c now includes
 gfx.h). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The sentinel values named (done).** `ENDDATE_NONE` (gs.h, 0x7fff): `gs.enddate` while the Crystal Planet stands, set
+by the new game; `FLEET_ENDLESS` (enc.h, 0x7fff): the total `enc_fleet_size` gives the size classes 6 and 7, tested by
+`enc_count_losses`; `PARTS_MANY` (creature.h, 0x7fff): `pick_part_count`'s "many" (255 once stored in the UBYTE counts).
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

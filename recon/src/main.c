@@ -403,7 +403,7 @@ WORD slot;
 	gs.gal_x = HOME_X;
 	gs.planet_orbit = HOME_ORBIT;
 	gs.heading = HEAD_N;
-	game_state_set_word(GS_ENDDATE, 0x7fff);
+	game_state_set_word(GS_ENDDATE, ENDDATE_NONE);
 	fileproc('A', "artifax.dat", FA_READ, artifax_cb);
 	game_state_set_word(GS_DEPOT + CL_CAP, DEPOT_ROOM);
 	game_state_set_word(GS_DEPOT + CL_USED, 0);

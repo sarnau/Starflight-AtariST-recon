@@ -227,6 +227,7 @@ extern VOID tv_resolve_shot_at_target();
 /* o2_creature_cd.c */
 extern VOID roll_flyer(), pick_weapon_organ(), gen_head_count();
 extern WORD pick_part_count();
+#define PARTS_MANY	0x7fff		/* pick_part_count: "many" (255 in the UBYTE sp_headn / sp_limbn) */
 extern char *pick_head_part();
 /* o2_creature_idx.c */
 extern WORD creature_specimen_mass(), creature_species_kind_index();

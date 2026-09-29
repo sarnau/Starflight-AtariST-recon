@@ -183,7 +183,7 @@ struct gamestate {
 				   MU once and clears it */
 	struct plog eval[NPLOG];	/* +0xB76 the planet log: the planet evaluation records (planet.h) */
 	BYTE evaldone[102];	/* +0xC8E bit array: planets already evaluated */
-	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (0x7FFF: not yet); stops the flares and the
+	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (ENDDATE_NONE: not yet); stops the flares and the
 				   Endurium price rises */
 	struct encinst encounters[NENCINST];	/* +0xCF6 the encounter instances (ENCNTRS.DAT, enc.h) */
 	BYTE spare_11ee[3];	/* +0x11EE */
@@ -209,6 +209,7 @@ struct gamestate {
 	BYTE egg_fired;		/* +0x1A75 */
 	BYTE unused[394];	/* +0x1A76 never addressed */
 };
+#define ENDDATE_NONE	0x7fff		/* gs.enddate: the Crystal Planet is not destroyed yet */
 #define GS_SIZE		0x1c00		/* sizeof(struct gamestate) */
 
 extern struct gamestate gs;		/* D:A1CC */

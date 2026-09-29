@@ -142,10 +142,10 @@ VOID cm_speak()
 		if (!(cm_cur->ph_cur = cm_cur->ph_cur->ph_alt))
 			cm_cur->ph_cur = cm_cur->ph_alt;
 		switch (cm_cur->ph_eff) {
-		case 1:
+		case PE_END_TALK:
 			comm_set_ended(-1);
 			break;
-		case 2:
+		case PE_ATTITUDE:
 			comm_change_attitude(cm_cur->ph_arg);
 			break;
 		}

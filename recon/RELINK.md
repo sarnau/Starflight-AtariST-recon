@@ -1091,6 +1091,23 @@ Checks: all 204 modules' assembly identical to the committed state (`--as` for t
 Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**Existing names where numbers stood, and the switches' own lists (done).**
+- Existing constants now used: `INT_SMART` in the creature step (o2_ai_move.c, twice); `MOOD_*` in the conversation
+  reply; `CHEM_NONE` / `CHEM_CHLORINE_COMP` / `CHEM_FLUORINE_COMP` / `CHEM_FLUORINE_CHLORINE` and `CLR_*` in the landing
+  sky colour; `CLASS_*` and `CLR_*` in `sys_planet_color` (its 11 and 14 are palette colours without names).
+- New lists: the ship components `COMP_HULL` .. `COMP_LASER` and their condition bytes `GS_*_COND` (gs.h; o1_ship.c);
+  the combat AI's actions `AI_WANDER` / `AI_MISSILE` / `AI_LASER` / `AI_FLEE` / `AI_CLOSE_IN` (o1_combat.c); the
+  headings `HEAD_NE` (1) .. `HEAD_N` (8), clockwise (gs.h), in the combat and encounter moves, the hyperspace step and
+  placement, the system entry, the new game (`HEAD_N`) and the landing (`HEAD_S`). `inarc` keeps its original 0..7 and
+  is written `case HEAD_NE - 1:` .. so the off-by-one shows. `star_color_index`'s heat scale `STAR_M` .. `STAR_O`
+  (planet.h); the scan report's ecosphere and spectral switches are on the star's colour (`starclass`, from
+  `hyper_star_class`) and use `CLR_*`. The vessel types `VT_TRANSPORT` / `VT_SCOUT` / `VT_WARSHIP` / `VT_OTHER` (enc.h)
+  and the silhouettes `PIC_SCOUT` / `PIC_TRANSPORT` / `PIC_WARSHIP` (tiles.h); the phrase effects `PE_*` (comm.h).
+- The crew skill codes of `crew_get_skill` are the post numbers: `POST_SCIENCE` .. `POST_DOCTOR`.
+
+Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

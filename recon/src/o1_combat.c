@@ -847,12 +847,19 @@ VOID enc_alien_wander()
 extern WORD nearest();
 extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_flee(), enc_alien_close_in(), enc_alien_wander();
 
+/* what an alien does this step (enc_alien_ai_step) */
+#define AI_WANDER	(-1)
+#define AI_MISSILE	0
+#define AI_LASER	1
+#define AI_FLEE		2
+#define AI_CLOSE_IN	3
+
 VOID enc_alien_ai_step()
 {
 	BYTE b1, b2, b3, b4, b5, b6, b7, b8;
 	WORD action;
 
-	action = -1;
+	action = AI_WANDER;
 	shots_exchanged = (comm_player_fired || shots_exchanged) && mood >= MOOD_HOSTILE;
 	b1 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	b2 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
@@ -864,26 +871,26 @@ VOID enc_alien_ai_step()
 	b7 = combat_dist_to_player(cur_alien) < 90;
 	if (shots_exchanged || mood == MOOD_ATTACK || (b3 && mood == MOOD_HOSTILE)) {
 		if (b2 && b5 && b6)
-			action = 1;
+			action = AI_LASER;
 		else if (b1 && b4 && b7)
-			action = 0;
+			action = AI_MISSILE;
 	}
 	if (mood >= MOOD_HOSTILE && ((b1 && !b7) || (b2 && !b6)))
-		action = 3;
+		action = AI_CLOSE_IN;
 	if (b8 || (mood == MOOD_OBSEQUIOUS && !comm_alien->cr_flag) || (comm_get_ended() && mood == MOOD_FRIENDLY) ||
 	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != RACE_POLICE))
-		action = 2;
+		action = AI_FLEE;
 	switch (action) {
-	case 0:
+	case AI_MISSILE:
 		combat_alien_fire_missile();
 		break;
-	case 1:
+	case AI_LASER:
 		combat_alien_fire_laser();
 		break;
-	case 2:
+	case AI_FLEE:
 		enc_alien_flee();
 		break;
-	case 3:
+	case AI_CLOSE_IN:
 		enc_alien_close_in();
 		break;
 	default:
@@ -1050,32 +1057,32 @@ WORD dir;
 	next_move_time = timrd() + COMBAT_TICK;
 	step = shipaccel();
 	switch (dir) {
-	case 1:
+	case HEAD_NE:
 		aliens[0].al_x += step;
 		aliens[0].al_y -= step;
 		break;
-	case 2:
+	case HEAD_E:
 		aliens[0].al_x += step;
 		break;
-	case 3:
+	case HEAD_SE:
 		aliens[0].al_x += step;
 		aliens[0].al_y += step;
 		break;
-	case 4:
+	case HEAD_S:
 		aliens[0].al_y += step;
 		break;
-	case 5:
+	case HEAD_SW:
 		aliens[0].al_x -= step;
 		aliens[0].al_y += step;
 		break;
-	case 6:
+	case HEAD_W:
 		aliens[0].al_x -= step;
 		break;
-	case 7:
+	case HEAD_NW:
 		aliens[0].al_x -= step;
 		aliens[0].al_y -= step;
 		break;
-	case 8:
+	case HEAD_N:
 		aliens[0].al_y -= step;
 		break;
 	default:

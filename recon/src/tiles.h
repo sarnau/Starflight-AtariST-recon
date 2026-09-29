@@ -138,6 +138,9 @@
 #define PIC_PALETTE	0
 #define PIC_IMAGE	1		/* the portrait */
 #define PIC_SHIP	2		/* a race's ship silhouettes for the scan, then the same scanned */
+#define PIC_SCOUT	PIC_SHIP	/* the silhouettes: scout, */
+#define PIC_TRANSPORT	(PIC_SHIP + 1)	/* transport, */
+#define PIC_WARSHIP	(PIC_SHIP + 2)	/* warship */
 
 /* JUNK.TLB: the scans of the ships without a library of their own, each followed by its scanned picture */
 #define JUNK_UHLEK	0		/* the two Uhlek ships (scanned: + 3) */

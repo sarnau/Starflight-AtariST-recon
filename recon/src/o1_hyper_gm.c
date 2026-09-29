@@ -134,18 +134,18 @@ struct star *star;
 WORD sys_planet_color(planet)
 BYTE *planet;
 {
-	switch ((UBYTE) planet[1]) {
-	case 1:
-		return 14;
-	case 2:
-		return 7;
-	case 3:
-		return 1;
-	case 4:
-		return 2;
-	case 5:
+	switch ((UBYTE) planet[1]) {		/* the planet's class */
+	case CLASS_GAS:
+		return 14;			/* colours 10..15 differ between palettes: 14 and 11 of ALWAYS 0 */
+	case CLASS_LIQUID:
+		return CLR_DKBLUE;
+	case CLASS_FROZEN:
+		return CLR_WHITE;
+	case CLASS_MOLTEN:
+		return CLR_RED;
+	case CLASS_ROCK:
 		return 11;
-	default:
+	default:				/* the Crystal Planet */
 		return 14;
 	}
 }

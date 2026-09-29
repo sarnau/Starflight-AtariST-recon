@@ -116,35 +116,35 @@ WORD dir;
 		shipx = savex;
 		shipy = savey;
 		break;
-	case 7:
+	case HEAD_NW:
 		shipx = 45;
 		shipy = 45;
 		break;
-	case 6:
+	case HEAD_W:
 		shipx = 45;
 		shipy = 742;
 		break;
-	case 5:
+	case HEAD_SW:
 		shipx = 45;
 		shipy = 1485;
 		break;
-	case 4:
+	case HEAD_S:
 		shipx = 1620;
 		shipy = 1485;
 		break;
-	case 3:
+	case HEAD_SE:
 		shipx = 3195;
 		shipy = 1485;
 		break;
-	case 2:
+	case HEAD_E:
 		shipx = 3195;
 		shipy = 742;
 		break;
-	case 1:
+	case HEAD_NE:
 		shipx = 3195;
 		shipy = 45;
 		break;
-	case 8:
+	case HEAD_N:
 		shipx = 1620;
 		shipy = 45;
 		break;
@@ -259,13 +259,13 @@ WORD dir;
 	sysredraw = -1;
 	shipdirty = -1;
 	heading = dir;
-	if (dir == 2 || dir == 1 || dir == 3)
+	if (dir == HEAD_E || dir == HEAD_NE || dir == HEAD_SE)
 		shipx += 48;
-	if (dir == 6 || dir == 7 || dir == 5)
+	if (dir == HEAD_W || dir == HEAD_NW || dir == HEAD_SW)
 		shipx -= 48;
-	if (dir == 8 || dir == 1 || dir == 7)
+	if (dir == HEAD_N || dir == HEAD_NE || dir == HEAD_NW)
 		shipy -= 24;
-	if (dir == 4 || dir == 3 || dir == 5)
+	if (dir == HEAD_S || dir == HEAD_SE || dir == HEAD_SW)
 		shipy += 24;
 	hit = 0;
 	if (shipx < 0 || shipx > 3240 || shipy < 0 || shipy > 1575)

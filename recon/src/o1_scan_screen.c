@@ -87,16 +87,16 @@ BYTE slot;
 			TLoad(race == RACE_MYSTERIO || race == RACE_POLICE ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
 			type = enc_alien_type(bridge_get_sensor_target());
 			switch (type) {
-			case 0:
-				tile = PIC_SHIP + 1;
+			case VT_TRANSPORT:
+				tile = PIC_TRANSPORT;
 				break;
-			case 1:
-				tile = PIC_SHIP;
+			case VT_SCOUT:
+				tile = PIC_SCOUT;
 				break;
-			case 2:
-				tile = PIC_SHIP + 2;
+			case VT_WARSHIP:
+				tile = PIC_WARSHIP;
 				break;
-			case 3:
+			case VT_OTHER:
 				Error("UNKNOWN sensors don't exist");
 				break;
 			}

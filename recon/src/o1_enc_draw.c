@@ -130,32 +130,32 @@ WORD dir;
 
 	s = 2 / zoom;
 	switch (dir) {
-	case 1:
+	case HEAD_NE:
 		*px += s;
 		*py -= s;
 		break;
-	case 2:
+	case HEAD_E:
 		*px += s;
 		break;
-	case 3:
+	case HEAD_SE:
 		*px += s;
 		*py += s;
 		break;
-	case 4:
+	case HEAD_S:
 		*py += s;
 		break;
-	case 5:
+	case HEAD_SW:
 		*px -= s;
 		*py += s;
 		break;
-	case 6:
+	case HEAD_W:
 		*px -= s;
 		break;
-	case 7:
+	case HEAD_NW:
 		*px -= s;
 		*py -= s;
 		break;
-	case 8:
+	case HEAD_N:
 		*py -= s;
 		break;
 	}

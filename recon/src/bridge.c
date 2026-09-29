@@ -1917,7 +1917,7 @@ WORD prev;
 {
 	DLItem(BRI_CRUISE, DS_DISABLED);
 	bridge_hide_pad();
-	heading = 4;
+	heading = HEAD_S;
 	if (prev == PREV_NEW)
 		sysenter(SYS_AT_ORBIT);
 	if (prev == PREV_NEW || prev == PREV_REDRAW) {

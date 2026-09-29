@@ -38,13 +38,19 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 	BYTE ar_time_overlap[6];		/* +12 (al_time, and the first two bytes of the next slot) */
 };
 
+/* vessel types (vs_type, al_type): a race's records sit in vtypes[] in this order */
+#define VT_TRANSPORT	0
+#define VT_SCOUT	1
+#define VT_WARSHIP	2
+#define VT_OTHER	3		/* a special vessel */
+
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
 	WORD vs_mass;		/* +00 mass in metric tons (the scan's MASS; relative size = shipmass() / it) */
 	WORD vs_hp;		/* +02 maximum hit points (the PC data sheets: "Armor Points") */
 	WORD vs_shield;		/* +04 maximum shield points; grows by 5 per AI step while an alien of the type is below it (the aliens adapt:
 				   reinforcements built from vtypes[] arrive stronger; vtypes[] is reloaded from vessels.dat per encounter) */
 	BYTE vs_race;		/* +06 race (-> al_race) */
-	BYTE vs_type;		/* +07 vessel type (-> al_type): 0 transport, 1 scout, 2 warship, 3 other */
+	BYTE vs_type;		/* +07 vessel type (-> al_type), VT_*; also its slot in vtypes[] */
 	UBYTE vs_str;		/* +08 strength points (the PC data sheets call +08 "Energy" and +09 "Bio") */
 	BYTE vs_speed;		/* +09 movement step; shots fly at speed + 6 */
 	BYTE vs_delay;		/* +0A action delay in COMBAT_TICKs */

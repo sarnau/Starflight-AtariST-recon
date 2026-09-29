@@ -110,36 +110,36 @@ BYTE slot;
 	dy = arena[slot].ar_y - arena[0].ar_y;
 	if (dx == 0 && dy == 0)
 		return -1;
-	switch (heading) {
-	case 0:
+	switch (heading) {		/* one below the real headings: the original's slip (bugs.md) */
+	case HEAD_NE - 1:
 		if (dx >= 0 && dy <= 0)
 			return -1;
 		break;
-	case 2:
+	case HEAD_SE - 1:
 		if (dx >= 0 && dy >= 0)
 			return -1;
 		break;
-	case 4:
+	case HEAD_SW - 1:
 		if (dx <= 0 && dy >= 0)
 			return -1;
 		break;
-	case 6:
+	case HEAD_NW - 1:
 		if (dx <= 0 && dy <= 0)
 			return -1;
 		break;
-	case 1:
+	case HEAD_E - 1:
 		if (dx >= 0 && dx >= abs(dy))
 			return -1;
 		break;
-	case 5:
+	case HEAD_W - 1:
 		if (dx <= 0 && -dx >= abs(dy))
 			return -1;
 		break;
-	case 3:
+	case HEAD_S - 1:
 		if (dy >= 0 && dy >= abs(dx))
 			return -1;
 		break;
-	case 7:
+	case HEAD_N - 1:
 		if (dy <= 0 && -dy >= abs(dx))
 			return -1;
 		break;

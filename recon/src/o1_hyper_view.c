@@ -89,35 +89,35 @@ VOID hyper_place_ship()
 	hy_cx = gal_x;
 	hy_cy = gal_y;
 	switch (heading) {
-	case 7:
+	case HEAD_NW:
 		hy_sx += 0;
 		hy_sy += 28;
 		break;
-	case 6:
+	case HEAD_W:
 		hy_sx += 0;
 		hy_sy += 14;
 		break;
-	case 5:
+	case HEAD_SW:
 		hy_sx += 0;
 		hy_sy += 0;
 		break;
-	case 8:
+	case HEAD_N:
 		hy_sx += 14;
 		hy_sy += 28;
 		break;
-	case 3:
+	case HEAD_SE:
 		hy_sx += 28;
 		hy_sy += 0;
 		break;
-	case 2:
+	case HEAD_E:
 		hy_sx += 28;
 		hy_sy += 14;
 		break;
-	case 1:
+	case HEAD_NE:
 		hy_sx += 28;
 		hy_sy += 28;
 		break;
-	case 4:
+	case HEAD_S:
 		hy_sx += 14;
 		hy_sy += 0;
 		break;
@@ -151,7 +151,7 @@ WORD dir;
 
 	hy_step_started = -1;
 	switch (dir) {
-	case 1:
+	case HEAD_NE:
 		if (hy_cy == 219 && hy_sy == 27)
 			return 0;
 		if (hy_cx == 249 && hy_sx == 27)
@@ -177,7 +177,7 @@ WORD dir;
 			}
 		}
 		break;
-	case 2:
+	case HEAD_E:
 		if (hy_cx == 249 && hy_sx == 27)
 			return 0;
 		hy_sx += 4;
@@ -191,7 +191,7 @@ WORD dir;
 			}
 		}
 		break;
-	case 3:
+	case HEAD_SE:
 		if (!hy_cy && !hy_sy)
 			return 0;
 		if (hy_cx == 249 && hy_sx == 27)
@@ -215,7 +215,7 @@ WORD dir;
 			}
 		}
 		break;
-	case 4:
+	case HEAD_S:
 		if (!hy_cy && !hy_sy)
 			return 0;
 		hy_sy -= 4;
@@ -227,7 +227,7 @@ WORD dir;
 				hy_sy = 0;
 		}
 		break;
-	case 5:
+	case HEAD_SW:
 		if (!hy_cy && !hy_sy)
 			return 0;
 		if (!hy_cx && !hy_sx)
@@ -249,7 +249,7 @@ WORD dir;
 				hy_sx = 0;
 		}
 		break;
-	case 6:
+	case HEAD_W:
 		if (!hy_cx && !hy_sx)
 			return 0;
 		hy_sx -= 4;
@@ -261,7 +261,7 @@ WORD dir;
 				hy_sx = 0;
 		}
 		break;
-	case 7:
+	case HEAD_NW:
 		if (hy_cy == 219 && hy_sy == 27)
 			return 0;
 		if (!hy_cx && !hy_sx)
@@ -285,7 +285,7 @@ WORD dir;
 				hy_sx = 0;
 		}
 		break;
-	case 8:
+	case HEAD_N:
 		if (hy_cy == 219 && hy_sy == 27)
 			return 0;
 		hy_sy += 4;

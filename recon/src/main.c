@@ -408,7 +408,7 @@ WORD slot;
 	gal_y = 100;
 	gal_x = 125;
 	planet_orbit = 3;
-	heading = 8;
+	heading = HEAD_N;
 	game_state_set_word(GS_ENDDATE, 0x7fff);
 	fileproc('A', "artifax.dat", FA_READ, artifax_cb);
 	game_state_set_word(GS_DEPOT, 61);

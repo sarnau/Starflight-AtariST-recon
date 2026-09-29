@@ -94,10 +94,14 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define NBOXES		288		/* the object database's boxes: 12 rows x 24 columns of 96 x 48 units (creature_db.c) */
 
 /* chemname[] entries (names.c) that the code tests: pl_atmos and pl_hydro are indices into that table */
+#define CHEM_NONE	0
 #define CHEM_OXYGEN	2
 #define CHEM_WATER	5
+#define CHEM_CHLORINE_COMP 7		/* "Chlorine Compounds" */
+#define CHEM_FLUORINE_COMP 12		/* "Fluorine Compounds" */
 #define CHEM_NITROGEN_OXYGEN 15
 #define CHEM_OXYGEN_CO2	16		/* the other breathable atmosphere */
+#define CHEM_FLUORINE_CHLORINE 19	/* "Fluorine, Chlorine" */
 #define CHEM_OXYGEN_HYDROGEN 21
 
 /* pl_class, the surface class (surfname[]); it also picks the planet's palette row (paltab) and screen palette */
@@ -107,6 +111,15 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define CLASS_FROZEN	3
 #define CLASS_MOLTEN	4
 #define CLASS_ROCK	5
+
+/* star_color_index: a star's heat by its spectral class, for the planets' temperature zones (plngen.c) */
+#define STAR_M		1
+#define STAR_K		2
+#define STAR_G		3
+#define STAR_F		4
+#define STAR_A		5
+#define STAR_B		6
+#define STAR_O		7
 
 /* temperature classes (tempname_planet[]): pl_zone1 the coldest zone, pl_zone2 the hottest, ze_temp a zone's own */
 #define TEMP_SUBFREEZING 0

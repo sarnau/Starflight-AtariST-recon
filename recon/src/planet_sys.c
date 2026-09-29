@@ -379,16 +379,16 @@ VOID sys_locate_current_star()
 WORD crew_get_skill(skill, station)
 UBYTE skill, station;
 {
-	switch (skill) {
-	case 1:
+	switch (skill) {			/* the skill of that post's officer */
+	case POST_SCIENCE:
 		return gsdata[POST_CREW_AT(station) + CREW_SCIENCE];
-	case 2:
+	case POST_NAVIGATOR:
 		return gsdata[POST_CREW_AT(station) + CREW_NAVIGATION];
-	case 3:
+	case POST_ENGINEER:
 		return gsdata[POST_CREW_AT(station) + CREW_ENGINEERING];
-	case 4:
+	case POST_COMM:
 		return gsdata[POST_CREW_AT(station) + CREW_COMMUNICATION];
-	case 5:
+	case POST_DOCTOR:
 		return gsdata[POST_CREW_AT(station) + CREW_MEDICINE];
 	default:
 		Error("Invalid skill in heal-ov.c");
@@ -446,7 +446,7 @@ BYTE crew_fill_vacant_posts()
 
 	flag = 0;
 	off = 2;
-	for (skill = 1; skill <= 5; skill++) {
+	for (skill = POST_SCIENCE; skill <= POST_DOCTOR; skill++) {	/* each post below the captain's, by its skill */
 		if (gsdata[POST_CREW_AT(off) + CREW_VITALITY] <= 0) {
 			if (crew_find_best(skill, &station))
 				crew_replace_officer(off, station);

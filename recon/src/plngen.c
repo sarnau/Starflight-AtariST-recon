@@ -192,19 +192,19 @@ BYTE c;
 {
 	switch (c) {
 	case 'M':
-		return 1;
+		return STAR_M;
 	case 'K':
-		return 2;
+		return STAR_K;
 	case 'G':
-		return 3;
+		return STAR_G;
 	case 'F':
-		return 4;
+		return STAR_F;
 	case 'A':
-		return 5;
+		return STAR_A;
 	case 'B':
-		return 6;
+		return STAR_B;
 	case 'O':
-		return 7;
+		return STAR_O;
 	default:
 		Error("unknown starptr->color: %d", c);
 	}

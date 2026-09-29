@@ -60,7 +60,7 @@ BYTE ship_any_component_damaged()
 {
 	WORD i;
 
-	for (i = 0; i <= 6; i++) {
+	for (i = 0; i <= COMP_LASER; i++) {
 		if (gsdata[ship_component_eff_offset(i)] < 100 && gsdata[ship_component_eff_offset(i)] > 0)
 			return -1;
 	}
@@ -71,19 +71,19 @@ BYTE *ship_component_name(n)
 WORD n;
 {
 	switch (n) {
-	case 0:
+	case COMP_HULL:
 		return "Hull";
-	case 1:
+	case COMP_ENGINE:
 		return "Engine";
-	case 2:
+	case COMP_SENSOR:
 		return "Sensor";
-	case 3:
+	case COMP_COMM:
 		return "Comm";
-	case 4:
+	case COMP_SHIELD:
 		return "Shield";
-	case 5:
+	case COMP_MISSILE:
 		return "Missile";
-	case 6:
+	case COMP_LASER:
 		return "Laser";
 	}
 }
@@ -92,20 +92,20 @@ WORD ship_component_eff_offset(n)
 WORD n;
 {
 	switch (n) {
-	case 0:
-		return 9;
-	case 1:
-		return 5;
-	case 2:
-		return 0x56a;
-	case 3:
-		return 0xf;
-	case 4:
-		return 7;
-	case 5:
-		return 0xb;
-	case 6:
-		return 0xd;
+	case COMP_HULL:
+		return GS_HULL_COND;
+	case COMP_ENGINE:
+		return GS_ENGINE_COND;
+	case COMP_SENSOR:
+		return GS_SENSOR_COND;
+	case COMP_COMM:
+		return GS_COMM_COND;
+	case COMP_SHIELD:
+		return GS_SHIELD_COND;
+	case COMP_MISSILE:
+		return GS_MISSILE_COND;
+	case COMP_LASER:
+		return GS_LASER_COND;
 	}
 }
 
@@ -129,30 +129,30 @@ WORD comp;
 	tw_clear();
 	tw_printf("%s\n", ship_component_name(comp));
 	switch (comp) {
-	case 0:
+	case COMP_HULL:
 		tw_printf("Armor Class: %d\n", gs_armor);
 		tw_printf("Armor Points: %d\n", armor);
 		break;
-	case 1:
+	case COMP_ENGINE:
 		tw_printf("Class: %d\n", gs_engine);
 		if (engine_off)
 			res = 0;
 		if (eng_hp <= 0)
 			res = -1;
 		break;
-	case 2:
+	case COMP_SENSOR:
 		if (sens_off)
 			res = 0;
 		if (gs_sensor_cond <= 0)
 			res = -1;
 		break;
-	case 3:
+	case COMP_COMM:
 		if (comm_off)
 			res = 0;
 		if (comm_hp <= 0)
 			res = -1;
 		break;
-	case 4:
+	case COMP_SHIELD:
 		tw_printf("Class: %d\n", gs_shield);
 		if (shield_off)
 			res = 0;
@@ -161,7 +161,7 @@ WORD comp;
 		if (gs_shield == 0)
 			res = -2;
 		break;
-	case 5:
+	case COMP_MISSILE:
 		tw_printf("Class: %d\n", gs_missile);
 		if (miss_off)
 			res = 0;
@@ -170,7 +170,7 @@ WORD comp;
 		if (gs_missile == 0)
 			res = -2;
 		break;
-	case 6:
+	case COMP_LASER:
 		tw_printf("Class: %d\n", laser_class);
 		if (laser_off)
 			res = 0;
@@ -267,7 +267,7 @@ VOID ship_repair_screen()
 	txtpos(AT(4), AT_MID(24));
 	txtprnt("REPAIR");
 	txtfgbg(0, 1);
-	for (i = 0; i <= 6; i++) {
+	for (i = 0; i <= COMP_LASER; i++) {
 		if (ui_get_list_sel() == i)
 			col = -1;
 		else

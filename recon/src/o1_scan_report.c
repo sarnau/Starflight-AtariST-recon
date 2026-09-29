@@ -16,6 +16,7 @@
  *   O1:0650  scan_planet_analysis          ANALYSIS OF LAST SENSOR READING for a planet
  */
 #include "sf.h"
+#include "colours.h"
 #include "planet.h"
 #include "bridge.h"
 #include "tv.h"
@@ -75,26 +76,26 @@ VOID scan_print_ecosphere_orbits(show, cls)
 BYTE show;
 WORD cls;
 {
-	switch (cls) {
-	case 2:
+	switch (cls) {		/* the star's colour, hyper_star_class: M red .. O dark blue */
+	case CLR_RED:
 		tw_printf_sel(show, "1-3\n");
 		break;
-	case 3:
+	case CLR_ORANGE:
 		tw_printf_sel(show, "2-4\n");
 		break;
-	case 4:
+	case CLR_YELLOW:
 		tw_printf_sel(show, "3-5\n");
 		break;
-	case 1:
+	case CLR_WHITE:
 		tw_printf_sel(show, "4-6\n");
 		break;
-	case 5:
+	case CLR_LTGREEN:
 		tw_printf_sel(show, "5-7\n");
 		break;
-	case 6:
+	case CLR_BLUE:
 		tw_printf_sel(show, "6-8\n");
 		break;
-	case 7:
+	case CLR_DKBLUE:
 		tw_printf_sel(show, "7-8\n");
 		break;
 	default:
@@ -106,26 +107,26 @@ VOID scan_print_spectral_class(show, cls)
 BYTE show;
 WORD cls;
 {
-	switch (cls) {
-	case 2:
+	switch (cls) {		/* the star's colour, hyper_star_class: M red .. O dark blue */
+	case CLR_RED:
 		tw_printf_sel(show, "M\n");
 		break;
-	case 3:
+	case CLR_ORANGE:
 		tw_printf_sel(show, "K\n");
 		break;
-	case 4:
+	case CLR_YELLOW:
 		tw_printf_sel(show, "G\n");
 		break;
-	case 1:
+	case CLR_WHITE:
 		tw_printf_sel(show, "F\n");
 		break;
-	case 5:
+	case CLR_LTGREEN:
 		tw_printf_sel(show, "A\n");
 		break;
-	case 6:
+	case CLR_BLUE:
 		tw_printf_sel(show, "B\n");
 		break;
-	case 7:
+	case CLR_DKBLUE:
 		tw_printf_sel(show, "O\n");
 		break;
 	default:

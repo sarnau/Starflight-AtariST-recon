@@ -18,7 +18,7 @@ struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of 
 	UBYTE ph_enc_mask;		/* +01 the encounters it is used in, against comm_phrase_mask (1 normal, 2 special) */
 	UBYTE ph_mood_or_text_id;		/* +02 mood mask against cur_mood; of an alternative: its 1-based text number, also its usage counter */
 	UBYTE ph_count;		/* +03 number of alternatives */
-	UBYTE ph_eff;		/* +04 effect after speaking: 1 end the talk, 2 change attitude */
+	UBYTE ph_eff;		/* +04 effect after speaking, PE_* */
 	BYTE ph_arg;		/* +05 attitude change */
 	struct phrase *ph_alt;	/* +06 first alternative; of an alternative: the next one */
 	struct phrase *ph_cur;	/* +0A the alternative to say: the first after loading, cm_pick_used the least used, cm_speak the next */
@@ -61,6 +61,11 @@ extern WORD comm_alien_lines;		/* D:C362 alien lines since the greeting (re-gree
 extern WORD comm_unanswered_calls;	/* D:C364 greetings / questions the player has not answered yet */
 extern UBYTE comm_race_id;		/* D:C366 alien race / comm id */
 extern BYTE comm_state;			/* D:C367 the state of a race's dialogue script (CS_*) */
+/* ph_eff: what a phrase does after it is spoken (o1_comm_speak.c) */
+#define PE_NONE		0
+#define PE_END_TALK	1		/* the conversation ends */
+#define PE_ATTITUDE	2		/* the alien's attitude changes by ph_arg */
+
 #define CS_START	0		/* the script starts */
 #define CS_WAIT		1		/* a question is out, waiting for the answer */
 #define CS_RUN		2		/* running */

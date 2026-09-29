@@ -103,7 +103,7 @@ BYTE dir, tgt;
 		dc *= -1;
 		dr *= -1;
 	}
-	if (cursp->sp_intelligence >= 46 && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
+	if (cursp->sp_intelligence >= INT_SMART && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
 		creature_pick_step(crr, crc, &dr, &dc);
 	c = crc + dc;
 	r = crr + dr;
@@ -148,7 +148,7 @@ VOID creature_wander_step()
 			dr = rand(3) - 1;
 			dc = rand(3) - 1;
 		} while (dr == 0 && dc == 0);
-		if (cursp->sp_intelligence >= 46 && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
+		if (cursp->sp_intelligence >= INT_SMART && !planet_cell_is_land(crr + dr, crc + dc) && creature_obj_walks())
 			creature_pick_step(crr, crc, &dr, &dc);
 		c = crc + dc;
 		r = crr + dr;

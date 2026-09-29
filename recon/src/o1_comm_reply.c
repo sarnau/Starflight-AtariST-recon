@@ -52,19 +52,19 @@ VOID cm_set_talk_pct()
 	if (!comm_link_active()) {
 		if (!comm_get_ended()) {
 			switch (mood) {
-			case 2:
+			case MOOD_FRIENDLY:
 				t = (comm_phase == PH_HAILED) ? 0 : 1;
 				break;
-			case 4:
+			case MOOD_NEUTRAL:
 				t = (comm_phase == PH_HAILED) ? 2 : 3;
 				break;
-			case 8:
+			case MOOD_HOSTILE:
 				t = (comm_phase == PH_HAILED) ? 4 : 5;
 				break;
-			case 16:
+			case MOOD_ATTACK:
 				comm_talk_pct = 0;
 				break;
-			case 1:
+			case MOOD_OBSEQUIOUS:
 				t = (comm_phase == PH_HAILED) ? 6 : 7;
 				break;
 			}

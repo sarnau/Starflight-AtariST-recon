@@ -146,7 +146,7 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_ENDDATE	0xcf4		/* WORD enddate: the day the Crystal Planet was destroyed (0x7fff: not yet); stops the flares
 					   and the Endurium price rises */
 #define GS_ENCOUNTERS	0xcf6		/* the encounter instances (encntrs.dat; struct encinst) */
-#define GS_ATTITUDE	0x11f1		/* attitude byte per race, indexed by race 1.. */
+#define GS_ATTITUDE	0x11f1		/* the saved attitude offset per race, a signed byte, indexed by race 1.. */
 #define GS_FLUXGATES	0x1202		/* bit array: flux gate segments discovered */
 #define GS_PHRASE_USES	0x120a		/* WORD usage counter of each phrase alternative */
 #define GS_SHIPS_LOG	0x1612		/* the Ship's Log (the Bridge's notepad): LOG_LINES lines of LOG_LINE bytes */

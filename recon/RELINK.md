@@ -1394,6 +1394,14 @@ uses them. `hyper_gm_read_cb` reads `NSTARS * sizeof(struct star)`, `NNEBULAE * 
 lookup steps by `GALPLANET_SIZE`. Checks: all 204 modules' assembly identical to the committed state, the relink
 IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**enc_desc, the attitude offsets, the land view's scales (done).** `enc_desc`'s initial values are
+`{ 0, COMM_VELOXI, 112, 134, 1 }` (the galaxy position was hex; `comm_init_encounter` fills it for every conversation). The
+per-race saved attitude offset (`GS_ATTITUDE`) is a signed byte: the pacified Mechan store `-47` (was 0xd1), and the two
+hand-written sign extensions (`& 0x80`, `-= 0x100`) are commented. o1_land.c names `PA_QUARTER` (512, a quarter turn of
+`pseudo_angle`: `2 * PA_QUARTER - r`, `r += 4 * PA_QUARTER`) and `SIN_ONE` (512, the scale of `sintab`: the rotation's
+`/ SIN_ONE`); the two `<< 9` stay shifts, commented. Checks: all 204 modules' assembly identical to the committed state,
+the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

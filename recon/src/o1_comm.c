@@ -150,7 +150,7 @@ WORD delta;
 	if (comm_race_id == COMM_MECHAN) {
 		if (mood == MOOD_FRIENDLY) {
 			attitude = 1;
-			gsdata[enc_get_race() + GS_ATTITUDE] = 0xd1;
+			gsdata[enc_get_race() + GS_ATTITUDE] = -47;	/* the saved offset, a signed byte */
 			comm_time = timer_fires(-1);
 			comm_mechan_pacified = -1;
 		} else
@@ -606,7 +606,7 @@ WORD comm_load_alien()
 	comm_talk_pct = comm_alien->cr_str;
 	attitude = comm_alien->cr_attitude;
 	tmp = gsdata[enc_get_race() + GS_ATTITUDE];
-	if (tmp & 0x80)
+	if (tmp & 0x80)			/* the saved offset is a signed byte */
 		tmp -= 0x100;
 	comm_change_attitude(tmp);
 	if (cm_shields_noticed = shields_up)
@@ -807,7 +807,8 @@ BYTE race_comm_tab[] = {		/* by RACE_* - 1 */
 	COMM_ENTERPRIZE, COMM_MINSTREL, COMM_VPROBE, COMM_STARPORT, COMM_STARPORT, COMM_POLICE
 };
 
-struct cdesc enc_desc = { 0, 8, 0x70, 0x86, 1 };	/* D:5468, initialised: 30 bytes together with the 18 that follow */
+struct cdesc enc_desc = { 0, COMM_VELOXI, 112, 134, 1 };	/* D:5468, initialised (comm_init_encounter fills it for each
+								   conversation): 30 bytes together with the 18 that follow */
 BYTE enc_desc_pad[18] = { 0 };
 
 WORD enc_race_comm_id(race)
@@ -904,7 +905,7 @@ VOID comm_finish()
 	BYTE u;
 
 	t = gsdata[enc_get_race() + GS_ATTITUDE];
-	if (t & 0x80)
+	if (t & 0x80)			/* the saved offset is a signed byte */
 		t -= 0x100;
 	u = max(0, comm_alien->cr_attitude + t);
 	u = min(100, u);

@@ -286,6 +286,9 @@ WORD a;
 	return sin_deg(a);
 }
 
+#define SIN_ONE		512		/* sintab: sine * SIN_ONE */
+#define PA_QUARTER	512		/* pseudo_angle: a quarter turn; a whole turn is 0 .. 4 * PA_QUARTER */
+
 LONG pseudo_angle(y0, x0, y1, x1)
 WORD y0, x0, y1, x1;
 {
@@ -297,11 +300,11 @@ WORD y0, x0, y1, x1;
 	if (!dx && !dy)
 		r = 0;
 	else
-		r = (dy << 9) / (abs(dy) + abs(dx));
+		r = (dy << 9) / (abs(dy) + abs(dx));	/* dy * PA_QUARTER / (|dy| + |dx|) */
 	if (dx < 0)
-		r = 0x400 - r;
+		r = 2 * PA_QUARTER - r;
 	else if (dy < 0)
-		r += 0x800;
+		r += 4 * PA_QUARTER;
 	return r;
 }
 
@@ -428,11 +431,11 @@ LONG dist;
 	land_rot_hy = cos_deg(yaw);
 	land_rot_vz = sin_deg(pitch);
 	land_rot_dz = -cos_deg(pitch);
-	land_rot_vx = land_rot_hy * land_rot_dz / 512;
-	land_rot_dx = -(land_rot_hy * land_rot_vz) / 512;
-	land_rot_vy = -(land_rot_hx * land_rot_dz) / 512;
-	land_rot_dy = land_rot_hx * land_rot_vz / 512;
-	land_eye_dist = dist << 9;
+	land_rot_vx = land_rot_hy * land_rot_dz / SIN_ONE;
+	land_rot_dx = -(land_rot_hy * land_rot_vz) / SIN_ONE;
+	land_rot_vy = -(land_rot_hx * land_rot_dz) / SIN_ONE;
+	land_rot_dy = land_rot_hx * land_rot_vz / SIN_ONE;
+	land_eye_dist = dist << 9;	/* dist * SIN_ONE */
 }
 
 VOID land_project(x, y, z, py, px)

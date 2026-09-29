@@ -344,12 +344,12 @@ VOID warpfx()
 	LONG end;
 	WORD col;
 
-	col = in_nebula ? 5 : 0;
+	col = in_nebula ? CLR_LTGREEN : CLR_BLACK;
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	setshow(0);
 	mainview_clip();
-	f = rand(0x218) + 0x430;
-	end = timrd() + 0x168;
+	f = rand(536) + 1072;
+	end = timrd() + 360;		/* 4.8 s */
 	while (timrd() <= end) {
 		sndfrq(0, (WORD) f, 0x7f);
 		f = f * 63 >> 6;

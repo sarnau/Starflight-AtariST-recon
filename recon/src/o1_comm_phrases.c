@@ -55,7 +55,7 @@ BYTE **ppool;
 		BYTE name[13];
 		BYTE hastr;
 		UBYTE nlists;
-		BYTE b15;
+		BYTE unused;	/* the 16th byte: read, never used */
 	} hdr;
 	struct commrec *rec;
 	BYTE *s;

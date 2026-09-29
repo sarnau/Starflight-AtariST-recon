@@ -234,7 +234,7 @@ BYTE mode;
 	cargo_dlgmode = 0;
 	scrcopy();
 	setshow(0);
-	txtfgbg(0, 1);
+	txtfgbg(CLR_BLACK, CLR_WHITE);
 	fillrec(AT_FAR(-14), AT(4), AT_FAR(-13), AT_FAR(-4), CLR_GREY);
 	cargo_ui_set_mode(mode);
 	cargo_ui_redraw();
@@ -249,7 +249,7 @@ BYTE mode;
 	cargo_ui_layout_transfer();
 	cargo_ui_layout_columns();
 	cargo_dlgmode = -1;
-	txtfgbg(0, 1);
+	txtfgbg(CLR_BLACK, CLR_WHITE);
 	if (mode == CARGO_SHIP) {
 		if (gs_sub == BM_ENCOUNTER && debristo())
 			cargo_ui_set_mode(CA_DEBRIS);

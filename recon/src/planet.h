@@ -25,9 +25,9 @@ struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:
 struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the current one */
 	UBYTE pl_kind;		/* +00 mass kind: 0 small, 1 medium, 2 large, 3 huge, 4 gas giant; 5 the Crystal Planet, 6 Earth (templates);
 				   index of the mass range tables kind_mass_min / kind_mass_max */
-	UBYTE pl_class;		/* +01 planet class 0..5: the surface type (0 smooth, 1 none, 2 oceans, 3 plains and snow, 4 volcanic,
-				   5 sand; the scan's names: crystalline, gas, liquid, frozen, molten, rock); selects the atmosphere /
-				   hydrosphere rules of the generator */
+	UBYTE pl_class;		/* +01 planet class, CLASS_*: the surface type (crystal: smooth, gas: no surface, liquid: oceans,
+				   frozen: plains and snow, molten: volcanic, rock: sand); selects the atmosphere / hydrosphere rules
+				   of the generator */
 	WORD pl_mass;		/* +02 surface gravity x 100, also the mass (the scan: x 6 = 10^19 tons); random in the range of pl_kind;
 				   / 70 gives the atmospheric density, / 15 and / 100 the creatures' size and flight */
 	WORD pl_seed;		/* +04 seed of the private random sequence (the star's x and the orbit) */

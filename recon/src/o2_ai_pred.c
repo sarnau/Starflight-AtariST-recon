@@ -297,10 +297,10 @@ BYTE creature_obj_wandering()
 
 VOID creature_calm()
 {
-	curobj->ao_aggression = max(0, curobj->ao_aggression - (rand(0x1f) + 1));
+	curobj->ao_aggression = max(0, curobj->ao_aggression - (rand(31) + 1));
 }
 
 VOID creature_provoke()
 {
-	curobj->ao_aggression = min(100, rand(0x15) + cursp->sp_aggression + 1);
+	curobj->ao_aggression = min(100, rand(21) + cursp->sp_aggression + 1);
 }

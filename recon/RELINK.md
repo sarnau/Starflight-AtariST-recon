@@ -1179,6 +1179,19 @@ program had them any more; where the dropped entry carried the block's `Ghidra:`
 Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**Colours, minerals, weather classes and decimal amounts (done).** The 16 `txtfgbg(fg, bg)` calls (cargo_ui.c,
+cargo_screen.c, o1_ship.c, which now includes colours.h) and `warpfx`'s background (o1_dock.c) use `CLR_*`.
+`trade_sync_depot_stock` names its six minerals (`item = MIN_ALUMINUM - 1` ... `MIN_TITANIUM - 1`), and
+`minerals_random_kind` draws `rand2(MIN_ZINC) + 1` until it is not `MIN_ENDURIUM`. `weather_pick_type`'s cases are
+`SURF_CALM(CLASS_*)` / `SURF_STORM(CLASS_*)`, the class times two plus the storm bit. Coordinates, sizes and amounts that
+were hex are decimal or named: `mapbuild`'s corners `elevmap[23 * MAP_W]`, `[12 * MAP_W]`, `[13 * MAP_W]`, the map size
+`MAP_H * MAP_W` and `fractal(0, 0, MAP_H, MAP_W + 1, ...)`, the elevation range `lrange(63, 240)`, `galcoords`' made-up
+coordinates `rand(251), rand(221)`, the random amounts of the creature AI, the creature generator and the mineral
+deposits, and `warpfx`'s pitch and length. `combat_player_fire`'s reasons are `FIRE_DONE` .. `FIRE_NO_FUEL`,
+`cargo_ui_draw_row`'s place `RP_FIRST` / `RP_LAST` / `RP_HERE`, and the phrase file's unused 16th header byte is
+`unused`. The `pl_class` comment now describes the classes by their `CLASS_*` names. Checks: all 204 modules' assembly
+identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

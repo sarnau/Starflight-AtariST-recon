@@ -165,12 +165,12 @@ VOID creature_wander_step()
 
 VOID creature_hp_decrease()
 {
-	curobj->ao_hp = max(0, curobj->ao_hp - (rand(0x1f) + 10));
+	curobj->ao_hp = max(0, curobj->ao_hp - (rand(31) + 10));
 }
 
 VOID creature_stamina_decrease()
 {
-	curobj->ao_stamina -= rand(0x15) + 10;
+	curobj->ao_stamina -= rand(21) + 10;
 }
 
 VOID creature_stamina_regen()

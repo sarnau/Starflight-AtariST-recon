@@ -118,7 +118,7 @@ struct species *sp;
 {
 	UBYTE n;
 
-	n = rand(0x55) + sp->sp_size * 18 + (sp->sp_aggression >> 1);
+	n = rand(85) + sp->sp_size * 18 + (sp->sp_aggression >> 1);
 	return n / 3;
 }
 

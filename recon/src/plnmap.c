@@ -23,7 +23,7 @@ UBYTE setcell();
 BYTE earthchk(fh)
 WORD fh;
 {
-	return Fread(fh, elevmap, 0x480) == 0x480;
+	return Fread(fh, elevmap, MAP_H * MAP_W) == MAP_H * MAP_W;
 }
 
 VOID mapbuild(seed)
@@ -32,15 +32,15 @@ WORD seed;
 	WORD c0, c1, c2, c3, mid;
 
 	lsrand(seed);
-	memset(elevmap, 0x480, 0);
+	memset(elevmap, MAP_H * MAP_W, 0);
 	if (seed) {
-		c0 = elevmap[0] = lrange(0x3f, 0xf0);
+		c0 = elevmap[0] = lrange(63, 240);
 		c1 = c0;
-		c2 = elevmap[0x450] = lrange(0x3f, 0xf0);
+		c2 = elevmap[23 * MAP_W] = lrange(63, 240);
 		c3 = c2;
-		mid = midcell(&elevmap[0x240], c0, c2, 0);
-		setcell(&elevmap[0x270], lrange(-8, 8) + mid);
-		fractal(0, 0, 0x18, 0x31, c0, c1, c2, c3, 0);
+		mid = midcell(&elevmap[12 * MAP_W], c0, c2, 0);
+		setcell(&elevmap[13 * MAP_W], lrange(-8, 8) + mid);
+		fractal(0, 0, MAP_H, MAP_W + 1, c0, c1, c2, c3, 0);
 	} else
 		fileproc('B', "earth.dat", FA_READ, earthchk);
 	select_palette();

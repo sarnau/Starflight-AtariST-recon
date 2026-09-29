@@ -945,13 +945,20 @@ BYTE combat_aim_error()
 	return e;
 }
 
+/* combat_player_fire's reason for not firing */
+#define FIRE_DONE	(-1)		/* fired, or nothing to report */
+#define FIRE_NO_WEAPON	0		/* "Weapon not available." */
+#define FIRE_NO_TARGET	1
+#define FIRE_NOT_ARMED	2
+#define FIRE_NO_FUEL	3		/* no Endurium in the hold */
+
 VOID combat_player_fire()
 {
 	WORD r;
 	BYTE mis, las;
 	WORD tx, ty;
 
-	r = -1;
+	r = FIRE_DONE;
 	mis = gs_missile && !miss_off;
 	las = laser_class && !laser_off;
 	cargo_select(INV_HOLD);
@@ -973,24 +980,24 @@ VOID combat_player_fire()
 				} else if (las)
 					combat_fire_laser();
 				else
-					r = 0;
+					r = FIRE_NO_WEAPON;
 			} else
-				r = 1;
+				r = FIRE_NO_TARGET;
 		} else
-			r = 2;
+			r = FIRE_NOT_ARMED;
 	} else
-		r = 3;
+		r = FIRE_NO_FUEL;
 	switch (r) {
-	case 0:
+	case FIRE_NO_WEAPON:
 		tw_printf("Weapon not available.\n");
 		break;
-	case 1:
+	case FIRE_NO_TARGET:
 		tw_printf("No target present.\n");
 		break;
-	case 2:
+	case FIRE_NOT_ARMED:
 		tw_printf("Weapons not armed.\n");
 		break;
-	case 3:
+	case FIRE_NO_FUEL:
 		tw_printf("Out of fuel!\n");
 		break;
 	default:

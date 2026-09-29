@@ -13,6 +13,7 @@
 #include "snd.h"
 #include "sys.h"
 #include "coords.h"
+#include "colours.h"
 #include "tiles.h"
 #include "items.h"
 
@@ -255,10 +256,10 @@ VOID ship_repair_screen()
 	setshow(0);
 	bridge_set_panel_kind(PANEL_ENGINEER);
 	Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
-	txtfgbg(7, 1);
+	txtfgbg(CLR_DKBLUE, CLR_WHITE);
 	txtpos(AT(4), AT_MID(24));
 	txtprnt("REPAIR");
-	txtfgbg(0, 1);
+	txtfgbg(CLR_BLACK, CLR_WHITE);
 	for (i = 0; i <= COMP_LASER; i++) {
 		if (ui_get_list_sel() == i)
 			col = -1;
@@ -274,7 +275,7 @@ VOID ship_repair_screen()
 			col = 2;
 		fillrec(i * 4 + AT(9), AT_MID(45), i * 4 + AT(11), eff * 2 / 7 + AT_MID(45), col);
 	}
-	txtfgbg(0, 6);
+	txtfgbg(CLR_BLACK, CLR_BLUE);
 	scrflip();
 	setshow(-1);
 }
@@ -365,7 +366,7 @@ VOID ship_repair_begin()
 		tw_printf("Beginning repairs on %s\n", ship_component_name(comp));
 		tw_printf("Estimated Repair Time: %d hours\n", hours);
 	}
-	txtfgbg(0, 6);
+	txtfgbg(CLR_BLACK, CLR_BLUE);
 }
 
 BYTE ship_repair_use_material()
@@ -453,10 +454,10 @@ VOID ship_heal_screen()
 	scrcopy();
 	setshow(0);
 	Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);
-	txtfgbg(7, 1);
+	txtfgbg(CLR_DKBLUE, CLR_WHITE);
 	txtpos(AT(6), AT_MID(24));
 	txtprnt("HEAL");
-	txtfgbg(0, 1);
+	txtfgbg(CLR_BLACK, CLR_WHITE);
 	for (i = 0; i <= POST_DOCTOR; i++) {
 		if (gsdata[POST_CREW(i) + CREW_VITALITY]) {
 			if (ui_get_list_sel() - 1 == i)
@@ -482,7 +483,7 @@ VOID ship_heal_screen()
 			fillrec(i * 4 + AT(13), AT_MID(45), i * 4 + AT(15), eff * 2 / 7 + AT_MID(45), col);
 		}
 	}
-	txtfgbg(0, 6);
+	txtfgbg(CLR_BLACK, CLR_BLUE);
 	scrflip();
 	setshow(-1);
 }
@@ -515,7 +516,7 @@ VOID ship_heal_begin()
 		tw_printf("Beginning treatment of %s\n", name);
 		heal_target = who + 1;
 	}
-	txtfgbg(0, 6);
+	txtfgbg(CLR_BLACK, CLR_BLUE);
 }
 
 VOID ship_heal_tick()

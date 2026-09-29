@@ -209,7 +209,7 @@ BYTE *buf;
  * Original: STARFLT.AGO hunk 0, C:0x3EA2..0x420A (the strings of the format table follow the function).
  *
  *   C:03EA2  cargo_ui_draw_row   cargo_ui_draw_row(plain, place, kind): colours (inverse unless plain), optional text position
- *                                (place 0: first row, 1: row cargo_lastrow), then by the kind of the pane's row:
+ *                                (place RP_FIRST: first row, RP_LAST: row cargo_lastrow), then by the kind of the pane's row:
  *                                2 item row: name, volume "%4d.%1d" and value (artifacts not yet analysed show "?????"; minerals
  *                                other than 6 and artifacts are worth half outside the starport depot), 1 type heading,
  *                                0 inventory heading, 3 "[End of Inventory]".  Two leading blanks in the screen modes >= 3, one otherwise.
@@ -226,6 +226,11 @@ BYTE cargo_invtab[][2] = {
 	{ 4, 3 }
 };
 
+/* cargo_ui_draw_row's place: where the row is drawn */
+#define RP_FIRST	0		/* the pane's first row */
+#define RP_LAST		1		/* row cargo_lastrow */
+#define RP_HERE		2		/* at the text position already set */
+
 VOID cargo_ui_draw_row(plain, place, pane)
 BYTE plain, place, pane;
 {
@@ -233,14 +238,14 @@ BYTE plain, place, pane;
 	UWORD value;
 
 	if (!plain)
-		txtfgbg(1, 0);
+		txtfgbg(CLR_WHITE, CLR_BLACK);
 	else
-		txtfgbg(0, 1);
+		txtfgbg(CLR_BLACK, CLR_WHITE);
 	switch (place) {
-	case 0:
+	case RP_FIRST:
 		txtpos(cargo_top, cargo_left);
 		break;
-	case 1:
+	case RP_LAST:
 		txtpos(cargo_lastrow * 4 + cargo_top, cargo_left);
 		break;
 	}
@@ -293,7 +298,7 @@ BYTE plain, place, pane;
 		txtprnt("%36s", "[End of Inventory]");
 		break;
 	}
-	txtfgbg(0, 1);
+	txtfgbg(CLR_BLACK, CLR_WHITE);
 }
 
 /*
@@ -321,7 +326,7 @@ VOID cargo_ui_unhilite()
 		return;
 	cargo_set_cursor(cargo_pcur[2]);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
-	cargo_ui_draw_row(1, 2, 2);
+	cargo_ui_draw_row(1, RP_HERE, 2);
 	cargo_pcur[2] = cargo_pcur[0];
 	cargo_set_cursor(cargo_pcur[0]);
 	cargo_panelist[2] = cargo_panelist[0];
@@ -332,7 +337,7 @@ VOID cargo_ui_draw_cur_row_hilite()
 {
 	cargo_set_cursor(cargo_pcur[2]);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
-	cargo_ui_draw_row(0, 2, 2);
+	cargo_ui_draw_row(0, RP_HERE, 2);
 }
 
 VOID cargo_ui_toggle_list(pane)
@@ -469,7 +474,7 @@ BYTE pane;
 {
 	cargo_ui_select_pane(pane);
 	if (dir == HALVES(-4) && !pane)
-		cargo_ui_draw_row(1, 0, 0);
+		cargo_ui_draw_row(1, RP_FIRST, 0);
 	if (!pane)
 		scrlrec(cargo_top, cargo_left, cargo_ybot, cargo_right, dir, 0, CLR_WHITE);
 	if (dir == HALVES(4))
@@ -488,22 +493,22 @@ VOID trade_sync_depot_stock()
 	for (i = 0; i <= 5; i++) {
 		switch (i) {
 		case 0:
-			item = 0;
+			item = MIN_ALUMINUM - 1;
 			break;
 		case 1:
-			item = 3;
+			item = MIN_COBALT - 1;
 			break;
 		case 2:
-			item = 5;
+			item = MIN_ENDURIUM - 1;
 			break;
 		case 3:
-			item = 11;
+			item = MIN_MOLYBDENUM - 1;
 			break;
 		case 4:
-			item = 15;
+			item = MIN_PROMETHIUM - 1;
 			break;
 		case 5:
-			item = 19;
+			item = MIN_TITANIUM - 1;
 			break;
 		}
 		cargo_select(INV_HOLD);
@@ -626,7 +631,7 @@ VOID cargo_ui_redraw()
 		cargo_nrows++;
 	}
 	fillrec(cargo_top, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
-	txtfgbg(6, 1);
+	txtfgbg(CLR_BLUE, CLR_WHITE);
 	if (!cargo_dlgmode) {
 		txtpos(cargo_top - 8, cargo_left);
 		txtprnt("                                Unit");
@@ -656,13 +661,13 @@ VOID cargo_ui_redraw()
 	cargo_panelist[0] = cargo_panelist[1];
 	cargo_panelist[2] = cargo_panelist[1];
 	cargo_pcur[2] = cargo_pcur[0];
-	txtfgbg(1, 0);
-	cargo_ui_draw_row(0, 0, 1);
-	txtfgbg(0, 1);
+	txtfgbg(CLR_WHITE, CLR_BLACK);
+	cargo_ui_draw_row(0, RP_FIRST, 1);
+	txtfgbg(CLR_BLACK, CLR_WHITE);
 	for (i = 2; i <= cargo_rows && i <= cargo_nrows; i++) {
 		cargo_ui_next_item(1);
 		txtpos(i * 4 + cargo_top - 4, cargo_left);
-		cargo_ui_draw_row(1, 2, 1);
+		cargo_ui_draw_row(1, RP_HERE, 1);
 	}
 	cargo_lastrow = i - 2;
 	if (i > cargo_nrows)
@@ -783,11 +788,11 @@ BYTE dbl;
 	cargo_pcur[2] = cargo_pcur[0];
 	cargo_set_cursor(cargo_pcur[0]);
 	cargo_rowkind[2] = cargo_rowkind[0];
-	cargo_ui_draw_row(1, 0, 2);
+	cargo_ui_draw_row(1, RP_FIRST, 2);
 	for (mx = 1; mx <= cargo_hilrow; mx++)
 		cargo_ui_next_item(2);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
-	cargo_ui_draw_row(0, 2, 2);
+	cargo_ui_draw_row(0, RP_HERE, 2);
 	if (!cargo_dlgmode) {
 		if (cargo_rowkind[2] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
@@ -875,7 +880,7 @@ VOID cargo_ui_read_item()
 		DLItem(CGI_SCAN, DS_DISABLED);
 	dlgdraw(-1);
 	txtpos(cargo_top, cargo_left);
-	cargo_ui_draw_row(1, 2, 2);
+	cargo_ui_draw_row(1, RP_HERE, 2);
 	switch (cargo_cur_type()) {
 	case OBJ_ARTIFACT:
 	case OBJ_MESSAGE:
@@ -1000,7 +1005,7 @@ BYTE inpanel, ask_all;
 	if (inpanel) {
 		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 		txtpos(cargo_top, cargo_left);
-		cargo_ui_draw_row(1, 2, 2);
+		cargo_ui_draw_row(1, RP_HERE, 2);
 		msgopen(cargo_top + 8, 3);
 		msgcolr(-2);
 		y = cargo_top + 8;

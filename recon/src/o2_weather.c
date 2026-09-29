@@ -124,21 +124,25 @@ VOID weather_set_efficiency()
 		wefficiency = 100;
 }
 
+/* weather_pick_type's argument: the planet class and whether a storm is due */
+#define SURF_CALM(cls)	((cls) << 1)
+#define SURF_STORM(cls)	(((cls) << 1) + 1)
+
 WORD weather_pick_type(surf_storm)
 BYTE surf_storm;
 {
 	BYTE roll;
 
 	switch (surf_storm) {
-	case 0:
+	case SURF_CALM(CLASS_CRYSTAL):
 		return WT_CLEAR;
-	case 1:
+	case SURF_STORM(CLASS_CRYSTAL):
 		return WT_WIND;
-	case 2:
+	case SURF_CALM(CLASS_GAS):
 		return WT_NONE;
-	case 3:
+	case SURF_STORM(CLASS_GAS):
 		return WT_NONE;
-	case 4:
+	case SURF_CALM(CLASS_LIQUID):
 		roll = rand(4);
 		switch (roll) {
 		case 0:
@@ -150,7 +154,7 @@ BYTE surf_storm;
 		case 3:
 			return WT_MIST;
 		}
-	case 5:
+	case SURF_STORM(CLASS_LIQUID):
 		roll = rand(5);
 		switch (roll) {
 		case 0:
@@ -164,9 +168,9 @@ BYTE surf_storm;
 		case 4:
 			return WT_RAIN;
 		}
-	case 6:
+	case SURF_CALM(CLASS_FROZEN):
 		return rand(5) + WT_HAZY;
-	case 7:
+	case SURF_STORM(CLASS_FROZEN):
 		roll = rand(5);
 		switch (roll) {
 		case 0:
@@ -180,13 +184,13 @@ BYTE surf_storm;
 		case 4:
 			return WT_HEAVY_SNOW;
 		}
-	case 8:
+	case SURF_CALM(CLASS_MOLTEN):
 		return WT_HAZY;
-	case 9:
+	case SURF_STORM(CLASS_MOLTEN):
 		return rand(3) + WT_ELECTRICAL;
-	case 10:
+	case SURF_CALM(CLASS_ROCK):
 		return rand(2) + WT_HAZY;
-	case 11:
+	case SURF_STORM(CLASS_ROCK):
 		roll = rand(3);
 		switch (roll) {
 		case 0:

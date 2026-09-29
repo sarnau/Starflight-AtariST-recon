@@ -44,10 +44,10 @@ WORD minerals_random_kind()
 
 	if (curplanet->pl_comp0 != MIN_ENDURIUM) {
 		do
-			k = rand2(0x16) + 1;
-		while (k == 6);
+			k = rand2(MIN_ZINC) + 1;	/* any mineral but Endurium */
+		while (k == MIN_ENDURIUM);
 	} else
-		k = 6;
+		k = MIN_ENDURIUM;
 	return k;
 }
 
@@ -75,7 +75,7 @@ WORD kind, x, y, acre;
 	o->ao_kind = kind;
 	o->ao_x = x;
 	o->ao_y = y;
-	o->ao_amount = rand2(0x5a) + 10;
+	o->ao_amount = rand2(90) + 10;
 	ndeposits++;
 }
 
@@ -233,7 +233,7 @@ BYTE planet_roll_chance(p)
 WORD p;
 {
 	if (p)
-		return (rand2(0x100) <= p);
+		return (rand2(256) <= p);
 	return 0;
 }
 

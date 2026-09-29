@@ -5,7 +5,7 @@
  * function); it sits between mouse.c's moudef and the keyboard functions.  The boundary against mouse.c is a guess: the
  * function makes no calls, so nothing in the bytes ties it to either neighbour.
  *
- *   C:182EE  moubutn   1 if the left button is down, 2 if the right one is, else 0   (Ghidra: ui_mouse_button_held)
+ *   C:182EE  moubutn   1 if the left button is down, 2 if the right one is, else 0
  *
  * The flags are mouse.c's gmlup/gmrup: -1 while the button is up, 0 while it is held.
  */

@@ -10,7 +10,7 @@
  *   O1:9480  cm_use         count one more use
  *   O1:9568  cm_pick_used   pick the least used alternative (wrapping round the list)
  *   O1:96CA  cm_prep        subject bits, may force subject 5
- *   O1:976E  cm_pick_phrase pick the phrase for cm_subject; fatal "no phrases for subject"        (comm_pick_phrase)
+ *   O1:976E  cm_pick_phrase pick the phrase for cm_subject; fatal "no phrases for subject"
  */
 #include "sf.h"
 #include "comm.h"

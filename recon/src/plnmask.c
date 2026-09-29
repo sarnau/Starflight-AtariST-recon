@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x19138..0x1918C.
  *
- *   C:19138  plnmask   mask/xor pair reducing a pattern to (pattern & *mask) ^ *xorv     (Ghidra: gfx_plnmask)
+ *   C:19138  plnmask   mask/xor pair reducing a pattern to (pattern & *mask) ^ *xorv
  *
  * colors holds two colours, foreground in the low nibble and background in the high; plane is 1, 2, 4 or 8.
  * Identical to Omega's source.

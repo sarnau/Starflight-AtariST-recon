@@ -9,10 +9,10 @@
  * emits N nuls.  `width` (default 1) is the repeat count, `num` (default 0) the digits typed.  A caller may pass a parse table:
  * fmtchr finds the format letter in it and the matching pointer after it is called instead.
  *
- *   C:1B820  fmtchr    1-based index of ch in s, or 0                 (Ghidra: lib_fmtchr)
- *   C:1B854  putnum    value.w in a base, recursing per digit          (lib_putnum)
+ *   C:1B820  fmtchr    1-based index of ch in s, or 0
+ *   C:1B854  putnum    value.w in a base, recursing per digit
  *   C:1B8E8  putlnum   the same for an unsigned long                   (lib_putlnum; uses .uldiv / .ulrem)
- *   C:1B97E  doprnt    the formatter                                   (lib_doprnt)
+ *   C:1B97E  doprnt    the formatter
  */
 #include "sf.h"
 #include "sys.h"

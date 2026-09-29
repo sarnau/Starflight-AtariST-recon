@@ -14,12 +14,12 @@
  * functions from sndterm on (there sndinit sits in prntat.c and grpinit/grpterm follow; Starflight's grpinit/grpterm
  * come after the song sequencer, see tlib.c).  Same MicroMagic ST toolkit.
  *
- *   C:12642  sndinit   hardware init, clear the 5 voice slots, no current song, sound on, no idle hook   (Ghidra: snd_init)
- *   C:1267A  sndterm   stop every sound and switch the chip off                          (snd_term)
- *   C:12688  sndstop   song = -1, clear the 5 slots, mute everything                     (snd_stop)
- *   C:126B6  sndbusy   number of slots in use                                            (snd_busy)
- *   C:126EA  sndclik   sound on/off flag; off mutes, on with more than one voice busy turns the key click off  (snd_set_enable)
- *   C:12710  idle_tick run the idle hook with the 200 Hz count                           (lib_idle_tick)
+ *   C:12642  sndinit   hardware init, clear the 5 voice slots, no current song, sound on, no idle hook
+ *   C:1267A  sndterm   stop every sound and switch the chip off
+ *   C:12688  sndstop   song = -1, clear the 5 slots, mute everything
+ *   C:126B6  sndbusy   number of slots in use
+ *   C:126EA  sndclik   sound on/off flag; off mutes, on with more than one voice busy turns the key click off
+ *   C:12710  idle_tick run the idle hook with the 200 Hz count
  *   C:12722  idletim   call the hook at C3D0 (the song sequencer step) if one is installed (lib_idletim)
  *
  * Data (defined in the sequencer module): sndslot[5] (struct slot in snd.h; when != 0: busy), cursong (D:C3CC),
@@ -96,15 +96,15 @@ LONG now;
  *
  * Original: STARFLT.AGO hunk 0, C:0x1273C..0x12CC6 (1418 bytes, eight functions, inline strings).
  *
- *   C:1273C  tempo2rate  tempo*105/(2*tim60s): song tempo (bpm * 128) -> note-length units per 200 Hz tick   (Ghidra: snd_tempo_to_ticks)
+ *   C:1273C  tempo2rate  tempo*105/(2*tim60s): song tempo (bpm * 128) -> note-length units per 200 Hz tick
  *   C:1275E  notelen     length of a note code in note-length units (whole note 0x6900): 0x6900>>(c&7), dotted *3/2 (bit 3),
- *                       tuplet *2/3, *4/5, *6/7 (bits 4-5)                              (snd_note_ticks)
+ *                       tuplet *2/3, *4/5, *6/7 (bits 4-5)
  *   C:127B2  mlibread    fileproc callback: read 10-byte header, offset table, all song data (snd_mlib_read_cb)
- *   C:12876  MLoad       MLoad(disk, name): load name.slb, install sndstep as idle hook         (snd_mload)
- *   C:128C0  play_song   switch to song n (stop the old one) and start it if nothing plays       (snd_play_song)
- *   C:128F4  setup_song  fill the voice slots for song n, first event due at time `when`         (snd_setup_song)
- *   C:129FA  start_song  range check ("Song out of range (%d/%d)"), stop, setup                 (snd_start_song)
- *   C:12A64  sndstep     sequencer step, called through idletim with the 200 Hz count           (snd_idle_step)
+ *   C:12876  MLoad       MLoad(disk, name): load name.slb, install sndstep as idle hook
+ *   C:128C0  play_song   switch to song n (stop the old one) and start it if nothing plays
+ *   C:128F4  setup_song  fill the voice slots for song n, first event due at time `when`
+ *   C:129FA  start_song  range check ("Song out of range (%d/%d)"), stop, setup
+ *   C:12A64  sndstep     sequencer step, called through idletim with the 200 Hz count
  *
  * The song library (STARFLT.SLB): 10-byte header (byte 8 = number of songs), (n+1) word offsets, the song data.  A song is
  * { WORD tempo (bpm * 128); BYTE vol; UBYTE nvoice; WORD voiceoff[5]; } (14 bytes) followed by the voices' event streams, two bytes per event

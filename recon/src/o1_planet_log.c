@@ -11,8 +11,6 @@
  *   O1:16F0  planet_log_pay           pay the reward or fine (GS_CREDITS, bank entry TRT_OPERATIONS) for a new log entry
  *   O1:1802  planet_log_colonization    "Recommend this planet for colonization?" ... "Name of this Planet: "
  *   O1:18EC  planet_rate_colonization   suitability flag bits and score from the planet record
- * Ghidra names: planet_global_index, planet_is_logged, planet_log_find_free, planet_fn_16f0_o1, planet_log_colonization,
- * planet_rate_colonization.
  */
 #include "sf.h"
 #include "planet.h"

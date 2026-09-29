@@ -5,7 +5,7 @@
  *
  *   C:19CB0  bltbcpy   bltbcpy(image, high, wide, skip): copy wide bytes per row from image to the screen
  *                      at drwbyte(), stepping +1 on an even destination address and nplanes*2-1 on an odd one;
- *                      image advances by skip after each row, the destination by linewds*2      (Ghidra: gfx_bltbcpy)
+ *                      image advances by skip after each row, the destination by linewds*2
  */
 #include "sf.h"
 #include "gfx.h"

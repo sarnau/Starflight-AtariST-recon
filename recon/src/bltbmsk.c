@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x19D20..0x19DB4.
  *
  *   C:19D20  bltbmsk   bltbmsk(image, mask, high, wide, skip): *dest = (*dest & *mask++) | *image++ per byte,
- *                      stepping like bltbcpy; image and mask advance by skip after each row     (Ghidra: gfx_bltbmsk)
+ *                      stepping like bltbcpy; image and mask advance by skip after each row
  *
  * p and q (pointers beyond the two address registers) live in d4/d5.
  */

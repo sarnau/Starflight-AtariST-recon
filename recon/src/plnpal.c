@@ -4,13 +4,13 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xF544..0xF740 (508 bytes).
  *
- *   C:0F544  planet_generate     (Ghidra: planet_generate) create the planet record of an orbit slot: type >= 0x12 copies a fixed
+ *   C:0F544  planet_generate     create the planet record of an orbit slot: type >= 0x12 copies a fixed
  *                                12-byte template (src), other types are made from the star position, slot and the random sequence
- *   C:0F648  elev_color          (planet_elev_to_color)    terrain colour of an elevation byte: palette[(e-0x6a)/20 clamped 0..7]
- *   C:0F67E  elev_level          (planet_elev_to_level)    the level 0..7 alone
- *   C:0F6BE  level_color         (planet_level_color)      palette[level]
- *   C:0F6D6  select_palette      (planet_select_palette)   palrow = the 8-byte palette row of the current planet class (0 -> 6)
- *   C:0F706  palette_entry       (planet_palette_entry)    entry i of that row (table D:2A66, 6 rows of 8)
+ *   C:0F648  elev_color          terrain colour of an elevation byte: palette[(e-0x6a)/20 clamped 0..7]
+ *   C:0F67E  elev_level          the level 0..7 alone
+ *   C:0F6BE  level_color         palette[level]
+ *   C:0F6D6  select_palette      palrow = the 8-byte palette row of the current planet class (0 -> 6)
+ *   C:0F706  palette_entry       entry i of that row (table D:2A66, 6 rows of 8)
  */
 #include "sf.h"
 #include "planet.h"

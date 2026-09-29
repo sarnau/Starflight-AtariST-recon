@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x13994..0x13D62 (974 bytes, one function).  Same module as Omega's trender.c
  * (MicroMagic ST toolkit); Starflight's copy differs in the split-tile arm (see below).
  *
- *   C:13994  Trender  Trender(data, rows, width, y, x, type)                      (Ghidra: tlb_render)
+ *   C:13994  Trender  Trender(data, rows, width, y, x, type)
  *
  * It returns at once for a tile wholly outside the clip window, takes one plane for a type with bit 0x80 and numplan()
  * otherwise, then goes by the low nibble of the type:

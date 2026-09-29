@@ -5,9 +5,9 @@
  * grpwcb.c (MicroMagic ST toolkit).
  *
  *   C:14D70  grpwcb   fileproc write callback: copies slot wrslot out of FAR memory through a 512-byte buffer and
- *                     Fwrites it; 0 on a short write, else -1                          (Ghidra: mem_grp_write_cb)
+ *                     Fwrites it; 0 on a short write, else -1
  *   C:14E1A  grpwrit  check the group number (0..15) and that it is loaded, point wrslot at its slot and hand grpwcb to
- *                     fileproc in mode FA_RECREATE (open, then create afresh).  No caller in the game (dead).       (mem_grp_save)
+ *                     fileproc in mode FA_RECREATE (open, then create afresh).  No caller in the game (dead).
  *
  * wrslot is D:96FC (mem.c owns D:95B2..96FA).  The two strings repeat group_get_ptr's; Aztec does not pool literals.
  */

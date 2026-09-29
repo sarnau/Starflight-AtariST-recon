@@ -4,10 +4,10 @@
  *
  * Original: O02.OVL, O2:0x41D0..0x438C (444 bytes).
  *
- *   O2:41D0  gfx_draw_object_icon   ENTRY: Tdraw(y + dy, x, 2, icon + 0x20 if mode)            (Ghidra: gfx_draw_object_icon)
- *   O2:420A  tv_next_marker_icon    next blinking marker icon: which != 0: 0x16..0x1c step 6, else 0x1b..0x1d step 2  (tv_next_marker_icon)
+ *   O2:41D0  gfx_draw_object_icon   ENTRY: Tdraw(y + dy, x, 2, icon + 0x20 if mode)
+ *   O2:420A  tv_next_marker_icon    next blinking marker icon: which != 0: 0x16..0x1c step 6, else 0x1b..0x1d step 2
  *   O2:424A  tv_fire_weapon_beam    (stun, y, x): draw the beam from the TV to the target cell (laser: colours 3 / 2, stunner:
- *                                   4 / 5), with a sound; Bell when the cell is not on the screen   (tv_fire_weapon_beam)
+ *                                   4 / 5), with a sound; Bell when the cell is not on the screen
  */
 #include "sf.h"
 #include "gfx.h"

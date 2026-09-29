@@ -6,22 +6,22 @@
  * Starflight it is one module: dlgrun's call of dlgpoll is a `bsr.b' (same-file call, resolved by the assembler), and the
  * Omega-only dlgstart is missing.  Strings: "To many dialog items", "not in dialog in DLDialog", "DLItem index %d/%d invalid".
  *
- *   C:167B2  txtitem   65  item type 6: text label, prntat(y, x, colour, text, h)                    (Ghidra: dlg_type_label)
- *   C:16842  kbditem  110  item type 7: passes key message 5 to its callback                         (dlg_type_key)
- *   C:168B0  dlginit   20  dlglive = dlgdrwn = 0; btntime = 0                                        (dlg_init)
- *   C:168C4  dlgterm    8  empty                                                                     (dlg_term)
- *   C:168CC  dlgnew    30  dlgbase = dlgitems; ndlg = 0; dlglive = -1; dlgdrwn = 0                   (dlg_new)
+ *   C:167B2  txtitem   65  item type 6: text label, prntat(y, x, colour, text, h)
+ *   C:16842  kbditem  110  item type 7: passes key message 5 to its callback
+ *   C:168B0  dlginit   20  dlglive = dlgdrwn = 0; btntime = 0
+ *   C:168C4  dlgterm    8  empty
+ *   C:168CC  dlgnew    30  dlgbase = dlgitems; ndlg = 0; dlglive = -1; dlgdrwn = 0
  *   C:168EA  dlgadd   724  variadic builder of 32-byte items: tags 1..8 open an item of type dlgtype[tag-1], 16..22 set /
- *                          24..27,30 clear a flag bit, 32..42 store a field, 0 ends                  (dlg_add)
- *   C:16BBE  dlgdraw  112  initialize the items once, then draw those not yet drawn (or all)         (dlg_draw)
- *   C:16C2E  dlgrun   126  dialog loop: dlgpoll until an item is chosen, or idle() returns >= 0      (dlg_run)
+ *                          24..27,30 clear a flag bit, 32..42 store a field, 0 ends
+ *   C:16BBE  dlgdraw  112  initialize the items once, then draw those not yet drawn (or all)
+ *   C:16C2E  dlgrun   126  dialog loop: dlgpoll until an item is chosen, or idle() returns >= 0
  *   C:16CAC  dlgpoll  522  one pass: draw, hit-test the mouse (msg 2), on a click press (3) and run (4); pointer tile;
- *                          then offer a key (msg 5), highlight, draw, run(-1), unhighlight           (dlg_poll)
- *   C:16EB6  dlghit   172  hit-test only, set the pointer tile (the Bridge, the dock, the terrain vehicle)                         (dlg_hit)
- *   C:16F62  dlgend    32  message 6 to every item; dlglive = 0                                      (dlg_end)
- *   C:16F82  DLItem   128  message to one item, range-checked                                        (dlg_item)
- *   C:17002  dlgeach   78  message to items first..last                                              (dlg_each)
- *   C:17050  DLGet    122  read flag bit (tags 16..22) or di_w (36) of an item                       (dlg_get)
+ *                          then offer a key (msg 5), highlight, draw, run(-1), unhighlight
+ *   C:16EB6  dlghit   172  hit-test only, set the pointer tile (the Bridge, the dock, the terrain vehicle)
+ *   C:16F62  dlgend    32  message 6 to every item; dlglive = 0
+ *   C:16F82  DLItem   128  message to one item, range-checked
+ *   C:17002  dlgeach   78  message to items first..last
+ *   C:17050  DLGet    122  read flag bit (tags 16..22) or di_w (36) of an item
  *
  * Data (defined in dlgbtn.c): dlgitems[24] (D:9706), ndlg (D:9A06), dlglive (9A08), dlgdrwn (9A09), btntime (9A0A); dlgbase
  * (D:D044) is a pointer defined elsewhere, dlgtype[] is dlgproc.c's.

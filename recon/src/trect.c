@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x14364..0x14470 (268 bytes, one function).  Same module as Omega's trect.c
  * (MicroMagic ST toolkit).
  *
- *   C:14364  Trect   Trect(y, x, group, tile, &y1, &x1, &y2, &x2): the rectangle Tdraw would paint (Ghidra: tlb_rect)
+ *   C:14364  Trect   Trect(y, x, group, tile, &y1, &x1, &y2, &x2): the rectangle Tdraw would paint
  *
  * Copies the header out through Tlocate, scales the logical corner, moves back by the hotspot (offset 2 = row, offset 4 =
  * column; for a composite tile, (type & TT_COMPMASK) == TT_COMPOSITE, only the low byte of the row word), adds height and

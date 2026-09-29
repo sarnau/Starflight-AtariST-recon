@@ -4,12 +4,11 @@
  *
  * Original: O02.OVL, O2:0x2FEA..0x3518 (1326 bytes).
  *
- *   O2:2FEA  creature_shape_to_index         body shape word (" amorphous" ... " bilateral") -> 1..5; Error "bad shape"   (Ghidra: creature_shape_to_index)
+ *   O2:2FEA  creature_shape_to_index         body shape word (" amorphous" ... " bilateral") -> 1..5; Error "bad shape"
  *   O2:30B4  creature_resemblance_to_index   resemblance word (" tree-like" ... " anemone-like") -> 7..27; Error "Bad Resem" (creature_resemblance_to_index)
  *   O2:33A6  creature_species_kind_index     species -> kind index: 14 for bilateral + niche test, else the shape / resemblance index
- *                                            (creature_species_kind_index)
  *   O2:342C  creature_specimen_mass          mass of a specimen from niche, intelligence, size, gravity of the star system,
- *                                            reduced for a special place / flagA / dead ones      (creature_specimen_mass)
+ *                                            reduced for a special place / flagA / dead ones
  * kind_index calls niche_is_plant of the creature description module (o2_cg_body.c).
  */
 #include "sf.h"

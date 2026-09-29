@@ -297,7 +297,7 @@ extern VOID planet_add_object(), planet_del_object();
 /* o2_pln_pop.c */
 extern VOID planet_populate_box(), planet_reset_special_count();
 /* o2_pln_view.c */
-extern VOID planet_calc_neighbour_acres();
+extern VOID planet_calc_neighbour_boxes();
 /* o2_terrain.c */
 extern BYTE planet_cell_is_land(), planet_cell_out_of_view(), planet_pixel_to_map_cell();
 extern VOID planet_view_to_map(), planet_map_to_view(), gfx_fill_cell(), planet_draw_view_rect(), planet_set_scan_msg_flag(),

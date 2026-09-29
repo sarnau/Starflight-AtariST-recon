@@ -4,11 +4,10 @@
  * Original: STARFLT.AGO hunk 0, C:0x16246..0x167B2 (1388 bytes).  Omega counterpart: dlgradio.c (same source).
  *
  *   C:16246  dlgradio  490 bytes  radio button: frame style 16, hit test on its image (Trect) or label box, press selects it
- *                      through its group (message 4 to dlgradg)                   (Ghidra: dlg_type_radio)
+ *                      through its group (message 4 to dlgradg)
  *   C:16430  dlgchk    352 bytes  check box: frame style 21; toggles flag bit 4 and mirrors it into *di_var; 18 sets, 26 clears
- *                                                                                 (dlg_type_check)
  *   C:16590  dlgarea   546 bytes  click area: hit test over di_h by di_w; with DF_ALT the press tracks the mouse and the
- *                      di_call gets messages -2 (hit), -3 (mark) and -4 (run)     (dlg_type_area)
+ *                      di_call gets messages -2 (hit), -3 (mark) and -4 (run)
  *
  * They are entries 2, 3 and 4 of dlgtype[] (D:2B1C).  A radio button finds its group by walking back to the item whose
  * procedure is dlgtype[1] (dlgradg).

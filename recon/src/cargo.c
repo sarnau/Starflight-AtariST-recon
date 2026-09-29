@@ -17,16 +17,16 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x2ECA..0x3054.
  *
- *   C:02ECA  creature_type_name   body-type name of a creature type (table D:0F8A)   (Ghidra: creature_type_name)
+ *   C:02ECA  creature_type_name   body-type name of a creature type (table D:0F8A)
  *   C:02EE4  cargo_init_holds     allocate the ship-hold (0x5EC) and starport-depot (0x56C) buffers in the game state (cargo_init_holds)
- *   C:02F06  cargo_init_buffers   set up inventories 2 and 3 in caller buffers (ptr, size, ptr, size)                  (cargo_init_buffers)
+ *   C:02F06  cargo_init_buffers   set up inventories 2 and 3 in caller buffers (ptr, size, ptr, size)
  *   C:02F76  game_noop_hook       empty
- *   C:02F7E  cargo_rewind         cursor to the first record of the current inventory                                  (cargo_rewind)
- *   C:02F9E  cargo_select         make an (allocated) inventory the current one, cursor and end pointer                (cargo_select)
- *   C:02FE6  cargo_used_volume_cur  used volume of the current inventory                                               (cargo_used_volume_cur)
- *   C:03004  cargo_used_volume    used volume of inventory n                                                           (cargo_used_volume)
- *   C:03022  cargo_free_ship_hold free volume of the ship's hold: 500 per pod + 500                                    (cargo_free_ship_hold)
- *   C:03040  cargo_free_tv        free volume of the terrain vehicle: 500                                              (cargo_free_tv)
+ *   C:02F7E  cargo_rewind         cursor to the first record of the current inventory
+ *   C:02F9E  cargo_select         make an (allocated) inventory the current one, cursor and end pointer
+ *   C:02FE6  cargo_used_volume_cur  used volume of the current inventory
+ *   C:03004  cargo_used_volume    used volume of inventory n
+ *   C:03022  cargo_free_ship_hold free volume of the ship's hold: 500 per pod + 500
+ *   C:03040  cargo_free_tv        free volume of the terrain vehicle: 500
  *
  * Layout of the inventories: cargo.h.  cargo_rewind is reached from cargo_select with `bsr.b`: same source file.
  */
@@ -109,13 +109,13 @@ WORD cargo_free_tv()
  * pointer differences are divided by 2), records are packed: type byte, item byte, then per type
  *   1 mineral (2 words: volume), 2 artifact (1 word), 3 message (2 words: date word), 6 creature / 9 specimen (8 words), 8 bio data (7 words).
  *
- *   C:03054  cargo_cur_type       type byte of the current record                          (Ghidra: cargo_cur_type)
- *   C:03064  cargo_type_name      name of the current record's type                        (cargo_type_name)
- *   C:030FE  cargo_cur_item       item byte                                                (cargo_cur_item)
- *   C:03110  cargo_cur_shape      byte +12 for the creature types 6/8/9                    (cargo_cur_shape)
- *   C:03158  cargo_cur_volume     volume in tenths of m^3                                  (cargo_cur_volume)
- *   C:031B2  cargo_cur_value      unit value                                               (cargo_cur_value)
- *   C:03232  cargo_record_end     address after a record of the given type at the cursor   (cargo_record_end)
+ *   C:03054  cargo_cur_type       type byte of the current record
+ *   C:03064  cargo_type_name      name of the current record's type
+ *   C:030FE  cargo_cur_item       item byte
+ *   C:03110  cargo_cur_shape      byte +12 for the creature types 6/8/9
+ *   C:03158  cargo_cur_volume     volume in tenths of m^3
+ *   C:031B2  cargo_cur_value      unit value
+ *   C:03232  cargo_record_end     address after a record of the given type at the cursor
  *   C:032A4  cargo_set_cursor / C:032B2 cargo_get_cursor / C:032C2 cargo_next / C:032EC cargo_skip_cur / C:03312 cargo_has_more
  *   C:0332C  cargo_find           position the cursor at (type,item) of the sorted list; true on an exact match
  *   C:033B4  cargo_hold_amount    volume of a mineral in the ship's hold, -1 for a non-mineral present, 0 if absent
@@ -304,11 +304,11 @@ BYTE v;
  *
  * Original: STARFLT.AGO hunk 0, C:0x343A..0x370C.
  *
- *   C:0343A  cargo_get_no_merge  the flag cargo_add consults for minerals (whether a new mineral record is made instead of merging)  (Ghidra: same)
+ *   C:0343A  cargo_get_no_merge  the flag cargo_add consults for minerals (whether a new mineral record is made instead of merging)
  *   C:03448  cargo_add            add (type, item, qty) to the current inventory: merge into an existing mineral record or insert
- *                                 a new one in sorted place; fails (0) when the buffer is full; returns -1                          (cargo_add)
- *   C:0360C  cargo_remove_cur     delete the current record, close the gap, subtract its volume                                      (cargo_remove_cur)
- *   C:036C0  cargo_remove_volume  take a volume from the current mineral record; the record goes when all is taken                   (cargo_remove_volume)
+ *                                 a new one in sorted place; fails (0) when the buffer is full; returns -1
+ *   C:0360C  cargo_remove_cur     delete the current record, close the gap, subtract its volume
+ *   C:036C0  cargo_remove_volume  take a volume from the current mineral record; the record goes when all is taken
  *
  * cargo_add -> cargo_get_no_merge is a `bsr.b` (same file as its caller).
  */
@@ -389,7 +389,6 @@ WORD vol;
  * Original: STARFLT.AGO hunk 0, C:0x370C..0x382A (data: invname[] at D:0FFA, its strings follow the function).
  *
  *   C:0370C  cargo_cur_name  mineral / artifact name; message: its date as dd-mm-yy; creature, specimen, bio data: the body-type name
- *                            (Ghidra: cargo_cur_name)
  */
 
 BYTE *cargo_cur_name()

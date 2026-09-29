@@ -2,11 +2,11 @@
  * o0_dock.c - the Docking Bay of the Starport: the refusal message and the launch sequence.
  * O0:0x14D0..0x17C2 (754 bytes, two functions; strings and the two name tables are in the data hunk: +s).
  *
- *   O0:14D0  dock_report_requirement   "Report to <building> <reason>."  (waits for a click)   (Ghidra: dock_report_requirement)
+ *   O0:14D0  dock_report_requirement   "Report to <building> <reason>."  (waits for a click)
  *   O0:157C  dock_docking_bay_screen   launch checks: no pending evaluation, no pending fine or award, every crew post
  *                                      filled, a ship name, engines, Endurium fuel in the hold; then the launch animation
  *                                      (doors opening, engine noise) and the dissolve to space; returns 10 (launch), or 8 with
- *                                      the refusal shown                                        (dock_docking_bay_screen)
+ *                                      the refusal shown
  *
  * dockbldg[] (D:40A2) and dockwhy[] (D:40F2) are the building and reason strings the refusals pick from.
  */

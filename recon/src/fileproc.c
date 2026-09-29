@@ -16,7 +16,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x11FEC..0x122BA (718 bytes, one function, inline strings).
  * Omega's fileact.c has a function of the same name and role but different code; Starflight's is a single function.
  *
- *   C:11FEC  fileproc(disk, name, mode, proc)   (Ghidra: file_proc)
+ *   C:11FEC  fileproc(disk, name, mode, proc)
  *
  * disk is a disk letter ('A'..); it indexes drvmap[] (D:2AAA, bytes, 4 entries: which physical drive currently holds
  * that logical disk, 0 = use the name as given, else the drive letter is prefixed as "X:name").
@@ -123,16 +123,16 @@ fail:
  *
  * Original: STARFLT.AGO hunk 0, C:0x122BA..0x12642 (904 bytes, nine functions, inline string "%r").
  *
- *   C:122BA  msgcur    remember (group, tile) of the mouse tile shown while a message waits  (Ghidra: ui_msg_set_cursor)
- *   C:122CE  msgopen   open a message level (max 5): margins y/x, colour -1                  (txt_msg_open)
- *   C:12318  msgcolr   colour of the current level                                           (txt_msg_set_colour)
- *   C:12332  msgbeep   flag: beep when a message is shown (dead code)                        (txt_msg_set_beep)
- *   C:12340  msgclose  pop one level                                                          (txt_msg_close)
- *   C:12352  msgdraw   sprintf "%r" into a buffer, clear the strip, draw the text centred     (txt_msg_draw)
- *   C:12450  msg       show a message (dead code)                                            (txt_msg_show)
- *   C:12466  msgfront  setshow(-1), then msgdraw                                             (txt_msg_show_front)
+ *   C:122BA  msgcur    remember (group, tile) of the mouse tile shown while a message waits
+ *   C:122CE  msgopen   open a message level (max 5): margins y/x, colour -1
+ *   C:12318  msgcolr   colour of the current level
+ *   C:12332  msgbeep   flag: beep when a message is shown (dead code)
+ *   C:12340  msgclose  pop one level
+ *   C:12352  msgdraw   sprintf "%r" into a buffer, clear the strip, draw the text centred
+ *   C:12450  msg       show a message (dead code)
+ *   C:12466  msgfront  setshow(-1), then msgdraw
  *   C:12486  msgwait   msgfront + optional beep + wait for a key with the message mouse tile (txt_msg_wait, dead)
- *   C:124E0  msgask    message with a Y/N answer or a click test (dead)                      (txt_msg_yesno)
+ *   C:124E0  msgask    message with a Y/N answer or a click test (dead)
  *
  * Data (defined here, D:2AAE..2AD2, and D:C384): msgdepth, msggrp, msgy[5], msgx[5], msgclr[5], msgbeepf, msgtile.
  */

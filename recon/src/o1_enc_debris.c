@@ -6,9 +6,9 @@
  * which the player can take from; what is left is written back into the wrecks' cargo slots ("restdeb").
  *
  *   O1:10EC4  debristo    load the hold "neardebr" and move the cargo of the near wrecks into it: Endurium and the three
- *                         cargo slots; true if any wreck had cargo                            (Ghidra: enc_debris_to_cargo)
- *   O1:110E8  debrisfrom  write what is left in the hold back into the wrecks' slots, free the hold  (enc_debris_from_cargo)
- *   O1:112F6  encredraw   redraw the arena: background, ships, effects, beams                          (enc_redraw)
+ *                         cargo slots; true if any wreck had cargo
+ *   O1:110E8  debrisfrom  write what is left in the hold back into the wrecks' slots, free the hold
+ *   O1:112F6  encredraw   redraw the arena: background, ships, effects, beams
  */
 #include "sf.h"
 #include "enc.h"

@@ -6,7 +6,7 @@
  * it to lower case, walks it into argv (double quotes, backslash escape inside them; at most 32 entries) and calls main.
  * argv[0] is "C" (the string sits after the function).  `allocTop` (D:37F6, zero) is the bump pointer of alloc() in gemdos.c.
  *
- *   C:1B50E  _main   (cmdline, len)     (Ghidra: dos_parse_cmdline)
+ *   C:1B50E  _main   (cmdline, len)
  *
  * Build note: verify.py's stub generator cannot cope with a module that defines `__main` (C name `_main`) and calls `main`
  * (its own dummy `_main` stub clashes, and it does not see names with two leading underscores).  The manifest row therefore

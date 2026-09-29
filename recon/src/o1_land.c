@@ -18,9 +18,9 @@
  *
  * Original: O01.OVL O1:0xBD10..0xBEF6.
  *
- *   O1:BD10  land_dot2x2            a 2x2 dot                                                                (gfx_plot_dot2)
- *   O1:BD3C  land_starfield       30 random dots (colour 0..14) inside the sky window, from a seed         (gfx_draw_starfield)
- *   O1:BDD0  land_clip     clip drawing to the main view (true) or back to the full screen       (gfx_cursor_hide_show)
+ *   O1:BD10  land_dot2x2            a 2x2 dot
+ *   O1:BD3C  land_starfield       30 random dots (colour 0..14) inside the sky window, from a seed
+ *   O1:BDD0  land_clip     clip drawing to the main view (true) or back to the full screen
  *   O1:BDE8  land_patch      copy an 8x8 patch of the planet's surface bytes (with wrap around) through a
  *                            colour conversion into a buffer
  */
@@ -188,7 +188,7 @@ WORD flags, row, col;
  *   O1:C39A  land_size_step  globe size step 1..18 from the planet's gravity: (g - 60) / 30 + 1, 0 below 60(land_zoom_from_altitude)
  *   O1:C3F2  land_rim        one ellipse of the globe's outline (drawn seven times, offset, for a thick rim)
  *   O1:C43C  land_globe       render the surface at (lat, lon, zoom) as four patches plus a thick rim
- *                             segments; the arguments are clamped; returns 0 if interrupted          (land_draw_globe)
+ *                             segments; the arguments are clamped; returns 0 if interrupted
  */
 
 WORD land_size_step(grav)
@@ -258,10 +258,10 @@ WORD lat, lon, zoom;
  *
  * Original: O01.OVL O1:0xC674..0xC79C.
  *
- *   O1:C674  sin_deg      sine of 0..359 degrees from a 91-entry quarter table at D:57DA (LONG values)   (lib_sin_deg)
- *   O1:C6EC  cos_deg      cosine as sin_deg(angle + 90)                                                 (lib_cos_deg)
+ *   O1:C674  sin_deg      sine of 0..359 degrees from a 91-entry quarter table at D:57DA (LONG values)
+ *   O1:C6EC  cos_deg      cosine as sin_deg(angle + 90)
  *   O1:C712  pseudo_angle monotonic angle-like number of the vector (y0,x0) -> (y1,x1): (dy << 9) / (|dy| + |dx|)
- *                         mirrored by quadrant (0x400 - r for dy < 0, + 0x800 for dx < 0)               (lib_pseudo_angle)
+ *                         mirrored by quadrant (0x400 - r for dy < 0, + 0x800 for dx < 0)
  */
 extern LONG sintab[];		/* D:57DA sine of 0..90 degrees */
 
@@ -315,7 +315,7 @@ WORD y0, x0, y1, x1;
  *   O1:C7FA  tri_rotate   rotate three y and three x values one place
  *   O1:C85A  tri_sort     order the vertices by y (then x) with rotations
  *   O1:C8FC  tri_front    0 if degenerate, 1 if the triangle's edges turn one way
- *   O1:C968  line_pair    two line segments (y0,x0)-(y1,x1)-(y2,x2)                                (gfx_line_pair)
+ *   O1:C968  line_pair    two line segments (y0,x0)-(y1,x1)-(y2,x2)
  */
 
 VOID tri_angles(ys, xs, out)
@@ -388,13 +388,13 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 /*
  * o1_land_g: the landing view: perspective projection of the terrain mesh and its drawing (Starflight overlay O1).
  *
- * Original: O01.OVL O1:0xC9A4..0xCE9C (the end of the range; lib_delay_loop follows).
+ * Original: O01.OVL O1:0xC9A4..0xCE9C (the end of the range; delay follows).
  *
  *   O1:C9A4  land_quad      clip-test a projected quadrilateral against y +-8116 / x +-8240, fill its two triangles
  *                           when they face front and outline one of them
  *   O1:CB12  land_rotation  build the 3 x 3 rotation matrix (D:9FD0..9FF0, scaled 512) from yaw and pitch and the
- *                           viewing distance (<< 9)                                                     (land_set_rotation)
- *   O1:CBC8  land_project   rotate and perspective-project a point; c = depth, screen = 180 * v / c        (land_project_point)
+ *                           viewing distance (<< 9)
+ *   O1:CBC8  land_project   rotate and perspective-project a point; c = depth, screen = 180 * v / c
  *   O1:CCCC  land_grid      project an 11 x 11 grid of terrain heights (scaled by the height range)
  *   O1:CDC4  land_mesh      draw the 10 x 10 cells, shifted down by yoff, through land_quad
  */
@@ -518,13 +518,13 @@ UBYTE *grid;
  *
  * Original: O01.OVL hunk 3, O1:0xCE9C..0xD3A6 (1290 bytes, seven functions).
  *
- *   O1:0CE9C  delay       busy wait of n iterations                               (Ghidra name: lib_delay_loop)
+ *   O1:0CE9C  delay       busy wait of n iterations
  *   O1:0CEB8  netdraw   set the rotation (yaw, pitch, dist), project the 11x11 grid, draw the mesh
  *   O1:0CF02  netshow   as netdraw, but with a fresh backdrop, drawn to the hidden screen and copied
  *   O1:0CF74  skyband     the sky (rows 6..21) and the ground (21..66) behind the net
- *   O1:0CFBA  altrange    the 11x11 terrain heights from (y,x) on (at least 125) into grid[121]; min / max    (land_altitude_range)
- *   O1:0D06E  descend     the landing animation (three phases of spinning, zooming frames)  (land_descend_anim)
- *   O1:0D212  ascend      the take-off animation (the same in reverse)                       (land_ascend_anim)
+ *   O1:0CFBA  altrange    the 11x11 terrain heights from (y,x) on (at least 125) into grid[121]; min / max
+ *   O1:0D06E  descend     the landing animation (three phases of spinning, zooming frames)
+ *   O1:0D212  ascend      the take-off animation (the same in reverse)
  */
 
 
@@ -716,9 +716,9 @@ WORD y, x;
  *   O1:0D490  zoomin     render frames while approaching the target view ("Locking in topography net.")
  *   O1:0D5E0  zoomout_steps  the frame count and steps of the departure (towards row 576, SURF_H / 2)
  *   O1:0D684  zoomout    render frames while leaving
- *   O1:0D836  rotstep    draw the globe and move the view one column                               (Ghidra: land_rotate_step)
+ *   O1:0D836  rotstep    draw the globe and move the view one column
  *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw (land_set_planet_map)
- *   O1:0D942  land_nop       empty                                                                      (land_nop)
+ *   O1:0D942  land_nop       empty
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5754 2 bytes - zoomdiv[zoomstep] */

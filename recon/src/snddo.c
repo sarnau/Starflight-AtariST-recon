@@ -7,9 +7,9 @@
  *                           hand-written assembly (movep); Starflight has a COMPILED C stub that only sets up
  *                           the loop's registers (0x800, 0x900, 0xa00, count-1, timer A data register
  *                           0xfffa1f, buffer, nibble table) and returns -- the body never made it into the
- *                           shipped game                                                  (Ghidra: snd_playback_loop)
+ *                           shipped game
  *   C:1A1D6  snd_do_playback(data, size, speed, count): silence the mixer (Giaccess 0xff -> reg 7), set timer A,
- *                           store buffer/size/period, Supexec the loop count times      (snd_do_playback)
+ *                           store buffer/size/period, Supexec the loop count times
  *
  * snd_size/snd_data/snd_period are this module's bss (D:9DC0..9DC8, in that order); sndtab is the 3 x 16
  * nibble-to-YM-register table (initialised data at D:37C2).  xbios: 28 = Giaccess, 31 = Xbtimer, 38 = Supexec.

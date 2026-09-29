@@ -6,7 +6,7 @@
  *
  *   C:18A7A  scrinit   Line-A init and hide the mouse, cursor off, Getrez -> scrrez/ismono/iscolor, Logbase -> scrdraw (and
  *                      drawadr, scralt 32K below), scrshow = -1, swap the 16 colours in scrpal[] with the shifter, medium ->
- *                      low resolution, wipe both pages, nplanes/linewds, whole-screen clip, scrgem = 0   (Ghidra: gfx_scrinit)
+ *                      low resolution, wipe both pages, nplanes/linewds, whole-screen clip, scrgem = 0
  *
  * The four words built in the frame are a Line-A stub called through a register: $A00A hides the VDI mouse, $A000
  * initialises Line-A, `move.l a1,d0` / rts return the font table (unused).  Starflight also clears curplan (D:9D6A) first.

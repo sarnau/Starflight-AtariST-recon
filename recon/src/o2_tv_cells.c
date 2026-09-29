@@ -7,15 +7,15 @@
  * cargo_add(type, item, qty) add, cargo_get_cursor(&rec) get the record just added.
  *
  *   O2:3518  tv_pickup_objects_at_cell    pick up everything at a cell into the surface list (creatures as cargo
- *                                         records, other objects by type, specimens type 9)         (Ghidra: tv_pickup_objects_at_cell)
+ *                                         records, other objects by type, specimens type 9)
  *   O2:3752  minerals_pickup_at_cell      ENTRY: collect the minerals (type 1) of a cell; returns the last kind (minerals_pickup_at_cell)
- *   O2:3838  tv_describe_creature_dispatch  scan (flag 0) or look description of a creature                 (tv_describe_creature_dispatch)
+ *   O2:3838  tv_describe_creature_dispatch  scan (flag 0) or look description of a creature
  *   O2:386C  tv_look_scan_at_cell         Look (mode -1) / Scan (mode 0) at the clicked cell: describe the TV, the ship and
- *                                         every object of the acre cell                                     (tv_look_scan_at_cell)
- *   O2:3A0A  tv_cursor_reset              cursor: tv_update_cursor_box(-1, 0, 0, 0), previous cell = -1               (tv_cursor_reset)
- *   O2:3A28  tv_cursor_erase              tv_update_cursor_box(prev, -2, 0)                                           (tv_cursor_erase)
- *   O2:3A44  tv_cursor_track              read the mouse cell and move the cursor box                      (tv_cursor_track)
- *   O2:3A7C  tv_cursor_get_cell           ENTRY: the previous cursor cell                                  (tv_cursor_get_cell)
+ *                                         every object of the acre cell
+ *   O2:3A0A  tv_cursor_reset              cursor: tv_update_cursor_box(-1, 0, 0, 0), previous cell = -1
+ *   O2:3A28  tv_cursor_erase              tv_update_cursor_box(prev, -2, 0)
+ *   O2:3A44  tv_cursor_track              read the mouse cell and move the cursor box
+ *   O2:3A7C  tv_cursor_get_cell           ENTRY: the previous cursor cell
  */
 #include "sf.h"
 #include "planet.h"

@@ -3,10 +3,10 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1A898..0x1AA16.  MicroMagic ST toolkit; Omega has the same block primitives (mem.c there).
  *
- *   C:1A898  atoi              decimal string -> word (accumulates negatively)   (Ghidra: lib_atoi)
- *   C:1A904  memmove_src2dest  overlap-safe copy, 56 callers                      (lib_memmove)
- *   C:1A956  memset            (p;n;c)                                            (lib_memset)
- *   C:1A982  memchr            (s;n;c) -> index or n                              (lib_memchr)
+ *   C:1A898  atoi              decimal string -> word (accumulates negatively)
+ *   C:1A904  memmove_src2dest  overlap-safe copy, 56 callers
+ *   C:1A956  memset            (p;n;c)
+ *   C:1A982  memchr            (s;n;c) -> index or n
  *   C:1A9B2  findshort         (p;n;val) word search                              (lib_findshort, dead)
  *   C:1A9E2  strrchr_offset    backwards search                                   (lib_strrchr_offset, dead)
  */

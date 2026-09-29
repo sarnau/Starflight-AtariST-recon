@@ -6,7 +6,7 @@
  *
  *   C:14008  Tblit   Tblit(y, x, group, tile, mode): clip a tile to the window (whole rows top and bottom, whole units
  *                    at each side, partial masks from lftmask/rgtmask for the edges), then draw plane by plane between
- *                    the mouse hide and show: copy, mask or hit-test according to mode           (Ghidra: tlb_blit)
+ *                    the mouse hide and show: copy, mask or hit-test according to mode
  *
  * The three blitters it draws through (blthit=gfx_blthit_stub, bltcopy=gfx_bltcopy_stub, bltmask=gfx_bltmask) are
  * empty stubs in Starflight as in Omega for the first two.  lftmask (D:2ADC) and rgtmask (D:2AFC) are tlib.c's mask

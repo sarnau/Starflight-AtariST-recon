@@ -8,9 +8,9 @@
  *            first the centre row, then region 1 (x steps slowly) drawing whole horizontal spans with gfx_ellipse_span2, then
  *            region 2 in x-decreasing order (one span per row, half-width halfw); everything is clipped to the clip rectangle
  *            D:C372..C378 (topout / botout: the upper / lower half has left the window, allout: the rest is outside);
- *            degenerate radii 0 give a line                                                                       (Ghidra: gfx_ellipse_raster_a)
+ *            degenerate radii 0 give a line
  *   C:0E1CE  gfx_fill_ellipse_v(cy, cx, ry, rx, color)  centre in logical coordinates, radii as logical extents: scalexy the
- *            centre, scalrel for the pixel point centre + radius, then gfx_fill_ellipse with (ry - cy, rx - cx)   (gfx_ellipse_v)
+ *            centre, scalrel for the pixel point centre + radius, then gfx_fill_ellipse with (ry - cy, rx - cx)
  */
 #include "sf.h"
 #include "gfx.h"

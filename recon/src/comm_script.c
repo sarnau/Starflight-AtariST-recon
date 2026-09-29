@@ -4,9 +4,7 @@
  *
  *   C:0CEBC  comm_script_dispatch  pick the script list of the race in contact (D:C366: 1, 7, 8, 20 lists; 3 no-human message;
  *                                  10 orbit permission), run the pending handler, then the list entries while the state is 2
- *                                                                                   (Ghidra: comm_script_dispatch)
  *   C:0CF76  comm_script_poll      state machine of the dialogue (0 start, 1 waiting for an answer, 2 run, 3 done); poll(answer)
- *                                                                                   (comm_script_poll)
  */
 #include "sf.h"
 #include "comm.h"

@@ -20,11 +20,11 @@
  * Coordinates: (py, px) are planet coordinates, py in units of 48 along the map rows (24 rows) and px in units of 24 along the
  * map columns (48 columns, the range wraps at 1152).
  *
- *   C:10558  acregenerate (Ghidra: planet_acre_generate)  take the four map values around (py, px) (columns wrap, rows clamp),
- *                                                          put them into the corners of the 49 x 25 grid at buf, interpolate the
- *                                                          edges (acreedges), set the centre to the average of the edge midpoints, then fill
- *   C:106EC  acreblock    (planet_acre_block_gen)          one block: align the coordinates, seed, clear a grid, generate, store to a slot
- *   C:10760  acreblockw   (planet_acre_gen_wrap)           the same after wrapping a negative px
+ *   C:10558  acregenerate take the four map values around (py, px) (columns wrap, rows clamp),
+ *                          put them into the corners of the 49 x 25 grid at buf, interpolate the
+ *                          edges (acreedges), set the centre to the average of the edge midpoints, then fill
+ *   C:106EC  acreblock    one block: align the coordinates, seed, clear a grid, generate, store to a slot
+ *   C:10760  acreblockw   the same after wrapping a negative px
  */
 VOID acreedges(), acrefill(), acrestore(), posacre();
 VOID acregenerate();
@@ -93,13 +93,13 @@ WORD py, px, slot, seed;
  *
  * Original: STARFLT.AGO hunk 0, C:0x1078A..0x10B02 (888 bytes).
  *
- *   C:1078A  drawmap    (Ghidra: planet_draw_map)          every map cell as one coloured cell through the palette row, then a frame
- *   C:10870  drawlegend (planet_draw_legend)               frame and eight colour bars (palette row reversed)
- *   C:108E6  curcross   (planet_map_cursor_cross)          a cross: one full-height line at x and one full-width line at y (colour 0x82)
- *   C:10936  curbox     (planet_map_cursor_box)            two crosses (old and new position)
- *   C:109CA  curmouse   (planet_cursor_from_mouse)         mouse position -> planet coordinates (0..1151), plus keyboard offsets
- *   C:10AA2  coordmap   (planet_coord_to_minimap)          planet coordinates -> map cell position
- *   C:10ADA  curidle    (planet_cursor_idle_timer)         true once every 0x24 ticks
+ *   C:1078A  drawmap    every map cell as one coloured cell through the palette row, then a frame
+ *   C:10870  drawlegend frame and eight colour bars (palette row reversed)
+ *   C:108E6  curcross   a cross: one full-height line at x and one full-width line at y (colour 0x82)
+ *   C:10936  curbox     two crosses (old and new position)
+ *   C:109CA  curmouse   mouse position -> planet coordinates (0..1151), plus keyboard offsets
+ *   C:10AA2  coordmap   planet coordinates -> map cell position
+ *   C:10ADA  curidle    true once every 0x24 ticks
  * The colour index of drawmap is the elevation macro (e - 0x6a) / 20 clamped to 0..7 expanded in place.
  */
 
@@ -199,13 +199,13 @@ BYTE curidle()
  *
  * Original: STARFLT.AGO hunk 0, C:0x10B02..0x10DC2 (704 bytes, inline strings).
  *
- *   C:10B02  cursel     (Ghidra: planet_cursor_select)   the cursor loop: arrow keys (each press moves the cursor by one key step) or the
- *                                                        mouse; prints "%2d%c x %3d%c" (latitude / longitude) at the bottom of the
- *                                                        map, redraws the site box when the map cell changed and flashes the artifact
- *                                                        marker while the cursor rests; Return or a mouse button ends it.  The result
- *                                                        is the planet coordinate pair (py, px).
- *   C:10D1C  sitechoose (land_choose_site_ui)            prompt "Move mouse to choose site, then press any mouse button.", run cursel,
- *                                                        store the position in the two planet position registers
+ *   C:10B02  cursel     the cursor loop: arrow keys (each press moves the cursor by one key step) or the
+ *                       mouse; prints "%2d%c x %3d%c" (latitude / longitude) at the bottom of the
+ *                       map, redraws the site box when the map cell changed and flashes the artifact
+ *                       marker while the cursor rests; Return or a mouse button ends it.  The result
+ *                       is the planet coordinate pair (py, px).
+ *   C:10D1C  sitechoose prompt "Move mouse to choose site, then press any mouse button.", run cursel,
+ *                       store the position in the two planet position registers
  * Globals: kbdx/kbdy key offsets (D:2A52/2A54), oldx/oldy the cursor cell drawn last (D:2A56/2A58), newx/newy the cell now
  * (D:2A5A/2A5C), scalea/scaleb the screen size (D:9334/9336).
  */
@@ -341,8 +341,8 @@ WORD *ppy, *ppx;
  *
  * Original: STARFLT.AGO hunk 0, C:0x10DC2..0x10E7A (184 bytes).
  *
- *   C:10DC2  frame_v   (Ghidra: gfx_frame_v)   frame_v(y0, x0, y1, x1, colour): scale both corners to screen coordinates, then draw
- *                                              the four bars (1 / 2 pixels wide) around the rectangle with fillrec
+ *   C:10DC2  frame_v   frame_v(y0, x0, y1, x1, colour): scale both corners to screen coordinates, then draw
+ *                      the four bars (1 / 2 pixels wide) around the rectangle with fillrec
  */
 VOID frame_v(y0, x0, y1, x1, colour)
 WORD y0, x0, y1, x1, colour;
@@ -363,15 +363,15 @@ WORD y0, x0, y1, x1, colour;
  * Slots 0..3 hold the 2 x 2 block around the position, slots 4..7 are single acres loaded when the ship moves out of the block.
  * acrewin[slot] is the planet position (y, x) of the acre's corner, ACREWIN_EMPTY (0x7fff) = empty.
  *
- *   C:10E7A  cachereset (Ghidra: planet_acre_cache_reset)   all origins empty
- *   C:10EB6  loadblock  (planet_acre_load_block)            choose the block origin from the position and the per-mode acre size,
- *                                                           generate the four acres (acreblockw), optionally hand each to an overlay
- *                                                           function (planet_populate_box)
- *   C:1103C  posacre    (planet_pos_to_acre)                y / ACRE_H, x / ACRE_W: the map cell
- *   C:11064  latlong    (planet_pos_to_latlong)             planet position -> degrees (latitude 0..90, longitude 0..180) + flags
- *                                                           (1 = north / west side); the arguments are pointers, updated in place
- *   C:11106  blockptr   (planet_acre_block_ptr)             pointer into the 2 x 2 block (flags bit 1 = lower row, bit 0 = right column)
- *   C:111DA  slotptr    (planet_acre_slot_ptr)              pointer into a cache slot
+ *   C:10E7A  cachereset all origins empty
+ *   C:10EB6  loadblock  choose the block origin from the position and the per-mode acre size,
+ *                       generate the four acres (acreblockw), optionally hand each to an overlay
+ *                       function (planet_populate_box)
+ *   C:1103C  posacre    y / ACRE_H, x / ACRE_W: the map cell
+ *   C:11064  latlong    planet position -> degrees (latitude 0..90, longitude 0..180) + flags
+ *                       (1 = north / west side); the arguments are pointers, updated in place
+ *   C:11106  blockptr   pointer into the 2 x 2 block (flags bit 1 = lower row, bit 0 = right column)
+ *   C:111DA  slotptr    pointer into a cache slot
  */
 VOID cachereset()
 {

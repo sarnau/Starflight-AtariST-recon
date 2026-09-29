@@ -2,8 +2,8 @@
  * comm_veloxi2.c - Veloxi script: the demand for tribute.
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xCB38..0xCC10 (216 bytes).
  *
- *   C:0CB38  comm_veloxi_demand_tribute   the alien neutral or hostile and >= 400 Endurium: demand 3 (9) crystals  (Ghidra: comm_veloxi_demand_tribute)
- *   C:0CBA0  comm_veloxi_tribute_answer   yes: remove min(fuel, 30 or 90); done                       (comm_veloxi_tribute_answer)
+ *   C:0CB38  comm_veloxi_demand_tribute   the alien neutral or hostile and >= 400 Endurium: demand 3 (9) crystals
+ *   C:0CBA0  comm_veloxi_tribute_answer   yes: remove min(fuel, 30 or 90); done
  */
 #include "sf.h"
 #include "comm.h"

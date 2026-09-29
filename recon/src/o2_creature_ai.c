@@ -6,9 +6,8 @@
  * nbbox1..3 / nbtodo1..3 the neighbouring boxes and their validity.
  *
  *   O2:0A688  tv_resolve_shot_at_target   for the creatures in the shot's box load their species and apply the weapon effects
- *                                                                         (Ghidra: tv_resolve_shot_at_target)
  *   O2:0A752  creature_ai_tick_neighbourhood  run the AI of the creatures in the boxes around the vehicle (rand(4) != 0: 75 % each);
- *                                              -1 when no neighbouring box is left, else 0    (creature_ai_tick_neighbourhood)
+ *                                              -1 when no neighbouring box is left, else 0
  */
 #include "sf.h"
 #include "creature.h"

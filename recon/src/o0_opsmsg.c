@@ -5,14 +5,14 @@
  * is compiled with +s).  The messages are the records of the BTX group GRP_TEXT ("optext"); a record that starts with a digit is
  * a date header "DD-MM-YYYY", the text records that follow belong to it.
  *
- *   O0:075A  ops_set_item_disabled       disable / enable one dialog item                           (Ghidra: ops_set_item_disabled)
+ *   O0:075A  ops_set_item_disabled       disable / enable one dialog item
  *   O0:077A  ops_find_prev_header        step back to the previous date header
- *   O0:07B6  ops_print_message           print records from n up to the next header (ESC cancels)   (ops_print_message)
+ *   O0:07B6  ops_print_message           print records from n up to the next header (ESC cancels)
  *   O0:08A6  ops_next_cb                 Next button
  *   O0:08DA  ops_prev_cb                 Prev. button
  *   O0:090A  ops_repeat_cb               Repeat button
  *   O0:091E  ops_update_buttons          enable Prev./Repeat/Next from the message position and the game date
- *   O0:0A62  ops_messages_screen         the Messages dialog: returns the chosen item                (ops_messages_screen)
+ *   O0:0A62  ops_messages_screen         the Messages dialog: returns the chosen item
  */
 #include "sf.h"
 #include "dlgitem.h"

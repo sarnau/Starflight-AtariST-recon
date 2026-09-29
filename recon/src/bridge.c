@@ -327,13 +327,13 @@ VOID bridge_planet_destroyed_event()
  * Strings are in the DATA hunk (compiled with +S); the module defines flash_shown (D:124C, initialised 0, between the strings of
  * land_draw_latlong and bridge_cmd_disembark).
  *
- *   C:08B30  bridge_black_egg_blast      after launch with the Black Egg armed: planet destroyed, or "not destroyed"  (Ghidra: bridge_black_egg_blast)
- *   C:08BC2  land_enter_surface_data     free the galaxy map, allocate the acre cache, creature db, TV inventory   (land_enter_surface_data)
- *   C:08BDA  land_leave_surface_data     the reverse                                                               (land_leave_surface_data)
- *   C:08BF2  bridge_cmd_launch           Captain: Launch (landed: "Open Viewport?", "Confirm Launch?"; in a docked pad: launch)  (bridge_cmd_launch)
- *   C:08D64  land_draw_latlong           the "Lat. Long." readout                                                  (land_draw_latlong)
- *   C:08E08  bridge_cmd_land             Captain: Land                                                             (bridge_cmd_land)
- *   C:08E62  bridge_cmd_disembark        Captain: Disembark                                                        (bridge_cmd_disembark)
+ *   C:08B30  bridge_black_egg_blast      after launch with the Black Egg armed: planet destroyed, or "not destroyed"
+ *   C:08BC2  land_enter_surface_data     free the galaxy map, allocate the acre cache, creature db, TV inventory
+ *   C:08BDA  land_leave_surface_data     the reverse
+ *   C:08BF2  bridge_cmd_launch           Captain: Launch (landed: "Open Viewport?", "Confirm Launch?"; in a docked pad: launch)
+ *   C:08D64  land_draw_latlong           the "Lat. Long." readout
+ *   C:08E08  bridge_cmd_land             Captain: Land
+ *   C:08E62  bridge_cmd_disembark        Captain: Disembark
  *   C:08ED4  bridge_cmd_cargo / 08EE2 bridge_cmd_log_planet / 08EEE bridge_cmd_bridge
  *
  * How the call arguments were read: arguments are pushed right to left, so the LAST push before a call is the first argument;
@@ -1062,16 +1062,18 @@ WORD cargo_used_percent()
 	return (UWORD) cargo_used_volume_cur() / (gs_pods * 5 + 5);
 }
 
+#define BAR_H	14		/* the shield and armor bars: pixels of red when full */
+
 VOID bridge_draw_shield_bar()
 {
 	LONG t;
 	WORD n;
 
 	if (!in_nebula && bridge_shields_up() && gs_shield) {
-		t = (LONG) shield_energy * 14;
+		t = (LONG) shield_energy * BAR_H;
 		t = t / 12500;
 		n = t;
-		n = min(n, 14);
+		n = min(n, BAR_H);
 	} else
 		n = 0;
 	fillrec(AT(17), AT_MID(9), AT(31), AT_MID(11), CLR_WHITE);
@@ -1082,8 +1084,8 @@ VOID bridge_draw_armor_bar()
 {
 	WORD n;
 
-	n = (gs_hull_cond * 2 * 14 + armor * 14) / 0x6a4;
-	n = min(n, 14);
+	n = (gs_hull_cond * 2 * BAR_H + armor * BAR_H) / 1700;	/* the hull counts double */
+	n = min(n, BAR_H);
 	fillrec(AT(17), AT_MID(20), AT(31), AT_MID(22), CLR_WHITE);
 	fillrec(AT(29) - n + 2, AT_MID(20), AT(31), AT_MID(22), CLR_RED);
 }
@@ -2226,7 +2228,7 @@ WORD prev;
  *
  * Original: STARFLT.AGO hunk 0, C:0xB7C6..0xBDCA (1540 bytes, one function).
  *
- *   C:0B7C6  bridge_main  bridge_main(prev, from_planet): the handler of main states 2/5 (Ghidra: bridge_main).  Loads the tile
+ *   C:0B7C6  bridge_main  bridge_main(prev, from_planet): the handler of main states 2/5.  Loads the tile
  *                         libraries "stars" and "ship", builds the dialog, runs it until a request flag is set (Cargo, Options,
  *                         StarMap) or the return code D:930C changes, handles the request, repeats while the code is -2.
  *
@@ -2328,14 +2330,14 @@ BYTE from_planet;
  *
  * Original: STARFLT.AGO hunk 0, C:0xBDCA..0xC3F0 (1574 bytes).
  *
- *   C:0BDCA  bridge_set_station_title  clear the name/title strip and set text items BRI_STATION_TXT (6, name) and BRI_CREW_TXT (7, title)  (Ghidra: bridge_set_station_title)
- *   C:0BE18  bridge_set_menu           bridge_menu_select(id, redraw both)                                    (bridge_set_menu)
- *   C:0BE32  bridge_menu_item_enable   menu->rec[idx].state = flag ? 0 : 2                                   (bridge_menu_item_enable)
- *   C:0BE5C  bridge_menu_item_pair     show item i (flag) or its alternative j (hidden)                       (bridge_menu_item_pair)
+ *   C:0BDCA  bridge_set_station_title  clear the name/title strip and set text items BRI_STATION_TXT (6, name) and BRI_CREW_TXT (7, title)
+ *   C:0BE18  bridge_set_menu           bridge_menu_select(id, redraw both)
+ *   C:0BE32  bridge_menu_item_enable   menu->rec[idx].state = flag ? 0 : 2
+ *   C:0BE5C  bridge_menu_item_pair     show item i (flag) or its alternative j (hidden)
  *   C:0BEA8  bridge_menu_draw          copy the visible records into items BRI_CMD0..BRI_CMD5, blank the rest (bridge_menu_draw)
  *   C:0BFA2  bridge_menu_select        select menu 0..11 (0 crew list, 1 Captain, 2 Science, 3 Navigator, 4 Comm, 5 Doctor,
  *                                      6 Engineer, 7 Landing, 8 Statement/Question, 9 Posture, 10 Topics, 11 Yes/No), enable
- *                                      its items from ship mode and flags, redraw                              (bridge_menu_select)
+ *                                      its items from ship mode and flags, redraw
  */
 /* data moved here from the data-only modules of the relink */
 

@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x19A7A..0x19B32.
  *
- *   C:19A7A  drwmove   drwmove(y, x): drawadr = scrdraw + row/column offset for the current mode and plane   (Ghidra: gfx_setdraw)
+ *   C:19A7A  drwmove   drwmove(y, x): drawadr = scrdraw + row/column offset for the current mode and plane
  */
 #include "sf.h"
 #include "gfx.h"

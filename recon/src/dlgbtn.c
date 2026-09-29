@@ -5,9 +5,9 @@
  * Data of the module in the game: btntime (LONG, D:9A0A, bss) and two jump tables (code, after each function's bodies).
  *
  *   C:15CDA  dlgbtn   1006 bytes  push button: draw (tile + centred label), hit test (Trect), press (via dlgproc), auto-repeat
- *                     (message 7 calls di_call every 12 ticks while held)   (Ghidra: dlg_type_button)
+ *                     (message 7 calls di_call every 12 ticks while held)
  *   C:160C8  dlgradg   382 bytes  radio group: 0 select *di_var, 4 move the selection (message 26 to the old child, 18 to the
- *                     new, di_w and *di_var updated, di_call), 16..22/24..30 forwarded to the children   (dlg_type_radio_group)
+ *                     new, di_w and *di_var updated, di_call), 16..22/24..30 forwarded to the children
  */
 #include "sf.h"
 #include "dlgitem.h"

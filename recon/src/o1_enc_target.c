@@ -3,13 +3,13 @@
  *
  * Original: O01.OVL hunk 3, O1:0x109AC..0x10EC4 (1304 bytes, five functions, one jump table).
  *
- *   O1:109AC  square     n * n                                                               (Ghidra: lib_square)
+ *   O1:109AC  square     n * n
  *   O1:109BC  cross      draw a cross of size 4 / 2 / 1 (by zoom) at a screen position
  *   O1:10A32  seltarget  select a target: the mouse picks the nearest ship (within 10 units), Space cycles, Return
- *                        or a click confirms; returns the slot                                  (enc_select_target)
+ *                        or a click confirms; returns the slot
  *   O1:10C58  inarc      is ship slot in the firing arc of the player's heading (8 directions; heading 0..7 here)
  *   O1:10DB8  nearest    the nearest live ship in the arc (else the nearest live ship); returns its slot or its distance
- *                        (want != 0: slot)                                                        (combat_find_nearest_target)
+ *                        (want != 0: slot)
  */
 #include "sf.h"
 #include "enc.h"

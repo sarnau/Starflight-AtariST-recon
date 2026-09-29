@@ -4,8 +4,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x14626..0x147AA (388 bytes, two functions, one string).  Same module as Omega's
  * tmouse.c (MicroMagic ST toolkit).
  *
- *   C:14626  Tmouse      Tmouse(group, tile): copy a tile into a mouse form and moudef() it        (Ghidra: tlb_mouse)
- *   C:1470E  TPallette   TPallette(group, tile, set, mode): a palette tile (TT_PALETTE) set at once or faded to  (tlb_palette)
+ *   C:14626  Tmouse      Tmouse(group, tile): copy a tile into a mouse form and moudef() it
+ *   C:1470E  TPallette   TPallette(group, tile, set, mode): a palette tile (TT_PALETTE) set at once or faded to
  *
  * Tmouse: the header's y/x low bytes become the hotspot, width and height are 16, the first 32 bytes are the mask and each
  * further plane up to numplan() is 32 more; a type with bit 0x80 is a one-plane cursor (only plane 0 copied, others

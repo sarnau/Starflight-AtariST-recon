@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x156A6..0x1572A (132 bytes, seven one-call forwarders).  Omega counterpart: msinput.c
  * (the same seven functions in the same order).
  *
- *   C:156A6  getmous  (mask, &y, &x) -> mouse click of the masked buttons        (Ghidra: ui_mouse_check; calls mouschk)
+ *   C:156A6  getmous  (mask, &y, &x) -> mouse click of the masked buttons        (calls mouschk)
  *   C:156C6  msclick  (&y, &x) latest click position, true once per click        (ui_mouse_click; mouclik)
  *   C:156DE  mspos    (&y, &x) current mouse position                            (ui_mouse_pos; moupos)
  *   C:156F4  mouchk   unconsumed click pending                                   (ui_mouse_flag; mouflag)

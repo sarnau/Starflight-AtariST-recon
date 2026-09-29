@@ -4,9 +4,7 @@
 ; crt0 (crt0.a68).  Hand-written; it is the
 ; interrupt-handler recipe of the Aztec manual: a routine that runs where a4 is not the
 ; small-data base saves d2/d3/a4 and
-; loads a4 through _geta4 (crt0.a68), and leaves by restoring them.  Ghidra:
-; dos_callback_enter (0x1C1D4) and the first
-; instructions of dos_amiga_startup (0x1C1E2).  The mouse's IKBD and VBL handlers
+; loads a4 through _geta4 (crt0.a68), and leaves by restoring them.  The mouse's IKBD and VBL handlers
 ; (mousvec, mouvbl in mouse.c) bracket their bodies with them.
 ;
 ; C:1C1D4  _a4enter   pop the return address, push d2-d3/a4, push the return address

@@ -6,7 +6,7 @@
  *   O2:05534  creature_obj_stamina_zero   stamina <= 0
  *   O2:0554E  creature_obj_mood_high      mood >= 0x2e
  *   O2:0556A  creature_obj_mode_zero      mode == 0
- *   O2:05584  creature_obj_collectable    stamina zero or mood not high       (Ghidra: creature_obj_collectable)
+ *   O2:05584  creature_obj_collectable    stamina zero or mood not high
  *   O2:055AA  creature_gen_body_words     body word (+AE) from plant / hard surface / animal covering
  *   O2:05610  creature_generate_all_fields  run every field generator for a species
  *   O2:056A2  creature_spawned_count_get  UBYTE counter of creatures spawned

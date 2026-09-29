@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x1AF18..0x1AFA2.  Same module as Omega's minmax.c (MicroMagic ST toolkit).  The two unsigned
  * routines have no caller in Starflight either: the module is linked whole.  Each body is a conditional expression.
  *
- *   C:1AF18  abs    (Ghidra: lib_abs)
+ *   C:1AF18  abs
  *   C:1AF32  max    signed word
  *   C:1AF4E  min    signed word
  *   C:1AF6A  max_u   unsigned word (dead)

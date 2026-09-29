@@ -4,14 +4,14 @@
  * Original: STARFLT.AGO hunk 0, C:0x6234..0x6BDE (2474 bytes, 13 functions, inline strings).  Starflight game code.
  *
  *   C:06234  artifact_set_egg_armed / artifact_get_egg_armed / artifact_get_egg_prompt / artifact_set_egg_prompt   two byte flags (artifact_*_egg_*)
- *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the control nexus (NEXUS_Y, NEXUS_X)   (artifact_black_egg_arm)
- *   C:06334  trade_buy       price = volume * unit value / 10; funds and hold checks                       (trade_buy)
- *   C:06464  trade_sell      artifacts must be analysed first; half the value for non-minerals            (trade_sell)
- *   C:06604  trade_scan_artifact      500 MU charge, then the analysed bit 0x55b+item is set                        (trade_scan_artifact)
- *   C:066DA  cargo_ui_run_dialog    builds the button / click-area dialog for the current mode and runs it        (cargo_ui_run_dialog)
- *   C:06A16  trade_depot_screen    the Trade Depot screen                                                       (trade_depot_screen)
- *   C:06A88  cargo_screen    cargo transfer screen (mode 1 hold, 3 surface)                               (cargo_screen)
- *   C:06BAE  cargo_screen_open  clear and run cargo_screen(CARGO_SHIP)                                      (cargo_screen_open)
+ *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the control nexus (NEXUS_Y, NEXUS_X)
+ *   C:06334  trade_buy       price = volume * unit value / 10; funds and hold checks
+ *   C:06464  trade_sell      artifacts must be analysed first; half the value for non-minerals
+ *   C:06604  trade_scan_artifact      500 MU charge, then the analysed bit 0x55b+item is set
+ *   C:066DA  cargo_ui_run_dialog    builds the button / click-area dialog for the current mode and runs it
+ *   C:06A16  trade_depot_screen    the Trade Depot screen
+ *   C:06A88  cargo_screen    cargo transfer screen (mode 1 hold, 3 surface)
+ *   C:06BAE  cargo_screen_open  clear and run cargo_screen(CARGO_SHIP)
  *
  * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag / value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.

@@ -24,19 +24,19 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x382A..0x3D26.
  *
- *   C:0382A  cargo_ui_set_view          set the screen mode byte (cargo_action)                   (Ghidra: cargo_ui_set_view)
- *   C:03838  cargo_tv_percent_full      percent of the terrain vehicle hold in use                 (cargo_tv_percent_full)
- *   C:03854  cargo_tv_print_percent_full  print it as "%3d%% full"                                 (cargo_tv_print_percent_full)
- *   C:03884  cargo_ui_layout_depot      list geometry for the trade depot screen: 12 rows          (cargo_ui_layout_depot)
- *   C:038B0  cargo_ui_layout_transfer   ... for the transfer screen: 5 rows                        (cargo_ui_layout_transfer)
- *   C:038DE  cargo_ui_layout_columns    columns: 36                                                (cargo_ui_layout_columns)
- *   C:03900  cargo_ui_select_pane       select the inventory a pane shows and restore its cursor   (cargo_ui_select_pane)
- *   C:03944  trade_show_balance         print "Your account balance is: ..."                       (trade_show_balance)
- *   C:03992  trade_msg_insufficient_funds  "CANCELLED: INSUFFICIENT FUNDS"                         (trade_msg_insufficient_funds)
- *   C:03A62  cargo_msg_no_room_hold     "There isn't enough room in the ship's hold"               (cargo_msg_no_room_hold)
- *   C:03B86  cargo_msg_no_room_tv       ... in the terrain vehicle                                 (cargo_msg_no_room_tv)
- *   C:03C68  cargo_msg_duplicate_specimen  "Duplicate Specimen of Creature"                        (cargo_msg_duplicate_specimen)
- *   C:03CC8  cargo_msg_capture_failed   "Capture Attempt Unsuccessful"                             (cargo_msg_capture_failed)
+ *   C:0382A  cargo_ui_set_view          set the screen mode byte (cargo_action)
+ *   C:03838  cargo_tv_percent_full      percent of the terrain vehicle hold in use
+ *   C:03854  cargo_tv_print_percent_full  print it as "%3d%% full"
+ *   C:03884  cargo_ui_layout_depot      list geometry for the trade depot screen: 12 rows
+ *   C:038B0  cargo_ui_layout_transfer   ... for the transfer screen: 5 rows
+ *   C:038DE  cargo_ui_layout_columns    columns: 36
+ *   C:03900  cargo_ui_select_pane       select the inventory a pane shows and restore its cursor
+ *   C:03944  trade_show_balance         print "Your account balance is: ..."
+ *   C:03992  trade_msg_insufficient_funds  "CANCELLED: INSUFFICIENT FUNDS"
+ *   C:03A62  cargo_msg_no_room_hold     "There isn't enough room in the ship's hold"
+ *   C:03B86  cargo_msg_no_room_tv       ... in the terrain vehicle
+ *   C:03C68  cargo_msg_duplicate_specimen  "Duplicate Specimen of Creature"
+ *   C:03CC8  cargo_msg_capture_failed   "Capture Attempt Unsuccessful"
  *
  * Evidence of one file: cargo_tv_print_percent_full -> cargo_tv_percent_full is `bsr.b`.  The calls to the engine (cargo_used_volume ...)
  * go through the a4 stub table, i.e. this code is not in the engine's source file.
@@ -153,9 +153,9 @@ VOID cargo_msg_capture_failed()
  *
  * Original: STARFLT.AGO hunk 0, C:0x3D26..0x3EA2.
  *
- *   C:03D26  parse_tenths   "n" or "n.d" -> value * 10                                       (Ghidra: lib_parse_tenths)
+ *   C:03D26  parse_tenths   "n" or "n.d" -> value * 10
  *   C:03DCC  format_tenths  value in tenths -> "n.d" in buf, followed by a 1 byte after the terminator (the "default text"
- *                           marker of the line editor inpline)                                (lib_format_tenths)
+ *                           marker of the line editor inpline)
  */
 LONG parse_tenths(s)
 BYTE *s;
@@ -213,7 +213,6 @@ BYTE *buf;
  *                                2 item row: name, volume "%4d.%1d" and value (artifacts not yet analysed show "?????"; minerals
  *                                other than 6 and artifacts are worth half outside the starport depot), 1 type heading,
  *                                0 inventory heading, 3 "[End of Inventory]".  Two leading blanks in the screen modes >= 3, one otherwise.
- *                                                                                (Ghidra: cargo_ui_draw_row)
  */
 /* data moved here from the data-only modules of the relink */
 /* D:100E 12 bytes - [mode][list] -> invname index */
@@ -307,12 +306,12 @@ BYTE plain, place, pane;
  *
  * Original: STARFLT.AGO hunk 0, C:0x420A..0x478A.
  *
- *   C:0420A  cargo_ui_unhilite           redraw the highlighted row (pane 2) and forget it               (Ghidra: cargo_ui_unhilite)
- *   C:0426E  cargo_ui_draw_cur_row_hilite redraw it plain                                                 (cargo_ui_draw_cur_row_hilite)
- *   C:042A4  cargo_ui_toggle_list        switch a pane to the other list and select its inventory       (cargo_ui_toggle_list)
+ *   C:0420A  cargo_ui_unhilite           redraw the highlighted row (pane 2) and forget it
+ *   C:0426E  cargo_ui_draw_cur_row_hilite redraw it plain
+ *   C:042A4  cargo_ui_toggle_list        switch a pane to the other list and select its inventory
  *   C:04308  cargo_ui_next_item          step the pane's row state machine forward: heading -> type heading -> item ... -> end
- *                                        (skips record types the current mode does not list)              (cargo_ui_next_item)
- *   C:044E2  cargo_ui_prev_item          the same backwards                                               (cargo_ui_prev_item)
+ *                                        (skips record types the current mode does not list)
+ *   C:044E2  cargo_ui_prev_item          the same backwards
  *
  * The row kinds (cargo_rowkind[pane], ROW_*): ROW_HEADING inventory heading, ROW_TYPE type heading, ROW_ITEM item row,
  * ROW_END end-of-inventory marker.
@@ -462,10 +461,10 @@ BYTE pane;
  * Original: STARFLT.AGO hunk 0, C:0x478A..0x4998.
  *
  *   C:0478A  cargo_ui_scroll_button  cargo_ui_scroll_button(dir, pane): the up (0xF9C) / down (0xFA4) arrow of a pane: scroll the list
- *                                    rectangle by dir, step the row state machine and draw the new row  (Ghidra: cargo_ui_scroll_button)
+ *                                    rectangle by dir, step the row state machine and draw the new row
  *   C:0482E  trade_sync_depot_stock  the starport depot (inventory 1) is refilled with the ship's hold amounts of six minerals
- *                                    (items 1, 4, 6, 12, 16, 20): copy inventory 0's volume over inventory 1's record  (trade_sync_depot_stock)
- *   C:04912  cargo_ui_set_mode       set the screen mode 0..5 and the inventories of the two lists  (cargo_ui_set_mode)
+ *                                    (items 1, 4, 6, 12, 16, 20): copy inventory 0's volume over inventory 1's record
+ *   C:04912  cargo_ui_set_mode       set the screen mode 0..5 and the inventories of the two lists
  */
 
 VOID cargo_ui_scroll_button(dir, pane)
@@ -564,9 +563,9 @@ BYTE mode;
  * Original: STARFLT.AGO hunk 0, C:0x4998..0x4F84 (inline strings after each function).
  *
  *   C:04998  cargo_ui_redraw        (re)build the whole list screen: list ends, the visible rows and the highlight, the headings
- *                                   ("Item Volume Cost" / "Value"), the account balance, the buttons     (Ghidra: cargo_ui_redraw)
+ *                                   ("Item Volume Cost" / "Value"), the account balance, the buttons
  *   C:04D56  cargo_ui_draw_buttons  enable and label the Scan / Read / Take / Drop buttons (dialog items CGI_ACTION / CGI_SCAN) for the
- *                                   highlighted record                                                    (cargo_ui_draw_buttons)
+ *                                   highlighted record
  *   C:04ED2  cargo_ui_page          page the list: dir = the item, CGI_PGUP / CGI_PGDOWN; scrolls both panes (cargo_ui_page)
  *
  * Evidence of one file: cargo_ui_redraw -> cargo_ui_draw_buttons is `bsr.b`.
@@ -764,10 +763,9 @@ BYTE dir;
  *
  *   C:04F84  cargo_ui_click        cargo_ui_click(dbl): move the highlight to the row under the mouse (dbl = 0: keep the row; the dialog passes CGI_LIST), redraw
  *                                  the rows and buttons; a second click on the same row runs the mode's action: 0/4/5 cargo_ui_action,
- *                                  1 trade_buy, 2 trade_sell, 3 trade_scan_artifact                     (Ghidra: cargo_ui_click)
+ *                                  1 trade_buy, 2 trade_sell, 3 trade_scan_artifact
  *   C:050EE  cargo_tv_has_biodata  inventory 2 already holds Bio_Data (type 8) of the current item; restores the cursor in inventory 3
- *                                                                                                        (cargo_tv_has_biodata)
- *   C:0513C  cargo_tv_has_specimen the same for Specimen (type 9)                                        (cargo_tv_has_specimen)
+ *   C:0513C  cargo_tv_has_specimen the same for Specimen (type 9)
  */
 
 VOID cargo_ui_click(dbl)
@@ -859,7 +857,6 @@ BYTE cargo_tv_has_specimen()
  *                                Bio_Data record (type 8) in the terrain vehicle inventory from it (star location, orbit, the
  *                                terrain vehicle's position, date) unless it already has one; bio data and specimens (8, 9) show
  *                                star location, planetary orbit, latitude / longitude and date.  Afterwards the list is redrawn.
- *                                                                                    (Ghidra: cargo_ui_read_item)
  */
 
 VOID cargo_ui_read_item()
@@ -985,8 +982,8 @@ VOID cargo_ui_read_item()
  *
  *   C:0592E  cargo_prompt_volume  cargo_prompt_volume(inpanel, ask_all): with the list buttons disabled, ask "ALL?" (yes/no, only if
  *                                 ask_all) and otherwise a volume in m^3 ("Volume in m^3: ", default: what the money buys /
- *                                 what the hold takes); returns tenths of m^3 clamped to the record's volume  (Ghidra: cargo_prompt_volume)
- *   C:05B50  cargo_ui_drop_item   discard the current record: a mineral asks how much, anything else goes whole  (cargo_ui_drop_item)
+ *                                 what the hold takes); returns tenths of m^3 clamped to the record's volume
+ *   C:05B50  cargo_ui_drop_item   discard the current record: a mineral asks how much, anything else goes whole
  */
 
 WORD cargo_prompt_volume(inpanel, ask_all)
@@ -1067,7 +1064,7 @@ VOID cargo_ui_drop_item()
  *   C:05B88  cargo_move_record  cargo_move_record(from, to, type, item): copy the current record's fields (star location, orbit, position,
  *                               date, value, creature type; the volume word for types other than 8) into a temporary, add a
  *                               record (type, item) to inventory `to` (which sorts it into place), fill its fields from the
- *                               temporary, then delete the original from inventory `from`          (Ghidra: cargo_move_record)
+ *                               temporary, then delete the original from inventory `from`
  */
 VOID cargo_move_record(from, to, type, item)
 BYTE from, to, type, item;
@@ -1113,11 +1110,11 @@ BYTE from, to, type, item;
  *
  * Original: STARFLT.AGO hunk 0, C:0x5CB4..0x6234 (five functions, one inline string).  Starflight game code (no toolkit source).
  *
- *   C:05CB4  cargo_xfer_from_ship_hold       hold -> TV: move the current record (or an asked-for volume of a mineral)    (Ghidra: cargo_xfer_from_ship_hold)
- *   C:05D5A  cargo_xfer_to_ship_hold  TV -> hold, limited by the free hold volume                                 (cargo_xfer_to_ship_hold)
- *   C:05E38  cargo_xfer_drop_surface  TV -> planet surface (inventory 3 + marker record of the surface overlay)   (cargo_xfer_drop_surface)
- *   C:05F7C  cargo_xfer_take_surface  surface -> TV, capacity checks; returns the volume taken                    (cargo_xfer_take_surface)
- *   C:061A0  cargo_ui_action          button action of the cargo screen by its current mode                       (cargo_ui_action)
+ *   C:05CB4  cargo_xfer_from_ship_hold       hold -> TV: move the current record (or an asked-for volume of a mineral)
+ *   C:05D5A  cargo_xfer_to_ship_hold  TV -> hold, limited by the free hold volume
+ *   C:05E38  cargo_xfer_drop_surface  TV -> planet surface (inventory 3 + marker record of the surface overlay)
+ *   C:05F7C  cargo_xfer_take_surface  surface -> TV, capacity checks; returns the volume taken
+ *   C:061A0  cargo_ui_action          button action of the cargo screen by its current mode
  *
  * The current-record accessors (cargo_cur_type ...) belong to the inventory module at C:0x2F9E..0x3D00.  Record types:
  * 1 mineral, 3 message, 6 creature, 8 bio data, 9 specimen.  Two inventories: 0 = ship hold, 2 = TV, 3 = surface.

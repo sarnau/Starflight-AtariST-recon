@@ -4,12 +4,12 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xD3E0..0xD60E (558 bytes).
  *
- *   C:0D3E0  gfx_fill_span       fillrec(y, x0, y + 1, x1 + 1, color) when x0 <= x1                          (Ghidra: gfx_fill_span)
+ *   C:0D3E0  gfx_fill_span       fillrec(y, x0, y + 1, x1 + 1, color) when x0 <= x1
  *   C:0D41A  gfx_fill_scanlines  gfx_fill_scanlines(mode, i, off, end, left, right, y, color): for i..end fill scanline y from
  *                                left[i] to right[i] clipped to the clip rectangle D:C372..C378 (top, bottom, left, right);
  *                                mode 0: left[i], right[i]; -1: left[i + off], right[i]; else left[i], right[i + off];
  *                                scanlines above the clip top are skipped, the first one below the bottom ends the fill;
- *                                returns the next y                                                          (gfx_fill_scanlines)
+ *                                returns the next y
  */
 #include "sf.h"
 #include "gfx.h"

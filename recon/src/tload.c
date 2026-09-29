@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x133A2..0x134F6 (340 bytes, one function + the string "TLB").  Same module as Omega's
  * tload.c (MicroMagic ST toolkit).
  *
- *   C:133A2  TLoad     append ".TLB", reserve the group, fileproc(Tlbread) unless already loaded   (Ghidra: tlb_load)
+ *   C:133A2  TLoad     append ".TLB", reserve the group, fileproc(Tlbread) unless already loaded
  *
  * When grpresrv says the library is already in group memory, the table of n+1 words stored at its head is copied back out
  * and toffset[group] rebuilt from it.  group is a BYTE here: the group*10 / group*0x184 indexing goes through _lmul.

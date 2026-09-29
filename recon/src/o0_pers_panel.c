@@ -6,9 +6,9 @@
  * Avg. Wt. and the race picture, and the training button logic runs) and the Crew Assignment screen (pers_tall = 0).
  * pers_cur (D:9DD8) is the record shown (0..24, -1 none).
  *
- *   O0:1CAA  pers_draw_frame   frame of the record panel and its labels                   (Ghidra: personnel_draw_record_frame)
- *   O0:1F68  pers_next_record  next used record, wrapping to 0; redraw                     (personnel_next_record)
- *   O0:1FB4  pers_prev_record  previous used record, wrapping to the last; redraw          (personnel_prev_record)
+ *   O0:1CAA  pers_draw_frame   frame of the record panel and its labels
+ *   O0:1F68  pers_next_record  next used record, wrapping to 0; redraw
+ *   O0:1FB4  pers_prev_record  previous used record, wrapping to the last; redraw
  */
 #include "sf.h"
 #include "gs.h"

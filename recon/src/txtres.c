@@ -4,9 +4,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x155FA..0x156A6 (172 bytes).  Omega counterpart: txtres.c (first two functions).
  *
  *   C:155FA  txt_header    read the 12-byte header (magic "TEXT") and the count longs of offsets, appending both to the
- *                          group memory                  (Ghidra: btx_read_header)
+ *                          group memory
  *   C:1567C  txt_resource  fileproc callback for btx_load: header, then the body; on failure give the reservation back
- *                                                        (btx_read_cb)
  */
 #include "sf.h"
 #include "sys.h"

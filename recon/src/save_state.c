@@ -11,14 +11,14 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x6BDE..0x6E7C (670 bytes, 13 functions, inline strings).  Starflight game code.
  *
- *   C:06BDE  save_clear_state      zero the state block                                             (Ghidra: save_clear_state)
+ *   C:06BDE  save_clear_state      zero the state block
  *   C:06BF6  save_noop_hook        empty
- *   C:06BFE  save_read_state_cb   fileproc callback: read the block, true when complete            (save_read_state_cb)
- *   C:06C26  save_load_game      slot 0 = "game.dat", n = "gameN.dat"                              (save_load_game)
- *   C:06C82  save_write_state_cb  fileproc callback: write the block                                (save_write_state_cb)
- *   C:06CAA  save_save_game      same names, FA_UPDATE                                            (save_save_game)
- *   C:06D08  game_state_ptr         address of a byte offset in the block                            (game_state_ptr)
- *   C:06D1C  game_state_set_string      copy a string to an offset, NUL at offset+max-1                   (game_state_set_string)
+ *   C:06BFE  save_read_state_cb   fileproc callback: read the block, true when complete
+ *   C:06C26  save_load_game      slot 0 = "game.dat", n = "gameN.dat"
+ *   C:06C82  save_write_state_cb  fileproc callback: write the block
+ *   C:06CAA  save_save_game      same names, FA_UPDATE
+ *   C:06D08  game_state_ptr         address of a byte offset in the block
+ *   C:06D1C  game_state_set_string      copy a string to an offset, NUL at offset+max-1
  *   C:06D54  game_state_get_long / game_state_set_long / game_state_set_word                                              (game_state_get_long ...)
  *   C:06D96  game_state_bit_test / game_state_bit_set / game_state_bit_clear  bit n of the block starting at offset (n >= 8 moves the byte)
  *   C:06E3A  game_state_byte_add     block byte += delta, clamped to 0..255
@@ -147,11 +147,11 @@ WORD off, delta;
  *
  *   C:06E7C  crew_delete_record  crew_delete_record(idx): the roster is 25 records of 22 bytes at gamestate+0x22; shift the
  *                                rest down, clear the last one, and fix the six station words at 0x248..0x252 (-1 for the
- *                                deleted record, minus 22 for later ones)                                (Ghidra: crew_delete_record)
+ *                                deleted record, minus 22 for later ones)
  *   C:06F32  bank_apply_interest 12% per 300-day year on the credits (long at 0x1e) for the days since the word at 0x562;
- *                                logged as transaction TRT_INTEREST                                    (bank_apply_interest)
+ *                                logged as transaction TRT_INTEREST
  *   C:06FC8  bank_log_transaction bank_log_transaction(type, amount): 8-byte records {byte type, word date, long amount} at
- *                                gamestate+0x254, count at 0x29c (max 9: then the log scrolls)          (bank_log_transaction)
+ *                                gamestate+0x254, count at 0x29c (max 9: then the log scrolls)
  *
  * bank_apply_interest -> bank_log_transaction is a `bsr.b': one source file.  stardate is the word at gamestate+0x29e,
  * bank_date the word at 0x562 (last interest date), bank_count the byte at 0x29c.

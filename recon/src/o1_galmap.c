@@ -4,10 +4,10 @@
  * Original: O01.OVL O1:0x9C32..0xA34C.  bsr.b from cm.. hyper_show_map to hyper_map_frame and from the frame to the
  * view proves that the three functions are one file.
  *
- *   O1:9C32  hyper_show_map   Galactic Map screen centred on a position: frame, labels, then the dialog   (hyper_show_galaxy_map)
- *   O1:9D08  hyper_map_frame  the "Galactic Map" frame and the view                                       (hyper_map_draw_frame)
+ *   O1:9C32  hyper_show_map   Galactic Map screen centred on a position: frame, labels, then the dialog
+ *   O1:9D08  hyper_map_frame  the "Galactic Map" frame and the view
  *   O1:9D74  hyper_map_view   the view: discovered flux gate lines, nebula discs, stars, the ship marker and the
- *                             axis ticks every 5 units                                                    (hyper_map_draw_view)
+ *                             axis ticks every 5 units
  */
 #include "sf.h"
 #include "hyper.h"

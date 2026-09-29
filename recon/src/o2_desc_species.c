@@ -7,7 +7,6 @@
  *                                        return it: article, name, an occasional slang adjective, shape, body word,
  *                                        "lifeform"/"creature", the covering, the limbs / parts with counts, then
  *                                        "It appears to be" dead / afraid of the edge / stunned / attacking / sessile ...
- *                                        (Ghidra: creature_describe_species)
  */
 #include "sf.h"
 #include "creature.h"

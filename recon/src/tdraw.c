@@ -5,14 +5,14 @@
  * (tdrawn.c and tdraw.c); in Starflight it is one: Tdraw8/Tdraw13 call Tdrawp with a short `bsr.b', which the assembler
  * only emits within one object file.  Two extra functions are only in Starflight.
  *
- *   C:13D62  Tdrawn      move back by the row hotspot and Trender the tile    (Ghidra: tlb_draw_n)
- *   C:13DAE  Tdraw8      composite tile of records {UBYTE tile; UBYTE dy; WORD dx}      (tlb_draw8)
- *   C:13E24  Tdraw13     composite tile of records {UBYTE tile; UBYTE pad; WORD dy; WORD dx}   (tlb_draw13)
- *   C:13E98  Tdrawp      tile in pixels: locate, hotspot, dispatch on the type          (tlb_drawp)
- *   C:13F50  Tdraw       logical position: scalexy, then Tdrawp (14 callers)            (tlb_draw)
- *   C:13F84  Tdraw_dup      byte-identical copy of Tdraw (dead; name invented)             (tlb_draw_dup)
- *   C:13FB8  Tsplit      set splitrows = (numplan == 1 ? 2n : n)  (Starflight only)     (tlb_set_split_rows)
- *   C:13FDE  pixfrac     sub-pixel remainder of a column                                (tlb_pixfrac)
+ *   C:13D62  Tdrawn      move back by the row hotspot and Trender the tile
+ *   C:13DAE  Tdraw8      composite tile of records {UBYTE tile; UBYTE dy; WORD dx}
+ *   C:13E24  Tdraw13     composite tile of records {UBYTE tile; UBYTE pad; WORD dy; WORD dx}
+ *   C:13E98  Tdrawp      tile in pixels: locate, hotspot, dispatch on the type
+ *   C:13F50  Tdraw       logical position: scalexy, then Tdrawp (14 callers)
+ *   C:13F84  Tdraw_dup      byte-identical copy of Tdraw (dead; name invented)
+ *   C:13FB8  Tsplit      set splitrows = (numplan == 1 ? 2n : n)  (Starflight only)
+ *   C:13FDE  pixfrac     sub-pixel remainder of a column
  *
  * The tile header (Tlocate copies it out, 8 bytes): WORD rows, WORD y (row hotspot), WORD x (column hotspot), UBYTE width,
  * UBYTE type.  Kind TT_COMPOSITE6 -> Tdraw13, (type & TT_COMPMASK) == TT_COMPOSITE -> Tdraw8, anything else Tdrawn

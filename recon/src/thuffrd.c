@@ -4,8 +4,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x12EE4..0x1316C (648 bytes, two functions).  Same module as Omega's thuffrd.c
  * (MicroMagic ST toolkit).
  *
- *   C:12EE4  Tconvgrp  walk every tile of a group, Tconv the planar bodies     (Ghidra: tlb_convgrp)
- *   C:1300C  Thuffrd   read a Huffman-packed .TLB body (dead: no packed file)  (tlb_huff_read)
+ *   C:12EE4  Tconvgrp  walk every tile of a group, Tconv the planar bodies
+ *   C:1300C  Thuffrd   read a Huffman-packed .TLB body (dead: no packed file)
  *
  * Tconvgrp: types 2 and 3 are rows*width bytes past the data; 15 (split tile) has (rows - splitrows)*width, 14 (tall)
  * (rows - 36)*width.  The tile header is {WORD rows; WORD y; WORD x; UBYTE width; UBYTE type}.

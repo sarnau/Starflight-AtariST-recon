@@ -6,16 +6,16 @@
  * planets[] (0 = none), an orbit (orba/orbb: the two semi-axes) and a position on it (orbx/orby).  The ship position
  * shipx/shipy is in 1/45 units of the system map (0..0xca8 by 0..0x627).
  *
- *   O1:0F6A4  starclassget  the current star's class (1..7, also its colour)                                 (Ghidra: sys_get_star_tile)
+ *   O1:0F6A4  starclassget  the current star's class (1..7, also its colour)
  *   O1:0F6B0  sysload      find the star record, its class and the planet colours; a planet the Black Egg destroyed
- *                          (GS_OBLITERATED, oblit_pos1..3 / oblit_orbit1..3) is blanked                             (sys_load_star_planets)
+ *                          (GS_OBLITERATED, oblit_pos1..3 / oblit_orbit1..3) is blanked
  *   O1:0F87C  sysenter   place the planets on random orbit positions and the ship by entry direction (1..8, SYS_AT_ORBIT
- *                          the orbit planet_orbit, SYS_AT_SAVED the saved position); "illegal dir in system init"                (sys_init)
- *   O1:0FAE0  sysdraw      sysdraw(full, show): the whole view (star, orbits, planets, ship marker) or the ship only  (sys_draw)
+ *                          the orbit planet_orbit, SYS_AT_SAVED the saved position); "illegal dir in system init"
+ *   O1:0FAE0  sysdraw      sysdraw(full, show): the whole view (star, orbits, planets, ship marker) or the ship only
  *   O1:0FD54  systick      one tick of system flight: encounter check ("Scanners Indicate Unidentified Object!"), the
- *                          background stars (hashed from the position), planets and star in the window   (sys_tick)
+ *                          background stars (hashed from the position), planets and star in the window
  *   O1:1007A  sysmove      move the ship one step in heading 1..8 (48 / 24 units); the orbit it reached 1..8, 0 none, -1 outside
- *                          (1..8) under it or -1 when outside                                      (sys_move_ship)
+ *                          (1..8) under it or -1 when outside
  */
 #include "sf.h"
 #include "bridge.h"

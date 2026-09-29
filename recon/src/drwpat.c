@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x19C44..0x19CB0.
  *
  *   C:19C44  drwpat   drwpat(rows, nbytes, pat, start): each row takes pat[i] (i counts up from start & 15,
- *                     wrapping), stored across nbytes/2 words stepping nplanes words           (Ghidra: gfx_patfill)
+ *                     wrapping), stored across nbytes/2 words stepping nplanes words
  *
  * The third pointer register variable (q) lands in d4 because only a2/a3 are address registers.
  */

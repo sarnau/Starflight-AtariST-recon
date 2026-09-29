@@ -10,7 +10,6 @@
  *                                 the animated windows are redrawn inside the clip rectangle of the walker's old and new
  *                                 place; the name of the building under the walker is shown; ends on a click or key with a building
  *                                 number (see building_at, o0_walk.c); the walker position is saved in GS+2 / GS+3
- *                                                                                   (Ghidra: starport_concourse)
  * The argument says the walker starts at (8, 0) (in front of the Docking Bay ...); otherwise it resumes from GS+2/GS+3.
  * Coordinates: wy / wx are the walker's logical offsets from the screen centre (AT_MID(0)), first / second coordinate of the walk
  * polygon.  Rectangles (top, left, bottom, right): cur_* the walker sprite as drawn now (Trect), prev_* in the last frame,

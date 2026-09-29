@@ -4,10 +4,10 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xC3F0..0xC4EE (254 bytes).
  *
- *   C:0C3F0  cargo_free_space      capacity (pods * 500 + 500) minus the mass in cargo list 0    (Ghidra: cargo_free_space)
- *   C:0C416  txt_is_vowel          toupper(c) is one of A E I O U                                (txt_is_vowel)
- *   C:0C460  cargo_have_at_least   *out = quantity of item in category 1; quantity >= min        (cargo_have_at_least)
- *   C:0C490  comm_give_artifact      refresh the cargo lists and the status panel after a trade; for race 8 item 1 redraw   (comm_give_artifact)
+ *   C:0C3F0  cargo_free_space      capacity (pods * 500 + 500) minus the mass in cargo list 0
+ *   C:0C416  txt_is_vowel          toupper(c) is one of A E I O U
+ *   C:0C460  cargo_have_at_least   *out = quantity of item in category 1; quantity >= min
+ *   C:0C490  comm_give_artifact      refresh the cargo lists and the status panel after a trade; for race 8 item 1 redraw
  */
 #include "sf.h"
 #include "artifact.h"

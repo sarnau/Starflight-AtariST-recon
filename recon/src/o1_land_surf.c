@@ -4,9 +4,9 @@
  * Original: O01.OVL hunk 3, O1:0xD94A..0xDC94 (842 bytes, three functions, inline strings).
  *
  *   O1:0D94A  landsurf   Landing on Planet...: check the conditions, run the approach and the descent animation; a failed
- *                        landing (or no fuel) reports the crash and returns 0, else -1                    (Ghidra: land_to_surface)
- *   O1:0DADC  leavesurf  Leaving planet surface... / Leaving atmosphere...: the take-off animations         (land_leave_surface)
- *   O1:0DBD8  orbitdraw  draw the topography net (sky and ground) at the ship position                        (orbit_draw_planet)
+ *                        landing (or no fuel) reports the crash and returns 0, else -1
+ *   O1:0DADC  leavesurf  Leaving planet surface... / Leaving atmosphere...: the take-off animations
+ *   O1:0DBD8  orbitdraw  draw the topography net (sky and ground) at the ship position
  *
  * The ship position comes from tv_get_pos(&y, &x); the terrain byte under it (map D:9FC4, 24 rows of 48) selects the
  * backdrop colour D:9FCE (a value >= 20 has 20 taken off).

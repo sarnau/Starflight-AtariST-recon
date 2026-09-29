@@ -5,10 +5,10 @@
  * hunk: +s).  ship_transaction ends with a `bsr.b' to ship_draw_stats, which starts with a `bsr.b' to ship_show_balance (one file).
  *
  *   O0:3882  ship_transaction   the action button of the chooser: buy or sell the selected part / class, update credits,
- *                               class, condition (100), armor points and shield energy; redraw   (Ghidra: shipcfg_do_transaction)
- *   O0:3A7C  ship_show_balance  "Your account balance is: %l Mu" on the message strip           (shipcfg_show_balance)
+ *                               class, condition (100), armor points and shield energy; redraw
+ *   O0:3A7C  ship_show_balance  "Your account balance is: %l Mu" on the message strip
  *   O0:3A9A  ship_draw_stats    the ship sheet: name, pods, the five class names, mass, acceleration, Endurium, and the
- *                               picture of the ship with its parts                               (shipcfg_draw_ship_stats)
+ *                               picture of the ship with its parts
  *
  * classname[] (D:45D6): "None", "Class 1" .. "Class 5" (7 characters each).
  */

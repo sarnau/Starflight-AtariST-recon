@@ -8,7 +8,6 @@
  *            mostly vertical line span[k] is the x of the k-th scanline from the top (a run of equal x is stored at once); for a
  *            mostly horizontal line one x per y step, going down (index 1..) or up (index dy + 1 ..) depending on the slope;
  *            `side' picks the first or the last x of a horizontal run, `first' also stores the first entry at index 1 (else 2)
- *                                                                                (Ghidra: gfx_edge_trace)
  */
 #include "sf.h"
 #include "sys.h"

@@ -3,15 +3,14 @@
  *
  * Original: O00.OVL code hunk, O0:0x17C2..0x1CAA (1256 bytes, six functions; strings and the two tables in the data hunk: +s).
  *
- *   O0:17C2  edge_test         does the point (y,x) lie on the walkable side of one polygon edge?  0 = blocked  (Ghidra: starport_walk_edge_test)
- *   O0:18CE  polygon_test      walk edge_test over the closed polygon; 0 if any edge blocks                  (starport_walk_polygon_test)
+ *   O0:17C2  edge_test         does the point (y,x) lie on the walkable side of one polygon edge?  0 = blocked
+ *   O0:18CE  polygon_test      walk edge_test over the closed polygon; 0 if any edge blocks
  *   O0:199E  building_at       which building rectangle contains the walker?  prints its name at once (both screens);
- *                              0 = none, 8 (Options) is reported as -1                                       (starport_building_at)
- *   O0:1A92  key_to_building   keyboard: first letter of a building name -> its number; ESC -1              (starport_key_to_building)
+ *                              0 = none, 8 (Options) is reported as -1
+ *   O0:1A92  key_to_building   keyboard: first letter of a building name -> its number; ESC -1
  *   O0:1B02  walk_direction    eight-way heading from (y,x) to (ty,tx), 0 when standing still (dirto with 0) (starport_walk_direction)
  *   O0:1B7C  starport_main_loop   load TLB "starport", run the screens by number until one returns outside 1..8 (see below);
  *                              it is the overlay entry ov0_starport(prev, entry) (stub D:076C) of main(): the previous mode, GM_STARPORT(_NEW)
- *                                                                                                            (starport_main_loop)
  *
  * The screen numbers (GS.sub): 1 Personnel, 2 Crew Assignment, 3 Ship Configuration, 4 Trade Depot, 5 Bank, 6 Operations,
  * 7 Docking Bay, 8 the concourse; a screen returns the next number.  starport_main_loop returns 2 when it ends with a launch (sub > 0).

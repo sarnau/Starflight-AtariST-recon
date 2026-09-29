@@ -3,11 +3,11 @@
  *
  * Original: O00.OVL code hunk, O0:0x0BFE..0x119E (1440 bytes, four functions; strings are in the data hunk: +s).
  *
- *   O0:0BFE  ops_evaluations_header   title "Evaluations", the date, clear the message window          (Ghidra: ops_evaluations_header)
- *   O0:0C6C  ops_pop_message_window   msgclose, then an empty stub                                     (ops_pop_message_window)
+ *   O0:0BFE  ops_evaluations_header   title "Evaluations", the date, clear the message window
+ *   O0:0C6C  ops_pop_message_window   msgclose, then an empty stub
  *   O0:0C7C  ops_evaluations_report   Interstel's answer to up to 10 pending planet recommendations
  *                                     (their bonus or fine was paid when the planet was logged), the terrain vehicle
- *                                     fine and the sun-stable award (the only credit changes here), the towing fee                      (ops_evaluations_report)
+ *                                     fine and the sun-stable award (the only credit changes here), the towing fee
  *   O0:10A8  ops_screen               Interstel Orbital Division banner, report, then the Messages screen; 8 = leave
  *
  * The recommendation records are struct plog (planet.h) at GS+0xB76.

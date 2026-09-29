@@ -4,11 +4,11 @@
  * Original: O02.OVL code, O2:0xBB1E..0xC0BA (1436 bytes, string constants in the data segment: +S).  The bsr.b in gen_locomotion
  * to set_plant_locomotion shows these functions are one source file.
  *
- *   O2:0BB1E  pick_gait          walking / hopping / jumping / leaping and the speed class by gravity index (1..6)   (Ghidra: creature_pick_gait)
- *   O2:0BE4E  pick_limb_locomotion  by the limb word: crawling / oozing / creeping / pick_gait (leg); no limb: by body shape   (creature_pick_crawl_style)
- *   O2:0BFAE  pick_animal_locomotion  no limbs (sp_limbn 0): rolling / slithering / moving by body shape, else pick_limb_locomotion   (creature_pick_roll_style)
- *   O2:0C03E  set_plant_locomotion  plants: " crawling" (speed 4) when " mobile", else " sessile" (speed 0)   (creature_set_mobile_sessile)
- *   O2:0C088  gen_locomotion     sp_loco and sp_speed: set_plant_locomotion for plants, else pick_animal_locomotion   (creature_gen_locomotion)
+ *   O2:0BB1E  pick_gait          walking / hopping / jumping / leaping and the speed class by gravity index (1..6)
+ *   O2:0BE4E  pick_limb_locomotion  by the limb word: crawling / oozing / creeping / pick_gait (leg); no limb: by body shape
+ *   O2:0BFAE  pick_animal_locomotion  no limbs (sp_limbn 0): rolling / slithering / moving by body shape, else pick_limb_locomotion
+ *   O2:0C03E  set_plant_locomotion  plants: " crawling" (speed 4) when " mobile", else " sessile" (speed 0)
+ *   O2:0C088  gen_locomotion     sp_loco and sp_speed: set_plant_locomotion for plants, else pick_animal_locomotion
  */
 #include "creature.h"
 #include "sys.h"

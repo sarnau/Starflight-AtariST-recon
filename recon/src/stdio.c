@@ -5,12 +5,12 @@
  * doprnt's character callback is putchar itself; Starflight goes through a one-line wrapper (putc_cb).
  * putchar/puts/putc_cb call each other with bsr.b, i.e. one module.  `_sbufp` (D:9DCC) is the write pointer of sprintf.
  *
- *   C:1AFA2  printf         printf(fmt, ...) to the console      (Ghidra: lib_printf, dead)
- *   C:1AFC0  sputc   doprnt callback: *_sbufp++ = c       (lib_sprintf_putc)
- *   C:1AFD4  sprintf        sprintf(buf, fmt, ...) -> length      (lib_sprintf)
- *   C:1B006  putchar        Cconout, LF becomes CR LF            (lib_putchar)
+ *   C:1AFA2  printf         printf(fmt, ...) to the console      (dead)
+ *   C:1AFC0  sputc   doprnt callback: *_sbufp++ = c
+ *   C:1AFD4  sprintf        sprintf(buf, fmt, ...) -> length
+ *   C:1B006  putchar        Cconout, LF becomes CR LF
  *   C:1B036  puts           string to the console, no newline    (lib_puts, dead)
- *   C:1B05A  putc_cb        doprnt callback -> putchar           (lib_putc_cb)
+ *   C:1B05A  putc_cb        doprnt callback -> putchar
  */
 #include "sf.h"
 #include "sys.h"

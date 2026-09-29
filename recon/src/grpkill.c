@@ -4,12 +4,12 @@
  * Original: STARFLT.AGO hunk 0, C:0x14ED6..0x15176 (672 bytes, three functions, no data).  Same module as Omega's
  * grpkill.c (MicroMagic ST toolkit).
  *
- *   C:14ED6  lmove     memmove for a LONG length, in chunks of at most 0x7FFE bytes     (Ghidra: mem_lmove)
+ *   C:14ED6  lmove     memmove for a LONG length, in chunks of at most 0x7FFE bytes
  *   C:14F30  grpdel    drop slot blk: groups mapped to it become -1, higher ones shift down, the lru order and the
- *                      names shift, the blocks above slide down in FAR memory           (mem_grp_delete)
+ *                      names shift, the blocks above slide down in FAR memory
  *   C:150CC  grppurg   evict one block no group maps to (memchr over grpslot finds none): two times in three scan from
  *                      the top by slot number, otherwise by grplru order.  -1 when one went, 0 when all are in use
- *                      (rnd(3) is the library's rand)                                   (mem_grp_purge)
+ *                      (rnd(3) is the library's rand)
  * Tables (mem.c): grpaddr[17], grpname[16][14], grpslot[16], grplru[16], grpnum.  16 groups (Omega: 30).
  */
 #include "sf.h"

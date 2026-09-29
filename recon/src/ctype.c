@@ -5,14 +5,14 @@
  * stricmp.c; here isalpha/tolower/toupper call isupper/islower with bsr.b, so at least those are one module, and everything is
  * verified as one.  All of them take a WORD character (no table).
  *
- *   C:1BFCC  isalpha    (Ghidra: lib_isalpha)
- *   C:1BFF2  isdigit    (lib_isdigit)
- *   C:1C010  islower    (lib_islower)
- *   C:1C02E  isupper    (lib_isupper)
- *   C:1C04C  tolower    (lib_tolower)
- *   C:1C06E  toupper    (lib_toupper)
- *   C:1C090  strlower   in place                                   (lib_strlower)
- *   C:1C0C6  strupper   in place                                   (lib_strupper)
+ *   C:1BFCC  isalpha
+ *   C:1BFF2  isdigit
+ *   C:1C010  islower
+ *   C:1C02E  isupper
+ *   C:1C04C  tolower
+ *   C:1C06E  toupper
+ *   C:1C090  strlower   in place
+ *   C:1C0C6  strupper   in place
  *   C:1C0FC  stricmp    case-insensitive equality, true if equal   (lib_stricmp, 152 callers)
  *   C:1C160  strigt     case-insensitive a > b -> -1, else 0       (lib_strigt, dead)
  */

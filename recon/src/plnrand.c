@@ -4,9 +4,9 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xF740..0xF7B0 (112 bytes).  bsr.b from lrange to lrand.
  *
- *   C:0F740  lrand    (Ghidra: lib_rand_next_local)   seed = seed * 0x7abd + 0x1b0f
- *   C:0F758  lsrand   (lib_srand_local)
- *   C:0F766  lrange   (lib_rand_range_local)          lo + lrand() % (hi - lo), the arguments may come in either order
+ *   C:0F740  lrand    seed = seed * 0x7abd + 0x1b0f
+ *   C:0F758  lsrand
+ *   C:0F766  lrange   lo + lrand() % (hi - lo), the arguments may come in either order
  */
 #include "sf.h"
 

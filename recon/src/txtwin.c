@@ -15,14 +15,14 @@
 /*
  * yesno: the modal Yes/No question of the message window.
  *
- * Original: STARFLT.AGO hunk 0, C:0x175E..0x1A8A (812 bytes).  Ghidra names in brackets.
+ * Original: STARFLT.AGO hunk 0, C:0x175E..0x1A8A (812 bytes).
  *
- *   C:0175E  tw_setcursor   set the message window cursor (row, column)                          (txt_set_cursor)
- *   C:01772  prompt_pos     set the screen position of the " Yes" / " No " toggle               (ui_set_prompt_pos)
+ *   C:0175E  tw_setcursor   set the message window cursor (row, column)
+ *   C:01772  prompt_pos     set the screen position of the " Yes" / " No " toggle
  *   C:01786  yesno_input    the toggle: keys y / n / ESC / Enter, or the mouse over the 14-unit cell grid; answer in the
- *                           global yesno, returns it (0 / -1)                                    (ui_yesno_input)
- *   C:0196A  confirm        print a message (%r format + arguments) in the window, ask, echo " Yes" / " No"  (ui_confirm)
- *   C:01A10  confirm_at     print a string at a screen position and ask                          (ui_confirm_at)
+ *                           global yesno, returns it (0 / -1)
+ *   C:0196A  confirm        print a message (%r format + arguments) in the window, ask, echo " Yes" / " No"
+ *   C:01A10  confirm_at     print a string at a screen position and ask
  *
  * The toggle shows " Yes" in colour 23 and " No " in colour 18 at the prompt position and switches the mouse tile
  * (0x3F when yes, 0x40 when no).  A click toggles when it lands inside the cell.
@@ -152,7 +152,7 @@ BYTE *s;
 /*
  * txtwin1: the message window (a text window with a line buffer) - set-up, clearing, resizing and string output.
  *
- * Original: STARFLT.AGO hunk 0, C:0x1A8A..0x1EBC.  Ghidra names in brackets.  The window is described by globals:
+ * Original: STARFLT.AGO hunk 0, C:0x1A8A..0x1EBC.  The window is described by globals:
  *   twrow / twcol  cursor (D:9164 / D:9166)      twlines  lines printed since the last --more-- (D:9264)
  *   winy, winx     origin in screen units (D:916C / D:916E)      winh, winw  rows and columns (D:9170 / D:9172)
  *   wincol         background colour (D:9174)    twclr  pen colour (D:9176)   twbuf  window keeps a line buffer (D:9178)
@@ -160,17 +160,17 @@ BYTE *s;
  * The "nohide" variants are copies of the same code that call tw_newline(0) (scroll on the page being drawn) instead of tw_newline(-1)
  * (switch drawing to the shown page for the scroll).
  *
- *   C:01A8A  tw_init          set up the window, then clear it                              (txt_window_init)
- *   C:01AD8  tw_setup         set up without clearing                                       (txt_window_setup_noclear)
- *   C:01B22  tw_noop          empty                                                         (ui_noop)
- *   C:01B2A  tw_color         set the pen colour                                            (txt_set_color)
- *   C:01B38  tw_redraw_buffer redraw all rows if the window is buffered                     (txt_redraw_buffer)
- *   C:01B4E  tw_set_rows      change the number of rows: grow = fill the new area, shrink = scroll text up    (txt_window_set_rows)
- *   C:01BFE  tw_set_rows_nh   the same for the nohide variant                                (txt_window_set_rows_nohide)
- *   C:01CAC  tw_clear         fill with the background colour, clear the line buffer, home the cursor  (txt_window_clear)
- *   C:01D30  tw_clear_nh      the same without touching the page shown                       (txt_window_clear_nohide)
- *   C:01D96  tw_puts          print a string with word wrap                                  (txt_puts)
- *   C:01E2E  tw_puts_nh       the same, nohide                                               (txt_puts_nohide)
+ *   C:01A8A  tw_init          set up the window, then clear it
+ *   C:01AD8  tw_setup         set up without clearing
+ *   C:01B22  tw_noop          empty
+ *   C:01B2A  tw_color         set the pen colour
+ *   C:01B38  tw_redraw_buffer redraw all rows if the window is buffered
+ *   C:01B4E  tw_set_rows      change the number of rows: grow = fill the new area, shrink = scroll text up
+ *   C:01BFE  tw_set_rows_nh   the same for the nohide variant
+ *   C:01CAC  tw_clear         fill with the background colour, clear the line buffer, home the cursor
+ *   C:01D30  tw_clear_nh      the same without touching the page shown
+ *   C:01D96  tw_puts          print a string with word wrap
+ *   C:01E2E  tw_puts_nh       the same, nohide
  */
 
 VOID tw_redraw_all();
@@ -361,14 +361,14 @@ BYTE *s;
 /*
  * txtwin2: formatted output to the message window, BTX paragraphs, line input, the --more-- prompt.
  *
- * Original: STARFLT.AGO hunk 0, C:0x1EBC..0x2142.  Ghidra names in brackets.  Window globals: see txtwin.c.
+ * Original: STARFLT.AGO hunk 0, C:0x1EBC..0x2142.  Window globals: see txtwin.c.
  *
- *   C:01EBC  tw_printf     sprintf(buf, "%r", fmt, &args) into a 330-byte buffer, then tw_puts      (txt_printf)
- *   C:01EE8  tw_printf_nh  the same through tw_puts_nh                                              (txt_printf_nohide)
- *   C:01F14  tw_printf_sel flag: tw_printf, or reset the line count and tw_printf_nh                (txt_printf_sel)
- *   C:01F52  tw_btx        print BTX text id: lines are fetched one after the other while they start with '&'  (txt_print_btx)
- *   C:01F96  tw_input      print the prompt, read a line with inpline in a message-strip level, echo it  (txt_input_line)
- *   C:02062  tw_more       draw "--more--", wait for a key, step back 8 columns and erase it         (txt_more_prompt)
+ *   C:01EBC  tw_printf     sprintf(buf, "%r", fmt, &args) into a 330-byte buffer, then tw_puts
+ *   C:01EE8  tw_printf_nh  the same through tw_puts_nh
+ *   C:01F14  tw_printf_sel flag: tw_printf, or reset the line count and tw_printf_nh
+ *   C:01F52  tw_btx        print BTX text id: lines are fetched one after the other while they start with '&'
+ *   C:01F96  tw_input      print the prompt, read a line with inpline in a message-strip level, echo it
+ *   C:02062  tw_more       draw "--more--", wait for a key, step back 8 columns and erase it
  *
  * tw_printf_sel calls tw_printf and tw_printf_nh with bsr.b (same file).
  */
@@ -469,20 +469,20 @@ VOID tw_more()
 /*
  * txtwin3: the message window's line buffer: rules, redrawing, printing a piece of a line, paging, scrolling, word wrap.
  *
- * Original: STARFLT.AGO hunk 0, C:0x2142..0x262E (the last 90 bytes are the string constants of racename).  Ghidra names in brackets.  Window globals: see txtwin.c.
+ * Original: STARFLT.AGO hunk 0, C:0x2142..0x262E (the last 90 bytes are the string constants of racename).  Window globals: see txtwin.c.
  * linebuf (D:917A) holds 6 rows of 39 bytes (38 columns + terminator) - the text of the window; a row whose first byte
  * is 1 is a rule (drawn as a one-pixel line instead of text).
  *
- *   C:02142  tw_reset_line_count   twlines = 0                                              (txt_reset_line_count)
- *   C:0214E  tw_rule          draw a rule line under the cursor row (mark the row in the buffer), then newline  (txt_mark_line)
- *   C:021E6  tw_buf_clear_from blank one buffer row from a column on                        (txt_buf_clear_from)
- *   C:02238  tw_redraw_line   redraw one row from the buffer (a rule row as line, else text)  (txt_redraw_line)
- *   C:0233C  tw_print_chars   print n characters at the cursor (clipped to the width) into window and buffer  (txt_print_chars)
- *   C:023D0  tw_check_more    at the bottom row with a full page: --more--                    (txt_check_more)
- *   C:023FE  tw_newline       next row; at the bottom scroll the window up in four ticks (buffer too)   (txt_newline)
+ *   C:02142  tw_reset_line_count   twlines = 0
+ *   C:0214E  tw_rule          draw a rule line under the cursor row (mark the row in the buffer), then newline
+ *   C:021E6  tw_buf_clear_from blank one buffer row from a column on
+ *   C:02238  tw_redraw_line   redraw one row from the buffer (a rule row as line, else text)
+ *   C:0233C  tw_print_chars   print n characters at the cursor (clipped to the width) into window and buffer
+ *   C:023D0  tw_check_more    at the bottom row with a full page: --more--
+ *   C:023FE  tw_newline       next row; at the bottom scroll the window up in four ticks (buffer too)
  *   C:024D6  tw_wrap_scan     length of the next piece of text: -1 at a line end code (10, 13, '\\'), 0 at the string end,
- *                             2 at a wrap position after a space                             (txt_wrap_scan)
- *   C:02590  tw_redraw_all    redraw every row from the buffer                               (txt_redraw_all)
+ *                             2 at a wrap position after a space
+ *   C:02590  tw_redraw_all    redraw every row from the buffer
  *   C:025D4  racename[5][2]   race names {name, type} of Human Velox Thrynn Elowan Android (D:0CAE); only the strings are code
  */
 /* data moved here from the data-only modules of the relink */

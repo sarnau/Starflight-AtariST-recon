@@ -7,26 +7,26 @@
  * kclick.c (setkclk, set_keyclick, snd_set_register), sndmute.c, sndoff.c, sndfrq.c, sndnote.c, timer.c and timrd.c; Starflight
  * has one source file with a different sound layer (a voice-mode table) and no Omega-style sndnote/sndmute.
  *
- *   C:174F2  setkclk        Supexec callback: bit 0 of conterm ($484) = key click flag   (Ghidra: snd_keyclick_apply)
- *   C:1750E  set_keyclick   store the flag, then apply it in supervisor mode             (snd_set_keyclick)
- *   C:17540  snd_set_register  write a YM register (bit 7 of regno = write)              (snd_set_register)
- *   C:17590  sndreset       key click off, enable sound, mute, mixer $f8, clear modes   (snd_hw_init)
- *   C:175CA  snd_all_off    mute, mixer $ff, key click on                                (snd_all_off)
- *   C:175EA  snd_keyclick_off  empty                                                     (snd_keyclick_off)
- *   C:175F2  snd_set_voice_mode  voice mode word 0..3; mode 7 marks the noise voice      (snd_set_voice_mode)
+ *   C:174F2  setkclk        Supexec callback: bit 0 of conterm ($484) = key click flag
+ *   C:1750E  set_keyclick   store the flag, then apply it in supervisor mode
+ *   C:17540  snd_set_register  write a YM register (bit 7 of regno = write)
+ *   C:17590  sndreset       key click off, enable sound, mute, mixer $f8, clear modes
+ *   C:175CA  snd_all_off    mute, mixer $ff, key click on
+ *   C:175EA  snd_keyclick_off  empty
+ *   C:175F2  snd_set_voice_mode  voice mode word 0..3; mode 7 marks the noise voice
  *   C:1763A  snd_stub1      empty (two dead stubs)
  *   C:17642  snd_stub2      empty
- *   C:1764A  snd_mute_all   volume registers 8,9,10 = 0                                  (snd_mute_all)
- *   C:17674  sndfrq         program one voice (voice 3 = noise)                          (snd_freq)
- *   C:17738  sndnote        note number -> tone divisor -> sndfrq                        (snd_note)
- *   C:17826  snd_enable     store the enable flag; disabling mutes                       (snd_hw_enable)
- *   C:1783E  snd_is_enabled returns the flag                                             (snd_hw_is_enabled)
- *   C:1784C  shz200         read _hz_200 ($4ba) (supervisor)                             (lib_shz200)
- *   C:17858  rhz200         read the 200 Hz counter, Supexec unless already privileged   (lib_rhz200)
- *   C:17884  timinit        remember the counter                                         (lib_timinit)
- *   C:17892  timterm        empty                                                        (lib_timterm)
- *   C:1789A  timrd          ticks since timinit at 75 Hz: (t*3)>>3                       (lib_timrd)
- *   C:178BA  tim60s         12000                                                        (lib_tim60s)
+ *   C:1764A  snd_mute_all   volume registers 8,9,10 = 0
+ *   C:17674  sndfrq         program one voice (voice 3 = noise)
+ *   C:17738  sndnote        note number -> tone divisor -> sndfrq
+ *   C:17826  snd_enable     store the enable flag; disabling mutes
+ *   C:1783E  snd_is_enabled returns the flag
+ *   C:1784C  shz200         read _hz_200 ($4ba) (supervisor)
+ *   C:17858  rhz200         read the 200 Hz counter, Supexec unless already privileged
+ *   C:17884  timinit        remember the counter
+ *   C:17892  timterm        empty
+ *   C:1789A  timrd          ticks since timinit at 75 Hz: (t*3)>>3
+ *   C:178BA  tim60s         12000
  *
  * The privileged/unprivileged test is Omega's: vblidle is set inside the VBL handler, and any other supervisor caller has its
  * stack below the program, so the address of a frame byte is compared with the function's own address.

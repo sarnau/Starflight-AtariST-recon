@@ -4,8 +4,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x1A23C..0x1A2B0.
  *
  *   C:1A23C  fs_replace_filename    fs_replace_filename(dir, name): add a backslash to dir unless it is empty or already ends in '/' or
- *                       '\\', then strcpy(name) after it                                   (Ghidra: file_path_append)
- *   C:1A29C  fs_internal_replace_filename   fs_replace_filename(dir, name) again, through a bsr.b [dead: no caller]        (file_path_append2)
+ *                       '\\', then strcpy(name) after it
+ *   C:1A29C  fs_internal_replace_filename   fs_replace_filename(dir, name) again, through a bsr.b [dead: no caller]
  *
  * Names are coined.  The bsr.b to fs_replace_filename puts both in one module.
  */

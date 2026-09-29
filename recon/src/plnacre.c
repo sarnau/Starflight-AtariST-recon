@@ -6,15 +6,15 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xFE1C..0x10558 (1852 bytes).
  *
- *   C:0FE1C  acrefrac   (Ghidra: planet_acre_fractal_rec)   the recursion (y, x, height, width, four corners, depth)
- *   C:101E0  acrefill   (planet_acre_fill_center)           run it over the whole grid in two halves (rows 0..24 and 24..48 of the
- *                                                            corner pairs) starting from the grid values at the left / right edge midpoints (row 24)
- *   C:1024E  edgerow    (planet_acre_edge_row)              interpolate a row of the grid between two end values (recursive bisection)
- *   C:1032E  edgecol    (planet_acre_edge_col)              the same for a column (the depth is not increased here)
- *   C:10406  acreedges  (planet_acre_edges)                 acreedges(py, px, c, d, e, f): the four edges (corner values c d / e f /
- *                                                            c e / d f), each with its own seeding from the position of the acre it borders
- *   C:104C2  acrestore  (planet_acre_store)                 copy 48 rows of 24 bytes of the grid into the acre cache: slots 0..3 form a
- *                                                            2 x 2 block (row stride 48), slots 4..7 are single acres (stride 24)
+ *   C:0FE1C  acrefrac   the recursion (y, x, height, width, four corners, depth)
+ *   C:101E0  acrefill   run it over the whole grid in two halves (rows 0..24 and 24..48 of the
+ *                        corner pairs) starting from the grid values at the left / right edge midpoints (row 24)
+ *   C:1024E  edgerow    interpolate a row of the grid between two end values (recursive bisection)
+ *   C:1032E  edgecol    the same for a column (the depth is not increased here)
+ *   C:10406  acreedges  acreedges(py, px, c, d, e, f): the four edges (corner values c d / e f /
+ *                        c e / d f), each with its own seeding from the position of the acre it borders
+ *   C:104C2  acrestore  copy 48 rows of 24 bytes of the grid into the acre cache: slots 0..3 form a
+ *                        2 x 2 block (row stride 48), slots 4..7 are single acres (stride 24)
  */
 #include "sf.h"
 #include "planet.h"

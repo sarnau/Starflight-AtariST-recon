@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x19BF4..0x19C44.
  *
- *   C:19BF4  drwfill   drwfill(ht, wide, word): ht rows of wide/2 words at drwaddr(), stepping nplanes words   (Ghidra: gfx_wrdfill)
+ *   C:19BF4  drwfill   drwfill(ht, wide, word): ht rows of wide/2 words at drwaddr(), stepping nplanes words
  *
  * Called by fillrec for a solid colour (plane by plane).  Omega's 0x2a2ae is the same routine.
  */

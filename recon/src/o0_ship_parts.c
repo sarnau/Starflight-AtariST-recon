@@ -7,10 +7,9 @@
  * (SPI_ACTION, the label passed in) and Done.
  * shipbuying (D:9DE8) says whether the chooser is in Buy mode (-1) or Sell mode (0).
  *
- *   O0:3452  ship_parts_dialog   build the dialog; the action button calls ship_transaction    (Ghidra: shipcfg_build_parts_dialog)
+ *   O0:3452  ship_parts_dialog   build the dialog; the action button calls ship_transaction
  *   O0:3632  ship_show_prices    the prices of the five classes of the selected part (or the 500 Mu pod price), the
  *                                affordable / owned class buttons enabled, the action button enabled if something can be done
- *                                                                                    (shipcfg_show_prices)
  *
  * partprice[part][class-1] (D:458A) is the price in hundreds of Mu: rows engines, shields, armor, missiles, lasers.
  * Selling pays price * condition / 105 (condition in percent).

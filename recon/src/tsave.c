@@ -4,11 +4,11 @@
  * Original: STARFLT.AGO hunk 0, C:0x134F6..0x136BE (456 bytes, five functions).  Same module as Omega's tsave.c
  * (MicroMagic ST toolkit).
  *
- *   C:134F6  Twrite   fileproc callback: header, offsets, tile data in 16384-byte Fwrites (dead)   (Ghidra: tlb_write_cb)
- *   C:135F8  TSave    "name" + .TLB written through Twrite (dead)                                  (tlb_save)
- *   C:1367C  Tfree    release a group                                                              (tlb_free)
- *   C:13692  Tdrop    release the groups loaded from a file (0 = all)                              (tlb_drop)
- *   C:136A4  Tcount   the tile count of a group (dead)                                             (tlb_count)
+ *   C:134F6  Twrite   fileproc callback: header, offsets, tile data in 16384-byte Fwrites (dead)
+ *   C:135F8  TSave    "name" + .TLB written through Twrite (dead)
+ *   C:1367C  Tfree    release a group
+ *   C:13692  Tdrop    release the groups loaded from a file (0 = all)
+ *   C:136A4  Tcount   the tile count of a group (dead)
  *
  * TSave is TLoad's inverse (the editor that wrote tile libraries is not in the game): tlbhdr, count+1 offsets, then the
  * tile bodies from group memory.  Error string "No such group (%d) '%s'" follows TSave.

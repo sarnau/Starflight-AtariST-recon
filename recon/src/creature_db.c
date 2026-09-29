@@ -10,7 +10,7 @@
  * box, index[288] = number of records); records.  The map is 12 x 24 boxes (96 x 48 map units); box = y/96*24 + x/48 (row = latitude, column = longitude).
  *
  *   C:07DB8/07DC6 creature_db_get_ready / set_ready    the "allocated" flag D:105E
- *   C:07DD4  creature_db_init      allocate the arena (mem_arena_alloc), clear it in chunks of 0x7D00   (Ghidra: creature_db_init)
+ *   C:07DD4  creature_db_init      allocate the arena (mem_arena_alloc), clear it in chunks of 0x7D00
  *   C:07ECC  creature_db_fini      clear the bitmap + start of the index, free the arena
  *   C:07F00/07F34/07F6A  creature_box_mark / unmark / is_marked   bit 7 - n%8 of byte n/8 of the bitmap
  *   C:07FA6  creature_box_pick_victim  the occupied box farthest from box cur (the one needing room), not the ship's (eviction candidate)

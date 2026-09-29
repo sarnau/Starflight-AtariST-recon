@@ -6,9 +6,9 @@
  *
  *   C:0E22E  gfx_draw_ellipse(ry, rx, cy, cx, color)  the same midpoint algorithm as gfx_fill_ellipse, but only the outline is
  *            plotted, pixel by pixel with gfx_ellipse_plot4 (the two extreme points of the centre row are plotted first, in
- *            region 2 the plot comes before the step)                                     (Ghidra: gfx_ellipse_raster_b)
- *   C:0E682  gfx_draw_ellipse_v(cy, cx, ry, rx, color)  front end as gfx_fill_ellipse_v                                  (gfx_ellipse_v2)
- *   C:0E6E2  lib_order_pair(a, b, va, vb, pmin, pmax)  if a < b: *pmin = va, *pmax = vb; else the other way round  (lib_order_pair)
+ *            region 2 the plot comes before the step)
+ *   C:0E682  gfx_draw_ellipse_v(cy, cx, ry, rx, color)  front end as gfx_fill_ellipse_v
+ *   C:0E6E2  lib_order_pair(a, b, va, vb, pmin, pmax)  if a < b: *pmin = va, *pmax = vb; else the other way round
  */
 #include "sf.h"
 #include "gfx.h"

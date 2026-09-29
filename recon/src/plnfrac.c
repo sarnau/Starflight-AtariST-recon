@@ -6,10 +6,10 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xF7B0..0xFC1C (1132 bytes).  The recursion carries (y, x, height, width, four corner values, depth).
  *
- *   C:0F7B0  setcell     (Ghidra: planet_map_set_cell_once)   *p = clamp(v, 1, 255) if the cell is still 0; returns the cell
- *   C:0F7F2  midcell     (planet_map_fractal_mid)             same with v = (a + b) / 2 + lrange(-r, r), r = spread[depth]; when the
- *                                                             cell is set already the random sequence is still advanced
- *   C:0F86A  fractal     (planet_map_fractal_rec)             the recursion
+ *   C:0F7B0  setcell     *p = clamp(v, 1, 255) if the cell is still 0; returns the cell
+ *   C:0F7F2  midcell     same with v = (a + b) / 2 + lrange(-r, r), r = spread[depth]; when the
+ *                        cell is set already the random sequence is still advanced
+ *   C:0F86A  fractal     the recursion
  */
 #include "sf.h"
 #include "planet.h"

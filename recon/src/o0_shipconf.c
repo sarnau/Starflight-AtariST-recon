@@ -5,7 +5,6 @@
  *
  *   O0:3FA6  shipcfg_screen   Buy, Sell (part chooser), Repair (all parts to 100 %), Name (ISS name), Exit; logs the change of the
  *                             balance as a Ship Configuration transaction (TRT_SHIPCONF); returns 8 after Exit
- *                                                                                          (Ghidra: shipcfg_screen)
  * Dialog items / results SCF_*: Buy, Sell, Repair, Name, Exit, the image button (leave).  shipbuying (D:9DE8) is the chooser mode.
  */
 #include "sf.h"

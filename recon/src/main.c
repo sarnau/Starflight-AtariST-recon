@@ -21,7 +21,7 @@
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
- * "starflt" (font), "starflt" (sound library), "main" (arena tag), "always" (tile library)).  Ghidra: main.
+ * "starflt" (font), "starflt" (sound library), "main" (arena tag), "always" (tile library)).
  *
  * Init: toolkit (sysinit), 40000-byte far-memory pool (DBInit), font and sound library "starflt", group memory (grpinit(58): at least 58 KB, all free memory up to 400,000 bytes)
  * (grpinit), dialogs (dlginit), the memory arena (tag "main"), overlay 0 (intro: entries 0 and 0x71A), ALWAYS.TLB into tile
@@ -120,18 +120,18 @@ BYTE **argv;
 /*
  * menu: the Options screen and the game start / save helpers.
  *
- * Original: STARFLT.AGO hunk 0, C:0x04A4..0x0F5C.  Ghidra names in brackets.
+ * Original: STARFLT.AGO hunk 0, C:0x04A4..0x0F5C.
  *
- *   C:004A4  sndtoggle    SOUND ON check box callback                         (snd_toggle_enabled)
+ *   C:004A4  sndtoggle    SOUND ON check box callback
  *   C:004CA  menuexit_set / C:004D8 menuexit_clear   flag "leave the slot dialog"        (menu_set_exit_flag / menu_clear_exit_flag)
  *   C:004E4  bridgedirty_set / C:004F2 bridgedirty_clear   the Bridge state needs a flush before save/load (save_set/clear_bridge_dirty)
- *   C:004FE  flushbridge  before save/load: unless in mode 1/3/4/6/0x7f tell the encounter code to close down  (save_flush_bridge_state)
+ *   C:004FE  flushbridge  before save/load: unless in mode 1/3/4/6/0x7f tell the encounter code to close down
  *   C:00548  menu_options the Options dialog: RESUME SAVE LOAD NEW QUIT SOUND ON, GAME OVER cause text, the game slot dialog
  *                         (Game 1..5, DON'T SAVE GAME) used by SAVE / LOAD / NEW / QUIT, and at boot (mode 0x7F) directly.
- *                         Returns 1 RESUME, 0 a game was loaded/created, -1 QUIT.       (menu_options)
- *   C:00D46  artifax_cb   file callback: ARTIFAX.DAT (0x290 bytes) into GS+0x2A2       (save_load_artifax_cb)
- *   C:00D76  encntrs_cb   file callback: ENCNTRS.DAT from offset 0xCC, 0x4F8 bytes into GS+0xCF6   (save_load_encntrs_cb)
- *   C:00DBC  new_game     initialise a fresh game block and write it to a slot     (save_new_game)
+ *                         Returns 1 RESUME, 0 a game was loaded/created, -1 QUIT.
+ *   C:00D46  artifax_cb   file callback: ARTIFAX.DAT (0x290 bytes) into GS+0x2A2
+ *   C:00D76  encntrs_cb   file callback: ENCNTRS.DAT from offset 0xCC, 0x4F8 bytes into GS+0xCF6
+ *   C:00DBC  new_game     initialise a fresh game block and write it to a slot
  *
  * flushbridge -> bridgedirty_clear is a bsr.b (same file).  menu_options' two switches over the GAME OVER cause and over the
  * dialog kind are compiled as jump tables (word offsets in the code after the case bodies).
@@ -430,15 +430,15 @@ WORD slot;
  * uiutil: small screen helpers: the one-tick beep, tile-font text, the screen title banner, palette reset, the
  * "bridge is underway" test and the abort-input check.
  *
- * Original: STARFLT.AGO hunk 0, C:0x0F5C..0x1106.  Ghidra names in brackets.
+ * Original: STARFLT.AGO hunk 0, C:0x0F5C..0x1106.
  *
- *   C:00F5C  tickbeep      wait for a tick, sound a short beep on voice 2 for one tick   (snd_beep)
- *   C:00FC0  tiletext      draw a string with the tile font: letters only, tile = upper(c) - 0x27, 8 units apart  (gfx_draw_tile_text)
- *   C:01014  screen_title  clear the screen, draw the banner frame and the title, open the message strip  (ui_draw_screen_title)
- *   C:01076  palette_reset TPallette(0, 0, -1, -1)                                          (gfx_reset_palette)
- *   C:01090  underway      GS.sub is not 10, 1 or 7                                         (bridge_is_underway)
- *   C:010B8  abort_enable  set the abort-input flag                                         (ui_set_abort_enable)
- *   C:010C6  check_abort   refresh the dialog pointer state, then -1 if input is pending    (ui_check_abort)
+ *   C:00F5C  tickbeep      wait for a tick, sound a short beep on voice 2 for one tick
+ *   C:00FC0  tiletext      draw a string with the tile font: letters only, tile = upper(c) - 0x27, 8 units apart
+ *   C:01014  screen_title  clear the screen, draw the banner frame and the title, open the message strip
+ *   C:01076  palette_reset TPallette(0, 0, -1, -1)
+ *   C:01090  underway      GS.sub is not 10, 1 or 7
+ *   C:010B8  abort_enable  set the abort-input flag
+ *   C:010C6  check_abort   refresh the dialog pointer state, then -1 if input is pending
  */
 extern BYTE abortflag;		/* D:0CA7 */
 
@@ -514,7 +514,7 @@ WORD n;
 /*
  * gametime: the two software timer channels, the game date and the game clock.
  *
- * Original: STARFLT.AGO hunk 0, C:0x1106..0x13F0.  Ghidra names in brackets.
+ * Original: STARFLT.AGO hunk 0, C:0x1106..0x13F0.
  *
  * Two channels: A (argument true) and B.  Each has a fire count, an event counter, a period (timrd() ticks, 75 Hz), a deadline
  * (tick) and an event limit; poll reports -1 (and counts a fire) when the event counter reached its limit or the deadline
@@ -522,18 +522,18 @@ WORD n;
  * menu_options saves and restores its remaining time.  The date is the day count GS+0x29E: year 4620 + d/300, month (d%300)/30 + 1,
  * day d%30 + 1.
  *
- *   C:01106  timers_clear     clear both channels and the "last hour / last date" memory      (lib_timers_clear)
- *   C:01146  timers_init      same, with the period/limit of both channels                   (lib_timers_init)
- *   C:01186  timer_fires      fire count of a channel                                        (lib_timer_fire_count)
- *   C:0119E  timer_remaining  deadline minus now (0 if none)                                 (lib_timer_remaining)
- *   C:011E2  timer_set_deadline                                                              (lib_timer_set_deadline)
- *   C:011FE  timer_event      count one event                                                (lib_timer_inc_counter)
- *   C:01216  timer_poll                                                                      (lib_timer_poll)
- *   C:012A2  date_decode      day count (-1 current, -2 the other date) -> year, month, day  (game_date_decode)
- *   C:01310  date_advance     add days to the current date                                   (game_advance_date)
+ *   C:01106  timers_clear     clear both channels and the "last hour / last date" memory
+ *   C:01146  timers_init      same, with the period/limit of both channels
+ *   C:01186  timer_fires      fire count of a channel
+ *   C:0119E  timer_remaining  deadline minus now (0 if none)
+ *   C:011E2  timer_set_deadline
+ *   C:011FE  timer_event      count one event
+ *   C:01216  timer_poll
+ *   C:012A2  date_decode      day count (-1 current, -2 the other date) -> year, month, day
+ *   C:01310  date_advance     add days to the current date
  *   C:0132C  clock_tick       hour tick: fuel, next day; 0 when today is the star's flare date (outside hyperspace, before enddate)(game_clock_tick)
- *   C:0139E  hour_changed     hour or date moved on since the last call                      (game_clock_hour_changed)
- *   C:013D2  day_changed      date moved on since the last call                              (game_clock_day_changed)
+ *   C:0139E  hour_changed     hour or date moved on since the last call
+ *   C:013D2  day_changed      date moved on since the last call
  *
  * clock_tick -> date_advance is a bsr.b (same file).
  */
@@ -729,15 +729,15 @@ WORD day_changed()
 /*
  * arena: the bump-allocator memory arena, the GAME OVER cause word and the main view rectangle helpers.
  *
- * Original: STARFLT.AGO hunk 0, C:0x13F0..0x148C.  Ghidra names in brackets.
+ * Original: STARFLT.AGO hunk 0, C:0x13F0..0x148C.
  *
- *   C:013F0  arena_init    arena starts at the far-memory pool address (DBaddr); the tag argument is only a label  (mem_arena_init)
- *   C:01404  arena_alloc   take n bytes, return the old pointer; the second argument (a tag string) is ignored   (mem_arena_alloc)
- *   C:01420  arena_reset   set the arena pointer (release everything above it)                                   (mem_arena_reset)
- *   C:0142E  over_set      GAME OVER cause 1..8 shown by the Options menu                                        (game_set_over_reason)
- *   C:0143C  over_get                                                                                            (game_get_over_reason)
- *   C:0144A  mainview_clip set the clip rectangle to the main view (AT(6), AT(4), AT(66), AT(76))              (gfx_clear_main_area)
- *   C:01468  mainview_fill fill the main view rectangle with a colour                                            (gfx_fill_main_area)
+ *   C:013F0  arena_init    arena starts at the far-memory pool address (DBaddr); the tag argument is only a label
+ *   C:01404  arena_alloc   take n bytes, return the old pointer; the second argument (a tag string) is ignored
+ *   C:01420  arena_reset   set the arena pointer (release everything above it)
+ *   C:0142E  over_set      GAME OVER cause 1..8 shown by the Options menu
+ *   C:0143C  over_get
+ *   C:0144A  mainview_clip set the clip rectangle to the main view (AT(6), AT(4), AT(66), AT(76))
+ *   C:01468  mainview_fill fill the main view rectangle with a colour
  */
 
 BYTE *DBaddr();

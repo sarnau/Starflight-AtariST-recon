@@ -8,13 +8,13 @@
 ;        8-byte entry stubs).
 ; asm-mask: 26 44 f0
 ;
-;   C:01628  _segload    force a segment in from C: ovload(stub)  (no caller)   (Ghidra: no name)
+;   C:01628  _segload    force a segment in from C: ovload(stub)  (no caller)
 ;   C:0163A  _ovmgr      target of every entry stub's bsr.w: load the overlay, patch its
-;        stubs, re-execute   (ovl_manager_entry)
+;        stubs, re-execute
 ;   C:016B0  ovlcall     save d2/d3/a6/a4, call _geta4, then ovl_load(fh, filepos, hunktab,
-;        n), restore  (ovl_load_wrapper)
+;        n), restore
 ;   C:016DC  _ovunload   turn the entry stubs of the overlay containing the given stub back
-;        into bsr.w   (ovl_unload)
+;        into bsr.w
 ;
 ; The absolute addresses are the load addresses of the relocated image (code base 0x10000,
 ;        data hunk 0x40000); in the

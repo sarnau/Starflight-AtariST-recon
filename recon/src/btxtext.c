@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x15216..0x15316 (256 bytes).  Omega counterpart: btxtext.c.
  *
  *   C:15216  btx_text   copy text number id of the loaded group into buf and 0-terminate; out of range: Error()
- *                       "invalid text id (%d,%d/%d)"    (Ghidra: btx_text)
+ *                       "invalid text id (%d,%d/%d)"
  *
  * The group holds the 12-byte TEXTHDR, count longs of string offsets, then the strings.  A string runs to the next offset,
  * for the last one to the header's second long.

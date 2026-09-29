@@ -14,8 +14,7 @@
  * (grpinit: grpsetup + Tnoclip; grpterm: Tdrop(0) + grpclear); Starflight's grpinit also sets the split rows.
  *
  *   C:12CC6  grpinit  grpinit(pages): set up group memory (C:14848), clip to the whole screen (C:12E86), split rows 8 (C:13FB8)
- *                                                                                        (Ghidra: mem_grp_init)
- *   C:12CE4  grpterm  drop every loaded group and clear group memory                       (mem_grp_term)
+ *   C:12CE4  grpterm  drop every loaded group and clear group memory
  */
 VOID grpsetup(), Tsplit(), Tdrop(), grpclear();
 
@@ -39,17 +38,17 @@ VOID grpterm()
  * Original: STARFLT.AGO hunk 0, C:0x12CF8..0x12EE4 (492 bytes, twelve functions).  Same module as Omega's tlib.c
  * (MicroMagic ST toolkit); in Starflight the code is at 0x12CF8 and the inline strings follow the functions that use them.
  *
- *   C:12CF8  DBInit    allocate the tile database (main: DBInit(40000))          (Ghidra: tlb_db_init)
- *   C:12D3C  DBaddr    its base (arena_init)                           (tlb_db_addr)
- *   C:12D48  Tlocate   a tile's header and data within its group       (tlb_locate)
- *   C:12D9C  Tdim      two words off the front of a packed tile        (tlb_dim)
- *   C:12DCE  TDecode   read the Huffman decode table                   (tlb_decode_read)
- *   C:12E40  Ttable    open table.dec and run TDecode on it (dead)     (tlb_table_open)
- *   C:12E68  Tclip     set the clip window                             (gfx_clip_set)
- *   C:12E86  Tnoclip   clip to the whole screen                        (gfx_clip_none)
- *   C:12E92  Tsvclip   save the clip window and set a new one (dead)   (gfx_clip_save_set)
- *   C:12EB4  Trsclip   restore it (dead)                               (gfx_clip_restore)
- *   C:12EC0  Tsetmap   empty                                           (tlb_setmap)
+ *   C:12CF8  DBInit    allocate the tile database (main: DBInit(40000))
+ *   C:12D3C  DBaddr    its base (arena_init)
+ *   C:12D48  Tlocate   a tile's header and data within its group
+ *   C:12D9C  Tdim      two words off the front of a packed tile
+ *   C:12DCE  TDecode   read the Huffman decode table
+ *   C:12E40  Ttable    open table.dec and run TDecode on it (dead)
+ *   C:12E68  Tclip     set the clip window
+ *   C:12E86  Tnoclip   clip to the whole screen
+ *   C:12E92  Tsvclip   save the clip window and set a new one (dead)
+ *   C:12EB4  Trsclip   restore it (dead)
+ *   C:12EC0  Tsetmap   empty
  *   C:12EC8  Tconv     empty per-platform hook (three register params) (tlb_conv)
  *
  * Differences from Omega: DBInit here also remembers the size in a second word; TDecode's Fsize/Fread use plain WORD

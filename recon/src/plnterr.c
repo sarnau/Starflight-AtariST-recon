@@ -4,13 +4,13 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x11264..0x11582 (798 bytes, one inline error string).  bsr.b: slotin -> rangecmp, loadslot -> nextslot.
  *
- *   C:11264  rangecmp       (Ghidra: planet_cmp3)               -1 / 0 / 1: v below lo / inside / above hi
- *   C:1128A  slotin     (planet_acre_slot_contains)         does position (py, px) lie inside the acre of cache slot k (48 x 24 units)
- *   C:112E2  nextslot   (planet_acre_next_slot)             round robin over the single-acre slots 4..7
- *   C:11300  loadslot   (planet_acre_load_slot)             generate the acre around (py, px) into the next slot, record its origin
- *   C:1140A  terrainptr (planet_terrain_ptr)                pointer to the terrain byte at (py, px): the 2 x 2 block, else a slot 4..7
- *                                                           that holds it, else a freshly generated one
- *   C:11566  terrainat  (planet_terrain_at)                 the byte
+ *   C:11264  rangecmp       -1 / 0 / 1: v below lo / inside / above hi
+ *   C:1128A  slotin     does position (py, px) lie inside the acre of cache slot k (48 x 24 units)
+ *   C:112E2  nextslot   round robin over the single-acre slots 4..7
+ *   C:11300  loadslot   generate the acre around (py, px) into the next slot, record its origin
+ *   C:1140A  terrainptr pointer to the terrain byte at (py, px): the 2 x 2 block, else a slot 4..7
+ *                       that holds it, else a freshly generated one
+ *   C:11566  terrainat  the byte
  * The x coordinate wraps at 1152 (the planet's circumference), the acre origins are kept as near as possible to the position.
  */
 #include "sf.h"

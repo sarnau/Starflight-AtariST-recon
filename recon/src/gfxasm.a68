@@ -15,25 +15,25 @@
 ; Verify with:  python3 recon/tools/asmverify.py gfxasm      (tools/verify.py cannot: no
 ; `link a5` functions)
 ;
-;   C:1A30C  _dblbits    (Ghidra: gfx_dblbits)      double every bit of a byte into a word
+;   C:1A30C  _dblbits    double every bit of a byte into a word
 ;   C:1A320  _dblline    (gfx_dblline, dead)        dblbits over an array, unrolled
-; C:1A368  _copylines  (gfx_copy_lines)           copy n*40 bytes with movem (screen copy
+; C:1A368  _copylines  copy n*40 bytes with movem (screen copy
 ; helper)
 ; C:1A392  _moustub    (inside gfx_copy_lines)    save a0, call the IKBD mouse-packet
 ; handler _mousvec (0x17CA2), restore a0
 ;   C:1A39C  _pixdbl4    (gfx_pixdbl4, dead)        four-plane pixel doubler
-; C:1A4CA  _blt_mask   (gfx_blt_mask)             masked word blit on one plane (and mask,
+; C:1A4CA  _blt_mask   masked word blit on one plane (and mask,
 ; or data)
-;   C:1A52E  _blt_copy   (gfx_blt_copy)             word blit copy on one plane
-;   C:1A586  _boxfill    (gfx_boxfill)              and/eor fill of a plane rectangle
-; C:1A5E0  _sndwreg    (snd_sndwreg)              write a YM2149 register
+;   C:1A52E  _blt_copy   word blit copy on one plane
+;   C:1A586  _boxfill    and/eor fill of a plane rectangle
+; C:1A5E0  _sndwreg    write a YM2149 register
 ; ($ff8800/$ff8802) with interrupts off
-; C:1A5F8  _dissolv    (gfx_dissolv)              pseudo-random pixel dissolve, multiplier
+; C:1A5F8  _dissolv    pseudo-random pixel dissolve, multiplier
 ; 0x141
 ;   C:1A67A  _unhuff     (lib_unhuff, dead)         Huffman decode
-;   C:1A6F2  _unrle      (lib_unrle)                byte run-length decode
-;   C:1A732  _toplane    (gfx_toplane)              chunky nibbles -> four bitplane bytes
-; C:1A7EC  _bltshift   (gfx_bltmask)              shifted masked plane blit (mask+data
+;   C:1A6F2  _unrle      byte run-length decode
+;   C:1A732  _toplane    chunky nibbles -> four bitplane bytes
+; C:1A7EC  _bltshift   shifted masked plane blit (mask+data
 ; with bit shift), used by tlb_blit
 ;
 	public	_dblbits,_dblline,_copylines,_moustub,_pixdbl4,_blt_mask,_blt_copy

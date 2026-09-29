@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x19DB4..0x1A14A.
  *
  *   C:19DB4  rleplot   rleplot(skip, rows, left, wide, mp, sp): draw a two-stream (opcode stream mp, pixel
- *                      stream sp) compiled shape through drwbyte(), clipped on all sides   (Ghidra: gfx_rleplot)
+ *                      stream sp) compiled shape through drwbyte(), clipped on all sides
  *
  * Opcode: low six bits = run length n, top two bits: 0xC0 n literal bytes from sp, 0x80 one byte from sp
  * repeated n times, 0x40 n masked bytes (mask inline in mp, pixels from sp), 0x00 n transparent bytes,

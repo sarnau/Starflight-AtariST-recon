@@ -22,19 +22,19 @@
  * D:9118 terrain_cost = fuel units per step and terrain factor; D:A17A tv_fuel; D:A178 on_foot (crew out of the TV); D:BEA2 / BEA4
  * the TV position (tv_y, tv_x), D:BEA6 / BEA8 the ship position.
  *
- *   O2:0C9CE  tv_fuel_get           ENTRY                                                       (Ghidra: tv_fuel_get)
- *   O2:0C9DA  tv_terrain_cost_get   ENTRY                                                       (tv_terrain_cost_get)
- *   O2:0C9E6  tv_fuel_set           ENTRY                                                       (tv_fuel_set)
- *   O2:0C9F4  tv_fuel_consume_move  fuel -= terrain_cost * 100 / weather efficiency                 (tv_fuel_consume_move)
- *   O2:0CA14  tv_fuel_consume_weapon ENTRY: fuel -= n * 310 (a weapon shot)                      (tv_fuel_consume_weapon)
+ *   O2:0C9CE  tv_fuel_get           ENTRY
+ *   O2:0C9DA  tv_terrain_cost_get   ENTRY
+ *   O2:0C9E6  tv_fuel_set           ENTRY
+ *   O2:0C9F4  tv_fuel_consume_move  fuel -= terrain_cost * 100 / weather efficiency
+ *   O2:0CA14  tv_fuel_consume_weapon ENTRY: fuel -= n * 310 (a weapon shot)
  *   O2:0CA28  tv_calc_terrain_cost  ENTRY: cost from the elevation under the TV: (elev - 125) * 3 / 2, at least 25; 170 at sea (tv_calc_terrain_cost)
- *   O2:0CA70  tv_draw_efficiency    ENTRY: print the efficiency percentage (weather / (4 * terrain cost))   (tv_draw_efficiency)
- *   O2:0CAD0  tv_calc_distance_to_ship  isqrt(dy^2 + dx^2), dx wrapped around the 1152 columns of the map          (tv_calc_distance_to_ship)
- *   O2:0CB42  tv_set_on_foot        ENTRY                                                       (tv_set_on_foot)
- *   O2:0CB50  tv_crew_in_vehicle    ENTRY: TRUE unless the crew is on foot                        (tv_crew_in_vehicle)
- *   O2:0CB66  tv_at_ship            ENTRY: TV position == ship position                           (tv_at_ship)
- *   O2:0CB8A  tv_nav_skill_high     the navigator's skill byte (+0x32) is above 199                (tv_nav_skill_high)
- *   O2:0CBB2  tv_nav_lost           navigation lost: weather not calm and the skill not high         (tv_nav_lost)
+ *   O2:0CA70  tv_draw_efficiency    ENTRY: print the efficiency percentage (weather / (4 * terrain cost))
+ *   O2:0CAD0  tv_calc_distance_to_ship  isqrt(dy^2 + dx^2), dx wrapped around the 1152 columns of the map
+ *   O2:0CB42  tv_set_on_foot        ENTRY
+ *   O2:0CB50  tv_crew_in_vehicle    ENTRY: TRUE unless the crew is on foot
+ *   O2:0CB66  tv_at_ship            ENTRY: TV position == ship position
+ *   O2:0CB8A  tv_nav_skill_high     the navigator's skill byte (+0x32) is above 199
+ *   O2:0CBB2  tv_nav_lost           navigation lost: weather not calm and the skill not high
  */
 WORD terrain_cost = 50;			/* D:9118 (initialised) */
 
@@ -62,7 +62,7 @@ VOID tv_fuel_consume_move()
 VOID tv_fuel_consume_weapon(n)
 WORD n;
 {
-	tv_fuel -= n * 0x136;
+	tv_fuel -= n * TV_FUEL_SHOT;
 }
 
 VOID tv_calc_terrain_cost()
@@ -133,9 +133,7 @@ BYTE tv_nav_lost()
  * Original: O02.OVL code, O2:0xCBD0..0xCE1A (586 bytes, inline strings).
  *
  *   O2:0CBD0  planet_direction_name  word for the unit vector (dx, dy): NORTH SOUTH NORTHWEST WEST SOUTHWEST SOUTHEAST EAST NORTHEAST
- *                                                                                    (Ghidra: planet_direction_name)
  *   O2:0CCD8  tv_draw_ship_distance  ENTRY: direction and "%5d km" to the ship, "    0 km" at the ship, "LOST!" without navigation
- *                                                                                    (tv_draw_ship_distance)
  * planet_direction_name: the inner switch of `case 1' has no return for a value outside -1..1 and falls into `case -1'.
  */
 
@@ -200,11 +198,10 @@ WORD y, x;
  *
  * Original: O02.OVL code, O2:0xCE1A..0xCEB8 (158 bytes, inline strings).
  *
- *   O2:0CE1A  tv_autopickup_clear       ENTRY: flag = 0                                     (Ghidra: tv_autopickup_clear)
- *   O2:0CE26  tv_autopickup_get         ENTRY                                               (tv_autopickup_get)
+ *   O2:0CE1A  tv_autopickup_clear       ENTRY: flag = 0
+ *   O2:0CE26  tv_autopickup_get         ENTRY
  *   O2:0CE34  tv_autopickup_active_get  ENTRY: the "pickup in progress" byte (D:D42C) the resident cargo-full messages read
- *                                                                                           (tv_autopickup_active_get)
- *   O2:0CE42  tv_autopickup_toggle      ENTRY: button; engaging picks up at once (minerals_autopickup_run)  (tv_autopickup_toggle)
+ *   O2:0CE42  tv_autopickup_toggle      ENTRY: button; engaging picks up at once (minerals_autopickup_run)
  */
 extern BYTE autopickup;			/* D:9146 */
 
@@ -248,16 +245,16 @@ VOID tv_autopickup_toggle()
  * of the data hunk in this order; the ones used by other modules (autopickup, scan_msg, box_y, box_x) are defined here so that the
  * order is kept.
  *
- *   O2:0CEB8  planet_cell_is_land         terrain byte above 125                                          (Ghidra: planet_cell_is_land)
- *   O2:0CEDC  planet_cell_is_high         terrain byte at least 185 (Ghidra says "low")                   (planet_cell_is_low)
- *   O2:0CF00  planet_cell_is_midland      125 < terrain byte < 205                                        (planet_cell_is_midland)
- *   O2:0CF32  planet_cell_out_of_view     -1 when the map cell lies outside the view window               (planet_cell_out_of_view)
- *   O2:0CFD4  planet_cell_hidden          marker hidden (D:D422) or cell outside the view                 (planet_cell_hidden)
- *   O2:0CFFC  planet_get_window_origin    the origin of the loaded terrain window                         (planet_get_window_origin)
- *   O2:0D014  planet_view_to_map          view cell -> map cell, wrapped horizontally                     (planet_view_to_map)
- *   O2:0D092  planet_map_to_view          map cell -> view cell                                           (planet_map_to_view)
- *   O2:0D0EE  planet_pixel_to_view_cell   screen pixel -> view cell, -1 when it lies in the view            (planet_pixel_to_view_cell)
- *   O2:0D1B4  planet_pixel_to_map_cell    ENTRY: pixel -> map cell (-1 when in the view)                   (planet_pixel_to_map_cell)
+ *   O2:0CEB8  planet_cell_is_land         terrain byte above 125
+ *   O2:0CEDC  planet_cell_is_high         terrain byte at least 185
+ *   O2:0CF00  planet_cell_is_midland      125 < terrain byte < 205
+ *   O2:0CF32  planet_cell_out_of_view     -1 when the map cell lies outside the view window
+ *   O2:0CFD4  planet_cell_hidden          marker hidden (D:D422) or cell outside the view
+ *   O2:0CFFC  planet_get_window_origin    the origin of the loaded terrain window
+ *   O2:0D014  planet_view_to_map          view cell -> map cell, wrapped horizontally
+ *   O2:0D092  planet_map_to_view          map cell -> view cell
+ *   O2:0D0EE  planet_pixel_to_view_cell   screen pixel -> view cell, -1 when it lies in the view
+ *   O2:0D1B4  planet_pixel_to_map_cell    ENTRY: pixel -> map cell (-1 when in the view)
  */
 BYTE viewdim[3][2] = { {15, 9}, {30, 18}, {60, 36} };
 BYTE cellsize[3][2] = { {4, 8}, {2, 4}, {1, 2} };
@@ -365,16 +362,15 @@ WORD *py, *px;
  *
  * Original: O02.OVL code, O2:0xD1EE..0xD5A8 (954 bytes; the inline strings are the two copies of the coordinates format).
  *
- *   O2:0D1EE  planet_move_center     tv_y += dy, tv_x += dx (the column wraps); -1 while the row is on the map    (Ghidra: planet_move_center)
+ *   O2:0D1EE  planet_move_center     tv_y += dy, tv_x += dx (the column wraps); -1 while the row is on the map
  *   O2:0D236  tv_draw_coordinates    ENTRY: "%2d%c x %3d%c" latitude / longitude of a map cell, scrambled without navigation
- *                                                                                                           (tv_draw_coordinates)
  *   O2:0D354  tv_draw_center_marker  ENTRY: the TV icon (IC_TV_CREW in the vehicle, IC_CREW on foot) at the view centre (tv_draw_center_marker)
- *   O2:0D418  tv_get_view_origin_px  ENTRY: pixel position of the centre cell                                  (tv_get_view_origin_px)
- *   O2:0D4AC  tv_set_view_mode_clamped ENTRY: viewmode = v clamped to VM_NEAR..VM_FAR                                    (tv_set_view_mode_clamped)
- *   O2:0D4D2  tv_change_zoom         ENTRY: VM_ZOOM_IN (-2) / VM_ZOOM_OUT (-1, viewmode + 1: smaller cells) / VM_NEAR..VM_FAR absolute; redraws the view when it changed  (tv_change_zoom)
- *   O2:0D57E  tv_set_view_mode       ENTRY                                                                    (tv_set_view_mode)
- *   O2:0D58C  tv_set_marker_hidden   ENTRY                                                                    (tv_set_marker_hidden)
- *   O2:0D59A  tv_get_view_mode       ENTRY                                                                    (tv_get_view_mode)
+ *   O2:0D418  tv_get_view_origin_px  ENTRY: pixel position of the centre cell
+ *   O2:0D4AC  tv_set_view_mode_clamped ENTRY: viewmode = v clamped to VM_NEAR..VM_FAR
+ *   O2:0D4D2  tv_change_zoom         ENTRY: VM_ZOOM_IN (-2) / VM_ZOOM_OUT (-1, viewmode + 1: smaller cells) / VM_NEAR..VM_FAR absolute; redraws the view when it changed
+ *   O2:0D57E  tv_set_view_mode       ENTRY
+ *   O2:0D58C  tv_set_marker_hidden   ENTRY
+ *   O2:0D59A  tv_get_view_mode       ENTRY
  */
 BYTE planet_move_center(dy, dx)
 WORD dy, dx;
@@ -494,14 +490,14 @@ WORD tv_get_view_mode()
  * (planet_level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels differ.
  * D:D424 / D:D426 (contour_w / contour_h) hold a quarter of a view cell in device pixels (the segments' thickness).
  *
- *   O2:0D5A8  gfx_draw_contour_segment  fill a thin rectangle on one edge of a cell (dir bit 1 / 0 = far side)     (Ghidra: gfx_draw_contour_segment)
- *   O2:0D658  planet_edge_mask          which edges of a 2x2 block carry a contour (1 2 4 8, diagonals 6 and 9)     (planet_edge_mask)
- *   O2:0D6F8  gfx_draw_contour_edges    the segments for the mask bits of a 2x2 block                           (gfx_draw_contour_edges)
- *   O2:0D78A  planet_contour_horizontal contours along one row of the window (VM_NEAR only)               (planet_contour_horizontal)
- *   O2:0D8F4  planet_contour_vertical   contours along one column                                            (planet_contour_vertical)
- *   O2:0DA42  planet_contour_block      contours of the whole window                                          (planet_contour_block)
- *   O2:0DB52  planet_draw_block_borders borders of one cell against its four neighbours                       (planet_draw_block_borders)
- *   O2:0DD04  gfx_fill_cell             fill one view cell with a colour                                      (gfx_fill_cell)
+ *   O2:0D5A8  gfx_draw_contour_segment  fill a thin rectangle on one edge of a cell (dir bit 1 / 0 = far side)
+ *   O2:0D658  planet_edge_mask          which edges of a 2x2 block carry a contour (1 2 4 8, diagonals 6 and 9)
+ *   O2:0D6F8  gfx_draw_contour_edges    the segments for the mask bits of a 2x2 block
+ *   O2:0D78A  planet_contour_horizontal contours along one row of the window (VM_NEAR only)
+ *   O2:0D8F4  planet_contour_vertical   contours along one column
+ *   O2:0DA42  planet_contour_block      contours of the whole window
+ *   O2:0DB52  planet_draw_block_borders borders of one cell against its four neighbours
+ *   O2:0DD04  gfx_fill_cell             fill one view cell with a colour
  */
 
 VOID gfx_draw_contour_segment(y, x, colour, dir)
@@ -758,8 +754,8 @@ WORD colour;
  *
  * Original: O02.OVL code, O2:0xDD84..0xDE84 (256 bytes, no strings).
  *
- *   O2:0DD84  planet_draw_view_rect  view cell (y, x) showing map cell (my, mx): fill, borders, then the objects of the cell   (Ghidra: planet_draw_view_rect)
- *   O2:0DE50  planet_draw_map_cell   map cell -> view cell (planet_view_to_map), then planet_draw_view_rect                     (planet_draw_map_cell)
+ *   O2:0DD84  planet_draw_view_rect  view cell (y, x) showing map cell (my, mx): fill, borders, then the objects of the cell
+ *   O2:0DE50  planet_draw_map_cell   map cell -> view cell (planet_view_to_map), then planet_draw_view_rect
  */
 
 VOID planet_draw_view_rect(y, x, my, mx)
@@ -798,13 +794,13 @@ WORD vy, vx;
  * acres, each 48 rows of 24 bytes (block offsets 0, 24, 2304, 2328); block numbers are 0..3 (bit 1 = lower, bit 0 = right).
  * The loaders shift the blocks the scroll keeps and fill the new ones (acreblockw loads an acre, planet_populate_box populates it).
  *
- *   O2:0DE84  planet_copy_acre   copy one 48 x 24 acre to another ("Invalid MoveAcre %d %d")       (Ghidra: planet_copy_acre)
- *   O2:0DF64  planet_copy_acre_row  copy one row of two acres, CACHE_LOWER bytes ("Invalid Move2Acre %d %d")                 (planet_copy_acre_row)
- *   O2:0DFFA  planet_scanning_msg      "Scanning new terrain ..." on the message strip                       (planet_scanning_msg)
- *   O2:0E04E  planet_load_diagonal     window moved diagonally by (dx, dy)                                    (planet_load_diagonal)
- *   O2:0E160  planet_load_vertical   window moved vertically (a new row of blocks)                          (planet_load_vertical)
- *   O2:0E1FE  planet_load_horizontal window moved horizontally (a new column of blocks)                   (planet_load_horizontal)
- *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: D:9147 = show "Scanning new terrain ..."                       (planet_set_scan_msg_flag)
+ *   O2:0DE84  planet_copy_acre   copy one 48 x 24 acre to another ("Invalid MoveAcre %d %d")
+ *   O2:0DF64  planet_copy_acre_row  copy one row of two acres, CACHE_LOWER bytes ("Invalid Move2Acre %d %d")
+ *   O2:0DFFA  planet_scanning_msg      "Scanning new terrain ..." on the message strip
+ *   O2:0E04E  planet_load_diagonal     window moved diagonally by (dx, dy)
+ *   O2:0E160  planet_load_vertical   window moved vertically (a new row of blocks)
+ *   O2:0E1FE  planet_load_horizontal window moved horizontally (a new column of blocks)
+ *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: D:9147 = show "Scanning new terrain ..."
  */
 VOID planet_copy_acre(a, b)
 WORD a, b;
@@ -923,16 +919,16 @@ BYTE f;
  * the part around the TV (tv_y, tv_x).  planet_draw_objects draws the objects of a range of cells (row, column, rows, columns, top, left, cell size,
  * zoom level).
  *
- *   O2:0E2B4  planet_scroll_window          move the window by dy acres (ACRE_H rows) and dx acres (ACRE_W columns), load the new terrain    (Ghidra: planet_scroll_window)
- *   O2:0E35C  planet_scroll_to              scroll so that the map cell (y, x) is inside (planet_cmp3 clamps)  (planet_scroll_to)
- *   O2:0E3FA  planet_calc_visible_blocks    sizes and counts of the visible strips of the window blocks   (planet_calc_visible_blocks)
- *   O2:0E4E4  planet_draw_column_cells      one column of view cells from the terrain bytes            (planet_draw_column_cells)
- *   O2:0E540  planet_redraw_vertical_edge   redraw the strip left / right of the scroll                 (planet_redraw_vertical_edge)
- *   O2:0E66A  planet_draw_row_cells         one row of view cells                                      (planet_draw_row_cells)
- *   O2:0E6C2  planet_redraw_horizontal_edge redraw the strip above / below the scroll                  (planet_redraw_horizontal_edge)
- *   O2:0E7E4  gfx_clear_view_rect           scrscroll the view rectangle to background               (gfx_clear_view_rect)
- *   O2:0E848  planet_redraw_after_scroll    redraw the exposed strips after a scroll by (dx, dy) (not at VM_FAR)  (planet_redraw_after_scroll)
- *   O2:0E996  planet_draw_cells_span        draw a span of view cells from the terrain bytes            (planet_draw_cells_span)
+ *   O2:0E2B4  planet_scroll_window          move the window by dy acres (ACRE_H rows) and dx acres (ACRE_W columns), load the new terrain
+ *   O2:0E35C  planet_scroll_to              scroll so that the map cell (y, x) is inside (planet_cmp3 clamps)
+ *   O2:0E3FA  planet_calc_visible_blocks    sizes and counts of the visible strips of the window blocks
+ *   O2:0E4E4  planet_draw_column_cells      one column of view cells from the terrain bytes
+ *   O2:0E540  planet_redraw_vertical_edge   redraw the strip left / right of the scroll
+ *   O2:0E66A  planet_draw_row_cells         one row of view cells
+ *   O2:0E6C2  planet_redraw_horizontal_edge redraw the strip above / below the scroll
+ *   O2:0E7E4  gfx_clear_view_rect           scrscroll the view rectangle to background
+ *   O2:0E848  planet_redraw_after_scroll    redraw the exposed strips after a scroll by (dx, dy) (not at VM_FAR)
+ *   O2:0E996  planet_draw_cells_span        draw a span of view cells from the terrain bytes
  */
 
 VOID planet_scroll_window(dy, dx)
@@ -1151,11 +1147,11 @@ WORD y0, x0;
  * acres (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per direction, ny / nx);
  * zoom level 2 (VM_FAR, the widest view) uses redraw_blocks_a, VM_NEAR and VM_MID draw every cell, then the objects with redraw_blocks_b.
  *
- *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)  (Ghidra: planet_redraw_block_at)
- *   O2:0EB5C  planet_redraw_blocks_a     up to 3 x 3 pieces (VM_FAR)                                       (planet_redraw_blocks_a)
- *   O2:0ED1E  planet_redraw_blocks_b     the objects of up to 2 x 2 pieces                                       (planet_redraw_blocks_b)
- *   O2:0EEFC  planet_redraw_all_cells    every cell of the view, then the contours                               (planet_redraw_all_cells)
- *   O2:0EFB6  planet_redraw_view         ENTRY: full redraw of the terrain view                                  (planet_redraw_view)
+ *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)
+ *   O2:0EB5C  planet_redraw_blocks_a     up to 3 x 3 pieces (VM_FAR)
+ *   O2:0ED1E  planet_redraw_blocks_b     the objects of up to 2 x 2 pieces
+ *   O2:0EEFC  planet_redraw_all_cells    every cell of the view, then the contours
+ *   O2:0EFB6  planet_redraw_view         ENTRY: full redraw of the terrain view
  */
 
 VOID planet_redraw_block_at(y, x, oy, ox)
@@ -1286,11 +1282,11 @@ VOID planet_redraw_view()
  *
  * Original: O02.OVL code, O2:0xF08C..0xF316 (650 bytes; inline strings of the pickup report).
  *
- *   O2:0F08C  planet_dir_to_delta      direction command 0x101..0x108 -> (dx, dy) unit deltas; 0 for any other command  (Ghidra: planet_dir_to_delta)
+ *   O2:0F08C  planet_dir_to_delta      direction command 0x101..0x108 -> (dx, dy) unit deltas; 0 for any other command
  *   O2:0F11E  minerals_autopickup_run  with auto pickup on: collect the minerals of the TV cell into the TV hold and report each
- *                                      ("Autopickup:" and "  N.N cubic meters of X."), until the hold is full        (minerals_autopickup_run)
+ *                                      ("Autopickup:" and "  N.N cubic meters of X."), until the hold is full
  *   O2:0F21A  tv_move_step             ENTRY: one step for a direction command: erase the marker, move the centre, redraw the strip,
- *                                      coordinates, fuel cost, terrain cost, auto pickup, fuel gauge; -1 when moved   (tv_move_step)
+ *                                      coordinates, fuel cost, terrain cost, auto pickup, fuel gauge; -1 when moved
  * planet_dir_to_delta: the direction commands of the eight compass points fall through from a double-step case to the
  * single-step case (0x107: dx = -1 then dy = -1 ...).
  */
@@ -1391,13 +1387,13 @@ WORD cmd;
  * Original: O02.OVL code, O2:0xF316..0xF92C (1558 bytes, no strings).  D:A17C marker_color alternates between CLR_ORANGE and CLR_YELLOW;
  * D:9148 / 914A box_y / box_x (defined in o2_terr_cell) are the view cell of the cursor box drawn last (-1 = none).
  *
- *   O2:0F316  planet_redraw_cell_at     ENTRY: redraw the view cell that shows map cell (y, x) with the TV / ship marks and the cursor box   (Ghidra: planet_redraw_cell_at)
- *   O2:0F492  planet_redraw_view_cell   redraw a given view cell (map cell my, mx) with the marks                                   (planet_redraw_view_cell)
- *   O2:0F54C  tv_toggle_marker_color    marker_color CLR_ORANGE <-> CLR_YELLOW                                                                        (tv_toggle_marker_color)
- *   O2:0F56A  tv_draw_object_marker     the object icon at a map cell (VM_NEAR / VM_MID) or a 2x2 dot in marker_color                        (tv_draw_object_marker)
- *   O2:0F650  planet_view_cell_to_pixel ENTRY: view cell (in / out) -> pixel of its centre                                           (planet_view_cell_to_pixel)
- *   O2:0F6E6  gfx_draw_cursor_box       four corner ticks (colour 0x86) around a view cell                                            (gfx_draw_cursor_box)
- *   O2:0F868  tv_update_cursor_box      ENTRY: erase the old box and draw the new one at the pixel (args -1: erase only, -2: redraw)   (tv_update_cursor_box)
+ *   O2:0F316  planet_redraw_cell_at     ENTRY: redraw the view cell that shows map cell (y, x) with the TV / ship marks and the cursor box
+ *   O2:0F492  planet_redraw_view_cell   redraw a given view cell (map cell my, mx) with the marks
+ *   O2:0F54C  tv_toggle_marker_color    marker_color CLR_ORANGE <-> CLR_YELLOW
+ *   O2:0F56A  tv_draw_object_marker     the object icon at a map cell (VM_NEAR / VM_MID) or a 2x2 dot in marker_color
+ *   O2:0F650  planet_view_cell_to_pixel ENTRY: view cell (in / out) -> pixel of its centre
+ *   O2:0F6E6  gfx_draw_cursor_box       four corner ticks (colour 0x86) around a view cell
+ *   O2:0F868  tv_update_cursor_box      ENTRY: erase the old box and draw the new one at the pixel (args -1: erase only, -2: redraw)
  */
 
 VOID planet_redraw_cell_at(y, x)

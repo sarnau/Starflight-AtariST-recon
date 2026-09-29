@@ -58,12 +58,12 @@
  *
  * Original: O02.OVL, O2:0x01E6..0x0446 (608 bytes).  Inline strings (this file is compiled without +Q).
  *
- *   O2:01E6  tv_print_date            print the game date dd-mm-yyyy at (y,x)                    (Ghidra: tv_print_date)
- *   O2:0236  tv_draw_energy_gauge     print NONE / RESERVE / n% of the TV fuel; returns 0 when no fuel  (tv_draw_energy_gauge)
- *   O2:0326  tv_activate              "Activating Terrain Vehicle.": fuel 0x7fff, view mode 0, on-foot flag 0  (tv_activate)
- *   O2:037A  tv_select_default_weapon weapon = TVW_STUNNER                                       (tv_select_default_weapon)
- *   O2:0388  tv_is_targeting_mode     tvmode TVM_WEAPON, TVM_SCAN or TVM_LOOK                     (tv_is_targeting_mode)
- *   O2:03B0  cargo_unload_tv_to_ship  move every item of the TV hold (list 2) into the ship hold (list 0)  (cargo_unload_tv_to_ship)
+ *   O2:01E6  tv_print_date            print the game date dd-mm-yyyy at (y,x)
+ *   O2:0236  tv_draw_energy_gauge     print NONE / RESERVE / n% of the TV fuel; returns 0 when no fuel
+ *   O2:0326  tv_activate              "Activating Terrain Vehicle.": fuel 0x7fff, view mode 0, on-foot flag 0
+ *   O2:037A  tv_select_default_weapon weapon = TVW_STUNNER
+ *   O2:0388  tv_is_targeting_mode     tvmode TVM_WEAPON, TVM_SCAN or TVM_LOOK
+ *   O2:03B0  cargo_unload_tv_to_ship  move every item of the TV hold (list 2) into the ship hold (list 0)
  */
 /*
  * The globals of the terrain vehicle screen (used by all the o2_tv_* modules), defined here in address order.  It is a guess that
@@ -102,8 +102,8 @@ WORD y, x;
 		prntat(y, x, INK(CLR_RED, CLR_WHITE), "NONE   ");
 		return 0;
 	}
-	pct = fuel - 2000;
-	pct = pct * 100 / 0x782f;
+	pct = fuel - TV_FUEL_RESERVE;
+	pct = pct * 100 / (TV_FUEL_FULL - TV_FUEL_RESERVE);
 	if (pct <= 0)
 		prntat(y, x, INK(CLR_RED, CLR_WHITE), "RESERVE");
 	else {
@@ -125,7 +125,7 @@ WORD y, x;
 
 VOID tv_activate()
 {
-	tv_fuel_set(0x7fff);
+	tv_fuel_set(TV_FUEL_FULL);
 	gaugelow = 0;
 	tv_set_view_mode(VM_NEAR);
 	tv_set_marker_hidden(0);
@@ -188,7 +188,6 @@ VOID cargo_unload_tv_to_ship()
  *   O2:06EA  tv_scan_mode_enter               Scan button: TVM_SCAN, "Exit Scan"
  *   O2:07A2  tv_weapon_mode_enter             Weapon button: TVM_WEAPON, "Exit Weapons", the weapon radio group (TVI_WEAPONS:
  *                                             Laser and Stunner) shown
- * (Ghidra names as the function names above.)
  */
 VOID tv_cursor_reset();
 
@@ -340,18 +339,18 @@ VOID tv_weapon_mode_enter()
  * Original: O02.OVL, O2:0x0878..0x0E94 (1564 bytes).  Inline strings (compiled without +Q).
  *
  *   O2:0878  tv_out_of_fuel            the TV ran dry: "walk back to your ship" (abandon the cargo on the cell) or, at the
- *                                      ship, embark                                                    (Ghidra: tv_out_of_fuel)
- *   O2:0AAE  tv_cruise_suspend         save the cruise direction, "Cruise Suspended"                   (tv_cruise_suspend)
- *   O2:0AF6  tv_cruise_resume          restore it, "Cruise Resumed"                                    (tv_cruise_resume)
- *   O2:0B30  tv_cruise_toggle          cruise control button                                           (tv_cruise_toggle)
- *   O2:0BC2  tv_cruise_clear_direction cruise direction = TV_NODIR                                     (tv_cruise_clear_direction)
- *   O2:0BD0  tv_is_busy                cruise on, targeting or moving; polled by the resident code     (tv_is_busy)
- *   O2:0BF4  tv_icon_key_button        ICON KEY button callback                                        (tv_icon_key_button)
- *   O2:0C70  tv_zoom_out                                                                                (tv_zoom_out)
- *   O2:0CE8  tv_zoom_in                                                                               (tv_zoom_in)
- *   O2:0D62  tv_check_cargo_overload   hold mass against 500 * (D:A1DA + 1); message                   (tv_check_cargo_overload)
- *   O2:0E08  tv_embark_button          embark: overload check, refuel, unload all cargo, exit code 5   (tv_embark_button)
- *   O2:0E86  tv_request_options_menu   exit code -3                                                    (tv_request_options_menu)
+ *                                      ship, embark
+ *   O2:0AAE  tv_cruise_suspend         save the cruise direction, "Cruise Suspended"
+ *   O2:0AF6  tv_cruise_resume          restore it, "Cruise Resumed"
+ *   O2:0B30  tv_cruise_toggle          cruise control button
+ *   O2:0BC2  tv_cruise_clear_direction cruise direction = TV_NODIR
+ *   O2:0BD0  tv_is_busy                cruise on, targeting or moving; polled by the resident code
+ *   O2:0BF4  tv_icon_key_button        ICON KEY button callback
+ *   O2:0C70  tv_zoom_out
+ *   O2:0CE8  tv_zoom_in
+ *   O2:0D62  tv_check_cargo_overload   hold mass against 500 * (D:A1DA + 1); message
+ *   O2:0E08  tv_embark_button          embark: overload check, refuel, unload all cargo, exit code 5
+ *   O2:0E86  tv_request_options_menu   exit code -3
  */
 
 BYTE tv_change_zoom();
@@ -552,10 +551,10 @@ VOID tv_request_options_menu()
  *
  * Original: O02.OVL, O2:0x0E94..0x1066 (466 bytes).  No strings.
  *
- *   O2:0E94  tv_update_embark_button   TVI_EMBARK enabled while the TV is at the ship (tv_at_ship), else disabled   (Ghidra: tv_update_embark_button)
+ *   O2:0E94  tv_update_embark_button   TVI_EMBARK enabled while the TV is at the ship (tv_at_ship), else disabled
  *   O2:0ED2  tv_direction_command      dispatch on tvmode: TVM_DRIVE -> move / cruise direction; TVM_WEAPON -> fire at the
- *                                      mouse cell; TVM_SCAN / TVM_LOOK -> describe the cell                             (tv_direction_command)
- *   O2:0FCE  tv_cargo_button           Cargo: pick up what lies on the 3 x 3 cells around the TV               (tv_cargo_button)
+ *                                      mouse cell; TVM_SCAN / TVM_LOOK -> describe the cell
+ *   O2:0FCE  tv_cargo_button           Cargo: pick up what lies on the 3 x 3 cells around the TV
  */
 VOID tv_cruise_clear_direction(), tv_ui_hide_action_buttons(), tv_ui_disable_cruise_pickup();
 VOID tv_fire_weapon_beam(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell();
@@ -639,7 +638,7 @@ VOID tv_cargo_button()
  *   O2:1066  tv_cursor_update        while targeting: follow the mouse with the cursor box
  *   O2:107A  tv_draw_status_values   refresh the values (flag: also the ship distance); returns -1 while there is fuel
  *   O2:10D0  tv_draw_status_panel    labels "Date  :" ... "Ship  :" then the values
- *   O2:118E  tv_planet_palette       TPallette(1, planet class + 3, 0, -1)   (unreferenced; Ghidra tv_fn_118e_o2)
+ *   O2:118E  tv_planet_palette       TPallette(1, planet class + 3, 0, -1)   (unreferenced)
  */
 VOID tv_cursor_track(), tv_print_date();
 VOID tv_draw_efficiency(), tv_draw_ship_distance();
@@ -693,10 +692,10 @@ VOID tv_planet_palette()
  * crew slot i: the ship record (D:A1CC) holds at 0x248 + 2*i the offset of the crew member's record; +0x22 is the name,
  * +0x36 the vitality (0..100).
  *
- *   O2:11C8  crew_draw_vitality_value  print 100% / .NN% / ..N% / Dead at row y; returns 0 for a dead crew member   (Ghidra: crew_draw_vitality_value)
- *   O2:1276  crew_get_vitality_slot                                                                                  (crew_get_vitality_slot)
- *   O2:12A8  crew_get_name_slot                                                                                      (crew_get_name_slot)
- *   O2:12D8  crew_draw_vitality_panel  ENTRY: name and vitality of the six crew members                              (crew_draw_vitality_panel)
+ *   O2:11C8  crew_draw_vitality_value  print 100% / .NN% / ..N% / Dead at row y; returns 0 for a dead crew member
+ *   O2:1276  crew_get_vitality_slot
+ *   O2:12A8  crew_get_name_slot
+ *   O2:12D8  crew_draw_vitality_panel  ENTRY: name and vitality of the six crew members
  *   O2:1380  tv_idle_nop               empty
  * crew_get_name_slot -> crew_draw_vitality_panel is a bsr.b: one source file.
  */
@@ -755,11 +754,11 @@ VOID tv_idle_nop()
  * Original: O02.OVL, O2:0x1388..0x16A2 (794 bytes).  Inline string "  Embark".  bsr.b tv_idle_callback -> tv_creature_tick
  * shows tv_creature_tick and the idle callback are one file.
  *
- *   O2:1388  tv_walk_step_to_ship   out of fuel, on foot: one step from the TV towards the ship (K_KP* command)          (Ghidra: tv_walk_step_to_ship)
- *   O2:147C  tv_creature_tick        creature pass, then recompute the neighbouring acres                       (tv_creature_tick)
- *   O2:1490  tv_tick_delay_elapsed   TRUE and restamp when more than n ticks have passed (static stamp D:0C92)  (tv_tick_delay_elapsed)
+ *   O2:1388  tv_walk_step_to_ship   out of fuel, on foot: one step from the TV towards the ship (K_KP* command)
+ *   O2:147C  tv_creature_tick        creature pass, then recompute the neighbouring acres
+ *   O2:1490  tv_tick_delay_elapsed   TRUE and restamp when more than n ticks have passed (static stamp D:0C92)
  *   O2:14B8  tv_idle_callback        per frame: game events, creatures, marker blink, weather, walking / cruise / click
- *                                    movement, cursor, status panel, out of fuel; returns 0 to leave the loop   (tv_idle_callback)
+ *                                    movement, cursor, status panel, out of fuel; returns 0 to leave the loop
  */
 WORD creature_ai_tick_neighbourhood();
 VOID tv_resolve_shot_at_target(), tv_flash_item_markers();
@@ -824,7 +823,7 @@ VOID tv_walk_step_to_ship()
 VOID tv_creature_tick()
 {
 	if ((BYTE) creature_ai_tick_neighbourhood())
-		planet_calc_neighbour_acres();
+		planet_calc_neighbour_boxes();
 }
 
 BYTE tv_tick_delay_elapsed(n)
@@ -910,10 +909,10 @@ WORD tv_idle_callback()
  *
  * Original: O02.OVL, O2:0x16A2..0x1AEE (1100 bytes).  Inline strings; the two switches have jump tables after the case bodies.
  *
- *   O2:16A2  tv_zoom_button_states       TVI_ZOOM_OUT / TVI_ZOOM_IN from the zoom level (tv_get_view_mode)                        (Ghidra: tv_zoom_button_states)
- *   O2:1706  tv_update_buttons           refresh every button for tvmode (TVM_*), back to TVM_DRIVE (flag: erase the cursor)  (tv_update_buttons)
- *   O2:1924  tv_redraw_screen            tiles, crew and status panels, terrain, cursor, buttons            (tv_redraw_screen)
- *   O2:19AC  tv_enter_mode               set the surface state up for an entry mode (GM_BRIDGE / GM_BRIDGE_EMBARK: landed, TV_OPTIONS, TV_CARGO)  (tv_enter_mode)
+ *   O2:16A2  tv_zoom_button_states       TVI_ZOOM_OUT / TVI_ZOOM_IN from the zoom level (tv_get_view_mode)
+ *   O2:1706  tv_update_buttons           refresh every button for tvmode (TVM_*), back to TVM_DRIVE (flag: erase the cursor)
+ *   O2:1924  tv_redraw_screen            tiles, crew and status panels, terrain, cursor, buttons
+ *   O2:19AC  tv_enter_mode               set the surface state up for an entry mode (GM_BRIDGE / GM_BRIDGE_EMBARK: landed, TV_OPTIONS, TV_CARGO)
  *   O2:1A6A  cargo_take_egg_and_device_to_tv    landing: the Black Egg and the Flat Device go from the ship's hold to the TV's(cargo_take_egg_and_device_to_tv)
  */
 
@@ -1039,7 +1038,7 @@ WORD mode;
 		crew_calc_heal_rate();
 		weather_init();
 		tv_set_view_mode_clamped(VM_NEAR);
-		planet_calc_neighbour_acres();
+		planet_calc_neighbour_boxes();
 		tv_unused_flag = 0;
 		tvatship = 0;
 		planet_set_scan_msg_flag(0);

@@ -3,10 +3,10 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x19B32..0x19BF4.
  *
- *   C:19B32  drwaddr   draw address rounded down to even                                  (Ghidra: gfx_drwaddr)
- *   C:19B42  drwbyte   exact byte draw address                                            (gfx_drwbyte)
- *   C:19B4E  bltread     save ht rows of a block of one plane into a buffer [dead: no caller]   (gfx_svblk)
- *   C:19BA0  blkclr    blkclr(ht, wide): clear a block, all planes                        (gfx_blkclr)
+ *   C:19B32  drwaddr   draw address rounded down to even
+ *   C:19B42  drwbyte   exact byte draw address
+ *   C:19B4E  bltread     save ht rows of a block of one plane into a buffer [dead: no caller]
+ *   C:19BA0  blkclr    blkclr(ht, wide): clear a block, all planes
  *
  * In Omega drwaddr.c and blkclr.c are separate modules.  Here bltread and blkclr reach drwaddr with a
  * bsr.b, which the assembler only produces inside one module, so the four functions are one module.

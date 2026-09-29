@@ -5,19 +5,19 @@
  * copied to a local buffer and upper-cased before they reach GEMDOS.  The trap wrapper `gemdos()` (C:0x44 region) is the
  * Developer's Kit's; `endgbl` (D:0C84) is the address the loader hands over as the first free memory.
  *
- *   C:1B61E  Pterm       (0: restore the loader's sp first)          (Ghidra: dos_pterm)
- *   C:1B63E  Fopen       gemdos 0x3d, 32 callers                     (dos_fopen)
- *   C:1B66E  Fcreate     gemdos 0x3c, attribute 0                    (dos_fcreate)
- *   C:1B69C  Fread       gemdos 0x3f                                 (dos_fread)
- *   C:1B6C0  Fwrite      gemdos 0x40                                 (dos_fwrite)
- *   C:1B6E4  Fclose      gemdos 0x3e                                 (dos_fclose)
- *   C:1B6FA  Fdelete     gemdos 0x41                                 (dos_fdelete)
+ *   C:1B61E  Pterm       (0: restore the loader's sp first)
+ *   C:1B63E  Fopen       gemdos 0x3d, 32 callers
+ *   C:1B66E  Fcreate     gemdos 0x3c, attribute 0
+ *   C:1B69C  Fread       gemdos 0x3f
+ *   C:1B6C0  Fwrite      gemdos 0x40
+ *   C:1B6E4  Fclose      gemdos 0x3e
+ *   C:1B6FA  Fdelete     gemdos 0x41
  *   C:1B726  Frename     gemdos 0x56                                 (dos_frename, dead)
- *   C:1B76C  Fseek       gemdos 0x42                                 (dos_fseek)
+ *   C:1B76C  Fseek       gemdos 0x42
  *   C:1B78C  Fseek128    seek to blk*128                             (dos_fseek128, dead)
- *   C:1B7C8  get_BSS_top first free memory from the loader           (mem_free_base)
+ *   C:1B7C8  get_BSS_top first free memory from the loader
  *   C:1B7D4  stackprobe  address of a local                          (mem_stackprobe, dead)
- *   C:1B7E2  alloc       bump allocator; 0 when within 2040 bytes of the stack   (mem_alloc)
+ *   C:1B7E2  alloc       bump allocator; 0 when within 2040 bytes of the stack
  */
 #include "sf.h"
 #include "sys.h"

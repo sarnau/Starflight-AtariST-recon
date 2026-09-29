@@ -1,11 +1,11 @@
 /*
  * o1_comm_greet.c - alien contact: greeting, mood roll and attitude penalties (Starflight overlay O1, code of hunk 4).
  *
- * Original: O01.OVL O1:0x8998..0x8B3E.  Names from the strings/roles (Ghidra names in brackets).
+ * Original: O01.OVL O1:0x8998..0x8B3E.  Names from the strings/roles.
  *
  *   O1:8998  cm_say        select the topic, pick a phrase and speak it
  *   O1:89B6  comm_talk_pct_calc   comm_talk_pct = the base chance (cr_str) * a / b
- *   O1:89DC  cm_greet      alien opens the conversation                        (comm_alien_greets)
+ *   O1:89DC  cm_greet      alien opens the conversation
  *   O1:8A66  cm_answer_hail    the alien answers the player's hail (subject 2)
  *   O1:8A86  cm_fleet_race  race is one of 1,2,3,6,7,8,9,20
  *   O1:8AD4  cm_pick_remark_or_question a question (subject 14: 70% Mechan, else 30%) or a remark (13); 1: a remark

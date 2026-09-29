@@ -3,10 +3,10 @@
  *
  * Original: O02.OVL code, O2:0xB642..0xBB1E (1244 bytes, string constants in the data segment: +S).
  *
- *   O2:0B642  pick_flight_organ  wing / float sac words and the flying class (uses roll_flyer)   (Ghidra: creature_pick_flight_organ)
- *   O2:0B7D8  pick_mobility      mobile / sessile by niche and a roll (the limit uses rand, the roll rand2)  (creature_pick_mobility)
- *   O2:0B864  pick_limb          limb word by body shape and roll (leg tentacle pseudopod cilia)        (creature_pick_limb)
- *   O2:0BA60  pick_limb_type     limb word: animals pick_limb by body shape; mobile plants tentacles or (35 %) sessile, sessile plants none   (creature_pick_locomotion)
+ *   O2:0B642  pick_flight_organ  wing / float sac words and the flying class (uses roll_flyer)
+ *   O2:0B7D8  pick_mobility      mobile / sessile by niche and a roll (the limit uses rand, the roll rand2)
+ *   O2:0B864  pick_limb          limb word by body shape and roll (leg tentacle pseudopod cilia)
+ *   O2:0BA60  pick_limb_type     limb word: animals pick_limb by body shape; mobile plants tentacles or (35 %) sessile, sessile plants none
  *
  * pick_limb falls off its end (no return value) for a shape that is none of the five words.
  */

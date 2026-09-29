@@ -7,8 +7,8 @@
  * velocity (bouncing off the screen area) and drawn in a rotating colour, until a key is pressed.  is_ataraxia is called
  * from the screensaver with a bsr.b, which proves that both are one source file.
  *
- *   O1:0F01E  isataraxia   true if the notepad starts with the word              (Ghidra: bridge_notepad_is_ataraxia)
- *   O1:0F062  ataraxia     the animation                                          (bridge_ataraxia_screensaver)
+ *   O1:0F01E  isataraxia   true if the notepad starts with the word
+ *   O1:0F062  ataraxia     the animation
  */
 #include "sf.h"
 #include "gfx.h"

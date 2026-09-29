@@ -1217,6 +1217,19 @@ relink defined `_curbox_A15C` as a dummy and grew by 12 bytes.) `cur_box <= NBOX
 (with `--as _curacre=_cur_box`, `_nbacre0..3=_nbbox0..3`), the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**The Ghidra column, a box function, the TV's fuel and the Bridge's bars (done).** `ghidra_sync.py` gives Ghidra the
+reconstruction's names, so the Ghidra names the file headers carried (a column after each function's description, or
+between its name and the description, 402 entries in 166 files, 242 of them different from the function's name) named
+nothing any more: the column is gone, with the "Ghidra names in brackets" notes, the Ghidra name lists of
+o1_planet_log.c and tplane.c, and the other "(Ghidra: ...)" remarks (a "dead" or "calls ..." in them stays). The README
+no longer asks for Ghidra names in the headers. `planet_calc_neighbour_acres` computes object-database boxes and is now
+`planet_calc_neighbour_boxes`. The terrain vehicle's fuel is `TV_FUEL_FULL` (0x7fff), `TV_FUEL_RESERVE` (2000; the
+read-out's range is `TV_FUEL_FULL - TV_FUEL_RESERVE`, 0x782f before) and `TV_FUEL_SHOT` (310, a stunner shot) in tv.h.
+The Bridge's shield and armor bars are `BAR_H` (14) pixels high; the armor bar divides by 1700 (was 0x6a4), and
+`streakview`'s `warprange` multiplies by 67 (0x43). Checks: all 204 modules' assembly identical to the committed state
+(with `--as _planet_calc_neighbour_acres=_planet_calc_neighbour_boxes`), the relink IDENTICAL, `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

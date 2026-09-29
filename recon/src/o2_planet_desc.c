@@ -8,21 +8,21 @@
  * Data (D:xxxx): surfcolor 6144, sandcolor 6158, oceancolor 61F2, snowcolor 6258, lifeword 630E, tempname_planet 63A0;
  * chemname (D:0D04) is the resident table of atmosphere / hydrosphere class names.
  *
- *   O2:215A  planet_desc_surface_color   surface colour (with atmosphere) + sand colour                    (Ghidra: planet_desc_surface_color)
- *   O2:21B6  planet_desc_oceans          "%s oceans and " + surface colour                       (planet_desc_oceans)
- *   O2:21E0  planet_desc_smooth          "smooth and featureless"                                (planet_desc_smooth)
- *   O2:21F2  planet_desc_plains_snow     "cracked plains and hills of %s snow and ice"           (planet_desc_plains_snow)
- *   O2:2224  planet_desc_volcanic        "volcanic rock, steaming vents ..."                     (planet_desc_volcanic)
- *   O2:2236  planet_desc_carpet_lifeform " with a %s carpet lifeform"                            (planet_desc_carpet_lifeform)
- *   O2:2268  planet_desc_terrain         switch on the surface type, then carpet lifeform and ".\n"  (planet_desc_terrain)
- *   O2:22C8  planet_desc_weather         "WEATHER: " + weather_print_conditions                  (planet_desc_weather)
- *   O2:22DE  planet_desc_temperature     "TEMPERATURE: %s"                                       (planet_desc_temperature)
- *   O2:2316  planet_desc_gravity         resident "GRAVITY: " line                               (planet_desc_gravity)
- *   O2:2322  planet_desc_print_chem  "%s" of chemname[i]                                 (planet_desc_print_chem)
- *   O2:2346  planet_desc_atmosphere      "ATMOSPHERE: " + class                                  (planet_desc_atmosphere)
- *   O2:2366  planet_desc_hydrosphere     "HYDROSPHERE: " + class                                 (planet_desc_hydrosphere)
- *   O2:2386  planet_desc_terrain_header  "TERRAIN: " + terrain body                              (planet_desc_terrain_header)
- *   O2:239C  planet_describe             ENTRY: the whole text                                   (planet_describe)
+ *   O2:215A  planet_desc_surface_color   surface colour (with atmosphere) + sand colour
+ *   O2:21B6  planet_desc_oceans          "%s oceans and " + surface colour
+ *   O2:21E0  planet_desc_smooth          "smooth and featureless"
+ *   O2:21F2  planet_desc_plains_snow     "cracked plains and hills of %s snow and ice"
+ *   O2:2224  planet_desc_volcanic        "volcanic rock, steaming vents ..."
+ *   O2:2236  planet_desc_carpet_lifeform " with a %s carpet lifeform"
+ *   O2:2268  planet_desc_terrain         switch on the surface type, then carpet lifeform and ".\n"
+ *   O2:22C8  planet_desc_weather         "WEATHER: " + weather_print_conditions
+ *   O2:22DE  planet_desc_temperature     "TEMPERATURE: %s"
+ *   O2:2316  planet_desc_gravity         resident "GRAVITY: " line
+ *   O2:2322  planet_desc_print_chem  "%s" of chemname[i]
+ *   O2:2346  planet_desc_atmosphere      "ATMOSPHERE: " + class
+ *   O2:2366  planet_desc_hydrosphere     "HYDROSPHERE: " + class
+ *   O2:2386  planet_desc_terrain_header  "TERRAIN: " + terrain body
+ *   O2:239C  planet_describe             ENTRY: the whole text
  */
 #include "sf.h"
 #include "creature.h"

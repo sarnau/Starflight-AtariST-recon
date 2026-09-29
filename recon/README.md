@@ -48,10 +48,10 @@ module structure (see below).
    `tools/functions.csv`, `jsr d(a4)` targets resolved through `tools/stubs.csv`, inline strings shown, `d(a4)` offsets as `D:xxxx`).
    `orig.py --funcs C 0x11582 0x12000` lists known functions. Ghidra (project `StarflightST.rep`, hunk 0 = `0x20028 + offset`)
    has decompilations. Names in the C source should be the *original-sounding* names where known (Omega's names for the toolkit; from the
-   strings for game code), with the Ghidra name in the header comment.
+   strings for game code); `tools/ghidra_sync.py` then gives Ghidra the same names.
 2. **Write `recon/src/<module>.c`** (K&R C). Declare externals locally (`extern`, function return types matter: `BYTE f()` gives `tst.b d0`,
-   `WORD f()` gives `tst.w d0`, `LONG` gives `tst.l`). Put a header comment with the original address range, the functions and their
-   Ghidra names, and how you know what you know. Shared basics: `recon/include/sf.h` (`BYTE`, `WORD`, `LONG`, `VOID`, ...). If the
+   `WORD f()` gives `tst.w d0`, `LONG` gives `tst.l`). Put a header comment with the original address range, the functions, and how you
+   know what you know. Shared basics: `recon/include/sf.h` (`BYTE`, `WORD`, `LONG`, `VOID`, ...). If the
    module belongs to a subsystem that has a header (see [Headers](#headers)), include it and declare locally only what it lacks: a
    global or record the header already declares is never declared a second time, or with another type.
 3. **Add a row** to your manifest: `module,src,unit,start,end,cflags` — `unit` is `C` (hunk 0) or `O0`/`O1`/`O2`, `start`/`end` are

@@ -25,12 +25,12 @@
  * A random place (0..23), artifact (0..23) and race (0..8) are shown from the tables and the player has to type the code
  * printed on the code sheet: ((c-1)*c + n*(n+1) + 0x25) mod 0x133 with n = (a-b) mod 24.
  *
- *   O1:0DD56  parsecode   decimal string to number, -1 if there is a non-digit          (Ghidra: dock_parse_code)
- *   O1:0DDDE  codereq     print " Security Code for:" and the three names              (dock_print_code_request)
- *   O1:0DE3E  codeconf    "Verifying", "Code Entered:", "Confirm?" -> yes/no            (dock_confirm_code)
- *   O1:0DE9C  readcode    read the code number until it is numeric and confirmed        (dock_read_code)
- *   O1:0DF40  codehash    the expected code for three indices                           (dock_code_hash)
- *   O1:0DFAA  seccheck    ask twice at most; -1 if the code is right                    (dock_security_check)
+ *   O1:0DD56  parsecode   decimal string to number, -1 if there is a non-digit
+ *   O1:0DDDE  codereq     print " Security Code for:" and the three names
+ *   O1:0DE3E  codeconf    "Verifying", "Code Entered:", "Confirm?" -> yes/no
+ *   O1:0DE9C  readcode    read the code number until it is numeric and confirmed
+ *   O1:0DF40  codehash    the expected code for three indices
+ *   O1:0DFAA  seccheck    ask twice at most; -1 if the code is right
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5948 442 bytes */
@@ -231,9 +231,9 @@ BYTE seccheck()
  *
  *   O1:0E072  streakinit   restart streak i, variant A (fast, at depth 2..18)
  *   O1:0E144  streakinitb  restart streak i, variant B (slow, depth 40 or 60..84)
- *   O1:0E236  streakstep   move and draw one streak; restart it when it left the view      (Ghidra: gfx_warp_streak_step)
+ *   O1:0E236  streakstep   move and draw one streak; restart it when it left the view
  *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each
- *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks         (gfx_warp_effect)
+ *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks
  */
 #define STREAK_WORDS	4
 #define NSTREAKS	23
@@ -371,16 +371,15 @@ VOID warpfx()
  * in the data hunk (D:5D6F..D:5E44), pooled per source file in order of use.  The tile group 3 holds the door tiles
  * (tile file "launch", resource 0x42); Tdraw(y, x, TG_LAUNCH, n) draws the door tile n; the doors move vertically.
  *
- *   O1:0E4E4  dockanim     Closing Docking Bay Doors: the doors slide together over a star field   (Ghidra: dock_docking_anim)
+ *   O1:0E4E4  dockanim     Closing Docking Bay Doors: the doors slide together over a star field
  *   O1:0E5E0  doorsopen    the doors slide apart in front of the streak background
  *   O1:0E6A4  streakview   the streak view rectangle (from the main area) and the first streaks
  *   O1:0E73E   streakview_inset the same, after shrinking the rectangle (dead: the call recomputes it)
- *   O1:0E792  doorsclosed  draw both closed doors                                                     (dock_draw_doors_closed)
- *   O1:0E7CE  prelaunch    "Pre-Launch procedures complete." "Standing by to initiate launch."        (dock_prelaunch_done)
- *   O1:0E812  launchdoors  Opening Docking Bay Doors, Commencing Launch Sequence, Leaving Starport   (dock_open_doors_launch)
- *   O1:0E874  dock_nop         empty                                                                        (dock_nop)
+ *   O1:0E792  doorsclosed  draw both closed doors
+ *   O1:0E7CE  prelaunch    "Pre-Launch procedures complete." "Standing by to initiate launch."
+ *   O1:0E812  launchdoors  Opening Docking Bay Doors, Commencing Launch Sequence, Leaving Starport
+ *   O1:0E874  dock_nop         empty
  *   O1:0E87C  dock_launch  the launch sequence; with the flag it runs the security check first (D:AD22 = check failed)
- *                                                                                                       (dock_launch)
  */
 VOID streakview_inset();
 
@@ -453,7 +452,7 @@ VOID streakview()
 	scalexy(AT(66), AT(76), &wbot, &wright);
 	scalexy(AT(36), AT(76), &wcy, &wright);
 	wcx = (wleft + wright) >> 1;
-	warprange = (wbot - wcy) * 0x43;
+	warprange = (wbot - wcy) * 67;
 	warplimit = (wbot - wcy) * 3;
 	warpspread = warprange >> 1;
 	for (i = 0; i <= LAST_STREAK; i += STREAK_WORDS)

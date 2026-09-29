@@ -3,8 +3,8 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1A14A..0x1A15A.
  *
- *   C:1A14A  blthit    empty (link/unlk/rts)                (Ghidra: gfx_blthit_stub)
- *   C:1A152  bltcopy   empty                                (gfx_bltcopy_stub)
+ *   C:1A14A  blthit    empty (link/unlk/rts)
+ *   C:1A152  bltcopy   empty
  *
  * In Omega blthit, bltcopy and bltmask are the first three (empty) routines of the assembly module gfxasm.s.
  * Starflight has them as ordinary compiled C (link a5); the third (bltmask) is 0x1A198, which by its position

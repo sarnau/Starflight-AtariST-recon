@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x18D60..0x19138.
  *
- *   C:18D60  drwchar   draw one 8x16 glyph in the current mode, return the advance   (Ghidra: gfx_drwchar)
+ *   C:18D60  drwchar   draw one 8x16 glyph in the current mode, return the advance
  *
  * Same structure as Omega's drwchar.c (mono, low-res and medium-res paths; dblbits doubles a byte to a word).
  * ismono/iscolor are BYTE flags, mask0.. and xorv0.. WORDs, lastclr the colour byte the masks were last

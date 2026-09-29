@@ -5,8 +5,8 @@
  * are eight tables of pattern words (D:8798 surface_pat[39], D:896E skin_pat[32], D:8AE4 hair_pat[12], D:8B6E fur_pat[11],
  * D:8BEC feather_pat[13], D:8C84 scales_pat[29], D:8DE0 armor_pat[21], D:8EDE exoskel_pat[20]), each followed by its strings.
  *
- *   O2:0C0BA  gen_limb_count          feet / cilia symmetry index of the limb word; no limbs = sessile   (Ghidra: creature_gen_feet_cilia)
- *   O2:0C164  pick_surface_pattern    a pattern word for the covering (patterned surface: none)          (creature_pick_surface_pattern)
+ *   O2:0C0BA  gen_limb_count          feet / cilia symmetry index of the limb word; no limbs = sessile
+ *   O2:0C164  pick_surface_pattern    a pattern word for the covering (patterned surface: none)
  */
 #include "creature.h"
 #include "sys.h"

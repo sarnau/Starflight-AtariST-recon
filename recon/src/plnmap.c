@@ -5,12 +5,12 @@
  * Original: STARFLT.AGO hunk 0, C:0xFC1C..0xFE1C (512 bytes).  The earth.dat callback is in this module because
  * mapbuild takes its address (a pc-relative pea inside the module).
  *
- *   C:0FC1C  earthchk    (Ghidra: planet_earth_dat_check)   fileproc callback: true if the 0x480 map bytes were read
- *   C:0FC44  mapbuild    (planet_map_build)                 seed 0: the home planet map is read from "earth.dat" (disk B); otherwise the
- *                                                           fractal starts from two random corners and a random middle value
- *   C:0FD2C  seedacre    (planet_seed_acre)                 seed the local random sequence from an acre position and the planet seed
- *   C:0FD84  acremid     (planet_acre_rand_mid)             (a + b) / 2 + lrange(-r, r)
- *   C:0FDBA  acreset     (planet_acre_set_mid)              the same stored (clamped 1..255) into an empty cell
+ *   C:0FC1C  earthchk    fileproc callback: true if the 0x480 map bytes were read
+ *   C:0FC44  mapbuild    seed 0: the home planet map is read from "earth.dat" (disk B); otherwise the
+ *                        fractal starts from two random corners and a random middle value
+ *   C:0FD2C  seedacre    seed the local random sequence from an acre position and the planet seed
+ *   C:0FD84  acremid     (a + b) / 2 + lrange(-r, r)
+ *   C:0FDBA  acreset     the same stored (clamped 1..255) into an empty cell
  */
 #include "sf.h"
 #include "planet.h"

@@ -3,11 +3,11 @@
  *
  * Original: O02.OVL code, O2:0xAB9E..0xADA6 (520 bytes, string constants in the data segment: +S).
  *
- *   O2:0AB9E  gen_size_class      size class 1..n from the gravity (pl_mass / 15)                  (Ghidra: creature_gen_size_class_b)
- *   O2:0ABEE  star_spectral_index star colour letter -> 1..27 ("bad spectcolor %d")               (eco_star_spectral_index)
- *   O2:0AC6E  colour_range_for_star  lower / upper colour index from the star                     (creature_colour_range_for_star)
- *   O2:0ACC2  pick_colour_range   the two colour indices of a species in a range                  (creature_pick_colour_range)
- *   O2:0AD34  gen_colour_range    choose the range by niche and a coin toss                        (creature_gen_colour_range)
+ *   O2:0AB9E  gen_size_class      size class 1..n from the gravity (pl_mass / 15)
+ *   O2:0ABEE  star_spectral_index star colour letter -> 1..27 ("bad spectcolor %d")
+ *   O2:0AC6E  colour_range_for_star  lower / upper colour index from the star
+ *   O2:0ACC2  pick_colour_range   the two colour indices of a species in a range
+ *   O2:0AD34  gen_colour_range    choose the range by niche and a coin toss
  */
 #include "creature.h"
 #include "sys.h"

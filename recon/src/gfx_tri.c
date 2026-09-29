@@ -4,7 +4,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xE716..0xED88 (1650 bytes, one function).
  *
- *   C:0E716  filltri   (Ghidra: gfx_fill_triangle_v)   filltri(y0, x0, y1, x1, y2, x2, colour): scale the three vertices to screen
+ *   C:0E716  filltri   filltri(y0, x0, y1, x1, y2, x2, colour): scale the three vertices to screen
  *            coordinates, sort them by y (a = top, b / c the other two, ordered so the edge a-c runs on the left side: cross product
  *            test and swap), then trace the edge a-c into left[], a-b into right[] and fill scanline runs with gfx_fill_scanlines;
  *            for the middle vertex on the other side the second half retraces the lower edge.  A triangle with all vertices on one

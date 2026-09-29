@@ -3,9 +3,9 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1A2B0..0x1A30C.
  *
- *   C:1A2B0  get_nflops   Supexec callback: nflops = the system variable _nflops (0x4A6)    (Ghidra: file_read_nflops)
+ *   C:1A2B0  get_nflops   Supexec callback: nflops = the system variable _nflops (0x4A6)
  *   C:1A2BE  drive_is_available     drive_is_available(drive): Drvmap() bit; drive B (1) additionally needs two floppies
- *                         (TOS fakes B on a one-drive machine)                              (file_drive_avail)
+ *                         (TOS fakes B on a one-drive machine)
  *
  * nflops (D:9DCA) is this module's bss.  xbios 38 = Supexec, bios 10 = Drvmap.
  */

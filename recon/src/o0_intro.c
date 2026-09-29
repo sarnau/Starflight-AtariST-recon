@@ -3,13 +3,12 @@
  *
  * Original: O00.OVL code hunk, O0:0x0000..0x075A (1882 bytes, five functions, inline strings after the legal notice).
  *
- *   O0:0000  ovl0_load_trigger        empty; the main program calls it (entry ov0_start) only to pull the overlay in   (Ghidra: ovl0_load_trigger)
+ *   O0:0000  ovl0_load_trigger        empty; the main program calls it (entry ov0_start) only to pull the overlay in
  *   O0:0008  credits_slides           three credit slides (TLB "credits", tiles 2..4) over the starfield (tile 1) with waits;
- *                                     leaves at the first key or click                                  (starport_credits_slides)
+ *                                     leaves at the first key or click
  *   O0:016E  title_animation          eight animation frames (tiles 7..14) every 40 ticks for 4500 ticks or until a key
- *                                                                                                       (starport_title_animation)
- *   O0:023C  legal_notice             prints the INTERSTEL POLICE WARNING page and waits              (starport_legal_notice)
- *   O0:071A  intro_screens            load "credits", slides, animation, free, warning; entry ov0_intro   (starport_intro_screens)
+ *   O0:023C  legal_notice             prints the INTERSTEL POLICE WARNING page and waits
+ *   O0:071A  intro_screens            load "credits", slides, animation, free, warning; entry ov0_intro
  */
 #include "sf.h"
 #include "gfx.h"

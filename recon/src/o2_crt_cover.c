@@ -5,7 +5,7 @@
  * hunk (module compiled with +S).
  *
  *   O2:053A8  creature_pick_animal_likeness  species covering/parts -> " dinosaur-like", " turtle-like", " bird-like",
- *                                        " snail-like", " bear-like" ...      (Ghidra: creature_pick_animal_covering)
+ *                                        " snail-like", " bear-like" ...
  */
 #include "sf.h"
 #include "sys.h"

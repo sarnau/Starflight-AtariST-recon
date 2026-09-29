@@ -4,9 +4,9 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xC5B0..0xC7BA (522 bytes).
  *
- *   C:0C5B0  comm_script_ask              show a question, arm the answer timeout, comm state 1            (Ghidra: comm_script_ask)
- *   C:0C5FC  comm_script_poll_answer      poll: -1 no answer yet / 2 timeout / 1 yes / 0 no                (comm_script_poll_answer)
- *   C:0C678  comm_orbit_permission_ask    ask "%d?" (random number) up to 6 times                          (comm_orbit_permission_ask)
+ *   C:0C5B0  comm_script_ask              show a question, arm the answer timeout, comm state 1
+ *   C:0C5FC  comm_script_poll_answer      poll: -1 no answer yet / 2 timeout / 1 yes / 0 no
+ *   C:0C678  comm_orbit_permission_ask    ask "%d?" (random number) up to 6 times
  *   C:0C6C8  comm_orbit_permission_step   answer handler: prints "Permission to orbit ... denied./granted." (comm_orbit_permission_step)
  *
  * comm_handler (D:1F7C) is the function called with the answer of the pending question.  YES is the right answer exactly when the

@@ -55,6 +55,9 @@ extern WORD shipmx;		/* D:BEA8 */
 extern WORD tv_y;		/* D:BEA2 */
 extern WORD tv_x;		/* D:BEA4 */
 extern WORD tv_fuel;			/* D:A17A */
+#define TV_FUEL_FULL	0x7fff		/* tv_fuel: the full tank, refilled on each landing */
+#define TV_FUEL_RESERVE	2000		/* the Energy read-out says RESERVE below this */
+#define TV_FUEL_SHOT	310		/* a stunner shot; a laser shot burns two */
 extern BYTE tv_unused_flag;			/* D:A136  cleared when a surface mode is entered */
 extern WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
 extern WORD curx;				/* D:A144  cursor cell from the mouse */

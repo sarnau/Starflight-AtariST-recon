@@ -6,11 +6,8 @@
  *
  *   C:15316  glb_read_cb  fileproc callback: read the 12-byte header, check "GLBR" and the part number, sum the part sizes
  *                         from the 16-word size tables (32 bytes per block), Fseek to the part and Fread it to glbdest
- *                                                                     (Ghidra: glb_read_cb)
  *   C:1546A  glb_load     (disk, name, part, dest) -> size of the part; sets glbpart/glbdest and reads name.GLB
- *                                                                     (glb_load)
  *   C:154BC  glb_locate   (group, part, &size) -> pointer to the part inside a loaded group, no caller
- *                                                                     (glb_locate)
  *
  * Globals defined here (bss): glbdest (D:96FE, LONG), glbpart (D:9702, WORD), glbsize (D:9704, WORD).
  */

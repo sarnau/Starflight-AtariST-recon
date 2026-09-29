@@ -3,8 +3,8 @@
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xCC10..0xCDDE (462 bytes).
  *
  *   C:0CC10  comm_thrynn_offer_buy_artifact   walk the cargo list to the (orbit_tries)-th artifact and offer energy crystals for it;
- *                                             the first pass counts the artifacts and gives up at random   (Ghidra: comm_thrynn_offer_buy_artifact)
- *   C:0CD88  comm_thrynn_artifact_answer      yes: pay the crystals and remove the artifact; no: next artifact  (comm_thrynn_artifact_answer)
+ *                                             the first pass counts the artifacts and gives up at random
+ *   C:0CD88  comm_thrynn_artifact_answer      yes: pay the crystals and remove the artifact; no: next artifact
  *
  * The hold is walked with the cargo list functions: cargo_select, cargo_cur_type, cargo_next, cargo_has_more, cargo_cur_item,
  * cargo_cur_value, cargo_cur_volume, cargo_cur_name.

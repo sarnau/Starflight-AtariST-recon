@@ -12,7 +12,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1918C..0x19420.
  *
- *   C:1918C  fillrec   fillrec(y1, x1, y2, x2, colour): scale, clip, then fill plane by plane   (Ghidra: gfx_fillrec)
+ *   C:1918C  fillrec   fillrec(y1, x1, y2, x2, colour): scale, clip, then fill plane by plane
  *
  * colour is a plane mask (bit n = plane n set), 0x80 = exclusive-or.  The corners are converted by scalexy and
  * trimmed to the clipping window (cliptop, clipbot, cliplft, cliprgt); the span is a left part word (fllmask),
@@ -103,7 +103,7 @@ BYTE colour;
  * Original: STARFLT.AGO hunk 0, C:0x19420..0x19552.
  *
  *   C:19420  cpyrect   copy ht rows of wds byte columns (all four planes of a column at +0,+2,+4,+6) from src
- *                      to dest, rows lwds words apart; runs forward when src >= dest, else backward     (Ghidra: gfx_cpyrect)
+ *                      to dest, rows lwds words apart; runs forward when src >= dest, else backward
  *
  * Unlike Omega's version there are no lpart/rpart flags: the columns are stepped a byte at a time and the
  * ST's interleave decides the step (even address +1, odd address +7).  The backward run first moves both
@@ -187,7 +187,7 @@ WORD lwds;
  * Original: STARFLT.AGO hunk 0, C:0x19552..0x19788.
  *
  *   C:19552  scrlrec   scrlrec(y1, x1, y2, x2, dy, dx, colour): slide the rectangle by (dy,dx) with one cpyrect,
- *                      then fill the vacated strips with fillrec unless colour is -1     (Ghidra: gfx_scrlrec)
+ *                      then fill the vacated strips with fillrec unless colour is -1
  *
  * This version has no lpart/rpart handling: x1 is rounded down and x2 up to
  * a multiple of 8 and cpyrect copies byte columns.  linewds is the row pitch in words, drawadr the address
@@ -262,10 +262,10 @@ WORD color;
  *
  * Original: STARFLT.AGO hunk 0, C:0x19788..0x19828.
  *
- *   C:19788  scrswap   scrflip() [dead: no caller]                                (Ghidra: gfx_scrswap)
- *   C:19792  scrfcpy   scrflip() then scrcopy() -- both pages identical            (gfx_flip_and_copy)
+ *   C:19788  scrswap   scrflip() [dead: no caller]
+ *   C:19792  scrfcpy   scrflip() then scrcopy() -- both pages identical
  *   C:197A0  scrflip   hide the mouse, save its image, Setscreen to the other page, swap scrdraw/scralt,
- *                      Vsync, restore image, redraw mouse                          (gfx_scrflip)
+ *                      Vsync, restore image, redraw mouse
  *
  * scrswap and scrfcpy reach scrflip with bsr.b, so all three are one module.  scrfcpy (name coined) is not
  * in Omega.  moufreeze() is mouhide(-1,-1,-1,-1); mousave/mourimg save and restore the cursor background.
@@ -308,7 +308,7 @@ VOID scrflip()
  *
  * Original: STARFLT.AGO hunk 0, C:0x19828..0x19882.
  *
- *   C:19828  scrcopy   hide mouse; copy 32000 bytes (800 x 40) between scrdraw and scralt; restore; redraw   (Ghidra: gfx_scrcopy)
+ *   C:19828  scrcopy   hide mouse; copy 32000 bytes (800 x 40) between scrdraw and scralt; restore; redraw
  *
  * The copy is the assembly routine at C:0x1A368 (gfx_copy_lines, Omega's memmove_src2dest); its last argument
  * is the line count 800 (40 bytes per line).
@@ -331,9 +331,9 @@ VOID scrcopy()
  *
  * Original: STARFLT.AGO hunk 0, C:0x19882..0x198EC.
  *
- *   C:19882  scrdiss   lift the mouse, dissolv() the hidden page in, redraw mouse   (Ghidra: gfx_scrdiss)
+ *   C:19882  scrdiss   lift the mouse, dissolv() the hidden page in, redraw mouse
  *   C:198B6  setshow   draw on the shown page (flag != 0) or the hidden one; swaps scrdraw/scralt when the
- *                      state changes                                               (gfx_setshow)
+ *                      state changes
  */
 VOID dissolv();
 
@@ -367,8 +367,8 @@ BYTE show;
  *
  * Original: STARFLT.AGO hunk 0, C:0x198EC..0x19920.
  *
- *   C:198EC  scrback   returns scrshow                                (Ghidra: gfx_scrback)
- *   C:198FA  setcolr   Setcolor(index, (color >> 1) & 0x777) [dead: no caller]   (gfx_setcolr)
+ *   C:198EC  scrback   returns scrshow
+ *   C:198FA  setcolr   Setcolor(index, (color >> 1) & 0x777) [dead: no caller]
  */
 BYTE scrback()
 {
@@ -387,7 +387,7 @@ WORD color;
  *
  * Original: STARFLT.AGO hunk 0, C:0x19920..0x199C2.
  *
- *   C:19920  setpal   64-byte picture palette block (16 x unused,r,g,b on 0..255) -> 16 ST palette words, Setpalette   (Ghidra: gfx_setpal)
+ *   C:19920  setpal   64-byte picture palette block (16 x unused,r,g,b on 0..255) -> 16 ST palette words, Setpalette
  *
  * Differs from Omega: the block is read through an UBYTE pointer (unsigned divu by 36, no & 0xff).
  */
@@ -411,8 +411,8 @@ UBYTE *p;
  *
  * Original: STARFLT.AGO hunk 0, C:0x199C2..0x199F8.
  *
- *   C:199C2  newpal    Vsync, setpal(pal), scrflip()  (speed unused)         (Ghidra: gfx_newpal)
- *   C:199E0  scrhigh   400 in mono, else 200                                 (gfx_scrhigh)
+ *   C:199C2  newpal    Vsync, setpal(pal), scrflip()  (speed unused)
+ *   C:199E0  scrhigh   400 in mono, else 200
  */
 VOID newpal(pal, speed)
 BYTE *pal;
@@ -433,8 +433,8 @@ WORD scrhigh()
  *
  * Original: STARFLT.AGO hunk 0, C:0x199F8..0x19A1A.
  *
- *   C:199F8  scrwide   320 in low resolution, else 640     (Ghidra: gfx_scrwide)
- *   C:19A10  pixshft   constant 3                          (gfx_pixshft)
+ *   C:199F8  scrwide   320 in low resolution, else 640
+ *   C:19A10  pixshft   constant 3
  */
 WORD scrwide()
 {
@@ -451,8 +451,8 @@ WORD pixshft()
  *
  * Original: STARFLT.AGO hunk 0, C:0x19A1A..0x19A7A.
  *
- *   C:19A1A  numplan   1 (mono), 4 (low res), 2 (medium)                           (Ghidra: gfx_numplan)
- *   C:19A38  setplan   select plane p (masked to the mode) and move drawadr to it  (gfx_setplane)
+ *   C:19A1A  numplan   1 (mono), 4 (low res), 2 (medium)
+ *   C:19A38  setplan   select plane p (masked to the mode) and move drawadr to it
  *
  * curplan is the current plane, drawadr the byte address of the draw position (see drwmove).
  */

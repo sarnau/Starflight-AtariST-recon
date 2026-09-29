@@ -16,12 +16,12 @@
  * (keyget.c also holds scalexy there); the `bsr.b` from keyget to kbd_stat shows that Starflight's kbd_stat is in the same
  * object as keyget, so they are one module here.
  *
- *   C:1830C  kbd_init    empty                                                          (Ghidra: ui_kbd_init)
- *   C:18314  kbd_term    empty                                                          (ui_kbd_term)
- *   C:1831C  kbd_stat    idle_tick, then Bconstat(CON) & 0xff                           (ui_kbd_stat)
- *   C:1833E  keyget      wait for a key; fold scan codes into the K_* values             (ui_key_get)
- *   C:184AA  shift_held  Kbshift(-1) & 3 (no caller)                                     (ui_shift_held)
- *   C:184D0  scalexy     logical coordinate -> pixels (coords.h)   (gfx_scalexy)
+ *   C:1830C  kbd_init    empty
+ *   C:18314  kbd_term    empty
+ *   C:1831C  kbd_stat    idle_tick, then Bconstat(CON) & 0xff
+ *   C:1833E  keyget      wait for a key; fold scan codes into the K_* values
+ *   C:184AA  shift_held  Kbshift(-1) & 3 (no caller)
+ *   C:184D0  scalexy     logical coordinate -> pixels (coords.h)
  *
  * keyget: ASCII as is, DEL as K_DELETE (0x10a), cursor keys as K_RIGHT/K_DOWN/K_LEFT/K_UP (0x102/0x104/0x106/0x108), F1..F10
  * as 0x110.., keypad digits (scan code above the down arrow) as the compass keys 0x100..0x109.  Aztec compiles the two
@@ -179,7 +179,7 @@ WORD *rx;
  *
  * Original: STARFLT.AGO hunk 0, C:0x18698..0x1873C (164 bytes, one function).  Omega's unscale.c.
  *
- *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded away from zero   (Ghidra: gfx_unscale)
+ *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded away from zero
  */
 VOID unscale(y, x, y2, x2, ry, rx)
 WORD y;
@@ -217,7 +217,7 @@ WORD *rx;
  * Original: STARFLT.AGO hunk 0, C:0x1873C..0x18810 (212 bytes, one function).  Omega's scalrel.c (operand order of the sums
  * differs: the scaled extent is added to the corner from the left here).
  *
- *   C:1873C  scalrel   (y,x) corner and (dy,dx) extent, both logical: pixel corner of the far side   (Ghidra: gfx_scalrel)
+ *   C:1873C  scalrel   (y,x) corner and (dy,dx) extent, both logical: pixel corner of the far side
  */
 VOID scalrel(y, x, dy, dx, ry, rx)
 WORD y;
@@ -252,9 +252,9 @@ WORD *rx;
  * (Random, Bell, chkorig); in Starflight chkorig is an empty stub (the disk check is gone), called from vidinit before the
  * stack is moved.
  *
- *   C:18810  Random    XBIOS Random() (function 0x11)                    (Ghidra: lib_xbios_random)
- *   C:18822  Bell      ring the bell through conout(7)                   (lib_bell)
- *   C:18834  chkorig   empty                                             (init_copyprot_stub)
+ *   C:18810  Random    XBIOS Random() (function 0x11)
+ *   C:18822  Bell      ring the bell through conout(7)
+ *   C:18834  chkorig   empty
  */
 VOID conout();
 
@@ -278,7 +278,7 @@ VOID chkorig()
  * Original: STARFLT.AGO hunk 0, C:0x1883C..0x18890 (84 bytes, one function).  Omega's svblvec.c.
  *
  *   C:1883C  svblvec   mvslot == -1: nothing; slot >= 0: empty that slot of the VBL queue ($456, $454 entries); other
- *                      negative: install mvfunc in the first free slot and return its index; -1 when none is free   (Ghidra: sys_svblvec)
+ *                      negative: install mvfunc in the first free slot and return its index; -1 when none is free
  *
  * The loop is a `while` with the increments in the body (Aztec compiles a `for` with the test at the bottom, so Omega's
  * `for (...; --n >= 0; vbl++, i++)` does not reproduce it).
@@ -318,8 +318,8 @@ WORD svblvec()
  *
  * Original: STARFLT.AGO hunk 0, C:0x18890..0x18946 (182 bytes, two functions).  Omega's setclip.c.
  *
- *   C:18890  setvbl    park slot and handler in mvslot/mvfunc, run svblvec() under Supexec   (Ghidra: sys_setvbl)
- *   C:188B2  setclip   logical rectangle -> pixel clip window, trimmed to the screen; an empty one is stored as zeros   (gfx_setclip)
+ *   C:18890  setvbl    park slot and handler in mvslot/mvfunc, run svblvec() under Supexec
+ *   C:188B2  setclip   logical rectangle -> pixel clip window, trimmed to the screen; an empty one is stored as zeros
  *
  * The clip window is cliptop/cliplft/clipbot/cliprgt (D:C372, D:C376, D:C374, D:C378).
  */
@@ -360,7 +360,7 @@ WORD x2;
  * Original: STARFLT.AGO hunk 0, C:0x18946..0x189FE (184 bytes, two functions).  Omega's scrrect.c (Omega's scrfull is called
  * scrnoclip in this build's stubs; the name comes from the caller list of the Ghidra project).
  *
- *   C:18946  scrfull   clip window = the whole screen                                      (Ghidra: gfx_scrfull)
+ *   C:18946  scrfull   clip window = the whole screen
  *   C:18966  scrrect   intersect the clip window with a logical rectangle (empty -> zeros) (gfx_scrrect)
  */
 VOID scrfull()

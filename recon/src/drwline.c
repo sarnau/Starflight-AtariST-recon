@@ -4,8 +4,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x170CA..0x174F2 (1064 bytes, two functions).  Same module as Omega's drwline.c
  * (MicroMagic ST toolkit): the clip-and-fill helper and the Bresenham line drawer that coalesces runs into rectangles.
  *
- *   C:170CA  clprec    trim (y1,x1,y2,x2) to the clip window, then fillrec   (Ghidra: gfx_fill_clipped)
- *   C:17136  drwline   line between two logical points                        (gfx_draw_line)
+ *   C:170CA  clprec    trim (y1,x1,y2,x2) to the clip window, then fillrec
+ *   C:17136  drwline   line between two logical points
  *
  * Findings: the source is Omega's, unchanged.  clprec's four register arguments live in d4-d7; drwline's err, xs, ys, xc
  * are d4..d7 in declaration order.

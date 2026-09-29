@@ -4,8 +4,8 @@
  * Original: O01.OVL (unit O1, hunk 4), 0x0000..0x0212.  Strings live in the data hunk (module compiled with +Q).
  *
  *   O1:0000  ovl1_load_trigger        empty function main calls to force-load the overlay (O1 unit start)
- *   O1:0008  scan_planet_mass_sci     planet mass as byte mantissa + byte exponent    (Ghidra: scan_planet_mass_sci)
- *   O1:007E  scan_print_composition   ATMOSPHERE/HYDROSPHERE/LITHOSPHERE lines        (scan_print_composition)
+ *   O1:0008  scan_planet_mass_sci     planet mass as byte mantissa + byte exponent
+ *   O1:007E  scan_print_composition   ATMOSPHERE/HYDROSPHERE/LITHOSPHERE lines
  *   O1:0188  scan_get_reading_valid   the "reading valid" flag D:9DEA
  *   O1:0196  scan_set_reading_valid
  *   O1:01A4  scan_split_pow10         reduce *val to its leading digit, count the dropped digits

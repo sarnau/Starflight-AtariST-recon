@@ -2,19 +2,19 @@
  * gamecore.c - small game-state helpers at the very start of the game code: state block accessors, ship mass and
  * acceleration, the top-level state number, the ENCNTRS.DAT loader.
  *
- * Original: STARFLT.AGO hunk 0, C:0x00AE..0x029C.  Ghidra names in brackets.
+ * Original: STARFLT.AGO hunk 0, C:0x00AE..0x029C.
  *
  *   C:000AE  debt_get      read the long at GS+0x1A56
  *   C:000C0  debt_clear    clear the long at GS+0x1A56
- *   C:000D4  panelfill      fill the fixed panel rectangle with a colour    (gfx_fill_fixed_panel)
+ *   C:000D4  panelfill      fill the fixed panel rectangle with a colour
  *   C:000F8  hidecoords     set the "hide galaxy coordinates" flag
- *   C:00106  galcoords      print the galaxy position "%3d  %3d" (random digits when hidden)  (hyper_print_galaxy_coords)
- *   C:00180  shipmass       ship mass from the equipment                    (ship_calc_mass)
- *   C:001E2  shipaccel      500 * engine class / mass                       (ship_calc_acceleration)
- *   C:00204  setstate       remember the top-level state number             (game_set_state)
- *   C:00212  isplanet       state is GM_SURFACE or GM_SURFACE_RETURN        (game_state_is_planet)
- *   C:00232  encread        file callback: the first 0xCC bytes of ENCNTRS.DAT   (enc_read_encntrs_cb)
- *   C:00266  encload        open ENCNTRS.DAT                                (enc_load_encntrs_dat)
+ *   C:00106  galcoords      print the galaxy position "%3d  %3d" (random digits when hidden)
+ *   C:00180  shipmass       ship mass from the equipment
+ *   C:001E2  shipaccel      500 * engine class / mass
+ *   C:00204  setstate       remember the top-level state number
+ *   C:00212  isplanet       state is GM_SURFACE or GM_SURFACE_RETURN
+ *   C:00232  encread        file callback: the first 0xCC bytes of ENCNTRS.DAT
+ *   C:00266  encload        open ENCNTRS.DAT
  *
  * shipaccel -> shipmass is a bsr.b (same file).  The two "%3d  %3d" strings of galcoords are not merged by the compiler.
  */

@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x1AA16..0x1AD0E.  Omega's fsdrive.c has the last two (fs_set_path, fs_full_path) verbatim;
  * Omega keeps fs_current_path in fsvalid.c (here it is dead code: nobody calls it).  fs_sep (D:37F4, initialised '\\') lives in fileio.
  *
- *   C:1AA16  fs_current_path     "X:\dir" of the current drive into dest        (Ghidra: file_getcwd, dead)
+ *   C:1AA16  fs_current_path     "X:\dir" of the current drive into dest        (dead)
  *   C:1AAD2  fs_set_path    Dsetdrv/Dsetpath; 1 ok, 0 no such drive, -1    (file_setpath, dead)
  *   C:1AB64  fs_full_path    absolute path from a relative one, "." ".."    (file_makeabs, dead)
  */

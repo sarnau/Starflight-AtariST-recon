@@ -5,12 +5,12 @@
  * Original: STARFLT.AGO hunk 0, C:0xC4EE..0xC5B0 (194 bytes).  The `bsr.b' calls of the greetings to comm_alien_break_off prove one file.
  * The message strings are global `char *' variables initialised in the data hunk (pointer followed by its text).
  *
- *   C:0C4EE  comm_alien_break_off                say msg, end the talk (CS_DONE), attitude +100: a hostile break-off(Ghidra: comm_alien_break_off)
- *   C:0C52A  comm_elowan_msg_thrynn_aboard Elowan: Thrynn aboard (crew race bit 2)                    (comm_elowan_msg_thrynn_aboard)
- *   C:0C542  comm_elowan_msg_thrynn_ally   Elowan: player allied with Thrynn (bit 7 of D:B3C0)         (comm_elowan_msg_thrynn_ally)
- *   C:0C55E  comm_msg_no_human_aboard      no human aboard (crew race bit 0 clear)                     (comm_msg_no_human_aboard)
- *   C:0C578  comm_thrynn_msg_elowan_aboard Thrynn: Elowan aboard (bit 3)                               (comm_thrynn_msg_elowan_aboard)
- *   C:0C592  comm_thrynn_msg_elowan_ally   Thrynn: player allied with Elowan (bit 7 of D:B3C1)         (comm_thrynn_msg_elowan_ally)
+ *   C:0C4EE  comm_alien_break_off                say msg, end the talk (CS_DONE), attitude +100: a hostile break-off
+ *   C:0C52A  comm_elowan_msg_thrynn_aboard Elowan: Thrynn aboard (crew race bit 2)
+ *   C:0C542  comm_elowan_msg_thrynn_ally   Elowan: player allied with Thrynn (bit 7 of D:B3C0)
+ *   C:0C55E  comm_msg_no_human_aboard      no human aboard (crew race bit 0 clear)
+ *   C:0C578  comm_thrynn_msg_elowan_aboard Thrynn: Elowan aboard (bit 3)
+ *   C:0C592  comm_thrynn_msg_elowan_ally   Thrynn: player allied with Elowan (bit 7 of D:B3C1)
  */
 #include "sf.h"
 #include "comm.h"

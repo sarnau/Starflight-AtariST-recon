@@ -3,10 +3,9 @@
  *
  * Original: O01.OVL hunk 3, O1:0xDC94..0xDD56 (194 bytes, three functions, inline strings).
  *
- *   O1:0DC94  acresready  is the block allocated (flag D:5946)                           (Ghidra: planet_acres_ready)
+ *   O1:0DC94  acresready  is the block allocated (flag D:5946)
  *   O1:0DCA2  acresinit   InitAcres: reset the view, set contour_h / contour_w (a quarter of a view cell), allocate 0x2418 bytes
- *                                                                                        (planet_acres_init)
- *   O1:0DD32  acresfini   Finiacres: free the block                                       (planet_acres_fini)
+ *   O1:0DD32  acresfini   Finiacres: free the block
  */
 #include "sf.h"
 #include "sys.h"

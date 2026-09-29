@@ -4,7 +4,7 @@
  * Original: O02.OVL (hunk 5) code offsets 0xA2EC..0xA688 (924 bytes, 2 functions).  No strings.
  * The view window is 37 rows x 25 columns around the TV (tvr, tvc).  Its four corners lie in up to four object-database boxes.
  *
- *   O2:0A2EC  planet_calc_neighbour_acres  ENTRY: box numbers of the corners D:A166 / A168 / A16A / A16C, their valid
+ *   O2:0A2EC  planet_calc_neighbour_boxes  ENTRY: box numbers of the corners D:A166 / A168 / A16A / A16C, their valid
  *                                          flags D:A16E / A170 / A172 (1 or -1) and the current box D:A15C
  *   O2:0A3BC  tv_flash_item_markers     every 40 calls to the check_abort test: draw the markers of the type 2 (items) and
  *                                          type 1 kind 6 objects of those boxes (two alternating icons)
@@ -19,7 +19,7 @@
 VOID tv_toggle_marker_color(), tv_draw_object_marker();
 WORD tv_next_marker_icon();
 
-VOID planet_calc_neighbour_acres()
+VOID planet_calc_neighbour_boxes()
 {
 	register WORD r0, c0, r1, c1;
 

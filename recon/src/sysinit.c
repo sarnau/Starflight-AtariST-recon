@@ -17,8 +17,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x11582..0x115E6 (100 bytes, two functions).  In Omega these two live at the end of
  * savechg.c (with the selector helpers); Starflight's toolkit has no selector, so the module is just the pair.
  *
- *   C:11582  sysinit  start every subsystem              (Ghidra: init_sysinit)
- *   C:115C6  systerm  shut them down in reverse order    (Ghidra: init_systerm)
+ *   C:11582  sysinit  start every subsystem
+ *   C:115C6  systerm  shut them down in reverse order
  *
  * sysinit(argc, argv): vidinit(argc,argv) [C:18BE8], sndinit(argc,argv) [C:12642], mouinit(argc,argv) [C:17F0E],
  * timinit, kbd_init, rndinit, txtcolr(-1).  Both sndinit and mouinit take the same (argc, argv) pair as vidinit.
@@ -55,11 +55,11 @@ VOID systerm()
  * Original: STARFLT.AGO hunk 0, C:0x115E6..0x116E0 (250 bytes, five functions).  The same module exists in Omega
  * (kbwait.c there); the ST toolkit is MicroMagic's, shared by both games.
  *
- *   C:115E6  kbchk     is a key, a click or the joystick waiting        (Ghidra: ui_input_pending)
- *   C:1160E  abtwait   throw away every pending key and click           (ui_flush_input)
- *   C:11642  kbwait    clear, wait for a stroke while idling, clear     (ui_wait_key)
- *   C:1165A  kbtime    wait n*7 ticks or for a stroke                   (ui_wait_ticks_or_key)
- *   C:116A8  ticwait   wait n*7 ticks, then clear                       (ui_wait_ticks)
+ *   C:115E6  kbchk     is a key, a click or the joystick waiting
+ *   C:1160E  abtwait   throw away every pending key and click
+ *   C:11642  kbwait    clear, wait for a stroke while idling, clear
+ *   C:1165A  kbtime    wait n*7 ticks or for a stroke
+ *   C:116A8  ticwait   wait n*7 ticks, then clear
  */
 BYTE mouchk(), joychk();
 
@@ -118,13 +118,13 @@ WORD n;
  *
  * Original: STARFLT.AGO hunk 0, C:0x116E0..0x11878.  Same module as Omega's rand.c (MicroMagic ST toolkit).
  *
- *   C:116E0  bonk      refusal tone                                    (Ghidra: ui_beep)
- *   C:11748  dirto     eight-way heading from (y,x) to (ty,tx)         (lib_direction8)
- *   C:117C2  rndinit   seed from XBIOS Random()                        (lib_rndinit)
+ *   C:116E0  bonk      refusal tone
+ *   C:11748  dirto     eight-way heading from (y,x) to (ty,tx)
+ *   C:117C2  rndinit   seed from XBIOS Random()
  *   C:117D2  rndterm   empty
- *   C:117DA  rand      0..n-1                                          (lib_rand)
- *   C:11836  clrscrn   fill the screen with one colour                 (gfx_clear_screen)
- *   C:1185E  txtfgbg   text colour from foreground/background          (txt_fgbg)
+ *   C:117DA  rand      0..n-1
+ *   C:11836  clrscrn   fill the screen with one colour
+ *   C:1185E  txtfgbg   text colour from foreground/background
  */
 LONG Random();
 
@@ -210,15 +210,15 @@ WORD fg, bg;
  * ONE module: prntat's call to txtprnt is a bsr.b (the assembler shortens jsr to a same-module target within 127 bytes;
  * Error's and fmtclr's calls to the more distant txtcolr/txtpos/txtprnt stay jsr).
  *
- *   C:11878  txtcolr   text colour: -1 normal, -2 inverse, -3 half-tone, else literal   (Ghidra: txt_colr)
- *   C:118CC  txtpos    set the text pen from a logical position                         (txt_pos)
- *   C:118EC  fmtrow    %Nv: move the pen to logical row N                               (txt_fmt_row)
- *   C:1190C  fmtcol    %Nk: move the pen to logical column N                           (txt_fmt_col)
- *   C:1192C  fmtclr    %Na: set colour N                                                (txt_fmt_clr)
- *   C:1193E  txtputc   character sink: drwchar at the pen, advance the pen              (txt_putc)
- *   C:1196E  txtprnt   doprnt to the screen with the parse table "vka" and the three handlers   (txt_prnt)
- *   C:1199E  prntat    printf at logical (y,x) in a colour, via txtprnt("%r", fmt, &args)       (txt_print_at)
- *   C:119D0  Error     the error strip: print, beep, wait for a key; 'q' quits                  (lib_error)
+ *   C:11878  txtcolr   text colour: -1 normal, -2 inverse, -3 half-tone, else literal
+ *   C:118CC  txtpos    set the text pen from a logical position
+ *   C:118EC  fmtrow    %Nv: move the pen to logical row N
+ *   C:1190C  fmtcol    %Nk: move the pen to logical column N
+ *   C:1192C  fmtclr    %Na: set colour N
+ *   C:1193E  txtputc   character sink: drwchar at the pen, advance the pen
+ *   C:1196E  txtprnt   doprnt to the screen with the parse table "vka" and the three handlers
+ *   C:1199E  prntat    printf at logical (y,x) in a colour, via txtprnt("%r", fmt, &args)
+ *   C:119D0  Error     the error strip: print, beep, wait for a key; 'q' quits
  *
  * "vka" is the doprnt parse table: the letters v, k and a select the entries of the handler list pushed after it.
  * The globals txtclr, txtx, txty (words) are defined in sysinit.c's data, txtgray (byte) elsewhere

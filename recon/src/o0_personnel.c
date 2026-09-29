@@ -5,7 +5,7 @@
  *
  *   O0:29F6  personnel_screen   browse the crew records (25 max) with the Next / Previous areas; buttons Add (name, race),
  *                               Train (a skill Once / Fully for 300 Mu per session), Delete, Exit; logs the change of the
- *                               balance as a Personnel transaction (TRT_PERSONNEL); returns 8 after Exit       (Ghidra: personnel_screen)
+ *                               balance as a Personnel transaction (TRT_PERSONNEL); returns 8 after Exit
  *
  * The dialog items (port.h): main dialog PSI_* (Add, Train, Delete, Exit, the Next / Previous areas, the image button to
  * leave), race dialog PSR_*, training dialog PTR_* (skill group, the five skills, Done, leave, Once, Fully, Next / Previous).

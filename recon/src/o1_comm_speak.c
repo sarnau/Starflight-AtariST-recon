@@ -5,8 +5,8 @@
  *
  *   O1:97BE  cm_expand  copy a phrase text to the message strip, replacing the escape characters "*&%+/()"
  *                       (player / ship / alien names ...), garbling words with alien babble when the
- *                       translator is missing                                         (comm_expand_phrase)
- *   O1:9B6E  cm_speak   print the chosen alternative, step to the next one, act on the phrase effect  (comm_speak)
+ *                       translator is missing
+ *   O1:9B6E  cm_speak   print the chosen alternative, step to the next one, act on the phrase effect
  */
 #include "sf.h"
 #include "comm.h"

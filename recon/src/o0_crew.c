@@ -5,10 +5,10 @@
  * Six posts (Captain, Science Officer, Navigator, Engineer, Communications, Doctor), each holding the byte offset of a crew
  * record (GS+0x248, -1 = vacant).  The record panel (o0_pers_panel / o0_pers_record, the short layout) shows the chosen crew member.
  *
- *   O0:30A8  crew_show_assignments  the names of the six post holders                       (Ghidra: crew_show_assignments)
- *   O0:3124  crew_select_position   radio callback: show the crew member of the selected post   (crew_select_position)
- *   O0:317C  crew_assign_selected   Assign button: the record on display takes the selected post   (crew_assign_selected)
- *   O0:31D4  crew_assignment_screen  the dialog; returns 8 after Quit (or when nobody is on file)  (crew_assignment_screen)
+ *   O0:30A8  crew_show_assignments  the names of the six post holders
+ *   O0:3124  crew_select_position   radio callback: show the crew member of the selected post
+ *   O0:317C  crew_assign_selected   Assign button: the record on display takes the selected post
+ *   O0:31D4  crew_assignment_screen  the dialog; returns 8 after Quit (or when nobody is on file)
  */
 #include "sf.h"
 #include "dlgitem.h"

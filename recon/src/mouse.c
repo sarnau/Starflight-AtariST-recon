@@ -13,9 +13,9 @@
  * Original: STARFLT.AGO hunk 0, C:0x178C6..0x17CA2 (988 bytes, three functions).  Same module as Omega's mouplot.c
  * (MicroMagic ST toolkit).
  *
- *   C:178C6  moudsp    copy a saved block back to the screen (cursor background or caller's buffer)  (Ghidra: ui_mouse_dsp)
- *   C:17976  mourest   drop the cursor nesting count; lift the cursor at zero                        (ui_mouse_rest)
- *   C:17998  mouplot   draw the cursor at (y,x), saving the background                               (ui_mouse_plot)
+ *   C:178C6  moudsp    copy a saved block back to the screen (cursor background or caller's buffer)
+ *   C:17976  mourest   drop the cursor nesting count; lift the cursor at zero
+ *   C:17998  mouplot   draw the cursor at (y,x), saving the background
  *
  * gmouse is the 516-byte cursor definition (hotspot bytes, pad, 128 words of mask from [4], 128 words of image from [260]).
  * scrdraw/scralt are the two screen pages (D:D048 / D:D04C), typed as byte pointers: with `LONG base` the address sum compiles
@@ -166,7 +166,7 @@ BYTE front;
  * `movem.l d2-d3/a4,-(sp)` / `_geta4` and `movem.l (sp)+,d2-d3/a4` routines (hunk 0 0x1C1D4 and 0x1C1E2, the "interrupt
  * handler" recipe of the Manx manual).
  *
- *   C:17CA2  mousvec   packet = buttons, dx, dy: move the pointer (0..639 x 0..399), record press/release positions   (Ghidra: ui_mouse_vec)
+ *   C:17CA2  mousvec   packet = buttons, dx, dy: move the pointer (0..639 x 0..399), record press/release positions
  *
  * Button bit 1 is the left, bit 0 the right button.  In this build a press clears gmleft/gmlup (Omega sets its gmldown) and a
  * release sets gmlup and, if a double click is pending (gmldbl), records the double-click position.
@@ -229,10 +229,10 @@ BYTE *p;
  * Original: STARFLT.AGO hunk 0, C:0x17DD0..0x17E88 (184 bytes, four functions).  Omega's mouvbl.c has the same handler with
  * mouupd() written inline; here it is a function of its own.  Handler glue as in mousvec (a4enter/a4leave).
  *
- *   C:17DD0  mouupd    redraw the cursor if the pointer moved                         (Ghidra: ui_mouse_vbl_update)
- *   C:17E26  mouvbl    VBL handler: update cursor, set vblidle, run the idle hook     (ui_mouse_vbl)
- *   C:17E54  mouscrx   pointer x (0..639) to screen x: halved in low resolution        (ui_mouse_scr_x)
- *   C:17E6E  mouscry   pointer y (0..399) to screen y: halved unless mono             (ui_mouse_scr_y)
+ *   C:17DD0  mouupd    redraw the cursor if the pointer moved
+ *   C:17E26  mouvbl    VBL handler: update cursor, set vblidle, run the idle hook
+ *   C:17E54  mouscrx   pointer x (0..639) to screen x: halved in low resolution
+ *   C:17E6E  mouscry   pointer y (0..399) to screen y: halved unless mono
  *
  * idletim(shz200()) is the music sequencer tick (see sysinit.c / snd.c): the idle hook pointer is called with the 200 Hz counter.
  */
@@ -287,8 +287,8 @@ WORD y;
  *
  * Original: STARFLT.AGO hunk 0, C:0x17E88..0x17F20 (152 bytes, two functions).  Omega's mouinit.c.
  *
- *   C:17E88  mouinst   pointer to (32,32), button flags -1, default cursor, hook the IKBD vector and a VBL slot   (Ghidra: ui_mouse_inst)
- *   C:17F0E  mouinit   mouinst once                                                                               (ui_mouse_init)
+ *   C:17E88  mouinst   pointer to (32,32), button flags -1, default cursor, hook the IKBD vector and a VBL slot
+ *   C:17F0E  mouinit   mouinst once
  *
  * The vector installed in the keyboard vector table is not mousvec itself but the assembler entry at C:0x1A392 (`mousint`
  * here; it hands the packet pointer in a0 to mousvec on the stack), referenced with `lea d(pc)`.  gmouok is the flag mouexit()
@@ -330,8 +330,8 @@ VOID mouinit()
  *
  * Original: STARFLT.AGO hunk 0, C:0x17F20..0x17FD6 (182 bytes, two functions).  Omega's mouhide.c.
  *
- *   C:17F20  mouexit   restore the IKBD vector, lift the cursor, free the VBL slot     (Ghidra: ui_mouse_exit)
- *   C:17F4A  mouhide   lift the cursor only if it overlaps the rectangle (pixels)       (ui_mouse_hide_rect)
+ *   C:17F20  mouexit   restore the IKBD vector, lift the cursor, free the VBL slot
+ *   C:17F4A  mouhide   lift the cursor only if it overlaps the rectangle (pixels)
  *
  * Differences from Omega: mouexit tests gmouok around its body instead of returning early, and mouhide's tail is a loop
  * (`while (gmhide > 0) { mourest(); gmhide--; }`); mx lives in an address register.  Neither function uses `return`: the
@@ -376,8 +376,8 @@ register WORD x2;
  *
  * Original: STARFLT.AGO hunk 0, C:0x17FD6..0x18060 (138 bytes, two functions).  Omega's moudraw.c.
  *
- *   C:17FD6  moudraw   undo one hide level; draw the cursor when the count reaches zero   (Ghidra: ui_mouse_draw)
- *   C:18020  mousave   save the cursor background (256 bytes) into a caller buffer and lift the cursor   (ui_mouse_save)
+ *   C:17FD6  moudraw   undo one hide level; draw the cursor when the count reaches zero
+ *   C:18020  mousave   save the cursor background (256 bytes) into a caller buffer and lift the cursor
  *
  * moudraw has an unused local (its frame is 2 bytes) and, on the last hide level, calls mouupd() (mouse.c) rather than
  * drawing directly.
@@ -413,7 +413,7 @@ WORD *mp;
  *
  * Original: STARFLT.AGO hunk 0, C:0x18060..0x1808A (42 bytes, one function).  Omega's mourimg.c.
  *
- *   C:18060  mourimg   put a caller's buffer (or the saved gmimage) back on the screen when the cursor is drawn   (Ghidra: ui_mouse_restore_img)
+ *   C:18060  mourimg   put a caller's buffer (or the saved gmimage) back on the screen when the cursor is drawn
  */
 VOID moudsp();
 
@@ -430,7 +430,7 @@ WORD *mp;
  * Original: STARFLT.AGO hunk 0, C:0x1808A..0x18154 (202 bytes, one function).  Omega's mouschk.c, with the polarity of the
  * button flags inverted (Omega's gmldown/gmrdown are gmlup/gmrup here: 0 while the button is held).
  *
- *   C:1808A  mouschk   mask 1 = left, 2 = right: take a pending press, return 1/2 and its position, else the current position and 0   (Ghidra: ui_mouse_schk)
+ *   C:1808A  mouschk   mask 1 = left, 2 = right: take a pending press, return 1/2 and its position, else the current position and 0
  */
 WORD mouschk(mask, yp, xp)
 BYTE mask;
@@ -471,8 +471,8 @@ WORD *xp;
  *
  * Original: STARFLT.AGO hunk 0, C:0x18154..0x181F6 (162 bytes, two functions).  Omega's mouclik.c.
  *
- *   C:18154  mouclik   position; with a double-click record pending, overwrite it by the release position and consume it   (Ghidra: ui_mouse_clip_click)
- *   C:181D0  moupos    current pointer position through the resolution scalers                                              (ui_mouse_get_pos)
+ *   C:18154  mouclik   position; with a double-click record pending, overwrite it by the release position and consume it
+ *   C:181D0  moupos    current pointer position through the resolution scalers
  */
 BYTE mouclik(yp, xp)
 WORD *yp;
@@ -509,8 +509,8 @@ WORD *xp;
  *
  * Original: STARFLT.AGO hunk 0, C:0x181F6..0x182EE (248 bytes, two functions).  Omega's mouse.c.
  *
- *   C:181F6  mouflag   is a click flag still unconsumed                                     (Ghidra: ui_mouse_has_click)
- *   C:18212  moudef    install a 516-byte cursor shape; NULL selects a built-in one by resolution   (ui_mouse_def)
+ *   C:181F6  mouflag   is a click flag still unconsumed
+ *   C:18212  moudef    install a 516-byte cursor shape; NULL selects a built-in one by resolution
  *
  * A caller's shape is copied to a frame buffer, its first sixteen image words inverted, and compared with the shape already
  * installed; an identical shape is left alone.  msarrow/mshand are the two built-in cursors (data at D:2B54 / D:2D58).

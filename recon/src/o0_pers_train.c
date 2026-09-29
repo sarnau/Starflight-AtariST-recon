@@ -6,13 +6,13 @@
  * skilldone[0] (D:9DDC) is the selected skill (its item PTR_SKILL1..PTR_SKILL5, the var of the radio group PTR_SKILLS),
  * skilldone[PTR_SKILL1..PTR_SKILL5] tell whether that skill can still be trained (0 = yes).
  *
- *   O0:25A4  pers_clear_buttons        fill the record / status area                          (Ghidra: personnel_clear_panel)
+ *   O0:25A4  pers_clear_buttons        fill the record / status area
  *   O0:25C8  pers_update_train_buttons  disable the skills that cannot be trained, select one that can, enable Once /
- *                                    Fully when the account allows 300 Mu                    (personnel_update_train_buttons)
- *   O0:26A4  pers_train_once         one session                                            (personnel_train_once)
- *   O0:27F8  pers_train_fully        as many sessions as needed and affordable              (personnel_train_fully)
- *   O0:295C  pers_next_train         Next record button of the training dialog             (personnel_next_record_train)
- *   O0:29AC  pers_prev_train         Previous record button of the training dialog          (personnel_prev_record_train)
+ *                                    Fully when the account allows 300 Mu
+ *   O0:26A4  pers_train_once         one session
+ *   O0:27F8  pers_train_fully        as many sessions as needed and affordable
+ *   O0:295C  pers_next_train         Next record button of the training dialog
+ *   O0:29AC  pers_prev_train         Previous record button of the training dialog
  */
 #include "sf.h"
 #include "dlgitem.h"

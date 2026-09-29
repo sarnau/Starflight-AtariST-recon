@@ -3,10 +3,9 @@
  *
  * Original: O01.OVL hunk 3, O1:0x101E6..0x1041E (568 bytes, three functions).
  *
- *   O1:101E6  enc2scr    convert an arena position (x, y) to a screen position in place      (Ghidra: enc_world_to_screen)
- *   O1:1023A  inview     is the arena point (x, y) on the screen after the zoom               (enc_in_view)
+ *   O1:101E6  enc2scr    convert an arena position (x, y) to a screen position in place
+ *   O1:1023A  inview     is the arena point (x, y) on the screen after the zoom
  *   O1:102A4  calczoom   choose the zoom 1, 2 or 4 so that every ship stays in view; true if the nearest one does not fit
- *                                                                                              (enc_calc_zoom)
  */
 #include "sf.h"
 #include "enc.h"

@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x1316C..0x133A2 (566 bytes, one function + two strings).  Same module as Omega's
  * tlbread.c (MicroMagic ST toolkit).
  *
- *   C:1316C  Tlbread   fileproc callback: 10-byte header 'TLBR', n+1 long offsets, body      (Ghidra: tlb_read_cb)
+ *   C:1316C  Tlbread   fileproc callback: 10-byte header 'TLBR', n+1 long offsets, body
  *
  * Its only reference is the pea inside TLoad (C:133A2), which passes it to fileproc.  A negative count marks a Huffman-packed
  * library (Thuffrd, dead); otherwise the body goes into group memory behind a table of n+1 words (reserved first with

@@ -4,15 +4,13 @@
  * Original: STARFLT.AGO hunk 0, C:0x136BE..0x13994 (726 bytes, two functions).  Same module as Omega's tplane.c
  * (MicroMagic ST toolkit).
  *
- *   C:136BE  Tplane   draw an uncompressed tile a bitplane at a time, mouse hidden      (Ghidra: tlb_plane_blit)
- *   C:1387E  Trle     draw a run-length-compressed tile, clipped                        (tlb_rle_blit)
+ *   C:136BE  Tplane   draw an uncompressed tile a bitplane at a time, mouse hidden
+ *   C:1387E  Trle     draw a run-length-compressed tile, clipped
  *
  * Each has one caller, the tile renderer Trender (C:13994).  Tplane: modes 0 (copy) and 2 (mask, first plane is the
  * mask) use the word blitters only when the width is even; an odd width falls through (missing break) to the byte
  * blitters bltbcpy/bltbmsk that modes 1 and 3 use outright.  Trle unrle()s each visible row, splits it into 40-byte
  * planes with toplane() and copies each plane's visible part with bltbcpy.
- * External names (Omega/Ghidra): scrback=getshow, pixshft=plane_max, mouhide=ui_mouse_hide_rect, setplan=gfx_setplane,
- * drwmove=gfx_setdraw, blt_copy=gfx_blt_copy, blt_mask=gfx_blt_mask, moudraw=mouse_show.
  */
 #include "sf.h"
 #include "gfx.h"

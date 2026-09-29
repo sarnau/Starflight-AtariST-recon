@@ -5,20 +5,20 @@
  * the tail of txtrule.c (lmin, lmax, lalloc, grpsetup) prepended to tlib.c; Starflight's group table has 16 groups
  * (Omega: 30), 14-byte file names, and the BYTE tables below.
  *
- *   C:147AA  lmin      smaller of two longs (register params)                 (Ghidra: lib_lmin)
- *   C:147CC  lmax      larger of two longs                                    (lib_lmax)
- *   C:147EE  lalloc    allocate a long size in chunks of 32766 bytes          (mem_lalloc)
- *   C:14848  grpsetup  set up group memory: `pages' K, clamped between what is free and 400000  (mem_grp_setup)
- *   C:14902  grpclear  grpdrop(0)                                              (mem_grp_clear)
- *   C:14912  grpresrv  reserve a group slot for a file; true if it is already loaded   (mem_grp_reserve)
- *   C:14AC4  group_add_to_group_memory(buf, n)  append n bytes to the group being loaded   (mem_grp_append)
- *   C:14B36  grpskip   advance the fill pointer by n, compacting once if full   (mem_grp_skip)
- *   C:14BA2  group_decr_slot_count  give back the reservation                  (mem_grp_decr_count)
- *   C:14BAE  grpfree   mark a group unloaded                                   (mem_grp_free)
- *   C:14BC4  grpdrop   free the groups loaded from a file (0 = all)             (mem_grp_drop)
- *   C:14C3E  grpappf   fileproc callback: read a file into group memory in 512-byte blocks   (mem_grp_read_cb)
- *   C:14CA4  grpload   reserve and read a whole file into a group              (mem_grp_load)
- *   C:14CD8  group_get_ptr  base address of a loaded group                     (mem_grp_ptr)
+ *   C:147AA  lmin      smaller of two longs (register params)
+ *   C:147CC  lmax      larger of two longs
+ *   C:147EE  lalloc    allocate a long size in chunks of 32766 bytes
+ *   C:14848  grpsetup  set up group memory: `pages' K, clamped between what is free and 400000
+ *   C:14902  grpclear  grpdrop(0)
+ *   C:14912  grpresrv  reserve a group slot for a file; true if it is already loaded
+ *   C:14AC4  group_add_to_group_memory(buf, n)  append n bytes to the group being loaded
+ *   C:14B36  grpskip   advance the fill pointer by n, compacting once if full
+ *   C:14BA2  group_decr_slot_count  give back the reservation
+ *   C:14BAE  grpfree   mark a group unloaded
+ *   C:14BC4  grpdrop   free the groups loaded from a file (0 = all)
+ *   C:14C3E  grpappf   fileproc callback: read a file into group memory in 512-byte blocks
+ *   C:14CA4  grpload   reserve and read a whole file into a group
+ *   C:14CD8  group_get_ptr  base address of a loaded group
  *
  * Data (defined here in Omega; addresses in Starflight's data hunk as D:xxxx = a4 offset - 0x1FFE):
  *   grpaddr D:95B2 LONG[17] fill pointer per slot, grpname D:95F6 BYTE[16][14], grpslot D:96D6 BYTE[16] group -> slot,

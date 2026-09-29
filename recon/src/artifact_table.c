@@ -3,13 +3,13 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x705A..0x72AE (596 bytes, five functions).  Starflight game code.
  *
- *   C:0705A  artifact_table_add          append a record to the first free slot (table gamestate+0x2a2..0x55a)   (Ghidra: artifact_table_add)
- *   C:070C2  artifact_table_rewind       iterator = start of the table                                        (artifact_table_rewind)
+ *   C:0705A  artifact_table_add          append a record to the first free slot (table gamestate+0x2a2..0x55a)
+ *   C:070C2  artifact_table_rewind       iterator = start of the table
  *   C:070D2  artifact_table_find         find the next record of (star, orbit, acre), output its type, kind and place;
- *                                        returns its galaxy y (0 at the end of the table)                     (artifact_table_find)
+ *                                        returns its galaxy y (0 at the end of the table)
  *   C:071A0  artifact_table_remove       delete the next record of (star, orbit) with that type by shifting the rest up
- *                                        (OBJ_MESSAGE also matches OBJ_SPECIAL)                               (artifact_table_remove)
- *   C:07232  artifact_table_find_simple  like find, matching (star, orbit, type), output the kind              (artifact_table_find_simple)
+ *                                        (OBJ_MESSAGE also matches OBJ_SPECIAL)
+ *   C:07232  artifact_table_find_simple  like find, matching (star, orbit, type), output the kind
  *
  * The iterator artifact_iter (D:92CC) is shared: find/find_simple leave it on the record after the match.
  */

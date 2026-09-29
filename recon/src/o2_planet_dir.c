@@ -5,7 +5,7 @@
  * the weather code (the boundaries are not provable from the bytes).
  *
  *   O2:23EC  planet_dir_vector   ENTRY: (x1, y1, x2, y2, &dx, &dy): the sign vector (-1, 0, 1 on each axis) from cell 1 to
- *                                cell 2; both -1 when the cells are equal                     (Ghidra: planet_dir_vector)
+ *                                cell 2; both -1 when the cells are equal
  */
 #include "sf.h"
 

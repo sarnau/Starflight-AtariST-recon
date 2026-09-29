@@ -5,14 +5,14 @@
  * additionally has two empty functions pathinit/pathdone that Starflight's does not).  Paths carry a drive letter, so ':' ends
  * the directory part together with '/' and '\\'; haspath() treats a leading '.' as a path of its own.
  *
- *   C:1AD0E  getdir       directory part of path              (Ghidra: file_getdir, dead)
+ *   C:1AD0E  getdir       directory part of path              (dead)
  *   C:1AD52  getname      base name without extension         (file_getname, dead)
  *   C:1AD82  getext       extension                           (file_getext, dead)
- *   C:1ADBE  getfilename  base name                           (file_getfilename)
+ *   C:1ADBE  getfilename  base name
  *   C:1ADDC  makepath     dir + separator + name + "." + ext  (file_makepath, dead; the "." lives after the function)
  *   C:1AE2E  forcedir     put dir in front of a bare name     (file_forcedir, dead)
- *   C:1AE82  basename     pointer after the last : / or \     (file_basename)
- *   C:1AED6  haspath      does the name carry a path          (file_haspath)
+ *   C:1AE82  basename     pointer after the last : / or \
+ *   C:1AED6  haspath      does the name carry a path
  */
 #include "sf.h"
 #include "sys.h"

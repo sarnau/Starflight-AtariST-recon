@@ -22,11 +22,11 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x72AE..0x7366 (184 bytes, six functions).  Starflight game code.
  *
- *   C:072AE  tv_get_pos      (&y, &x) = D:BEA2, D:BEA4                                             (Ghidra: tv_get_pos)
- *   C:072C6  ship_get_map_pos     (&y, &x) = D:BEA6, D:BEA8: the ship's position                           (ship_get_map_pos)
- *   C:072DE  ship_set_map_pos     (y, x)                                                                (ship_set_map_pos)
+ *   C:072AE  tv_get_pos      (&y, &x) = D:BEA2, D:BEA4
+ *   C:072C6  ship_get_map_pos     (&y, &x) = D:BEA6, D:BEA8: the ship's position
+ *   C:072DE  ship_set_map_pos     (y, x)
  *   C:072F2  tv_set_pos      (y, x) clamped to 0..1151 (the map is 1152 units); y is then moved by one
- *                            depending on whether the ship's y is 1152                                 (tv_set_pos)
+ *                            depending on whether the ship's y is 1152
  *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 800 - 4 * galaxy x)
  */
 
@@ -79,9 +79,9 @@ WORD sys_get_flare_date()
  * Original: STARFLT.AGO hunk 0, C:0x7366..0x7534 (462 bytes, two functions, inline strings).  Starflight game code.
  *
  *   C:07366  sys_flare_flash            flash the main view through the colour sequence 0 3 2 3 4 1 3 4 1, three rounds,
- *                                       5 ticks per colour, then restore the draw page                       (Ghidra: sys_flare_flash)
+ *                                       5 ticks per colour, then restore the draw page
  *   C:07430  sys_star_flare_kills_ship  flash, message "Star System %d %d Flared on Stardate ..." and "The ISS %s and Crew
- *                                       were incinerated.", game over reason 1                               (sys_star_flare_kills_ship)
+ *                                       were incinerated.", game over reason 1
  */
 VOID sys_flare_flash()
 {
@@ -147,16 +147,16 @@ VOID sys_star_flare_kills_ship()
  * Original: STARFLT.AGO hunk 0, C:0x7534..0x795C (1064 bytes, 12 functions, inline strings).  Starflight game code.
  *
  *   C:07534  planet_lat_zone       zone 0..n of the terrain vehicle's map position, symmetric about 576, from the
- *                                  planet's zone range (record bytes +0x10/+0x11)                           (Ghidra: planet_lat_zone)
+ *                                  planet's zone range (record bytes +0x10/+0x11)
  *   C:07628  ship_fuel_tick        hourly: in space burn 0.01 m^3 of Endurium (cargo_hold_amount(1, 6)) while the shields are up, else
- *                                  "You are Out of Fuel!"; on a planet the crew replacement check          (ship_fuel_tick)
+ *                                  "You are Out of Fuel!"; on a planet the crew replacement check
  *   C:076DE  planet_get_gravity_raw / C:076EE planet_get_class / C:0794C planet_get_map_seed   record getters
- *   C:07700  lib_isqrt_long        Newton iteration on a long (n < 4 -> 1)                                 (lib_isqrt_long)
- *   C:07772  lib_isqrt_word        Newton iteration on a word, register variables                          (lib_isqrt_word)
- *   C:077C2  hyper_dist_from_home isqrt((a-100)^2 + (b-125)^2)                                          (hyper_dist_from_home)
+ *   C:07700  lib_isqrt_long        Newton iteration on a long (n < 4 -> 1)
+ *   C:07772  lib_isqrt_word        Newton iteration on a word, register variables
+ *   C:077C2  hyper_dist_from_home isqrt((a-100)^2 + (b-125)^2)
  *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 8.0 G (GRAV_SOFT) only the
- *                                  square root of the excess is shown (x10)                                (planet_print_gravity)
- *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)                              (sys_set_planet_palette)
+ *                                  square root of the excess is shown (x10)
+ *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)
  *   C:07940  sys_get_planet_num     D:A1B0
  */
 /* data moved here from the data-only modules of the relink */
@@ -328,7 +328,7 @@ WORD planet_get_map_seed()
  *
  *   C:0795C  sys_locate_current_star  walks the star list (overlay 1 iterator: 04456 start, 04482 valid, 0454e next) until the
  *            record matches the galaxy coordinates (D:A730/A731), then the planet list of the star until the orbit (D:AD25)
- *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)     (Ghidra: sys_locate_current_star)
+ *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)
  */
 
 VOID sys_locate_current_star()
@@ -363,9 +363,9 @@ VOID sys_locate_current_star()
  * offset of that officer's 22-byte crew record, relative to the block), so a station is addressed here by its byte offset
  * 0, 2, ..., 10.  Each crew record: +0x22 name, +0x31..+0x35 the five skills, +0x36 the health (0 = dead).
  *
- *   C:07A90  crew_get_skill(skill 1..5, station)   skill value; error "Invalid skill in heal-ov.c"      (Ghidra: crew_get_skill)
- *   C:07BB4  crew_find_best(skill, &station)       best living officer for a skill; returns found       (crew_find_best)
- *   C:07C4A  crew_announce_replacement(a, b)       "%s has been replaced by %s."                        (crew_announce_replacement)
+ *   C:07A90  crew_get_skill(skill 1..5, station)   skill value; error "Invalid skill in heal-ov.c"
+ *   C:07BB4  crew_find_best(skill, &station)       best living officer for a skill; returns found
+ *   C:07C4A  crew_announce_replacement(a, b)       "%s has been replaced by %s."
  *   C:07CC0  crew_replace_officer(a, b)            station a gets station b's officer; redraw in mode 5 (crew_replace_officer)
  *   C:07D0C  crew_fill_vacant_posts                replace every dead officer of stations 1..5 and the captain (crew_fill_vacant_posts)
  */

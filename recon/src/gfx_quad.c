@@ -8,7 +8,6 @@
  *            vertex s and walk the outline t0..t3 = s, s+1, s+2, s+3 (mod 4); the left edge goes t0 -> t3 (-> t2), the right edge
  *            t0 -> t1 (-> t2); the edge arrays left[] / right[] are filled by gfx_edge_trace and the bands between vertex
  *            heights by gfx_fill_scanlines.  Degenerate cases: three vertices on one scanline is a horizontal line (drwline).
- *                                                                                (Ghidra: gfx_fill_quad_v)
  * The left/right arrays hold 155 words each.  Nothing is drawn when the top vertex is at or below the clip bottom.
  */
 #include "sf.h"

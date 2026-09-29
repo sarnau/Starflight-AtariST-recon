@@ -4,7 +4,6 @@
  * Original: O01.OVL O1:0x8B3E..0x8D68.
  *
  *   O1:8B3E  cm_react   penalties when the player raises shields / arms weapons (first time) and other provocations
- *                                                                               (comm_alien_reacts_to_player)
  *   O1:8C46  cm_set_talk_pct  comm_talk_pct from the mood and whether the player hailed first
  */
 #include "sf.h"

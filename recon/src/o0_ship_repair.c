@@ -5,9 +5,8 @@
  * The cost of repairing a part is its price * (100 - condition) / 100 * 1.05, the hull costs 250 per percent, sensors and
  * communications 100 per percent, the armor points 4 per missing point.
  *
- *   O0:3C70  ship_repair_cost   total cost of repairing the whole ship                        (Ghidra: shipcfg_total_repair_cost)
+ *   O0:3C70  ship_repair_cost   total cost of repairing the whole ship
  *   O0:3D4A  ship_show_repairs  the itemized list "Cost to Repair" with the total and the current balance
- *                                                                                              (shipcfg_show_repair_costs)
  */
 #include "sf.h"
 #include "gs.h"

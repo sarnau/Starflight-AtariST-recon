@@ -3,11 +3,11 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1B06E..0x1B152.  Omega's string.c has the same routines (strcat reaches strcpy with bsr).
  *
- *   C:1B06E  strcat    (Ghidra: lib_strcat, 68 callers)
+ *   C:1B06E  strcat    (68 callers)
  *   C:1B090  strcmp    1 / -1 / 0                        (lib_strcmp, dead)
- *   C:1B0D8  strcpy    do-while copy                     (lib_strcpy)
- *   C:1B0FA  strlen    (lib_strlen)
- *   C:1B11C  strchr    pointer to the first c, or to the terminator   (lib_strchr)
+ *   C:1B0D8  strcpy    do-while copy
+ *   C:1B0FA  strlen
+ *   C:1B11C  strchr    pointer to the first c, or to the terminator
  *   C:1B142  prninit   empty, own frame                  (lib_prninit, dead)
  *   C:1B14A  prndone   empty, own frame                  (lib_prndone, dead)
  */

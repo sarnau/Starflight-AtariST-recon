@@ -6,9 +6,8 @@
  * the jump table of dlgproc's switch (code, after the case bodies).
  *
  *   C:157D6  dlgbox   draw an item: its tile (di_img, or the caller's shape + state offset) and its label
- *                                                                      (Ghidra: dlg_box)
  *   C:1592E  dlgproc  the base item procedure every type falls back on (msg 1 mark drawn; 3 press-track; 4 run di_call;
- *                     5 key match; 16..22 set / 24..30 clear a flag bit; 32..44 set a field)      (dlg_proc)
+ *                     5 key match; 16..22 set / 24..30 clear a flag bit; 32..44 set a field)
  */
 #include "sf.h"
 #include "dlgitem.h"

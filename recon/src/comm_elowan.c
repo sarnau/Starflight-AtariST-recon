@@ -2,8 +2,8 @@
  * comm_elowan.c - Elowan script: Elan destroyed, "Is thine need for energy dire?".
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xCA52..0xCB38 (230 bytes).
  *
- *   C:0CA52  comm_elowan_msg_elan_destroyed   if Elan was destroyed: say so, the race's attitude to 100 (cr_attitude)  (Ghidra: comm_elowan_msg_elan_destroyed)
- *   C:0CA74  comm_elowan_ask_fuel_need        the alien friendly: ask whether the need for energy is dire            (comm_elowan_ask_fuel_need)
+ *   C:0CA52  comm_elowan_msg_elan_destroyed   if Elan was destroyed: say so, the race's attitude to 100 (cr_attitude)
+ *   C:0CA74  comm_elowan_ask_fuel_need        the alien friendly: ask whether the need for energy is dire
  *   C:0CA9E  comm_elowan_fuel_answer          yes and >= 20 m^3 (200) of Endurium: refuse; else give up to 15 m^3 free of charge (comm_elowan_fuel_answer)
  */
 #include "sf.h"

@@ -21,11 +21,11 @@
  *
  * Original: O01.OVL O1:0xA858..0xAF3A.  Position in hyperspace: cell (hy_cx, hy_cy) of 28 x 28 sub-cells (hy_sx, hy_sy).
  *
- *   O1:A858  hyper_local_view   redraw the local view around the ship: star field, nebulae, stars, flux gates, ship   (hyper_draw_local_view)
- *   O1:AA3A  hyper_place_ship  sub-cell of the view from the heading; copies the nebula flag                       (hyper_set_view_origin)
- *   O1:AAFC  hyper_set_nebula   set the ship-in-nebula flag                                                          (hyper_set_in_nebula)
- *   O1:AB0A  hyper_step_check   after a step: redraw, roll for a roaming alien encounter                           (hyper_step_check_encounter)
- *   O1:ABC0  hyper_move_ship    one step in direction 1..8; returns 1 star reached, 2 flux gate entered, 0 blocked, -1 else  (hyper_move_ship)
+ *   O1:A858  hyper_local_view   redraw the local view around the ship: star field, nebulae, stars, flux gates, ship
+ *   O1:AA3A  hyper_place_ship  sub-cell of the view from the heading; copies the nebula flag
+ *   O1:AAFC  hyper_set_nebula   set the ship-in-nebula flag
+ *   O1:AB0A  hyper_step_check   after a step: redraw, roll for a roaming alien encounter
+ *   O1:ABC0  hyper_move_ship    one step in direction 1..8; returns 1 star reached, 2 flux gate entered, 0 blocked, -1 else
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5750 1 bytes - toggles 0/1 at every local-view redraw (star blink) */
@@ -317,9 +317,9 @@ WORD dir;
  *
  * Original: O01.OVL O1:0xAF3A..0xB210 (function boundary of hyper_draw_flux_gates follows).
  *
- *   O1:AF3A  hyper_cell_stars    seeded random background star dots (0..2) for one view cell        (hyper_draw_cell_stars)
- *   O1:AFF8  hyper_nebulae       nebula discs in the visible range                                  (hyper_draw_nebulae)
- *   O1:B132  hyper_stars         stars in view as blinking 2x2 tiles                                (hyper_draw_stars)
+ *   O1:AF3A  hyper_cell_stars    seeded random background star dots (0..2) for one view cell
+ *   O1:AFF8  hyper_nebulae       nebula discs in the visible range
+ *   O1:B132  hyper_stars         stars in view as blinking 2x2 tiles
  */
 VOID hyper_cell_stars(i, j, y0, x0)
 WORD i, j, y0, x0;
@@ -410,9 +410,9 @@ WORD r0, c0, r1, c1, oy, ox;
  *
  * Original: O01.OVL O1:0xB210..0xB5A4.
  *
- *   O1:B210  hyper_flux_gates     shimmering dots at the flux gate ends in view                          (hyper_draw_flux_gates)
- *   O1:B372  hyper_flux_dots      number of dots: 21 with the Ring Device or if the gate is known, else from the navigator's skill  (hyper_flux_dot_count)
- *   O1:B3FC  hyper_in_nebula      -1 if the ship is inside a nebula disc (radius * 28)                   (hyper_check_in_nebula)
+ *   O1:B210  hyper_flux_gates     shimmering dots at the flux gate ends in view
+ *   O1:B372  hyper_flux_dots      number of dots: 21 with the Ring Device or if the gate is known, else from the navigator's skill
+ *   O1:B3FC  hyper_in_nebula      -1 if the ship is inside a nebula disc (radius * 28)
  */
 VOID hyper_flux_gates(r0, c0, r1, c1, oy, ox)
 WORD r0, c0, r1, c1, oy, ox;
@@ -510,10 +510,10 @@ WORD hyper_in_nebula()
  *
  * Original: O01.OVL O1:0xB5A4..0xB966.
  *
- *   O1:B5A4  hyper_star_reached   -1 if the ship is within 12 units of a star (system entry)                 (hyper_check_star_reached)
+ *   O1:B5A4  hyper_star_reached   -1 if the ship is within 12 units of a star (system entry)
  *   O1:B6F0  hyper_flux_entered   -1 if the ship is at a flux gate end (within 11): jump to the other end, mark it known (hyper_check_flux_entered)
  *   O1:B858  hyper_travel_step    the movement command: one step; on a star "Commencing System Penetration...", on a
- *                                 flux gate the warp effect; updates the nebula flag and its sound   (hyper_travel_step)
+ *                                 flux gate the warp effect; updates the nebula flag and its sound
  */
 
 BYTE hyper_star_reached()

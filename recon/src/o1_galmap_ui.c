@@ -3,15 +3,15 @@
  *
  * Original: O01.OVL O1:0xA34C..0xA858.
  *
- *   O1:A34C  hyper_map_labels     the Destination / Start Pos / Dist / Fuel labels and their first values  (hyper_map_draw_labels)
- *   O1:A406  hyper_map_dialog     build the dialog: four scroll areas and the exit button, run it        (hyper_map_dialog)
- *   O1:A53A  hyper_map_click_cb   click in the map: coordinates, distance and fuel of the trip           (hyper_map_click_cb)
- *   O1:A630  hyper_map_in_bounds  screen point inside the map area                                       (hyper_map_in_bounds)
- *   O1:A660  hyper_map_coords     screen point to galaxy coordinates                                     (hyper_map_screen_to_coords)
- *   O1:A69A  hyper_map_print_coords  print "%3d x %3d" in a column                                       (hyper_map_print_coords)
- *   O1:A6D6  hyper_map_print_dist print the distance                                                     (hyper_map_print_dist)
+ *   O1:A34C  hyper_map_labels     the Destination / Start Pos / Dist / Fuel labels and their first values
+ *   O1:A406  hyper_map_dialog     build the dialog: four scroll areas and the exit button, run it
+ *   O1:A53A  hyper_map_click_cb   click in the map: coordinates, distance and fuel of the trip
+ *   O1:A630  hyper_map_in_bounds  screen point inside the map area
+ *   O1:A660  hyper_map_coords     screen point to galaxy coordinates
+ *   O1:A69A  hyper_map_print_coords  print "%3d x %3d" in a column
+ *   O1:A6D6  hyper_map_print_dist print the distance
  *   O1:A6FE  hyper_map_print_fuel fuel needed = (7 - engine class) * dist * 2 / (50 with artifact 7, else 25) (hyper_map_print_fuel)
- *   O1:A75E  hyper_map_scroll_cb  the scroll areas: shift the view by 40 / 70 units and redraw           (hyper_map_scroll_cb)
+ *   O1:A75E  hyper_map_scroll_cb  the scroll areas: shift the view by 40 / 70 units and redraw
  */
 #include "sf.h"
 #include "hyper.h"

@@ -4,15 +4,15 @@
  * Original: O02.OVL code, O2:0xC33A..0xC6AC (882 bytes, string constants in the data segment: +S).  bsr.b: gen_carpet_lifeform ->
  * zone_has_carpet and generate_life -> gen_descriptions, so these functions are one file.
  *
- *   O2:0C33A  zone_has_carpet       a level of the current latitude record has the carpet niche (bit 0)(Ghidra: eco_any_level_flag)
+ *   O2:0C33A  zone_has_carpet       a level of the current latitude record has the carpet niche (bit 0)
  *   O2:0C394  gen_carpet_lifeform   pl_carpet = rand2(8) (lifeword[]) if a level has the carpet, else -1(planet_set_life_zone)
- *   O2:0C3C0  gen_species_parts    all descriptive parts of one species                                (creature_gen_species_parts)
- *   O2:0C42C  gen_all_species      gen_species_parts for each run of variants (sp_variant_last + 1)    (creature_gen_all_species)
- *   O2:0C47A  gen_shapes_covering  body shape and covering per species group, copied to its variants   (creature_gen_shapes_and_covering)
- *   O2:0C566  gen_descriptions     shapes then parts for all species of the planet   (planet_generate_creature_descriptions)
- *   O2:0C588  generate_life        ecosystem, life zone, message "Auto Sampling Devices Activated."     (planet_generate_life)
- *   O2:0C5B6  list_life_at_latitude  list the species living at the given latitude (5 per page)  ENTRY   (creature_list_life_at_latitude)
- *   O2:0C682  planet_scan_init     "Standby, scanning planet...", seed from the planet, generate life   ENTRY   (planet_scan_init)
+ *   O2:0C3C0  gen_species_parts    all descriptive parts of one species
+ *   O2:0C42C  gen_all_species      gen_species_parts for each run of variants (sp_variant_last + 1)
+ *   O2:0C47A  gen_shapes_covering  body shape and covering per species group, copied to its variants
+ *   O2:0C566  gen_descriptions     shapes then parts for all species of the planet
+ *   O2:0C588  generate_life        ecosystem, life zone, message "Auto Sampling Devices Activated."
+ *   O2:0C5B6  list_life_at_latitude  list the species living at the given latitude (5 per page)  ENTRY
+ *   O2:0C682  planet_scan_init     "Standby, scanning planet...", seed from the planet, generate life   ENTRY
  */
 #include "creature.h"
 #include "snd.h"

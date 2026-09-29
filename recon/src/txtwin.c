@@ -34,10 +34,6 @@ BYTE yesno = 0;
 /* D:0CA9 1 bytes */
 BYTE yesno_pad = 0;
 
-extern WORD prompty, promptx;	/* D:9266, D:9268 */
-extern BYTE yesno;		/* D:0CA8 last answer */
-
-
 VOID tw_setcursor(r, c)
 WORD r, c;
 {
@@ -176,7 +172,6 @@ BYTE *s;
  *   C:01D96  tw_puts          print a string with word wrap                                  (txt_puts)
  *   C:01E2E  tw_puts_nh       the same, nohide                                               (txt_puts_nohide)
  */
-extern WORD winh0, twmark;	/* D:9168, D:916A */
 
 VOID tw_redraw_all();
 VOID tw_print_chars();
@@ -493,9 +488,6 @@ VOID tw_more()
 /* data moved here from the data-only modules of the relink */
 /* D:0CAA 4 bytes - tick of the last scroll step in tw_newline */
 LONG lasttick = 0;
-
-extern BYTE linebuf[];		/* D:917A 6 x 39 */
-extern LONG lasttick;		/* D:0CAA */
 
 VOID tw_redraw_line();
 

@@ -15,8 +15,6 @@
 #include "bridge.h"
 #include "txt.h"
 
-extern BYTE scan_valid;			/* D:9DEA */
-
 VOID ovl1_load_trigger()
 {
 }

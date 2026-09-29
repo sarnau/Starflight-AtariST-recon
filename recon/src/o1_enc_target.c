@@ -20,8 +20,6 @@
 #include "coords.h"
 #include "colours.h"
 
-extern VOID cross();
-
 WORD square(n)
 WORD n;
 {

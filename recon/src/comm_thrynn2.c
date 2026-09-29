@@ -34,8 +34,7 @@ struct {
 BYTE comm_thrynn2_pad = 0;
 
 
-extern BYTE txt_is_vowel();
-extern WORD comm_thrynn_artifact_answer();
+WORD comm_thrynn_artifact_answer();
 
 WORD comm_thrynn_offer_buy_artifact()
 {

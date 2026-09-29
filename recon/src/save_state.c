@@ -156,7 +156,6 @@ WORD off, delta;
  * bank_apply_interest -> bank_log_transaction is a `bsr.b': one source file.  stardate is the word at gamestate+0x29e,
  * bank_date the word at 0x562 (last interest date), bank_count the byte at 0x29c.
  */
-extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
 
 VOID crew_delete_record(idx)

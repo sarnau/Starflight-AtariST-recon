@@ -29,7 +29,6 @@
  *                            depending on whether the ship's y is 1152                                 (tv_set_pos)
  *   C:0734C  sys_set_flare_date / C:0735A sys_get_flare_date   a word (bridge entry: 800 - 4 * galaxy x)
  */
-extern WORD flare_date;	/* D:92D0 */
 
 VOID tv_get_pos(py, px)
 WORD *py, *px;
@@ -166,12 +165,6 @@ BYTE fuel_counter = 0;
 
 /* D:105D 1 bytes */
 BYTE planet_sys_pad = 0;
-
-extern BYTE fuel_counter;		/* D:105C */
-extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
-
-extern BYTE isplanet();
-extern VOID ship_heal_tick(), ship_repair_tick(), crew_heal_tick();
 
 WORD planet_lat_zone()
 {

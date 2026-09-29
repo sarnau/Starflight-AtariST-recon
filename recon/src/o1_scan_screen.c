@@ -24,10 +24,6 @@
 #include "race.h"
 #include "tiles.h"
 
-extern VOID scan_planet_screen(), scan_print_composition();
-extern WORD scan_split_pow10();
-extern WORD enc_alien_type();
-
 BYTE *racetile[] = {
 	"VELOXI", "SPEMIN", "THRYNN", "ELOWAN", "MECHAN", "GAZURTOI", "UHLEK", "NOMAD",
 	"MYSTERIO", "ENTERPRIZE", "MINSTREL", "VPROBE", "STARPORTS", "DERELICT", "POLICE"

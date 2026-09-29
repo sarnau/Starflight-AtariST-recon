@@ -14,8 +14,6 @@
 #include "sf.h"
 #include "gfx.h"
 
-extern VOID gfx_fill_span();
-
 VOID gfx_fill_span(x0, x1, y, color)
 WORD x0;
 WORD x1;

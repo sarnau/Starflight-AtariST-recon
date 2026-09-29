@@ -30,7 +30,6 @@
  *
  * Layout of the inventories: cargo.h.  cargo_rewind is reached from cargo_select with `bsr.b`: same source file.
  */
-extern BYTE *creaturename[];
 
 BYTE *creature_type_name(n)
 WORD n;
@@ -313,7 +312,6 @@ BYTE v;
  *
  * cargo_add -> cargo_get_no_merge is a `bsr.b` (same file as its caller).
  */
-extern WORD *cargo_record_end();
 
 BYTE cargo_get_no_merge()
 {
@@ -393,8 +391,6 @@ WORD vol;
  *   C:0370C  cargo_cur_name  mineral / artifact name; message: its date as dd-mm-yy; creature, specimen, bio data: the body-type name
  *                            (Ghidra: cargo_cur_name)
  */
-extern BYTE *creature_type_name();
-extern BYTE cargo_datebuf[];	/* D:9284 */
 
 BYTE *cargo_cur_name()
 {

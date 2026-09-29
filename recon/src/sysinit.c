@@ -128,10 +128,6 @@ WORD n;
  */
 LONG Random();
 
-extern WORD txtclr;
-extern WORD txtx;
-extern WORD txty;
-
 VOID bonk()
 {
 	LONG t;

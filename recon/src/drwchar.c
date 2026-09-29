@@ -18,7 +18,6 @@
 BYTE fontext = 0;
 
 extern WORD lastclr;
-extern WORD mask0, xorv0, mask1, xorv1, mask2, xorv2, mask3, xorv3;
 WORD dblbits();
 VOID plnmask();
 

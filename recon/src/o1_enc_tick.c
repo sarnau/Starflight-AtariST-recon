@@ -28,10 +28,6 @@ LONG t_shots = 0;
 /* D:526C 4 bytes - enc_tick timer: shield regeneration */
 LONG t_regen = 0;
 
-extern LONG t_regen, t_laser, t_ai, t_shots;
-extern BYTE calczoom();
-extern VOID encredraw(), comm_react_if_aliens_alive(), enc_alien_ai_all(), combat_step_projectiles();
-
 WORD enc_tick()
 {
 	if (end_code) {

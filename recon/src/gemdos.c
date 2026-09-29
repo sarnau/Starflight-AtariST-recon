@@ -22,9 +22,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern BYTE *ldr_freemem;
-extern BYTE *allocTop;
-
 VOID strupper(), ldr_return();
 BYTE *get_BSS_top();
 

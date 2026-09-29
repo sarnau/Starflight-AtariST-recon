@@ -37,12 +37,18 @@ extern VOID gfx_edge_trace();
 extern VOID gfx_fill_ellipse_v();
 /* gfx_ellb.c */
 extern VOID gfx_draw_ellipse_v();
+/* gfx_eplot.c */
+extern VOID gfx_ellipse_span2(), gfx_ellipse_plot4();
 /* gfx_fill.c */
 extern WORD gfx_fill_scanlines();
 /* gfx_fill_scanlines' mode: which edge array is read at the index + off */
 #define FS_ALIGNED	0	/* neither: left[i], right[i] */
 #define FS_LEFT_OFF	(-1)	/* left[i + off], right[i] */
 #define FS_RIGHT_OFF	1	/* left[i], right[i + off] (any other value) */
+/* gfx_quad.c */
+extern VOID gfx_fill_quad_v();
+/* gfx_tri.c */
+extern VOID filltri();
 /* keyget.c */
 extern VOID scalrel(), scrfull(), setclip(), unscale();
 extern WORD setvbl();
@@ -56,12 +62,14 @@ extern WORD mouschk(), mouscrx(), mouscry();
 /* msinput.c */
 extern WORD getmous(), kbget();
 extern BYTE msclick(), kbstat();
+extern VOID mspos();
 /* screen.c */
 extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), scrflip(), scrlrec(), setpal();
 extern WORD numplan(), scrhigh(), scrwide(), pixshft();
 extern BYTE scrback();
 /* scrsave.c */
 extern VOID savrect(), resrect();
+extern WORD stubc();
 /* tblit.c */
 extern BYTE Tblit();
 /* tdraw.c */
@@ -130,6 +138,9 @@ extern struct tlbh tlbhdr[8];
 extern LONG toffset[8][97];
 /* tlib.c */
 extern WORD tcurgrp;
+extern WORD lftmask[], rgtmask[];
+extern BYTE pixmask[];
+extern BYTE *dbbase;
 /* uninitialised (globals.c) */
 extern WORD clipbot;		/* D:C374 */
 extern WORD cliplft;		/* D:C376 */
@@ -182,6 +193,13 @@ extern BYTE scrgem;
 extern WORD scrpal[];
 extern WORD scrrez;
 extern BYTE scrshow;
+extern WORD mask0, xorv0, mask1, xorv1, mask2, xorv2, mask3, xorv3;
+extern WORD gmsvcnt;
+extern UWORD gmsvofs;
+extern BYTE gmbutn;
+extern WORD stpal[];
+extern WORD svtop, svlft, svbot, svrgt;
+extern LONG dbsize;
 
 /* the tile library's work areas (tlib.c, tmouse.c, tsave.c, thuffrd.c) */
 extern WORD tsavgrp;			/* D:93A2 */

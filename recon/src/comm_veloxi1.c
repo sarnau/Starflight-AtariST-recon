@@ -24,9 +24,7 @@ BYTE *veloxi_msg_egg = "Our scanner is show you are have most precious small egg
 /* D:232F 1 bytes - ends the data of this file (alignment of the next pointer) */
 BYTE comm_veloxi1_pad = 0;
 
-extern BYTE *veloxi_msg_stone;		/* D:222A */
-extern BYTE *veloxi_msg_egg;		/* D:2298 */
-extern WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
+WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
 
 WORD comm_veloxi_ask_focusing_stone()
 {

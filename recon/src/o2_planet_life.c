@@ -20,14 +20,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-extern WORD eco_generate_planet_life();
-extern VOID planet_reset_special_count(), creature_print_life_summary();
-extern BYTE zone_has_carpet();
-extern VOID gen_carpet_lifeform(), gen_species_parts(), gen_all_species(), gen_shapes_covering(), gen_descriptions();
-extern VOID gen_size_class(), gen_colour_range(), pick_weapon_organ(), gen_head_count(), pick_flight_organ(), pick_mobility();
-extern VOID pick_limb_type(), gen_limb_count(), gen_locomotion(), pick_surface_pattern();
-extern char *pick_head_part(), *pick_body_shape(), *pick_covering();
-
 BYTE zone_has_carpet()
 {
 	BYTE flag;

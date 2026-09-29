@@ -24,10 +24,6 @@
 BYTE cm_s574d[] = { 10, 0, 0 };
 
 
-extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
-extern BYTE cm_s5748[], cm_s574d[];
-extern BYTE *cm_topic_names[];		/* D:5706 */
-
 VOID cm_expand(text)
 BYTE *text;
 {

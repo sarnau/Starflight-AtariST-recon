@@ -100,17 +100,20 @@ struct dlgitem {
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* dlgbtn.c */
-extern WORD dlgradg();
+extern WORD dlgradg(), dlgbtn();
 /* dlglist.c */
 extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach();
-extern WORD dlghit(), DLGet();
+extern WORD dlghit(), DLGet(), txtitem(), kbditem();
 #ifndef DLGRUN_LONG
 extern WORD dlgrun();		/* main.c reads its result as a LONG (DLGRUN_LONG) */
 #endif
 /* dlgproc.c */
 extern WORD dlgproc();
+extern VOID dlgbox();
 /* dlgradio.c */
-extern WORD dlgradio();
+extern WORD dlgradio(), dlgchk(), dlgarea();
+/* keymatch.c */
+extern BYTE keymatch();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */

@@ -26,9 +26,6 @@
 #include "coords.h"
 #include "colours.h"
 
-extern WORD curstate;		/* D:915A the main loop's GM_* state (setstate) */
-
-
 LONG debt_get()
 {
 	return game_state_get_long(GS_DEBT);

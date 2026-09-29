@@ -23,11 +23,7 @@
 #include "txt.h"
 #include "coords.h"
 
-extern WORD heal_rate;			/* D:A176 */
-
 WORD injured[7] = { -1, -1, -1, -1, -1, -1 };	/* D:910A; the seventh word (D:9116) is 0 and never used */
-
-extern WORD crew_draw_vitality_value();
 
 WORD crew_random_slot_offset()
 {

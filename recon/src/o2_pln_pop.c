@@ -33,9 +33,6 @@
 #include "bridge.h"
 #include "items.h"
 
-extern WORD nspecial;
-extern UBYTE ndeposits;
-
 BYTE planet_cell_is_high();
 BYTE artifact_table_find_simple(), creature_box_is_marked();
 VOID creature_box_mark();

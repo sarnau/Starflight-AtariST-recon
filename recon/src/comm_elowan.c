@@ -17,9 +17,7 @@
 /* D:24CA 244 bytes */
 BYTE *elowan_msg_elan = "Thou hast done a deed most unthinkably foul. Thou hast destroyed Elan, the sacred planet of our young and thereby hast thou all but destroyed the Elowan. Truly art thou more vile even than the Thrynn. We are now and forever mortal enemies.";
 
-extern BYTE *elowan_msg_elan;		/* D:24CA */
-extern BYTE *elowan_fuel_msgs[];	/* D:25DE  {refusal, gift} */
-extern WORD comm_elowan_fuel_answer();
+WORD comm_elowan_fuel_answer();
 
 WORD comm_elowan_msg_elan_destroyed()
 {
@@ -43,7 +41,7 @@ WORD comm_elowan_ask_fuel_need()
 /* D:25DD 1 bytes */
 BYTE comm_elowan_pad = 0;
 
-/* D:25DE 217 bytes */
+/* D:25DE 217 bytes - {refusal, gift} */
 BYTE *elowan_fuel_msgs[] = {
 	"Scanners of ours show that thou hast 20 Arth units at least. Thy need does not seem dire. Thou would'st speak falsely and take advantage on us.",
 	"We give unto thee, friends of the Elowan, 15 Arth units of fuel."

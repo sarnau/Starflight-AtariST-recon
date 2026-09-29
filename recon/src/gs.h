@@ -199,8 +199,9 @@ extern WORD ui_get_list_sel();
 extern LONG debt_get();
 extern VOID panelfill(), hidecoords();
 extern WORD shipmass(), shipaccel();
+extern BYTE isplanet();
 /* main.c */
-extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode();
+extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode(), bridgedirty_clear(), bridgedirty_set();
 extern WORD timer_fires(), hour_changed(), menu_options();
 extern LONG timer_remaining();
 extern BYTE timer_poll();
@@ -215,9 +216,10 @@ extern WORD crew_race_stat(), mineral_price(), artifact_attr();
 extern BYTE *mineral_name(), *artifact_name();
 /* o2_crew_heal.c */
 extern WORD crew_random_slot_offset();
-extern VOID crew_check_all_dead();
+extern VOID crew_check_all_dead(), crew_heal_tick();
 /* o2_tv.c */
 extern VOID crew_draw_vitality_panel();
+extern WORD crew_draw_vitality_value();
 /* planet_sys.c */
 extern BYTE crew_fill_vacant_posts();
 /* save_state.c */
@@ -231,6 +233,7 @@ extern WORD game_state_bit_test();
 /* names.c */
 extern BYTE *chemname[];		/* D:0D04 atmosphere / hydrosphere names */
 extern BYTE *mineralname[];		/* D:0D60 lithosphere names */
+extern BYTE *creaturename[];
 /* uninitialised (globals.c) */
 extern WORD bank_date;		/* D:A72E = gamestate+0x562 */
 extern BYTE egg_fired;		/* D:BC41 */
@@ -238,5 +241,12 @@ extern WORD enddate;		/* D:AEC0 */
 extern WORD gameover;		/* D:0C8E */
 extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
 extern LONG tmr0c92;		/* D:0C92 cleared with the timers */
+extern WORD curstate;		/* D:915A the main loop's GM_* state (setstate) */
+extern WORD fireA, fireB;	/* D:914E, D:9150 */
+extern WORD periodA, periodB;	/* D:9152, D:9154 */
+extern WORD limitA, limitB;	/* D:9156, D:9158 */
+extern WORD heal_rate;			/* D:A176 */
+extern WORD sci_slot;			/* D:A416 = gamestate+0x24a: the crew record offset of the Science Officer */
+extern UBYTE bank_count;	/* D:A468 = gamestate+0x29c */
 
 #endif

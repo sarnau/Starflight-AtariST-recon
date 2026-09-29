@@ -32,8 +32,6 @@
 /* D:2AAA 4 bytes */
 BYTE drvmap[] = { 0, 0, 0, 0 };
 
-extern BYTE drvmap[];
-
 WORD drive_is_available();
 WORD Fcreate(), Fclose(), Fdelete();
 
@@ -159,11 +157,6 @@ BYTE msgbeepf = -1;
 
 /* D:2AD1 1 bytes */
 BYTE msg_pad = 0;
-
-extern WORD msggrp;
-extern BYTE msgbeepf;
-extern WORD msgtile;
-
 
 VOID msgcur(g, t)
 WORD g, t;

@@ -77,8 +77,6 @@ BYTE cruiseon = 0;			/* D:613E  cruise control engaged */
 WORD tvweapon = TVW_STUNNER;		/* D:6140  selected weapon (radio group): TVW_LASER or TVW_STUNNER (default) */
 BYTE tvshot = 0;			/* D:6142  a shot was fired, resolve it in the idle callback */
 BYTE gaugelow = 0;			/* D:6143  set once the low-fuel warning beeped */
-extern BYTE tv_unused_flag;			/* D:A136  cleared when a surface mode is entered */
-extern WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
 
 VOID tv_fuel_set(), tv_set_view_mode(), tv_set_marker_hidden();
 WORD tv_fuel_get();

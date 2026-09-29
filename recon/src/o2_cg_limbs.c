@@ -13,8 +13,6 @@
 #include "creature.h"
 #include "sys.h"
 
-extern VOID roll_flyer();
-
 VOID pick_flight_organ(sp)
 struct species *sp;
 {

@@ -19,8 +19,6 @@
 #include "txt.h"
 #include "race.h"
 
-extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
-
 VOID cm_babble(seed, dest, minlen, maxlen)
 WORD seed;
 BYTE *dest;

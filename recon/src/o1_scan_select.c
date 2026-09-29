@@ -17,13 +17,7 @@
 #include "planet.h"
 #include "race.h"
 #include "items.h"
-
-extern WORD fuel_burn;			/* D:9DEC */
-extern WORD fuel_tenths;		/* D:4F34 */
-extern VOID bridge_set_sensor_target();
-extern VOID scan_alien_cargo(), scan_print_sensor_reading(), scan_set_target_alive();
-extern BYTE seltarget();
-extern LONG scan_slot_bio_pct(), scan_slot_energy_pct();
+#include "bridge.h"
 
 VOID scan_select_target()
 {

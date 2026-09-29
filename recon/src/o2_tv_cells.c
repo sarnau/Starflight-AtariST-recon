@@ -26,11 +26,6 @@
 #include "txt.h"
 #include "gs.h"
 
-extern WORD curx;				/* D:A144  cursor cell from the mouse */
-extern WORD cury;				/* D:A146 */
-extern WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
-extern WORD prevy;				/* D:A14A */
-
 BYTE creature_obj_mode_zero();
 WORD creature_obj_collectable();
 WORD creature_specimen_mass(), creature_species_kind_index();

@@ -19,10 +19,6 @@
 #include "colours.h"
 #include "items.h"
 
-extern UBYTE *debrisbuf;		/* D:A132 */
-
-extern VOID drawships(), combat_draw_projectiles(), beams();
-
 BYTE debristo()
 {
 	BYTE i, c, any;

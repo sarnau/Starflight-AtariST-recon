@@ -108,16 +108,6 @@ WORD comm_arg = -1;
 /* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free) */
 BYTE cargo_tv_ready = 0;
 
-extern BYTE alien_present;	/* D:9310 */
-extern BYTE bridge_from_surface;		/* D:9311 */
-extern WORD panel_list_kind;	/* D:92F6 */
-extern WORD list_sel;		/* D:92F8 */
-extern WORD list_sel2;		/* D:92FA */
-extern UBYTE *tv_buf1;		/* D:9312 */
-extern UBYTE *tv_buf2;		/* D:9316 */
-
-extern VOID enc_clear_race();
-
 VOID ship_heat_reset()
 {
 	heat_level = 0;
@@ -1043,7 +1033,6 @@ VOID bridge_request_options()
  * The module defines fuel_low_warned / fuel_crit_warned (D:1549 / D:154A, initialised 0, between the strings of bridge_cmd_cruise_toggle
  * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is day.hour-month-year.
  */
-extern WORD cargo_used_volume_cur();			/* C:2FE6 used cargo (inventory 0) */
 
 WORD ship_damage_percent()
 {
@@ -1741,7 +1730,6 @@ VOID planet_setup_current()
  * The jump tables of the first switches cover the previous-mode range -2..13; bridge_enter_system_mode needs at least seven case
  * labels for the compiler to build a table, the seventh (case 12) is a guess (all unlisted values share the default body).
  */
-extern VOID orbitdraw();
 
 VOID bridge_enter_system_mode(prev)
 WORD prev;
@@ -2245,14 +2233,6 @@ WORD prev;
  * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see analysis/30-game-architecture.md.
  * Strings are compiled into the data hunk (cflags +S).
  */
-extern VOID bridge_set_from_surface(), bridge_init(), cargo_screen_open(), bridge_show_starmap();
-extern WORD bridge_idle_cb();
-extern VOID bridge_pad_center();
-extern VOID bridge_pad_button_cb();
-extern WORD bridge_log_key();
-extern VOID bridge_log_exit();
-extern VOID bridge_log_click();
-extern VOID bridge_cmd_cruise_toggle();
 
 WORD bridge_main(prev, from_planet)
 WORD prev;
@@ -2358,49 +2338,6 @@ BYTE from_planet;
  *                                      its items from ship mode and flags, redraw                              (bridge_menu_select)
  */
 /* data moved here from the data-only modules of the relink */
-extern VOID bridge_cmd_cargo();
-extern VOID bridge_cmd_disembark();
-extern VOID bridge_cmd_land();
-extern VOID bridge_cmd_launch();
-extern VOID bridge_cmd_log_planet();
-extern VOID bridge_cmd_ships_log();
-extern VOID bridge_cmd_analysis();
-extern VOID bridge_cmd_sensors();
-extern VOID bridge_cmd_status();
-extern VOID bridge_cmd_arm_weapon();
-extern VOID bridge_cmd_disarm_weapon();
-extern VOID bridge_cmd_fire_weapon();
-extern VOID bridge_cmd_leave_orbit();
-extern VOID bridge_cmd_lower_shield();
-extern VOID bridge_cmd_raise_shield();
-extern VOID bridge_cmd_starmap();
-extern VOID ship_repair_begin();
-extern VOID ship_repair_click_select();
-extern VOID ship_repair_select_prev();
-extern VOID comm_cmd_distress();
-extern VOID comm_cmd_hail();
-extern VOID comm_cmd_respond();
-extern VOID comm_cmd_posture();
-extern VOID comm_cmd_question();
-extern VOID comm_cmd_statement();
-extern VOID comm_cmd_terminate();
-extern VOID ship_heal_begin();
-extern VOID ship_heal_click_select();
-extern VOID ship_heal_select_prev();
-extern VOID bridge_cmd_abort_landing();
-extern VOID bridge_cmd_descend();
-extern VOID bridge_cmd_select_site();
-extern VOID comm_topic_ancients();
-extern VOID comm_topic_general_info();
-extern VOID comm_topic_old_empire();
-extern VOID comm_topic_other_races();
-extern VOID comm_topic_themselves();
-extern VOID comm_posture_friendly();
-extern VOID comm_posture_hostile();
-extern VOID comm_posture_obsequious();
-extern VOID comm_answer_no();
-extern VOID comm_answer_terminate();
-extern VOID comm_answer_yes();
 
 /* D:1A90 137 bytes */
 struct menurec menu_crew_items[] = {
@@ -2545,13 +2482,6 @@ struct menu menu_yesno = { 3, 0, menu_yesno_items };
 
 /* D:1F7C 4 bytes */
 WORD (*comm_handler)() = 0;
-
-extern struct menu menu_crew, menu_captain, menu_science, menu_navigator, menu_doctor, menu_engineer;
-extern struct menu menu_landing, menu_talk, menu_posture, menu_topics, menu_yesno;
-
-
-extern VOID bridge_set_menu_id();
-extern VOID bridge_menu_item_enable(), bridge_menu_draw();
 
 VOID bridge_set_station_title(name, title)
 BYTE *name;

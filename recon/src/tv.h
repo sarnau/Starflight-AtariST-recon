@@ -9,13 +9,19 @@
 /* o2_terrain.c */
 extern VOID tv_calc_terrain_cost(), tv_set_on_foot(), minerals_autopickup_run();
 extern BYTE tv_crew_in_vehicle(), tv_at_ship(), tv_nav_lost(), tv_move_step(), tv_autopickup_get();
+extern BYTE tv_autopickup_active_get();		/* O2:0CE34 */
 /* o2_tv.c */
 extern VOID tv_update_embark_button(), tv_out_of_fuel(), tv_cruise_suspend(), tv_cruise_resume(), tv_embark_button(),
 	tv_update_buttons(), tv_redraw_screen(), tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(),
 	tv_ui_show_direction_pad(), tv_ui_disable_zoom_buttons();
 extern BYTE tv_draw_energy_gauge(), tv_is_targeting_mode();
+/* o2_tv_beam.c */
+extern VOID gfx_draw_object_icon();
+/* o2_tv_cells.c */
+extern WORD minerals_pickup_at_cell();
+extern VOID tv_cursor_get_cell();
 /* planet_sys.c */
-extern VOID tv_get_pos(), ship_get_map_pos(), sys_set_flare_date();
+extern VOID tv_get_pos(), ship_get_map_pos(), sys_set_flare_date(), sys_flare_flash();
 extern WORD sys_get_flare_date();
 
 /* variables (moved here from the declarations repeated in the C sources) */
@@ -48,5 +54,13 @@ extern WORD shipmy;		/* D:BEA6 */
 extern WORD shipmx;		/* D:BEA8 */
 extern WORD tv_y;		/* D:BEA2 */
 extern WORD tv_x;		/* D:BEA4 */
+extern WORD tv_fuel;			/* D:A17A */
+extern BYTE tv_unused_flag;			/* D:A136  cleared when a surface mode is entered */
+extern WORD cruisesave;			/* D:A142  saved cruise direction while suspended */
+extern WORD curx;				/* D:A144  cursor cell from the mouse */
+extern WORD cury;				/* D:A146 */
+extern WORD prevx;				/* D:A148  previous cursor cell (-1 none) */
+extern WORD prevy;				/* D:A14A */
+extern WORD flare_date;	/* D:92D0 */
 
 #endif

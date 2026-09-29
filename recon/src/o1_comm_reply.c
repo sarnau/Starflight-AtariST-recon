@@ -10,11 +10,7 @@
 #include "sf.h"
 #include "comm.h"
 #include "gs.h"
-
-extern BYTE comm_posture_att_change();
-extern VOID comm_talk_pct_calc(), enc_stagger_alien_actions();
-
-extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
+#include "enc.h"
 
 VOID cm_react()
 {

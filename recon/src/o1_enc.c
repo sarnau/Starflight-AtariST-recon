@@ -29,7 +29,6 @@
  *   O1:1D76  enc_scatter_at_star       new random sub-cell position for the active zone-B encounters at the current star
  *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter type 39..50 (ET_FIXED..)
  */
-extern VOID comm_finish(), enc_clear_combat_state(), bridgedirty_clear();
 
 VOID enc_clear_race(what)
 WORD what;
@@ -236,8 +235,6 @@ BYTE enc_move_delay = 0;
 /* D:5213 1 bytes */
 BYTE enc_move_phase = 0;
 
-extern WORD crew_sci_skill_high();
-
 VOID enc_set_move_delay(n)
 BYTE n;
 {
@@ -392,7 +389,7 @@ BYTE lure;
  *   O1:2858  enc_type_special_flag         bit 0x800 of the current type row (0 or 8)
  *   O1:2884  enc_print_motion_detected  "Motion detected at %dX, %dY."
  */
-extern VOID enc_fleet_size();
+VOID enc_fleet_size();
 
 BYTE enc_spawn_reinforcements()
 {
@@ -520,10 +517,6 @@ WORD x, y;
  *   O1:2C52  enc_begin             start an encounter: beeps, redraw, save the mode, set sub-mode 6, pick the number of ships,
  *                                  initialise communication and combat
  */
-extern WORD saved_mode;			/* D:9DEE */
-extern VOID bridgedirty_set();
-extern VOID enc_init_combat();
-extern BYTE comm_init_encounter();
 
 VOID enc_fleet_size(ptotal, patonce)
 WORD *ptotal, *patonce;

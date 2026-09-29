@@ -19,8 +19,7 @@
 #include "bridge.h"
 
 
-extern VOID comm_print_yes_no();
-extern WORD comm_orbit_permission_step();
+WORD comm_orbit_permission_step();
 
 VOID comm_script_ask(text)
 BYTE *text;

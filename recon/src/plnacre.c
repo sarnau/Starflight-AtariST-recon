@@ -20,8 +20,6 @@
 #include "planet.h"
 #include "sys.h"
 
-extern BYTE acrespread[];	/* D:2AA0 */
-
 WORD acremid();
 UBYTE acreset();
 VOID edgerow(), edgecol();

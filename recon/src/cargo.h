@@ -92,20 +92,31 @@ struct crec {
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* cargo.c */
-extern BYTE cargo_add(), cargo_cur_type(), cargo_cur_item(), cargo_next(), cargo_has_more(), cargo_find();
+extern BYTE cargo_add(), cargo_cur_type(), cargo_cur_item(), cargo_next(), cargo_has_more(), cargo_find(), cargo_prev();
 extern VOID cargo_remove_cur(), cargo_remove_volume(), cargo_init_holds(), cargo_init_buffers(), game_noop_hook(),
 	cargo_select(), cargo_set_cursor(), cargo_get_cursor(), cargo_set_no_merge();
 extern WORD cargo_used_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_cur_shape(), cargo_cur_volume(),
 	cargo_cur_value(), cargo_hold_amount();
-extern BYTE *cargo_cur_name();
+extern BYTE *cargo_cur_name(), *cargo_type_name();
+extern WORD cargo_used_volume_cur();		/* C:2FE6 used cargo (inventory 0) */
+/* cargo_screen.c */
+extern VOID cargo_screen_open(), trade_buy(), trade_sell(), trade_scan_artifact();
+extern BYTE artifact_get_egg_armed();
 /* cargo_ui.c */
 extern VOID cargo_ui_click(), cargo_move_record(), cargo_ui_draw_row(), cargo_ui_set_view(), cargo_tv_print_percent_full(),
 	cargo_ui_select_pane(), cargo_msg_no_room_hold(), cargo_ui_unhilite(), cargo_ui_next_item(), cargo_ui_redraw(),
-	cargo_ui_draw_buttons(), cargo_ui_action();
-extern WORD cargo_prompt_volume();
+	cargo_ui_draw_buttons(), cargo_ui_action(), cargo_ui_read_item(), cargo_ui_page(), cargo_ui_set_mode(),
+	cargo_ui_layout_depot(), cargo_ui_layout_columns(), cargo_ui_layout_transfer(), trade_msg_insufficient_funds();
+extern WORD cargo_prompt_volume(), cargo_xfer_take_surface();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* cargo.c */
+extern BYTE *invname[];		/* D:0FFA */
 /* uninitialised (globals.c) */
 extern BYTE cargo_active;		/* D:92BA */
+extern BYTE cargo_datebuf[];	/* D:9284 */
+extern BYTE egg_armed;		/* D:92CB */
+extern BYTE egg_prompt;		/* D:92CA */
+extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
 
 #endif

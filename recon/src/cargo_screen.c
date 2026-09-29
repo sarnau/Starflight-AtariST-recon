@@ -29,17 +29,7 @@
 #include "colours.h"
 #include "tiles.h"
 #include "planet.h"
-
-extern BYTE egg_armed;		/* D:92CB */
-extern BYTE egg_prompt;		/* D:92CA */
-
-extern BYTE debristo();
-extern BYTE cargo_ui_run_dialog();
-extern VOID cargo_ui_read_item(), cargo_ui_page();
-extern VOID cargo_ui_set_mode();
-extern VOID cargo_ui_layout_depot(), cargo_ui_layout_columns(), cargo_ui_layout_transfer();
-extern VOID trade_msg_insufficient_funds();
-extern VOID debrisfrom();
+#include "enc.h"
 
 VOID artifact_set_egg_armed(v)
 BYTE v;

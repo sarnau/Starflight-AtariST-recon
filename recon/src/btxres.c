@@ -12,6 +12,7 @@
  */
 #include "sf.h"
 #include "sys.h"
+#include "txt.h"
 
 typedef struct {
 	LONG th_magic;
@@ -19,8 +20,6 @@ typedef struct {
 	WORD th_flags;
 	WORD th_count;
 } TEXTHDR;
-
-extern BYTE txt_resource();
 
 VOID stub1()
 {

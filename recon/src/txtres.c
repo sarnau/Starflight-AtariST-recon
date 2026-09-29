@@ -18,8 +18,6 @@ typedef struct {
 	WORD th_count;
 } TEXTHDR;
 
-extern VOID group_decr_slot_count();
-
 BYTE txt_header(fhandle)
 WORD fhandle;
 {

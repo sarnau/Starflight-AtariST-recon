@@ -22,8 +22,6 @@
 #include "tv.h"
 #include "txt.h"
 
-extern WORD starclassget();
-
 BYTE *surfname[] = { "crystalline", "gas", "liquid", "frozen", "molten", "rock" };
 
 VOID scan_print_surface()

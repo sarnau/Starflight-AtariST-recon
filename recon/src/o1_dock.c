@@ -103,10 +103,6 @@ BYTE *code_racename[] = {
 	" Mysterions"
 };
 
-extern BYTE *placename[];		/* D:5B02 */
-extern BYTE *artiname[];		/* D:5948 */
-
-
 LONG parsecode(s)
 BYTE *s;
 {
@@ -239,7 +235,6 @@ BYTE seccheck()
  *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each        (gfx_fn_e346_o1)
  *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks         (gfx_warp_effect)
  */
-extern WORD st[];		/* D:9FF4 the streak table: NSTREAKS records of STREAK_WORDS words (depth, x, y, colour) */
 #define STREAK_WORDS	4
 #define NSTREAKS	23
 #define LAST_STREAK	((NSTREAKS - 1) * STREAK_WORDS)	/* the index of the last record */
@@ -387,8 +382,7 @@ VOID warpfx()
  *   O1:0E87C  dock_launch  the launch sequence; with the flag it runs the security check first (D:AD22 = check failed)
  *                                                                                                       (dock_launch)
  */
-extern VOID streakinitb(), streakstep(), launch_countdown();
-extern VOID streakview_inset(), doorsclosed();
+VOID streakview_inset();
 
 VOID dockanim()
 {

@@ -18,9 +18,6 @@
 #include "sys.h"
 #include "gs.h"
 
-extern struct artrec *artifact_iter;	/* D:92CC */
-
-
 VOID artifact_table_add(gy, gx, orbit, acre, oy, ox, type, kind)
 WORD gy, gx, orbit, acre, oy, ox, type, kind;
 {

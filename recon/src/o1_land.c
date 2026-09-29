@@ -24,7 +24,6 @@
  *   O1:BDE8  land_patch      copy an 8x8 patch of the planet's surface bytes (with wrap around) through a
  *                            colour conversion into a buffer                                          (land_fn_bde8_o1)
  */
-extern VOID land_dot2x2();
 
 VOID land_dot2x2(y, x, c)
 WORD y, x, c;
@@ -104,7 +103,6 @@ WORD flags, row, col;
  *                              gfx_fill_quad_v (polygon fill); four variants mirror the projection in x and / or y
  *                              by the two low bits of the flags.  Returns 0 if interrupted, -1 when done.  (land_fn_bef6_o1)
  */
-extern VOID land_patch(), gfx_fill_quad_v();
 
 WORD land_draw_patch(src, div, flags, row, col)
 UBYTE *src;
@@ -192,9 +190,6 @@ WORD flags, row, col;
  *   O1:C43C  land_globe       render the surface at (lat, lon, zoom) as four patches plus a thick rim
  *                             segments; the arguments are clamped; returns 0 if interrupted          (land_draw_globe)
  */
-extern WORD land_draw_patch();
-extern WORD land_space_color();
-extern VOID land_rim();
 
 WORD land_size_step(grav)
 WORD grav;
@@ -322,8 +317,6 @@ WORD y0, x0, y1, x1;
  *   O1:C8FC  tri_front    0 if degenerate, 1 if the triangle's edges turn one way                  (land_fn_c8fc_o1)
  *   O1:C968  line_pair    two line segments (y0,x0)-(y1,x1)-(y2,x2)                                (gfx_line_pair)
  */
-extern LONG pseudo_angle();
-extern VOID tri_angles(), tri_rotate(), tri_sort();
 
 VOID tri_angles(ys, xs, out)
 WORD *ys, *xs;
@@ -405,11 +398,6 @@ WORD y0, x0, y1, x1, y2, x2, colour;
  *   O1:CCCC  land_grid      project an 11 x 11 grid of terrain heights (scaled by the height range)        (land_fn_cccc_o1)
  *   O1:CDC4  land_mesh      draw the 10 x 10 cells, shifted down by yoff, through land_quad               (land_fn_cdc4_o1)
  */
-extern LONG cos_deg();
-extern BYTE tri_front();
-extern VOID filltri(), line_pair(), land_project(), land_quad();
-
-extern LONG land_rot_hx, land_rot_hy, land_rot_vz, land_rot_dz, land_rot_vx, land_rot_dx, land_rot_vy, land_rot_dy, land_eye_dist;	/* D:9FD0 .. D:9FF0 */
 
 VOID land_quad(y0, x0, y1, x1, y2, x2, y3, x3, elev)
 WORD y0, x0, y1, x1, y2, x2, y3, x3, elev;
@@ -538,8 +526,6 @@ UBYTE *grid;
  *   O1:0D06E  descend     the landing animation (three phases of spinning, zooming frames)  (land_descend_anim)
  *   O1:0D212  ascend      the take-off animation (the same in reverse)                       (land_ascend_anim)
  */
-extern VOID land_rotation(), land_grid(), land_mesh();
-extern WORD land_atmosphere_color();
 
 
 VOID delay(n)
@@ -735,13 +721,13 @@ WORD y, x;
  *   O1:0D942  land_nop       empty                                                                      (land_nop)
  */
 /* data moved here from the data-only modules of the relink */
-/* D:5754 2 bytes */
+/* D:5754 2 bytes - zoomdiv[zoomstep] */
 WORD zoomsize = 2;
 
 /* D:5756 2 bytes */
 WORD zoomstep = 0;
 
-/* D:5758 4 bytes */
+/* D:5758 4 bytes - the planet's gravity, which sets the globe size */
 WORD zoomgrav = -9;
 
 /* D:575A 2 bytes */
@@ -753,21 +739,11 @@ UBYTE land_tab9[9][9] = { { 0, 25, 74, 119, 159, 193, 217, 233, 238 }, { 0, 24, 
 /* D:57AD 9 bytes - 9 projected row positions of a patch */
 UBYTE land_row9[9] = { 0, 20, 58, 94, 125, 151, 171, 183, 187 };
 
-/* D:57B6 36 bytes */
+/* D:57B6 36 bytes - globe sizes per zoom step */
 WORD zoomdiv[] = { 21, 19, 17, 15, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1 };
 
 /* D:57DA 364 bytes - sine of 0..90 degrees * 512 (LONG, 91 entries) */
 LONG sintab[91] = { 0, 4, 9, 13, 18, 22, 27, 31, 36, 40, 44, 49, 53, 58, 62, 66, 71, 75, 79, 83, 88, 92, 96, 100, 104, 108, 112, 116, 120, 124, 128, 132, 136, 139, 143, 147, 150, 154, 158, 161, 165, 168, 171, 175, 178, 181, 184, 187, 190, 193, 196, 199, 202, 204, 207, 210, 212, 215, 217, 219, 222, 224, 226, 228, 230, 232, 234, 236, 237, 239, 241, 242, 243, 245, 246, 247, 248, 249, 250, 251, 252, 253, 254, 254, 255, 255, 255, 256, 256, 256, 256 };
-
-extern WORD land_size_step();
-extern WORD land_globe();
-
-extern WORD viewy;		/* D:9FC8  view row (units of 48), 0..23 */
-extern WORD viewx;		/* D:9FCA  view column (units of 24), 0..47 */
-extern WORD zoomdiv[];		/* D:57B6  globe sizes per zoom step */
-extern WORD zoomsize;		/* D:5754  zoomdiv[zoomstep] */
-extern WORD zoomstep;		/* D:5756 */
-extern WORD zoomgrav;		/* D:5758  the planet's gravity, which sets the globe size */
 
 VOID zoomin_steps(y, x, py, px, pdy, pdx, pdz, psz, pn)
 WORD y, x;

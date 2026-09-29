@@ -16,9 +16,8 @@
 #include "txt.h"
 #include "coords.h"
 #include "tiles.h"
-
-extern VOID sys_flare_flash();
-extern BYTE artifact_get_egg_armed();
+#include "cargo.h"
+#include "tv.h"
 
 VOID game_victory_message()
 {

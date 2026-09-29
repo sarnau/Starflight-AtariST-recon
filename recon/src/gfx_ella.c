@@ -16,9 +16,6 @@
 #include "gfx.h"
 #include "txt.h"
 
-extern VOID gfx_ellipse_span2();
-extern VOID gfx_fill_ellipse();
-
 VOID gfx_fill_ellipse(ry, rx, cy, cx, color)
 WORD ry;
 WORD rx;

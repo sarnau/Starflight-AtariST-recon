@@ -67,7 +67,7 @@ extern VOID ship_show_balance(), ship_draw_stats();
 extern VOID ship_show_prices();
 /* o1_dock.c */
 extern BYTE seccheck();
-extern VOID warpfx();
+extern VOID warpfx(), streakview();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o0_pers_panel.c */
@@ -88,6 +88,10 @@ extern WORD wcy;
 extern WORD wleft;
 extern WORD wright;
 extern WORD wtop;
+extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
+extern WORD bldg_shown;		/* D:9DD4 how long the hovered building's name has been shown */
+extern WORD bldg_hover;		/* D:9DD6 building under the walker at the last call */
+extern WORD st[];		/* D:9FF4 the streak table: NSTREAKS records of STREAK_WORDS words (depth, x, y, colour) */
 
 /* a vertex of the walkable polygons of the concourse (o0_walk.c, o0_concourse.c) */
 struct polypt {

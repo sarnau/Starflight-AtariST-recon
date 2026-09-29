@@ -37,9 +37,7 @@ BYTE hy_step_started = 0;
 /* D:5752 2 bytes */
 BYTE hy_spare[2] = { 0, 0 };
 
-extern VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates(), hyper_local_view();
-
-extern BYTE hy_step_started;		/* D:5751 */
+VOID hyper_nebulae(), hyper_cell_stars(), hyper_stars(), hyper_flux_gates();
 
 VOID hyper_local_view(all, flip)
 BYTE all, flip;
@@ -517,10 +515,6 @@ WORD hyper_in_nebula()
  *   O1:B858  hyper_travel_step    the movement command: one step; on a star "Commencing System Penetration...", on a
  *                                 flux gate the warp effect; updates the nebula flag and its sound   (hyper_travel_step)
  */
-extern WORD hyper_in_nebula();
-extern WORD hyper_move_ship();
-extern VOID streakview();
-extern VOID bridge_shields_drop_magnetic(), bridge_nav_menu_nebula_left();
 
 BYTE hyper_star_reached()
 {

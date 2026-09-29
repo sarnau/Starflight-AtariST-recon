@@ -161,7 +161,6 @@ WORD kbhit();
 VOID tick();
 
 BYTE _ungot = 0;
-extern WORD _ungotc;
 
 WORD conin()
 {

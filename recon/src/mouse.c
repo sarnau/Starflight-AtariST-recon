@@ -22,8 +22,6 @@
  * differently (the original does `movea.l d0,a3 / adda.l base,a3`, i.e. a byte-pointer plus long).
  * Mono: two words per row; low resolution: eight words (first plane mask+image, the others mask only).
  */
-extern WORD gmsvcnt;
-extern UWORD gmsvofs;
 
 VOID moudsp(front, src)
 BYTE front;
@@ -173,7 +171,6 @@ BYTE front;
  * Button bit 1 is the left, bit 0 the right button.  In this build a press clears gmleft/gmlup (Omega sets its gmldown) and a
  * release sets gmlup and, if a double click is pending (gmldbl), records the double-click position.
  */
-extern BYTE gmbutn;
 
 VOID mousvec(p)
 BYTE *p;
@@ -530,8 +527,6 @@ BYTE fllmask[32] = { 255, 255, 127, 255, 63, 255, 31, 255, 15, 255, 7, 255, 3, 2
 
 /* D:2F7C 32 bytes */
 BYTE flrmask[32] = { 0, 0, 128, 0, 192, 0, 224, 0, 240, 0, 248, 0, 252, 0, 254, 0, 255, 0, 255, 128, 255, 192, 255, 224, 255, 240, 255, 248, 255, 252, 255, 254 };
-
-extern WORD msarrow[258], mshand[258];
 
 BYTE mouflag()
 {

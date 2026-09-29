@@ -33,8 +33,6 @@
 #include "txt.h"
 
 
-extern VOID mspos();
-
 WORD txtitem(item, msg, y, x)
 struct dlgitem *item;
 WORD msg;

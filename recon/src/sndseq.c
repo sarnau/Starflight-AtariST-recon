@@ -26,9 +26,6 @@
  * clickon (D:C3CE), idleptr (D:C3D0).  The "bsr.b" calls inside this module (sndterm->sndstop, sndclik->sndbusy,
  * idle_tick->idletim) show sndterm..idletim are one compilation unit.
  */
-extern WORD cursong;
-extern BYTE clickon;
-extern LONG (*idleptr)();
 
 VOID sndreset(), snd_all_off();
 
@@ -130,11 +127,6 @@ struct song {
 	UBYTE nvoice;
 	UWORD voiceoff[1];
 };
-
-extern BYTE sndguard;
-extern BYTE *songbuf;
-extern struct songhdr songhdr;
-extern UWORD songoff[37];
 
 WORD tim60s();
 VOID sndnote(), snd_set_voice_mode();

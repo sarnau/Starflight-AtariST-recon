@@ -37,9 +37,6 @@
  *   O2:0CBB2  tv_nav_lost           navigation lost: weather not calm and the skill not high         (tv_nav_lost)
  */
 WORD terrain_cost = 50;			/* D:9118 (initialised) */
-extern WORD tv_fuel;			/* D:A17A */
-
-extern WORD weather_get_efficiency();
 
 WORD tv_fuel_get()
 {
@@ -141,7 +138,6 @@ BYTE tv_nav_lost()
  *                                                                                    (tv_draw_ship_distance)
  * planet_direction_name: the inner switch of `case 1' has no return for a value outside -1..1 and falls into `case -1'.
  */
-extern WORD tv_calc_distance_to_ship();
 
 char *planet_direction_name(dx, dy)
 WORD dx, dy;
@@ -507,8 +503,6 @@ WORD tv_get_view_mode()
  *   O2:0DB52  planet_draw_block_borders borders of one cell against its four neighbours                       (planet_draw_block_borders)
  *   O2:0DD04  gfx_fill_cell             fill one view cell with a colour                                      (gfx_fill_cell)
  */
-extern WORD planet_edge_mask();
-extern VOID gfx_draw_contour_edges(), gfx_draw_contour_segment();
 
 VOID gfx_draw_contour_segment(y, x, colour, dir)
 WORD y, x;
@@ -767,7 +761,6 @@ WORD colour;
  *   O2:0DD84  planet_draw_view_rect  view cell (y, x) showing map cell (my, mx): fill, borders, then the objects of the cell   (Ghidra: planet_draw_view_rect)
  *   O2:0DE50  planet_draw_map_cell   map cell -> view cell (planet_view_to_map), then planet_draw_view_rect                     (planet_draw_map_cell)
  */
-extern VOID planet_draw_block_borders();
 
 VOID planet_draw_view_rect(y, x, my, mx)
 WORD y, x;
@@ -941,8 +934,6 @@ BYTE f;
  *   O2:0E848  planet_redraw_after_scroll    redraw the exposed strips after a scroll by (dx, dy) (not at VM_FAR)  (planet_redraw_after_scroll)
  *   O2:0E996  planet_draw_cells_span        draw a span of view cells from the terrain bytes            (planet_draw_cells_span)
  */
-extern VOID planet_scanning_msg(), planet_load_diagonal(), planet_load_vertical(), planet_load_horizontal();
-extern VOID planet_contour_vertical(), planet_contour_horizontal();
 
 VOID planet_scroll_window(dy, dx)
 WORD dy, dx;
@@ -1166,9 +1157,6 @@ WORD y0, x0;
  *   O2:0EEFC  planet_redraw_all_cells    every cell of the view, then the contours                               (planet_redraw_all_cells)
  *   O2:0EFB6  planet_redraw_view         ENTRY: full redraw of the terrain view                                  (planet_redraw_view)
  */
-extern VOID planet_draw_cells_span(), planet_contour_block();
-extern VOID planet_calc_visible_blocks(), planet_redraw_block_at(), planet_redraw_blocks_a(), planet_redraw_blocks_b();
-extern VOID planet_redraw_all_cells();
 
 VOID planet_redraw_block_at(y, x, oy, ox)
 WORD y, x;
@@ -1306,11 +1294,6 @@ VOID planet_redraw_view()
  * planet_dir_to_delta: the direction commands of the eight compass points fall through from a double-step case to the
  * single-step case (0x107: dx = -1 then dy = -1 ...).
  */
-extern WORD minerals_pickup_at_cell(), cargo_xfer_take_surface();
-extern VOID planet_redraw_after_scroll();
-extern BYTE planet_move_center();
-extern VOID tv_fuel_consume_move();
-extern BYTE planet_dir_to_delta();
 
 BYTE planet_dir_to_delta(cmd, pdy, pdx)
 WORD cmd;
@@ -1416,13 +1399,6 @@ WORD cmd;
  *   O2:0F6E6  gfx_draw_cursor_box       four corner ticks (colour 0x86) around a view cell                                            (gfx_draw_cursor_box)
  *   O2:0F868  tv_update_cursor_box      ENTRY: erase the old box and draw the new one at the pixel (args -1: erase only, -2: redraw)   (tv_update_cursor_box)
  */
-extern BYTE marker_color;		/* D:A17C */
-
-extern WORD box_y, box_x;		/* D:9148 914A (defined in o2_terr_cell) */
-
-extern BYTE planet_pixel_to_view_cell();
-extern VOID gfx_draw_object_icon(), tv_cursor_get_cell();
-extern VOID gfx_draw_cursor_box();
 
 VOID planet_redraw_cell_at(y, x)
 WORD y, x;

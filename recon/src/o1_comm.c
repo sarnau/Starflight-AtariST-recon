@@ -88,7 +88,6 @@ VOID comm_select_player_side()
  *   7330  comm_change_attitude attitude += delta, clamped to 0..100, then the mood update
  */
 extern WORD mood_line_limits[];
-extern VOID enc_delay_next_action();
 
 VOID comm_update_mood()
 {
@@ -225,10 +224,6 @@ BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
 
 /* D:5288 16 bytes - the alien's lines before it signs off, min / max per mood (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
 WORD mood_line_limits[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
-
-extern BYTE comm_distress_rescued;
-extern BYTE comm_ship_comm_ok();
-extern VOID comm_player_say();
 
 char *speaker_name[] = { "TRANSMITTING", "RECEIVING" };
 
@@ -456,10 +451,6 @@ VOID comm_end_if_comm_off()
  *   7806  comm_poll   comm_poll(kclass, psub): kclass MENU_COMM hail / distress, MENU_TALK, MENU_POSTURE, MENU_TOPICS, MENU_YESNO, sub-key
  *                     in *psub; returns a result code (8 talk, 9 hailed, 11 answer, 4 wait, -1 nothing)
  */
-extern BYTE comm_just_hailed;
-extern BYTE comm_link_ended();
-extern WORD comm_hail(), comm_send_hail(), comm_talk_menu_select(), comm_end();
-extern VOID comm_script_poll(), comm_player_topic(), comm_player_answer();
 
 BYTE sub_mood[] = { MOOD_FRIENDLY, MOOD_HOSTILE, MOOD_OBSEQUIOUS };
 
@@ -597,11 +588,6 @@ WORD *psub;
  *   7C8C  comm_init_player    the player's side: names, the crew's races, the player's phrase record (originator 0x10)
  *   7D5E  comm_calc_translate_skill     the player's translation skill @D3B6 (garbles alien words) from the communications officer
  */
-extern WORD comm_officer_slot;
-
-extern WORD comm_officer_race;
-extern struct commrec *comm_load_phrases();
-extern WORD lib_isqrt_word();
 
 WORD comm_load_alien()
 {
@@ -779,10 +765,6 @@ VOID enc_load_vessel_types()
  *   829A  comm_init_encounter set up both sides for a new encounter ('Player comm not inited' / 'Alien comm not Inited')
  *   837A  comm_can_leave      may the player break off the encounter
  */
-extern BYTE enc_type_special_flag();
-extern WORD comm_load_alien();
-extern WORD comm_init_player();
-extern VOID comm_calc_translate_skill(), comm_reset_session();
 
 VOID comm_calc_player_strength()
 {
@@ -915,7 +897,6 @@ BYTE comm_can_leave()
  *   8408  comm_finish   'finicomm': the alien race's attitude in the game state = half the change of this session, ... ;
  *                       free the phrase texts, the comm memory, reset the state
  */
-extern VOID comm_free_text();
 
 VOID comm_finish()
 {

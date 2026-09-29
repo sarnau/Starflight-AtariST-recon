@@ -16,11 +16,7 @@
  */
 #include "sf.h"
 #include "sys.h"
-
-extern ULONG snd_size;
-extern char *snd_data;
-extern BYTE snd_period;
-extern char sndtab[];
+#include "snd.h"
 
 VOID snd_playback()
 {

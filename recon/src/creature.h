@@ -150,16 +150,44 @@ extern WORD creature_box_from_xy();
 extern struct species *creature_species_ptr();
 extern struct zlife *creature_zone_ptr();
 extern struct zenv *creature_zone_env_ptr();
+/* o2_ai_act.c */
+extern BYTE creature_in_active_range();
+extern VOID creature_apply_weapon_effects(), creature_ai_update();
 /* o2_ai_pred.c */
 extern VOID creature_obj_clear_moved();
-extern BYTE creature_obj_walks(), creature_is_enraged(), creature_adjacent_to_tv(), creature_has_hp();
+extern BYTE creature_obj_walks(), creature_is_enraged(), creature_adjacent_to_tv(), creature_has_hp(), creature_near_shot();
 /* o2_cg_body.c */
 extern BYTE niche_is_plant();
+extern char *pick_body_shape(), *pick_covering();
+/* o2_cg_gait.c */
+extern VOID gen_locomotion();
+/* o2_cg_limbs.c */
+extern VOID pick_flight_organ(), pick_mobility(), pick_limb_type();
+/* o2_cg_size.c */
+extern VOID gen_size_class(), gen_colour_range();
+/* o2_cg_surface.c */
+extern VOID gen_limb_count(), pick_surface_pattern();
+/* o2_creature_cd.c */
+extern VOID roll_flyer(), pick_weapon_organ(), gen_head_count();
+extern WORD pick_part_count();
+extern char *pick_head_part();
+/* o2_desc_life.c */
+extern VOID creature_print_life_summary();
 /* o2_desc_words.c */
-extern BYTE creature_part_needs_no_s();
+extern BYTE creature_part_needs_no_s(), creature_weapon_uncounted(), creature_part_is_single();
 extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count();
+/* o2_eco_gen.c */
+extern WORD eco_generate_planet_life();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* o2_cg_gen.c */
+extern char *cg_sizeword[];		/* D:666C */
+/* o2_crt_life.c */
+extern UBYTE ndeposits;
+/* o2_desc_look.c */
+extern BYTE *nichetbl[];
+/* o2_desc_words.c */
+extern BYTE *adjtbl[];
 /* o2_eco_zones.c */
 extern WORD eco_consumer_group_size;
 extern WORD eco_consumer_groups;
@@ -185,5 +213,13 @@ extern WORD shotr;
 extern WORD shotc;
 extern WORD tvr;
 extern WORD tvc;
+extern UBYTE *creature_zone_tab;	/* D:92D2 */
+extern UBYTE *creature_zone_env_tab;		/* D:92D6 */
+extern UBYTE *creature_species;		/* D:92DA */
+extern BYTE *box_bitmap;		/* D:92DE */
+extern WORD *box_index;			/* D:92E2 */
+extern UBYTE *box_records;		/* D:92E6 */
+extern UBYTE *box_end;			/* D:92EA */
+extern WORD nbacre0;
 
 #endif

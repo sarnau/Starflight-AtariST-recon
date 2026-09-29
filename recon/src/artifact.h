@@ -20,4 +20,8 @@ struct artrec {
 /* artifact_table.c */
 extern VOID artifact_table_add(), artifact_table_rewind();
 
+/* variables (moved here from the declarations repeated in the C sources) */
+/* uninitialised (globals.c) */
+extern struct artrec *artifact_iter;	/* D:92CC */
+
 #endif

@@ -30,7 +30,7 @@
 /* D:5234 2 bytes - the galaxy map is loaded (hyper_gm_is_loaded/hyper_gm_init/hyper_gm_fini); also cleared by arena_init */
 BYTE arenaflag[2] = { 0, 0 };
 
-extern WORD hyper_gm_read_cb();
+WORD hyper_gm_read_cb();
 
 BYTE hyper_gm_is_loaded()
 {

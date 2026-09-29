@@ -14,9 +14,6 @@
 #include "gfx.h"
 #include "txt.h"
 
-extern VOID gfx_ellipse_plot4();
-extern VOID gfx_draw_ellipse();
-
 VOID gfx_draw_ellipse(ry, rx, cy, cx, color)
 WORD ry;
 WORD rx;

@@ -15,15 +15,7 @@
 #include "sys.h"
 #include "txt.h"
 #include "race.h"
-
-extern BYTE enc_spawn_reinforcements();
-extern WORD cm_fleet_race(), cm_pick_remark_or_question();
-extern VOID cm_set_talk_pct(), cm_say(), cm_greet(), cm_answer_hail();
-
-extern BYTE comm_scan_announced;
-extern BYTE cm_att_shown;		/* D:56C4 */
-extern BYTE cm_ann_pre[], cm_ann_pre2[], cm_ann_post[];	/* D:56AF, D:56B9, D:56C2 */
-extern BYTE *cm_ann_txt[];		/* D:55DA */
+#include "enc.h"
 
 VOID cm_announce()
 {

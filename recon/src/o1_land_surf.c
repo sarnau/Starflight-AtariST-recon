@@ -20,11 +20,6 @@
 #include "bridge.h"
 #include "tiles.h"
 
-extern VOID netdraw(), skyband(), altrange(), zoomin(), zoomout();
-extern VOID descend(), ascend(), land_crash_message();
-extern BYTE land_check();
-
-
 WORD landsurf(manual)
 BYTE manual;
 {

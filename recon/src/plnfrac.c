@@ -15,9 +15,6 @@
 #include "planet.h"
 #include "bridge.h"
 
-extern BYTE spread[];		/* D:2A96 */
-
-
 UBYTE setcell(p, v)
 register UBYTE *p;
 register WORD v;

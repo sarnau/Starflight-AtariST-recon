@@ -31,15 +31,6 @@ BYTE *thrynn_msg_elowan_aboard = "Ssso you arrre friendss withh the Elllowann. O
 /* D:216E 144 bytes */
 BYTE *thrynn_msg_elowan_ally = "Our inntelligenccce inndicatess that you havve allied with the Ellowannn. Unlesss you change your minnd we mussst conssider you our ennemy.";
 
-extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */
-extern UBYTE ally_flags2;		/* D:B3C1  bit 7 Elowan ally */
-extern BYTE *elowan_msg_thrynn_aboard;	/* D:1F80 */
-extern BYTE *elowan_msg_thrynn_ally;	/* D:2006 */
-extern BYTE *msg_no_human_aboard;	/* D:2078 */
-extern BYTE *thrynn_msg_elowan_aboard;	/* D:20F2 */
-extern BYTE *thrynn_msg_elowan_ally;	/* D:216E */
-
-
 VOID comm_alien_break_off(msg)
 BYTE *msg;
 {

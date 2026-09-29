@@ -16,8 +16,6 @@
 #include "gfx.h"
 #include "txt.h"
 
-extern WORD stubc();
-
 WORD getmous(mask, yp, xp)
 BYTE mask;
 WORD *yp;

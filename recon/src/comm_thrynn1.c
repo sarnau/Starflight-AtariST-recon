@@ -16,7 +16,7 @@
 #include "items.h"
 
 /* data moved here from the data-only modules of the relink */
-/* D:2330 140 bytes */
+/* D:2330 140 bytes - format with the quantity / 10 . quantity % 10 */
 BYTE *thrynn_msg_plutonium = "We dettect you are carrrying ssome plllutonium. We willl payy welll for thisss. Let uss ssay %d.%d unitss of energy crystalsss. Agreed?";
 
 /* D:23BC 193 bytes */
@@ -25,10 +25,7 @@ BYTE *thrynn_msg_shield = "To demonsstratte our good willl we willl sssell you a
 /* D:247E 62 bytes */
 BYTE *thrynn_msg_too_poor = "You do nott have enoughhh. Do nnot tryy to deceivve usss.";
 
-extern BYTE *thrynn_msg_plutonium;	/* D:2330  format with the quantity / 10 . quantity % 10 */
-extern BYTE *thrynn_msg_shield;		/* D:23BC */
-extern BYTE *thrynn_msg_too_poor;	/* D:247E */
-extern WORD comm_thrynn_plutonium_answer(), comm_thrynn_shield_device_answer();
+WORD comm_thrynn_plutonium_answer(), comm_thrynn_shield_device_answer();
 
 WORD comm_thrynn_offer_buy_plutonium()
 {

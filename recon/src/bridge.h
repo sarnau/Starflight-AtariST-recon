@@ -157,25 +157,78 @@ extern WORD cur_planet_num, cur_planet_orbit;	/* D:A1B0 D:A1B2 */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* bridge.c */
-extern VOID bridge_menu_item_pair(), bridge_nav_menu_shields_down(), bridge_request_options(), bridge_refresh_panel_and_menu();
-extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll();
+extern VOID bridge_menu_item_pair(), bridge_nav_menu_shields_down(), bridge_request_options(), bridge_refresh_panel_and_menu(),
+	bridge_shields_drop_magnetic(), bridge_nav_menu_nebula_left(), bridge_set_sensor_target();
+extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll(), bridge_panel_is_status();
+extern WORD ship_damage_percent(), crew_sci_skill_high(), bridge_get_panel_list_kind();
+/* o1_land_surf.c */
+extern VOID orbitdraw();
+/* o1_pad_draw.c */
+extern VOID paddraw(), padcursor();
+extern WORD padrow_step(), padcol_step();
 /* o1_scan_analysis.c */
-extern VOID scan_draw_sensor_box();
+extern VOID scan_draw_sensor_box(), scan_set_target_alive();
+/* o1_scan_beam.c */
+extern VOID scan_planet_screen();
+/* o1_scan_mass.c */
+extern VOID scan_planet_mass_sci(), scan_print_composition();
+extern WORD scan_split_pow10();
+/* o1_scan_screen.c */
+extern VOID scan_print_sensor_reading();
+extern LONG scan_slot_bio_pct(), scan_slot_energy_pct();
 /* o1_scan_select.c */
 extern VOID ship_burn_fuel();
 /* o1_ship.c */
 extern BYTE ship_any_crew_injured();
 extern BYTE *ship_component_name();
 extern WORD ship_component_eff_offset();
-extern VOID ship_print_component_status(), ship_print_crew_status(), ship_repair_select_next(), ship_heal_select_next();
+extern VOID ship_print_component_status(), ship_print_crew_status(), ship_repair_select_next(), ship_heal_select_next(),
+	ship_repair_begin(), ship_repair_select_prev(), ship_heal_begin(), ship_heal_select_prev(), ship_heal_tick(),
+	ship_repair_tick();
+/* o1_ship_click.c */
+extern VOID ship_repair_click_select(), ship_heal_click_select();
+/* o1_sys.c */
+extern WORD starclassget();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* o1_planet_log.c */
+extern WORD fuel_tenths;		/* D:4F34 */
 /* uninitialised (globals.c) */
 extern WORD heal_target;		/* D:5216 */
 extern BYTE (*notepad)[LOG_LINE];	/* D:A0C6 */
 #define PAD_ROWS	6		/* notepad lines shown on the screen (padrow 0 .. PAD_ROWS - 1) */
 extern WORD repair_target;		/* D:5214 */
 extern BYTE sens_off;		/* D:BC31 */
+extern BYTE alien_present;	/* D:9310 */
+extern BYTE bridge_from_surface;		/* D:9311 */
+extern WORD panel_list_kind;	/* D:92F6 */
+extern WORD list_sel;		/* D:92F8 */
+extern WORD list_sel2;		/* D:92FA */
+extern UBYTE *tv_buf1;		/* D:9312 */
+extern UBYTE *tv_buf2;		/* D:9316 */
+extern WORD padrow;		/* D:A0CA */
+extern WORD padcol;		/* D:A0CC */
+extern WORD padline;		/* D:A0CE */
+extern BYTE padblink;		/* D:A0D0 */
+extern WORD oldrow, oldcol;	/* D:D428, D:D42A */
+extern BYTE scan_valid;			/* D:9DEA */
+extern WORD fuel_burn;			/* D:9DEC */
+extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
+extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
+extern WORD starclass;		/* D:A0D2 */
+extern WORD skycolor_var;		/* D:A0D4 */
+extern WORD planets[8];		/* D:A0D6 the colour of the planet in each orbit, 0 none */
+extern WORD orbx[8];		/* D:A0E6 */
+extern WORD orby[8];		/* D:A0F6 */
+extern WORD orba[8];		/* D:A106 */
+extern WORD orbb[8];		/* D:A116 */
+extern WORD shipx, shipy;	/* D:A126, D:A128 */
+extern BYTE shipdirty;		/* D:A12A */
+extern BYTE sysredraw;		/* D:A12B */
+extern WORD shipcx, shipcy;	/* D:A12C, D:A12E */
+extern WORD savex, savey;	/* D:AD26, D:AD28 */
+extern WORD oblit_pos1, oblit_pos2, oblit_pos3;	/* D:AD38, D:AD3A, D:AD3C */
+extern UBYTE oblit_orbit1, oblit_orbit2, oblit_orbit3;	/* D:AD3E, D:AD3F, D:AD40 */
 
 extern struct menu menu_comm;
 

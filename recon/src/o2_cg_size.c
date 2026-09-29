@@ -14,8 +14,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-extern BYTE star_spectral_index();
-
 VOID gen_size_class(sp)
 struct species *sp;
 {

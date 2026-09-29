@@ -109,29 +109,49 @@ extern BYTE cargo_have_at_least();
 extern VOID comm_script_ask(), comm_alien_break_off(), comm_give_artifact();
 
 /* functions (moved here from the declarations repeated in the C sources) */
+/* cargo_util.c */
+extern BYTE txt_is_vowel();
+/* comm_elowan.c */
+extern WORD comm_elowan_ask_fuel_need(), comm_elowan_msg_elan_destroyed();
+/* comm_msg.c */
+extern WORD comm_elowan_msg_thrynn_aboard(), comm_elowan_msg_thrynn_ally(), comm_thrynn_msg_elowan_aboard(),
+	comm_thrynn_msg_elowan_ally();
+extern VOID comm_msg_no_human_aboard();
 /* comm_orbit.c */
-extern WORD comm_orbit_permission_ask();
+extern WORD comm_orbit_permission_ask(), comm_script_poll_answer();
+/* comm_police.c */
+extern WORD comm_police_security_check(), comm_police_seize_assets();
+/* comm_script.c */
+extern VOID comm_script_poll();
+/* comm_thrynn1.c */
+extern WORD comm_thrynn_offer_buy_plutonium(), comm_thrynn_offer_shield_device();
 /* comm_thrynn2.c */
 extern WORD comm_thrynn_offer_buy_artifact();
 /* comm_veloxi1.c */
-extern WORD comm_veloxi_ask_focusing_stone();
+extern WORD comm_veloxi_ask_focusing_stone(), comm_veloxi_ask_egg();
 /* comm_veloxi2.c */
 extern WORD comm_veloxi_demand_tribute();
 /* o1_comm.c */
-extern VOID comm_set_mem_active(), comm_update_mood(), comm_select_player_side(), comm_end_if_comm_off();
-extern BYTE comm_get_ended(), comm_link_active();
+extern VOID comm_set_mem_active(), comm_update_mood(), comm_select_player_side(), comm_end_if_comm_off(), comm_print_yes_no(),
+	comm_finish();
+extern BYTE comm_get_ended(), comm_link_active(), comm_init_encounter();
 /* o1_comm_greet.c */
-extern WORD cm_flagged();
+extern WORD cm_flagged(), cm_fleet_race(), cm_pick_remark_or_question();
+extern VOID comm_talk_pct_calc(), cm_say(), cm_greet(), cm_answer_hail();
 /* o1_comm_misc.c */
-extern VOID comm_schedule_next_line(), comm_start_patience_timer();
+extern VOID comm_schedule_next_line(), comm_start_patience_timer(), comm_player_say();
+extern BYTE comm_posture_att_change();
+/* o1_comm_phrases.c */
+extern struct commrec *comm_load_phrases();
+extern VOID comm_free_text();
 /* o1_comm_pick.c */
 extern VOID cm_babble(), cm_pick_phrase();
 /* o1_comm_reply.c */
-extern VOID cm_react();
+extern VOID cm_react(), cm_set_talk_pct();
 /* o1_comm_speak.c */
 extern VOID cm_speak();
 /* o1_comm_update.c */
-extern VOID cm_update();
+extern VOID cm_update(), cm_announce();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o1_comm.c */
@@ -141,6 +161,14 @@ extern BYTE comm_player_fired;
 extern WORD comm_postures_reacted;		/* D:5272 */
 /* o1_comm_phrases.c */
 extern WORD comm_line_len;
+extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
+extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
+extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
+extern BYTE cm_s5748[];
+extern BYTE *cm_topic_names[];		/* D:5706 */
+extern BYTE cm_att_shown;		/* D:56C4 */
+extern BYTE cm_ann_pre[], cm_ann_pre2[], cm_ann_post[];	/* D:56AF, D:56B9, D:56C2 */
+extern BYTE *cm_ann_txt[];		/* D:55DA */
 /* uninitialised (globals.c) */
 extern BYTE cm_shields_noticed;		/* D:D418 */
 extern BYTE cm_weapons_noticed;		/* D:D419 */
@@ -171,6 +199,12 @@ extern BYTE *commmem;
 extern BYTE *commmem2;
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD player_str;
+extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */
+extern UBYTE ally_flags2;		/* D:B3C1  bit 7 Elowan ally */
+extern BYTE comm_just_hailed;
+extern WORD comm_officer_slot;
+extern WORD comm_officer_race;
+extern BYTE comm_scan_announced;
 
 extern WORD crew_races;			/* D:5276 bit mask of the races in the crew (1 << race) */
 #define crew_races_low	(*((BYTE *) &crew_races + 1))	/* D:5277 its low byte: 0 human, 2 Thrynn, 3 Elowan */

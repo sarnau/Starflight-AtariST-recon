@@ -19,8 +19,6 @@
 #include "bridge.h"
 #include "gs.h"
 
-extern BYTE paltab[];		/* D:2A66 */
-
 BYTE pg_mineral_density();
 WORD pg_kind_mass();
 VOID pg_finish();

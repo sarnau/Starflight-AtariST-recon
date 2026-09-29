@@ -61,10 +61,6 @@ BYTE plngen_atmos_mid[] = { 15, 16, 17, 15, 18, 19, 20, 0, 15 };
 BYTE plngen_atmos_cold[] = { 14, 12, 7, 6, 0 };
 
 
-extern WORD kind_mass_min[], kind_mass_max[];
-extern BYTE plngen_hydro_cold[], plngen_hydro_hot[], plngen_hydro_mid[];
-extern BYTE plngen_atmos_cold[], plngen_atmos_hot[], plngen_atmos_mid[];
-
 BYTE pg_material(), pg_zone_average(), star_color_index();
 BYTE pg_pick_hydro(), pg_pick_atmos();
 VOID pg_land_colors(), pg_ocean_colors(), pg_snow_color(), pg_set_atmos(), pg_set_hydro();

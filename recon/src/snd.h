@@ -31,8 +31,23 @@ extern VOID sndstop(), sndclik(), idle_tick(), idletim(), start_song();
 extern BYTE sndbusy();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* console.c */
+extern char sndtab[];
 /* uninitialised (globals.c) */
 extern BYTE vblidle;
+extern BYTE snd_on;			/* enable flag */
+extern BYTE kclkflg;			/* key click flag */
+extern WORD vmode[4];			/* voice modes */
+extern WORD noisev;			/* voice assigned to the noise generator, -1 none */
+extern LONG ghz200;			/* counter at timinit */
+extern ULONG snd_size;
+extern char *snd_data;
+extern BYTE snd_period;
+extern WORD cursong;
+extern BYTE clickon;
+extern LONG (*idleptr)();
+extern BYTE *songbuf;
+extern UWORD songoff[37];
 
 /* one of the five voice slots of the song sequencer, 14 bytes (sndseq.c); when != 0: the slot is in use */
 struct slot {
@@ -63,5 +78,6 @@ struct songhdr {
 	UBYTE nsongs;
 	BYTE pad;
 };
+extern struct songhdr songhdr;		/* read from the song library file (sndseq.c) */
 
 #endif

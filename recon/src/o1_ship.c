@@ -244,14 +244,6 @@ LONG repair_next = 0;
 /* D:522A 6 bytes - element ids a repair may ask for: 1 4 12 16 20 */
 BYTE repair_items[] = { MIN_ALUMINUM, MIN_COBALT, MIN_MOLYBDENUM, MIN_PROMETHIUM, MIN_TITANIUM, 0 };	/* the manual's repair minerals */
 
-extern WORD comp_offflag[];		/* D:5218 */
-extern BYTE repair_items[];		/* D:522A element ids a repair may ask for: 1 4 12 16 20 */
-extern LONG repair_next;		/* D:5226 */
-extern WORD engineer_off;		/* D:A41A offset of the engineer's crew record in gs */
-extern WORD bridge_get_panel_list_kind();
-extern WORD ship_engineer_skill();
-extern BYTE ship_repair_use_material();
-
 VOID ship_repair_screen()
 {
 	WORD i, col, eff;
@@ -448,9 +440,6 @@ VOID ship_repair_tick()
 /* data moved here from the data-only modules of the relink */
 /* D:5230 4 bytes */
 LONG heal_next = 0;
-
-extern LONG heal_next;			/* D:5230 */
-extern WORD doctor_off;			/* D:A41E offset of the doctor's crew record in gs */
 
 VOID ship_heal_screen()
 {

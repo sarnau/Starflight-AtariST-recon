@@ -15,13 +15,11 @@
 #include "coords.h"
 
 /* data moved here from the data-only modules of the relink */
-/* D:5946 2 bytes */
+/* D:5946 2 bytes - the block is allocated */
 BYTE acreflag = 0;
 
 /* D:5947 1 bytes */
 BYTE planet_acres_pad = 0;
-
-extern BYTE acreflag;			/* D:5946  the block is allocated */
 
 WORD acresready()
 {

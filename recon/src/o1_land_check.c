@@ -25,10 +25,6 @@
 #include "items.h"
 #include "colours.h"
 
-extern BYTE land_computers_down(), land_gravity_crushes();
-extern WORD land_fuel_needed(), land_endurium();
-extern VOID delay();
-
 WORD land_atmosphere_color()
 {
 	switch (curplanet->pl_atmos) {

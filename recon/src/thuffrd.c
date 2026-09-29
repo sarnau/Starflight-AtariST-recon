@@ -18,8 +18,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE *dbbase;
-
 VOID Tconv(), unhuff();
 
 VOID Tconvgrp(group)

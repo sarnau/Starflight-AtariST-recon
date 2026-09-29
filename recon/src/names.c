@@ -23,9 +23,7 @@
 #include "gs.h"
 #include "items.h"
 #include "race.h"
-
-extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
-
+#include "txt.h"
 
 BYTE racestat[NCRACE * NRSTAT] = {
 	50, 30, 30, 30, 30, 32, 80, 6, 9,

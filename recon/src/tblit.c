@@ -16,8 +16,6 @@
 #include "gfx.h"
 #include "txt.h"
 
-extern WORD lftmask[], rgtmask[];
-
 VOID bltshift(), bltcopy();
 BYTE blthit();
 WORD pixfrac();

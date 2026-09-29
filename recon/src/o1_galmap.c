@@ -18,7 +18,7 @@
 #include "colours.h"
 #include "tiles.h"
 
-extern VOID hyper_map_labels(), hyper_map_dialog(), hyper_map_frame();
+VOID hyper_map_frame();
 
 VOID hyper_show_map(py, px, mark)
 UBYTE py, px;

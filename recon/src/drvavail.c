@@ -12,8 +12,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern WORD nflops;
-
 VOID get_nflops()
 {
 	nflops = *(WORD *) 0x4a6L;

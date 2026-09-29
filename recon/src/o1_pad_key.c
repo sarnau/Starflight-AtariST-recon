@@ -28,16 +28,6 @@
 /* D:5E54 4 bytes */
 LONG padtime = 0;
 
-extern WORD padrow;		/* D:A0CA */
-extern WORD padcol;		/* D:A0CC */
-extern WORD padline;		/* D:A0CE */
-extern BYTE padblink;		/* D:A0D0 */
-extern LONG padtime;		/* D:5E54 */
-extern WORD oldrow, oldcol;	/* D:D428, D:D42A */
-
-extern VOID paddraw(), padcursor();
-extern WORD padrow_step(), padcol_step();
-
 VOID padinit()
 {
 	WORD i;

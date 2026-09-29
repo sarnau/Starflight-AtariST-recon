@@ -1138,6 +1138,35 @@ gs.h instead of repeating their declarations (o1_comm_reply.c: public-order only
 Checks: all 204 modules' assembly identical to the committed state (one public-order), the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The `extern` declarations of the C sources into the headers (done).** The .c files declared 647 names `extern` at file
+scope, each in the one file that used it. 352 of them (174 functions, 178 variables) now live in the subsystem headers,
+in the `/* <defining file>.c */` sections of the functions and variables parts (new sections where the file had none, e.g.
+cargo.h `cargo_screen.c`, enc.h `o1_enc_debris.c` .. `o1_enc_target.c`, creature.h `o2_cg_*.c`, sys.h `init.a68` for
+`ldr_freemem`), the uninitialised ones (globals.c) under `/* uninitialised (globals.c) */` of the header of the subsystem
+that uses them, with their D: comments. 16 headers: artifact.h (a variables part now), bridge.h, cargo.h, comm.h,
+creature.h, dlgitem.h, enc.h, gfx.h, gs.h, hyper.h, planet.h, port.h, snd.h, sys.h, tv.h, txt.h; snd.h declares `songhdr`
+after its struct. Ten `#include` lines were added: port.h (o0_opsmsg.c), cargo.h and tv.h (o1_endgame.c), enc.h
+(cargo_screen.c, o1_comm_reply.c, o1_comm_update.c), snd.h (snddo.c), bridge.h (o1_scan_select.c), txt.h (btxres.c,
+names.c). 278 declared a name the same file defines: 253 were not needed (declared after the definition, or before it
+but first used after it) and are gone, 25 functions used before their definition keep a plain forward declaration
+without `extern`; three declarations of functions that exist nowhere and are never called (`cm_reset`, `cm_start`,
+`cm_mood_set`, o1_comm_greet.c) are gone. Where a dropped declaration's comment said more than the address, the
+definition's `/* D:xxxx n bytes */` comment took the text over.
+Stay local (13 lines, 14 names): variables used before their definition later in the same file (`police_msg_code`,
+`bridgedirty`, `abortflag`, `mood_line_limits`, `dir_frame_tab`, `sintab`, `autopickup`); declarations that deliberately
+disagree with the definition: `lastclr` (a `BYTE[2]` in console.c read as one WORD in drwchar.c), `fllmask` / `flrmask`
+(`BYTE[32]` in mouse.c, `WORD[]` in screen.c), `lseed` (`UWORD[4]` in plncache.c, the seed word in plnrand.c: in
+planet.h it gave plncache.c ERROR 49 and ERROR 42), `nearest` (defined BYTE, o1_combat.c uses a WORD), the O2 entry stub
+`tv_autopickup_toggle[]` (a function, taken as `BYTE[]` by o2_tv_handler.c); and o0_concourse.c's `walkpoly`, whose
+type is an untagged struct (a header declaration would be another type than o0_walk.c's definition).
+`dupdecl.py` with all headers: 438 exact repeats (the tentative definitions of globals.c the headers now declare too),
+48 conflicts: the 42 of before plus six of the same false kinds, a sized definition in globals.c against the header's
+`[]` (`cargo_datebuf`, `linebuf`, `st`, `stpal`) and K&R parameters named like a global (`oldrow` / `oldcol` of
+`padcursor`).
+
+Checks: all 204 modules' assembly identical to the committed state (70 public-order), the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

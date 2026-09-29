@@ -123,7 +123,6 @@ BYTE enc_any_alien_alive()
  *   513E  combat_shot_collide
  */
 extern BYTE dir_frame_tab[];
-extern VOID drawshot(), eraseshot();
 
 WORD combat_dist_to_player(slot)
 BYTE slot;
@@ -327,9 +326,6 @@ WORD laser_dmg_tab[] = { 0, 30, 70, 120, 170, 220 };
 
 /* D:524E 14 bytes - base damage per missile class (initialised) */
 WORD missile_dmg_tab[] = { 0, 200, 400, 700, 1000, 1500, 4000 };
-
-extern WORD laser_dmg_tab[], missile_dmg_tab[];
-extern BYTE enc_count_losses();
 
 VOID combat_damage_hull(pdmg)
 WORD *pdmg;
@@ -604,12 +600,6 @@ BYTE div, slot;
  *   5FEC  combat_step_projectiles  move every shot, collide, delete
  *   61AA  enc_alien_face_motion  the current slot's frame along its step from (x, y), its old cell
  */
-extern WORD ship_damage_percent();
-extern BYTE inview();
-extern VOID combat_damage_hull(), combat_damage_engines(), combat_damage_sensors(), combat_damage_comm();
-extern VOID combat_damage_missile(), combat_damage_laser(), combat_damage_crew(), combat_damage_shield();
-extern VOID combat_hit_alien();
-extern BYTE combat_shot_collide();
 
 VOID combat_hit_player(div)
 BYTE div;
@@ -845,7 +835,6 @@ VOID enc_alien_wander()
  *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill
  */
 extern WORD nearest();
-extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_flee(), enc_alien_close_in(), enc_alien_wander();
 
 /* what an alien does this step (enc_alien_ai_step) */
 #define AI_WANDER	(-1)
@@ -935,10 +924,6 @@ WORD combat_aim_error_fine()
 /* data moved here from the data-only modules of the relink */
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
-
-extern BYTE combat_flag_unused;
-extern LONG next_move_time;
-extern VOID cm_announce();
 
 VOID combat_fire_laser()
 {

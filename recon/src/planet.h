@@ -282,16 +282,20 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_land.c */
-extern VOID land_starfield(), land_clip();
+extern VOID land_starfield(), land_clip(), delay(), netdraw(), skyband(), altrange(), zoomin(), zoomout(), descend(), ascend();
 extern LONG sin_deg();
+/* o1_land_check.c */
+extern WORD land_space_color(), land_atmosphere_color();
+extern VOID land_crash_message();
+extern BYTE land_check();
 /* o2_planet_dir.c */
 extern VOID planet_dir_vector();
 /* o2_planet_draw.c */
 extern VOID planet_draw_objects();
 /* o2_planet_obj.c */
-extern VOID planet_add_object();
+extern VOID planet_add_object(), planet_del_object();
 /* o2_pln_pop.c */
-extern VOID planet_populate_box();
+extern VOID planet_populate_box(), planet_reset_special_count();
 /* o2_pln_view.c */
 extern VOID planet_calc_neighbour_acres();
 /* o2_terrain.c */
@@ -301,9 +305,10 @@ extern VOID planet_view_to_map(), planet_map_to_view(), gfx_fill_cell(), planet_
 extern WORD tv_get_view_mode();
 /* o2_weather.c */
 extern BYTE weather_is_calm();
+extern WORD weather_get_efficiency();
 /* planet_sys.c */
 extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_from_home(), sys_get_planet_num(),
-	planet_get_map_seed();
+	planet_get_map_seed(), lib_isqrt_word();
 extern VOID planet_print_gravity();
 /* plncache.c */
 extern VOID acreblock(), acreblockw(), latlong();
@@ -331,6 +336,10 @@ extern WORD acrewin[][2];		/* D:9126 9128 */
 extern BYTE cellsize[3][2];		/* D:9120  the pixel size of a view cell per view mode */
 extern BYTE scan_msg;		/* D:9147 */
 extern BYTE viewdim[3][2];		/* D:911A */
+/* plncache.c */
+extern BYTE acrespread[];	/* D:2AA0 */
+extern BYTE spread[];		/* D:2A96 */
+extern BYTE paltab[];		/* D:2A66 */
 /* uninitialised (globals.c) */
 extern BYTE *acrecache;		/* D:C37A  the allocated block */
 extern UBYTE *acregrid;		/* D:932C, the 49 x 25 grid being generated */
@@ -345,6 +354,13 @@ extern BYTE marker_hidden;		/* D:D422 */
 extern WORD planseed;		/* D:932A */
 extern WORD scalea;		/* D:9334 screen height */
 extern WORD scaleb;		/* D:9336 screen width */
+extern LONG land_rot_hx, land_rot_hy, land_rot_vz, land_rot_dz, land_rot_vx, land_rot_dx, land_rot_vy, land_rot_dy,
+	land_eye_dist;		/* D:9FD0 .. D:9FF0 */
+extern WORD viewy;		/* D:9FC8  view row (units of 48), 0..23 */
+extern WORD viewx;		/* D:9FCA  view column (units of 24), 0..47 */
+extern WORD nspecial;
+extern BYTE marker_color;		/* D:A17C */
+extern LONG curtime;			/* D:9338 */
 extern BYTE viewmode;		/* D:C37E  zoom level of the terrain view (VM_*): the index of viewdim[] / cellsize[] */
 #define VM_NEAR		0		/* 15 x 9 cells of 4 x 8: contours, full-size icons (acresinit, the TV's start) */
 #define VM_MID		1		/* 30 x 18 cells of 2 x 4: small icons, no contours */

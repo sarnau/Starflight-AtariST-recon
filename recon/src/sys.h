@@ -33,7 +33,7 @@ extern VOID *alloc();
 extern WORD Fopen(), Fread(), Fwrite();
 extern LONG Fseek();
 /* grpkill.c */
-extern VOID grpdel();
+extern VOID grpdel(), lmove();
 /* keyget.c */
 extern VOID Bell();
 /* main.c */
@@ -51,7 +51,7 @@ extern VOID *arena_alloc();
 extern WORD main();
 /* mem.c */
 extern BYTE grpresrv(), group_add_to_group_memory(), grpskip(), grpappf();
-extern VOID grpfree(), grpdrop();
+extern VOID grpfree(), grpdrop(), grpload(), group_decr_slot_count();
 extern VOID *group_get_ptr();
 /* memlib.c */
 extern WORD atoi(), memchr();
@@ -68,6 +68,8 @@ extern VOID putchar();
 extern VOID strcat(), strcpy();
 extern WORD strlen();
 extern BYTE *strchr();
+/* strspan.c */
+extern WORD prefixmatch();
 /* sysinit.c */
 extern VOID bonk(), clrscrn(), txtfgbg(), systerm();
 extern WORD rand();
@@ -80,9 +82,27 @@ extern LONG _lmul(), bios(), gemdos(), xbios();
 extern VOID a4enter(), a4leave();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* fileio.c */
+extern BYTE fs_sep;
+/* init.a68 */
+extern BYTE *ldr_freemem;
 /* mem.c */
 extern BYTE *grpaddr[17];
 extern BYTE grpslot[16];
+/* startup.c */
+extern BYTE *allocTop;
+/* uninitialised (globals.c) */
+extern WORD _ungotc;
+extern WORD nflops;
+extern BYTE *glbdest;			/* D:96FE  destination buffer of glb_load */
+extern WORD glbpart;			/* D:9702  part number wanted */
+extern WORD glbsize;			/* D:9704  size of that part; the bss run ends right before dlgbtn.c's dlgitems (D:9706) */
+extern WORD wrslot;
+extern BYTE *arenaptr;		/* D:915C */
+extern BYTE *grpend;
+extern BYTE *ovbuf;		/* D:9160 the overlay buffer */
+extern LONG rseed2;
+extern BYTE *_sbufp;
 
 /* the group table (mem.c, grpkill.c) and the random seed (sysinit.c, rand2.c) */
 extern BYTE grpname[16][14];		/* D:95F6 */

@@ -15,9 +15,6 @@
 #include "sys.h"
 #include "tv.h"
 
-extern BYTE creature_near_shot(), creature_in_active_range();
-extern VOID creature_apply_weapon_effects(), creature_ai_update();
-
 VOID tv_resolve_shot_at_target()
 {
 	struct acreobj *p;

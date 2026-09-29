@@ -14,8 +14,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE *adjtbl[];
-
 VOID desc_article_upper(), desc_article_lower();
 BYTE creature_cover_is_mass_noun();
 

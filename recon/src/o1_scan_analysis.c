@@ -27,10 +27,6 @@
 /* D:4B9D 1 bytes */
 BYTE scan_target_alive = 0;
 
-extern BYTE scan_target_alive;		/* D:4B9D */
-extern WORD enc_alien_shield_class();
-extern BYTE *enc_alien_type_name();
-
 VOID scan_set_target_alive(v)
 BYTE v;
 {

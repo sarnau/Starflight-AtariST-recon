@@ -21,8 +21,6 @@
 /* D:2AA8 2 bytes - round robin counter of the single-acre cache slots 4..7 (initial 0) */
 WORD nextcnt = 0;
 
-extern WORD nextcnt; /* D:2AA8 */
-
 BYTE slotin();
 BYTE *blockptr(), *slotptr(), *loadslot();
 

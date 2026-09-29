@@ -18,8 +18,6 @@
 #include "sys.h"
 #include "bridge.h"
 
-extern BYTE creature_weapon_uncounted(), creature_part_is_single();
-
 VOID pick_weapon_organ(sp)
 struct species *sp;
 {

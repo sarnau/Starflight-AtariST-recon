@@ -102,7 +102,6 @@ WORD py, px, slot, seed;
  *   C:10ADA  curidle    (planet_cursor_idle_timer)         true once every 0x24 ticks
  * The colour index of drawmap is the elevation macro (e - 0x6a) / 20 clamped to 0..7 expanded in place.
  */
-extern LONG curtime;			/* D:9338 */
 
 VOID frame_v();
 LONG _ldiv();
@@ -240,9 +239,6 @@ BYTE spread[10] = { 95, 60, 39, 25, 15, 9, 5, 3, 1, 1 };
 
 /* D:2AA0 8 bytes - the same for the acre grid (22 14 0d 09 06 06 06 00) */
 BYTE acrespread[8] = { 34, 20, 13, 9, 6, 6, 6, 0 };
-
-extern WORD oldx, oldy;		/* D:2A56, D:2A58 */
-extern WORD newx, newy;		/* D:2A5A, D:2A5C */
 
 VOID curcross(), curbox(), curmouse();
 

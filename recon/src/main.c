@@ -146,8 +146,6 @@ BYTE soundon = -1;
 /* D:0C91 1 bytes - flag: leave the slot dialog (CANCEL button) */
 BYTE menuexit = 0;
 
-extern BYTE soundon;		/* D:0C90 */
-extern BYTE menuexit;		/* D:0C91 */
 extern BYTE bridgedirty;	/* D:0CA6 */
 
 VOID snd_enable(), ship_repair_heal_reset();
@@ -570,14 +568,6 @@ BYTE bridgedirty = 0;
 /* D:0CA7 1 bytes - abort-by-input check enabled (abort_enable / check_abort) */
 BYTE abortflag = 255;
 
-extern BYTE lasthour;		/* D:0C96 */
-extern WORD lastdate;		/* D:0C98 */
-extern WORD fireA, fireB;	/* D:914E, D:9150 */
-extern WORD cntA, cntB;		/* D:0CA2, D:0CA4 event counters */
-extern WORD periodA, periodB;	/* D:9152, D:9154 */
-extern WORD limitA, limitB;	/* D:9156, D:9158 */
-extern LONG deadA, deadB;	/* D:0C9A, D:0C9E */
-
 VOID ship_fuel_tick(), date_advance();
 
 VOID timers_clear()
@@ -749,7 +739,6 @@ WORD day_changed()
  *   C:0144A  mainview_clip set the clip rectangle to the main view (AT(6), AT(4), AT(66), AT(76))              (gfx_clear_main_area)
  *   C:01468  mainview_fill fill the main view rectangle with a colour                                            (gfx_fill_main_area)
  */
-extern BYTE *arenaptr;		/* D:915C */
 
 BYTE *DBaddr();
 

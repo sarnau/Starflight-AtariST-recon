@@ -14,8 +14,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern BYTE *ovbuf;		/* D:9160 the overlay buffer */
-
 BYTE ovl_read_cb();
 
 LONG file_read(fh, buf, count)

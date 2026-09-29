@@ -40,10 +40,12 @@ extern BYTE hy_blink;		/* D:5750 toggles at every redraw */
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_galmap.c */
 extern VOID hyper_map_view();
+/* o1_galmap_ui.c */
+extern VOID hyper_map_labels(), hyper_map_dialog();
 /* o1_hyper_gm.c */
 extern VOID hyper_star_iter_first(), hyper_star_next_planet(), hyper_star_iter_next();
 extern BYTE hyper_star_iter_valid();
-extern WORD hyper_star_class();
+extern WORD hyper_star_class(), sys_planet_color();
 /* o1_hyper_view.c */
 extern BYTE hyper_star_reached(), hyper_flux_entered();
 

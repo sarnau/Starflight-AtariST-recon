@@ -25,7 +25,7 @@
 /* D:4F34 2 bytes */
 WORD fuel_tenths = 0;
 
-extern VOID planet_rate_colonization();
+VOID planet_rate_colonization();
 
 WORD planet_global_index(y, x, c)
 WORD y, x, c;

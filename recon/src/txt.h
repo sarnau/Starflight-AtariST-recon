@@ -22,13 +22,18 @@ extern BYTE kbchk();
 extern VOID abtwait(), kbwait(), kbtime(), ticwait(), txtpos(), txtprnt(), prntat(), Error();
 /* txtinp.c */
 extern BYTE inpline();
+/* txtres.c */
+extern BYTE txt_resource();
 /* txtwin.c */
 extern VOID tw_init(), tw_noop(), tw_redraw_buffer(), tw_set_rows(), tw_set_rows_nh(), tw_clear(), tw_clear_nh(), tw_puts(),
-	tw_printf(), tw_printf_sel(), tw_more(), tw_reset_line_count(), tw_buf_clear_from(), tw_check_more(), tw_newline();
+	tw_printf(), tw_printf_sel(), tw_more(), tw_reset_line_count(), tw_buf_clear_from(), tw_check_more(), tw_newline(),
+	tw_btx();
 extern BYTE tw_input(), confirm();
 extern WORD confirm_at();
 
 /* variables (moved here from the declarations repeated in the C sources) */
+/* txtwin.c */
+extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
 /* uninitialised (globals.c) */
 extern WORD msgclr[];
 extern WORD msgdepth;
@@ -45,6 +50,13 @@ extern WORD winh;
 extern WORD winw;
 extern WORD winx;
 extern WORD winy;
+extern WORD msgtile;
+extern WORD txtclr;
+extern WORD txtx;
+extern WORD txty;
+extern WORD prompty, promptx;	/* D:9266, D:9268 */
+extern WORD winh0, twmark;	/* D:9168, D:916A */
+extern BYTE linebuf[];		/* D:917A 6 x 39 */
 
 /* keyget()'s codes above the characters: the eight directions and the centre as on the numeric keypad (the arrow keys give
  * the codes of 8, 4, 6 and 2), keypad 0, Delete, and the function keys K_F1 .. K_F1 + 9 */

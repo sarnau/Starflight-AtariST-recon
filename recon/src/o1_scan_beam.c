@@ -18,8 +18,6 @@
 #include "coords.h"
 #include "colours.h"
 
-extern VOID scan_planet_mass_sci();
-
 VOID scan_draw_beam_anim(y, x, r, bio_dots, min_dots)
 WORD y, x, r, bio_dots, min_dots;
 {

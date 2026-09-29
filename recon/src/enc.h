@@ -153,14 +153,27 @@ VOID combat_delete_projectile(), combat_shot_extend_target(), combat_shot_advanc
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o1_combat.c */
-extern VOID combat_apply_hit();
-extern WORD enc_alien_mass();
+extern VOID combat_apply_hit(), enc_delay_next_action(), enc_stagger_alien_actions(), enc_clear_combat_state(),
+	enc_init_combat(), combat_draw_projectiles(), comm_react_if_aliens_alive(), enc_alien_ai_all(),
+	combat_step_projectiles(), scan_alien_cargo();
+extern WORD enc_alien_mass(), enc_alien_shield_class(), enc_alien_type();
+extern BYTE *enc_alien_type_name();
 /* o1_enc.c */
-extern VOID enc_end(), enc_get_flags(), enc_print_motion_detected(), enc_create_ship(), enc_begin();
-extern BYTE enc_fixed_row_orbit_match(), enc_move_and_detect();
+extern VOID enc_end(), enc_get_flags(), enc_print_motion_detected(), enc_create_ship(), enc_begin(), enc_clear_race(),
+	enc_scatter_at_star();
+extern BYTE enc_fixed_row_orbit_match(), enc_move_and_detect(), enc_count_losses(), enc_type_special_flag(),
+	enc_spawn_reinforcements();
 extern WORD enc_ship_count(), enc_get_race();
+/* o1_enc_debris.c */
+extern BYTE debristo();
+extern VOID debrisfrom(), encredraw();
+/* o1_enc_draw.c */
+extern VOID drawshot(), eraseshot(), drawships(), beams();
+/* o1_enc_target.c */
+extern BYTE seltarget();
 /* o1_enc_view.c */
 extern VOID enc2scr();
+extern BYTE inview(), calczoom();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */
@@ -174,5 +187,8 @@ extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];		/* D:BDCC */
 extern BYTE laser_deflect;
 extern BYTE shield_off;		/* D:BC2D */
+extern BYTE combat_flag_unused;
+extern WORD saved_mode;			/* D:9DEE */
+extern UBYTE *debrisbuf;		/* D:A132 */
 
 #endif

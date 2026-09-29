@@ -47,9 +47,6 @@ BYTE *comm_names[] = {
 	"GAZRTOID"
 };
 
-extern BYTE *comm_names[];
-extern VOID grpload();
-
 struct commrec *comm_load_phrases(id, ppool)
 UBYTE id;
 BYTE **ppool;

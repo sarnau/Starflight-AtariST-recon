@@ -28,10 +28,6 @@
 /* D:5E58 2 bytes */
 BYTE blinktog = -1;
 
-extern BYTE blinktog;		/* D:5E58 */
-
-extern VOID stepdir(), alienspr(), shipblink();
-
 VOID shipblink()
 {
 	blinktog = !blinktog;

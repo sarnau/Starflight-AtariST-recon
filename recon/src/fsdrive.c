@@ -11,9 +11,6 @@
 #include "sf.h"
 #include "sys.h"
 
-extern BYTE fs_sep;
-
-
 VOID fs_current_path(dest)
 BYTE *dest;
 {

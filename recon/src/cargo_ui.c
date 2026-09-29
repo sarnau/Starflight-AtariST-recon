@@ -41,7 +41,6 @@
  * Evidence of one file: cargo_tv_print_percent_full -> cargo_tv_percent_full is `bsr.b`.  The calls to the engine (cargo_used_volume ...)
  * go through the a4 stub table, i.e. this code is not in the engine's source file.
  */
-extern BYTE tv_autopickup_active_get();	/* O2:0CE34 */
 
 VOID cargo_ui_set_view(v)
 BYTE v;
@@ -217,7 +216,7 @@ BYTE *buf;
  *                                                                                (Ghidra: cargo_ui_draw_row)
  */
 /* data moved here from the data-only modules of the relink */
-/* D:100E 12 bytes */
+/* D:100E 12 bytes - [mode][list] -> invname index */
 BYTE cargo_invtab[][2] = {
 	{ 0, 0 },
 	{ 1, 1 },
@@ -226,10 +225,6 @@ BYTE cargo_invtab[][2] = {
 	{ 2, 0 },
 	{ 4, 3 }
 };
-
-extern BYTE *cargo_type_name();
-extern BYTE cargo_invtab[][2];	/* D:100E [mode][list] -> invname index */
-extern BYTE *invname[];		/* D:0FFA */
 
 VOID cargo_ui_draw_row(plain, place, pane)
 BYTE plain, place, pane;
@@ -317,8 +312,6 @@ BYTE plain, place, pane;
  * The row kinds (cargo_rowkind[pane], ROW_*): ROW_HEADING inventory heading, ROW_TYPE type heading, ROW_ITEM item row,
  * ROW_END end-of-inventory marker.
  */
-extern BYTE cargo_prev();
-extern VOID cargo_ui_toggle_list();
 
 VOID cargo_ui_unhilite()
 {
@@ -469,7 +462,6 @@ BYTE pane;
  *                                    (items 1, 4, 6, 12, 16, 20): copy inventory 0's volume over inventory 1's record  (trade_sync_depot_stock)
  *   C:04912  cargo_ui_set_mode       set the screen mode 0..5 and the inventories of the two lists  (cargo_ui_set_mode)
  */
-extern VOID cargo_ui_prev_item();
 
 VOID cargo_ui_scroll_button(dir, pane)
 WORD dir;
@@ -596,10 +588,6 @@ WORD cargo_scroll = 0;
 
 /* D:105A 2 bytes - the highlighted row (set to 2 in the cargo dialog) */
 WORD cargo_hilrow = 0;
-
-extern VOID cargo_ui_scroll_button();
-extern VOID trade_sync_depot_stock(), trade_show_balance();
-
 
 VOID cargo_ui_redraw()
 {
@@ -776,7 +764,6 @@ BYTE dir;
  *                                                                                                        (cargo_tv_has_biodata)
  *   C:0513C  cargo_tv_has_specimen the same for Specimen (type 9)                                        (cargo_tv_has_specimen)
  */
-extern VOID trade_buy(), trade_sell(), trade_scan_artifact();
 
 VOID cargo_ui_click(dbl)
 BYTE dbl;
@@ -869,8 +856,6 @@ BYTE cargo_tv_has_specimen()
  *                                star location, planetary orbit, latitude / longitude and date.  Afterwards the list is redrawn.
  *                                                                                    (Ghidra: cargo_ui_read_item)
  */
-extern VOID tw_btx();
-extern BYTE cargo_tv_has_biodata();
 
 VOID cargo_ui_read_item()
 {
@@ -998,8 +983,6 @@ VOID cargo_ui_read_item()
  *                                 what the hold takes); returns tenths of m^3 clamped to the record's volume  (Ghidra: cargo_prompt_volume)
  *   C:05B50  cargo_ui_drop_item   discard the current record: a mineral asks how much, anything else goes whole  (cargo_ui_drop_item)
  */
-extern VOID format_tenths();
-extern LONG parse_tenths();
 
 WORD cargo_prompt_volume(inpanel, ask_all)
 BYTE inpanel, ask_all;
@@ -1134,12 +1117,6 @@ BYTE from, to, type, item;
  * The current-record accessors (cargo_cur_type ...) belong to the inventory module at C:0x2F9E..0x3D00.  Record types:
  * 1 mineral, 3 message, 6 creature, 8 bio data, 9 specimen.  Two inventories: 0 = ship hold, 2 = TV, 3 = surface.
  */
-extern BYTE cargo_to_tv;	/* D:92B0  1: transfers go hold->TV / drop, 0: TV->hold / take */
-
-extern BYTE cargo_tv_has_specimen(), bridge_panel_is_status();
-extern VOID cargo_msg_no_room_tv(), cargo_msg_duplicate_specimen(), cargo_msg_capture_failed();
-extern VOID planet_del_object();
-extern VOID cargo_ui_drop_item();
 
 VOID cargo_xfer_from_ship_hold()
 {

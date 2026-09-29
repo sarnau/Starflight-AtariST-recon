@@ -26,8 +26,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE pixmask[];
-
 VOID Trender();
 VOID Tdrawp();
 

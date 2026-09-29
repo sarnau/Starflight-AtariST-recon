@@ -19,9 +19,6 @@
 #include "race.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
-extern VOID cm_reset(), cm_start(), cm_mood_set();
-
-
 VOID cm_say(topic)
 WORD topic;
 {

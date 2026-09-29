@@ -11,8 +11,6 @@
 #include "creature.h"
 #include "sys.h"
 
-extern WORD pick_part_count();
-
 VOID gen_limb_count(sp)
 struct species *sp;
 {

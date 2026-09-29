@@ -32,8 +32,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE *grpend;
-
 VOID getfilename();
 BYTE grppurg();
 

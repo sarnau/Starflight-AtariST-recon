@@ -17,9 +17,6 @@
 #include "coords.h"
 #include "colours.h"
 
-extern BYTE keymatch();
-extern WORD dlgbtn(), dlgchk(), dlgarea(), txtitem(), kbditem();
-
 WORD (*dlgtype[])() = {
 	dlgbtn, dlgradg, dlgradio, dlgchk, dlgarea, txtitem, kbditem
 };

@@ -26,8 +26,6 @@ struct tri {
 };
 
 
-extern WORD prefixmatch();
-
 BYTE isataraxia()
 {
 	if (prefixmatch("ataraxia", notepad) || prefixmatch("ATARAXIA", notepad))

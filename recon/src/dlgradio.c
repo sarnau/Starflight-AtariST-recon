@@ -20,8 +20,6 @@
 #include "txt.h"
 #include "coords.h"
 
-extern VOID dlgbox();
-
 WORD dlgradio(item, action, y, x)
 struct dlgitem *item;
 WORD action;

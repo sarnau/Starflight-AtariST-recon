@@ -11,8 +11,6 @@
 #include "sys.h"
 
 
-extern LONG rseed2;
-
 VOID rand2seed(v)
 UWORD v;
 {

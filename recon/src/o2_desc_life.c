@@ -10,9 +10,6 @@
 #include "sys.h"
 #include "txt.h"
 
-extern BYTE *nichetbl[];
-
-
 VOID creature_print_life_summary(s)
 struct species *s;
 {

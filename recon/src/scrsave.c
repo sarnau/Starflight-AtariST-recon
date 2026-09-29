@@ -14,8 +14,6 @@
 #include "sf.h"
 #include "gfx.h"
 
-extern WORD svtop, svlft, svbot, svrgt;
-
 VOID savrect()
 {
 	svtop = cliptop;

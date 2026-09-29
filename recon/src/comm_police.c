@@ -22,10 +22,9 @@ struct police_msg {
 /* D:284E 208 bytes */
 BYTE *police_msg_assets = "All your assets at starport have been seized. Your ship will be impounded. We have remotely disabled your engines. Any attempt at resistance will be met with force. Do you agree to come along peacefully?";
 
-extern BYTE *police_msg_assets;		/* D:284E */
 extern struct police_msg police_msg_code;	/* D:2938  the "may go" reply used to be a separate name (police_msg_ok) for the tail of this same array, D:293C */
 
-extern WORD comm_police_arrest_answer();
+WORD comm_police_arrest_answer();
 
 WORD comm_police_seize_assets()
 {

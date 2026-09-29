@@ -35,17 +35,6 @@ BYTE creature_db_ready = 0;
 /* D:105F 1 bytes */
 BYTE creature_db_pad = 0;
 
-extern UBYTE *creature_zone_tab;	/* D:92D2 */
-extern UBYTE *creature_zone_env_tab;		/* D:92D6 */
-extern UBYTE *creature_species;		/* D:92DA */
-extern BYTE *box_bitmap;		/* D:92DE */
-extern WORD *box_index;			/* D:92E2 */
-extern UBYTE *box_records;		/* D:92E6 */
-extern UBYTE *box_end;			/* D:92EA */
-extern BYTE creature_db_ready;		/* D:105E */
-
-extern VOID lmove();
-
 VOID creature_box_clear(), creature_box_purge(), creature_box_unmark(), creature_index_shift();
 WORD creature_box_pick_victim();
 

@@ -23,6 +23,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "port.h"
 
 /* the items of the Messages dialog */
 #define OMI_OPTIONS	0	/* the image button (leave) */
@@ -30,8 +31,6 @@
 #define OMI_REPEAT	2	/* Repeat button */
 #define OMI_NEXT	3	/* Next button */
 #define OMI_EXIT	4	/* Exit button (last of the four buttons) */
-
-extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 
 WORD btx_size();
 VOID tw_rule();

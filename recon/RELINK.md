@@ -1167,6 +1167,18 @@ type is an untagged struct (a header declaration would be another type than o0_w
 Checks: all 204 modules' assembly identical to the committed state (70 public-order), the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches.
 
+**Vessel types, hyperspace moves, escape codes and stale Ghidra names (done).** The vessel-type switches use `VT_*`
+(`enc_alien_type_name`, o1_combat.c; the Uhlek junk picture, o1_scan_screen.c). `hyper_move_ship`'s results are named in
+hyper.h, `HM_MOVED` (-1), `HM_BLOCKED` (0, the galaxy's edge), `HM_STAR` (1) and `HM_FLUX` (2), with the caller's switch
+reading them too. The escape characters of a phrase text, `cm_esc[]` = `"*&%+/()"`, are `ESC_CAPTAIN` .. `ESC_CLOSE` and
+`NESC` in comm.h (`cm_expand`, o1_comm_speak.c). The comm menu's third command is `CMD_COMM_BRIDGE` (bridge.h), and
+txtwin.c's line breaker switches on `'\n'`, `'\r'`, `'\\'` (the BTX paragraph end), `'\0'` and `' '` instead of their
+codes. 58 auto-names in the Ghidra column of 20 file headers (`comm_fn_89b6_o1`, `land_fn_d3a6_o1`,
+`game_get_state_long_1a56` ...) are gone. `ghidra_sync.py` names those functions after the reconstruction, so no
+program had them any more; where the dropped entry carried the block's `Ghidra:` label, the next entry now carries it.
+Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -4,10 +4,10 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x00AE..0x029C.  Ghidra names in brackets.
  *
- *   C:000AE  debt_get      read the long at GS+0x1A56                      (game_get_state_long_1a56)
- *   C:000C0  debt_clear    clear the long at GS+0x1A56                     (game_set_state_long_1a56)
+ *   C:000AE  debt_get      read the long at GS+0x1A56
+ *   C:000C0  debt_clear    clear the long at GS+0x1A56
  *   C:000D4  panelfill      fill the fixed panel rectangle with a colour    (gfx_fill_fixed_panel)
- *   C:000F8  hidecoords     set the "hide galaxy coordinates" flag          (game_set_byte_bc40)
+ *   C:000F8  hidecoords     set the "hide galaxy coordinates" flag
  *   C:00106  galcoords      print the galaxy position "%3d  %3d" (random digits when hidden)  (hyper_print_galaxy_coords)
  *   C:00180  shipmass       ship mass from the equipment                    (ship_calc_mass)
  *   C:001E2  shipaccel      500 * engine class / mass                       (ship_calc_acceleration)

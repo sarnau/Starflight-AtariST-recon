@@ -6,6 +6,12 @@
 #define HYPER_H
 #include "planet.h"			/* struct star (the star table's records) */
 #include "gs.h"				/* heading, in_nebula, gal_x / gal_y ...: the saved-game block */
+
+/* hyper_move_ship's result (o1_hyper_view.c) */
+#define HM_MOVED	(-1)		/* the ship moved one step */
+#define HM_BLOCKED	0		/* at the edge of the galaxy: no move */
+#define HM_STAR		1		/* a star reached: enter its system */
+#define HM_FLUX		2		/* a flux gate entered: the ship jumps */
 struct nebula {
 	UBYTE nb_y;		/* +00 centre y */
 	UBYTE nb_x;		/* +01 centre x */

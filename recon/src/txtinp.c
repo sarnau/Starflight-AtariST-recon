@@ -5,9 +5,9 @@
  * Original: STARFLT.AGO hunk 0, C:0x11A96..0x11F96 (1280 bytes, two functions, inline strings).
  *
  *   C:11A96  inpline  inpline(prompt, buf, max, xoff): edit a string on the message strip; returns -1 on Return,
- *                     0 on ESC or `                                                       (Ghidra: txt_input_line_11a96)
+ *                     0 on ESC or `
  *   C:11ECE  inpnum   inpnum(min, max, fmt, ...): prompt (sprintf'd) and read a number, retry until min<=v<=max;
- *                     returns min if cancelled                                              (txt_input_number)
+ *                     returns min if cancelled                                              (Ghidra: txt_input_number)
  *
  * inpline: prompt may be NULL (then xoff is the text column offset).  If buf holds a string followed by a 1 byte
  * (the byte after the terminator) it is shown as a default that is replaced by the first key typed; Return with the

@@ -5,11 +5,11 @@
  * alternatives, each with a usage counter kept in the game state (0x120A + 2 * index by race); the picker takes the least used.
  *
  *   O1:9248  cm_babble      build a seeded random alien word of min..max letters from the race's syllable table (comm_gen_alien_word)
- *   O1:9340  cm_find        first entry from p on that matches the subject and the two masks     (comm_fn_9340_o1)
- *   O1:93AA  cm_usage       usage counter of an alternative                                      (comm_fn_93aa_o1)
- *   O1:9480  cm_use         count one more use                                                   (comm_fn_9480_o1)
- *   O1:9568  cm_pick_used   pick the least used alternative (wrapping round the list)            (comm_fn_9568_o1)
- *   O1:96CA  cm_prep        subject bits, may force subject 5                                    (comm_fn_96ca_o1)
+ *   O1:9340  cm_find        first entry from p on that matches the subject and the two masks
+ *   O1:93AA  cm_usage       usage counter of an alternative
+ *   O1:9480  cm_use         count one more use
+ *   O1:9568  cm_pick_used   pick the least used alternative (wrapping round the list)
+ *   O1:96CA  cm_prep        subject bits, may force subject 5
  *   O1:976E  cm_pick_phrase pick the phrase for cm_subject; fatal "no phrases for subject"        (comm_pick_phrase)
  */
 #include "sf.h"

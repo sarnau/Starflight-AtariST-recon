@@ -14,8 +14,8 @@
  *   C:175CA  snd_all_off    mute, mixer $ff, key click on                                (snd_all_off)
  *   C:175EA  snd_keyclick_off  empty                                                     (snd_keyclick_off)
  *   C:175F2  snd_set_voice_mode  voice mode word 0..3; mode 7 marks the noise voice      (snd_set_voice_mode)
- *   C:1763A  snd_stub1      empty (two dead stubs)                                       (snd_stub_1763a)
- *   C:17642  snd_stub2      empty                                                        (snd_stub_17642)
+ *   C:1763A  snd_stub1      empty (two dead stubs)
+ *   C:17642  snd_stub2      empty
  *   C:1764A  snd_mute_all   volume registers 8,9,10 = 0                                  (snd_mute_all)
  *   C:17674  sndfrq         program one voice (voice 3 = noise)                          (snd_freq)
  *   C:17738  sndnote        note number -> tone divisor -> sndfrq                        (snd_note)

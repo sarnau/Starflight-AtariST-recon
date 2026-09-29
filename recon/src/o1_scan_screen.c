@@ -7,7 +7,7 @@
  *                                      Uhlek, the Enterprize and the derelict, a wreck from STARS), draws the SENSORS box and plays the scan sound
  *   O1:1070  scan_planet               planet scan: screen (0C0E) then composition text (007E)
  *   O1:10A2  scan_print_sensor_reading SENSOR READING: alien screen, then ELEMENTS: with up to four item names
- *   O1:11EE  scan_slot_bio_pct         100 * slot hit points / vessel type maximum hit points  (Ghidra: scan_fn_11ee_o1)
+ *   O1:11EE  scan_slot_bio_pct         100 * slot hit points / vessel type maximum hit points
  *   O1:125C  scan_slot_energy_pct      100 * (shield + hp) / (type max shield + max hp), 0 for a slot without hit points
  */
 #include "sf.h"
@@ -52,11 +52,11 @@ BYTE slot;
 		case RACE_UHLEK:
 			TLoad('B', "junk", TG_PICTURE);
 			tile = enc_alien_type(bridge_get_sensor_target());
-			switch (tile) {
-			case 1:
+			switch (tile) {		/* the vessel type */
+			case VT_SCOUT:
 				tile = JUNK_UHLEK;
 				break;
-			case 2:
+			case VT_WARSHIP:
 				tile = JUNK_UHLEK2;
 				break;
 			default:

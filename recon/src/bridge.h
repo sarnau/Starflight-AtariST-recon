@@ -126,6 +126,7 @@ extern BYTE cur_menu;			/* D:931A current command menu id (MENU_*) */
 /* a conversation command is (comm_kind, comm_arg): the menu it came from and the entry */
 #define CMD_HAIL	0		/* MENU_COMM: Hail and Respond */
 #define CMD_DISTRESS	1
+#define CMD_COMM_BRIDGE	2		/* MENU_COMM: back to the crew menu */
 #define CMD_STATEMENT	0		/* MENU_TALK */
 #define CMD_QUESTION	1
 #define CMD_POSTURE	2

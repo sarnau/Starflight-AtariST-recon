@@ -697,7 +697,7 @@ VOID tv_planet_palette()
  *   O2:1276  crew_get_vitality_slot                                                                                  (crew_get_vitality_slot)
  *   O2:12A8  crew_get_name_slot                                                                                      (crew_get_name_slot)
  *   O2:12D8  crew_draw_vitality_panel  ENTRY: name and vitality of the six crew members                              (crew_draw_vitality_panel)
- *   O2:1380  tv_idle_nop               empty                                                                         (tv_fn_1380_o2)
+ *   O2:1380  tv_idle_nop               empty
  * crew_get_name_slot -> crew_draw_vitality_panel is a bsr.b: one source file.
  */
 WORD crew_draw_vitality_value(y, v)

@@ -45,23 +45,23 @@ BYTE *text;
 	while (*p) {
 		start = p;
 		rep = 0;
-		idx = memchr(cm_esc, 7, *p);
+		idx = memchr(cm_esc, NESC, *p);
 		switch (idx) {
-		case 0:
+		case ESC_CAPTAIN:
 			rep = comm_captain_name;
 			break;
-		case 1:
+		case ESC_SHIP:
 			strcpy(word, cm_s5748);
 			strcat(word, comm_ship_name);
 			rep = word;
 			break;
-		case 2:
+		case ESC_ALIEN:
 			rep = comm_alien_name;
 			break;
-		case 3:
+		case ESC_ALIEN_SHIP:
 			rep = comm_alien_ship_name;
 			break;
-		case 4:
+		case ESC_TOPIC:
 			w = -1;
 			if (comm_asked_topic == 7)
 				w = 0;
@@ -74,7 +74,7 @@ BYTE *text;
 			if (w >= 0)
 				rep = cm_topic_names[w];
 			break;
-		case 5:
+		case ESC_OPEN:
 			if (comm_asked_topic == 9) {
 				while (*p != ')' && *p)
 					p++;
@@ -82,7 +82,7 @@ BYTE *text;
 					p++;
 				continue;
 			}
-		case 6:
+		case ESC_CLOSE:
 			p++;
 			start++;
 			break;
@@ -92,7 +92,7 @@ BYTE *text;
 			start = rep;
 			len = strlen(rep);
 		} else if (!isalpha(*p) && !isdigit(*p)) {
-			while (!isalpha(*p) && !isdigit(*p) && *p && memchr(cm_esc, 7, *p) >= 7)
+			while (!isalpha(*p) && !isdigit(*p) && *p && memchr(cm_esc, NESC, *p) >= NESC)
 				p++;
 			len = p - start;
 		} else {

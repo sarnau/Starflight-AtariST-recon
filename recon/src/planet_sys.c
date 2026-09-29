@@ -157,7 +157,7 @@ VOID sys_star_flare_kills_ship()
  *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 8.0 G (GRAV_SOFT) only the
  *                                  square root of the excess is shown (x10)                                (planet_print_gravity)
  *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)                              (sys_set_planet_palette)
- *   C:07940  sys_get_planet_num     D:A1B0                                                                  (sys_get_word_21b2)
+ *   C:07940  sys_get_planet_num     D:A1B0
  */
 /* data moved here from the data-only modules of the relink */
 /* D:105C 1 byte (D:105D pad) - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */

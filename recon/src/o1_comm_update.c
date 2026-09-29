@@ -4,8 +4,8 @@
  * Original: O01.OVL O1:0x8D68..0x9248.
  *
  *   O1:8D68  cm_announce  officer announcements (shields, weapons, ships ...) from the table at D:55DA  (comm_announce_alien_event)
- *   O1:8FA0  cm_alien_turn    the alien's turn: greet, answer the hail, remark / question, re-ask, answer, sign off                   (comm_fn_8fa0_o1)
- *   O1:91F8  cm_watch     announce and react while an alien is around                                  (comm_fn_91f8_o1)
+ *   O1:8FA0  cm_alien_turn    the alien's turn: greet, answer the hail, remark / question, re-ask, answer, sign off
+ *   O1:91F8  cm_watch     announce and react while an alien is around
  *   O1:9214  cm_update    per-frame update (bsr.b to cm_watch proves the same file)                     (comm_update)
  */
 #include "sf.h"

@@ -4,8 +4,8 @@
  * Original: O02.OVL code, O2:0xA886..0xAB9E, string constants in the DATA segment (compiled with +S; the words start with a
  * blank because the caller concatenates them).
  *
- *   O2:0A886  niche_is_plant       -1 unless the niche value is a multiple of 4        (Ghidra: eco_niche_test_a886)
- *   O2:0A8A6  pick_body_shape  body shape word by niche and a 0..99 roll            (creature_pick_body_shape)
+ *   O2:0A886  niche_is_plant       -1 unless the niche value is a multiple of 4
+ *   O2:0A8A6  pick_body_shape  body shape word by niche and a 0..99 roll            (Ghidra: creature_pick_body_shape)
  *   O2:0A95A  pick_covering    covering word by niche, body shape and a roll         (creature_pick_covering)
  *
  * The third covering table tests `roll < 10` again after `roll < 30` (dead branch, " surface"): kept as the bytes show it.

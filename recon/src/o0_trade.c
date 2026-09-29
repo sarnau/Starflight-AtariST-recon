@@ -4,7 +4,6 @@
  *   O0:119E  trade_starport_screen   Buy / Sell / Scan / Exit buttons; each choice runs the resident trade_depot_screen(mode)
  *                                    with its own title (For Sale, Ship Hold, Artifact Analysis); logs the balance change in
  *                                    the bank (type 4); returns 8 (the concourse) unless the image button was chosen
- *                                                                                      (Ghidra: trade_depot_screen_o0_119e)
  */
 #include "sf.h"
 #include "dlgitem.h"

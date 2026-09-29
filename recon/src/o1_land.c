@@ -22,7 +22,7 @@
  *   O1:BD3C  land_starfield       30 random dots (colour 0..14) inside the sky window, from a seed         (gfx_draw_starfield)
  *   O1:BDD0  land_clip     clip drawing to the main view (true) or back to the full screen       (gfx_cursor_hide_show)
  *   O1:BDE8  land_patch      copy an 8x8 patch of the planet's surface bytes (with wrap around) through a
- *                            colour conversion into a buffer                                          (land_fn_bde8_o1)
+ *                            colour conversion into a buffer
  */
 
 VOID land_dot2x2(y, x, c)
@@ -101,7 +101,7 @@ WORD flags, row, col;
  *
  *   O1:BEF6  land_draw_patch   copy the patch through land_patch, then draw its 64 cells as quadrilaterals with
  *                              gfx_fill_quad_v (polygon fill); four variants mirror the projection in x and / or y
- *                              by the two low bits of the flags.  Returns 0 if interrupted, -1 when done.  (land_fn_bef6_o1)
+ *                              by the two low bits of the flags.  Returns 0 if interrupted, -1 when done.
  */
 
 WORD land_draw_patch(src, div, flags, row, col)
@@ -186,7 +186,7 @@ WORD flags, row, col;
  * Original: O01.OVL O1:0xC39A..0xC674.
  *
  *   O1:C39A  land_size_step  globe size step 1..18 from the planet's gravity: (g - 60) / 30 + 1, 0 below 60(land_zoom_from_altitude)
- *   O1:C3F2  land_rim        one ellipse of the globe's outline (drawn seven times, offset, for a thick rim)(land_fn_c3f2_o1)
+ *   O1:C3F2  land_rim        one ellipse of the globe's outline (drawn seven times, offset, for a thick rim)
  *   O1:C43C  land_globe       render the surface at (lat, lon, zoom) as four patches plus a thick rim
  *                             segments; the arguments are clamped; returns 0 if interrupted          (land_draw_globe)
  */
@@ -311,10 +311,10 @@ WORD y0, x0, y1, x1;
  *
  * Original: O01.OVL O1:0xC79C..0xC9A4.
  *
- *   O1:C79C  tri_angles   pseudo-angles of the two edges from vertex 0 to vertices 1 and 2         (land_fn_c79c_o1)
- *   O1:C7FA  tri_rotate   rotate three y and three x values one place                              (land_fn_c7fa_o1)
- *   O1:C85A  tri_sort     order the vertices by y (then x) with rotations                          (land_fn_c85a_o1)
- *   O1:C8FC  tri_front    0 if degenerate, 1 if the triangle's edges turn one way                  (land_fn_c8fc_o1)
+ *   O1:C79C  tri_angles   pseudo-angles of the two edges from vertex 0 to vertices 1 and 2
+ *   O1:C7FA  tri_rotate   rotate three y and three x values one place
+ *   O1:C85A  tri_sort     order the vertices by y (then x) with rotations
+ *   O1:C8FC  tri_front    0 if degenerate, 1 if the triangle's edges turn one way
  *   O1:C968  line_pair    two line segments (y0,x0)-(y1,x1)-(y2,x2)                                (gfx_line_pair)
  */
 
@@ -391,12 +391,12 @@ WORD y0, x0, y1, x1, y2, x2, colour;
  * Original: O01.OVL O1:0xC9A4..0xCE9C (the end of the range; lib_delay_loop follows).
  *
  *   O1:C9A4  land_quad      clip-test a projected quadrilateral against y +-8116 / x +-8240, fill its two triangles
- *                           when they face front and outline one of them                                (land_fn_c9a4_o1)
+ *                           when they face front and outline one of them
  *   O1:CB12  land_rotation  build the 3 x 3 rotation matrix (D:9FD0..9FF0, scaled 512) from yaw and pitch and the
  *                           viewing distance (<< 9)                                                     (land_set_rotation)
  *   O1:CBC8  land_project   rotate and perspective-project a point; c = depth, screen = 180 * v / c        (land_project_point)
- *   O1:CCCC  land_grid      project an 11 x 11 grid of terrain heights (scaled by the height range)        (land_fn_cccc_o1)
- *   O1:CDC4  land_mesh      draw the 10 x 10 cells, shifted down by yoff, through land_quad               (land_fn_cdc4_o1)
+ *   O1:CCCC  land_grid      project an 11 x 11 grid of terrain heights (scaled by the height range)
+ *   O1:CDC4  land_mesh      draw the 10 x 10 cells, shifted down by yoff, through land_quad
  */
 
 VOID land_quad(y0, x0, y1, x1, y2, x2, y3, x3, elev)
@@ -519,9 +519,9 @@ UBYTE *grid;
  * Original: O01.OVL hunk 3, O1:0xCE9C..0xD3A6 (1290 bytes, seven functions).
  *
  *   O1:0CE9C  delay       busy wait of n iterations                               (Ghidra name: lib_delay_loop)
- *   O1:0CEB8  netdraw   set the rotation (yaw, pitch, dist), project the 11x11 grid, draw the mesh  (land_fn_ceb8_o1)
- *   O1:0CF02  netshow   as netdraw, but with a fresh backdrop, drawn to the hidden screen and copied (land_fn_cf02_o1)
- *   O1:0CF74  skyband     the sky (rows 6..21) and the ground (21..66) behind the net          (land_fn_cf74_o1)
+ *   O1:0CEB8  netdraw   set the rotation (yaw, pitch, dist), project the 11x11 grid, draw the mesh
+ *   O1:0CF02  netshow   as netdraw, but with a fresh backdrop, drawn to the hidden screen and copied
+ *   O1:0CF74  skyband     the sky (rows 6..21) and the ground (21..66) behind the net
  *   O1:0CFBA  altrange    the 11x11 terrain heights from (y,x) on (at least 125) into grid[121]; min / max    (land_altitude_range)
  *   O1:0D06E  descend     the landing animation (three phases of spinning, zooming frames)  (land_descend_anim)
  *   O1:0D212  ascend      the take-off animation (the same in reverse)                       (land_ascend_anim)
@@ -712,11 +712,11 @@ WORD y, x;
  * ACRE_W = 24 units each, MAP_W = 48 columns that wrap around) and a zoom
  * step (0..10 from the gravity, 15 after zooming in) whose size comes from zoomdiv[].  Zoom clamps are written as a macro that repeats its argument.
  *
- *   O1:0D3A6  zoomin_steps    from the current view: the frame count and the steps towards (y, x)       (Ghidra: land_fn_d3a6_o1)
- *   O1:0D490  zoomin     render frames while approaching the target view ("Locking in topography net.")  (land_fn_d490_o1)
- *   O1:0D5E0  zoomout_steps  the frame count and steps of the departure (towards row 576, SURF_H / 2)                               (land_fn_d5e0_o1)
- *   O1:0D684  zoomout    render frames while leaving                                              (land_fn_d684_o1)
- *   O1:0D836  rotstep    draw the globe and move the view one column                               (land_rotate_step)
+ *   O1:0D3A6  zoomin_steps    from the current view: the frame count and the steps towards (y, x)
+ *   O1:0D490  zoomin     render frames while approaching the target view ("Locking in topography net.")
+ *   O1:0D5E0  zoomout_steps  the frame count and steps of the departure (towards row 576, SURF_H / 2)
+ *   O1:0D684  zoomout    render frames while leaving
+ *   O1:0D836  rotstep    draw the globe and move the view one column                               (Ghidra: land_rotate_step)
  *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw (land_set_planet_map)
  *   O1:0D942  land_nop       empty                                                                      (land_nop)
  */

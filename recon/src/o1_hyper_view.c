@@ -151,9 +151,9 @@ WORD dir;
 	switch (dir) {
 	case HEAD_NE:
 		if (hy_cy == 219 && hy_sy == 27)
-			return 0;
+			return HM_BLOCKED;
 		if (hy_cx == 249 && hy_sx == 27)
-			return 0;
+			return HM_BLOCKED;
 		hy_sy += 3;
 		if (hy_sy >= 28) {
 			hy_cy++;
@@ -177,7 +177,7 @@ WORD dir;
 		break;
 	case HEAD_E:
 		if (hy_cx == 249 && hy_sx == 27)
-			return 0;
+			return HM_BLOCKED;
 		hy_sx += 4;
 		if (hy_sx >= 28) {
 			hy_cx++;
@@ -191,9 +191,9 @@ WORD dir;
 		break;
 	case HEAD_SE:
 		if (!hy_cy && !hy_sy)
-			return 0;
+			return HM_BLOCKED;
 		if (hy_cx == 249 && hy_sx == 27)
-			return 0;
+			return HM_BLOCKED;
 		hy_sy -= 3;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
@@ -215,7 +215,7 @@ WORD dir;
 		break;
 	case HEAD_S:
 		if (!hy_cy && !hy_sy)
-			return 0;
+			return HM_BLOCKED;
 		hy_sy -= 4;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
@@ -227,9 +227,9 @@ WORD dir;
 		break;
 	case HEAD_SW:
 		if (!hy_cy && !hy_sy)
-			return 0;
+			return HM_BLOCKED;
 		if (!hy_cx && !hy_sx)
-			return 0;
+			return HM_BLOCKED;
 		hy_sy -= 3;
 		if (hy_sy < 0) {
 			if (hy_cy > 0) {
@@ -249,7 +249,7 @@ WORD dir;
 		break;
 	case HEAD_W:
 		if (!hy_cx && !hy_sx)
-			return 0;
+			return HM_BLOCKED;
 		hy_sx -= 4;
 		if (hy_sx < 0) {
 			if (hy_cx > 0) {
@@ -261,9 +261,9 @@ WORD dir;
 		break;
 	case HEAD_NW:
 		if (hy_cy == 219 && hy_sy == 27)
-			return 0;
+			return HM_BLOCKED;
 		if (!hy_cx && !hy_sx)
-			return 0;
+			return HM_BLOCKED;
 		hy_sy += 3;
 		if (hy_sy >= 28) {
 			hy_cy++;
@@ -285,7 +285,7 @@ WORD dir;
 		break;
 	case HEAD_N:
 		if (hy_cy == 219 && hy_sy == 27)
-			return 0;
+			return HM_BLOCKED;
 		hy_sy += 4;
 		if (hy_sy >= 28) {
 			hy_cy++;
@@ -306,10 +306,10 @@ WORD dir;
 	gal_y = hy_cy;
 	gal_x = hy_cx;
 	if (hyper_star_reached())
-		return 1;
+		return HM_STAR;
 	if (hyper_flux_entered())
-		return 2;
-	return -1;
+		return HM_FLUX;
+	return HM_MOVED;
 }
 
 /*
@@ -583,7 +583,7 @@ WORD dir;
 
 	r = hyper_move_ship(dir - 8);
 	switch (r) {
-	case 2:
+	case HM_FLUX:
 		bridge_disable_cruise_btn();
 		Tmouse(TG_ALWAYS, AL_BUSY);
 		scrcopy();
@@ -593,7 +593,7 @@ WORD dir;
 		hyper_place_ship();
 		hidecoords((gsdata[crew_nav + CREW_NAVIGATION] >> 1) <= rand(100) ? 1 : 0);
 		break;
-	case 1:
+	case HM_STAR:
 		tw_reset_line_count();
 		tw_printf("Commencing System Penetration...\n");
 		scrcopy();

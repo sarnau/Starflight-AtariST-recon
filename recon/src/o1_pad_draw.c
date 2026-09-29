@@ -7,7 +7,7 @@
  * padline - padrow.  A cursor is an xor rectangle (colour 0x81).
  *
  *   O1:0F51A  paddraw    clear the text area and draw the six lines                (Ghidra: bridge_notepad_draw)
- *   O1:0F578  padcursor  if the cursor is shown, xor the old and the new cursor rectangle    (bridge_fn_f578_o1)
+ *   O1:0F578  padcursor  if the cursor is shown, xor the old and the new cursor rectangle
  *   O1:0F5FE  padrow_step  row + delta; leaving the six rows scrolls the text area          (bridge_notepad_step_row)
  *   O1:0F676  padcol_step  column + delta, wrapping 0..37                                    (bridge_notepad_step_col)
  */

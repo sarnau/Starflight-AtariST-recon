@@ -490,7 +490,7 @@ WORD *psub;
 		case CMD_DISTRESS:
 			r = comm_distress_call();
 			break;
-		case 2:
+		case CMD_COMM_BRIDGE:
 			r = MENU_CREW;
 			break;
 		case -1:

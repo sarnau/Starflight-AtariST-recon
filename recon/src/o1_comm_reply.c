@@ -5,7 +5,7 @@
  *
  *   O1:8B3E  cm_react   penalties when the player raises shields / arms weapons (first time) and other provocations
  *                                                                               (comm_alien_reacts_to_player)
- *   O1:8C46  cm_set_talk_pct  comm_talk_pct from the mood and whether the player hailed first         (comm_fn_8c46_o1)
+ *   O1:8C46  cm_set_talk_pct  comm_talk_pct from the mood and whether the player hailed first
  */
 #include "sf.h"
 #include "comm.h"

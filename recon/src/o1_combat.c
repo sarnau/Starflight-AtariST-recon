@@ -59,16 +59,16 @@ BYTE slot;
 	BYTE *p;
 
 	switch (aliens[slot].al_type) {
-	case 1:
+	case VT_SCOUT:
 		p = "SCOUT";
 		break;
-	case 2:
+	case VT_WARSHIP:
 		p = "WARSHIP";
 		break;
-	case 0:
+	case VT_TRANSPORT:
 		p = "TRANSPORT";
 		break;
-	case 3:
+	case VT_OTHER:
 		p = "UNKNOWN";
 		break;
 	}

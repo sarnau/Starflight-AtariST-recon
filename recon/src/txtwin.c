@@ -599,16 +599,16 @@ WORD *plen;
 	lastspace = twcol - 1;
 	for (;;) {
 		switch (*s++) {
-		case 10:
-		case 13:
-		case 92:
+		case '\n':
+		case '\r':
+		case '\\':		/* the BTX paragraph end */
 			s[-1] = 0;
 			*plen = col - twcol;
 			return -1;
-		case 0:
+		case '\0':
 			*plen = col - twcol;
 			return 0;
-		case 32:
+		case ' ':
 			lastspace = col;
 			break;
 		}

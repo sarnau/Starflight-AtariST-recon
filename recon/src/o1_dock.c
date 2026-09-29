@@ -229,10 +229,10 @@ BYTE seccheck()
  * is drawn as a 2x2 pixel dot at (centre + velocity / depth) and restarts when it leaves the view rectangle (wleft..wright,
  * wtop..wbot) or when its depth runs out.
  *
- *   O1:0E072  streakinit   restart streak i, variant A (fast, at depth 2..18)              (Ghidra: gfx_fn_e072_o1)
- *   O1:0E144  streakinitb  restart streak i, variant B (slow, depth 40 or 60..84)          (gfx_fn_e144_o1)
- *   O1:0E236  streakstep   move and draw one streak; restart it when it left the view      (gfx_warp_streak_step)
- *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each        (gfx_fn_e346_o1)
+ *   O1:0E072  streakinit   restart streak i, variant A (fast, at depth 2..18)
+ *   O1:0E144  streakinitb  restart streak i, variant B (slow, depth 40 or 60..84)
+ *   O1:0E236  streakstep   move and draw one streak; restart it when it left the view      (Ghidra: gfx_warp_streak_step)
+ *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each
  *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks         (gfx_warp_effect)
  */
 #define STREAK_WORDS	4
@@ -372,9 +372,9 @@ VOID warpfx()
  * (tile file "launch", resource 0x42); Tdraw(y, x, TG_LAUNCH, n) draws the door tile n; the doors move vertically.
  *
  *   O1:0E4E4  dockanim     Closing Docking Bay Doors: the doors slide together over a star field   (Ghidra: dock_docking_anim)
- *   O1:0E5E0  doorsopen    the doors slide apart in front of the streak background                 (dock_fn_e5e0_o1)
- *   O1:0E6A4  streakview   the streak view rectangle (from the main area) and the first streaks    (gfx_fn_e6a4_o1)
- *   O1:0E73E   streakview_inset the same, after shrinking the rectangle (dead: the call recomputes it)   (gfx_fn_e73e_o1)
+ *   O1:0E5E0  doorsopen    the doors slide apart in front of the streak background
+ *   O1:0E6A4  streakview   the streak view rectangle (from the main area) and the first streaks
+ *   O1:0E73E   streakview_inset the same, after shrinking the rectangle (dead: the call recomputes it)
  *   O1:0E792  doorsclosed  draw both closed doors                                                     (dock_draw_doors_closed)
  *   O1:0E7CE  prelaunch    "Pre-Launch procedures complete." "Standing by to initiate launch."        (dock_prelaunch_done)
  *   O1:0E812  launchdoors  Opening Docking Bay Doors, Commencing Launch Sequence, Leaving Starport   (dock_open_doors_launch)

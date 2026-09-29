@@ -61,6 +61,16 @@ extern WORD comm_alien_lines;		/* D:C362 alien lines since the greeting (re-gree
 extern WORD comm_unanswered_calls;	/* D:C364 greetings / questions the player has not answered yet */
 extern UBYTE comm_race_id;		/* D:C366 alien race / comm id */
 extern BYTE comm_state;			/* D:C367 the state of a race's dialogue script (CS_*) */
+/* the escape characters of a phrase text, cm_esc[] = "*&%+/()": their index there (cm_expand, o1_comm_speak.c) */
+#define ESC_CAPTAIN	0		/* '*' the captain's name */
+#define ESC_SHIP	1		/* '&' the player's ship, with its prefix */
+#define ESC_ALIEN	2		/* '%' the alien's name */
+#define ESC_ALIEN_SHIP	3		/* '+' the alien ship's name */
+#define ESC_TOPIC	4		/* '/' the topic asked about */
+#define ESC_OPEN	5		/* '(' starts a part left out when topic 9 was asked */
+#define ESC_CLOSE	6		/* ')' ends it */
+#define NESC		7
+
 /* ph_eff: what a phrase does after it is spoken (o1_comm_speak.c) */
 #define PE_NONE		0
 #define PE_END_TALK	1		/* the conversation ends */

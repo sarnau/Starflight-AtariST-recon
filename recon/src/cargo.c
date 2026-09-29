@@ -20,7 +20,7 @@
  *   C:02ECA  creature_type_name   body-type name of a creature type (table D:0F8A)   (Ghidra: creature_type_name)
  *   C:02EE4  cargo_init_holds     allocate the ship-hold (0x5EC) and starport-depot (0x56C) buffers in the game state (cargo_init_holds)
  *   C:02F06  cargo_init_buffers   set up inventories 2 and 3 in caller buffers (ptr, size, ptr, size)                  (cargo_init_buffers)
- *   C:02F76  game_noop_hook       empty                                                                                (game_noop_hook_2f76)
+ *   C:02F76  game_noop_hook       empty
  *   C:02F7E  cargo_rewind         cursor to the first record of the current inventory                                  (cargo_rewind)
  *   C:02F9E  cargo_select         make an (allocated) inventory the current one, cursor and end pointer                (cargo_select)
  *   C:02FE6  cargo_used_volume_cur  used volume of the current inventory                                               (cargo_used_volume_cur)

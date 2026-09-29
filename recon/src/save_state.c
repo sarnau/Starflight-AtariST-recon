@@ -201,12 +201,12 @@ LONG amount;
 		return;
 	if (type != TRT_INTEREST)
 		bank_apply_interest();
-	if (gs.ntrans >= 9)
-		memmove_src2dest(gs.trans[1], gs.trans[0], (NTRANS - 1) * TR_SIZE);
+	if (gs.ntrans >= NTRANS)
+		memmove_src2dest(&gs.trans[1], &gs.trans[0], (NTRANS - 1) * TR_SIZE);
 	else
 		game_state_byte_add(GS_NTRANS, 1);
 	off = (gs.ntrans - 1) << 3;
-	GSB(off + GS_TRANS) = type;
+	GSB(off + (GS_TRANS + TR_TYPE)) = type;
 	game_state_set_word(off + (GS_TRANS + TR_DATE), gs.game_time);
 	game_state_set_long(off + (GS_TRANS + TR_AMOUNT), amount);
 }

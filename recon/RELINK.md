@@ -1457,6 +1457,12 @@ modules, 0 mismatches.
 its `idx * 22` is `idx * CR_SIZE`; the roster bounds 25 / 24 in the Personnel files are `NCREW` / `NCREW - 1`.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The bank ledger entry as a struct (done).** `gs.trans` is `struct trans trans[NTRANS]` (gs.h): `tr_type`, a pad byte,
+`tr_date`, `tr_amount`. The Bank screen and `bank_log_transaction` address an entry by byte offset, so `TR_SIZE` is
+`(WORD) sizeof(struct trans)` and `TR_TYPE` / `TR_DATE` / `TR_AMOUNT` come from `offsetof`; the type byte is read and
+written as `GS_TRANS + TR_TYPE`, the scroll test `gs.ntrans >= 9` is `>= NTRANS`.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

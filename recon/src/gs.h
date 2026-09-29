@@ -108,8 +108,15 @@ struct crew {
 #define SKILL_MAX	250		/* the top of the skill scale (the best aptitude's cap) */
 #define VITALITY_FULL	100		/* a crew member's full vitality */
 
+/* a bank ledger entry of gs.trans (8 bytes) */
+struct trans {
+	UBYTE tr_type;		/* +0x00 kind (TRT_*): the index into banktype[], the Bank screen's names (o0_bank.c) */
+	BYTE tr_pad;		/* +0x01 */
+	WORD tr_date;		/* +0x02 day */
+	LONG tr_amount;		/* +0x04 amount */
+};
 #define NTRANS		9		/* bank ledger entries in gs.trans (the manual says 10) */
-#define TR_SIZE		8
+#define TR_SIZE		((WORD) sizeof(struct trans))
 #define GS_DEPOT_BYTES	128		/* the depot's cargo list */
 #define GS_HOLD_BYTES	1384		/* the hold's */
 #define CARGO_CAPACITY(bytes)	(((bytes) - 6) >> 1)	/* a cargo list's first word: its room in words after the 3-word header */
@@ -139,7 +146,7 @@ struct gamestate {
 	LONG credits;		/* +0x01E */
 	struct crew crew[NCREW];	/* +0x022 the crew roster */
 	WORD post_slot[NPOSTS];	/* +0x248 crew record offset of each post (into crew; -1 vacant) */
-	BYTE trans[NTRANS][TR_SIZE];	/* +0x254 the bank ledger ring {type, pad, WORD date, LONG amount} */
+	struct trans trans[NTRANS];	/* +0x254 the bank ledger ring */
 	UBYTE ntrans;		/* +0x29C ledger entries in the ring */
 	BYTE tv_lost;		/* +0x29D terrain vehicle lost: supplemental evaluation (a fine) pending */
 	WORD game_time;		/* +0x29E game date in days */
@@ -269,16 +276,17 @@ extern struct gamestate gs;		/* D:A1CC */
 #define CREW_VITALITY	(GS_CREW + CR_VITALITY)
 #define CREW_RACE	(GS_CREW + CR_RACE)
 
-/* a bank ledger entry (TR_SIZE bytes) */
-#define TR_TYPE		0		/* BYTE kind (TRT_*): the index into banktype[], the Bank screen's names (o0_bank.c) */
+/* the offsets of the fields in a bank ledger entry: the code addresses a field as entry offset (number * TR_SIZE) + field */
+#define TR_TYPE		offsetof(struct trans, tr_type)
+/* the kinds of an entry (tr_type) */
 #define TRT_PERSONNEL	1		/* "Personnel": the Personnel office (crew training) */
 #define TRT_PURCHASE	2		/* "Game Purchase": the -200 of a new game */
 #define TRT_SHIPCONF	3		/* "Ship Configuration": buying, selling and repairing ship parts */
 #define TRT_TRADE	4		/* "Trade Depot": buying and selling cargo */
 #define TRT_INTEREST	5		/* "Interest": bank_apply_interest */
 #define TRT_OPERATIONS	6		/* "Operations": the Operations report, planet log rewards and fines, the distress-call towing fee */
-#define TR_DATE		2		/* WORD day */
-#define TR_AMOUNT	4		/* LONG amount */
+#define TR_DATE		offsetof(struct trans, tr_date)
+#define TR_AMOUNT	offsetof(struct trans, tr_amount)
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* bridge.c */

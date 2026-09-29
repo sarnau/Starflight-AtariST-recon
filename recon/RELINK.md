@@ -1493,6 +1493,11 @@ the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.
 bytes of the struct to 30), declared so in bridge.h; `planet_setup_current` points `curplanet` at `&planrec` without a
 cast. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**starrec as a struct star (done).** `starrec` (D:A17E, 12 bytes) is `struct star starrec`, declared so in bridge.h;
+`planet_setup_current` copies the saved star record into it with `sizeof(struct star)` and points `curstar` at
+`&starrec` without a cast. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

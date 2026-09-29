@@ -174,7 +174,7 @@ extern UBYTE elevmap[];			/* D:BEB2 planet elevation map 48x24 */
 
 /* ---------------------------------------------------------------- globals: ship and galaxy (outside the saved-game block) */
 extern WORD bridge_unused_word;		/* D:BEB0 */
-extern BYTE starrec[];	/* D:A17E */
+extern struct star starrec;	/* D:A17E the current star (curstar points here) */
 extern struct planet planrec;	/* D:A18A the current planet (curplanet points here) */
 extern UBYTE curstar_rec[], curplanet_rec[];	/* D:A1C0 D:A1B4 */
 extern struct star *curstar;		/* D:A1A8 */

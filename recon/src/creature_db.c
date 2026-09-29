@@ -79,7 +79,7 @@ VOID creature_db_init()
 
 VOID creature_db_fini()
 {
-	memset(box_bitmap, 0x48, 0);
+	memset(box_bitmap, 2 * (NBOXES / 8), 0);	/* the bitmap and, past it, the first 18 words of box_index */
 	arena_reset(creature_zone_tab, "dsfini");
 	creature_db_set_ready(0);
 }

@@ -22,9 +22,9 @@ WORD drive;
 {
 	LONG map;
 
-	map = bios(10);
+	map = bios(B_DRVMAP);
 	if (drive == 1) {
-		xbios(38, get_nflops);
+		xbios(X_SUPEXEC, get_nflops);
 		if (nflops < 2)
 			map = 0;
 	}

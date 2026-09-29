@@ -109,7 +109,7 @@ VOID vidinit(argc, argv) ...
 		if (!stkdone) {
 			stkdone = -1;
 			chkorig();                                   /* the empty copy-protection hook */
-			stkmain(xbios(2) - 32768L, argc, argv);      /* Physbase - 32 KB */
+			stkmain(Physbase() - 32768L, argc, argv);    /* 32 KB under the screen */
 		}
 		scrinit();
 	}

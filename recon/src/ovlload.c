@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x148C..0x1628.  See analysis/90-overlay-system.md.
  *
- *   C:0148C  file_read    GEMDOS Fread(handle, count, buffer): gemdos(0x3F, ...)
+ *   C:0148C  file_read    GEMDOS Fread(handle, count, buffer): gemdos(G_FREAD, ...)
  *   C:014AC  ovl_read_cb  fileproc callback: skip the hunk long, read the size (longs), read the body into ovbuf
  *   C:01512  ovl_load     called by the manager: returns the address of the overlay buffer.  fh >= 0: seek into the open
  *                         load file (dead in the shipping tree); else read "O%02d.OVL" (disk A for overlay 0, else B) through fileproc.
@@ -20,7 +20,7 @@ WORD fh;
 BYTE *buf;
 LONG count;
 {
-	return gemdos(0x3f, fh, count, buf);
+	return gemdos(G_FREAD, fh, count, buf);
 }
 
 BYTE ovl_read_cb(fh)

@@ -291,13 +291,13 @@ VOID scrflip()
 	mouhide(-1, -1, -1, -1);
 	mousave(msave);
 	if (scrshow)
-		xbios(5, scralt, scralt, -1);
+		xbios(X_SETSCREEN, scralt, scralt, -1);
 	else
-		xbios(5, scrdraw, scrdraw, -1);
+		xbios(X_SETSCREEN, scrdraw, scrdraw, -1);
 	old = scrdraw;
 	scrdraw = scralt;
 	scralt = old;
-	xbios(37);
+	xbios(X_VSYNC);
 	mourimg(msave);
 	moudraw();
 }
@@ -376,7 +376,7 @@ VOID setcolr(index, color)
 BYTE index;
 WORD color;
 {
-	xbios(7, index, (color >> 1) & 0x777);
+	xbios(X_SETCOLOR, index, (color >> 1) & 0x777);
 }
 
 /*
@@ -400,7 +400,7 @@ UBYTE *p;
 		stpal[i] += ((*p++) / 36) << 4;
 		stpal[i] += (*p++) / 36;
 	}
-	xbios(6, stpal);
+	xbios(X_SETPALETTE, stpal);
 }
 
 /*
@@ -415,7 +415,7 @@ VOID newpal(pal, speed)
 BYTE *pal;
 WORD speed;
 {
-	xbios(37);
+	xbios(X_VSYNC);
 	setpal(pal);
 	scrflip();
 }

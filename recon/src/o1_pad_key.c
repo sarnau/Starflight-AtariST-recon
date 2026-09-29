@@ -67,7 +67,7 @@ WORD key, y, x;
 
 	old = scrback();
 	setshow(-1);
-	if (timrd() >= padtime + 0x12) {
+	if (timrd() >= padtime + 18) {
 		fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_INVERT);
 		padblink = !padblink;
 		padtime = timrd();

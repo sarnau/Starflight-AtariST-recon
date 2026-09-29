@@ -243,7 +243,7 @@ WORD fire_time;		/* D:9DF4 */
 UBYTE nshot;		/* D:9DF6 */
 BYTE nshot_pad;		/* D:9DF7 alignment */
 UWORD cur_shot;		/* D:9DF8 */
-struct shot shots[21];		/* D:9DFA */
+struct shot shots[21];		/* D:9DFA NSHOTS */
 BYTE player_fire_lock;		/* D:9F9E */
 BYTE laser_deflect;		/* D:9F9F */
 BYTE combat_flag_unused;		/* D:9FA0 */

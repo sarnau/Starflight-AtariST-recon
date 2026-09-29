@@ -92,7 +92,7 @@ BYTE isplanet()
 WORD encread(fh)
 WORD fh;
 {
-	if (Fread(fh, enctypes, 0xcc) != 0xcc)
+	if (Fread(fh, enctypes, ET_END * sizeof(struct enctype)) != ET_END * sizeof(struct enctype))
 		return 0;
 	encinst = (struct encinst *) game_state_ptr(GS_ENCOUNTERS);
 	return -1;

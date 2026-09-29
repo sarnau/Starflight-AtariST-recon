@@ -39,7 +39,7 @@ BYTE **argv;
 		if (!stkdone) {
 			stkdone = -1;
 			chkorig();
-			stkmain(xbios(2) - 32768L, argc, argv);
+			stkmain(Physbase() - 32768L, argc, argv);
 		}
 		scrinit();
 	}

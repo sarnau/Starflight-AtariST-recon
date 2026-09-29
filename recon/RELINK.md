@@ -1349,6 +1349,19 @@ and clamps of o1_ship.c, o2_crew_heal.c, o2_ai_act.c and o2_weather.c (o1_comm_s
 balance thresholds (`science > 150`, `navigation > 199` ...) stay numbers. Checks: all 204 modules' assembly identical to
 the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**TOS call numbers, record sizes, artifacts and ticks (done).** sys.h names the TOS function numbers the code passes to
+`gemdos()`, `bios()` and `xbios()` (`G_FSEEK`, `G_DGETPATH`, `B_KBSHIFT`, `X_SUPEXEC` ...; 55 calls in 13 files, and the
+address-returning macros, now with `Physbase()` next to `Logbase()` and `Kbdvbase()`, used by vidinit.c). Record sizes are
+`sizeof` or named: the phrase loader's `sizeof(struct commrec)`, `sizeof(struct phrase)`, `PH_ALT_SIZE` (10, an
+alternative), `sizeof(buf)`, `sizeof(hdr.name)`; the shot table `NSHOTS * sizeof(struct shot)` (`NSHOTS` 21; enc.h said 20);
+ENCNTRS.DAT's `ET_END * sizeof(struct enctype)` and `NENCINST * sizeof(struct encinst)` (318), ARTIFAX.DAT's
+`ARTIFAX_RECS * sizeof(struct artrec)` (82; the saved game has room for 87); the debris buffer `DEBRIS_BYTES`; the box
+bitmap clear `2 * (NBOXES / 8)`, which also clears the first 18 words of `box_index` after it. The unsigned `sizeof` does
+not change the `Fread(...) != size` tests. The Veloxi take `ART_ELLIPSOID` and `ART_CRYSTAL_ORB` (were 0xe and 1).
+dlgbtn.c's disabled colour is `INK(CLR_GREY, CLR_WHITE)` / `| CLR_GREY` (was 0x19 / 9), and the last hex tick counts are
+decimal (144, 72, 1440, 18). Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

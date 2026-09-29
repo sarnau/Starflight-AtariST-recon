@@ -99,6 +99,7 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 #define ET_END		51
 #define EI_SYSTEM	177
 #define EI_FIXED	306
+#define NENCINST	318		/* the instances in ENCNTRS.DAT (after the ET_END types) */
 /* enc_move_and_detect's mode */
 #define ENC_MOVE_HYPER	0		/* the roamers of hyperspace, by map cell */
 #define ENC_MOVE_SYSTEM	0x9000		/* the encounters of the current star system */
@@ -118,7 +119,7 @@ struct enctype {		/* 4 bytes: an encounter type record, array at D:BDCC (51 entr
 #define ETF_HOMEWORLD	0x0800		/* a homeworld fleet (fixed types 44..47) */
 #define ETF_ORBIT	0xf000		/* a fixed type's orbit (9 for the system types; enc_fixed_row_orbit_match has them as a table) */
 
-struct shot {			/* 20 bytes: one shot in flight; 20 of them (D:9DFA) */
+struct shot {			/* 20 bytes: one shot in flight; NSHOTS of them (D:9DFA) */
 	WORD sh_x, sh_y;	/* +00 position */
 	WORD sh_tx, sh_ty;	/* +04 target */
 	BYTE sh_owner;		/* +08 SHOT_ALIEN / SHOT_PLAYER */
@@ -134,6 +135,7 @@ extern BYTE shots_exchanged;	/* D:9DF2 an alien fired, or the player fired and t
 extern WORD fire_time;		/* D:9DF4 */
 extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
 extern UWORD cur_shot;		/* D:9DF8 shot being processed */
+#define NSHOTS		21
 extern struct shot shots[];	/* D:9DFA */
 extern BYTE player_fire_lock;	/* D:9F9E the player fired: no new shot until enc_tick clears it */
 extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view */

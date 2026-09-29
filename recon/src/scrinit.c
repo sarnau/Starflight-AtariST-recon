@@ -40,18 +40,18 @@ VOID scrinit()
 	linea[3] = 0x4e75;
 	lainit = (BYTE *(*)()) linea;
 	lafonts = (*lainit)();
-	xbios(0x15, 0);
-	scrrez = xbios(4);
+	xbios(X_CURSCONF, 0);
+	scrrez = xbios(X_GETREZ);
 	ismono = (scrrez == 2);
 	scrdraw = Logbase();
 	drawadr = scrdraw;
 	scralt = scrdraw - 32768L;
 	scrshow = -1;
 	for (i = 0; i < 16; i++)
-		scrpal[i] = xbios(7, i, scrpal[i]);
+		scrpal[i] = xbios(X_SETCOLOR, i, scrpal[i]);
 	iscolor = (ismono == 0);
 	if (scrrez == 1)
-		xbios(5, -1L, -1L, 0);
+		xbios(X_SETSCREEN, -1L, -1L, 0);
 	memset(scrdraw, 32000, 0);
 	memset(scralt, 32000, 0);
 	if (ismono) {

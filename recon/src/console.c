@@ -166,10 +166,10 @@ WORD conin()
 {
 	if (_ungot) {
 		_ungot = 0;
-		gemdos(2, _ungotc);
+		gemdos(G_CCONOUT, _ungotc);
 		return (_ungotc);
 	} else
-		return (gemdos(1));
+		return (gemdos(G_CCONIN));
 }
 
 WORD conwait()
@@ -201,7 +201,7 @@ WORD kbhit()
 	LONG c;
 
 	if (!_ungot) {
-		c = gemdos(6, 0xff);
+		c = gemdos(G_CRAWIO, 0xff);
 		if (c) {
 			if ((c & 0xffffL) == 0)
 				_ungotc = (WORD) ((c >> 16) + 256);
@@ -216,7 +216,7 @@ WORD kbhit()
 VOID conout(c)
 BYTE c;
 {
-	gemdos(6, c);
+	gemdos(G_CRAWIO, c);
 }
 
 VOID conflush()
@@ -230,7 +230,7 @@ WORD maxlen;
 	BYTE pstr[130];
 
 	pstr[0] = (BYTE) min(maxlen, 128);
-	gemdos(10, pstr);
+	gemdos(G_CCONRS, pstr);
 	putchar(10);
 	(&pstr[2])[pstr[1]] = '\0';
 	strcpy(s, &pstr[2]);

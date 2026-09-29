@@ -24,6 +24,7 @@ struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of 
 	struct phrase *ph_cur;	/* +0A the alternative to say: the first after loading, cm_pick_used the least used, cm_speak the next */
 	struct phrase *ph_next;	/* +0E next entry of the list */
 };
+#define PH_ALT_SIZE	10		/* an alternative: struct phrase up to ph_alt */
 
 struct commrec {		/* 0x56 bytes: the communication record of one race */
 	UBYTE cr_str;		/* +00 the alien's base chance in percent to speak on a tick (-> comm_talk_pct, scaled by the phase) */

@@ -90,7 +90,7 @@ WORD dock_docking_bay_screen()
 	Tdraw(AT(52), AT(56), TG_SCREEN, PORT_BAY);
 	mourest();
 	msg("Docking Bay");
-	w = 0x90;
+	w = 144;		/* ticks */
 	ws = 0;
 	t = timrd();
 	while ((LONG) w + t >= timrd()) {

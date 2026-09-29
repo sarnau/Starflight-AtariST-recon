@@ -14,6 +14,7 @@ struct artrec {
 	BYTE ar_kind;		/* +7  its kind; + AR_DROPPED for an object the player put down */
 };
 #define AR_BOX8	0x40		/* ar_ox: the box is >= 0x100 */
+#define ARTIFAX_RECS	82		/* records in ARTIFAX.DAT; the table in the saved game has room for 87 */
 #define AR_DROPPED	0x33		/* ar_kind above this: put down by the player (kind + AR_DROPPED), no ruin next to it */
 
 /* functions (moved here from the declarations repeated in the C sources) */

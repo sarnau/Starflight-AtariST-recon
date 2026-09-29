@@ -21,7 +21,7 @@ VOID comm_schedule_next_line()
 
 VOID comm_start_patience_timer()
 {
-	comm_reply_deadline = timer_fires(-1) + 0x5a0;
+	comm_reply_deadline = timer_fires(-1) + 1440;
 }
 
 BYTE comm_posture_att_change()

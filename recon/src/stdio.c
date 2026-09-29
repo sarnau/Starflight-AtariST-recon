@@ -43,8 +43,8 @@ VOID putchar(c)
 BYTE c;
 {
 	if (c == '\n')
-		gemdos(2, '\r');
-	gemdos(2, c);
+		gemdos(G_CCONOUT, '\r');
+	gemdos(G_CCONOUT, c);
 }
 
 VOID puts(s)

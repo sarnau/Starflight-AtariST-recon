@@ -63,9 +63,9 @@ WORD x;
 					if (item->di_h)
 						c2 = item->di_h;
 					else
-						c2 = (item->di_color & 0xf0) | 9;
+						c2 = (item->di_color & 0xf0) | CLR_GREY;	/* disabled: grey text on the button's background */
 				} else
-					c2 = 0x19;
+					c2 = INK(CLR_GREY, CLR_WHITE);
 			} else {
 				if (item->di_color)
 					c2 = item->di_color;

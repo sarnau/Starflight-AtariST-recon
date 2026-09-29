@@ -1015,7 +1015,7 @@ VOID comm_react_if_aliens_alive()
 
 VOID enc_clear_combat_state()
 {
-	memset(shots, 0x1a4, 0);
+	memset(shots, NSHOTS * sizeof(struct shot), 0);
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;
@@ -1026,7 +1026,7 @@ VOID enc_clear_combat_state()
 
 VOID enc_init_combat()
 {
-	memset(shots, 0x1a4, 0);
+	memset(shots, NSHOTS * sizeof(struct shot), 0);
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;

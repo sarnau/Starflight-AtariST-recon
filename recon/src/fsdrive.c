@@ -14,10 +14,10 @@
 VOID fs_current_path(dest)
 BYTE *dest;
 {
-	dest[0] = (gemdos(0x19) & 0xFF) + 'A';
+	dest[0] = (gemdos(G_DGETDRV) & 0xFF) + 'A';
 	dest[1] = ':';
 	dest[2] = fs_sep;
-	gemdos(0x47, dest + 3, dest[0] - 'A' + 1);
+	gemdos(G_DGETPATH, dest + 3, dest[0] - 'A' + 1);
 	if (*strchr(dest, '/')) {
 		dest[2] = '/';
 		fs_sep = '/';
@@ -33,12 +33,12 @@ BYTE *path;
 
 	if (*path && path[1] == ':') {
 		drive = toupper(*path) - 'A';
-		if ((gemdos(0x0e, toupper(*path) - 'A') & 0xFF) <= drive)
+		if ((gemdos(G_DSETDRV, toupper(*path) - 'A') & 0xFF) <= drive)
 			return (0);
 		path += 2;
 	}
 	if (*path)
-		return (gemdos(0x3b, path) >= 0);
+		return (gemdos(G_DSETPATH, path) >= 0);
 	else
 		return ((BYTE) -1);
 }
@@ -51,13 +51,13 @@ BYTE *out;
 		*out++ = toupper(*in);
 		in += 2;
 	} else
-		*out++ = (gemdos(0x19) & 0xFF) + 'A';
+		*out++ = (gemdos(G_DGETDRV) & 0xFF) + 'A';
 	*out++ = ':';
 	if (*strchr(in, '/'))
 		fs_sep = '/';
 	if (*in != '/' && *in != '\\') {
 		*out = fs_sep;
-		gemdos(0x47, out + 1, out[-2] - 'A' + 1);
+		gemdos(G_DGETPATH, out + 1, out[-2] - 'A' + 1);
 		if (*strchr(out, '/'))
 			fs_sep = *out = '/';
 		while (*out)

@@ -77,7 +77,7 @@ BYTE **ppool;
 	p = group_get_ptr(GRP_PHRASES);
 	if (!p)
 		Error("FCBase==0 in loadcomm");
-	memmove_src2dest(p, buf, 0x100);
+	memmove_src2dest(p, buf, sizeof(buf));
 	q = buf;
 	n = *q++;
 	i = 0;
@@ -95,10 +95,10 @@ BYTE **ppool;
 	}
 	p += len;
 	rec = (struct commrec *) *ppool;
-	*ppool += 0x56;
-	memset(rec, 0x56, 0);
+	*ppool += sizeof(struct commrec);
+	memset(rec, sizeof(struct commrec), 0);
 	memmove_src2dest(p, &hdr, sizeof(hdr));
-	memmove_src2dest(&hdr, rec, 0xd);
+	memmove_src2dest(&hdr, rec, sizeof(hdr.name));
 	p += sizeof(hdr);
 	if (hdr.hastr) {
 		memmove_src2dest(p, buf, 0xe0);
@@ -119,8 +119,8 @@ BYTE **ppool;
 		prev = 0;
 		for (; k < hdr.nlists; k++) {
 			lst = (struct phrase *) *ppool;
-			*ppool += 0x12;
-			memset(lst, 0x12, 0);
+			*ppool += sizeof(struct phrase);
+			memset(lst, sizeof(struct phrase), 0);
 			memmove_src2dest(p, lst, 6);
 			p += 6;
 			if (!k)
@@ -136,8 +136,8 @@ BYTE **ppool;
 			prevs = 0;
 			for (; m < lst->ph_count; m++) {
 				s2 = (struct phrase *) *ppool;
-				*ppool += 10;
-				memset(s2, 10, 0);
+				*ppool += PH_ALT_SIZE;
+				memset(s2, PH_ALT_SIZE, 0);
 				if (!m) {
 					lst->ph_cur = s2;
 					lst->ph_alt = s2;

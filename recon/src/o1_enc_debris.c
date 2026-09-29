@@ -19,13 +19,15 @@
 #include "colours.h"
 #include "items.h"
 
+#define DEBRIS_BYTES	200		/* the temporary inventory the wrecks' cargo is gathered into */
+
 BYTE debristo()
 {
 	BYTE i, c, any;
 
 	any = 0;
-	debrisbuf = arena_alloc(0xc8, "neardebr");
-	cargo_init_buffers(debrisbuf, 0xc8, arena_alloc(0, "neardeb2"), 0);
+	debrisbuf = arena_alloc(DEBRIS_BYTES, "neardebr");
+	cargo_init_buffers(debrisbuf, DEBRIS_BYTES, arena_alloc(0, "neardeb2"), 0);
 	cargo_select(INV_TV);
 	cargo_set_no_merge(-1);
 	for (i = 1; i <= nalien; i++) {

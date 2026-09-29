@@ -577,7 +577,7 @@ BYTE ring;
 	aliens[slot].al_qty[1] = vt->vs_qty[0];
 	aliens[slot].al_qty[2] = vt->vs_qty[1];
 	aliens[slot].al_qty[3] = vt->vs_qty[2];
-	aliens[slot].al_time = timrd() + slot * 24 + 0x48;
+	aliens[slot].al_time = timrd() + slot * 24 + 72;
 }
 
 VOID enc_save_mode(m)

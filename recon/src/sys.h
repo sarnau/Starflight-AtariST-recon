@@ -86,10 +86,46 @@ extern VOID bonk(), clrscrn(), txtfgbg(), systerm(), sysinit();
 extern WORD rand();
 /* (assembly) */
 extern LONG _lmul(), bios(), gemdos(), xbios();
-/* the two xbios calls that return an address: xbios called as a function returning that pointer (a cast of the LONG
+/* the TOS system call numbers (gemdos(), bios(), xbios() take them first) */
+#define G_CCONIN	0x01
+#define G_CCONOUT	0x02
+#define G_CRAWIO	0x06
+#define G_CCONRS	0x0a
+#define G_DSETDRV	0x0e
+#define G_DGETDRV	0x19
+#define G_DSETPATH	0x3b
+#define G_FCREATE	0x3c
+#define G_FOPEN		0x3d
+#define G_FCLOSE	0x3e
+#define G_FREAD		0x3f
+#define G_FWRITE	0x40
+#define G_FDELETE	0x41
+#define G_FSEEK		0x42
+#define G_DGETPATH	0x47
+#define G_PTERM		0x4c
+#define G_FRENAME	0x56
+#define B_BCONSTAT	0x01
+#define B_BCONIN	0x02
+#define B_DRVMAP	0x0a
+#define B_KBSHIFT	0x0b
+#define X_PHYSBASE	0x02
+#define X_LOGBASE	0x03
+#define X_GETREZ	0x04
+#define X_SETSCREEN	0x05
+#define X_SETPALETTE	0x06
+#define X_SETCOLOR	0x07
+#define X_RANDOM	0x11
+#define X_CURSCONF	0x15
+#define X_GIACCESS	0x1c
+#define X_XBTIMER	0x1f
+#define X_KBDVBASE	0x22
+#define X_VSYNC		0x25
+#define X_SUPEXEC	0x26
+/* the xbios calls that return an address: xbios called as a function returning that pointer (a cast of the LONG
  * result would be a ptr/int conversion) */
-#define Logbase()	((*(BYTE *(*)()) xbios)(3))			/* the logical screen */
-#define Kbdvbase()	((*(VOID (**(*)())()) xbios)(0x22))	/* the keyboard / MIDI vector table */
+#define Physbase()	((*(BYTE *(*)()) xbios)(X_PHYSBASE))			/* the physical screen */
+#define Logbase()	((*(BYTE *(*)()) xbios)(X_LOGBASE))			/* the logical screen */
+#define Kbdvbase()	((*(VOID (**(*)())()) xbios)(X_KBDVBASE))	/* the keyboard / MIDI vector table */
 extern VOID a4enter(), a4leave();
 
 /* variables (moved here from the declarations repeated in the C sources) */

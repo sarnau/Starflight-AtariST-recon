@@ -12,6 +12,7 @@
 #include "txt.h"
 #include "dlgitem.h"
 #include "enc.h"
+#include "artifact.h"
 #include "tv.h"
 #include "coords.h"
 #include "colours.h"
@@ -361,15 +362,15 @@ BYTE cansave;
 BYTE artifax_cb(fh)
 WORD fh;
 {
-	return Fread(fh, game_state_ptr(GS_ARTIFACTS), 0x290) == 0x290;
+	return Fread(fh, game_state_ptr(GS_ARTIFACTS), ARTIFAX_RECS * sizeof(struct artrec)) == ARTIFAX_RECS * sizeof(struct artrec);
 }
 
 WORD encntrs_cb(fh)
 WORD fh;
 {
-	if (Fseek(fh, 0xccL, 0) < 0)
+	if (Fseek(fh, (LONG) (ET_END * sizeof(struct enctype)), 0) < 0)	/* past the types */
 		return 0;
-	if (Fread(fh, game_state_ptr(GS_ENCOUNTERS), 0x4f8) != 0x4f8)
+	if (Fread(fh, game_state_ptr(GS_ENCOUNTERS), NENCINST * sizeof(struct encinst)) != NENCINST * sizeof(struct encinst))
 		return 0;
 	return -1;
 }

@@ -67,9 +67,9 @@ WORD handle;
 	LONG cpos;
 	LONG epos;
 
-	cpos = gemdos(0x42, 0L, handle, 1);
-	epos = gemdos(0x42, 0L, handle, 2);
-	gemdos(0x42, cpos, handle, 0);
+	cpos = gemdos(G_FSEEK, 0L, handle, 1);
+	epos = gemdos(G_FSEEK, 0L, handle, 2);
+	gemdos(G_FSEEK, cpos, handle, 0);
 	return (epos);
 }
 

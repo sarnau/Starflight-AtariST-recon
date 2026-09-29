@@ -33,7 +33,7 @@ struct species *s;
 	s->sp_flying = "";
 	s->sp_variant_first = 0;
 	s->sp_variant_last = 0;
-	s->sp_speed = 0;
+	s->sp_speed = GAIT_SESSILE;
 	s->sp_air_rating = 0;
 	s->sp_stamina = 0;
 	s->sp_hit_points = 0;

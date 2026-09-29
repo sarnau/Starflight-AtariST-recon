@@ -36,7 +36,7 @@
 WORD tv_terrain_cost_get();
 
 WORD wtimer = 0;
-WORD wtype = 2;
+WORD wtype = WT_CLEAR;
 WORD wefficiency = 100;
 char *wmsg[] = { "None.", "It is hazy.", "It is clear.", "It is overcast.", "It is snowing lightly.", "It is misty.",
     "You are in an electrical storm.", "It is thundering.", "The ground is shaking and rumbling.", "It is hailing.",
@@ -44,14 +44,14 @@ char *wmsg[] = { "None.", "It is hazy.", "It is clear.", "It is overcast.", "It 
 
 VOID weather_init()
 {
-	wtype = 2;
+	wtype = WT_CLEAR;
 	wefficiency = 100;
 	wtimer = 0;
 }
 
 BYTE weather_storm_strike_roll()
 {
-	if (wtype >= 6 && wtype <= 11)
+	if (wtype >= WT_ELECTRICAL && wtype <= WT_HEAVY_SNOW)
 		return (rand(100) < 30);
 	return 0;
 }
@@ -115,11 +115,11 @@ VOID weather_strike_crew_or_tv()
 
 VOID weather_set_efficiency()
 {
-	if (wtype > 3) {
-		if (wtype >= 6 && wtype <= 11)
-			wefficiency = 0x32;
+	if (wtype > WT_OVERCAST) {
+		if (wtype >= WT_ELECTRICAL && wtype <= WT_HEAVY_SNOW)
+			wefficiency = 50;
 		else
-			wefficiency = 0x4b;
+			wefficiency = 75;
 	} else
 		wefficiency = 100;
 }
@@ -131,70 +131,70 @@ BYTE surf_storm;
 
 	switch (surf_storm) {
 	case 0:
-		return 2;
+		return WT_CLEAR;
 	case 1:
-		return 10;
+		return WT_WIND;
 	case 2:
-		return 0;
+		return WT_NONE;
 	case 3:
-		return 0;
+		return WT_NONE;
 	case 4:
 		roll = rand(4);
 		switch (roll) {
 		case 0:
-			return 1;
+			return WT_HAZY;
 		case 1:
-			return 2;
+			return WT_CLEAR;
 		case 2:
-			return 3;
+			return WT_OVERCAST;
 		case 3:
-			return 5;
+			return WT_MIST;
 		}
 	case 5:
 		roll = rand(5);
 		switch (roll) {
 		case 0:
-			return 6;
+			return WT_ELECTRICAL;
 		case 1:
-			return 7;
+			return WT_THUNDER;
 		case 2:
-			return 10;
+			return WT_WIND;
 		case 3:
-			return 12;
+			return WT_FOG;
 		case 4:
-			return 13;
+			return WT_RAIN;
 		}
 	case 6:
-		return rand(5) + 1;
+		return rand(5) + WT_HAZY;
 	case 7:
 		roll = rand(5);
 		switch (roll) {
 		case 0:
-			return 6;
+			return WT_ELECTRICAL;
 		case 1:
-			return 7;
+			return WT_THUNDER;
 		case 2:
-			return 9;
+			return WT_HAIL;
 		case 3:
-			return 10;
+			return WT_WIND;
 		case 4:
-			return 11;
+			return WT_HEAVY_SNOW;
 		}
 	case 8:
-		return 1;
+		return WT_HAZY;
 	case 9:
-		return rand(3) + 6;
+		return rand(3) + WT_ELECTRICAL;
 	case 10:
-		return rand(2) + 1;
+		return rand(2) + WT_HAZY;
 	case 11:
 		roll = rand(3);
 		switch (roll) {
 		case 0:
-			return 6;
+			return WT_ELECTRICAL;
 		case 1:
-			return 7;
+			return WT_THUNDER;
 		case 2:
-			return 10;
+			return WT_WIND;
 		}
 	default:
 		tw_printf("error in storm sel, surf: %d : %d\n", curplanet->pl_class, surf_storm);
@@ -216,7 +216,7 @@ BYTE stormy;
 
 VOID weather_clear()
 {
-	wtype = 0;
+	wtype = WT_NONE;
 	wtimer = 12;
 }
 
@@ -253,7 +253,7 @@ BYTE stormy, quiet;
 
 VOID weather_random_storm_damage()
 {
-	if (wtype > 6 && wtype < 11 && rand(100) < 30)
+	if (wtype > WT_ELECTRICAL && wtype < WT_HEAVY_SNOW && rand(100) < 30)
 		weather_strike_crew_or_tv();
 }
 
@@ -274,7 +274,7 @@ VOID weather_tick()
 			tv_calc_terrain_cost();
 		}
 	} else {
-		wtype = 0;
+		wtype = WT_NONE;
 		wtimer = 0;
 		wefficiency = 100;
 	}
@@ -282,7 +282,7 @@ VOID weather_tick()
 
 BYTE weather_is_calm()
 {
-	return (wtype <= 5 || wtype > 11);
+	return (wtype <= WT_MIST || wtype > WT_HEAVY_SNOW);
 }
 
 WORD weather_get_efficiency()

@@ -69,14 +69,14 @@ struct species *sp;
 	WORD limit;
 
 	if (niche_is_plant(sp->sp_niche)) {
-		if (sp->sp_niche == 2)
+		if (sp->sp_niche == NICHE_PRODUCER)
 			limit = rand(10);
 		else
 			limit = rand(10) + 30;
 		if (rand2(100) < limit)
 			sp->sp_loco = " mobile";
 		else {
-			sp->sp_speed = 0;
+			sp->sp_speed = GAIT_SESSILE;
 			sp->sp_loco = " sessile";
 		}
 	} else
@@ -150,14 +150,14 @@ struct species *sp;
 	else if (stricmp(sp->sp_loco, " mobile")) {
 		if (rand2(100) < 35) {
 			sp->sp_loco = " sessile";
-			sp->sp_speed = 0;
+			sp->sp_speed = GAIT_SESSILE;
 			sp->sp_limb = "";
 			sp->sp_limbn = 0;
 		} else
 			sp->sp_limb = " tentacle";
 	} else {
 		sp->sp_loco = " sessile";
-		sp->sp_speed = 0;
+		sp->sp_speed = GAIT_SESSILE;
 		sp->sp_limb = "";
 		sp->sp_limbn = 0;
 	}

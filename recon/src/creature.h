@@ -17,7 +17,7 @@ struct species {
 	BYTE *sp_cover;		/* +06 covering ("scales", "feathery", "fur", "mucousy", "skin" ...) */
 	UBYTE sp_zone;		/* +0A latitude zone the species lives in */
 	UBYTE sp_size;		/* +0B size class */
-	BYTE sp_niche;		/* +0C niche (nichetbl[niche >> 1]): 0 carpet, 2 producer, 4 herbivore, 8 carnivore, 12 omnivore; bit 1: a plant */
+	BYTE sp_niche;		/* +0C niche, NICHE_* bits (nichetbl[niche >> 1]); NICHE_PRODUCER: a plant */
 	BYTE sp_col_lo;		/* +0D colour index, lower */
 	BYTE sp_col_hi;		/* +0E colour index, upper */
 	UBYTE sp_weaponn;	/* +0F how many of the weapon organ the description names: 1 ("a stinger"), 0 an uncounted plural ("claws") */
@@ -33,14 +33,14 @@ struct species {
 	UBYTE sp_limbn;		/* +2E how many of the limb +22 (pick_part_count; 255 "many"), 0 none */
 	BYTE sp_variant_first;	/* +2F own index at the start of its variant run (never read) */
 	UBYTE sp_variant_last;	/* +30 last species index of this base's variant run (0 on variant records) */
-	BYTE sp_speed;		/* +31 movement class (0 sessile, 1 oozing ... 7 walking, 10 leaping) */
+	BYTE sp_speed;		/* +31 movement class, GAIT_* (GAIT_SESSILE: never moves) */
 	BYTE sp_air_rating;	/* +32 5 floating, 10 flying, 0 none (never read) */
 	UBYTE sp_stamina;	/* +33 stamina (regeneration cap of ao_stamina) */
 	UBYTE sp_hit_points;	/* +34 hit points */
 	UBYTE sp_intelligence;	/* +35 "INTELLIGENCE ANALOG" */
 	UBYTE sp_aggression;	/* +36 aggression (the object's ao_aggression) */
 	UBYTE sp_volume;	/* +37 build index, then max(1, height / build): the specimen's cargo volume */
-	BYTE sp_icon;		/* +38 sprite number 0..16 */
+	BYTE sp_icon;		/* +38 its icon in ICONS.TLB, IC_PLANT_LARGE .. IC_IRREGULAR_LIMBS (tiles.h) */
 	WORD sp_height;		/* +3A height in cm */
 	BYTE sp_generated;	/* +3C set once the fields are generated */
 	BYTE sp_pad_generated;	/* +3D alignment */
@@ -84,6 +84,29 @@ struct species {
 #define BOX_UNITS	2000		/* the object records' area in 6-byte units; a creature takes two, so it is full from
 					   BOX_UNITS - 1 units on */
 #define DESCTEXT_SIZE	500		/* desctext, the description buffer after the species */
+
+/* niches (sp_niche, zl_slot): bit sets.  A species' niche is even; nichetbl[niche >> 1] names it */
+#define NICHE_CARPET	1		/* a zone slot's bit 0: the carpet lifeform (species niches have it cleared) */
+#define NICHE_PRODUCER	2		/* the plant bit */
+#define NICHE_HERBIVORE	4
+#define NICHE_HERB_PRODUCER 6		/* " herbivorous producer" (producer | herbivore) */
+#define NICHE_CARNIVORE	8
+#define NICHE_CARN_PRODUCER 10		/* " carnivorous producer" (producer | carnivore) */
+#define NICHE_OMNIVORE	12		/* herbivore | carnivore */
+#define NICHE_OMNI_PRODUCER 14		/* " omnivorous producer" (all three) */
+
+/* sp_speed, the movement class; each goes with the locomotion word sp_loco (o2_cg_gait.c).  0 never moves */
+#define GAIT_SESSILE		0
+#define GAIT_OOZING		1
+#define GAIT_CREEPING	2
+#define GAIT_SLITHERING	3
+#define GAIT_CRAWLING	4
+#define GAIT_ROLLING		5
+#define GAIT_MOVING		6
+#define GAIT_WALKING		7
+#define GAIT_HOPPING		8
+#define GAIT_JUMPING		9
+#define GAIT_LEAPING		10
 
 /* the thresholds of the creature AI on sp_intelligence and on the current aggression (0..99, the scan's ANALOG values) */
 #define INT_DUMB	31		/* intelligence up to this: does not notice a nearby laser shot */

@@ -72,6 +72,24 @@
 #define STARS_BLINK	72		/* a star of the hyperspace view, two blink frames */
 
 /* ICONS.TLB (TG_MAP on the surface); each icon at full size and IC_SMALL further on at the small scale */
+/* the walking creature icons, sp_icon (creature_gen_icon, o2_cg_gen.c) */
+#define IC_PLANT_LARGE	0		/* plants of size class 7..8, one of two by a coin toss, */
+#define IC_PLANT_LARGE2	1
+#define IC_PLANT_MEDIUM	2		/* 4..6, */
+#define IC_PLANT_MEDIUM2 3
+#define IC_PLANT_SMALL	4		/* 1..3 */
+#define IC_PLANT_SMALL2	5
+#define IC_ANIMAL_ELONGATED 6		/* bilateral animals without limbs, of " elongated" build, */
+#define IC_ANIMAL_LIMBLESS 7		/* of any other build; */
+#define IC_ANIMAL_1LIMB	8		/* with one limb, */
+#define IC_ANIMAL_2LIMBS 9		/* two, */
+#define IC_ANIMAL_4LIMBS 10		/* three or four, */
+#define IC_ANIMAL_MANYLIMBS 11		/* more */
+#define IC_RADIAL	12		/* radial or spherical: no limbs, */
+#define IC_RADIAL_1LIMB	13		/* one, */
+#define IC_RADIAL_LIMBS	14		/* more */
+#define IC_IRREGULAR	15		/* amorphous or irregular: no limbs, */
+#define IC_IRREGULAR_LIMBS 16		/* limbs */
 #define IC_FLYING	17		/* a flying creature */
 #define IC_FLOATING	18		/* a floating creature */
 #define IC_DEAD		19		/* a dead creature */

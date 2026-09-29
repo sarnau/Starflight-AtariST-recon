@@ -194,7 +194,7 @@ struct zlife *z;
 VOID eco_count_bump(id)
 BYTE id;
 {
-	if (id & 2)
+	if (id & NICHE_PRODUCER)
 		eco_producer_niches++;
 	else
 		eco_consumer_niches++;
@@ -207,42 +207,42 @@ BYTE mask;
 
 	r = rand2(100);
 	switch (mask) {
-	case 2:
-		return 2;
-	case 4:
-		return 4;
-	case 8:
-		return 8;
-	case 6:
+	case NICHE_PRODUCER:
+		return NICHE_PRODUCER;
+	case NICHE_HERBIVORE:
+		return NICHE_HERBIVORE;
+	case NICHE_CARNIVORE:
+		return NICHE_CARNIVORE;
+	case NICHE_HERB_PRODUCER:
 		if (r < 60)
-			return 2;
+			return NICHE_PRODUCER;
 		if (r < 90)
-			return 4;
-		return 6;
-	case 10:
+			return NICHE_HERBIVORE;
+		return NICHE_HERB_PRODUCER;
+	case NICHE_CARN_PRODUCER:
 		if (r < 60)
-			return 2;
+			return NICHE_PRODUCER;
 		if (r < 90)
-			return 8;
-		return 10;
-	case 12:
+			return NICHE_CARNIVORE;
+		return NICHE_CARN_PRODUCER;
+	case NICHE_OMNIVORE:
 		if (r < 50)
-			return 4;
+			return NICHE_HERBIVORE;
 		if (r < 75)
-			return 8;
-		return 12;
-	case 14:
+			return NICHE_CARNIVORE;
+		return NICHE_OMNIVORE;
+	case NICHE_OMNI_PRODUCER:
 		if (r < 50)
-			return 2;
+			return NICHE_PRODUCER;
 		if (r < 70)
-			return 4;
+			return NICHE_HERBIVORE;
 		if (r < 80)
-			return 8;
+			return NICHE_CARNIVORE;
 		if (r < 90)
-			return 14;
+			return NICHE_OMNI_PRODUCER;
 		if (r < 95)
-			return 10;
-		return 12;
+			return NICHE_CARN_PRODUCER;
+		return NICHE_OMNIVORE;
 	default:
 		Error("bad niche input");
 	}

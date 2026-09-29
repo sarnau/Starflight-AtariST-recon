@@ -75,7 +75,7 @@ BYTE n;
 {
 	BYTE *p;
 
-	if (s->sp_niche & 3)
+	if (s->sp_niche & (NICHE_CARPET | NICHE_PRODUCER))
 		s->sp_body = creature_pick_plant_body(s);
 	else {
 		p = creature_pick_animal_body(s);

@@ -123,6 +123,23 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define WEATHER_VIOLENT	3
 #define WEATHER_EXTREME	4		/* "extremely violent" */
 
+/* the weather on the surface now (wtype, o2_weather.c): the index of its message in wmsg[]; the storms are
+   WT_ELECTRICAL .. WT_HEAVY_SNOW */
+#define WT_NONE		0
+#define WT_HAZY		1
+#define WT_CLEAR	2
+#define WT_OVERCAST	3
+#define WT_LIGHT_SNOW	4
+#define WT_MIST		5
+#define WT_ELECTRICAL	6
+#define WT_THUNDER	7
+#define WT_QUAKE	8
+#define WT_HAIL		9
+#define WT_WIND		10
+#define WT_HEAVY_SNOW	11
+#define WT_FOG		12
+#define WT_RAIN		13
+
 /* pl_density, the atmospheric density (densname[]) */
 #define DENS_NONE	0
 #define DENS_VERY_THIN	1

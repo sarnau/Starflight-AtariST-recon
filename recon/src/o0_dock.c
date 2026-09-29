@@ -60,7 +60,7 @@ WORD dock_docking_bay_screen()
 			return 8;
 		}
 		w += 2;
-	} while (w < 0x256);
+	} while (w < GS_POSTS + 14);	/* seven words: one past the six posts (bugs.md) */
 	if (*game_state_ptr(GS_SHIPNAME) == 0) {
 		dock_report_requirement(2, 2);
 		return 8;

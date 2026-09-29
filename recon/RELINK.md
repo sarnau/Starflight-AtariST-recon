@@ -1073,6 +1073,24 @@ the code compares or assigns them (planet.h):
 Checks: all 204 modules' assembly identical to the committed state (`--as` for the two renames), the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The creature generator's value lists, the weather types and the last loose numbers (done).**
+- `sp_speed`: `GAIT_SESSILE` .. `GAIT_LEAPING` (creature.h), one per locomotion word; all 41 assignments checked against
+  the word set next to them.
+- `sp_niche` and the zone slots: bit sets `NICHE_CARPET` (bit 0 of a slot), `NICHE_PRODUCER`, `NICHE_HERBIVORE`,
+  `NICHE_CARNIVORE` and their combinations (`NICHE_HERB_PRODUCER`, `NICHE_CARN_PRODUCER`, `NICHE_OMNIVORE`,
+  `NICHE_OMNI_PRODUCER`): the aggression and height switches, `eco_choose_niche`, the plant and predator tests.
+  `niche_is_plant` keeps `niche % 4` (an `&` compiles differently).
+- The surface weather `wtype`: `WT_NONE` .. `WT_RAIN` (planet.h), the index into wmsg[]; the storms are
+  `WT_ELECTRICAL` .. `WT_HEAVY_SNOW`. The vehicle efficiencies 50 / 75 are decimal.
+- The creature icons 0..16 (tiles.h): `IC_PLANT_LARGE` .. `IC_PLANT_SMALL2` (plants by size, two each),
+  `IC_ANIMAL_ELONGATED` .. `IC_ANIMAL_MANYLIMBS`, `IC_RADIAL*`, `IC_IRREGULAR*`, as creature_gen_icon picks them.
+- `OBJ_NONE` in planet_draw_objects; the Docking Bay's post check as `GS_POSTS + 14` (its seventh word is the known
+  slip); the warp streak table as `NSTREAKS` (23) records of `STREAK_WORDS` (4), its depths decimal; the description's
+  `ao_mode` switch uses `MOVE_*`.
+
+Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

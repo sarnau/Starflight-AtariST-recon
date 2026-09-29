@@ -26,91 +26,91 @@ BYTE grav;
 	switch (grav) {
 	case 1:
 		if (roll < 5) {
-			sp->sp_speed = 7;
+			sp->sp_speed = GAIT_WALKING;
 			sp->sp_loco = " walking";
 		} else if (roll < 15) {
-			sp->sp_speed = 8;
+			sp->sp_speed = GAIT_HOPPING;
 			sp->sp_loco = " hopping";
 		} else if (roll < 45) {
-			sp->sp_speed = 9;
+			sp->sp_speed = GAIT_JUMPING;
 			sp->sp_loco = " jumping";
 		} else {
-			sp->sp_speed = 10;
+			sp->sp_speed = GAIT_LEAPING;
 			sp->sp_loco = " leaping";
 		}
 		break;
 	case 2:
 		if (roll < 10) {
-			sp->sp_speed = 7;
+			sp->sp_speed = GAIT_WALKING;
 			sp->sp_loco = " walking";
 		} else if (roll < 25) {
-			sp->sp_speed = 8;
+			sp->sp_speed = GAIT_HOPPING;
 			sp->sp_loco = " hopping";
 		} else if (roll < 55) {
-			sp->sp_speed = 9;
+			sp->sp_speed = GAIT_JUMPING;
 			sp->sp_loco = " jumping";
 		} else {
-			sp->sp_speed = 10;
+			sp->sp_speed = GAIT_LEAPING;
 			sp->sp_loco = " leaping";
 		}
 		break;
 	case 3:
 		if (roll < 15) {
-			sp->sp_speed = 7;
+			sp->sp_speed = GAIT_WALKING;
 			sp->sp_loco = " walking";
 		} else if (roll < 35) {
-			sp->sp_speed = 8;
+			sp->sp_speed = GAIT_HOPPING;
 			sp->sp_loco = " hopping";
 		} else if (roll < 65) {
-			sp->sp_speed = 9;
+			sp->sp_speed = GAIT_JUMPING;
 			sp->sp_loco = " jumping";
 		} else {
-			sp->sp_speed = 10;
+			sp->sp_speed = GAIT_LEAPING;
 			sp->sp_loco = " leaping";
 		}
 		break;
 	case 4:
 		if (roll < 35) {
-			sp->sp_speed = 7;
+			sp->sp_speed = GAIT_WALKING;
 			sp->sp_loco = " walking";
 		} else if (roll < 65) {
-			sp->sp_speed = 8;
+			sp->sp_speed = GAIT_HOPPING;
 			sp->sp_loco = " hopping";
 		} else if (roll < 85) {
-			sp->sp_speed = 9;
+			sp->sp_speed = GAIT_JUMPING;
 			sp->sp_loco = " jumping";
 		} else {
-			sp->sp_speed = 10;
+			sp->sp_speed = GAIT_LEAPING;
 			sp->sp_loco = " leaping";
 		}
 		break;
 	case 5:
 		if (roll < 45) {
-			sp->sp_speed = 7;
+			sp->sp_speed = GAIT_WALKING;
 			sp->sp_loco = " walking";
 		} else if (roll < 75) {
-			sp->sp_speed = 8;
+			sp->sp_speed = GAIT_HOPPING;
 			sp->sp_loco = " hopping";
 		} else if (roll < 95) {
-			sp->sp_speed = 9;
+			sp->sp_speed = GAIT_JUMPING;
 			sp->sp_loco = " jumping";
 		} else {
-			sp->sp_speed = 10;
+			sp->sp_speed = GAIT_LEAPING;
 			sp->sp_loco = " leaping";
 		}
 		break;
 	case 6:
 		if (roll < 55) {
-			sp->sp_speed = 7;
+			sp->sp_speed = GAIT_WALKING;
 			sp->sp_loco = " walking";
 		} else if (roll < 85) {
-			sp->sp_speed = 8;
+			sp->sp_speed = GAIT_HOPPING;
 			sp->sp_loco = " hopping";
 		} else if (roll < 95) {
-			sp->sp_speed = 9;
+			sp->sp_speed = GAIT_JUMPING;
 			sp->sp_loco = " jumping";
 		} else {
-			sp->sp_speed = 10;
+			sp->sp_speed = GAIT_LEAPING;
 			sp->sp_loco = " leaping";
 		}
 		break;
@@ -126,26 +126,26 @@ struct species *sp;
 	BYTE grav;
 
 	if (stricmp(sp->sp_limb, " tentacle")) {
-		sp->sp_speed = 4;
+		sp->sp_speed = GAIT_CRAWLING;
 		sp->sp_loco = " crawling";
 	} else if (stricmp(sp->sp_limb, " pseudopod")) {
-		sp->sp_speed = 1;
+		sp->sp_speed = GAIT_OOZING;
 		sp->sp_loco = " oozing";
 	} else if (stricmp(sp->sp_limb, " cilia")) {
-		sp->sp_speed = 2;
+		sp->sp_speed = GAIT_CREEPING;
 		sp->sp_loco = " creeping";
 	} else if (stricmp(sp->sp_limb, " leg")) {
 		grav = min(curplanet->pl_mass / 100, 5) + 1;
 		pick_gait(sp, grav);
 	} else if (!*sp->sp_limb) {
 		if (stricmp(sp->sp_shape, " spherical")) {
-			sp->sp_speed = 5;
+			sp->sp_speed = GAIT_ROLLING;
 			sp->sp_loco = " rolling";
 		} else if (stricmp(sp->sp_shape, " bilateral")) {
-			sp->sp_speed = 3;
+			sp->sp_speed = GAIT_SLITHERING;
 			sp->sp_loco = " slithering";
 		} else {
-			sp->sp_speed = 6;
+			sp->sp_speed = GAIT_MOVING;
 			sp->sp_loco = " moving";
 		}
 	}
@@ -156,13 +156,13 @@ struct species *sp;
 {
 	if (!sp->sp_limbn) {
 		if (stricmp(sp->sp_shape, " spherical")) {
-			sp->sp_speed = 5;
+			sp->sp_speed = GAIT_ROLLING;
 			sp->sp_loco = " rolling";
 		} else if (stricmp(sp->sp_shape, " bilateral")) {
-			sp->sp_speed = 3;
+			sp->sp_speed = GAIT_SLITHERING;
 			sp->sp_loco = " slithering";
 		} else {
-			sp->sp_speed = 6;
+			sp->sp_speed = GAIT_MOVING;
 			sp->sp_loco = " moving";
 		}
 	} else
@@ -173,10 +173,10 @@ VOID set_plant_locomotion(sp)
 struct species *sp;
 {
 	if (stricmp(sp->sp_loco, " mobile")) {
-		sp->sp_speed = 4;
+		sp->sp_speed = GAIT_CRAWLING;
 		sp->sp_loco = " crawling";
 	} else {
-		sp->sp_speed = 0;
+		sp->sp_speed = GAIT_SESSILE;
 		sp->sp_loco = " sessile";
 	}
 }

@@ -35,6 +35,7 @@
 #include "sf.h"
 #include "planet.h"
 #include "creature.h"
+#include "tiles.h"
 #include "sys.h"
 #include "txt.h"
 #include "bridge.h"
@@ -86,25 +87,25 @@ VOID creature_gen_aggression(sp)
 struct species *sp;
 {
 	switch ((UBYTE) sp->sp_niche) {
-	case 2:
+	case NICHE_PRODUCER:
 		sp->sp_aggression = rand(16);
 		break;
-	case 4:
+	case NICHE_HERBIVORE:
 		sp->sp_aggression = rand(30) + 16;
 		break;
-	case 6:
+	case NICHE_HERB_PRODUCER:
 		sp->sp_aggression = rand(16);
 		break;
-	case 8:
+	case NICHE_CARNIVORE:
 		sp->sp_aggression = rand(54) + 46;
 		break;
-	case 10:
+	case NICHE_CARN_PRODUCER:
 		sp->sp_aggression = rand(14) + 32;
 		break;
-	case 12:
+	case NICHE_OMNIVORE:
 		sp->sp_aggression = rand(54) + 46;
 		break;
-	case 14:
+	case NICHE_OMNI_PRODUCER:
 		sp->sp_aggression = rand(30) + 16;
 		break;
 	default:
@@ -149,18 +150,18 @@ WORD creature_icon_radial_sph(sp)
 struct species *sp;
 {
 	if (!sp->sp_limbn)
-		return 12;
+		return IC_RADIAL;
 	if (sp->sp_limbn == 1)
-		return 13;
-	return 14;
+		return IC_RADIAL_1LIMB;
+	return IC_RADIAL_LIMBS;
 }
 
 WORD creature_icon_irregular(sp)
 struct species *sp;
 {
 	if (sp->sp_limbn)
-		return 16;
-	return 15;
+		return IC_IRREGULAR_LIMBS;
+	return IC_IRREGULAR;
 }
 
 BYTE creature_icon_plant(sp)
@@ -170,10 +171,10 @@ struct species *sp;
 
 	r = rand(2);
 	if (sp->sp_size >= 7)
-		return (r ? 0 : 1);
+		return (r ? IC_PLANT_LARGE : IC_PLANT_LARGE2);
 	if (sp->sp_size >= 4)
-		return (r ? 2 : 3);
-	return (r ? 4 : 5);
+		return (r ? IC_PLANT_MEDIUM : IC_PLANT_MEDIUM2);
+	return (r ? IC_PLANT_SMALL : IC_PLANT_SMALL2);
 }
 
 WORD creature_icon_animal(sp)
@@ -181,19 +182,19 @@ struct species *sp;
 {
 	if (!sp->sp_limbn) {
 		if (stricmp(sp->sp_body_build, " elongated"))
-			return 6;
-		return 7;
+			return IC_ANIMAL_ELONGATED;
+		return IC_ANIMAL_LIMBLESS;
 	}
 	switch (sp->sp_limbn) {
 	case 1:
-		return 8;
+		return IC_ANIMAL_1LIMB;
 	case 2:
-		return 9;
+		return IC_ANIMAL_2LIMBS;
 	case 3:
 	case 4:
-		return 10;
+		return IC_ANIMAL_4LIMBS;
 	default:
-		return 11;
+		return IC_ANIMAL_MANYLIMBS;
 	}
 }
 
@@ -204,7 +205,7 @@ struct species *sp;
 		sp->sp_icon = creature_icon_radial_sph(sp);
 	else if (stricmp(sp->sp_shape, " amorphous") || stricmp(sp->sp_shape, " irregular"))
 		sp->sp_icon = creature_icon_irregular(sp);
-	else if (sp->sp_niche & 3)
+	else if (sp->sp_niche & (NICHE_CARPET | NICHE_PRODUCER))
 		sp->sp_icon = creature_icon_plant(sp);
 	else
 		sp->sp_icon = creature_icon_animal(sp);

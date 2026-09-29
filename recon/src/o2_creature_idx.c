@@ -106,11 +106,11 @@ BYTE flagA, flagB;
 	WORD mass;
 
 	sp = creature_species_ptr(spno);
-	if (sp->sp_niche & 2)
+	if (sp->sp_niche & NICHE_PRODUCER)
 		mass = 10;
-	if (sp->sp_niche & 4)
+	if (sp->sp_niche & NICHE_HERBIVORE)
 		mass = 30;
-	if (sp->sp_niche & 8)
+	if (sp->sp_niche & NICHE_CARNIVORE)
 		mass = 50;
 	mass += (WORD) (UBYTE) sp->sp_intelligence / 10;
 	mass *= sp->sp_size;

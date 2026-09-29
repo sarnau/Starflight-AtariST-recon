@@ -239,7 +239,10 @@ BYTE seccheck()
  *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each        (gfx_fn_e346_o1)
  *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks         (gfx_warp_effect)
  */
-extern WORD st[];		/* D:9FF4 the streak table */
+extern WORD st[];		/* D:9FF4 the streak table: NSTREAKS records of STREAK_WORDS words (depth, x, y, colour) */
+#define STREAK_WORDS	4
+#define NSTREAKS	23
+#define LAST_STREAK	((NSTREAKS - 1) * STREAK_WORDS)	/* the index of the last record */
 
 
 VOID streakinit(i)
@@ -247,7 +250,7 @@ WORD i;
 {
 	register WORD k;
 
-	st[i] = rand(0x11) + 2;
+	st[i] = rand(17) + 2;
 	if (rand(11) == 1)
 		st[i + 3] = rand(16);
 	else
@@ -265,9 +268,9 @@ WORD i;
 	WORD k;
 
 	if (rand(22) >> 1 == 1)
-		st[i] = 0x28;
+		st[i] = 40;
 	else
-		st[i] = rand(25) + 0x3c;
+		st[i] = rand(25) + 60;
 	k = warprange << 1;
 	st[i + 1] = rand(k) - warprange;
 	st[i + 2] = rand(k) - warprange;
@@ -356,7 +359,7 @@ VOID warpfx()
 		sndfrq(0, (WORD) f, 0x7f);
 		f = f * 63 >> 6;
 		mainview_fill(col);
-		for (i = 0; i <= 0x58; i += 4)
+		for (i = 0; i <= LAST_STREAK; i += STREAK_WORDS)
 			streakstep(i, wcx, wcy, 1);
 		scrflip();
 	}
@@ -435,7 +438,7 @@ VOID doorsopen()
 	i = 1;
 	do {
 		mainview_fill(CLR_BLACK);
-		for (j = 0; j <= 0x58; j += 4)
+		for (j = 0; j <= LAST_STREAK; j += STREAK_WORDS)
 			streakstep(j, wcx, wcy, 0);
 		Tdraw(AT(36) - i, AT(4), TG_LAUNCH, LAUNCH_WARNING);
 		Tdraw(i + AT(36), AT(4), TG_LAUNCH, LAUNCH_AIRLOCK);
@@ -459,7 +462,7 @@ VOID streakview()
 	warprange = (wbot - wcy) * 0x43;
 	warplimit = (wbot - wcy) * 3;
 	warpspread = warprange >> 1;
-	for (i = 0; i <= 0x58; i += 4)
+	for (i = 0; i <= LAST_STREAK; i += STREAK_WORDS)
 		streakinitb(i);
 }
 

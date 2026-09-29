@@ -23,13 +23,13 @@ struct species *sp;
 			sp->sp_limbn = -1;
 		if (!sp->sp_limbn) {
 			sp->sp_loco = " sessile";
-			sp->sp_speed = 0;
+			sp->sp_speed = GAIT_SESSILE;
 			sp->sp_limb = "";
 		}
 	} else {
 		sp->sp_limbn = 0;
 		sp->sp_loco = " sessile";
-		sp->sp_speed = 0;
+		sp->sp_speed = GAIT_SESSILE;
 	}
 }
 

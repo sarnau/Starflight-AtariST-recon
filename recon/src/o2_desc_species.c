@@ -187,7 +187,7 @@ WORD w;
 			strcat(desctext, " attacking");
 		else {
 			switch (o->ao_mode) {
-			case 0:
+			case MOVE_WALK:
 				if (planet_cell_is_land(o->ao_y + yoff, o->ao_x + xoff)) {
 					if (s->sp_loco && *s->sp_loco)
 						strcat(desctext, s->sp_loco);
@@ -196,10 +196,10 @@ WORD w;
 				} else
 					strcat(desctext, " stuck in water");
 				break;
-			case 1:
+			case MOVE_FLY:
 				strcat(desctext, " flying");
 				break;
-			case 2:
+			case MOVE_FLOAT:
 				strcat(desctext, " floating");
 				break;
 			default:

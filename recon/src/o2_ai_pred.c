@@ -227,17 +227,17 @@ BYTE creature_has_hp()
 
 BYTE creature_species_is_carnivore()
 {
-	return (UBYTE) cursp->sp_niche & 8;
+	return (UBYTE) cursp->sp_niche & NICHE_CARNIVORE;
 }
 
 BYTE creature_species_is_herbivore()
 {
-	return ((cursp->sp_niche & 4) && !creature_species_is_carnivore());
+	return ((cursp->sp_niche & NICHE_HERBIVORE) && !creature_species_is_carnivore());
 }
 
 BYTE creature_species_is_plant()
 {
-	return ((cursp->sp_niche & 2) && !creature_species_is_carnivore() && !creature_species_is_herbivore());
+	return ((cursp->sp_niche & NICHE_PRODUCER) && !creature_species_is_carnivore() && !creature_species_is_herbivore());
 }
 
 BYTE creature_obj_attacking()

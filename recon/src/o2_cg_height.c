@@ -35,7 +35,7 @@ struct species *sp;
 
 	s = sp->sp_size;
 	s--;
-	if (sp->sp_niche & 3) {
+	if (sp->sp_niche & (NICHE_CARPET | NICHE_PRODUCER)) {
 		lo = cg_hmin1[s];
 		hi = cg_hmax1[s];
 	} else {
@@ -78,25 +78,25 @@ VOID creature_gen_intelligence(sp)
 struct species *sp;
 {
 	switch ((UBYTE) sp->sp_niche) {
-	case 2:
+	case NICHE_PRODUCER:
 		sp->sp_intelligence = rand(13);
 		break;
-	case 4:
+	case NICHE_HERBIVORE:
 		sp->sp_intelligence = rand(19) + 13;
 		break;
-	case 6:
+	case NICHE_HERB_PRODUCER:
 		sp->sp_intelligence = rand(32);
 		break;
-	case 8:
+	case NICHE_CARNIVORE:
 		sp->sp_intelligence = rand(44) + 33;
 		break;
-	case 10:
+	case NICHE_CARN_PRODUCER:
 		sp->sp_intelligence = rand(41) + 20;
 		break;
-	case 12:
+	case NICHE_OMNIVORE:
 		sp->sp_intelligence = rand(24) + 76;
 		break;
-	case 14:
+	case NICHE_OMNI_PRODUCER:
 		sp->sp_intelligence = rand(41) + 20;
 		break;
 	default:

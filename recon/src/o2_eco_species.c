@@ -74,7 +74,7 @@ BYTE cnt, n;
 				creature_species_record_clear(sp);
 			}
 			eco_assign_species_niche(flag, sp, n);
-			sp->sp_niche &= 0xe;
+			sp->sp_niche &= NICHE_OMNI_PRODUCER;	/* drop the carpet bit */
 			creature_species_make_variants(sp);
 		} else
 			break;

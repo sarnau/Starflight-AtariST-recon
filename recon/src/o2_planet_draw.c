@@ -69,7 +69,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 			Tdraw(YPOS(ty), XPOS(tx), TG_MAP, OFS + IC_TV);
 	}
 	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
-		if (p->ao_type == 0) {
+		if (p->ao_type == OBJ_NONE) {
 			Error("BAD ICON class = 0");
 			Tnoclip();
 			return;

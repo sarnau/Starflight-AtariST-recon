@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x705A..0x72AE (596 bytes, five functions).  Starflight game code.
  *
- *   C:0705A  artifact_table_add          append a record to the first free slot (table gamestate+0x2a2..0x55a)
+ *   C:0705A  artifact_table_add          append a record to the first free slot (the table gs.artifacts)
  *   C:070C2  artifact_table_rewind       iterator = start of the table
  *   C:070D2  artifact_table_find         find the next record of (star, orbit, box), output its type, kind and place;
  *                                        returns its galaxy y (0 at the end of the table)
@@ -23,8 +23,8 @@ WORD gy, gx, orbit, box, oy, ox, type, kind;
 {
 	register struct artrec *p, *end;
 
-	p = (struct artrec *) (gsdata + GS_ARTIFACTS);
-	end = (struct artrec *) (gsdata + GS_ARTIFACTS_END);
+	p = (struct artrec *) gs.artifacts;
+	end = (struct artrec *) &gs.artifacts_end;
 	while (p->ar_gy && p < end)
 		p++;
 	if (p < end) {
@@ -43,7 +43,7 @@ WORD gy, gx, orbit, box, oy, ox, type, kind;
 
 VOID artifact_table_rewind()
 {
-	artifact_iter = (struct artrec *) (gsdata + GS_ARTIFACTS);
+	artifact_iter = (struct artrec *) gs.artifacts;
 }
 
 BYTE artifact_table_find(gy, gx, orbit, box, ptype, pkind, poy, pox)
@@ -78,7 +78,7 @@ WORD gy, gx, orbit, type;
 		artifact_iter++;
 	}
 	if (artifact_iter->ar_gy)
-		memmove_src2dest(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) (gsdata + GS_ARTIFACTS_END) - (BYTE *) (artifact_iter + 1)));
+		memmove_src2dest(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) &gs.artifacts_end - (BYTE *) (artifact_iter + 1)));
 }
 
 BYTE artifact_table_find_simple(gy, gx, orbit, type, pkind)

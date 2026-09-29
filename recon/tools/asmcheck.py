@@ -18,7 +18,7 @@ not compile strictly (the compiler writes assembly after an error), so a new err
   PUBLIC         the same instructions, but the module refers to other names than before
   DIAGNOSTICS    the compiler's warnings / errors changed
 --as X=Y reads X as Y in the baseline first, for a change that makes the code refer to a symbol by another name on purpose, e.g.
-`--as _gsdata+1=_gs_sub` when a macro on gsdata[] became the field's own symbol (repeatable).  Exit status 1 if any module shows
+`--as _cargo_active=_cargo_rowkind+2` when a variable became an element of an array (repeatable).  Exit status 1 if any module shows
 CODE, PUBLIC or DIAGNOSTICS.  The baseline lives in build/asmbase (a clean relink, rm -rf build, deletes it).
 """
 import difflib, os, re, shutil, subprocess, sys, tempfile

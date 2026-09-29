@@ -335,7 +335,7 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs_hull_cond;
+	hp = gs.hull_cond;
 	if (dmg >= hp) {
 		tw_printf("SHIP DESTROYED!!!\n");
 		end_code = OVER_SHIP_DESTROYED;
@@ -344,7 +344,7 @@ WORD *pdmg;
 		*pdmg = 0;
 		return;
 	} else {
-		gs_hull_cond = hp - dmg;
+		gs.hull_cond = hp - dmg;
 		*pdmg -= dmg;
 	}
 }
@@ -357,17 +357,17 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = eng_hp;
+	hp = gs.eng_hp;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Engines destroyed!\n");
 	}
-	eng_hp = hp - dmg;
-	if (!engine_off) {
+	gs.eng_hp = hp - dmg;
+	if (!gs.engine_off) {
 		if (rand(100) >= hp - dmg) {
-			engine_off = -1;
+			gs.engine_off = -1;
 			if (hp - dmg > 0)
 				tw_printf("Engines disabled!\n");
 		}
@@ -383,17 +383,17 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs_sensor_cond;
+	hp = gs.sensor_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Sensors destroyed!\n");
 	}
-	gs_sensor_cond = hp - dmg;
-	if (!sens_off) {
+	gs.sensor_cond = hp - dmg;
+	if (!gs.sens_off) {
 		if (rand(100) >= hp - dmg) {
-			sens_off = -1;
+			gs.sens_off = -1;
 			if (hp - dmg > 0)
 				tw_printf("Sensors disabled!\n");
 		}
@@ -409,17 +409,17 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = comm_hp;
+	hp = gs.comm_hp;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Communications destroyed!\n");
 	}
-	comm_hp = hp - dmg;
-	if (!comm_off) {
+	gs.comm_hp = hp - dmg;
+	if (!gs.comm_off) {
 		if (rand(100) >= hp - dmg) {
-			comm_off = -1;
+			gs.comm_off = -1;
 			if (hp - dmg > 0)
 				tw_printf("Communications disabled!\n");
 		}
@@ -435,17 +435,17 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs_missile_cond;
+	hp = gs.missile_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Missiles destroyed!\n");
 	}
-	gs_missile_cond = hp - dmg;
-	if (!miss_off) {
+	gs.missile_cond = hp - dmg;
+	if (!gs.miss_off) {
 		if (rand(100) >= hp - dmg) {
-			miss_off = -1;
+			gs.miss_off = -1;
 			if (hp - dmg > 0)
 				tw_printf("Missiles disabled!\n");
 		}
@@ -461,17 +461,17 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs_laser_cond;
+	hp = gs.laser_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Lasers destroyed!\n");
 	}
-	gs_laser_cond = hp - dmg;
-	if (!laser_off) {
+	gs.laser_cond = hp - dmg;
+	if (!gs.laser_off) {
 		if (rand(100) >= hp - dmg) {
-			laser_off = -1;
+			gs.laser_off = -1;
 			if (hp - dmg > 0)
 				tw_printf("Laser disabled!\n");
 		}
@@ -487,14 +487,14 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	dmg = max(5, dmg);
 	*pdmg -= dmg;
-	for (i = 0; gsdata[i * CR_SIZE + CREW_NAME]; i++) {
+	for (i = 0; GSB(i * CR_SIZE + CREW_NAME); i++) {
 		if (rand(100) < 69) {
 			n = i * CR_SIZE + CREW_VITALITY;
 			wound = dmg / max(1, crew_race_stat(i * CR_SIZE, RSTAT_DURABILITY));
 			wound = max(5, wound);
-			if (gsdata[n] <= wound) {
+			if (GSB(n) <= wound) {
 				tw_printf("%s is dead!\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
-				gsdata[n] = 0;
+				GSB(n) = 0;
 				if (crew_fill_vacant_posts()) {
 					tw_printf("\nCREW DECEASED!!\n");
 					end_code = OVER_CREW_COMBAT;
@@ -503,7 +503,7 @@ WORD *pdmg;
 					return;
 				}
 			} else {
-				gsdata[n] = gsdata[n] - wound;
+				GSB(n) = GSB(n) - wound;
 				tw_reset_line_count();
 				tw_printf("%s is wounded\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
 			}
@@ -519,17 +519,17 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs_shield_cond;
+	hp = gs.shield_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Shields destroyed!\n");
 	}
-	gs_shield_cond = hp - dmg;
-	if (!shield_off) {
+	gs.shield_cond = hp - dmg;
+	if (!gs.shield_off) {
 		if (rand(100) >= hp - dmg) {
-			shield_off = -1;
+			gs.shield_off = -1;
 			if (hp - dmg > 0)
 				tw_printf("Shields disabled!\n");
 		}
@@ -562,16 +562,16 @@ BYTE div, slot;
 		else
 			tw_printf("Alien hit by class %d missile!\n", shots[cur_shot].sh_class);
 	} else {
-		dmg = (60 - combat_dist_to_player(slot)) * combat_laser_damage(laser_class) / 60 + combat_laser_damage(laser_class) / 2;
+		dmg = (60 - combat_dist_to_player(slot)) * combat_laser_damage(gs.laser_class) / 60 + combat_laser_damage(gs.laser_class) / 2;
 		dmg = max(dmg, 0);
 		tw_reset_line_count();
-		tw_printf("Alien hit by class %d laser!\n", laser_class);
+		tw_printf("Alien hit by class %d laser!\n", gs.laser_class);
 	}
 	tw_reset_line_count();
 	if (!dmg)
 		tw_printf("Alien hit, but took no damage!!\n");
-	if (dmg >= aliens[slot].al_shield || !comm_alien_shields_raised || in_nebula) {
-		if (comm_alien_shields_raised && !in_nebula) {
+	if (dmg >= aliens[slot].al_shield || !comm_alien_shields_raised || gs.in_nebula) {
+		if (comm_alien_shields_raised && !gs.in_nebula) {
 			dmg -= aliens[slot].al_shield;
 			aliens[slot].al_shield = 0;
 		}
@@ -627,14 +627,14 @@ BYTE div;
 		if (laser_deflect)
 			tw_printf("Laser partially deflected.\n");
 	}
-	if (gs_shield && shield_energy && shields_up && !shield_off && !in_nebula) {
-		if (dmg >= shield_energy)
+	if (gs.shield && gs.shield_energy && gs.shields_up && !gs.shield_off && !gs.in_nebula) {
+		if (dmg >= gs.shield_energy)
 			game_state_set_word(GS_SHIELDEN, 0);
 		else
-			game_state_set_word(GS_SHIELDEN, shield_energy - dmg);
+			game_state_set_word(GS_SHIELDEN, gs.shield_energy - dmg);
 	} else {
-		if (dmg >= armor) {
-			dmg -= armor;
+		if (dmg >= gs.armor) {
+			dmg -= gs.armor;
 			game_state_set_word(GS_ARMORPTS, 0);
 			while (dmg > 0 && !end_code) {
 				tw_reset_line_count();
@@ -667,12 +667,12 @@ BYTE div;
 				if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_PEARL) && ship_damage_percent() > 40 && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
-					hidecoords(gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 2 <= rand(100));
+					hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 2 <= rand(100));
 					return;
 				}
 			}
 		} else
-			game_state_set_word(GS_ARMORPTS, armor - dmg);
+			game_state_set_word(GS_ARMORPTS, gs.armor - dmg);
 	}
 }
 
@@ -905,7 +905,7 @@ VOID combat_acquire_target()
 
 WORD combat_aim_error_fine()
 {
-	return rand(SKILL_MAX - gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION]) / 50 * (rand(2) ? -1 : 1);
+	return rand(SKILL_MAX - GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION)) / 50 * (rand(2) ? -1 : 1);
 }
 
 /*
@@ -938,7 +938,7 @@ BYTE combat_aim_error()
 {
 	WORD e;
 
-	e = gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION];
+	e = GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION);
 	e = (SKILL_MAX - e) / 25;
 	e = rand(e + 1);
 	e = rand(2) ? e : -e;
@@ -959,11 +959,11 @@ VOID combat_player_fire()
 	WORD tx, ty;
 
 	r = FIRE_DONE;
-	mis = gs_missile && !miss_off;
-	las = laser_class && !laser_off;
+	mis = gs.missile && !gs.miss_off;
+	las = gs.laser_class && !gs.laser_off;
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
-		if (weapons_armed) {
+		if (gs.weapons_armed) {
 			if (player_fire_lock)
 				return;
 			combat_acquire_target();
@@ -974,7 +974,7 @@ VOID combat_player_fire()
 				else if (mis && shot_count[1] < 10) {
 					tx = aliens[target_slot].al_x + combat_aim_error();
 					ty = aliens[target_slot].al_y + combat_aim_error();
-					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs_missile);
+					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs.missile);
 					target_slot = -1;
 					fire_time = timer_fires(-1);
 				} else if (las)
@@ -1034,7 +1034,7 @@ VOID enc_init_combat()
 	shots_exchanged = 0;
 	fire_time = timer_fires(-1);
 	laser_deflect = cargo_hold_amount(OBJ_ARTIFACT, ART_ROD_DEVICE);
-	ship_cloak = cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && weapons_armed;
+	ship_cloak = cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && gs.weapons_armed;
 	if (ship_cloak)
 		tw_printf("Cloaking device now active.\n");
 }
@@ -1080,5 +1080,5 @@ WORD dir;
 	default:
 		Error("bad dir in enctrmove");
 	}
-	heading = (dir & 7) ? dir & 7 : 8;
+	gs.heading = (dir & 7) ? dir & 7 : 8;
 }

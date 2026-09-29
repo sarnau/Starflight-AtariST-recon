@@ -73,7 +73,7 @@ BYTE all, flip;
 			hyper_cell_stars(i, j, oy - (i - r0) * HY_SUB, (j - c0) * HY_SUB + ox);
 	hyper_stars(r0, c0, r1, c1, oy, ox);
 	hyper_flux_gates(r0, c0, r1, c1, oy, ox);
-	Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
+	Tdraw(AT(36), AT(40), TG_MAP, gs.heading + STARS_SHIP);
 	if (flip) {
 		scrflip();
 		setshow(-1);
@@ -84,9 +84,9 @@ VOID hyper_place_ship()
 {
 	hy_sx = 0;
 	hy_sy = 0;
-	hy_cx = gal_x;
-	hy_cy = gal_y;
-	switch (heading) {
+	hy_cx = gs.gal_x;
+	hy_cy = gs.gal_y;
+	switch (gs.heading) {
 	case HEAD_NW:
 		hy_sx += 0;
 		hy_sy += HY_SUB;
@@ -120,13 +120,13 @@ VOID hyper_place_ship()
 		hy_sy += 0;
 		break;
 	}
-	hy_prev_neb = in_nebula;
+	hy_prev_neb = gs.in_nebula;
 }
 
 VOID hyper_set_nebula(f)
 BYTE f;
 {
-	in_nebula = f;
+	gs.in_nebula = f;
 }
 
 VOID hyper_step_check(all, unused, flip)
@@ -300,11 +300,11 @@ WORD dir;
 	}
 	if (dir) {
 		ship_burn_fuel(ship_get_fuel_burn());
-		heading = dir;
+		gs.heading = dir;
 		hy_redraw = -1;
 	}
-	gal_y = hy_cy;
-	gal_x = hy_cx;
+	gs.gal_y = hy_cy;
+	gs.gal_x = hy_cx;
 	if (hyper_star_reached())
 		return HM_STAR;
 	if (hyper_flux_entered())
@@ -454,7 +454,7 @@ WORD gate;
 {
 	WORD n;
 
-	n = gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION];
+	n = GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION);
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RING_DEVICE) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
@@ -567,8 +567,8 @@ BYTE hyper_flux_entered()
 		dy = abs((p->fx_y1 - hy_cy) * HY_SUB + HY_SUB / 2 - hy_sy);
 		dx = abs((p->fx_x1 - hy_cx) * HY_SUB + HY_SUB / 2 - hy_sx);
 		if (dy <= 11 && dx <= 11) {
-			gal_x = p->fx_x2;
-			gal_y = p->fx_y2;
+			gs.gal_x = p->fx_x2;
+			gs.gal_y = p->fx_y2;
 			game_state_bit_set(GS_FLUXGATES, i);
 			return -1;
 		}
@@ -591,22 +591,22 @@ WORD dir;
 		warpfx();
 		bridge_enable_cruise_btn();
 		hyper_place_ship();
-		hidecoords((gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] >> 1) <= rand(100) ? 1 : 0);
+		hidecoords((GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case HM_STAR:
 		tw_reset_line_count();
 		tw_printf("Commencing System Penetration...\n");
 		scrcopy();
-		gs_sub = BM_SYSTEM;
-		if (gal_x == HOME_X && gal_y == HOME_Y)
+		gs.sub = BM_SYSTEM;
+		if (gs.gal_x == HOME_X && gs.gal_y == HOME_Y)
 			hidecoords(0);
 		break;
 	}
-	in_nebula = (BYTE) hyper_in_nebula();
-	if (in_nebula != hy_prev_neb) {
-		hy_prev_neb = in_nebula;
+	gs.in_nebula = (BYTE) hyper_in_nebula();
+	if (gs.in_nebula != hy_prev_neb) {
+		hy_prev_neb = gs.in_nebula;
 		if (hy_prev_neb) {
-			if (shields_up)
+			if (gs.shields_up)
 				bridge_shields_drop_magnetic();
 			else
 				bridge_nav_menu_shields_down();

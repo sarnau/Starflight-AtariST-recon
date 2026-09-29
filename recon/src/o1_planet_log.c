@@ -38,13 +38,13 @@ WORD y, x, c;
 	log = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; log->pg_sx > 0 && i < 10; log++) {
 		i++;
-		if (log->pg_sx == gal_x && log->pg_sy == gal_y && log->pg_orbit == planet_orbit)
+		if (log->pg_sx == gs.gal_x && log->pg_sy == gs.gal_y && log->pg_orbit == gs.planet_orbit)
 			return -1;
 	}
 	j = 0;
-	c = planet_orbit;
-	x = gal_x;
-	y = gal_y;
+	c = gs.planet_orbit;
+	x = gs.gal_x;
+	y = gs.gal_y;
 	for (hyper_star_iter_first(&star, &p8, &w, &orb);
 	    hyper_star_iter_valid(&star, &p8, &w, &orb) && (star->st_y != y || star->st_x != x || orb != c);
 	    j++, hyper_star_next_planet(&star, &p8, &w, &orb))
@@ -61,10 +61,10 @@ BYTE planet_is_logged()
 	log = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; log->pg_sx > 0 && i < 10; log++) {
 		i++;
-		if (log->pg_sx == gal_x && log->pg_sy == gal_y && log->pg_orbit == planet_orbit)
+		if (log->pg_sx == gs.gal_x && log->pg_sy == gs.gal_y && log->pg_orbit == gs.planet_orbit)
 			return -1;
 	}
-	if (game_state_bit_test(GS_EVALDONE, planet_global_index(gal_y, gal_x, planet_orbit)))
+	if (game_state_bit_test(GS_EVALDONE, planet_global_index(gs.gal_y, gs.gal_x, gs.planet_orbit)))
 		return -1;
 	return 0;
 }
@@ -108,7 +108,7 @@ struct plog *e;
 			n++;
 		if (e->pg_flags & PGF_NO_WATER)
 			n++;
-		if (!gs_warned)
+		if (!gs.warned)
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 100);
 		else {
 			v = (LONG) n * 10000;
@@ -133,11 +133,11 @@ VOID planet_log_colonization()
 			tw_clear();
 			planet_rate_colonization(&e->pg_flags, &e->pg_score);
 			e->pg_index = planet_global_index(e->pg_sy, e->pg_sx, e->pg_orbit);
-			e->pg_sx = gal_x;
-			e->pg_sy = gal_y;
-			e->pg_orbit = planet_orbit;
+			e->pg_sx = gs.gal_x;
+			e->pg_sy = gs.gal_y;
+			e->pg_orbit = gs.planet_orbit;
 			tw_input("Name of this Planet: ", e->pg_name, 12);
-			e->pg_time = game_time;
+			e->pg_time = gs.game_time;
 			planet_log_pay(e);
 			tw_printf("Recommendation Logged.\n");
 		}

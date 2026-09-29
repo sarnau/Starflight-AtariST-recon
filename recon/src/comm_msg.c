@@ -14,6 +14,8 @@
  */
 #include "sf.h"
 #include "comm.h"
+#include "gs.h"
+#include "race.h"
 
 /* data moved here from the data-only modules of the relink */
 /* D:1F80 133 bytes */
@@ -52,7 +54,7 @@ WORD comm_elowan_msg_thrynn_aboard()
 
 WORD comm_elowan_msg_thrynn_ally()
 {
-	if (ally_flags1 & 0x80)
+	if ((UBYTE) gs.attitude[RACE_THRYNN] & 0x80)
 		comm_alien_break_off(elowan_msg_thrynn_ally);
 }
 
@@ -70,6 +72,6 @@ WORD comm_thrynn_msg_elowan_aboard()
 
 WORD comm_thrynn_msg_elowan_ally()
 {
-	if (ally_flags2 & 0x80)
+	if ((UBYTE) gs.attitude[RACE_ELOWAN] & 0x80)
 		comm_alien_break_off(thrynn_msg_elowan_ally);
 }

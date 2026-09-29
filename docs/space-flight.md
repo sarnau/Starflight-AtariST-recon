@@ -56,7 +56,7 @@ and the Bridge is rebuilt afterwards (`BINIT_CARGO`, `BINIT_OPTIONS`).
 
 ### 1.2 The Bridge modes
 
-The byte `gs_sub` (saved game +1) holds the Bridge mode. `bridge_idle_cb` compares it with `last_mode` on every pass;
+The byte `gs.sub` (saved game +1) holds the Bridge mode. `bridge_idle_cb` compares it with `last_mode` on every pass;
 when a command has changed it, `bridge_switch_mode` runs the entry handler of the new mode with the previous one as
 argument (`PREV_NEW` after loading or leaving the Starport, `PREV_REDRAW` after the Options or the star map,
 `PREV_SURFACE`, `PREV_EMBARK`, `PREV_CARGO`).
@@ -109,7 +109,7 @@ a `struct menu` of 12-byte records `{text, key, state, callback}`; state 0 is ac
 
 | Menu | Entries (key) | Enabled when |
 |---|---|---|
-| `MENU_CREW` | Captain (c), Science Officer (s), Navigator (n), Engineer (e), Communications (o), Doctor (d) | Communications greyed while the communications are disabled (`comm_off`) |
+| `MENU_CREW` | Captain (c), Science Officer (s), Navigator (n), Engineer (e), Communications (o), Doctor (d) | Communications greyed while the communications are disabled (`gs.comm_off`) |
 | `MENU_CAPTAIN` | Launch / Land, Disembark, Cargo, Log Planet, Ship's Log, Bridge | Launch replaces Land when landed or docked; Land only in orbit; Disembark landed or docked; Log Planet landed or in orbit |
 | `MENU_SCIENCE` | Sensors (n), Analysis (a), Status (s), Bridge | Sensors and Analysis in orbit, landed or in an encounter, sensors not disabled; Status when the side panel is not the STATUS panel |
 | `MENU_NAVIGATOR` | Leave Orbit (o), StarMap (s), Raise / Lower Shield, Arm / Disarm Weapon, Fire Weapon (Space), Bridge | Leave Orbit in orbit or home orbit; StarMap unless landed; Raise Shield not in a nebula, not without fuel, not with destroyed shields; Arm with a working laser or missile launcher; Fire in an encounter with weapons armed |
@@ -155,7 +155,7 @@ therefore about 190 and 90 hyperspace steps' worth of fuel. The read-out is mean
 
 `bridge_idle_cb` does, on every pass:
 
-1. switch mode if `gs_sub` changed; in the Ship's Log only feed the notepad;
+1. switch mode if `gs.sub` changed; in the Ship's Log only feed the notepad;
 2. while the ship is under way (`underway()`: not docked, not talking), advance the clock (`clock_tick`); a flare on
    this day kills the ship (section 2.6);
 3. with cruise control on and a direction chosen, take a step (`bridge_move_step(cruise_dir)`); with a pad button
@@ -198,7 +198,7 @@ templates. All three lists are sorted by y, which the drawing and search loops u
 
 The galaxy is 250 columns (x 0..249) by 220 rows (y 0..219), and y grows upwards. Arth, the home planet, is the third
 orbit of the star at 125 x 100 (`bridge_reset_to_home`). `galcoords` prints the ship's position at the top of the
-screen, or random numbers while the coordinates are hidden (`hidecoordsf`).
+screen, or random numbers while the coordinates are hidden (`gs.hidecoords`).
 
 The spectral class decides the star's colour on every map (`hyper_star_class`) and the ecosphere the science officer
 reports on entering a system (`scan_print_ecosphere_orbits`). The colour value doubles as the class code:
@@ -217,7 +217,7 @@ reports on entering a system (`scan_print_ecosphere_orbits`). The colour value d
 
 ### 2.2 Hyperspace movement
 
-In hyperspace the ship's position is a galaxy cell (`hy_cx`, `hy_cy` = `gal_x`, `gal_y`) and a sub-cell (`hy_sx`,
+In hyperspace the ship's position is a galaxy cell (`hy_cx`, `hy_cy` = `gs.gal_x`, `gs.gal_y`) and a sub-cell (`hy_sx`,
 `hy_sy`, 0..27) inside it. `hyper_move_ship(dir)` moves 4 sub-cells in a straight heading and 3 on each axis
 diagonally, carrying into the next cell and stopping at the edge of the galaxy. So one galaxy unit takes 7 straight
 steps, about 6.6 diagonal ones.
@@ -255,7 +255,7 @@ Leaving a system puts the ship back into the star's own cell, at the cell edge i
 ### 2.3 Nebulae
 
 A nebula is a disc of radius `rad` galaxy units. `hyper_in_nebula` tests the exact distance in sub-cells against
-`rad * 28`. Inside a nebula (`in_nebula`):
+`rad * 28`. Inside a nebula (`gs.in_nebula`):
 
 * the shields drop on entry ("Shields have gone down due to magnetic disturbance.") and cannot be raised;
 * the views are drawn green, and the ship is still inside the nebula when it enters a star system in it;
@@ -302,11 +302,11 @@ Stardate ...", game over 1), when all of these hold:
 
 * today is the flare day of the current star (`flare_date - game_time == 0`: only that one day);
 * the ship is not in hyperspace, and not in an encounter or conversation that began in hyperspace;
-* the Crystal Planet has not been destroyed yet (`enddate > game_time`; `enddate` is 0x7FFF until the victory).
+* the Crystal Planet has not been destroyed yet (`enddate > game_time`; `gs.enddate` is 0x7FFF until the victory).
 
 Other effects of the flare:
 
-* Once the ship has docked after day 1 (`gs_dock`, the new sensor of the Operations message), the stellar parameters
+* Once the ship has docked after day 1 (`gs.dock`, the new sensor of the Operations message), the stellar parameters
   report the star's state (`scan_print_star_stability`): "Stable" more than 400 days ahead, "Slightly Unstable" more
   than 60 days ahead, then "UNSTABLE - estimated time to flare: n Arth Days", afterwards "Stable (POST-FLARE)", and
   "Stable" for every star whose flare falls after the victory.
@@ -419,13 +419,13 @@ Disembark hands over to the planet surface (see [planets-and-surface.md](planets
 
 Flying over Arth's orbit (125 x 100, orbit 3) before day 300 asks "Dock With Starport?": the docking animation
 (`dockanim`, the bay doors closing) and `BM_DOCKED`. Disembark leaves for the Starport ([starport.md](starport.md)).
-The first docking after day 1 sets `gs_dock`, which enables the flare warnings.
+The first docking after day 1 sets `gs.dock`, which enables the flare warnings.
 
 Captain Launch in the bay calls `dock_launch`: the pre-launch messages, the security code check (`seccheck`, see
 [copy-protection.md](copy-protection.md)), the doors, the countdown and the warp ("Starport Clear. Standing By To Leave
 Orbit."), then `BM_HOME_ORBIT` above Arth, heading south. `bridge_cmd_launch` passes no `check` argument, but the
 compiled code leaves the 8 of the preceding `DLItem(BRI_OPTIONS, ...)` on the stack in its place, so the check runs on
-every launch. A wrong code does not stop the launch: it sets `police_alert`, and the Interstel Police come after the
+every launch. A wrong code does not stop the launch: it sets `gs.police_alert`, and the Interstel Police come after the
 ship (section 4.2).
 
 ---
@@ -480,7 +480,7 @@ an encounter ends). `enc_move_and_detect` ([o1_enc.c](../recon/src/o1_enc.c)) wo
 
 * **Hyperspace** (`hyper_step_check`, types 0..26, every second hour): an encounter within 64 eighths (8 units) of the
   ship on both axes moves half the remaining distance towards it; with the **Dodecahedron** in the hold, or if it is
-  the police, four fifths. Beyond 8 units only the police move, and only while `police_alert` is set; without the
+  the police, four fifths. Beyond 8 units only the police move, and only while `gs.police_alert` is set; without the
   alert the police never move.
 * **System flight** (`systick`, types 27..38 at this star): the system is an 8 x 8 grid; each encounter steps one grid
   cell per hour on each axis towards the ship's cell, two with the Dodecahedron (whose transmitter, in the game's
@@ -708,7 +708,7 @@ What changes the attitude (`comm_change_attitude`, clamped to 0..100):
 | a script refusal (`comm_alien_break_off`) | +100 |
 
 At the end (`comm_finish`) the race remembers half the session's change: `saved = t + (attitude - clamp(base + t)) / 2`
-for the old offset `t`. The police add 6 more while `police_alert` is set, and a Gazurtoi that attacked sets it to 100.
+for the old offset `t`. The police add 6 more while `gs.police_alert` is set, and a Gazurtoi that attacked sets it to 100.
 The Mechan become "pacified" as soon as their mood is friendly: attitude 1, saved offset 0xD1, and the fixed Mechan
 encounter lets the ship go.
 
@@ -756,10 +756,10 @@ every ship step: at most 48 s; 1080 for the orbit riddle) and changes the attitu
 | | neutral or hostile, 40 m^3 or more | demand a tribute of 3 m^3 (9 m^3 when hostile); No +100, break off |
 | Mechan | no human in the crew | break off |
 | Veloxi probe | "Permission to orbit" | up to six numbers "n?": the right answer is Yes if n is divisible by 6, else No; a wrong answer or silence: "denied", +100; five right answers: "granted" |
-| Police | "Let's see your security code." | the code check again (`seccheck`); right: apology, friendly, `police_alert` cleared |
+| Police | "Let's see your security code." | the code check again (`seccheck`); right: apology, friendly, `gs.police_alert` cleared |
 | | wrong code | engines destroyed ("remotely disabled"); "come along peacefully?": Yes = "CREW ARRESTED. GAME OVER."; No = break off and fight |
 
-"Allied with" is bit 7 of the other race's saved attitude byte (`ally_flags1`, `ally_flags2`, which lie on the Thrynn's
+"Allied with" is bit 7 of the other race's saved attitude byte (`gs.attitude[RACE_THRYNN]`, `gs.attitude[RACE_ELOWAN]`, which lie on the Thrynn's
 and the Elowan's `GS_ATTITUDE` bytes): a negative offset, earned by being on good terms with that race.
 
 ### 5.5 The Distress call
@@ -802,7 +802,7 @@ The races and their numbers:
 | 12 | Veloxi probe | 10 | the orbit riddle |
 | 13 | Starport | 19 | cannot be scanned |
 | 14 | Derelict | 19 | the Noah 9 wreck |
-| 15 | Police | 20 | chase with `police_alert`; the code check; missiles do nothing |
+| 15 | Police | 20 | chase with `gs.police_alert`; the code check; missiles do nothing |
 
 ---
 
@@ -815,7 +815,7 @@ The seven components and their condition bytes (0..100, `ship_component_eff_offs
 disable them (`GS_DISABLED`: engine, shield, missile, laser, comm, sensor). A disabled engine stops all movement, a
 disabled sensor greys Sensors / Analysis, disabled communications grey the Communications station; the Engineer's
 panel shows each component as Operative, INOPERATIVE or DESTROYED (condition 0: cannot be repaired in space, only
-at the Starport, [starport.md](starport.md)). The armor points (`armor`, full = class x 300) and the shield energy
+at the Starport, [starport.md](starport.md)). The armor points (`gs.armor`, full = class x 300) and the shield energy
 (full = class^2 x 500) are separate from the conditions.
 
 ### 6.2 Repair
@@ -879,7 +879,7 @@ Elowan enemies forever ("a tremor as if millions of voices ..."), the Uhlek Brai
 their encounters, Heaven removes the Mechan's.
 
 The victory (`game_victory_message`) shows the Interstel medal from Leigh V. Malone with the promise of a 500,000 MU
-bonus, sets `gs_sunstable` (Operations pays the bonus once) and stores the day in `GS_ENDDATE`. From then on no star
+bonus, sets `gs.sunstable` (Operations pays the bonus once) and stores the day in `GS_ENDDATE`. From then on no star
 flares any more, the stability reports say "Stable", the Starport stays reachable if the win came before day 300, and
 the Endurium price stops rising ([starport.md](starport.md)).
 

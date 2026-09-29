@@ -68,9 +68,9 @@ WORD item;
 	part = DLGet(SPI_PARTS, DA_W);
 	if (part <= 1) {
 		if (shipbuying)
-			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= POD_PRICE) ? 1 : 0;
+			ok = (gs.pods < 16 && game_state_get_long(GS_CREDITS) >= POD_PRICE) ? 1 : 0;
 		else
-			ok = (gs_pods && cargo_free_ship_hold() >= POD_VOLUME) ? 1 : 0;	/* a pod is sold only empty */
+			ok = (gs.pods && cargo_free_ship_hold() >= POD_VOLUME) ? 1 : 0;	/* a pod is sold only empty */
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, ok ? "500" : "   ");
 		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), CLR_WHITE);
 		DLItem(SPI_CLASSES, DS_DISABLED);
@@ -81,7 +81,7 @@ WORD item;
 		for (k = 0; k < 5; k++) {
 			if (shipbuying) {
 				price = partprice[part][k];
-				if (gsdata[part + part + GS_ENGINE] == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {
+				if (GSB(part + part + GS_ENGINE) == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {
 					ok = -1;
 					DLItem(k + SPI_CLASS1, DC_DISABLED);
 					if (k == 0)
@@ -90,8 +90,8 @@ WORD item;
 					DLItem(k + SPI_CLASS1, DS_DISABLED);
 			} else {
 				DLItem(SPI_CLASSES, DS_DISABLED);
-				if (gsdata[part + part + GS_ENGINE] == k + 1) {
-					price = (LONG) partprice[part][k] * gsdata[part + part + GS_ENGINE_COND] / 105;
+				if (GSB(part + part + GS_ENGINE) == k + 1) {
+					price = (LONG) partprice[part][k] * GSB(part + part + GS_ENGINE_COND) / 105;
 					ok = -1;
 				} else
 					price = 0;

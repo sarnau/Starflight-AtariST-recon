@@ -38,9 +38,9 @@ WORD crew_race_of(idx)
 WORD idx;
 {
 	if (idx >= GS_POSTS)
-		idx = gsdata[GSW(idx) + CREW_RACE];
+		idx = GSB(GSW(idx) + CREW_RACE);
 	else if (idx > 5)
-		idx = gsdata[idx + CREW_RACE];
+		idx = GSB(idx + CREW_RACE);
 	return idx;
 }
 
@@ -125,8 +125,8 @@ WORD item, kind;
 	WORD d, e;
 
 	if (item == MIN_ENDURIUM && kind == 0) {
-		d = game_time;
-		e = enddate;
+		d = gs.game_time;
+		e = gs.enddate;
 		if (d >= 134) {		/* 15-05-4620: "now 2,000 M.U. per cubic meter" (OPTEXT) */
 			if (e >= 134)
 				return 2000;

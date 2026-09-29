@@ -272,7 +272,7 @@ WORD box, y, x;
 	WORD what, id;
 
 	planet_add_object(box, y, x, OBJ_ARTIFACT, ART_TV_DEBRIS, 2000, 0);
-	gs_tv_lost = -1;
+	gs.tv_lost = -1;
 	cargo_select(INV_TV);
 	while (cargo_has_more()) {
 		what = cargo_cur_type();

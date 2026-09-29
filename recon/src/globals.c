@@ -5,8 +5,8 @@
  * in the link, by definition or by reference, not in the order of the definitions.  278 of these 474 would come out in the
  * wrong place if each were defined only in a module that uses it: an earlier module mentions them first.  So the original
  * had them defined in memory order before any code, as they are here (this module is linked first).  Sizes are exact: a
- * variable followed by bytes the program never names has its pad or spare bytes after it.  The saved-game block is the run
- * from gsdata (D:A1CC) to D:BDCC: separate globals, saved and loaded as one block (gs.h names its layout).
+ * variable followed by bytes the program never names has its pad or spare bytes after it.  The saved-game block is gs
+ * (D:A1CC to D:BDCC, struct gamestate in gs.h), saved and loaded as one block.
  */
 #include "sf.h"
 
@@ -358,75 +358,7 @@ WORD cur_planet_num;		/* D:A1B0 */
 WORD cur_planet_orbit;		/* D:A1B2 */
 UBYTE curplanet_rec[12];		/* D:A1B4 */
 UBYTE curstar_rec[12];		/* D:A1C0 */
-UBYTE gsdata[1];		/* D:A1CC */
-UBYTE gs_sub;		/* D:A1CD */
-BYTE gs_walk_y;		/* D:A1CE */
-BYTE gs_walk_x;		/* D:A1CF */
-UBYTE gs_engine;		/* D:A1D0 */
-UBYTE eng_hp;		/* D:A1D1 */
-UBYTE gs_shield;		/* D:A1D2 */
-UBYTE gs_shield_cond;		/* D:A1D3 */
-UBYTE gs_armor;		/* D:A1D4 */
-UBYTE gs_hull_cond;		/* D:A1D5 */
-UBYTE gs_missile;		/* D:A1D6 */
-UBYTE gs_missile_cond;		/* D:A1D7 */
-UBYTE laser_class;		/* D:A1D8 */
-UBYTE gs_laser_cond;		/* D:A1D9 */
-UBYTE gs_pods;		/* D:A1DA */
-UBYTE comm_hp;		/* D:A1DB */
-BYTE gs_ship_crew[568];		/* D:A1DC +0x010: ship name (GS_SHIPNAME), credits (GS_CREDITS), the crew records (GS_CREW) */
-WORD post_slot[6];		/* D:A414 the six posts, NPOSTS */
-BYTE gs_bank_ledger[72];		/* D:A420 +0x254: the bank ledger (GS_TRANS, NTRANS entries of TR_SIZE) */
-UBYTE bank_count;		/* D:A468 */
-BYTE gs_tv_lost;		/* D:A469 */
-WORD game_time;		/* D:A46A */
-BYTE gs_artifact_area[706];		/* D:A46C +0x2A0: Operations message numbers (gs_msgnext, gs_msghigh), the artifact table (GS_ARTIFACTS), the analysed bits (GS_ANALYSED) */
-WORD bank_date;		/* D:A72E */
-UBYTE gal_y;		/* D:A730 */
-UBYTE gal_x;		/* D:A731 */
-WORD armor;		/* D:A732 */
-WORD shield_energy;		/* D:A734 */
-UBYTE gs_sensor_cond;		/* D:A736 */
-BYTE gs_warned;		/* D:A737 */
-BYTE gs_cargo_lists[1512];		/* D:A738 +0x56C: the depot and hold cargo lists (GS_DEPOT, GS_HOLD) */
-BYTE weapons_armed;		/* D:AD20 */
-BYTE shields_up;		/* D:AD21 */
-BYTE police_alert;		/* D:AD22 */
-UBYTE clock_hour;		/* D:AD23 */
-UBYTE heading;		/* D:AD24 */
-UBYTE planet_orbit;		/* D:AD25 */
-WORD savex;		/* D:AD26 */
-WORD savey;		/* D:AD28 */
-BYTE gs_sys_spare[12];		/* D:AD2A +0xB5E: never addressed */
-BYTE in_nebula;		/* D:AD36 */
-BYTE gs_dock;		/* D:AD37 */
-WORD oblit_pos1;		/* D:AD38 */
-WORD oblit_pos2;		/* D:AD3A */
-WORD oblit_pos3;		/* D:AD3C */
-UBYTE oblit_orbit1;		/* D:AD3E */
-UBYTE oblit_orbit2;		/* D:AD3F */
-UBYTE oblit_orbit3;		/* D:AD40 */
-BYTE gs_sunstable;		/* D:AD41 */
-BYTE gs_planet_evals[382];		/* D:AD42 +0xB76: the planet evaluation records (GS_EVAL) and their done bits (GS_EVALDONE) */
-WORD enddate;		/* D:AEC0 */
-BYTE gs_encounter_area[1278];		/* D:AEC2 +0xCF6: the encounter instances (GS_ENCOUNTERS) and the first race attitudes (GS_ATTITUDE) */
-UBYTE ally_flags1;		/* D:B3C0 */
-UBYTE ally_flags2;		/* D:B3C1 */
-BYTE gs_gates_phrases_notes[2148];		/* D:B3C2 +0x11F6: the other race attitudes, the flux gate bits (GS_FLUXGATES), the phrase usage counters (GS_PHRASE_USES), the notepad (GS_SHIPS_LOG), the debt (GS_DEBT) */
-WORD site_lon;		/* D:BC26 */
-WORD site_lat;		/* D:BC28 */
-BYTE comm_mechan_pacified;		/* D:BC2A */
-BYTE comm_orbit_granted;		/* D:BC2B */
-BYTE engine_off;		/* D:BC2C */
-BYTE shield_off;		/* D:BC2D */
-BYTE miss_off;		/* D:BC2E */
-BYTE laser_off;		/* D:BC2F */
-BYTE comm_off;		/* D:BC30 */
-BYTE sens_off;		/* D:BC31 */
-BYTE gs_repair_requests[14];		/* D:BC32 +0x1A66: repair requests (GS_REPAIR + 2 * component) */
-BYTE hidecoordsf;		/* D:BC40 */
-BYTE egg_fired;		/* D:BC41 */
-BYTE gs_unused_tail[394];		/* D:BC42 +0x1A76: never addressed (the block is saved whole) */
+struct gamestate gs;		/* D:A1CC the saved game (gs.h) */
 struct enctype enctypes[51];		/* D:BDCC */
 struct encinst *encinst;		/* D:BE98 */
 WORD enc_cur_type;		/* D:BE9C */

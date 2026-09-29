@@ -285,9 +285,9 @@ def land(s, number):
     story objects (ARTIFAX.DAT through the game's own loader), then planet_scan_init"""
     star, orbit = s.find(number)
     s.enter(star, orbit, number)
-    s.w8(s.g('gal_y'), star[0])
-    s.w8(s.g('gal_x'), star[1])
-    s.w8(s.g('planet_orbit'), orbit)
+    s.w8(s.g('gs.gal_y'), star[0])
+    s.w8(s.g('gs.gal_x'), star[1])
+    s.w8(s.g('gs.planet_orbit'), orbit)
     s.call('mapbuild', ('w', s.mapseed()))             # entering orbit builds the map; the acres grow from it
     s.w32(s.g('arenaptr'), s.acrearena)
     s.call('acresinit')
@@ -366,7 +366,7 @@ def story_objects(s):
 
 def cmd_closeup(s, out):
     lib = pr.assets.TileLibrary(os.path.join(GAME, 'ICONS.TLB'))
-    s.artab = s.g('gsdata') + 0x2A2                     # GS_ARTIFACTS: ARTIFAX.DAT's records
+    s.artab = s.g('gs.artifacts')                       # ARTIFAX.DAT's records
     for number, key, title, py, px in SITES:
         star, orbit = land(s, number)
         arts = artifacts(s, star, orbit)

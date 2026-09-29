@@ -116,7 +116,7 @@ VOID ops_evaluations_report()
 				nreason++;
 			}
 			tw_printf("this planet proved unsuitable for colonization.\n");
-			if (!gs_warned) {
+			if (!gs.warned) {
 				warnednow = -1;
 				tw_printf("You have been fined 100 MU's.  ");
 				tw_printf("This is only a warning; your next fine will be heavy!\n");
@@ -132,15 +132,15 @@ VOID ops_evaluations_report()
 		msgfront("Click mouse to continue");
 		kbwait();
 		tw_clear();
-	} else if (gs_tv_lost)
+	} else if (gs.tv_lost)
 		ops_evaluations_header();
-	if (gs_tv_lost) {
+	if (gs.tv_lost) {
 		tw_printf("SUPPLEMENTAL EVALUATION\n");
 		tw_printf("SUBJECT: Loss of Terrain Vehicle\n");
 		tw_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
 		tw_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
 		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 10000);
-		gs_tv_lost = 0;
+		gs.tv_lost = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
 		tw_clear();
@@ -161,7 +161,7 @@ VOID ops_evaluations_report()
 		tw_clear();
 		pages++;
 	}
-	if (gs_sunstable) {
+	if (gs.sunstable) {
 		if (pages == 0)
 			ops_evaluations_header();
 		tw_printf("Congratulations!  As a result of your efforts, our sun is once again stable.  ");
@@ -171,7 +171,7 @@ VOID ops_evaluations_report()
 		tw_printf("to come, although we\tsuspect that you may use it to further your explorations.\n");
 		tw_printf("Once again, thank you!\n");
 		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + 500000L);
-		gs_sunstable = 0;
+		gs.sunstable = 0;
 		msgfront("Click mouse to continue");
 		kbwait();
 		tw_clear();
@@ -180,7 +180,7 @@ VOID ops_evaluations_report()
 		ops_pop_message_window();
 	bank_log_transaction(TRT_OPERATIONS, game_state_get_long(GS_CREDITS) - credits0);
 	if (warnednow)
-		gs_warned = 1;
+		gs.warned = 1;
 	sndstop();
 }
 

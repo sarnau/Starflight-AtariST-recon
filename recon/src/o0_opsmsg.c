@@ -101,9 +101,9 @@ VOID ops_next_cb()
 {
 	WORD next;
 
-	gs_msgnext = next = ops_print_message(gs_msgnext);
-	if (next > gs_msghigh)
-		gs_msghigh = next;
+	gs.msgnext = next = ops_print_message(gs.msgnext);
+	if (next > gs.msghigh)
+		gs.msghigh = next;
 	ops_update_buttons();
 }
 
@@ -111,8 +111,8 @@ VOID ops_prev_cb()
 {
 	WORD n;
 
-	n = ops_find_prev_header(ops_find_prev_header(gs_msgnext));
-	gs_msgnext = ops_print_message(n);
+	n = ops_find_prev_header(ops_find_prev_header(gs.msgnext));
+	gs.msgnext = ops_print_message(n);
 	ops_update_buttons();
 }
 
@@ -127,7 +127,7 @@ VOID ops_update_buttons()
 	WORD idx, flag, y, m, d, cy, cm, cd;
 	BYTE buf[300];
 
-	idx = gs_msgnext;
+	idx = gs.msgnext;
 	flag = ((ops_curmsg < 0 && idx > 0) || ops_find_prev_header(idx) > 0) ? 0 : 1;
 	ops_set_item_disabled(OMI_PREV, flag);
 	flag = (ops_curmsg < 0) ? 1 : 0;

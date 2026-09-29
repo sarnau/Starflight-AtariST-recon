@@ -843,7 +843,7 @@ WORD y, x;
 			if (x < 0)
 				x += SURF_W;
 			y = CLAMP(y - dy, 0, SURF_H - 1);
-			if (in_nebula)
+			if (gs.in_nebula)
 				mainview_fill(CLR_LTGREEN);
 			else
 				mainview_fill(CLR_BLACK);
@@ -853,7 +853,7 @@ WORD y, x;
 	zoomstep = land_size_step(zoomgrav);
 	zoomstep = CLAMP(zoomstep, 0, 10);
 	zoomsize = zoomdiv[zoomstep];
-	if (in_nebula)
+	if (gs.in_nebula)
 		mainview_fill(CLR_LTGREEN);
 	else
 		mainview_fill(CLR_BLACK);
@@ -901,7 +901,7 @@ BYTE redraw;
 	mapptr = map;
 	land_starfield_seed = rand();
 	if (redraw) {
-		if (in_nebula)
+		if (gs.in_nebula)
 			mainview_fill(CLR_LTGREEN);
 		else
 			mainview_fill(CLR_BLACK);

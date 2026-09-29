@@ -23,13 +23,13 @@ LONG ship_repair_cost()
 
 	total = 0;
 	for (k = GS_ENGINE; k <= GS_ENGINE + 2 * PART_LASER; k += 2) {
-		if (k != GS_ENGINE + 2 * PART_ARMOR && (cls = gsdata[k]))	/* the armor is priced below */
-			total += (LONG) partprice[(k - GS_ENGINE) >> 1][cls - 1] * (LONG) (100 - gsdata[k + 1]) * 105 / 100;
+		if (k != GS_ENGINE + 2 * PART_ARMOR && (cls = GSB(k)))	/* the armor is priced below */
+			total += (LONG) partprice[(k - GS_ENGINE) >> 1][cls - 1] * (LONG) (100 - GSB(k + 1)) * 105 / 100;
 	}
-	total += (LONG) (100 - gs_hull_cond) * 250;
-	total += (LONG) (200 - gs_sensor_cond - comm_hp) * 100;
-	if (gs_armor)
-		total += (LONG) max(0, gs_armor * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2;
+	total += (LONG) (100 - gs.hull_cond) * 250;
+	total += (LONG) (200 - gs.sensor_cond - gs.comm_hp) * 100;
+	if (gs.armor_class)
+		total += (LONG) max(0, gs.armor_class * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2;
 	return total;
 }
 
@@ -38,17 +38,17 @@ LONG total;
 {
 	prntat(AT_MID(-34), AT_MID(-64), TX_INVERSE, "Cost to Repair");
 	prntat(AT_MID(-26), AT_MID(-72), TX_INVERSE, "Engines:  %6l",
-	    gs_engine ? (LONG) partprice[0][gs_engine - 1] * (100 - eng_hp) * 105 / 100 : 0);
+	    gs.engine ? (LONG) partprice[0][gs.engine - 1] * (100 - gs.eng_hp) * 105 / 100 : 0);
 	prntat(AT_MID(-22), AT_MID(-72), TX_INVERSE, "Shields:  %6l",
-	    gs_shield ? (LONG) partprice[1][gs_shield - 1] * (100 - gs_shield_cond) * 105 / 100 : 0);
-	prntat(AT_MID(-18), AT_MID(-72), TX_INVERSE, "Armor:    %6d", max(0, gs_armor * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2);
+	    gs.shield ? (LONG) partprice[1][gs.shield - 1] * (100 - gs.shield_cond) * 105 / 100 : 0);
+	prntat(AT_MID(-18), AT_MID(-72), TX_INVERSE, "Armor:    %6d", max(0, gs.armor_class * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2);
 	prntat(AT_MID(-14), AT_MID(-72), TX_INVERSE, "Missiles: %6l",
-	    gs_missile ? (LONG) partprice[3][gs_missile - 1] * (100 - gs_missile_cond) * 105 / 100 : 0);
+	    gs.missile ? (LONG) partprice[3][gs.missile - 1] * (100 - gs.missile_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-10), AT_MID(-72), TX_INVERSE, "Lasers:   %6l",
-	    laser_class ? (LONG) partprice[4][laser_class - 1] * (100 - gs_laser_cond) * 105 / 100 : 0);
-	prntat(AT_MID(-6), AT_MID(-72), TX_INVERSE, "Sensors:  %6d", (100 - gs_sensor_cond) * 100);
-	prntat(AT_MID(-2), AT_MID(-72), TX_INVERSE, "Comm:     %6d", (100 - comm_hp) * 100);
-	prntat(AT_MID(2), AT_MID(-72), TX_INVERSE, "Hull:     %6d", (100 - gs_hull_cond) * 250);
+	    gs.laser_class ? (LONG) partprice[4][gs.laser_class - 1] * (100 - gs.laser_cond) * 105 / 100 : 0);
+	prntat(AT_MID(-6), AT_MID(-72), TX_INVERSE, "Sensors:  %6d", (100 - gs.sensor_cond) * 100);
+	prntat(AT_MID(-2), AT_MID(-72), TX_INVERSE, "Comm:     %6d", (100 - gs.comm_hp) * 100);
+	prntat(AT_MID(2), AT_MID(-72), TX_INVERSE, "Hull:     %6d", (100 - gs.hull_cond) * 250);
 	prntat(AT_MID(6), AT_MID(-32), TX_INVERSE, "------");
 	prntat(AT_MID(10), AT_MID(-72), TX_INVERSE, "Total:    %6l", total);
 	prntat(AT_MID(22), AT_MID(-72), TX_INVERSE, "Current Balance:");

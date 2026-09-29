@@ -252,7 +252,7 @@ BYTE mode;
 	cargo_dlgmode = -1;
 	txtfgbg(CLR_BLACK, CLR_WHITE);
 	if (mode == CARGO_SHIP) {
-		if (gs_sub == BM_ENCOUNTER && debristo())
+		if (gs.sub == BM_ENCOUNTER && debristo())
 			cargo_ui_set_mode(CA_DEBRIS);
 		else
 			cargo_ui_set_mode(CA_CARGO);

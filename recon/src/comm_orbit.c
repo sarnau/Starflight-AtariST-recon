@@ -87,10 +87,10 @@ WORD reply;
 		cm_expand(buf);
 		comm_set_ended(-1);
 		if (!deny) {
-			comm_orbit_granted = -1;
+			gs.orbit_granted = -1;
 			comm_set_ended(-1);
 		} else {
-			comm_orbit_granted = 0;
+			gs.orbit_granted = 0;
 			comm_change_attitude(100);
 		}
 	} else {

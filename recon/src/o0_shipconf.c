@@ -94,15 +94,15 @@ WORD shipcfg_screen()
 				if (confirm_at(AT_FAR(-7), AT(4), "Repair the entire ship?")) {
 					game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - cost);
 					for (k = GS_ENGINE; k <= GS_ENGINE + 2 * PART_LASER; k += 2)
-						gsdata[k + 1] = 100;
+						GSB(k + 1) = 100;
 					for (k = GS_DISABLED; k <= GS_DISABLED + NDISABLED - 1; k++)
-						gsdata[k] = 0;
-					gs_sensor_cond = 100;
-					comm_hp = 100;
-					if (gs_armor)
-						game_state_set_word(GS_ARMORPTS, gs_armor * ARMOR_PER_CLASS);
-					if (gs_shield)
-						game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs_shield));
+						GSB(k) = 0;
+					gs.sensor_cond = 100;
+					gs.comm_hp = 100;
+					if (gs.armor_class)
+						game_state_set_word(GS_ARMORPTS, gs.armor_class * ARMOR_PER_CLASS);
+					if (gs.shield)
+						game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield));
 				}
 			}
 			ship_show_balance();

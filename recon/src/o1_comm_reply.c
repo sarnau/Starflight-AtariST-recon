@@ -13,11 +13,11 @@
 
 VOID cm_react()
 {
-	if (!cm_shields_noticed && shields_up) {
+	if (!cm_shields_noticed && gs.shields_up) {
 		comm_change_attitude(5);
 		cm_shields_noticed = -1;
 	}
-	if (!cm_weapons_noticed && weapons_armed) {
+	if (!cm_weapons_noticed && gs.weapons_armed) {
 		comm_change_attitude(10);
 		cm_weapons_noticed = -1;
 	} else if (comm_phase == PH_HAILED && !(player_posture & comm_postures_reacted) && player_posture) {

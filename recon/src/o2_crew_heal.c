@@ -59,7 +59,7 @@ VOID crew_build_injured_list()
 
 	crew_clear_injured_list();
 	for (i = 0; i <= 2 * POST_DOCTOR; i += 2) {
-		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY])
+		if (GSB(POST_CREW_AT(i) + CREW_VITALITY))
 			crew_add_injured(POST_CREW_AT(i));
 	}
 }
@@ -69,7 +69,7 @@ BYTE crew_all_full_health()
 	BYTE i;
 
 	for (i = 0; i <= 2 * POST_DOCTOR; i += 2) {
-		if (gsdata[POST_CREW_AT(i) + CREW_VITALITY] != VITALITY_FULL)
+		if (GSB(POST_CREW_AT(i) + CREW_VITALITY) != VITALITY_FULL)
 			return 0;
 	}
 	return -1;
@@ -91,14 +91,14 @@ VOID crew_heal_tick()
 	if (!crew_all_full_health()) {
 		for (i = 0; i <= NPOSTS - 1; i++) {
 			if (injured[i] != -1) {
-				v = gsdata[injured[i] + CREW_VITALITY];
+				v = GSB(injured[i] + CREW_VITALITY);
 				if (v > 0 && v < VITALITY_FULL) {
 					v += heal_rate;
 					if (v >= VITALITY_FULL) {
 						v = VITALITY_FULL;
 						crew_print_healed(injured[i]);
 					}
-					gsdata[injured[i] + CREW_VITALITY] = v;
+					GSB(injured[i] + CREW_VITALITY) = v;
 				}
 			} else
 				break;
@@ -110,7 +110,7 @@ WORD crew_get_vitality(i)
 WORD i;
 {
 	i *= 2;
-	return gsdata[POST_CREW_AT(i) + CREW_VITALITY];
+	return GSB(POST_CREW_AT(i) + CREW_VITALITY);
 }
 
 VOID crew_check_all_dead()
@@ -136,7 +136,7 @@ VOID crew_check_all_dead()
 
 VOID crew_calc_heal_rate()
 {
-	heal_rate = gsdata[post_slot[POST_DOCTOR] + CREW_MEDICINE];
+	heal_rate = GSB(gs.post_slot[POST_DOCTOR] + CREW_MEDICINE);
 	heal_rate = max(1, (heal_rate + 25) * 2 / 50);
 	heal_rate = (heal_rate + 1) / 2;
 }

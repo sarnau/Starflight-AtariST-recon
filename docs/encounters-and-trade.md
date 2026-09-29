@@ -202,7 +202,7 @@ The more fleets a star has, the sooner one arrives:
 The single-fleet stars are 11 Uhlek stars (for example 22 x 121, 31 x 152, 56 x 10), the Elowan's home at 148 x 63 and
 three stars around it, three stars each of the Thrynn, Spemin and Gazurtoi, and one Veloxi star.
 
-**The police.** The Interstel Police (type 26) never move unless `police_alert` is set, which a wrong code-wheel answer
+**The police.** The Interstel Police (type 26) never move unless `gs.police_alert` is set, which a wrong code-wheel answer
 at launch does ([copy-protection.md](copy-protection.md)). Then they are the one fleet that moves from any distance, four
 fifths of the way on each move. From their placeholder at 255 x 255 they reached a ship parked at Arth in game hour 7 in
 all 100 trials: four moves, each leaving a fifth of the distance (about 1,040 eighths in x become about 208, 42, 8 and 0).
@@ -232,7 +232,7 @@ The Trade Depot has no market. Its prices come from fixed tables, and only one o
 * **Minerals.** `mineral_price(item, 0)` ([names.c](../recon/src/names.c)) returns `mineralprice[item]`, a constant per
   element, except for Endurium.
 * **Endurium.** 1,000 MU per m³; 1,500 from day 49 (20-02-4620); 2,000 from day 134 (15-05-4620). Each rise happens only
-  if the Crystal Planet was not destroyed before its day (`enddate`, `GS_ENDDATE`, 0x7fff while the planet stands).
+  if the Crystal Planet was not destroyed before its day (`gs.enddate`, `GS_ENDDATE`, 0x7fff while the planet stands).
 * **Artifacts.** The value column of `arttab[]` (`artifact_attr(item, 2)`).
 * **Bio data and specimens.** The value stored in the cargo record when it was taken. It depends on the star
   (section 2.4).
@@ -267,7 +267,7 @@ Endurium sells for what it costs. The same runs with other objects confirm the r
 
 ### 2.3 Endurium over time
 
-`mineral_price(MIN_ENDURIUM, 0)` for every day from 0 to 200, with three values of `enddate`:
+`mineral_price(MIN_ENDURIUM, 0)` for every day from 0 to 200, with three values of `gs.enddate`:
 
 ![Endurium price by game day](images/trade-endurium.png)
 

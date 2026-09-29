@@ -382,7 +382,7 @@ VOID tv_out_of_fuel()
 		tw_reset_line_count();
 		tw_printf("Your Terrain Vehicle has run out of\n");
 		tw_printf("fuel, Captain %s. You must walk back to your ship!\n",
-		    game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
+		    game_state_ptr(gs.post_slot[POST_CAPTAIN] + CREW_NAME));
 		kbtime(15);
 		if (cruiseon)
 			DLItem(TVI_CRUISE, DM_RUN);
@@ -513,7 +513,7 @@ BYTE tv_check_cargo_overload()
 	WORD room;
 
 	mass = cargo_used_volume(INV_TV);
-	room = gs_pods * POD_VOLUME + HOLD_VOLUME - cargo_used_volume(INV_HOLD);
+	room = gs.pods * POD_VOLUME + HOLD_VOLUME - cargo_used_volume(INV_HOLD);
 	if (mass > room) {
 		tw_printf("Terrain vehicle overloaded.\nDrop %d.%dm3 to embark\n",
 		    (mass - room) / 10, (mass - room) % 10);
@@ -712,7 +712,7 @@ WORD crew_get_vitality_slot(i)
 WORD i;
 {
 	i *= 2;
-	return gsdata[POST_CREW_AT(i) + CREW_VITALITY];
+	return GSB(POST_CREW_AT(i) + CREW_VITALITY);
 }
 
 BYTE *crew_get_name_slot(i)

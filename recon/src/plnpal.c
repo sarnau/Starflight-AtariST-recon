@@ -29,7 +29,7 @@ struct planet *src;
 	if (curplanet->pl_type >= PLANET_TEMPLATE) {
 		memmove_src2dest(src, curplanet, 12);
 		rand2seed(curplanet->pl_seed);
-		if (sys_get_flare_date() - game_time <= 0)
+		if (sys_get_flare_date() - gs.game_time <= 0)
 			curplanet->pl_bio = 0;
 	} else {
 		curplanet->pl_seed = (curstar->st_y << 7) + curstar->st_y + (slot << 4);

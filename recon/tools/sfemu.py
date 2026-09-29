@@ -50,6 +50,11 @@ class Game:
             k, a, n = l.rstrip('\n').split('\t')
             self.sym[n] = int(a, 16)
             self.name.setdefault(int(a, 16), n)
+        if 'gs' in self.sym:                                     # the saved-game block's members: 'gs.gal_x' ...
+            import ghidra_sync
+            _, layout = ghidra_sync.structs(ghidra_sync.defines()[1])
+            for fn, base, ptr, dims, com, off, sz in layout['gamestate'][1]:
+                self.sym['gs.' + fn] = self.sym['gs'] + off
         mu = self.mu = Uc(UC_ARCH_M68K, UC_MODE_BIG_ENDIAN)
         mu.ctl_set_cpu_model(UC_CPU_M68K_M68000)       # the default model is a ColdFire
         mu.mem_map(0, 0x200000)

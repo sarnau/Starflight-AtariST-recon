@@ -53,8 +53,8 @@ BYTE docked;
 		wy = 8;
 		wx = 0;
 	} else {
-		wy = (UBYTE) gs_walk_y;
-		wx = (UBYTE) gs_walk_x;
+		wy = (UBYTE) gs.walk_y;
+		wx = (UBYTE) gs.walk_x;
 		if (wy > 127)
 			wy -= 256;
 		if (wx > 127)
@@ -157,8 +157,8 @@ BYTE docked;
 			;
 		t = timrd();
 	} while (!clicked || !bld);
-	gs_walk_y = wy;
-	gs_walk_x = wx;
+	gs.walk_y = wy;
+	gs.walk_x = wx;
 	msgclose();
 	return bld;
 }

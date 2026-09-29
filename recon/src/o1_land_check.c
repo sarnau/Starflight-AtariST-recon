@@ -41,7 +41,7 @@ WORD land_atmosphere_color()
 
 WORD land_space_color()
 {
-	if (!in_nebula)
+	if (!gs.in_nebula)
 		return 0;
 	return 5;
 }
@@ -68,7 +68,7 @@ WORD type;
 			tw_reset_line_count();
 			tw_printf("Emergency Locator Transmission:\n");
 			tw_printf("Starship ISS %s crashed ", bridge_ship_name());
-			tw_printf("on planet %d in system %d.\n", planet_orbit, gal_x, gal_y);
+			tw_printf("on planet %d in system %d.\n", gs.planet_orbit, gs.gal_x, gs.gal_y);
 			tw_printf("There were no survivors.\n");
 			delay(1000);
 		}

@@ -49,7 +49,7 @@ WORD dock_docking_bay_screen()
 	struct plog *rec;
 
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
-	if (rec->pg_sx > 0 || gs_tv_lost || debt_get() || gs_sunstable) {
+	if (rec->pg_sx > 0 || gs.tv_lost || debt_get() || gs.sunstable) {
 		dock_report_requirement(0, 0);
 		return SP_CONCOURSE;
 	}
@@ -65,7 +65,7 @@ WORD dock_docking_bay_screen()
 		dock_report_requirement(2, 2);
 		return SP_CONCOURSE;
 	}
-	if (gs_engine == 0) {
+	if (gs.engine == 0) {
 		dock_report_requirement(2, 3);
 		return SP_CONCOURSE;
 	}
@@ -105,6 +105,6 @@ WORD dock_docking_bay_screen()
 	scrdiss();
 	moudraw();
 	msgclose();
-	in_nebula = 0;
+	gs.in_nebula = 0;
 	return SP_LAUNCH;
 }

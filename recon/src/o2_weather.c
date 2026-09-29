@@ -63,7 +63,7 @@ WORD weather_damage_roll()
 WORD crew_get_vitality_by_offset(slot_off)
 WORD slot_off;
 {
-	return gsdata[GSW(slot_off) + CREW_VITALITY];
+	return GSB(GSW(slot_off) + CREW_VITALITY);
 }
 
 char *hitname[] = { "Lightning strikes", "Lightning strikes", "A boulder strikes", "Hail bombards", "Gale winds rock",
@@ -107,7 +107,7 @@ VOID weather_strike_crew_or_tv()
 		was_injured = -1;
 	else
 		was_injured = 0;
-	gsdata[GSW(slot_off) + CREW_VITALITY] = min(VITALITY_FULL, max(0, v - dmg));
+	GSB(GSW(slot_off) + CREW_VITALITY) = min(VITALITY_FULL, max(0, v - dmg));
 	weather_report_crew_hit(slot_off, was_injured);
 	crew_fill_vacant_posts();
 }

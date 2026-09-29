@@ -57,7 +57,6 @@ extern BYTE reply_no;			/* D:9323 ... for the "no" reply */
 extern WORD orbit_number;		/* D:9326 also a scratch quantity of the Thrynn plutonium offer */
 extern WORD trade_pay;			/* D:9328 payment of the Thrynn plutonium offer */
 extern struct cdesc *comm_desc;	/* D:9FB0 */
-extern BYTE comm_off;		/* D:BC30 ship communications disabled */
 extern WORD comm_alien_lines;		/* D:C362 alien lines since the greeting (re-greets, remarks, answers); limit comm_alien_line_limit */
 extern WORD comm_unanswered_calls;	/* D:C364 greetings / questions the player has not answered yet */
 extern UBYTE comm_race_id;		/* D:C366 alien race / comm id */
@@ -213,8 +212,6 @@ extern BYTE comm_awaiting_posture;
 extern BYTE comm_captain_name[];
 extern BYTE comm_obsequious_stood_down;
 extern struct phrase *comm_last_spoken_alt;
-extern BYTE comm_mechan_pacified;		/* D:BC2A */
-extern BYTE comm_orbit_granted;		/* D:BC2B */
 extern BYTE *comm_question_alt;
 extern BYTE comm_question_react[];	/* D:D3F6, the first of the ten conversation flags: */
 #define NCOMM_FLAGS	10		/* comm_question_react .. comm_alien_has_syllables (D:D3F6..D3FF), cleared with one
@@ -228,8 +225,6 @@ extern BYTE *commmem;
 extern BYTE *commmem2;
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD player_str;
-extern UBYTE ally_flags1;		/* D:B3C0  bit 7 Thrynn ally */
-extern UBYTE ally_flags2;		/* D:B3C1  bit 7 Elowan ally */
 extern BYTE comm_just_hailed;
 extern WORD comm_officer_race;
 extern BYTE comm_scan_announced;

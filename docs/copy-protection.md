@@ -44,7 +44,7 @@ WORD check;
 	...
 ```
 
-The launch always goes ahead. A wrong answer prints nothing: the game only sets `police_alert` (D:AD22) and continues.
+The launch always goes ahead. A wrong answer prints nothing: the game only sets `gs.police_alert` (D:AD22) and continues.
 
 ### How the question is built and checked
 
@@ -159,7 +159,7 @@ The answer for any place, artifact and race is computed interactively, with `cod
 
 ### The saved flag
 
-`police_alert` (D:AD22) lies inside the saved-game block GS (D:A1CC..D:BDCC, offset +0xB56; see [gs.h](../recon/src/gs.h)), so it is
+`gs.police_alert` (D:AD22) lies inside the saved-game block GS (D:A1CC..D:BDCC, offset +0xB56; see [gs.h](../recon/src/gs.h)), so it is
 written to `GAME.DAT` and survives save and reload. A new game clears the whole block. Only four places read or write it:
 
 | where | what |
@@ -220,7 +220,7 @@ WORD comm_police_security_check()          /* C:CE48 */
 If the code is wrong, `comm_police_seize_assets` (C:CDDE) runs next:
 
 * `eng_hp = 0` and `engine_off = -1`: engine condition 0 and the engine marked disabled. `bridge_move_step` refuses to move while
-  `engine_off` is set, so the ship cannot flee.
+  `gs.engine_off` is set, so the ship cannot flee.
 * The police say that all assets at the Starport are seized, the ship will be impounded and the engines have been disabled,
   and ask whether you will come along peacefully.
 * **Yes** (`comm_police_arrest_answer`): "CREW ARRESTED." "GAME OVER." and the Options menu is requested

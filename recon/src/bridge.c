@@ -312,8 +312,8 @@ VOID bridge_planet_destroyed_event()
 	n = 0;
 	while (GSW(n * 2 + GS_OBLITERATED))
 		n++;
-	game_state_set_word(n * 2 + GS_OBLITERATED, (gal_y << 8) + gal_x);
-	gsdata[n + GS_OBLIT_ORBIT] = planet_orbit;
+	game_state_set_word(n * 2 + GS_OBLITERATED, (gs.gal_y << 8) + gs.gal_x);
+	GSB(n + GS_OBLIT_ORBIT) = gs.planet_orbit;
 	sysenter(SYS_AT_SAVED);
 	tw_printf("The planet has been obliterated...\n");
 	kbtime(5);
@@ -347,13 +347,13 @@ VOID bridge_black_egg_blast()
 		setshow(0);
 		panel_kind = PANEL_SHIP;
 		sysdraw(-1, 0);
-		gs_sub = BM_SYSTEM;
+		gs.sub = BM_SYSTEM;
 		bridge_draw_status_panel(0);
 		systick(-1, 0);
 		TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
 		setshow(-1);
 	} else {
-		mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
+		mainview_fill(gs.in_nebula ? CLR_LTGREEN : CLR_BLACK);
 		land_starfield(rand());
 		tw_printf("Crystal Planet damaged, but not destroyed.\n");
 	}
@@ -381,7 +381,7 @@ VOID bridge_cmd_launch()
 {
 	BYTE viewport;
 
-	if (gs_sub == BM_LANDED) {
+	if (gs.sub == BM_LANDED) {
 		viewport = confirm("Open Viewport?");
 		if (!confirm("Confirm Launch?")) {
 			tw_printf("Launch Cancelled.\n");
@@ -395,12 +395,12 @@ VOID bridge_cmd_launch()
 		else {
 			scrcopy();
 			setshow(0);
-			mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
+			mainview_fill(gs.in_nebula ? CLR_LTGREEN : CLR_BLACK);
 			land_starfield(rand());
 			scrflip();
 			setshow(-1);
 		}
-		gs_sub = BM_ORBIT;
+		gs.sub = BM_ORBIT;
 		land_leave_surface_data();
 		abort_enable(0);
 		rotstep(-1);
@@ -426,8 +426,8 @@ VOID bridge_cmd_launch()
 		DLItem(BRI_OPTIONS, DS_DISABLED);
 		dock_launch();
 		DLItem(BRI_OPTIONS, DC_DISABLED);
-		gs_mode = GM_BRIDGE;
-		gs_sub = BM_HOME_ORBIT;
+		gs.mode = GM_BRIDGE;
+		gs.sub = BM_HOME_ORBIT;
 		hidecoords(0);
 		bridge_set_menu(MENU_CAPTAIN);
 	}
@@ -441,8 +441,8 @@ VOID land_draw_latlong()
 	panelfill(CLR_WHITE);
 	drawlegend();
 	drawmap();
-	lat = site_lat;
-	lon = site_lon;
+	lat = gs.site_lat;
+	lon = gs.site_lon;
 	latlong(&lat, &lon, &lat_n, &lon_w);
 	prntat(AT(29), AT_MID(12), TX_INVERSE, "Lat.   Long.");
 	prntat(AT(33), AT_MID(12), TX_INVERSE, "%2d%c x %3d%c", lat,
@@ -474,11 +474,11 @@ VOID bridge_cmd_disembark()
 {
 	WORD y, x;
 
-	if (gs_sub == BM_LANDED && gs_tv_lost) {
+	if (gs.sub == BM_LANDED && gs.tv_lost) {
 		tw_printf("Your Ship is no longer equipped with a\n");
 		tw_printf("terrain vehicle.\n");
 	} else
-		switch (gs_sub) {
+		switch (gs.sub) {
 		case BM_LANDED:
 			ship_get_map_pos(&y, &x);
 			tv_set_pos(y, x);
@@ -502,7 +502,7 @@ VOID bridge_cmd_log_planet()
 
 VOID bridge_cmd_bridge()
 {
-	if (gs_sub == BM_SYSTEM) {
+	if (gs.sub == BM_SYSTEM) {
 		if (panel_kind != PANEL_SHIP) {
 			sysdraw(-1, -1);
 			panel_kind = PANEL_SHIP;
@@ -520,7 +520,7 @@ VOID bridge_cmd_bridge()
  * Original: STARFLT.AGO hunk 0, C:0x8F44..0x9376 (1074 bytes, 15 functions).  Starflight game code.
  *
  *   C:08F44  bridge_get_sensor_target / 08F52 bridge_set_sensor_target
- *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill = gsdata[POST_CREW(POST_SCIENCE) + CREW_SCIENCE]]
+ *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill = GSB(POST_CREW(POST_SCIENCE) + CREW_SCIENCE)]
  *   C:08FBA  bridge_cmd_sensors / 0902A bridge_cmd_analysis / 09060 bridge_cmd_status (a switch whose cases are all empty)
  *   C:090C6  bridge_cmd_leave_orbit / 09102 bridge_cmd_starmap / 09110 bridge_show_starmap
  *   C:0914A  bridge_log_clear_panel, 09184 bridge_cmd_ships_log (bsr.b to the former: same module), 091FE bridge_log_exit,
@@ -539,19 +539,19 @@ BYTE t;
 
 WORD crew_sci_skill_high()
 {
-	return gsdata[post_slot[POST_SCIENCE] + CREW_SCIENCE] > 150;
+	return GSB(gs.post_slot[POST_SCIENCE] + CREW_SCIENCE) > 150;
 }
 
 BYTE crew_sci_skill_roll()
 {
-	return gsdata[post_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200);
+	return GSB(gs.post_slot[POST_SCIENCE] + CREW_SCIENCE) > rand(200);
 }
 
 VOID bridge_cmd_sensors()
 {
 	WORD m;
 
-	m = gs_sub;
+	m = gs.sub;
 	if (m != BM_ORBIT && m != BM_LANDED && m != BM_ENCOUNTER) {
 		tw_printf("There's nothing to scan\n");
 		scan_set_reading_valid(0);
@@ -569,7 +569,7 @@ VOID bridge_cmd_sensors()
 VOID bridge_cmd_analysis()
 {
 	if (scan_get_reading_valid()) {
-		if (gs_sub == BM_ORBIT || gs_sub == BM_LANDED)
+		if (gs.sub == BM_ORBIT || gs.sub == BM_LANDED)
 			scan_planet_analysis();
 		else
 			scan_encounter_analysis();
@@ -584,7 +584,7 @@ VOID bridge_cmd_status()
 		bridge_draw_status_panel(-1);
 		bridge_menu_select(-1, -1, MENU_SCIENCE);
 	} else
-		switch (gs_sub) {
+		switch (gs.sub) {
 		case BM_HYPER:
 		case BM_ENCOUNTER:
 		case BM_COMM:
@@ -603,14 +603,14 @@ VOID bridge_cmd_status()
 
 VOID bridge_cmd_leave_orbit()
 {
-	switch (gs_sub) {
+	switch (gs.sub) {
 	case BM_ORBIT:
 		tw_printf("Leaving Orbit...\n");
 		break;
 	case BM_HOME_ORBIT:
 		break;
 	}
-	gs_sub = BM_SYSTEM;
+	gs.sub = BM_SYSTEM;
 	bridge_set_menu(MENU_NAVIGATOR);
 	scan_set_reading_valid(0);
 }
@@ -622,8 +622,8 @@ VOID bridge_cmd_starmap()
 
 VOID bridge_show_starmap()
 {
-	if (!hidecoordsf)
-		hyper_show_map(gal_y, gal_x, -1);
+	if (!gs.hidecoords)
+		hyper_show_map(gs.gal_y, gs.gal_x, -1);
 	else
 		tw_printf("I can't get a fix on our position.\n");
 	last_mode = PREV_REDRAW;
@@ -665,7 +665,7 @@ VOID bridge_log_exit()
 	scrflip();
 	setshow(-1);
 	dlgeach(BRI_CMD0, BRI_OPTIONS, DC_DISABLED);
-	if (gs_sub == BM_SYSTEM || gs_sub == BM_HYPER || gs_sub == BM_ENCOUNTER)
+	if (gs.sub == BM_SYSTEM || gs.sub == BM_HYPER || gs.sub == BM_ENCOUNTER)
 		dlgeach(BRI_PAD_FIRST, BRI_PAD_STOP, DC_HIDDEN);
 	DLItem(BRI_LOG_EXIT, DS_HIDDEN);
 	DLItem(BRI_LOG_KEY, DS_HIDDEN);
@@ -717,15 +717,15 @@ WORD item, key;
  */
 VOID bridge_cmd_raise_shield()
 {
-	if (in_nebula) {
+	if (gs.in_nebula) {
 		tw_printf("Captain, we can't raise the shields in a nebula.\n");
 		return;
 	}
-	if (gs_shield) {
-		shields_up = 1;
+	if (gs.shield) {
+		gs.shields_up = 1;
 		tw_printf("Shields raised.\n");
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
-	} else if (gs_shield_cond)
+	} else if (gs.shield_cond)
 		tw_printf("Shields destroyed.\n");
 	else
 		tw_printf("Ship doesn't have shields.\n");
@@ -733,7 +733,7 @@ VOID bridge_cmd_raise_shield()
 
 VOID bridge_cmd_lower_shield()
 {
-	shields_up = 0;
+	gs.shields_up = 0;
 	tw_printf("Shields lowered.\n");
 	bridge_menu_select(-1, -1, MENU_NAVIGATOR);
 }
@@ -746,7 +746,7 @@ VOID bridge_nav_menu_nebula_left()
 
 VOID bridge_shields_drop_magnetic()
 {
-	shields_up = 0;
+	gs.shields_up = 0;
 	tw_printf("Shields have gone down due to magnetic disturbance.\n");
 	if (bridge_get_menu_id() == MENU_NAVIGATOR)
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
@@ -760,15 +760,15 @@ VOID bridge_nav_menu_shields_down()
 
 VOID bridge_cmd_arm_weapon()
 {
-	if (!laser_off || !miss_off) {
-		weapons_armed = 1;
+	if (!gs.laser_off || !gs.miss_off) {
+		gs.weapons_armed = 1;
 		tw_printf("Weapons armed.\n");
-		if (cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && gs_sub == BM_ENCOUNTER) {
+		if (cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && gs.sub == BM_ENCOUNTER) {
 			ship_set_cloak(-1);
 			tw_printf("Cloaking device now active.\n");
 		}
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
-	} else if (gs_laser_cond || gs_missile_cond)
+	} else if (gs.laser_cond || gs.missile_cond)
 		tw_printf("Weapons destroyed.\n");
 	else
 		tw_printf("Captain, we have no weapons!\n");
@@ -776,7 +776,7 @@ VOID bridge_cmd_arm_weapon()
 
 VOID bridge_cmd_disarm_weapon()
 {
-	weapons_armed = 0;
+	gs.weapons_armed = 0;
 	tw_printf("Weapons disarmed.\n");
 	if ((BYTE) ship_get_cloak()) {
 		tw_printf("Cloaking device now inactive.\n");
@@ -807,7 +807,7 @@ VOID comm_cmd_respond()
 
 VOID comm_cmd_distress()
 {
-	if ((gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && enc_any_alien_alive()) {
+	if ((gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && enc_any_alien_alive()) {
 		comm_kind = MENU_COMM;
 		comm_arg = CMD_DISTRESS;
 	} else
@@ -857,12 +857,12 @@ VOID bridge_cmd_descend()
 		bridge_disable_cruise_btn();
 		tw_clear();
 		pad_repeat = 0;
-		lat = site_lat;
-		lon = site_lon;
+		lat = gs.site_lat;
+		lon = gs.site_lon;
 		loadblock(planet_get_map_seed(), lat, lon, 0);
 		if (confirm("Open Viewport?")) {
 			if ((BYTE) landsurf(0))
-				gs_sub = BM_LANDED;
+				gs.sub = BM_LANDED;
 			else {
 				DLItem(BRI_OPTIONS, DC_DISABLED);
 				if (over_get())
@@ -873,7 +873,7 @@ VOID bridge_cmd_descend()
 			}
 		} else {
 			if ((BYTE) landsurf(-1)) {
-				gs_sub = BM_LANDED;
+				gs.sub = BM_LANDED;
 				Tmouse(TG_ALWAYS, AL_BUSY);
 			} else {
 				DLItem(BRI_OPTIONS, DC_DISABLED);
@@ -1038,18 +1038,18 @@ WORD ship_damage_percent()
 {
 	WORD sum, count;
 
-	sum = gs_hull_cond + eng_hp + gs_sensor_cond + comm_hp;
+	sum = gs.hull_cond + gs.eng_hp + gs.sensor_cond + gs.comm_hp;
 	count = 4;
-	if (gs_shield) {
-		sum += gs_shield_cond;
+	if (gs.shield) {
+		sum += gs.shield_cond;
 		count++;
 	}
-	if (gs_missile) {
-		sum += gs_missile_cond;
+	if (gs.missile) {
+		sum += gs.missile_cond;
 		count++;
 	}
-	if (laser_class) {
-		sum += gs_laser_cond;
+	if (gs.laser_class) {
+		sum += gs.laser_cond;
 		count++;
 	}
 	sum = sum / count;
@@ -1059,7 +1059,7 @@ WORD ship_damage_percent()
 WORD cargo_used_percent()
 {
 	cargo_select(INV_HOLD);
-	return (UWORD) cargo_used_volume_cur() / (gs_pods * 5 + 5);
+	return (UWORD) cargo_used_volume_cur() / (gs.pods * 5 + 5);
 }
 
 #define BAR_H	14		/* the shield and armor bars: pixels of red when full */
@@ -1069,8 +1069,8 @@ VOID bridge_draw_shield_bar()
 	LONG t;
 	WORD n;
 
-	if (!in_nebula && bridge_shields_up() && gs_shield) {
-		t = (LONG) shield_energy * BAR_H;
+	if (!gs.in_nebula && bridge_shields_up() && gs.shield) {
+		t = (LONG) gs.shield_energy * BAR_H;
 		t = t / 12500;
 		n = t;
 		n = min(n, BAR_H);
@@ -1084,7 +1084,7 @@ VOID bridge_draw_armor_bar()
 {
 	WORD n;
 
-	n = (gs_hull_cond * 2 * BAR_H + armor * BAR_H) / 1700;	/* the hull counts double */
+	n = (gs.hull_cond * 2 * BAR_H + gs.armor * BAR_H) / 1700;	/* the hull counts double */
 	n = min(n, BAR_H);
 	fillrec(AT(17), AT_MID(20), AT(31), AT_MID(22), CLR_WHITE);
 	fillrec(AT(29) - n + 2, AT_MID(20), AT(31), AT_MID(22), CLR_RED);
@@ -1092,12 +1092,12 @@ VOID bridge_draw_armor_bar()
 
 BYTE bridge_shields_up()
 {
-	return shields_up;
+	return gs.shields_up;
 }
 
 BYTE bridge_weapons_armed()
 {
-	return weapons_armed;
+	return gs.weapons_armed;
 }
 
 BYTE fuel_low_warned = 0;		/* D:1549 */
@@ -1155,18 +1155,18 @@ BYTE flip;
 		setshow(0);
 	}
 	date_decode(-1, &year, &month, &day);
-	prntat(AT(10), AT_MID(24), TX_INVERSE, "%02d.%02d-%02d-%04d", day, clock_hour, month, year);
+	prntat(AT(10), AT_MID(24), TX_INVERSE, "%02d.%02d-%02d-%04d", day, gs.clock_hour, month, year);
 	prntat(AT(16), AT_MID(56), TX_INVERSE, "%3d%%", ship_damage_percent());
 	prntat(AT(20), AT_MID(56), TX_INVERSE, "%3d%%", cargo_used_percent());
 	bridge_draw_energy_line(AT(24), AT_MID(56));
-	if (gs_shield) {
+	if (gs.shield) {
 		if (bridge_shields_up())
 			prntat(AT(28), AT_MID(60), TX_INVERSE, "UP  ");
 		else
 			prntat(AT(28), AT_MID(60), TX_INVERSE, "DOWN");
 	} else
 		prntat(AT(28), AT_MID(60), TX_INVERSE, "NONE");
-	if ((laser_class && !laser_off) || (gs_missile && !miss_off)) {
+	if ((gs.laser_class && !gs.laser_off) || (gs.missile && !gs.miss_off)) {
 		if (bridge_weapons_armed())
 			prntat(AT(32), AT_MID(48), TX_INVERSE, "ARMED  ");
 		else
@@ -1242,7 +1242,7 @@ VOID planet_artifact_flash()
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RED_CYLINDER) && sys_get_planet_num() != PLANET_CRYSTAL) {
 		for (idx = 0; idx < NBOXES; idx++) {
 			artifact_table_rewind();
-			for (; artifact_table_find(gal_y, gal_x, planet_orbit, idx, &kind, &aux, &y, &x);) {
+			for (; artifact_table_find(gs.gal_y, gs.gal_x, gs.planet_orbit, idx, &kind, &aux, &y, &x);) {
 				if (kind == OBJ_ARTIFACT || kind == OBJ_MESSAGE) {
 					creature_box_to_xy(idx, &oc, &oa);
 					coordmap(oc + y, oa + x, &y, &x);
@@ -1335,9 +1335,9 @@ VOID bridge_load_alien_race()
 	race = enc_get_race() - 1;
 	if (race == RACE_UHLEK - 1 || race == RACE_ENTERPRIZE - 1 || race == RACE_STARPORT - 1 || race == RACE_DERELICT - 1) {
 		alien_race = -1;
-		gs_walk_y = -1;
+		gs.walk_y = -1;
 	} else if (race <= 20) {	/* always true: the race nibble is 1..15, racetlb[] has 15 names (bugs.md) */
-		gs_walk_y = race;
+		gs.walk_y = race;
 		TLoad(race == RACE_MYSTERIO - 1 || race == RACE_POLICE - 1 ? 'A' : 'B', racetlb[race], TG_PICTURE);
 		scrcopy();
 		setshow(0);
@@ -1398,7 +1398,7 @@ VOID bridge_load_alien_race()
 VOID bridge_start_comm()
 {
 	if ((BYTE) comm_bridge_link_active()) {
-		gs_sub = BM_COMM;
+		gs.sub = BM_COMM;
 		bridge_load_alien_race();
 		bridge_hide_pad();
 	}
@@ -1411,7 +1411,7 @@ VOID bridge_end_comm()
 	if (alien_race >= 0) {
 		scrcopy();
 		setshow(0);
-		mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
+		mainview_fill(gs.in_nebula ? CLR_LTGREEN : CLR_BLACK);
 		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
 	}
 	enc_tick();
@@ -1419,7 +1419,7 @@ VOID bridge_end_comm()
 	setshow(-1);
 	comm_pending = -1;
 	bridge_set_menu(MENU_CREW);
-	gs_sub = BM_ENCOUNTER;
+	gs.sub = BM_ENCOUNTER;
 }
 
 VOID bridge_refresh_panel_and_menu(flag)
@@ -1461,28 +1461,28 @@ VOID bridge_leave_encounter()
 		ship_set_cloak(0);
 	}
 	if (enc_hyper) {
-		gal_x = rand(GAL_W);
-		gal_y = rand(GAL_H);
-		gs_sub = BM_HYPER;
+		gs.gal_x = rand(GAL_W);
+		gs.gal_y = rand(GAL_H);
+		gs.sub = BM_HYPER;
 		hyper_place_ship();
 		redraw_hyper = -1;
 	} else
-		gs_sub = (BYTE) enc_get_saved_mode();
+		gs.sub = (BYTE) enc_get_saved_mode();
 	if (bridge_get_menu_id() == MENU_COMM || bridge_get_menu_id() >= MENU_TALK)
 		bridge_set_menu(MENU_CREW);
-	if (gs_sub == BM_ORBIT) {
+	if (gs.sub == BM_ORBIT) {
 		if (comm_can_leave()) {
 			if (cruise_on)
 				DLItem(BRI_CRUISE, DM_RUN);
 			bridge_set_menu(MENU_CREW);
 			tw_printf("Initiating Orbital Maneuver...\n");
-		} else if (gs_sub == BM_ORBIT)
-			gs_sub = BM_SYSTEM;
+		} else if (gs.sub == BM_ORBIT)
+			gs.sub = BM_SYSTEM;
 	}
 	scan_set_reading_valid(0);
 	scrcopy();
 	setshow(0);
-	switch (gs_sub) {
+	switch (gs.sub) {
 	case BM_SYSTEM:
 		systick(-1, 0);
 		TPallette(TG_ALWAYS, AL_PALETTE, -1, 0);
@@ -1546,7 +1546,7 @@ WORD mode;
 		break;
 	case BM_HYPER:
 		if (enc_hyper) {
-			hyper_travel_step(heading + 8);
+			hyper_travel_step(gs.heading + 8);
 			enc_hyper = 0;
 		}
 		hyper_step_check(redraw_hyper, redraw_pass, -1);
@@ -1607,26 +1607,26 @@ WORD dir;
 	case -1:
 		tw_printf("Leaving system...\n");
 		tw_redraw_buffer();
-		gs_sub = BM_HYPER;
+		gs.sub = BM_HYPER;
 		break;
 	default:
 		tw_reset_line_count();
 		redraw_sys = -1;
 		bridge_poll_mode(BM_SYSTEM);
 		redraw_sys = 0;
-		planet_orbit = res;
-		if (gal_y == HOME_Y && gal_x == HOME_X && res == HOME_ORBIT && comm_starport_reachable()) {
+		gs.planet_orbit = res;
+		if (gs.gal_y == HOME_Y && gs.gal_x == HOME_X && res == HOME_ORBIT && comm_starport_reachable()) {
 			tw_reset_line_count();
 			pad_repeat = 0;
 			if (confirm("Dock With Starport?")) {
-				if (!gs_dock && game_time >= 1)
-					gs_dock = -1;
+				if (!gs.dock && gs.game_time >= 1)
+					gs.dock = -1;
 				if (cruise_on)
 					DLItem(BRI_CRUISE, DM_RUN);
 				bridge_draw_status_panel(-1);
 				scrcopy();
 				dockanim();
-				gs_sub = BM_DOCKED;
+				gs.sub = BM_DOCKED;
 				if (bridge_get_menu_id())
 					bridge_cmd_bridge();
 				scrcopy();
@@ -1634,7 +1634,7 @@ WORD dir;
 		} else {
 			pad_repeat = 0;
 			if (confirm("Orbit Planet?")) {
-				gs_sub = BM_ORBIT;
+				gs.sub = BM_ORBIT;
 				if (!enc_check_fixed()) {
 					if (cruise_on)
 						DLItem(BRI_CRUISE, DM_RUN);
@@ -1664,25 +1664,25 @@ WORD dir;
 {
 	timer_event(-1);
 	timer_event(0);
-	if (!gs_engine || engine_off)
+	if (!gs.engine || gs.engine_off)
 		return;
 	if (!cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 		if (dir)
 			tw_printf("You are Out of Fuel!\n");
 		return;
 	}
-	switch (gs_sub) {
+	switch (gs.sub) {
 	case BM_SYSTEM:
 		sys_step_result(dir);
-		if (hidecoordsf)
-			hidecoords(gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
+		if (gs.hidecoords)
+			hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 10 <= rand(100));
 		if (panel_kind == PANEL_SHIP)
 			sysdraw(0, -1);
 		galcoords();
 		break;
 	case BM_HYPER:
-		if (hidecoordsf)
-			hidecoords(gsdata[post_slot[POST_NAVIGATOR] + CREW_NAVIGATION] / 10 <= rand(100));
+		if (gs.hidecoords)
+			hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 10 <= rand(100));
 		hyper_travel_step(dir);
 		galcoords();
 		break;
@@ -1739,7 +1739,7 @@ WORD prev;
 	BYTE h;
 
 	hour_changed();
-	mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
+	mainview_fill(gs.in_nebula ? CLR_LTGREEN : CLR_BLACK);
 	switch (prev) {
 	case PREV_NEW:
 		dlghit();
@@ -1749,7 +1749,7 @@ WORD prev;
 		bridge_enable_cruise_btn();
 		break;
 	case BM_HYPER:
-		h = heading;
+		h = gs.heading;
 		h = (h + 4) % 8;
 		if (!h)
 			h = 8;
@@ -1790,7 +1790,7 @@ WORD prev;
 	bridge_hide_pad();
 	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
 		land_store_site(576, 576);
-	ship_set_map_pos(site_lat, site_lon);
+	ship_set_map_pos(gs.site_lat, gs.site_lon);
 	switch (prev) {
 	case BM_SYSTEM:
 	case BM_ENCOUNTER:
@@ -1856,12 +1856,12 @@ WORD prev;
 		galcoords();
 		if (prev == BM_ORBIT) {
 			tw_clear_nh();
-			if (shields_up) {
-				shields_up = 0;
+			if (gs.shields_up) {
+				gs.shields_up = 0;
 				tw_printf_sel(0, "Shields lowered.\n");
 			}
-			if (weapons_armed) {
-				weapons_armed = 0;
+			if (gs.weapons_armed) {
+				gs.weapons_armed = 0;
 				tw_printf_sel(0, "Weapons disarmed.\n");
 			}
 			tw_printf_sel(0, "Safe landing, Captain.\n");
@@ -1907,7 +1907,7 @@ WORD prev;
 {
 	DLItem(BRI_CRUISE, DS_DISABLED);
 	bridge_hide_pad();
-	heading = HEAD_S;
+	gs.heading = HEAD_S;
 	if (prev == PREV_NEW)
 		sysenter(SYS_AT_ORBIT);
 	if (prev == PREV_NEW || prev == PREV_REDRAW) {
@@ -2005,7 +2005,7 @@ WORD mode;
 		}
 		bridge_show_pad();
 		DLItem(BRI_CRUISE, DC_DISABLED);
-		if (cur_menu == MENU_NAVIGATOR && weapons_armed)
+		if (cur_menu == MENU_NAVIGATOR && gs.weapons_armed)
 			DLItem(BRI_CMD4, DC_DISABLED);
 		dlgdraw(-1);
 		TPallette(TG_MAP, STARS_PALETTE, -1, 0);
@@ -2037,9 +2037,9 @@ BYTE bridge_tick_timer()
 
 VOID bridge_reset_to_home()
 {
-	gal_x = HOME_X;
-	gal_y = HOME_Y;
-	planet_orbit = HOME_ORBIT;
+	gs.gal_x = HOME_X;
+	gs.gal_y = HOME_Y;
+	gs.planet_orbit = HOME_ORBIT;
 }
 
 WORD bridge_idle_cb()
@@ -2049,7 +2049,7 @@ WORD bridge_idle_cb()
 	tw_reset_line_count();
 	do {
 		setshow(-1);
-		mode = gs_sub;
+		mode = gs.sub;
 		if (mode != last_mode)
 			bridge_switch_mode(mode);
 		else if (log_active)
@@ -2108,31 +2108,31 @@ WORD bridge_idle_cb()
  *
  * Original: STARFLT.AGO hunk 0, C:0xB494..0xB7C6 (818 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
  *
- *   C:0B494  bridge_init                    set the mode (gs_sub), last_mode and side panel from the state we come from; titles; refresh flags; enter the mode
+ *   C:0B494  bridge_init                    set the mode (gs.sub), last_mode and side panel from the state we come from; titles; refresh flags; enter the mode
  */
 VOID bridge_init(prev)
 WORD prev;
 {
 	abort_enable(0);
 	enc_hyper = 0;
-	panel_refresh = (gs_sub != BM_LANDED);
+	panel_refresh = (gs.sub != BM_LANDED);
 	switch (prev) {
 	case GM_STARPORT:
-		gs_sub = BM_DOCKED;
+		gs.sub = BM_DOCKED;
 		last_mode = PREV_NEW;
-		if (gs_sub != BM_SYSTEM)
+		if (gs.sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
 		break;
 	case GM_SURFACE:
 	case GM_SURFACE_RETURN:
-		gs_sub = BM_LANDED;
+		gs.sub = BM_LANDED;
 		last_mode = PREV_SURFACE;
 		break;
 	case GM_OPTIONS:
 		last_mode = PREV_NEW;
-		if (gs_sub != BM_SYSTEM)
+		if (gs.sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
@@ -2143,7 +2143,7 @@ WORD prev;
 		break;
 	case GM_BRIDGE:
 		last_mode = PREV_NEW;
-		if (gs_sub != BM_SYSTEM)
+		if (gs.sub != BM_SYSTEM)
 			panel_kind = PANEL_STATUS;
 		else
 			panel_kind = PANEL_SHIP;
@@ -2163,7 +2163,7 @@ WORD prev;
 	redraw_sys = -1;
 	if (last_mode != PREV_REDRAW && last_mode != PREV_CARGO)
 		cruise_on = 0;
-	if (gs_sub != BM_LANDED) {
+	if (gs.sub != BM_LANDED) {
 		arena_init("initbridge");
 		hyper_gm_init();
 	}
@@ -2211,13 +2211,13 @@ WORD prev;
 		tw_setup(AT_MID(26), AT(4), 6, 38, 1, -1);
 		tw_clear_nh();
 		alien_race = -1;
-		gs_walk_y = -1;
-		ship_set_fuel_burn(7 - gs_engine);
+		gs.walk_y = -1;
+		ship_set_fuel_burn(7 - gs.engine);
 		cargo_select(INV_HOLD);
 		if (cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT))
 			ship_set_fuel_burn(ship_get_fuel_burn() / 2);
 	}
-	bridge_switch_mode(gs_sub);
+	bridge_switch_mode(gs.sub);
 	pad_repeat = 0;
 	abort_enable(-1);
 }
@@ -2247,7 +2247,7 @@ BYTE from_planet;
 	TLoad('B', "stars", TG_MAP);
 	TLoad('B', "ship", TG_SCREEN);
 	bridge_set_from_surface(from_planet);
-	sys_set_flare_date(FLARE_DAY(gal_x));
+	sys_set_flare_date(FLARE_DAY(gs.gal_x));
 	timers_init(5, 1, 720, 1000);
 	do {
 		setshow(0);
@@ -2293,7 +2293,7 @@ BYTE from_planet;
 			prev = BINIT_CARGO;
 		} else if (want_options) {
 			cruise_on = 0;
-			mode = gs_sub;
+			mode = gs.sub;
 			if (mode == BM_LANDED || mode == BM_ENCOUNTER || mode == BM_COMM)
 				cruise = 0;
 			else
@@ -2303,7 +2303,7 @@ BYTE from_planet;
 				bridge_ret = GM_QUIT;
 				break;
 			case 0:
-				bridge_ret = gs_mode + GM_LOADED;
+				bridge_ret = gs.mode + GM_LOADED;
 				break;
 			case 1:
 				prev = BINIT_OPTIONS;
@@ -2563,44 +2563,44 @@ WORD id;
 	switch (id) {
 	case MENU_CAPTAIN:
 		menu = &menu_captain;
-		bridge_menu_item_pair(menu, MI_LAUNCH, MI_LAND, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
-		if (gs_sub != BM_LANDED && gs_sub != BM_ORBIT && gs_sub != BM_DOCKED)
+		bridge_menu_item_pair(menu, MI_LAUNCH, MI_LAND, gs.sub == BM_LANDED || gs.sub == BM_DOCKED);
+		if (gs.sub != BM_LANDED && gs.sub != BM_ORBIT && gs.sub != BM_DOCKED)
 			bridge_menu_item_enable(menu, MI_LAND, 0);
-		bridge_menu_item_enable(menu, MI_DISEMBARK, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
-		bridge_menu_item_enable(menu, MI_LOG_PLANET, gs_sub == BM_LANDED || gs_sub == BM_ORBIT);
+		bridge_menu_item_enable(menu, MI_DISEMBARK, gs.sub == BM_LANDED || gs.sub == BM_DOCKED);
+		bridge_menu_item_enable(menu, MI_LOG_PLANET, gs.sub == BM_LANDED || gs.sub == BM_ORBIT);
 		break;
 	case MENU_SCIENCE:
 		menu = &menu_science;
-		bridge_menu_item_enable(menu, MI_SENSORS, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
-		bridge_menu_item_enable(menu, MI_ANALYSIS, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
+		bridge_menu_item_enable(menu, MI_SENSORS, (gs.sub == BM_ORBIT || gs.sub == BM_ENCOUNTER || gs.sub == BM_LANDED) && !gs.sens_off);
+		bridge_menu_item_enable(menu, MI_ANALYSIS, (gs.sub == BM_ORBIT || gs.sub == BM_ENCOUNTER || gs.sub == BM_LANDED) && !gs.sens_off);
 		bridge_menu_item_enable(menu, MI_STATUS, panel_kind != PANEL_STATUS);
 		break;
 	case MENU_NAVIGATOR:
 		menu = &menu_navigator;
-		bridge_menu_item_enable(menu, MI_LEAVE_ORBIT, gs_sub == BM_HOME_ORBIT || gs_sub == BM_ORBIT);
-		bridge_menu_item_enable(menu, MI_STARMAP, gs_sub != BM_LANDED);
-		if (in_nebula || !cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
+		bridge_menu_item_enable(menu, MI_LEAVE_ORBIT, gs.sub == BM_HOME_ORBIT || gs.sub == BM_ORBIT);
+		bridge_menu_item_enable(menu, MI_STARMAP, gs.sub != BM_LANDED);
+		if (gs.in_nebula || !cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, -1);
 			bridge_menu_item_enable(menu, MI_RAISE_SHIELD, 0);
 		} else {
 			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, -1);
 			bridge_menu_item_enable(menu, MI_RAISE_SHIELD, -1);
-			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, !shields_up);
-			if (!shields_up)
-				bridge_menu_item_enable(menu, MI_RAISE_SHIELD, gs_shield_cond && gs_shield);
+			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, !gs.shields_up);
+			if (!gs.shields_up)
+				bridge_menu_item_enable(menu, MI_RAISE_SHIELD, gs.shield_cond && gs.shield);
 		}
-		bridge_menu_item_pair(menu, MI_ARM, MI_DISARM, !weapons_armed);
-		if (!weapons_armed)
-			bridge_menu_item_enable(menu, MI_ARM, (laser_class && !laser_off) || (gs_missile && !miss_off));
-		bridge_menu_item_enable(menu, MI_FIRE, (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && weapons_armed);
+		bridge_menu_item_pair(menu, MI_ARM, MI_DISARM, !gs.weapons_armed);
+		if (!gs.weapons_armed)
+			bridge_menu_item_enable(menu, MI_ARM, (gs.laser_class && !gs.laser_off) || (gs.missile && !gs.miss_off));
+		bridge_menu_item_enable(menu, MI_FIRE, (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && gs.weapons_armed);
 		break;
 	case MENU_COMM:
 		menu = &menu_comm;
-		bridge_menu_item_pair(menu, MI_HAIL, MI_RESPOND, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)));
+		bridge_menu_item_pair(menu, MI_HAIL, MI_RESPOND, !((comm_alien_lines || comm_unanswered_calls) && (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM)));
 		if (comm_alien_lines || comm_unanswered_calls)
-			bridge_menu_item_enable(menu, MI_RESPOND, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
+			bridge_menu_item_enable(menu, MI_RESPOND, gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM);
 		else
-			bridge_menu_item_enable(menu, MI_HAIL, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
+			bridge_menu_item_enable(menu, MI_HAIL, gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM);
 		break;
 	case MENU_TALK:
 		menu = &menu_talk;
@@ -2628,7 +2628,7 @@ WORD id;
 	case MENU_CREW:
 	default:
 		menu = &menu_crew;
-		bridge_menu_item_enable(menu, MI_CREW_COMM, !comm_off);
+		bridge_menu_item_enable(menu, MI_CREW_COMM, !gs.comm_off);
 		break;
 	}
 	if (redraw_items)

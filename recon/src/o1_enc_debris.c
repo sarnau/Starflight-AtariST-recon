@@ -96,7 +96,7 @@ VOID encredraw()
 {
 	scrcopy();
 	setshow(0);
-	if (in_nebula)
+	if (gs.in_nebula)
 		mainview_fill(CLR_LTGREEN);
 	else
 		mainview_fill(CLR_BLACK);

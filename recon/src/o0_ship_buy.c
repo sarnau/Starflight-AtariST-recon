@@ -43,8 +43,8 @@ WORD item;
 	else if (shipbuying)
 		price = (LONG) partprice[part - 2][cls - 1] * 100;
 	else {
-		cls = gsdata[part + part];	/* the dialog's part n: 2 * n is its class byte */
-		price = (LONG) partprice[part - 2][cls - 1] * gsdata[part + part + 1] / 105 * 100;
+		cls = GSB(part + part);	/* the dialog's part n: 2 * n is its class byte */
+		price = (LONG) partprice[part - 2][cls - 1] * GSB(part + part + 1) / 105 * 100;
 	}
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + (shipbuying ? -price : price));
 	if (part <= 1)
@@ -52,20 +52,20 @@ WORD item;
 	else {
 		part += part - 4;		/* the dialog's parts 2..6 are PART_ENGINE..PART_LASER: now the offset from GS_ENGINE */
 		if (shipbuying) {
-			gsdata[part + GS_ENGINE] = cls;
+			GSB(part + GS_ENGINE) = cls;
 			if (part == 2 * PART_ARMOR)
 				game_state_set_word(GS_ARMORPTS, cls * ARMOR_PER_CLASS);
 			else if (part == 2 * PART_SHIELD)
-				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs_shield));
-			gsdata[part + GS_ENGINE_COND] = 100;
+				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield));
+			GSB(part + GS_ENGINE_COND) = 100;
 		} else {
-			gsdata[part + GS_ENGINE] = 0;
+			GSB(part + GS_ENGINE) = 0;
 			if (part == 2 * PART_ARMOR)
 				game_state_set_word(GS_ARMORPTS, 0);
 			else {
 				if (part == 2 * PART_SHIELD)
 					game_state_set_word(GS_SHIELDEN, 0);
-				gsdata[part + GS_ENGINE_COND] = 0;
+				GSB(part + GS_ENGINE_COND) = 0;
 			}
 		}
 	}
@@ -88,20 +88,20 @@ VOID ship_draw_stats()
 
 	ship_show_balance();
 	prntat(AT_MID(-34), AT_MID(24), TX_INVERSE, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
-	prntat(AT_MID(-28), AT_MID(56), TX_INVERSE, "%d ", gs_pods);
+	prntat(AT_MID(-28), AT_MID(56), TX_INVERSE, "%d ", gs.pods);
 	for (i = 0; i < 10; i += 2)
-		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[gsdata[i + GS_ENGINE]]);
+		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[GSB(i + GS_ENGINE)]);
 	prntat(AT_MID(26), AT_MID(32), TX_INVERSE, "%3d", shipmass());
 	prntat(AT_MID(30), AT_MID(60), TX_INVERSE, "%2d", shipaccel());
 	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) / 10, cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) % 10);
 	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), CLR_WHITE);
 	Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP);
-	if (gs_shield)
+	if (gs.shield)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_SHIELD);
-	if (gs_missile)
+	if (gs.missile)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_MISSILES);
-	if (laser_class)
+	if (gs.laser_class)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_LASER);
-	for (i = gs_pods; i > 0; i--)
+	for (i = gs.pods; i > 0; i--)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, i + (PORT_SHIP_POD1 - 1));
 }

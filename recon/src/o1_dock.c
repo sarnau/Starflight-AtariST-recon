@@ -344,7 +344,7 @@ VOID warpfx()
 	LONG end;
 	WORD col;
 
-	col = in_nebula ? CLR_LTGREEN : CLR_BLACK;
+	col = gs.in_nebula ? CLR_LTGREEN : CLR_BLACK;
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	setshow(0);
 	mainview_clip();
@@ -517,9 +517,9 @@ WORD check;
 		dlghit();
 		if (!seccheck()) {
 			dlghit();
-			police_alert = -1;
+			gs.police_alert = -1;
 		} else
-			police_alert = 0;
+			gs.police_alert = 0;
 	}
 	launchdoors();
 	warpfx();

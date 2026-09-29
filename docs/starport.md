@@ -34,7 +34,7 @@ clears the saved-game block, selects save slot 1 and loads `ENCNTRS.DAT`. Then i
 
 ### 1.2 The main state machine
 
-`gs_mode` (byte 0 of the saved game, `gsdata[0]`) holds the state to resume in. The values are in
+`gs.mode` (byte 0 of the saved game, `gs[0]`) holds the state to resume in. The values are in
 [gs.h](../recon/src/gs.h):
 
 ```mermaid
@@ -56,10 +56,10 @@ stateDiagram-v2
 ```
 
 The Starport handler is `starport_main_loop(prev, entry)` ([o0_walk.c](../recon/src/o0_walk.c)). It loads the tile
-library `starport` and runs the screen whose number is in `gs_sub` (byte 1 of the block). Each screen returns the number
+library `starport` and runs the screen whose number is in `gs.sub` (byte 1 of the block). Each screen returns the number
 of the next one:
 
-| `gs_sub` | Screen | Function | File |
+| `gs.sub` | Screen | Function | File |
 |---|---|---|---|
 | 1 `SP_PERSONNEL` | Personnel | `personnel_screen` | [o0_personnel.c](../recon/src/o0_personnel.c) |
 | 2 `SP_CREW_ASSIGN` | Crew Assignment | `crew_assignment_screen` | [o0_crew.c](../recon/src/o0_crew.c) |
@@ -73,7 +73,7 @@ of the next one:
 A screen returns 8 when its Exit (or Quit) button is used, and 0 when the Options button in its top left corner (key Esc)
 is used. The concourse returns a building number, or -1 for the Options menu. The Docking Bay returns 10 when the ship
 launches. Any value outside 1..8 ends the loop: 10 gives `GM_BRIDGE`, anything else gives `GM_OPTIONS`. The last screen
-shown is stored in `gs_sub`, so RESUME and loading a saved game return to the same building. Arriving from the Bridge
+shown is stored in `gs.sub`, so RESUME and loading a saved game return to the same building. Arriving from the Bridge
 always starts on the concourse.
 
 ### 1.3 The Options menu and the five save slots
@@ -84,7 +84,7 @@ conversation, and the terrain vehicle never allows it. The game clock is paused 
 time of the clock timer is saved and restored.
 
 Each of SAVE, LOAD, NEW and QUIT opens a second dialog with five slots, Game 1 to Game 5, plus DON'T SAVE GAME (shown for
-QUIT only). A slot is a raw copy of the 0x1C00-byte (7,168-byte) block `gsdata`. `save_save_game` and `save_load_game` in
+QUIT only). A slot is a raw copy of the 0x1C00-byte (7,168-byte) block `gs`. `save_save_game` and `save_load_game` in
 [save_state.c](../recon/src/save_state.c) turn slot `n = Game - 1` into a file name, so Game 1 is not `GAME1.DAT`:
 
 | Slot | File |
@@ -131,7 +131,7 @@ call (section 7.2).
 
 ### 1.5 The calendar
 
-The date is a day count, `game_time` (`GS+0x29E`). `date_decode` ([main.c](../recon/src/main.c)) turns it into a date:
+The date is a day count, `gs.game_time` (`GS+0x29E`). `date_decode` ([main.c](../recon/src/main.c)) turns it into a date:
 
     year = 4620 + d / 300,   month = (d mod 300) / 30 + 1,   day = d mod 30 + 1
 
@@ -141,8 +141,8 @@ Bank's yearly interest uses this 300-day year.
 ## 2. The concourse
 
 `starport_concourse` ([o0_concourse.c](../recon/src/o0_concourse.c)) draws the concourse and moves the astronaut
-towards the mouse pointer, one step every 8 ticks (25 steps per second). The walker's position (`gs_walk_y`,
-`gs_walk_x`, bytes 2 and 3 of the block) is kept in half cells from the screen centre. A step moves at most 1 vertically
+towards the mouse pointer, one step every 8 ticks (25 steps per second). The walker's position (`gs.walk_y`,
+`gs.walk_x`, bytes 2 and 3 of the block) is kept in half cells from the screen centre. A step moves at most 1 vertically
 and 2 horizontally. `walk_direction` picks one of eight poses (tile 0x1F + heading, +9 for the second half of the stride)
 and a footstep beep sounds every fourth frame. The lights on the concourse blink every 8 frames.
 
@@ -260,7 +260,7 @@ Harmless oddity: Next steps on while `pers_cur < 25`, so from the last record it
 
 ## 4. Crew Assignment
 
-The six posts are `post_slot[]`, six words at `GS+0x248`. Each holds the byte offset of a crew record, or -1 when the post
+The six posts are `gs.post_slot[]`, six words at `GS+0x248`. Each holds the byte offset of a crew record, or -1 when the post
 is vacant (`POST_*` in [gs.h](../recon/src/gs.h)).
 
 `crew_assignment_screen` ([o0_crew.c](../recon/src/o0_crew.c)) shows the six posts with their holders' names above the
@@ -367,7 +367,7 @@ A, *Artifact Analysis*) and Exit. Each runs the resident list screen `trade_depo
 | | | Plutonium | 840 | | |
 
 Endurium costs 1,000 until day 49 (20-02-4620), 1,500 from then and 2,000 from day 134 (15-05-4620). The Operations
-notices of those two days announce the rises. The rises stop at the date the Crystal Planet is destroyed (`enddate`). An
+notices of those two days announce the rises. The rises stop at the date the Crystal Planet is destroyed (`gs.enddate`). An
 artifact's value is the second column of `arttab[]` ([names.c](../recon/src/names.c)); the list is in
 [planets-and-surface.md](planets-and-surface.md).
 
@@ -404,7 +404,7 @@ Rate: 12%") until a click. `bank_apply_interest` ([save_state.c](../recon/src/sa
         if interest > 0: credits += interest, bank_date = today, log "Interest"
 
 This is simple interest at 12 % per 300-day year, paid only on a positive balance; a negative balance costs nothing.
-While the amount rounds to 0, `bank_date` stays where it was, so small balances keep accumulating days. Interest is
+While the amount rounds to 0, `gs.bank_date` stays where it was, so small balances keep accumulating days. Interest is
 applied on every visit to the Bank and before every other ledger entry (`bank_log_transaction` calls it first), so it
 is always paid up to the date of the latest entry.
 
@@ -439,12 +439,12 @@ name, the hazard flags and the score from `planet_rate_colonization` (see
 | no hazard flag, score > 8 | "optimal planet", fanfare | + score × 5,000 MU |
 | hazard flags (heat, cold, gravity, storms, no oxygen, no water) | "Due to ... unsuitable" | first time: -100 MU and a warning; after that: -10,000 MU per hazard |
 
-`gs_warned` (`GS+0x56B`) is set only at the end of an Operations report that contained a warning. Every bad planet logged
+`gs.warned` (`GS+0x56B`) is set only at the end of an Operations report that contained a warning. Every bad planet logged
 before that first report therefore costs only 100 MU.
 
 **Supplemental evaluations** follow:
 
-* *Loss of Terrain Vehicle* (`gs_tv_lost`): a 10,000 MU fine, charged here.
+* *Loss of Terrain Vehicle* (`gs.tv_lost`): a 10,000 MU fine, charged here.
 * *Towing Charges*: the distress-call fee, already charged in space (`comm_distress_fee`, [o1_comm.c](../recon/src/o1_comm.c)):
 
       fee = max(15000, (distance from Arth / 5) × current Endurium price)
@@ -452,7 +452,7 @@ before that first report therefore costs only 100 MU.
   It is stored in `GS_DEBT` (`GS+0x1A56`), which also makes the Bridge tow the ship home to the Starport. Operations shows
   the fee and clears it.
 * *The sun is stable*: after the Crystal Planet is destroyed, the chairman's message promises a bonus
-  (`gs_sunstable`, set in [o1_endgame.c](../recon/src/o1_endgame.c)). Operations pays the 500,000 MU once and clears the
+  (`gs.sunstable`, set in [o1_endgame.c](../recon/src/o1_endgame.c)). Operations pays the 500,000 MU once and clears the
   flag. This is the game's won state, and play can go on.
 
 All credit changes of the report are logged as one *Operations* entry.
@@ -499,7 +499,7 @@ check does not look at whether the officers are alive.
 A launch clears the nebula flag and returns 10, so the main loop switches to the Bridge in the docked mode. The launch
 itself (doors, countdown, star streaks) and the **security code** check come from the Captain's *Launch* command on the
 Bridge: `dock_launch` in [o1_dock.c](../recon/src/o1_dock.c) asks for the code of a random place, artifact and race from
-the code wheel. A wrong code sets `police_alert`, and the Interstel Police then hunt the ship. `bridge_cmd_launch` calls
+the code wheel. A wrong code sets `gs.police_alert`, and the Interstel Police then hunt the ship. `bridge_cmd_launch` calls
 `dock_launch()` without its argument; it works by accident, because the word it reads is always the 8 left on the stack by
 the preceding call, so the code is asked on every launch. Both are described in [copy-protection.md](copy-protection.md)
 and [bugs.md](bugs.md).

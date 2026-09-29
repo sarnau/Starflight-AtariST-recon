@@ -48,10 +48,10 @@ WORD y, x;
 				if (creature_obj_mode_zero(p)) {
 					cargo_add(OBJ_CREATURE, p->ao_kind, 0);
 					cargo_get_cursor(&q);
-					q->cc_gx = gal_x;
-					q->cc_gy = gal_y;
-					q->cc_orbit = planet_orbit;
-					q->cc_date = game_time;
+					q->cc_gx = gs.gal_x;
+					q->cc_gy = gs.gal_y;
+					q->cc_orbit = gs.planet_orbit;
+					q->cc_date = gs.game_time;
 					q->cc_box = box & 0xff;
 					q->cc_lon = ((box & 0x300) >> 2) | x;
 					q->cc_lat = ((box & 0x400) >> 3) | y;
@@ -65,7 +65,7 @@ WORD y, x;
 				if (t != OBJ_RUIN) {
 					if (t == OBJ_SPECIAL)
 						t = OBJ_MESSAGE;
-					cargo_add(t, (BYTE) p->ao_kind, t == OBJ_MESSAGE ? game_time : p->ao_amount);
+					cargo_add(t, (BYTE) p->ao_kind, t == OBJ_MESSAGE ? gs.game_time : p->ao_amount);
 					if (p->ao_type == OBJ_SPECIMEN) {
 						cargo_get_cursor(&q2);
 						q2->cc_value = (p->ao_amount & 0xff) * 10;

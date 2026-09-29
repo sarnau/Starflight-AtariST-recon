@@ -31,7 +31,7 @@
  */
 BYTE comm_ship_comm_ok()
 {
-	return !comm_off;
+	return !gs.comm_off;
 }
 
 VOID comm_set_ended(v)
@@ -150,11 +150,11 @@ WORD delta;
 	if (comm_race_id == COMM_MECHAN) {
 		if (mood == MOOD_FRIENDLY) {
 			attitude = 1;
-			gsdata[enc_get_race() + GS_ATTITUDE] = -47;	/* the saved offset, a signed byte */
+			GSB(enc_get_race() + GS_ATTITUDE) = -47;	/* the saved offset, a signed byte */
 			comm_time = timer_fires(-1);
-			comm_mechan_pacified = -1;
+			gs.mechan_pacified = -1;
 		} else
-			comm_mechan_pacified = 0;
+			gs.mechan_pacified = 0;
 	}
 }
 
@@ -250,7 +250,7 @@ VOID comm_distress_fee()
 	WORD dist;
 	LONG fee;
 
-	dist = hyper_dist_from_home(gal_y, gal_x);
+	dist = hyper_dist_from_home(gs.gal_y, gs.gal_x);
 	fee = dist / 5;
 	fee *= mineral_price(MIN_ENDURIUM, 0);
 	if (fee < 15000)
@@ -369,14 +369,14 @@ WORD comm_send_hail()
 
 BYTE comm_starport_reachable()
 {
-	if (game_time < ARTH_FLARE_DAY || enddate < ARTH_FLARE_DAY)
+	if (gs.game_time < ARTH_FLARE_DAY || gs.enddate < ARTH_FLARE_DAY)
 		return -1;
 	return 0;
 }
 
 BYTE comm_at_home()
 {
-	if (gs_mode == GM_STARPORT || gs_sub == BM_HOME_ORBIT || gs_sub == BM_DOCKED)
+	if (gs.mode == GM_STARPORT || gs.sub == BM_HOME_ORBIT || gs.sub == BM_DOCKED)
 		return -1;
 	return 0;
 }
@@ -392,20 +392,20 @@ WORD comm_distress_call()
 		tw_printf("Call Cancelled.\n");
 	} else if (confirm("Confirm Transmission of Emergency Distress Call?")) {
 		if (comm_starport_reachable()) {
-			if ((gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && comm_alien_ships > 0 && !comm_alien_distress)
+			if ((gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && comm_alien_ships > 0 && !comm_alien_distress)
 				tw_printf("Transmission is being jammed!\n");
 			else {
 				tw_printf("Initiating Cryogenic Stasis\n");
 				comm_distress_fee();
 				ticwait(25);
-				if (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)
+				if (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM)
 					enc_end();
 				tw_printf("Retrieval complete, crew revived.\n");
-				if (!gs_dock && game_time >= 1)
-					gs_dock = -1;
+				if (!gs.dock && gs.game_time >= 1)
+					gs.dock = -1;
 				comm_set_ended(-1);
 				comm_distress_rescued = -1;
-				in_nebula = 0;
+				gs.in_nebula = 0;
 				r = MENU_CREW;
 			}
 		} else
@@ -605,13 +605,13 @@ WORD comm_load_alien()
 	comm_alien_lines = 0;
 	comm_talk_pct = comm_alien->cr_str;
 	attitude = comm_alien->cr_attitude;
-	tmp = gsdata[enc_get_race() + GS_ATTITUDE];
+	tmp = GSB(enc_get_race() + GS_ATTITUDE);
 	if (tmp & 0x80)			/* the saved offset is a signed byte */
 		tmp -= 0x100;
 	comm_change_attitude(tmp);
-	if (cm_shields_noticed = shields_up)
+	if (cm_shields_noticed = gs.shields_up)
 		comm_change_attitude(5);
-	if (cm_weapons_noticed = weapons_armed)
+	if (cm_weapons_noticed = gs.weapons_armed)
 		comm_change_attitude(10);
 	comm_update_mood();
 	comm_select_alien_side();
@@ -641,9 +641,9 @@ WORD comm_init_player()
 	player_word = 0;
 	comm_phase = PH_NONE;
 	player_posture = MOOD_NONE;
-	strcpy(comm_captain_name, game_state_ptr(post_slot[POST_CAPTAIN] + CREW_NAME));
+	strcpy(comm_captain_name, game_state_ptr(gs.post_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < NPOSTS; i++)
-		crew_races |= 1 << gsdata[POST_CREW_AT(i + i) + CREW_RACE];
+		crew_races |= 1 << GSB(POST_CREW_AT(i + i) + CREW_RACE);
 	strcpy(comm_ship_name, game_state_ptr(GS_SHIPNAME));
 	if (!(player_rec = comm_load_phrases(COMM_OFFICER, &commmem))) {
 		Error("initpcomm returning FALSE");
@@ -658,8 +658,8 @@ VOID comm_calc_translate_skill()
 {
 	WORD r, b;
 
-	comm_translate_skill = gsdata[post_slot[POST_COMM] + CREW_COMMUNICATION];
-	comm_officer_race = gsdata[post_slot[POST_COMM] + CREW_RACE];
+	comm_translate_skill = GSB(gs.post_slot[POST_COMM] + CREW_COMMUNICATION);
+	comm_officer_race = GSB(gs.post_slot[POST_COMM] + CREW_RACE);
 	switch (comm_race_id) {
 	case COMM_VELOXI:
 		r = CRACE_VELOX;
@@ -773,10 +773,10 @@ VOID comm_calc_player_strength()
 	s = 0;
 	if (comm_phrase_mask == PM_NORMAL) {
 		for (i = 6, s = 0; i <= 12; i += 2)
-			if (gsdata[i + 1])
-				s += gsdata[i] & 7;
+			if (GSB(i + 1))
+				s += GSB(i) & 7;
 		for (i = 0, t = 0; i < NSKILLS; i++)
-			t += gsdata[i + post_slot[POST_CAPTAIN] + CREW_SCIENCE];
+			t += GSB(i + gs.post_slot[POST_CAPTAIN] + CREW_SCIENCE);
 		s *= (t >= 1000 ? 2 : 1);
 	}
 	player_str = s;
@@ -848,8 +848,8 @@ BYTE comm_init_encounter()
 	enc_desc.cd_special_enc = enc_type_special_flag();
 	enc_desc.cd_race_id = enc_race_comm_id(enc_get_race());
 	enc_desc.cd_ship_count = (BYTE) enc_ship_count();
-	enc_desc.cd_gx = gal_x;
-	enc_desc.cd_gy = gal_y;
+	enc_desc.cd_gx = gs.gal_x;
+	enc_desc.cd_gy = gs.gal_y;
 	enc_desc.cd_zero_before_ships = 0;
 	enc_desc.cd_zero_after_ships = 0;
 	enc_desc.cd_ship_count_copy = enc_desc.cd_ship_count;
@@ -883,8 +883,8 @@ BYTE comm_can_leave()
 	r = mood <= MOOD_FRIENDLY;
 	r |= enc_get_race() == RACE_GAZURTOI && attitude <= 1;
 	r |= comm_alien_ships <= 0;
-	r &= comm_orbit_granted || comm_race_id != COMM_VPROBE;
-	r &= comm_mechan_pacified || comm_race_id != COMM_MECHAN;
+	r &= gs.orbit_granted || comm_race_id != COMM_VPROBE;
+	r &= gs.mechan_pacified || comm_race_id != COMM_MECHAN;
 	r &= comm_phrase_mask != PM_SPECIAL;
 	return r;
 }
@@ -904,7 +904,7 @@ VOID comm_finish()
 	WORD t;
 	BYTE u;
 
-	t = gsdata[enc_get_race() + GS_ATTITUDE];
+	t = GSB(enc_get_race() + GS_ATTITUDE);
 	if (t & 0x80)			/* the saved offset is a signed byte */
 		t -= 0x100;
 	u = max(0, comm_alien->cr_attitude + t);
@@ -912,11 +912,11 @@ VOID comm_finish()
 	u = attitude - u;
 	u = u / 2;
 	u += t;
-	gsdata[enc_get_race() + GS_ATTITUDE] = u;
-	if (enc_get_race() == RACE_POLICE && police_alert)
-		gsdata[enc_get_race() + GS_ATTITUDE] = u + 6;
+	GSB(enc_get_race() + GS_ATTITUDE) = u;
+	if (enc_get_race() == RACE_POLICE && gs.police_alert)
+		GSB(enc_get_race() + GS_ATTITUDE) = u + 6;
 	if (enc_get_race() == RACE_GAZURTOI && mood == MOOD_ATTACK)
-		gsdata[enc_get_race() + GS_ATTITUDE] = 100;
+		GSB(enc_get_race() + GS_ATTITUDE) = 100;
 	comm_free_text(comm_race_id);
 	comm_free_text(COMM_OFFICER);
 	enc_set_alien_present(0);

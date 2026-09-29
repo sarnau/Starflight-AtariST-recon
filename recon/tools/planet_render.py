@@ -55,7 +55,7 @@ class Game(sfemu.Game):
         self.mu.mem_write(src, self.planets[number - 1])
         self.w32(self.sym['curstar'], starrec)
         self.w32(self.sym['curplanet'], planrec)
-        self.w16(self.sym['game_time'], 0)
+        self.w16(self.sym['gs.game_time'], 0)
         self.w16(self.sym['flare_date'], 800 - 4 * star[1])      # as the Bridge sets it on entering the system
         self.call('planet_generate', ('w', orbit), ('w', number), ('l', src))
         rec = self.rd(planrec, 30)

@@ -47,8 +47,8 @@ VOID game_victory_message()
 	tw_redraw_buffer();
 	abtwait();
 	Tfree(TG_PICTURE);
-	gs_sunstable = -1;
-	game_state_set_word(GS_ENDDATE, game_time);
+	gs.sunstable = -1;
+	game_state_set_word(GS_ENDDATE, gs.game_time);
 	kbtime(20);
 	kbchk();
 	tw_clear();
@@ -84,6 +84,6 @@ BYTE game_black_egg_sequence()
 	} else
 		res = -1;
 	if (sys_get_planet_num() == PLANET_ELAN)
-		egg_fired = -1;
+		gs.egg_fired = -1;
 	return res;
 }

@@ -11,4 +11,6 @@ typedef unsigned long ULONG;
 #define NULL 0L		/* as Aztec's stdio.h: a pointer is 4 bytes, an int 2 */
 #define TRUE 1
 #define FALSE 0
+/* the offset of member m in struct t; the (LONG) keeps Aztec from folding the address to 0 */
+#define offsetof(t, m)	((WORD) (LONG) &((t *) 0)->m)
 #endif

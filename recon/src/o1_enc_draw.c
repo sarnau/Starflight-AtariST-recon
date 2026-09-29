@@ -34,13 +34,13 @@ VOID shipblink()
 		return;
 	switch (zoom) {
 	case ZOOM_NEAR:
-		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP, TB_MASKED);
+		Tblit(AT(36), AT(40), TG_MAP, gs.heading + STARS_SHIP, TB_MASKED);
 		break;
 	case ZOOM_MID:
-		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_M, TB_MASKED);
+		Tblit(AT(36), AT(40), TG_MAP, gs.heading + STARS_SHIP_M, TB_MASKED);
 		break;
 	case ZOOM_FAR:
-		Tblit(AT(36), AT(40), TG_MAP, heading + STARS_SHIP_S, TB_MASKED);
+		Tblit(AT(36), AT(40), TG_MAP, gs.heading + STARS_SHIP_S, TB_MASKED);
 		break;
 	}
 }
@@ -167,7 +167,7 @@ VOID beams()
 		enc2scr(&x, &y);
 		sx = AT(40);
 		sy = AT(36);
-		stepdir(&sx, &sy, heading);
+		stepdir(&sx, &sy, gs.heading);
 		drwline(sy, sx, y, x, CLR_BLUE);
 		target_slot = 0;
 	}

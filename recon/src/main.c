@@ -67,11 +67,11 @@ BYTE **argv;
 		setstate(state);
 		switch (state) {
 		case GM_OPTIONS:
-			gs_mode = prev;
+			gs.mode = prev;
 			if (menu_options(-1) < 0)
 				next = GM_QUIT;
 			else
-				next = (UBYTE) gs_mode;
+				next = (UBYTE) gs.mode;
 			break;
 		case GM_STARPORT:
 		case GM_STARPORT_NEW:
@@ -82,7 +82,7 @@ BYTE **argv;
 			break;
 		case GM_BRIDGE:
 		case GM_BRIDGE_EMBARK:
-			gs_mode = GM_BRIDGE;
+			gs.mode = GM_BRIDGE;
 			ovl1_load_trigger();
 			next = bridge_main(prev, state == GM_BRIDGE_EMBARK);
 			ovunload(ovl1_load_trigger);
@@ -93,7 +93,7 @@ BYTE **argv;
 			break;
 		case GM_SURFACE:
 		case GM_SURFACE_RETURN:
-			gs_mode = GM_SURFACE;
+			gs.mode = GM_SURFACE;
 			ovl2_load_trigger();
 			next = tv_handler(prev, state == GM_SURFACE_RETURN);
 			ovunload(ovl2_load_trigger);
@@ -198,7 +198,7 @@ VOID flushbridge()
 {
 	WORD m;
 
-	m = (UBYTE) gs_mode;
+	m = (UBYTE) gs.mode;
 	if (m != GM_STARPORT && m != GM_STARPORT_NEW && m != GM_SURFACE && m != GM_SURFACE_RETURN && m != GM_NONE) {
 		if (bridgedirty)
 			enc_end();
@@ -216,7 +216,7 @@ BYTE cansave;
 
 	t = timer_remaining(0);
 	do {
-		if (gs_mode != GM_NONE) {
+		if (gs.mode != GM_NONE) {
 			screen_title("Options");
 			dlgnew();
 			menuexit_clear();
@@ -290,7 +290,7 @@ BYTE cansave;
 			prntat(AT_MID(-22), AT_MID(-28), INK(CLR_RED, CLR_WHITE), "   LOAD GAME   ");
 			DLItem(SLT_OK, DA_TEXT, "LOAD");
 			DLItem(SLT_NOSAVE, DS_HIDDEN);
-			if (gs_mode == GM_NONE)
+			if (gs.mode == GM_NONE)
 				DLItem(SLT_CANCEL, DS_DISABLED);
 			break;
 		case OPT_NEW:
@@ -382,15 +382,15 @@ WORD slot;
 
 	save_clear_state();
 	cargo_init_holds();
-	gs_mode = GM_STARPORT_NEW;
-	gs_sub = SP_CONCOURSE;
-	gs_walk_y = 6;
-	gs_walk_x = -62;
-	gs_engine = 1;
-	eng_hp = 100;
-	gs_hull_cond = 100;
-	comm_hp = 100;
-	gs_sensor_cond = 100;
+	gs.mode = GM_STARPORT_NEW;
+	gs.sub = SP_CONCOURSE;
+	gs.walk_y = 6;
+	gs.walk_x = -62;
+	gs.engine = 1;
+	gs.eng_hp = 100;
+	gs.hull_cond = 100;
+	gs.comm_hp = 100;
+	gs.sensor_cond = 100;
 	game_state_set_long(GS_CREDITS, 12000L);
 	bank_log_transaction(TRT_PURCHASE, -200L);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2)
@@ -399,10 +399,10 @@ WORD slot;
 	game_state_bit_set(GS_ANALYSED, 5);
 	game_state_bit_set(GS_ANALYSED, 50);
 	game_state_bit_set(GS_ANALYSED, 51);
-	gal_y = HOME_Y;
-	gal_x = HOME_X;
-	planet_orbit = HOME_ORBIT;
-	heading = HEAD_N;
+	gs.gal_y = HOME_Y;
+	gs.gal_x = HOME_X;
+	gs.planet_orbit = HOME_ORBIT;
+	gs.heading = HEAD_N;
 	game_state_set_word(GS_ENDDATE, 0x7fff);
 	fileproc('A', "artifax.dat", FA_READ, artifax_cb);
 	game_state_set_word(GS_DEPOT, CARGO_CAPACITY(GS_DEPOT_BYTES));
@@ -482,7 +482,7 @@ VOID palette_reset()
 
 BYTE underway()
 {
-	return gs_sub != BM_DOCKED && gs_sub != BM_STARPORT && gs_sub != BM_COMM;
+	return gs.sub != BM_DOCKED && gs.sub != BM_STARPORT && gs.sub != BM_COMM;
 }
 
 VOID abort_enable(v)
@@ -670,9 +670,9 @@ WORD *py, *pm, *pd;
 {
 	if (d < 0) {
 		if (d == -2)
-			d = bank_date;
+			d = gs.bank_date;
 		else
-			d = game_time;
+			d = gs.game_time;
 	}
 	*py = d / YEAR_DAYS + FIRST_YEAR;
 	d = d % YEAR_DAYS;
@@ -683,30 +683,30 @@ WORD *py, *pm, *pd;
 VOID date_advance(n)
 WORD n;
 {
-	game_state_set_word(GS_GAMETIME, game_time + n);
+	game_state_set_word(GS_GAMETIME, gs.game_time + n);
 }
 
 WORD clock_tick(m)
 WORD m;
 {
 	if (timer_poll(0)) {
-		clock_hour++;
+		gs.clock_hour++;
 		ship_fuel_tick(m);
-		if (clock_hour >= 24) {
-			clock_hour = 0;
+		if (gs.clock_hour >= 24) {
+			gs.clock_hour = 0;
 			date_advance(1);
 		}
 	}
-	if (!(sys_get_flare_date() - game_time) && m != BM_HYPER && ((m != BM_ENCOUNTER && m != BM_COMM) || enc_get_saved_mode() != BM_HYPER) && enddate > game_time)
+	if (!(sys_get_flare_date() - gs.game_time) && m != BM_HYPER && ((m != BM_ENCOUNTER && m != BM_COMM) || enc_get_saved_mode() != BM_HYPER) && gs.enddate > gs.game_time)
 		return 0;
 	return -1;
 }
 
 WORD hour_changed()
 {
-	if (clock_hour > lasthour || game_time > lastdate) {
-		lasthour = clock_hour;
-		lastdate = game_time;
+	if (gs.clock_hour > lasthour || gs.game_time > lastdate) {
+		lasthour = gs.clock_hour;
+		lastdate = gs.game_time;
 		return -1;
 	}
 	return 0;
@@ -714,8 +714,8 @@ WORD hour_changed()
 
 WORD day_changed()
 {
-	if (game_time > lastdate) {
-		lastdate = game_time;
+	if (gs.game_time > lastdate) {
+		lastdate = gs.game_time;
 		return -1;
 	}
 	return 0;

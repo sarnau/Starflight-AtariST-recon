@@ -1279,7 +1279,7 @@ WORD cargo_xfer_take_surface()
 	}
 	planet_del_object(box, y, x, type, item, vol);
 	cargo_select(INV_TV);
-	cargo_add(type, item, type == OBJ_MESSAGE ? game_time : vol);
+	cargo_add(type, item, type == OBJ_MESSAGE ? gs.game_time : vol);
 	return vol;
 }
 

@@ -137,8 +137,8 @@ BYTE show;
 {
 	WORD now, left;
 
-	left = (now = sys_get_flare_date()) - game_time;
-	if (now > enddate)
+	left = (now = sys_get_flare_date()) - gs.game_time;
+	if (now > gs.enddate)
 		tw_printf_sel(show, "\tState:\tStable\n");
 	else if (left <= 0)
 		tw_printf_sel(show, "\tState:\tStable (POST-FLARE)\n");
@@ -159,7 +159,7 @@ BYTE show;
 	scan_print_spectral_class(show, starclassget());
 	tw_printf_sel(show, "\tEcosphere: ");
 	scan_print_ecosphere_orbits(show, starclassget());
-	if (gs_dock)
+	if (gs.dock)
 		scan_print_star_stability(show);
 }
 

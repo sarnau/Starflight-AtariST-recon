@@ -338,7 +338,7 @@ ship's hold ([cargo_ui.c](../recon/src/cargo_ui.c) `cargo_xfer_*`). The cargo sc
 If the TV is at the ship when the tank runs dry, the crew must embark. Otherwise the captain is told to walk back: the
 game enters `TVM_WALK`, the view returns to `VM_NEAR`, and **the TV and its cargo are abandoned**. A "Terrain Vehicle
 Debris" artifact (volume 200 m³) and every story artifact from the TV hold are placed on the cell and recorded in the
-artifact table. Everything else in the TV is lost. `gs_tv_lost` is set, and at the next Operations visit a
+artifact table. Everything else in the TV is lost. `gs.tv_lost` is set, and at the next Operations visit a
 replacement TV costs a **10,000 MU** fine ([o0_opseval.c](../recon/src/o0_opseval.c)). The crew then steps towards the
 ship once per idle frame without using fuel, and embarks on arrival.
 
@@ -689,7 +689,7 @@ planet is logged (`planet_log_pay`):
   or optimal (> 8, with a fanfare). The maximum score is 11.
 - With any flags, the first failure costs **100 MU** as a warning. After that, each failure costs **10,000 MU per
   reason**.
-- `gs_warned` is set only when Operations shows the report, so every failure logged before the first report is fined
+- `gs.warned` is set only when Operations shows the report, so every failure logged before the first report is fined
   100 MU.
 
 ## 11. Original bugs and quirks

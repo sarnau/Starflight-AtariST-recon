@@ -503,66 +503,68 @@ A save file is a raw dump of the 0x1C00-byte game-state block **GS** at D:A1CC (
 [save_state.c](../recon/src/save_state.c)). The Options menu's "Game 1" is `GAME.DAT` (slot 0) and "Game *n*" is `GAME<n-1>.DAT`.
 Loading succeeds only if all 0x1C00 bytes are read. Saving opens the file with `FA_UPDATE` (read/write, never create), so
 **the five slot files must already exist** on the disk. That is why the disk ships `GAME1.DAT`–`GAME4.DAT` as blank new games
-(byte-identical). The disk's `GAME.DAT` is a game in progress: ship "explora ii", six crew, 35 MU, day 8. The code reads the block
-directly through the globals declared in `gs.h` and [globals.c](../recon/src/globals.c), or through the accessors `game_state_ptr`,
-`game_state_get_long`, `game_state_bit_test` and their siblings.
+(byte-identical). The disk's `GAME.DAT` is a game in progress: ship "explora ii", six crew, 35 MU, day 8. In the reconstruction the block is
+`struct gamestate gs` ([gs.h](../recon/src/gs.h), defined in [globals.c](../recon/src/globals.c)): the code reads its fields by
+name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record, a bit array) through the `GS_*` offsets
+(`offsetof`) with the byte view `GSB` / `GSW`, or the accessors `game_state_ptr`, `game_state_get_long`,
+`game_state_bit_test` and their siblings.
 
 ### 13.1 Layout
 
 | Offset | Size | Name | Meaning |
 |---|---:|---|---|
-| 0x000 | 1 | `gs_mode` | main mode `GM_*`: 1 Starport, 2 Bridge, 3 surface, 4 Starport after NEW, 6 back on the surface; 0x7F none |
-| 0x001 | 1 | `gs_sub` | the Bridge mode `BM_*` (2 system, 3 hyperspace, 4 orbit, 5 landed, 6 encounter, 7 comm, 9 home orbit, 10 docked) or the Starport screen `SP_*` (8 concourse) |
-| 0x002 | 2 | `gs_walk_y`, `gs_walk_x` | Starport walker position (new game 6, 194). On the Bridge, +2 holds the encounter race |
-| 0x004 | 10 | `gs_engine`/`eng_hp`, `gs_shield`/`gs_shield_cond`, `gs_armor`/`gs_hull_cond`, `gs_missile`/`gs_missile_cond`, `laser_class`/`gs_laser_cond` | class (0 none, up to 5) and condition % of each component |
-| 0x00E | 1 | `gs_pods` | cargo pods (max 16) |
-| 0x00F | 1 | `comm_hp` | communications condition % |
+| 0x000 | 1 | `gs.mode` | main mode `GM_*`: 1 Starport, 2 Bridge, 3 surface, 4 Starport after NEW, 6 back on the surface; 0x7F none |
+| 0x001 | 1 | `gs.sub` | the Bridge mode `BM_*` (2 system, 3 hyperspace, 4 orbit, 5 landed, 6 encounter, 7 comm, 9 home orbit, 10 docked) or the Starport screen `SP_*` (8 concourse) |
+| 0x002 | 2 | `gs.walk_y`, `gs.walk_x` | Starport walker position (new game 6, 194). On the Bridge, +2 holds the encounter race |
+| 0x004 | 10 | `gs.engine`/`gs.eng_hp`, `gs.shield`/`gs.shield_cond`, `gs.armor_class`/`gs.hull_cond`, `gs.missile`/`gs.missile_cond`, `gs.laser_class`/`gs.laser_cond` | class (0 none, up to 5) and condition % of each component |
+| 0x00E | 1 | `gs.pods` | cargo pods (max 16) |
+| 0x00F | 1 | `gs.comm_hp` | communications condition % |
 | 0x010 | 14 | `GS_SHIPNAME` | ship name, NUL-terminated |
 | 0x01E | 4 | `GS_CREDITS` | credits (MU); new game 12,000 |
 | 0x022 | 550 | `GS_CREW` | `NCREW` 25 crew records of `CR_SIZE` 22 (§13.2) |
-| 0x248 | 12 | `GS_POSTS` / `post_slot[6]` | per post (`POST_CAPTAIN`, `_SCIENCE`, `_NAVIGATOR`, `_ENGINEER`, `_COMM`, `_DOCTOR`): the crew record's offset from `GS_CREW` (record × 22), −1 vacant |
+| 0x248 | 12 | `GS_POSTS` / `gs.post_slot[6]` | per post (`POST_CAPTAIN`, `_SCIENCE`, `_NAVIGATOR`, `_ENGINEER`, `_COMM`, `_DOCTOR`): the crew record's offset from `GS_CREW` (record × 22), −1 vacant |
 | 0x254 | 72 | `GS_TRANS` | bank ledger, `NTRANS` 9 entries (§13.3) |
-| 0x29C | 1 | `GS_NTRANS` / `bank_count` | ledger entries in use |
-| 0x29D | 1 | `gs_tv_lost` | terrain vehicle lost: a fine is pending at Operations |
-| 0x29E | 2 | `GS_GAMETIME` / `game_time` | game date in days |
-| 0x2A0 | 2 | `gs_msgnext`, `gs_msghigh` | Operations: next OPTEXT entry, highest shown |
+| 0x29C | 1 | `GS_NTRANS` / `gs.ntrans` | ledger entries in use |
+| 0x29D | 1 | `gs.tv_lost` | terrain vehicle lost: a fine is pending at Operations |
+| 0x29E | 2 | `GS_GAMETIME` / `gs.game_time` | game date in days |
+| 0x2A0 | 2 | `gs.msgnext`, `gs.msghigh` | Operations: next OPTEXT entry, highest shown |
 | 0x2A2 | 696 | `GS_ARTIFACTS` | 87 × `struct artrec` (§6); the first 82 come from `ARTIFAX.DAT` |
 | 0x55A | 1 | `GS_ARTIFACTS_END` | end of the table (0) |
 | 0x55B | 7 | `GS_ANALYSED` | bit *n*: artifact *n* analysed (may be read / sold). A new game sets 4, 5, 50, 51 |
-| 0x562 | 2 | `GS_BANKDATE` / `bank_date` | day of the last interest payment |
-| 0x564 | 2 | `gal_y`, `gal_x` | galaxy position (new game y 100, x 125) |
-| 0x566 | 2 | `GS_ARMORPTS` / `armor` | armor points, full = class × 300 |
-| 0x568 | 2 | `GS_SHIELDEN` / `shield_energy` | shield energy, full = class² × 500 |
-| 0x56A | 1 | `gs_sensor_cond` | sensors condition % |
-| 0x56B | 1 | `gs_warned` | the first colonisation fine was only a warning |
+| 0x562 | 2 | `GS_BANKDATE` / `gs.bank_date` | day of the last interest payment |
+| 0x564 | 2 | `gs.gal_y`, `gs.gal_x` | galaxy position (new game y 100, x 125) |
+| 0x566 | 2 | `GS_ARMORPTS` / `gs.armor` | armor points, full = class × 300 |
+| 0x568 | 2 | `GS_SHIELDEN` / `gs.shield_energy` | shield energy, full = class² × 500 |
+| 0x56A | 1 | `gs.sensor_cond` | sensors condition % |
+| 0x56B | 1 | `gs.warned` | the first colonisation fine was only a warning |
 | 0x56C | 128 | `GS_DEPOT` | the Starport depot's cargo list, capacity 61 words (§13.4) |
 | 0x5EC | 1,384 | `GS_HOLD` | the ship's hold cargo list, capacity 689 words |
-| 0xB54 | 3 | `weapons_armed`, `shields_up`, `police_alert` | |
-| 0xB57 | 1 | `clock_hour` | hour of the day |
-| 0xB58 | 1 | `heading` | ship heading 1..8 |
-| 0xB59 | 1 | `planet_orbit` | orbit of the current planet (home 3) |
+| 0xB54 | 3 | `gs.weapons_armed`, `gs.shields_up`, `gs.police_alert` | |
+| 0xB57 | 1 | `gs.clock_hour` | hour of the day |
+| 0xB58 | 1 | `gs.heading` | ship heading 1..8 |
+| 0xB59 | 1 | `gs.planet_orbit` | orbit of the current planet (home 3) |
 | 0xB5A | 4 | `GS_SYS_X`, `GS_SYS_Y` | position in the star system, kept while on a planet |
 | 0xB5E | 12 | – | never used |
-| 0xB6A | 2 | `in_nebula`, `gs_dock` | |
+| 0xB6A | 2 | `gs.in_nebula`, `gs.dock` | |
 | 0xB6C | 6 | `GS_OBLITERATED` | 3 words: galaxy position `y << 8 \| x` of each planet destroyed with the Black Egg, 0 = none |
 | 0xB72 | 3 | `GS_OBLIT_ORBIT` | their orbits |
-| 0xB75 | 1 | `gs_sunstable` | Crystal Planet destroyed: Operations pays the 500,000 MU bonus once |
+| 0xB75 | 1 | `gs.sunstable` | Crystal Planet destroyed: Operations pays the 500,000 MU bonus once |
 | 0xB76 | 280 | `GS_EVAL` | 10 × `struct plog`: the planets logged for colonisation (§13.5) |
 | 0xC8E | 102 | `GS_EVALDONE` | one bit per planet of the galaxy (811 planets, 816 bits): already evaluated |
-| 0xCF4 | 2 | `GS_ENDDATE` / `enddate` | day the Crystal Planet was destroyed; 0x7FFF = not yet. It stops the flares and the Endurium price rises |
+| 0xCF4 | 2 | `GS_ENDDATE` / `gs.enddate` | day the Crystal Planet was destroyed; 0x7FFF = not yet. It stops the flares and the Endurium price rises |
 | 0xCF6 | 1,272 | `GS_ENCOUNTERS` | 318 × `struct encinst` (§4) |
 | 0x11EE | 4 | – | not used |
-| 0x11F2 | 15 | `GS_ATTITUDE` + race | attitude per race 1..15: a signed offset added to the race's `cr_attitude`. For the Thrynn (0x11F4, `ally_flags1`) and the Elowan (0x11F5, `ally_flags2`), bit 7 marks an ally ([comm_msg.c](../recon/src/comm_msg.c)) |
+| 0x11F2 | 15 | `GS_ATTITUDE` + race | attitude per race 1..15: a signed offset added to the race's `cr_attitude`. For the Thrynn (0x11F4, `gs.attitude[RACE_THRYNN]`) and the Elowan (0x11F5, `gs.attitude[RACE_ELOWAN]`), bit 7 marks an ally ([comm_msg.c](../recon/src/comm_msg.c)) |
 | 0x1201 | 1 | – | not used |
 | 0x1202 | 8 | `GS_FLUXGATES` | 64 bits: flux records discovered (§3.2) |
 | 0x120A | 1,032 | `GS_PHRASE_USES` | 516 word counters, one per conversation text: the text number plus the file's base (ELOWAN 0, GAZRTOID 71, MECHAN 92, SPEMIN 174, THRYNN 273, VELOX 363, MINSTREL 463, COMMOFF 480; [o1_comm_pick.c](../recon/src/o1_comm_pick.c)). The least-used alternative is said next |
 | 0x1612 | 1,092 | `GS_SHIPS_LOG` | the Ship's Log notepad: `LOG_LINES` 28 lines of `LOG_LINE` 39 bytes (38 characters and a NUL) |
 | 0x1A56 | 4 | `GS_DEBT` | towing fee of a distress-call rescue: already charged, shown and cleared at Operations |
-| 0x1A5A | 4 | `site_lon`, `site_lat` | landing site |
-| 0x1A5E | 2 | `comm_mechan_pacified`, `comm_orbit_granted` | the Mechans calmed, the Veloxi probe's permission to orbit |
-| 0x1A60 | 6 | `GS_DISABLED` | components disabled by damage: `engine_off`, `shield_off`, `miss_off`, `laser_off`, `comm_off`, `sens_off` |
+| 0x1A5A | 4 | `gs.site_lon`, `gs.site_lat` | landing site |
+| 0x1A5E | 2 | `gs.mechan_pacified`, `gs.orbit_granted` | the Mechans calmed, the Veloxi probe's permission to orbit |
+| 0x1A60 | 6 | `GS_DISABLED` | components disabled by damage: `gs.engine_off`, `gs.shield_off`, `gs.miss_off`, `gs.laser_off`, `gs.comm_off`, `gs.sens_off` |
 | 0x1A66 | 14 | `GS_REPAIR` + 2 × component | per component 1..7: repair material (mineral number) and the amount still needed |
-| 0x1A74 | 2 | `hidecoordsf`, `egg_fired` | galaxy coordinates hidden (random digits shown); the Black Egg fired |
+| 0x1A74 | 2 | `gs.hidecoords`, `gs.egg_fired` | galaxy coordinates hidden (random digits shown); the Black Egg fired |
 | 0x1A76 | 394 | – | never used (zero) |
 
 ### 13.2 A crew record (`CR_SIZE` 22)
@@ -632,7 +634,7 @@ written before the reconstruction. The source code now settles several of their 
 
 * **VESSELS.DAT race byte**: it is 1-based (`RACE_*`), so records 0–2 belong to the Spemin, not the Thrynn. The PC data agrees
   ("Spemin Transport, 800 t"). All fields are now named (§5).
-* **Save 0xCF4** is `enddate`, the day the Crystal Planet was destroyed, not "the day of the last encounter re-roll".
+* **Save 0xCF4** is `gs.enddate`, the day the Crystal Planet was destroyed, not "the day of the last encounter re-roll".
 * **Save 0x1612** is the Ship's Log notepad (38 characters + NUL per line), not the message-window scrollback.
 * **Save fields the older notes left unknown**: 0x002/0x003 walker position; 0x00E cargo pods (not "an equipment class");
   0x29D terrain vehicle lost; 0x2A0/0x2A1 Operations message counters; 0x55B the analysed-artifact bits; 0x568 shield energy (not

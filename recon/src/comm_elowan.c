@@ -21,7 +21,7 @@ WORD comm_elowan_fuel_answer();
 
 WORD comm_elowan_msg_elan_destroyed()
 {
-	if (egg_fired) {
+	if (gs.egg_fired) {
 		comm_alien_break_off(elowan_msg_elan);
 		comm_alien->cr_attitude = 100;
 	}

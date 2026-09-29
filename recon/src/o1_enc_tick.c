@@ -40,8 +40,8 @@ WORD enc_tick()
 		return 0;
 	comm_react_if_aliens_alive();
 	if (timrd() > t_regen) {
-		if (shield_energy < SHIELD_ENERGY(gs_shield))
-			game_state_set_word(GS_SHIELDEN, shield_energy + 20);
+		if (gs.shield_energy < SHIELD_ENERGY(gs.shield))
+			game_state_set_word(GS_SHIELDEN, gs.shield_energy + 20);
 		t_regen = timrd() + 20 * COMBAT_TICK;
 	}
 	if (timrd() > t_laser) {
@@ -65,8 +65,8 @@ VOID game_return_to_starport()
 	tw_noop();
 	Tfree(TG_MAP);
 	Tfree(TG_SCREEN);
-	gal_x = HOME_X;
-	gal_y = HOME_Y;
-	planet_orbit = HOME_ORBIT;
-	gs_sub = BM_STARPORT;
+	gs.gal_x = HOME_X;
+	gs.gal_y = HOME_Y;
+	gs.planet_orbit = HOME_ORBIT;
+	gs.sub = BM_STARPORT;
 }

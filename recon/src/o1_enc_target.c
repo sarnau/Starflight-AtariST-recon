@@ -108,7 +108,7 @@ BYTE slot;
 	dy = arena[slot].ar_y - arena[0].ar_y;
 	if (dx == 0 && dy == 0)
 		return -1;
-	switch (heading) {		/* one below the real headings: the original's slip (bugs.md) */
+	switch (gs.heading) {		/* one below the real headings: the original's slip (bugs.md) */
 	case HEAD_NE - 1:
 		if (dx >= 0 && dy <= 0)
 			return -1;

@@ -229,7 +229,6 @@ extern WORD heal_target;		/* D:5216 */
 extern BYTE (*notepad)[LOG_LINE];	/* D:A0C6 */
 #define PAD_ROWS	6		/* notepad lines shown on the screen (padrow 0 .. PAD_ROWS - 1) */
 extern WORD repair_target;		/* D:5214 */
-extern BYTE sens_off;		/* D:BC31 */
 extern BYTE alien_present;	/* D:9310 */
 extern BYTE bridge_from_surface;		/* D:9311 */
 extern WORD panel_list_kind;	/* D:92F6 */
@@ -255,9 +254,6 @@ extern WORD shipx, shipy;	/* D:A126, D:A128 */
 extern BYTE shipdirty;		/* D:A12A */
 extern BYTE sysredraw;		/* D:A12B */
 extern WORD shipcx, shipcy;	/* D:A12C, D:A12E */
-extern WORD savex, savey;	/* D:AD26, D:AD28 */
-extern WORD oblit_pos1, oblit_pos2, oblit_pos3;	/* D:AD38, D:AD3A, D:AD3C */
-extern UBYTE oblit_orbit1, oblit_orbit2, oblit_orbit3;	/* D:AD3E, D:AD3F, D:AD40 */
 
 extern struct menu menu_comm;
 

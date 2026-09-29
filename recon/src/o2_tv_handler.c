@@ -115,7 +115,7 @@ BYTE land;
 				tvexit = GM_QUIT;
 				break;
 			case 0:
-				tvexit = gs_mode + GM_LOADED;
+				tvexit = gs.mode + GM_LOADED;
 				break;
 			case 1:
 				prev = TV_OPTIONS;

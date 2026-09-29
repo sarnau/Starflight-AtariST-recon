@@ -113,8 +113,8 @@ BYTE reduce, keep_dead;
 		mass = 50;
 	mass += (WORD) (UBYTE) sp->sp_intelligence / 10;
 	mass *= sp->sp_size;
-	mass *= hyper_dist_from_home(gal_y, gal_x) / 13 + 1;
-	if (gal_y == HOME_Y && gal_x == HOME_X)
+	mass *= hyper_dist_from_home(gs.gal_y, gs.gal_x) / 13 + 1;
+	if (gs.gal_y == HOME_Y && gs.gal_x == HOME_X)
 		mass /= 10;
 	if (reduce)
 		mass /= 8;

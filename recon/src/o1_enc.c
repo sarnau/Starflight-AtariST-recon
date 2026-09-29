@@ -91,8 +91,8 @@ VOID enc_end()
 	comm_finish();
 	enc_clear_combat_state();
 	bridgedirty_clear();
-	cap = SHIELD_ENERGY(gs_shield);
-	if (shield_energy < cap && !shield_off)
+	cap = SHIELD_ENERGY(gs.shield);
+	if (gs.shield_energy < cap && !gs.shield_off)
 		game_state_set_word(GS_SHIELDEN, cap);
 }
 
@@ -102,8 +102,8 @@ VOID enc_scatter_at_star()
 	struct encinst *p;
 	WORD idx, i, lim, cnt, sy, sx;
 
-	sx = gal_x;
-	sy = gal_y;
+	sx = gs.gal_x;
+	sy = gs.gal_y;
 	p = encinst + EI_SYSTEM;
 	cnt = EI_SYSTEM;
 	i = EI_SYSTEM;
@@ -166,7 +166,7 @@ WORD row;
 		orb = 3;
 		break;
 	}
-	return (planet_orbit == orb) ? 1 : 0;
+	return (gs.planet_orbit == orb) ? 1 : 0;
 }
 
 /*
@@ -186,10 +186,10 @@ BYTE enc_check_fixed()
 	BYTE found;
 
 	found = 0;
-	if (enc_get_race() == RACE_MECHAN && comm_mechan_pacified)
+	if (enc_get_race() == RACE_MECHAN && gs.mechan_pacified)
 		return 0;
-	sx = gal_x;
-	sy = gal_y;
+	sx = gs.gal_x;
+	sy = gs.gal_y;
 	p = encinst + EI_FIXED;
 	cnt = EI_FIXED;
 	i = EI_FIXED;
@@ -287,7 +287,7 @@ BYTE lure;
 				continue;
 			if (enc_move_delay)
 				continue;
-			if (enc_get_race() == RACE_POLICE && !police_alert)
+			if (enc_get_race() == RACE_POLICE && !gs.police_alert)
 				continue;
 			if (mode == ENC_MOVE_SYSTEM) {
 				if (p->ei_y != py)
@@ -333,7 +333,7 @@ BYTE lure;
 				u = x8 - (px << 3) + a - ta;
 				v = y8 - (py << 3) + b - tb;
 				if (abs(u) > 64 || abs(v) > 64) {
-					if (!police_alert)
+					if (!gs.police_alert)
 						continue;
 					if (enc_get_race() != RACE_POLICE)
 						continue;
@@ -602,12 +602,12 @@ VOID enc_begin()
 	bonk();
 	scrcopy();
 	setshow(0);
-	mainview_fill(in_nebula ? CLR_LTGREEN : CLR_BLACK);
+	mainview_fill(gs.in_nebula ? CLR_LTGREEN : CLR_BLACK);
 	scrflip();
 	setshow(-1);
 	bridgedirty_set();
-	enc_save_mode(gs_sub);
-	gs_sub = BM_ENCOUNTER;
+	enc_save_mode(gs.sub);
+	gs.sub = BM_ENCOUNTER;
 	enc_fleet_size(&min, &max);
 	nalien = enc_ship_count();
 	comm_alien_ships = nalien;

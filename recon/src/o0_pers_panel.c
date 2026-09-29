@@ -59,7 +59,7 @@ VOID pers_next_record(arg)
 WORD arg;
 {
 	if (pers_cur >= 0) {
-		if (pers_cur < 25 && gsdata[(pers_cur + 1) * CR_SIZE + GS_CREW])
+		if (pers_cur < 25 && GSB((pers_cur + 1) * CR_SIZE + GS_CREW))
 			pers_cur++;
 		else
 			pers_cur = 0;
@@ -74,7 +74,7 @@ WORD arg;
 		if (pers_cur > 0)
 			pers_cur--;
 		else
-			for (pers_cur = 24; !gsdata[pers_cur * CR_SIZE + GS_CREW]; pers_cur--)
+			for (pers_cur = 24; !GSB(pers_cur * CR_SIZE + GS_CREW); pers_cur--)
 				;
 		pers_show_record(-1);
 	}

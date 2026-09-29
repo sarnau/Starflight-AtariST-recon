@@ -8,7 +8,7 @@
  *
  *   O1:0F6A4  starclassget  the current star's class (1..7, also its colour)
  *   O1:0F6B0  sysload      find the star record, its class and the planet colours; a planet the Black Egg destroyed
- *                          (GS_OBLITERATED, oblit_pos1..3 / oblit_orbit1..3) is blanked
+ *                          (GS_OBLITERATED, gs.oblit_pos[0]..3 / gs.oblit_orbit[0]..3) is blanked
  *   O1:0F87C  sysenter   place the planets on random orbit positions and the ship by entry direction (1..8, SYS_AT_ORBIT
  *                          the orbit planet_orbit, SYS_AT_SAVED the saved position); "illegal dir in system init"
  *   O1:0FAE0  sysdraw      sysdraw(full, show): the whole view (star, orbits, planets, ship marker) or the ship only
@@ -52,12 +52,12 @@ VOID sysload()
 	struct star *star;
 	WORD sy, sx, e, n, key;
 
-	sy = gal_y;
-	sx = gal_x;
+	sy = gs.gal_y;
+	sx = gs.gal_x;
 	for (hyper_star_iter_first(&star, &planet, &e, &n); hyper_star_iter_valid(&star, &planet, &e, &n) && (star->st_y != sy || star->st_x != sx); hyper_star_iter_next(&star, &planet, &e, &n))
 		;
 	starclass = hyper_star_class(star);
-	if (in_nebula)
+	if (gs.in_nebula)
 		skycolor_var = CLR_LTGREEN;
 	else
 		skycolor_var = CLR_BLACK;
@@ -67,13 +67,13 @@ VOID sysload()
 	for (; hyper_star_iter_valid(&star, &planet, &e, &n) && star->st_y == sy && star->st_x == sx; hyper_star_next_planet(&star, &planet, &e, &n))
 		planets[n - 1] = sys_planet_color(planet);
 	key = (sy << 8) + sx;
-	if (key == oblit_pos1)
-		planets[oblit_orbit1 - 1] = 0;
-	if (key == oblit_pos2)
-		planets[oblit_orbit2 - 1] = 0;
-	if (key == oblit_pos3)
-		planets[oblit_orbit3 - 1] = 0;
-	sys_set_flare_date(FLARE_DAY(gal_x));
+	if (key == gs.oblit_pos[0])
+		planets[gs.oblit_orbit[0] - 1] = 0;
+	if (key == gs.oblit_pos[1])
+		planets[gs.oblit_orbit[1] - 1] = 0;
+	if (key == gs.oblit_pos[2])
+		planets[gs.oblit_orbit[2] - 1] = 0;
+	sys_set_flare_date(FLARE_DAY(gs.gal_x));
 }
 
 VOID sysenter(dir)
@@ -98,13 +98,13 @@ WORD dir;
 	enc_scatter_at_star();
 	switch (dir) {
 	case SYS_AT_ORBIT:
-		k = planet_orbit - 1;
+		k = gs.planet_orbit - 1;
 		shipx = orbx[k] * SYSMAP_UNIT + 20;
 		shipy = orby[k] * SYSMAP_UNIT + 40;
 		break;
 	case SYS_AT_SAVED:
-		shipx = savex;
-		shipy = savey;
+		shipx = gs.savex;
+		shipy = gs.savey;
 		break;
 	case HEAD_NW:
 		shipx = SYSMAP_UNIT;
@@ -199,7 +199,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_y, gal_x, shipy * 8 / SYSMAP_H, shipx * 8 / SYSMAP_W, ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gs.gal_y, gs.gal_x, shipy * 8 / SYSMAP_H, shipx * 8 / SYSMAP_W, ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);
@@ -231,7 +231,7 @@ BYTE full, show;
 				if (ax > -VIEW_HW && ax < VIEW_HW && ay > -VIEW_HH && ay < VIEW_HH)
 					gfx_fill_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
-		Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
+		Tdraw(AT(36), AT(40), TG_MAP, gs.heading + STARS_SHIP);
 		sysredraw = 0;
 		scrfull();
 	}
@@ -248,7 +248,7 @@ WORD dir;
 
 	sysredraw = -1;
 	shipdirty = -1;
-	heading = dir;
+	gs.heading = dir;
 	if (dir == HEAD_E || dir == HEAD_NE || dir == HEAD_SE)
 		shipx += SYSMAP_STEP_X;
 	if (dir == HEAD_W || dir == HEAD_NW || dir == HEAD_SW)

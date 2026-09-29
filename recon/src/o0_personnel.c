@@ -31,7 +31,7 @@ WORD personnel_screen()
 	screen_title("Personnel");
 	pers_tall = -1;
 	pers_draw_frame();
-	if (gsdata[GS_CREW])
+	if (GSB(GS_CREW))
 		pers_cur = 0;
 	else
 		pers_cur = -1;
@@ -47,7 +47,7 @@ WORD personnel_screen()
 		    DI_AREA, AT_MID(-36), AT_MID(24), 4, 32, DA_CALL, pers_prev_record, DA_KEY, K_LEFT, DA_KEY2, 'p',
 		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
-		if (gsdata[GS_CREW + 24 * CR_SIZE])
+		if (GSB(GS_CREW + 24 * CR_SIZE))
 			DLItem(PSI_ADD, DS_DISABLED);
 		DLItem(PSI_TRAIN, DS_DISABLED);
 		if (pers_cur < 0)
@@ -60,9 +60,9 @@ WORD personnel_screen()
 		choice = dlgrun(0L, NULL);
 		switch (choice) {
 		case PSI_ADD:
-			for (pers_cur = 0; gsdata[pers_cur * CR_SIZE + GS_CREW]; pers_cur++)
+			for (pers_cur = 0; GSB(pers_cur * CR_SIZE + GS_CREW); pers_cur++)
 				;
-			gsdata[pers_cur * CR_SIZE + GS_CREW + CR_RACE] = -1;
+			GSB(pers_cur * CR_SIZE + GS_CREW + CR_RACE) = -1;
 			pers_show_record(0);
 			off = pers_cur * CR_SIZE;
 			pers_clear_buttons();
@@ -86,7 +86,7 @@ WORD personnel_screen()
 				dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, 0);
 				if (dlgrun(0L, NULL)) {
 					choice = 4;	/* any value above PSI_EXIT: leave (not an item) */
-					gsdata[off + GS_CREW] = 0;
+					GSB(off + GS_CREW) = 0;
 				}
 			} else
 				pers_cur--;
@@ -126,7 +126,7 @@ WORD personnel_screen()
 			msgcolr(-2);
 			if (confirm_at(AT_FAR(-8), AT(8), "Delete this crew member?")) {
 				crew_delete_record(pers_cur);
-				if (!gsdata[pers_cur * CR_SIZE + GS_CREW])
+				if (!GSB(pers_cur * CR_SIZE + GS_CREW))
 					pers_cur--;
 				if (pers_cur < 0)
 					pers_draw_frame();

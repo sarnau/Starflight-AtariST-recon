@@ -93,7 +93,7 @@ BYTE n;
 
 WORD cargo_free_ship_hold()
 {
-	return gs_pods * POD_VOLUME + HOLD_VOLUME - cargo_inv[INV_HOLD][2];
+	return gs.pods * POD_VOLUME + HOLD_VOLUME - cargo_inv[INV_HOLD][2];
 }
 
 WORD cargo_free_tv()

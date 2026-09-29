@@ -195,11 +195,9 @@ extern WORD enc_cur_inst;		/* D:BE9E */
 extern WORD enc_cur_type;		/* D:BE9C */
 extern BYTE enc_move_delay;		/* D:5212 */
 extern BYTE enc_move_phase;		/* D:5213 */
-extern BYTE police_alert;		/* D:AD22 */
 extern struct encinst *encinst;		/* D:BE98 */
 extern struct enctype enctypes[];		/* D:BDCC */
 extern BYTE laser_deflect;
-extern BYTE shield_off;		/* D:BC2D */
 extern BYTE combat_flag_unused;
 extern WORD saved_mode;			/* D:9DEE */
 extern UBYTE *debrisbuf;		/* D:A132 */

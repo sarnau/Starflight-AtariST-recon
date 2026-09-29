@@ -86,7 +86,7 @@ WORD crew_assignment_screen()
 	if (pers_cur < 0)
 		pers_cur = 0;
 	pers_draw_frame();
-	if (gsdata[GS_CREW]) {
+	if (GSB(GS_CREW)) {
 		pers_show_record(0);
 		dlgnew();
 		dlgadd(DI_RADIOGRP, 6,

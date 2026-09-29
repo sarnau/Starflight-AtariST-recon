@@ -166,11 +166,11 @@ Hunks 1 and 2 form one segment of 0xD434 bytes, and every global is addressed th
 | D:0C6C–0C8D | init.a68's data: the trap wrappers' save slots, the loader arguments |
 | D:0C8E–914B | initialised data of every C file, in link order: tables, texts, and the `+S` string literals of the game code (section 12) |
 | D:914C–D42F | uninitialised variables ([globals.c](../recon/src/globals.c)), including `saveslot` D:914C, `curstate` D:915A, `ovbuf` D:9160 and the saved-game block |
-| D:A1CC–BDCB | **the saved-game block** `gsdata` (0x1C00 = 7,168 bytes, [gs.h](../recon/src/gs.h)): everything a save file holds |
+| D:A1CC–BDCB | **the saved-game block** `gs` (0x1C00 = 7,168 bytes, [gs.h](../recon/src/gs.h)): everything a save file holds |
 | D:D430–D433 | hunk 2 |
 
-The saved-game block is the whole persistent state. `gsdata[0]` is the main mode `gs_mode` and `gsdata[1]` the sub-mode
-`gs_sub`. It also holds the ship's equipment, the ship name, credits, 25 crew records, the bank ledger, the date, the
+The saved-game block is the whole persistent state. `gs[0]` is the main mode `gs.mode` and `gs[1]` the sub-mode
+`gs.sub`. It also holds the ship's equipment, the ship name, credits, 25 crew records, the bank ledger, the date, the
 artifact placements, the encounter instances, the race attitudes, the Ship's Log and much more (see the `GS_*` offsets
 in gs.h). Saving writes these 7,168 bytes to `game%d.dat` and loading reads them back
 ([save_state.c](../recon/src/save_state.c)). A new game (`new_game` in main.c) fills the block and copies `ARTIFAX.DAT`
@@ -317,7 +317,7 @@ do {
 
 | Mode | Value | Handler | Meaning |
 |---|---:|---|---|
-| `GM_OPTIONS` | 0 | `menu_options` (main.c) | the Options menu: RESUME, SAVE, LOAD, NEW, QUIT, SOUND ON; also the GAME OVER screen. Never stored in `gs_mode` |
+| `GM_OPTIONS` | 0 | `menu_options` (main.c) | the Options menu: RESUME, SAVE, LOAD, NEW, QUIT, SOUND ON; also the GAME OVER screen. Never stored in `gs.mode` |
 | `GM_STARPORT` | 1 | `starport_main_loop` (O0:1B7C, [o0_walk.c](../recon/src/o0_walk.c)) | the Starport |
 | `GM_BRIDGE` | 2 | `bridge_main` (C:B7C6, [bridge.c](../recon/src/bridge.c)) | the Bridge: all of space flight |
 | `GM_SURFACE` | 3 | `tv_handler` (O2:1AEE, [o2_tv_handler.c](../recon/src/o2_tv_handler.c)) | the planet surface after a landing (the planet is scanned first) |
@@ -358,7 +358,7 @@ idle callback sees the GAME OVER cause (`over_get()`) and triggers the Options i
 
 ## 8. The Bridge's modes
 
-Inside `GM_BRIDGE` the byte `gs_sub` (`gsdata[1]`, D:A1CD) holds the ship's situation (`BM_*`, [gs.h](../recon/src/gs.h)).
+Inside `GM_BRIDGE` the byte `gs.sub` (`gs[1]`, D:A1CD) holds the ship's situation (`BM_*`, [gs.h](../recon/src/gs.h)).
 The Starport reuses the same byte for its screen number (`SP_*`: 1 Personnel … 7 Docking Bay, 8 the concourse).
 
 | Mode | Value | Situation | Set by |
@@ -405,7 +405,7 @@ stateDiagram-v2
 ```
 
 The Bridge is one toolkit dialog (`bridge_main`): six crew-station buttons, the direction pad, Options, Cruise and the
-Ship's Log. It is run by `dlgrun(0, bridge_idle_cb)`. The idle callback is the Bridge's per-tick loop: when `gs_sub`
+Ship's Log. It is run by `dlgrun(0, bridge_idle_cb)`. The idle callback is the Bridge's per-tick loop: when `gs.sub`
 differs from `last_mode` it calls `bridge_switch_mode` (the `bridge_enter_*_mode` handlers). Otherwise it advances the
 game clock, moves the ship under cruise control or a held pad, refreshes the side panel, and calls
 `bridge_poll_mode(mode)`. That function does each mode's work: `systick` in a system, `rotstep` in orbit,
@@ -424,16 +424,16 @@ are in [space-flight.md](space-flight.md).
   delays).
 * **Game hours.** The Bridge sets `timers_init(5, 1, 720, 1000)` and the terrain vehicle `timers_init(720, 2, 720, 1000)`.
   A game hour therefore passes after 720 ticks (9.6 seconds) of real time, or earlier after 1,000 movement steps (each
-  ship or vehicle step counts an event). `clock_tick` increments `clock_hour`, burns fuel and repairs or heals
+  ship or vehicle step counts an event). `clock_tick` increments `gs.clock_hour`, burns fuel and repairs or heals
   (`ship_fuel_tick`), and after 24 hours advances the date by one day. The Bridge calls it only while `underway()`: the
   clock stands still while docked or while talking to an alien. The Options menu saves channel B's remaining time and
   restores it on return.
-* **The date** is `game_time` (`GS_GAMETIME`, a day count). `date_decode` turns it into year = 4620 + d / 300, month =
+* **The date** is `gs.game_time` (`GS_GAMETIME`, a day count). `date_decode` turns it into year = 4620 + d / 300, month =
   (d mod 300) / 30 + 1, day = d mod 30 + 1. That is **10 months of 30 days**, and day 0 is 01-01-4620. The Bridge prints
   it as `dd.hh-mm-yyyy` (day, hour, month, year), and the Starport and the surface as `dd-mm-yyyy`.
 * **Flares.** `clock_tick` also reports the day of the current star's flare (`sys_get_flare_date`; the Bridge and the
   system view set it to `800 - 4 * x` from the galaxy x position). A ship in a system on that day is incinerated (GAME OVER cause 1), unless the
-  Crystal Planet has been destroyed (`enddate`). See [space-flight.md](space-flight.md).
+  Crystal Planet has been destroyed (`gs.enddate`). See [space-flight.md](space-flight.md).
 
 ## 10. The idle loop
 

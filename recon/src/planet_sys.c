@@ -131,11 +131,11 @@ VOID sys_star_flare_kills_ship()
 	sys_flare_flash();
 	mainview_fill(CLR_BLACK);
 	panelfill(CLR_BLACK);
-	if (gs_sub == BM_SYSTEM || gs_sub == BM_ORBIT)
+	if (gs.sub == BM_SYSTEM || gs.sub == BM_ORBIT)
 		bridge_set_panel_kind(PANEL_FLARE);
-	tw_printf("Star System %d %d Flared on Stardate", gal_x, gal_y);
+	tw_printf("Star System %d %d Flared on Stardate", gs.gal_x, gs.gal_y);
 	date_decode(-1, &x, &y, &z);
-	tw_printf(" %02d.%02d-%02d-%04d.\n", z, clock_hour, y, x);
+	tw_printf(" %02d.%02d-%02d-%04d.\n", z, gs.clock_hour, y, x);
 	tw_printf("The ISS %s and Crew were incinerated.\n", game_state_ptr(GS_SHIPNAME));
 	tw_more();
 	over_set(OVER_FLARE);
@@ -194,12 +194,12 @@ VOID ship_fuel_tick()
 {
 	if (!isplanet()) {
 		if (underway()) {
-			if (shields_up) {
+			if (gs.shields_up) {
 				if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM))
 					ship_burn_fuel(1);
 				else {
 					tw_printf("You are Out of Fuel!  The Shields have Gone Down!!\n");
-					shields_up = 0;
+					gs.shields_up = 0;
 					bridge_nav_menu_shields_down();
 				}
 			}
@@ -285,7 +285,7 @@ VOID planet_print_gravity()
 	WORD g, frac;
 
 	tw_printf("GRAVITY: ");
-	if (gsdata[post_slot[POST_SCIENCE] + CREW_SCIENCE] > rand(200)) {
+	if (GSB(gs.post_slot[POST_SCIENCE] + CREW_SCIENCE) > rand(200)) {
 		if (curplanet->pl_mass > GRAV_SOFT) {
 			g = curplanet->pl_mass - GRAV_SOFT;
 			g = lib_isqrt_word(g);
@@ -337,9 +337,9 @@ VOID sys_locate_current_star()
 	struct star *star;
 	WORD y, x, orb;
 
-	y = gal_y;
-	x = gal_x;
-	orb = planet_orbit;
+	y = gs.gal_y;
+	x = gs.gal_x;
+	orb = gs.planet_orbit;
 	for (hyper_star_iter_first(&star, &planet, &cur_planet_num, &cur_planet_orbit);
 	    hyper_star_iter_valid(&star, &planet, &cur_planet_num, &cur_planet_orbit) && (star->st_y != y || star->st_x != x);
 	    hyper_star_iter_next(&star, &planet, &cur_planet_num, &cur_planet_orbit))
@@ -374,15 +374,15 @@ UBYTE skill, station;
 {
 	switch (skill) {			/* the skill of that post's officer */
 	case POST_SCIENCE:
-		return gsdata[POST_CREW_AT(station) + CREW_SCIENCE];
+		return GSB(POST_CREW_AT(station) + CREW_SCIENCE);
 	case POST_NAVIGATOR:
-		return gsdata[POST_CREW_AT(station) + CREW_NAVIGATION];
+		return GSB(POST_CREW_AT(station) + CREW_NAVIGATION);
 	case POST_ENGINEER:
-		return gsdata[POST_CREW_AT(station) + CREW_ENGINEERING];
+		return GSB(POST_CREW_AT(station) + CREW_ENGINEERING);
 	case POST_COMM:
-		return gsdata[POST_CREW_AT(station) + CREW_COMMUNICATION];
+		return GSB(POST_CREW_AT(station) + CREW_COMMUNICATION);
 	case POST_DOCTOR:
-		return gsdata[POST_CREW_AT(station) + CREW_MEDICINE];
+		return GSB(POST_CREW_AT(station) + CREW_MEDICINE);
 	default:
 		Error("Invalid skill in heal-ov.c");
 	}
@@ -401,7 +401,7 @@ BYTE *pstation;
 	found = 0;
 	*pstation = 0;
 	for (i = 0; i <= NPOSTS - 1; i++) {
-		if (gsdata[POST_CREW_AT(off) + CREW_VITALITY] > 0) {
+		if (GSB(POST_CREW_AT(off) + CREW_VITALITY) > 0) {
 			sk = crew_get_skill(skill, off);
 			if (sk >= best) {
 				found = -1;
@@ -428,7 +428,7 @@ BYTE post, from;
 {
 	crew_announce_replacement(post, from);
 	game_state_set_word(post + GS_POSTS, POST_CREW_AT(from));
-	if (gs_sub == BM_LANDED)
+	if (gs.sub == BM_LANDED)
 		crew_draw_vitality_panel();
 }
 
@@ -440,7 +440,7 @@ BYTE crew_fill_vacant_posts()
 	flag = 0;
 	off = 2;
 	for (skill = POST_SCIENCE; skill <= POST_DOCTOR; skill++) {	/* each post below the captain's, by its skill */
-		if (gsdata[POST_CREW_AT(off) + CREW_VITALITY] <= 0) {
+		if (GSB(POST_CREW_AT(off) + CREW_VITALITY) <= 0) {
 			if (crew_find_best(skill, &station))
 				crew_replace_officer(off, station);
 			else
@@ -448,7 +448,7 @@ BYTE crew_fill_vacant_posts()
 		}
 		off += 2;
 	}
-	if (gsdata[post_slot[POST_CAPTAIN] + CREW_VITALITY] <= 0 && !flag)
+	if (GSB(gs.post_slot[POST_CAPTAIN] + CREW_VITALITY) <= 0 && !flag)
 		crew_replace_officer(0, 2);
 	return flag;
 }

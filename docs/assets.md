@@ -138,7 +138,7 @@ sheet shows each tile in the palette of the screen that draws it (§1): 0..5 in 
 | 8 | `PORT_SHIP_MISSILES` | the missile launcher | the same, if the ship has missiles |
 | 9 | `PORT_SHIP_LASER` | the laser | the same, if it has a laser |
 | 10 | `PORT_SHIP_SHIELD` | the shield outline | the same, if it has a shield |
-| 11..26 | `PORT_SHIP_POD1` .. | the cargo pods, one tile each (up to 16) | the same, tile 10 + *n* for pods *n* = `gs_pods` .. 1 |
+| 11..26 | `PORT_SHIP_POD1` .. | the cargo pods, one tile each (up to 16) | the same, tile 10 + *n* for pods *n* = `gs.pods` .. 1 |
 | 27 | `PORT_OPS_PALETTE` | palette of the Operations page | `ops_screen` |
 | 28 | `PORT_LOGO` | the Interstel logo | `ops_screen`, under "Interstel" in letter tiles |
 | 29 | `PORT_CONCOURSE_PALETTE` | palette of the concourse | `starport_concourse` |
@@ -216,7 +216,7 @@ are the blues of the hyperspace stars and the alien ships.
 | Tile | Name | Picture | Drawn by |
 |---|---|---|---|
 | 0 | `STARS_PALETTE` | palette | §1 |
-| 1 | – | a large blue star, 48 × 35 | not drawn by any code (`STARS_SHIP` + heading starts at 2, since `heading` is 1..8, [gs.h](../recon/src/gs.h)) |
+| 1 | – | a large blue star, 48 × 35 | not drawn by any code (`STARS_SHIP` + heading starts at 2, since `gs.heading` is 1..8, [gs.h](../recon/src/gs.h)) |
 | 2..9 | `STARS_SHIP` | the player's ship, heading 1..8 | `hyper_local_view` ([o1_hyper_view.c](../recon/src/o1_hyper_view.c)), `systick` ([o1_sys.c](../recon/src/o1_sys.c)), `shipblink` ([o1_enc_draw.c](../recon/src/o1_enc_draw.c)) at zoom 1 |
 | 10..17 | `STARS_ALIEN` | an alien ship, frames 0..7 (its heading) | `alienspr` at zoom 1 |
 | 18 | `STARS_ALIEN` + 8 | debris: frame 8 is `AL_WRECK`, the frame of a destroyed ship ([enc.h](../recon/src/enc.h)) | the same |

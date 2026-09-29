@@ -77,7 +77,7 @@ class Sim(sfemu.Game):
         self.reseed()
         self.call('new_game', ('w', 1))
         self.call('encload')
-        self.gs = self.sym['gsdata']
+        self.gs = self.sym['gs']
         self.inst = self.r32(self.sym['encinst'])
         self.fresh = self.rd(self.inst, 318 * 4)
         gal = open(os.path.join(GAME, 'GALAXY.DAT'), 'rb').read()
@@ -113,7 +113,7 @@ class Sim(sfemu.Game):
         self.mu.mem_write(self.inst, self.fresh)
         self.w8(self.sym['enc_move_delay'], 0)
         self.w8(self.sym['enc_move_phase'], 0)
-        self.w8(self.sym['police_alert'], 0)
+        self.w8(self.sym['gs.police_alert'], 0)
         self.w16(self.sym['enc_cur_type'], -1)
         self.w16(self.sym['enc_cur_inst'], -1)
 
@@ -583,8 +583,8 @@ def systems(g, trials, seed):
         for k in range(trials):
             g.reset_encounters()
             g.reseed(k + x * 256 + y)
-            g.w8(g.sym['gal_x'], x)
-            g.w8(g.sym['gal_y'], y)
+            g.w8(g.sym['gs.gal_x'], x)
+            g.w8(g.sym['gs.gal_y'], y)
             g.call('enc_scatter_at_star')
             ta, tb = rnd.randrange(8), rnd.randrange(8)
             for h in range(1, 25):
@@ -603,7 +603,7 @@ def police(g, seed):
     for k in range(100):
         g.reset_encounters()
         g.reseed(seed + k)
-        g.w8(g.sym['police_alert'], 0xff)
+        g.w8(g.sym['gs.police_alert'], 0xff)
         for h in range(1, 100):
             r = g.move(125, 100, 4, 4)
             if r and g.types[r[1]]['race'] == 15:
@@ -615,8 +615,8 @@ def police(g, seed):
 # ==================================================================== trade
 def trade(g, out):
     names = [g.cstr(g.r32(g.sym['mineralname'] + 4 * i)) for i in range(23)]
-    g.w16(g.sym['game_time'], 0)
-    g.w16(g.sym['enddate'], 0x7fff)
+    g.w16(g.sym['gs.game_time'], 0)
+    g.w16(g.sym['gs.enddate'], 0x7fff)
     rows = []
     for item in range(1, 23):
         g.set_credits(10_000_000)
@@ -634,10 +634,10 @@ def trade(g, out):
     series = []
     for name, end, c in (('Crystal Planet intact', 0x7fff, S1), ('destroyed on day 100', 100, S2),
                          ('destroyed on day 30', 30, S3)):
-        g.w16(g.sym['enddate'], end)
+        g.w16(g.sym['gs.enddate'], end)
         ys = []
         for dday in days:
-            g.w16(g.sym['game_time'], dday)
+            g.w16(g.sym['gs.game_time'], dday)
             ys.append(g.call('mineral_price', ('w', MIN_ENDURIUM), ('w', 0)) & 0xffff)
         series.append((name, c, ys))
     line_chart(os.path.join(out, 'trade-endurium.png'),
@@ -645,15 +645,15 @@ def trade(g, out):
                'game day (0 = 01-01-4620)', 'MU per m³', ymin=0,
                notes=[(49, 'day 49: 20-02'), (134, 'day 134: 15-05')])
     # Endurium measured through trade_buy / trade_sell on three days
-    g.w16(g.sym['enddate'], 0x7fff)
+    g.w16(g.sym['gs.enddate'], 0x7fff)
     endu = []
     for dday in (0, 49, 134, 1000):
-        g.w16(g.sym['game_time'], dday)
+        g.w16(g.sym['gs.game_time'], dday)
         g.set_credits(10_000_000)
         g.call('cargo_select', ('w', 1))
         g.call('cargo_add', ('w', OBJ_MINERAL), ('w', MIN_ENDURIUM), ('w', 100))
         endu.append((dday, g.buy(OBJ_MINERAL, MIN_ENDURIUM, 100), g.sell(OBJ_MINERAL, MIN_ENDURIUM, 100)))
-    g.w16(g.sym['game_time'], 0)
+    g.w16(g.sym['gs.game_time'], 0)
     # an artifact: the Whining Orb, analysed and in the depot in a new game
     g.set_credits(10_000_000)
     art_b = g.buy(OBJ_ARTIFACT, 4, 0)
@@ -679,18 +679,18 @@ def trade(g, out):
     g.w8(obj + 7, 10)                                      # alive
     vals = []
     for (x, y) in g.stars:
-        g.w8(g.sym['gal_x'], x)
-        g.w8(g.sym['gal_y'], y)
+        g.w8(g.sym['gs.gal_x'], x)
+        g.w8(g.sym['gs.gal_y'], y)
         vals.append(((x, y), g.call('creature_specimen_mass', ('l', obj), ('w', 0), ('w', 0), ('w', 0)) & 0xffff))
     specimen_map(g, vals, os.path.join(out, 'trade-specimen.png'))
     fees = []
     for (x, y) in ((125, 100), (150, 100), (175, 100), (200, 100), (225, 100), (249, 100), (249, 219), (0, 0)):
         row = []
         for end, dday in ((0x7fff, 0), (0x7fff, 49), (0x7fff, 134)):
-            g.w16(g.sym['enddate'], end)
-            g.w16(g.sym['game_time'], dday)
-            g.w8(g.sym['gal_x'], x)
-            g.w8(g.sym['gal_y'], y)
+            g.w16(g.sym['gs.enddate'], end)
+            g.w16(g.sym['gs.game_time'], dday)
+            g.w8(g.sym['gs.gal_x'], x)
+            g.w8(g.sym['gs.gal_y'], y)
             g.set_credits(0)
             g.call('comm_distress_fee')
             row.append(-g.credits())

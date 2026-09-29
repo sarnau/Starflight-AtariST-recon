@@ -27,7 +27,7 @@
  */
 VOID save_clear_state()
 {
-	memset(gsdata, GS_SIZE, 0);
+	memset(&gs, GS_SIZE, 0);
 }
 
 VOID save_noop_hook()
@@ -37,7 +37,7 @@ VOID save_noop_hook()
 BYTE save_read_state_cb(fh)
 WORD fh;
 {
-	return Fread(fh, gsdata, GS_SIZE) == GS_SIZE ? 1 : 0;
+	return Fread(fh, &gs, GS_SIZE) == GS_SIZE ? 1 : 0;
 }
 
 VOID save_load_game(slot)
@@ -55,7 +55,7 @@ WORD slot;
 BYTE save_write_state_cb(fh)
 WORD fh;
 {
-	return Fwrite(fh, gsdata, GS_SIZE) == GS_SIZE ? 1 : 0;
+	return Fwrite(fh, &gs, GS_SIZE) == GS_SIZE ? 1 : 0;
 }
 
 VOID save_save_game(slot)
@@ -73,15 +73,15 @@ WORD slot;
 BYTE *game_state_ptr(off)
 WORD off;
 {
-	return (BYTE *) (gsdata + off);
+	return (BYTE *) &GSB(off);
 }
 
 VOID game_state_set_string(off, max, s)
 WORD off, max;
 BYTE *s;
 {
-	memmove_src2dest(s, gsdata + off, max);
-	gsdata[off + max - 1] = 0;
+	memmove_src2dest(s, &GSB(off), max);
+	GSB(off + max - 1) = 0;
 }
 
 LONG game_state_get_long(off)
@@ -110,7 +110,7 @@ WORD off, bit;
 		off += bit >> 3;
 		bit &= 7;
 	}
-	return gsdata[off] & (1 << bit);
+	return GSB(off) & (1 << bit);
 }
 
 VOID game_state_bit_set(off, bit)
@@ -120,7 +120,7 @@ WORD off, bit;
 		off += bit >> 3;
 		bit &= 7;
 	}
-	gsdata[off] |= 1 << bit;
+	GSB(off) |= 1 << bit;
 }
 
 VOID game_state_bit_clear(off, bit)
@@ -130,14 +130,14 @@ WORD off, bit;
 		off += bit >> 3;
 		bit &= 7;
 	}
-	gsdata[off] &= ~(1 << bit);
+	GSB(off) &= ~(1 << bit);
 }
 
 VOID game_state_byte_add(off, delta)
 WORD off, delta;
 {
-	delta += gsdata[off] & 0xff;
-	gsdata[off] = min(0xff, max(0, delta));
+	delta += GSB(off) & 0xff;
+	GSB(off) = min(0xff, max(0, delta));
 }
 
 /*
@@ -145,16 +145,16 @@ WORD off, delta;
  *
  * Original: STARFLT.AGO hunk 0, C:0x6E7C..0x705A (478 bytes, three functions).  Starflight game code.
  *
- *   C:06E7C  crew_delete_record  crew_delete_record(idx): the roster is 25 records of 22 bytes at gamestate+0x22; shift the
+ *   C:06E7C  crew_delete_record  crew_delete_record(idx): the roster is gs.crew, NCREW records of CR_SIZE bytes; shift the
  *                                rest down, clear the last one, and fix the six station words at 0x248..0x252 (-1 for the
  *                                deleted record, minus 22 for later ones)
- *   C:06F32  bank_apply_interest 12% per 300-day year on the credits (long at 0x1e) for the days since the word at 0x562;
+ *   C:06F32  bank_apply_interest 12% per 300-day year on gs.credits for the days since gs.bank_date;
  *                                logged as transaction TRT_INTEREST
  *   C:06FC8  bank_log_transaction bank_log_transaction(type, amount): 8-byte records {byte type, word date, long amount} at
- *                                gamestate+0x254, count at 0x29c (max 9: then the log scrolls)
+ *                                gs.trans, the count gs.ntrans (max NTRANS: then the log scrolls)
  *
- * bank_apply_interest -> bank_log_transaction is a `bsr.b': one source file.  stardate is the word at gamestate+0x29e,
- * bank_date the word at 0x562 (last interest date), bank_count the byte at 0x29c.
+ * bank_apply_interest -> bank_log_transaction is a `bsr.b': one source file.  stardate is gs.game_time,
+ * bank_date the word at 0x562 (last interest date), gs.ntrans the byte at 0x29c.
  */
 
 
@@ -164,8 +164,8 @@ WORD idx;
 	WORD i, off;
 
 	off = idx * 22;
-	memmove_src2dest(gsdata + (GS_CREW + CR_SIZE) + off, gsdata + GS_CREW + off, (NCREW - idx - 1) * CR_SIZE);
-	memset(gsdata + (GS_CREW + (NCREW - 1) * CR_SIZE), CR_SIZE, 0);
+	memmove_src2dest(gs.crew[1] + off, gs.crew[0] + off, (NCREW - idx - 1) * CR_SIZE);
+	memset(gs.crew[NCREW - 1], CR_SIZE, 0);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2) {
 		if (GSW(i) == off)
 			game_state_set_word(i, -1);
@@ -178,14 +178,14 @@ VOID bank_apply_interest()
 {
 	LONG amount;
 
-	if (game_time > bank_date) {
+	if (gs.game_time > gs.bank_date) {
 		amount = game_state_get_long(GS_CREDITS) * 12;	/* 12 % a year */
 		amount /= 100;
-		amount *= (LONG) (game_time - bank_date);
+		amount *= (LONG) (gs.game_time - gs.bank_date);
 		amount /= YEAR_DAYS;
 		if (amount > 0) {
 			bank_log_transaction(TRT_INTEREST, amount);
-			game_state_set_word(GS_BANKDATE, game_time);
+			game_state_set_word(GS_BANKDATE, gs.game_time);
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + amount);
 		}
 	}
@@ -201,12 +201,12 @@ LONG amount;
 		return;
 	if (type != TRT_INTEREST)
 		bank_apply_interest();
-	if (bank_count >= 9)
-		memmove_src2dest(gsdata + (GS_TRANS + TR_SIZE), gsdata + GS_TRANS, (NTRANS - 1) * TR_SIZE);
+	if (gs.ntrans >= 9)
+		memmove_src2dest(gs.trans[1], gs.trans[0], (NTRANS - 1) * TR_SIZE);
 	else
 		game_state_byte_add(GS_NTRANS, 1);
-	off = (bank_count - 1) << 3;
-	gsdata[off + GS_TRANS] = type;
-	game_state_set_word(off + (GS_TRANS + TR_DATE), game_time);
+	off = (gs.ntrans - 1) << 3;
+	GSB(off + GS_TRANS) = type;
+	game_state_set_word(off + (GS_TRANS + TR_DATE), gs.game_time);
 	game_state_set_long(off + (GS_TRANS + TR_AMOUNT), amount);
 }

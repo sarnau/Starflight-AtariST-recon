@@ -45,13 +45,13 @@ WORD colour;
 VOID hidecoords(v)
 BYTE v;
 {
-	hidecoordsf = v;
+	gs.hidecoords = v;
 }
 
 VOID galcoords()
 {
-	if (!hidecoordsf)
-		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", gal_x, gal_y);
+	if (!gs.hidecoords)
+		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", gs.gal_x, gs.gal_y);
 	else
 		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", rand(251), rand(221));	/* made-up coordinates */
 }
@@ -61,21 +61,21 @@ WORD shipmass()
 	WORD mass, n;
 
 	mass = 50;
-	if (gs_engine)
+	if (gs.engine)
 		mass += 50;
-	n = (armor + ARMOR_PER_CLASS - 1) / ARMOR_PER_CLASS;	/* the armor class, rounded up */
+	n = (gs.armor + ARMOR_PER_CLASS - 1) / ARMOR_PER_CLASS;	/* the armor class, rounded up */
 	mass += n * n * 9;
-	mass += (UBYTE) gs_pods * 10;
-	if (gs_missile)
+	mass += (UBYTE) gs.pods * 10;
+	if (gs.missile)
 		mass += 5;
-	if (gs_shield)
+	if (gs.shield)
 		mass += 5;
 	return mass;
 }
 
 WORD shipaccel()
 {
-	return (UBYTE) gs_engine * 500 / shipmass();
+	return (UBYTE) gs.engine * 500 / shipmass();
 }
 
 VOID setstate(s)

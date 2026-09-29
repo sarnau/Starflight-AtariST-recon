@@ -30,8 +30,8 @@ WORD comm_police_seize_assets()
 {
 	reply_yes = 0;
 	reply_no = 100;
-	eng_hp = 0;
-	engine_off = -1;
+	gs.eng_hp = 0;
+	gs.engine_off = -1;
 	comm_handler = comm_police_arrest_answer;
 	comm_script_ask(police_msg_assets);
 }
@@ -66,7 +66,7 @@ WORD comm_police_security_check()
 		attitude = 0;
 		comm_alien->cr_attitude = 0;
 		mood = MOOD_FRIENDLY;
-		police_alert = 0;
+		gs.police_alert = 0;
 	}
 }
 

@@ -2,7 +2,7 @@
  * o2_ai_act.c - creature behaviour: attacking the crew, reactions to shots, aggressive AI, mode selection, one AI update.
  *
  * Original: O02.OVL (hunk 5) code offsets 0x9C96..0xA2EC (1622 bytes, 16 functions, six inline strings).
- * gsdata (D:A1CC) is the saved-game block; crew records are found through its word table (offset of a crew member's
+ * gs (D:A1CC) is the saved-game block; crew records are found through its word table (offset of a crew member's
  * record) and the vitality byte of a crew member is at record + 0x36.
  *
  *   O2:09C96  creature_attack_crew        rounds of attacks on a random crew member: hit -> vitality down, else "misses"
@@ -52,8 +52,8 @@ VOID creature_attack_crew()
 				attacked = -1;
 			}
 			dmg = (BYTE) crew_race_stat(crew, RSTAT_DURABILITY);
-			dmg = gsdata[GSW(crew) + CREW_VITALITY] - creature_attack_strength() / dmg;
-			gsdata[GSW(crew) + CREW_VITALITY] = max(0, min(dmg, VITALITY_FULL));
+			dmg = GSB(GSW(crew) + CREW_VITALITY) - creature_attack_strength() / dmg;
+			GSB(GSW(crew) + CREW_VITALITY) = max(0, min(dmg, VITALITY_FULL));
 			hurt = -1;
 		} else if (!missed) {
 			creature_msg_misses(cursp, game_state_ptr(GSW(crew) + CREW_NAME));

@@ -55,19 +55,19 @@ VOID pers_train_once()
 	WORD off, n, rate, cap, race;
 
 	off = pers_cur * CR_SIZE;
-	race = gsdata[off + CREW_RACE];
+	race = GSB(off + CREW_RACE);
 	rate = crew_race_stat(race, RSTAT_LEARN);
 	cap = pers_skill_cap(race, skilldone[0] - PTR_SKILL1);
 	off += skilldone[0] - PTR_SKILL1;
-	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
+	n = (cap - GSB(off + CREW_SCIENCE) + rate - 1) / rate;
 	if (n == 0)
 		skilldone[skilldone[0]] = 1;
 	if (game_state_get_long(GS_CREDITS) < TRAIN_COST)
 		n = 0;
 	n = n ? 1 : 0;
 	game_state_byte_add(off + CREW_SCIENCE, n * rate);
-	if (gsdata[off + CREW_SCIENCE] > cap)
-		gsdata[off + CREW_SCIENCE] = cap;
+	if (GSB(off + CREW_SCIENCE) > cap)
+		GSB(off + CREW_SCIENCE) = cap;
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * TRAIN_COST);
 	pers_show_record(0);
 	prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
@@ -79,18 +79,18 @@ VOID pers_train_fully()
 	WORD off, n, rate, cap, race;
 
 	off = pers_cur * CR_SIZE;
-	race = gsdata[off + CREW_RACE];
+	race = GSB(off + CREW_RACE);
 	rate = crew_race_stat(race, RSTAT_LEARN);
 	cap = pers_skill_cap(race, skilldone[0] - PTR_SKILL1);
 	off += skilldone[0] - PTR_SKILL1;
-	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
+	n = (cap - GSB(off + CREW_SCIENCE) + rate - 1) / rate;
 	if (n == 0)
 		skilldone[skilldone[0]] = 1;
 	if (game_state_get_long(GS_CREDITS) < 100L * TRAIN_COST)	/* fewer than 100 sessions affordable */
 		n = min((WORD) (game_state_get_long(GS_CREDITS) / TRAIN_COST), n);
 	game_state_byte_add(off + CREW_SCIENCE, n * rate);
-	if (gsdata[off + CREW_SCIENCE] > cap)
-		gsdata[off + CREW_SCIENCE] = cap;
+	if (GSB(off + CREW_SCIENCE) > cap)
+		GSB(off + CREW_SCIENCE) = cap;
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * TRAIN_COST);
 	pers_show_record(0);
 	prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
@@ -101,7 +101,7 @@ VOID pers_next_train(arg)
 WORD arg;
 {
 	if (pers_cur >= 0) {
-		if (pers_cur < 25 && gsdata[(pers_cur + 1) * CR_SIZE + GS_CREW])
+		if (pers_cur < 25 && GSB((pers_cur + 1) * CR_SIZE + GS_CREW))
 			pers_cur++;
 		else
 			pers_cur = 0;
@@ -117,7 +117,7 @@ WORD arg;
 		if (pers_cur > 0)
 			pers_cur--;
 		else
-			for (pers_cur = 24; !gsdata[pers_cur * CR_SIZE + GS_CREW]; pers_cur--)
+			for (pers_cur = 24; !GSB(pers_cur * CR_SIZE + GS_CREW); pers_cur--)
 				;
 		pers_show_record(-1);
 	}

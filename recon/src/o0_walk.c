@@ -204,7 +204,7 @@ WORD prev, entry;
 	if (prev == GM_BRIDGE || prev == GM_BRIDGE_EMBARK)
 		sub = SP_CONCOURSE;
 	else
-		sub = gs_sub;
+		sub = gs.sub;
 	last = SP_CONCOURSE;
 	while (sub > 0 && sub <= SP_CONCOURSE) {
 		last = sub;
@@ -238,7 +238,7 @@ WORD prev, entry;
 		}
 		prev = GM_STARPORT;
 	}
-	gs_sub = last;
+	gs.sub = last;
 	Tfree(TG_SCREEN);
 	return sub > 0 ? GM_BRIDGE : GM_OPTIONS;
 }

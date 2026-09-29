@@ -34,10 +34,10 @@ WORD item;
 
 	off = pers_cur * CR_SIZE;
 	race = item - PSR_HUMAN;
-	gsdata[off + GS_CREW + CR_RACE] = race;
-	gsdata[off + GS_CREW + CR_VITALITY] = VITALITY_FULL;
+	GSB(off + GS_CREW + CR_RACE) = race;
+	GSB(off + GS_CREW + CR_VITALITY) = VITALITY_FULL;
 	for (i = 0; i < NSKILLS; i++)
-		gsdata[off + i + GS_CREW + CR_SCIENCE] = crew_race_stat(race, i);
+		GSB(off + i + GS_CREW + CR_SCIENCE) = crew_race_stat(race, i);
 	pers_show_record(0);
 }
 
@@ -67,16 +67,16 @@ BYTE trainbtn;
 	y0 = pers_tall ? AT_MID(-36) : AT_MID(2);
 	prntat(y0, AT_MID(-32), INK(CLR_DKBLUE, CLR_GREY), "%2d", pers_cur + 1);
 	off = pers_cur * CR_SIZE;
-	race = gsdata[off + CREW_RACE];
+	race = GSB(off + CREW_RACE);
 	if (race >= NCRACE)
 		race = -1;
 	prntat(y0 + 6, AT_MID(-68), INK(CLR_DKBLUE, CLR_GREY), "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
-	prntat(y0 + 14, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_SCIENCE]);
-	prntat(y0 + 18, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_NAVIGATION]);
-	prntat(y0 + 22, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_ENGINEERING]);
-	prntat(y0 + 26, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_COMMUNICATION]);
-	prntat(y0 + 30, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_MEDICINE]);
-	prntat(y0 + 6, AT_MID(44), INK(CLR_DKBLUE, CLR_GREY), "%3d", gsdata[off + CREW_VITALITY]);
+	prntat(y0 + 14, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_SCIENCE));
+	prntat(y0 + 18, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_NAVIGATION));
+	prntat(y0 + 22, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_ENGINEERING));
+	prntat(y0 + 26, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_COMMUNICATION));
+	prntat(y0 + 30, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_MEDICINE));
+	prntat(y0 + 6, AT_MID(44), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_VITALITY));
 	prntat((pers_tall ? 10 : 14) + y0, AT_MID(40), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? crew_race_string(race, 0) : "       ");
 	prntat((pers_tall ? 14 : 22) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, RSTAT_DURABILITY));
 	prntat((pers_tall ? 18 : 30) + y0, AT_MID(60), INK(CLR_DKBLUE, CLR_GREY), race >= 0 ? "%2d" : "  ", crew_race_stat(race, RSTAT_LEARN));
@@ -94,7 +94,7 @@ BYTE trainbtn;
 		if (game_state_get_long(GS_CREDITS) >= 300) {
 			k = CREW_SCIENCE;
 			do {
-				if (gsdata[k + off] < pers_skill_cap(race, k - CREW_SCIENCE)) {
+				if (GSB(k + off) < pers_skill_cap(race, k - CREW_SCIENCE)) {
 					if (trainbtn && DLGet(PSI_TRAIN, DS_DISABLED)) {
 						DLItem(PSI_TRAIN, DC_DISABLED);
 						skilldone[0] = k - (CREW_SCIENCE - PTR_SKILL1);

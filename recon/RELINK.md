@@ -1428,6 +1428,28 @@ sequencer's slot loops). o1_land.c names `PATCH` (8 x 8 cells, `buf[PATCH * PATC
 points, `grid[NET_N * NET_N]`) and `NET_CELLS`. Checks: all 204 modules' assembly identical to the committed state, the
 relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The saved game is one struct (done).** The block at D:A1CC was `UBYTE gsdata[1]` followed by about 70 globals and filler
+arrays placed so their addresses fell inside it (`gs_sub`, `gal_x`, `post_slot[]`, `gs_ship_crew[568]` ...), and macros for
+the rest (`gs_mode` = `gsdata[0]`, `gs_ntrans`, `gs_msgnext`). It is `struct gamestate gs` now (gs.h; globals.c defines it,
+0x1C00 bytes), with 76 members at the old offsets (checked against the addresses with ghidra_sync's Aztec layout): the
+fields by name (`gs.sub`, `gs.gal_x`, `gs.post_slot[]`, `gs.oblit_pos[3]` ...), the records and bit arrays as arrays
+(`gs.crew[NCREW][CR_SIZE]`, `gs.trans[NTRANS][TR_SIZE]`, `gs.artifacts`, `gs.depot` / `gs.hold`, `gs.encounters`,
+`gs.attitude[]`, `gs.ships_log` ...). Two names that aliased one byte are one member: `bank_count` and `gs_ntrans` are
+`gs.ntrans`; `ally_flags1` / `ally_flags2` were the Thrynn's and the Elowan's attitude bytes and are
+`(UBYTE) gs.attitude[RACE_THRYNN]` / `[RACE_ELOWAN]` (the cast keeps the unsigned test). The `GS_*` offsets are
+`GS_OFF(member)` = `offsetof(struct gamestate, member)`; sf.h defines `offsetof` as `((WORD) (LONG) &((t *) 0)->m)`
+because Aztec folds the usual `(WORD) &((t *) 0)->m` to 0 (the `(LONG)` form folds to the right constant, also in static
+initialisers). `gsdata[k]` (143 uses) is `GSB(k)`, the byte view `((UBYTE *) &gs)[k]`; the pointer uses are `&gs`,
+`gs.artifacts`, `gs.crew[1]`, `gs.trans[0]` ... 590 uses of the old names in 53 files were renamed; comm_msg.c includes
+gs.h and race.h. The relink first failed: symmap.py read the object dump's `LRGINT` addends as printed, and Aztec's `obd`
+prints that 16-bit value byte-swapped (`_gs+3316` appeared as -3060), which placed references at wrong addresses and made
+prep.py invent `_gs_BAB4`; it swaps them now (the one earlier `LRGINT`, crt0's `__H1_org` + 0x7FFE, is only right with the
+swap too). sfemu.py adds a symbol `gs.<member>` for every member; planet_survey.py, planet_render.py and
+sim_encounters_trade.py use them (same results: the Crystal Planet's deposits, the Endurium prices). Docs follow (111 names).
+Checks: every module's assembly the same as the committed state with each old symbol read as `_gs` + its offset (a
+one-off comparison, since `--as` cannot express `_post_slot+2` = `_gs+586`); the relink IDENTICAL; `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

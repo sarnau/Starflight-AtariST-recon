@@ -73,11 +73,11 @@ WORD y, x, type, kind, qty;
 				}
 				if (type == OBJ_ARTIFACT && (p->ao_kind <= ART_BLACK_BOX || p->ao_kind >= ART_TV_DEBRIS)) {
 					artifact_table_rewind();
-					artifact_table_remove(gal_y, gal_x, planet_orbit, type, p->ao_kind);
+					artifact_table_remove(gs.gal_y, gs.gal_x, gs.planet_orbit, type, p->ao_kind);
 					if (kind == ART_BLACK_EGG)
 						artifact_set_egg_prompt(0);
 				} else if (type == OBJ_MESSAGE)
-					artifact_table_remove(gal_y, gal_x, planet_orbit, type, p->ao_kind);
+					artifact_table_remove(gs.gal_y, gs.gal_x, gs.planet_orbit, type, p->ao_kind);
 				creature_record_delete(box, p);
 				planet_redraw_cell_at(y, x);
 				return -1;
@@ -134,7 +134,7 @@ WORD box, y, x, type, kind, vol, value;
 	if (type == OBJ_ARTIFACT) {
 		if (kind <= ART_BLACK_BOX || kind == ART_TV_DEBRIS) {
 			artifact_table_rewind();
-			artifact_table_add(gal_y, gal_x, planet_orbit, box, p->ao_y, p->ao_x, type, kind + AR_DROPPED);
+			artifact_table_add(gs.gal_y, gs.gal_x, gs.planet_orbit, box, p->ao_y, p->ao_x, type, kind + AR_DROPPED);
 			if (kind == ART_BLACK_EGG && tv_crew_in_vehicle())
 				artifact_black_egg_arm(y, x);
 		}

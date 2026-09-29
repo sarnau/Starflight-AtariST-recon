@@ -75,9 +75,13 @@ def ref_of(header, cont, names=None):
         m = re.search(r'LCLSYM (\S+)', t)
         if m:
             base = ('L', m.group(1))
-        m = re.match(r'(?:SMLINT|MEDINT|LRGINT|HUGINT): (-?\d+)', t)
+        m = re.match(r'(SMLINT|MEDINT|LRGINT|HUGINT): (-?\d+)', t)
         if m:
-            add += int(m.group(1))
+            v = int(m.group(2))
+            if m.group(1) == 'LRGINT':                                  # obd prints the 16-bit value byte-swapped
+                v = ((v & 0xff) << 8) | ((v >> 8) & 0xff)
+                v -= 0x10000 if v & 0x8000 else 0
+            add += v
         m = re.match(r'SMLNEG: (-?\d+)', t)
         if m:
             add -= int(m.group(1))

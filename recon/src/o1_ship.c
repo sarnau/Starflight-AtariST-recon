@@ -51,7 +51,7 @@ BYTE ship_any_crew_injured()
 	WORD i;
 
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2) {
-		if (gsdata[GSW(i) + CREW_VITALITY] < VITALITY_FULL && gsdata[GSW(i) + CREW_VITALITY] > 0)
+		if (GSB(GSW(i) + CREW_VITALITY) < VITALITY_FULL && GSB(GSW(i) + CREW_VITALITY) > 0)
 			return -1;
 	}
 	return 0;
@@ -62,7 +62,7 @@ BYTE ship_any_component_damaged()
 	WORD i;
 
 	for (i = 0; i <= COMP_LASER; i++) {
-		if (gsdata[ship_component_eff_offset(i)] < 100 && gsdata[ship_component_eff_offset(i)] > 0)
+		if (GSB(ship_component_eff_offset(i)) < 100 && GSB(ship_component_eff_offset(i)) > 0)
 			return -1;
 	}
 	return 0;
@@ -131,58 +131,58 @@ WORD comp;
 	tw_printf("%s\n", ship_component_name(comp));
 	switch (comp) {
 	case COMP_HULL:
-		tw_printf("Armor Class: %d\n", gs_armor);
-		tw_printf("Armor Points: %d\n", armor);
+		tw_printf("Armor Class: %d\n", gs.armor_class);
+		tw_printf("Armor Points: %d\n", gs.armor);
 		break;
 	case COMP_ENGINE:
-		tw_printf("Class: %d\n", gs_engine);
-		if (engine_off)
+		tw_printf("Class: %d\n", gs.engine);
+		if (gs.engine_off)
 			res = 0;
-		if (eng_hp <= 0)
+		if (gs.eng_hp <= 0)
 			res = -1;
 		break;
 	case COMP_SENSOR:
-		if (sens_off)
+		if (gs.sens_off)
 			res = 0;
-		if (gs_sensor_cond <= 0)
+		if (gs.sensor_cond <= 0)
 			res = -1;
 		break;
 	case COMP_COMM:
-		if (comm_off)
+		if (gs.comm_off)
 			res = 0;
-		if (comm_hp <= 0)
+		if (gs.comm_hp <= 0)
 			res = -1;
 		break;
 	case COMP_SHIELD:
-		tw_printf("Class: %d\n", gs_shield);
-		if (shield_off)
+		tw_printf("Class: %d\n", gs.shield);
+		if (gs.shield_off)
 			res = 0;
-		if (gs_shield_cond <= 0)
+		if (gs.shield_cond <= 0)
 			res = -1;
-		if (gs_shield == 0)
+		if (gs.shield == 0)
 			res = -2;
 		break;
 	case COMP_MISSILE:
-		tw_printf("Class: %d\n", gs_missile);
-		if (miss_off)
+		tw_printf("Class: %d\n", gs.missile);
+		if (gs.miss_off)
 			res = 0;
-		if (gs_missile_cond <= 0)
+		if (gs.missile_cond <= 0)
 			res = -1;
-		if (gs_missile == 0)
+		if (gs.missile == 0)
 			res = -2;
 		break;
 	case COMP_LASER:
-		tw_printf("Class: %d\n", laser_class);
-		if (laser_off)
+		tw_printf("Class: %d\n", gs.laser_class);
+		if (gs.laser_off)
 			res = 0;
-		if (gs_laser_cond <= 0)
+		if (gs.laser_cond <= 0)
 			res = -1;
-		if (laser_class == 0)
+		if (gs.laser_class == 0)
 			res = -2;
 		break;
 	}
 	if (res != -2)
-		tw_printf("Efficiency: %3d%\n", gsdata[ship_component_eff_offset(comp)]);
+		tw_printf("Efficiency: %3d%\n", GSB(ship_component_eff_offset(comp)));
 	switch (res) {
 	case 1:
 		tw_printf("Current Functionality: Operative\n");
@@ -202,7 +202,7 @@ WORD who;
 	WORD health;
 
 	tw_clear();
-	health = gsdata[POST_CREW(who) + CREW_VITALITY];
+	health = GSB(POST_CREW(who) + CREW_VITALITY);
 	tw_printf("%s ", game_state_ptr(POST_CREW(who) + CREW_NAME));
 	if (health < VITALITY_FULL && health > 0)
 		tw_printf("is injured, ");
@@ -266,10 +266,10 @@ VOID ship_repair_screen()
 		else
 			col = -2;
 		prntat(i * 4 + AT(8), AT_MID(36) - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
-		eff = gsdata[ship_component_eff_offset(i)];
+		eff = GSB(ship_component_eff_offset(i));
 		if (eff == 100)
 			col = 5;
-		else if (i == 0 || gsdata[comp_offflag[i]] == 0)
+		else if (i == 0 || GSB(comp_offflag[i]) == 0)
 			col = 4;
 		else
 			col = 2;
@@ -322,7 +322,7 @@ VOID ship_heal_select_next()
 
 WORD ship_engineer_skill()
 {
-	return gsdata[post_slot[POST_ENGINEER] + CREW_ENGINEERING];
+	return GSB(gs.post_slot[POST_ENGINEER] + CREW_ENGINEERING);
 }
 
 VOID ship_repair_begin()
@@ -340,7 +340,7 @@ VOID ship_repair_begin()
 	}
 	tw_clear();
 	comp = ui_get_list_sel();
-	eff = gsdata[ship_component_eff_offset(comp)];
+	eff = GSB(ship_component_eff_offset(comp));
 	if (eff >= 100) {
 		tw_printf("%s is not damaged\n", ship_component_name(comp));
 		return;
@@ -351,8 +351,8 @@ VOID ship_repair_begin()
 	}
 	if (eff < 100) {
 		repair_target = comp + 1;
-		item = gsdata[repair_target * 2 + GS_REPAIR];
-		need = gsdata[repair_target * 2 + (GS_REPAIR + 1)];
+		item = GSB(repair_target * 2 + GS_REPAIR);
+		need = GSB(repair_target * 2 + (GS_REPAIR + 1));
 		if (item) {
 			nm = mineral_name(item);
 			tw_clear();
@@ -378,9 +378,9 @@ BYTE ship_repair_use_material()
 
 	need = 0;
 	item = 0;
-	if (!rand(ship_engineer_skill() / 50) || gsdata[repair_target * 2 + GS_REPAIR]) {
-		item = gsdata[repair_target * 2 + GS_REPAIR];
-		need = gsdata[repair_target * 2 + (GS_REPAIR + 1)];
+	if (!rand(ship_engineer_skill() / 50) || GSB(repair_target * 2 + GS_REPAIR)) {
+		item = GSB(repair_target * 2 + GS_REPAIR);
+		need = GSB(repair_target * 2 + (GS_REPAIR + 1));
 		if (!item) {
 			item = repair_items[rand(5)];
 			need = rand(90) + 1;
@@ -389,22 +389,22 @@ BYTE ship_repair_use_material()
 		tw_clear();
 		if (cargo_hold_amount(OBJ_MINERAL, item) < need) {
 			tw_printf("Captain, we don't have enough %s to continue repairs.\n", nm);
-			gsdata[repair_target * 2 + GS_REPAIR] = item;
-			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
+			GSB(repair_target * 2 + GS_REPAIR) = item;
+			GSB(repair_target * 2 + (GS_REPAIR + 1)) = need;
 			repair_target = 0;
 			return 0;
 		}
 		if (!confirm("Captain, can I have %d.%d m^3 of %s for repairs?", need / 10, need % 10, mineral_name(item))) {
-			gsdata[repair_target * 2 + GS_REPAIR] = item;
-			gsdata[repair_target * 2 + (GS_REPAIR + 1)] = need;
+			GSB(repair_target * 2 + GS_REPAIR) = item;
+			GSB(repair_target * 2 + (GS_REPAIR + 1)) = need;
 			tw_printf("Repairs halted.\n");
 			repair_target = 0;
 			return 0;
 		}
 		cargo_find(OBJ_MINERAL, item);
 		cargo_remove_volume(need);
-		gsdata[repair_target * 2 + GS_REPAIR] = 0;
-		gsdata[repair_target * 2 + (GS_REPAIR + 1)] = 0;
+		GSB(repair_target * 2 + GS_REPAIR) = 0;
+		GSB(repair_target * 2 + (GS_REPAIR + 1)) = 0;
 	}
 	return -1;
 }
@@ -413,13 +413,13 @@ VOID ship_repair_tick()
 {
 	if (!repair_target || !ship_repair_use_material())
 		return;
-	gsdata[ship_component_eff_offset(repair_target - 1)] =
-	    max(1, ship_engineer_skill() / 25) + gsdata[ship_component_eff_offset(repair_target - 1)];
+	GSB(ship_component_eff_offset(repair_target - 1)) =
+	    max(1, ship_engineer_skill() / 25) + GSB(ship_component_eff_offset(repair_target - 1));
 	tw_printf("Repairing %s\n", ship_component_name(repair_target - 1));
-	if (gsdata[ship_component_eff_offset(repair_target - 1)] >= 100) {
-		gsdata[ship_component_eff_offset(repair_target - 1)] = 100;
+	if (GSB(ship_component_eff_offset(repair_target - 1)) >= 100) {
+		GSB(ship_component_eff_offset(repair_target - 1)) = 100;
 		if (comp_offflag[repair_target - 1])
-			gsdata[comp_offflag[repair_target - 1]] = 0;
+			GSB(comp_offflag[repair_target - 1]) = 0;
 		tw_printf("%s repaired\n", ship_component_name(repair_target - 1));
 		repair_target = 0;
 	}
@@ -459,7 +459,7 @@ VOID ship_heal_screen()
 	txtprnt("HEAL");
 	txtfgbg(CLR_BLACK, CLR_WHITE);
 	for (i = 0; i <= POST_DOCTOR; i++) {
-		if (gsdata[POST_CREW(i) + CREW_VITALITY]) {
+		if (GSB(POST_CREW(i) + CREW_VITALITY)) {
 			if (ui_get_list_sel() - 1 == i)
 				col = -1;
 			else
@@ -473,7 +473,7 @@ VOID ship_heal_screen()
 				buf[9] = 0;
 				prntat(i * 4 + AT(12), AT_MID(4), col, "%s:", buf);
 			}
-			eff = gsdata[POST_CREW(i) + CREW_VITALITY];
+			eff = GSB(POST_CREW(i) + CREW_VITALITY);
 			if (eff == 100)
 				col = 5;
 			else if (eff >= 50)
@@ -500,7 +500,7 @@ VOID ship_heal_begin()
 	}
 	tw_clear();
 	who = ui_get_list_sel() - 1;
-	health = gsdata[POST_CREW(who) + CREW_VITALITY];
+	health = GSB(POST_CREW(who) + CREW_VITALITY);
 	name = game_state_ptr(POST_CREW(who) + CREW_NAME);
 	if (health >= VITALITY_FULL) {
 		tw_printf("%s is not injured\n", name);
@@ -524,16 +524,16 @@ VOID ship_heal_tick()
 	WORD off, amt, i, j;
 	BYTE *name;
 
-	amt = gsdata[post_slot[POST_DOCTOR] + CREW_MEDICINE];
+	amt = GSB(gs.post_slot[POST_DOCTOR] + CREW_MEDICINE);
 	amt = (amt + 25) * 2 / 50;
 	if (heal_target) {
 		off = GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_VITALITY;
 		name = game_state_ptr(GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_NAME);
-		if (gsdata[off]) {
-			gsdata[off] = gsdata[off] + amt;
+		if (GSB(off)) {
+			GSB(off) = GSB(off) + amt;
 			tw_printf("Healing %s\n", name);
-			if (gsdata[off] >= VITALITY_FULL) {
-				gsdata[off] = VITALITY_FULL;
+			if (GSB(off) >= VITALITY_FULL) {
+				GSB(off) = VITALITY_FULL;
 				tw_printf("%s is healed\n", name);
 				heal_target = 0;
 			}
@@ -548,10 +548,10 @@ VOID ship_heal_tick()
 		if (j < i)
 			continue;
 		off = POST_CREW(i) + CREW_VITALITY;
-		if (gsdata[off] > 0 && gsdata[off] < VITALITY_FULL) {
-			gsdata[off] = gsdata[off] + amt;
-			if (gsdata[off] >= VITALITY_FULL) {
-				gsdata[off] = VITALITY_FULL;
+		if (GSB(off) > 0 && GSB(off) < VITALITY_FULL) {
+			GSB(off) = GSB(off) + amt;
+			if (GSB(off) >= VITALITY_FULL) {
+				GSB(off) = VITALITY_FULL;
 				name = game_state_ptr(POST_CREW(i) + CREW_NAME);
 				tw_printf("%s is healed\n", name);
 			}

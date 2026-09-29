@@ -62,6 +62,7 @@ The list is grouped by what a player would notice. Function names are the recons
 | The game-over screen ([main.c](../recon/src/main.c)) | Cause 8 has a text ("OUT OF FUEL", the same as cause 6), but nothing ever calls `over_set(8)`. |
 | A new game ([main.c](../recon/src/main.c) `new_game`) | Logs a "Game Purchase" of -200 MU in the bank ledger but sets the balance to 12,000 without deducting it. |
 | Operations ([o0_opseval.c](../recon/src/o0_opseval.c)) | The terrain-vehicle fine's text has a typo: "you ship is no longer equipped with a terrain vehicle". |
+| `bridge_load_alien_race` ([bridge.c](../recon/src/bridge.c)) | Loads `racetlb[race - 1]` when `race - 1 <= 20`, but the table has only 15 names. The test is loose, not wrong: the race is the low nibble of the encounter type, 1..15 in `ENCNTRS.DAT`, so the index never passes 14. |
 
 ## Data bugs fixed in a later PC version
 

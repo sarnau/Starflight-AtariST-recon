@@ -5,7 +5,7 @@
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x851C..0x88DE (962 bytes).
  *
- *   851C  comm_load_phrases  comm_load_phrases(id, ppool): find originator id in PHRSCTRL.DAT (group 7), build the record
+ *   851C  comm_load_phrases  comm_load_phrases(id, ppool): find originator id in PHRSCTRL.DAT (group GRP_PHRASES), build the record
  *                            (13 header bytes, strings, phrase lists and their entries) in the memory at *ppool; returns the
  *                            record or 0 ('Orig #%d not found!'); then loads the BTX text file of the originator
  *   88B2  comm_free_text     free that text
@@ -15,6 +15,7 @@
  * 14, else 1 byte).
  */
 #include "comm.h"
+#include "gfx.h"
 #include "race.h"
 #include "sys.h"
 #include "txt.h"
@@ -72,8 +73,8 @@ BYTE **ppool;
 	BYTE *q, *p;
 
 	cur = -1;
-	grpload(0x42, "PHRSCTRL.DAT", 7);
-	p = group_get_ptr(7);
+	grpload('B', "PHRSCTRL.DAT", GRP_PHRASES);
+	p = group_get_ptr(GRP_PHRASES);
 	if (!p)
 		Error("FCBase==0 in loadcomm");
 	memmove_src2dest(p, buf, 0x100);
@@ -155,9 +156,9 @@ BYTE **ppool;
 			}
 		}
 	}
-	grpfree(7);
+	grpfree(GRP_PHRASES);
 	if (hdr.nlists) {
-		btx_load('B', comm_names[id - 1], (id == COMM_OFFICER ? 0 : 1) + 8);
+		btx_load('B', comm_names[id - 1], (id == COMM_OFFICER ? 0 : 1) + GRP_TEXT);
 		if (id != COMM_OFFICER)
 			comm_text = comm_names[id - 1];
 	}
@@ -167,7 +168,7 @@ BYTE **ppool;
 VOID comm_free_text(id)
 UBYTE id;
 {
-	btx_release((id == COMM_OFFICER ? 0 : 1) + 8);
+	btx_release((id == COMM_OFFICER ? 0 : 1) + GRP_TEXT);
 	if (id != COMM_OFFICER)
 		comm_text = 0;
 }

@@ -3,7 +3,7 @@
  * Inline strings (the two Error messages).  struct acreobj: planet.h; struct species: creature.h.
  *
  * Original: O02.OVL, O2:0x3A94..0x41D0 (1852 bytes, one function).  The map is drawn with Tdraw(y, x, 2, icon) (tile set 2 = the
- * icon tiles) or, for mode > 1, as boxes with fillrec.  The screen position of a cell (cy, cx) is
+ * icon tiles) or, for mode VM_FAR, as boxes with fillrec.  The screen position of a cell (cy, cx) is
  *     y = (cy - y0 + 1) * dy + sy0        x = (cx - x0) * dx + sx0
  *
  *   O2:3A94  planet_draw_objects   ENTRY: planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode): draw the TV marker (icon
@@ -85,7 +85,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 					hidden = -1;
 				else
 					hidden = 0;
-				if (mode <= 1) {
+				if (mode <= VM_MID) {
 					if (hidden)
 						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_DEAD);
 					else {
@@ -109,7 +109,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				}
 				break;
 			case OBJ_SPECIMEN:
-				if (mode <= 1)
+				if (mode <= VM_MID)
 					Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_SPECIMEN);
 				else {
 					scalexy(YPOS(cy), XPOS(cx), &ty, &tx);
@@ -117,7 +117,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				}
 				break;
 			case OBJ_MINERAL:
-				if (mode <= 1) {
+				if (mode <= VM_MID) {
 					if (p->ao_kind == MIN_ENDURIUM)
 						Tdraw(YPOS(cy), XPOS(cx), TG_MAP, OFS + IC_ENDURIUM);
 					else
@@ -144,7 +144,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 			case OBJ_ARTIFACT:
 			case 7:
 				icon = IC_ITEM;
-				if (mode <= 1)
+				if (mode <= VM_MID)
 					Tdraw(YPOS(p->ao_y), XPOS(p->ao_x), TG_MAP, OFS + icon);
 				else {
 					scalexy(YPOS(p->ao_y), XPOS(p->ao_x), &ty, &tx);

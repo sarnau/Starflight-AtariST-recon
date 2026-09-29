@@ -66,39 +66,39 @@ struct phrase *alt;
 	WORD n;
 
 	n = alt->ph_mood_or_text_id;
-	switch (comm_race_id) {
+	switch (comm_race_id) {		/* + the index of the race's first counter */
 	case COMM_ELOWAN:
 		n += 0;
 		break;
 	case COMM_GAZURTOI:
-		n += 0x47;
+		n += 71;
 		break;
 	case COMM_MECHAN:
-		n += 0x5c;
+		n += 92;
 		break;
 	case COMM_MYSTERIO:
-		n += 0x47;
+		n += 71;
 		break;
 	case COMM_NOMAD:
-		n += 0x1cf;
+		n += 463;
 		break;
 	case COMM_SPEMIN:
-		n += 0xae;
+		n += 174;
 		break;
 	case COMM_THRYNN:
-		n += 0x111;
+		n += 273;
 		break;
 	case COMM_VELOXI:
-		n += 0x16b;
+		n += 363;
 		break;
 	case COMM_MINSTREL:
-		n += 0x1cf;
+		n += 463;
 		break;
 	case COMM_OFFICER:
-		n += 0x1e0;
+		n += 480;
 		break;
 	case COMM_POLICE:
-		n += 0x47;
+		n += 71;
 		break;
 	}
 	n *= 2;
@@ -111,39 +111,39 @@ struct phrase *alt;
 	WORD n;
 
 	n = alt->ph_mood_or_text_id;
-	switch (comm_race_id) {
+	switch (comm_race_id) {		/* + the index of the race's first counter */
 	case COMM_ELOWAN:
 		n += 0;
 		break;
 	case COMM_GAZURTOI:
-		n += 0x47;
+		n += 71;
 		break;
 	case COMM_MECHAN:
-		n += 0x5c;
+		n += 92;
 		break;
 	case COMM_MYSTERIO:
-		n += 0x47;
+		n += 71;
 		break;
 	case COMM_NOMAD:
-		n += 0x1cf;
+		n += 463;
 		break;
 	case COMM_SPEMIN:
-		n += 0xae;
+		n += 174;
 		break;
 	case COMM_THRYNN:
-		n += 0x111;
+		n += 273;
 		break;
 	case COMM_VELOXI:
-		n += 0x16b;
+		n += 363;
 		break;
 	case COMM_MINSTREL:
-		n += 0x1cf;
+		n += 463;
 		break;
 	case COMM_OFFICER:
-		n += 0x1e0;
+		n += 480;
 		break;
 	case COMM_POLICE:
-		n += 0x47;
+		n += 71;
 		break;
 	}
 	n *= 2;

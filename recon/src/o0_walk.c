@@ -107,19 +107,19 @@ BYTE polygon_test(poly, y, x)
 BYTE *poly;
 WORD y, x;
 {
-	BYTE *p;
+	struct polypt *p;
 	WORD n, y1, x1, c;
 
-	p = poly + 2;
+	p = (struct polypt *) (poly + 2);
 	for (n = *(WORD *) poly; --n > 0; ) {
-		y1 = p[0];
-		x1 = p[1];
-		c = *(WORD *) (p + 2);
-		p += 4;
-		if (!edge_test(y1, x1, p[0], p[1], c, y, x))
+		y1 = p->pp_y;
+		x1 = p->pp_x;
+		c = p->pp_y_intercept;
+		p++;
+		if (!edge_test(y1, x1, p->pp_y, p->pp_x, c, y, x))
 			return 0;
 	}
-	return edge_test(p[0], p[1], poly[2], poly[3], *(WORD *) (p + 2), y, x);
+	return edge_test(p->pp_y, p->pp_x, poly[2], poly[3], p->pp_y_intercept, y, x);	/* the closing edge, back to the first vertex */
 }
 
 WORD building_at(y, x)

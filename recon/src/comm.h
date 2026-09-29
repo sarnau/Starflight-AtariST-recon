@@ -202,7 +202,7 @@ extern BYTE *comm_question_alt;
 extern BYTE comm_question_react[];
 extern BYTE comm_ship_name[];
 extern BYTE comm_response_react;
-extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group 9 */
+extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group GRP_ALIEN_TEXT */
 extern WORD comm_time;
 extern WORD comm_translate_skill;
 extern BYTE *commmem;

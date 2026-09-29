@@ -120,7 +120,8 @@
 #define PORT_LOGO	28		/* the Interstel logo */
 #define PORT_CONCOURSE_PALETTE 29
 #define PORT_CONCOURSE	30		/* the concourse */
-#define PORT_ASTRONAUT	31		/* the walker */
+#define PORT_ASTRONAUT	31		/* the walker: standing, then the eight headings HEAD_NE .. HEAD_N */
+#define PORT_ASTRONAUT_STEP 9		/* + this: the same nine, the second walking frame */
 #define PORT_LIGHT	49		/* the six lights of the concourse, lit (+0 Trade Depot, +1 Operations, +2 Personnel,
 				   +3 Crew Assignment, +4 Bank, +5 Ship Configuration; +0 / 2 / 4 blink together), */
 #define PORT_LIGHT_DIM	55		/* and dark */

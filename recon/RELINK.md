@@ -1192,6 +1192,17 @@ deposits, and `warpfx`'s pitch and length. `combat_player_fire`'s reasons are `F
 `unused`. The `pl_class` comment now describes the classes by their `CLASS_*` names. Checks: all 204 modules' assembly
 identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**Memory groups, phrase counters, the walker and the walk polygon (done).** The memory groups after the five tile
+libraries are named in gfx.h: `GRP_PHRASES` (7, PHRSCTRL.DAT), `GRP_TEXT` (8, the BTX text) and `GRP_ALIEN_TEXT` (9); they
+replace the numbers in o1_comm_phrases.c (which now includes gfx.h and loads from `'B'` instead of `0x42`),
+o1_comm_speak.c, cargo_ui.c and o0_opsmsg.c. `cm_usage` / `cm_use` add the races' counter bases in decimal. The
+concourse walker's tile is `PORT_ASTRONAUT` + heading, `+ PORT_ASTRONAUT_STEP` (9) for the second walking frame
+(tiles.h). `item != MIN_ENDURIUM` in the Trade Depot's sale (cargo_screen.c, which now includes items.h),
+`item >= ART_CRYSTAL_CONE` in `artifact_attr`, `mode <= VM_MID` in `planet_draw_objects`. `bridge_load_alien_race`'s
+`race <= 20` is always true (the race nibble is 1..15, `racetlb[]` has 15 names): a comment and a line in docs/bugs.md.
+`polygon_test` walks `struct polypt` instead of bytes (`*(WORD *) (p + 2)` is `p->pp_y_intercept`). Checks: all 204
+modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

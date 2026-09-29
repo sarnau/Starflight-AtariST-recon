@@ -2,7 +2,7 @@
  * o0_opsmsg.c - Operations building, part 1: the message bulletin board ("Messages" screen).
  *
  * Original: O00.OVL code hunk, O0:0x075A..0x0BFE (1188 bytes, seven functions; strings are in the data hunk: this module
- * is compiled with +s).  The messages are the records of the BTX group 8 ("optext"); a record that starts with a digit is
+ * is compiled with +s).  The messages are the records of the BTX group GRP_TEXT ("optext"); a record that starts with a digit is
  * a date header "DD-MM-YYYY", the text records that follow belong to it.
  *
  *   O0:075A  ops_set_item_disabled       disable / enable one dialog item                           (Ghidra: ops_set_item_disabled)
@@ -53,7 +53,7 @@ WORD n;
 
 	while (n > 0) {
 		n--;
-		btx_text(8, n, buf);
+		btx_text(GRP_TEXT, n, buf);
 		if (isdigit(buf[0]))
 			break;
 	}
@@ -75,8 +75,8 @@ WORD n;
 		tw_rule();
 	ops_curmsg = n;
 	more = -1;
-	while (n < btx_size(8)) {
-		btx_text(8, n, buf);
+	while (n < btx_size(GRP_TEXT)) {
+		btx_text(GRP_TEXT, n, buf);
 		if (n != ops_curmsg && isdigit(buf[0]))
 			break;
 		if (more) {
@@ -134,8 +134,8 @@ VOID ops_update_buttons()
 	ops_set_item_disabled(OMI_PREV, flag);
 	flag = (ops_curmsg < 0) ? 1 : 0;
 	ops_set_item_disabled(OMI_REPEAT, flag);
-	if (idx < btx_size(8)) {
-		btx_text(8, idx, buf);
+	if (idx < btx_size(GRP_TEXT)) {
+		btx_text(GRP_TEXT, idx, buf);
 		buf[2] = 0;
 		buf[5] = 0;
 		buf[10] = 0;
@@ -165,7 +165,7 @@ WORD ops_messages_screen()
 	prntat(AT(1), AT_MID(4), INK(CLR_BLACK, CLR_BLUE), "%02d-%02d-%04d", d, m, y);
 	palette_reset();
 	tw_init(AT(14), AT(4), 18, 38, 1, 0);
-	btx_load('A', "optext", 8);
+	btx_load('A', "optext", GRP_TEXT);
 	dlgnew();
 	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL,
 	    DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_EXIT, DS_CLOSE,
@@ -185,7 +185,7 @@ WORD ops_messages_screen()
 		ops_next_cb();
 	}
 	choice = dlgrun(0L, NULL);
-	btx_release(8);
+	btx_release(GRP_TEXT);
 	tw_noop();
 	msgclose();
 	return choice;

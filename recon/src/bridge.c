@@ -1334,7 +1334,7 @@ VOID bridge_load_alien_race()
 	if (race == RACE_UHLEK - 1 || race == RACE_ENTERPRIZE - 1 || race == RACE_STARPORT - 1 || race == RACE_DERELICT - 1) {
 		alien_race = -1;
 		gs_walk_y = -1;
-	} else if (race <= 20) {
+	} else if (race <= 20) {	/* always true: the race nibble is 1..15, racetlb[] has 15 names (bugs.md) */
 		gs_walk_y = race;
 		TLoad(race == RACE_MYSTERIO - 1 || race == RACE_POLICE - 1 ? 'A' : 'B', racetlb[race], TG_PICTURE);
 		scrcopy();

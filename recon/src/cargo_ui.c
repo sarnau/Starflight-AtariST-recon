@@ -885,13 +885,13 @@ VOID cargo_ui_read_item()
 	case OBJ_ARTIFACT:
 	case OBJ_MESSAGE:
 		if (comm_text) {
-			btx_release(9);
-			btx_release(8);
+			btx_release(GRP_ALIEN_TEXT);
+			btx_release(GRP_TEXT);
 		}
 		if (cargo_cur_type() == OBJ_ARTIFACT)
-			btx_load('B', "arttext", 8);
+			btx_load('B', "arttext", GRP_TEXT);
 		if (cargo_cur_type() == OBJ_MESSAGE)
-			btx_load('B', "msgtext", 8);
+			btx_load('B', "msgtext", GRP_TEXT);
 		if (!cargo_dlgmode) {
 			txtpos(cargo_top + 4, cargo_left);
 			txtprnt("                                    ");
@@ -902,10 +902,10 @@ VOID cargo_ui_read_item()
 			tw_btx(8, artifact_attr(cargo_cur_item(), 0));
 		if (cargo_cur_type() == OBJ_MESSAGE)
 			tw_btx(8, cargo_cur_item() - 1);
-		btx_release(8);
+		btx_release(GRP_TEXT);
 		if (comm_text) {
-			btx_load('B', comm_text, 9);
-			btx_load('B', "COMMOFF", 8);
+			btx_load('B', comm_text, GRP_ALIEN_TEXT);
+			btx_load('B', "COMMOFF", GRP_TEXT);
 		}
 		tw_printf("\nHit Any Key to Continue\n");
 		tw_noop();

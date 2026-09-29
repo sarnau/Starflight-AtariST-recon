@@ -272,7 +272,7 @@ WORD item, attr;
 		return 16;
 	if (item >= ART_ORDINARY)
 		return 0;
-	if (item >= 2)
+	if (item >= ART_CRYSTAL_CONE)
 		return item - 1;
 	return item;
 }

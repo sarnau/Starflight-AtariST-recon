@@ -131,9 +131,9 @@ BYTE docked;
 			else if (still > 35)
 				still = 0;
 		}
-		dir += 0x1f;
+		dir += PORT_ASTRONAUT;		/* the tile for the heading (0: standing) */
 		if (frame & 2)
-			dir += 9;
+			dir += PORT_ASTRONAUT_STEP;
 		wy += dwy;
 		wx += dwx;
 		prev_top = cur_top;

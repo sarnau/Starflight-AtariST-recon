@@ -22,6 +22,10 @@
 #define TG_MAP		2	/* the map symbols: STARS.TLB on the Bridge, ICONS.TLB on the surface */
 #define TG_LAUNCH	3	/* LAUNCH.TLB: launching and docking */
 #define TG_PICTURE	4	/* one large picture at a time: an alien race, a scanned object (SCAN, JUNK, a race), the medal */
+/* the memory groups of the other resources (grpload, group_get_ptr, grpfree; btx_load, btx_text, btx_release) */
+#define GRP_PHRASES	7	/* PHRSCTRL.DAT while a phrase record is built (comm_load_phrases) */
+#define GRP_TEXT	8	/* the BTX text: OPTEXT, ARTTEXT, MSGTEXT, the communications officer's COMMOFF */
+#define GRP_ALIEN_TEXT	9	/* the BTX text of the alien in a conversation (GRP_TEXT + 1) */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* drwaddr.c */

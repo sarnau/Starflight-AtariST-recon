@@ -30,6 +30,7 @@
 #include "tiles.h"
 #include "planet.h"
 #include "enc.h"
+#include "items.h"
 
 VOID artifact_set_egg_armed(v)
 BYTE v;
@@ -139,7 +140,7 @@ VOID trade_sell()
 		vol = cargo_prompt_volume(0, -1);
 		cargo_remove_volume(vol);
 		price = (LONG) vol * price / 10;
-		if (item != 6)
+		if (item != MIN_ENDURIUM)	/* only Endurium sells at the buying price */
 			price /= 2;
 	} else {
 		if (type == OBJ_ARTIFACT)

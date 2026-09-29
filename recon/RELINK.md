@@ -1402,6 +1402,15 @@ hand-written sign extensions (`& 0x80`, `-= 0x100`) are commented. o1_land.c nam
 `/ SIN_ONE`); the two `<< 9` stay shifts, commented. Checks: all 204 modules' assembly identical to the committed state,
 the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**Key codes, the ship parts' offsets, the last hex sizes (done).** keymatch.c tests `K_ESC` and `K_RETURN` / `'\n'` (were
+27, 13, 10); keyget.c's ASCII DEL is `K_DEL_CHAR` (txt.h). gs.h names the five parts `PART_ENGINE` .. `PART_LASER`, whose
+class / condition pairs start at `GS_ENGINE`: the repair cost loops `GS_ENGINE .. GS_ENGINE + 2 * PART_LASER` and skips
+`GS_ENGINE + 2 * PART_ARMOR` (were 4, 12, 8), the parts dialog reads `gsdata[part + part + GS_ENGINE]` /
+`GS_ENGINE_COND`, the buy / sell code writes `gsdata[part + GS_ENGINE]` / `GS_ENGINE_COND` and tests
+`2 * PART_ARMOR` / `2 * PART_SHIELD`, with comments on the dialog's own part numbers. Decimal: the arena clear's
+32000-byte chunks, the phrase file's 224-byte string area, `lib_isqrt_long`'s start 64000 above 128000. Checks: all 204
+modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

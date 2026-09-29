@@ -121,7 +121,7 @@ WORD keyget()
 			return (K_KP0);
 		}
 	}
-	if (ch == 127)
+	if (ch == K_DEL_CHAR)
 		return (K_DELETE);
 	return (ch);
 }

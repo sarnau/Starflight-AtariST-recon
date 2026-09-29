@@ -81,6 +81,7 @@ extern BYTE linebuf[];		/* D:917A 6 x 39 */
 #define K_LINEFEED	10
 #define K_RETURN	13
 #define K_ESC		27
+#define K_DEL_CHAR	127		/* the ASCII DEL the Delete key delivers; keyget turns it into K_DELETE */
 #define K_CTRL(c)	((c) & 0x1f)	/* Ctrl + a letter: K_CTRL('S') */
 
 #endif

@@ -109,6 +109,12 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GM_LOADED	7		/* a screen's result GM_LOADED + m: a game was loaded, go on in main mode m */
 #define GS_ENGINE	0x004		/* the class / condition byte pairs: engine, shield, armor, missile, laser (gs_engine ..) */
 #define GS_ENGINE_COND	0x005		/* the components' condition bytes (percent) */
+/* the five parts the ship configuration sells, in the order of those pairs: class GS_ENGINE + 2 * part, condition + 1 */
+#define PART_ENGINE	0
+#define PART_SHIELD	1
+#define PART_ARMOR	2
+#define PART_MISSILE	3
+#define PART_LASER	4
 #define GS_SHIELD_COND	0x007
 #define GS_HULL_COND	0x009
 #define GS_MISSILE_COND	0x00b

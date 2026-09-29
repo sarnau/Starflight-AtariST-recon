@@ -11,7 +11,7 @@
  *   88B2  comm_free_text     free that text
  *
  * File layout as read: byte n, then n x (byte id, long offset); at the offset: 16 header bytes (13 name/parameter bytes,
- * has-strings flag, number of lists, ...), 0xe0 bytes of 32 strings, then per list 6 bytes + count entries (4 bytes for kind
+ * has-strings flag, number of lists, ...), 224 bytes of 32 strings, then per list 6 bytes + count entries (4 bytes for kind
  * 14, else 1 byte).
  */
 #include "comm.h"
@@ -101,7 +101,7 @@ BYTE **ppool;
 	memmove_src2dest(&hdr, rec, sizeof(hdr.name));
 	p += sizeof(hdr);
 	if (hdr.hastr) {
-		memmove_src2dest(p, buf, 0xe0);
+		memmove_src2dest(p, buf, 224);	/* the 32 strings' area */
 		j = 0;
 		s = buf;
 		for (; j < 32; j++)

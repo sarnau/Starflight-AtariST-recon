@@ -235,8 +235,8 @@ LONG n;
 
 	if (n < 4)
 		return 1;
-	if (n > 0x1f400L)
-		x = 0xfa00;
+	if (n > 128000L)
+		x = 64000;
 	else
 		x = n >> 1;
 	y = x + 2;

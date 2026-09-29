@@ -43,29 +43,29 @@ WORD item;
 	else if (shipbuying)
 		price = (LONG) partprice[part - 2][cls - 1] * 100;
 	else {
-		cls = gsdata[part + part];
+		cls = gsdata[part + part];	/* the dialog's part n: 2 * n is its class byte */
 		price = (LONG) partprice[part - 2][cls - 1] * gsdata[part + part + 1] / 105 * 100;
 	}
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + (shipbuying ? -price : price));
 	if (part <= 1)
 		game_state_byte_add(GS_PODS, shipbuying ? 1 : -1);
 	else {
-		part += part - 4;
+		part += part - 4;		/* the dialog's parts 2..6 are PART_ENGINE..PART_LASER: now the offset from GS_ENGINE */
 		if (shipbuying) {
-			gsdata[part + 4] = cls;
-			if (part == 4)
+			gsdata[part + GS_ENGINE] = cls;
+			if (part == 2 * PART_ARMOR)
 				game_state_set_word(GS_ARMORPTS, cls * ARMOR_PER_CLASS);
-			else if (part == 2)
+			else if (part == 2 * PART_SHIELD)
 				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs_shield));
-			gsdata[part + 5] = 100;
+			gsdata[part + GS_ENGINE_COND] = 100;
 		} else {
-			gsdata[part + 4] = 0;
-			if (part == 4)
+			gsdata[part + GS_ENGINE] = 0;
+			if (part == 2 * PART_ARMOR)
 				game_state_set_word(GS_ARMORPTS, 0);
 			else {
-				if (part == 2)
+				if (part == 2 * PART_SHIELD)
 					game_state_set_word(GS_SHIELDEN, 0);
-				gsdata[part + 5] = 0;
+				gsdata[part + GS_ENGINE_COND] = 0;
 			}
 		}
 	}

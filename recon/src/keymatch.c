@@ -27,9 +27,9 @@ WORD k, c;
 	case DK_ANY:
 		return ((BYTE) -1);
 	case DK_ESC:
-		return (c == '`' || c == 27);
+		return (c == '`' || c == K_ESC);
 	case DK_RETURN:
-		return (c == 13 || c == 10);
+		return (c == K_RETURN || c == '\n');
 	}
 	return (tolower(k) == tolower(c));
 }

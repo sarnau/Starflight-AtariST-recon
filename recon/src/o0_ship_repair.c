@@ -22,9 +22,9 @@ LONG ship_repair_cost()
 	WORD k, cls;
 
 	total = 0;
-	for (k = 4; k <= 12; k += 2) {
-		if (k != 8 && (cls = gsdata[k]))
-			total += (LONG) partprice[(k - 4) >> 1][cls - 1] * (LONG) (100 - gsdata[k + 1]) * 105 / 100;
+	for (k = GS_ENGINE; k <= GS_ENGINE + 2 * PART_LASER; k += 2) {
+		if (k != GS_ENGINE + 2 * PART_ARMOR && (cls = gsdata[k]))	/* the armor is priced below */
+			total += (LONG) partprice[(k - GS_ENGINE) >> 1][cls - 1] * (LONG) (100 - gsdata[k + 1]) * 105 / 100;
 	}
 	total += (LONG) (100 - gs_hull_cond) * 250;
 	total += (LONG) (200 - gs_sensor_cond - comm_hp) * 100;

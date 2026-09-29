@@ -81,7 +81,7 @@ WORD item;
 		for (k = 0; k < 5; k++) {
 			if (shipbuying) {
 				price = partprice[part][k];
-				if (gsdata[part + part + 4] == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {
+				if (gsdata[part + part + GS_ENGINE] == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {
 					ok = -1;
 					DLItem(k + SPI_CLASS1, DC_DISABLED);
 					if (k == 0)
@@ -90,8 +90,8 @@ WORD item;
 					DLItem(k + SPI_CLASS1, DS_DISABLED);
 			} else {
 				DLItem(SPI_CLASSES, DS_DISABLED);
-				if (gsdata[part + part + 4] == k + 1) {
-					price = (LONG) partprice[part][k] * gsdata[part + part + 5] / 105;
+				if (gsdata[part + part + GS_ENGINE] == k + 1) {
+					price = (LONG) partprice[part][k] * gsdata[part + part + GS_ENGINE_COND] / 105;
 					ok = -1;
 				} else
 					price = 0;

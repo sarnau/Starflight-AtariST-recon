@@ -5,6 +5,13 @@
 #define SND_H
 #include "sf.h"
 
+/* the YM2149 sound chip: its registers, and the bit that makes Giaccess write one */
+#define YM_TONE		0		/* 0 / 1, 2 / 3, 4 / 5: fine and coarse tone period of channel A / B / C */
+#define YM_NOISE	6		/* the noise period */
+#define YM_MIXER	7		/* bits 0..2 tone off, 3..5 noise off, for A / B / C (0 = on) */
+#define YM_VOL		8		/* 8, 9, 10: volume of A, B, C */
+#define YM_WRITE	0x80
+
 /* functions (moved here from the declarations repeated in the C sources) */
 /* console.c */
 extern VOID conout();

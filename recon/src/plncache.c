@@ -100,7 +100,7 @@ WORD py, px, slot, seed;
  *   C:109CA  curmouse   mouse position -> planet coordinates (0..1151), plus keyboard offsets
  *   C:10AA2  coordmap   planet coordinates -> map cell position
  *   C:10ADA  curidle    true once every 0x24 ticks
- * The colour index of drawmap is the elevation macro (e - 0x6a) / 20 clamped to 0..7 expanded in place.
+ * The colour index of drawmap is the elevation macro (e - ELEV_BASE) / ELEV_STEP clamped to 0..7 expanded in place.
  */
 
 VOID frame_v();
@@ -114,7 +114,7 @@ VOID drawmap()
 	for (row = 0; row < MAP_H; row++) {
 		for (col = 0; col < MAP_W; col++) {
 			v = elevmap[row * 48L + col];
-			v = palrow[(v - 0x6a) / 20 <= 0 ? 0 : ((v - 0x6a) / 20 >= 7 ? 7 : (v - 0x6a) / 20)];
+			v = palrow[(v - ELEV_BASE) / ELEV_STEP <= 0 ? 0 : ((v - ELEV_BASE) / ELEV_STEP >= 7 ? 7 : (v - ELEV_BASE) / ELEV_STEP)];
 			fillrec(row + AT(4), col + AT_MID(10), row + AT(5), col + AT_MID(11), v);
 		}
 	}

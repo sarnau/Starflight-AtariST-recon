@@ -73,7 +73,7 @@ VOID tv_calc_terrain_cost()
 	if (e > ELEV_SEA)
 		terrain_cost = max(25, (e - ELEV_SEA) * 3 >> 1);
 	else
-		terrain_cost = 0xaa;
+		terrain_cost = 170;	/* water */
 }
 
 VOID tv_draw_efficiency(y, x)

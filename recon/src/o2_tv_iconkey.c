@@ -60,13 +60,13 @@ VOID tv_show_icon_key_screen()
 	kbwait();
 	screen_title("PLANET ANALYSIS");
 	scrflip();
-	tw_init(AT(14), AT(4), 0x13, 0x26, 1, 0);
+	tw_init(AT(14), AT(4), 19, 38, 1, 0);
 	planet_describe();
 	msgfront("Hit Any Key to Continue");
 	kbwait();
 	screen_title("LIFE SUMMARY");
 	scrflip();
-	tw_init(AT(14), AT(4), 0x13, 0x26, 1, 0);
+	tw_init(AT(14), AT(4), 19, 38, 1, 0);
 	setshow(-1);
 	list_life_at_latitude(planet_lat_zone());
 	msgfront("Hit Any Key to Continue");

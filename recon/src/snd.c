@@ -82,7 +82,7 @@ VOID sndreset()
 	set_keyclick(0);
 	snd_on = -1;
 	snd_mute_all();
-	snd_set_register(0xf8, 0x87);
+	snd_set_register(0xf8, YM_WRITE | YM_MIXER);	/* the three tones on, no noise */
 	vmode[3] = VOICE_NORMAL;
 	vmode[2] = VOICE_NORMAL;
 	vmode[1] = VOICE_NORMAL;
@@ -93,7 +93,7 @@ VOID sndreset()
 VOID snd_all_off()
 {
 	snd_mute_all();
-	snd_set_register(0xff, 0x87);
+	snd_set_register(0xff, YM_WRITE | YM_MIXER);	/* all off */
 	set_keyclick(-1);
 }
 
@@ -122,9 +122,9 @@ VOID snd_stub2()
 
 VOID snd_mute_all()
 {
-	snd_set_register(0, 0x88);
-	snd_set_register(0, 0x89);
-	snd_set_register(0, 0x8a);
+	snd_set_register(0, YM_WRITE | YM_VOL);
+	snd_set_register(0, YM_WRITE | YM_VOL + 1);
+	snd_set_register(0, YM_WRITE | YM_VOL + 2);
 }
 
 VOID sndfrq(chan, freq, vol)
@@ -140,14 +140,14 @@ BYTE vol;
 	else
 		vol = ((vol >> 4) & 7) + 6;
 	if (chan == 3) {
-		snd_set_register(0xf1, 0x87);
-		snd_set_register(freq, 0x86);
-		snd_set_register(vol, 0x88);
+		snd_set_register(0xf1, YM_WRITE | YM_MIXER);	/* tone B and C, noise A */
+		snd_set_register(freq, YM_WRITE | YM_NOISE);
+		snd_set_register(vol, YM_WRITE | YM_VOL);
 	} else {
-		snd_set_register(0xf8, 0x87);
-		snd_set_register(freq, 0x80 + chan * 2);
-		snd_set_register(freq >> 8, 0x81 + chan * 2);
-		snd_set_register(vol, 0x88 + chan);
+		snd_set_register(0xf8, YM_WRITE | YM_MIXER);	/* the three tones on, no noise */
+		snd_set_register(freq, (YM_WRITE | YM_TONE) + chan * 2);
+		snd_set_register(freq >> 8, (YM_WRITE | YM_TONE + 1) + chan * 2);
+		snd_set_register(vol, (YM_WRITE | YM_VOL) + chan);
 	}
 }
 

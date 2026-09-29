@@ -697,12 +697,12 @@ WORD fh;
 
 	i = 0;
 	do {
-		if (Fread(fh, vbuf, 0x16) != 0x16)
+		if (Fread(fh, vbuf, sizeof(struct vrec)) != sizeof(struct vrec))
 			return 0;
 	} while (enc_get_race() != vbuf->vr_race);
 	i++;
 	while (i <= 2) {
-		Fread(fh, vbuf + i, 0x16);
+		Fread(fh, vbuf + i, sizeof(struct vrec));
 		i++;
 	}
 	return -1;
@@ -716,7 +716,7 @@ VOID enc_load_vessel_types()
 	BYTE pick, i, count, flags[4];
 
 	count = 0;
-	vbuf = arena_alloc(0x42, "iapwr");
+	vbuf = arena_alloc(3 * sizeof(struct vrec), "iapwr");	/* the race's three vessel types */
 	fileproc('B', "vessels.dat", FA_READ, enc_read_vessel_records_cb);
 	for (i = 0; i < 3; i++)
 		recs[i] = 0;
@@ -797,7 +797,7 @@ WORD comm_get_mem_active()
 
 VOID comm_mem_init()
 {
-	commmem = arena_alloc(0x2ee0, "commmem");
+	commmem = arena_alloc(12000, "commmem");
 	commmem2 = commmem;
 	comm_set_mem_active(-1);
 }
@@ -917,7 +917,7 @@ VOID comm_finish()
 	if (enc_get_race() == RACE_GAZURTOI && mood == MOOD_ATTACK)
 		gsdata[enc_get_race() + GS_ATTITUDE] = 100;
 	comm_free_text(comm_race_id);
-	comm_free_text(0x10);
+	comm_free_text(COMM_OFFICER);
 	enc_set_alien_present(0);
 	comm_reset_state();
 	arena_reset(commmem2, "finicomm");

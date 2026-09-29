@@ -21,8 +21,8 @@
 #include "creature.h"
 #include "tv.h"
 
-BYTE marker1 = 0x16;
-BYTE marker2 = 0x1b;
+BYTE marker1 = IC_ITEM;
+BYTE marker2 = IC_ENDURIUM;
 
 
 VOID gfx_draw_object_icon(y, x, dy_, unused, mode, icon)

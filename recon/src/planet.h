@@ -64,6 +64,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 
 /* terrain heights (0..255) and the gravity (pl_mass, gravity x 100) */
 #define ELEV_SEA	125		/* above: land (below: water or ice) */
+#define ELEV_BASE	106		/* the terrain colours: level (e - ELEV_BASE) / ELEV_STEP, clamped to 0..7 */
+#define ELEV_STEP	20
 #define ELEV_HIGH	205		/* below it and above ELEV_SEA: the midlands */
 #define GRAV_CRUSH	799		/* above it the ship is crushed on landing */
 #define GRAV_SOFT	800		/* above 8.00 G the effective gravity grows with the square root */

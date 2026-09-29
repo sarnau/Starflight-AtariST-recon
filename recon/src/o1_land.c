@@ -613,12 +613,12 @@ WORD y, x;
 	galcoords();
 	yaw = 90;
 	pitch = 180;
-	dist = 0xdac;
+	dist = 3500;
 	yoff = 2;
 	netshow(yaw, pitch, dist, yoff, grid, lo, hi);
 	i = 0;
 	do {
-		dist -= 0xe6;
+		dist -= 230;
 		yoff += 4;
 		netdraw(yaw, pitch, dist, yoff, grid, lo, hi);
 		scrflip();
@@ -626,7 +626,7 @@ WORD y, x;
 	pitch++;
 	i = 0;
 	do {
-		dist -= 0xe6;
+		dist -= 230;
 		pitch -= 6;
 		yoff -= 3;
 		yaw -= 7;
@@ -638,7 +638,7 @@ WORD y, x;
 	} while (++i < 6);
 	i = 0;
 	do {
-		dist -= 0x5f;
+		dist -= 95;
 		yoff += i;
 		pitch -= 5;
 		yaw -= 5;
@@ -822,7 +822,7 @@ WORD y, x;
 	scrcopy();
 	setshow(0);
 	zoomout_steps(y, &dy, &dz, &n);
-	sz = 0x10;
+	sz = 16;
 	for (i = 0; i < n; i++) {
 		if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, sz / 16))
 			scrflip();
@@ -830,7 +830,7 @@ WORD y, x;
 			setshow(-1);
 			return;
 		}
-		sz = min(sz + dz, 0xf0);
+		sz = min(sz + dz, 240);
 		if (i > 2) {
 			x += ACRE_W;
 			if (x < 0)

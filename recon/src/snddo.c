@@ -28,9 +28,9 @@ VOID snd_playback()
 	register char *p;
 	char *tab;
 
-	vol_a = 0x800;		/* YM register 8 / 9 / 10: channel A / B / C volume, in the high byte */
-	vol_b = 0x900;
-	vol_c = 0xa00;
+	vol_a = YM_VOL << 8;	/* the volume registers of channel A / B / C, in the high byte */
+	vol_b = YM_VOL + 1 << 8;
+	vol_c = YM_VOL + 2 << 8;
 	n = snd_size - 1;
 	port = (char *) 0xfffa1fL;
 	p = snd_data;
@@ -45,7 +45,7 @@ WORD count;
 {
 	LONG unused[2];
 
-	Giaccess(255, 135);
+	Giaccess(0xff, YM_WRITE | YM_MIXER);	/* all off */
 	Xbtimer(0, 1, speed, -1L);
 	snd_data = data;
 	snd_size = size;

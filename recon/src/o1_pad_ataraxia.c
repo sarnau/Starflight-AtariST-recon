@@ -46,7 +46,7 @@ VOID ataraxia()
 	if (!isataraxia())
 		return;
 	tw_clear();
-	memset(notepad, 8, 0x20);
+	memset(notepad, 8, ' ');
 	scrcopy();
 	setshow(-1);
 	col = rand(15) + 1;

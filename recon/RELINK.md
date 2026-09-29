@@ -1373,6 +1373,17 @@ argument where `Cursconf` takes two. OSBIND.H's `(int)` casts (Getrez, Cconis, D
 are left out: fsdrive.c uses Dgetdrv's LONG result, and the cast made its `and.l` / `add.l` word operations. Checks: all
 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The sound chip's registers and the last hex counts (done).** snd.h names the YM2149 registers (`YM_TONE`, `YM_NOISE`,
+`YM_MIXER`, `YM_VOL`) and `YM_WRITE`, the bit that makes `Giaccess` write: snd.c's `snd_set_register(0xf8, 0x87)` is
+`(0xf8, YM_WRITE | YM_MIXER)` with the mixer masks commented, the tone and volume writes are `(YM_WRITE | YM_TONE) + chan * 2`
+... and snddo.c's volumes `YM_VOL << 8` ... . Names that existed: the vehicle's marker icons `IC_ITEM` / `IC_ENDURIUM`,
+`comm_free_text(COMM_OFFICER)`, the notepad filled with `' '`, `sizeof(planets)`, and `sizeof(struct vrec)` for the vessel
+records (`3 * sizeof(struct vrec)` the buffer). Decimal counts: o2_tv_handler.c's `timers_init(720, 2, 720, 1000)` (as
+bridge.c), `terrain_cost = 170` for water, the heal rounding `+ 25`, o1_land.c's zoom distances (3500, 230, 95) and globe
+sizes (16, 240), `tw_init(..., 19, 38, ...)`, the arenas (12000, 9240). The terrain colour levels are
+`(e - ELEV_BASE) / ELEV_STEP` (106, 20; planet.h). Checks: all 204 modules' assembly identical to the committed state, the
+relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -6,7 +6,7 @@
  *
  *   C:0F544  planet_generate     create the planet record of an orbit slot: type >= 0x12 copies a fixed
  *                                12-byte template (src), other types are made from the star position, slot and the random sequence
- *   C:0F648  elev_color          terrain colour of an elevation byte: palette[(e-0x6a)/20 clamped 0..7]
+ *   C:0F648  elev_color          terrain colour of an elevation byte: palette[(e - ELEV_BASE) / ELEV_STEP clamped 0..7]
  *   C:0F67E  elev_level          the level 0..7 alone
  *   C:0F6BE  level_color         palette[level]
  *   C:0F6D6  select_palette      palrow = the 8-byte palette row of the current planet class (0 -> 6)
@@ -53,7 +53,7 @@ UBYTE e;
 {
 	register WORD v;
 
-	v = e - 0x6a;
+	v = e - ELEV_BASE;
 	if (v < 0)
 		v = 0;
 	v /= 20;
@@ -68,7 +68,7 @@ UBYTE e;
 	WORD v;
 
 	v = e;
-	v -= 0x6a;
+	v -= ELEV_BASE;
 	if (v < 0)
 		v = 0;
 	if ((v /= 20) > 7)

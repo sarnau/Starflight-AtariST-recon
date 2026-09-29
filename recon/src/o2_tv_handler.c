@@ -40,7 +40,7 @@ BYTE land;
 {
 	WORD y, x;
 
-	timers_init(0x2d0, 2, 0x2d0, 0x3e8);
+	timers_init(720, 2, 720, 1000);
 	TLoad('B', "ship", TG_SCREEN);
 	TLoad('B', "icons", TG_MAP);
 	Tmouse(TG_ALWAYS, AL_BUSY);

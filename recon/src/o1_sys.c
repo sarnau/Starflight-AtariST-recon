@@ -61,7 +61,7 @@ VOID sysload()
 		skycolor_var = CLR_LTGREEN;
 	else
 		skycolor_var = CLR_BLACK;
-	memset(planets, 0x10, 0);
+	memset(planets, sizeof(planets), 0);
 	if (n < 1)
 		hyper_star_next_planet(&star, &planet, &e, &n);
 	for (; hyper_star_iter_valid(&star, &planet, &e, &n) && star->st_y == sy && star->st_x == sx; hyper_star_next_planet(&star, &planet, &e, &n))

@@ -525,7 +525,7 @@ VOID ship_heal_tick()
 	BYTE *name;
 
 	amt = gsdata[post_slot[POST_DOCTOR] + CREW_MEDICINE];
-	amt = (amt + 0x19) * 2 / 50;
+	amt = (amt + 25) * 2 / 50;
 	if (heal_target) {
 		off = GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_VITALITY;
 		name = game_state_ptr(GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_NAME);

@@ -56,16 +56,16 @@ WORD yesno_input(unused)
 LONG unused;
 {
 	WORD key;
-	BYTE f3, f4, out;
+	BYTE in_top, in_left, on_line;	/* the mouse on a 14-pixel checkerboard of 7-pixel squares: Yes and No alternate */
 	WORD y, x, rx, ry;
 	BYTE done;
 
 	setshow(-1);
 	abtwait();
 	done = 0;
-	out = -1;
-	f3 = -1;
-	f4 = -1;
+	on_line = -1;
+	in_top = -1;
+	in_left = -1;
 	for (;;) {
 		Tmouse(TG_ALWAYS, yesno ? AL_YES : AL_NO);
 		if (kbd_stat()) {
@@ -88,16 +88,16 @@ LONG unused;
 			rx = x % 14;
 			ry = y % 14;
 			if (rx == 0 || rx == 7)
-				out = -1;
+				on_line = -1;
 			else if (ry == 0 || ry == 7)
-				out = -1;
+				on_line = -1;
 			else {
-				f4 = rx < 7;
-				f3 = ry > 0 && ry < 7;
-				out = 0;
+				in_left = rx < 7;
+				in_top = ry > 0 && ry < 7;
+				on_line = 0;
 			}
-			if (!out) {
-				if ((f4 && f3) || (!f4 && !f3))
+			if (!on_line) {
+				if ((in_left && in_top) || (!in_left && !in_top))
 					yesno = -1;
 				else
 					yesno = 0;

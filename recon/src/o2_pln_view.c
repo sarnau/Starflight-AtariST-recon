@@ -55,10 +55,10 @@ VOID tv_flash_item_markers()
 	register WORD r0, c0, r1, c1;
 	register struct acreobj *o;
 	WORD cy, cx, co, ro;
-	WORD a0, a1, a2, a3;
-	WORD f1, f2, f3;
+	WORD box_tl, box_tr, box_bl, box_br;	/* the object boxes at the view's four corners */
+	WORD todo_tr, todo_bl, todo_br;		/* > 0: that corner's box is still to scan */
 	WORD cur, phase;
-	BYTE ia, ib, cnt;
+	BYTE icon_item, icon_endurium, cnt;
 
 	cnt = 0;
 	tv_get_pos(&tvr, &tvc);
@@ -72,27 +72,27 @@ VOID tv_flash_item_markers()
 		c0 += 1152;
 	else if (c1 >= 1152)
 		c1 -= 1152;
-	f3 = -1;
-	f2 = -1;
-	f1 = -1;
-	if ((BYTE) creature_box_from_xy(r0, c0, &a0)) {
-		if ((BYTE) creature_box_from_xy(r0, c1, &a1))
-			f1 = 1;
-		if ((BYTE) creature_box_from_xy(r1, c0, &a2))
-			f2 = 1;
-		if ((BYTE) creature_box_from_xy(r1, c1, &a3))
-			f3 = 1;
+	todo_br = -1;
+	todo_bl = -1;
+	todo_tr = -1;
+	if ((BYTE) creature_box_from_xy(r0, c0, &box_tl)) {
+		if ((BYTE) creature_box_from_xy(r0, c1, &box_tr))
+			todo_tr = 1;
+		if ((BYTE) creature_box_from_xy(r1, c0, &box_bl))
+			todo_bl = 1;
+		if ((BYTE) creature_box_from_xy(r1, c1, &box_br))
+			todo_br = 1;
 	} else
 		return;
 	scrcopy();
 	setshow(0);
-	ia = (BYTE) tv_next_marker_icon(-1);
-	ib = (BYTE) tv_next_marker_icon(0);
+	icon_item = (BYTE) tv_next_marker_icon(-1);
+	icon_endurium = (BYTE) tv_next_marker_icon(0);
 	tv_toggle_marker_color();
 	phase = tv_get_view_mode();
-	cur = a0;
-	while (f1 > 0 || f2 > 0 || f3 > 0) {
-		if (cur <= 0x120 && cur >= 0) {
+	cur = box_tl;
+	while (todo_tr > 0 || todo_bl > 0 || todo_br > 0) {
+		if (cur <= NBOXES && cur >= 0) {
 			creature_box_to_xy(cur, &ro, &co);
 			for (o = creature_box_first(cur); creature_box_more(o); o = creature_record_next(o)) {
 				cnt++;
@@ -110,7 +110,7 @@ VOID tv_flash_item_markers()
 						cx = o->ao_x + co;
 						if (!planet_cell_out_of_view(cy, cx)) {
 							if (tvr != cy || tvc != cx)
-								tv_draw_object_marker(ia, cy, cx);
+								tv_draw_object_marker(icon_item, cy, cx);
 						}
 					}
 				} else if (o->ao_type == OBJ_MINERAL) {
@@ -119,24 +119,24 @@ VOID tv_flash_item_markers()
 						cx = o->ao_x + co;
 						if (!planet_cell_out_of_view(cy, cx)) {
 							if (tvr != cy || tvc != cx)
-								tv_draw_object_marker(ib, cy, cx);
+								tv_draw_object_marker(icon_endurium, cy, cx);
 						}
 					}
 				}
 			}
 		}
-		if (cur == a1)
-			f1--;
-		if (cur == a2)
-			f2--;
-		if (cur == a3)
-			f3--;
-		if (f1 > 0)
-			cur = a1;
-		else if (f2 > 0)
-			cur = a2;
-		else if (f3 > 0)
-			cur = a3;
+		if (cur == box_tr)
+			todo_tr--;
+		if (cur == box_bl)
+			todo_bl--;
+		if (cur == box_br)
+			todo_br--;
+		if (todo_tr > 0)
+			cur = box_tr;
+		else if (todo_bl > 0)
+			cur = box_bl;
+		else if (todo_br > 0)
+			cur = box_br;
 	}
 	scrflip();
 	setshow(-1);

@@ -30,6 +30,7 @@ extern UBYTE gs_sub;			/* +0x001 D:A1CD sub-screen: the Bridge mode, or the Star
 #define SP_OPS		6		/* Operations */
 #define SP_DOCK		7		/* Docking Bay */
 #define SP_CONCOURSE	8		/* the concourse (every screen returns here) */
+#define SP_LAUNCH	10		/* a screen's result above the screens: leave the Starport and launch */
 extern BYTE gs_walk_y;			/* +0x002 D:A1CE Starport walker y, first coordinate (the Bridge stores the encounter race here) */
 extern BYTE gs_walk_x;			/* +0x003 D:A1CF Starport walker x */
 extern UBYTE gs_engine, eng_hp;		/* +0x004 D:A1D0 engine class (0 = none), +0x005 condition (percent) */
@@ -52,7 +53,7 @@ extern BYTE gs_sunstable;		/* +0xB75 D:AD41 the Crystal Planet destroyed, the su
 					   Starport") */
 extern BYTE shields_up;			/* +0xB55 D:AD21 */
 extern UBYTE clock_hour;		/* +0xB57 D:AD23 */
-extern UBYTE heading;			/* +0xB58 D:AD24 ship heading, HEAD_* */
+extern UBYTE heading;			/* +0xB58 D:AD24 ship heading, HEAD_* (gfx.h) */
 extern UBYTE planet_orbit;		/* +0xB59 D:AD25 orbit of the current planet (home 3) */
 extern BYTE in_nebula;			/* +0xB6A D:AD36 ship inside a nebula; cleared on launch */
 extern BYTE gs_dock;			/* +0xB6B D:AD37 */
@@ -104,16 +105,6 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define GS_SENSOR_COND	0x56a
 
 /* the ship's components as the REPAIR panel lists them (ship_component_name, o1_ship.c) */
-/* headings, clockwise from north-east (heading, sysenter's edge, the combat moves and frames) */
-#define HEAD_NE		1
-#define HEAD_E		2
-#define HEAD_SE		3
-#define HEAD_S		4
-#define HEAD_SW		5
-#define HEAD_W		6
-#define HEAD_NW		7
-#define HEAD_N		8
-
 #define COMP_HULL	0
 #define COMP_ENGINE	1
 #define COMP_SENSOR	2

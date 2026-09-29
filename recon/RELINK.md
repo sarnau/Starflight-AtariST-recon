@@ -1108,6 +1108,22 @@ Checks: all 204 modules' assembly identical to the committed state, the relink I
 Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**Placeholder locals and screen results (done).**
+- `enc_alien_ai_step`'s `b1`..`b8` are `has_missiles`, `has_laser`, `fire_when_hostile` (never set: its branch is dead),
+  `missile_ready`, `laser_ready`, `in_laser_range` (< 60), `in_missile_range` (< 90), `too_close`.
+- `dirto` (sysinit.c) and `walk_direction` (o0_walk.c) return `HEAD_*`. The headings moved from gs.h to the toolkit's
+  gfx.h, because `dirto` is toolkit code and every user already includes gfx.h.
+- The Starport screens' results: `SP_CONCOURSE` for the bare 8 (Docking Bay, Bank) and the new `SP_LAUNCH` (10) for
+  the Docking Bay's launch; `NBUILDINGS` (8) for the concourse's hotspots.
+- `eco_assign_level_niches`' `v3`..`v5` are the quotas `need_prod`, `need_herb`, `need_carn`, and the niche helpers
+  test `NICHE_*`; `tv_flash_item_markers`' corner boxes and flags are `box_tl`.. / `todo_tr`.., its icons
+  `icon_item` / `icon_endurium`, its box bound `NBOXES`; `yesno_input`'s `f3` / `f4` / `out` are `in_top`, `in_left`,
+  `on_line` (a checkerboard of 7-pixel squares); `starport_concourse`'s `r1..r4`, `p1..p4`, `u1..u4` are the
+  `cur_*`, `prev_*` and `clip_*` rectangles (top, left, bottom, right), declared in the same order.
+
+Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

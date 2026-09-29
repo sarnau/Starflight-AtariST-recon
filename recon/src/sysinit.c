@@ -152,22 +152,22 @@ WORD y, x, ty, tx;
 {
 	if (ty < y) {
 		if (tx < x)
-			return 7;
+			return HEAD_NW;
 		if (tx > x)
-			return 1;
-		return 8;
+			return HEAD_NE;
+		return HEAD_N;
 	}
 	if (ty > y) {
 		if (tx < x)
-			return 5;
+			return HEAD_SW;
 		if (tx > x)
-			return 3;
-		return 4;
+			return HEAD_SE;
+		return HEAD_S;
 	}
 	if (tx < x)
-		return 6;
+		return HEAD_W;
 	if (tx > x)
-		return 2;
+		return HEAD_E;
 	return -1;
 }
 

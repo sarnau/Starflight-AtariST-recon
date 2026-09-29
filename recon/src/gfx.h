@@ -5,6 +5,17 @@
 #define GFX_H
 #include "sf.h"
 
+/* headings, clockwise from north-east (dirto; the ship's heading, sysenter's edge, the combat moves and frames) */
+#define HEAD_NE		1
+#define HEAD_E		2
+#define HEAD_SE		3
+#define HEAD_S		4
+#define HEAD_SW		5
+#define HEAD_W		6
+#define HEAD_NW		7
+#define HEAD_N		8
+
+
 /* the five tile-library groups (TLoad, Tdraw, Tblit, Tfill, Trect, Tmouse, TPallette, Tfree) */
 #define TG_ALWAYS	0	/* ALWAYS.TLB: the pointers, buttons and panels of every screen (CREDITS.TLB during the intro) */
 #define TG_SCREEN	1	/* the screen's own pictures: STARPORT.TLB in the Starport, SHIP.TLB on the Bridge and the surface */

@@ -51,27 +51,27 @@ WORD dock_docking_bay_screen()
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
 	if (rec->pg_sx > 0 || gs_tv_lost || debt_get() || gs_sunstable) {
 		dock_report_requirement(0, 0);
-		return 8;
+		return SP_CONCOURSE;
 	}
 	w = GS_POSTS;
 	do {
 		if (GSW(w) < 0) {
 			dock_report_requirement(1, 1);
-			return 8;
+			return SP_CONCOURSE;
 		}
 		w += 2;
 	} while (w < GS_POSTS + 14);	/* seven words: one past the six posts (bugs.md) */
 	if (*game_state_ptr(GS_SHIPNAME) == 0) {
 		dock_report_requirement(2, 2);
-		return 8;
+		return SP_CONCOURSE;
 	}
 	if (gs_engine == 0) {
 		dock_report_requirement(2, 3);
-		return 8;
+		return SP_CONCOURSE;
 	}
 	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) == 0) {
 		dock_report_requirement(3, 4);
-		return 8;
+		return SP_CONCOURSE;
 	}
 	msgopen(AT(0), 0);
 	setshow(0);
@@ -106,5 +106,5 @@ WORD dock_docking_bay_screen()
 	moudraw();
 	msgclose();
 	in_nebula = 0;
-	return 10;
+	return SP_LAUNCH;
 }

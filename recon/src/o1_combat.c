@@ -856,28 +856,28 @@ extern VOID combat_alien_fire_missile(), combat_alien_fire_laser(), enc_alien_fl
 
 VOID enc_alien_ai_step()
 {
-	BYTE b1, b2, b3, b4, b5, b6, b7, b8;
+	BYTE has_missiles, has_laser, fire_when_hostile, missile_ready, laser_ready, in_laser_range, in_missile_range, too_close;
 	WORD action;
 
 	action = AI_WANDER;
 	shots_exchanged = (comm_player_fired || shots_exchanged) && mood >= MOOD_HOSTILE;
-	b1 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
-	b2 = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
-	b3 = 0;
-	b4 = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
-	b5 = aliens[cur_alien].al_time <= timrd();
-	b8 = combat_dist_to_player(cur_alien) <= 30 && !b2;
-	b6 = combat_dist_to_player(cur_alien) < 60;
-	b7 = combat_dist_to_player(cur_alien) < 90;
-	if (shots_exchanged || mood == MOOD_ATTACK || (b3 && mood == MOOD_HOSTILE)) {
-		if (b2 && b5 && b6)
+	has_missiles = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
+	has_laser = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
+	fire_when_hostile = 0;		/* never set: the "|| (fire_when_hostile && hostile)" branch is dead */
+	missile_ready = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
+	laser_ready = aliens[cur_alien].al_time <= timrd();
+	too_close = combat_dist_to_player(cur_alien) <= 30 && !has_laser;
+	in_laser_range = combat_dist_to_player(cur_alien) < 60;
+	in_missile_range = combat_dist_to_player(cur_alien) < 90;
+	if (shots_exchanged || mood == MOOD_ATTACK || (fire_when_hostile && mood == MOOD_HOSTILE)) {
+		if (has_laser && laser_ready && in_laser_range)
 			action = AI_LASER;
-		else if (b1 && b4 && b7)
+		else if (has_missiles && missile_ready && in_missile_range)
 			action = AI_MISSILE;
 	}
-	if (mood >= MOOD_HOSTILE && ((b1 && !b7) || (b2 && !b6)))
+	if (mood >= MOOD_HOSTILE && ((has_missiles && !in_missile_range) || (has_laser && !in_laser_range)))
 		action = AI_CLOSE_IN;
-	if (b8 || (mood == MOOD_OBSEQUIOUS && !comm_alien->cr_flag) || (comm_get_ended() && mood == MOOD_FRIENDLY) ||
+	if (too_close || (mood == MOOD_OBSEQUIOUS && !comm_alien->cr_flag) || (comm_get_ended() && mood == MOOD_FRIENDLY) ||
 	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != RACE_POLICE))
 		action = AI_FLEE;
 	switch (action) {

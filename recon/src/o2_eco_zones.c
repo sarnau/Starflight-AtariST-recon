@@ -155,20 +155,20 @@ VOID eco_split_bits(mask, pa, pb, pc)
 BYTE mask;
 BYTE *pa, *pb, *pc;
 {
-	*pa = (mask & 2) << 1;
-	*pb = (mask & 4) << 1;
-	*pc = (mask & 8) << 1;
+	*pa = (mask & NICHE_PRODUCER) << 1;
+	*pb = (mask & NICHE_HERBIVORE) << 1;
+	*pc = (mask & NICHE_CARNIVORE) << 1;
 }
 
 VOID eco_dec_by_bits(mask, pa, pb, pc)
 BYTE mask;
 BYTE *pa, *pb, *pc;
 {
-	if (mask & 2)
+	if (mask & NICHE_PRODUCER)
 		(*pa)--;
-	if (mask & 4)
+	if (mask & NICHE_HERBIVORE)
 		(*pb)--;
-	if (mask & 8)
+	if (mask & NICHE_CARNIVORE)
 		(*pc)--;
 }
 
@@ -252,21 +252,21 @@ VOID eco_assign_level_niches(mask, z)
 BYTE mask;
 struct zlife *z;
 {
-	BYTE bits, niche, v3, v4, v5;
+	BYTE bits, niche, need_prod, need_herb, need_carn;	/* niches still to place per role: 4 each for a role present */
 
-	v5 = 0;
-	v4 = 0;
-	v3 = 0;
-	bits = mask & 0xe;
+	need_carn = 0;
+	need_herb = 0;
+	need_prod = 0;
+	bits = mask & NICHE_OMNI_PRODUCER;
 	if (bits) {
-		eco_split_bits(bits, &v3, &v4, &v5);
+		eco_split_bits(bits, &need_prod, &need_herb, &need_carn);
 		do {
 			niche = eco_choose_niche(bits);
-			niche |= mask & 1;
+			niche |= mask & NICHE_CARPET;
 			if (eco_add_to_slot(niche, z))
 				eco_count_bump(niche);
-			eco_dec_by_bits(niche, &v3, &v4, &v5);
-		} while (!eco_all_zero(v3, v4, v5));
+			eco_dec_by_bits(niche, &need_prod, &need_herb, &need_carn);
+		} while (!eco_all_zero(need_prod, need_herb, need_carn));
 	}
 }
 
@@ -277,13 +277,13 @@ struct zlife *z;
 
 	r = 0;
 	if (z->zl_has_carpet)
-		r |= 1;
+		r |= NICHE_CARPET;
 	if (z->zl_has_producers)
-		r |= 2;
+		r |= NICHE_PRODUCER;
 	if (z->zl_has_herbivores)
-		r |= 4;
+		r |= NICHE_HERBIVORE;
 	if (z->zl_has_carnivores)
-		r |= 8;
+		r |= NICHE_CARNIVORE;
 	return r;
 }
 

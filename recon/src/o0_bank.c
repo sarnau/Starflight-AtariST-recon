@@ -52,7 +52,7 @@ WORD bank_screen()
 	msgfront("Click mouse to leave Bank.");
 	kbwait();
 	msgclose();
-	return 8;
+	return SP_CONCOURSE;
 }
 
 /* data moved here from the data-only modules of the relink (it follows the data of this file) */

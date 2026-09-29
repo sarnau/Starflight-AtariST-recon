@@ -43,6 +43,8 @@ struct {
 	{ 18, -65, 83 }, { 12, -71, -59 }, { 6, -65, -24 }, { 0, -52, -12 }, { -4, -35, -9 } }
 };
 
+#define NBUILDINGS	8		/* the seven screens and the Options hotspot */
+
 struct bldg starport_bldg[] = {
 	{ -7, -8, -5, 8, "Personnel" },
 	{ 4, 58, 10, 68, "Crew Assignment" },
@@ -134,7 +136,7 @@ WORD y, x;
 		bldg_hover = 0;
 		return 0;
 	}
-	for (p = starport_bldg, i = 1; i <= 8; i++, p++) {
+	for (p = starport_bldg, i = 1; i <= NBUILDINGS; i++, p++) {
 		if (y >= p->b_y1 && y <= p->b_y2 && x >= p->b_x1 && x <= p->b_x2)
 			break;
 	}
@@ -167,7 +169,7 @@ WORD key_to_building()
 		key = (BYTE) toupper(key);
 		if (key == K_ESC)
 			return -1;
-		for (p = starport_bldg, i = 1; i <= 8; i++, p++) {
+		for (p = starport_bldg, i = 1; i <= NBUILDINGS; i++, p++) {
 			if (key == *p->b_name)
 				return i;
 		}
@@ -180,22 +182,22 @@ WORD y, x, ty, tx;
 {
 	if (ty < y) {
 		if (tx < x)
-			return 7;
+			return HEAD_NW;
 		if (tx > x)
-			return 1;
-		return 8;
+			return HEAD_NE;
+		return HEAD_N;
 	}
 	if (ty > y) {
 		if (tx < x)
-			return 5;
+			return HEAD_SW;
 		if (tx > x)
-			return 3;
-		return 4;
+			return HEAD_SE;
+		return HEAD_S;
 	}
 	if (tx < x)
-		return 6;
+		return HEAD_W;
 	if (tx > x)
-		return 2;
+		return HEAD_E;
 	return 0;
 }
 

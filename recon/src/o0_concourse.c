@@ -13,7 +13,8 @@
  *                                                                                   (Ghidra: starport_concourse)
  * The argument says the walker starts at (8, 0) (in front of the Docking Bay ...); otherwise it resumes from GS+2/GS+3.
  * Coordinates: wy / wx are the walker's logical offsets from the screen centre (AT_MID(0)), first / second coordinate of the walk
- * polygon.  Rectangles: r1..r4 the bounds of the walker sprite as drawn now (Trect), p1..p4 those of the last frame.
+ * polygon.  Rectangles (top, left, bottom, right): cur_* the walker sprite as drawn now (Trect), prev_* in the last frame,
+ * clip_* their union.
  */
 #include "sf.h"
 #include "gs.h"
@@ -39,7 +40,9 @@ BYTE docked;
 {
 	LONG t;
 	WORD cy, cx, wy, wx, my, mx;
-	WORD r1, r2, r3, r4, p1, p2, p3, p4, u1, u2, u3, u4;
+	WORD cur_top, cur_left, cur_bottom, cur_right;		/* the walker as drawn now (Trect) */
+	WORD prev_top, prev_left, prev_bottom, prev_right;	/* ... in the last frame */
+	WORD clip_top, clip_left, clip_bottom, clip_right;	/* their union, the area to redraw */
 	WORD frame, anim, still, dwy, dwx, bld, dir;
 	BYTE clicked, blink, beep;
 
@@ -61,29 +64,29 @@ BYTE docked;
 		if (wx > 127)
 			wx -= 256;
 	}
-	r4 = p4 = 0;
-	r3 = p3 = 0;
-	r2 = p2 = 0;
-	r1 = p1 = 0;
+	cur_right = prev_right = 0;
+	cur_bottom = prev_bottom = 0;
+	cur_left = prev_left = 0;
+	cur_top = prev_top = 0;
 	frame = anim = still = 0;
 	beep = 0;
 	t = timrd();
 	moupos(&my, &mx);
 	unscale(AT_MID(0), AT_MID(0), my, mx, &my, &mx);
 	do {
-		if (r1) {
-			if (p1) {
-				u1 = min(r1, p1);
-				u2 = min(r2, p2);
-				u3 = max(r3, p3);
-				u4 = max(r4, p4);
+		if (cur_top) {
+			if (prev_top) {
+				clip_top = min(cur_top, prev_top);
+				clip_left = min(cur_left, prev_left);
+				clip_bottom = max(cur_bottom, prev_bottom);
+				clip_right = max(cur_right, prev_right);
 			} else {
-				u1 = r1;
-				u2 = r2;
-				u3 = r3;
-				u4 = r4;
+				clip_top = cur_top;
+				clip_left = cur_left;
+				clip_bottom = cur_bottom;
+				clip_right = cur_right;
 			}
-			Tclip(u1, u2, u3, u4);
+			Tclip(clip_top, clip_left, clip_bottom, clip_right);
 			Tdraw(AT(0), AT(0), TG_SCREEN, PORT_CONCOURSE);
 			Tnoclip();
 		}
@@ -133,11 +136,11 @@ BYTE docked;
 			dir += 9;
 		wy += dwy;
 		wx += dwx;
-		p1 = r1;
-		p2 = r2;
-		p3 = r3;
-		p4 = r4;
-		Trect(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, &r1, &r2, &r3, &r4);
+		prev_top = cur_top;
+		prev_left = cur_left;
+		prev_bottom = cur_bottom;
+		prev_right = cur_right;
+		Trect(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, &cur_top, &cur_left, &cur_bottom, &cur_right);
 		Tblit(wy + CO_HALFMID, wx + CO_HALFMID, TG_SCREEN, dir, TB_MASKED);
 		Tdraw(AT(71), AT(128), TG_SCREEN, blink ? PORT_LIGHT + 4 : PORT_LIGHT_DIM + 4);
 		Tdraw(AT(72), AT(16), TG_SCREEN, blink ? PORT_LIGHT : PORT_LIGHT_DIM);

@@ -883,6 +883,9 @@ bonus, sets `gs_sunstable` (Operations pays the bonus once) and stores the day i
 flares any more, the stability reports say "Stable", the Starport stays reachable if the win came before day 300, and
 the Endurium price stops rising ([starport.md](starport.md)).
 
+The shortest route to the victory and back to Arth, with the fuel and the positions on each planet, is
+[crystal-planet-run.html](crystal-planet-run.html).
+
 ---
 
 ## Known bugs in these systems

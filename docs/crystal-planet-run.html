@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crystal Planet Run</title>
+<meta name="description" content="The fastest verified way to win Starflight (Atari ST) and fly home for the bonus: three landings, one crew member, the starting engine.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: a mission card; the to-scale star map beside the route summary, then orders in reading order */
+  :root {
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --ink: #172033;
+    --muted: #5a6478;
+    --line: #d5dbe5;
+    --accent: #b8620f;          /* Interstel amber */
+    --leg1: #2f6fd6;
+    --leg2: #7a4fd0;
+    --leg3: #c2410c;
+    --leg4: #1f8a5b;
+    --space: #0f1830;           /* the map is always night sky */
+    --space-grid: #22304f;
+    --star: #b9c4dc;
+    --neb: rgba(96, 196, 150, 0.16);
+    --ok: #1f7a4a;
+    --warn: #a15c07;
+    --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1122; --panel: #131b31; --ink: #e6ebf5; --muted: #9aa6bf; --line: #26314d;
+      --accent: #f0a449; --leg1: #6aa1ff; --leg2: #b394ff; --leg3: #ff8a4c; --leg4: #4fd08f;
+      --space: #070c1b; --space-grid: #1a2440; --star: #c9d3ea; --neb: rgba(96, 196, 150, 0.18);
+      --ok: #5fcf8f; --warn: #f0b451; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1122; --panel: #131b31; --ink: #e6ebf5; --muted: #9aa6bf; --line: #26314d;
+    --accent: #f0a449; --leg1: #6aa1ff; --leg2: #b394ff; --leg3: #ff8a4c; --leg4: #4fd08f;
+    --space: #070c1b; --space-grid: #1a2440; --star: #c9d3ea; --neb: rgba(96, 196, 150, 0.18);
+    --ok: #5fcf8f; --warn: #f0b451; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+  main { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; display: grid; gap: 28px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: 0.01em; }
+  h2 { font-size: 1.35rem; font-weight: 600; }
+  h3 { font-size: 1.08rem; font-weight: 600; }
+  p { margin: 0; max-width: 68ch; }
+  .eyebrow { font: 600 0.78rem/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .mono, code { font-family: var(--mono); font-size: 0.9em; }
+  code { background: color-mix(in srgb, var(--line) 55%, transparent); padding: 0.05em 0.35em; border-radius: 4px; }
+  a { color: var(--accent); }
+  a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  header { display: grid; gap: 10px; }
+  .lede { color: var(--muted); font-size: 1.05rem; }
+  .figures { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 6px; }
+  .fig { display: grid; gap: 2px; }
+  .fig b { font: 600 1.5rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+  .fig span { font-size: 0.82rem; color: var(--muted); }
+
+  .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (max-width: 820px) { .top { grid-template-columns: 1fr; } }
+  .mapwrap { background: var(--space); border-radius: 10px; padding: 8px; }
+  .map { display: block; width: 100%; height: auto; max-width: 100%; }
+  .m-bg { fill: var(--space); }
+  .m-grid { stroke: var(--space-grid); stroke-width: 1; }
+  .m-tick { fill: #7d8aa8; font: 9px var(--mono); }
+  .m-neb { fill: var(--neb); }
+  .m-star { fill: var(--star); opacity: 0.55; }
+  .m-leg { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .m-l1 { stroke: var(--leg1); } .m-l2 { stroke: var(--leg2); } .m-l3 { stroke: var(--leg3); }
+  .m-l4 { stroke: var(--leg4); stroke-dasharray: 9 5; }
+  .m-jump { stroke: #e9eef8; stroke-width: 1.4; stroke-dasharray: 3 4; opacity: 0.8; }
+  .m-gate { fill: var(--space); stroke: #e9eef8; stroke-width: 1.5; }
+  .m-poi { stroke: var(--space); stroke-width: 2; }
+  .m-start { fill: #e9eef8; } .m-stop { fill: #f3c14b; } .m-goal { fill: #ff6b3d; }
+  .m-label { fill: #eef2fb; font: 600 11px var(--display); paint-order: stroke; stroke: var(--space); stroke-width: 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend .ret { background: repeating-linear-gradient(90deg, var(--leg4) 0 7px, transparent 7px 11px); }
+  .legend .jump { background: none; border-top: 2px dashed var(--muted); height: 0; }
+
+  .needs { display: grid; gap: 12px; }
+  .need { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .need .tag { grid-row: span 2; align-self: start; font: 600 0.72rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 7px; border-radius: 4px; }
+  .tag.req { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .tag.skip { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
+  .need h3 { font-size: 1rem; }
+  .need p { font-size: 0.92rem; color: var(--muted); }
+
+  section { display: grid; gap: 14px; }
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checklist li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .checklist input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); }
+  .checklist label { cursor: pointer; }
+  .checklist li.done label { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+  .checklist .opt { font-size: 0.85rem; color: var(--muted); }
+
+  .tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 0.75rem/1.2 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); white-space: nowrap; }
+  .legdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+  tfoot td { font-weight: 700; }
+
+  .stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .stops { grid-template-columns: 1fr; } }
+  .stop { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .stop .where { font: 0.85rem var(--mono); color: var(--muted); }
+  .stop dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 0.9rem; }
+  .stop dt { color: var(--muted); }
+  .stop dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .stop ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.93rem; }
+  .fuelbox { font-size: 0.85rem; background: color-mix(in srgb, var(--ok) 10%, transparent); border-radius: 6px; padding: 8px 10px; }
+  .fuelbox table { min-width: 0; font-size: 0.82rem; }
+  .fuelbox td { padding: 2px 6px; border: 0; }
+  .fuelbox .opt { color: var(--muted); font-size: 0.8rem; }
+  .home { border-color: color-mix(in srgb, var(--leg4) 45%, var(--line)); }
+  .fuelrow td.num b { color: var(--ok); }
+  td.num.neg { color: var(--muted); }
+
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .risk { border-left: 3px solid var(--warn); padding: 4px 0 4px 12px; }
+  .risk h3 { font-size: 0.98rem; margin-bottom: 4px; }
+  .risk p { font-size: 0.9rem; color: var(--muted); }
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+  @media (prefers-reduced-motion: no-preference) { .checklist li { transition: background 0.15s; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <span class="eyebrow">Interstel mission orders · Starflight, Atari ST</span>
+    <h1>Crystal Planet Run</h1>
+    <p class="lede">The shortest way to stop the flares that the game's own code allows, and the flight home to collect the 500,000 MU bonus. You need one crew member, the starting engine, the Crystal Orb and a Black Egg. The Crystal Cone isn't required, and you don't need a cargo pod: the Endurium for the way home lies at the nexus.</p>
+    <div class="figures" aria-label="Route summary">
+      <div class="fig"><b>3</b><span>landings</span></div>
+      <div class="fig"><b>1,295</b><span>hyperspace steps, out and home</span></div>
+      <div class="fig"><b>77.7 m³</b><span>Endurium with the Class 1 engine</span></div>
+      <div class="fig"><b>~63 m³</b><span>free Endurium at Sphexi and the nexus</span></div>
+      <div class="fig"><b>500,000</b><span>MU bonus at Operations</span></div>
+    </div>
+  </header>
+
+  <div class="top">
+    <figure class="mapwrap" style="margin:0">
+      <svg class="map" viewBox="0 0 528 468" role="img" aria-labelledby="maptitle">
+<title id="maptitle">Galaxy map with the route from Arth to the Black Egg, Sphexi and the Crystal Planet, and back to Arth</title>
+<rect class="m-bg" x="8" y="8" width="512" height="452" rx="6"/>
+<line class="m-grid" x1="14" y1="452" x2="14" y2="14"/>
+<text class="m-tick" x="14" y="463" text-anchor="middle">0</text>
+<line class="m-grid" x1="114" y1="452" x2="114" y2="14"/>
+<text class="m-tick" x="114" y="463" text-anchor="middle">50</text>
+<line class="m-grid" x1="214" y1="452" x2="214" y2="14"/>
+<text class="m-tick" x="214" y="463" text-anchor="middle">100</text>
+<line class="m-grid" x1="314" y1="452" x2="314" y2="14"/>
+<text class="m-tick" x="314" y="463" text-anchor="middle">150</text>
+<line class="m-grid" x1="414" y1="452" x2="414" y2="14"/>
+<text class="m-tick" x="414" y="463" text-anchor="middle">200</text>
+<line class="m-grid" x1="514" y1="452" x2="514" y2="14"/>
+<text class="m-tick" x="514" y="463" text-anchor="middle">250</text>
+<line class="m-grid" x1="14" y1="452" x2="512" y2="452"/>
+<line class="m-grid" x1="14" y1="352" x2="512" y2="352"/>
+<line class="m-grid" x1="14" y1="252" x2="512" y2="252"/>
+<line class="m-grid" x1="14" y1="152" x2="512" y2="152"/>
+<line class="m-grid" x1="14" y1="52" x2="512" y2="52"/>
+<circle class="m-neb" cx="60" cy="446" r="8"/>
+<circle class="m-neb" cx="78" cy="446" r="16"/>
+<circle class="m-neb" cx="26" cy="428" r="8"/>
+<circle class="m-neb" cx="36" cy="420" r="14"/>
+<circle class="m-neb" cx="354" cy="410" r="6"/>
+<circle class="m-neb" cx="388" cy="408" r="10"/>
+<circle class="m-neb" cx="32" cy="406" r="12"/>
+<circle class="m-neb" cx="42" cy="396" r="8"/>
+<circle class="m-neb" cx="378" cy="392" r="18"/>
+<circle class="m-neb" cx="30" cy="378" r="2"/>
+<circle class="m-neb" cx="34" cy="378" r="2"/>
+<circle class="m-neb" cx="78" cy="374" r="6"/>
+<circle class="m-neb" cx="280" cy="364" r="4"/>
+<circle class="m-neb" cx="276" cy="356" r="6"/>
+<circle class="m-neb" cx="162" cy="348" r="18"/>
+<circle class="m-neb" cx="48" cy="330" r="10"/>
+<circle class="m-neb" cx="158" cy="324" r="12"/>
+<circle class="m-neb" cx="448" cy="316" r="4"/>
+<circle class="m-neb" cx="108" cy="314" r="4"/>
+<circle class="m-neb" cx="106" cy="310" r="4"/>
+<circle class="m-neb" cx="58" cy="300" r="20"/>
+<circle class="m-neb" cx="82" cy="300" r="10"/>
+<circle class="m-neb" cx="122" cy="300" r="6"/>
+<circle class="m-neb" cx="120" cy="294" r="4"/>
+<circle class="m-neb" cx="332" cy="294" r="8"/>
+<circle class="m-neb" cx="126" cy="288" r="6"/>
+<circle class="m-neb" cx="486" cy="288" r="6"/>
+<circle class="m-neb" cx="344" cy="284" r="10"/>
+<circle class="m-neb" cx="38" cy="276" r="6"/>
+<circle class="m-neb" cx="342" cy="274" r="6"/>
+<circle class="m-neb" cx="120" cy="256" r="2"/>
+<circle class="m-neb" cx="124" cy="254" r="2"/>
+<circle class="m-neb" cx="142" cy="232" r="10"/>
+<circle class="m-neb" cx="100" cy="230" r="8"/>
+<circle class="m-neb" cx="134" cy="208" r="20"/>
+<circle class="m-neb" cx="170" cy="204" r="4"/>
+<circle class="m-neb" cx="86" cy="200" r="4"/>
+<circle class="m-neb" cx="146" cy="196" r="12"/>
+<circle class="m-neb" cx="166" cy="170" r="6"/>
+<circle class="m-neb" cx="350" cy="170" r="6"/>
+<circle class="m-neb" cx="354" cy="170" r="2"/>
+<circle class="m-neb" cx="132" cy="168" r="8"/>
+<circle class="m-neb" cx="344" cy="166" r="2"/>
+<circle class="m-neb" cx="126" cy="164" r="10"/>
+<circle class="m-neb" cx="190" cy="160" r="6"/>
+<circle class="m-neb" cx="174" cy="156" r="14"/>
+<circle class="m-neb" cx="210" cy="146" r="4"/>
+<circle class="m-neb" cx="144" cy="142" r="6"/>
+<circle class="m-neb" cx="214" cy="140" r="4"/>
+<circle class="m-neb" cx="296" cy="140" r="4"/>
+<circle class="m-neb" cx="444" cy="130" r="4"/>
+<circle class="m-neb" cx="464" cy="104" r="18"/>
+<circle class="m-neb" cx="448" cy="96" r="12"/>
+<circle class="m-neb" cx="216" cy="94" r="4"/>
+<circle class="m-neb" cx="38" cy="92" r="4"/>
+<circle class="m-neb" cx="228" cy="92" r="10"/>
+<circle class="m-neb" cx="476" cy="90" r="8"/>
+<circle class="m-neb" cx="218" cy="84" r="6"/>
+<circle class="m-neb" cx="450" cy="84" r="4"/>
+<circle class="m-neb" cx="276" cy="74" r="2"/>
+<circle class="m-neb" cx="42" cy="70" r="8"/>
+<circle class="m-neb" cx="234" cy="68" r="2"/>
+<circle class="m-neb" cx="240" cy="66" r="4"/>
+<circle class="m-neb" cx="42" cy="62" r="8"/>
+<circle class="m-neb" cx="268" cy="62" r="6"/>
+<circle class="m-neb" cx="278" cy="60" r="4"/>
+<circle class="m-neb" cx="296" cy="58" r="4"/>
+<circle class="m-neb" cx="48" cy="56" r="10"/>
+<circle class="m-neb" cx="312" cy="30" r="4"/>
+<circle class="m-neb" cx="316" cy="28" r="4"/>
+<circle class="m-star" cx="512" cy="452" r="1.3"/>
+<circle class="m-star" cx="352" cy="448" r="1.3"/>
+<circle class="m-star" cx="256" cy="444" r="1.3"/>
+<circle class="m-star" cx="42" cy="442" r="1.3"/>
+<circle class="m-star" cx="76" cy="442" r="1.3"/>
+<circle class="m-star" cx="454" cy="442" r="1.3"/>
+<circle class="m-star" cx="80" cy="440" r="1.3"/>
+<circle class="m-star" cx="160" cy="438" r="1.3"/>
+<circle class="m-star" cx="202" cy="438" r="1.3"/>
+<circle class="m-star" cx="464" cy="438" r="1.3"/>
+<circle class="m-star" cx="194" cy="436" r="1.3"/>
+<circle class="m-star" cx="374" cy="436" r="1.3"/>
+<circle class="m-star" cx="126" cy="432" r="1.3"/>
+<circle class="m-star" cx="368" cy="430" r="1.3"/>
+<circle class="m-star" cx="128" cy="428" r="1.3"/>
+<circle class="m-star" cx="208" cy="426" r="1.3"/>
+<circle class="m-star" cx="202" cy="420" r="1.3"/>
+<circle class="m-star" cx="426" cy="416" r="1.3"/>
+<circle class="m-star" cx="98" cy="412" r="1.3"/>
+<circle class="m-star" cx="482" cy="412" r="1.3"/>
+<circle class="m-star" cx="34" cy="410" r="1.3"/>
+<circle class="m-star" cx="452" cy="410" r="1.3"/>
+<circle class="m-star" cx="302" cy="408" r="1.3"/>
+<circle class="m-star" cx="472" cy="408" r="1.3"/>
+<circle class="m-star" cx="478" cy="406" r="1.3"/>
+<circle class="m-star" cx="468" cy="404" r="1.3"/>
+<circle class="m-star" cx="270" cy="402" r="1.3"/>
+<circle class="m-star" cx="90" cy="400" r="1.3"/>
+<circle class="m-star" cx="376" cy="400" r="1.3"/>
+<circle class="m-star" cx="474" cy="400" r="1.3"/>
+<circle class="m-star" cx="76" cy="398" r="1.3"/>
+<circle class="m-star" cx="98" cy="398" r="1.3"/>
+<circle class="m-star" cx="436" cy="398" r="1.3"/>
+<circle class="m-star" cx="240" cy="396" r="1.3"/>
+<circle class="m-star" cx="266" cy="396" r="1.3"/>
+<circle class="m-star" cx="374" cy="396" r="1.3"/>
+<circle class="m-star" cx="500" cy="396" r="1.3"/>
+<circle class="m-star" cx="432" cy="394" r="1.3"/>
+<circle class="m-star" cx="110" cy="392" r="1.3"/>
+<circle class="m-star" cx="146" cy="390" r="1.3"/>
+<circle class="m-star" cx="124" cy="388" r="1.3"/>
+<circle class="m-star" cx="272" cy="386" r="1.3"/>
+<circle class="m-star" cx="18" cy="384" r="1.3"/>
+<circle class="m-star" cx="22" cy="384" r="1.3"/>
+<circle class="m-star" cx="284" cy="382" r="1.3"/>
+<circle class="m-star" cx="480" cy="380" r="1.3"/>
+<circle class="m-star" cx="178" cy="376" r="1.3"/>
+<circle class="m-star" cx="190" cy="376" r="1.3"/>
+<circle class="m-star" cx="264" cy="374" r="1.3"/>
+<circle class="m-star" cx="402" cy="374" r="1.3"/>
+<circle class="m-star" cx="188" cy="372" r="1.3"/>
+<circle class="m-star" cx="186" cy="368" r="1.3"/>
+<circle class="m-star" cx="202" cy="368" r="1.3"/>
+<circle class="m-star" cx="338" cy="366" r="1.3"/>
+<circle class="m-star" cx="302" cy="364" r="1.3"/>
+<circle class="m-star" cx="334" cy="364" r="1.3"/>
+<circle class="m-star" cx="398" cy="364" r="1.3"/>
+<circle class="m-star" cx="406" cy="362" r="1.3"/>
+<circle class="m-star" cx="340" cy="360" r="1.3"/>
+<circle class="m-star" cx="334" cy="356" r="1.3"/>
+<circle class="m-star" cx="406" cy="354" r="1.3"/>
+<circle class="m-star" cx="50" cy="352" r="1.3"/>
+<circle class="m-star" cx="168" cy="344" r="1.3"/>
+<circle class="m-star" cx="186" cy="342" r="1.3"/>
+<circle class="m-star" cx="358" cy="342" r="1.3"/>
+<circle class="m-star" cx="118" cy="340" r="1.3"/>
+<circle class="m-star" cx="256" cy="340" r="1.3"/>
+<circle class="m-star" cx="118" cy="334" r="1.3"/>
+<circle class="m-star" cx="122" cy="328" r="1.3"/>
+<circle class="m-star" cx="322" cy="328" r="1.3"/>
+<circle class="m-star" cx="78" cy="326" r="1.3"/>
+<circle class="m-star" cx="310" cy="326" r="1.3"/>
+<circle class="m-star" cx="472" cy="324" r="1.3"/>
+<circle class="m-star" cx="84" cy="322" r="1.3"/>
+<circle class="m-star" cx="86" cy="322" r="1.3"/>
+<circle class="m-star" cx="118" cy="322" r="1.3"/>
+<circle class="m-star" cx="24" cy="320" r="1.3"/>
+<circle class="m-star" cx="84" cy="320" r="1.3"/>
+<circle class="m-star" cx="150" cy="320" r="1.3"/>
+<circle class="m-star" cx="180" cy="318" r="1.3"/>
+<circle class="m-star" cx="474" cy="318" r="1.3"/>
+<circle class="m-star" cx="316" cy="316" r="1.3"/>
+<circle class="m-star" cx="194" cy="314" r="1.3"/>
+<circle class="m-star" cx="222" cy="310" r="1.3"/>
+<circle class="m-star" cx="406" cy="310" r="1.3"/>
+<circle class="m-star" cx="266" cy="308" r="1.3"/>
+<circle class="m-star" cx="390" cy="304" r="1.3"/>
+<circle class="m-star" cx="188" cy="298" r="1.3"/>
+<circle class="m-star" cx="72" cy="296" r="1.3"/>
+<circle class="m-star" cx="190" cy="296" r="1.3"/>
+<circle class="m-star" cx="210" cy="296" r="1.3"/>
+<circle class="m-star" cx="186" cy="292" r="1.3"/>
+<circle class="m-star" cx="204" cy="292" r="1.3"/>
+<circle class="m-star" cx="210" cy="292" r="1.3"/>
+<circle class="m-star" cx="218" cy="292" r="1.3"/>
+<circle class="m-star" cx="302" cy="292" r="1.3"/>
+<circle class="m-star" cx="432" cy="292" r="1.3"/>
+<circle class="m-star" cx="304" cy="290" r="1.3"/>
+<circle class="m-star" cx="508" cy="290" r="1.3"/>
+<circle class="m-star" cx="66" cy="288" r="1.3"/>
+<circle class="m-star" cx="210" cy="288" r="1.3"/>
+<circle class="m-star" cx="300" cy="288" r="1.3"/>
+<circle class="m-star" cx="82" cy="286" r="1.3"/>
+<circle class="m-star" cx="342" cy="284" r="1.3"/>
+<circle class="m-star" cx="344" cy="284" r="1.3"/>
+<circle class="m-star" cx="342" cy="282" r="1.3"/>
+<circle class="m-star" cx="344" cy="282" r="1.3"/>
+<circle class="m-star" cx="190" cy="280" r="1.3"/>
+<circle class="m-star" cx="196" cy="280" r="1.3"/>
+<circle class="m-star" cx="444" cy="280" r="1.3"/>
+<circle class="m-star" cx="34" cy="276" r="1.3"/>
+<circle class="m-star" cx="444" cy="276" r="1.3"/>
+<circle class="m-star" cx="448" cy="276" r="1.3"/>
+<circle class="m-star" cx="328" cy="270" r="1.3"/>
+<circle class="m-star" cx="208" cy="268" r="1.3"/>
+<circle class="m-star" cx="242" cy="268" r="1.3"/>
+<circle class="m-star" cx="436" cy="266" r="1.3"/>
+<circle class="m-star" cx="326" cy="264" r="1.3"/>
+<circle class="m-star" cx="364" cy="264" r="1.3"/>
+<circle class="m-star" cx="62" cy="262" r="1.3"/>
+<circle class="m-star" cx="330" cy="262" r="1.3"/>
+<circle class="m-star" cx="60" cy="256" r="1.3"/>
+<circle class="m-star" cx="176" cy="256" r="1.3"/>
+<circle class="m-star" cx="328" cy="256" r="1.3"/>
+<circle class="m-star" cx="144" cy="254" r="1.3"/>
+<circle class="m-star" cx="264" cy="252" r="1.3"/>
+<circle class="m-star" cx="260" cy="250" r="1.3"/>
+<circle class="m-star" cx="140" cy="248" r="1.3"/>
+<circle class="m-star" cx="146" cy="248" r="1.3"/>
+<circle class="m-star" cx="154" cy="248" r="1.3"/>
+<circle class="m-star" cx="96" cy="246" r="1.3"/>
+<circle class="m-star" cx="204" cy="246" r="1.3"/>
+<circle class="m-star" cx="150" cy="244" r="1.3"/>
+<circle class="m-star" cx="260" cy="238" r="1.3"/>
+<circle class="m-star" cx="304" cy="238" r="1.3"/>
+<circle class="m-star" cx="48" cy="236" r="1.3"/>
+<circle class="m-star" cx="38" cy="234" r="1.3"/>
+<circle class="m-star" cx="456" cy="234" r="1.3"/>
+<circle class="m-star" cx="36" cy="228" r="1.3"/>
+<circle class="m-star" cx="38" cy="228" r="1.3"/>
+<circle class="m-star" cx="46" cy="228" r="1.3"/>
+<circle class="m-star" cx="364" cy="228" r="1.3"/>
+<circle class="m-star" cx="382" cy="228" r="1.3"/>
+<circle class="m-star" cx="28" cy="224" r="1.3"/>
+<circle class="m-star" cx="248" cy="224" r="1.3"/>
+<circle class="m-star" cx="40" cy="222" r="1.3"/>
+<circle class="m-star" cx="300" cy="222" r="1.3"/>
+<circle class="m-star" cx="276" cy="220" r="1.3"/>
+<circle class="m-star" cx="196" cy="218" r="1.3"/>
+<circle class="m-star" cx="28" cy="216" r="1.3"/>
+<circle class="m-star" cx="202" cy="216" r="1.3"/>
+<circle class="m-star" cx="360" cy="216" r="1.3"/>
+<circle class="m-star" cx="316" cy="214" r="1.3"/>
+<circle class="m-star" cx="340" cy="214" r="1.3"/>
+<circle class="m-star" cx="486" cy="214" r="1.3"/>
+<circle class="m-star" cx="190" cy="212" r="1.3"/>
+<circle class="m-star" cx="374" cy="212" r="1.3"/>
+<circle class="m-star" cx="58" cy="210" r="1.3"/>
+<circle class="m-star" cx="128" cy="210" r="1.3"/>
+<circle class="m-star" cx="346" cy="210" r="1.3"/>
+<circle class="m-star" cx="374" cy="208" r="1.3"/>
+<circle class="m-star" cx="170" cy="206" r="1.3"/>
+<circle class="m-star" cx="272" cy="206" r="1.3"/>
+<circle class="m-star" cx="126" cy="204" r="1.3"/>
+<circle class="m-star" cx="130" cy="204" r="1.3"/>
+<circle class="m-star" cx="270" cy="204" r="1.3"/>
+<circle class="m-star" cx="374" cy="204" r="1.3"/>
+<circle class="m-star" cx="222" cy="202" r="1.3"/>
+<circle class="m-star" cx="98" cy="200" r="1.3"/>
+<circle class="m-star" cx="126" cy="198" r="1.3"/>
+<circle class="m-star" cx="166" cy="190" r="1.3"/>
+<circle class="m-star" cx="302" cy="190" r="1.3"/>
+<circle class="m-star" cx="166" cy="186" r="1.3"/>
+<circle class="m-star" cx="312" cy="186" r="1.3"/>
+<circle class="m-star" cx="336" cy="182" r="1.3"/>
+<circle class="m-star" cx="242" cy="176" r="1.3"/>
+<circle class="m-star" cx="314" cy="176" r="1.3"/>
+<circle class="m-star" cx="196" cy="174" r="1.3"/>
+<circle class="m-star" cx="434" cy="170" r="1.3"/>
+<circle class="m-star" cx="446" cy="166" r="1.3"/>
+<circle class="m-star" cx="126" cy="164" r="1.3"/>
+<circle class="m-star" cx="422" cy="164" r="1.3"/>
+<circle class="m-star" cx="426" cy="162" r="1.3"/>
+<circle class="m-star" cx="250" cy="160" r="1.3"/>
+<circle class="m-star" cx="276" cy="160" r="1.3"/>
+<circle class="m-star" cx="438" cy="160" r="1.3"/>
+<circle class="m-star" cx="106" cy="156" r="1.3"/>
+<circle class="m-star" cx="178" cy="156" r="1.3"/>
+<circle class="m-star" cx="314" cy="156" r="1.3"/>
+<circle class="m-star" cx="350" cy="156" r="1.3"/>
+<circle class="m-star" cx="390" cy="156" r="1.3"/>
+<circle class="m-star" cx="102" cy="154" r="1.3"/>
+<circle class="m-star" cx="48" cy="152" r="1.3"/>
+<circle class="m-star" cx="102" cy="152" r="1.3"/>
+<circle class="m-star" cx="100" cy="150" r="1.3"/>
+<circle class="m-star" cx="104" cy="150" r="1.3"/>
+<circle class="m-star" cx="60" cy="148" r="1.3"/>
+<circle class="m-star" cx="76" cy="148" r="1.3"/>
+<circle class="m-star" cx="398" cy="148" r="1.3"/>
+<circle class="m-star" cx="288" cy="146" r="1.3"/>
+<circle class="m-star" cx="56" cy="142" r="1.3"/>
+<circle class="m-star" cx="216" cy="140" r="1.3"/>
+<circle class="m-star" cx="288" cy="140" r="1.3"/>
+<circle class="m-star" cx="338" cy="140" r="1.3"/>
+<circle class="m-star" cx="496" cy="138" r="1.3"/>
+<circle class="m-star" cx="256" cy="136" r="1.3"/>
+<circle class="m-star" cx="286" cy="136" r="1.3"/>
+<circle class="m-star" cx="346" cy="136" r="1.3"/>
+<circle class="m-star" cx="346" cy="134" r="1.3"/>
+<circle class="m-star" cx="430" cy="134" r="1.3"/>
+<circle class="m-star" cx="252" cy="128" r="1.3"/>
+<circle class="m-star" cx="46" cy="126" r="1.3"/>
+<circle class="m-star" cx="152" cy="126" r="1.3"/>
+<circle class="m-star" cx="224" cy="122" r="1.3"/>
+<circle class="m-star" cx="278" cy="122" r="1.3"/>
+<circle class="m-star" cx="286" cy="118" r="1.3"/>
+<circle class="m-star" cx="466" cy="118" r="1.3"/>
+<circle class="m-star" cx="184" cy="116" r="1.3"/>
+<circle class="m-star" cx="304" cy="116" r="1.3"/>
+<circle class="m-star" cx="180" cy="114" r="1.3"/>
+<circle class="m-star" cx="222" cy="114" r="1.3"/>
+<circle class="m-star" cx="372" cy="114" r="1.3"/>
+<circle class="m-star" cx="378" cy="112" r="1.3"/>
+<circle class="m-star" cx="358" cy="110" r="1.3"/>
+<circle class="m-star" cx="68" cy="108" r="1.3"/>
+<circle class="m-star" cx="78" cy="108" r="1.3"/>
+<circle class="m-star" cx="66" cy="106" r="1.3"/>
+<circle class="m-star" cx="84" cy="106" r="1.3"/>
+<circle class="m-star" cx="312" cy="106" r="1.3"/>
+<circle class="m-star" cx="316" cy="106" r="1.3"/>
+<circle class="m-star" cx="372" cy="106" r="1.3"/>
+<circle class="m-star" cx="300" cy="102" r="1.3"/>
+<circle class="m-star" cx="250" cy="100" r="1.3"/>
+<circle class="m-star" cx="306" cy="98" r="1.3"/>
+<circle class="m-star" cx="452" cy="98" r="1.3"/>
+<circle class="m-star" cx="412" cy="90" r="1.3"/>
+<circle class="m-star" cx="270" cy="86" r="1.3"/>
+<circle class="m-star" cx="148" cy="84" r="1.3"/>
+<circle class="m-star" cx="340" cy="84" r="1.3"/>
+<circle class="m-star" cx="220" cy="82" r="1.3"/>
+<circle class="m-star" cx="270" cy="78" r="1.3"/>
+<circle class="m-star" cx="264" cy="74" r="1.3"/>
+<circle class="m-star" cx="490" cy="74" r="1.3"/>
+<circle class="m-star" cx="114" cy="66" r="1.3"/>
+<circle class="m-star" cx="386" cy="66" r="1.3"/>
+<circle class="m-star" cx="388" cy="66" r="1.3"/>
+<circle class="m-star" cx="372" cy="62" r="1.3"/>
+<circle class="m-star" cx="40" cy="58" r="1.3"/>
+<circle class="m-star" cx="54" cy="56" r="1.3"/>
+<circle class="m-star" cx="238" cy="52" r="1.3"/>
+<circle class="m-star" cx="362" cy="52" r="1.3"/>
+<circle class="m-star" cx="382" cy="52" r="1.3"/>
+<circle class="m-star" cx="126" cy="48" r="1.3"/>
+<circle class="m-star" cx="144" cy="48" r="1.3"/>
+<circle class="m-star" cx="366" cy="48" r="1.3"/>
+<circle class="m-star" cx="188" cy="44" r="1.3"/>
+<circle class="m-star" cx="18" cy="40" r="1.3"/>
+<circle class="m-star" cx="304" cy="40" r="1.3"/>
+<circle class="m-star" cx="200" cy="38" r="1.3"/>
+<circle class="m-star" cx="148" cy="36" r="1.3"/>
+<circle class="m-star" cx="154" cy="36" r="1.3"/>
+<circle class="m-star" cx="466" cy="36" r="1.3"/>
+<circle class="m-star" cx="142" cy="34" r="1.3"/>
+<circle class="m-star" cx="150" cy="30" r="1.3"/>
+<circle class="m-star" cx="372" cy="30" r="1.3"/>
+<circle class="m-star" cx="48" cy="26" r="1.3"/>
+<circle class="m-star" cx="268" cy="26" r="1.3"/>
+<circle class="m-star" cx="44" cy="24" r="1.3"/>
+<circle class="m-star" cx="272" cy="24" r="1.3"/>
+<circle class="m-star" cx="428" cy="18" r="1.3"/>
+<polyline class="m-leg m-l4" points="398,148 306,228"/>
+<line class="m-jump" x1="306" y1="228" x2="270" y2="242"/>
+<polyline class="m-leg m-l4" points="270,242 264,252"/>
+<polyline class="m-leg m-l1" points="264,252 270,242"/>
+<line class="m-jump" x1="270" y1="242" x2="306" y2="228"/>
+<polyline class="m-leg m-l1" points="306,228 300,222"/>
+<polyline class="m-leg m-l2" points="300,222 306,228"/>
+<polyline class="m-leg m-l2" points="270,242 266,278"/>
+<line class="m-jump" x1="266" y1="278" x2="360" y2="276"/>
+<polyline class="m-leg m-l2" points="360,276 354,266"/>
+<line class="m-jump" x1="354" y1="266" x2="310" y2="120"/>
+<polyline class="m-leg m-l2" points="310,120 278,122"/>
+<polyline class="m-leg m-l3" points="278,122 398,148"/>
+<circle class="m-gate" cx="270" cy="242" r="3"/>
+<circle class="m-gate" cx="306" cy="228" r="3"/>
+<circle class="m-gate" cx="266" cy="278" r="3"/>
+<circle class="m-gate" cx="360" cy="276" r="3"/>
+<circle class="m-gate" cx="354" cy="266" r="3"/>
+<circle class="m-gate" cx="310" cy="120" r="3"/>
+<circle class="m-poi m-start" cx="264" cy="252" r="4.5"/>
+<text class="m-label" x="258" y="244" text-anchor="end">Arth · start and home</text>
+<circle class="m-poi m-stop" cx="300" cy="222" r="4.5"/>
+<text class="m-label" x="306" y="234" text-anchor="start">Black Egg</text>
+<circle class="m-poi m-stop" cx="278" cy="122" r="4.5"/>
+<text class="m-label" x="272" y="115" text-anchor="end">Sphexi · Orb</text>
+<circle class="m-poi m-goal" cx="398" cy="148" r="4.5"/>
+<text class="m-label" x="405" y="141" text-anchor="start">Crystal Planet</text>
+</svg>
+      <figcaption class="legend">
+        <span><i style="background:var(--leg1)"></i>Leg 1</span>
+        <span><i style="background:var(--leg2)"></i>Leg 2</span>
+        <span><i style="background:var(--leg3)"></i>Leg 3</span>
+        <span><i class="ret"></i>Leg 4, home</span>
+        <span><i class="jump"></i>flux gate jump</span>
+        <span>x to the right, y up · green: nebulae</span>
+      </figcaption>
+    </figure>
+    <div class="needs">
+      <h2>What the game checks</h2>
+      <div class="need"><span class="tag req">Required</span><h3>Crystal Orb in the ship's hold</h3>
+        <p>Orbiting the Crystal Planet without it, the hull heats from the first moment, and Select Site and Descend refuse (<code>bridge_poll_mode</code>).</p></div>
+      <div class="need"><span class="tag req">Required</span><h3>Black Egg armed at the nexus</h3>
+        <p>Drop it from the terrain vehicle within 10 of row 275, column 720 (row + column distance), which is 47N × 45E. Then launch from the Crystal Planet.</p></div>
+      <div class="need"><span class="tag skip">Optional</span><h3>Crystal Cone</h3>
+        <p>It only makes the nexus flash on the map. No code checks for it.</p></div>
+      <div class="need"><span class="tag req">For the bonus</span><h3>Dock at Arth and visit Operations</h3>
+        <p>The medal only promises the money. Operations pays the 500,000 MU on your next visit, and the Docking Bay won't let you launch until you've been there (<code>dock_docking_bay_screen</code>). A win before day 300 keeps the Starport reachable after that day too.</p></div>
+      <div class="need"><span class="tag skip">Optional</span><h3>A trained crew</h3>
+        <p>The launch check only tests that each of the six posts has someone assigned. One person may hold all six.</p></div>
+    </div>
+  </div>
+
+  <section aria-labelledby="h-port">
+    <h2 id="h-port">Before launch at the Starport</h2>
+    <ul class="checklist" id="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1"><b>Personnel:</b> add one crew member. No training.</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2"><b>Crew Assignment:</b> give that person all six posts.</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3"><b>Ship Configuration:</b> name the ship. The Class 1 engine is already fitted.</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4"><b>Trade Depot:</b> buy about 8 m³ of Endurium (1,000 MU per m³ before day 49), for about 28 m³ on board. <span class="opt">Optional: sell the Flat Device and the Whining Orb (7,500 + 1,500 MU) and buy Class 1 armor (1,500 MU).</span></label></li>
+      <li><input type="checkbox" id="c5"><label for="c5"><b>Launch:</b> answer the security code from the code wheel. A wrong code sets the police on you.</label></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="h-legs">
+    <h2 id="h-legs">The route</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Leg</th><th>From → to</th><th>Flux gates used</th><th class="num">Steps</th><th class="num">Fuel, Class 1</th></tr></thead>
+        <tbody>
+          <tr><td><span class="legdot" style="background:var(--leg1)"></span>1</td><td>Arth 125 × 100 → Black Egg 143 × 115</td><td class="mono">128,105 → 146,112</td><td class="num">70</td><td class="num">4.2 m³</td></tr>
+          <tr><td><span class="legdot" style="background:var(--leg2)"></span>2</td><td>143 × 115 → Sphexi 132 × 165</td><td class="mono">146,112 → 128,105 · 126,87 → 173,88 · 170,93 → 148,166</td><td class="num">316</td><td class="num">19.0 m³</td></tr>
+          <tr><td><span class="legdot" style="background:var(--leg3)"></span>3</td><td>Sphexi → Crystal Planet 192 × 152</td><td>none: fly direct</td><td class="num">451</td><td class="num">27.1 m³</td></tr>
+          <tr><td><span class="legdot" style="background:var(--leg4)"></span>4</td><td>Crystal Planet → Arth 125 × 100 (home)</td><td class="mono">146,112 → 128,105</td><td class="num">458</td><td class="num">27.5 m³</td></tr>
+        </tbody>
+        <tfoot><tr><td></td><td>Total</td><td></td><td class="num">1,295</td><td class="num">77.7 m³</td></tr></tfoot>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem">A step moves 4 sub-cells straight or 3 on each axis diagonally, 28 sub-cells to a unit. Each step burns (7 − engine class) hundredths of a m³. The other two Black Eggs (234 × 20, 238 × 189) make the outbound trip 40–55 % longer. Leg 4 is 416 steps to the gate at 146,112, then 42 steps from its exit to Arth. The direct flight home would take 591 steps.</p>
+    <h3 style="margin-top:6px">Fuel on board</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>When</th><th class="num">Change</th><th class="num">In the hold</th></tr></thead>
+        <tbody>
+          <tr><td>Launch from the Starport: 20 m³ at the start plus 8 bought</td><td class="num"></td><td class="num">28.0 m³</td></tr>
+          <tr><td>Leg 1 to the Black Egg</td><td class="num neg">−4.2</td><td class="num">23.8 m³</td></tr>
+          <tr><td>Leg 2 to Sphexi</td><td class="num neg">−19.0</td><td class="num">4.8 m³</td></tr>
+          <tr class="fuelrow"><td>Sphexi: six deposits beside the Orb</td><td class="num"><b>+39.3</b></td><td class="num">44.1 m³</td></tr>
+          <tr><td>Leg 3 to the Crystal Planet</td><td class="num neg">−27.1</td><td class="num">17.0 m³</td></tr>
+          <tr class="fuelrow"><td>Crystal Planet: five deposits at the nexus</td><td class="num"><b>+23.6</b></td><td class="num">40.6 m³</td></tr>
+          <tr><td>Leg 4 home to Arth</td><td class="num neg">−27.5</td><td class="num">13.1 m³</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="color:var(--muted);font-size:0.9rem">Landing and launching burn no Endurium; the game only checks for 0.25 m³ per G, and twice that for the relaunch. The hold takes 50 m³ without cargo pods, so it never overflows on this plan. Without the Crystal Planet's Endurium, the 17 m³ last about 280 steps, far short of the gate.</p>
+  </section>
+
+  <section aria-labelledby="h-stops">
+    <h2 id="h-stops">The stops</h2>
+    <div class="stops">
+      <article class="stop">
+        <span class="eyebrow">Stop 1</span>
+        <h3>Black Egg</h3>
+        <span class="where">143 × 115, orbit 5 · 0.55 G</span>
+        <dl><dt>Land at</dt><dd>28N × 4E</dd><dt>Egg</dt><dd>row 397, col 591 (27N × 4E)</dd></dl>
+        <ol><li>Drive onto the Egg's cell; a message lies there too.</li><li>Pick up the Egg (0.1 m³).</li><li>Embark and launch.</li></ol>
+      </article>
+      <article class="stop">
+        <span class="eyebrow">Stop 2 · refuel</span>
+        <h3>Sphexi</h3>
+        <span class="where">132 × 165, orbit 1 · 1.25 G</span>
+        <dl><dt>Land at</dt><dd>46N × 14E</dd><dt>Orb</dt><dd>row 282, col 623 (45N × 14E)</dd></dl>
+        <ol><li>Pick up the Orb, inside a ring of six ancient ruins.</li><li>Collect the Endurium beside the ruins. The vehicle takes everything in the 3 × 3 cells around it and holds 50 m³.</li><li>Embark: everything moves into the ship.</li></ol>
+        <div class="fuelbox"><b>Endurium near the Orb</b> (row, col: m³)
+          <table><tr><td class="mono">281,620</td><td>3.5</td><td class="mono">283,620</td><td>8.9</td></tr><tr><td class="mono">286,622</td><td>9.3</td><td class="mono">278,622</td><td>2.4</td></tr><tr><td class="mono">283,626</td><td>9.2</td><td class="mono">279,626</td><td>6.0</td></tr></table>
+          About 39 m³, enough for the 27 m³ of leg 3.</div>
+      </article>
+      <article class="stop">
+        <span class="eyebrow">Stop 3 · the goal · refuel</span>
+        <h3>Crystal Planet</h3>
+        <span class="where">192 × 152, orbit 5 · 1.01 G</span>
+        <dl><dt>Land at</dt><dd>47N × 45E</dd><dt>Nexus</dt><dd>row 275, col 720, the north arm of a cross of five ancient ruins (a message lies at its centre)</dd></dl>
+        <ol><li>Orbit with the Orb in the hold: no hull heat.</li><li>Land. The Egg moves into the vehicle by itself.</li><li><b>Refuel first.</b> Collect the five Endurium deposits around the ruin cross. They blink in the view; switch on auto pickup (<kbd>a</kbd>) and drive over them, or use Cargo within one cell of each.</li><li>Go back to the nexus (47N × 45E), drop the Egg and answer yes to "Arm the Black Egg?"</li><li>Drive to the ship and embark: the Endurium moves into the hold.</li><li>Launch. The countdown ends with the Interstel medal, and the planet is gone.</li></ol>
+        <div class="fuelbox"><b>Endurium at the nexus</b> (row, col: m³)
+          <table><tr><td class="mono">274,721</td><td>7.2</td><td class="mono">275,718</td><td>7.2</td></tr><tr><td class="mono">277,720</td><td>2.3</td><td class="mono">277,721</td><td>2.1</td></tr><tr><td class="mono">278,721</td><td>4.8</td><td class="mono">276,733</td><td>8.0 <span class="opt">spare</span></td></tr></table>
+          The first five, all within 3 cells of the nexus, add up to 23.6 m³. The sixth lies 13 cells east if you want a reserve (48.6 m³ then, still under the 50 m³ hold).</div>
+      </article>
+      <article class="stop home">
+        <span class="eyebrow">Home · the bonus</span>
+        <h3>Arth and the Starport</h3>
+        <span class="where">125 × 100, orbit 3</span>
+        <dl><dt>Route</dt><dd>gate 146,112 → 128,105</dd><dt>Steps</dt><dd>416 + 42, 27.5 m³</dd></dl>
+        <ol><li>Leave the Crystal Planet's system and head for the flux gate at 146 × 112. It drops you at 128 × 105.</li><li>Fly the last 42 steps to Arth's star and enter the system.</li><li>Fly over orbit 3 and answer yes to "Dock With Starport?"</li><li>Captain → Disembark, then walk into Operations.</li><li>The evaluation reads "our sun is once again stable" and adds 500,000 MU to your account.</li></ol>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-risks">
+    <h2 id="h-risks">Risks</h2>
+    <div class="risks">
+      <div class="risk"><h3>Encounters</h3><p>The ship has no shields or weapons, and no armor unless you buy it. Fleets react only within 8 units. The legs through Veloxi space near Sphexi are the exposed part: keep moving and flee rather than talk.</p></div>
+      <div class="risk"><h3>Endurium amounts</h3><p>Every ruin gets its deposit, but the sizes (1–10 m³) come from the planet's random sequence and can shift with the order you visit its areas. Keep 2 m³ spare before leaving Sphexi.</p></div>
+      <div class="risk"><h3>Landing precision</h3><p>Select Site picks a spot on the map, so expect to drive a few cells at each stop. The landing fuel check (0.25 m³ per G, twice that for relaunch) is small at all three planets.</p></div>
+      <div class="risk"><h3>Time</h3><p>Arth's sun flares on day 300 and Endurium gets dearer from day 49. This plan finishes long before either. The victory also stops every flare.</p></div>
+      <div class="risk"><h3>Fallback: the distress call</h3><p>If fuel runs short on the way home, Communications → Distress tows you straight to the Starport. The fee is 16 × the Endurium price, but at least 15,000 MU (so 16,000–32,000 MU from the Crystal Planet). It's charged at once, even into the red, and the bonus covers it. It fails while hostile ships jam the call.</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Worked out from the byte-identical C reconstruction of the game. The rules come from the code; the object positions and Endurium deposits come from running the game's own planet-population code in an emulator. The route is computed over the 32 flux gates in <code>GALAXY.DAT</code>, in both directions. Encounters, weather and game hours were not simulated.</p>
+    <p>Sources: <a href="space-flight.md">space-flight.md</a> (fuel, flux gates, endgame) · <a href="starport.md">starport.md</a> (crew, prices, docking) · <a href="planet-survey.md">planet-survey.md</a> (story objects) · <a href="code-wheel.html">code-wheel.html</a></p>
+  </footer>
+</main>
+
+<script>
+  (function () {
+    var KEY = 'crystal-run-checklist';
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { saved = {}; }
+    document.querySelectorAll('#checklist input').forEach(function (box) {
+      var li = box.closest('li');
+      box.checked = !!saved[box.id];
+      li.classList.toggle('done', box.checked);
+      box.addEventListener('change', function () {
+        saved[box.id] = box.checked;
+        li.classList.toggle('done', box.checked);
+        try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      });
+    });
+  })();
+</script>
+</body>
+</html>

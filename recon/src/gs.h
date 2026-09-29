@@ -82,17 +82,28 @@
 #define POST_DOCTOR	5
 #define NPOSTS		6
 
-/* a crew record (CR_SIZE bytes) */
+/* a crew record of the roster gs.crew (0x16 bytes) */
+struct crew {
+	BYTE cr_name[15];	/* +0x00 the name; an empty name ends the roster */
+	UBYTE cr_science;	/* +0x0F the five skills */
+	UBYTE cr_navigation;	/* +0x10 */
+	UBYTE cr_engineering;	/* +0x11 */
+	UBYTE cr_communication;	/* +0x12 */
+	UBYTE cr_medicine;	/* +0x13 */
+	UBYTE cr_vitality;	/* +0x14 0 dead .. 100 */
+	UBYTE cr_race;		/* +0x15 RACE_* */
+};
 #define NCREW		25		/* crew records in gs.crew */
-#define CR_SIZE		0x16
-#define CR_NAME		0x00		/* 15 bytes */
-#define CR_SCIENCE	0x0f		/* the five skills */
-#define CR_NAVIGATION	0x10
-#define CR_ENGINEERING	0x11
-#define CR_COMMUNICATION 0x12
-#define CR_MEDICINE	0x13
-#define CR_VITALITY	0x14		/* 0 dead .. 100 */
-#define CR_RACE		0x15
+#define CR_SIZE		((WORD) sizeof(struct crew))
+/* the offsets of the fields in a record: the code addresses a field as record offset (number * CR_SIZE) + field */
+#define CR_NAME		offsetof(struct crew, cr_name)
+#define CR_SCIENCE	offsetof(struct crew, cr_science)
+#define CR_NAVIGATION	offsetof(struct crew, cr_navigation)
+#define CR_ENGINEERING	offsetof(struct crew, cr_engineering)
+#define CR_COMMUNICATION offsetof(struct crew, cr_communication)
+#define CR_MEDICINE	offsetof(struct crew, cr_medicine)
+#define CR_VITALITY	offsetof(struct crew, cr_vitality)
+#define CR_RACE		offsetof(struct crew, cr_race)
 #define NSKILLS		5		/* the skills CR_SCIENCE .. CR_MEDICINE */
 #define SKILL_MAX	250		/* the top of the skill scale (the best aptitude's cap) */
 #define VITALITY_FULL	100		/* a crew member's full vitality */
@@ -126,7 +137,7 @@ struct gamestate {
 	UBYTE comm_hp;		/* +0x00F communications condition */
 	BYTE shipname[14];	/* +0x010 */
 	LONG credits;		/* +0x01E */
-	BYTE crew[NCREW][CR_SIZE];	/* +0x022 the crew roster: name[15], five skills, vitality, race */
+	struct crew crew[NCREW];	/* +0x022 the crew roster */
 	WORD post_slot[NPOSTS];	/* +0x248 crew record offset of each post (into crew; -1 vacant) */
 	BYTE trans[NTRANS][TR_SIZE];	/* +0x254 the bank ledger ring {type, pad, WORD date, LONG amount} */
 	UBYTE ntrans;		/* +0x29C ledger entries in the ring */

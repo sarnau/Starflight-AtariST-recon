@@ -47,7 +47,7 @@ WORD personnel_screen()
 		    DI_AREA, AT_MID(-36), AT_MID(24), 4, 32, DA_CALL, pers_prev_record, DA_KEY, K_LEFT, DA_KEY2, 'p',
 		    DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
 		    0);
-		if (GSB(GS_CREW + 24 * CR_SIZE))
+		if (GSB(GS_CREW + (NCREW - 1) * CR_SIZE))
 			DLItem(PSI_ADD, DS_DISABLED);
 		DLItem(PSI_TRAIN, DS_DISABLED);
 		if (pers_cur < 0)

@@ -163,9 +163,9 @@ WORD idx;
 {
 	WORD i, off;
 
-	off = idx * 22;
-	memmove_src2dest(gs.crew[1] + off, gs.crew[0] + off, (NCREW - idx - 1) * CR_SIZE);
-	memset(gs.crew[NCREW - 1], CR_SIZE, 0);
+	off = idx * CR_SIZE;
+	memmove_src2dest((BYTE *) &gs.crew[1] + off, (BYTE *) &gs.crew[0] + off, (NCREW - idx - 1) * CR_SIZE);
+	memset(&gs.crew[NCREW - 1], CR_SIZE, 0);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2) {
 		if (GSW(i) == off)
 			game_state_set_word(i, -1);

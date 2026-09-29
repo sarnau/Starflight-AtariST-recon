@@ -1450,6 +1450,13 @@ Checks: every module's assembly the same as the committed state with each old sy
 one-off comparison, since `--as` cannot express `_post_slot+2` = `_gs+586`); the relink IDENTICAL; `verify.py --all` 204
 modules, 0 mismatches.
 
+**The crew record as a struct (done).** `gs.crew` is `struct crew crew[NCREW]` (gs.h): `cr_name[15]`, the five skills,
+`cr_vitality`, `cr_race`. The code addresses a crew field as a byte offset (record number * `CR_SIZE` + field, also what
+`gs.post_slot[]` holds), so the accesses stay; `CR_SIZE` is `(WORD) sizeof(struct crew)` and every `CR_*` field offset is
+`offsetof(struct crew, ...)`. `crew_delete_record` moves the records by byte offset (`(BYTE *) &gs.crew[1] + off`), and
+its `idx * 22` is `idx * CR_SIZE`; the roster bounds 25 / 24 in the Personnel files are `NCREW` / `NCREW - 1`.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

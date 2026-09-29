@@ -265,9 +265,9 @@ Code: [artifact_table.c](../recon/src/artifact_table.c), [artifact.h](../recon/s
 | +0 | 1 | `ar_gy` | star y; **0 ends the table** |
 | +1 | 1 | `ar_gx` | star x |
 | +2 | 1 | `ar_orbit` | orbit of the planet |
-| +3 | 1 | `ar_acre` | acre number, low 8 bits |
-| +4 | 1 | `ar_oy` | the object's `ao_y` in the acre (0..95) |
-| +5 | 1 | `ar_ox` | low 6 bits: `ao_x` (0..47); `AR_ACRE8` (0x40) = bit 8 of the acre number |
+| +3 | 1 | `ar_box` | object-database box number, low 8 bits |
+| +4 | 1 | `ar_oy` | the object's `ao_y` in the box (0..95) |
+| +5 | 1 | `ar_ox` | low 6 bits: `ao_x` (0..47); `AR_BOX8` (0x40) = bit 8 of the box number |
 | +6 | 1 | `ar_type` | `OBJ_*` ([planet.h](../recon/src/planet.h)) |
 | +7 | 1 | `ar_kind` | artifact number, MSGTEXT entry + 1, or ruin kind; + `AR_DROPPED` (0x33) for an object the player put down |
 
@@ -641,7 +641,8 @@ written before the reconstruction. The source code now settles several of their 
   requests and flags. The area 0x1A5E..0x1BFF is not all unused: only 0x1A76 on is.
 * **ENCNTRS.DAT** type bytes are one `UWORD et_flags` (race nibble, vessel kinds, size class, homeworld bit, orbit nibble). Bits
   11..14 of an instance count the ships destroyed. The hyperspace instances never lie on a star; the 129 system instances always do.
-* **ARTIFAX.DAT** byte 3 (+ bit 6 of byte 5) is an **acre** number, not a 0..287 scanner column. Byte 6 is the object type
+* **ARTIFAX.DAT** byte 3 (+ bit 6 of byte 5) is an object-database **box** number (0..287: 12 rows x 24 columns of
+  96 x 48 units), not a scanner column. Byte 6 is the object type
   (`OBJ_*`), byte 7 its kind. "Class 5 / item 4" means ancient ruins.
 * **GALAXY.DAT planet records** are the first 12 bytes of `struct planet` (kind, class, gravity, seed, map seed, bio / mineral /
   ruin / special chances). Map seed 0 selects `EARTH.DAT` and belongs to planet 0x12, Earth at 215,86.

@@ -1,5 +1,5 @@
 /*
- * o2_crt_life.c - creature object predicates and the creation of the creatures of an acre.
+ * o2_crt_life.c - creature object predicates and the creation of the creatures of a box.
  *
  * Original: O02.OVL (hunk 5) code offsets 0x5534..0x59D4 (1184 bytes, 13 functions).  No strings.
  *
@@ -13,9 +13,9 @@
  *   O2:056B0  minerals_deposit_count_get  UBYTE counter of mineral deposits created
  *   O2:056BE  creature_base_species       species record of the first variant (walk back to +30 == 0)
  *   O2:056F6  creature_species_instantiate  copy the base species' fields into a variant and generate it
- *   O2:05804  creature_obj_init           set up the acre object from the species record
- *   O2:05858  creature_spawn_instance     put one creature on a random midland cell of the acre
- *   O2:058F6  creature_spawn_for_acre     spawn the creatures of every species living at the planet's latitude
+ *   O2:05804  creature_obj_init           set up the box object from the species record
+ *   O2:05858  creature_spawn_instance     put one creature on a random midland cell of the box
+ *   O2:058F6  creature_spawn_for_box     spawn the creatures of every species living at the planet's latitude
  */
 #include "sf.h"
 #include "creature.h"
@@ -29,25 +29,25 @@ UBYTE ncreatures = 0;			/* D:7A28 */
 UBYTE ndeposits = 0;			/* D:7A29 */
 
 BYTE creature_obj_stamina_zero(o)
-struct acreobj *o;
+struct boxobj *o;
 {
 	return (o->ao_stamina <= 0);
 }
 
 BYTE creature_obj_mood_high(o)
-struct acreobj *o;
+struct boxobj *o;
 {
 	return (o->ao_aggression >= AGGR_HOSTILE);
 }
 
 BYTE creature_obj_mode_zero(o)
-struct acreobj *o;
+struct boxobj *o;
 {
 	return (o->ao_mode == MOVE_WALK);
 }
 
 WORD creature_obj_collectable(o)
-struct acreobj *o;
+struct boxobj *o;
 {
 	if (creature_obj_stamina_zero(o) || !creature_obj_mood_high(o))
 		return -1;
@@ -144,7 +144,7 @@ struct species *s, *base;
 }
 
 VOID creature_obj_init(o, s)
-struct acreobj *o;
+struct boxobj *o;
 struct species *s;
 {
 	o->ao_hp = s->sp_hit_points;
@@ -155,10 +155,10 @@ struct species *s;
 	o->ao_stamina = s->sp_stamina;
 }
 
-VOID creature_spawn_instance(i, acre, yoff, xoff)
-WORD i, acre, yoff, xoff;
+VOID creature_spawn_instance(i, box, yoff, xoff)
+WORD i, box, yoff, xoff;
 {
-	struct acreobj *o;
+	struct boxobj *o;
 	struct species *s;
 	WORD x, y;
 
@@ -166,7 +166,7 @@ WORD i, acre, yoff, xoff;
 	x = rand2(48);
 	y = rand2(96);
 	if (planet_cell_is_midland(y + yoff, x + xoff)) {
-		o = creature_record_alloc(acre, -1);
+		o = creature_record_alloc(box, -1);
 		o->ao_type = OBJ_CREATURE;
 		o->ao_kind = i;
 		o->ao_x = x;
@@ -177,8 +177,8 @@ WORD i, acre, yoff, xoff;
 	}
 }
 
-VOID creature_spawn_for_acre(acre)
-WORD acre;
+VOID creature_spawn_for_box(box)
+WORD box;
 {
 	WORD zone, j, i, cnt;
 	struct species *s, *base;
@@ -187,7 +187,7 @@ WORD acre;
 
 	zone = planet_lat_zone();
 	life = creature_zone_ptr(zone);
-	creature_box_to_xy(acre, &yoff, &xoff);
+	creature_box_to_xy(box, &yoff, &xoff);
 	for (i = 0; i < curplanet->pl_nspecies; i++) {
 		s = creature_species_ptr(i);
 		if (s->sp_zone == zone) {
@@ -197,7 +197,7 @@ WORD acre;
 				base = creature_base_species(i);
 				creature_species_instantiate(i, s, base);
 				for (j = 1; j <= cnt; j++)
-					creature_spawn_instance(i, acre, yoff, xoff);
+					creature_spawn_instance(i, box, yoff, xoff);
 			}
 		}
 	}

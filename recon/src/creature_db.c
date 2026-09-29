@@ -224,7 +224,7 @@ WORD box;
 	creature_box_unmark(box);
 }
 
-struct acreobj *creature_record_alloc(box, big)
+struct boxobj *creature_record_alloc(box, big)
 WORD box;
 BYTE big;
 {
@@ -242,7 +242,7 @@ BYTE big;
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
 	creature_index_shift(box, big, -1);
-	return (struct acreobj *) (box_records + (LONG) pos * 6);
+	return (struct boxobj *) (box_records + (LONG) pos * 6);
 }
 
 VOID creature_record_add(box, src, big)
@@ -268,11 +268,11 @@ BYTE big;
 	memmove_src2dest(src, box_records + (LONG) pos * 6, big ? 12 : 6);
 }
 
-struct acreobj *creature_box_first(box)
+struct boxobj *creature_box_first(box)
 WORD box;
 {
 	box_end = box_records + (LONG) box_index[box + 1] * 6 - 6;
-	return (struct acreobj *) (box_records + (LONG) box_index[box] * 6);
+	return (struct boxobj *) (box_records + (LONG) box_index[box] * 6);
 }
 
 BYTE creature_box_more(p)
@@ -281,12 +281,12 @@ UBYTE *p;
 	return p <= box_end;
 }
 
-struct acreobj *creature_record_next(p)
+struct boxobj *creature_record_next(p)
 register UBYTE *p;
 {
 	if (*p == OBJ_CREATURE)
-		return (struct acreobj *) (p + 12);
-	return (struct acreobj *) (p + 6);
+		return (struct boxobj *) (p + 12);
+	return (struct boxobj *) (p + 6);
 }
 
 WORD creature_box_from_xy(y, x, pbox)

@@ -6,6 +6,7 @@
 #include "gfx.h"
 #include "txt.h"
 #include "sys.h"
+#include "colours.h"
 
 /*
  * fillrec: the clipped rectangle fill (MicroMagic ST toolkit; Omega's fillrec.c).
@@ -64,10 +65,10 @@ BYTE colour;
 		xoff = 0;
 		nwords++;
 	}
-	if (ismono) {
+	if (ismono) {			/* one plane: every colour but black draws in it */
 		if (colour)
 			colour |= 1;
-	} else if (!iscolor && colour && !(colour & 3))
+	} else if (!iscolor && colour && !(colour & 3))	/* two planes: keep a colour visible there */
 		colour |= 3;
 	if (hidden = scrshow)
 		mouhide(y1, x1, y2 + y1, x2);
@@ -76,10 +77,10 @@ BYTE colour;
 		setplan(plane);
 		drwmove(y1, x1);
 		if (xoff)
-			boxfill(bits & lmask, (colour & 0x80) ? -1 : ~lmask, y2, 2);
+			boxfill(bits & lmask, (colour & CLR_XOR) ? -1 : ~lmask, y2, 2);
 		if (nwords > 0) {
 			drwmove(y1, x1 + xoff);
-			if (colour & 0x80)
+			if (colour & CLR_XOR)
 				boxfill(bits, -1, y2, nwords + nwords);
 			else if (colour == 0) {
 				if (plane == 0)
@@ -89,7 +90,7 @@ BYTE colour;
 		}
 		if (rmask) {
 			drwmove(y1, x2);
-			boxfill(bits & rmask, (colour & 0x80) ? -1 : ~rmask, y2, 2);
+			boxfill(bits & rmask, (colour & CLR_XOR) ? -1 : ~rmask, y2, 2);
 		}
 	}
 	if (hidden)

@@ -63,9 +63,9 @@ WORD flags, row, col;
 	UBYTE *q;
 	register WORD dx, dy, wrap;
 
-	dx = (flags & 1) ? 1 : -1;
-	dy = (flags & 2) ? MAP_W : -MAP_W;
-	wrap = (((flags & 2) >> 1) ^ (row >= 0)) ? 0 : 1;
+	dx = (flags & QUAD_RIGHT) ? 1 : -1;
+	dy = (flags & QUAD_LOWER) ? MAP_W : -MAP_W;
+	wrap = (((flags & QUAD_LOWER) >> 1) ^ (row >= 0)) ? 0 : 1;
 	row = (row >= 0) ? row - 1 : -row;
 	i = 0;
 	do {
@@ -84,7 +84,7 @@ WORD flags, row, col;
 			q += dx;
 			x += dx;
 			if (x < 0 || x >= MAP_W) {
-				q -= (flags & 1) ? MAP_W : -MAP_W;
+				q -= (flags & QUAD_RIGHT) ? MAP_W : -MAP_W;
 				x = 24;
 			}
 			j++;
@@ -101,7 +101,7 @@ WORD flags, row, col;
  *
  *   O1:BEF6  land_draw_patch   copy the patch through land_patch, then draw its 64 cells as quadrilaterals with
  *                              gfx_fill_quad_v (polygon fill); four variants mirror the projection in x and / or y
- *                              by the two low bits of the flags.  Returns 0 if interrupted, -1 when done.
+ *                              by the flags QUAD_RIGHT / QUAD_LOWER.  Returns 0 if interrupted, -1 when done.
  */
 
 WORD land_draw_patch(src, div, flags, row, col)
@@ -116,8 +116,8 @@ WORD flags, row, col;
 	land_patch(src, buf, flags, row, col);
 	ra = land_row9;
 	rc = buf;
-	if (flags & 1) {
-		if (flags & 2) {
+	if (flags & QUAD_RIGHT) {
+		if (flags & QUAD_LOWER) {
 			for (i = 0; i < 8; i++) {
 				if ((BYTE) check_abort(2))
 					return 0;
@@ -147,7 +147,7 @@ WORD flags, row, col;
 			}
 		}
 	} else {
-		if (flags & 2) {
+		if (flags & QUAD_LOWER) {
 			for (i = 0; i < 8; i++) {
 				if ((BYTE) check_abort(2))
 					return 0;

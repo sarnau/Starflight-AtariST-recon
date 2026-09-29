@@ -12,7 +12,7 @@ the reconstruction's names:
             (creature_species_instantiate), its LIFE SUMMARY line (creature_print_life_summary) and its Look text
             (creature_describe_species).  Writes docs/data/species.csv, the icon sheet and prints the bestiary tables.
   closeup   one acre around a position as the terrain vehicle sees it: the terrain (acregenerate), and the objects the
-            game places when it populates the box (planet_populate_acre: minerals, ruins, table objects, creatures).
+            game places when it populates the box (planet_fill_box: minerals, ruins, table objects, creatures).
 
 The planet generator seeds its own random sequence (rand2) from the planet, so records, ecology and species parts are
 the same in every game.  A few things come from the shared rand(), which the game seeds from XBIOS Random() at start:

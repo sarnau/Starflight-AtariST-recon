@@ -2,7 +2,7 @@
  * o2_ai_pred.c - creature AI state: TV shot flags, mode setters, kill, and the small predicates the AI is built from.
  *
  * Original: O02.OVL (hunk 5) code offsets 0x8F8A..0x965C (1746 bytes, 51 functions, three inline strings).
- * The current creature is described by curobj (D:A15E, its acre object) and cursp (D:A162, its species record), its cell
+ * The current creature is described by curobj (D:A15E, its box object) and cursp (D:A162, its species record), its cell
  * by crc / crr (D:A158 / D:A15A), the terrain vehicle by tvc / tvr (D:A156 / D:A154), the last shot target by shotc / shotr
  * (D:A150 / D:A152); tvshot_ai (D:80E2) says a shot was fired this turn, tvlaser (D:80E3) that it was the laser (else stunner).
  * Species niche bytes are read unsigned here (moveq #0 / move.b), hence the casts.

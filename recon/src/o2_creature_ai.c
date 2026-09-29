@@ -16,7 +16,7 @@
 
 VOID tv_resolve_shot_at_target()
 {
-	struct acreobj *p;
+	struct boxobj *p;
 	WORD co;
 	WORD ro;
 	WORD box;
@@ -39,7 +39,7 @@ VOID tv_resolve_shot_at_target()
 
 WORD creature_ai_tick_neighbourhood()
 {
-	register struct acreobj *p;
+	register struct boxobj *p;
 	WORD co;
 	WORD ro;
 

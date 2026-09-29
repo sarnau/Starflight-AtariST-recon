@@ -1,13 +1,13 @@
 /*
- * o2_planet_draw.c - draw the objects of an acre as icons (or as small boxes) on the surface map.
- * Inline strings (the two Error messages).  struct acreobj: planet.h; struct species: creature.h.
+ * o2_planet_draw.c - draw the objects of a box as icons (or as small boxes) on the surface map.
+ * Inline strings (the two Error messages).  struct boxobj: planet.h; struct species: creature.h.
  *
  * Original: O02.OVL, O2:0x3A94..0x41D0 (1852 bytes, one function).  The map is drawn with Tdraw(y, x, 2, icon) (tile set 2 = the
  * icon tiles) or, for mode VM_FAR, as boxes with fillrec.  The screen position of a cell (cy, cx) is
  *     y = (cy - y0 + 1) * dy + sy0        x = (cx - x0) * dx + sx0
  *
  *   O2:3A94  planet_draw_objects   ENTRY: planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode): draw the TV marker (icon
- *                                  0x19) and every object of the acre that lies in the window [y0, y0 + hy) x [x0, x0 + wx).
+ *                                  0x19) and every object of the box that lies in the window [y0, y0 + hy) x [x0, x0 + wx).
  *                                  Icon numbers: creature 0x13 dead / species icon / 0x11 / 0x12 (by mode), item 0x15 / 0x1b,
  *                                  ruin 0x17 / 0x18, 0x16 (type 2; type 7 is never made), specimen 0x14; +0x20 when mode is non-zero.
  */
@@ -29,12 +29,12 @@
 VOID planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode)
 WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 {
-	register struct acreobj *p;
+	register struct boxobj *p;
 	register WORD cx, cy;
-	WORD acre;
-	WORD tvacre;
+	WORD box;
+	WORD tvbox;
 	WORD icon;
-	struct acreobj *obj;
+	struct boxobj *obj;
 	struct species *sp;
 	BYTE hidden;
 	WORD tx;
@@ -51,23 +51,23 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		x0 += 1152;
 	else if (x0 >= 1152)
 		x0 -= 1152;
-	if (!(BYTE) creature_box_from_xy(y0, x0, &acre))
+	if (!(BYTE) creature_box_from_xy(y0, x0, &box))
 		return;
 	x0 = x0 % 48;
 	y0 = y0 % 96;
 	mainview_clip();
 	ship_get_map_pos(&ty, &tx);
-	if (!(BYTE) creature_box_from_xy(ty, tx, &tvacre)) {
+	if (!(BYTE) creature_box_from_xy(ty, tx, &tvbox)) {
 		Tnoclip();
 		return;
 	}
-	if (tvacre == acre) {
+	if (tvbox == box) {
 		tx = tx % 48;
 		ty = ty % 96;
 		if (x0 <= tx && tx < x0 + wx && ty >= y0 && ty < y0 + hy)
 			Tdraw(YPOS(ty), XPOS(tx), TG_MAP, OFS + IC_TV);
 	}
-	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_type == OBJ_NONE) {
 			Error("BAD ICON class = 0");
 			Tnoclip();
@@ -151,7 +151,7 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 				}
 				break;
 			default:
-				Error("BAD ICON: %d;BOX:%d,X:%d,Y:%d", p->ao_type, acre, p->ao_x, p->ao_y);
+				Error("BAD ICON: %d;BOX:%d,X:%d,Y:%d", p->ao_type, box, p->ao_x, p->ao_y);
 			}
 		}
 	}

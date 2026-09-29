@@ -334,7 +334,7 @@ WORD tvc;		/* D:A156 */
 WORD crc;		/* D:A158 */
 WORD crr;		/* D:A15A */
 WORD cur_box;		/* D:A15C */
-struct acreobj *curobj;		/* D:A15E */
+struct boxobj *curobj;		/* D:A15E */
 struct species *cursp;		/* D:A162 */
 WORD nbbox0;		/* D:A166 */
 WORD nbbox1;		/* D:A168 */

@@ -5,7 +5,7 @@
  *
  *   C:0705A  artifact_table_add          append a record to the first free slot (table gamestate+0x2a2..0x55a)
  *   C:070C2  artifact_table_rewind       iterator = start of the table
- *   C:070D2  artifact_table_find         find the next record of (star, orbit, acre), output its type, kind and place;
+ *   C:070D2  artifact_table_find         find the next record of (star, orbit, box), output its type, kind and place;
  *                                        returns its galaxy y (0 at the end of the table)
  *   C:071A0  artifact_table_remove       delete the next record of (star, orbit) with that type by shifting the rest up
  *                                        (OBJ_MESSAGE also matches OBJ_SPECIAL)
@@ -18,8 +18,8 @@
 #include "sys.h"
 #include "gs.h"
 
-VOID artifact_table_add(gy, gx, orbit, acre, oy, ox, type, kind)
-WORD gy, gx, orbit, acre, oy, ox, type, kind;
+VOID artifact_table_add(gy, gx, orbit, box, oy, ox, type, kind)
+WORD gy, gx, orbit, box, oy, ox, type, kind;
 {
 	register struct artrec *p, *end;
 
@@ -31,10 +31,10 @@ WORD gy, gx, orbit, acre, oy, ox, type, kind;
 		p->ar_gy = gy;
 		p->ar_gx = gx;
 		p->ar_orbit = orbit;
-		p->ar_acre = acre;
+		p->ar_box = box;
 		p->ar_oy = oy;
-		if (acre & 0x100)
-			ox += AR_ACRE8;
+		if (box & 0x100)
+			ox += AR_BOX8;
 		p->ar_ox = ox;
 		p->ar_type = type;
 		p->ar_kind = kind;
@@ -46,16 +46,16 @@ VOID artifact_table_rewind()
 	artifact_iter = (struct artrec *) (gsdata + GS_ARTIFACTS);
 }
 
-BYTE artifact_table_find(gy, gx, orbit, acre, ptype, pkind, poy, pox)
-WORD gy, gx, orbit, acre;
+BYTE artifact_table_find(gy, gx, orbit, box, ptype, pkind, poy, pox)
+WORD gy, gx, orbit, box;
 WORD *ptype;
 BYTE **pkind;
 WORD *poy, *pox;
 {
 	while (artifact_iter->ar_gy) {
 		if (artifact_iter->ar_gy == gy && artifact_iter->ar_gx == gx && artifact_iter->ar_orbit == orbit
-		    && artifact_iter->ar_acre == (acre & 0xff)
-		    && ((artifact_iter->ar_ox & AR_ACRE8) << 2) == (acre & 0x100))
+		    && artifact_iter->ar_box == (box & 0xff)
+		    && ((artifact_iter->ar_ox & AR_BOX8) << 2) == (box & 0x100))
 			break;
 		artifact_iter++;
 	}

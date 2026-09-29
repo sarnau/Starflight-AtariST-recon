@@ -6,7 +6,7 @@
 #ifndef CREATURE_H
 #define CREATURE_H
 #include "sf.h"
-#include "planet.h"			/* struct planet, struct star, struct acreobj */
+#include "planet.h"			/* struct planet, struct star, struct boxobj */
 
 /* the species record, 0xB6 bytes, kept by the resident program (creature_species_ptr(i) returns a pointer to species i).
    The pointer fields are text words for the description (all reset to "" by creature_species_record_clear). */
@@ -159,7 +159,7 @@ struct zlife {
 	BYTE zl_producers_left;	/* +10 producer slots still to fill (counts down) */
 	BYTE zl_consumers_left;	/* +11 consumer slots still to fill (counts down) */
 	BYTE zl_cnt[8];		/* +12 count of species per slot */
-	UBYTE zl_abundance;	/* +1A variants per slot, then how many creatures spawn: rand(3n + 1) per species and acre */
+	UBYTE zl_abundance;	/* +1A variants per slot, then how many creatures spawn: rand(3n + 1) per species and box */
 };
 
 /* per zone capacity record, creature_zone_env_ptr(i) */
@@ -175,7 +175,7 @@ struct zenv {
 /* functions (moved here from the declarations repeated in the C sources) */
 /* creature_db.c */
 extern VOID creature_record_delete(), creature_box_to_xy(), creature_box_mark();
-extern struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
+extern struct boxobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
 extern BYTE creature_box_more(), creature_box_is_marked();
 extern WORD creature_box_from_xy();
 extern struct species *creature_species_ptr();
@@ -232,7 +232,7 @@ extern WORD creature_specimen_mass(), creature_species_kind_index();
 /* o2_crt_cover.c */
 extern BYTE *creature_pick_animal_likeness();
 /* o2_crt_life.c */
-extern VOID creature_spawn_for_acre();
+extern VOID creature_spawn_for_box();
 extern BYTE creature_obj_mode_zero();
 extern WORD creature_obj_collectable();
 /* o2_desc_life.c */
@@ -277,7 +277,7 @@ extern WORD nspecies;
 extern WORD crr;
 extern WORD crc;
 extern WORD cur_box;		/* D:A15C */
-extern struct acreobj *curobj;		/* D:A15E */
+extern struct boxobj *curobj;		/* D:A15E */
 extern struct species *cursp;		/* D:A162 */
 extern BYTE *desctext;		/* D:BEAA */
 extern WORD nbbox1;

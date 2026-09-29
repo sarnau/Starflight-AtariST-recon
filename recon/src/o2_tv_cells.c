@@ -1,6 +1,6 @@
 /*
  * o2_tv_cells.c - terrain vehicle: picking up and describing the objects of a map cell, and the targeting cursor.
- * struct acreobj: planet.h.  struct crec (the cargo record of a creature / specimen): cargo.h.  No strings.
+ * struct boxobj: planet.h.  struct crec (the cargo record of a creature / specimen): cargo.h.  No strings.
  *
  * Original: O02.OVL, O2:0x3518..0x3A94 (1404 bytes).
  * Cargo engine calls (resident): cargo_select(n) select inventory n (3 = planet surface list), cargo_set_no_merge(f) merge flag,
@@ -11,7 +11,7 @@
  *   O2:3752  minerals_pickup_at_cell      ENTRY: collect the minerals (type 1) of a cell; returns the last kind
  *   O2:3838  tv_describe_creature_dispatch  scan (flag 0) or look description of a creature
  *   O2:386C  tv_look_scan_at_cell         Look (mode -1) / Scan (mode 0) at the clicked cell: describe the TV, the ship and
- *                                         every object of the acre cell
+ *                                         every object of the box cell
  *   O2:3A0A  tv_cursor_reset              cursor: tv_update_cursor_box(-1, 0, 0, 0), previous cell = -1
  *   O2:3A28  tv_cursor_erase              tv_update_cursor_box(prev, -2, 0)
  *   O2:3A44  tv_cursor_track              read the mouse cell and move the cursor box
@@ -30,19 +30,19 @@
 VOID tv_pickup_objects_at_cell(y, x)
 WORD y, x;
 {
-	struct acreobj *p;
+	struct boxobj *p;
 	struct crec *q;
 	struct crec *q2;
-	WORD acre;
+	WORD box;
 	WORD t;
 
-	if (!(BYTE) creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return;
 	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
 	x = x % 48;
 	y = y % 96;
-	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y) {
 			if (p->ao_type == OBJ_CREATURE) {
 				if (creature_obj_mode_zero(p)) {
@@ -52,9 +52,9 @@ WORD y, x;
 					q->cc_gy = gal_y;
 					q->cc_orbit = planet_orbit;
 					q->cc_date = game_time;
-					q->cc_acre = acre & 0xff;
-					q->cc_lon = ((acre & 0x300) >> 2) | x;
-					q->cc_lat = ((acre & 0x400) >> 3) | y;
+					q->cc_box = box & 0xff;
+					q->cc_lon = ((box & 0x300) >> 2) | x;
+					q->cc_lat = ((box & 0x400) >> 3) | y;
 					q->cc_value = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
 					q->cc_volume = p->ao_amount;
 					q->cc_collect = (BYTE) creature_obj_collectable(p);
@@ -81,18 +81,18 @@ WORD y, x;
 WORD minerals_pickup_at_cell(y, x)
 WORD y, x;
 {
-	struct acreobj *p;
-	WORD acre;
+	struct boxobj *p;
+	WORD box;
 	WORD kind;
 
 	kind = 0;
-	if (!(BYTE) creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return 0;
 	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
 	x = x % 48;
 	y = y % 96;
-	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y && p->ao_type == OBJ_MINERAL) {
 			cargo_add(OBJ_MINERAL, (BYTE) p->ao_kind, p->ao_amount);
 			kind = p->ao_kind;
@@ -102,15 +102,15 @@ WORD y, x;
 	return kind;
 }
 
-VOID tv_describe_creature_dispatch(flag, p, acre)
+VOID tv_describe_creature_dispatch(flag, p, box)
 BYTE flag;
-struct acreobj *p;
-WORD acre;
+struct boxobj *p;
+WORD box;
 {
 	if (!flag)
-		tv_scan_describe(OBJ_CREATURE, p, acre);
+		tv_scan_describe(OBJ_CREATURE, p, box);
 	else
-		tv_look_describe(OBJ_CREATURE, p, acre);
+		tv_look_describe(OBJ_CREATURE, p, box);
 }
 
 VOID tv_look_scan_at_cell(mode, y, x)
@@ -119,14 +119,14 @@ WORD y, x;
 {
 	WORD a;
 	WORD b;
-	struct acreobj *p;
+	struct boxobj *p;
 	BYTE found;
 	BYTE oldshow;
-	WORD acre;
+	WORD box;
 
 	planet_pixel_to_map_cell(&y, &x);
-	if (!(BYTE) creature_box_from_xy(y, x, &acre)) {
-		tv_look_describe(0, NULL, acre);
+	if (!(BYTE) creature_box_from_xy(y, x, &box)) {
+		tv_look_describe(0, NULL, box);
 		return;
 	}
 	tw_reset_line_count();
@@ -135,29 +135,29 @@ WORD y, x;
 	setshow(-1);
 	ship_get_map_pos(&a, &b);
 	if (a == y && b == x) {
-		tv_look_describe(OBJ_SHIP, NULL, acre);
+		tv_look_describe(OBJ_SHIP, NULL, box);
 		found = -1;
 	}
 	tv_get_pos(&a, &b);
 	if (a == y && b == x) {
-		tv_look_describe(OBJ_TV, NULL, acre);
+		tv_look_describe(OBJ_TV, NULL, box);
 		found = -1;
 	}
 	x = x % 48;
 	y = y % 96;
-	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y) {
 			if (p->ao_type == OBJ_CREATURE) {
-				tv_describe_creature_dispatch(mode, p, acre);
+				tv_describe_creature_dispatch(mode, p, box);
 				found = -1;
 			} else {
-				tv_look_describe(p->ao_type, p, acre);
+				tv_look_describe(p->ao_type, p, box);
 				found = -1;
 			}
 		}
 	}
 	if (!found)
-		tv_look_describe(0, NULL, acre);
+		tv_look_describe(0, NULL, box);
 	setshow(oldshow);
 }
 

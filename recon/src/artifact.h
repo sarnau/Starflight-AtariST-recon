@@ -7,13 +7,13 @@ struct artrec {
 	UBYTE ar_gy;		/* +0  the star's galaxy y; 0 = end of table */
 	UBYTE ar_gx;		/* +1  its galaxy x */
 	UBYTE ar_orbit;		/* +2  the planet's orbit */
-	UBYTE ar_acre;		/* +3  the acre (its low 8 bits) */
-	BYTE ar_oy;		/* +4  the object's ao_y in the acre */
-	BYTE ar_ox;		/* +5  low 6 bits: the object's ao_x; AR_ACRE8: bit 8 of the acre */
+	UBYTE ar_box;		/* +3  the object-database box (its low 8 bits) */
+	BYTE ar_oy;		/* +4  the object's ao_y in the box */
+	BYTE ar_ox;		/* +5  low 6 bits: the object's ao_x; AR_BOX8: bit 8 of the box */
 	BYTE ar_type;		/* +6  the object's type (OBJ_*) */
 	BYTE ar_kind;		/* +7  its kind; + AR_DROPPED for an object the player put down */
 };
-#define AR_ACRE8	0x40		/* ar_ox: the acre is >= 0x100 */
+#define AR_BOX8	0x40		/* ar_ox: the box is >= 0x100 */
 #define AR_DROPPED	0x33		/* ar_kind above this: put down by the player (kind + AR_DROPPED), no ruin next to it */
 
 /* functions (moved here from the declarations repeated in the C sources) */

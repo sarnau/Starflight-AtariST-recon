@@ -81,7 +81,7 @@ struct crec {
 	UBYTE cc_gy;		/* +0x02 star location y (printed second) */
 	UBYTE cc_gx;		/* +0x03 star location x (printed first) */
 	UBYTE cc_orbit;		/* +0x04 planetary orbit */
-	UBYTE cc_acre;		/* +0x05 low byte of the position code on the planet surface */
+	UBYTE cc_box;		/* +0x05 low byte of the position code on the planet surface */
 	BYTE cc_lat;		/* +0x06 latitude part, bit 7 = bit 10 of the position code */
 	BYTE cc_lon;		/* +0x07 longitude part, bits 7-6 = bits 9-8 of the position code */
 	WORD cc_date;		/* +0x08 date (day count) */

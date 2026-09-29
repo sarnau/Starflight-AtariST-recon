@@ -95,7 +95,7 @@ includes the headers of what it uses, and declares locally only what no other mo
 | header | what it declares | users |
 |---|---|---|
 | `gs.h` | the saved-game block (GS, D:A1CC, 0x1C00 bytes): every field the linker knows by name, in offset order, and the names of the rest of its layout (`GS_*` regions, posts, crew record `CR_*` / `CREW_*`, bank ledger `TR_*`) | resident game code, the Starport (O0), the Bridge |
-| `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct acreobj` (an object of an acre) and the object / cargo types `OBJ_*`, `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
+| `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct boxobj` (an object of an object-database box) and the object / cargo types `OBJ_*`, `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
 | `bridge.h` | the Bridge: its functions, overlay entries, its globals, the command menu records and ids (`MENU_*`, the conversation commands `CMD_*`), the ship status and notepad (includes `gs.h`) | `bridge.c` and its callers |
 | `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state, the script states `CS_*`, the answers `REPLY_*` and the moods / postures `MOOD_*` | the O1 conversation code, the resident dialogue scripts |
 | `enc.h` | the encounter: ship slots (`struct alien`, and `struct ship` for the same slots seen from D:D0AC), vessel types, encounter records, shots | O1 encounter and combat |

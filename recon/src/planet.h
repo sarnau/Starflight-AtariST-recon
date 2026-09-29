@@ -1,9 +1,9 @@
 /*
- * planet.h - the star, planet and acre-object records, and the planet log (resident planet generator, O1 scan / landing /
+ * planet.h - the star, planet and box-object records, and the planet log (resident planet generator, O1 scan / landing /
  * hyperspace, O2 surface, creatures and weather).  Layouts are recovered from the offsets the code uses.
  *
  * Where the code reads a byte through a name table, the field is named after what the table prints (the scan prints +1A /
- * +1B through the atmosphere / hydrosphere names, +13 through the density names; the game's own error text calls an acre
+ * +1B through the atmosphere / hydrosphere names, +13 through the density names; the game's own error text calls a box
  * object's +2 "X").
  *
  * Some bytes are read signed by some code and unsigned by other code:
@@ -87,6 +87,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define CACHE_BLOCK	(2 * CACHE_LOWER)	/* 4608 (0x1200): the whole 2 x 2 block; slot n >= 4 starts at n * ACRE_SIZE */
 #define CACHE_BLOCK_SLOTS 4		/* slots 0..3: the 2 x 2 block (block numbers) */
 #define CACHE_SLOTS	8		/* slots 4..7: single acres */
+#define QUAD_RIGHT	1		/* a slot of the 2 x 2 block (blockptr), a quarter of the globe (land_patch): the right half */
+#define QUAD_LOWER	2		/* the lower half */
 #define ACREWIN_EMPTY	0x7fff		/* acrewin[] origin of an empty slot */
 #define ACREGRID_W	(ACRE_W + 1)	/* 25: the generator's grid (acregrid) has one more column, the right neighbour's edge, */
 #define ACREGRID_H	(ACRE_H + 1)	/* 49: and one more row, the lower neighbour's edge */
@@ -221,7 +223,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define PLANET_SPEMIN_OCEAN 0x38	/* 105,165 orbit 5: an ocean world with life in Spemin space (their encounters); no text
 					   (starflt.com lists it colonizable) */
 
-/* an acre object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
+/* a box object's type (ao_type), also the type of a cargo record (cargo_add(), cargo_cur_type()) */
 #define OBJ_NONE	0		/* invalid: planet_add_object() reports "AddP", planet_draw_objects() "BAD ICON class = 0" */
 #define OBJ_MINERAL	1		/* a mineral deposit; ao_kind the element */
 #define OBJ_ARTIFACT	2		/* an artifact; ao_kind its number */
@@ -232,7 +234,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define RUIN_ANCIENT_ENDURIUM	2	/* an ancient ruin with an Endurium deposit beside it (pl_ruins) */
 #define RUIN_RECENT_STORY	3	/* a recent ruin beside a message or artifact of the story (artifact table) */
 #define RUIN_ANCIENT_STORY	4	/* an ancient ruin of the artifact table (ARTIFAX.DAT: all its ruins) */
-#define RUIN_ANCIENT_MINED	6	/* a table ruin whose Endurium was placed: not again when the acre is rebuilt */
+#define RUIN_ANCIENT_MINED	6	/* a table ruin whose Endurium was placed: not again when the box is repopulated */
 #define OBJ_CREATURE	6
 #define OBJ_BIODATA	8		/* cargo only: bio data */
 #define OBJ_SPECIMEN	9
@@ -243,12 +245,12 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define MOVE_FLY	1		/* flying (two steps a move), */
 #define MOVE_FLOAT	2		/* floating */
 
-struct acreobj {		/* 12 bytes: an object of an acre (mineral deposit, item, message, ruin, creature ...), from the
-				   resident acre lists (creature_record_alloc, creature_box_first / _more / creature_record_next) */
+struct boxobj {		/* 12 bytes: an object of an object-database box (mineral deposit, item, message, ruin, creature ...), from the
+				   resident box lists (creature_record_alloc, creature_box_first / _more / creature_record_next) */
 	UBYTE ao_type;		/* +00 OBJ_* */
 	UBYTE ao_kind;		/* +01 kind / item id / species number */
-	UBYTE ao_x;		/* +02 x in the acre 0..47, drawn at XPOS ("X" in the game's own "BAD ICON" message) */
-	UBYTE ao_y;		/* +03 y in the acre 0..95 */
+	UBYTE ao_x;		/* +02 x in the box 0..47, drawn at XPOS ("X" in the game's own "BAD ICON" message) */
+	UBYTE ao_y;		/* +03 y in the box 0..95 */
 	WORD ao_amount;		/* +04 a mineral's quantity, an artifact's or a creature's volume, a specimen's (volume / 2) << 8 | value / 10 */
 	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */

@@ -49,7 +49,7 @@ VOID planet_calc_neighbour_boxes()
 VOID tv_flash_item_markers()
 {
 	register WORD r0, c0, r1, c1;
-	register struct acreobj *o;
+	register struct boxobj *o;
 	WORD cy, cx, co, ro;
 	WORD box_tl, box_tr, box_bl, box_br;	/* the object boxes at the view's four corners */
 	WORD todo_tr, todo_bl, todo_br;		/* > 0: that corner's box is still to scan */

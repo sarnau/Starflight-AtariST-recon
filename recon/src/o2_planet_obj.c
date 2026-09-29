@@ -1,10 +1,10 @@
 /*
- * o2_planet_obj.c - objects of the surface map: removing (exact / by type) and adding objects of an acre.
+ * o2_planet_obj.c - objects of the surface map: removing (exact / by type) and adding objects of a box.
  *
  * Original: O02.OVL, O2:0x2AAC..0x2FEA (1342 bytes).  Inline strings "DelP : ..." and "AddP ...".  Cells are map coordinates:
- * the object records the position inside its acre (column x % 48, row y % 96).  Acre list walk (resident): creature_box_first(acre)
- * first, creature_box_more(p) valid, creature_record_next(p) next, creature_record_delete(acre, p) delete, creature_record_alloc(acre, 0) new object.
- * The object types are described in planet.h (struct acreobj).
+ * the object records the position inside its box (column x % 48, row y % 96).  Box list walk (resident): creature_box_first(box)
+ * first, creature_box_more(p) valid, creature_record_next(p) next, creature_record_delete(box, p) delete, creature_record_alloc(box, 0) new object.
+ * The object types are described in planet.h (struct boxobj).
  *
  *   O2:2AAC  planet_object_remove_exact  remove the mineral (OBJ_MINERAL) with this kind and exact quantity
  *   O2:2B6E  planet_object_remove        remove / decrement an object of a type (OBJ_SPECIAL matches an OBJ_MESSAGE request)
@@ -27,18 +27,18 @@
 BYTE planet_object_remove_exact(y, x, kind, qty)
 WORD y, x, kind, qty;
 {
-	register struct acreobj *p;
-	WORD acre;
+	register struct boxobj *p;
+	WORD box;
 	WORD cx;
 	WORD cy;
 
-	if (!(BYTE) creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return 0;
 	cx = x % 48;
 	cy = y % 96;
-	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == cx && p->ao_y == cy && p->ao_type == OBJ_MINERAL && p->ao_kind == kind && p->ao_amount == qty) {
-			creature_record_delete(acre, p);
+			creature_record_delete(box, p);
 			planet_redraw_cell_at(y, x);
 			return -1;
 		}
@@ -49,20 +49,20 @@ WORD y, x, kind, qty;
 BYTE planet_object_remove(y, x, type, kind, qty)
 WORD y, x, type, kind, qty;
 {
-	register struct acreobj *p;
-	WORD acre;
+	register struct boxobj *p;
+	WORD box;
 	WORD cx;
 	WORD cy;
 
-	if (!(BYTE) creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return 0;
 	cx = x % 48;
 	cy = y % 96;
-	for (p = creature_box_first(acre); creature_box_more(p); p = creature_record_next(p)) {
+	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == cx && p->ao_y == cy && (p->ao_type == type || (p->ao_type == OBJ_SPECIAL && type == OBJ_MESSAGE))) {
 			if (type == OBJ_CREATURE) {
 				if (p->ao_kind == kind) {
-					creature_record_delete(acre, p);
+					creature_record_delete(box, p);
 					planet_redraw_cell_at(y, x);
 					return -1;
 				}
@@ -78,7 +78,7 @@ WORD y, x, type, kind, qty;
 						artifact_set_egg_prompt(0);
 				} else if (type == OBJ_MESSAGE)
 					artifact_table_remove(gal_y, gal_x, planet_orbit, type, p->ao_kind);
-				creature_record_delete(acre, p);
+				creature_record_delete(box, p);
 				planet_redraw_cell_at(y, x);
 				return -1;
 			}
@@ -87,8 +87,8 @@ WORD y, x, type, kind, qty;
 	return 0;
 }
 
-VOID planet_del_object(acre, y, x, type, kind, qty)
-WORD acre, y, x, type, kind, qty;
+VOID planet_del_object(box, y, x, type, kind, qty)
+WORD box, y, x, type, kind, qty;
 {
 	WORD d;
 
@@ -116,7 +116,7 @@ WORD acre, y, x, type, kind, qty;
 VOID planet_add_object(box, y, x, type, kind, vol, value)
 WORD box, y, x, type, kind, vol, value;
 {
-	struct acreobj *p;
+	struct boxobj *p;
 
 	p = creature_record_alloc(box, 0);
 	if (type == OBJ_NONE)

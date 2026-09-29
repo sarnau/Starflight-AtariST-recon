@@ -396,7 +396,7 @@ heal_rate = (max(1, (medicine + 25) * 2 / 50) + 1) / 2        (crew_calc_heal_ra
 
 ## 7. Objects: the box database ([creature_db.c](../recon/src/creature_db.c))
 
-Every object on the surface is a record (`struct acreobj`, [planet.h](../recon/src/planet.h)) held in a resident arena:
+Every object on the surface is a record (`struct boxobj`, [planet.h](../recon/src/planet.h)) held in a resident arena:
 
 - Creatures (`ao_type` 6) use 12 bytes. Everything else uses the first 6 (type, kind, x, y, amount).
 - The records are sorted by **box**, 96 x 48 units: `box = py / 96 * 24 + px / 48`, 288 boxes. `ao_x` (0..47) and
@@ -421,12 +421,12 @@ new random contents.
 
 ## 8. Minerals, ruins and artifacts
 
-### 8.1 Populating a box ([o2_pln_pop.c](../recon/src/o2_pln_pop.c) `planet_populate_acre`)
+### 8.1 Populating a box ([o2_pln_pop.c](../recon/src/o2_pln_pop.c) `planet_fill_box`)
 
 Each box is populated in order with creatures (§9.3), minerals, table objects and chance ruins, all from the continuing
 `rand2` sequence. The contents of a box therefore depend on the order in which boxes are visited.
 
-**Minerals** (`minerals_populate_acre`):
+**Minerals** (`minerals_populate_box`):
 
 - There are `rand2((pl_min * 3 + 5) / 10)` tries (at most 75), each at a random cell. A deposit is placed only if the
   cell is high (>= 185). On the Crystal Planet every cell qualifies.
@@ -594,7 +594,7 @@ The words (shape, covering, pattern, head part, weapon organ, limbs, likeness su
 build the Look text and the LIFE SUMMARY line. The speed class (0..10) matters to the AI only as zero or non-zero: a
 species with speed 0 never moves.
 
-### 9.3 Spawning (`creature_spawn_for_acre`, [o2_crt_life.c](../recon/src/o2_crt_life.c))
+### 9.3 Spawning (`creature_spawn_for_box`, [o2_crt_life.c](../recon/src/o2_crt_life.c))
 
 When a box is populated, each species of the TV's current zone spawns `rand2(3 * abundance + 1)` times. Each spawn
 gets one random cell of the box and is placed only if the cell is midland. A creature starts walking, with its

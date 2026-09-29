@@ -1306,6 +1306,20 @@ header says that four predicates exist twice (`_b`) and that `creature_obj_attac
 docs/bugs.md). Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches.
 
+**Boxes are not acres; CLR_XOR; the quadrant flags (done).** An acre is 48 x 24 terrain units (`ACRE_H` / `ACRE_W`, the
+acre cache); the object database divides the surface into 288 boxes of 96 x 48 units, and the game's own error text
+says "BOX". The object code called its boxes acres: `struct acreobj` is `struct boxobj`, `ar_acre` / `AR_ACRE8` are
+`ar_box` / `AR_BOX8`, `cc_acre` is `cc_box`, `creature_spawn_for_acre`, `minerals_populate_acre` and
+`planet_acre_has_ruin_at` are `..._box...`, `planet_populate_acre` is `planet_fill_box` (`planet_populate_box(by, bx)`
+already exists: it finds the box and calls this), and the 111 locals and parameters `acre` of artifact_table.c,
+o2_crt_life.c, o2_planet_draw.c, o2_planet_obj.c, o2_pln_pop.c and o2_tv_cells.c (with `tvacre`) are `box` /
+`tvbox`; the comments, docs/data-files.md (whose ARTIFAX note called the 0..287 box number an acre "not a 0..287 scanner
+column"), docs/planets-and-surface.md, the README and planet_survey.py follow. The terrain names stay. fillrec (screen.c)
+tests `colour & CLR_XOR` (was 0x80) and says what the plane adjustments do. The flags of `blockptr` and of
+`land_patch` / `land_draw_patch` are `QUAD_RIGHT` / `QUAD_LOWER` (planet.h). Checks: all 204 modules' assembly identical
+to the committed state (with `--as` for the four function renames), the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches; planet_survey.py finds the same Crystal Planet deposits.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

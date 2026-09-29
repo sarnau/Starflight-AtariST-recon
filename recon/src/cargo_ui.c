@@ -924,7 +924,7 @@ VOID cargo_ui_read_item()
 		rec->cc_gx = saved->cc_gx;
 		rec->cc_gy = saved->cc_gy;
 		rec->cc_orbit = saved->cc_orbit;
-		rec->cc_acre = saved->cc_acre;
+		rec->cc_box = saved->cc_box;
 		rec->cc_lon = saved->cc_lon;
 		rec->cc_lat = saved->cc_lat;
 		rec->cc_date = saved->cc_date;
@@ -942,7 +942,7 @@ VOID cargo_ui_read_item()
 		break;
 	case OBJ_BIODATA:
 	case OBJ_SPECIMEN:
-		pos = ((struct crec *) cargo_pcur[2])->cc_acre;
+		pos = ((struct crec *) cargo_pcur[2])->cc_box;
 		lon = ((struct crec *) cargo_pcur[2])->cc_lon;
 		lat = ((struct crec *) cargo_pcur[2])->cc_lat;
 		pos = ((lon & 0xc0) << 2) | ((lat & 0x80) << 3) | (pos & 0xff);
@@ -1080,7 +1080,7 @@ BYTE from, to, type, item;
 	tmp.cc_gx = rec->cc_gx;
 	tmp.cc_gy = rec->cc_gy;
 	tmp.cc_orbit = rec->cc_orbit;
-	tmp.cc_acre = rec->cc_acre;
+	tmp.cc_box = rec->cc_box;
 	tmp.cc_lon = rec->cc_lon;
 	tmp.cc_lat = rec->cc_lat;
 	tmp.cc_date = rec->cc_date;
@@ -1094,7 +1094,7 @@ BYTE from, to, type, item;
 	rec->cc_gx = tmp.cc_gx;
 	rec->cc_gy = tmp.cc_gy;
 	rec->cc_orbit = tmp.cc_orbit;
-	rec->cc_acre = tmp.cc_acre;
+	rec->cc_box = tmp.cc_box;
 	rec->cc_lon = tmp.cc_lon;
 	rec->cc_lat = tmp.cc_lat;
 	rec->cc_date = tmp.cc_date;

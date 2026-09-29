@@ -15,7 +15,7 @@
 
 
 BYTE *creature_describe_species(o, w)
-struct acreobj *o;
+struct boxobj *o;
 WORD w;
 {
 	struct species *s;

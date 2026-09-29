@@ -370,7 +370,7 @@ WORD y0, x0, y1, x1, colour;
  *   C:1103C  posacre    y / ACRE_H, x / ACRE_W: the map cell
  *   C:11064  latlong    planet position -> degrees (latitude 0..90, longitude 0..180) + flags
  *                       (1 = north / west side); the arguments are pointers, updated in place
- *   C:11106  blockptr   pointer into the 2 x 2 block (flags bit 1 = lower row, bit 0 = right column)
+ *   C:11106  blockptr   pointer into the 2 x 2 block (flags QUAD_LOWER: lower row, QUAD_RIGHT: right column)
  *   C:111DA  slotptr    pointer into a cache slot
  */
 VOID cachereset()
@@ -469,8 +469,8 @@ WORD flags, y, x;
 		y += ACRE_H;
 	if ((x = x % ACRE_W) < 0)
 		x += ACRE_W;
-	o1 = (flags & 2 ? CACHE_LOWER : 0) + y * 2 * ACRE_W;
-	o2 = (flags & 1 ? ACRE_W : 0) + x % ACRE_W;
+	o1 = (flags & QUAD_LOWER ? CACHE_LOWER : 0) + y * 2 * ACRE_W;
+	o2 = (flags & QUAD_RIGHT ? ACRE_W : 0) + x % ACRE_W;
 	if (o1 + o2 < 0 || o1 + o2 >= CACHE_BLOCK)
 		Error("Invalid acre offset %d", o1 + o2);
 	return (LONG) o1 + o2 + acrecache;

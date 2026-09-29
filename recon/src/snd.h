@@ -6,11 +6,17 @@
 #include "sf.h"
 
 /* functions (moved here from the declarations repeated in the C sources) */
+/* console.c */
+extern VOID conout();
+/* gfxasm.a68 */
+extern VOID sndwreg();
 /* snd.c */
-extern VOID snd_keyclick_off(), snd_mute_all(), sndfrq();
-extern LONG rhz200(), timrd();
+extern VOID snd_keyclick_off(), snd_mute_all(), sndfrq(), snd_enable(), sndreset(), snd_all_off(), sndnote(),
+	snd_set_voice_mode(), timinit(), timterm();
+extern LONG rhz200(), timrd(), shz200();
+extern WORD tim60s();
 /* sndseq.c */
-extern VOID sndstop(), sndclik(), idle_tick(), idletim(), start_song();
+extern VOID sndstop(), sndclik(), idle_tick(), idletim(), start_song(), MLoad(), play_song(), sndinit(), sndterm();
 
 /* the songs of STARFLT.SLB (start_song, play_song) */
 #define SONG_NONE	(-1)		/* cursong: none playing */

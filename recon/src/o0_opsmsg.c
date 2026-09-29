@@ -32,8 +32,6 @@
 #define OMI_NEXT	3	/* Next button */
 #define OMI_EXIT	4	/* Exit button (last of the four buttons) */
 
-WORD btx_size();
-VOID tw_rule();
 
 WORD ops_find_prev_header();
 WORD ops_print_message();

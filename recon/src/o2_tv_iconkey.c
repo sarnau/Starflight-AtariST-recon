@@ -15,9 +15,6 @@
 #include "coords.h"
 #include "colours.h"
 
-VOID planet_describe();
-WORD palette_entry();
-VOID list_life_at_latitude();
 
 char *iconname[] = {
 	"Large Producer", "Large Producer", "Medium Size Producer", "Medium Size Producer", "Small Producer",

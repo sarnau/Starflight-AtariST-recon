@@ -23,7 +23,6 @@
 #include "txt.h"
 #include "planet.h"
 
-BYTE *creature_describe_species();
 
 BYTE *roundtbl[4] = { " about", " roughly", " approximately", " around" };
 

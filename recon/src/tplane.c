@@ -15,9 +15,6 @@
 #include "sf.h"
 #include "gfx.h"
 
-VOID blt_copy(), blt_mask(), bltbcpy(), bltbmsk();
-BYTE *unrle();
-VOID toplane();
 
 VOID Tplane(data, y, x, rowsz, rows, w, nplane, skip, mode)
 BYTE *data;

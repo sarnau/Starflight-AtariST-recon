@@ -22,7 +22,6 @@
 #include "sf.h"
 #include "sys.h"
 
-VOID strupper(), ldr_return();
 BYTE *get_BSS_top();
 
 VOID Pterm(retcode)

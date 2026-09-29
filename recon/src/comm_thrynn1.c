@@ -6,7 +6,7 @@
  *   C:0C89C  comm_thrynn_offer_buy_plutonium   if >= 30 plutonium (item 0xf): offer 84% of the load in energy crystals (item 6)
  *   C:0C938  comm_thrynn_plutonium_answer      yes: remove the plutonium, add the crystals, refresh status
  *   C:0C98E  comm_thrynn_offer_shield_device   the alien friendly and no Black Box (artifact 15) yet: offer the device
- *   C:0C9CA  comm_thrynn_shield_device_answer  yes: charge 300 of item 6, give artifact 0xf; else the refusal texts (comm_thrynn_shield_device_answer)
+ *   C:0C9CA  comm_thrynn_shield_device_answer  yes: charge 300 of item 6, give artifact 0xf; else the refusal texts
  */
 #include "sf.h"
 #include "comm.h"

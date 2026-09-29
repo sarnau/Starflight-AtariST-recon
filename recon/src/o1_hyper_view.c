@@ -511,7 +511,7 @@ WORD hyper_in_nebula()
  * Original: O01.OVL O1:0xB5A4..0xB966.
  *
  *   O1:B5A4  hyper_star_reached   -1 if the ship is within 12 units of a star (system entry)
- *   O1:B6F0  hyper_flux_entered   -1 if the ship is at a flux gate end (within 11): jump to the other end, mark it known (hyper_check_flux_entered)
+ *   O1:B6F0  hyper_flux_entered   -1 if the ship is at a flux gate end (within 11): jump to the other end, mark it known
  *   O1:B858  hyper_travel_step    the movement command: one step; on a star "Commencing System Penetration...", on a
  *                                 flux gate the warp effect; updates the nebula flag and its sound
  */

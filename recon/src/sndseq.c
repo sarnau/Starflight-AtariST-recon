@@ -20,14 +20,13 @@
  *   C:126B6  sndbusy   number of slots in use
  *   C:126EA  sndclik   sound on/off flag; off mutes, on with more than one voice busy turns the key click off
  *   C:12710  idle_tick run the idle hook with the 200 Hz count
- *   C:12722  idletim   call the hook at C3D0 (the song sequencer step) if one is installed (lib_idletim)
+ *   C:12722  idletim   call the hook at C3D0 (the song sequencer step) if one is installed
  *
  * Data (defined in the sequencer module): sndslot[5] (struct slot in snd.h; when != 0: busy), cursong (D:C3CC),
  * clickon (D:C3CE), idleptr (D:C3D0).  The "bsr.b" calls inside this module (sndterm->sndstop, sndclik->sndbusy,
  * idle_tick->idletim) show sndterm..idletim are one compilation unit.
  */
 
-VOID sndreset(), snd_all_off();
 
 VOID sndinit()
 {
@@ -99,7 +98,7 @@ LONG now;
  *   C:1273C  tempo2rate  tempo*105/(2*tim60s): song tempo (bpm * 128) -> note-length units per 200 Hz tick
  *   C:1275E  notelen     length of a note code in note-length units (whole note 0x6900): 0x6900>>(c&7), dotted *3/2 (bit 3),
  *                       tuplet *2/3, *4/5, *6/7 (bits 4-5)
- *   C:127B2  mlibread    fileproc callback: read 10-byte header, offset table, all song data (snd_mlib_read_cb)
+ *   C:127B2  mlibread    fileproc callback: read 10-byte header, offset table, all song data
  *   C:12876  MLoad       MLoad(disk, name): load name.slb, install sndstep as idle hook
  *   C:128C0  play_song   switch to song n (stop the old one) and start it if nothing plays
  *   C:128F4  setup_song  fill the voice slots for song n, first event due at time `when`
@@ -128,8 +127,6 @@ struct song {
 	UWORD voiceoff[1];
 };
 
-WORD tim60s();
-VOID sndnote(), snd_set_voice_mode();
 VOID sndstep();
 
 LONG tempo2rate(tempo)

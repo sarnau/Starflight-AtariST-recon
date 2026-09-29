@@ -27,7 +27,7 @@
  *   O2:0C9E6  tv_fuel_set           ENTRY
  *   O2:0C9F4  tv_fuel_consume_move  fuel -= terrain_cost * 100 / weather efficiency
  *   O2:0CA14  tv_fuel_consume_weapon ENTRY: fuel -= n * 310 (a weapon shot)
- *   O2:0CA28  tv_calc_terrain_cost  ENTRY: cost from the elevation under the TV: (elev - 125) * 3 / 2, at least 25; 170 at sea (tv_calc_terrain_cost)
+ *   O2:0CA28  tv_calc_terrain_cost  ENTRY: cost from the elevation under the TV: (elev - 125) * 3 / 2, at least 25; 170 at sea
  *   O2:0CA70  tv_draw_efficiency    ENTRY: print the efficiency percentage (weather / (4 * terrain cost))
  *   O2:0CAD0  tv_calc_distance_to_ship  isqrt(dy^2 + dx^2), dx wrapped around the 1152 columns of the map
  *   O2:0CB42  tv_set_on_foot        ENTRY
@@ -364,7 +364,7 @@ WORD *py, *px;
  *
  *   O2:0D1EE  planet_move_center     tv_y += dy, tv_x += dx (the column wraps); -1 while the row is on the map
  *   O2:0D236  tv_draw_coordinates    ENTRY: "%2d%c x %3d%c" latitude / longitude of a map cell, scrambled without navigation
- *   O2:0D354  tv_draw_center_marker  ENTRY: the TV icon (IC_TV_CREW in the vehicle, IC_CREW on foot) at the view centre (tv_draw_center_marker)
+ *   O2:0D354  tv_draw_center_marker  ENTRY: the TV icon (IC_TV_CREW in the vehicle, IC_CREW on foot) at the view centre
  *   O2:0D418  tv_get_view_origin_px  ENTRY: pixel position of the centre cell
  *   O2:0D4AC  tv_set_view_mode_clamped ENTRY: viewmode = v clamped to VM_NEAR..VM_FAR
  *   O2:0D4D2  tv_change_zoom         ENTRY: VM_ZOOM_IN (-2) / VM_ZOOM_OUT (-1, viewmode + 1: smaller cells) / VM_NEAR..VM_FAR absolute; redraws the view when it changed

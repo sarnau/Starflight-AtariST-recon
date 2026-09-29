@@ -30,9 +30,6 @@ extern struct {
 	struct polypt pt[17];
 } walkpoly;			/* D:4192 (o0_walk.c) */
 
-BYTE polygon_test();
-WORD walk_direction(), building_at(), key_to_building();
-VOID Tclip();
 
 WORD starport_concourse(docked)
 BYTE docked;

@@ -16,7 +16,6 @@
  *   C:12CC6  grpinit  grpinit(pages): set up group memory (C:14848), clip to the whole screen (C:12E86), split rows 8 (C:13FB8)
  *   C:12CE4  grpterm  drop every loaded group and clear group memory
  */
-VOID grpsetup(), Tsplit(), Tdrop(), grpclear();
 
 VOID grpinit(pages)
 WORD pages;
@@ -49,14 +48,11 @@ VOID grpterm()
  *   C:12E92  Tsvclip   save the clip window and set a new one (dead)
  *   C:12EB4  Trsclip   restore it (dead)
  *   C:12EC0  Tsetmap   empty
- *   C:12EC8  Tconv     empty per-platform hook (three register params) (tlb_conv)
+ *   C:12EC8  Tconv     empty per-platform hook (three register params)
  *
  * Differences from Omega: DBInit here also remembers the size in a second word; TDecode's Fsize/Fread use plain WORD
  * lengths; toffset is [8][97] longs (group*0x184 + tile*4).
  */
-VOID *lalloc();
-LONG Fsize();
-VOID scrrect();
 
 
 /*

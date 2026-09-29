@@ -13,7 +13,6 @@
 #include "sys.h"
 #include "bridge.h"
 
-VOID eco_reset_levels(), eco_build_food_web(), eco_generate_species();
 
 VOID creature_copy_niche_to_variants(n)
 WORD n;

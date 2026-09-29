@@ -9,10 +9,11 @@
 /* functions (moved here from the declarations repeated in the C sources) */
 /* btxres.c */
 extern VOID btx_load(), btx_release();
+extern WORD btx_size();
 /* btxtext.c */
 extern VOID btx_text();
 /* fileproc.c */
-extern VOID msgopen(), msgcolr(), msgclose(), msg(), msgfront();
+extern VOID msgopen(), msgcolr(), msgclose(), msg(), msgfront(), msgcur();
 /* keyget.c */
 extern BYTE kbd_stat();
 extern WORD keyget();
@@ -27,7 +28,7 @@ extern BYTE txt_resource();
 /* txtwin.c */
 extern VOID tw_init(), tw_noop(), tw_redraw_buffer(), tw_set_rows(), tw_set_rows_nh(), tw_clear(), tw_clear_nh(), tw_puts(),
 	tw_printf(), tw_printf_sel(), tw_more(), tw_reset_line_count(), tw_buf_clear_from(), tw_check_more(), tw_newline(),
-	tw_btx();
+	tw_btx(), tw_setcursor(), tw_rule();
 extern BYTE tw_input(), confirm();
 extern WORD confirm_at();
 

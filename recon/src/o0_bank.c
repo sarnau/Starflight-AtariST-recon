@@ -15,7 +15,6 @@
 #include "coords.h"
 #include "colours.h"
 
-VOID bank_apply_interest();
 
 BYTE *banktype[] = {
 	"", "Personnel..........", "Game Purchase......", "Ship Configuration.",

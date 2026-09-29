@@ -23,7 +23,6 @@
 #include "sys.h"
 #include "items.h"
 
-VOID creature_obj_set_moved();
 
 VOID creature_pick_step(y, x, pa, pb)
 WORD y, x;

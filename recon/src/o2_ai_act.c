@@ -24,19 +24,9 @@
 #include "sys.h"
 #include "txt.h"
 
-BYTE creature_hit_by_laser(), creature_hit_by_stunner(), creature_has_hp_b(), creature_has_stamina();
-BYTE creature_is_fearful(), creature_is_hostile(), creature_species_smart(), creature_species_speed();
-BYTE creature_stamina_depleted(), creature_species_can_fly(), creature_species_can_float();
-BYTE creature_species_is_plant(), creature_roll_take_off(), creature_roll_take_off_b(), creature_obj_attacking_b(), creature_roll_10pct();
-BYTE creature_roll_10pct_b(), creature_notices_tv(), creature_within3_of_tv();
-BYTE creature_species_aggressive(), tv_shot_is_laser(), creature_obj_attacking(), creature_obj_wandering(), creature_obj_moved();
 BYTE creature_at_map_edge();
-WORD creature_attack_rounds(), creature_attack_strength();
-VOID creature_msg_attacking(), creature_msg_misses(), creature_kill(), creature_hp_decrease(), creature_stamina_decrease();
-VOID creature_stamina_regen(), creature_provoke(), creature_calm(), creature_flee_step();
-VOID creature_approach_step(), creature_wander_step(), creature_set_walking(), creature_set_flying(), creature_set_floating();
 VOID creature_react_mood(), creature_regen_if_alive(), creature_ai_wander(), creature_ai_set_mode();
-BYTE creature_ai_react_to_tv(), creature_attack_hit_test();
+BYTE creature_ai_react_to_tv();
 VOID creature_kill_if_hp_zero();
 
 VOID creature_attack_crew()

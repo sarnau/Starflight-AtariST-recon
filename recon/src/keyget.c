@@ -256,7 +256,6 @@ WORD *rx;
  *   C:18822  Bell      ring the bell through conout(7)
  *   C:18834  chkorig   empty
  */
-VOID conout();
 
 LONG Random()
 {
@@ -361,7 +360,7 @@ WORD x2;
  * scrnoclip in this build's stubs; the name comes from the caller list of the Ghidra project).
  *
  *   C:18946  scrfull   clip window = the whole screen
- *   C:18966  scrrect   intersect the clip window with a logical rectangle (empty -> zeros) (gfx_scrrect)
+ *   C:18966  scrrect   intersect the clip window with a logical rectangle (empty -> zeros)
  */
 VOID scrfull()
 {

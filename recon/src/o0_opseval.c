@@ -20,9 +20,8 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "port.h"
 
-VOID debt_clear(), tiletext();
-WORD ops_messages_screen();
 
 VOID ops_evaluations_header()
 {

@@ -23,8 +23,8 @@
  * sysinit(argc, argv): vidinit(argc,argv) [C:18BE8], sndinit(argc,argv) [C:12642], mouinit(argc,argv) [C:17F0E],
  * timinit, kbd_init, rndinit, txtcolr(-1).  Both sndinit and mouinit take the same (argc, argv) pair as vidinit.
  */
-VOID vidinit(), sndinit(), mouinit(), timinit(), kbd_init(), rndinit(), txtcolr();
-VOID kbd_term(), rndterm(), timterm(), mouexit(), sndterm(), scrquit();
+VOID rndinit(), txtcolr();
+VOID rndterm();
 
 VOID sysinit(argc, argv)
 WORD argc;
@@ -61,7 +61,6 @@ VOID systerm()
  *   C:1165A  kbtime    wait n*7 ticks or for a stroke
  *   C:116A8  ticwait   wait n*7 ticks, then clear
  */
-BYTE mouchk(), joychk();
 
 BYTE kbchk()
 {
@@ -126,7 +125,6 @@ WORD n;
  *   C:11836  clrscrn   fill the screen with one colour
  *   C:1185E  txtfgbg   text colour from foreground/background
  */
-LONG Random();
 
 VOID bonk()
 {
@@ -229,7 +227,6 @@ WORD fg, bg;
  * The switch in txtcolr compiles to the sub.l/subq.l chain (Aztec has no jump table for switch).
  */
 
-WORD drwchar();
 
 VOID txtcolr(c)
 WORD c;

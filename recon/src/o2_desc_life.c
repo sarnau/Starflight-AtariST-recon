@@ -3,7 +3,7 @@
  *
  * Original: O02.OVL (hunk 5) code offsets 0x775A..0x7B2C (978 bytes, one function).  Strings in the data hunk (+S).
  *
- *   O2:0775A  creature_print_life_summary  "<size> <colour> <body> <niche>s with <limbs>, <flight organs> and <weapon>." (msg_printf)
+ *   O2:0775A  creature_print_life_summary  "<size> <colour> <body> <niche>s with <limbs>, <flight organs> and <weapon>."
  */
 #include "sf.h"
 #include "creature.h"

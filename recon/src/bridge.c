@@ -2097,7 +2097,7 @@ WORD bridge_idle_cb()
 				bridge_ret = GM_STARPORT;
 			}
 			if (over_get())
-				return 8;
+				return BRI_OPTIONS;	/* game over: end dlgrun as if Options were pressed */
 		}
 	} while (pad_repeat && bridge_ret == GM_STAY && !want_cargo && !want_starmap && !want_options && !log_active);
 	return bridge_ret;
@@ -2334,7 +2334,7 @@ BYTE from_planet;
  *   C:0BE18  bridge_set_menu           bridge_menu_select(id, redraw both)
  *   C:0BE32  bridge_menu_item_enable   menu->rec[idx].state = flag ? 0 : 2
  *   C:0BE5C  bridge_menu_item_pair     show item i (flag) or its alternative j (hidden)
- *   C:0BEA8  bridge_menu_draw          copy the visible records into items BRI_CMD0..BRI_CMD5, blank the rest (bridge_menu_draw)
+ *   C:0BEA8  bridge_menu_draw          copy the visible records into items BRI_CMD0..BRI_CMD5, blank the rest
  *   C:0BFA2  bridge_menu_select        select menu 0..11 (0 crew list, 1 Captain, 2 Science, 3 Navigator, 4 Comm, 5 Doctor,
  *                                      6 Engineer, 7 Landing, 8 Statement/Question, 9 Posture, 10 Topics, 11 Yes/No), enable
  *                                      its items from ship mode and flags, redraw

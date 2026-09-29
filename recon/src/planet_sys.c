@@ -366,8 +366,8 @@ VOID sys_locate_current_star()
  *   C:07A90  crew_get_skill(skill 1..5, station)   skill value; error "Invalid skill in heal-ov.c"
  *   C:07BB4  crew_find_best(skill, &station)       best living officer for a skill; returns found
  *   C:07C4A  crew_announce_replacement(a, b)       "%s has been replaced by %s."
- *   C:07CC0  crew_replace_officer(a, b)            station a gets station b's officer; redraw in mode 5 (crew_replace_officer)
- *   C:07D0C  crew_fill_vacant_posts                replace every dead officer of stations 1..5 and the captain (crew_fill_vacant_posts)
+ *   C:07CC0  crew_replace_officer(a, b)            station a gets station b's officer; redraw in mode 5
+ *   C:07D0C  crew_fill_vacant_posts                replace every dead officer of stations 1..5 and the captain
  */
 WORD crew_get_skill(skill, station)
 UBYTE skill, station;

@@ -13,8 +13,6 @@
 #include "sys.h"
 #include "txt.h"
 
-VOID desc_article_upper(), desc_article_lower();
-BYTE creature_cover_is_mass_noun();
 
 BYTE *creature_describe_species(o, w)
 struct acreobj *o;

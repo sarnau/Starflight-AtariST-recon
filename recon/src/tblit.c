@@ -16,9 +16,6 @@
 #include "gfx.h"
 #include "txt.h"
 
-VOID bltshift(), bltcopy();
-BYTE blthit();
-WORD pixfrac();
 
 BYTE Tblit(y, x, group, tile, mode)
 WORD y, x, group, tile;

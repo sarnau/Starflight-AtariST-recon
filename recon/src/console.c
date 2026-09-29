@@ -8,7 +8,7 @@
  *   C:1B152  conin      getchar with push-back                          (dead)
  *   C:1B182  conwait    drain console input                             (lib_kbflush, dead)
  *   C:1B19A  conwtim    wait/skip n console characters                  (lib_kbskip, dead)
- *   C:1B1D2  kbhit      non-blocking Crawio(0xff) peek; 0 = char waiting (lib_kbpeek)
+ *   C:1B1D2  kbhit      non-blocking Crawio(0xff) peek; 0 = char waiting
  *   C:1B230  conout     Crawio(c)
  *   C:1B24A  conflush   empty                                           (lib_stub_1b24a, dead)
  *   C:1B252  conrs      read a line into s                              (lib_gets, dead)

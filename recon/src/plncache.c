@@ -26,7 +26,7 @@
  *   C:106EC  acreblock    one block: align the coordinates, seed, clear a grid, generate, store to a slot
  *   C:10760  acreblockw   the same after wrapping a negative px
  */
-VOID acreedges(), acrefill(), acrestore(), posacre();
+VOID posacre();
 VOID acregenerate();
 
 VOID acregenerate(buf, py, px)

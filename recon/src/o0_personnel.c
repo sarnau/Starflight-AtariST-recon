@@ -20,10 +20,6 @@
 #include "colours.h"
 #include "tiles.h"
 
-VOID pers_clear_buttons();
-VOID pers_init_new_crew();
-VOID pers_update_train_buttons(), pers_train_once(), pers_train_fully();
-VOID pers_next_train(), pers_prev_train(), crew_delete_record();
 
 WORD personnel_screen()
 {

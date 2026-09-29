@@ -566,7 +566,7 @@ BYTE mode;
  *                                   ("Item Volume Cost" / "Value"), the account balance, the buttons
  *   C:04D56  cargo_ui_draw_buttons  enable and label the Scan / Read / Take / Drop buttons (dialog items CGI_ACTION / CGI_SCAN) for the
  *                                   highlighted record
- *   C:04ED2  cargo_ui_page          page the list: dir = the item, CGI_PGUP / CGI_PGDOWN; scrolls both panes (cargo_ui_page)
+ *   C:04ED2  cargo_ui_page          page the list: dir = the item, CGI_PGUP / CGI_PGDOWN; scrolls both panes
  *
  * Evidence of one file: cargo_ui_redraw -> cargo_ui_draw_buttons is `bsr.b`.
  */

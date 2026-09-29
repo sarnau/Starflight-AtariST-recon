@@ -197,11 +197,12 @@ extern VOID bridge_set_panel_kind(), ui_set_list_sel(), enc_set_alien_present(),
 extern WORD ui_get_list_sel();
 /* gamecore.c */
 extern LONG debt_get();
-extern VOID panelfill(), hidecoords();
+extern VOID panelfill(), hidecoords(), encload(), setstate(), debt_clear();
 extern WORD shipmass(), shipaccel();
 extern BYTE isplanet();
 /* main.c */
-extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode(), bridgedirty_clear(), bridgedirty_set();
+extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode(), bridgedirty_clear(), bridgedirty_set(),
+	tiletext();
 extern WORD timer_fires(), hour_changed(), menu_options();
 extern LONG timer_remaining();
 extern BYTE timer_poll();
@@ -213,18 +214,21 @@ extern WORD crew_race_stat(), mineral_price(), artifact_attr();
 #define RSTAT_DURABILITY 7		/* damage to vitality is divided by it */
 #define RSTAT_LEARN	8		/* learn rate (0: cannot be trained) */
 #define NRSTAT		9
-extern BYTE *mineral_name(), *artifact_name();
+extern BYTE *mineral_name(), *artifact_name(), *crew_race_string();
 /* o2_crew_heal.c */
 extern WORD crew_random_slot_offset();
-extern VOID crew_check_all_dead(), crew_heal_tick();
+extern VOID crew_check_all_dead(), crew_heal_tick(), crew_calc_heal_rate();
 /* o2_tv.c */
-extern VOID crew_draw_vitality_panel();
-extern WORD crew_draw_vitality_value();
+extern VOID crew_draw_vitality_panel(), tv_activate(), cargo_take_egg_and_device_to_tv(), tv_select_default_weapon(),
+	tv_enter_mode(), tv_zoom_in(), tv_zoom_out(), tv_request_options_menu(), tv_icon_key_button(), tv_weapon_mode_enter(),
+	tv_scan_mode_enter(), tv_look_mode_enter(), tv_direction_command(), tv_cargo_button(), tv_cruise_toggle();
+extern WORD crew_draw_vitality_value(), tv_is_busy(), tv_idle_callback();
 /* planet_sys.c */
 extern BYTE crew_fill_vacant_posts();
 /* save_state.c */
 extern VOID bank_log_transaction(), save_clear_state(), save_noop_hook(), game_state_set_string(), game_state_set_long(),
-	game_state_set_word(), game_state_bit_set(), game_state_byte_add();
+	game_state_set_word(), game_state_bit_set(), game_state_byte_add(), save_save_game(), save_load_game(),
+	bank_apply_interest(), crew_delete_record();
 extern BYTE *game_state_ptr();
 extern LONG game_state_get_long();
 extern WORD game_state_bit_test();

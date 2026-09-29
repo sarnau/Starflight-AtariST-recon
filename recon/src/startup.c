@@ -16,7 +16,6 @@
 #include "sf.h"
 #include "sys.h"
 
-VOID strlower();
 
 BYTE *allocTop = NULL;
 

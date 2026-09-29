@@ -26,7 +26,6 @@
 #include "colours.h"
 #include "race.h"
 
-BYTE *crew_race_string();
 
 VOID pers_init_new_crew(item)
 WORD item;

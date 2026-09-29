@@ -22,7 +22,7 @@
 WORD nextcnt = 0;
 
 BYTE slotin();
-BYTE *blockptr(), *slotptr(), *loadslot();
+BYTE *loadslot();
 
 WORD rangecmp(lo, hi, v)
 WORD lo, hi, v;

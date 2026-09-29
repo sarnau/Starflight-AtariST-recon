@@ -32,8 +32,6 @@
 /* D:2AAA 4 bytes */
 BYTE drvmap[] = { 0, 0, 0, 0 };
 
-WORD drive_is_available();
-WORD Fcreate(), Fclose(), Fdelete();
 
 VOID fileproc(disk, name, mode, proc)
 BYTE disk;

@@ -100,8 +100,8 @@ extern WORD cargo_used_volume(), cargo_free_ship_hold(), cargo_free_tv(), cargo_
 extern BYTE *cargo_cur_name(), *cargo_type_name();
 extern WORD cargo_used_volume_cur();		/* C:2FE6 used cargo (inventory 0) */
 /* cargo_screen.c */
-extern VOID cargo_screen_open(), trade_buy(), trade_sell(), trade_scan_artifact();
-extern BYTE artifact_get_egg_armed();
+extern VOID cargo_screen_open(), trade_buy(), trade_sell(), trade_scan_artifact(), artifact_black_egg_arm(), cargo_screen();
+extern BYTE artifact_get_egg_armed(), trade_depot_screen();
 /* cargo_ui.c */
 extern VOID cargo_ui_click(), cargo_move_record(), cargo_ui_draw_row(), cargo_ui_set_view(), cargo_tv_print_percent_full(),
 	cargo_ui_select_pane(), cargo_msg_no_room_hold(), cargo_ui_unhilite(), cargo_ui_next_item(), cargo_ui_redraw(),

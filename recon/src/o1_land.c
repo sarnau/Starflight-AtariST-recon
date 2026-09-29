@@ -717,7 +717,7 @@ WORD y, x;
  *   O1:0D5E0  zoomout_steps  the frame count and steps of the departure (towards row 576, SURF_H / 2)
  *   O1:0D684  zoomout    render frames while leaving
  *   O1:0D836  rotstep    draw the globe and move the view one column
- *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw (land_set_planet_map)
+ *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw
  *   O1:0D942  land_nop       empty
  */
 /* data moved here from the data-only modules of the relink */

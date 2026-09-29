@@ -236,7 +236,6 @@ BYTE *p;
  *
  * idletim(shz200()) is the music sequencer tick (see sysinit.c / snd.c): the idle hook pointer is called with the 200 Hz counter.
  */
-LONG shz200();
 
 VOID mouupd()
 {
@@ -301,7 +300,7 @@ BYTE gmouok = 0;
 /* D:2B53 1 bytes */
 BYTE mouinit_pad = 0;
 
-VOID moustub(), mouvbl();
+VOID mouvbl();
 
 VOID mouinst()
 {

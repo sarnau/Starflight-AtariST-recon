@@ -19,7 +19,6 @@
 #include "creature.h"
 #include "sys.h"
 
-VOID eco_seed_capacity(), eco_roll_flags_all(), eco_assign_all_levels();
 
 WORD eco_max_capacity(n)
 BYTE n;

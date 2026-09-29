@@ -32,11 +32,8 @@
 #include "txt.h"
 #include "bridge.h"
 #include "items.h"
+#include "tv.h"
 
-BYTE planet_cell_is_high();
-BYTE artifact_table_find_simple(), creature_box_is_marked();
-VOID creature_box_mark();
-VOID creature_spawn_for_acre();
 
 WORD minerals_random_kind()
 {

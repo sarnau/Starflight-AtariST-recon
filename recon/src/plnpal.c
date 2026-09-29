@@ -19,9 +19,6 @@
 #include "bridge.h"
 #include "gs.h"
 
-BYTE pg_mineral_density();
-WORD pg_kind_mass();
-VOID pg_finish();
 
 VOID planet_generate(slot, type, src)
 WORD slot, type;

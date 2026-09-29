@@ -10,7 +10,7 @@
  *   O1:A660  hyper_map_coords     screen point to galaxy coordinates
  *   O1:A69A  hyper_map_print_coords  print "%3d x %3d" in a column
  *   O1:A6D6  hyper_map_print_dist print the distance
- *   O1:A6FE  hyper_map_print_fuel fuel needed = (7 - engine class) * dist * 2 / (50 with artifact 7, else 25) (hyper_map_print_fuel)
+ *   O1:A6FE  hyper_map_print_fuel fuel needed = (7 - engine class) * dist * 2 / (50 with artifact 7, else 25)
  *   O1:A75E  hyper_map_scroll_cb  the scroll areas: shift the view by 40 / 70 units and redraw
  */
 #include "sf.h"

@@ -17,8 +17,6 @@
 #include "sys.h"
 #include "bridge.h"
 
-VOID fractal();
-UBYTE setcell();
 
 BYTE earthchk(fh)
 WORD fh;

@@ -56,15 +56,45 @@
 #define SPI_OPTIONS	15	/* the image button (leave) */
 
 /* functions (moved here from the declarations repeated in the C sources) */
+/* o0_bank.c */
+extern WORD bank_screen();
+/* o0_concourse.c */
+extern WORD starport_concourse();
+/* o0_crew.c */
+extern WORD crew_assignment_screen();
+/* o0_dock.c */
+extern WORD dock_docking_bay_screen();
+/* o0_intro.c */
+extern VOID intro_screens();
+extern VOID ovl0_load_trigger();		/* O0's first entry stub (D:075C): main passes it to ovunload */
+/* o0_opseval.c */
+extern WORD ops_screen();
+/* o0_opsmsg.c */
+extern WORD ops_messages_screen();
 /* o0_pers_panel.c */
 extern VOID pers_draw_frame(), pers_next_record(), pers_prev_record();
 /* o0_pers_record.c */
 extern WORD pers_skill_cap();
-extern VOID pers_show_record();
+extern VOID pers_show_record(), pers_init_new_crew();
+/* o0_pers_train.c */
+extern VOID pers_clear_buttons(), pers_update_train_buttons(), pers_train_once(), pers_train_fully(), pers_next_train(),
+	pers_prev_train();
+/* o0_personnel.c */
+extern WORD personnel_screen();
 /* o0_ship_buy.c */
-extern VOID ship_show_balance(), ship_draw_stats();
+extern VOID ship_show_balance(), ship_draw_stats(), ship_transaction();
 /* o0_ship_parts.c */
-extern VOID ship_show_prices();
+extern VOID ship_show_prices(), ship_parts_dialog();
+/* o0_ship_repair.c */
+extern LONG ship_repair_cost();
+extern VOID ship_show_repairs();
+/* o0_shipconf.c */
+extern WORD shipcfg_screen();
+/* o0_trade.c */
+extern WORD trade_starport_screen();
+/* o0_walk.c */
+extern BYTE polygon_test();
+extern WORD walk_direction(), building_at(), key_to_building();
 /* o1_dock.c */
 extern BYTE seccheck();
 extern VOID warpfx(), streakview();

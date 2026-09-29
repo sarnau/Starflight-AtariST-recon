@@ -18,7 +18,6 @@
 #include "sys.h"
 #include "txt.h"
 
-VOID Tconv(), unhuff();
 
 VOID Tconvgrp(group)
 WORD group;

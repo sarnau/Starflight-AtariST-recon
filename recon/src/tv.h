@@ -7,19 +7,32 @@
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* o2_terrain.c */
-extern VOID tv_calc_terrain_cost(), tv_set_on_foot(), minerals_autopickup_run();
-extern BYTE tv_crew_in_vehicle(), tv_at_ship(), tv_nav_lost(), tv_move_step(), tv_autopickup_get();
+extern VOID tv_calc_terrain_cost(), tv_set_on_foot(), minerals_autopickup_run(), tv_toggle_marker_color(),
+	tv_draw_object_marker(), tv_fuel_set(), tv_set_view_mode(), tv_set_marker_hidden(), tv_draw_efficiency(),
+	tv_draw_ship_distance(), tv_autopickup_clear(), tv_set_view_mode_clamped(), tv_get_view_origin_px(),
+	tv_fuel_consume_weapon(), planet_view_cell_to_pixel();
+extern BYTE tv_crew_in_vehicle(), tv_at_ship(), tv_nav_lost(), tv_move_step(), tv_autopickup_get(), planet_cell_is_midland(),
+	planet_cell_is_high(), tv_change_zoom();
 extern BYTE tv_autopickup_active_get();		/* O2:0CE34 */
+extern WORD tv_fuel_get(), tv_terrain_cost_get();
+/* o2_trigger.c */
+extern VOID ovl2_load_trigger();		/* O2's first entry stub (D:0A9C): main passes it to ovunload */
 /* o2_tv.c */
 extern VOID tv_update_embark_button(), tv_out_of_fuel(), tv_cruise_suspend(), tv_cruise_resume(), tv_embark_button(),
 	tv_update_buttons(), tv_redraw_screen(), tv_ui_enable_direction_buttons(), tv_ui_hide_direction_pad(),
 	tv_ui_show_direction_pad(), tv_ui_disable_zoom_buttons();
 extern BYTE tv_draw_energy_gauge(), tv_is_targeting_mode();
 /* o2_tv_beam.c */
-extern VOID gfx_draw_object_icon();
+extern VOID gfx_draw_object_icon(), tv_fire_weapon_beam();
+extern WORD tv_next_marker_icon();
 /* o2_tv_cells.c */
 extern WORD minerals_pickup_at_cell();
-extern VOID tv_cursor_get_cell();
+extern VOID tv_cursor_get_cell(), tv_cursor_reset(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell(), tv_cursor_track(),
+	tv_cursor_erase();
+/* o2_tv_handler.c */
+extern WORD tv_handler();
+/* o2_tv_iconkey.c */
+extern VOID tv_show_icon_key_screen();
 /* planet_sys.c */
 extern VOID tv_get_pos(), ship_get_map_pos(), sys_set_flare_date(), sys_flare_flash();
 extern WORD sys_get_flare_date();

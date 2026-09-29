@@ -8,7 +8,7 @@
  *
  *   O2:3518  tv_pickup_objects_at_cell    pick up everything at a cell into the surface list (creatures as cargo
  *                                         records, other objects by type, specimens type 9)
- *   O2:3752  minerals_pickup_at_cell      ENTRY: collect the minerals (type 1) of a cell; returns the last kind (minerals_pickup_at_cell)
+ *   O2:3752  minerals_pickup_at_cell      ENTRY: collect the minerals (type 1) of a cell; returns the last kind
  *   O2:3838  tv_describe_creature_dispatch  scan (flag 0) or look description of a creature
  *   O2:386C  tv_look_scan_at_cell         Look (mode -1) / Scan (mode 0) at the clicked cell: describe the TV, the ship and
  *                                         every object of the acre cell
@@ -26,10 +26,6 @@
 #include "txt.h"
 #include "gs.h"
 
-BYTE creature_obj_mode_zero();
-WORD creature_obj_collectable();
-WORD creature_specimen_mass(), creature_species_kind_index();
-VOID tv_scan_describe(), tv_look_describe();
 
 VOID tv_pickup_objects_at_cell(y, x)
 WORD y, x;

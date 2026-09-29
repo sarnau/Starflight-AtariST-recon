@@ -14,7 +14,6 @@
 #include "sf.h"
 #include "creature.h"
 
-VOID creature_species_record_clear(), eco_calc_group_sizes(), eco_assign_species_niche();
 
 BYTE eco_count_slots(flag, n)
 BYTE flag, n;

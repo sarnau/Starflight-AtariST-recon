@@ -22,23 +22,8 @@
 #include "gfx.h"
 #include "sys.h"
 #include "bridge.h"
+#include "tv.h"
 
-BYTE creature_gen_body_build();
-VOID creature_gen_hit_points();
-VOID creature_gen_body_sizeword();
-VOID creature_gen_aggression();
-VOID creature_gen_stamina();
-VOID creature_gen_icon();
-VOID creature_gen_height();
-VOID creature_gen_float_rating();
-VOID creature_gen_part_descriptors();
-VOID creature_gen_part_builds();
-VOID creature_gen_intelligence();
-VOID creature_gen_part_size_words();
-VOID creature_gen_part_colours();
-VOID creature_gen_body_colour();
-BYTE *creature_pick_plant_body(), *creature_pick_animal_body(), *creature_pick_animal_likeness();
-BYTE planet_cell_is_midland();
 
 UBYTE ncreatures = 0;			/* D:7A28 */
 UBYTE ndeposits = 0;			/* D:7A29 */

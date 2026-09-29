@@ -33,19 +33,6 @@
 
 extern BYTE tv_autopickup_toggle[];		/* D:0BE4 (entry stub) */
 
-VOID cargo_screen(), planet_scan_init();
-VOID tv_activate(), cargo_take_egg_and_device_to_tv(), tv_select_default_weapon(), tv_enter_mode();
-VOID tv_zoom_in();
-VOID tv_zoom_out();
-VOID tv_request_options_menu();
-VOID tv_icon_key_button();
-VOID tv_weapon_mode_enter();
-VOID tv_scan_mode_enter();
-VOID tv_look_mode_enter();
-VOID tv_direction_command();
-VOID tv_cargo_button();
-WORD tv_idle_callback();
-VOID tv_cruise_toggle();
 
 WORD tv_handler(prev, land)
 WORD prev;

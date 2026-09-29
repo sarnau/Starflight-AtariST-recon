@@ -16,8 +16,6 @@
 #include "items.h"
 #include "planet.h"
 
-VOID tv_toggle_marker_color(), tv_draw_object_marker();
-WORD tv_next_marker_icon();
 
 VOID planet_calc_neighbour_boxes()
 {

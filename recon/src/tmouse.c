@@ -18,7 +18,6 @@
 #include "txt.h"
 
 
-VOID newpal();
 
 VOID Tmouse(group, tile)
 WORD group;

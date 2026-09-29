@@ -81,6 +81,37 @@ struct species {
 
 #define NZONES		6		/* latitude zone records in the arena (struct zlife, struct zenv) */
 #define NSPECIES	79		/* species records in the arena */
+
+/* creaturename[] (names.c): the body type of a creature, specimen or bio data record (cc_species; o2_creature_idx.c) */
+#define CT_NOTHING	0	/* also the result of an unknown word */
+#define CT_AMORPHOUS	1
+#define CT_IRREGULAR	2
+#define CT_SPHERICAL	3
+#define CT_RADIAL	4
+#define CT_BILATERAL	5
+#define CT_AMOEBOID	6	/* never produced */
+#define CT_TREE		7
+#define CT_BALLOON	8
+#define CT_ANTELOPE	9
+#define CT_BIRD		10
+#define CT_DINOSAUR	11
+#define CT_HUMANOID	12
+#define CT_INSECTOID	13
+#define CT_PLANT	14	/* also every bilateral plant */
+#define CT_BEAR		15
+#define CT_REPTILIAN	16
+#define CT_RODENT	17
+#define CT_SLUG		18
+#define CT_SNAIL	19
+#define CT_SNAKE	20
+#define CT_SPIDER	21
+#define CT_TURTLE	22
+#define CT_ROCK		23
+#define CT_FUNGOID	24
+#define CT_EWOK		25	/* "Ewok-like": never produced */
+#define CT_STARFISH	26
+#define CT_ANEMONE	27
+
 #define BOX_UNITS	2000		/* the object records' area in 6-byte units; a creature takes two, so it is full from
 					   BOX_UNITS - 1 units on */
 #define DESCTEXT_SIZE	500		/* desctext, the description buffer after the species */
@@ -143,9 +174,9 @@ struct zenv {
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* creature_db.c */
-extern VOID creature_record_delete(), creature_box_to_xy();
+extern VOID creature_record_delete(), creature_box_to_xy(), creature_box_mark();
 extern struct acreobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
-extern BYTE creature_box_more();
+extern BYTE creature_box_more(), creature_box_is_marked();
 extern WORD creature_box_from_xy();
 extern struct species *creature_species_ptr();
 extern struct zlife *creature_zone_ptr();
@@ -153,31 +184,77 @@ extern struct zenv *creature_zone_env_ptr();
 /* o2_ai_act.c */
 extern BYTE creature_in_active_range();
 extern VOID creature_apply_weapon_effects(), creature_ai_update();
+/* o2_ai_move.c */
+extern WORD creature_attack_rounds(), creature_attack_strength();
+extern VOID creature_hp_decrease(), creature_stamina_decrease(), creature_stamina_regen(), creature_flee_step(),
+	creature_approach_step(), creature_wander_step();
+extern BYTE creature_attack_hit_test();
 /* o2_ai_pred.c */
-extern VOID creature_obj_clear_moved();
-extern BYTE creature_obj_walks(), creature_is_enraged(), creature_adjacent_to_tv(), creature_has_hp(), creature_near_shot();
+extern VOID creature_obj_clear_moved(), creature_kill(), creature_provoke(), creature_calm(), creature_set_walking(),
+	creature_set_flying(), creature_set_floating(), creature_obj_set_moved(), tv_set_target_cell(), tv_set_shot_flags();
+extern BYTE creature_obj_walks(), creature_is_enraged(), creature_adjacent_to_tv(), creature_has_hp(), creature_near_shot(),
+	creature_hit_by_laser(), creature_hit_by_stunner(), creature_has_hp_b(), creature_has_stamina(), creature_is_fearful(),
+	creature_is_hostile(), creature_species_smart(), creature_species_speed(), creature_stamina_depleted(),
+	creature_species_can_fly(), creature_species_can_float(), creature_species_is_plant(), creature_roll_take_off(),
+	creature_roll_take_off_b(), creature_obj_attacking_b(), creature_roll_10pct(), creature_roll_10pct_b(),
+	creature_notices_tv(), creature_within3_of_tv(), creature_species_aggressive(), tv_shot_is_laser(),
+	creature_obj_attacking(), creature_obj_wandering(), creature_obj_moved();
 /* o2_cg_body.c */
 extern BYTE niche_is_plant();
 extern char *pick_body_shape(), *pick_covering();
+/* o2_cg_descr.c */
+extern VOID creature_gen_part_descriptors();
 /* o2_cg_gait.c */
 extern VOID gen_locomotion();
+/* o2_cg_gen.c */
+extern BYTE creature_gen_body_build();
+extern VOID creature_gen_hit_points(), creature_gen_aggression(), creature_gen_stamina(), creature_gen_icon(),
+	creature_gen_float_rating(), creature_gen_part_builds(), creature_gen_part_colours(), creature_gen_body_colour();
+/* o2_cg_height.c */
+extern VOID creature_gen_body_sizeword(), creature_gen_height(), creature_gen_intelligence(), creature_gen_part_size_words();
 /* o2_cg_limbs.c */
 extern VOID pick_flight_organ(), pick_mobility(), pick_limb_type();
+/* o2_cg_pick.c */
+extern BYTE *creature_pick_plant_body(), *creature_pick_animal_body();
 /* o2_cg_size.c */
 extern VOID gen_size_class(), gen_colour_range();
 /* o2_cg_surface.c */
 extern VOID gen_limb_count(), pick_surface_pattern();
+/* o2_creature_ai.c */
+extern WORD creature_ai_tick_neighbourhood();
+extern VOID tv_resolve_shot_at_target();
 /* o2_creature_cd.c */
 extern VOID roll_flyer(), pick_weapon_organ(), gen_head_count();
 extern WORD pick_part_count();
 extern char *pick_head_part();
+/* o2_creature_idx.c */
+extern WORD creature_specimen_mass(), creature_species_kind_index();
+/* o2_crt_cover.c */
+extern BYTE *creature_pick_animal_likeness();
+/* o2_crt_life.c */
+extern VOID creature_spawn_for_acre();
+extern BYTE creature_obj_mode_zero();
+extern WORD creature_obj_collectable();
 /* o2_desc_life.c */
 extern VOID creature_print_life_summary();
+/* o2_desc_look.c */
+extern VOID creature_msg_attacking(), creature_msg_misses(), tv_scan_describe(), tv_look_describe();
+/* o2_desc_species.c */
+extern BYTE *creature_describe_species();
 /* o2_desc_words.c */
-extern BYTE creature_part_needs_no_s(), creature_weapon_uncounted(), creature_part_is_single();
-extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count();
+extern BYTE creature_part_needs_no_s(), creature_weapon_uncounted(), creature_part_is_single(), creature_cover_is_mass_noun();
+extern VOID desc_append_plural_s(), desc_append_separator(), desc_append_part(), desc_append_count(), desc_article_upper(),
+	desc_article_lower();
+/* o2_eco_clear.c */
+extern VOID creature_species_record_clear();
 /* o2_eco_gen.c */
 extern WORD eco_generate_planet_life();
+/* o2_eco_slots.c */
+extern VOID eco_build_food_web(), eco_calc_group_sizes(), eco_assign_species_niche();
+/* o2_eco_species.c */
+extern VOID eco_generate_species();
+/* o2_eco_zones.c */
+extern VOID eco_reset_levels(), eco_seed_capacity(), eco_roll_flags_all(), eco_assign_all_levels();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o2_cg_gen.c */

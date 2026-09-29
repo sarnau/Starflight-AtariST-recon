@@ -4,7 +4,7 @@
  * Original: O01.OVL O1:0x9248..0x97BE.  A phrase list (per subject) holds entries with mask words; every entry has a chain of
  * alternatives, each with a usage counter kept in the game state (0x120A + 2 * index by race); the picker takes the least used.
  *
- *   O1:9248  cm_babble      build a seeded random alien word of min..max letters from the race's syllable table (comm_gen_alien_word)
+ *   O1:9248  cm_babble      build a seeded random alien word of min..max letters from the race's syllable table
  *   O1:9340  cm_find        first entry from p on that matches the subject and the two masks
  *   O1:93AA  cm_usage       usage counter of an alternative
  *   O1:9480  cm_use         count one more use

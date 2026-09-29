@@ -288,16 +288,20 @@ extern LONG sin_deg();
 extern WORD land_space_color(), land_atmosphere_color();
 extern VOID land_crash_message();
 extern BYTE land_check();
+/* o2_planet_desc.c */
+extern VOID planet_describe();
 /* o2_planet_dir.c */
 extern VOID planet_dir_vector();
 /* o2_planet_draw.c */
 extern VOID planet_draw_objects();
+/* o2_planet_life.c */
+extern VOID planet_scan_init(), list_life_at_latitude();
 /* o2_planet_obj.c */
 extern VOID planet_add_object(), planet_del_object();
 /* o2_pln_pop.c */
-extern VOID planet_populate_box(), planet_reset_special_count();
+extern VOID planet_populate_box(), planet_reset_special_count(), tv_abandon_cargo_at_cell();
 /* o2_pln_view.c */
-extern VOID planet_calc_neighbour_boxes();
+extern VOID planet_calc_neighbour_boxes(), tv_flash_item_markers();
 /* o2_terrain.c */
 extern BYTE planet_cell_is_land(), planet_cell_out_of_view(), planet_pixel_to_map_cell();
 extern VOID planet_view_to_map(), planet_map_to_view(), gfx_fill_cell(), planet_draw_view_rect(), planet_set_scan_msg_flag(),
@@ -306,18 +310,27 @@ extern WORD tv_get_view_mode();
 /* o2_weather.c */
 extern BYTE weather_is_calm();
 extern WORD weather_get_efficiency();
+extern VOID weather_print_conditions(), weather_tick(), weather_init();
 /* planet_sys.c */
 extern WORD planet_lat_zone(), planet_get_class(), lib_isqrt_long(), hyper_dist_from_home(), sys_get_planet_num(),
 	planet_get_map_seed(), lib_isqrt_word();
 extern VOID planet_print_gravity();
+/* plnacre.c */
+extern VOID acreedges(), acrefill(), acrestore();
 /* plncache.c */
 extern VOID acreblock(), acreblockw(), latlong();
+extern BYTE *blockptr(), *slotptr();
 /* plnfrac.c */
-extern UBYTE midcell();
+extern UBYTE midcell(), setcell();
+extern VOID fractal();
+/* plngen.c */
+extern BYTE pg_mineral_density();
+extern WORD pg_kind_mass();
+extern VOID pg_finish();
 /* plnmap.c */
 extern VOID seedacre();
 /* plnpal.c */
-extern WORD elev_color(), elev_level(), level_color();
+extern WORD elev_color(), elev_level(), level_color(), palette_entry();
 extern VOID select_palette();
 /* plnrand.c */
 extern UWORD lrand();

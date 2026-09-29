@@ -14,7 +14,7 @@
  *   O2:0C7E8  crew_print_healed        "%s is healed."
  *   O2:0C820  crew_heal_tick           add heal_rate to every injured crew member (max 100)         ENTRY
  *   O2:0C8E2  crew_get_vitality        vitality of crew slot i (0..5)
- *   O2:0C914  crew_check_all_dead      ENTRY: redraw the vitality values; all dead -> "Crew Deceased!", game over 3 (crew_check_all_dead)
+ *   O2:0C914  crew_check_all_dead      ENTRY: redraw the vitality values; all dead -> "Crew Deceased!", game over 3
  *   O2:0C980  crew_calc_heal_rate      ENTRY: heal_rate from the medic's skill
  */
 #include "sf.h"

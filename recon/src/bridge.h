@@ -161,7 +161,7 @@ extern WORD cur_planet_num, cur_planet_orbit;	/* D:A1B0 D:A1B2 */
 extern VOID bridge_menu_item_pair(), bridge_nav_menu_shields_down(), bridge_request_options(), bridge_refresh_panel_and_menu(),
 	bridge_shields_drop_magnetic(), bridge_nav_menu_nebula_left(), bridge_set_sensor_target();
 extern BYTE bridge_get_sensor_target(), crew_sci_skill_roll(), bridge_panel_is_status();
-extern WORD ship_damage_percent(), crew_sci_skill_high(), bridge_get_panel_list_kind();
+extern WORD ship_damage_percent(), crew_sci_skill_high(), bridge_get_panel_list_kind(), bridge_main();
 /* o1_land_surf.c */
 extern VOID orbitdraw();
 /* o1_pad_draw.c */
@@ -174,6 +174,7 @@ extern VOID scan_planet_screen();
 /* o1_scan_mass.c */
 extern VOID scan_planet_mass_sci(), scan_print_composition();
 extern WORD scan_split_pow10();
+extern VOID ovl1_load_trigger();		/* O1's first entry stub (D:0774): main passes it to ovunload */
 /* o1_scan_screen.c */
 extern VOID scan_print_sensor_reading();
 extern LONG scan_slot_bio_pct(), scan_slot_energy_pct();
@@ -185,11 +186,16 @@ extern BYTE *ship_component_name();
 extern WORD ship_component_eff_offset();
 extern VOID ship_print_component_status(), ship_print_crew_status(), ship_repair_select_next(), ship_heal_select_next(),
 	ship_repair_begin(), ship_repair_select_prev(), ship_heal_begin(), ship_heal_select_prev(), ship_heal_tick(),
-	ship_repair_tick();
+	ship_repair_tick(), ship_repair_heal_reset();
 /* o1_ship_click.c */
 extern VOID ship_repair_click_select(), ship_heal_click_select();
 /* o1_sys.c */
 extern WORD starclassget();
+/* planet_sys.c */
+extern VOID ship_fuel_tick();
+/* plnmap.c */
+extern WORD acremid();
+extern UBYTE acreset();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o1_planet_log.c */

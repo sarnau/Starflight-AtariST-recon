@@ -13,8 +13,6 @@
 #include "sys.h"
 #include "gfx.h"
 
-VOID Tconvgrp();
-BYTE Tlbread();
 
 VOID TLoad(disk, filename, group)
 BYTE disk;

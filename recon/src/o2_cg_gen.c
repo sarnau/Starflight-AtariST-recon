@@ -14,7 +14,7 @@
  *
  *   O2:438C  creature_gen_body_build    the body build from gravity: index 0..12 -> sp_volume, sp_body_build = its word
  *   O2:4422  creature_gen_part_build    (part, &out): a random build word for a part that exists and is not " tail"
- *   O2:445E  creature_gen_part_builds   the build words of the three parts (+0x18 -> +0x52, +0x14 -> +0x6A, +0x22 -> +0x9A) (creature_gen_part_sizes)
+ *   O2:445E  creature_gen_part_builds   the build words of the three parts (+0x18 -> +0x52, +0x14 -> +0x6A, +0x22 -> +0x9A)
  *   O2:44A0  creature_gen_aggression    sp_aggression by niche (2 4 6 8 10 12 14); Error "aggrlev: niche %d" otherwise
  *   O2:45A4  creature_calc_stat         (rand(85) + size * 18 + aggression / 2) / 3
  *   O2:45EE  creature_gen_hit_points       sp_hit_points = calc_stat
@@ -24,10 +24,10 @@
  *   O2:4690  creature_icon_irregular    16 with limbs, else 15
  *   O2:46A8  creature_icon_plant        bilateral plants: 0..5 from the size and a coin toss
  *   O2:4704  creature_icon_animal       bilateral animals: 6 / 7 without limbs (" elongated" build), 8..11 by limbs(creature_icon_animal)
- *   O2:476C  creature_gen_icon          sp_icon by shape word (radial, spherical / amorphous, irregular / a plant / an animal) (creature_gen_icon)
+ *   O2:476C  creature_gen_icon          sp_icon by shape word (radial, spherical / amorphous, irregular / a plant / an animal)
  *   O2:4828  creature_is_colour_word     the word is one of " red" " orange" " yellow" " violet" " green" " blue" " purple"
  *   O2:48B4  creature_gen_shade_word   (colour, &shade): a random shade word for a basic colour, else ""
- *   O2:4934  creature_gen_body_colour    body colour: random index in [sp_col_lo, sp_col_hi] -> sp_body_colour (+ shade sp_body_shade) (creature_gen_body_colour)
+ *   O2:4934  creature_gen_body_colour    body colour: random index in [sp_col_lo, sp_col_hi] -> sp_body_colour (+ shade sp_body_shade)
  *   O2:499A  creature_gen_part_colour    colour and shade of one part if it exists, else "" and ""
  *   O2:49E6  creature_gen_part_colours   one random colour index for the four parts (sp_flight, sp_limb, sp_head, sp_weapon)
  * Icon numbers: 0..5 bilateral by size, 6..11 elongated by limb count, 12..14 radial / spherical, 15 / 16 irregular / amorphous.

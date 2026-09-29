@@ -22,9 +22,6 @@
 #include "gfx.h"
 #include "sys.h"
 
-VOID rleplot();
-VOID Tplane(), Trle();
-BYTE *Tdim();
 
 VOID Trender(data, rows, width, y, x, type)
 BYTE *data;

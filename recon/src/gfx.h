@@ -28,19 +28,31 @@
 #define GRP_ALIEN_TEXT	9	/* the BTX text of the alien in a conversation (GRP_TEXT + 1) */
 
 /* functions (moved here from the declarations repeated in the C sources) */
+/* bltbcpy.c */
+extern VOID bltbcpy();
+/* bltbmsk.c */
+extern VOID bltbmsk();
+/* bltstub.c */
+extern VOID bltcopy();
+extern BYTE blthit();
 /* drwaddr.c */
 extern WORD *drwaddr();
 extern BYTE *drwbyte();
+extern VOID blkclr();
+/* drwchar.c */
+extern WORD drwchar();
 /* drwline.c */
 extern VOID clprec(), drwline();
 /* drwmove.c */
 extern VOID drwmove();
+/* drwpat.c */
+extern VOID drwpat();
 /* gfx_edge.c */
 extern VOID gfx_edge_trace();
 /* gfx_ella.c */
 extern VOID gfx_fill_ellipse_v();
 /* gfx_ellb.c */
-extern VOID gfx_draw_ellipse_v();
+extern VOID gfx_draw_ellipse_v(), lib_order_pair();
 /* gfx_eplot.c */
 extern VOID gfx_ellipse_span2(), gfx_ellipse_plot4();
 /* gfx_fill.c */
@@ -53,42 +65,71 @@ extern WORD gfx_fill_scanlines();
 extern VOID gfx_fill_quad_v();
 /* gfx_tri.c */
 extern VOID filltri();
+/* gfxasm.a68 */
+extern WORD dblbits();
+extern VOID moustub(), boxfill(), copylines(), dissolv(), bltshift(), unhuff(), blt_copy(), blt_mask(), toplane();
+extern BYTE *unrle();
 /* keyget.c */
-extern VOID scalrel(), scrfull(), setclip(), unscale();
+extern VOID scalrel(), scrfull(), setclip(), unscale(), kbd_init(), kbd_term(), scrrect(), chkorig();
 extern WORD setvbl();
+extern LONG Random();
+/* ldfont.c */
+extern VOID ldfont();
 /* main.c */
 extern VOID tickbeep(), screen_title(), palette_reset(), abort_enable();
 extern WORD check_abort();
 /* mouse.c */
 extern BYTE mouclik(), mouflag();
-extern VOID moupos(), moudraw(), mouhide(), mourest(), mourimg(), moudef();
+extern VOID moupos(), moudraw(), mouhide(), mourest(), mourimg(), moudef(), mousave(), mouinit(), mouexit();
 extern WORD mouschk(), mouscrx(), mouscry();
 /* msinput.c */
 extern WORD getmous(), kbget();
-extern BYTE msclick(), kbstat();
+extern BYTE msclick(), kbstat(), mouchk(), joychk();
 extern VOID mspos();
+/* plnmask.c */
+extern VOID plnmask();
+/* rleplot.c */
+extern VOID rleplot();
 /* screen.c */
-extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), scrflip(), scrlrec(), setpal();
+extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), scrflip(), scrlrec(), setpal(), newpal();
 extern WORD numplan(), scrhigh(), scrwide(), pixshft();
 extern BYTE scrback();
+/* screxit.c */
+extern VOID scrquit();
+/* scrinit.c */
+extern VOID scrinit();
 /* scrsave.c */
 extern VOID savrect(), resrect();
 extern WORD stubc();
 /* tblit.c */
 extern BYTE Tblit();
 /* tdraw.c */
-extern VOID Tdraw();
+extern VOID Tdraw(), Tsplit();
+extern WORD pixfrac();
+/* thuffrd.c */
+extern WORD Thuffrd();
+extern VOID Tconvgrp();
+/* tlbread.c */
+extern BYTE Tlbread();
 /* tlib.c */
-extern BYTE *Tlocate();
-extern VOID Tnoclip();
+extern BYTE *Tlocate(), *DBaddr(), *Tdim();
+extern VOID Tnoclip(), DBInit(), grpinit(), grpterm(), Tclip(), Tconv();
 /* tload.c */
 extern VOID TLoad();
 /* tmouse.c */
 extern VOID Tmouse(), TPallette();
+/* tplane.c */
+extern VOID Tplane(), Trle();
 /* trect.c */
 extern VOID Trect();
+/* trender.c */
+extern VOID Trender();
 /* tsave.c */
-extern VOID Tfree();
+extern VOID Tfree(), Tdrop();
+/* vidinit.c */
+extern VOID vidinit();
+/* wrdfill.c */
+extern VOID drwfill();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* tdraw.c */

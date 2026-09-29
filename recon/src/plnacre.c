@@ -19,9 +19,8 @@
 #include "sf.h"
 #include "planet.h"
 #include "sys.h"
+#include "bridge.h"
 
-WORD acremid();
-UBYTE acreset();
 VOID edgerow(), edgecol();
 
 VOID acrefrac(y, x, h, w, c0, c1, c2, c3, depth)

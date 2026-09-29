@@ -25,7 +25,6 @@
 #include "colours.h"
 #include "tiles.h"
 
-VOID ship_transaction();
 
 VOID ship_parts_dialog(label)
 BYTE *label;

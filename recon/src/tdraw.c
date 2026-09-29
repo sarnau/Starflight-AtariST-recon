@@ -26,7 +26,6 @@
 #include "sys.h"
 #include "txt.h"
 
-VOID Trender();
 VOID Tdrawp();
 
 VOID Tdrawn(y, x, h, data, tile)

@@ -14,7 +14,6 @@
 #include "sys.h"
 #include "txt.h"
 
-VOID drwpat();
 
 VOID Tfill(y1, x1, y2, x2, group, tile)
 WORD y1;

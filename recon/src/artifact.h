@@ -18,7 +18,8 @@ struct artrec {
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* artifact_table.c */
-extern VOID artifact_table_add(), artifact_table_rewind();
+extern VOID artifact_table_add(), artifact_table_rewind(), artifact_table_remove();
+extern BYTE artifact_table_find_simple();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* uninitialised (globals.c) */

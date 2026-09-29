@@ -1230,6 +1230,23 @@ The Bridge's shield and armor bars are `BAR_H` (14) pixels high; the armor bar d
 (with `--as _planet_calc_neighbour_acres=_planet_calc_neighbour_boxes`), the relink IDENTICAL, `verify.py --all` 204
 modules, 0 mismatches.
 
+**The plain function declarations into the headers (done).** The `extern` round left the file-scope declarations
+without `extern` (`VOID tv_fuel_set(), tv_set_view_mode();`): 285 of them declared a function of another file, in 57
+sources (41 in o2_ai_act.c, 27 in main.c, 23 in o2_tv.c ...). 283 are now in the `/* <defining file>.c */` sections of
+the subsystem headers, with the tools and the file-to-header mapping of the `extern` round; defining files that had no
+header yet went by subsystem (o0_*.c port.h; the creature, ecology and AI files creature.h; planet files planet.h; the
+vehicle's tv.h; the toolkit's gfx.h / sys.h; `ship_fuel_tick` bridge.h, `sysinit` sys.h, `sndwreg` snd.h). The three
+overlay triggers are declared in port.h, bridge.h and tv.h, each with its own entry stub in the comment. Nine includes
+were added (port.h in main.c and o0_opseval.c, cargo.h in o0_trade.c and o2_planet_obj.c, tv.h in o2_crt_life.c,
+o2_pln_pop.c and o2_tv_beam.c, creature.h in o2_tv_beam.c, bridge.h in plnacre.c). Two stay in main.c, commented,
+because they differ from the definition: `WORD starport_main_loop()` (defined BYTE) and `LONG dlgrun()` (WORD).
+`dupdecl.py` over all headers: 438 exact repeats and 48 conflicts, as before. Also: 33 Ghidra names the column cleanup
+missed (a single space before them) are gone, the 8 genuine references in that position stay (`(shields_up)`,
+`(cargo_action)` ...); `bridge_idle_cb` returns `BRI_OPTIONS` on game over (was 8; `dlgrun` stops on any value >= 0);
+the body types of creaturename[] are `CT_NOTHING` .. `CT_ANEMONE` (creature.h), used by o2_creature_idx.c
+(`CT_AMOEBOID` and `CT_EWOK` are never produced). Checks: all 204 modules' assembly the same as the committed state
+(152 identical, 52 public-order), the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

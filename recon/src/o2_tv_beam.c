@@ -18,12 +18,12 @@
 #include "txt.h"
 #include "colours.h"
 #include "tiles.h"
+#include "creature.h"
+#include "tv.h"
 
 BYTE marker1 = 0x16;
 BYTE marker2 = 0x1b;
 
-VOID tv_get_view_origin_px(), tv_fuel_consume_weapon(), planet_view_cell_to_pixel();
-VOID tv_set_target_cell(), tv_set_shot_flags();
 
 VOID gfx_draw_object_icon(y, x, dy_, unused, mode, icon)
 WORD y, x, dy_, unused, mode;

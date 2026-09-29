@@ -17,7 +17,6 @@
 #include "gfx.h"
 
 
-WORD Thuffrd();
 
 BYTE Tlbread(fd)
 WORD fd;

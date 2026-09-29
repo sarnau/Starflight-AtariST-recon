@@ -20,7 +20,6 @@
  * drwfill); boxfill is a hand-written assembly routine of the toolkit (C:0x1A586).
  */
 extern WORD fllmask[], flrmask[];
-VOID boxfill(), blkclr(), drwfill();
 
 VOID fillrec(y1, x1, y2, x2, colour)
 WORD y1;
@@ -270,7 +269,6 @@ WORD color;
  * scrswap and scrfcpy reach scrflip with bsr.b, so all three are one module.  scrfcpy (name coined) is not
  * in Omega.  moufreeze() is mouhide(-1,-1,-1,-1); mousave/mourimg save and restore the cursor background.
  */
-VOID mousave();
 
 
 VOID scrswap()
@@ -313,7 +311,6 @@ VOID scrflip()
  * The copy is the assembly routine at C:0x1A368 (gfx_copy_lines, Omega's memmove_src2dest); its last argument
  * is the line count 800 (40 bytes per line).
  */
-VOID copylines();
 
 VOID scrcopy()
 {
@@ -335,7 +332,6 @@ VOID scrcopy()
  *   C:198B6  setshow   draw on the shown page (flag != 0) or the hidden one; swaps scrdraw/scralt when the
  *                      state changes
  */
-VOID dissolv();
 
 VOID scrdiss()
 {

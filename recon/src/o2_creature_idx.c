@@ -4,9 +4,9 @@
  *
  * Original: O02.OVL, O2:0x2FEA..0x3518 (1326 bytes).
  *
- *   O2:2FEA  creature_shape_to_index         body shape word (" amorphous" ... " bilateral") -> 1..5; Error "bad shape"
- *   O2:30B4  creature_resemblance_to_index   resemblance word (" tree-like" ... " anemone-like") -> 7..27; Error "Bad Resem" (creature_resemblance_to_index)
- *   O2:33A6  creature_species_kind_index     species -> kind index: 14 for bilateral + niche test, else the shape / resemblance index
+ *   O2:2FEA  creature_shape_to_index         body shape word (" amorphous" ... " bilateral") -> CT_AMORPHOUS .. CT_BILATERAL; Error "bad shape"
+ *   O2:30B4  creature_resemblance_to_index   resemblance word (" tree-like" ... " anemone-like") -> CT_TREE .. CT_ANEMONE; Error "Bad Resem"
+ *   O2:33A6  creature_species_kind_index     species -> body type (CT_*): CT_PLANT for bilateral + niche test, else the shape / resemblance index
  *   O2:342C  creature_specimen_mass          mass of a specimen from niche, intelligence, size, gravity of the star system,
  *                                            reduced for a special place / flagA / dead ones
  * kind_index calls niche_is_plant of the creature description module (o2_cg_body.c).
@@ -22,64 +22,64 @@ WORD creature_shape_to_index(s)
 BYTE *s;
 {
 	if (stricmp(s, " amorphous"))
-		return 1;
+		return CT_AMORPHOUS;
 	if (stricmp(s, " irregular"))
-		return 2;
+		return CT_IRREGULAR;
 	if (stricmp(s, " spherical"))
-		return 3;
+		return CT_SPHERICAL;
 	if (stricmp(s, " radial"))
-		return 4;
+		return CT_RADIAL;
 	if (stricmp(s, " bilateral"))
-		return 5;
+		return CT_BILATERAL;
 	Error("bad shape:*%s*", s);
-	return 0;
+	return CT_NOTHING;
 }
 
 WORD creature_resemblance_to_index(s)
 BYTE *s;
 {
 	if (stricmp(s, " tree-like"))
-		return 7;
+		return CT_TREE;
 	if (stricmp(s, " balloon-like"))
-		return 8;
+		return CT_BALLOON;
 	if (stricmp(s, " antelope-like"))
-		return 9;
+		return CT_ANTELOPE;
 	if (stricmp(s, " bird-like"))
-		return 10;
+		return CT_BIRD;
 	if (stricmp(s, " dinosaur-like"))
-		return 11;
+		return CT_DINOSAUR;
 	if (stricmp(s, " humanoid"))
-		return 12;
+		return CT_HUMANOID;
 	if (stricmp(s, " insectoid"))
-		return 13;
+		return CT_INSECTOID;
 	if (stricmp(s, " plant-like"))
-		return 14;
+		return CT_PLANT;
 	if (stricmp(s, " bear-like"))
-		return 15;
+		return CT_BEAR;
 	if (stricmp(s, " reptilian"))
-		return 16;
+		return CT_REPTILIAN;
 	if (stricmp(s, " rodent-like"))
-		return 17;
+		return CT_RODENT;
 	if (stricmp(s, " slug-like"))
-		return 18;
+		return CT_SLUG;
 	if (stricmp(s, " snail-like"))
-		return 19;
+		return CT_SNAIL;
 	if (stricmp(s, " snake-like"))
-		return 20;
+		return CT_SNAKE;
 	if (stricmp(s, " spider-like"))
-		return 21;
+		return CT_SPIDER;
 	if (stricmp(s, " turtle-like"))
-		return 22;
+		return CT_TURTLE;
 	if (stricmp(s, " rock-like"))
-		return 23;
+		return CT_ROCK;
 	if (stricmp(s, " fungoid"))
-		return 24;
+		return CT_FUNGOID;
 	if (stricmp(s, " starfish-like"))
-		return 26;
+		return CT_STARFISH;
 	if (stricmp(s, " anemone-like"))
-		return 27;
+		return CT_ANEMONE;
 	Error("Bad Resem:*%s*", s);
-	return 0;
+	return CT_NOTHING;
 }
 
 WORD creature_species_kind_index(i)
@@ -91,7 +91,7 @@ WORD i;
 	if (!sp->sp_body || !*sp->sp_body) {
 		if (!(stricmp(sp->sp_shape, " bilateral") && niche_is_plant((UBYTE) sp->sp_niche)))
 			return creature_shape_to_index(sp->sp_shape);
-		return 14;
+		return CT_PLANT;
 	}
 	return creature_resemblance_to_index(sp->sp_body);
 }

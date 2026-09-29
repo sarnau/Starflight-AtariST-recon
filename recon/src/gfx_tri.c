@@ -18,7 +18,6 @@
 #include "txt.h"
 
 
-VOID lib_order_pair();
 
 VOID filltri(y0, x0, y1, x1, y2, x2, colour)
 WORD y0, x0, y1, x1, y2, x2, colour;

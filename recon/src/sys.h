@@ -11,14 +11,18 @@
 extern WORD isalpha(), isdigit(), tolower(), toupper();
 #ifndef CTYPE_C
 extern WORD stricmp();		/* defined BYTE (ctype.c); its callers use it as a WORD */
+extern VOID strupper(), strlower();
 #endif
 /* doprnt.c */
 extern VOID doprnt();
+/* drvavail.c */
+extern WORD drive_is_available();
 /* fileio.c */
 extern VOID addext(), appendsep();
 /* fopensearch(name, mode, type, resolved): type = where to look after the name as given ("A:" and ...) */
 #define FSRCH_ETC	1		/* ... A:\etc */
 #define FSRCH_BIN	2		/* ... A:\bin (any other type: A: only) */
+extern LONG Fsize();
 /* fileproc.c */
 extern VOID fileproc();
 /* fileproc(disk, name, mode, proc): mode (the names of Omega's fileact.h) */
@@ -30,10 +34,13 @@ extern VOID fileproc();
 /* gemdos.c */
 extern VOID Pterm();
 extern VOID *alloc();
-extern WORD Fopen(), Fread(), Fwrite();
+extern WORD Fopen(), Fread(), Fwrite(), Fcreate(), Fclose(), Fdelete();
 extern LONG Fseek();
 /* grpkill.c */
 extern VOID grpdel(), lmove();
+extern BYTE grppurg();
+/* init.a68 */
+extern VOID ldr_return();
 /* keyget.c */
 extern VOID Bell();
 /* main.c */
@@ -51,13 +58,17 @@ extern VOID *arena_alloc();
 extern WORD main();
 /* mem.c */
 extern BYTE grpresrv(), group_add_to_group_memory(), grpskip(), grpappf();
-extern VOID grpfree(), grpdrop(), grpload(), group_decr_slot_count();
-extern VOID *group_get_ptr();
+extern VOID grpfree(), grpdrop(), grpload(), group_decr_slot_count(), grpsetup(), grpclear();
+extern VOID *group_get_ptr(), *lalloc();
 /* memlib.c */
 extern WORD atoi(), memchr();
 extern VOID memmove_src2dest(), memset();
 /* minmax.c */
 extern WORD abs(), max(), min();
+/* ovlmgr.a68 */
+extern VOID ovunload();
+/* path.c */
+extern VOID getfilename();
 /* rand2.c */
 extern VOID rand2seed();
 extern WORD rand2();
@@ -71,7 +82,7 @@ extern BYTE *strchr();
 /* strspan.c */
 extern WORD prefixmatch();
 /* sysinit.c */
-extern VOID bonk(), clrscrn(), txtfgbg(), systerm();
+extern VOID bonk(), clrscrn(), txtfgbg(), systerm(), sysinit();
 extern WORD rand();
 /* (assembly) */
 extern LONG _lmul(), bios(), gemdos(), xbios();

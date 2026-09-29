@@ -102,7 +102,7 @@ struct dlgitem {
 /* dlgbtn.c */
 extern WORD dlgradg(), dlgbtn();
 /* dlglist.c */
-extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach();
+extern VOID dlgnew(), dlgadd(), dlgdraw(), dlgend(), DLItem(), dlgeach(), dlginit(), dlgterm();
 extern WORD dlghit(), DLGet(), txtitem(), kbditem();
 #ifndef DLGRUN_LONG
 extern WORD dlgrun();		/* main.c reads its result as a LONG (DLGRUN_LONG) */

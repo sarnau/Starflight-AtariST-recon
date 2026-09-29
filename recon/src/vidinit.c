@@ -16,7 +16,6 @@
 /* D:2FBE 1 bytes */
 BYTE stkdone = 0;
 
-VOID chkorig(), scrinit();
 
 VOID stkmain(stklim, argc, argv)
 BYTE *stklim;

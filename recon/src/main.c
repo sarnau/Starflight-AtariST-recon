@@ -18,6 +18,7 @@
 #include "tiles.h"
 #include "items.h"
 #include "bridge.h"
+#include "port.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -30,11 +31,8 @@
  * The switch is compiled as a jump table (seven consecutive cases 0..6, the table of word offsets sits in the code between the
  * case bodies and the dispatch: Aztec does that for dense switches).  See analysis/30-game-architecture.md 3.2.
  */
-VOID sysinit(), DBInit(), ldfont(), MLoad(), grpinit(), dlginit(), msgcur();
-VOID dlgterm(), grpterm();
-VOID ovl0_load_trigger(), intro_screens(), ovl1_load_trigger(), ovl2_load_trigger();	/* also passed to ovunload: the first overlay entry stub of each overlay, D:075C, D:0774, D:0A9C */
-VOID ovunload(), timers_clear(), encload(), setstate();
-WORD starport_main_loop(), bridge_main(), tv_handler();
+VOID timers_clear();
+WORD starport_main_loop();	/* defined BYTE (o0_walk.c): main reads the result as a WORD */
 
 WORD main(argc, argv)
 WORD argc;
@@ -148,10 +146,7 @@ BYTE menuexit = 0;
 
 extern BYTE bridgedirty;	/* D:0CA6 */
 
-VOID snd_enable(), ship_repair_heal_reset();
-VOID tw_setcursor();
-VOID save_save_game(), save_load_game();
-LONG dlgrun();
+LONG dlgrun();		/* dlgitem.h: WORD; main.c keeps its own declaration as LONG, the code reads the long */
 VOID new_game();
 
 /* the items of the Options dialog (the choice returned) */
@@ -442,7 +437,6 @@ WORD slot;
  */
 extern BYTE abortflag;		/* D:0CA7 */
 
-WORD tv_is_busy();
 
 VOID tickbeep()
 {
@@ -568,7 +562,7 @@ BYTE bridgedirty = 0;
 /* D:0CA7 1 bytes - abort-by-input check enabled (abort_enable / check_abort) */
 BYTE abortflag = 255;
 
-VOID ship_fuel_tick(), date_advance();
+VOID date_advance();
 
 VOID timers_clear()
 {
@@ -740,7 +734,6 @@ WORD day_changed()
  *   C:01468  mainview_fill fill the main view rectangle with a colour
  */
 
-BYTE *DBaddr();
 
 VOID arena_init(tag)
 BYTE *tag;

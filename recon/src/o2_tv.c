@@ -78,8 +78,6 @@ WORD tvweapon = TVW_STUNNER;		/* D:6140  selected weapon (radio group): TVW_LASE
 BYTE tvshot = 0;			/* D:6142  a shot was fired, resolve it in the idle callback */
 BYTE gaugelow = 0;			/* D:6143  set once the low-fuel warning beeped */
 
-VOID tv_fuel_set(), tv_set_view_mode(), tv_set_marker_hidden();
-WORD tv_fuel_get();
 
 VOID tv_print_date(y, x, color)
 WORD y, x, color;
@@ -189,7 +187,6 @@ VOID cargo_unload_tv_to_ship()
  *   O2:07A2  tv_weapon_mode_enter             Weapon button: TVM_WEAPON, "Exit Weapons", the weapon radio group (TVI_WEAPONS:
  *                                             Laser and Stunner) shown
  */
-VOID tv_cursor_reset();
 
 VOID tv_ui_enable_direction_buttons()
 {
@@ -353,8 +350,6 @@ VOID tv_weapon_mode_enter()
  *   O2:0E86  tv_request_options_menu   exit code -3
  */
 
-BYTE tv_change_zoom();
-VOID tv_abandon_cargo_at_cell(), tv_show_icon_key_screen();
 VOID cargo_unload_tv_to_ship();
 
 VOID tv_out_of_fuel()
@@ -557,7 +552,6 @@ VOID tv_request_options_menu()
  *   O2:0FCE  tv_cargo_button           Cargo: pick up what lies on the 3 x 3 cells around the TV
  */
 VOID tv_cruise_clear_direction(), tv_ui_hide_action_buttons(), tv_ui_disable_cruise_pickup();
-VOID tv_fire_weapon_beam(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell();
 
 VOID tv_update_embark_button()
 {
@@ -640,8 +634,7 @@ VOID tv_cargo_button()
  *   O2:10D0  tv_draw_status_panel    labels "Date  :" ... "Ship  :" then the values
  *   O2:118E  tv_planet_palette       TPallette(1, planet class + 3, 0, -1)   (unreferenced)
  */
-VOID tv_cursor_track(), tv_print_date();
-VOID tv_draw_efficiency(), tv_draw_ship_distance();
+VOID tv_print_date();
 
 VOID tv_cursor_update()
 {
@@ -760,10 +753,8 @@ VOID tv_idle_nop()
  *   O2:14B8  tv_idle_callback        per frame: game events, creatures, marker blink, weather, walking / cruise / click
  *                                    movement, cursor, status panel, out of fuel; returns 0 to leave the loop
  */
-WORD creature_ai_tick_neighbourhood();
-VOID tv_resolve_shot_at_target(), tv_flash_item_markers();
 BYTE tv_draw_status_values();
-VOID tv_cursor_update(), tv_idle_nop(), weather_tick();
+VOID tv_cursor_update(), tv_idle_nop();
 
 VOID tv_walk_step_to_ship()
 {
@@ -916,10 +907,9 @@ WORD tv_idle_callback()
  *   O2:1A6A  cargo_take_egg_and_device_to_tv    landing: the Black Egg and the Flat Device go from the ship's hold to the TV's(cargo_take_egg_and_device_to_tv)
  */
 
-VOID tv_autopickup_clear(), crew_calc_heal_rate(), tv_set_view_mode_clamped();
-VOID tv_ui_update_cruise_pickup(), tv_cursor_erase();
+VOID tv_ui_update_cruise_pickup();
 VOID tv_ui_show_action_buttons();
-VOID tv_draw_status_panel(), weather_init();
+VOID tv_draw_status_panel();
 VOID tv_zoom_button_states();
 
 VOID tv_zoom_button_states()

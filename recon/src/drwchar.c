@@ -18,8 +18,6 @@
 BYTE fontext = 0;
 
 extern WORD lastclr;
-WORD dblbits();
-VOID plnmask();
 
 WORD drwchar(y, x, c, colors, gray)
 WORD y;

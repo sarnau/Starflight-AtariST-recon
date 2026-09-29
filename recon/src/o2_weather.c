@@ -11,15 +11,15 @@
  *   O2:2492  weather_storm_strike_roll    types 6..11: 30 % chance of a strike
  *   O2:24C6  weather_damage_roll          rand(min(30, max(2, 3 * terrain cost))) + 1
  *   O2:24F8  crew_get_vitality_by_offset  vitality of the crew record at the ship-record offset
- *   O2:251A  weather_report_crew_hit      "Lightning strikes the Terrain Vehicle!" / "<name> is injured!" (weather_report_crew_hit)
+ *   O2:251A  weather_report_crew_hit      "Lightning strikes the Terrain Vehicle!" / "<name> is injured!"
  *   O2:25BE  weather_strike_crew_or_tv    damage a random crew member by the weather damage
  *   O2:26A6  weather_set_efficiency        vehicle efficiency 50 (storms 6..11) / 75 (4, 5, 12, 13) / 100 (0..3)
- *   O2:26DC  weather_pick_type            new weather type from surf_storm (planet class * 2 + stormy: odd rows are storms) and dice (weather_pick_type)
+ *   O2:26DC  weather_pick_type            new weather type from surf_storm (planet class * 2 + stormy: odd rows are storms) and dice
  *   O2:2894  weather_new_front            (stormy): timer 1..12 hours and a calm or stormy type
  *   O2:2918  weather_clear                type 0, timer 12
  *   O2:292A  weather_print_current        print the message of the current type unless 0
  *   O2:2952  weather_print_conditions     "None." without atmosphere, else the current message
- *   O2:298E  weather_update               (stormy, quiet): front or clear, efficiency, messages, storm strike (weather_update)
+ *   O2:298E  weather_update               (stormy, quiet): front or clear, efficiency, messages, storm strike
  *   O2:29DC  weather_random_storm_damage  types 7..10: 30 % chance of a strike
  *   O2:2A08  weather_tick                 once a game hour: countdown, new weather, efficiency
  *   O2:2A80  weather_is_calm              ENTRY: type <= 5 or > 11
@@ -33,7 +33,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-WORD tv_terrain_cost_get();
 
 WORD wtimer = 0;
 WORD wtype = WT_CLEAR;

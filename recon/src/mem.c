@@ -32,8 +32,6 @@
 #include "sys.h"
 #include "txt.h"
 
-VOID getfilename();
-BYTE grppurg();
 
 LONG lmin(a, b)
 register LONG a;

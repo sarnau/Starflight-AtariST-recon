@@ -30,7 +30,6 @@
 #include "bridge.h"
 #include "gs.h"
 
-VOID weather_print_conditions();
 
 char *surfcolor[] = { "grey", "yellowish", "reddish", "brownish", "black" },
     *sandcolor[] = { "rocky sand", "pebbly sand", "coarse sand", "powdery sand", "rock and dirt",

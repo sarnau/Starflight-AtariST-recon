@@ -8,7 +8,7 @@
  *   O0:199E  building_at       which building rectangle contains the walker?  prints its name at once (both screens);
  *                              0 = none, 8 (Options) is reported as -1
  *   O0:1A92  key_to_building   keyboard: first letter of a building name -> its number; ESC -1
- *   O0:1B02  walk_direction    eight-way heading from (y,x) to (ty,tx), 0 when standing still (dirto with 0) (starport_walk_direction)
+ *   O0:1B02  walk_direction    eight-way heading from (y,x) to (ty,tx), 0 when standing still (dirto with 0)
  *   O0:1B7C  starport_main_loop   load TLB "starport", run the screens by number until one returns outside 1..8 (see below);
  *                              it is the overlay entry ov0_starport(prev, entry) (stub D:076C) of main(): the previous mode, GM_STARPORT(_NEW)
  *
@@ -55,8 +55,6 @@ struct bldg starport_bldg[] = {
 	{ -6, -32, -3, -21, "Options" }
 };
 
-WORD personnel_screen(), crew_assignment_screen(), shipcfg_screen(), trade_starport_screen();
-WORD bank_screen(), ops_screen(), dock_docking_bay_screen(), starport_concourse();
 
 BYTE edge_test(y1, x1, y2, x2, c, y, x)
 WORD y1, x1, y2, x2, c, y, x;

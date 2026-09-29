@@ -19,7 +19,6 @@
 #include "colours.h"
 #include "tiles.h"
 
-VOID play_song();
 
 VOID ovl0_load_trigger()
 {

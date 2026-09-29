@@ -12,6 +12,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "tiles.h"
+#include "cargo.h"
 
 /* the items of the Trade Depot dialog; Buy / Sell / Scan are also the modes of trade_depot_screen */
 #define TRD_EXIT	0	/* Exit button */
@@ -20,7 +21,6 @@
 #define TRD_SCAN	3	/* Scan button (Artifact Analysis) */
 #define TRD_OPTIONS	4	/* the image button (leave) */
 
-BYTE trade_depot_screen();
 
 WORD trade_starport_screen()
 {

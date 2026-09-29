@@ -4,7 +4,7 @@
  *
  *   C:0CDDE  comm_police_seize_assets    disable the engines, announce "All your assets ..." and ask
  *   C:0CE0C  comm_police_arrest_answer   yes: "CREW ARRESTED. GAME OVER." and request the Options menu
- *   C:0CE48  comm_police_security_check  "Okay buddy. Let's see your security code."; ov1_0dfaa runs the code entry (comm_police_security_check)
+ *   C:0CE48  comm_police_security_check  "Okay buddy. Let's see your security code."; ov1_0dfaa runs the code entry
  */
 #include "sf.h"
 #include "comm.h"

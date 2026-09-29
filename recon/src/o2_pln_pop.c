@@ -146,9 +146,9 @@ WORD artifact_random_id()
 {
 	WORD id;
 
-	id = rand2(0x20) + 0x10;
-	if (id > 0x2e)
-		id = rand2(4) + 0x2f;
+	id = rand2(32) + ART_ORDINARY;
+	if (id > ART_WEE_GREEN_BLOBBIE)
+		id = rand2(4) + ART_ADRYNNAS_GOLD;
 	return id;
 }
 

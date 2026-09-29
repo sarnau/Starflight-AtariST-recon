@@ -117,32 +117,32 @@ BYTE tv_shot_is_stunner()
 
 BYTE creature_species_dumb()
 {
-	return (cursp->sp_intelligence <= 0x1f);
+	return (cursp->sp_intelligence <= INT_DUMB);
 }
 
 BYTE creature_species_smart()
 {
-	return (cursp->sp_intelligence >= 0x2e);
+	return (cursp->sp_intelligence >= INT_SMART);
 }
 
 BYTE creature_is_fearful()
 {
-	return (curobj->ao_aggression <= 0x1e);
+	return (curobj->ao_aggression <= AGGR_FEARFUL);
 }
 
 BYTE creature_species_aggressive()
 {
-	return (cursp->sp_aggression >= 0x2e);
+	return (cursp->sp_aggression >= AGGR_HOSTILE);
 }
 
 BYTE creature_is_hostile()
 {
-	return (curobj->ao_aggression >= 0x2e);
+	return (curobj->ao_aggression >= AGGR_HOSTILE);
 }
 
 BYTE creature_is_enraged()
 {
-	return (curobj->ao_aggression >= 0x56);
+	return (curobj->ao_aggression >= AGGR_ENRAGED);
 }
 
 BYTE creature_roll_10pct()

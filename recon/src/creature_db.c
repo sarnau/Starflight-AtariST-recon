@@ -67,13 +67,13 @@ VOID creature_db_init()
 	UBYTE *p;
 
 	creature_zone_tab = arena_alloc(0, "dsinit base");
-	creature_zone_env_tab = creature_zone_tab + 0xa8;
-	creature_species = creature_zone_env_tab + 0x48;
-	desctext = (BYTE *) (creature_species + 0x382a);
-	box_bitmap = (BYTE *) (desctext + 0x1f4);
-	box_index = (WORD *) (box_bitmap + 0x24);
-	box_records = (UBYTE *) box_index + 0x242;
-	size = box_records + 0x2ee0 - creature_zone_tab;
+	creature_zone_env_tab = creature_zone_tab + NZONES * sizeof(struct zlife);
+	creature_species = creature_zone_env_tab + NZONES * sizeof(struct zenv);
+	desctext = (BYTE *) (creature_species + NSPECIES * sizeof(struct species));
+	box_bitmap = (BYTE *) (desctext + DESCTEXT_SIZE);
+	box_index = (WORD *) (box_bitmap + NBOXES / 8);
+	box_records = (UBYTE *) box_index + (NBOXES + 1) * sizeof(WORD);	/* the last entry counts the records */
+	size = box_records + BOX_UNITS * 6 - creature_zone_tab;
 	p = creature_zone_tab;
 	while (size > 0) {
 		if (size > 0x7d00)
@@ -133,7 +133,7 @@ WORD cur;
 	cx = cur % 24;
 	best = 0;
 	res = cur;
-	for (i = 0; box_index[i] != box_index[288] && i < 288; i++) {
+	for (i = 0; box_index[i] != box_index[NBOXES] && i < NBOXES; i++) {
 		if (box_index[i] < box_index[i + 1]) {
 			iby = i / 24;
 			ibx = i % 24;
@@ -176,7 +176,7 @@ BYTE up, sign;
 		delta = 1;
 	if (!sign)
 		delta *= -1;
-	for (i = box + 1; i <= 288; i++)
+	for (i = box + 1; i <= NBOXES; i++)
 		box_index[i] += delta;
 }
 
@@ -216,7 +216,7 @@ UBYTE *rec;
 		unit = 1;
 		sign = 0;
 	}
-	total = box_index[288];
+	total = box_index[NBOXES];
 	lmove(rec + (LONG) unit * 6, rec, (LONG) ((UWORD) ((LONG) (box_records + (LONG) total * 6 - (rec + (LONG) unit * 6)) / 6) * 6));
 	creature_index_shift(box, sign, 0);
 }
@@ -226,11 +226,11 @@ WORD box;
 {
 	WORD total, n, i, next;
 
-	total = box_index[288];
+	total = box_index[NBOXES];
 	next = box_index[box + 1];
 	n = next - box_index[box];
 	lmove(box_records + (LONG) next * 6, box_records + (LONG) box_index[box] * 6, (LONG) ((UWORD) (total - next) * 6));
-	for (i = box + 1; i <= 288; i++)
+	for (i = box + 1; i <= NBOXES; i++)
 		box_index[i] -= n;
 	creature_box_unmark(box);
 }
@@ -241,14 +241,14 @@ BYTE big;
 {
 	WORD pos, total, victim;
 
-	total = box_index[288];
-	while (total >= 1999) {
+	total = box_index[NBOXES];
+	while (total >= BOX_UNITS - 1) {
 		victim = creature_box_pick_victim(box);
 		if (victim == box)
 			creature_box_purge(box);
 		else
 			creature_box_clear(victim);
-		total = box_index[288];
+		total = box_index[NBOXES];
 	}
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
@@ -263,15 +263,15 @@ BYTE big;
 {
 	WORD pos, total, victim;
 
-	total = box_index[288];
-	while (total >= 1999) {
+	total = box_index[NBOXES];
+	while (total >= BOX_UNITS - 1) {
 		victim = creature_box_pick_victim(box);
 		if (victim == box) {
 			Error("deleting crts from curr box");
 			creature_box_purge(box);
 		} else
 			creature_box_clear(victim);
-		total = box_index[288];
+		total = box_index[NBOXES];
 	}
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
@@ -305,7 +305,7 @@ WORD y, x;
 WORD *pbox;
 {
 	*pbox = y / 96 * 24 + x / 48;
-	if (*pbox < 0 || *pbox > 288)
+	if (*pbox < 0 || *pbox > NBOXES)
 		return 0;
 	return -1;
 }
@@ -321,19 +321,19 @@ WORD *py, *px;
 struct species *creature_species_ptr(i)
 WORD i;
 {
-	return (struct species *) (creature_species + (LONG) i * 182);
+	return (struct species *) (creature_species + (LONG) i * (LONG) sizeof(struct species));
 }
 
 struct zlife *creature_zone_ptr(i)
 UBYTE i;
 {
-	return (struct zlife *) (creature_zone_tab + i * 28L);
+	return (struct zlife *) (creature_zone_tab + i * (LONG) sizeof(struct zlife));
 }
 
 struct zenv *creature_zone_env_ptr(i)
 UBYTE i;
 {
-	return (struct zenv *) (creature_zone_env_tab + i * 12L);
+	return (struct zenv *) (creature_zone_env_tab + i * (LONG) sizeof(struct zenv));
 }
 
 VOID creature_box_dump(box)

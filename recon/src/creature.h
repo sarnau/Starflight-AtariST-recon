@@ -79,6 +79,19 @@ struct species {
 	BYTE *sp_body_sizeword;	/* +B2 the size word of the description (" tiny" .. " gargantuan") */
 };
 
+#define NZONES		6		/* latitude zone records in the arena (struct zlife, struct zenv) */
+#define NSPECIES	79		/* species records in the arena */
+#define BOX_UNITS	2000		/* the object records' area in 6-byte units; a creature takes two, so it is full from
+					   BOX_UNITS - 1 units on */
+#define DESCTEXT_SIZE	500		/* desctext, the description buffer after the species */
+
+/* the thresholds of the creature AI on sp_intelligence and on the current aggression (0..99, the scan's ANALOG values) */
+#define INT_DUMB	31		/* intelligence up to this: does not notice a nearby laser shot */
+#define INT_SMART	46		/* from this: notices the TV within 5 cells and walks around water */
+#define AGGR_FEARFUL	30		/* aggression up to this: flees */
+#define AGGR_HOSTILE	46		/* from this: attacks, and cannot be captured unless stunned */
+#define AGGR_ENRAGED	86		/* from this: enraged, up to three attack rounds */
+
 /* per latitude zone ("level") record of the ecology, creature_zone_ptr(i), 0x1C bytes */
 struct zlife {
 	WORD zl_habitability;	/* +00 habitability by temperature (-100 subfreezing .. 70 .. -100 furnace); > 0 inhabited */

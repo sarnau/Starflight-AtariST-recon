@@ -134,7 +134,7 @@ VOID crew_check_all_dead()
 	} while (i <= POST_DOCTOR);
 	if (dead) {
 		tw_printf("Crew Deceased!\n");
-		over_set(3);
+		over_set(OVER_CREW_PLANET);
 	}
 }
 

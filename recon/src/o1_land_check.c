@@ -65,7 +65,7 @@ VOID land_crash_message(type)
 WORD type;
 {
 	if (type == CRASH_NOFUEL) {
-		over_set(6);
+		over_set(OVER_FUEL);
 		kbtime(15);
 		while (!kbd_stat() && !mouflag()) {
 			tw_reset_line_count();
@@ -76,7 +76,7 @@ WORD type;
 			delay(1000);
 		}
 	} else {
-		over_set(7);
+		over_set(OVER_CRUSHED);
 		kbtime(15);
 		tw_printf("Captain, the ship is being crushed by\n");
 		tw_printf("extreme gravity.  The ...\n");

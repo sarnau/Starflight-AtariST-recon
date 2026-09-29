@@ -131,12 +131,12 @@ BYTE slot;
 	t = timrd();
 	i = 0;
 	do {
-		sndfrq(0, rand(0x354) + 0x11c, 0x7f);
+		sndfrq(0, rand(852) + 284, 0x7f);
 		while (timrd() <= t)
 			;
 		t++;
 		i++;
-	} while (i < 0x24);
+	} while (i < 36);
 	snd_mute_all();
 	if (race != RACE_DERELICT && grp != TG_MAP)
 		scrdiss();

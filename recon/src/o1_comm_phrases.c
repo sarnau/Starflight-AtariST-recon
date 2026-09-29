@@ -15,6 +15,7 @@
  * 14, else 1 byte).
  */
 #include "comm.h"
+#include "race.h"
 #include "sys.h"
 #include "txt.h"
 
@@ -159,8 +160,8 @@ BYTE **ppool;
 	}
 	grpfree(7);
 	if (hdr.nlists) {
-		btx_load('B', comm_names[id - 1], (id == 0x10 ? 0 : 1) + 8);
-		if (id != 0x10)
+		btx_load('B', comm_names[id - 1], (id == COMM_OFFICER ? 0 : 1) + 8);
+		if (id != COMM_OFFICER)
 			comm_text = comm_names[id - 1];
 	}
 	return rec;
@@ -169,8 +170,8 @@ BYTE **ppool;
 VOID comm_free_text(id)
 UBYTE id;
 {
-	btx_release((id == 0x10 ? 0 : 1) + 8);
-	if (id != 0x10)
+	btx_release((id == COMM_OFFICER ? 0 : 1) + 8);
+	if (id != COMM_OFFICER)
 		comm_text = 0;
 }
 

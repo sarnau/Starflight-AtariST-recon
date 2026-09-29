@@ -443,7 +443,7 @@ VOID doorsopen()
 		while (t > timrd())
 			idle_tick();
 		scrflip();
-	} while (++i <= 0x1e);
+	} while (++i <= 30);
 	scrfull();
 	setshow(-1);
 }

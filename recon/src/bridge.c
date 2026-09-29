@@ -1249,7 +1249,7 @@ VOID planet_artifact_flash()
 		}
 	}
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RED_CYLINDER) && sys_get_planet_num() != PLANET_CRYSTAL) {
-		for (idx = 0; idx < 0x120; idx++) {
+		for (idx = 0; idx < NBOXES; idx++) {
 			artifact_table_rewind();
 			for (; artifact_table_find(gal_y, gal_x, planet_orbit, idx, &kind, &aux, &y, &x);) {
 				if (kind == OBJ_ARTIFACT || kind == OBJ_MESSAGE) {
@@ -1522,7 +1522,7 @@ VOID ship_hull_heat_damage()
 			break;
 		default:
 			tw_printf("ahhhhh!!!!!\n");
-			over_set(4);
+			over_set(OVER_HULL_MELTED);
 			DLItem(BRI_OPTIONS, DM_RUN);
 			break;
 		}

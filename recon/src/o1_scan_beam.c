@@ -65,9 +65,9 @@ WORD mass;
 	WORD unused3;
 	BYTE mant, ex;
 
-	if (mass <= 0x59)
+	if (mass <= 89)
 		k = 0;
-	else if (mass <= 0x6d)
+	else if (mass <= 109)
 		k = 1;
 	else
 		k = 2;

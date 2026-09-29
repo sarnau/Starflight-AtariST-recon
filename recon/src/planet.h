@@ -91,6 +91,14 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define ACREGRID_W	(ACRE_W + 1)	/* 25: the generator's grid (acregrid) has one more column, the right neighbour's edge, */
 #define ACREGRID_H	(ACRE_H + 1)	/* 49: and one more row, the lower neighbour's edge */
 #define ACREGRID_SIZE	(ACREGRID_H * ACREGRID_W)	/* 1225 bytes */
+#define NBOXES		288		/* the object database's boxes: 12 rows x 24 columns of 96 x 48 units (creature_db.c) */
+
+/* gasname[] entries (names.c) that the code tests: pl_atmos and pl_hydro are indices into that table */
+#define GAS_OXYGEN	2
+#define GAS_WATER	5
+#define GAS_NITROGEN_OXYGEN 15
+#define GAS_OXYGEN_CO2	16		/* the other breathable atmosphere */
+#define GAS_OXYGEN_HYDROGEN 21
 
 /*
  * The galaxy's planet numbers (pl_type, cur_planet_num, sys_get_planet_num()): the 1-based record of galaxy.dat's planet

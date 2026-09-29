@@ -476,13 +476,13 @@ WORD dir;
 BYTE pane;
 {
 	cargo_ui_select_pane(pane);
-	if (dir == 0xf9c && !pane)
+	if (dir == HALVES(-4) && !pane)
 		cargo_ui_draw_row(1, 0, 0);
 	if (!pane)
 		scrlrec(cargo_top, cargo_left, cargo_ybot, cargo_right, dir, 0, CLR_WHITE);
-	if (dir == 0xfa4)
+	if (dir == HALVES(4))
 		cargo_ui_next_item(pane);
-	if (dir == 0xf9c)
+	if (dir == HALVES(-4))
 		cargo_ui_prev_item(pane);
 	cargo_ui_draw_row(pane, pane, pane);
 }

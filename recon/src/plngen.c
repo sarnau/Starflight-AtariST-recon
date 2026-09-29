@@ -269,8 +269,8 @@ VOID pg_hydro_atmos()
 	switch (curplanet->pl_type) {
 	case PLANET_EARTH:
 	case PLANET_HEAVEN:
-		curplanet->pl_hydro = 5;
-		curplanet->pl_atmos = 15;
+		curplanet->pl_hydro = GAS_WATER;
+		curplanet->pl_atmos = GAS_NITROGEN_OXYGEN;
 		break;
 	case PLANET_MARDAN4:
 	case PLANET_PHLEGMAK_BASE:
@@ -286,12 +286,12 @@ VOID pg_hydro_atmos()
 	case PLANET_T32_ICE:
 	case PLANET_67826AK:
 	case PLANET_SPEMIN_OCEAN:
-		curplanet->pl_hydro = 5;
-		curplanet->pl_atmos = rand(2) ? 15 : 16;
+		curplanet->pl_hydro = GAS_WATER;
+		curplanet->pl_atmos = rand(2) ? GAS_NITROGEN_OXYGEN : GAS_OXYGEN_CO2;
 		break;
 	default:
 		if (curplanet->pl_bio) {
-			curplanet->pl_hydro = 5;
+			curplanet->pl_hydro = GAS_WATER;
 			do
 				pg_set_atmos();
 			while (!curplanet->pl_atmos);

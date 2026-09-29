@@ -315,7 +315,8 @@ BYTE combat_shot_collide()
  *   5942  combat_hit_alien        the player's weapon hits an alien slot
  */
 /* data moved here from the data-only modules of the relink */
-/* D:5236 2 bytes - cleared at the end of menu_options (unknown use) */
+/* D:5236 the GAME OVER cause of an encounter (OVER_SHIP_DESTROYED, OVER_CREW_COMBAT), 0 while it goes on: it stops
+   the combat loops, enc_tick passes it to over_set, and menu_options clears it */
 WORD end_code = 0;
 
 /* D:5238 10 bytes - 3x3 direction to frame table (initialised data) */
@@ -341,7 +342,7 @@ WORD *pdmg;
 	hp = gs_hull_cond;
 	if (dmg >= hp) {
 		tw_printf("SHIP DESTROYED!!!\n");
-		end_code = 5;
+		end_code = OVER_SHIP_DESTROYED;
 		over_set(end_code);
 		bridge_request_options();
 		*pdmg = 0;
@@ -491,7 +492,7 @@ WORD *pdmg;
 	dmg = max(5, dmg);
 	*pdmg -= dmg;
 	for (i = 0; gsdata[i * CR_SIZE + CREW_NAME]; i++) {
-		if (rand(100) < 0x45) {
+		if (rand(100) < 69) {
 			n = i * CR_SIZE + CREW_VITALITY;
 			wound = dmg / max(1, crew_race_stat(i * CR_SIZE, RSTAT_DURABILITY));
 			wound = max(5, wound);
@@ -500,7 +501,7 @@ WORD *pdmg;
 				gsdata[n] = 0;
 				if (crew_fill_vacant_posts()) {
 					tw_printf("\nCREW DECEASED!!\n");
-					end_code = 2;
+					end_code = OVER_CREW_COMBAT;
 					over_set(end_code);
 					*pdmg = 0;
 					return;
@@ -673,7 +674,7 @@ BYTE div;
 					combat_damage_shield(&dmg);
 					break;
 				}
-				if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_PEARL) && ship_damage_percent() > 0x28 && !end_code && !enc_hyper) {
+				if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_PEARL) && ship_damage_percent() > 40 && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
 					hidecoords(gsdata[crew_nav + CREW_NAVIGATION] / 2 <= rand(100));
@@ -700,8 +701,8 @@ VOID combat_step_projectiles()
 
 	for (cur_shot = 0; cur_shot < 20; cur_shot++) {
 		if (shots[cur_shot].sh_class == MISSILE_PLASMA) {
-			if (shots[cur_shot].sh_speed > 0x18)
-				shots[cur_shot].sh_speed = 0x18;
+			if (shots[cur_shot].sh_speed > 24)
+				shots[cur_shot].sh_speed = 24;
 			else
 				shots[cur_shot].sh_speed += 2;
 		}

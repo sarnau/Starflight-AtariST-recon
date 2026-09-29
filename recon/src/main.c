@@ -239,28 +239,28 @@ BYTE cansave;
 				dlgeach(OPT_RESUME, OPT_SAVE, DS_DISABLED);
 				prntat(AT_MID(-30), AT_MID(-36), INK(CLR_RED, CLR_WHITE), "    GAME OVER:");
 				switch (gameover) {
-				case 1:
+				case OVER_FLARE:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "  SHIP INCINERATED IN FLARE");
 					break;
-				case 2:
+				case OVER_CREW_COMBAT:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "      CREW DIED IN COMBAT");
 					break;
-				case 3:
+				case OVER_CREW_PLANET:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "   CREW DIED ON PLANETSIDE");
 					break;
-				case 4:
+				case OVER_HULL_MELTED:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "         HULL MELTED");
 					break;
-				case 5:
+				case OVER_SHIP_DESTROYED:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "  SHIP DESTROYED IN COMBAT");
 					break;
-				case 6:
+				case OVER_FUEL:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "         OUT OF FUEL");
 					break;
-				case 7:
+				case OVER_CRUSHED:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "SHIP CRUSHED BY HIGH GRAVITY");
 					break;
-				case 8:
+				case OVER_FUEL_UNUSED:
 					prntat(AT_MID(-26), AT(20), INK(CLR_RED, CLR_WHITE), "         OUT OF FUEL");
 					break;
 				}

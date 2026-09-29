@@ -38,6 +38,15 @@ extern VOID grpdel();
 extern VOID Bell();
 /* main.c */
 extern VOID arena_reset(), over_set(), mainview_clip(), mainview_fill();
+/* over_set(cause): the GAME OVER cause menu_options shows (main.c gameover) */
+#define OVER_FLARE		1	/* "SHIP INCINERATED IN FLARE" */
+#define OVER_CREW_COMBAT	2	/* "CREW DIED IN COMBAT" */
+#define OVER_CREW_PLANET	3	/* "CREW DIED ON PLANETSIDE" */
+#define OVER_HULL_MELTED	4	/* "HULL MELTED" */
+#define OVER_SHIP_DESTROYED	5	/* "SHIP DESTROYED IN COMBAT" */
+#define OVER_FUEL		6	/* "OUT OF FUEL" */
+#define OVER_CRUSHED		7	/* "SHIP CRUSHED BY HIGH GRAVITY" */
+#define OVER_FUEL_UNUSED	8	/* "OUT OF FUEL" again; nothing sets it */
 extern VOID *arena_alloc();
 extern WORD main();
 /* mem.c */

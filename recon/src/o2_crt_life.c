@@ -52,7 +52,7 @@ struct acreobj *o;
 BYTE creature_obj_mood_high(o)
 struct acreobj *o;
 {
-	return (o->ao_aggression >= 0x2e);
+	return (o->ao_aggression >= AGGR_HOSTILE);
 }
 
 BYTE creature_obj_mode_zero(o)

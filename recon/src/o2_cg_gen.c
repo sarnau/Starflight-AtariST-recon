@@ -9,7 +9,8 @@
  * Original: O02.OVL, O2:0x438C..0x4AB0 (1828 bytes).  One source file: the string data of creature_gen_float_rating /
  * creature_icon_animal and of creature_gen_icon / creature_is_colour_word follow each other without alignment padding in the
  * data hunk (proved by comparing the data hunk: a module boundary after an odd-sized pool shows as a pad byte), and bsr.b joins
- * part_builds -> part_build and stat_34 / stat_33 -> calc_stat.
+ * creature_gen_part_builds -> creature_gen_part_build and creature_gen_hit_points /
+ * creature_gen_stamina -> creature_calc_stat.
  *
  *   O2:438C  creature_gen_body_build    the body build from gravity: index 0..12 -> sp_volume, sp_body_build = its word            (Ghidra: creature_gen_body_build)
  *   O2:4422  creature_gen_part_build    (part, &out): a random build word for a part that exists and is not " tail"  (creature_gen_part_size_adj)
@@ -19,16 +20,16 @@
  *   O2:45EE  creature_gen_hit_points       sp_hit_points = calc_stat                                                    (creature_gen_hit_points)
  *   O2:4606  creature_gen_stamina       sp_stamina = calc_stat                                                    (creature_gen_stamina)
  *   O2:461E  creature_gen_float_rating  sp_air_rating = 5 floating / 10 other movement word / 0 none                 (creature_gen_float_rating)
- *   O2:4668  creature_icon_radial_sph   icon 12 / 13 / 14 by limb count sp_2e (0, 1, more)                   (creature_icon_radial_sph)
+ *   O2:4668  creature_icon_radial_sph   icon 12 / 13 / 14 by limb count sp_limbn (0, 1, more)                   (creature_icon_radial_sph)
  *   O2:4690  creature_icon_irregular    16 with limbs, else 15                                               (creature_icon_irregular)
  *   O2:46A8  creature_icon_plant        bilateral plants: 0..5 from the size and a coin toss                  (creature_icon_plant)
  *   O2:4704  creature_icon_animal       bilateral animals: 6 / 7 without limbs (" elongated" build), 8..11 by limbs(creature_icon_animal)
  *   O2:476C  creature_gen_icon          sp_icon by shape word (radial, spherical / amorphous, irregular / a plant / an animal) (creature_gen_icon)
  *   O2:4828  creature_is_colour_word     the word is one of " red" " orange" " yellow" " violet" " green" " blue" " purple" (Ghidra: creature_is_colour_word)
  *   O2:48B4  creature_gen_shade_word   (colour, &shade): a random shade word for a basic colour, else ""   (creature_gen_shade_word)
- *   O2:4934  creature_gen_body_colour    body colour: random index in [sp_0d, sp_0e] -> sp_body_colour (+ shade sp_body_shade) (creature_gen_body_colour)
+ *   O2:4934  creature_gen_body_colour    body colour: random index in [sp_col_lo, sp_col_hi] -> sp_body_colour (+ shade sp_body_shade) (creature_gen_body_colour)
  *   O2:499A  creature_gen_part_colour    colour and shade of one part if it exists, else "" and ""             (creature_gen_part_colour)
- *   O2:49E6  creature_gen_part_colours   one random colour index for the four parts (+0x1C +0x22 +0x18 +0x14)  (creature_gen_part_colours)
+ *   O2:49E6  creature_gen_part_colours   one random colour index for the four parts (sp_flight, sp_limb, sp_head, sp_weapon)  (creature_gen_part_colours)
  * Icon numbers: 0..5 bilateral by size, 6..11 elongated by limb count, 12..14 radial / spherical, 15 / 16 irregular / amorphous.
  */
 #include "sf.h"

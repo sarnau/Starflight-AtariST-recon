@@ -1029,6 +1029,33 @@ missile damage, the 22 elements and 51 artifacts. The ST laser damage table is a
 The bug list above now records the documents' verdicts. Checks: every module's assembly is identical (renamed symbols
 with `--as`), the relink is IDENTICAL, and `verify.py --all` reports 204 modules, 0 mismatches.
 
+**The last hex values, the game-over causes and the creature arena (done).** Every rewrite compiles to the same
+assembly:
+- **Named:**
+  - the creature AI's thresholds: `INT_DUMB` 31, `INT_SMART` 46, `AGGR_FEARFUL` 30, `AGGR_HOSTILE` 46,
+    `AGGR_ENRAGED` 86 (creature.h; o2_ai_pred.c, o2_crt_life.c);
+  - the game-over causes `OVER_*` 1..8 (sys.h), at every `over_set` call, for `end_code` and in menu_options'
+    switch. `end_code` was marked "unknown use": it is the GAME OVER cause of an encounter;
+  - the gases the code tests, `GAS_OXYGEN`, `GAS_WATER`, `GAS_NITROGEN_OXYGEN`, `GAS_OXYGEN_CO2`,
+    `GAS_OXYGEN_HYDROGEN` (planet.h; plngen.c, o1_planet_log.c). The colonization test keeps the original's
+    `>= 17` as `>= GAS_OXYGEN_CO2 + 1`: `> GAS_OXYGEN_CO2` compiles to `cmp #16 / bgt`;
+  - `COMM_OFFICER` for the conversation id 16 (o1_comm_phrases.c), `ART_ORDINARY` / `ART_WEE_GREEN_BLOBBIE` /
+    `ART_ADRYNNAS_GOLD` in `artifact_random_id`, `HALVES(4)` / `HALVES(-4)` for the cargo scroll buttons;
+  - the creature arena laid out by sizes: `NZONES * sizeof(struct zlife)`, `NZONES * sizeof(struct zenv)`,
+    `NSPECIES * sizeof(struct species)`, `DESCTEXT_SIZE`, `NBOXES / 8`, `(NBOXES + 1) * sizeof(WORD)`,
+    `BOX_UNITS * 6`; the box count `NBOXES` (288) and the record limit `BOX_UNITS - 1`. `creature_species_ptr` needs
+    `(LONG) sizeof(...)`: an unsigned `sizeof` turns its `muls` into `mulu`.
+- **Decimal now:** the crew-wound chance 69 %, the Crystal Pearl's 40 % damage threshold and the plasma bolt's top speed
+  24 (o1_combat.c); the scan's mass limits 89 / 109; the airlock animation's 30 frames; the scan tone's range and 36
+  steps; the navigator skill 199; the terrain markers' icons 22 / 28 and 27 / 29.
+- **Kept hex on purpose:** file and buffer sizes (`Fread` counts, the 0x1a2 speech buffer, the 0x7d00 clearing chunk), byte
+  offsets (the dock streaks' 0..0x58 in steps of 4, the game-state offset 0x256), masks and the volume 0x7f.
+- **Comments:** o2_cg_gen.c and o2_cg_descr.c used the old offset names `sp_0d` .. `sp_2e` and `stat_33` / `stat_34`; they
+  now name `sp_col_lo`, `sp_col_hi`, `sp_weapon`, `sp_head`, `sp_flight`, `sp_limb`, `sp_limbn` and the functions.
+
+Checks: all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

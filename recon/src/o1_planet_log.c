@@ -172,9 +172,10 @@ WORD *flags, *score;
 		(*score)++;
 	if (curplanet->pl_weather > 2)
 		*flags |= 8;
-	if (curplanet->pl_atmos < 0xf || curplanet->pl_atmos >= 0x11 || curplanet->pl_hydro == 2)
+	if (curplanet->pl_atmos < GAS_NITROGEN_OXYGEN || curplanet->pl_atmos >= GAS_OXYGEN_CO2 + 1	/* not N/O or O/CO2 */
+	    || curplanet->pl_hydro == GAS_OXYGEN)
 		*flags |= 0x10;
-	if (curplanet->pl_hydro != 5 || curplanet->pl_atmos == 0x15)
+	if (curplanet->pl_hydro != GAS_WATER || curplanet->pl_atmos == GAS_OXYGEN_HYDROGEN)
 		*flags |= 0x20;
 	if (curplanet->pl_bio > 0)
 		(*score)++;

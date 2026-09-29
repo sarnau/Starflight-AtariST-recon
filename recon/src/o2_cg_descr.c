@@ -1,8 +1,8 @@
 /*
  * o2_cg_descr.c - creature generator: the descriptive word of every part by its kind.
  * Strings and the word tables are in the data hunk (+Q).  struct species: creature.h.  Each table lists the words for
- * one kind of part (all words start with a blank); a part kind is a string in a species field: sp_1c float sac / wing,
- * sp_22 tentacle / leg (limb), sp_14 tusk / beak / horn, sp_18 snout .. mouth.  The word goes to a separate field.
+ * one kind of part (all words start with a blank); a part kind is a string in a species field: sp_flight float sac / wing,
+ * sp_limb tentacle / leg (limb), sp_weapon tusk / beak / horn, sp_head snout .. mouth.  The word goes to a separate field.
  * Tables (D:6A82..77CE): cg_leg 6A82 (8), cg_tentacle 6AF8 (9), cg_wing 6B74 (19), cg_floatsac 6C88 (12), cg_horn 6D40 (16),
  * cg_beak 6E26 (10), cg_tusk 6EAE (10), cg_snout 6F3A (9), cg_feeler 6FB6 (8), cg_shell 7024 (19), cg_projection 7144 (13),
  * cg_crest 71FA (8), cg_ear 726E (9), cg_eye 72F2 (7), cg_flower 735A (16), cg_fruit 7464 (14), cg_leaf 7528 (32),
@@ -10,9 +10,9 @@
  *
  * Original: O02.OVL, O2:0x4D86..0x5174 (1006 bytes, one function).
  *
- *   O2:4D86  creature_gen_part_descriptors   sp_1c: " float sac" -> sp_flight_form = cg_floatsac[..] else cg_wing[..];  sp_22: tentacle ->
- *            sp_limb_form = cg_tentacle, leg -> cg_leg;  sp_14: tusk -> sp_weapon_form = cg_tusk, beak -> cg_beak, horn -> cg_horn;
- *            sp_18: snout, feeler, shell, projection / protrusion, crest, ear, eye, flowers, fruits, leaves, head, mouth ->
+ *   O2:4D86  creature_gen_part_descriptors   sp_flight: " float sac" -> sp_flight_form = cg_floatsac[..] else cg_wing[..];  sp_limb: tentacle ->
+ *            sp_limb_form = cg_tentacle, leg -> cg_leg;  sp_weapon: tusk -> sp_weapon_form = cg_tusk, beak -> cg_beak, horn -> cg_horn;
+ *            sp_head: snout, feeler, shell, projection / protrusion, crest, ear, eye, flowers, fruits, leaves, head, mouth ->
  *            sp_head_form = the table of that kind                        (Ghidra: creature_gen_part_descriptors)
  */
 #include "sf.h"

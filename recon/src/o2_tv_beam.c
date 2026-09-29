@@ -37,13 +37,13 @@ BYTE which;
 {
 	if (which) {
 		marker1 += 6;
-		if (marker1 > 0x1c)
-			marker1 = 0x16;
+		if (marker1 > 28)
+			marker1 = 22;
 		return marker1;
 	}
 	marker2 += 2;
-	if (marker2 > 0x1d)
-		marker2 = 0x1b;
+	if (marker2 > 29)
+		marker2 = 27;
 	return marker2;
 }
 

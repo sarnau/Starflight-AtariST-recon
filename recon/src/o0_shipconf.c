@@ -100,9 +100,9 @@ WORD shipcfg_screen()
 					gs_sensor_cond = 100;
 					comm_hp = 100;
 					if (gs_armor)
-						game_state_set_word(GS_ARMORPTS, gs_armor * 300);
+						game_state_set_word(GS_ARMORPTS, gs_armor * ARMOR_PER_CLASS);
 					if (gs_shield)
-						game_state_set_word(GS_SHIELDEN, gs_shield * gs_shield * 500);
+						game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs_shield));
 				}
 			}
 			ship_show_balance();

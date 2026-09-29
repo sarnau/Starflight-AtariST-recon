@@ -34,7 +34,7 @@ WORD comm_thrynn_offer_buy_plutonium()
 	WORD have;
 	BYTE buf[256];
 
-	if (cargo_have_at_least(30, 0xf, &have)) {
+	if (cargo_have_at_least(30, MIN_PLUTONIUM, &have)) {
 		orbit_number = have;
 		l = (LONG) have * 84;
 		l /= 100;
@@ -76,7 +76,7 @@ WORD reply;
 	WORD have;
 
 	if (reply == REPLY_YES) {
-		if (cargo_have_at_least(300, 6, &have)) {
+		if (cargo_have_at_least(300, MIN_ENDURIUM, &have)) {
 			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -300);
 			cargo_add(OBJ_ARTIFACT, ART_BLACK_BOX);
 			bridge_draw_status_values(-1);

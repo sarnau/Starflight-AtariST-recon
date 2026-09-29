@@ -40,7 +40,7 @@ WORD enc_tick()
 		return 0;
 	comm_react_if_aliens_alive();
 	if (timrd() > t_regen) {
-		if (shield_energy < gs_shield * gs_shield * 500)
+		if (shield_energy < SHIELD_ENERGY(gs_shield))
 			game_state_set_word(GS_SHIELDEN, shield_energy + 20);
 		t_regen = timrd() + 20 * COMBAT_TICK;
 	}

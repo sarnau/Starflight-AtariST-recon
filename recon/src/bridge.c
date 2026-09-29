@@ -2247,7 +2247,7 @@ BYTE from_planet;
 	TLoad('B', "stars", TG_MAP);
 	TLoad('B', "ship", TG_SCREEN);
 	bridge_set_from_surface(from_planet);
-	sys_set_flare_date(800 - (gal_x << 2));
+	sys_set_flare_date(FLARE_DAY(gal_x));
 	timers_init(5, 1, 720, 1000);
 	do {
 		setshow(0);

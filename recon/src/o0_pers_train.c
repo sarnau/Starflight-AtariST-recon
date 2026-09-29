@@ -42,7 +42,7 @@ VOID pers_update_train_buttons()
 			sel = -1;
 		}
 	}
-	if (game_state_get_long(GS_CREDITS) < 300)
+	if (game_state_get_long(GS_CREDITS) < TRAIN_COST)
 		sel = 0;
 	DLItem(PTR_ONCE, sel ? DC_DISABLED : DS_DISABLED);
 	DLItem(PTR_FULLY, sel ? DC_DISABLED : DS_DISABLED);
@@ -62,13 +62,13 @@ VOID pers_train_once()
 	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
 	if (n == 0)
 		skilldone[skilldone[0]] = 1;
-	if (game_state_get_long(GS_CREDITS) < 300)
+	if (game_state_get_long(GS_CREDITS) < TRAIN_COST)
 		n = 0;
 	n = n ? 1 : 0;
 	game_state_byte_add(off + CREW_SCIENCE, n * rate);
 	if (gsdata[off + CREW_SCIENCE] > cap)
 		gsdata[off + CREW_SCIENCE] = cap;
-	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * 300);
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * TRAIN_COST);
 	pers_show_record(0);
 	prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 	pers_update_train_buttons();
@@ -86,12 +86,12 @@ VOID pers_train_fully()
 	n = (cap - gsdata[off + CREW_SCIENCE] + rate - 1) / rate;
 	if (n == 0)
 		skilldone[skilldone[0]] = 1;
-	if (game_state_get_long(GS_CREDITS) < 30000L)
-		n = min((WORD) (game_state_get_long(GS_CREDITS) / 300), n);
+	if (game_state_get_long(GS_CREDITS) < 100L * TRAIN_COST)	/* fewer than 100 sessions affordable */
+		n = min((WORD) (game_state_get_long(GS_CREDITS) / TRAIN_COST), n);
 	game_state_byte_add(off + CREW_SCIENCE, n * rate);
 	if (gsdata[off + CREW_SCIENCE] > cap)
 		gsdata[off + CREW_SCIENCE] = cap;
-	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * 300);
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - (LONG) n * TRAIN_COST);
 	pers_show_record(0);
 	prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
 	pers_update_train_buttons();

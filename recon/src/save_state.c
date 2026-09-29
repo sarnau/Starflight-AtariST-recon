@@ -179,10 +179,10 @@ VOID bank_apply_interest()
 	LONG amount;
 
 	if (game_time > bank_date) {
-		amount = game_state_get_long(GS_CREDITS) * 12;
+		amount = game_state_get_long(GS_CREDITS) * 12;	/* 12 % a year */
 		amount /= 100;
 		amount *= (LONG) (game_time - bank_date);
-		amount /= 300;
+		amount /= YEAR_DAYS;
 		if (amount > 0) {
 			bank_log_transaction(TRT_INTEREST, amount);
 			game_state_set_word(GS_BANKDATE, game_time);

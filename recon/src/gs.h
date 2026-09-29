@@ -42,12 +42,17 @@ extern UBYTE gs_pods, comm_hp;		/* +0x00E cargo pods (max 16), +0x00F communicat
 extern WORD post_slot[];		/* +0x248 D:A414 crew record offset of each post (GS_POSTS) */
 extern BYTE gs_tv_lost;			/* +0x29D D:A469 terrain vehicle lost: supplemental evaluation (a fine) pending */
 extern WORD game_time;			/* +0x29E D:A46A game date in days */
+#define YEAR_DAYS	300		/* the calendar: a year of ten months */
+#define MONTH_DAYS	30
+#define FIRST_YEAR	4620		/* day 0 is 01-01-4620 */
 extern UBYTE gal_y, gal_x;		/* +0x564 D:A730, +0x565 D:A731 galaxy position, y grows upwards (home: x 125, y 100) */
 #define GAL_W		250		/* the galaxy: x 0..249 */
 #define GAL_H		220		/* y 0..219 */
 #define HOME_X		125		/* Arth: its star's position and orbit */
 #define HOME_Y		100
 #define HOME_ORBIT	3
+#define FLARE_DAY(x)	(800 - ((x) << 2))	/* the day a star at galaxy x flares (sys_set_flare_date) */
+#define ARTH_FLARE_DAY	FLARE_DAY(HOME_X)	/* 300 */
 extern WORD armor;			/* +0x566 D:A732 armor points, full = class * 300 (GS_ARMORPTS) */
 extern WORD shield_energy;		/* +0x568 D:A734 shield energy, full = class * class * 500 (GS_SHIELDEN) */
 extern UBYTE gs_sensor_cond;		/* +0x56A D:A736 sensors condition */
@@ -82,7 +87,9 @@ extern BYTE hidecoordsf;		/* +0x1A74 D:BC40 */
 #define gs_msgnext	GSB(0x2a0)	/* Operations: record number of the next message */
 #define gs_msghigh	GSB(0x2a1)	/* Operations: highest message record shown so far */
 #define GS_ARMORPTS	0x566		/* WORD armor points (armor) */
+#define ARMOR_PER_CLASS	300		/* armor points per armor class */
 #define GS_SHIELDEN	0x568		/* WORD shield energy (shield_energy) */
+#define SHIELD_ENERGY(cls)	((cls) * (cls) * 500)	/* a full shield of that class */
 #define GS_EVAL		0xb76		/* 10 planet evaluation records (struct plog) */
 #define GS_EVALDONE	0xc8e		/* bit array: planets already evaluated */
 

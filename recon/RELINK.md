@@ -1333,6 +1333,15 @@ entry on a cell edge). cargo.h names `HOLD_VOLUME`, `POD_VOLUME`, `TV_VOLUME` (5
 cells) and `SYSMAP_STEP_X` / `_Y` (48 / 24 a move); the entry positions are multiples of `SYSMAP_UNIT`. Checks: all 204
 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The calendar, the flare day, minerals, training, armor and shields (done).** gs.h names the calendar, `YEAR_DAYS` (300),
+`MONTH_DAYS` (30) and `FIRST_YEAR` (4620), used by `date_decode` and the bank's 12 % a year; `FLARE_DAY(x)`, the formula
+`800 - (x << 2)` of `sys_set_flare_date` (bridge.c, o1_sys.c), and `ARTH_FLARE_DAY` (`FLARE_DAY(HOME_X)`, 300), which is
+the 300 of `comm_starport_reachable` (not the year); `ARMOR_PER_CLASS` (300 points: the ship configuration, the repair
+cost, `shipmass`'s rounded-up class) and `SHIELD_ENERGY(cls)` (`cls * cls * 500`: four places). port.h names
+`TRAIN_COST` (300 MU a session; `100L * TRAIN_COST` for the train-fully limit). `cargo_have_at_least` takes
+`MIN_ENDURIUM` (was 6, three times) and `MIN_PLUTONIUM` (was 0xf). Checks: all 204 modules' assembly identical to the
+committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

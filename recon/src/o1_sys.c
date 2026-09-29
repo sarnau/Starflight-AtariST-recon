@@ -73,7 +73,7 @@ VOID sysload()
 		planets[oblit_orbit2 - 1] = 0;
 	if (key == oblit_pos3)
 		planets[oblit_orbit3 - 1] = 0;
-	sys_set_flare_date(800 - (gal_x << 2));
+	sys_set_flare_date(FLARE_DAY(gal_x));
 }
 
 VOID sysenter(dir)

@@ -369,7 +369,7 @@ WORD comm_send_hail()
 
 BYTE comm_starport_reachable()
 {
-	if (game_time < 300 || enddate < 300)
+	if (game_time < ARTH_FLARE_DAY || enddate < ARTH_FLARE_DAY)
 		return -1;
 	return 0;
 }

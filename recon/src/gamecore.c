@@ -63,7 +63,7 @@ WORD shipmass()
 	mass = 50;
 	if (gs_engine)
 		mass += 50;
-	n = (armor + 299) / 300;
+	n = (armor + ARMOR_PER_CLASS - 1) / ARMOR_PER_CLASS;	/* the armor class, rounded up */
 	mass += n * n * 9;
 	mass += (UBYTE) gs_pods * 10;
 	if (gs_missile)

@@ -58,7 +58,7 @@ WORD reply;
 
 	comm_state = CS_RUN;
 	if (reply == REPLY_YES) {
-		if (cargo_have_at_least(200, 6, &have)) {
+		if (cargo_have_at_least(200, MIN_ENDURIUM, &have)) {
 			comm_change_attitude(8);
 			idx = 0;
 		} else {

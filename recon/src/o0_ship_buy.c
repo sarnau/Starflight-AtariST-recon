@@ -54,9 +54,9 @@ WORD item;
 		if (shipbuying) {
 			gsdata[part + 4] = cls;
 			if (part == 4)
-				game_state_set_word(GS_ARMORPTS, cls * 300);
+				game_state_set_word(GS_ARMORPTS, cls * ARMOR_PER_CLASS);
 			else if (part == 2)
-				game_state_set_word(GS_SHIELDEN, gs_shield * gs_shield * 500);
+				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs_shield));
 			gsdata[part + 5] = 100;
 		} else {
 			gsdata[part + 4] = 0;

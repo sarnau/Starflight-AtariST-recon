@@ -29,7 +29,7 @@ LONG ship_repair_cost()
 	total += (LONG) (100 - gs_hull_cond) * 250;
 	total += (LONG) (200 - gs_sensor_cond - comm_hp) * 100;
 	if (gs_armor)
-		total += (LONG) max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2;
+		total += (LONG) max(0, gs_armor * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2;
 	return total;
 }
 
@@ -41,7 +41,7 @@ LONG total;
 	    gs_engine ? (LONG) partprice[0][gs_engine - 1] * (100 - eng_hp) * 105 / 100 : 0);
 	prntat(AT_MID(-22), AT_MID(-72), TX_INVERSE, "Shields:  %6l",
 	    gs_shield ? (LONG) partprice[1][gs_shield - 1] * (100 - gs_shield_cond) * 105 / 100 : 0);
-	prntat(AT_MID(-18), AT_MID(-72), TX_INVERSE, "Armor:    %6d", max(0, gs_armor * 300 - GSW(GS_ARMORPTS)) << 2);
+	prntat(AT_MID(-18), AT_MID(-72), TX_INVERSE, "Armor:    %6d", max(0, gs_armor * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2);
 	prntat(AT_MID(-14), AT_MID(-72), TX_INVERSE, "Missiles: %6l",
 	    gs_missile ? (LONG) partprice[3][gs_missile - 1] * (100 - gs_missile_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-10), AT_MID(-72), TX_INVERSE, "Lasers:   %6l",

@@ -673,10 +673,10 @@ WORD *py, *pm, *pd;
 		else
 			d = game_time;
 	}
-	*py = d / 300 + 4620;
-	d = d % 300;
-	*pm = d / 30 + 1;
-	*pd = d % 30 + 1;
+	*py = d / YEAR_DAYS + FIRST_YEAR;
+	d = d % YEAR_DAYS;
+	*pm = d / MONTH_DAYS + 1;
+	*pd = d % MONTH_DAYS + 1;
 }
 
 VOID date_advance(n)

@@ -27,7 +27,7 @@ WORD comm_veloxi_demand_tribute()
 	BYTE buf[256];
 
 	if (mood == MOOD_NEUTRAL || mood == MOOD_HOSTILE) {
-		if (cargo_have_at_least(400, 6, &have)) {
+		if (cargo_have_at_least(400, MIN_ENDURIUM, &have)) {
 			sprintf(buf, veloxi_msg_tribute, mood == MOOD_HOSTILE ? 9 : 3);
 			reply_yes = 0;
 			reply_no = 100;

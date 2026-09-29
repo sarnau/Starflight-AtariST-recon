@@ -102,7 +102,7 @@ WORD x0, y0, box;
 			y++;
 			break;
 		}
-	} while (y < 0 || x < 0 || y >= 96 || x >= 48);
+	} while (y < 0 || x < 0 || y >= BOX_H || x >= BOX_W);
 	minerals_create_deposit(6, x, y, box);
 }
 
@@ -115,8 +115,8 @@ WORD box;
 		n = rand2((curplanet->pl_min * 3 + 5) / 10);
 		creature_box_to_xy(box, &yoff, &xoff);
 		for (i = 0; i < n; i++) {
-			x = rand2(48);
-			y = rand2(96);
+			x = rand2(BOX_W);
+			y = rand2(BOX_H);
 			if (planet_cell_is_high(y + yoff, x + xoff) || sys_get_planet_num() == PLANET_CRYSTAL)
 				minerals_create_deposit(minerals_pick_kind(), x, y, box);
 		}
@@ -329,11 +329,11 @@ WORD by, bx;
 
 	old = scrback();
 	setshow(-1);
-	if (by >= 0 && by < 1152) {
+	if (by >= 0 && by < SURF_H) {
 		if (bx < 0)
-			bx += 1152;
-		else if (bx >= 1152)
-			bx -= 1152;
+			bx += SURF_W;
+		else if (bx >= SURF_W)
+			bx -= SURF_W;
 		if ((BYTE) creature_box_from_xy(by, bx, &box)) {
 			if (!creature_box_is_marked(box)) {
 				creature_box_mark(box);

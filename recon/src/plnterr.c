@@ -55,20 +55,20 @@ WORD py, px;
 	slot = nextslot();
 	acreblock(planet_get_map_seed(), py, px, slot);
 	if (px < 0)
-		px += 1152;
-	if (px >= 1152)
-		px -= 1152;
+		px += SURF_W;
+	if (px >= SURF_W)
+		px -= SURF_W;
 	if (py < 0)
-		py -= 48;
-	acrewin[slot][0] = py / 48 * 48;
-	acrewin[slot][1] = px / 24 * 24;
-	if ((py = py % 48) < 0)
-		py += 48;
-	if ((px = px % 24) < 0)
-		px += 24;
-	if (slot < 0 || slot >= 8)
+		py -= ACRE_H;
+	acrewin[slot][0] = py / ACRE_H * ACRE_H;
+	acrewin[slot][1] = px / ACRE_W * ACRE_W;
+	if ((py = py % ACRE_H) < 0)
+		py += ACRE_H;
+	if ((px = px % ACRE_W) < 0)
+		px += ACRE_W;
+	if (slot < 0 || slot >= CACHE_SLOTS)
 		Error("Invalid acre %d", slot);
-	return (LONG) (slot * 1152) + (LONG) (py * 24) + px + acrecache;
+	return (LONG) (slot * ACRE_SIZE) + (LONG) (py * ACRE_W) + px + acrecache;
 }
 
 UBYTE *terrainptr(py, px)
@@ -78,28 +78,28 @@ WORD py, px;
 	WORD i, dy, dx, x2;
 
 	if (px < 0)
-		px += 1152;
-	else if (px >= 1152)
-		px -= 1152;
+		px += SURF_W;
+	else if (px >= SURF_W)
+		px -= SURF_W;
 	x2 = px;
 	if (acrewin[0][1] - x2 > 1000)
-		x2 += 1152;
+		x2 += SURF_W;
 	else if (acrewin[0][1] - x2 < -1000)
-		x2 -= 1152;
+		x2 -= SURF_W;
 	if (py >= acrewin[0][0])
-		dy = (py - acrewin[0][0]) / 48;
+		dy = (py - acrewin[0][0]) / ACRE_H;
 	else
-		dy = -((acrewin[0][0] - py + 47) / 48);
+		dy = -((acrewin[0][0] - py + ACRE_H - 1) / ACRE_H);
 	if (x2 >= acrewin[0][1])
-		dx = (x2 - acrewin[0][1]) / 24;
+		dx = (x2 - acrewin[0][1]) / ACRE_W;
 	else
-		dx = -((acrewin[0][1] - x2 + 23) / 24);
+		dx = -((acrewin[0][1] - x2 + ACRE_W - 1) / ACRE_W);
 	if ((dy == 0 || dy == 1) && (dx == 0 || dx == 1))
 		ptr = blockptr(dy * 2 + dx, py, px);
 	else {
-		for (i = 4; i < 8 && !slotin(py, px, i); i++)
+		for (i = CACHE_BLOCK_SLOTS; i < CACHE_SLOTS && !slotin(py, px, i); i++)
 			;
-		if (i < 8)
+		if (i < CACHE_SLOTS)
 			ptr = slotptr(i, py, px);
 		else
 			ptr = loadslot(py, px);

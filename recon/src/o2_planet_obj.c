@@ -34,8 +34,8 @@ WORD y, x, kind, qty;
 
 	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return 0;
-	cx = x % 48;
-	cy = y % 96;
+	cx = x % BOX_W;
+	cy = y % BOX_H;
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == cx && p->ao_y == cy && p->ao_type == OBJ_MINERAL && p->ao_kind == kind && p->ao_amount == qty) {
 			creature_record_delete(box, p);
@@ -56,8 +56,8 @@ WORD y, x, type, kind, qty;
 
 	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return 0;
-	cx = x % 48;
-	cy = y % 96;
+	cx = x % BOX_W;
+	cy = y % BOX_H;
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == cx && p->ao_y == cy && (p->ao_type == type || (p->ao_type == OBJ_SPECIAL && type == OBJ_MESSAGE))) {
 			if (type == OBJ_CREATURE) {
@@ -123,8 +123,8 @@ WORD box, y, x, type, kind, vol, value;
 		Error("AddP %d %d %d", kind, vol, value);
 	p->ao_type = type;
 	p->ao_kind = kind;
-	p->ao_x = x % 48;
-	p->ao_y = y % 96;
+	p->ao_x = x % BOX_W;
+	p->ao_y = y % BOX_H;
 	if (type == OBJ_SPECIMEN) {
 		p->ao_amount = vol / 2;
 		p->ao_amount <<= 8;

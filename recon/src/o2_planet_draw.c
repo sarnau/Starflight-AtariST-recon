@@ -45,16 +45,16 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		if (hy < 0)
 			return;
 		y0 = 0;
-	} else if (y0 >= 1152)
+	} else if (y0 >= SURF_H)
 		return;
 	if (x0 < 0)
-		x0 += 1152;
-	else if (x0 >= 1152)
-		x0 -= 1152;
+		x0 += SURF_W;
+	else if (x0 >= SURF_W)
+		x0 -= SURF_W;
 	if (!(BYTE) creature_box_from_xy(y0, x0, &box))
 		return;
-	x0 = x0 % 48;
-	y0 = y0 % 96;
+	x0 = x0 % BOX_W;
+	y0 = y0 % BOX_H;
 	mainview_clip();
 	ship_get_map_pos(&ty, &tx);
 	if (!(BYTE) creature_box_from_xy(ty, tx, &tvbox)) {
@@ -62,8 +62,8 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		return;
 	}
 	if (tvbox == box) {
-		tx = tx % 48;
-		ty = ty % 96;
+		tx = tx % BOX_W;
+		ty = ty % BOX_H;
 		if (x0 <= tx && tx < x0 + wx && ty >= y0 && ty < y0 + hy)
 			Tdraw(YPOS(ty), XPOS(tx), TG_MAP, OFS + IC_TV);
 	}

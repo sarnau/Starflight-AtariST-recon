@@ -163,8 +163,8 @@ WORD i, box, yoff, xoff;
 	WORD x, y;
 
 	setshow(-1);
-	x = rand2(48);
-	y = rand2(96);
+	x = rand2(BOX_W);
+	y = rand2(BOX_H);
 	if (planet_cell_is_midland(y + yoff, x + xoff)) {
 		o = creature_record_alloc(box, -1);
 		o->ao_type = OBJ_CREATURE;

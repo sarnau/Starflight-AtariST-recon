@@ -81,8 +81,8 @@ WORD y, x;
 		return;
 	if (box != cur_box)
 		return;
-	curobj->ao_x = x % 48;
-	curobj->ao_y = y % 96;
+	curobj->ao_x = x % BOX_W;
+	curobj->ao_y = y % BOX_H;
 	planet_redraw_cell_at(crr, crc);
 	crc = x;
 	crr = y;
@@ -106,10 +106,10 @@ BYTE dir, tgt;
 		creature_pick_step(crr, crc, &dr, &dc);
 	c = crc + dc;
 	r = crr + dr;
-	if (c >= 1152)
-		c -= 1152;
+	if (c >= SURF_W)
+		c -= SURF_W;
 	else if (c < 0)
-		c += 1152;
+		c += SURF_W;
 	creature_move_to(r, c);
 }
 

@@ -19,6 +19,13 @@ extern BYTE cargo_cur;			/* D:9282 the selected inventory (INV_*) */
 #define INV_DEPOT	1		/* the Starport's depot (GS_DEPOT) */
 #define INV_TV		2		/* the terrain vehicle; in space, the debris of an encounter */
 #define INV_GROUND	3		/* what lies on the ground under the terrain vehicle */
+
+/* volumes in tenths of m^3 */
+#define HOLD_VOLUME	500		/* the ship's hold without cargo pods */
+#define POD_VOLUME	500		/* each cargo pod adds this */
+#define TV_VOLUME	500		/* the terrain vehicle's hold */
+#define SCAN_FEE	500		/* MU: scanning an artifact at the Trade Depot */
+#define POD_PRICE	500		/* MU: a cargo pod, bought or sold */
 extern BYTE cargo_no_merge;		/* D:9283 flag consulted by cargo_add for types 1 (merge) */
 
 /* layout of the cargo / trade list on the screen (units of the 8000-wide coordinate space) */

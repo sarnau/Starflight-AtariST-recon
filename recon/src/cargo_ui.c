@@ -1245,7 +1245,7 @@ WORD cargo_xfer_take_surface()
 			cargo_msg_no_room_tv();
 			return 0;
 		}
-		if (vol > cargo_free_ship_hold() + cargo_free_tv() - 500) {
+		if (vol > cargo_free_ship_hold() + cargo_free_tv() - TV_VOLUME) {
 			cargo_msg_no_room_hold(-1);
 			return 0;
 		}
@@ -1257,9 +1257,9 @@ WORD cargo_xfer_take_surface()
 			cargo_msg_no_room_tv();
 			vol = cargo_free_tv();
 		}
-		if (vol > cargo_free_ship_hold() + cargo_free_tv() - 500) {
+		if (vol > cargo_free_ship_hold() + cargo_free_tv() - TV_VOLUME) {
 			cargo_msg_no_room_hold(-1);
-			vol = cargo_free_ship_hold() + cargo_free_tv() - 500;
+			vol = cargo_free_ship_hold() + cargo_free_tv() - TV_VOLUME;
 		}
 		if (vol == 0)
 			return 0;
@@ -1271,7 +1271,7 @@ WORD cargo_xfer_take_surface()
 			cargo_msg_no_room_tv();
 			return 0;
 		}
-		if (vol > cargo_free_ship_hold() + cargo_free_tv() - 500) {
+		if (vol > cargo_free_ship_hold() + cargo_free_tv() - TV_VOLUME) {
 			cargo_msg_no_room_hold(-1);
 			return 0;
 		}

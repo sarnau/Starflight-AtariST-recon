@@ -118,18 +118,18 @@ WORD cur;
 
 	ship_get_map_pos(&py, &px);
 	creature_box_from_xy(py, px, &box);
-	cy = cur / 24;
-	cx = cur % 24;
+	cy = cur / BOX_COLS;
+	cx = cur % BOX_COLS;
 	best = 0;
 	res = cur;
 	for (i = 0; box_index[i] != box_index[NBOXES] && i < NBOXES; i++) {
 		if (box_index[i] < box_index[i + 1]) {
-			iby = i / 24;
-			ibx = i % 24;
+			iby = i / BOX_COLS;
+			ibx = i % BOX_COLS;
 			dy = abs(cy - iby);
 			dx = abs(cx - ibx);
-			if (dx >= 12)
-				dx = 24 - dx;
+			if (dx >= BOX_COLS / 2)	/* the columns wrap */
+				dx = BOX_COLS - dx;
 			score = (min(dy, dx) >> 1) + dy + dx;
 			if (score > best && i != box) {
 				res = i;
@@ -293,7 +293,7 @@ WORD creature_box_from_xy(y, x, pbox)
 WORD y, x;
 WORD *pbox;
 {
-	*pbox = y / 96 * 24 + x / 48;
+	*pbox = y / BOX_H * BOX_COLS + x / BOX_W;
 	if (*pbox < 0 || *pbox > NBOXES)	/* lets NBOXES through: one past the last box (bugs.md) */
 		return 0;
 	return -1;
@@ -303,8 +303,8 @@ VOID creature_box_to_xy(idx, py, px)
 WORD idx;
 WORD *py, *px;
 {
-	*py = idx / 24 * 96;
-	*px = idx % 24 * 48;
+	*py = idx / BOX_COLS * BOX_H;
+	*px = idx % BOX_COLS * BOX_W;
 }
 
 struct species *creature_species_ptr(i)

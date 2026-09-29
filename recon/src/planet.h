@@ -94,6 +94,9 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define ACREGRID_H	(ACRE_H + 1)	/* 49: and one more row, the lower neighbour's edge */
 #define ACREGRID_SIZE	(ACREGRID_H * ACREGRID_W)	/* 1225 bytes */
 #define NBOXES		288		/* the object database's boxes: 12 rows x 24 columns of 96 x 48 units (creature_db.c) */
+#define BOX_H		96		/* a box: 96 rows (two map rows) */
+#define BOX_W		48		/* by 48 columns (two map columns) */
+#define BOX_COLS	24		/* boxes around the planet (SURF_W / BOX_W) */
 
 /* chemname[] entries (names.c) that the code tests: pl_atmos and pl_hydro are indices into that table */
 #define CHEM_NONE	0

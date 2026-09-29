@@ -1340,7 +1340,7 @@ VOID minerals_autopickup_run()
 				cargo_select(INV_GROUND);
 				tw_printf("  %d.%d cubic meters of %s.\n", qty / 10, qty % 10, mineral_name(v));
 			} while (cargo_has_more() && cargo_free_tv() > 0 &&
-			    cargo_free_ship_hold() + cargo_free_tv() - 500 > 0);
+			    cargo_free_ship_hold() + cargo_free_tv() - TV_VOLUME > 0);
 			cargo_tv_print_percent_full();
 			cargo_select(INV_GROUND);
 			while (cargo_has_more())

@@ -39,7 +39,7 @@ WORD item;
 	part = DLGet(SPI_PARTS, DA_W);
 	cls = DLGet(SPI_CLASSES, DA_W);
 	if (part <= 1)
-		price = 500;
+		price = POD_PRICE;
 	else if (shipbuying)
 		price = (LONG) partprice[part - 2][cls - 1] * 100;
 	else {

@@ -54,9 +54,9 @@ WORD y, x;
 VOID tv_set_pos(y, x)
 WORD y, x;
 {
-	tv_x = x <= 0 ? 0 : (x >= 1151 ? 1151 : x);
-	tv_y = y <= 0 ? 0 : (y >= 1151 ? 1151 : y);
-	if (shipmy != 1152)
+	tv_x = x <= 0 ? 0 : (x >= SURF_W - 1 ? SURF_W - 1 : x);
+	tv_y = y <= 0 ? 0 : (y >= SURF_H - 1 ? SURF_H - 1 : y);
+	if (shipmy != SURF_H)
 		tv_y++;
 	else
 		tv_y--;

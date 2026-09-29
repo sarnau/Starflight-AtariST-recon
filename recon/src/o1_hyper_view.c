@@ -53,24 +53,24 @@ BYTE all, flip;
 	hy_redraw = 0;
 	mainview_fill(CLR_BLACK);
 	hy_blink = 1 - hy_blink;
-	ay = hy_cy * 28 + hy_sy;
-	ax = hy_cx * 28 + hy_sx;
+	ay = hy_cy * HY_SUB + hy_sy;
+	ax = hy_cx * HY_SUB + hy_sx;
 	if (ay <= 30)
 		r0 = 0;
 	else
-		r0 = (ay - 30) / 28;
+		r0 = (ay - 30) / HY_SUB;
 	if (ax <= 36)
 		c0 = 0;
 	else
-		c0 = (ax - 36) / 28;
-	r1 = (ay + 30) / 28;
-	c1 = (ax + 36) / 28;
-	oy = 30 - r0 * 28 + ay;
-	ox = c0 * 28 + 36 - ax;
+		c0 = (ax - 36) / HY_SUB;
+	r1 = (ay + 30) / HY_SUB;
+	c1 = (ax + 36) / HY_SUB;
+	oy = 30 - r0 * HY_SUB + ay;
+	ox = c0 * HY_SUB + 36 - ax;
 	hyper_nebulae(r0, c0, r1, c1, oy, ox);
 	for (i = r0; i <= r1; i++)
 		for (j = c0; j <= c1; j++)
-			hyper_cell_stars(i, j, oy - (i - r0) * 28, (j - c0) * 28 + ox);
+			hyper_cell_stars(i, j, oy - (i - r0) * HY_SUB, (j - c0) * HY_SUB + ox);
 	hyper_stars(r0, c0, r1, c1, oy, ox);
 	hyper_flux_gates(r0, c0, r1, c1, oy, ox);
 	Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
@@ -89,34 +89,34 @@ VOID hyper_place_ship()
 	switch (heading) {
 	case HEAD_NW:
 		hy_sx += 0;
-		hy_sy += 28;
+		hy_sy += HY_SUB;
 		break;
 	case HEAD_W:
 		hy_sx += 0;
-		hy_sy += 14;
+		hy_sy += HY_SUB / 2;
 		break;
 	case HEAD_SW:
 		hy_sx += 0;
 		hy_sy += 0;
 		break;
 	case HEAD_N:
-		hy_sx += 14;
-		hy_sy += 28;
+		hy_sx += HY_SUB / 2;
+		hy_sy += HY_SUB;
 		break;
 	case HEAD_SE:
-		hy_sx += 28;
+		hy_sx += HY_SUB;
 		hy_sy += 0;
 		break;
 	case HEAD_E:
-		hy_sx += 28;
-		hy_sy += 14;
+		hy_sx += HY_SUB;
+		hy_sy += HY_SUB / 2;
 		break;
 	case HEAD_NE:
-		hy_sx += 28;
-		hy_sy += 28;
+		hy_sx += HY_SUB;
+		hy_sy += HY_SUB;
 		break;
 	case HEAD_S:
-		hy_sx += 14;
+		hy_sx += HY_SUB / 2;
 		hy_sy += 0;
 		break;
 	}
@@ -330,8 +330,8 @@ WORD i, j, y0, x0;
 	rand2seed((i << 8) | j);
 	cnt = rand2(3);
 	for (n = 0; n < cnt; n++) {
-		y = y0 - rand2(28);
-		x = rand2(28) + x0;
+		y = y0 - rand2(HY_SUB);
+		x = rand2(HY_SUB) + x0;
 		if (y >= 0 && y < 60 && x >= 0 && x < 72) {
 			scalexy(y + AT(6), x + AT(4), &y, &x);
 			fillrec(y, x, y + 1, x + 1, CLR_WHITE);
@@ -374,7 +374,7 @@ WORD r0, c0, r1, c1, oy, ox;
 			continue;
 		dy = r->nb_y - r0;
 		dx = r->nb_x - c0;
-		gfx_fill_ellipse_v(oy + AT(6) - dy * 28 - 14, dx * 28 + ox + AT(18), rad * 28 + EX_HALF, rad * 28 + EX_HALF, CLR_LTGREEN);
+		gfx_fill_ellipse_v(oy + AT(6) - dy * HY_SUB - HY_SUB / 2, dx * HY_SUB + ox + AT(18), rad * HY_SUB + EX_HALF, rad * HY_SUB + EX_HALF, CLR_LTGREEN);
 	}
 	scrfull();
 }
@@ -400,7 +400,7 @@ WORD r0, c0, r1, c1, oy, ox;
 			continue;
 		if (q->st_x > c1)
 			continue;
-		Tblit(oy + AT(-8) - (q->st_y - r0) * 28, (q->st_x - c0) * 28 + ox + AT(18), TG_MAP, hy_blink + STARS_BLINK, TB_MASKED);
+		Tblit(oy + AT(-8) - (q->st_y - r0) * HY_SUB, (q->st_x - c0) * HY_SUB + ox + AT(18), TG_MAP, hy_blink + STARS_BLINK, TB_MASKED);
 	}
 	Tnoclip();
 }
@@ -436,8 +436,8 @@ WORD r0, c0, r1, c1, oy, ox;
 		if (p->fx_x1 > c1)
 			continue;
 		cnt = hyper_flux_dots(k);
-		y0 = oy - 14 - (p->fx_y1 - r0) * 28 - 10;
-		x0 = (p->fx_x1 - c0) * 28 + ox + 4;
+		y0 = oy - HY_SUB / 2 - (p->fx_y1 - r0) * HY_SUB - 10;
+		x0 = (p->fx_x1 - c0) * HY_SUB + ox + 4;
 		for (m = 0; m < cnt; m++) {
 			y = rand(21) + y0;
 			x = rand(21) + x0;
@@ -496,9 +496,9 @@ WORD hyper_in_nebula()
 			continue;
 		if (r->nb_x - rad > hy_cx)
 			continue;
-		rad *= 28;
-		dy = abs((r->nb_y - hy_cy) * 28 + 14 - hy_sy);
-		dx = abs((r->nb_x - hy_cx) * 28 + 14 - hy_sx);
+		rad *= HY_SUB;
+		dy = abs((r->nb_y - hy_cy) * HY_SUB + HY_SUB / 2 - hy_sy);
+		dx = abs((r->nb_x - hy_cx) * HY_SUB + HY_SUB / 2 - hy_sx);
 		if ((UWORD) lib_isqrt_long(dy * dy + dx * dx) < rad)
 			return -1;
 	}
@@ -536,8 +536,8 @@ BYTE hyper_star_reached()
 			continue;
 		if ((WORD) q->st_x - 1 > (WORD) hy_cx)
 			continue;
-		dy = abs((q->st_y - hy_cy) * 28 + 14 - hy_sy);
-		dx = abs((q->st_x - hy_cx) * 28 + 14 - hy_sx);
+		dy = abs((q->st_y - hy_cy) * HY_SUB + HY_SUB / 2 - hy_sy);
+		dx = abs((q->st_x - hy_cx) * HY_SUB + HY_SUB / 2 - hy_sx);
 		if ((UWORD) lib_isqrt_long(dy * dy + dx * dx) < 12)
 			return -1;
 	}
@@ -564,8 +564,8 @@ BYTE hyper_flux_entered()
 			continue;
 		if ((WORD) p->fx_x1 - 1 > (WORD) hy_cx)
 			continue;
-		dy = abs((p->fx_y1 - hy_cy) * 28 + 14 - hy_sy);
-		dx = abs((p->fx_x1 - hy_cx) * 28 + 14 - hy_sx);
+		dy = abs((p->fx_y1 - hy_cy) * HY_SUB + HY_SUB / 2 - hy_sy);
+		dx = abs((p->fx_x1 - hy_cx) * HY_SUB + HY_SUB / 2 - hy_sx);
 		if (dy <= 11 && dx <= 11) {
 			gal_x = p->fx_x2;
 			gal_y = p->fx_y2;

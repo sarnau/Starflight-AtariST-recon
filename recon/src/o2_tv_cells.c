@@ -40,8 +40,8 @@ WORD y, x;
 		return;
 	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
-	x = x % 48;
-	y = y % 96;
+	x = x % BOX_W;
+	y = y % BOX_H;
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y) {
 			if (p->ao_type == OBJ_CREATURE) {
@@ -90,8 +90,8 @@ WORD y, x;
 		return 0;
 	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
-	x = x % 48;
-	y = y % 96;
+	x = x % BOX_W;
+	y = y % BOX_H;
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y && p->ao_type == OBJ_MINERAL) {
 			cargo_add(OBJ_MINERAL, (BYTE) p->ao_kind, p->ao_amount);
@@ -143,8 +143,8 @@ WORD y, x;
 		tv_look_describe(OBJ_TV, NULL, box);
 		found = -1;
 	}
-	x = x % 48;
-	y = y % 96;
+	x = x % BOX_W;
+	y = y % BOX_H;
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 		if (p->ao_x == x && p->ao_y == y) {
 			if (p->ao_type == OBJ_CREATURE) {

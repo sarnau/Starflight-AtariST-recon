@@ -4,7 +4,7 @@
  * Original: O01.OVL hunk 3, O1:0xF6A4..0x101E6 (2882 bytes, six functions, inline strings, one jump table).
  * The current star is looked up in the star list by its two coordinate bytes (D:A730/A731); up to 8 planets have a colour in
  * planets[] (0 = none), an orbit (orba/orbb: the two semi-axes) and a position on it (orbx/orby).  The ship position
- * shipx/shipy is in 1/45 units of the system map (0..0xca8 by 0..0x627).
+ * shipx/shipy is in SYSMAP_UNIT (45) units per pixel of the system map: 0..SYSMAP_W by 0..SYSMAP_H (3240 x 1575).
  *
  *   O1:0F6A4  starclassget  the current star's class (1..7, also its colour)
  *   O1:0F6B0  sysload      find the star record, its class and the planet colours; a planet the Black Egg destroyed
@@ -32,6 +32,14 @@
 #include "colours.h"
 #include "tiles.h"
 #include "items.h"
+
+#define SYSMAP_UNIT	45		/* ship position units per pixel of the system map (72 x 35 pixels) */
+#define SYSMAP_W		(72 * SYSMAP_UNIT)	/* 3240: the system's width in position units */
+#define SYSMAP_H		(35 * SYSMAP_UNIT)	/* 1575 */
+#define VIEW_HW		72		/* the flight view: +-72 x +-60 units around the ship; the background stars */
+#define VIEW_HH		60		/* come in cells of the same size, three to a cell */
+#define SYSMAP_STEP_X	48		/* one move (sysmove) */
+#define SYSMAP_STEP_Y	24
 
 WORD starclassget()
 {
@@ -91,44 +99,44 @@ WORD dir;
 	switch (dir) {
 	case SYS_AT_ORBIT:
 		k = planet_orbit - 1;
-		shipx = orbx[k] * 45 + 20;
-		shipy = orby[k] * 45 + 40;
+		shipx = orbx[k] * SYSMAP_UNIT + 20;
+		shipy = orby[k] * SYSMAP_UNIT + 40;
 		break;
 	case SYS_AT_SAVED:
 		shipx = savex;
 		shipy = savey;
 		break;
 	case HEAD_NW:
-		shipx = 45;
-		shipy = 45;
+		shipx = SYSMAP_UNIT;
+		shipy = SYSMAP_UNIT;
 		break;
 	case HEAD_W:
-		shipx = 45;
-		shipy = 742;
+		shipx = SYSMAP_UNIT;
+		shipy = 33 * SYSMAP_UNIT / 2;
 		break;
 	case HEAD_SW:
-		shipx = 45;
-		shipy = 1485;
+		shipx = SYSMAP_UNIT;
+		shipy = 33 * SYSMAP_UNIT;
 		break;
 	case HEAD_S:
-		shipx = 1620;
-		shipy = 1485;
+		shipx = SYSMAP_W / 2;
+		shipy = 33 * SYSMAP_UNIT;
 		break;
 	case HEAD_SE:
-		shipx = 3195;
-		shipy = 1485;
+		shipx = SYSMAP_W - SYSMAP_UNIT;
+		shipy = 33 * SYSMAP_UNIT;
 		break;
 	case HEAD_E:
-		shipx = 3195;
-		shipy = 742;
+		shipx = SYSMAP_W - SYSMAP_UNIT;
+		shipy = 33 * SYSMAP_UNIT / 2;
 		break;
 	case HEAD_NE:
-		shipx = 3195;
-		shipy = 45;
+		shipx = SYSMAP_W - SYSMAP_UNIT;
+		shipy = SYSMAP_UNIT;
 		break;
 	case HEAD_N:
-		shipx = 1620;
-		shipy = 45;
+		shipx = SYSMAP_W / 2;
+		shipy = SYSMAP_UNIT;
 		break;
 	default:
 		Error("illegal dir in system init");
@@ -162,15 +170,15 @@ BYTE full, show;
 					gfx_fill_ellipse_v(orby[i] + AT(3), orbx[i] + AT_MID(4), 2, 2, planets[i]);
 			}
 		}
-		shipcx = shipx / 45;
-		shipcy = shipy / 45;
+		shipcx = shipx / SYSMAP_UNIT;
+		shipcy = shipy / SYSMAP_UNIT;
 		gfx_fill_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		scrfull();
 	} else if (shipdirty) {
 		setclip(AT(3), AT_MID(4), AT(37), AT_MID(76));
 		gfx_fill_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
-		shipcx = shipx / 45;
-		shipcy = shipy / 45;
+		shipcx = shipx / SYSMAP_UNIT;
+		shipcy = shipy / SYSMAP_UNIT;
 		gfx_fill_ellipse_v(shipcy + AT(3), shipcx + AT_MID(4), 1, 1, CLR_INVERT);
 		shipdirty = 0;
 		scrfull();
@@ -191,7 +199,7 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if ((BYTE) hour_changed() && enc_move_and_detect(gal_y, gal_x, shipy * 8 / 1575, shipx * 8 / 3240, ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+	if ((BYTE) hour_changed() && enc_move_and_detect(gal_y, gal_x, shipy * 8 / SYSMAP_H, shipx * 8 / SYSMAP_W, ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);
@@ -200,27 +208,27 @@ BYTE full, show;
 	if (full || sysredraw) {
 		mainview_clip();
 		mainview_fill(skycolor_var);
-		ax = shipx / 72;
-		ay = shipy / 60;
+		ax = shipx / VIEW_HW;
+		ay = shipy / VIEW_HH;
 		for (i = 0; i < 2; i++)
 			for (j = 0; j < 2; j++) {
 				rand2seed(((ay + j) << 7) + ax + i);
 				for (k = 0; k < 3; k++) {
-					px = rand2(72) + i * 72 - (shipx - ax * 72);
-					py = rand2(60) + j * 60 - (shipy - ay * 60);
+					px = rand2(VIEW_HW) + i * VIEW_HW - (shipx - ax * VIEW_HW);
+					py = rand2(VIEW_HH) + j * VIEW_HH - (shipy - ay * VIEW_HH);
 					scalexy(px + AT(4), py + AT(6), &u, &v);
 					fillrec(v, u, v + 1, u + 1, CLR_WHITE);
 				}
 			}
 		ax = CELL(-380) - shipx;
 		ay = 787 - shipy;
-		if (ax > -144 && ax < 144 && ay > -120 && ay < 120)
+		if (ax > -2 * VIEW_HW && ax < 2 * VIEW_HW && ay > -2 * VIEW_HH && ay < 2 * VIEW_HH)
 			gfx_fill_ellipse_v(ay + AT(36), ax + AT(40), HALVES(60), HALVES(72), starclass);
 		for (i = 0; i < 8; i++)
 			if (planets[i]) {
-				ax = orbx[i] * 45 + 22 - shipx;
-				ay = orby[i] * 45 + 22 - shipy;
-				if (ax > -72 && ax < 72 && ay > -60 && ay < 60)
+				ax = orbx[i] * SYSMAP_UNIT + 22 - shipx;
+				ay = orby[i] * SYSMAP_UNIT + 22 - shipy;
+				if (ax > -VIEW_HW && ax < VIEW_HW && ay > -VIEW_HH && ay < VIEW_HH)
 					gfx_fill_ellipse_v(ay + AT(36), ax + AT(40), HALVES(20), HALVES(24), planets[i]);
 			}
 		Tdraw(AT(36), AT(40), TG_MAP, heading + STARS_SHIP);
@@ -242,20 +250,20 @@ WORD dir;
 	shipdirty = -1;
 	heading = dir;
 	if (dir == HEAD_E || dir == HEAD_NE || dir == HEAD_SE)
-		shipx += 48;
+		shipx += SYSMAP_STEP_X;
 	if (dir == HEAD_W || dir == HEAD_NW || dir == HEAD_SW)
-		shipx -= 48;
+		shipx -= SYSMAP_STEP_X;
 	if (dir == HEAD_N || dir == HEAD_NE || dir == HEAD_NW)
-		shipy -= 24;
+		shipy -= SYSMAP_STEP_Y;
 	if (dir == HEAD_S || dir == HEAD_SE || dir == HEAD_SW)
-		shipy += 24;
+		shipy += SYSMAP_STEP_Y;
 	hit = 0;
-	if (shipx < 0 || shipx > 3240 || shipy < 0 || shipy > 1575)
+	if (shipx < 0 || shipx > SYSMAP_W || shipy < 0 || shipy > SYSMAP_H)
 		hit = -1;
 	for (i = 0; i < 8; i++) {
 		if (planets[i]) {
-			ax = orbx[i] * 45 - 2;
-			ay = orby[i] * 45 + 2;
+			ax = orbx[i] * SYSMAP_UNIT - 2;
+			ay = orby[i] * SYSMAP_UNIT + 2;
 			if (shipx > ax && shipx < ax + 48 && shipy > ay && shipy < ay + 40)
 				hit = i + 1;
 		}

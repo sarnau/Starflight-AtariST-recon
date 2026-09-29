@@ -371,8 +371,8 @@ VOID tv_out_of_fuel()
 	tvmode = TVM_WALK;
 	tv_set_on_foot(-1);
 	if (ay != by || ax != bx) {
-		if (ay >= 1152)
-			cy = 1152;
+		if (ay >= SURF_H)
+			cy = SURF_H;
 		else if (ay < 0)
 			cy = 1;
 		else
@@ -513,7 +513,7 @@ BYTE tv_check_cargo_overload()
 	WORD room;
 
 	mass = cargo_used_volume(INV_TV);
-	room = gs_pods * 500 + 500 - cargo_used_volume(INV_HOLD);
+	room = gs_pods * POD_VOLUME + HOLD_VOLUME - cargo_used_volume(INV_HOLD);
 	if (mass > room) {
 		tw_printf("Terrain vehicle overloaded.\nDrop %d.%dm3 to embark\n",
 		    (mass - room) / 10, (mass - room) % 10);

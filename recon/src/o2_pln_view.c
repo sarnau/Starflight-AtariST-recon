@@ -29,12 +29,12 @@ VOID planet_calc_neighbour_boxes()
 	r1 = tvr + 18;
 	c0 = tvc - 12;
 	c1 = tvc + 12;
-	if (r0 < 0 || r1 >= 1152)
+	if (r0 < 0 || r1 >= SURF_H)
 		return;
 	if (c0 < 0)
-		c0 += 1152;
-	else if (c1 >= 1152)
-		c1 -= 1152;
+		c0 += SURF_W;
+	else if (c1 >= SURF_W)
+		c1 -= SURF_W;
 	if ((BYTE) creature_box_from_xy(r0, c0, &nbbox0)) {
 		if ((BYTE) creature_box_from_xy(r0, c1, &nbbox1))
 			nbtodo1 = 1;
@@ -62,12 +62,12 @@ VOID tv_flash_item_markers()
 	r1 = tvr + 18;
 	c0 = tvc - 12;
 	c1 = tvc + 12;
-	if (r0 < 0 || r1 >= 1152)
+	if (r0 < 0 || r1 >= SURF_H)
 		return;
 	if (c0 < 0)
-		c0 += 1152;
-	else if (c1 >= 1152)
-		c1 -= 1152;
+		c0 += SURF_W;
+	else if (c1 >= SURF_W)
+		c1 -= SURF_W;
 	todo_br = -1;
 	todo_bl = -1;
 	todo_tr = -1;

@@ -22,7 +22,7 @@
 
 WORD cargo_free_space()
 {
-	return (gs_pods * 500 + 500 - cargo_used_volume(INV_HOLD));
+	return (gs_pods * POD_VOLUME + HOLD_VOLUME - cargo_used_volume(INV_HOLD));
 }
 
 BYTE txt_is_vowel(c)

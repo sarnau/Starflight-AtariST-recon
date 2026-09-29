@@ -68,9 +68,9 @@ WORD item;
 	part = DLGet(SPI_PARTS, DA_W);
 	if (part <= 1) {
 		if (shipbuying)
-			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= 500) ? 1 : 0;
+			ok = (gs_pods < 16 && game_state_get_long(GS_CREDITS) >= POD_PRICE) ? 1 : 0;
 		else
-			ok = (gs_pods && cargo_free_ship_hold() >= 500) ? 1 : 0;
+			ok = (gs_pods && cargo_free_ship_hold() >= POD_VOLUME) ? 1 : 0;	/* a pod is sold only empty */
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, ok ? "500" : "   ");
 		fillrec(AT_MID(6), AT_MID(-20), AT_MID(26), AT_MID(4), CLR_WHITE);
 		DLItem(SPI_CLASSES, DS_DISABLED);

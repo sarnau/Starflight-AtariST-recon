@@ -172,12 +172,12 @@ VOID trade_scan_artifact()
 		return;
 	}
 	fillrec(AT_FAR(-8), AT(4), AT_FAR(-3), AT_FAR(-12), CLR_WHITE);
-	if (game_state_get_long(GS_CREDITS) < 500) {
+	if (game_state_get_long(GS_CREDITS) < SCAN_FEE) {
 		trade_msg_insufficient_funds();
 		return;
 	}
 	game_state_bit_set(GS_ANALYSED, cargo_cur_item());
-	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 500);
+	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - SCAN_FEE);
 	cargo_ui_read_item();
 }
 

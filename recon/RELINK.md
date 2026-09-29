@@ -1320,6 +1320,19 @@ tests `colour & CLR_XOR` (was 0x80) and says what the plane adjustments do. The 
 to the committed state (with `--as` for the four function renames), the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches; planet_survey.py finds the same Crystal Planet deposits.
 
+**Named sizes where numbers stood (done).** The surface's 1152 rows and columns are `SURF_H` / `SURF_W` in o2_ai_move.c,
+o2_planet_draw.c, o2_pln_view.c, o2_pln_pop.c, o2_tv.c, planet_sys.c (`SURF_W - 1` for the 1151 clamp) and plnterr.c,
+where the acre cache also uses `ACRE_H` / `ACRE_W` (and `- 1` for the rounding), `ACRE_SIZE` for the slot size,
+`CACHE_BLOCK_SLOTS` / `CACHE_SLOTS` for the slot range. A box is `BOX_H` x `BOX_W` (96 x 48) and there are `BOX_COLS` (24)
+to a row (planet.h): the box index math, the 16 `% 48` / `% 96`, the random positions in a box and the victim search's
+wrap (`BOX_COLS / 2`). The rest of o1_hyper_view.c uses `HY_SUB` (and `HY_SUB / 2` for a cell's centre and the ship's
+entry on a cell edge). cargo.h names `HOLD_VOLUME`, `POD_VOLUME`, `TV_VOLUME` (500 tenths each), `SCAN_FEE` and
+`POD_PRICE` (500 MU each; o0_ship_parts.c sells a pod only when its volume is free), and `cargo_inv` is indexed by
+`INV_*`. o1_sys.c names its scales locally: `SYSMAP_UNIT` (45 position units per map pixel), `SYSMAP_W` / `SYSMAP_H`
+(3240 x 1575; `SYS_H` is sys.h's include guard), `VIEW_HW` / `VIEW_HH` (the flight view, +-72 x +-60, also the star-field
+cells) and `SYSMAP_STEP_X` / `_Y` (48 / 24 a move); the entry positions are multiples of `SYSMAP_UNIT`. Checks: all 204
+modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -5,7 +5,7 @@ and the Starport on Arth. The Starport is overlay 0 (`O00.OVL`, 18,760 bytes), w
 and seven buildings: Personnel, Crew Assignment, Ship Configuration, Trade Depot, Bank, Operations and the Docking Bay.
 Everything is taken from the reconstructed source in [`recon/src`](../recon/src). It compiles back to the shipped program
 byte for byte, so the formulas below are the game's own. Quotations from the game's texts are kept short; the notices are
-in [OPTEXT.txt](../extracted/text/OPTEXT.txt).
+in [OPTEXT.txt](text/OPTEXT.txt).
 
 Related pages: [architecture.md](architecture.md) (the main state machine, the overlays, the game clock),
 [data-files.md](data-files.md) (the layout of the saved game), [space-flight.md](space-flight.md) (what the officers do

@@ -4,7 +4,7 @@
  * A tile is (group, number): the group is the slot a library is loaded into (TG_ALWAYS .. TG_PICTURE, gfx.h), the number
  * its place in that library; tile 0 of most libraries is the palette.  Names are per library: TG_SCREEN holds STARPORT.TLB
  * in the Starport and SHIP.TLB on the Bridge and the surface, TG_MAP STARS.TLB on the Bridge and ICONS.TLB on the surface,
- * and TG_ALWAYS holds CREDITS.TLB during the intro.  Seen in extracted/tiles/<LIB>/NNN.png (tools/starflight_assets.py).
+ * and TG_ALWAYS holds CREDITS.TLB during the intro.  Every tile is shown in docs/assets.md (recon/tools/asset_gallery.py).
  */
 #ifndef TILES_H
 #define TILES_H
@@ -80,7 +80,7 @@
 #define IC_ITEM		22		/* an item, a message */
 #define IC_RUIN_RECENT	23		/* a recent ruin (odd kinds), */
 #define IC_RUIN_ANCIENT	24		/* an ancient one (even kinds) */
-#define IC_TV		25		/* the terrain vehicle, parked */
+#define IC_TV		25		/* the landed ship, at its map position (the ICON KEY's "Ship") */
 #define IC_TV_CREW	26		/* the terrain vehicle, the crew in it */
 #define IC_ENDURIUM	27		/* a deposit of Endurium (mineral kind 6) */
 #define IC_CREW		30		/* the crew on foot */

@@ -8,7 +8,7 @@
  *   O1:1041E  shipblink   draw the player's ship (skipped every other call while the D:D36C mode blinks it)  (Ghidra: enc_fn_1041e_o1)
  *   O1:104CC  alienspr    draw one alien ship sprite by zoom and frame                                       (enc_fn_104cc_o1)
  *   O1:1055C  drawshot    draw a projectile at an arena position: a bolt sprite (kind 6) or a dot            (enc_draw_shot)
- *   O1:10628  eraseshot   erase a plasma bolt                                                                (enc_erase_shot)
+ *   O1:10628  eraseshot   the burst (STARS_ERASE) where a finished projectile of any class ends             (enc_erase_shot)
  *   O1:106AE  drawships   draw the player and all alien ships                                                 (enc_draw_all_ships)
  *   O1:1073E  stepdir     move (x, y) by 2 / zoom in a heading 1..8 (1 = up right, clockwise)                (enc_step_by_dir)
  *   O1:1082A  beams       laser beams: the player's shot at the target (D:D39E) and the flagged aliens' shots (D:D384[i])

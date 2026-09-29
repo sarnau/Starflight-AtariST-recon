@@ -13,78 +13,28 @@ Needs the relink's symbol file (run relink.sh); the relocated code patches and d
 `ghidra_sync.py --dry-run`, which is run on demand.  Writes the galaxy map and, per planet, NAME-map.png (the 48 x 24
 map) and NAME-surface.png (all 1152 x 1152 terrain units, halved vertically) into docs/images/.
 """
-import argparse, os, struct, subprocess, sys
+import argparse, os, struct, sys
 
 from PIL import Image, ImageDraw, ImageFont
-from unicorn import Uc, UC_ARCH_M68K, UC_MODE_BIG_ENDIAN
-from unicorn.m68k_const import UC_M68K_REG_A4, UC_M68K_REG_A7, UC_CPU_M68K_M68000
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-RECON = os.path.dirname(HERE)
-ROOT = os.path.dirname(RECON)
-GAME = os.path.join(ROOT, 'STARFLIG.HT')
-GH = os.path.join(RECON, 'build', 'ghidra')
+import sfemu
+from sfemu import ROOT, GAME, WORK
 sys.path.insert(0, os.path.join(ROOT, 'tools'))
 import starflight_assets as assets   # noqa: E402  (TLB palettes)
-
-CODEBASE, DB = 0x20028, 0x60000
-A4 = DB + 0x7FFE
-STOP = 0x1FFF00            # return address of an emulated call
-STACK = 0x1F0000
-WORK = 0x100000            # scratch memory for records and buffers
 
 MAP_W, MAP_H, ACRE_W, ACRE_H = 48, 24, 24, 48
 
 
-class Game:
-    """the relinked program in a 68000 emulator, with the calls the renderer needs"""
+class Game(sfemu.Game):
+    """the emulated game with the galaxy's records and the planet calls the renderer needs"""
 
     def __init__(self):
-        if not os.path.exists(os.path.join(GH, 'syms.tsv')):
-            subprocess.check_call([sys.executable, os.path.join(HERE, 'ghidra_sync.py'), '--dry-run'])
-        self.sym = {}
-        for l in open(os.path.join(GH, 'syms.tsv')):
-            k, a, n = l.rstrip('\n').split('\t')
-            self.sym[n] = int(a, 16)
-        mu = self.mu = Uc(UC_ARCH_M68K, UC_MODE_BIG_ENDIAN)
-        mu.ctl_set_cpu_model(UC_CPU_M68K_M68000)       # the default model is a ColdFire
-        mu.mem_map(0, 0x200000)
-        ago = open(os.path.join(GAME, 'STARFLT.AGO'), 'rb').read()
-        size = struct.unpack('>I', ago[0x14:0x18])[0] * 4
-        mu.mem_write(CODEBASE, ago[0x28:0x28 + size])
-        for l in open(os.path.join(GH, 'codepatch.tsv')):
-            a, v = l.split()
-            mu.mem_write(int(a, 16), struct.pack('>I', int(v, 16)))
-        mu.mem_write(DB, open(os.path.join(GH, 'data.bin'), 'rb').read())
-        mu.mem_write(STOP, b'\x4e\x71')                    # nop at the stop address
+        super().__init__()
         g = open(os.path.join(GAME, 'GALAXY.DAT'), 'rb').read()
         self.stars = [g[i * 12:i * 12 + 12] for i in range(270)]
         self.nebulae = [g[0xCA8 + i * 4:0xCA8 + i * 4 + 4] for i in range(70)]
         self.flux = [g[0xDC0 + i * 4:0xDC0 + i * 4 + 4] for i in range(64)]
         self.planets = [g[0xEC0 + i * 12:0xEC0 + i * 12 + 12] for i in range(66)]
-        self.earth = open(os.path.join(GAME, 'EARTH.DAT'), 'rb').read()[:0x480]
-
-    # memory helpers
-    def w8(self, a, v): self.mu.mem_write(a, bytes([v & 0xff]))
-    def w16(self, a, v): self.mu.mem_write(a, struct.pack('>h', v))
-    def w32(self, a, v): self.mu.mem_write(a, struct.pack('>I', v & 0xffffffff))
-    def rd(self, a, n): return bytes(self.mu.mem_read(a, n))
-
-    def call(self, name, *args):
-        """call a function the Aztec way: arguments pushed right to left (('w', v) a word, ('l', v) a long)"""
-        sp = STACK
-        for kind, v in reversed(args):
-            if kind == 'w':
-                sp -= 2
-                self.mu.mem_write(sp, struct.pack('>H', v & 0xffff))
-            else:
-                sp -= 4
-                self.mu.mem_write(sp, struct.pack('>I', v & 0xffffffff))
-        sp -= 4
-        self.mu.mem_write(sp, struct.pack('>I', STOP))
-        self.mu.reg_write(UC_M68K_REG_A7, sp)
-        self.mu.reg_write(UC_M68K_REG_A4, A4)
-        self.mu.emu_start(self.sym[name], STOP, count=200_000_000)
 
     # the planet
     def find(self, number):
@@ -106,7 +56,7 @@ class Game:
         self.w32(self.sym['curstar'], starrec)
         self.w32(self.sym['curplanet'], planrec)
         self.w16(self.sym['game_time'], 0)
-        self.w16(self.sym['flare_date'], 800)
+        self.w16(self.sym['flare_date'], 800 - 4 * star[1])      # as the Bridge sets it on entering the system
         self.call('planet_generate', ('w', orbit), ('w', number), ('l', src))
         rec = self.rd(planrec, 30)
         self.star, self.orbit, self.record = star, orbit, rec
@@ -119,12 +69,8 @@ class Game:
         return self.record[1]
 
     def elevation_map(self):
-        """mapbuild: the 48 x 24 map (seed 0 is Earth: EARTH.DAT, which the game reads from disk)"""
-        seed = self.mapseed()
-        if seed == 0:
-            self.mu.mem_write(self.sym['elevmap'], self.earth)
-        else:
-            self.call('mapbuild', ('w', seed))
+        """mapbuild: the 48 x 24 map (seed 0 is Earth: the game reads EARTH.DAT)"""
+        self.call('mapbuild', ('w', self.mapseed()))
         return self.rd(self.sym['elevmap'], MAP_W * MAP_H)
 
     def acre(self, row, col):

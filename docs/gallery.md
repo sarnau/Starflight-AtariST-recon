@@ -103,9 +103,9 @@ level is blue, as it is for liquid and frozen planets, so the ST's Mars looks mo
 ### The Crystal Planet
 
 The Crystal Planet has terrain: its elevations run from 128 to 210. But class 0 uses row 6 of `paltab`, which is colour
-14 at all eight levels, so the planet is drawn as a single colour, both in orbit and on the surface. The two views use
-different palettes: in orbit `sys_set_planet_palette` loads the gas giants' palette, and on the surface
-`tv_planet_palette` loads the liquid planets' palette. That changes the colour but not the uniformity.
+14 at all eight levels, so the planet is drawn as a single colour, both in orbit and on the surface. Both views load
+the palette with `sys_set_planet_palette`, which gives class 0 the gas giants' palette. O2 also has a
+`tv_planet_palette` that would give it the liquid planets' palette instead, but nothing calls it.
 
 ![The Crystal Planet, map](images/crystal-map.png)
 ![The Crystal Planet, surface](images/crystal-surface.png)
@@ -143,3 +143,41 @@ Examples of each class, taken from the first star in the table that has one:
 
 ![Gas giant, map](images/gasgiant-map.png)
 ![Gas giant, surface](images/gasgiant-surface.png)
+
+## Surface close-ups
+
+The terrain vehicle's view of four landing sites, made by `planet_survey.py closeup`
+([planet-survey.md](planet-survey.md)). For each site the tool:
+
+1. lands as `tv_handler` does on a fresh landing: `acresinit`, `creature_db_init`, `ARTIFAX.DAT` through the game's
+   own loader, then `planet_scan_init`;
+2. calls `loadblock`, which generates the 2 x 2 acres around the terrain vehicle and populates their object boxes
+   (`planet_populate_box`): creatures, minerals, the story objects of the artifact table, chance ruins.
+
+Each picture shows 30 x 18 terrain units around the landing point. Each unit is one 16 x 8 cell, as in the closest
+zoom, and the objects are drawn with their `ICONS.TLB` tiles as `planet_draw_objects` chooses them. The white frame is
+the 15 x 9 cells the screen shows at the closest zoom. Contour lines are not drawn. The objects and their positions
+come from the planet's own random sequence and are the same in every game; the creatures' icons are rolled with the
+shared `rand()` and are one possible game. A mineral deposit is a black pick-and-hammer (`IC_MINERAL`); an Endurium deposit
+has its own bright icon (`IC_ENDURIUM`).
+
+**The Crystal Cone** (20 x 198, orbit 3, at 29S x 55W). A story artifact always gets a recent ruin on its cell, so the
+Cone lies on a ruin, on high rock (terrain 199). Nothing else is there: this is a lifeless, mineral-poor template.
+
+![The Crystal Cone's site](images/closeup-crystal-cone.png)
+
+**The Shimmering Ball** on the Gazurtoid nebula planet (68 x 66, orbit 1, at 11N x 31E). The four boxes around it hold
+86 objects: 42 creatures, 34 mineral deposits, 7 ruins, the Shimmering Ball and another artifact from a chance ruin, and
+one special object. The ancient ruin to the left has its Endurium deposit one diagonal step away.
+
+![The Gazurtoid planet's ruins](images/closeup-gazurtoid-ruins.png)
+
+**Elan** (148 x 63, orbit 4), landed on midland near the equator: 54 creatures, 3 minerals, 3 ruins and 2 artifacts in
+the four boxes.
+
+![A landing site on Elan](images/closeup-elan.png)
+
+**Arth** (125 x 100, orbit 3), landed on midland near the equator: 105 creatures, 6 ruins, a mineral deposit and an
+artifact in the four boxes.
+
+![A landing site on Arth](images/closeup-arth.png)

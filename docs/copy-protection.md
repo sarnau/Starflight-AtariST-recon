@@ -153,7 +153,7 @@ check does not run when launching from a planet surface (the `BM_LANDED` branch)
 
 This result comes from reading the code (the relinked binary is identical), not from running it in an emulator.
 
-The answers for every place, artifact and race, as tables generated from `codehash`, are in [code-wheel.md](code-wheel.md).
+The answer for any place, artifact and race is computed interactively, with `codehash`'s formula, by [code-wheel.html](code-wheel.html).
 
 ## 2. The consequence: the Interstel Police
 

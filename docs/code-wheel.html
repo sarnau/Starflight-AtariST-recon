@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security Code Wheel</title>
+<meta name="description" content="The Starflight security code wheel, computed interactively from the game's own check (codehash in recon/src/o1_dock.c).">
+<style>
+  :root {
+    --bg: #f4f2ec;
+    --panel: #ffffff;
+    --ink: #1d1d24;
+    --muted: #666472;
+    --line: #d9d5ca;
+    --accent: #2a55c9;
+    --accent-ink: #ffffff;
+    --screen: #0b0f2a;
+    --screen-ink: #e8e8f4;
+    --screen-hi: #ffd84a;
+    --ok: #1d7a3e;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #121218;
+      --panel: #1c1c25;
+      --ink: #ececf2;
+      --muted: #a09fb0;
+      --line: #33323f;
+      --accent: #7b9cff;
+      --accent-ink: #0d0d14;
+      --screen: #05071a;
+      --screen-ink: #e8e8f4;
+      --screen-hi: #ffd84a;
+      --ok: #5fd08b;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #121218;
+    --panel: #1c1c25;
+    --ink: #ececf2;
+    --muted: #a09fb0;
+    --line: #33323f;
+    --accent: #7b9cff;
+    --accent-ink: #0d0d14;
+    --screen: #05071a;
+    --screen-ink: #e8e8f4;
+    --screen-hi: #ffd84a;
+    --ok: #5fd08b;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 48px; }
+  h1 { font-size: 1.6rem; margin: 0 0 4px; letter-spacing: -0.01em; }
+  .sub { color: var(--muted); margin: 0 0 24px; }
+  .panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .pickers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 600px) { .pickers { grid-template-columns: 1fr; } }
+  label { display: block; font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em;
+          color: var(--muted); margin-bottom: 6px; }
+  select {
+    width: 100%;
+    font: inherit;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+  }
+  select:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  button {
+    font: inherit;
+    font-weight: 600;
+    padding: 9px 16px;
+    border-radius: 8px;
+    border: 1px solid var(--accent);
+    background: var(--accent);
+    color: var(--accent-ink);
+    cursor: pointer;
+  }
+  button.ghost { background: transparent; color: var(--accent); }
+  .screen {
+    margin-top: 20px;
+    background: var(--screen);
+    color: var(--screen-ink);
+    border-radius: 10px;
+    padding: 18px 20px;
+    font: 15px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  .screen .hi { color: var(--screen-hi); }
+  .code {
+    font-size: 3.2rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--screen-hi);
+    font-variant-numeric: tabular-nums;
+  }
+  .how { margin-top: 20px; }
+  .how h2 { font-size: 1.05rem; margin: 0 0 8px; }
+  .calc { font: 14px/1.7 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; white-space: pre; }
+  .note { color: var(--muted); font-size: 0.92rem; }
+  .note.ok { color: var(--ok); }
+  .alts { font-variant-numeric: tabular-nums; }
+  footer { margin-top: 28px; color: var(--muted); font-size: 0.88rem; }
+  a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>Security Code Wheel</h1>
+  <p class="sub">The answer to the launch question "Security Code for: place, artifact, race", computed with the
+    game's own check. Pick the three names the game shows.</p>
+
+  <section class="panel" aria-label="Question">
+    <div class="pickers">
+      <div>
+        <label for="place">Place</label>
+        <select id="place"></select>
+      </div>
+      <div>
+        <label for="artifact">Artifact</label>
+        <select id="artifact"></select>
+      </div>
+      <div>
+        <label for="race">Race</label>
+        <select id="race"></select>
+      </div>
+    </div>
+    <div class="actions">
+      <button type="button" id="random">Random question</button>
+      <button type="button" class="ghost" id="example">Example: Earth, Tesseract, Uhlek</button>
+    </div>
+
+    <div class="screen" aria-live="polite">
+      <div>Security Code for:</div>
+      <div class="hi" id="question"></div>
+      <div style="margin-top:10px">Code:</div>
+      <div class="code" id="code"></div>
+    </div>
+  </section>
+
+  <section class="panel how" aria-label="How the code is computed">
+    <h2>How the game computes it</h2>
+    <div class="calc" id="calc"></div>
+    <p class="note" id="empty"></p>
+    <p class="note">Any number that differs from the code by a multiple of 307 is accepted too, because the game
+      compares the typed number modulo 307. It reads up to six digits, so these also work:
+      <span class="alts" id="alts"></span>. The long numbers printed on the paper wheel are of this kind.</p>
+  </section>
+
+  <footer>
+    From <code>codehash()</code> in <a href="../recon/src/o1_dock.c">recon/src/o1_dock.c</a>: with the place, the
+    artifact and the race numbered as in the menus, <code>n = (place &minus; artifact) mod 24</code> is the wheel
+    position, and <code>code = (n(n+1) + (race&minus;1)&middot;race + 37) mod 307</code>. The wheel has 24 places,
+    24 artifacts and 9 races, but only 141 different codes. Velox and Thrynn always share a code. The rest of the check
+    (the second chance, the police) is described in <a href="copy-protection.md">copy-protection.md</a>.
+  </footer>
+</main>
+
+<script>
+  // The names in the game's order: placename[], artiname[] and code_racename[] of O1 (copy-protection.md).
+  const PLACES = ["Arth", "Thoss/Eleran", "Harrison's Base", "Sphexi", "Spewta", "Earth", "Mardan 2", "New Scotland",
+    "Koann 3", "Heaven", "Uhlek Brain World", "Gaal", "Akteron", "Nirvana", "The Staff", "The Cross", "Pythagoras",
+    "The 4 Seedlings", "The Axe", "City Of The Ancients", "Mars", "Crystal Planet", "Elan", "Votiputox"];
+  const ARTIFACTS = ["Dodecahedron", "Black Box", "Mobius Device", "Crystal Orb", "Frightening Apparatus",
+    "Rod Device", "Red Cylinder", "Rubber Widget", "Throbbing Mass", "Surprising Utensil", "Wee Green Blobbie",
+    "Tesseract", "Whining Orb", "Bladed Toy", "Nice Thing", "Ellipsoid", "Humming Gizzy", "Glowing Disk",
+    "Black Egg", "Amazing Artifact", "Shimmering Ball", "Flat Device", "Blue Bauble", "Crystal Cone"];
+  const RACES = ["Velox", "Thrynn", "Elowan", "Mechans", "Spemin", "Gazurtoid", "Uhlek", "Minstrels", "Mysterions"];
+
+  const mod = (a, m) => ((a % m) + m) % m;
+
+  // codehash(a, b, c) of o1_dock.c
+  function wheel(place, artifact, race) {
+    const n = mod(place - artifact, 24);
+    const sum = n * (n + 1) + (race - 1) * race + 37;
+    return { n, sum, code: mod(sum, 307) };
+  }
+
+  const $ = id => document.getElementById(id);
+  function fill(sel, names) {
+    names.forEach((name, i) => sel.add(new Option(name, String(i))));
+  }
+  fill($("place"), PLACES);
+  fill($("artifact"), ARTIFACTS);
+  fill($("race"), RACES);
+
+  function update() {
+    const p = +$("place").value, a = +$("artifact").value, r = +$("race").value;
+    const { n, sum, code } = wheel(p, a, r);
+    $("question").textContent = `${PLACES[p]}, ${ARTIFACTS[a]}, ${RACES[r]}`;
+    $("code").textContent = code;
+    $("calc").textContent =
+      `place ${p}, artifact ${a}, race ${r}\n` +
+      `n    = (${p} - ${a}) mod 24 = ${n}\n` +
+      `code = (${n}·${n + 1} + ${r - 1}·${r} + 37) mod 307 = ${sum} mod 307 = ${code}`;
+    const alts = [];
+    for (let v = code + 307; v <= 999999 && alts.length < 4; v += 307) alts.push(v);
+    $("alts").textContent = alts.join(", ") + ", …";
+    const empty = $("empty");
+    if (code === 0) {
+      empty.textContent = "The code is 0, so pressing Return on an empty entry is accepted too.";
+      empty.className = "note ok";
+    } else {
+      empty.textContent = "";
+      empty.className = "note";
+    }
+    try { localStorage.setItem("codewheel", JSON.stringify([p, a, r])); } catch (e) {}
+  }
+
+  function set(p, a, r) {
+    $("place").value = String(p);
+    $("artifact").value = String(a);
+    $("race").value = String(r);
+    update();
+  }
+
+  ["place", "artifact", "race"].forEach(id => $(id).addEventListener("change", update));
+  // like the game: a = rand(24), b = rand(24), c = rand(9)
+  $("random").addEventListener("click", () =>
+    set(Math.floor(Math.random() * 24), Math.floor(Math.random() * 24), Math.floor(Math.random() * 9)));
+  $("example").addEventListener("click", () => set(5, 11, 6));
+
+  let start = [5, 11, 6];
+  try {
+    const saved = JSON.parse(localStorage.getItem("codewheel"));
+    if (Array.isArray(saved) && saved.length === 3) start = saved;
+  } catch (e) {}
+  set(...start);
+</script>
+</body>
+</html>

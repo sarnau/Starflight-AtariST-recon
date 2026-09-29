@@ -287,7 +287,7 @@ The file holds 1,152 bytes: the elevation map of one planet, `MAP_H` 24 rows of 
 planet's `pl_mapseed`. With seed 0, which only planet 0x12 `PLANET_EARTH` has, it reads this file into `elevmap` instead.
 The file uses six values: 70 (sea, 726 cells), 126, 146, 166 and 206 (land rising above `ELEV_SEA` 125), and 250 (the polar
 rows). Drawn with one pixel per cell, Earth's continents are recognisable
-([extracted/earth_map.png](../extracted/earth_map.png)).
+([gallery.md](gallery.md#earth): the map as the orbit view draws it).
 
 ## 8. PHRSCTRL.DAT: the conversation records
 
@@ -434,13 +434,13 @@ Palette 0 of ALWAYS is the base palette. Every alien library brings its own pale
 | JUNK | 10 | `TG_PICTURE` | ship scans without a library of their own: Uhlek 0/2 (scanned +3), derelict 6, Enterprize 8 (scanned +1). No palette |
 | VELOXI, SPEMIN, THRYNN, ELOWAN, GAZURTOI | 8 | `TG_PICTURE` | 0 palette, 1 portrait 144×120, 2–4 ship pictures (scout, transport, warship), 5–7 the same scanned |
 | MECHAN | 6 | `TG_PICTURE` | palette, portrait, the scout's picture and its scan |
-| MINSTREL, MYSTERIO, NOMAD, VPROBE | 5 | `TG_PICTURE` | palette, portrait, ship picture, scanned (+1), and a 116×2 one-plane packed strip that no tile constant names |
+| MINSTREL, MYSTERIO, NOMAD, VPROBE | 5 | `TG_PICTURE` | palette, portrait, ship picture, scanned (+1), and a 16×2 one-plane packed strip that no tile constant names |
 | POLICE | 4 | `TG_PICTURE` | palette, portrait, ship picture, scanned |
 | MEDAL | 5 | `TG_PICTURE` | palette, medal picture, three one-plane strips |
 
 All libraries load from disk B except ALWAYS, CREDITS, STARPORT, MEDAL, MYSTERIO and POLICE (disk A). The races Uhlek,
-Enterprize, Starport and derelict have no library of their own. Contact sheets: [extracted/sheets](../extracted/sheets),
-single tiles: [extracted/tiles](../extracted/tiles).
+Enterprize, Starport and derelict have no library of their own. Every tile, in the palette the
+game draws it with: [assets.md](assets.md).
 
 ## 11. STARFLT.FON: the font
 
@@ -448,7 +448,7 @@ The file holds 1,536 bytes: 96 glyphs × 16 rows × 1 byte for the characters 0x
 ([ldfont.c](../recon/src/ldfont.c)). `rdfont` reads it into `fontdat` ([console.c](../recon/src/console.c)). A further 512
 bytes would add 32 more glyphs and set `fontext`, but this file has no such block. The file replaces the program's built-in font
 (`fontdat` differs from it in 591 of the 1,536 bytes). The lowercase letters are small capitals.
-Renderings: [extracted/font](../extracted/font).
+Renderings: [assets.md](assets.md) §9.
 
 ## 12. STARFLT.SLB: the song library
 
@@ -621,7 +621,7 @@ A new game puts 20 m³ of Endurium in the hold (`01 06 00 C8`, 200 tenths) and t
 
 | Tool | Handles | Notes |
 |---|---|---|
-| [tools/starflight_assets.py](../tools/starflight_assets.py) | TLB, BTX, FON, SLB | verifies every file and writes `extracted/` (tiles, sheets, text, font, `SLB_NN.bin`) |
+| [tools/starflight_assets.py](../tools/starflight_assets.py) | TLB, BTX, FON, SLB | verifies every file and exports tiles, sheets, text, font and `SLB_NN.bin` (the text dumps are in [docs/text](text)) |
 | [tools/starflight_data.py](../tools/starflight_data.py) | the `.DAT` files | dumps the galaxy, vessels, encounters, artifacts, phrases, Earth and saves; its field names predate the reconstruction |
 | [AGO_reader.py](../AGO_reader.py) | STARFLT.AGO | walks the hunks and the trailer; prints numbers only |
 | [BTX_reader.py](../BTX_reader.py) | BTX | reads the count as a long at offset 8, which works only because `th_flags` is 0 everywhere |

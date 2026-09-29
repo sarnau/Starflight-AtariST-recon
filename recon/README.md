@@ -132,6 +132,8 @@ recon/modules.csv        manifest of verified/in-progress modules       (+ modul
 recon/src/               reconstructed source, one .c per source file of the original (K&R C for Aztec; .a68 hand-written assembly),
                          globals.c (the uninitialised variables) and the subsystem headers (*.h)
 recon/include/           sf.h (the basic types)
-recon/tools/             az, vamos_run.py, verify.py, orig.py, omega_map.py, setup_aztec.py, ghidra_sync.py, planet_render.py
+recon/tools/             az, vamos_run.py, verify.py, orig.py, omega_map.py, setup_aztec.py, ghidra_sync.py,
+                         sfemu.py and the tools built on it (planet_render, planet_survey, sim_encounters_trade,
+                         asset_gallery, song_render)
 recon/aztec36/  .venv/  work/     generated, not committed
 ```

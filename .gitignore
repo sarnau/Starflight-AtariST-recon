@@ -9,3 +9,5 @@ StarflightST.lock
 StarflightST.lock~
 *.grf
 *.ps
+# asset exports of tools/starflight_assets.py and tools/starflight_data.py (regenerable; see docs/)
+extracted/

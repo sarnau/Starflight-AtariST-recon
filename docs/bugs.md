@@ -36,6 +36,7 @@ The list is grouped by what a player would notice. Function names are the recons
 | `planet_draw_block_borders` ([o2_terrain.c](../recon/src/o2_terrain.c)) | Sets `hasd = viewdim[0][0] != y` without the `- 1` the column test has. On the bottom row of the close view it reads the terrain row below the view, so stray contour segments can appear along the bottom edge. |
 | `bridge_draw_energy_line` ([bridge.c](../recon/src/bridge.c)) | Draws the fuel read-out in red when `fuel < cap / 9`, where `cap` is the fuel burned per hyperspace step (at most 6). `cap / 9` is always 0, so the warning colour never appears. |
 | The crash report ([o1_land_check.c](../recon/src/o1_land_check.c)) | Prints "in system %d" with both galaxy coordinates as arguments, so only the x coordinate appears. |
+| `desc_append_plural_s` ([o2_desc_words.c](../recon/src/o2_desc_words.c)) | Makes a creature part plural by appending "s" to the shared word itself (`strcat(w, "s")`). The first plural use of, say, " pseudopod" changes that string for the rest of the session. After that, a species with exactly one of the part is summarised "with a pseudopods" (or "a legs", "a tentacles"). Shown in the emulator ([bestiary.md](bestiary.md)). |
 | `planet_artifact_flash` ([bridge.c](../recon/src/bridge.c)) | With the Crystal Cone in the hold, the Crystal Planet's control nexus flashes on the map, but the message says "The Crystal Orb is flashing." The game's own research report gives that job to the Cone. |
 
 ## Harmless code oddities
@@ -56,6 +57,7 @@ The list is grouped by what a player would notice. Function names are the recons
 | `planet_lat_zone` ([planet_sys.c](../recon/src/planet_sys.c)) | Clamps the zone with `min(span, ...)`, so near the poles it can return `span`, one past the last latitude zone (the south pole whenever there are at least 2 zones, both poles when the count is odd). |
 | `eco_roll_carpet_producers` ([o2_eco_zones.c](../recon/src/o2_eco_zones.c)) | Below a capacity of 15 it sets one flag and leaves the other (`fb`) unassigned, so that zone's producer flag is whatever was on the stack. |
 | `weather_random_storm_damage` ([o2_weather.c](../recon/src/o2_weather.c)) | Never called. |
+| `tv_planet_palette` ([o2_tv.c](../recon/src/o2_tv.c)) | Never called. The surface loads its palette with `sys_set_planet_palette`, as orbit does; this variant would have given the Crystal Planet (class 0) the liquid planets' palette instead of the gas giants'. |
 | The Docking Bay ([o0_dock.c](../recon/src/o0_dock.c)) | The check that every post is filled loops over seven words (`w < 0x256`), one past the six posts: the seventh is the first word of the bank ledger, which is never negative. It does not check that the officers are alive. |
 | The game-over screen ([main.c](../recon/src/main.c)) | Cause 8 has a text ("OUT OF FUEL", the same as cause 6), but nothing ever calls `over_set(8)`. |
 | A new game ([main.c](../recon/src/main.c) `new_game`) | Logs a "Game Purchase" of -200 MU in the bank ledger but sets the balance to 12,000 without deducting it. |
@@ -63,11 +65,13 @@ The list is grouped by what a player would notice. Function names are the recons
 
 ## Data bugs fixed in a later PC version
 
-The starflt.com site lists fixes made in the later Tandy version of the PC game. They concern the game data, not the code,
-and were not checked against the Atari files:
+The starflt.com site lists fixes made in the later Tandy version of the PC game. On the ST, the first two were checked by
+running the game's own code on its data files, and the third against the code:
 
-* the Crystal Cone lies underwater on its planet (20,198, the first planet; 29S X 55W);
-* the first planet of the system 123,101 can be colonized when it should not be;
+* the Crystal Cone lies underwater on its planet (20,198, the first planet; 29S X 55W). Not so on the ST: the game's
+  own terrain code puts it on high ground (terrain 199), as [planet-survey.md](planet-survey.md) shows;
+* the first planet of the system 123,101 can be colonized when it should not be. On the ST the game's own rating
+  already refuses it (its atmosphere is Fluorine/Chlorine: "no oxygen"; [planet-survey.md](planet-survey.md));
 * the shields do not drop properly in a nebula. The Atari code drops them on entering a nebula
   (`bridge_shields_drop_magnetic`), refuses to raise them inside one, and combat ignores them there.
 

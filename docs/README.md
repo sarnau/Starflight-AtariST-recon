@@ -16,9 +16,20 @@ can be followed into the code.
 | [starport.md](starport.md) | The frame of the game (title, Options menu, saving, game over) and the Starport: personnel and training, crew assignment, ship configuration, the Trade Depot, the Bank, Operations, the Docking Bay. |
 | [toolkit.md](toolkit.md) | MicroMagic's ST toolkit, shared with Origin's *Omega*: memory and files, screens, drawing, tiles, the mouse and keyboard, dialogs, text windows, the sound driver and the song sequencer. |
 | [copy-protection.md](copy-protection.md) | The security code check at launch, disk-level protection, and the hidden features. |
-| [code-wheel.md](code-wheel.md) | The security code wheel as two lookup tables, generated from the game's own check. |
+| [code-wheel.html](code-wheel.html) | The security code wheel as an interactive page: pick the place, artifact and race, and it shows the code, computed with the game's own check. |
 | [bugs.md](bugs.md) | The bugs and oddities of the original game found during the reconstruction. |
-| [gallery.md](gallery.md) | The galaxy map and the maps and surfaces of Arth, Earth, the Crystal Planet and other planets, rendered by the game's own code in an emulator. |
+
+The pages below show what the game itself produces: the tools run the shipped program in a 68000 emulator
+([`sfemu.py`](../recon/tools/sfemu.py)) and call its functions by the reconstruction's names.
+
+| Page | What it shows |
+|---|---|
+| [gallery.md](gallery.md) | The galaxy map; the maps and surfaces of Arth, Earth, the Crystal Planet and other planets; close-ups of landing sites with their creatures, minerals and ruins. |
+| [planet-survey.md](planet-survey.md) | All 811 planets as the generator makes them ([data/planets.csv](data/planets.csv)); the 35 planets with life; the 56 planets that pass the game's colonization rating; where every story object lies. |
+| [bestiary.md](bestiary.md) | The species of Arth, Heaven, Elan, Sphexi, the Uhlek Brain World and Koann 3 ([data/species.csv](data/species.csv)); what is fixed and what is rolled on each landing. |
+| [encounters-and-trade.md](encounters-and-trade.md) | Where and how often aliens are met, the fleets, and the Trade Depot's prices over time. |
+| [assets.md](assets.md) | Every tile of the 21 tile libraries and the font, in the palette the game draws them with, and where the code uses each. |
+| [music.md](music.md) | The 14 songs, rendered to MP3 by running the game's sequencer, and where each plays. |
 
 ## Reference material
 
@@ -27,6 +38,7 @@ can be followed into the code.
 | [SF1Manual.pdf](SF1Manual.pdf) | The game manual (OCR). |
 | [starflight-alt-manual.pdf](starflight-alt-manual.pdf) | Another edition of the manual; its wording matches the ST version's menus. |
 | [sf1cluebook.pdf](sf1cluebook.pdf) | The official cluebook, with the captain's log of a complete game. |
+| [text/](text) | The game's texts, dumped from its `*.BTX` files: the alien conversations, the messages found on planets, the Operations notices, the artifact descriptions. |
 | [sf1data.xls](sf1data.xls) | A spreadsheet of the PC version's data tables (stars, planets, encounters, vessels, races, artifacts, elements). The ST data files agree with it almost record for record. |
 
 ## Conventions

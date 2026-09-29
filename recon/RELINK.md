@@ -1105,8 +1105,13 @@ sources. Each run replaces what the previous one made, and nothing is saved in G
 - every function and global name, the globals' types, the structs with their Aztec layout, the enums;
 - the Aztec argument storage in the signatures;
 - the enum types on the variables, fields, parameters and results that the C code uses only with one enum's constants.
-`planet_render.py` renders the galaxy map and planets (`docs/gallery.md`, `docs/images/`) with the game's own code:
-it loads the shipped STARFLT.AGO and `ghidra_sync.py --dry-run`'s relocated data image into a 68000 emulator (unicorn)
-and calls `planet_generate`, `mapbuild` and `acregenerate` by their symbols. The colours come from `paltab` and the
-class's palette in SHIP.TLB.
+`sfemu.py` runs the game's own code: it loads the shipped STARFLT.AGO, `ghidra_sync.py --dry-run`'s relocated data
+image and the three overlays (their entry stubs patched to direct jumps) into a 68000 emulator (unicorn), calls
+functions by the relink's symbols with the Aztec argument layout, emulates GEMDOS file reads, and lets a tool replace
+functions (drawing, text output, timers) with Python. The tools built on it write the pages of `docs/`:
+`planet_render.py` (the galaxy map and planets, `docs/gallery.md`), `planet_survey.py` (`table`: all 811 planets and
+their colonization rating; `life`: the bestiary; `closeup`: landing sites and the story objects' terrain),
+`sim_encounters_trade.py` (encounters and Trade Depot prices), `asset_gallery.py` (every tile in its palette; `--verify`
+checks the decoder against the game's `Trender`) and `song_render.py` (the songs, from the register writes of the game's
+sequencer, through a YM2149 model to MP3). None of them changes the reconstruction.
 `RELINK_NOGEN` (set by the analysis tools) keeps generated objects out of the analysis.

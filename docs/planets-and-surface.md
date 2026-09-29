@@ -57,8 +57,8 @@ coin toss with the shared `rand()`, which chooses between two breathable atmosph
 
 The generic seed uses only the star's y byte and the orbit (`(st_y << 7) + st_y + (slot << 4)`, masked to 15 bits).
 Two stars with the same y therefore get identical map seeds, mineral densities and lithospheres at the same orbit. Only
-the mass (its range comes from the kind) and the star-dependent temperature differ. This follows from the code; it has
-not been checked across the whole star table.
+the mass (its range comes from the kind) and the star-dependent temperature differ. Running the generator over the
+whole star table confirms it for all 24 such groups ([planet-survey.md](planet-survey.md)).
 
 ### 1.2 Fields (`struct planet`, 29 bytes)
 
@@ -528,7 +528,11 @@ The Red Herring is 0.1 m³ larger than an empty TV hold, so it can never be pick
 
 Life exists only on templates with `pl_bio > 0` (§1.4). `planet_scan_init` ([o2_planet_life.c](../recon/src/o2_planet_life.c))
 reseeds `rand2` from `pl_seed` and generates the ecology and all species on every fresh landing, then prints
-`Auto Sampling Devices Activated.`. A planet's species are therefore always the same.
+`Auto Sampling Devices Activated.`. The ecology and the species' parts (niche, size class, shape, covering, organs,
+limbs, locomotion) are therefore always the same. The stats and words filled in when a species' first creature spawns
+(`creature_species_instantiate`: aggression, hit points, stamina, height, intelligence, colours, icon) use the shared
+`rand()` and are rolled again on every landing. The [bestiary](bestiary.md) shows the species of six planets as the
+game generates them.
 
 ### 9.1 The ecology ([o2_eco_*.c](../recon/src/o2_eco_zones.c))
 

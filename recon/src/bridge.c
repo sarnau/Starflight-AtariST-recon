@@ -1716,7 +1716,7 @@ VOID planet_setup_current()
 {
 	memmove_src2dest(curstar_rec, starrec, 12);
 	curstar = (struct star *) starrec;
-	curplanet = (struct planet *) planrec;
+	curplanet = &planrec;
 	planet_generate(cur_planet_orbit, cur_planet_num, curplanet_rec);
 }
 

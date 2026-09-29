@@ -1489,6 +1489,10 @@ the room `DEPOT_ROOM` / `HOLD_ROOM`; `CARGO_CAPACITY`, now in cargo.h, subtracts
 cargo.h. Checks: `asmcheck.py` 181 modules identical, 23 public-order (the modules that now see cargo.h's declarations);
 the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.structs` gives the same offsets.
 
+**planrec as a struct planet (done).** `planrec` (D:A18A, 30 bytes) is `struct planet planrec` (Aztec pads the 0x1D
+bytes of the struct to 30), declared so in bridge.h; `planet_setup_current` points `curplanet` at `&planrec` without a
+cast. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

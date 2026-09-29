@@ -351,7 +351,7 @@ WORD tv_fuel;		/* D:A17A */
 BYTE marker_color;		/* D:A17C */
 BYTE marker_color_pad;		/* D:A17D alignment */
 BYTE starrec[12];		/* D:A17E */
-BYTE planrec[30];		/* D:A18A */
+struct planet planrec;		/* D:A18A the current planet (curplanet points here) */
 struct star *curstar;		/* D:A1A8 */
 struct planet *curplanet;		/* D:A1AC */
 WORD cur_planet_num;		/* D:A1B0 */

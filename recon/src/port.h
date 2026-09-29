@@ -123,7 +123,15 @@ extern WORD wtop;
 extern WORD ops_curmsg;			/* D:9DD2 record number of the message being shown / -1 */
 extern WORD bldg_shown;		/* D:9DD4 how long the hovered building's name has been shown */
 extern WORD bldg_hover;		/* D:9DD6 building under the walker at the last call */
-extern WORD st[];		/* D:9FF4 the streak table: NSTREAKS records of STREAK_WORDS words (depth, x, y, colour) */
+/* the streak table of the launch (o1_dock.c): records of STREAK_WORDS words, addressed by the index of their first word
+   (i = record * STREAK_WORDS) plus the field */
+#define SK_DEPTH	0		/* counts down by the speed each step; the streak restarts at 0 */
+#define SK_VY		1		/* the y velocity */
+#define SK_VX		2		/* the x velocity */
+#define SK_COLOUR	3
+#define STREAK_WORDS	4
+#define NSTREAKS	23
+extern WORD st[];		/* D:9FF4 room for NSTREAKS + 1 records (the last is never used) */
 
 /* a vertex of the walkable polygons of the concourse (o0_walk.c, o0_concourse.c) */
 struct polypt {

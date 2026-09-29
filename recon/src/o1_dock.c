@@ -224,8 +224,8 @@ BYTE seccheck()
  * o1_dock_gfx: the star streak effect ("warp") of the launch, and the pulsing rectangles.
  *
  * Original: O01.OVL hunk 3, O1:0xE072..0xE4E4 (1138 bytes, five functions, no strings).
- * The streaks are in a table of 4-word records st[i..i+3] (i = 0, 4 .. 0x58: 23 streaks): st[i] the depth (it counts down
- * by the speed each step and the streak restarts at 0), st[i+1] / st[i+2] the y / x velocity, st[i+3] the colour.  A streak
+ * The streaks are in a table of 4-word records st[i + SK_*] (i = 0, 4 .. 88: NSTREAKS streaks, port.h): the depth (it counts
+ * down by the speed each step and the streak restarts at 0), the y / x velocity, the colour.  A streak
  * is drawn as a 2x2 pixel dot at (centre + velocity / depth) and restarts when it leaves the view rectangle (wleft..wright,
  * wtop..wbot) or when its depth runs out.
  *
@@ -235,8 +235,6 @@ BYTE seccheck()
  *   O1:0E346  launch_countdown       the launch countdown 5 .. 1: large digit, small digit, a dot, a beep each
  *   O1:0E42A  warpfx       the warp effect for four seconds: falling tone, streaks
  */
-#define STREAK_WORDS	4
-#define NSTREAKS	23
 #define LAST_STREAK	((NSTREAKS - 1) * STREAK_WORDS)	/* the index of the last record */
 
 
@@ -245,16 +243,16 @@ WORD i;
 {
 	register WORD k;
 
-	st[i] = rand(17) + 2;
+	st[i + SK_DEPTH] = rand(17) + 2;
 	if (rand(11) == 1)
-		st[i + 3] = rand(16);
+		st[i + SK_COLOUR] = rand(16);
 	else
-		st[i + 3] = 1;
+		st[i + SK_COLOUR] = 1;
 	if (warpspread > warplimit)
 		warpspread -= 7;
 	k = warpspread << 1;
-	st[i + 1] = rand(k) - warpspread;
-	st[i + 2] = rand(k) - warpspread;
+	st[i + SK_VY] = rand(k) - warpspread;
+	st[i + SK_VX] = rand(k) - warpspread;
 }
 
 VOID streakinitb(i)
@@ -263,16 +261,16 @@ WORD i;
 	WORD k;
 
 	if (rand(22) >> 1 == 1)
-		st[i] = 40;
+		st[i + SK_DEPTH] = 40;
 	else
-		st[i] = rand(25) + 60;
+		st[i + SK_DEPTH] = rand(25) + 60;
 	k = warprange << 1;
-	st[i + 1] = rand(k) - warprange;
-	st[i + 2] = rand(k) - warprange;
+	st[i + SK_VY] = rand(k) - warprange;
+	st[i + SK_VX] = rand(k) - warprange;
 	if (rand(22) >> 1 == 1)
-		st[i + 3] = rand(16);
+		st[i + SK_COLOUR] = rand(16);
 	else
-		st[i + 3] = 1;
+		st[i + SK_COLOUR] = 1;
 }
 
 VOID streakstep(i, cx, cy, speed)
@@ -282,9 +280,9 @@ WORD i, cx, cy, speed;
 	WORD u, v, v1, u1;
 	BYTE clip;
 
-	p = &st[i];
+	p = &st[i + SK_DEPTH];
 	clip = 0;
-	u = st[i + 2] / *p + cx;
+	u = st[i + SK_VX] / *p + cx;
 	if (u < wleft) {
 		u = wleft;
 		clip = -1;
@@ -292,7 +290,7 @@ WORD i, cx, cy, speed;
 		u = wright;
 		clip = -1;
 	}
-	v = st[i + 1] / *p + cy;
+	v = st[i + SK_VY] / *p + cy;
 	if (v < wtop) {
 		v = wtop;
 		clip = -1;
@@ -304,7 +302,7 @@ WORD i, cx, cy, speed;
 	v1++;
 	u1 = u;
 	u1++;
-	fillrec(v, u, v1, u1, st[i + 3]);
+	fillrec(v, u, v1, u1, st[i + SK_COLOUR]);
 	*p -= speed;
 	if (*p == 0 || clip)
 		streakinit(i);

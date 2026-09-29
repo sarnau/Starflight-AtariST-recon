@@ -1517,6 +1517,12 @@ a `ds 0` alignment at an address already even); the relink IDENTICAL; `verify.py
 and the copies of `sys_locate_current_star` / `planet_setup_current` use `sizeof` instead of 12.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The streak table's fields named (done).** The launch's streak table `st` stays a `WORD` array: the code addresses a
+record by the index of its first word (`i` = record * `STREAK_WORDS`), so a struct would change the arithmetic. Its
+fields are word indices `SK_DEPTH` / `SK_VY` / `SK_VX` / `SK_COLOUR` (port.h, with `STREAK_WORDS` and `NSTREAKS`, moved from
+o1_dock.c), and `st` is declared `WORD st[(NSTREAKS + 1) * STREAK_WORDS]` (96; the last record is never used).
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -280,7 +280,7 @@ LONG land_rot_dx;		/* D:9FE4 */
 LONG land_rot_vy;		/* D:9FE8 */
 LONG land_rot_dy;		/* D:9FEC */
 LONG land_eye_dist;		/* D:9FF0 */
-WORD st[96];		/* D:9FF4 */
+WORD st[(NSTREAKS + 1) * STREAK_WORDS];		/* D:9FF4 */
 WORD warpspread;		/* D:A0B4 */
 WORD warplimit;		/* D:A0B6 */
 WORD warprange;		/* D:A0B8 */

@@ -1,7 +1,5 @@
 # Starflight for the Atari ST — reverse engineered
 
-![Starflight](STARFLT.png)
-
 This repository takes apart the Atari ST version of **Starflight** (Binary Systems / Electronic Arts, 1986; the ST adaptation by
 MicroMagic, released in 1990) and puts it back together:
 
@@ -26,8 +24,8 @@ MicroMagic, released in 1990) and puts it back together:
 | [`recon/`](recon) | The reconstruction: [`src/`](recon/src) (the C and assembly source, one file per original source file, and the subsystem headers), [`tools/`](recon/tools) (build, verification and naming tools), [`relink.sh`](recon/relink.sh), [`setup.sh`](recon/setup.sh). How it works: [recon/README.md](recon/README.md); the full account of the relink and of every naming decision: [recon/RELINK.md](recon/RELINK.md). |
 | [`analysis/`](analysis) | The research notes written before and during the reconstruction: foundation, data formats, runtime, architecture, disk and protection, the overlay system, how the compiler was identified. Their names predate the reconstruction; the docs and the source are current. |
 | [`STARFLIG.HT/`](STARFLIG.HT) | The game's files as shipped: the loader `AUTO/LOADAGO.PRG`, the program `STARFLT.AGO`, the overlays, the galaxy, encounter, vessel and artifact data, text resources (`*.BTX`), tile libraries (`*.TLB`), the song library, the saved games. |
-| [`tools/`](tools) | The analysis tools used before the reconstruction: a loader model of the AGO format, disassembly workbenches, disk-image readers, asset extractors. The Python readers in the root (`AGO_reader.py`, `BTX_reader.py`, `OMEGA_Font_Reader.py`, `Omega_Tile_Library.py`) are early format explorations. |
-| `Amiga Compiler/` | The compiler disks: Aztec C 3.6a (the one that built Starflight) and Lattice C 5.0 (ruled out). |
+| [`tools/`](tools) | The analysis tools used before the reconstruction: a loader model of the AGO format, disassembly workbenches, disk-image readers, asset extractors. |
+| `Amiga Compiler/` | The disks of Aztec C 3.6a, the compiler that built Starflight; `recon/setup.sh` installs it from them. |
 | `StarflightST.gpr`, `StarflightST.rep/` | The Ghidra project. |
 
 ## The game in one paragraph

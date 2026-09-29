@@ -623,10 +623,6 @@ A new game puts 20 m³ of Endurium in the hold (`01 06 00 C8`, 200 tenths) and t
 |---|---|---|
 | [tools/starflight_assets.py](../tools/starflight_assets.py) | TLB, BTX, FON, SLB | verifies every file and exports tiles, sheets, text, font and `SLB_NN.bin` (the text dumps are in [docs/text](text)) |
 | [tools/starflight_data.py](../tools/starflight_data.py) | the `.DAT` files | dumps the galaxy, vessels, encounters, artifacts, phrases, Earth and saves; its field names predate the reconstruction |
-| [AGO_reader.py](../AGO_reader.py) | STARFLT.AGO | walks the hunks and the trailer; prints numbers only |
-| [BTX_reader.py](../BTX_reader.py) | BTX | reads the count as a long at offset 8, which works only because `th_flags` is 0 everywhere |
-| [OMEGA_Font_Reader.py](../OMEGA_Font_Reader.py) | FON | draws each glyph one pixel too far right (tests bit `8-x` instead of `7-x`) |
-| [Omega_Tile_Library.py](../Omega_Tile_Library.py) | TLB | header logic is right; the packed decoder crashes, and it uses the ALWAYS palette for every library |
 | [recon/tools/ghidra_sync.py](../recon/tools/ghidra_sync.py) | – | applies the reconstruction's names and struct layouts (`struct star`, `struct vessel`, …) to the Ghidra project |
 
 ## 15. Corrections to the older notes

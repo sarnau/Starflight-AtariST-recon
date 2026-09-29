@@ -9,6 +9,7 @@
 #define GS_H
 #include "sf.h"
 #include "planet.h"			/* struct plog: the planet evaluation records at GS_EVAL */
+#include "enc.h"			/* struct encinst: the encounter instances at GS_ENCOUNTERS */
 
 /* gs.sub: the Bridge modes */
 #define BM_STARPORT	1		/* at the Starport (set only by dead code) */
@@ -184,7 +185,7 @@ struct gamestate {
 	BYTE evaldone[102];	/* +0xC8E bit array: planets already evaluated */
 	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (0x7FFF: not yet); stops the flares and the
 				   Endurium price rises */
-	BYTE encounters[1272];	/* +0xCF6 the encounter instances (ENCNTRS.DAT; struct encinst, enc.h) */
+	struct encinst encounters[NENCINST];	/* +0xCF6 the encounter instances (ENCNTRS.DAT, enc.h) */
 	BYTE spare_11ee[3];	/* +0x11EE */
 	BYTE attitude[17];	/* +0x11F1 the saved attitude offset per race, a signed byte, indexed by race 1..; bit 7 of the
 				   Thrynn's and the Elowan's is their alliance (comm_ally_*) */

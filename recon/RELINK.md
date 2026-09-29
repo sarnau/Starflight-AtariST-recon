@@ -1469,6 +1469,12 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 original). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
 mismatches; `ghidra_sync.structs` lays out `struct gamestate` with the same offsets (7168 bytes).
 
+**The encounter instances as struct encinst records (done).** `gs.encounters` is `struct encinst encounters[NENCINST]`
+(318 records of 4 bytes, 1272 bytes as before); gs.h includes enc.h for the struct. `encread` / `encntrs_cb` keep
+reaching the array through `game_state_ptr(GS_ENCOUNTERS)` (a call in the original). Checks: `asmcheck.py` 195 modules
+identical, 9 public-order (the modules that now see enc.h's declarations); the relink IDENTICAL; `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -89,6 +89,8 @@ Save the program in Ghidra afterwards.
 
 * The whole program is reconstructed: resident code, data and all three overlays, with no gaps left.
 * It relinks byte-identical to the originals.
+* The boot loader `AUTO/LOADAGO.PRG` is reconstructed too ([`recon/loader`](recon/loader)): C built with Alcyon C, the
+  Atari kit's compiler, byte-identical to the shipped file.
 * Names were checked against the code more than once, and against the manuals, the cluebook, the PC version's data and
   the game's own texts.
 * Bugs of the original game found along the way are listed in [docs/bugs.md](docs/bugs.md).

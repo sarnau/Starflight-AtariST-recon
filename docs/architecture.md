@@ -53,7 +53,8 @@ sequenceDiagram
     L->>L: print Please re-boot your system, hang
 ```
 
-1. **LOADAGO** (1,645 bytes, a GEMDOS program whose C start-up is byte-identical to that of Omega's `COMMAND.PRG`) prints
+1. **LOADAGO** (1,645 bytes, a GEMDOS program whose C start-up is byte-identical to that of Omega's `COMMAND.PRG`; its
+   source is [recon/loader/loadago.c](../recon/loader/loadago.c)) prints
    `Loading...` and clears `memvalid`, so that a reset cold-boots the machine. It then reads `STARFLT.AGO`. The hunks are
    allocated with a bump pointer that starts right after the loader's own BSS; the loader does not call `Malloc`, so the
    game owns all free RAM. The loader applies the `HUNK_RELOC32` relocations, copies the `HUNK_OVERLAY` table into its own

@@ -129,7 +129,7 @@ fail:
  *   C:12352  msgdraw   sprintf "%r" into a buffer, clear the strip, draw the text centred
  *   C:12450  msg       show a message (dead code)
  *   C:12466  msgfront  setshow(-1), then msgdraw
- *   C:12486  msgwait   msgfront + optional beep + wait for a key with the message mouse tile (txt_msg_wait, dead)
+ *   C:12486  msgwait   msgfront + optional beep + wait for a key with the message mouse tile (dead)
  *   C:124E0  msgask    message with a Y/N answer or a click test (dead)
  *
  * Data (defined here, D:2AAE..2AD2, and D:C384): msgdepth, msggrp, msgy[5], msgx[5], msgclr[5], msgbeepf, msgtile.

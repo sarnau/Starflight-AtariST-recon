@@ -5,12 +5,12 @@
  * (the same seven functions in the same order).
  *
  *   C:156A6  getmous  (mask, &y, &x) -> mouse click of the masked buttons        (calls mouschk)
- *   C:156C6  msclick  (&y, &x) latest click position, true once per click        (ui_mouse_click; mouclik)
- *   C:156DE  mspos    (&y, &x) current mouse position                            (ui_mouse_pos; moupos)
- *   C:156F4  mouchk   unconsumed click pending                                   (ui_mouse_flag; mouflag)
- *   C:15702  kbstat   key waiting                                                (ui_kbd_status; kbd_stat)
- *   C:15710  kbget    read one key                                               (ui_kbd_get; keyget)
- *   C:1571C  joychk   joystick event stub, always 0                              (ui_joy_check; lib_stubc)
+ *   C:156C6  msclick  (&y, &x) latest click position, true once per click        (calls mouclik)
+ *   C:156DE  mspos    (&y, &x) current mouse position                            (calls moupos)
+ *   C:156F4  mouchk   unconsumed click pending                                   (calls mouflag)
+ *   C:15702  kbstat   key waiting                                                (calls kbd_stat)
+ *   C:15710  kbget    read one key                                               (calls keyget)
+ *   C:1571C  joychk   joystick event stub, always 0                              (calls stubc)
  */
 #include "sf.h"
 #include "gfx.h"

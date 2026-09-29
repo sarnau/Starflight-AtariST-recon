@@ -12,11 +12,11 @@
  *   C:1B6C0  Fwrite      gemdos 0x40
  *   C:1B6E4  Fclose      gemdos 0x3e
  *   C:1B6FA  Fdelete     gemdos 0x41
- *   C:1B726  Frename     gemdos 0x56                                 (dos_frename, dead)
+ *   C:1B726  Frename     gemdos 0x56                                 (dead)
  *   C:1B76C  Fseek       gemdos 0x42
- *   C:1B78C  Fseek128    seek to blk*128                             (dos_fseek128, dead)
+ *   C:1B78C  Fseek128    seek to blk*128                             (dead)
  *   C:1B7C8  get_BSS_top first free memory from the loader
- *   C:1B7D4  stackprobe  address of a local                          (mem_stackprobe, dead)
+ *   C:1B7D4  stackprobe  address of a local                          (dead)
  *   C:1B7E2  alloc       bump allocator; 0 when within 2040 bytes of the stack
  */
 #include "sf.h"

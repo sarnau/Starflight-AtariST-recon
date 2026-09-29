@@ -5,7 +5,7 @@
  * zone_has_carpet and generate_life -> gen_descriptions, so these functions are one file.
  *
  *   O2:0C33A  zone_has_carpet       a level of the current latitude record has the carpet niche (bit 0)
- *   O2:0C394  gen_carpet_lifeform   pl_carpet = rand2(8) (lifeword[]) if a level has the carpet, else -1(planet_set_life_zone)
+ *   O2:0C394  gen_carpet_lifeform   pl_carpet = rand2(8) (lifeword[]) if a level has the carpet, else -1
  *   O2:0C3C0  gen_species_parts    all descriptive parts of one species
  *   O2:0C42C  gen_all_species      gen_species_parts for each run of variants (sp_variant_last + 1)
  *   O2:0C47A  gen_shapes_covering  body shape and covering per species group, copied to its variants

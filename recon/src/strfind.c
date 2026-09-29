@@ -4,7 +4,7 @@
  * Original: STARFLT.AGO hunk 0, C:0x1A15A..0x1A1A0.
  *
  *   C:1A15A  strfindchar  index of the first byte of buf[0..len) equal to c1 or c2, or len if none   (dead)
- *   C:1A198  nullproc     empty; sits between this module and the sample player                     (gfx_bltmask_stub, dead)
+ *   C:1A198  nullproc     empty; sits between this module and the sample player                     (dead)
  *
  * Same source as Omega's strfind.c (the name nullproc is Omega's coinage).
  */

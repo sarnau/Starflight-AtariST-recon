@@ -185,7 +185,7 @@ WORD flags, row, col;
  *
  * Original: O01.OVL O1:0xC39A..0xC674.
  *
- *   O1:C39A  land_size_step  globe size step 1..18 from the planet's gravity: (g - 60) / 30 + 1, 0 below 60(land_zoom_from_altitude)
+ *   O1:C39A  land_size_step  globe size step 1..18 from the planet's gravity: (g - 60) / 30 + 1, 0 below 60
  *   O1:C3F2  land_rim        one ellipse of the globe's outline (drawn seven times, offset, for a thick rim)
  *   O1:C43C  land_globe       render the surface at (lat, lon, zoom) as four patches plus a thick rim
  *                             segments; the arguments are clamped; returns 0 if interrupted

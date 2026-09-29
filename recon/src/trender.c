@@ -14,9 +14,8 @@
  *    7  run-length packed: two-word header (Tdim), then rleplot per plane;
  *    5  handed to Trle;
  *   any other type is clipped top, left and right and handed to Tplane.
- * Externals: cliptop D:C372, clipbot D:C374, cliplft D:C376, cliprgt D:C378 (a4 offsets 4374..437a), pixshft=plane_max,
- * scrback=getshow, mouhide=ui_mouse_hide_rect, moudraw=mouse_show, setplan=gfx_setplane, drwmove=gfx_setdraw,
- * rleplot=gfx_rleplot, max=max16.
+ * Externals: cliptop D:C372, clipbot D:C374, cliplft D:C376, cliprgt D:C378 (a4 offsets 4374..437a), pixshft, scrback,
+ * mouhide, moudraw, setplan, drwmove, rleplot, max.
  */
 #include "sf.h"
 #include "gfx.h"

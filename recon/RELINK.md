@@ -1271,6 +1271,17 @@ o1_hyper_view.c and o2_creature_idx.c. The conversation's subjects are `SUBJ_GRE
 same instructions (PUBLIC), globals.c the new declaration of the same bytes; the relink IDENTICAL, `verify.py --all`
 204 modules, 0 mismatches.
 
+**The last Ghidra names and stale names in comments (done).** 35 Ghidra names the header cleanups had missed, because a
+note followed them (`(lib_kbflush, dead)`, `(lib_stricmp, 152 callers)`, `(ui_mouse_click; mouclik)`) or they were glued to
+the description (`...0 below 60(land_zoom_from_altitude)`), are gone; the notes stay (`(dead)`, `(152 callers)`, and in
+msinput.c `(calls mouclik)` like the first line's `(calls mouschk)`). Comments naming renamed things use the current
+names: `hyper_flux_gates`, `miss_off` / `sens_off`, `frame_v`, `copylines` (screen.c, gfxasm.a68), `ovunload`,
+`elev_level` / `level_color`, `rangecmp`, `planet_redraw_blocks_a` / `_b`, `arena_alloc`, `Tblit`; trender.c's list of
+externals and two main.c header lines drop their Ghidra equivalents, gfxasm.a68 its three `(gfx_..., dead)`. A scan of
+every comment for identifiers that exist neither in the code nor as file or module names now finds none of these. Checks:
+all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

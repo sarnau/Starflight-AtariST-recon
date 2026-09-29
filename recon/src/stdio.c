@@ -9,7 +9,7 @@
  *   C:1AFC0  sputc   doprnt callback: *_sbufp++ = c
  *   C:1AFD4  sprintf        sprintf(buf, fmt, ...) -> length
  *   C:1B006  putchar        Cconout, LF becomes CR LF
- *   C:1B036  puts           string to the console, no newline    (lib_puts, dead)
+ *   C:1B036  puts           string to the console, no newline    (dead)
  *   C:1B05A  putc_cb        doprnt callback -> putchar
  */
 #include "sf.h"

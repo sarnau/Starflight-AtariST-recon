@@ -486,8 +486,8 @@ WORD tv_get_view_mode()
  * o2_terr_contour: drawing the terrain view (zoom level 0, VM_NEAR): cell colours, elevation contour lines and block borders.
  *
  * Original: O02.OVL code, O2:0xD5A8..0xDE84 (2268 bytes, no strings).  The terrain window is a byte array with 48 bytes (CACHE_ROW) per
- * row; a cell's elevation byte is turned into a level 0..7 (planet_elev_to_level) and each level has a palette colour
- * (planet_level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels differ.
+ * row; a cell's elevation byte is turned into a level 0..7 (elev_level) and each level has a palette colour
+ * (level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels differ.
  * D:D424 / D:D426 (contour_w / contour_h) hold a quarter of a view cell in device pixels (the segments' thickness).
  *
  *   O2:0D5A8  gfx_draw_contour_segment  fill a thin rectangle on one edge of a cell (dir bit 1 / 0 = far side)
@@ -920,7 +920,7 @@ BYTE f;
  * zoom level).
  *
  *   O2:0E2B4  planet_scroll_window          move the window by dy acres (ACRE_H rows) and dx acres (ACRE_W columns), load the new terrain
- *   O2:0E35C  planet_scroll_to              scroll so that the map cell (y, x) is inside (planet_cmp3 clamps)
+ *   O2:0E35C  planet_scroll_to              scroll so that the map cell (y, x) is inside (rangecmp clamps)
  *   O2:0E3FA  planet_calc_visible_blocks    sizes and counts of the visible strips of the window blocks
  *   O2:0E4E4  planet_draw_column_cells      one column of view cells from the terrain bytes
  *   O2:0E540  planet_redraw_vertical_edge   redraw the strip left / right of the scroll
@@ -1145,7 +1145,7 @@ WORD y0, x0;
  *
  * Original: O02.OVL code, O2:0xEA22..0xF08C (1642 bytes, no strings).  The view is drawn in pieces that follow the window's 48 x 24
  * acres (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per direction, ny / nx);
- * zoom level 2 (VM_FAR, the widest view) uses redraw_blocks_a, VM_NEAR and VM_MID draw every cell, then the objects with redraw_blocks_b.
+ * zoom level 2 (VM_FAR, the widest view) uses planet_redraw_blocks_a, VM_NEAR and VM_MID draw every cell, then the objects with planet_redraw_blocks_b.
  *
  *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)
  *   O2:0EB5C  planet_redraw_blocks_a     up to 3 x 3 pieces (VM_FAR)

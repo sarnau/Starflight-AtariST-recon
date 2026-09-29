@@ -89,7 +89,7 @@ WORD py, px, slot, seed;
 /*
  * plndraw: drawing the planet overview map (48 x 24 cells of 1 x 1 virtual unit) and the site cursor helpers.
  * Starflight specific.  Virtual coordinates: the map occupies rows AT(4).. and columns AT_MID(10).. of the game's
- * virtual screen space (fillrec / gfx_frame_v scale them).
+ * virtual screen space (fillrec / frame_v scale them).
  *
  * Original: STARFLT.AGO hunk 0, C:0x1078A..0x10B02 (888 bytes).
  *

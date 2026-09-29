@@ -116,7 +116,7 @@ WORD n;
  * Original: O01.OVL (unit O1), 0x2E7E..0x324C.  Strings inline in the code (no +Q).
  * gs = D:A1CC, the ship's game-state record (see o1_ship.c).  The component bytes are addressed as gs[n] here: the
  * efficiency of component c is gs[ship_component_eff_offset(c)]; gs[4], gs[6], gs[0xA], gs[0xC] are the "class" bytes of
- * engine, shield, missile, laser.  The bytes D:BC2C..BC31 (engine_off, shield_off, missile_off, laser_off, comm_off, sensor_off) mark a component as switched off.
+ * engine, shield, missile, laser.  The bytes D:BC2C..BC31 (engine_off, shield_off, miss_off, laser_off, comm_off, sens_off) mark a component as switched off.
  *
  *   O1:2E7E  ship_print_component_status  name; armor class / points or class; efficiency; "Current Functionality: ..."
  *   O1:312C  ship_print_crew_status       name is injured / not injured / dead, vitality, durability

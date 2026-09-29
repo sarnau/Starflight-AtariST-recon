@@ -7,8 +7,8 @@
  *   C:1A904  memmove_src2dest  overlap-safe copy, 56 callers
  *   C:1A956  memset            (p;n;c)
  *   C:1A982  memchr            (s;n;c) -> index or n
- *   C:1A9B2  findshort         (p;n;val) word search                              (lib_findshort, dead)
- *   C:1A9E2  strrchr_offset    backwards search                                   (lib_strrchr_offset, dead)
+ *   C:1A9B2  findshort         (p;n;val) word search                              (dead)
+ *   C:1A9E2  strrchr_offset    backwards search                                   (dead)
  */
 #include "sf.h"
 #include "sys.h"

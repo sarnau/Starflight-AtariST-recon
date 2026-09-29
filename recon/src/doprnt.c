@@ -11,7 +11,7 @@
  *
  *   C:1B820  fmtchr    1-based index of ch in s, or 0
  *   C:1B854  putnum    value.w in a base, recursing per digit
- *   C:1B8E8  putlnum   the same for an unsigned long                   (lib_putlnum; uses .uldiv / .ulrem)
+ *   C:1B8E8  putlnum   the same for an unsigned long                   (uses .uldiv / .ulrem)
  *   C:1B97E  doprnt    the formatter
  */
 #include "sf.h"

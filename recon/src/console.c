@@ -6,12 +6,12 @@
  * ahead into `_ungotc` (D:9DD0).  kbhit/kbflush/kbskip call each other with bsr.b.
  *
  *   C:1B152  conin      getchar with push-back                          (dead)
- *   C:1B182  conwait    drain console input                             (lib_kbflush, dead)
- *   C:1B19A  conwtim    wait/skip n console characters                  (lib_kbskip, dead)
+ *   C:1B182  conwait    drain console input                             (dead)
+ *   C:1B19A  conwtim    wait/skip n console characters                  (dead)
  *   C:1B1D2  kbhit      non-blocking Crawio(0xff) peek; 0 = char waiting
  *   C:1B230  conout     Crawio(c)
- *   C:1B24A  conflush   empty                                           (lib_stub_1b24a, dead)
- *   C:1B252  conrs      read a line into s                              (lib_gets, dead)
+ *   C:1B24A  conflush   empty                                           (dead)
+ *   C:1B252  conrs      read a line into s                              (dead)
  *   C:1B29E  tick       busy loop of 10000 iterations
  */
 #include "sf.h"

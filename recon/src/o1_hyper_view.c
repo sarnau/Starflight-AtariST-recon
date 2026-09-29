@@ -315,7 +315,7 @@ WORD dir;
 /*
  * o1_hyper_d: the hyperspace local view: background stars, nebulae and stars (Starflight overlay O1).
  *
- * Original: O01.OVL O1:0xAF3A..0xB210 (function boundary of hyper_draw_flux_gates follows).
+ * Original: O01.OVL O1:0xAF3A..0xB210 (function boundary of hyper_flux_gates follows).
  *
  *   O1:AF3A  hyper_cell_stars    seeded random background star dots (0..2) for one view cell
  *   O1:AFF8  hyper_nebulae       nebula discs in the visible range

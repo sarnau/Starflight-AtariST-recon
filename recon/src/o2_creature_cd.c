@@ -8,8 +8,8 @@
  *
  *   O2:0ADA6  pick_weapon_organ  weapon word by niche and roll (thorns, poison sac, acid sac | mandible teeth beak claws quills
  *                                pincer tusk horn stinger); sets its count sp_weaponn
- *   O2:0AFD0  pick_head_part   the head part word by niche and roll (leaves ..., snout, eye, tail ...)(creature_pick_plant_organ)
- *   O2:0B21A  pick_part_count  how many of a part (0..12) for a body shape and a roll; 32767 "many"(creature_pick_symmetry)
+ *   O2:0AFD0  pick_head_part   the head part word by niche and roll (leaves ..., snout, eye, tail ...)
+ *   O2:0B21A  pick_part_count  how many of a part (0..12) for a body shape and a roll; 32767 "many"
  *   O2:0B50A  gen_head_count   sp_headn, how many of the head part
  *   O2:0B5AA  roll_flyer         *flag = -1 when the roll (gravity, atmospheric density) says the species can fly
  * Initialised data: grav_mod[6] D:8444 and dens_mod[5] D:8450 between gen_head_count and roll_flyer.

@@ -6,11 +6,11 @@
  * the directory part together with '/' and '\\'; haspath() treats a leading '.' as a path of its own.
  *
  *   C:1AD0E  getdir       directory part of path              (dead)
- *   C:1AD52  getname      base name without extension         (file_getname, dead)
- *   C:1AD82  getext       extension                           (file_getext, dead)
+ *   C:1AD52  getname      base name without extension         (dead)
+ *   C:1AD82  getext       extension                           (dead)
  *   C:1ADBE  getfilename  base name
- *   C:1ADDC  makepath     dir + separator + name + "." + ext  (file_makepath, dead; the "." lives after the function)
- *   C:1AE2E  forcedir     put dir in front of a bare name     (file_forcedir, dead)
+ *   C:1ADDC  makepath     dir + separator + name + "." + ext  (dead; the "." lives after the function)
+ *   C:1AE2E  forcedir     put dir in front of a bare name     (dead)
  *   C:1AE82  basename     pointer after the last : / or \
  *   C:1AED6  haspath      does the name carry a path
  */

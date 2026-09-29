@@ -308,7 +308,7 @@ VOID scrflip()
  *
  *   C:19828  scrcopy   hide mouse; copy 32000 bytes (800 x 40) between scrdraw and scralt; restore; redraw
  *
- * The copy is the assembly routine at C:0x1A368 (gfx_copy_lines, Omega's memmove_src2dest); its last argument
+ * The copy is the assembly routine at C:0x1A368 (copylines, Omega's memmove_src2dest); its last argument
  * is the line count 800 (40 bytes per line).
  */
 

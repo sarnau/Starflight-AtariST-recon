@@ -69,7 +69,7 @@ BYTE game_black_egg_sequence()
 	for (n = 6; --n >= 1;) {
 		bonk();
 		tw_printf("%d", n);
-		t = timrd() + 0x48;
+		t = timrd() + 72;
 		while (timrd() < t)
 			;
 		tw_clear();

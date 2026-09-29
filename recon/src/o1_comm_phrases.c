@@ -97,9 +97,9 @@ BYTE **ppool;
 	rec = (struct commrec *) *ppool;
 	*ppool += 0x56;
 	memset(rec, 0x56, 0);
-	memmove_src2dest(p, &hdr, 0x10);
+	memmove_src2dest(p, &hdr, sizeof(hdr));
 	memmove_src2dest(&hdr, rec, 0xd);
-	p += 0x10;
+	p += sizeof(hdr);
 	if (hdr.hastr) {
 		memmove_src2dest(p, buf, 0xe0);
 		j = 0;

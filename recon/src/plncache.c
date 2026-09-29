@@ -187,7 +187,7 @@ WORD y, x, *oy, *ox;
 BYTE curidle()
 {
 	if (curtime < timrd()) {
-		curtime = timrd() + 0x24;
+		curtime = timrd() + 36;
 		return -1;
 	}
 	return 0;

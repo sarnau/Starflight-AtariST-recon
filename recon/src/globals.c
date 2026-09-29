@@ -335,13 +335,13 @@ WORD tvr;		/* D:A154 */
 WORD tvc;		/* D:A156 */
 WORD crc;		/* D:A158 */
 WORD crr;		/* D:A15A */
-WORD curacre;		/* D:A15C */
+WORD cur_box;		/* D:A15C */
 struct acreobj *curobj;		/* D:A15E */
 struct species *cursp;		/* D:A162 */
-WORD nbacre0;		/* D:A166 */
-WORD nbacre1;		/* D:A168 */
-WORD nbacre2;		/* D:A16A */
-WORD nbacre3;		/* D:A16C */
+WORD nbbox0;		/* D:A166 */
+WORD nbbox1;		/* D:A168 */
+WORD nbbox2;		/* D:A16A */
+WORD nbbox3;		/* D:A16C */
 WORD nbtodo1;		/* D:A16E */
 WORD nbtodo2;		/* D:A170 */
 WORD nbtodo3;		/* D:A172 */

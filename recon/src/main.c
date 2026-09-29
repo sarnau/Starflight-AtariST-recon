@@ -389,7 +389,7 @@ WORD slot;
 	gs_mode = GM_STARPORT_NEW;
 	gs_sub = SP_CONCOURSE;
 	gs_walk_y = 6;
-	gs_walk_x = 0xc2;
+	gs_walk_x = -62;
 	gs_engine = 1;
 	eng_hp = 100;
 	gs_hull_cond = 100;

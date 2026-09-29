@@ -49,7 +49,7 @@ struct species *sp;
 	sp->sp_variant_first = nspecies;
 	first = sp;
 	z = creature_zone_ptr(sp->sp_zone);
-	for (k = 1; k <= z->zl_abundance && nspecies < 0x4f; k++) {
+	for (k = 1; k <= z->zl_abundance && nspecies < NSPECIES; k++) {
 		if (k > 1) {
 			nspecies++;
 			sp = creature_species_ptr(nspecies);
@@ -66,7 +66,7 @@ BYTE cnt, n;
 {
 	BYTE k;
 
-	for (k = 1; k <= cnt && nspecies < 0x4f; k++) {
+	for (k = 1; k <= cnt && nspecies < NSPECIES; k++) {
 		if (eco_count_slots(flag, n)) {
 			if (k > 1) {
 				nspecies++;
@@ -105,7 +105,7 @@ BYTE n;
 	sp = creature_species_ptr(nspecies);
 	creature_species_clear_range(sp);
 	creature_species_clear_links(sp);
-	for (k = 1; k <= eco_consumer_groups && nspecies < 0x4f; k++) {
+	for (k = 1; k <= eco_consumer_groups && nspecies < NSPECIES; k++) {
 		if (eco_count_slots(-1, n)) {
 			if (k > 1)
 				nspecies++;
@@ -118,13 +118,13 @@ BYTE n;
 		} else
 			break;
 	}
-	if (nspecies && eco_producer_groups && nspecies < 0x4f) {
+	if (nspecies && eco_producer_groups && nspecies < NSPECIES) {
 		nspecies++;
 		sp = creature_species_ptr(nspecies);
 		creature_species_clear_range(sp);
 		creature_species_clear_links(sp);
 	}
-	for (k = 1; k <= eco_producer_groups && nspecies < 0x4f; k++) {
+	for (k = 1; k <= eco_producer_groups && nspecies < NSPECIES; k++) {
 		if (eco_count_slots(0, n)) {
 			if (k > 1)
 				nspecies++;

@@ -397,7 +397,7 @@ WORD comm_distress_call()
 			else {
 				tw_printf("Initiating Cryogenic Stasis\n");
 				comm_distress_fee();
-				ticwait(0x19);
+				ticwait(25);
 				if (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)
 					enc_end();
 				tw_printf("Retrieval complete, crew revived.\n");

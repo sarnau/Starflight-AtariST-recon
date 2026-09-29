@@ -59,8 +59,8 @@ BYTE docked;
 	} else {
 		wy = (UBYTE) gs_walk_y;
 		wx = (UBYTE) gs_walk_x;
-		if (wy > 0x7f)
-			wy -= 0x100;
+		if (wy > 127)
+			wy -= 256;
 		if (wx > 127)
 			wx -= 256;
 	}

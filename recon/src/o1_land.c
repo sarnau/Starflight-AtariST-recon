@@ -477,9 +477,9 @@ WORD *ys, *xs;
 			q++;
 			py++;
 			px++;
-			gy += 0x127;
+			gy += 295;
 		}
-		gx += 0x127;
+		gx += 295;		/* 11 points from -1475 to 1475 */
 		ys += 12;
 		xs += 12;
 		src += 11;

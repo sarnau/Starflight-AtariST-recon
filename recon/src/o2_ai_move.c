@@ -7,7 +7,7 @@
  * overlay) gives the step vector towards a cell.
  *
  *   O2:0965C  creature_pick_step        adjust the step (*pdc, *pdr) so it ends on land, with random detours
- *   O2:097F2  creature_move_to          move the current creature's object inside its acre; redraw old and new cell
+ *   O2:097F2  creature_move_to          move the current creature's object inside its box; redraw old and new cell
  *   O2:0986C  creature_step             one step towards (dir != 0) or away from (dir == 0) the TV or the shot target
  *   O2:09966  creature_approach_step    towards the TV (twice while flying, until adjacent); clears the attack flag
  *   O2:099D4  creature_flee_step        away from the TV or the shot cell (twice while flying); the moved flag is set and cleared again
@@ -75,12 +75,12 @@ WORD *pa, *pb;
 VOID creature_move_to(y, x)
 WORD y, x;
 {
-	WORD acre;
+	WORD box;
 	BYTE unused[12];
 
-	if (!(BYTE) creature_box_from_xy(y, x, &acre))
+	if (!(BYTE) creature_box_from_xy(y, x, &box))
 		return;
-	if (acre != curacre)
+	if (box != cur_box)
 		return;
 	curobj->ao_x = x % 48;
 	curobj->ao_y = y % 96;

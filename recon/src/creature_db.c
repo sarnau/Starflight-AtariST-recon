@@ -294,7 +294,7 @@ WORD y, x;
 WORD *pbox;
 {
 	*pbox = y / 96 * 24 + x / 48;
-	if (*pbox < 0 || *pbox > NBOXES)
+	if (*pbox < 0 || *pbox > NBOXES)	/* lets NBOXES through: one past the last box (bugs.md) */
 		return 0;
 	return -1;
 }

@@ -1203,6 +1203,20 @@ concourse walker's tile is `PORT_ASTRONAUT` + heading, `+ PORT_ASTRONAUT_STEP` (
 `polygon_test` walks `struct polypt` instead of bytes (`*(WORD *) (p + 2)` is `p->pp_y_intercept`). Checks: all 204
 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**Decimal coordinates and ticks, NSPECIES, boxes and sizes (done).** Coordinates that were hex are decimal: `land_grid`'s
+step `295` (11 points from -1475 to 1475), the walker's start `gs_walk_x = -62` (main.c), and the sign extension of
+`wy` (`> 127`, `-= 256`) like `wx`'s. `nspecies < NSPECIES` (five times, o2_eco_species.c). Tick counts are decimal:
+`timrd() + 72` (the Black Egg countdown, the repair and heal timers), `ticwait(25)` (distress call), `timrd() + 36`
+(plncache.c). The creature AI's box variables hold object-database box numbers, not acres: `curacre` is `cur_box`,
+`nbacre0..3` are `nbbox0..3`, the locals `acre` are `box`, and the comments of o2_creature_ai.c, o2_ai_move.c and
+o2_pln_view.c say boxes. (`curbox` was tried first: asmcheck passed, but the name is plncache.c's function, and the
+relink defined `_curbox_A15C` as a dummy and grew by 12 bytes.) `cur_box <= NBOXES` and `creature_box_from_xy`'s
+`> NBOXES` admit box 288, one past the last; unreachable, documented in docs/bugs.md. `cm_expand` sizes its buffer with
+`sizeof(buf)` and limits with `(WORD) sizeof(buf) - 2` (a plain `sizeof` made the test unsigned, `bcc` for `bge`);
+`comm_load_phrases` reads and skips `sizeof(hdr)`. Checks: all 204 modules' assembly identical to the committed state
+(with `--as _curacre=_cur_box`, `_nbacre0..3=_nbbox0..3`), the relink IDENTICAL, `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

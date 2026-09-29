@@ -199,13 +199,13 @@ extern WORD nspecies;
 /* uninitialised (globals.c) */
 extern WORD crr;
 extern WORD crc;
-extern WORD curacre;		/* D:A15C */
+extern WORD cur_box;		/* D:A15C */
 extern struct acreobj *curobj;		/* D:A15E */
 extern struct species *cursp;		/* D:A162 */
 extern BYTE *desctext;		/* D:BEAA */
-extern WORD nbacre1;
-extern WORD nbacre2;
-extern WORD nbacre3;
+extern WORD nbbox1;
+extern WORD nbbox2;
+extern WORD nbbox3;
 extern WORD nbtodo1;
 extern WORD nbtodo2;
 extern WORD nbtodo3;
@@ -220,6 +220,6 @@ extern BYTE *box_bitmap;		/* D:92DE */
 extern WORD *box_index;			/* D:92E2 */
 extern UBYTE *box_records;		/* D:92E6 */
 extern UBYTE *box_end;			/* D:92EA */
-extern WORD nbacre0;
+extern WORD nbbox0;
 
 #endif

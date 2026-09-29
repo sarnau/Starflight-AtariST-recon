@@ -251,7 +251,7 @@ VOID ship_repair_screen()
 
 	if (timrd() < repair_next)
 		return;
-	repair_next = timrd() + 0x48;
+	repair_next = timrd() + 72;
 	scrcopy();
 	setshow(0);
 	bridge_set_panel_kind(PANEL_ENGINEER);
@@ -450,7 +450,7 @@ VOID ship_heal_screen()
 
 	if (timrd() < heal_next)
 		return;
-	heal_next = timrd() + 0x48;
+	heal_next = timrd() + 72;
 	scrcopy();
 	setshow(0);
 	Tdraw(AT(2), AT_MID(0), TG_SCREEN, SHIP_WINDOW);

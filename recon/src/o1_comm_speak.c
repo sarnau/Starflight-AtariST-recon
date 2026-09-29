@@ -37,7 +37,7 @@ BYTE *text;
 	WORD len, idx, w, t, sum;
 
 	garble = (comm_alien_has_syllables && comm_alien_speaking && (enc_get_race() != RACE_SPEMIN || !cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB))) ? 1 : 0;
-	memset(buf, 420, 0);
+	memset(buf, sizeof(buf), 0);
 	out = buf;
 	p = text;
 	while (*p == ' ' && *p)
@@ -111,7 +111,7 @@ BYTE *text;
 				}
 			}
 		}
-		if (out - buf + len < 0x1a2) {
+		if (out - buf + len < (WORD) sizeof(buf) - 2) {	/* room for the line end cm_s574d */
 			memmove_src2dest(start, out, len);
 			out += len;
 		}

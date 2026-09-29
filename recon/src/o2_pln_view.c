@@ -2,12 +2,12 @@
  * o2_pln_view.c - the acres around the terrain vehicle, and the blinking markers of items and hidden deposits.
  *
  * Original: O02.OVL (hunk 5) code offsets 0xA2EC..0xA688 (924 bytes, 2 functions).  No strings.
- * The view window is 37 rows x 25 columns around the TV (tvr, tvc).  Its four corners lie in up to four acres.
+ * The view window is 37 rows x 25 columns around the TV (tvr, tvc).  Its four corners lie in up to four object-database boxes.
  *
- *   O2:0A2EC  planet_calc_neighbour_acres  ENTRY: acre numbers of the corners D:A166 / A168 / A16A / A16C, their valid
- *                                          flags D:A16E / A170 / A172 (1 or -1) and the current acre D:A15C
+ *   O2:0A2EC  planet_calc_neighbour_acres  ENTRY: box numbers of the corners D:A166 / A168 / A16A / A16C, their valid
+ *                                          flags D:A16E / A170 / A172 (1 or -1) and the current box D:A15C
  *   O2:0A3BC  tv_flash_item_markers     every 40 calls to the check_abort test: draw the markers of the type 2 (items) and
- *                                          type 1 kind 6 objects of those acres (two alternating icons)
+ *                                          type 1 kind 6 objects of those boxes (two alternating icons)
  */
 #include "sf.h"
 #include "creature.h"
@@ -37,14 +37,14 @@ VOID planet_calc_neighbour_acres()
 		c0 += 1152;
 	else if (c1 >= 1152)
 		c1 -= 1152;
-	if ((BYTE) creature_box_from_xy(r0, c0, &nbacre0)) {
-		if ((BYTE) creature_box_from_xy(r0, c1, &nbacre1))
+	if ((BYTE) creature_box_from_xy(r0, c0, &nbbox0)) {
+		if ((BYTE) creature_box_from_xy(r0, c1, &nbbox1))
 			nbtodo1 = 1;
-		if ((BYTE) creature_box_from_xy(r1, c0, &nbacre2))
+		if ((BYTE) creature_box_from_xy(r1, c0, &nbbox2))
 			nbtodo2 = 1;
-		if ((BYTE) creature_box_from_xy(r1, c1, &nbacre3))
+		if ((BYTE) creature_box_from_xy(r1, c1, &nbbox3))
 			nbtodo3 = 1;
-		curacre = nbacre0;
+		cur_box = nbbox0;
 	}
 }
 

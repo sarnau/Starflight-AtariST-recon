@@ -25,7 +25,7 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 	struct pt p[3];
 	WORD a, b, c, tmp, n1, n2, y;
 	struct pt *pa, *pb, *pc;
-	WORD t3, t4, t1, t2, t6, t5;
+	WORD dy_ab, dx_ba, dy_bc, dx_cb, dx_ca, dy_ac;
 	WORD left[155], right[155];
 	register WORD ya, yb, yc;
 
@@ -69,29 +69,29 @@ WORD y0, x0, y1, x1, y2, x2, colour;
 	}
 	if (p[a].y != p[b].y) {
 		if (p[b].x < p[a].x && p[c].x < p[a].x) {
-			t1 = p[c].y;
-			t1 -= p[b].y;
-			t2 = p[b].x;
-			t2 -= p[c].x;
-			t3 = p[b].y;
-			t3 -= p[a].y;
-			t4 = p[a].x;
-			t4 -= p[b].x;
-			if (t3 * t2 < t1 * t4) {
+			dy_bc = p[c].y;
+			dy_bc -= p[b].y;
+			dx_cb = p[b].x;
+			dx_cb -= p[c].x;
+			dy_ab = p[b].y;
+			dy_ab -= p[a].y;
+			dx_ba = p[a].x;
+			dx_ba -= p[b].x;
+			if (dy_ab * dx_cb < dy_bc * dx_ba) {
 				tmp = b;
 				b = c;
 				c = tmp;
 			}
 		} else if (p[b].x > p[a].x && p[c].x > p[a].x) {
-			t1 = p[c].y;
-			t1 -= p[b].y;
-			t2 = p[b].x;
-			t2 -= p[c].x;
-			t5 = p[c].y;
-			t5 -= p[a].y;
-			t6 = p[a].x;
-			t6 -= p[c].x;
-			if (t5 * t2 < t1 * t6) {
+			dy_bc = p[c].y;
+			dy_bc -= p[b].y;
+			dx_cb = p[b].x;
+			dx_cb -= p[c].x;
+			dy_ac = p[c].y;
+			dy_ac -= p[a].y;
+			dx_ca = p[a].x;
+			dx_ca -= p[c].x;
+			if (dy_ac * dx_cb < dy_bc * dx_ca) {
 				tmp = b;
 				b = c;
 				c = tmp;

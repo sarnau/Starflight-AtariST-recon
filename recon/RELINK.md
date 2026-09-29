@@ -1282,6 +1282,17 @@ every comment for identifiers that exist neither in the code nor as file or modu
 all 204 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules,
 0 mismatches.
 
+**Anonymous parameters (done).** Parameters named `a`, `b`, `c`, `d` where the code gives them a role are named after it:
+`crew_replace_officer` / `crew_announce_replacement` (post, from), `eco_roll_herbivores` / `_carnivores` /
+`_carpet_producers` (env, life), `creature_mem_move` (first, end), `land_store_site` (lat, lon), `comm_talk_pct_calc`
+(numer, denom), `planet_copy_acre` / `_row` (from, to), `land_rim` (sy, sx), `planet_add_object` (box, not acre; vol,
+value), `tv_update_cursor_box` (oldy, oldx, newy, newx), `launch_countdown` (y, x). `creature_specimen_mass`'s `flagA` /
+`flagB` are `reduce` (/ 8) and `keep_dead` (no / 10 for a dead one); its only caller passes 0, 0. filltri's `t1`..`t6` are
+the edge differences `dy_bc`, `dx_cb`, `dy_ab`, `dx_ba`, `dy_ac`, `dx_ca` (declared in the same order). The specimen
+mass comment said "gravity of the star system" for what is the distance from Arth. Generic helpers (`min`,
+`combat_cmp_sign`, `eco_all_zero`) keep `a`, `b`. Checks: all 204 modules' assembly identical to the committed state,
+the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

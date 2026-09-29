@@ -814,11 +814,11 @@ VOID comm_cmd_distress()
 		comm_distress_call();
 }
 
-VOID land_store_site(a, b)
-WORD a, b;
+VOID land_store_site(lat, lon)
+WORD lat, lon;
 {
-	game_state_set_word(GS_SITE_LAT, a);
-	game_state_set_word(GS_SITE_LON, b);
+	game_state_set_word(GS_SITE_LAT, lat);
+	game_state_set_word(GS_SITE_LON, lon);
 }
 
 VOID bridge_cmd_select_site()

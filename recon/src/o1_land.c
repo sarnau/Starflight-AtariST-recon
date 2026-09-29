@@ -199,11 +199,11 @@ WORD grav;
 	return CLAMP((grav - 60) / 30 + 1, 1, 18);
 }
 
-VOID land_rim(y, x, c, d, div)
+VOID land_rim(y, x, sy, sx, div)
 WORD y, x;
-UWORD c, d, div;
+UWORD sy, sx, div;
 {
-	gfx_draw_ellipse_v(y, x, land_row9[8] * c / div, land_tab9[0][8] * d / div, land_space_color());
+	gfx_draw_ellipse_v(y, x, land_row9[8] * sy / div, land_tab9[0][8] * sx / div, land_space_color());
 }
 
 WORD land_globe(lat, lon, zoom)

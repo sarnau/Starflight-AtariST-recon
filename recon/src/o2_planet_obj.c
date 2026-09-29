@@ -113,28 +113,28 @@ WORD acre, y, x, type, kind, qty;
 	Error("DelP : %d %d %d %d %d ", y, x, type, kind, qty);
 }
 
-VOID planet_add_object(acre, y, x, type, kind, a, b)
-WORD acre, y, x, type, kind, a, b;
+VOID planet_add_object(box, y, x, type, kind, vol, value)
+WORD box, y, x, type, kind, vol, value;
 {
 	struct acreobj *p;
 
-	p = creature_record_alloc(acre, 0);
+	p = creature_record_alloc(box, 0);
 	if (type == OBJ_NONE)
-		Error("AddP %d %d %d", kind, a, b);
+		Error("AddP %d %d %d", kind, vol, value);
 	p->ao_type = type;
 	p->ao_kind = kind;
 	p->ao_x = x % 48;
 	p->ao_y = y % 96;
 	if (type == OBJ_SPECIMEN) {
-		p->ao_amount = a / 2;
+		p->ao_amount = vol / 2;
 		p->ao_amount <<= 8;
-		p->ao_amount += min(255, b / 10);
+		p->ao_amount += min(255, value / 10);
 	} else
-		p->ao_amount = a;
+		p->ao_amount = vol;
 	if (type == OBJ_ARTIFACT) {
 		if (kind <= ART_BLACK_BOX || kind == ART_TV_DEBRIS) {
 			artifact_table_rewind();
-			artifact_table_add(gal_y, gal_x, planet_orbit, acre, p->ao_y, p->ao_x, type, kind + AR_DROPPED);
+			artifact_table_add(gal_y, gal_x, planet_orbit, box, p->ao_y, p->ao_x, type, kind + AR_DROPPED);
 			if (kind == ART_BLACK_EGG && tv_crew_in_vehicle())
 				artifact_black_egg_arm(y, x);
 		}

@@ -802,17 +802,17 @@ WORD vy, vx;
  *   O2:0E1FE  planet_load_horizontal window moved horizontally (a new column of blocks)
  *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: D:9147 = show "Scanning new terrain ..."
  */
-VOID planet_copy_acre(a, b)
-WORD a, b;
+VOID planet_copy_acre(from, to)
+WORD from, to;
 {
 	WORD i;
 	BYTE *src;
 	BYTE *dst;
 
-	if (a < 0 || a >= CACHE_BLOCK_SLOTS || b < 0 || b >= CACHE_BLOCK_SLOTS)
-		Error("Invalid MoveAcre %d %d", a, b);
-	src = acrecache + ((a & 2 ? CACHE_LOWER : 0) + (a & 1 ? ACRE_W : 0));
-	dst = acrecache + ((b & 2 ? CACHE_LOWER : 0) + (b & 1 ? ACRE_W : 0));
+	if (from < 0 || from >= CACHE_BLOCK_SLOTS || to < 0 || to >= CACHE_BLOCK_SLOTS)
+		Error("Invalid MoveAcre %d %d", from, to);
+	src = acrecache + ((from & 2 ? CACHE_LOWER : 0) + (from & 1 ? ACRE_W : 0));
+	dst = acrecache + ((to & 2 ? CACHE_LOWER : 0) + (to & 1 ? ACRE_W : 0));
 	for (i = ACRE_H; --i >= 0;) {
 		memmove_src2dest(src, dst, ACRE_W);
 		dst += CACHE_ROW;
@@ -820,16 +820,16 @@ WORD a, b;
 	}
 }
 
-VOID planet_copy_acre_row(a, b)
-WORD a, b;
+VOID planet_copy_acre_row(from, to)
+WORD from, to;
 {
 	BYTE *src;
 	BYTE *dst;
 
-	if (a < 0 || a >= CACHE_BLOCK_SLOTS || b < 0 || b >= CACHE_BLOCK_SLOTS)
-		Error("Invalid Move2Acre %d %d", a, b);
-	dst = acrecache + (b & 2 ? CACHE_LOWER : 0);
-	src = acrecache + (a & 2 ? CACHE_LOWER : 0);
+	if (from < 0 || from >= CACHE_BLOCK_SLOTS || to < 0 || to >= CACHE_BLOCK_SLOTS)
+		Error("Invalid Move2Acre %d %d", from, to);
+	dst = acrecache + (to & 2 ? CACHE_LOWER : 0);
+	src = acrecache + (from & 2 ? CACHE_LOWER : 0);
 	memmove_src2dest(src, dst, CACHE_LOWER);
 }
 
@@ -1525,26 +1525,26 @@ WORD y, x;
 	fillrec(c - t, d - 1, c - 1, d, (CLR_XOR | CLR_BLUE));
 }
 
-VOID tv_update_cursor_box(a, b, c, d)
-WORD a, b;
-WORD c, d;
+VOID tv_update_cursor_box(oldy, oldx, newy, newx)
+WORD oldy, oldx;
+WORD newy, newx;
 {
 	WORD vy;
 	WORD vx;
 
-	vy = c;
-	vx = d;
+	vy = newy;
+	vx = newx;
 	if (!planet_pixel_to_view_cell(&vy, &vx)) {
 		vy = -1;
 		vx = -1;
 	}
-	if (vy != box_y || vx != box_x || c == -2) {
-		if (a != -1) {
+	if (vy != box_y || vx != box_x || newy == -2) {
+		if (oldy != -1) {
 			box_y = box_x = -1;
-			if (planet_pixel_to_view_cell(&a, &b))
-				gfx_draw_cursor_box(a, b);
+			if (planet_pixel_to_view_cell(&oldy, &oldx))
+				gfx_draw_cursor_box(oldy, oldx);
 		}
-		if (c != -2 && (vy != -1 || vx != -1)) {
+		if (newy != -2 && (vy != -1 || vx != -1)) {
 			box_y = vy;
 			box_x = vx;
 			gfx_draw_cursor_box(box_y, box_x);

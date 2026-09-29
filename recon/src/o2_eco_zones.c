@@ -76,36 +76,36 @@ BYTE n;
 	}
 }
 
-BYTE eco_roll_herbivores(a, b)
-struct zenv *a;
-struct zlife *b;
+BYTE eco_roll_herbivores(env, life)
+struct zenv *env;
+struct zlife *life;
 {
-	if (a->ze_cap > rand2(100)) {
-		b->zl_has_herbivores = -1;
+	if (env->ze_cap > rand2(100)) {
+		life->zl_has_herbivores = -1;
 		return -1;
 	}
-	b->zl_has_herbivores = 0;
+	life->zl_has_herbivores = 0;
 	return 0;
 }
 
-VOID eco_roll_carnivores(a, b)
-struct zenv *a;
-struct zlife *b;
+VOID eco_roll_carnivores(env, life)
+struct zenv *env;
+struct zlife *life;
 {
-	if (a->ze_cap > rand2(100))
-		b->zl_has_carnivores = -1;
+	if (env->ze_cap > rand2(100))
+		life->zl_has_carnivores = -1;
 	else
-		b->zl_has_carnivores = 0;
+		life->zl_has_carnivores = 0;
 }
 
-VOID eco_roll_carpet_producers(a, b)
-struct zenv *a;
-struct zlife *b;
+VOID eco_roll_carpet_producers(env, life)
+struct zenv *env;
+struct zlife *life;
 {
 	WORD p;
 	BYTE fb, fa;
 
-	p = a->ze_cap;
+	p = env->ze_cap;
 	if (p < 15)
 		fa = -1;
 	else if (p < 50) {
@@ -123,8 +123,8 @@ struct zlife *b;
 		fa = -1;
 		fb = -1;
 	}
-	b->zl_has_carpet = fa;
-	b->zl_has_producers = fb;
+	life->zl_has_carpet = fa;
+	life->zl_has_producers = fb;
 }
 
 VOID eco_roll_flags_all(n)

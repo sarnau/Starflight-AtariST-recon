@@ -414,20 +414,20 @@ BYTE *pstation;
 	return found;
 }
 
-VOID crew_announce_replacement(a, b)
-BYTE a, b;
+VOID crew_announce_replacement(post, from)
+BYTE post, from;
 {
 	tw_reset_line_count();
 	tw_printf("%s has been replaced by %s.\n",
-	    game_state_ptr(POST_CREW_AT(a) + CREW_NAME),
-	    game_state_ptr(POST_CREW_AT(b) + CREW_NAME));
+	    game_state_ptr(POST_CREW_AT(post) + CREW_NAME),
+	    game_state_ptr(POST_CREW_AT(from) + CREW_NAME));
 }
 
-VOID crew_replace_officer(a, b)
-BYTE a, b;
+VOID crew_replace_officer(post, from)
+BYTE post, from;
 {
-	crew_announce_replacement(a, b);
-	game_state_set_word(a + GS_POSTS, POST_CREW_AT(b));
+	crew_announce_replacement(post, from);
+	game_state_set_word(post + GS_POSTS, POST_CREW_AT(from));
 	if (gs_sub == BM_LANDED)
 		crew_draw_vitality_panel();
 }

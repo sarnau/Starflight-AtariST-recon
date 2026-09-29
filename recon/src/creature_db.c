@@ -140,8 +140,8 @@ WORD cur;
 	return res;
 }
 
-VOID creature_mem_move(a, b, big)
-WORD a, b;
+VOID creature_mem_move(first, end, big)
+WORD first, end;
 BYTE big;
 {
 	WORD unit;
@@ -150,7 +150,7 @@ BYTE big;
 		unit = 2;
 	else
 		unit = 1;
-	lmove(box_records + (LONG) a * 6, box_records + (LONG) a * 6 + (LONG) unit * 6, (LONG) ((UWORD) (b - a) * 6));
+	lmove(box_records + (LONG) first * 6, box_records + (LONG) first * 6 + (LONG) unit * 6, (LONG) ((UWORD) (end - first) * 6));
 }
 
 VOID creature_index_shift(box, up, sign)

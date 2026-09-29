@@ -29,11 +29,11 @@ WORD topic;
 	scrcopy();
 }
 
-VOID comm_talk_pct_calc(a, b)
-UWORD a, b;
+VOID comm_talk_pct_calc(numer, denom)
+UWORD numer, denom;
 {
 	comm_select_alien_side();
-	comm_talk_pct = comm_alien->cr_str * a / b;
+	comm_talk_pct = comm_alien->cr_str * numer / denom;
 }
 
 VOID cm_greet()

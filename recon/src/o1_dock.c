@@ -310,26 +310,26 @@ WORD i, cx, cy, speed;
 		streakinit(i);
 }
 
-VOID launch_countdown(a, b)
-WORD a, b;
+VOID launch_countdown(y, x)
+WORD y, x;
 {
 	WORD i;
 
 	scrcopy();
 	setshow(0);
 	for (i = 4; i >= 0; i--) {
-		Tdraw(a, b, TG_LAUNCH, i + LAUNCH_DIGIT);
+		Tdraw(y, x, TG_LAUNCH, i + LAUNCH_DIGIT);
 		scrflip();
 		sndfrq(0, 0x218, 0x7f);
 		ticwait(4);
 		snd_mute_all();
-		Tdraw(a, b, TG_LAUNCH, i + LAUNCH_DIGIT_S);
+		Tdraw(y, x, TG_LAUNCH, i + LAUNCH_DIGIT_S);
 		scrflip();
 		ticwait(3);
-		Tdraw(a, b, TG_LAUNCH, LAUNCH_DOT);
+		Tdraw(y, x, TG_LAUNCH, LAUNCH_DOT);
 		scrflip();
 		ticwait(2);
-		fillrec(a - 2, b - 2, a + 4, b + 2, CLR_BLACK);
+		fillrec(y - 2, x - 2, y + 4, x + 2, CLR_BLACK);
 		scrflip();
 		ticwait(5);
 	}

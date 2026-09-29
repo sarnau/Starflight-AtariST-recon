@@ -24,6 +24,19 @@ struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:
 	BYTE st_planet[NORBITS];	/* +04 planet number of each orbit */
 };
 
+struct galplanet {		/* 12 bytes: a planet's record in GALAXY.DAT (hyper_planets); planet_generate starts the
+				   struct planet from it (the same first 12 bytes) */
+	UBYTE gp_kind;		/* +00 pl_kind */
+	UBYTE gp_class;		/* +01 pl_class */
+	WORD gp_mass;		/* +02 pl_mass */
+	WORD gp_seed;		/* +04 pl_seed */
+	WORD gp_mapseed;	/* +06 pl_mapseed */
+	UBYTE gp_bio;		/* +08 pl_bio */
+	UBYTE gp_min;		/* +09 pl_min */
+	UBYTE gp_ruins;		/* +0A pl_ruins */
+	UBYTE gp_specchance;	/* +0B pl_specchance */
+};
+
 struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the current one */
 	UBYTE pl_kind;		/* +00 mass kind: 0 small, 1 medium, 2 large, 3 huge, 4 gas giant; 5 the Crystal Planet, 6 Earth (templates);
 				   index of the mass range tables kind_mass_min / kind_mass_max */

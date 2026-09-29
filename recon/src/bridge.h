@@ -176,7 +176,8 @@ extern UBYTE elevmap[];			/* D:BEB2 planet elevation map 48x24 */
 extern WORD bridge_unused_word;		/* D:BEB0 */
 extern struct star starrec;	/* D:A17E the current star (curstar points here) */
 extern struct planet planrec;	/* D:A18A the current planet (curplanet points here) */
-extern UBYTE curstar_rec[], curplanet_rec[];	/* D:A1C0 D:A1B4 */
+extern struct star curstar_rec;	/* D:A1C0 the current star's record, kept with the saved game */
+extern struct galplanet curplanet_rec;	/* D:A1B4 the current planet's GALAXY.DAT record */
 extern struct star *curstar;		/* D:A1A8 */
 extern struct planet *curplanet;	/* D:A1AC */
 extern WORD cur_planet_num, cur_planet_orbit;	/* D:A1B0 D:A1B2 */

@@ -1714,10 +1714,10 @@ WORD item, y, x;
 
 VOID planet_setup_current()
 {
-	memmove_src2dest(curstar_rec, &starrec, sizeof(struct star));
+	memmove_src2dest(&curstar_rec, &starrec, sizeof(struct star));
 	curstar = &starrec;
 	curplanet = &planrec;
-	planet_generate(cur_planet_orbit, cur_planet_num, curplanet_rec);
+	planet_generate(cur_planet_orbit, cur_planet_num, &curplanet_rec);
 }
 
 /*

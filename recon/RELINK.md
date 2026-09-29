@@ -1510,6 +1510,13 @@ while declaring it `BYTE` would add one at the call; a comment says so.
 Checks: `asmcheck.py` 199 identical, 2 public-order, 3 with only the data written differently (`dc.w` for `dc.b` pairs,
 a `ds 0` alignment at an address already even); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The current star's and planet's saved records as structs (done).** `curstar_rec` (D:A1C0) is a `struct star`;
+`curplanet_rec` (D:A1B4) is a new `struct galplanet` (planet.h): the 12-byte planet record of GALAXY.DAT
+(`hyper_planets`), the first 12 bytes of `struct planet` (`gp_kind` .. `gp_specchance`). `planet_generate` takes a
+`struct galplanet *`, `GALPLANET_SIZE` is `(WORD) sizeof(struct galplanet)` (the iterator keeps stepping a byte pointer),
+and the copies of `sys_locate_current_star` / `planet_setup_current` use `sizeof` instead of 12.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

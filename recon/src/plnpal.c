@@ -5,7 +5,7 @@
  * Original: STARFLT.AGO hunk 0, C:0xF544..0xF740 (508 bytes).
  *
  *   C:0F544  planet_generate     create the planet record of an orbit slot: type >= 0x12 copies a fixed
- *                                12-byte template (src), other types are made from the star position, slot and the random sequence
+ *                                12-byte GALAXY.DAT record (src), other types are made from the star position, slot and the random sequence
  *   C:0F648  elev_color          terrain colour of an elevation byte: palette[(e - ELEV_BASE) / ELEV_STEP clamped 0..7]
  *   C:0F67E  elev_level          the level 0..7 alone
  *   C:0F6BE  level_color         palette[level]
@@ -22,20 +22,20 @@
 
 VOID planet_generate(slot, type, src)
 WORD slot, type;
-struct planet *src;
+struct galplanet *src;
 {
 	curplanet->pl_type = type;
 	curplanet->pl_orbit = slot;
 	if (curplanet->pl_type >= PLANET_TEMPLATE) {
-		memmove_src2dest(src, curplanet, 12);
+		memmove_src2dest(src, curplanet, sizeof(struct galplanet));
 		rand2seed(curplanet->pl_seed);
 		if (sys_get_flare_date() - gs.game_time <= 0)
 			curplanet->pl_bio = 0;
 	} else {
 		curplanet->pl_seed = (curstar->st_y << 7) + curstar->st_y + (slot << 4);
 		rand2seed(curplanet->pl_seed);
-		curplanet->pl_kind = src->pl_kind;
-		curplanet->pl_class = src->pl_class;
+		curplanet->pl_kind = src->gp_kind;
+		curplanet->pl_class = src->gp_class;
 		curplanet->pl_mass = pg_kind_mass(curplanet->pl_kind);
 		curplanet->pl_bio = 0;
 		curplanet->pl_ruins = 0;

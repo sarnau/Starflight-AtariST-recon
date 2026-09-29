@@ -328,7 +328,7 @@ WORD planet_get_map_seed()
  *
  *   C:0795C  sys_locate_current_star  walks the star list (overlay 1 iterator: 04456 start, 04482 valid, 0454e next) until the
  *            record matches the galaxy coordinates (D:A730/A731), then the planet list of the star until the orbit (D:AD25)
- *            matches; copies the two 12-byte records to D:A1B4 (the planet) and D:A1C0 (the star)
+ *            matches; copies the two records to curplanet_rec (D:A1B4) and curstar_rec (D:A1C0)
  */
 
 VOID sys_locate_current_star()
@@ -349,8 +349,8 @@ VOID sys_locate_current_star()
 	for (; hyper_star_iter_valid(&star, &planet, &cur_planet_num, &cur_planet_orbit) && star->st_y == y && star->st_x == x && cur_planet_orbit != orb;
 	    hyper_star_next_planet(&star, &planet, &cur_planet_num, &cur_planet_orbit))
 		;
-	memmove_src2dest(planet, curplanet_rec, 12);
-	memmove_src2dest(star, curstar_rec, 12);
+	memmove_src2dest(planet, &curplanet_rec, sizeof(struct galplanet));
+	memmove_src2dest(star, &curstar_rec, sizeof(struct star));
 }
 
 /*

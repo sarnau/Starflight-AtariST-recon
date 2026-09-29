@@ -28,7 +28,7 @@ struct flux {
 #define NNEBULAE	70		/* nebula records (hy_neb) */
 #define NFLUX		64		/* flux gate records (hy_flux) */
 #define NGALPLANETS	66		/* the planet records of GALAXY.DAT (hyper_planets), numbered from 1 */
-#define GALPLANET_SIZE	12		/* bytes of one: the first 12 of struct planet */
+#define GALPLANET_SIZE	((WORD) sizeof(struct galplanet))	/* bytes of one (the code steps a byte pointer) */
 
 extern struct star *hy_stars;	/* D:D35C star records, sorted by y */
 extern struct nebula *hy_neb;	/* D:D360 nebula records, sorted by y */

@@ -356,8 +356,8 @@ struct star *curstar;		/* D:A1A8 */
 struct planet *curplanet;		/* D:A1AC */
 WORD cur_planet_num;		/* D:A1B0 */
 WORD cur_planet_orbit;		/* D:A1B2 */
-UBYTE curplanet_rec[12];		/* D:A1B4 */
-UBYTE curstar_rec[12];		/* D:A1C0 */
+struct galplanet curplanet_rec;		/* D:A1B4 the current planet's GALAXY.DAT record */
+struct star curstar_rec;		/* D:A1C0 the current star's record, kept with the saved game */
 struct gamestate gs;		/* D:A1CC the saved game (gs.h) */
 struct enctype enctypes[51];		/* D:BDCC */
 struct encinst *encinst;		/* D:BE98 */

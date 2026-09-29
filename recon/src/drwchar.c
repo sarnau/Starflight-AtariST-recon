@@ -36,13 +36,13 @@ BYTE gray;
 	if (hid = scrshow)
 		mouhide(y, x, y + (ismono ? 16 : 8), x + (iscolor ? 8 : 16));
 	c &= 0x7f;
-	if (c < 32) {
+	if (c < ' ') {
 		if (fontext)
-			c += 96;
+			c += FONT_GLYPHS;
 		else
 			c = 0;
 	} else
-		c -= 32;
+		c -= ' ';
 	fp = &fontdat[(LONG) c << 4];
 	if (ismono) {
 		dp = scrdraw;

@@ -20,6 +20,10 @@
 #include "sys.h"
 #include "txt.h"
 
+#define NSTRINGS	32		/* the strings of an originator's record */
+#define STRINGS_MAX	224		/* the bytes read for them (the most they take) */
+#define PH_FILE_BYTES	offsetof(struct phrase, ph_alt)	/* the bytes of a list entry in the file: its fields up to ph_alt */
+
 /* data moved here from the data-only modules of the relink */
 /* D:54BC 4 bytes - name of the loaded text file */
 BYTE *comm_text = 0;
@@ -84,8 +88,8 @@ BYTE **ppool;
 	len = 0;
 	for (; i < n; i++) {
 		rid = *q++;
-		memmove_src2dest(q, &len, 4);
-		q += 4;
+		memmove_src2dest(q, &len, sizeof(len));
+		q += sizeof(len);
 		if (rid == id)
 			break;
 	}
@@ -101,10 +105,10 @@ BYTE **ppool;
 	memmove_src2dest(&hdr, rec, sizeof(hdr.name));
 	p += sizeof(hdr);
 	if (hdr.hastr) {
-		memmove_src2dest(p, buf, 224);	/* the 32 strings' area */
+		memmove_src2dest(p, buf, STRINGS_MAX);
 		j = 0;
 		s = buf;
-		for (; j < 32; j++)
+		for (; j < NSTRINGS; j++)
 			s += strlen(s) + 1;
 		sz = s - buf;
 		if (sz & 1)
@@ -121,8 +125,8 @@ BYTE **ppool;
 			lst = (struct phrase *) *ppool;
 			*ppool += sizeof(struct phrase);
 			memset(lst, sizeof(struct phrase), 0);
-			memmove_src2dest(p, lst, 6);
-			p += 6;
+			memmove_src2dest(p, lst, PH_FILE_BYTES);
+			p += PH_FILE_BYTES;
 			if (!k)
 				rec->cr_first = lst;
 			if (prev)

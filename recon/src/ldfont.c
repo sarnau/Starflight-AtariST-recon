@@ -16,9 +16,9 @@
 BYTE rdfont(fhandle)
 WORD fhandle;
 {
-	if (Fread(fhandle, fontdat, 1536) != 1536)
+	if (Fread(fhandle, fontdat, FONT_GLYPHS * GLYPH_BYTES) != FONT_GLYPHS * GLYPH_BYTES)
 		return (0);
-	if (Fread(fhandle, &fontdat[1536], 512) == 512)
+	if (Fread(fhandle, &fontdat[FONT_GLYPHS * GLYPH_BYTES], FONT_EXT_GLYPHS * GLYPH_BYTES) == FONT_EXT_GLYPHS * GLYPH_BYTES)
 		fontext = (BYTE) -1;
 	return ((BYTE) -1);
 }

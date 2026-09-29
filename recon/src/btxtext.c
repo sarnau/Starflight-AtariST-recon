@@ -38,12 +38,12 @@ BYTE *buf;
 		Error("invalid text id (%d,%d/%d)", group, id, hdr.th_count);
 		return;
 	}
-	p += (UWORD) (12 + (id << 2));
-	memmove_src2dest(p, &start, 4);
+	p += (UWORD) (sizeof(hdr) + (id << 2));
+	memmove_src2dest(p, &start, sizeof(start));
 	if (id == hdr.th_count - 1)
 		len = hdr.th_reserved - start;
 	else {
-		memmove_src2dest(p + 4, &next, 4);
+		memmove_src2dest(p + sizeof(start), &next, sizeof(next));
 		len = next - start;
 	}
 	memmove_src2dest((BYTE *) group_get_ptr(group) + start, buf, len);

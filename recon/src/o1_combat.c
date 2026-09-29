@@ -250,7 +250,7 @@ VOID combat_shot_extend_target()
 VOID combat_delete_projectile()
 {
 	shot_count[shots[cur_shot].sh_owner]--;
-	memset(&shots[cur_shot], 20, 0);
+	memset(&shots[cur_shot], sizeof(struct shot), 0);
 	shot_done[cur_shot] = 0;
 	if (nshot == cur_shot)
 		nshot--;

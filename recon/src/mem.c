@@ -197,7 +197,7 @@ WORD fd;
 	WORD n;
 	BYTE buf[512];
 
-	while ((n = Fread(fd, buf, 512)) > 0) {
+	while ((n = Fread(fd, buf, sizeof(buf))) > 0) {
 		if (n & 1) {
 			buf[n] = 0;
 			n++;

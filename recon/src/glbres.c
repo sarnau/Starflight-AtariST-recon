@@ -21,6 +21,8 @@ typedef struct {
 	WORD gh_flags;
 	WORD gh_count;
 } GLBHDR;
+#define GLB_MAGIC	0x474c4252L	/* gh_magic: "GLBR" */
+#define GLB_CHUNK	16		/* the part sizes read at a time */
 
 BYTE glb_read_cb(fd)
 WORD fd;
@@ -29,11 +31,11 @@ WORD fd;
 	LONG off;
 	WORD i;
 	WORD idx;
-	UWORD tbl[16];
+	UWORD tbl[GLB_CHUNK];
 
-	if (Fread(fd, &hdr, 12) != 12)
+	if (Fread(fd, &hdr, sizeof(hdr)) != sizeof(hdr))
 		return (0);
-	if (hdr.gh_magic != 0x474c4252L) {
+	if (hdr.gh_magic != GLB_MAGIC) {
 		Error("Invalid Parts File");
 		return (0);
 	}
@@ -42,10 +44,10 @@ WORD fd;
 		return (0);
 	}
 	off = 0;
-	idx = 16;
+	idx = GLB_CHUNK;
 	for (i = 0; i <= glbpart; i++) {
-		if (idx >= 16) {
-			if (Fread(fd, tbl, 32) != 32)
+		if (idx >= GLB_CHUNK) {
+			if (Fread(fd, tbl, sizeof(tbl)) != sizeof(tbl))
 				return (0);
 			idx = 0;
 		}
@@ -53,7 +55,7 @@ WORD fd;
 			off += tbl[idx++];
 	}
 	glbsize = tbl[idx];
-	off += (UWORD) (12 + (hdr.gh_count << 1));
+	off += (UWORD) (sizeof(hdr) + (hdr.gh_count << 1));
 	if (Fseek(fd, off, 0) < 0)
 		return (0);
 	return (Fread(fd, glbdest, glbsize) == glbsize);
@@ -85,12 +87,12 @@ WORD *sizep;
 	LONG off;
 	WORD i;
 	WORD idx;
-	UWORD tbl[16];
+	UWORD tbl[GLB_CHUNK];
 
 	p = group_get_ptr(group);
 	memmove_src2dest(p, &hdr, sizeof(hdr));
-	p += 12;
-	if (hdr.gh_magic != 0x474c4252L) {
+	p += sizeof(hdr);
+	if (hdr.gh_magic != GLB_MAGIC) {
 		Error("Invalid Parts File");
 		return (0);
 	}
@@ -99,17 +101,17 @@ WORD *sizep;
 		return (0);
 	}
 	off = 0;
-	idx = 16;
+	idx = GLB_CHUNK;
 	for (i = 0; i <= part; i++) {
-		if (idx >= 16) {
-			memmove_src2dest(p, tbl, 32);
-			p += 32;
+		if (idx >= GLB_CHUNK) {
+			memmove_src2dest(p, tbl, sizeof(tbl));
+			p += sizeof(tbl);
 			idx = 0;
 		}
 		if (i < part)
 			off += tbl[idx++];
 	}
-	off += (UWORD) (12 + (hdr.gh_count << 1));
+	off += (UWORD) (sizeof(hdr) + (hdr.gh_count << 1));
 	*sizep = tbl[idx];
 	p = (BYTE *) group_get_ptr(group) + off;
 	return (p);

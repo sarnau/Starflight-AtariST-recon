@@ -1532,6 +1532,15 @@ The built-in forms `msarrow` / `mshand` stay `WORD [258]` data. Checks: `asmchec
 and tmouse.c differ only by the merged symbols (`_tmmask` = `_tmform+4`, `_tmplane` = `_tmform+260`, one 516-byte
 `global`); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Literal sizes from sizeof and named counts (done).** `combat_shot` clears a shot with `sizeof(struct shot)` (was 20);
+glbres.c reads the header and the part-size chunks with `sizeof(hdr)` / `sizeof(tbl)` (were 12 / 32), the chunk count
+is `GLB_CHUNK` and the magic `GLB_MAGIC`; `btx_text` uses `sizeof(hdr)` and `sizeof(start)` / `sizeof(next)`;
+`grpappf` reads `sizeof(buf)`; `comm_load_phrases` reads `sizeof(len)`, `STRINGS_MAX` (224) bytes of `NSTRINGS` (32)
+strings and `PH_FILE_BYTES` (`offsetof(struct phrase, ph_alt)`, 6) per list entry. The font (gfx.h): `GLYPH_BYTES` 16,
+`FONT_GLYPHS` 96 from ' ', `FONT_EXT_GLYPHS` 32 for the codes 0..31; `rdfont` reads by them (were 1536 / 512), `drwchar`
+maps a character with ' ' and `FONT_GLYPHS` (were 32 / 96), and `fontdat` is sized from them (console.c now includes
+gfx.h). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

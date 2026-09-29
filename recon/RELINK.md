@@ -1463,6 +1463,12 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 written as `GS_TRANS + TR_TYPE`, the scroll test `gs.ntrans >= 9` is `>= NTRANS`.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The planet log as struct plog records (done).** `gs.eval` is `struct plog eval[NPLOG]` (gs.h, the struct in planet.h),
+`NPLOG` 10 the entries of the log; the loops of the Operations report (`o0_opseval.c`) and the planet log
+(`o1_planet_log.c`) bound by it. The code keeps reaching the log through `game_state_ptr(GS_EVAL)` (a call in the
+original). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
+mismatches; `ghidra_sync.structs` lays out `struct gamestate` with the same offsets (7168 bytes).
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

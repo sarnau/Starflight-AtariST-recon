@@ -180,7 +180,7 @@ struct gamestate {
 	UBYTE oblit_orbit[3];	/* +0xB72 its orbit */
 	BYTE sunstable;		/* +0xB75 the Crystal Planet destroyed, the sun stable: the game is won; Operations pays 500,000
 				   MU once and clears it */
-	BYTE eval[280];		/* +0xB76 10 planet evaluation records (struct plog, planet.h) */
+	struct plog eval[NPLOG];	/* +0xB76 the planet log: the planet evaluation records (planet.h) */
 	BYTE evaldone[102];	/* +0xC8E bit array: planets already evaluated */
 	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (0x7FFF: not yet); stops the flares and the
 				   Endurium price rises */

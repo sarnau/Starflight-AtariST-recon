@@ -275,7 +275,7 @@ struct boxobj {		/* 12 bytes: an object of an object-database box (mineral depos
 #define AOF_HIT		0x20		/* it was hit */
 #define AOF_AWARE	0x40		/* it has noticed the vehicle */
 
-struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of them, GS+0xB76 = GS_EVAL) */
+struct plog {			/* 28 bytes: one planet evaluation / planet log entry (NPLOG of them: gs.eval, GS_EVAL) */
 	WORD pg_flags;		/* +00 the hazards, PGF_*; 0: suitable */
 	WORD pg_score;		/* +02 colonisation rating (<= 8: suitable, more: optimal) */
 	BYTE pg_name[16];	/* +04 name given by the player (12 characters) */
@@ -287,6 +287,8 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (10 of the
 	BYTE pg_align_pad;
 	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */
 };
+
+#define NPLOG		10		/* planet log entries in gs.eval */
 
 /* pg_flags: the hazards planet_rate_colonization finds, in the words of the Operations report (o0_opseval.c) */
 #define PGF_HEAT	0x01		/* "extreme heat": the coldest zone is searing or furnace */

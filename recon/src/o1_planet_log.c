@@ -2,8 +2,8 @@
  * o1_planet_log.c - the planet log (recommendations for colonization).
  *
  * Original: O01.OVL (unit O1), 0x1504..0x1A2A.  Strings in the data hunk (+Q).
- * The log lives in the game state (10 entries of 28 bytes, game_state_ptr(GS_EVAL)); a bitmap at 0xc8e marks the planets of the
- * galaxy that were logged (indexed by the planet's global index, see planet_global_index).
+ * The log lives in the game state (gs.eval: NPLOG struct plog of 28 bytes, game_state_ptr(GS_EVAL)); the bitmap gs.evaldone
+ * marks the planets of the galaxy that were logged (indexed by the planet's global index, see planet_global_index).
  *
  *   O1:1504  planet_global_index        index of the current planet in the galaxy's planet iteration (-1 if it is in the log)
  *   O1:160E  planet_is_logged           true if the current planet is in the log or marked in the bitmap
@@ -36,7 +36,7 @@ WORD y, x, c;
 
 	i = 0;
 	log = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; log->pg_sx > 0 && i < 10; log++) {
+	for (; log->pg_sx > 0 && i < NPLOG; log++) {
 		i++;
 		if (log->pg_sx == gs.gal_x && log->pg_sy == gs.gal_y && log->pg_orbit == gs.planet_orbit)
 			return -1;
@@ -59,7 +59,7 @@ BYTE planet_is_logged()
 
 	i = 0;
 	log = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; log->pg_sx > 0 && i < 10; log++) {
+	for (; log->pg_sx > 0 && i < NPLOG; log++) {
 		i++;
 		if (log->pg_sx == gs.gal_x && log->pg_sy == gs.gal_y && log->pg_orbit == gs.planet_orbit)
 			return -1;
@@ -78,7 +78,7 @@ struct plog **pp;
 	*pp = (struct plog *) game_state_ptr(GS_EVAL);
 	for (; (*pp)->pg_sx > 0; (*pp)++)
 		i++;
-	if (i >= 10)
+	if (i >= NPLOG)
 		return 0;
 	return -1;
 }

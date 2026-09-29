@@ -53,7 +53,7 @@ VOID ops_evaluations_report()
 	credits0 = game_state_get_long(GS_CREDITS);
 	pages = 0;
 	rec = (struct plog *) game_state_ptr(GS_EVAL);
-	for (; pages < 10 && rec->pg_sx > 0; rec++) {
+	for (; pages < NPLOG && rec->pg_sx > 0; rec++) {
 		if (pages == 0)
 			ops_evaluations_header();
 		else {

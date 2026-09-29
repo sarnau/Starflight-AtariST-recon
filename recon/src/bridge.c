@@ -2352,7 +2352,7 @@ struct menurec menu_crew_items[] = {
 };
 
 /* D:1B1A 2 bytes */
-struct menu menu_crew = { 6, 0, menu_crew_items };
+struct menu menu_crew = { NITEMS(menu_crew_items), 0, menu_crew_items };
 
 /* D:1B20 141 bytes */
 struct menurec menu_captain_items[] = {
@@ -2366,7 +2366,7 @@ struct menurec menu_captain_items[] = {
 };
 
 /* D:1BAE 2 bytes */
-struct menu menu_captain = { 7, 0, menu_captain_items };
+struct menu menu_captain = { NITEMS(menu_captain_items), 0, menu_captain_items };
 
 /* D:1BB4 79 bytes */
 struct menurec menu_science_items[] = {
@@ -2377,7 +2377,7 @@ struct menurec menu_science_items[] = {
 };
 
 /* D:1C04 2 bytes */
-struct menu menu_science = { 4, 0, menu_science_items };
+struct menu menu_science = { NITEMS(menu_science_items), 0, menu_science_items };
 
 /* D:1C0A 186 bytes */
 struct menurec menu_navigator_items[] = {
@@ -2387,12 +2387,12 @@ struct menurec menu_navigator_items[] = {
 	{ "Lower Shield", 'l', 0, -1, bridge_cmd_lower_shield },
 	{ "Arm Weapon", 'a', 0, 0, bridge_cmd_arm_weapon },
 	{ "Disarm Weapon", 'd', 0, -1, bridge_cmd_disarm_weapon },
-	{ "Fire Weapon", 32, 0, 0, bridge_cmd_fire_weapon },
+	{ "Fire Weapon", ' ', 0, 0, bridge_cmd_fire_weapon },
 	{ "Bridge", 'b', 0, 0, bridge_cmd_bridge }
 };
 
 /* D:1CC4 2 bytes */
-struct menu menu_navigator = { 8, 0, menu_navigator_items };
+struct menu menu_navigator = { NITEMS(menu_navigator_items), 0, menu_navigator_items };
 
 /* D:1CCA 89 bytes */
 struct menurec menu_engineer_items[] = {
@@ -2404,7 +2404,7 @@ struct menurec menu_engineer_items[] = {
 };
 
 /* D:1D24 2 bytes */
-struct menu menu_engineer = { 5, 0, menu_engineer_items };
+struct menu menu_engineer = { NITEMS(menu_engineer_items), 0, menu_engineer_items };
 
 /* D:1D2A 77 bytes */
 struct menurec menu_comm_items[] = {
@@ -2415,7 +2415,7 @@ struct menurec menu_comm_items[] = {
 };
 
 /* D:1D78 menu_comm: the communications menu */
-struct menu menu_comm = { 4, 0, menu_comm_items };
+struct menu menu_comm = { NITEMS(menu_comm_items), 0, menu_comm_items };
 
 /* D:1D7E 85 bytes */
 struct menurec menu_talk_items[] = {
@@ -2426,7 +2426,7 @@ struct menurec menu_talk_items[] = {
 };
 
 /* D:1DD4 2 bytes */
-struct menu menu_talk = { 4, 0, menu_talk_items };
+struct menu menu_talk = { NITEMS(menu_talk_items), 0, menu_talk_items };
 
 /* D:1DDA 88 bytes */
 struct menurec menu_doctor_items[] = {
@@ -2438,7 +2438,7 @@ struct menurec menu_doctor_items[] = {
 };
 
 /* D:1E32 2 bytes */
-struct menu menu_doctor = { 5, 0, menu_doctor_items };
+struct menu menu_doctor = { NITEMS(menu_doctor_items), 0, menu_doctor_items };
 
 /* D:1E38 62 bytes */
 struct menurec menu_landing_items[] = {
@@ -2448,7 +2448,7 @@ struct menurec menu_landing_items[] = {
 };
 
 /* D:1E76 2 bytes */
-struct menu menu_landing = { 3, 0, menu_landing_items };
+struct menu menu_landing = { NITEMS(menu_landing_items), 0, menu_landing_items };
 
 /* D:1E7C 120 bytes */
 struct menurec menu_topics_items[] = {
@@ -2460,7 +2460,7 @@ struct menurec menu_topics_items[] = {
 };
 
 /* D:1EF4 2 bytes */
-struct menu menu_topics = { 5, 0, menu_topics_items };
+struct menu menu_topics = { NITEMS(menu_topics_items), 0, menu_topics_items };
 
 /* D:1EFA 64 bytes */
 struct menurec menu_posture_items[] = {
@@ -2470,7 +2470,7 @@ struct menurec menu_posture_items[] = {
 };
 
 /* D:1F3A 2 bytes */
-struct menu menu_posture = { 3, 0, menu_posture_items };
+struct menu menu_posture = { NITEMS(menu_posture_items), 0, menu_posture_items };
 
 /* D:1F40 53 bytes */
 struct menurec menu_yesno_items[] = {
@@ -2480,7 +2480,7 @@ struct menurec menu_yesno_items[] = {
 };
 
 /* D:1F76 2 bytes */
-struct menu menu_yesno = { 3, 0, menu_yesno_items };
+struct menu menu_yesno = { NITEMS(menu_yesno_items), 0, menu_yesno_items };
 
 /* D:1F7C 4 bytes */
 WORD (*comm_handler)() = 0;
@@ -2563,55 +2563,55 @@ WORD id;
 	switch (id) {
 	case MENU_CAPTAIN:
 		menu = &menu_captain;
-		bridge_menu_item_pair(menu, 0, 1, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
+		bridge_menu_item_pair(menu, MI_LAUNCH, MI_LAND, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
 		if (gs_sub != BM_LANDED && gs_sub != BM_ORBIT && gs_sub != BM_DOCKED)
-			bridge_menu_item_enable(menu, 1, 0);
-		bridge_menu_item_enable(menu, 2, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
-		bridge_menu_item_enable(menu, 4, gs_sub == BM_LANDED || gs_sub == BM_ORBIT);
+			bridge_menu_item_enable(menu, MI_LAND, 0);
+		bridge_menu_item_enable(menu, MI_DISEMBARK, gs_sub == BM_LANDED || gs_sub == BM_DOCKED);
+		bridge_menu_item_enable(menu, MI_LOG_PLANET, gs_sub == BM_LANDED || gs_sub == BM_ORBIT);
 		break;
 	case MENU_SCIENCE:
 		menu = &menu_science;
-		bridge_menu_item_enable(menu, 0, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
-		bridge_menu_item_enable(menu, 1, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
-		bridge_menu_item_enable(menu, 2, panel_kind != PANEL_STATUS);
+		bridge_menu_item_enable(menu, MI_SENSORS, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
+		bridge_menu_item_enable(menu, MI_ANALYSIS, (gs_sub == BM_ORBIT || gs_sub == BM_ENCOUNTER || gs_sub == BM_LANDED) && !sens_off);
+		bridge_menu_item_enable(menu, MI_STATUS, panel_kind != PANEL_STATUS);
 		break;
 	case MENU_NAVIGATOR:
 		menu = &menu_navigator;
-		bridge_menu_item_enable(menu, 0, gs_sub == BM_HOME_ORBIT || gs_sub == BM_ORBIT);
-		bridge_menu_item_enable(menu, 1, gs_sub != BM_LANDED);
+		bridge_menu_item_enable(menu, MI_LEAVE_ORBIT, gs_sub == BM_HOME_ORBIT || gs_sub == BM_ORBIT);
+		bridge_menu_item_enable(menu, MI_STARMAP, gs_sub != BM_LANDED);
 		if (in_nebula || !cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
-			bridge_menu_item_pair(menu, 2, 3, -1);
-			bridge_menu_item_enable(menu, 2, 0);
+			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, -1);
+			bridge_menu_item_enable(menu, MI_RAISE_SHIELD, 0);
 		} else {
-			bridge_menu_item_pair(menu, 2, 3, -1);
-			bridge_menu_item_enable(menu, 2, -1);
-			bridge_menu_item_pair(menu, 2, 3, !shields_up);
+			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, -1);
+			bridge_menu_item_enable(menu, MI_RAISE_SHIELD, -1);
+			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, !shields_up);
 			if (!shields_up)
-				bridge_menu_item_enable(menu, 2, gs_shield_cond && gs_shield);
+				bridge_menu_item_enable(menu, MI_RAISE_SHIELD, gs_shield_cond && gs_shield);
 		}
-		bridge_menu_item_pair(menu, 4, 5, !weapons_armed);
+		bridge_menu_item_pair(menu, MI_ARM, MI_DISARM, !weapons_armed);
 		if (!weapons_armed)
-			bridge_menu_item_enable(menu, 4, (laser_class && !laser_off) || (gs_missile && !miss_off));
-		bridge_menu_item_enable(menu, 6, (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && weapons_armed);
+			bridge_menu_item_enable(menu, MI_ARM, (laser_class && !laser_off) || (gs_missile && !miss_off));
+		bridge_menu_item_enable(menu, MI_FIRE, (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM) && weapons_armed);
 		break;
 	case MENU_COMM:
 		menu = &menu_comm;
-		bridge_menu_item_pair(menu, 0, 1, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)));
+		bridge_menu_item_pair(menu, MI_HAIL, MI_RESPOND, !((comm_alien_lines || comm_unanswered_calls) && (gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM)));
 		if (comm_alien_lines || comm_unanswered_calls)
-			bridge_menu_item_enable(menu, 1, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
+			bridge_menu_item_enable(menu, MI_RESPOND, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
 		else
-			bridge_menu_item_enable(menu, 0, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
+			bridge_menu_item_enable(menu, MI_HAIL, gs_sub == BM_ENCOUNTER || gs_sub == BM_COMM);
 		break;
 	case MENU_TALK:
 		menu = &menu_talk;
 		break;
 	case MENU_DOCTOR:
 		menu = &menu_doctor;
-		bridge_menu_item_enable(menu, 3, ship_any_crew_injured());
+		bridge_menu_item_enable(menu, MI_TREAT, ship_any_crew_injured());
 		break;
 	case MENU_ENGINEER:
 		menu = &menu_engineer;
-		bridge_menu_item_enable(menu, 3, ship_any_component_damaged());
+		bridge_menu_item_enable(menu, MI_REPAIR, ship_any_component_damaged());
 		break;
 	case MENU_LANDING:
 		menu = &menu_landing;
@@ -2628,7 +2628,7 @@ WORD id;
 	case MENU_CREW:
 	default:
 		menu = &menu_crew;
-		bridge_menu_item_enable(menu, 4, !comm_off);
+		bridge_menu_item_enable(menu, MI_CREW_COMM, !comm_off);
 		break;
 	}
 	if (redraw_items)

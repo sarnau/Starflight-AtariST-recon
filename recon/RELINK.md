@@ -1411,6 +1411,14 @@ class / condition pairs start at `GS_ENGINE`: the repair cost loops `GS_ENGINE .
 32000-byte chunks, the phrase file's 224-byte string area, `lib_isqrt_long`'s start 64000 above 128000. Checks: all 204
 modules' assembly identical to the committed state, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+**The Bridge menus' items (done).** bridge.h names the item positions `bridge_set_menu` enables: `MI_CREW_COMM`, the
+Captain's `MI_LAUNCH` / `MI_LAND` / `MI_DISEMBARK` / `MI_CARGO` / `MI_LOG_PLANET`, the Science Officer's `MI_SENSORS` /
+`MI_ANALYSIS` / `MI_STATUS`, the Navigator's `MI_LEAVE_ORBIT` / `MI_STARMAP` / `MI_RAISE_SHIELD` / `MI_LOWER_SHIELD` /
+`MI_ARM` / `MI_DISARM` / `MI_FIRE`, `MI_REPAIR`, `MI_TREAT`, `MI_HAIL` / `MI_RESPOND` (about 20 calls). The twelve
+`struct menu` counts are `NITEMS(menu_..._items)` (`sizeof` folds in the initialiser), and Fire Weapon's key is `' '` (was
+32). o2_tv.c tests `mode != TV_OPTIONS` (was -3). Checks: all 204 modules' assembly identical to the committed state, the
+relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

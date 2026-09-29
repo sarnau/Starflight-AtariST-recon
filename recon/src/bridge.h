@@ -142,6 +142,30 @@ extern BYTE cur_menu;			/* D:931A current command menu id (MENU_*) */
 #define CMD_YES		0		/* MENU_YESNO */
 #define CMD_NO		1
 #define CMD_ANSWER_TERMINATE 2
+
+#define NITEMS(a)	(sizeof(a) / sizeof(a[0]))	/* the number of entries of an array */
+
+/* item positions in the station menus (menu_*_items[], bridge.c), as bridge_set_menu enables them */
+#define MI_CREW_COMM	4		/* the crew menu: Communications */
+#define MI_LAUNCH	0		/* Captain: Launch, or in its place Land */
+#define MI_LAND		1
+#define MI_DISEMBARK	2
+#define MI_CARGO	3
+#define MI_LOG_PLANET	4
+#define MI_SENSORS	0		/* Science */
+#define MI_ANALYSIS	1
+#define MI_STATUS	2
+#define MI_LEAVE_ORBIT	0		/* Navigator */
+#define MI_STARMAP	1
+#define MI_RAISE_SHIELD	2		/* or in its place Lower Shield */
+#define MI_LOWER_SHIELD	3
+#define MI_ARM		4		/* or in its place Disarm Weapon */
+#define MI_DISARM	5
+#define MI_FIRE		6
+#define MI_REPAIR	3		/* Engineer */
+#define MI_TREAT	3		/* Doctor */
+#define MI_HAIL		0		/* Communications: Hail, or in its place Respond */
+#define MI_RESPOND	1
 extern BYTE sensor_target;		/* D:931B */
 extern BYTE fuel_out;			/* D:931C "out of fuel" reported */
 extern BYTE enc_hyper;			/* D:BEAE encounter started from hyperspace */

@@ -1012,7 +1012,7 @@ WORD mode;
 	planet_redraw_view();
 	tv_draw_center_marker();
 	setshow(0);
-	tv_update_buttons(mode != -3);
+	tv_update_buttons(mode != TV_OPTIONS);
 }
 
 VOID tv_enter_mode(mode)

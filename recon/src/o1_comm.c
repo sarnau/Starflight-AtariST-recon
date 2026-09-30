@@ -772,7 +772,7 @@ VOID comm_calc_player_strength()
 
 	s = 0;
 	if (comm_phrase_mask == PM_NORMAL) {
-		for (i = 6, s = 0; i <= 12; i += 2)
+		for (i = GS_ENGINE + 2 * PART_SHIELD, s = 0; i <= GS_ENGINE + 2 * PART_LASER; i += 2)
 			if (GSB(i + 1))
 				s += GSB(i) & 7;
 		for (i = 0, t = 0; i < NSKILLS; i++)

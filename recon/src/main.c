@@ -387,10 +387,10 @@ WORD slot;
 	gs.walk_y = 6;
 	gs.walk_x = -62;
 	gs.engine = 1;
-	gs.eng_hp = 100;
-	gs.hull_cond = 100;
-	gs.comm_hp = 100;
-	gs.sensor_cond = 100;
+	gs.eng_hp = COND_FULL;
+	gs.hull_cond = COND_FULL;
+	gs.comm_hp = COND_FULL;
+	gs.sensor_cond = COND_FULL;
 	game_state_set_long(GS_CREDITS, 12000L);
 	bank_log_transaction(TRT_PURCHASE, -200L);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2)

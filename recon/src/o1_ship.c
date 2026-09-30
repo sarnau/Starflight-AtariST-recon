@@ -62,7 +62,7 @@ BYTE ship_any_component_damaged()
 	WORD i;
 
 	for (i = 0; i <= COMP_LASER; i++) {
-		if (GSB(ship_component_eff_offset(i)) < 100 && GSB(ship_component_eff_offset(i)) > 0)
+		if (GSB(ship_component_eff_offset(i)) < COND_FULL && GSB(ship_component_eff_offset(i)) > 0)
 			return -1;
 	}
 	return 0;
@@ -416,8 +416,8 @@ VOID ship_repair_tick()
 	GSB(ship_component_eff_offset(repair_target - 1)) =
 	    max(1, ship_engineer_skill() / 25) + GSB(ship_component_eff_offset(repair_target - 1));
 	tw_printf("Repairing %s\n", ship_component_name(repair_target - 1));
-	if (GSB(ship_component_eff_offset(repair_target - 1)) >= 100) {
-		GSB(ship_component_eff_offset(repair_target - 1)) = 100;
+	if (GSB(ship_component_eff_offset(repair_target - 1)) >= COND_FULL) {
+		GSB(ship_component_eff_offset(repair_target - 1)) = COND_FULL;
 		if (comp_offflag[repair_target - 1])
 			GSB(comp_offflag[repair_target - 1]) = 0;
 		tw_printf("%s repaired\n", ship_component_name(repair_target - 1));

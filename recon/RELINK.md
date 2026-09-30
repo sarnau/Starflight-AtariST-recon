@@ -1606,6 +1606,13 @@ around the create / process / report part. In `doprnt` the arithmetic escapes' 1
 explained in the file: `done`, `sw`, `sel`, `fill`. Checks: `asmcheck.py` shows only the compiler's local labels
 renumbered in the two modules; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The ship parts' counts and full condition named (done).** gs.h: `NPARTS` (5), `NCLASSES` (5) and `COND_FULL` (100, a
+part's or component's undamaged condition). `comm_calc_player_strength` walks the class / condition pairs from
+`GS_ENGINE + 2 * PART_SHIELD` to `GS_ENGINE + 2 * PART_LASER` (was 6 .. 12), `ship_draw_stats` to `2 * NPARTS` (was 10);
+`partprice` is `[NPARTS][NCLASSES]` (port.h now includes gs.h) and indexed by `PART_*` in `ship_show_repairs`; the new
+game, the repairs of the Starport, the purchase and the in-flight repair use `COND_FULL` for the 100s of a condition.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

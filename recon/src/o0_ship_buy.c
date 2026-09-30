@@ -57,7 +57,7 @@ WORD item;
 				game_state_set_word(GS_ARMORPTS, cls * ARMOR_PER_CLASS);
 			else if (part == 2 * PART_SHIELD)
 				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield));
-			GSB(part + GS_ENGINE_COND) = 100;
+			GSB(part + GS_ENGINE_COND) = COND_FULL;
 		} else {
 			GSB(part + GS_ENGINE) = 0;
 			if (part == 2 * PART_ARMOR)
@@ -89,7 +89,7 @@ VOID ship_draw_stats()
 	ship_show_balance();
 	prntat(AT_MID(-34), AT_MID(24), TX_INVERSE, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
 	prntat(AT_MID(-28), AT_MID(56), TX_INVERSE, "%d ", gs.pods);
-	for (i = 0; i < 10; i += 2)
+	for (i = 0; i < 2 * NPARTS; i += 2)
 		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[GSB(i + GS_ENGINE)]);
 	prntat(AT_MID(26), AT_MID(32), TX_INVERSE, "%3d", shipmass());
 	prntat(AT_MID(30), AT_MID(60), TX_INVERSE, "%2d", shipaccel());

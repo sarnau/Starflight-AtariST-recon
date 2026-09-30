@@ -51,7 +51,7 @@ BYTE *label;
 	    0);
 }
 
-WORD partprice[5][5] = {
+WORD partprice[NPARTS][NCLASSES] = {
 	{ 10, 80, 200, 400, 1000 },
 	{ 40, 120, 320, 700, 1250 },
 	{ 15, 31, 62, 125, 250 },
@@ -78,7 +78,7 @@ WORD item;
 		prntat(AT_MID(-26), AT_MID(-16), TX_INVERSE, "   ");
 		part -= 2;
 		ok = 0;
-		for (k = 0; k < 5; k++) {
+		for (k = 0; k < NCLASSES; k++) {
 			if (shipbuying) {
 				price = partprice[part][k];
 				if (GSB(part + part + GS_ENGINE) == 0 && game_state_get_long(GS_CREDITS) >= (LONG) price * 100) {

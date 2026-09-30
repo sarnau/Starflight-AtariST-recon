@@ -5,6 +5,7 @@
 #ifndef PORT_H
 #define PORT_H
 #include "sf.h"
+#include "gs.h"			/* NPARTS, NCLASSES: partprice */
 
 #define TRAIN_COST	300		/* MU per training session (one skill step) */
 
@@ -107,7 +108,7 @@ extern WORD pers_cur;		/* D:9DD8 */
 extern BYTE pers_tall;		/* D:9DDA */
 extern WORD skilldone[];		/* D:9DDC */
 /* o0_ship_parts.c */
-extern WORD partprice[5][5];		/* D:458A (o0_ship_parts) */
+extern WORD partprice[NPARTS][NCLASSES];		/* D:458A (o0_ship_parts) */
 /* o0_shipconf.c */
 extern BYTE shipbuying;		/* D:9DE8 */
 /* uninitialised (globals.c) */

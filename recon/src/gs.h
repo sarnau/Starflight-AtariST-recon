@@ -66,6 +66,9 @@
 #define PART_ARMOR	2
 #define PART_MISSILE	3
 #define PART_LASER	4
+#define NPARTS		5
+#define NCLASSES	5		/* a part's classes 1 .. NCLASSES (0: none) */
+#define COND_FULL	100		/* a part's or a component's condition when undamaged (percent) */
 
 /* the ship's components as the REPAIR panel lists them (ship_component_name, o1_ship.c) */
 #define COMP_HULL	0

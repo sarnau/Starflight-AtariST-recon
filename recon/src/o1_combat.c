@@ -752,7 +752,7 @@ VOID combat_alien_fire_missile()
 	combat_spawn_projectile(aliens[cur_alien].al_x, aliens[cur_alien].al_y,
 	    jx + aliens[0].al_x, jy + aliens[0].al_y, 0, cls);
 	shots_exchanged = -1;
-	fire_time = timer_fires(-1);
+	fire_time = timer_fires(TIMER_A);
 }
 
 VOID combat_alien_fire_laser()
@@ -765,7 +765,7 @@ VOID combat_alien_fire_laser()
 		combat_apply_hit(0, 0);
 	enc_delay_next_action();
 	shots_exchanged = -1;
-	fire_time = timer_fires(-1);
+	fire_time = timer_fires(TIMER_A);
 }
 
 VOID enc_alien_flee()
@@ -869,7 +869,7 @@ VOID enc_alien_ai_step()
 	if (mood >= MOOD_HOSTILE && ((has_missiles && !in_missile_range) || (has_laser && !in_laser_range)))
 		action = AI_CLOSE_IN;
 	if (too_close || (mood == MOOD_OBSEQUIOUS && !comm_alien->cr_flag) || (comm_get_ended() && mood == MOOD_FRIENDLY) ||
-	    (timer_fires(-1) > fire_time + FLEE_FIRINGS && enc_get_race() != RACE_POLICE))
+	    (timer_fires(TIMER_A) > fire_time + FLEE_FIRINGS && enc_get_race() != RACE_POLICE))
 		action = AI_FLEE;
 	switch (action) {
 	case AI_MISSILE:
@@ -932,7 +932,7 @@ VOID combat_fire_laser()
 	combat_apply_hit(0, target_slot);
 	player_fire_lock = -1;
 	ship_burn_fuel(1);
-	fire_time = timer_fires(-1);
+	fire_time = timer_fires(TIMER_A);
 	comm_player_fired = -1;
 }
 
@@ -978,7 +978,7 @@ VOID combat_player_fire()
 					ty = aliens[target_slot].al_y + combat_aim_error();
 					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs.missile_class);
 					target_slot = -1;
-					fire_time = timer_fires(-1);
+					fire_time = timer_fires(TIMER_A);
 				} else if (las)
 					combat_fire_laser();
 				else
@@ -1021,7 +1021,7 @@ VOID enc_clear_combat_state()
 	nshot = 0;
 	shot_count[1] = 0;
 	shot_count[0] = 0;
-	fire_time = timer_fires(-1);
+	fire_time = timer_fires(TIMER_A);
 	combat_flag_unused = 0;
 	target_slot = 0;
 }
@@ -1034,7 +1034,7 @@ VOID enc_init_combat()
 	shot_count[0] = 0;
 	combat_flag_unused = 0;
 	shots_exchanged = 0;
-	fire_time = timer_fires(-1);
+	fire_time = timer_fires(TIMER_A);
 	laser_deflect = cargo_hold_amount(OBJ_ARTIFACT, ART_ROD_DEVICE);
 	ship_cloak = cargo_hold_amount(OBJ_ARTIFACT, ART_SHIMMERING_BALL) && gs.weapons_armed;
 	if (ship_cloak)

@@ -1377,7 +1377,7 @@ WORD cmd;
 	minerals_autopickup_run();
 	if (!tv_draw_energy_gauge(AT(16), AT_MID(40)) && !on_foot)
 		tv_out_of_fuel();
-	timer_event(0);
+	timer_event(TIMER_B);
 	return -1;
 }
 

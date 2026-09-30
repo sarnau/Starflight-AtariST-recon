@@ -48,7 +48,7 @@ VOID cm_announce()
 		if (enc_spawn_reinforcements())
 			ev = 6;
 		comm_flags.alien_distress = 0;
-	} else if (comm_time < timer_fires(-1)) {
+	} else if (comm_time < timer_fires(TIMER_A)) {
 		if (cm_fleet_race() && !rand(100) && comm_alien_ships > 0 && !comm_flags.scan_announced) {
 			comm_flags.scan_announced = -1;
 			ev = 7;
@@ -86,9 +86,9 @@ VOID cm_alien_turn()
 	wants_to_talk &= comm_alien->cr_first ? 1 : 0;
 	wants_to_talk |= (mood == MOOD_OBSEQUIOUS) ? 1 : 0;
 	wants_to_talk &= (comm_alien_ships > 0) ? 1 : 0;
-	line_due = (comm_time <= (now = timer_fires(-1)));
+	line_due = (comm_time <= (now = timer_fires(TIMER_A)));
 	if (!wants_to_talk)
-		comm_time = max(timer_fires(-1) + 1, comm_time);
+		comm_time = max(timer_fires(TIMER_A) + 1, comm_time);
 	reply_overdue = (comm_reply_deadline < now);
 	said_enough = (comm_alien_lines >= comm_alien_line_limit);
 	may_call_again = (comm_unanswered_calls < 3);

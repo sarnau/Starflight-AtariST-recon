@@ -68,7 +68,7 @@ WORD y, x;
 	else {
 		tv_set_target_cell(cy, cx);
 		tv_set_shot_flags(stun);
-		timer_event(-1);
+		timer_event(TIMER_A);
 		tv_fuel_consume_weapon(stun ? 1 : 2);
 		planet_view_cell_to_pixel(&y, &x);
 		scrcopy();

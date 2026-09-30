@@ -309,6 +309,9 @@ extern BYTE isplanet();
 extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode(), bridgedirty_clear(), bridgedirty_set(),
 	tiletext();
 extern WORD timer_fires(), menu_options();
+/* the two game timers (timers_init: period and count limit each); their functions take the channel */
+#define TIMER_A		(-1)
+#define TIMER_B		0
 /* menu_options' result */
 #define MO_QUIT		(-1)		/* QUIT */
 #define MO_LOADED	0		/* LOAD or NEW: a game was loaded or created */

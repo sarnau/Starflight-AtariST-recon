@@ -448,7 +448,7 @@ VOID tw_more()
 	BYTE shown;
 	LONG t;
 
-	t = timer_remaining(0);
+	t = timer_remaining(TIMER_B);
 	shown = scrback();
 	setshow(-1);
 	twlines = 0;
@@ -459,7 +459,7 @@ VOID tw_more()
 	tw_puts("--more--");
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	kbwait();
-	timer_set_deadline(0, timrd() + t);
+	timer_set_deadline(TIMER_B, timrd() + t);
 	twcol -= 8;
 	tw_buf_clear_from(twrow, twcol);
 	fillrec(twrow * 4 + winy, twcol * 4 + winx, (twrow + 1) * 4 + winy, (twcol + 8) * 4 + winx, wincol);

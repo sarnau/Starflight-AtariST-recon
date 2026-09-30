@@ -214,7 +214,7 @@ BYTE cansave;
 	BYTE done;
 	LONG t;
 
-	t = timer_remaining(0);
+	t = timer_remaining(TIMER_B);
 	do {
 		if (gs.mode != GM_NONE) {
 			screen_title("Options");
@@ -265,7 +265,7 @@ BYTE cansave;
 			palette_reset();
 			choice = dlgrun(0L, NULL);
 			if (!choice) {
-				timer_set_deadline(0, timrd() + t);
+				timer_set_deadline(TIMER_B, timrd() + t);
 				return MO_RESUME;
 			}
 		} else
@@ -346,7 +346,7 @@ BYTE cansave;
 	} while (menuexit);
 	gameover = 0;
 	end_code = 0;
-	timer_set_deadline(0, timrd() + t);
+	timer_set_deadline(TIMER_B, timrd() + t);
 	switch (choice) {
 	case OPT_SAVE:
 		return MO_RESUME;
@@ -689,7 +689,7 @@ WORD n;
 BYTE clock_tick(m)
 WORD m;
 {
-	if (timer_poll(0)) {
+	if (timer_poll(TIMER_B)) {
 		gs.clock_hour++;
 		ship_fuel_tick(m);
 		if (gs.clock_hour >= 24) {

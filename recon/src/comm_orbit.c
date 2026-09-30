@@ -27,7 +27,7 @@ BYTE *text;
 	comm_select_alien_side();
 	comm_print_speaker_header(1);
 	cm_expand(text);
-	comm_reply_deadline = timer_fires(-1) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
+	comm_reply_deadline = timer_fires(TIMER_A) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
 	comm_state = CS_WAIT;
 }
 
@@ -37,7 +37,7 @@ WORD ans;
 	WORD r;
 
 	if (ans < 0)
-		r = timer_fires(-1) > comm_reply_deadline ? REPLY_TIMEOUT : REPLY_NONE;
+		r = timer_fires(TIMER_A) > comm_reply_deadline ? REPLY_TIMEOUT : REPLY_NONE;
 	else {
 		r = ans == CMD_YES ? REPLY_YES : REPLY_NO;
 		if (ans >= CMD_ANSWER_TERMINATE) {

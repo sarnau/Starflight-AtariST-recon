@@ -1729,6 +1729,10 @@ modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismat
 `msgcolr(-2)` and the row inks of the REPAIR and crew panels (o1_ship.c) and the terrain vehicle's gauge (o2_tv.c).
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The timer channels named (done).** gs.h `TIMER_A` (-1) and `TIMER_B` (0), the channel argument of `timer_fires`,
+`timer_poll`, `timer_remaining`, `timer_set_deadline` and `timer_event` (29 calls, were -1 / 0). Checks: `asmcheck.py`
+204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

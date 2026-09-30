@@ -151,7 +151,7 @@ WORD delta;
 		if (mood == MOOD_FRIENDLY) {
 			attitude = 1;
 			GSB(enc_get_race() + GS_ATTITUDE) = -47;	/* the saved offset, a signed byte */
-			comm_time = timer_fires(-1);
+			comm_time = timer_fires(TIMER_A);
 			gs.mechan_pacified = -1;
 		} else
 			gs.mechan_pacified = 0;
@@ -557,7 +557,7 @@ WORD *psub;
 			comm_unanswered_calls = 0;
 			comm_flags.awaiting_answer = 0;
 			comm_awaiting_posture = 0;
-		} else if (comm_reply_deadline < timer_fires(-1) && comm_unanswered_calls >= 3) {
+		} else if (comm_reply_deadline < timer_fires(TIMER_A) && comm_unanswered_calls >= 3) {
 			comm_change_attitude((BYTE) mood * 2);
 			comm_flags.awaiting_answer = 0;
 			r = MENU_TALK;
@@ -599,7 +599,7 @@ BYTE comm_load_alien()
 	}
 	alien_list = comm_alien->cr_first;
 	alien_word = 14;
-	comm_time = timer_fires(-1);
+	comm_time = timer_fires(TIMER_A);
 	comm_set_ended(0);
 	comm_unanswered_calls = 0;
 	comm_alien_lines = 0;

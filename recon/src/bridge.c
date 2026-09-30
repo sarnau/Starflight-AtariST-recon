@@ -1662,8 +1662,8 @@ VOID bridge_enable_cruise_btn()
 VOID bridge_move_step(dir)
 WORD dir;
 {
-	timer_event(-1);
-	timer_event(0);
+	timer_event(TIMER_A);
+	timer_event(TIMER_B);
 	if (!gs.engine_class || gs.engine_off)
 		return;
 	if (!cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
@@ -2060,7 +2060,7 @@ WORD bridge_idle_cb()
 				sys_star_flare_kills_ship();
 				DLItem(BRI_OPTIONS, DM_RUN);
 			}
-			timer_poll(-1);
+			timer_poll(TIMER_A);
 			if (cruise_on && cruise_dir != -1)
 				bridge_move_step(cruise_dir);
 			if (pad_repeat && moubutn() && !mouclik(&x, &y)) {

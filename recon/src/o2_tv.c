@@ -839,7 +839,7 @@ WORD tv_idle_callback()
 			tvexit = GM_OPTIONS;
 			return 0;
 		}
-		if (timer_poll(-1))
+		if (timer_poll(TIMER_A))
 			tv_creature_tick();
 		if (tvshot) {
 			tv_resolve_shot_at_target();

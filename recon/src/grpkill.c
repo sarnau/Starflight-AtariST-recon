@@ -42,7 +42,7 @@ WORD blk;
 	LONG len;
 	WORD i;
 
-	for (i = 0; i < 16; i++) {
+	for (i = 0; i < NGROUPS; i++) {
 		if (grpslot[i] == blk)
 			grpslot[i] = -1;
 		else if (grpslot[i] > blk)
@@ -70,13 +70,13 @@ BYTE grppurg()
 
 	if (rand(3)) {
 		for (i = grpnum - 1; i >= 0; i--)
-			if (memchr(grpslot, 16, i) >= 16) {
+			if (memchr(grpslot, NGROUPS, i) >= NGROUPS) {
 				grpdel(i);
 				return (-1);
 			}
 	} else {
 		for (i = grpnum - 1; i >= 0; i--)
-			if (memchr(grpslot, 16, grplru[i]) >= 16) {
+			if (memchr(grpslot, NGROUPS, grplru[i]) >= NGROUPS) {
 				grpdel(grplru[i]);
 				return (-1);
 			}

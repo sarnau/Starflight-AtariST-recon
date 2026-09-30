@@ -141,10 +141,10 @@ BYTE *tdtable;		/* D:93A4 */
 WORD splitrows;		/* D:93A8 */
 LONG dbsize;		/* D:93AA */
 struct mcursor tmform;		/* D:93AE */
-BYTE *grpaddr[17];		/* D:95B2 */
-BYTE grpname[16][14];		/* D:95F6 */
-BYTE grpslot[16];		/* D:96D6 */
-BYTE grplru[16];		/* D:96E6 */
+BYTE *grpaddr[NGROUPS + 1];		/* D:95B2 */
+BYTE grpname[NGROUPS][GRPNAME_LEN];		/* D:95F6 */
+BYTE grpslot[NGROUPS];		/* D:96D6 */
+BYTE grplru[NGROUPS];		/* D:96E6 */
 WORD grpnum;		/* D:96F6 */
 BYTE *grpend;		/* D:96F8 */
 WORD wrslot;		/* D:96FC */

@@ -206,8 +206,10 @@ extern BYTE fs_sep;
 /* init.a68 */
 extern BYTE *ldr_freemem;
 /* mem.c */
-extern BYTE *grpaddr[17];
-extern BYTE grpslot[16];
+#define NGROUPS		16		/* the loaded file groups (Omega's NGROUPS) */
+#define GRPNAME_LEN	14		/* grpname[]: a group's file name and its NUL */
+extern BYTE *grpaddr[NGROUPS + 1];
+extern BYTE grpslot[NGROUPS];
 /* startup.c */
 extern BYTE *allocTop;
 /* uninitialised (globals.c) */
@@ -224,8 +226,8 @@ extern LONG rseed2;
 extern BYTE *_sbufp;
 
 /* the group table (mem.c, grpkill.c) and the random seed (sysinit.c, rand2.c) */
-extern BYTE grpname[16][14];		/* D:95F6 */
-extern BYTE grplru[16];			/* D:96E6 */
+extern BYTE grpname[NGROUPS][GRPNAME_LEN];	/* D:95F6 */
+extern BYTE grplru[NGROUPS];		/* D:96E6 */
 extern WORD grpnum;			/* D:96F6 */
 extern LONG rseed;			/* D:C380 */
 

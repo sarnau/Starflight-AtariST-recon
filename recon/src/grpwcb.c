@@ -44,7 +44,7 @@ BYTE disk;
 BYTE *name;
 BYTE grp;
 {
-	if (grp < 0 || grp >= 16)
+	if (grp < 0 || grp >= NGROUPS)
 		Error("Invalid group number (%d)", grp);
 	if (grpslot[grp] < 0)
 		Error("Refrencing a non-loaded group (%d)", grp);

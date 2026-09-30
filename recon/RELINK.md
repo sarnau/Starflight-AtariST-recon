@@ -1577,6 +1577,10 @@ sizes `aliens[]` and `al_state[NSHIPSLOTS + 1]` and bounds the slot loops of `en
 `orbx`, `orby`, `orba`, `orbb` are `[NORBITS]`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The group table's bounds named (done).** sys.h: `NGROUPS` (16, Omega's name) and `GRPNAME_LEN` (14) size `grpaddr[NGROUPS
++ 1]`, `grpname[NGROUPS][GRPNAME_LEN]`, `grpslot[]`, `grplru[]` and replace the bare 16s of mem.c, grpkill.c and grpwcb.c.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

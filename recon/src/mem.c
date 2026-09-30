@@ -106,7 +106,7 @@ WORD group;
 
 	getfilename(name, fname);
 	fname[13] = 0;
-	if (group < 0 || group >= 16)
+	if (group < 0 || group >= NGROUPS)
 		Error("Invalid group (%d)", group);
 	if (grpslot[group] >= 0)
 		Error("Group %d in use for '%s'", group, grpname[grpslot[group]]);
@@ -118,7 +118,7 @@ WORD group;
 			return (-1);
 		}
 	}
-	if (grpnum >= 16 && !grppurg()) {
+	if (grpnum >= NGROUPS && !grppurg()) {
 		Error("FCLoad: too many file groups");
 		return (-1);
 	}
@@ -181,7 +181,7 @@ BYTE *name;
 
 	if (!name) {
 		grpnum = 0;
-		memset(grpslot, 16, -1);
+		memset(grpslot, NGROUPS, -1);
 	} else {
 		getfilename(name, fname);
 		fname[13] = 0;
@@ -226,7 +226,7 @@ WORD group;
 VOID *group_get_ptr(group)
 WORD group;
 {
-	if (group < 0 || group >= 16)
+	if (group < 0 || group >= NGROUPS)
 		Error("Invalid group number (%d)", group);
 	if (grpslot[group] < 0)
 		Error("Refrencing a non-loaded group (%d)", group);

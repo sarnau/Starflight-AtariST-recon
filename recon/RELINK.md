@@ -1762,6 +1762,10 @@ and write the tone periods in decimal (536, 142, 71, 3216; were 0x218, 0x8e, 0x4
 the six files include sndfrq.h. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all`
 204 modules, 0 mismatches.
 
+**The take-off animation's distances in decimal (done).** `ascend` (o1_land.c): `dist -= -95` / `-230` (were -0x5f / -0xe6). The `-= -n`
+form stays, now commented: `+=` compiles to `add` where the original has `sub #-n` (tried with `asmcheck.py`).
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -681,7 +681,7 @@ WORD y, x;
 	scrflip();
 	i = 0;
 	do {
-		dist -= -0x5f;
+		dist -= -95;	/* -= -n: the original subtracts a negative step (sub #-n) */
 		yoff -= 9 - i;
 		pitch -= -5;
 		yaw -= -5;
@@ -693,7 +693,7 @@ WORD y, x;
 	} while (++i < 8);
 	i = 0;
 	do {
-		dist -= -0xe6;
+		dist -= -230;
 		yaw -= -7;
 		pitch -= -6;
 		yoff -= (i >= 6) ? -3 : i - 8;
@@ -703,7 +703,7 @@ WORD y, x;
 	} while (++i < 6);
 	i = 0;
 	do {
-		dist -= -0xe6;
+		dist -= -230;
 		yoff += 8;
 		netdraw(yaw, pitch, dist, yoff, grid, lo, hi);
 		scrflip();

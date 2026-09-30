@@ -1814,6 +1814,11 @@ personnel record (was `14 - strlen`). Checks: `asmcheck.py` 204 modules identica
 `SPAWN_DIST` .. `2 * SPAWN_DIST` from the player on each axis, else within ±`SPAWN_DIST` (were 75 / 150). Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The projected net's stride named (done).** o1_land.c `NET_ROW` (`NET_N + 1`, 12): the row stride of the projected
+topography net, so `land_grid` / `land_mesh` step `ys` / `xs` by it and read the next row's corners as `py[NET_ROW]` /
+`py[NET_ROW + 1]` (were 12 / 13), and the two callers size their arrays `NET_ROW * NET_ROW` (was 144). Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

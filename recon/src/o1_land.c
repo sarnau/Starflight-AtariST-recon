@@ -57,6 +57,7 @@ BYTE hide;
 #define PATCH		(PATCH_CORNERS - 1)	/* the landing view's patch: 8 x 8 cells (land_patch, land_draw_patch) */
 #define NET_N		11		/* the topography net: 11 x 11 points (altrange, land_grid) */
 #define NET_CELLS	(NET_N - 1)	/* and the cells between them (land_mesh) */
+#define NET_ROW		(NET_N + 1)	/* the projected net's row stride (ys, xs: NET_ROW x NET_ROW words) */
 
 VOID land_patch(src, dst, flags, row, col)
 UBYTE *src;
@@ -490,8 +491,8 @@ WORD *ys, *xs;
 			gy += 295;
 		}
 		gx += 295;		/* NET_N points from -1475 to 1475 */
-		ys += 12;
-		xs += 12;
+		ys += NET_ROW;
+		xs += NET_ROW;
 		src += NET_N;
 	}
 }
@@ -511,13 +512,13 @@ UBYTE *grid;
 		px = xs;
 		q = grid;
 		for (j = 0; j < NET_CELLS; j++) {
-			land_quad(py[0] + yoff, px[0], py[1] + yoff, px[1], py[13] + yoff, px[13], py[12] + yoff, px[12], *q);
+			land_quad(py[0] + yoff, px[0], py[1] + yoff, px[1], py[NET_ROW + 1] + yoff, px[NET_ROW + 1], py[NET_ROW] + yoff, px[NET_ROW], *q);
 			q++;
 			py++;
 			px++;
 		}
-		ys += 12;
-		xs += 12;
+		ys += NET_ROW;
+		xs += NET_ROW;
 		grid += 11;
 	}
 	land_clip(0);
@@ -554,8 +555,8 @@ WORD yoff;
 BYTE *grid;
 WORD lo, hi;
 {
-	WORD ys[144];
-	WORD xs[144];
+	WORD ys[NET_ROW * NET_ROW];
+	WORD xs[NET_ROW * NET_ROW];
 
 	land_rotation(yaw, pitch, dist);
 	land_grid(grid, lo, hi, ys, xs);
@@ -569,8 +570,8 @@ WORD yoff;
 BYTE *grid;
 WORD lo, hi;
 {
-	WORD ys[144];
-	WORD xs[144];
+	WORD ys[NET_ROW * NET_ROW];
+	WORD xs[NET_ROW * NET_ROW];
 
 	mainview_fill(elev_color(backdrop));
 	scrfcpy();

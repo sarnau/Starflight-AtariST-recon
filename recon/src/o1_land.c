@@ -123,7 +123,7 @@ WORD flags, row, col;
 	if (flags & QUAD_RIGHT) {
 		if (flags & QUAD_LOWER) {
 			for (i = 0; i < PATCH; i++) {
-				if (check_abort(2))
+				if (check_abort(ABORT_INPUT))
 					return 0;
 				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
@@ -137,7 +137,7 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < PATCH; i++) {
-				if (check_abort(2))
+				if (check_abort(ABORT_INPUT))
 					return 0;
 				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
@@ -153,7 +153,7 @@ WORD flags, row, col;
 	} else {
 		if (flags & QUAD_LOWER) {
 			for (i = 0; i < PATCH; i++) {
-				if (check_abort(2))
+				if (check_abort(ABORT_INPUT))
 					return 0;
 				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
@@ -167,7 +167,7 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < PATCH; i++) {
-				if (check_abort(2))
+				if (check_abort(ABORT_INPUT))
 					return 0;
 				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
@@ -223,7 +223,7 @@ WORD lat, lon, zoom;
 	lat -= 11;
 	land_clip(-1);
 	for (k = 0; k < 4; k++) {
-		if (check_abort(2) || !land_draw_patch(base, zoom, k, lat, lon)) {
+		if (check_abort(ABORT_INPUT) || !land_draw_patch(base, zoom, k, lat, lon)) {
 			land_clip(0);
 			return 0;
 		}
@@ -235,7 +235,7 @@ WORD lat, lon, zoom;
 		h -= x;
 		land_rim(y, x, k, h, zoom);
 		land_rim(y, x + 1, k, h, zoom);
-		if (check_abort()) {
+		if (check_abort()) {		/* no argument, here and twice below: the original's slip (docs/bugs.md) */
 			land_clip(0);
 			return 0;
 		}

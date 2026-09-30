@@ -44,7 +44,7 @@ VOID creature_attack_crew()
 	if (planet_cell_is_land(crr, crc))
 		creature_set_walking();
 	rounds = creature_attack_rounds();
-	for (k = 1; k <= rounds && !check_abort(3); k++) {
+	for (k = 1; k <= rounds && !check_abort(ABORT_TV); k++) {
 		crew = crew_random_slot_offset();
 		if (creature_attack_hit_test()) {
 			if (!attacked) {

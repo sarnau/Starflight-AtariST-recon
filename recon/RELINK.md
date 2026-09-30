@@ -1733,6 +1733,12 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 `timer_poll`, `timer_remaining`, `timer_set_deadline` and `timer_event` (29 calls, were -1 / 0). Checks: `asmcheck.py`
 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**check_abort's argument named (done).** gfx.h `ABORT_INPUT` (2, pending input stops the drawing) and `ABORT_TV` (3, also
+the terrain vehicle being busy): the callers in o1_land.c, o2_ai_act.c, o2_pln_view.c and `check_abort`'s own test use
+them. `land_globe`'s three calls without an argument stay (the original's), commented, and are listed below and in
+docs/bugs.md. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
+mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 
@@ -1792,6 +1798,9 @@ the name checks; each one was confirmed against the code.
   ships immune to everything: probably an unused field rather than a bug.
 * The conversation's Question command tests `cur_mood` where Statement tests `player_mood` (o1_comm.c). It has no
   visible effect, because the talk menu is only reached after a posture has been chosen.
+* `land_globe` (o1_land.c) calls `check_abort()` three times without its argument. Aztec pops call arguments late, so
+  `n` reads the `y` still on the stack from the preceding `land_rim` call: the globe's screen row, never `ABORT_TV`, so
+  only pending input stops the drawing, as intended.
 
 ## Tools (all under `recon/tools/`)
 

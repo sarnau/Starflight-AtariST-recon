@@ -78,6 +78,9 @@ extern VOID ldfont();
 /* main.c */
 extern VOID tickbeep(), screen_title(), palette_reset(), abort_enable();
 extern BYTE check_abort();
+/* check_abort's argument: what stops the drawing when the abort check is enabled */
+#define ABORT_INPUT	2		/* pending input */
+#define ABORT_TV	3		/* pending input, or the terrain vehicle busy */
 /* mouse.c */
 extern BYTE mouclik(), mouflag();
 extern VOID moupos(), moudraw(), mouhide(), mourest(), mourimg(), moudef(), mousave(), mouinit(), mouexit();

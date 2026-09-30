@@ -499,7 +499,7 @@ WORD n;
 	dlghit();
 	resrect();
 	if (abortflag) {
-		if (kbchk() || (n == 3 && tv_is_busy()))
+		if (kbchk() || (n == ABORT_TV && tv_is_busy()))
 			return -1;
 		return 0;
 	}

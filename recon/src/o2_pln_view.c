@@ -94,7 +94,7 @@ VOID tv_flash_item_markers()
 				cnt++;
 				if (cnt > 40) {
 					cnt = 0;
-					if (check_abort(3)) {
+					if (check_abort(ABORT_TV)) {
 						scrflip();
 						setshow(-1);
 						return;

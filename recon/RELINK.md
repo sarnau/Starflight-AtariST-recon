@@ -2022,6 +2022,12 @@ bitmaps, 16 words a line; the `(UBYTE)` casts of UBYTE fields are gone. asmcheck
 `verify.py --all` 204 modules, 0 mismatches. The creature database's byte pointers stay: typed ones would index with a
 16-bit multiply, where the original multiplies in LONG.
 
+The forced leftovers are now documented: the unused locals that keep the original's stack frame (main.c,
+o1_ship.c, o1_hyper_view.c, startup.c, o1_scan_beam.c, o2_ai_move.c, snddo.c, vidinit.c's `pad[64]`) carry a comment,
+and recon/README.md's "not idiomatic" list gains them and the creature database's LONG byte arithmetic. plncache.c's
+declaration `LONG _ldiv();`, never used, is gone. asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

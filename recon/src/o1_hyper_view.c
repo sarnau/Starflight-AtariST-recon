@@ -145,7 +145,7 @@ BYTE all, unused, flip;
 WORD hyper_move_ship(dir)
 WORD dir;
 {
-	WORD unused;
+	WORD unused;	/* never used: keeps the stack frame the original allocates */
 
 	hy_step_started = -1;
 	switch (dir) {

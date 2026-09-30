@@ -76,7 +76,7 @@ VOID creature_move_to(y, x)
 WORD y, x;
 {
 	WORD box;
-	BYTE unused[12];
+	BYTE unused[12];	/* never used: keeps the stack frame the original allocates */
 
 	if (!creature_box_from_xy(y, x, &box))
 		return;

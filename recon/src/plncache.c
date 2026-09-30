@@ -104,7 +104,6 @@ WORD py, px, slot, seed;
  */
 
 VOID frame_v();
-LONG _ldiv();
 
 VOID drawmap()
 {

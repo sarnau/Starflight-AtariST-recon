@@ -45,7 +45,7 @@ UWORD size;
 WORD speed;
 WORD count;
 {
-	LONG unused[2];
+	LONG unused[2];	/* never used: keeps the stack frame the original allocates */
 
 	Giaccess(0xff, YM_WRITE | YM_MIXER);	/* all off */
 	Xbtimer(0, 1, speed, -1L);

@@ -380,7 +380,7 @@ WORD fh;
 VOID new_game(slot)
 WORD slot;
 {
-	WORD i, unused;
+	WORD i, unused;	/* never used: keeps the stack frame the original allocates */
 
 	save_clear_state();
 	cargo_init_holds();

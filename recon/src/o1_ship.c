@@ -377,7 +377,7 @@ VOID ship_repair_begin()
 
 BYTE ship_repair_use_material()
 {
-	WORD unused;
+	WORD unused;	/* never used: keeps the stack frame the original allocates */
 	WORD need;
 	BYTE item;
 	BYTE *nm;

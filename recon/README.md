@@ -141,6 +141,12 @@ tried the idiomatic way (`tools/asmcheck.py`, the relink) and the alternative co
   one where its name is first mentioned, so the original must have defined them first too); `_pad` / `_spare` variables
   hold the bytes the program never names; four initialised items stay in a file that does not use them because other
   modules' data lies between them and their users (`lastclr` and `sndtab` in console.c, mouse.c's masks, plncache.c's tables).
+* **Locals that only size the stack frame**: a few functions declare variables they never use (`unused` in main.c,
+  o1_ship.c, o1_hyper_view.c, startup.c, o1_scan_beam.c, o2_ai_move.c and snddo.c, vidinit.c's `pad[64]`). The original's
+  `link` instruction reserves their space, so they stay, each with a comment.
+* **LONG arithmetic spelled out**: the creature database addresses its tables through byte pointers with
+  `(LONG) i * sizeof(struct species)`, the long multiply the original makes; typed pointers would index with a 16-bit
+  multiply.
 * **The original's own code**: its duplicated functions (the two ellipse fills, the personnel and scan-beam twins) and its bugs
   (calls with missing arguments, loose bounds, dead code), listed in [docs/bugs.md](../docs/bugs.md).
 

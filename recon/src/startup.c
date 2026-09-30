@@ -25,7 +25,7 @@ WORD len;
 {
 	WORD argc;
 	BYTE *argv[32];
-	WORD unused;
+	WORD unused;	/* never used: keeps the stack frame the original allocates */
 
 	cmdline[len] = 0;
 	strlower(cmdline);

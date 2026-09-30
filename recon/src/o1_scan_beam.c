@@ -58,7 +58,7 @@ WORD y, x, r, bio_dots, min_dots;
 VOID scan_planet_screen(mass)
 WORD mass;
 {
-	LONG unused1;
+	LONG unused1;	/* unused1..3 are never used: they keep the stack frame the original allocates */
 	WORD k;
 	LONG unused2;
 	WORD unused3;

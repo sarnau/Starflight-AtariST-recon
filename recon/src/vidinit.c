@@ -21,7 +21,7 @@ BYTE *stklim;
 WORD argc;
 BYTE **argv;
 {
-	BYTE pad[64];
+	BYTE pad[64];	/* never used: the frame each recursion level of stkmain takes */
 
 	if ((BYTE *) &stklim > stklim)
 		stkmain(stklim, argc, argv);

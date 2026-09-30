@@ -16,7 +16,7 @@
 #include "items.h"
 
 /*
- * o1_enc_alien: accessors of the encounter's ship slots (struct alien, D:D0AA, 24 bytes each) and the vessel type table.
+ * o1_enc_alien: accessors of the encounter's ship slots (struct alien, aliens, D:D0AA, 24 bytes each) and the vessel type table.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x46B0..0x4988 (728 bytes).  bsr.b from enc_any_alien_alive to enc_slot_alive.
  *
@@ -309,8 +309,8 @@ BYTE combat_shot_collide()
  *   5228  combat_damage_hull      'SHIP DESTROYED!!!' ends the game (end code 5)
  *   52B2  combat_damage_engines   537C sensors, 5446 comm, 551E missile, 55EA laser, 5840 shield: same shape
  *   56B0  combat_damage_crew      wounds / kills crew members; 'CREW DECEASED!!' ends the game (end code 2)
- *   590A  combat_laser_damage     base damage of a laser class    (table D:5242)
- *   5926  combat_missile_damage   base damage of a missile class  (table D:524E)
+ *   590A  combat_laser_damage     base damage of a laser class    (table laser_dmg_tab, D:5242)
+ *   5926  combat_missile_damage   base damage of a missile class  (table missile_dmg_tab, D:524E)
  *   5942  combat_hit_alien        the player's weapon hits an alien slot
  */
 /* data moved here from the data-only modules of the relink */

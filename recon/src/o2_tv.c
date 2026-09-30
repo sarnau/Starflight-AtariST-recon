@@ -682,8 +682,8 @@ VOID tv_planet_palette()
  * o2_crew_vitality: the CREW VITALITY panel of the surface screen.
  *
  * Original: O02.OVL, O2:0x11C8..0x1388 (448 bytes; includes the empty function at 0x1380).  Inline strings.
- * crew slot i: the ship record (D:A1CC) holds at 0x248 + 2*i the offset of the crew member's record; +0x22 is the name,
- * +0x36 the vitality (0..100).
+ * crew slot i: gs.post_slot[i] is the offset of the crew member's record; CREW_NAME and CREW_VITALITY (0..VITALITY_FULL)
+ * from it.
  *
  *   O2:11C8  crew_draw_vitality_value  print 100% / .NN% / ..N% / Dead at row y; returns 0 for a dead crew member
  *   O2:1276  crew_get_vitality_slot
@@ -749,7 +749,7 @@ VOID tv_idle_nop()
  *
  *   O2:1388  tv_walk_step_to_ship   out of fuel, on foot: one step from the TV towards the ship (K_KP* command)
  *   O2:147C  tv_creature_tick        creature pass, then recompute the neighbouring acres
- *   O2:1490  tv_tick_delay_elapsed   TRUE and restamp when more than n ticks have passed (static stamp D:0C92)
+ *   O2:1490  tv_tick_delay_elapsed   TRUE and restamp when more than n ticks have passed (static stamp tmr0c92, D:0C92)
  *   O2:14B8  tv_idle_callback        per frame: game events, creatures, marker blink, weather, walking / cruise / click
  *                                    movement, cursor, status panel, out of fuel; returns 0 to leave the loop
  */

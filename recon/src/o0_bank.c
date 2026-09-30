@@ -3,7 +3,7 @@
  * hunk: +s).
  *
  *   O0:131E  bank_screen   apply interest (resident bank_apply_interest), list the last transactions (date, type, signed
- *                          amount; the ring at GS+0x254) and the balance, wait for a click; returns 8
+ *                          amount; the ring gs.trans) and the balance, wait for a click; returns 8
  *
  * banktype[] (D:3F90) holds the type names: 1 Personnel, 2 Game Purchase, 3 Ship Configuration, 4 Trade Depot, 5 Interest,
  * 6 Operations (entry 0 is the empty string).

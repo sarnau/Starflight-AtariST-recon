@@ -4,7 +4,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x11F96..0x11FEC (86 bytes, two functions).
  *
- *   C:11F96  rand2seed  seed the private generator (D:9344) from a 15-bit value: v | v<<15
+ *   C:11F96  rand2seed  seed the private generator (rseed2, D:9344) from a 15-bit value: v | v<<15
  *   C:11FBA  rand2      rand(n) on the private seed: swaps rseed (D:C380) and the private seed around the call
  */
 #include "sf.h"

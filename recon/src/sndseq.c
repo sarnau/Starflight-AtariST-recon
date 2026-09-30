@@ -110,7 +110,7 @@ LONG now;
  * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
  * A voice slot (14 bytes): due time (200 Hz count; 0 = free), event pointer, rate (note-length units per tick), frac,
  * volume, state (VS_GAP the one-tick gap before a repeated note, VS_SOUNDING, VS_TIED, VS_SILENT; snd.h).
- * sndstep is guarded by the byte counter D:2AD2 against reentrancy.  The slot array and cursong/clickon/idleptr are used by
+ * sndstep is guarded by the byte counter sndguard (D:2AD2) against reentrancy.  The slot array and cursong/clickon/idleptr are used by
  * sndseq.c and defined here.
  */
 /* data moved here from the data-only modules of the relink */

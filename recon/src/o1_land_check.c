@@ -5,7 +5,7 @@
  *
  *   O1:B966  land_atmosphere_color  colour by the planet's atmosphere (pl_atmos): 0 -> 0, 7/12/19 -> 4, else 7
  *   O1:B99A  land_space_color      5 inside a nebula, else 0
- *   O1:B9AE  land_get_starfield_seed              returns the word at D:9FCC
+ *   O1:B9AE  land_get_starfield_seed              returns the word at land_starfield_seed (D:9FCC)
  *   O1:B9BA  land_computers_down      always 0: the "Computers not responding." failure is disabled
  *   O1:B9C4  land_crash_message     CRASH_NOFUEL: the emergency locator transmission after a crash, repeated until a
  *                                   key; else (CRASH_GRAVITY): crushed by extreme gravity

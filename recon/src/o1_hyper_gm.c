@@ -5,7 +5,7 @@
  * hyper_star_iter_first reaches hyper_star_next_planet (0x44A6) with a bsr.b, so the galaxy-map functions of 0x43B6..0x4482
  * and the star iterator of 0x44A6..0x46B0 are ONE file.
  *
- *   O1:43B6  hyper_gm_is_loaded       the galaxy map is loaded (D:5234)
+ *   O1:43B6  hyper_gm_is_loaded       the galaxy map is loaded (arenaflag, D:5234)
  *   O1:43C4  hyper_gm_init            GMInit: allocate 0x11D8 bytes, split into stars / sections, read galaxy.dat
  *   O1:4434  hyper_gm_fini            gmfini: free the galaxy map memory
  *   O1:4456  hyper_star_iter_first    first star, then its first planet

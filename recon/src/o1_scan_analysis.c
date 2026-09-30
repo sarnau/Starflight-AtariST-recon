@@ -4,7 +4,7 @@
  * Original: O01.OVL (unit O1), 0x0698..0x0A80.  Strings in the data hunk (+Q).
  * scan_encounter_analysis calls scan_get_target_alive with a bsr.b, so the three little accessors and the analysis are one file.
  *
- *   O1:0698  scan_set_target_alive     the last scanned encounter object is a live ship (D:4B9D)
+ *   O1:0698  scan_set_target_alive     the last scanned encounter object is a live ship (scan_target_alive, D:4B9D)
  *   O1:06A6  scan_clear_target_alive
  *   O1:06B2  scan_get_target_alive
  *   O1:06C0  scan_encounter_analysis   ANALYSIS OF LAST SENSOR READING for an encounter (life-form / ship / debris,

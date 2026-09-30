@@ -23,7 +23,7 @@
  *   C:06D96  game_state_bit_test / game_state_bit_set / game_state_bit_clear  bit n of the block starting at offset (n >= 8 moves the byte)
  *   C:06E3A  game_state_byte_add     block byte += delta, clamped to 0..255
  *
- * The state block itself is D:A1CC (0x1C00 bytes).  Offsets seen so far: 0x1e credits (long).
+ * The state block itself is gs (D:A1CC, GS_SIZE bytes, struct gamestate in gs.h).
  */
 VOID save_clear_state()
 {

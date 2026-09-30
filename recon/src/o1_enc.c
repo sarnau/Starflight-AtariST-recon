@@ -19,10 +19,10 @@
  *
  * Original: O01.OVL (unit O1), 0x1BDE..0x1F18.  No strings, so +Q (strings in the data hunk, as in every module from 0x0000 to
  * here) cannot be told from plain +x3; the next module (0x1F18) is the first with inline strings.
- * The encounter instances (ENCNTRS.DAT: 4 bytes each, 318 of them, base pointer D:BE98) are grouped by type; the type records
- * (D:BDCC, 4 bytes each) hold the number of instances per type.  Types 0..0x1A own the instances from 0, types 0x1B..0x26
- * the instances from 0xB1 (byte offset 0x2C4).  D:BE9C is the "current type" and D:BE9E the "current instance" of the
- * encounter code (enc_get_race reads them); the loops here borrow D:BE9C as their loop variable and restore it.
+ * The encounter instances (ENCNTRS.DAT: 4 bytes each, 318 of them, base pointer encinst, D:BE98) are grouped by type; the type records
+ * (enctypes, D:BDCC, 4 bytes each) hold the number of instances per type.  Types 0..0x1A own the instances from 0, types 0x1B..0x26
+ * the instances from 0xB1 (byte offset 0x2C4).  enc_cur_type (D:BE9C) is the "current type" and enc_cur_inst (D:BE9E) the "current instance" of the
+ * encounter code (enc_get_race reads them); the loops here borrow enc_cur_type (D:BE9C) as their loop variable and restore it.
  *
  *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (PLANET_HEAVEN: Mechan, PLANET_UHLEK_BRAIN: Uhlek)
  *   O1:1D2E  enc_end                   leaving an encounter: comm finish, clear the combat state, top up the shield energy
@@ -221,7 +221,7 @@ BYTE enc_check_fixed()
  * Encounter instances: struct encinst (4 bytes; bits 8..10 = sub-cell "a", bits 5..7 = sub-cell "b" of the position inside
  * a star cell, +2/+3 the cell); see enc.h and o1_enc.c.
  *
- *   O1:205C  enc_set_move_delay     byte D:5212 counts down; no encounter moves while it is non-zero
+ *   O1:205C  enc_set_move_delay     byte enc_move_delay (D:5212) counts down; no encounter moves while it is non-zero
  *   O1:206A  enc_move_and_detect    move every roaming encounter one step toward the ship (ENC_MOVE_HYPER = hyperspace map cells,
  *                                   ENC_MOVE_SYSTEM = inside a star system), report "Motion detected", returns true if one reached
  *                                   the target position (its instance goes to enc_cur_inst); lure (the Dodecahedron in the hold, whose
@@ -378,8 +378,8 @@ BYTE lure;
  * Original: O01.OVL (unit O1), 0x253E..0x28C0.  This file keeps its string inline in the code (no +Q).
  * An encounter instance word: bit 15 active, bits 11..14 the ships of that encounter destroyed so far;
  * the type record word (enctypes[], D:BDCC): bits 0..3 race, 0x10/0x20/0x40/0x80 which vessel types come (special,
- * transports, warships, scouts: vtypes[3], [0], [2], [1]), 0x700 size class (see enc_fleet_size), 0x800 the homeworld fleets.  The ship slots are D:D0AA (24 bytes each,
- * slot 0 the player); D:D35A is the number of alien slots in use, D:5274 the number of alien ships.
+ * transports, warships, scouts: vtypes[3], [0], [2], [1]), 0x700 size class (see enc_fleet_size), 0x800 the homeworld fleets.  The ship slots are aliens (D:D0AA, 24 bytes each,
+ * slot 0 the player); nalien (D:D35A) is the number of alien slots in use, comm_alien_ships (D:5274) the number of alien ships.
  *
  *   O1:253E  enc_spawn_reinforcements          create alien ship slots (enc_create_ship) for the current encounter; true if new ships arrived
  *   O1:26A8  enc_count_losses    add n to the ships destroyed; clears the active bit when the fleet is used up (returns that)
@@ -512,7 +512,7 @@ WORD x, y;
  *
  *   O1:28C0  enc_fleet_size  the fleet's total ships (FLEET_ENDLESS) and the most present at once, from the size class (0x700)
  *   O1:29A4  enc_create_ship       fill ship slot n from vessel type record vt; near the player (flag) or at random
- *   O1:2C38  enc_save_mode         remember the bridge sub-mode (D:9DEE)
+ *   O1:2C38  enc_save_mode         remember the bridge sub-mode (saved_mode, D:9DEE)
  *   O1:2C46  enc_get_saved_mode
  *   O1:2C52  enc_begin             start an encounter: beeps, redraw, save the mode, set sub-mode 6, pick the number of ships,
  *                                  initialise communication and combat

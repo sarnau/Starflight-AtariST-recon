@@ -20,7 +20,7 @@
  *
  * Original: O02.OVL code, O2:0xC9CE..0xCBD0 (514 bytes, inline strings).  bsr.b: tv_nav_lost -> tv_nav_skill_high.
  * D:9118 terrain_cost = fuel units per step and terrain factor; D:A17A tv_fuel; D:A178 on_foot (crew out of the TV); D:BEA2 / BEA4
- * the TV position (tv_y, tv_x), D:BEA6 / BEA8 the ship position.
+ * the TV position (tv_y, tv_x), D:BEA6 / BEA8 the ship position (shipmy, shipmx).
  *
  *   O2:0C9CE  tv_fuel_get           ENTRY
  *   O2:0C9DA  tv_terrain_cost_get   ENTRY
@@ -200,7 +200,7 @@ WORD y, x;
  *
  *   O2:0CE1A  tv_autopickup_clear       ENTRY: flag = 0
  *   O2:0CE26  tv_autopickup_get         ENTRY
- *   O2:0CE34  tv_autopickup_active_get  ENTRY: the "pickup in progress" byte (D:D42C) the resident cargo-full messages read
+ *   O2:0CE34  tv_autopickup_active_get  ENTRY: the "pickup in progress" byte (pickup_busy, D:D42C) the resident cargo-full messages read
  *   O2:0CE42  tv_autopickup_toggle      ENTRY: button; engaging picks up at once (minerals_autopickup_run)
  */
 extern BYTE autopickup;			/* D:9146 */
@@ -249,7 +249,7 @@ VOID tv_autopickup_toggle()
  *   O2:0CEDC  planet_cell_is_high         terrain byte at least 185
  *   O2:0CF00  planet_cell_is_midland      125 < terrain byte < 205
  *   O2:0CF32  planet_cell_out_of_view     -1 when the map cell lies outside the view window
- *   O2:0CFD4  planet_cell_hidden          marker hidden (D:D422) or cell outside the view
+ *   O2:0CFD4  planet_cell_hidden          marker hidden (marker_hidden, D:D422) or cell outside the view
  *   O2:0CFFC  planet_get_window_origin    the origin of the loaded terrain window
  *   O2:0D014  planet_view_to_map          view cell -> map cell, wrapped horizontally
  *   O2:0D092  planet_map_to_view          map cell -> view cell
@@ -790,7 +790,7 @@ WORD vy, vx;
 /*
  * o2_terr_load: the terrain window buffer: moving blocks of acres and loading new terrain when the window scrolls.
  *
- * Original: O02.OVL code, O2:0xDE84..0xE2B4 (1072 bytes, inline strings).  The window buffer winbuf (D:C37A) holds 2x2 blocks of
+ * Original: O02.OVL code, O2:0xDE84..0xE2B4 (1072 bytes, inline strings).  The window buffer acrecache (D:C37A) holds 2x2 blocks of
  * acres, each 48 rows of 24 bytes (block offsets 0, 24, 2304, 2328); block numbers are 0..3 (bit 1 = lower, bit 0 = right).
  * The loaders shift the blocks the scroll keeps and fill the new ones (acreblockw loads an acre, planet_populate_box populates it).
  *
@@ -800,7 +800,7 @@ WORD vy, vx;
  *   O2:0E04E  planet_load_diagonal     window moved diagonally by (dx, dy)
  *   O2:0E160  planet_load_vertical   window moved vertically (a new row of blocks)
  *   O2:0E1FE  planet_load_horizontal window moved horizontally (a new column of blocks)
- *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: D:9147 = show "Scanning new terrain ..."
+ *   O2:0E2A6  planet_set_scan_msg_flag ENTRY: scan_msg (D:9147) = show "Scanning new terrain ..."
  */
 VOID planet_copy_acre(from, to)
 WORD from, to;

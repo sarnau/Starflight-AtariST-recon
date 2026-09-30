@@ -4,8 +4,8 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x00AE..0x029C.
  *
- *   C:000AE  debt_get      read the long at GS+0x1A56
- *   C:000C0  debt_clear    clear the long at GS+0x1A56
+ *   C:000AE  debt_get      read gs.debt
+ *   C:000C0  debt_clear    clear gs.debt
  *   C:000D4  panelfill      fill the fixed panel rectangle with a colour
  *   C:000F8  hidecoords     set the "hide galaxy coordinates" flag
  *   C:00106  galcoords      print the galaxy position "%3d  %3d" (random digits when hidden)

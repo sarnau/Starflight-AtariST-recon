@@ -1650,6 +1650,12 @@ generator's word tables and `pick_*` functions, `snd_data`, the blitter stubs' p
 are `BYTE` like the rest of the sources (sf.h: `typedef char BYTE`); `char` is left only in comments and strings.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Comments name the data (done).** The comments that described the saved game by raw offset (`GS+0x1A56`, `gs[0xA]`,
+"0x248 + 2*i ... +0x36") say `gs.debt`, `gs.engine_class`, `gs.post_slot`, `CREW_VITALITY` and so on; the 72 comments that
+named a variable only by its address (from build/ghidra/syms.tsv) carry its name, with the address kept in parentheses
+("table laser_dmg_tab, D:5242", "player_str (D:9FAA)"). Addresses that end a range or are a list stay as they were.
+Comments only: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

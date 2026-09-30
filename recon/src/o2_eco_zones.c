@@ -14,7 +14,7 @@
  *   O2:07DDE  eco_split_bits           niche mask bits 2/4/8 -> three counters (4 / 8 / 16)
  *   O2:07E1C  eco_dec_by_bits          decrement the counters chosen by the niche bits
  *   O2:07E4E  eco_add_to_slot          put a niche id into the first free slot (0 if already present)
- *   O2:07EB2  eco_count_bump           count the niche group (D:80D6 for the producer bit, else D:80D8)
+ *   O2:07EB2  eco_count_bump           count the niche group (eco_producer_niches, D:80D6 for the producer bit, else eco_consumer_niches, D:80D8)
  *   O2:07ECC  eco_choose_niche         pick a niche id 2..14 for a mask with random thresholds
  *   O2:07FE2  eco_assign_level_niches  fill the slots of a zone until every counter is used up
  *   O2:080A6  eco_level_flag_summary   mask of the non-zero flags +A..+D

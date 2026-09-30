@@ -1,12 +1,12 @@
 /*
  * o2_crew_heal.c - crew recovery: the injured list, healing per tick, the check for a dead crew.
  *
- * Original: O02.OVL code, O2:0xC6AC..0xC9CE (802 bytes, inline strings: compiled without +S).  crew slot i: the ship record
- * (D:A1CC "ship") holds at 0x248 + 2*i the offset of the crew member's record; +0x22 is the name, +0x36 the vitality (0..100),
- * +0x35 (of the slot-5 record, the medic) the medical skill.  The module's initialised data is injured (D:910A: six words -1, a seventh 0 that no code reads): the
+ * Original: O02.OVL code, O2:0xC6AC..0xC9CE (802 bytes, inline strings: compiled without +S).  crew slot i: gs.post_slot[i]
+ * (GS_POSTS + 2 * i) is the offset of the crew member's record; CREW_NAME, CREW_VITALITY (0..VITALITY_FULL) and, of the
+ * doctor's record, CREW_MEDICINE from it.  The module's initialised data is injured (D:910A: six words -1, a seventh 0 that no code reads): the
  * record offsets of the crew members that still have to heal.  bsr.b: check_all_dead -> get_vitality.
  *
- *   O2:0C6AC  crew_random_slot_offset  offset (0x248 + 2 * rand(6)) of a random crew slot        ENTRY
+ *   O2:0C6AC  crew_random_slot_offset  offset (GS_POSTS + 2 * rand(NPOSTS)) of a random crew slot        ENTRY
  *   O2:0C6C4  crew_clear_injured_list  all six entries = -1
  *   O2:0C6F2  crew_add_injured         append a record offset unless already listed
  *   O2:0C750  crew_build_injured_list  every crew member with a non-zero vitality (slots 0..5)

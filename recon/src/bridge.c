@@ -2230,7 +2230,7 @@ WORD prev;
  *
  *   C:0B7C6  bridge_main  bridge_main(prev, from_planet): the handler of main states 2/5.  Loads the tile
  *                         libraries "stars" and "ship", builds the dialog, runs it until a request flag is set (Cargo, Options,
- *                         StarMap) or the return code D:930C changes, handles the request, repeats while the code is -2.
+ *                         StarMap) or the return code bridge_ret (D:930C) changes, handles the request, repeats while the code is -2.
  *
  * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see analysis/30-game-architecture.md.
  * Strings are compiled into the data hunk (cflags +S).

@@ -3,7 +3,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1B61E..0x1B820.  Same module as Omega's gemdos.c (MicroMagic ST toolkit).  The file names are
  * copied to a local buffer and upper-cased before they reach GEMDOS.  The trap wrapper `gemdos()` (C:0x44 region) is the
- * Developer's Kit's; `endgbl` (D:0C84) is the address the loader hands over as the first free memory.
+ * Developer's Kit's; `endgbl` (ldr_freemem, D:0C84) is the address the loader hands over as the first free memory.
  *
  *   C:1B61E  Pterm       (0: restore the loader's sp first)
  *   C:1B63E  Fopen       gemdos 0x3d, 32 callers

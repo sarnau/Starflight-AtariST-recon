@@ -444,7 +444,7 @@ VOID comm_end_if_comm_off()
 
 /*
  * o1_comm_poll: the communication state machine.  Compiled with +S (string constants in the data segment);
- * owns the data D:53B3 (3 bytes) and the strings after it.
+ * owns the data sub_mood (D:53B3, 3 bytes) and the strings after it.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x7806..0x7AF6 (752 bytes).
  *
@@ -687,7 +687,7 @@ VOID comm_calc_translate_skill()
  *
  *   7E4A  enc_read_vessel_records_cb  disk callback: read 22-byte records until the race matches, then the next two
  *   7EB4  enc_load_vessel_types       vessels.dat -> up to 4 ship types (vtypes[]) for the encounter race, creates the ships
- *                                     of the alien slots, sets comm_flags.aliens_shielded / aliens_armed and the alien strength D:D382
+ *                                     of the alien slots, sets comm_flags.aliens_shielded / aliens_armed and the alien strength alien_str (D:D382)
  */
 
 WORD enc_read_vessel_records_cb(fh)
@@ -755,11 +755,11 @@ VOID enc_load_vessel_types()
  * Original: O01.OVL hunk 4 (O1), offsets 0x812E..0x8408 (732 bytes).  bsr.b from comm_mem_init to comm_set_mem_active and from
  * comm_init_encounter to comm_reset_session prove one source file.
  *
- *   812E  comm_calc_player_strength     D:9FAA = the player's strength: sum of the weapon/shield component levels, doubled in a normal encounter when the captain's five skills sum to >= 1000
- *   81CE  comm_set_mem_active     set D:544F
- *   81DC  comm_get_mem_active     read D:544F
+ *   812E  comm_calc_player_strength     player_str (D:9FAA) = the player's strength: sum of the weapon/shield component levels, doubled in a normal encounter when the captain's five skills sum to >= 1000
+ *   81CE  comm_set_mem_active     set comm_mem_active (D:544F)
+ *   81DC  comm_get_mem_active     read comm_mem_active (D:544F)
  *   81EA  comm_mem_init       allocate COMM_MEM_BYTES 'commmem' for the phrase data
- *   8210  enc_race_comm_id    encounter race -> comm originator id (table D:5458)
+ *   8210  enc_race_comm_id    encounter race -> comm originator id (table race_comm_tab, D:5458)
  *   822A  comm_reset_state    clear the comm state, redraw
  *   8262  comm_reset_session     same, and ended = 0
  *   829A  comm_init_encounter set up both sides for a new encounter ('Player comm not inited' / 'Alien comm not Inited')

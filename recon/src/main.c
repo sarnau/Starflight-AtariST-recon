@@ -128,8 +128,8 @@ BYTE **argv;
  *   C:00548  menu_options the Options dialog: RESUME SAVE LOAD NEW QUIT SOUND ON, GAME OVER cause text, the game slot dialog
  *                         (Game 1..5, DON'T SAVE GAME) used by SAVE / LOAD / NEW / QUIT, and at boot (mode 0x7F) directly.
  *                         Returns 1 RESUME, 0 a game was loaded/created, -1 QUIT.
- *   C:00D46  artifax_cb   file callback: ARTIFAX.DAT (0x290 bytes) into GS+0x2A2
- *   C:00D76  encntrs_cb   file callback: ENCNTRS.DAT from offset 0xCC, 0x4F8 bytes into GS+0xCF6
+ *   C:00D46  artifax_cb   file callback: ARTIFAX.DAT (ARTIFAX_RECS records) into gs.artifacts
+ *   C:00D76  encntrs_cb   file callback: ENCNTRS.DAT from offset 0xCC, NENCINST records into gs.encounters
  *   C:00DBC  new_game     initialise a fresh game block and write it to a slot
  *
  * flushbridge -> bridgedirty_clear is a bsr.b (same file).  menu_options' two switches over the GAME OVER cause and over the
@@ -514,7 +514,7 @@ WORD n;
  * Two channels: A (argument true) and B.  Each has a fire count, an event counter, a period (timrd() ticks, 75 Hz), a deadline
  * (tick) and an event limit; poll reports -1 (and counts a fire) when the event counter reached its limit or the deadline
  * passed (then the deadline moves on by the period).  Channel B (argument 0) is the game clock (one game hour per period, 720 ticks);
- * menu_options saves and restores its remaining time.  The date is the day count GS+0x29E: year 4620 + d/300, month (d%300)/30 + 1,
+ * menu_options saves and restores its remaining time.  The date is the day count gs.game_time: year 4620 + d/300, month (d%300)/30 + 1,
  * day d%30 + 1.
  *
  *   C:01106  timers_clear     clear both channels and the "last hour / last date" memory

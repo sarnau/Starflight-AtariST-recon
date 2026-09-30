@@ -1,6 +1,6 @@
 /*
  * o1_comm_phrases.c - load the phrase controller of an originator from PHRSCTRL.DAT and its text file.
- * Compiled with +S (string constants in the data segment); owns the data D:54BC (text pointer), D:54C0 (name table),
+ * Compiled with +S (string constants in the data segment); owns the data comm_text (D:54BC, the text pointer), comm_names (D:54C0, the name table),
  * the names after it and the strings up to D:55B8.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x851C..0x88DE (962 bytes).

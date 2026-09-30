@@ -10,7 +10,7 @@
  *   C:0F67E  elev_level          the level 0..7 alone
  *   C:0F6BE  level_color         palette[level]
  *   C:0F6D6  select_palette      palrow = the 8-byte palette row of the current planet class (0 -> 6)
- *   C:0F706  palette_entry       entry i of that row (table D:2A66, 6 rows of 8)
+ *   C:0F706  palette_entry       entry i of that row (table paltab, D:2A66, 6 rows of 8)
  */
 #include "sf.h"
 #include "planet.h"

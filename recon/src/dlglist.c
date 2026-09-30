@@ -24,7 +24,7 @@
  *   C:17050  DLGet    122  read flag bit (tags 16..22) or di_w (36) of an item
  *
  * Data (defined in dlgbtn.c): dlgitems[24] (D:9706), ndlg (D:9A06), dlglive (9A08), dlgdrwn (9A09), btntime (9A0A); dlgbase
- * (D:D044) is a pointer defined elsewhere, dlgtype[] is dlgproc.c's.
+ * (dlgbase, D:D044) is a pointer defined elsewhere, dlgtype[] is dlgproc.c's.
  */
 #include "sf.h"
 #include "dlgitem.h"

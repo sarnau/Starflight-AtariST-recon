@@ -22,8 +22,8 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x72AE..0x7366 (184 bytes, six functions).  Starflight game code.
  *
- *   C:072AE  tv_get_pos      (&y, &x) = D:BEA2, D:BEA4
- *   C:072C6  ship_get_map_pos     (&y, &x) = D:BEA6, D:BEA8: the ship's position
+ *   C:072AE  tv_get_pos      (&y, &x) = tv_y (D:BEA2), tv_x (D:BEA4)
+ *   C:072C6  ship_get_map_pos     (&y, &x) = shipmy (D:BEA6), shipmx (D:BEA8): the ship's position
  *   C:072DE  ship_set_map_pos     (y, x)
  *   C:072F2  tv_set_pos      (y, x) clamped to 0..1151 (the map is 1152 units); y is then moved by one
  *                            depending on whether the ship's y is 1152
@@ -157,7 +157,7 @@ VOID sys_star_flare_kills_ship()
  *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 8.0 G (GRAV_SOFT) only the
  *                                  square root of the excess is shown (x10)
  *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)
- *   C:07940  sys_get_planet_num     D:A1B0
+ *   C:07940  sys_get_planet_num     cur_planet_num (D:A1B0)
  */
 /* data moved here from the data-only modules of the relink */
 /* D:105C 1 byte (D:105D pad) - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */

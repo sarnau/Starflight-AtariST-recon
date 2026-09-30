@@ -41,7 +41,7 @@ struct commrec {		/* 0x56 bytes: the communication record of one race */
 	struct phrase *cr_head[16];	/* +16 first entry of each subject; 0: none (the alien falls back to SUBJ_FALLBACK) */
 };
 
-struct cdesc {			/* encounter descriptor handed to the communication code (D:5468, 12 bytes) */
+struct cdesc {			/* encounter descriptor handed to the communication code (enc_desc, D:5468, 12 bytes) */
 	BYTE cd_special_enc, cd_race_id;
 	WORD cd_gx, cd_gy;
 	BYTE cd_zero_before_ships, cd_ship_count, cd_zero_after_ships, cd_ship_count_copy;

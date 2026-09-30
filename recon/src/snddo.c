@@ -12,7 +12,7 @@
  *                           store buffer/size/period, Supexec the loop count times
  *
  * snd_size/snd_data/snd_period are this module's bss (D:9DC0..9DC8, in that order); sndtab is the 3 x 16
- * nibble-to-YM-register table (initialised data at D:37C2).  xbios: 28 = Giaccess, 31 = Xbtimer, 38 = Supexec.
+ * nibble-to-YM-register table (sndtab, initialised data at D:37C2).  xbios: 28 = Giaccess, 31 = Xbtimer, 38 = Supexec.
  */
 #include "sf.h"
 #include "sys.h"

@@ -4,14 +4,14 @@
  * Original: O02.OVL (hunk 5) code offsets 0x8144..0x8734 (1520 bytes, 12 functions).  No strings.
  *
  *   O2:08144  eco_max_capacity         largest capacity over n zones (max16 chain)
- *   O2:0818E  eco_set_group_counts     the number of groups D:80DA / D:80DC from the total capacity
+ *   O2:0818E  eco_set_group_counts     the number of groups eco_producer_groups (D:80DA) / eco_consumer_groups (D:80DC) from the total capacity
  *   O2:0821E  eco_calc_group_counts     the two above
  *   O2:08240  eco_init_slot_counts     count per slot = rand(1..min(capacity/10, 5)) for slots with niche bits
  *   O2:0830E  eco_sum_slot_counts      sum of the 8 slot counts
  *   O2:08348  eco_apportion_species    zl_abundance from capacity and slot counts
  *   O2:08410  eco_accumulate_totals    totals +E..+11 from the slot counts (producer / consumer side by niche_is_plant)
  *   O2:08506  eco_build_food_web       the seven passes above and in o2_eco_zones for n zones
- *   O2:08566  eco_calc_group_sizes     species per group D:80DE / D:80E0: total / groups + 1
+ *   O2:08566  eco_calc_group_sizes     species per group eco_consumer_group_size (D:80DE) / eco_producer_group_size (D:80E0): total / groups + 1
  *   O2:085E4  eco_pick_niche           the niche of a random slot of the wanted side with a count left
  *   O2:08684  eco_assign_species_niche  choose zone and slot for a new species
  */

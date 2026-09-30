@@ -9,7 +9,7 @@
  *            test and swap), then trace the edge a-c into left[], a-b into right[] and fill scanline runs with gfx_fill_scanlines;
  *            for the middle vertex on the other side the second half retraces the lower edge.  A triangle with all vertices on one
  *            scanline is a single horizontal line (drwline from the minimum to the maximum x).  Nothing is drawn when the top
- *            vertex lies below the clip rectangle (D:C374).
+ *            vertex lies below the clip rectangle (clipbot, D:C374).
  * order_pair(a, b, c, d, &p, &q): if (a < b) { *p = c; *q = d; } else { *p = d; *q = c; }
  */
 #include "sf.h"

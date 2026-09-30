@@ -21,11 +21,11 @@
  * o1_ship_a: ship status queries: damaged crew / components, component names and where their efficiency lives.
  *
  * Original: O01.OVL (unit O1), 0x2CE4..0x2E7E.  Strings inline in the code (no +Q).
- * D:A1CC is the game-state record of the ship: a table of six words at +0x248 holds the offsets of the crew records
- * (health byte at record +0x36); the seven ship components keep their efficiency (0..100) at the offsets of
+ * The saved game gs (D:A1CC, gs.h): gs.post_slot holds the crew record offset of each post (the vitality at
+ * CREW_VITALITY from it); the seven ship components keep their condition (0..COND_FULL) at the offsets of
  * ship_component_eff_offset.
  *
- *   O1:2CE4  ship_repair_heal_reset       clear the repair / heal targets (D:5214, D:5216) and the selection
+ *   O1:2CE4  ship_repair_heal_reset       clear the repair / heal targets (repair_target D:5214, heal_target D:5216) and the selection
  *   O1:2CFC  ship_any_crew_injured        true if any of the six crew has 0 < health < VITALITY_FULL
  *   O1:2D52  ship_any_component_damaged   true if any of the seven components has 0 < efficiency < 100
  *   O1:2D9A  ship_component_name          index 0..6 -> "Hull" "Engine" "Sensor" "Comm" "Shield" "Missile" "Laser"
@@ -114,9 +114,9 @@ WORD n;
  * o1_ship_b: the component and crew status lines of the REPAIR / HEAL panels.
  *
  * Original: O01.OVL (unit O1), 0x2E7E..0x324C.  Strings inline in the code (no +Q).
- * gs = D:A1CC, the ship's game-state record (see o1_ship.c).  The component bytes are addressed as gs[n] here: the
- * efficiency of component c is gs[ship_component_eff_offset(c)]; gs[4], gs[6], gs[0xA], gs[0xC] are the "class" bytes of
- * engine, shield, missile, laser.  The bytes D:BC2C..BC31 (engine_off, shield_off, miss_off, laser_off, comm_off, sens_off) mark a component as switched off.
+ * gs (D:A1CC) is the saved game (gs.h).  The efficiency of component c is GSB(ship_component_eff_offset(c)); the "class"
+ * bytes of engine, shield, missile, laser are gs.engine_class, shield_class, missile_class, laser_class.  gs.engine_off ..
+ * gs.sens_off (D:BC2C..BC31) mark a component as switched off.
  *
  *   O1:2E7E  ship_print_component_status  name; armor class / points or class; efficiency; "Current Functionality: ..."
  *   O1:312C  ship_print_crew_status       name is injured / not injured / dead, vitality, durability
@@ -222,7 +222,7 @@ WORD who;
  * reach ship_show_selection_status with a bsr.b, so this range is one file (the HEAL panel functions of the next file
  * share the small select helpers, see o1_ship.c).
  * Repair state: repair_target (D:5214) = component being repaired + 1 (0 none).  gs (D:A1CC) is the ship's game-state record;
- * for repair_target t the material asked for is kept in gs[0x1A64 + 2t] (element id) and gs[0x1A65 + 2t] (amount, 0.1 m^3),
+ * for repair_target t the material asked for is kept in GSB(GS_REPAIR + 2t) (element id) and GSB(GS_REPAIR + 2t + 1) (amount, 0.1 m^3),
  * comp_offflag[c] (D:5218) is the gs offset of the component's "switched off" byte (engine_off .. sensor_off), cleared when
  * it is repaired; the repair screen shows a switched-off component in colour 2.
  *

@@ -3,8 +3,8 @@
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x88DE..0x8998 (186 bytes).
  *
- *   88DE  comm_schedule_next_line   D:D3B8 = now + the line length D:55B8 x 3 (speaker = alien) or / 3 (player): when the next line is due
- *   891A  comm_start_patience_timer   D:C368 = now + 0x5a0
+ *   88DE  comm_schedule_next_line   comm_time (D:D3B8) = now + the line length comm_line_len (D:55B8) x 3 (speaker = alien) or / 3 (player): when the next line is due
+ *   891A  comm_start_patience_timer   comm_reply_deadline (D:C368) = now + 0x5a0
  *   8934  comm_posture_att_change   attitude change of the alien for the player's posture (cr_att[])                        
  *   8970  comm_player_say   the player speaks: select side, pick the phrase for the subject, speak it
  */

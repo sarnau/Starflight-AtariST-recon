@@ -262,7 +262,7 @@ WORD lat, lon, zoom;
  *
  * Original: O01.OVL O1:0xC674..0xC79C.
  *
- *   O1:C674  sin_deg      sine of 0..359 degrees from a 91-entry quarter table at D:57DA (LONG values)
+ *   O1:C674  sin_deg      sine of 0..359 degrees from sintab (D:57DA), a 91-entry quarter table of LONG values
  *   O1:C6EC  cos_deg      cosine as sin_deg(angle + 90)
  *   O1:C712  pseudo_angle monotonic angle-like number of the vector (y0,x0) -> (y1,x1): (dy << 9) / (|dy| + |dx|)
  *                         mirrored by quadrant (0x400 - r for dy < 0, + 0x800 for dx < 0)

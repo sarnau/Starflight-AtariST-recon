@@ -10,7 +10,7 @@
  *                                     fine and the sun-stable award (the only credit changes here), the towing fee
  *   O0:10A8  ops_screen               Interstel Orbital Division banner, report, then the Messages screen; 8 = leave
  *
- * The recommendation records are struct plog (planet.h) at GS+0xB76.
+ * The recommendation records are struct plog (planet.h) in gs.eval.
  */
 #include "sf.h"
 #include "gs.h"

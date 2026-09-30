@@ -17,7 +17,7 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x2ECA..0x3054.
  *
- *   C:02ECA  creature_type_name   body-type name of a creature type (table D:0F8A)
+ *   C:02ECA  creature_type_name   body-type name of a creature type (table creaturename, D:0F8A)
  *   C:02EE4  cargo_init_holds     allocate the ship-hold (0x5EC) and starport-depot (0x56C) buffers in the game state
  *   C:02F06  cargo_init_buffers   set up inventories 2 and 3 in caller buffers (ptr, size, ptr, size)
  *   C:02F76  game_noop_hook       empty

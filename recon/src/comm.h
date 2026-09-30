@@ -216,7 +216,9 @@ extern WORD comm_asked_topic;
 extern BYTE comm_awaiting_posture;
 extern BYTE comm_captain_name[];
 extern struct phrase *comm_last_spoken_alt;
-extern BYTE *comm_question_alt;
+extern BYTE *comm_question_alt;	/* the alternative asked: its [QALT_NO] / [QALT_YES] byte is the answer's attitude change */
+#define QALT_NO		0
+#define QALT_YES	1
 /* the conversation flags (D:D3F6..D3FF), cleared with one memset at the start of a conversation */
 struct commflags {
 	BYTE question_react;	/* D:D3F6 the reaction to the question just asked: -1 pending */

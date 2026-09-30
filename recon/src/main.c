@@ -73,7 +73,7 @@ BYTE **argv;
 			if (menu_options(-1) < 0)	/* MO_QUIT */
 				next = GM_QUIT;
 			else
-				next = (UBYTE) gs.mode;
+				next = gs.mode;
 			break;
 		case GM_STARPORT:
 		case GM_STARPORT_NEW:
@@ -199,7 +199,7 @@ VOID flushbridge()
 {
 	WORD m;
 
-	m = (UBYTE) gs.mode;
+	m = gs.mode;
 	if (m != GM_STARPORT && m != GM_STARPORT_NEW && m != GM_SURFACE && m != GM_SURFACE_RETURN && m != GM_NONE) {
 		if (bridgedirty)
 			enc_end();

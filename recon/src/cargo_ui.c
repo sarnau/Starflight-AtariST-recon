@@ -1230,7 +1230,7 @@ WORD cargo_xfer_take_surface()
 {
 	BYTE type, item;
 	WORD vol, y, x, box;
-	BYTE *rec;
+	struct crec *rec;
 
 	tv_get_pos(&y, &x);
 	creature_box_from_xy(y, x, &box);
@@ -1244,7 +1244,7 @@ WORD cargo_xfer_take_surface()
 			return 0;
 		}
 		cargo_get_cursor(&rec);
-		if (!rec[13]) {
+		if (!rec->cc_collect) {
 			cargo_msg_capture_failed();
 			return 0;
 		}

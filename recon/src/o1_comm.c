@@ -90,7 +90,12 @@ VOID comm_select_player_side()
  *                              and the balance of strengths; picks how many lines the alien says before it signs off
  *   7330  comm_change_attitude attitude += delta, clamped to 0..100, then the mood update
  */
-extern WORD mood_line_limits[];
+#define LL_OBSEQUIOUS	0	/* mood_line_limits[]: the rows, each {min, max} */
+#define LL_FRIENDLY	1
+#define LL_NEUTRAL	2
+#define LL_HOSTILE	3
+#define NLINELIMITS	4
+extern WORD mood_line_limits[][2];
 
 VOID comm_update_mood()
 {
@@ -108,12 +113,12 @@ VOID comm_update_mood()
 	switch (mood_level) {
 	case 0:
 		mood = MOOD_FRIENDLY;
-		range = &mood_line_limits[2];
+		range = mood_line_limits[LL_FRIENDLY];
 		hidecoords(0);
 		break;
 	case 1:
 		mood = MOOD_NEUTRAL;
-		range = &mood_line_limits[4];
+		range = mood_line_limits[LL_NEUTRAL];
 		break;
 	case 2:
 		if (rand(100) < 3) {
@@ -124,7 +129,7 @@ VOID comm_update_mood()
 			range = 0;
 		} else {
 			mood = MOOD_HOSTILE;
-			range = &mood_line_limits[6];
+			range = mood_line_limits[LL_HOSTILE];
 		}
 		break;
 	case 3:
@@ -137,7 +142,7 @@ VOID comm_update_mood()
 		break;
 	default:
 		mood = MOOD_OBSEQUIOUS;
-		range = &mood_line_limits[0];
+		range = mood_line_limits[LL_OBSEQUIOUS];
 		hidecoords(0);
 	}
 	comm_alien_line_limit = range ? rand(range[1] - range[0]) + range[0] : 0;
@@ -228,7 +233,7 @@ struct vessel *vbuf = 0;
 BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
 
 /* D:5288 16 bytes - the alien's lines before it signs off, min / max per mood (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
-WORD mood_line_limits[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
+WORD mood_line_limits[NLINELIMITS][2] = { { 10, 20 }, { 10, 15 }, { 5, 10 }, { 4, 7 } };
 
 BYTE *speaker_name[] = { "TRANSMITTING", "RECEIVING" };
 
@@ -280,7 +285,7 @@ VOID comm_player_answer(a)
 WORD a;
 {
 	if (a == CMD_YES || a == CMD_NO) {
-		comm_change_attitude(a == CMD_YES ? comm_question_alt[1] : comm_question_alt[0]);
+		comm_change_attitude(a == CMD_YES ? comm_question_alt[QALT_YES] : comm_question_alt[QALT_NO]);
 		comm_print_yes_no(a);
 	} else {
 		comm_change_attitude((BYTE) mood * 2);

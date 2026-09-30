@@ -2014,6 +2014,14 @@ locals `level_is_2` → `two_reached` and `fuel2` → `fuel_now`; the cargo reco
 `cs_item` and `cc_type`/`cc_item` like their siblings; `songhdr.w[4]` → `sh_unused[4]`. asmcheck with `--as` for the
 eight globals: 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+Types instead of casts and offsets: the capture test reads `rec->cc_collect` through a `struct crec *` instead of
+`rec[13]`; `struct song` declares its `voiceoff[NVOICES]` and the event streams start at `sizeof(struct song)` instead of
+`+ 14`; the question's attitude bytes are `comm_question_alt[QALT_NO]` / `[QALT_YES]` (a `struct phrase *` would read
+them unsigned); `mood_line_limits` is `[NLINELIMITS][2]` with named rows; the built-in mouse cursors are written as hex
+bitmaps, 16 words a line; the `(UBYTE)` casts of UBYTE fields are gone. asmcheck 204 identical, the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches. The creature database's byte pointers stay: typed ones would index with a
+16-bit multiply, where the original multiplies in LONG.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

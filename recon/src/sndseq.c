@@ -125,7 +125,7 @@ struct song {
 	WORD tempo;
 	BYTE vol;
 	UBYTE nvoice;
-	UWORD voiceoff[1];
+	UWORD voiceoff[NVOICES];
 };
 
 VOID sndstep();
@@ -203,7 +203,7 @@ LONG when;
 	WORD rate, i;
 
 	p = (struct song *) (songbuf + songoff[n]);
-	q = (UBYTE *) (songbuf + songoff[n] + 14);
+	q = (UBYTE *) (songbuf + songoff[n] + sizeof(struct song));
 	rate = tempo2rate(p->tempo);
 	if (p->nvoice > 1)
 		snd_keyclick_off();

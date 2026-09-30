@@ -414,13 +414,13 @@ BYTE enc_spawn_reinforcements()
 		tbl = &vtypes[VT_SCOUT];
 	else
 		tbl = &vtypes[VT_TRANSPORT];
-	for (s = nalien + 1; s <= nalien + comm_alien_ships - save && s < 25; s++)
+	for (s = nalien + 1; s <= nalien + comm_alien_ships - save && s < NSHIPSLOTS; s++)
 		enc_create_ship(s, tbl, -1);
 	nalien += comm_alien_ships - save;
-	if (s >= 25) {
+	if (s >= NSHIPSLOTS) {
 		s = 1;
 		n = 1;
-		for (; n <= nalien - 24 && s < 25; s++) {
+		for (; n <= nalien - (NSHIPSLOTS - 1) && s < NSHIPSLOTS; s++) {
 			if (aliens[s].al_hp <= 0) {
 				enc_create_ship(s, tbl, -1);
 				n++;

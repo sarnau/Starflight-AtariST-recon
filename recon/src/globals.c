@@ -241,7 +241,7 @@ WORD fire_time;		/* D:9DF4 */
 UBYTE nshot;		/* D:9DF6 */
 BYTE nshot_pad;		/* D:9DF7 alignment */
 UWORD cur_shot;		/* D:9DF8 */
-struct shot shots[21];		/* D:9DFA NSHOTS */
+struct shot shots[NSHOTS];		/* D:9DFA */
 BYTE player_fire_lock;		/* D:9F9E */
 BYTE laser_deflect;		/* D:9F9F */
 BYTE combat_flag_unused;		/* D:9FA0 */
@@ -296,11 +296,11 @@ BYTE padblink;		/* D:A0D0 */
 BYTE padblink_pad;		/* D:A0D1 alignment */
 WORD starclass;		/* D:A0D2 */
 WORD skycolor_var;		/* D:A0D4 */
-WORD planets[8];		/* D:A0D6 */
-WORD orbx[8];		/* D:A0E6 */
-WORD orby[8];		/* D:A0F6 */
-WORD orba[8];		/* D:A106 */
-WORD orbb[8];		/* D:A116 */
+WORD planets[NORBITS];		/* D:A0D6 */
+WORD orbx[NORBITS];		/* D:A0E6 */
+WORD orby[NORBITS];		/* D:A0F6 */
+WORD orba[NORBITS];		/* D:A106 */
+WORD orbb[NORBITS];		/* D:A116 */
 WORD shipx;		/* D:A126 */
 WORD shipy;		/* D:A128 */
 BYTE shipdirty;		/* D:A12A */
@@ -408,7 +408,7 @@ UWORD linewds;		/* D:D068 */
 BYTE _savsp[4];		/* D:D06A */
 BYTE SysBase[4];		/* D:D06E */
 BYTE DOSBase[56];		/* D:D072 */
-struct alien aliens[25];		/* D:D0AA */
+struct alien aliens[NSHIPSLOTS];		/* D:D0AA */
 struct vessel vtypes[4];		/* D:D302 */
 WORD nalien;		/* D:D35A */
 struct star *hy_stars;		/* D:D35C */
@@ -417,9 +417,9 @@ struct flux *hy_flux;		/* D:D364 */
 BYTE *hyper_planets;		/* D:D368 */
 BYTE ship_cloak;		/* D:D36C */
 BYTE cur_alien;		/* D:D36D */
-BYTE shot_done[20];		/* D:D36E */
+BYTE shot_done[SHOT_SLOTS];		/* D:D36E */
 WORD alien_str;		/* D:D382 */
-BYTE al_state[26];		/* D:D384 */
+BYTE al_state[NSHIPSLOTS + 1];		/* D:D384 (one more than the slots, never used) */
 WORD target_slot;		/* D:D39E */
 WORD player_word;		/* D:D3A0 */
 WORD alien_word;		/* D:D3A2 */

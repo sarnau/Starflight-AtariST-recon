@@ -158,7 +158,7 @@ WORD dx, dy;
 
 VOID combat_draw_projectiles()
 {
-	for (cur_shot = 0; cur_shot < 20; cur_shot++) {
+	for (cur_shot = 0; cur_shot < SHOT_SLOTS; cur_shot++) {
 		if (!shots[cur_shot].sh_class)
 			continue;
 		if (shot_done[cur_shot]) {
@@ -217,7 +217,7 @@ BYTE owner, class;
 	i = 0;
 	while (i <= nshot && shots[i].sh_class)
 		i++;
-	if (i < 20) {
+	if (i < SHOT_SLOTS) {
 		if (owner == SHOT_PLAYER) {
 			player_fire_lock = -1;
 			ship_burn_fuel(5);
@@ -689,7 +689,7 @@ VOID combat_step_projectiles()
 {
 	BYTE i;
 
-	for (cur_shot = 0; cur_shot < 20; cur_shot++) {
+	for (cur_shot = 0; cur_shot < SHOT_SLOTS; cur_shot++) {
 		if (shots[cur_shot].sh_class == MISSILE_PLASMA) {
 			if (shots[cur_shot].sh_speed > 24)
 				shots[cur_shot].sh_speed = 24;

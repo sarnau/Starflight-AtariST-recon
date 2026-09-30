@@ -1571,6 +1571,12 @@ twice the bitmap, so also the first 18 words of `box_index` after it in the same
 block, and the next init clears it all). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**Shot, orbit and ship-slot bounds named (done).** enc.h: `SHOT_SLOTS` (20, the shots in flight; `shots[NSHOTS]` has one
+slot more, which the free-slot search reads) bounds `shot_done[]`, the two shot loops and the search; `NSHIPSLOTS` (25)
+sizes `aliens[]` and `al_state[NSHIPSLOTS + 1]` and bounds the slot loops of `enc_spawn_reinforcements` (was 25 / 24). `planets`,
+`orbx`, `orby`, `orba`, `orbb` are `[NORBITS]`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -247,11 +247,11 @@ extern BYTE scan_valid;			/* D:9DEA */
 extern WORD fuel_burn;			/* D:9DEC */
 extern WORD starclass;		/* D:A0D2 */
 extern WORD skycolor_var;		/* D:A0D4 */
-extern WORD planets[8];		/* D:A0D6 the colour of the planet in each orbit, 0 none */
-extern WORD orbx[8];		/* D:A0E6 */
-extern WORD orby[8];		/* D:A0F6 */
-extern WORD orba[8];		/* D:A106 */
-extern WORD orbb[8];		/* D:A116 */
+extern WORD planets[NORBITS];		/* D:A0D6 the colour of the planet in each orbit, 0 none */
+extern WORD orbx[NORBITS];		/* D:A0E6 */
+extern WORD orby[NORBITS];		/* D:A0F6 */
+extern WORD orba[NORBITS];		/* D:A106 */
+extern WORD orbb[NORBITS];		/* D:A116 */
 extern WORD shipx, shipy;	/* D:A126, D:A128 */
 extern BYTE shipdirty;		/* D:A12A */
 extern BYTE sysredraw;		/* D:A12B */

@@ -136,7 +136,8 @@ extern BYTE shots_exchanged;	/* D:9DF2 an alien fired, or the player fired and t
 extern WORD fire_time;		/* D:9DF4 */
 extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
 extern UWORD cur_shot;		/* D:9DF8 shot being processed */
-#define NSHOTS		21
+#define NSHOTS		21		/* shots[]: SHOT_SLOTS and one more, which the free-slot search reads at shots[nshot] */
+#define SHOT_SLOTS	20		/* the shots in flight at most */
 extern struct shot shots[];	/* D:9DFA */
 extern BYTE player_fire_lock;	/* D:9F9E the player fired: no new shot until enc_tick clears it */
 extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view */
@@ -147,15 +148,16 @@ extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view
 #define SHOT_ALIEN	0
 #define SHOT_PLAYER	1
 #define MISSILE_PLASMA	6		/* the missile class of the Plasma Bolt (drawn as a tile, the others as a dot) */
+#define NSHIPSLOTS	25		/* aliens[]: the player and up to 24 aliens */
 extern struct alien aliens[];	/* D:D0AA the ship slots */
 #define arena	((struct ship *) &aliens[0].al_x)	/* D:D0AC the same slots seen two bytes in, as struct ship */
 extern struct vessel vtypes[];	/* D:D302 the vessel types of the encounter's race */
 extern WORD nalien;		/* D:D35A number of ships besides the player */
 extern BYTE ship_cloak;		/* D:D36C */
 extern BYTE cur_alien;		/* D:D36D slot the AI is working on */
-extern BYTE shot_done[];	/* D:D36E [20] shot has exploded */
+extern BYTE shot_done[];	/* D:D36E [SHOT_SLOTS] shot has exploded */
 extern WORD alien_str;		/* D:D382 total strength of the aliens */
-extern BYTE al_state[];		/* D:D384 per slot: 1 fired its laser at the player, a cloaked miss (the beam is drawn jittered),
+extern BYTE al_state[];		/* D:D384 [NSHIPSLOTS + 1] per slot: 1 fired its laser at the player, a cloaked miss (the beam is drawn jittered),
 				   2 laser hit (drawn without jitter) */
 extern WORD target_slot;	/* D:D39E target of the player's last shot; > 0 draws the laser beam */
 

@@ -127,6 +127,13 @@ BYTE *s;
 	return v;
 }
 
+/* the code wheel (docs/copy-protection.md): a place, an artifact and a race give a code, compared modulo CW_MOD */
+#define CW_PLACES	24		/* placename[]; the artifact ring has as many (artiname[]) */
+#define CW_RACES	9		/* code_racename[] */
+#define CW_ADD		37		/* codehash: (c (c - 1) + n (n + 1) + CW_ADD) % CW_MOD */
+#define CW_MOD		307
+#define CW_DIGITS	6		/* the digits the player may type */
+
 VOID codereq(place, artifact, race)
 WORD place, artifact, race;
 {
@@ -159,7 +166,7 @@ VOID readcode(place, artifact, race, out)
 WORD place, artifact, race;
 LONG *out;
 {
-	BYTE buf[7];
+	BYTE buf[CW_DIGITS + 1];
 	BYTE bad;
 
 	tw_printf("\n");
@@ -169,7 +176,7 @@ LONG *out;
 			codereq(place, artifact, race);
 			tw_reset_line_count();
 			tw_printf("\n");
-			tw_input("Code:", buf, 6);
+			tw_input("Code:", buf, CW_DIGITS);
 			*out = parsecode(buf);
 			if (*out < 0) {
 				tw_printf("Please Use Numbers Only.\n");
@@ -187,14 +194,14 @@ WORD place, artifact, race;
 	WORD n, t;
 
 	if (place < artifact)
-		n = place - artifact + 24;
+		n = place - artifact + CW_PLACES;
 	else
 		n = place - artifact;
 	t = n;
 	t++;
 	t = t * n;
 	n = (race - 1) * race + t;
-	return (n + 37) % 307;
+	return (n + CW_ADD) % CW_MOD;
 }
 
 BYTE seccheck()
@@ -202,15 +209,15 @@ BYTE seccheck()
 	WORD place, artifact, race;
 	LONG code;
 
-	place = rand(24);
-	artifact = rand(24);
-	race = rand(9);
+	place = rand(CW_PLACES);
+	artifact = rand(CW_PLACES);
+	race = rand(CW_RACES);
 	readcode(place, artifact, race, &code);
-	code = code % 307;
+	code = code % CW_MOD;
 	if (codehash(place, artifact, race) != code) {
 		if (!confirm("Are you sure?")) {
 			readcode(place, artifact, race, &code);
-			code = code % 307;
+			code = code % CW_MOD;
 			if (codehash(place, artifact, race) != code)
 				return 0;
 			else

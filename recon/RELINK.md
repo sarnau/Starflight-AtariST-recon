@@ -1819,6 +1819,11 @@ topography net, so `land_grid` / `land_mesh` step `ys` / `xs` by it and read the
 `py[NET_ROW + 1]` (were 12 / 13), and the two callers size their arrays `NET_ROW * NET_ROW` (was 144). Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The code wheel's numbers named (done).** o1_dock.c `CW_PLACES` (24, the places and the artifacts of the wheel),
+`CW_RACES` (9), `CW_ADD` / `CW_MOD` (37 / 307: `codehash` and the comparison modulo 307) and `CW_DIGITS` (6, the typed
+code) replace the bare numbers of `seccheck`, `codehash` and `readcode`. Checks: `asmcheck.py` 204 modules identical;
+the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

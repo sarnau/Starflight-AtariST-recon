@@ -15,6 +15,8 @@
 #include "sys.h"
 #include "items.h"
 
+#define BLACK_BOX_PRICE	300		/* the Black Box costs 30 m^3 of Endurium (tenths) */
+
 /* D:2330 140 bytes - format with the quantity / 10 . quantity % 10 */
 BYTE *thrynn_msg_plutonium = "We dettect you are carrrying ssome plllutonium. We willl payy welll for thisss. Let uss ssay %d.%d unitss of energy crystalsss. Agreed?";
 
@@ -75,8 +77,8 @@ WORD reply;
 	WORD have;
 
 	if (reply == REPLY_YES) {
-		if (cargo_have_at_least(300, MIN_ENDURIUM, &have)) {
-			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -300);
+		if (cargo_have_at_least(BLACK_BOX_PRICE, MIN_ENDURIUM, &have)) {
+			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, -BLACK_BOX_PRICE);
 			cargo_add(OBJ_ARTIFACT, ART_BLACK_BOX);
 			bridge_draw_status_values(-1);
 		} else {

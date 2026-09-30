@@ -37,7 +37,7 @@ WORD lo, hi, v;
 BYTE slotin(py, px, k)
 WORD py, px, k;
 {
-	return !rangecmp(0, 47, py - acrewin[k][0]) && !rangecmp(0, 23, px - acrewin[k][1]);
+	return !rangecmp(0, ACRE_H - 1, py - acrewin[k][0]) && !rangecmp(0, ACRE_W - 1, px - acrewin[k][1]);
 }
 
 WORD nextslot()

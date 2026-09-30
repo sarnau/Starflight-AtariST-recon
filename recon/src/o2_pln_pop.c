@@ -169,8 +169,8 @@ WORD box;
 	WORD xoff, yoff;
 	struct boxobj *o;
 
-	*px = rand2(48);
-	*py = rand2(96);
+	*px = rand2(BOX_W);
+	*py = rand2(BOX_H);
 	creature_box_to_xy(box, &yoff, &xoff);
 	if (planet_cell_is_land(*py + yoff, *px + xoff)) {
 		artifact_maybe_place(box, *px, *py);

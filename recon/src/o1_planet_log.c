@@ -109,7 +109,7 @@ struct plog *e;
 		if (e->pg_flags & PGF_NO_WATER)
 			n++;
 		if (!gs.warned)
-			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 100);
+			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - PLOG_WARNING);
 		else {
 			v = (LONG) n * PLOG_FINE_HAZARD;
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - v);

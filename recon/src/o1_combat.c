@@ -866,7 +866,7 @@ VOID enc_alien_ai_step()
 	has_missiles = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_missile_class;
 	has_laser = comm_alien_weapons_armed && vtypes[aliens[cur_alien].al_type].vs_laser;
 	fire_when_hostile = 0;		/* never set: the "|| (fire_when_hostile && hostile)" branch is dead */
-	missile_ready = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
+	missile_ready = shot_count[SHOT_ALIEN] < SHOT_SLOTS / 2 && aliens[cur_alien].al_time <= timrd();
 	laser_ready = aliens[cur_alien].al_time <= timrd();
 	too_close = combat_dist_to_player(cur_alien) <= CLOSE_RANGE && !has_laser;
 	in_laser_range = combat_dist_to_player(cur_alien) < LASER_RANGE;
@@ -983,7 +983,7 @@ VOID combat_player_fire()
 				comm_player_fired = -1;
 				if (las && combat_dist_to_player(target_slot) < LASER_RANGE)
 					combat_fire_laser();
-				else if (mis && shot_count[1] < 10) {
+				else if (mis && shot_count[SHOT_PLAYER] < SHOT_SLOTS / 2) {
 					tx = aliens[target_slot].al_x + combat_aim_error();
 					ty = aliens[target_slot].al_y + combat_aim_error();
 					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER,
@@ -1030,8 +1030,8 @@ VOID enc_clear_combat_state()
 {
 	memset(shots, NSHOTS * sizeof(struct shot), 0);
 	nshot = 0;
-	shot_count[1] = 0;
-	shot_count[0] = 0;
+	shot_count[SHOT_PLAYER] = 0;
+	shot_count[SHOT_ALIEN] = 0;
 	fire_time = timer_fires(TIMER_A);
 	combat_flag_unused = 0;
 	target_slot = 0;
@@ -1041,8 +1041,8 @@ VOID enc_init_combat()
 {
 	memset(shots, NSHOTS * sizeof(struct shot), 0);
 	nshot = 0;
-	shot_count[1] = 0;
-	shot_count[0] = 0;
+	shot_count[SHOT_PLAYER] = 0;
+	shot_count[SHOT_ALIEN] = 0;
 	combat_flag_unused = 0;
 	shots_exchanged = 0;
 	fire_time = timer_fires(TIMER_A);

@@ -1066,7 +1066,7 @@ WORD ship_damage_percent()
 		count++;
 	}
 	sum = sum / count;
-	return 100 - sum;
+	return COND_FULL - sum;
 }
 
 WORD cargo_used_percent()

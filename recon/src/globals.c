@@ -55,7 +55,7 @@ WORD prompty;		/* D:9266 */
 WORD promptx;		/* D:9268 */
 WORD *cargo_cursor;		/* D:926A */
 WORD *cargo_end;		/* D:926E */
-WORD *cargo_inv[4];		/* D:9272 */
+WORD *cargo_inv[INV_GROUND + 1];		/* D:9272 */
 BYTE cargo_cur;		/* D:9282 */
 BYTE cargo_no_merge;		/* D:9283 */
 BYTE cargo_datebuf[12];		/* D:9284 */
@@ -152,7 +152,7 @@ WORD wrslot;		/* D:96FC */
 BYTE *glbdest;		/* D:96FE */
 WORD glbpart;		/* D:9702 */
 WORD glbsize;		/* D:9704 */
-struct dlgitem dlgitems[24];		/* D:9706 */
+struct dlgitem dlgitems[NDLGITEM];		/* D:9706 */
 WORD ndlg;		/* D:9A06 */
 BYTE dlglive;		/* D:9A08 */
 BYTE dlgdrwn;		/* D:9A09 */
@@ -235,7 +235,7 @@ BYTE scan_valid;		/* D:9DEA */
 BYTE scan_valid_pad;		/* D:9DEB alignment */
 WORD fuel_burn;		/* D:9DEC */
 WORD saved_mode;		/* D:9DEE */
-UBYTE shot_count[2];		/* D:9DF0 */
+UBYTE shot_count[SHOT_PLAYER + 1];		/* D:9DF0 */
 BYTE shots_exchanged;		/* D:9DF2 */
 BYTE fire_flag_pad;		/* D:9DF3 alignment */
 WORD fire_time;		/* D:9DF4 */
@@ -358,7 +358,7 @@ WORD cur_planet_orbit;		/* D:A1B2 */
 struct galplanet curplanet_rec;		/* D:A1B4 the current planet's GALAXY.DAT record */
 struct star curstar_rec;		/* D:A1C0 the current star's record, kept with the saved game */
 struct gamestate gs;		/* D:A1CC the saved game (gs.h) */
-struct enctype enctypes[51];		/* D:BDCC */
+struct enctype enctypes[ET_END];		/* D:BDCC */
 struct encinst *encinst;		/* D:BE98 */
 WORD enc_cur_type;		/* D:BE9C */
 WORD enc_cur_inst;		/* D:BE9E */
@@ -391,7 +391,7 @@ BYTE viewmode;		/* D:C37E */
 BYTE viewmode_pad;		/* D:C37F alignment */
 LONG rseed;		/* D:C380 */
 WORD msgtile;		/* D:C384 */
-struct slot sndslot[5];		/* D:C386 */
+struct slot sndslot[NVOICES];		/* D:C386 */
 WORD cursong;		/* D:C3CC */
 BYTE clickon;		/* D:C3CE */
 BYTE clickon_pad;		/* D:C3CF alignment */

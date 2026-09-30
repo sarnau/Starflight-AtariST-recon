@@ -11,6 +11,9 @@
 #define YM_MIXER	7		/* bits 0..2 tone off, 3..5 noise off, for A / B / C (0 = on) */
 #define YM_VOL		8		/* 8, 9, 10: volume of A, B, C */
 #define YM_WRITE	0x80
+#define YM_MIX_TONES	0xf8		/* the YM mixer: the three tones on, no noise */
+#define YM_MIX_NOISE_A	0xf1		/* tone B and C, noise A */
+#define YM_MIX_OFF	0xff		/* all off */
 
 /* a song event's first byte (below SE_REST: a note), and its length code */
 #define SE_REST		0x80

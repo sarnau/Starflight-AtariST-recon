@@ -34,7 +34,7 @@ WORD seed;
 	if (seed) {
 		c0 = elevmap[0] = lrange(63, 240);
 		c1 = c0;
-		c2 = elevmap[23 * MAP_W] = lrange(63, 240);
+		c2 = elevmap[(MAP_H - 1) * MAP_W] = lrange(63, 240);
 		c3 = c2;
 		mid = midcell(&elevmap[12 * MAP_W], c0, c2, 0);
 		setcell(&elevmap[13 * MAP_W], lrange(-8, 8) + mid);

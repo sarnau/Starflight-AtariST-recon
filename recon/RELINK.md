@@ -2058,6 +2058,14 @@ linker dictates. No source changed.
 Correction: the notepad's click area in bridge.c is `PAD_ROWS * 4` rows (the notepad's lines), not `TW_ROWS * 4` as
 written in the earlier batch (both are 6). asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
 
+More bare numbers get their names: `COND_FULL - sum` in `ship_damage_percent`; the `YM_MIX_*` settings move to snd.h so
+snddo.c's `Giaccess` uses `YM_MIX_OFF`; `rand2(BOX_W)`, `rand2(BOX_H)`; `ACRE_H - 1`, `ACRE_W - 1`, `(MAP_H - 1) *
+MAP_W`; `shot_count[SHOT_ALIEN]` / `[SHOT_PLAYER]` with the per-side limit `SHOT_SLOTS / 2`; globals.c's array sizes
+(`cargo_inv[INV_GROUND + 1]`, `dlgitems[NDLGITEM]`, `shot_count[SHOT_PLAYER + 1]`, `enctypes[ET_END]`,
+`sndslot[NVOICES]`); new `SALVAGE_RANGE`, `PLOG_WARNING`, `BLACK_BOX_PRICE`; the Orb's return to Sphexi is commented.
+asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches; ghidra_sync still types the
+arrays with the same sizes.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

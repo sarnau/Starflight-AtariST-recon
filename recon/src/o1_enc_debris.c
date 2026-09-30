@@ -19,6 +19,8 @@
 #include "colours.h"
 #include "items.h"
 
+#define SALVAGE_RANGE	15		/* a wreck this close to the player can be salvaged */
+
 #define DEBRIS_BYTES	200		/* the temporary inventory the wrecks' cargo is gathered into */
 
 BYTE debristo()
@@ -31,7 +33,7 @@ BYTE debristo()
 	cargo_select(INV_TV);
 	cargo_set_no_merge(-1);
 	for (i = 1; i <= nalien; i++) {
-		if (aliens[i].al_hp == 0 && combat_dist_to_player(i) < 15) {
+		if (aliens[i].al_hp == 0 && combat_dist_to_player(i) < SALVAGE_RANGE) {
 			if (aliens[i].al_qty[0])
 				cargo_add(OBJ_MINERAL, MIN_ENDURIUM, aliens[i].al_qty[0]);
 			if (c = aliens[i].al_item[0]) {
@@ -62,7 +64,7 @@ VOID debrisfrom()
 
 	cargo_select(INV_TV);
 	for (i = 1; i <= nalien; i++) {
-		if (aliens[i].al_hp == 0 && combat_dist_to_player(i) < 15) {
+		if (aliens[i].al_hp == 0 && combat_dist_to_player(i) < SALVAGE_RANGE) {
 			if (cargo_find(OBJ_MINERAL, MIN_ENDURIUM)) {
 				aliens[i].al_qty[0] = n = cargo_cur_volume();
 				if (n)

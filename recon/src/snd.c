@@ -35,10 +35,6 @@
 #include "snd.h"
 #include "sys.h"
 
-#define YM_MIX_TONES	0xf8		/* the YM mixer: the three tones on, no noise */
-#define YM_MIX_NOISE_A	0xf1		/* tone B and C, noise A */
-#define YM_MIX_OFF	0xff		/* all off */
-
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 

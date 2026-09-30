@@ -121,6 +121,7 @@ struct crew {
 #define NEWGAME_ENDURIUM 200		/* a new game's Endurium in the hold, tenths of a m^3 */
 #define INTEREST_PCT	12		/* the Bank's interest per 300-day year */
 #define PLOG_PAY_POINT	5000		/* a logged planet without hazards pays this per score point */
+#define PLOG_WARNING	100		/* a logged planet with hazards costs only this until Operations warned */
 #define PLOG_FINE_HAZARD 10000		/* a logged planet with hazards costs this per hazard, once warned */
 #define TV_LOST_FINE	10000		/* Operations' fine for a lost terrain vehicle */
 

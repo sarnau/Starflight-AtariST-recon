@@ -47,7 +47,7 @@ WORD count;
 {
 	LONG unused[2];	/* never used: keeps the stack frame the original allocates */
 
-	Giaccess(0xff, YM_WRITE | YM_MIXER);	/* all off */
+	Giaccess(YM_MIX_OFF, YM_WRITE | YM_MIXER);
 	Xbtimer(0, 1, speed, -1L);
 	snd_data = data;
 	snd_size = size;

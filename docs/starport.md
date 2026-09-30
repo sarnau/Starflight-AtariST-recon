@@ -135,7 +135,7 @@ The date is a day count, `gs.game_time` (`GS+0x29E`). `date_decode` ([main.c](..
 
     year = 4620 + d / 300,   month = (d mod 300) / 30 + 1,   day = d mod 30 + 1
 
-A year has 300 days: ten months of 30 days. Dates are printed DD-MM-YYYY, and one game hour is 720 ticks (3.6 s). The
+A year has 300 days: ten months of 30 days. Dates are printed DD-MM-YYYY, and one game hour is 720 `timrd` ticks (9.6 s). The
 Bank's yearly interest uses this 300-day year.
 
 ## 2. The concourse

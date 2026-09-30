@@ -406,9 +406,11 @@ BYTE *drawadr;		/* D:D052 */
 BYTE drawadr_spare[16];		/* D:D056 never referenced */
 UWORD nplanes;		/* D:D066 */
 UWORD linewds;		/* D:D068 */
-BYTE _savsp[4];		/* D:D06A */
-BYTE SysBase[4];		/* D:D06E */
-BYTE DOSBase[56];		/* D:D072 */
+/* the dead Aztec startup's variables (crt0.a68): never used by the game */
+LONG _savsp;		/* D:D06A the saved stack pointer */
+BYTE *SysBase;		/* D:D06E Exec's library base */
+BYTE *DOSBase;		/* D:D072 dos.library's base */
+BYTE DOSBase_spare[52];		/* D:D076 never referenced */
 struct alien aliens[NSHIPSLOTS];		/* D:D0AA */
 struct vessel vtypes[4];		/* D:D302 */
 WORD nalien;		/* D:D35A */

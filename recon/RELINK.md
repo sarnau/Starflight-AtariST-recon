@@ -1594,6 +1594,12 @@ and replace `Tlbread`'s magic number. snd.h: `MAXSONGS` (36), `songoff[MAXSONGS 
 `skilldone` is `[PTR_SKILL5 + 1]`, `stpal` `[NCOLOURS]` (globals.c now includes colours.h). Checks: `asmcheck.py` 204
 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The dead startup's variables typed (done).** `_savsp`, `SysBase` and `DOSBase` (D:D06A..D075) are what crt0.a68, Aztec's
+Amiga startup linked in as dead code, writes: a `LONG` (the saved stack pointer) and two library base pointers (were
+`BYTE [4]`, `[4]`, `[56]`); the 52 bytes after `DOSBase` are `DOSBase_spare` (never referenced). Checks: `asmcheck.py`
+203 modules identical, globals.c only `_DOSBase,56` split into `_DOSBase,4` and `_DOSBase_spare,52`; the relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

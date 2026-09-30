@@ -10,7 +10,8 @@
  *   O2:097F2  creature_move_to          move the current creature's object inside its box; redraw old and new cell
  *   O2:0986C  creature_step             one step towards (dir != 0) or away from (dir == 0) the TV or the shot target
  *   O2:09966  creature_approach_step    towards the TV (twice while flying, until adjacent); clears the attack flag
- *   O2:099D4  creature_flee_step        away from the TV or the shot cell (twice while flying); the moved flag is set and cleared again
+ *   O2:099D4  creature_flee_step        away from the TV or the shot cell (twice while flying); the moved flag is set
+ *                                       and cleared again
  *   O2:09A2A  creature_wander_step      random step; flying, 70% a second step
  *   O2:09B46  creature_hp_decrease / 09B7E creature_stamina_decrease / 09BA0 creature_stamina_regen
  *   O2:09BD0  creature_attack_rounds    1..3

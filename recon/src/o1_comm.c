@@ -1,6 +1,7 @@
 /*
  * o1_comm.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: o1_comm_state, o1_comm_mood, o1_comm_talk, o1_comm_poll, o1_comm_load, o1_enc_vessels, o1_comm_init, o1_comm_finish.
+ * its data one block).  Its parts, in address order: o1_comm_state, o1_comm_mood, o1_comm_talk, o1_comm_poll,
+ * o1_comm_load, o1_enc_vessels, o1_comm_init, o1_comm_finish.
  */
 #include "comm.h"
 #include "enc.h"
@@ -91,7 +92,8 @@ extern WORD mood_line_limits[];
 
 VOID comm_update_mood()
 {
-	WORD base_level, outmatched, level_is_2, mood_level;	/* thresholds reached; + 2 (obsequious) when the player is far stronger */
+	WORD base_level, outmatched, level_is_2, mood_level;	/* thresholds reached; + 2 (obsequious) when the player
+								   is far stronger */
 	WORD *range;
 
 	base_level = (attitude >= comm_alien->cr_mood[0]) + (attitude >= comm_alien->cr_mood[1]) + (attitude >= comm_alien->cr_mood[2]);
@@ -138,7 +140,8 @@ VOID comm_update_mood()
 	}
 	comm_alien_line_limit = range ? rand(range[1] - range[0]) + range[0] : 0;
 	if (mood == MOOD_ATTACK)
-		for (cur_alien = 1; cur_alien <= 15; cur_alien++)	/* the first 15 slots only, although nalien may reach NSHIPSLOTS - 1 */
+		for (cur_alien = 1; cur_alien <= 15; cur_alien++)	/* the first 15 slots only, although nalien may
+									   reach NSHIPSLOTS - 1 */
 			enc_delay_next_action();
 }
 
@@ -167,7 +170,8 @@ WORD delta;
  *
  *   73A0  comm_print_speaker_header   'TRANSMITTING:' / 'RECEIVING:'
  *   73DA  comm_print_yes_no           the player's answer
- *   7402  comm_distress_fee           charge for the rescue (distance to the home star / 5 x the current Endurium price, at least 15000)
+ *   7402  comm_distress_fee           charge for the rescue (distance to the home star / 5 x the current Endurium
+ *                                     price, at least 15000)
  *   7498  comm_player_topic           topic menu -> conversation subject
  *   74C2  comm_player_answer          YES (0) / NO (1) change the attitude by the alien's answer bytes; other: leave
  *   751C  comm_talk_menu_action             menu choice -> result code (8/9/10) and side switches
@@ -448,7 +452,8 @@ VOID comm_end_if_comm_off()
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x7806..0x7AF6 (752 bytes).
  *
- *   7806  comm_poll   comm_poll(kclass, psub): kclass MENU_COMM hail / distress, MENU_TALK, MENU_POSTURE, MENU_TOPICS, MENU_YESNO, sub-key
+ *   7806  comm_poll   comm_poll(kclass, psub): kclass MENU_COMM hail / distress, MENU_TALK, MENU_POSTURE, MENU_TOPICS,
+ *                     MENU_YESNO, sub-key
  *                     in *psub; returns a result code (8 talk, 9 hailed, 11 answer, 4 wait, -1 nothing)
  */
 
@@ -586,7 +591,8 @@ WORD *psub;
  *
  *   7AF6  comm_load_alien     load the alien's phrase record (comm_load_phrases), initial mood and attitude; 0 on failure
  *   7C8C  comm_init_player    the player's side: names, the crew's races, the player's phrase record (originator 0x10)
- *   7D5E  comm_calc_translate_skill     the player's translation skill @D3B6 (garbles alien words) from the communications officer
+ *   7D5E  comm_calc_translate_skill     the player's translation skill @D3B6 (garbles alien words) from the
+ *                                       communications officer
  */
 
 BYTE comm_load_alien()
@@ -687,7 +693,8 @@ VOID comm_calc_translate_skill()
  *
  *   7E4A  enc_read_vessel_records_cb  disk callback: read 22-byte records until the race matches, then the next two
  *   7EB4  enc_load_vessel_types       vessels.dat -> up to 4 ship types (vtypes[]) for the encounter race, creates the ships
- *                                     of the alien slots, sets comm_flags.aliens_shielded / aliens_armed and the alien strength alien_str (D:D382)
+ *                                     of the alien slots, sets comm_flags.aliens_shielded / aliens_armed and the alien
+ *                                     strength alien_str (D:D382)
  */
 
 WORD enc_read_vessel_records_cb(fh)
@@ -755,7 +762,9 @@ VOID enc_load_vessel_types()
  * Original: O01.OVL hunk 4 (O1), offsets 0x812E..0x8408 (732 bytes).  bsr.b from comm_mem_init to comm_set_mem_active and from
  * comm_init_encounter to comm_reset_session prove one source file.
  *
- *   812E  comm_calc_player_strength     player_str (D:9FAA) = the player's strength: sum of the weapon/shield component levels, doubled in a normal encounter when the captain's five skills sum to >= 1000
+ *   812E  comm_calc_player_strength     player_str (D:9FAA) = the player's strength: sum of the weapon/shield component
+ *                                       levels, doubled in a normal encounter when the captain's five skills sum to >=
+ *                                       1000
  *   81CE  comm_set_mem_active     set comm_mem_active (D:544F)
  *   81DC  comm_get_mem_active     read comm_mem_active (D:544F)
  *   81EA  comm_mem_init       allocate COMM_MEM_BYTES 'commmem' for the phrase data

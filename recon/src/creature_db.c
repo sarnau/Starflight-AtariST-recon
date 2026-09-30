@@ -7,18 +7,21 @@
  *
  * Arena layout (offsets from the base, D:92D2):  class table 6 x 28 bytes; class aux 6 x 12 (+0xA8); species 79 x 182 (+0xF0);
  * area D:BEAA (+0x3A1A, 500 bytes, unused here); box bitmap 288 bits = 36 bytes; box index 289 words (start record of each
- * box, index[288] = number of records); records.  The map is 12 x 24 boxes (96 x 48 map units); box = y/96*24 + x/48 (row = latitude, column = longitude).
+ * box, index[288] = number of records); records.  The map is 12 x 24 boxes (96 x 48 map units); box = y/96*24 + x/48
+ * (row = latitude, column = longitude).
  *
  *   C:07DB8/07DC6 creature_db_get_ready / set_ready    the "allocated" flag creature_db_ready (D:105E)
  *   C:07DD4  creature_db_init      allocate the arena (arena_alloc), clear it in chunks of 32000 bytes
  *   C:07ECC  creature_db_fini      clear the bitmap + start of the index, free the arena
  *   C:07F00/07F34/07F6A  creature_box_mark / unmark / is_marked   bit 7 - n%8 of byte n/8 of the bitmap
- *   C:07FA6  creature_box_pick_victim  the occupied box farthest from box cur (the one needing room), not the ship's (eviction candidate)
+ *   C:07FA6  creature_box_pick_victim  the occupied box farthest from box cur (the one needing room), not the ship's
+ *                                      (eviction candidate)
  *   C:080E2  creature_mem_move     move records [a, b) up by one or two record slots
  *   C:0813E  creature_index_shift  add +-1/+-2 to the start index of every box above box
  *   C:08198  creature_box_purge    delete the class 6 records of a box (up to 40 tries)
  *   C:08202  creature_record_delete / C:08296 creature_box_clear / C:0834C creature_record_alloc / C:083EA creature_record_add
- *   C:084C4  creature_box_first / C:08506 creature_box_more / C:08520 creature_record_next    record iteration (end in box_end, D:92EA)
+ *   C:084C4  creature_box_first / C:08506 creature_box_more / C:08520 creature_record_next    record iteration (end in
+ *                               box_end, D:92EA)
  *   C:08544  creature_box_from_xy / C:08584 creature_box_to_xy    box <-> map position
  *   C:085B6  creature_species_ptr / C:085CA creature_zone_ptr / C:085E2 creature_zone_env_ptr
  *   C:085FA  creature_box_dump     debug dump with "More?" prompt
@@ -150,7 +153,9 @@ BYTE big;
 		unit = 2;
 	else
 		unit = 1;
-	lmove(box_records + (LONG) first * BOX_UNIT_BYTES, box_records + (LONG) first * BOX_UNIT_BYTES + (LONG) unit * BOX_UNIT_BYTES, (LONG) ((UWORD) (end - first) * BOX_UNIT_BYTES));
+	lmove(box_records + (LONG) first * BOX_UNIT_BYTES,
+	    box_records + (LONG) first * BOX_UNIT_BYTES + (LONG) unit * BOX_UNIT_BYTES,
+	    (LONG) ((UWORD) (end - first) * BOX_UNIT_BYTES));
 }
 
 VOID creature_index_shift(box, up, sign)
@@ -218,7 +223,8 @@ WORD box;
 	total = box_index[NBOXES];
 	next = box_index[box + 1];
 	n = next - box_index[box];
-	lmove(box_records + (LONG) next * BOX_UNIT_BYTES, box_records + (LONG) box_index[box] * BOX_UNIT_BYTES, (LONG) ((UWORD) (total - next) * BOX_UNIT_BYTES));
+	lmove(box_records + (LONG) next * BOX_UNIT_BYTES, box_records + (LONG) box_index[box] * BOX_UNIT_BYTES,
+	    (LONG) ((UWORD) (total - next) * BOX_UNIT_BYTES));
 	for (i = box + 1; i <= NBOXES; i++)
 		box_index[i] -= n;
 	creature_box_unmark(box);

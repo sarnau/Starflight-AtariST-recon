@@ -2,7 +2,8 @@
  * comm_thrynn2.c - Thrynn script: buy an artifact.
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xCC10..0xCDDE (462 bytes).
  *
- *   C:0CC10  comm_thrynn_offer_buy_artifact   walk the cargo list to the (orbit_tries)-th artifact and offer energy crystals for it;
+ *   C:0CC10  comm_thrynn_offer_buy_artifact   walk the cargo list to the (orbit_tries)-th artifact and offer energy
+ *                                             crystals for it;
  *                                             the first pass counts the artifacts and gives up at random
  *   C:0CD88  comm_thrynn_artifact_answer      yes: pay the crystals and remove the artifact; no: next artifact
  *
@@ -69,7 +70,8 @@ VOID comm_thrynn_offer_buy_artifact()
 		orbit_number = cargo_cur_item();
 		name = cargo_cur_name();
 		trade_pay = price = min(max((UWORD) cargo_cur_value() / 33, 10), cargo_free_space() + cargo_cur_volume());
-		sprintf(buf, thrynn_msg_artifact.fmt, thrynn_msg_artifact.article[txt_is_vowel(*name) ? 1 : 0], name, price / 10, price % 10,
+		sprintf(buf, thrynn_msg_artifact.fmt, thrynn_msg_artifact.article[txt_is_vowel(*name) ? 1 : 0], name,
+		    price / 10, price % 10,
 		    thrynn_msg_artifact.price_suffix[price > 10 ? 1 : 0]);
 		reply_yes = 0;
 		reply_no = 5;

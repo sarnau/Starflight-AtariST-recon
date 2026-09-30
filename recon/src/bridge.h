@@ -1,7 +1,8 @@
 /*
  * bridge.h - the Bridge (command handlers, command menus, status panel, mode switching; C:0x8B30..0xB7C6): the functions of
  * other modules it calls, the overlay entries, its global variables and the command menu records.
- * Data offsets are data-hunk offsets (D:xxxx = 0x7FFE + a4 displacement).  Return types are what the callers show (tst.b / tst.w /
+ * Data offsets are data-hunk offsets (D:xxxx = 0x7FFE + a4 displacement).  Return types are what the callers show
+ * (tst.b / tst.w /
  * move.l after the call).
  */
 #ifndef BRIDGE_H
@@ -17,7 +18,8 @@ extern BYTE bridge_get_from_surface(), bridge_get_menu_id(), enc_get_alien_prese
 extern BYTE *bridge_ship_name(), *bridge_crew_name();
 extern VOID bridge_planet_destroyed_event(), bridge_set_menu(), bridge_menu_select(), bridge_set_station_title();
 extern VOID bridge_hide_pad(), bridge_show_pad();
-extern WORD planet_get_gravity_raw();			/* C:76DE planet_get_gravity_raw: no arguments, word +2 of the current planet */
+extern WORD planet_get_gravity_raw();			/* C:76DE planet_get_gravity_raw: no arguments, word +2 of the
+							   current planet */
 extern WORD artifact_table_find();
 extern BYTE over_get(), underway(), curidle();
 extern BYTE clock_tick();
@@ -28,7 +30,8 @@ extern VOID sys_set_planet_palette(), drawmap(), drawlegend(), coordmap(), sitec
 extern VOID land_enter_surface_data(), land_leave_surface_data(), creature_db_init(), creature_db_fini();
 extern VOID cargo_tv_init(), cargo_tv_free(), ship_heat_reset(), sys_locate_current_star(), mapbuild(), planet_generate();
 extern VOID bridge_disable_cruise_btn(), bridge_enable_cruise_btn(), bridge_cmd_bridge(), bridge_draw_status_panel();
-extern VOID bridge_draw_status_values(), bridge_reload_alien_tiles(), bridge_start_comm(), bridge_end_comm(), bridge_load_alien_race();
+extern VOID bridge_draw_status_values(), bridge_reload_alien_tiles(), bridge_start_comm(), bridge_end_comm(),
+    bridge_load_alien_race();
 extern VOID bridge_enter_system_mode(), bridge_enter_orbit_mode(), bridge_enter_hyper_mode(), bridge_enter_homeorbit_mode();
 extern VOID bridge_enter_pad_mode(), bridge_enter_landed_mode(), bridge_switch_mode(), bridge_update_side_panel();
 extern VOID bridge_poll_mode(), bridge_reset_to_home(), bridge_move_step(), bridge_leave_encounter(), ship_hull_heat_damage();
@@ -47,10 +50,13 @@ extern WORD ship_get_fuel_burn(), comm_poll(), sysmove();
 /* sysmove's result: SYS_STAY, SYS_LEAVE or the orbit (1 ..) of the planet the ship reached */
 #define SYS_STAY	0
 #define SYS_LEAVE	(-1)		/* out of the system map: back to hyperspace */
-extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization();
-extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(), ship_set_cloak(), combat_player_fire(), enc_move_player();
+extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(),
+    scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization();
+extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(),
+    ship_set_cloak(), combat_player_fire(), enc_move_player();
 extern WORD comm_distress_call();
-extern VOID comm_reset_state(), hyper_show_map(), hyper_place_ship(), hyper_step_check(), hyper_travel_step(), rotstep(), setmap(), leavesurf();
+extern VOID comm_reset_state(), hyper_show_map(), hyper_place_ship(), hyper_step_check(), hyper_travel_step(),
+    rotstep(), setmap(), leavesurf();
 extern VOID acresinit(), acresfini(), dockanim(), dock_launch(), padinit(), padnop(), padopen(), padkey(), ataraxia();
 extern VOID sysenter(), sysdraw(), systick();
 /* sysenter(dir): where the ship enters the star system -- 1 .. 8 the edge of that heading (out of hyperspace), or */
@@ -101,8 +107,11 @@ extern WORD last_mode;			/* D:92FE the previous Bridge mode (BM_*), or how the B
 #define PREV_SURFACE	11		/* back from the planet surface */
 #define PREV_EMBARK	12		/* the Bridge re-entered after the ship launched from the surface */
 #define PREV_CARGO	13		/* back from the Cargo screen */
-extern BYTE redraw_sys, redraw_hyper, redraw_pass;	/* D:9300 D:9301 D:9302 redraw requests, cleared after each idle pass: the system
-							   view in full (systick), the hyperspace view in full (the star blink, every 60 ticks),
+extern BYTE redraw_sys, redraw_hyper, redraw_pass;	/* D:9300 D:9301 D:9302 redraw requests, cleared after each idle
+							   pass: the system
+							   view in full (systick),
+							    the hyperspace view in full (the star blink,
+							    every 60 ticks),
 							   and one set on every pass that only reaches hyper_step_check's unused argument */
 extern BYTE pad_repeat;			/* D:9303 direction pad auto-repeat */
 extern WORD pad_item;			/* D:9304 repeating pad item */

@@ -83,7 +83,8 @@ WORD personnel_screen()
 				    DI_RADIO, AT_FAR(-6), AT_MID(-38), "Elowan", DA_CALL, pers_init_new_crew, DA_KEY, 'e',
 				    DI_RADIO, AT_FAR(-10), AT_MID(-2), "Android", DA_CALL, pers_init_new_crew, DA_KEY, 'a',
 				    0);
-				dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, 0);
+				dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY,
+				    '#', DS_CLOSE, 0);
 				if (dlgrun(0L, NULL)) {
 					choice = 4;	/* any value above PSI_EXIT: leave (not an item) */
 					GSB(off + GS_CREW) = 0;
@@ -95,7 +96,8 @@ WORD personnel_screen()
 		case PSI_TRAIN:
 			pers_clear_buttons();
 			prntat(AT_FAR(-50), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Cost: 300 Mu/Session");
-			prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu", game_state_get_long(GS_CREDITS));
+			prntat(AT_FAR(-20), AT_MID(-68), INK(CLR_BLACK, CLR_GREY), "Balance: %8l Mu",
+			    game_state_get_long(GS_CREDITS));
 			dlgnew();
 			dlgadd(DI_RADIOGRP, 5, DA_VAR, skilldone,
 			    DI_RADIO, AT_MID(-22), AT_MID(-70), "", DA_H, 30, DA_KEY, 's', DA_IMG, IMG(TG_ALWAYS, AL_ROUND),

@@ -39,7 +39,8 @@ WORD max, xoff;
 	setshow(-1);
 	scalrel(msgy[msgdepth], CELL_MID(40) - msgx[msgdepth], CELLS(2), 0, &a, &c);
 	if (prompt) {
-		fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), a, c, msgclr[msgdepth] == TX_NORMAL ? CLR_BLACK : CLR_WHITE);
+		fillrec(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), a, c, msgclr[msgdepth] == TX_NORMAL ? CLR_BLACK
+		    : CLR_WHITE);
 		prntat(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), msgclr[msgdepth], "%s", prompt);
 	}
 	x0 = msgx[msgdepth] + CELL_MID(-38);

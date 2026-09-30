@@ -34,7 +34,8 @@ struct flux {
 
 extern struct star *hy_stars;	/* D:D35C star records, sorted by y */
 extern struct nebula *hy_neb;	/* D:D360 nebula records, sorted by y */
-extern struct flux *hy_flux;	/* D:D364 flux gate records: 64 one-way records, 32 gates listed from both ends; sorted by fx_y1 */
+extern struct flux *hy_flux;	/* D:D364 flux gate records: 64 one-way records, 32 gates listed from both ends; sorted
+				   by fx_y1 */
 extern UBYTE hy_py;		/* D:9FB8 map position y of the ship (the "Start Pos") */
 extern UBYTE hy_px;		/* D:9FB9 map position x */
 /* the Galactic Map (o1_galmap.c, o1_galmap_ui.c): a view of GMAP_ROWS x GMAP_COLS galaxy units, one per half cell, its

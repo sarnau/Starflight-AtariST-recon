@@ -20,7 +20,8 @@ struct species {
 	BYTE sp_niche;		/* +0C niche, NICHE_* bits (nichetbl[niche >> 1]); NICHE_PRODUCER: a plant */
 	BYTE sp_col_lo;		/* +0D colour index, lower */
 	BYTE sp_col_hi;		/* +0E colour index, upper */
-	UBYTE sp_weaponn;	/* +0F how many of the weapon organ the description names: 1 ("a stinger"), 0 an uncounted plural ("claws") */
+	UBYTE sp_weaponn;	/* +0F how many of the weapon organ the description names: 1 ("a stinger"), 0 an
+				   uncounted plural ("claws") */
 	BYTE *sp_pattern;	/* +10 surface pattern word ("soft", "waxy" ...) */
 	BYTE *sp_weapon;	/* +14 weapon organ word */
 	BYTE *sp_head;		/* +18 head / body part word */

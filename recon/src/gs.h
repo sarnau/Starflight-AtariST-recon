@@ -187,7 +187,8 @@ struct gamestate {
 				   MU once and clears it */
 	struct plog eval[NPLOG];	/* +0xB76 the planet log: the planet evaluation records (planet.h) */
 	BYTE evaldone[102];	/* +0xC8E bit array: planets already evaluated */
-	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (ENDDATE_NONE: not yet); stops the flares and the
+	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (ENDDATE_NONE: not yet); stops the
+				   flares and the
 				   Endurium price rises */
 	struct encinst encounters[NENCINST];	/* +0xCF6 the encounter instances (ENCNTRS.DAT, enc.h) */
 	BYTE spare_11ee[3];	/* +0x11EE */
@@ -299,7 +300,8 @@ extern struct gamestate gs;		/* D:A1CC */
 /* functions (moved here from the declarations repeated in the C sources) */
 /* bridge.c */
 extern VOID bridge_set_panel_kind(), ui_set_list_sel(), enc_set_alien_present(), bridge_station_captain(),
-	bridge_station_science(), bridge_station_navigator(), bridge_station_engineer(), bridge_station_comm(), bridge_station_doctor();
+	bridge_station_science(), bridge_station_navigator(), bridge_station_engineer(), bridge_station_comm(),
+	    bridge_station_doctor();
 extern WORD ui_get_list_sel();
 /* gamecore.c */
 extern LONG debt_get();

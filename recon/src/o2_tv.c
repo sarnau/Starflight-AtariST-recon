@@ -1,6 +1,7 @@
 /*
  * o2_tv.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: o2_tv_util, o2_tv_ui, o2_tv_cruise, o2_tv_cmds, o2_tv_status, o2_crew_vitality, o2_tv_loop, o2_tv_screen.
+ * its data one block).  Its parts, in address order: o2_tv_util, o2_tv_ui, o2_tv_cruise, o2_tv_cmds, o2_tv_status,
+ * o2_crew_vitality, o2_tv_loop, o2_tv_screen.
  */
 #include "sf.h"
 #include "bridge.h"
@@ -903,8 +904,10 @@ WORD tv_idle_callback()
  *   O2:16A2  tv_zoom_button_states       TVI_ZOOM_OUT / TVI_ZOOM_IN from the zoom level (tv_get_view_mode)
  *   O2:1706  tv_update_buttons           refresh every button for tvmode (TVM_*), back to TVM_DRIVE (flag: erase the cursor)
  *   O2:1924  tv_redraw_screen            tiles, crew and status panels, terrain, cursor, buttons
- *   O2:19AC  tv_enter_mode               set the surface state up for an entry mode (GM_BRIDGE / GM_BRIDGE_EMBARK: landed, TV_OPTIONS, TV_CARGO)
- *   O2:1A6A  cargo_take_egg_and_device_to_tv    landing: the Black Egg and the Flat Device go from the ship's hold to the TV's(cargo_take_egg_and_device_to_tv)
+ *   O2:19AC  tv_enter_mode               set the surface state up for an entry mode (GM_BRIDGE / GM_BRIDGE_EMBARK:
+ *                                        landed, TV_OPTIONS, TV_CARGO)
+ *   O2:1A6A  cargo_take_egg_and_device_to_tv    landing: the Black Egg and the Flat Device go from the ship's hold to
+ *                                               the TV's(cargo_take_egg_and_device_to_tv)
  */
 
 VOID tv_ui_update_cruise_pickup();

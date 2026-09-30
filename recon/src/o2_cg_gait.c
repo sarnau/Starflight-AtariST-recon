@@ -1,12 +1,14 @@
 /*
- * o2_cg_gait.c - the creature generator: the locomotion word and speed class (plants; animals by limb word, legs by gravity, limbless by body shape).
+ * o2_cg_gait.c - the creature generator: the locomotion word and speed class (plants; animals by limb word, legs by
+ * gravity, limbless by body shape).
  *
  * Original: O02.OVL code, O2:0xBB1E..0xC0BA (1436 bytes, string constants in the data segment: +S).  The bsr.b in gen_locomotion
  * to set_plant_locomotion shows these functions are one source file.
  *
  *   O2:0BB1E  pick_gait          walking / hopping / jumping / leaping and the speed class by gravity index (1..6)
  *   O2:0BE4E  pick_limb_locomotion  by the limb word: crawling / oozing / creeping / pick_gait (leg); no limb: by body shape
- *   O2:0BFAE  pick_animal_locomotion  no limbs (sp_limbn 0): rolling / slithering / moving by body shape, else pick_limb_locomotion
+ *   O2:0BFAE  pick_animal_locomotion  no limbs (sp_limbn 0): rolling / slithering / moving by body shape, else
+ *                                     pick_limb_locomotion
  *   O2:0C03E  set_plant_locomotion  plants: " crawling" (speed 4) when " mobile", else " sessile" (speed 0)
  *   O2:0C088  gen_locomotion     sp_loco and sp_speed: set_plant_locomotion for plants, else pick_animal_locomotion
  */

@@ -10,13 +10,16 @@
  *   O0:1A92  key_to_building   keyboard: first letter of a building name -> its number; ESC -1
  *   O0:1B02  walk_direction    eight-way heading from (y,x) to (ty,tx), 0 when standing still (dirto with 0)
  *   O0:1B7C  starport_main_loop   load TLB "starport", run the screens by number until one returns outside 1..8 (see below);
- *                              it is the overlay entry ov0_starport(prev, entry) (stub D:076C) of main(): the previous mode, GM_STARPORT(_NEW)
+ *                              it is the overlay entry ov0_starport(prev, entry) (stub D:076C) of main(): the previous
+ *                              mode, GM_STARPORT(_NEW)
  *
  * The screen numbers (GS.sub): 1 Personnel, 2 Crew Assignment, 3 Ship Configuration, 4 Trade Depot, 5 Bank, 6 Operations,
- * 7 Docking Bay, 8 the concourse; a screen returns the next number.  starport_main_loop returns 2 when it ends with a launch (sub > 0).
+ * 7 Docking Bay, 8 the concourse; a screen returns the next number.  starport_main_loop returns 2 when it ends with a
+ * launch (sub > 0).
  *
  * Data defined here: walkpoly (D:4192), the walkable polygon of the concourse: a WORD vertex count and {BYTE y, x; WORD c}
- * records; c is the row where the edge starting at that vertex crosses column 0 (used by edge_test).  starport_bldg[] (D:41D8), the eight
+ * records; c is the row where the edge starting at that vertex crosses column 0 (used by edge_test).  starport_bldg[]
+ * (D:41D8), the eight
  * building hotspots {BYTE y1, x1, y2, x2; BYTE *name} in the concourse's own coordinates; hover state D:9DD4/9DD6.
  */
 #include "sf.h"

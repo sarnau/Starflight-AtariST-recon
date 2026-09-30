@@ -2,7 +2,8 @@
  * comm_script.c - the special-alien scripted dialogue engine: script selection by race, and the per-tick poll.
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xCEBC..0xCFE2 (294 bytes).
  *
- *   C:0CEBC  comm_script_dispatch  pick the script list of the race in contact (comm_race_id, D:C366: 1, 7, 8, 20 lists; 3 no-human message;
+ *   C:0CEBC  comm_script_dispatch  pick the script list of the race in contact (comm_race_id, D:C366: 1, 7, 8, 20
+ *                                  lists; 3 no-human message;
  *                                  10 orbit permission), run the pending handler, then the list entries while the state is 2
  *   C:0CF76  comm_script_poll      state machine of the dialogue (0 start, 1 waiting for an answer, 2 run, 3 done); poll(answer)
  */

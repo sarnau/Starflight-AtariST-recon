@@ -196,7 +196,8 @@ WORD *out;
 	BYTE ok;
 
 	artifact_table_rewind();
-	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->st_y, curstar->st_x, curplanet->pl_orbit, OBJ_SPECIAL, &id)); i++)
+	for (i = 0; i <= nspecial && (ok = artifact_table_find_simple(curstar->st_y, curstar->st_x, curplanet->pl_orbit,
+	    OBJ_SPECIAL, &id)); i++)
 		;
 	if (ok) {
 		if (rand2(2)) {
@@ -290,7 +291,8 @@ WORD box;
 	BYTE *rec;
 	struct boxobj *o;
 
-	for (artifact_table_rewind(); artifact_table_find(curstar->st_y, curstar->st_x, curplanet->pl_orbit, box, &type, &rec, &y, &x);) {
+	for (artifact_table_rewind(); artifact_table_find(curstar->st_y, curstar->st_x, curplanet->pl_orbit, box, &type,
+	    &rec, &y, &x);) {
 		if (type == OBJ_SPECIAL)
 			continue;
 		o = creature_record_alloc(box, 0);

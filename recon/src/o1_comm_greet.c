@@ -65,8 +65,10 @@ VOID cm_answer_hail()
 
 WORD cm_fleet_race()
 {
-	return (comm_race_id == COMM_ELOWAN || comm_race_id == COMM_GAZURTOI || comm_race_id == COMM_MECHAN || comm_race_id == COMM_SPEMIN ||
-	    comm_race_id == COMM_THRYNN || comm_race_id == COMM_VELOXI || comm_race_id == COMM_UHLEK || comm_race_id == COMM_POLICE);
+	return (comm_race_id == COMM_ELOWAN || comm_race_id == COMM_GAZURTOI || comm_race_id == COMM_MECHAN
+	    || comm_race_id == COMM_SPEMIN ||
+	    comm_race_id == COMM_THRYNN || comm_race_id == COMM_VELOXI || comm_race_id == COMM_UHLEK
+	    || comm_race_id == COMM_POLICE);
 }
 
 WORD cm_pick_remark_or_question()

@@ -1,6 +1,7 @@
 /*
  * cargo_ui.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: cargo_ui1, cargo_tenths, cargo_lastrow, cargo_ui2, cargo_ui3, cargo_ui4, cargo_click, cargo_read, cargo_prompt, cargo_move, cargo_xfer.
+ * its data one block).  Its parts, in address order: cargo_ui1, cargo_tenths, cargo_lastrow, cargo_ui2, cargo_ui3,
+ * cargo_ui4, cargo_click, cargo_read, cargo_prompt, cargo_move, cargo_xfer.
  */
 #include "sf.h"
 #include "cargo.h"
@@ -38,7 +39,8 @@
  *   C:03C68  cargo_msg_duplicate_specimen  "Duplicate Specimen of Creature"
  *   C:03CC8  cargo_msg_capture_failed   "Capture Attempt Unsuccessful"
  *
- * Evidence of one file: cargo_tv_print_percent_full -> cargo_tv_percent_full is `bsr.b`.  The calls to the engine (cargo_used_volume ...)
+ * Evidence of one file: cargo_tv_print_percent_full -> cargo_tv_percent_full is `bsr.b`.  The calls to the engine
+ * (cargo_used_volume ...)
  * go through the a4 stub table, i.e. this code is not in the engine's source file.
  */
 
@@ -212,7 +214,8 @@ BYTE *buf;
  *                                (place RP_FIRST: first row, RP_LAST: row cargo_lastrow), then by the kind of the pane's row:
  *                                2 item row: name, volume "%4d.%1d" and value (artifacts not yet analysed show "?????"; minerals
  *                                other than 6 and artifacts are worth half outside the starport depot), 1 type heading,
- *                                0 inventory heading, 3 "[End of Inventory]".  Two leading blanks in the screen modes >= 3, one otherwise.
+ *                                0 inventory heading, 3 "[End of Inventory]".  Two leading blanks in the screen modes
+ *                                >= 3, one otherwise.
  */
 /* data moved here from the data-only modules of the relink */
 /* D:100E 12 bytes - [mode][list] -> invname index */
@@ -460,7 +463,8 @@ BYTE pane;
  *
  * Original: STARFLT.AGO hunk 0, C:0x478A..0x4998.
  *
- *   C:0478A  cargo_ui_scroll_button  cargo_ui_scroll_button(dir, pane): the up (0xF9C) / down (0xFA4) arrow of a pane: scroll the list
+ *   C:0478A  cargo_ui_scroll_button  cargo_ui_scroll_button(dir, pane): the up (0xF9C) / down (0xFA4) arrow of a pane:
+ *                                    scroll the list
  *                                    rectangle by dir, step the row state machine and draw the new row
  *   C:0482E  trade_sync_depot_stock  the starport depot (inventory 1) is refilled with the ship's hold amounts of six minerals
  *                                    (items 1, 4, 6, 12, 16, 20): copy inventory 0's volume over inventory 1's record
@@ -564,7 +568,8 @@ BYTE mode;
  *
  *   C:04998  cargo_ui_redraw        (re)build the whole list screen: list ends, the visible rows and the highlight, the headings
  *                                   ("Item Volume Cost" / "Value"), the account balance, the buttons
- *   C:04D56  cargo_ui_draw_buttons  enable and label the Scan / Read / Take / Drop buttons (dialog items CGI_ACTION / CGI_SCAN) for the
+ *   C:04D56  cargo_ui_draw_buttons  enable and label the Scan / Read / Take / Drop buttons (dialog items CGI_ACTION /
+ *                                   CGI_SCAN) for the
  *                                   highlighted record
  *   C:04ED2  cargo_ui_page          page the list: dir = the item, CGI_PGUP / CGI_PGDOWN; scrolls both panes
  *
@@ -761,10 +766,13 @@ BYTE dir;
  *
  * Original: STARFLT.AGO hunk 0, C:0x4F84..0x518A.
  *
- *   C:04F84  cargo_ui_click        cargo_ui_click(dbl): move the highlight to the row under the mouse (dbl = 0: keep the row; the dialog passes CGI_LIST), redraw
- *                                  the rows and buttons; a second click on the same row runs the mode's action: 0/4/5 cargo_ui_action,
+ *   C:04F84  cargo_ui_click        cargo_ui_click(dbl): move the highlight to the row under the mouse (dbl = 0: keep
+ *                                  the row; the dialog passes CGI_LIST), redraw
+ *                                  the rows and buttons; a second click on the same row runs the mode's action: 0/4/5
+ *                                  cargo_ui_action,
  *                                  1 trade_buy, 2 trade_sell, 3 trade_scan_artifact
- *   C:050EE  cargo_tv_has_biodata  inventory 2 already holds Bio_Data (type 8) of the current item; restores the cursor in inventory 3
+ *   C:050EE  cargo_tv_has_biodata  inventory 2 already holds Bio_Data (type 8) of the current item; restores the cursor
+ *                                  in inventory 3
  *   C:0513C  cargo_tv_has_specimen the same for Specimen (type 9)
  */
 
@@ -980,7 +988,8 @@ VOID cargo_ui_read_item()
  *
  * Original: STARFLT.AGO hunk 0, C:0x592E..0x5B88 (the two prompt strings follow cargo_prompt_volume).
  *
- *   C:0592E  cargo_prompt_volume  cargo_prompt_volume(inpanel, ask_all): with the list buttons disabled, ask "ALL?" (yes/no, only if
+ *   C:0592E  cargo_prompt_volume  cargo_prompt_volume(inpanel, ask_all): with the list buttons disabled, ask "ALL?"
+ *                                 (yes/no, only if
  *                                 ask_all) and otherwise a volume in m^3 ("Volume in m^3: ", default: what the money buys /
  *                                 what the hold takes); returns tenths of m^3 clamped to the record's volume
  *   C:05B50  cargo_ui_drop_item   discard the current record: a mineral asks how much, anything else goes whole
@@ -1061,7 +1070,8 @@ VOID cargo_ui_drop_item()
  *
  * Original: STARFLT.AGO hunk 0, C:0x5B88..0x5CB4.
  *
- *   C:05B88  cargo_move_record  cargo_move_record(from, to, type, item): copy the current record's fields (star location, orbit, position,
+ *   C:05B88  cargo_move_record  cargo_move_record(from, to, type, item): copy the current record's fields (star
+ *                               location, orbit, position,
  *                               date, value, creature type; the volume word for types other than 8) into a temporary, add a
  *                               record (type, item) to inventory `to` (which sorts it into place), fill its fields from the
  *                               temporary, then delete the original from inventory `from`

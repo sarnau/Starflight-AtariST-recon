@@ -26,7 +26,8 @@
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
  * "starflt" (font), "starflt" (sound library), "main" (arena tag), "always" (tile library)).
  *
- * Init: toolkit (sysinit), 40000-byte far-memory pool (DBInit), font and sound library "starflt", group memory (grpinit(58): at least 58 KB, all free memory up to 400,000 bytes)
+ * Init: toolkit (sysinit), 40000-byte far-memory pool (DBInit), font and sound library "starflt", group memory
+ * (grpinit(58): at least 58 KB, all free memory up to 400,000 bytes)
  * (grpinit), dialogs (dlginit), the memory arena (tag "main"), overlay 0 (intro: entries 0 and 0x71A), ALWAYS.TLB into tile
  * group 0, a cleared game block, save slot 1, ENCNTRS.DAT.  Then the loop over the states
  *   0 Options menu, 1/4 Starport (overlay 0), 2/5 Bridge (overlay 1), 3/6 planet surface (overlay 2).
@@ -363,7 +364,8 @@ BYTE cansave;
 BYTE artifax_cb(fh)
 WORD fh;
 {
-	return Fread(fh, game_state_ptr(GS_ARTIFACTS), ARTIFAX_RECS * sizeof(struct artrec)) == ARTIFAX_RECS * sizeof(struct artrec);
+	return Fread(fh, game_state_ptr(GS_ARTIFACTS),
+	    ARTIFAX_RECS * sizeof(struct artrec)) == ARTIFAX_RECS * sizeof(struct artrec);
 }
 
 WORD encntrs_cb(fh)
@@ -514,8 +516,10 @@ WORD n;
  *
  * Two channels: A (argument true) and B.  Each has a fire count, an event counter, a period (timrd() ticks, 75 Hz), a deadline
  * (tick) and an event limit; poll reports -1 (and counts a fire) when the event counter reached its limit or the deadline
- * passed (then the deadline moves on by the period).  Channel B (argument 0) is the game clock (one game hour per period, 720 ticks);
- * menu_options saves and restores its remaining time.  The date is the day count gs.game_time: year 4620 + d/300, month (d%300)/30 + 1,
+ * passed (then the deadline moves on by the period).  Channel B (argument 0) is the game clock (one game hour per
+ * period, 720 ticks);
+ * menu_options saves and restores its remaining time.  The date is the day count gs.game_time: year 4620 + d/300, month
+ * (d%300)/30 + 1,
  * day d%30 + 1.
  *
  *   C:01106  timers_clear     clear both channels and the "last hour / last date" memory
@@ -527,7 +531,8 @@ WORD n;
  *   C:01216  timer_poll
  *   C:012A2  date_decode      day count (-1 current, -2 the other date) -> year, month, day
  *   C:01310  date_advance     add days to the current date
- *   C:0132C  clock_tick       hour tick: fuel, next day; 0 when today is the star's flare date (outside hyperspace, before enddate)
+ *   C:0132C  clock_tick       hour tick: fuel, next day; 0 when today is the star's flare date (outside hyperspace,
+ *                             before enddate)
  *   C:0139E  hour_changed     hour or date moved on since the last call
  *   C:013D2  day_changed      date moved on since the last call
  *
@@ -698,7 +703,8 @@ WORD m;
 			date_advance(1);
 		}
 	}
-	if (!(sys_get_flare_date() - gs.game_time) && m != BM_HYPER && ((m != BM_ENCOUNTER && m != BM_COMM) || enc_get_saved_mode() != BM_HYPER) && gs.enddate > gs.game_time)
+	if (!(sys_get_flare_date() - gs.game_time) && m != BM_HYPER && ((m != BM_ENCOUNTER && m != BM_COMM)
+	    || enc_get_saved_mode() != BM_HYPER) && gs.enddate > gs.game_time)
 		return 0;
 	return -1;
 }

@@ -6,7 +6,8 @@
  * nbbox1..3 / nbleft1..3 the neighbouring boxes and whether each is still to run (1), done (0) or none (-1).
  *
  *   O2:0A688  tv_resolve_shot_at_target   for the creatures in the shot's box load their species and apply the weapon effects
- *   O2:0A752  creature_ai_tick_neighbourhood  run the AI of the creatures in the boxes around the vehicle (rand(4) != 0: 75 % each);
+ *   O2:0A752  creature_ai_tick_neighbourhood  run the AI of the creatures in the boxes around the vehicle (rand(4) !=
+ *                                             0: 75 % each);
  *                                              -1 when no neighbouring box is left, else 0
  */
 #include "sf.h"

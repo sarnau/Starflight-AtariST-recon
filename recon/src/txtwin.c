@@ -157,7 +157,8 @@ BYTE *s;
  *   winy, winx     origin in screen units (D:916C / D:916E)      winh, winw  rows and columns (D:9170 / D:9172)
  *   wincol         background colour (D:9174)    twclr  pen colour (D:9176)   twbuf  window keeps a line buffer (D:9178)
  *   winh0 (D:9168) rows at set-up, twmark (D:916A) = -1.  One row = 4 screen units, one column = 4 units.
- * The "nohide" variants are copies of the same code that call tw_newline(0) (scroll on the page being drawn) instead of tw_newline(-1)
+ * The "nohide" variants are copies of the same code that call tw_newline(0) (scroll on the page being drawn) instead of
+ * tw_newline(-1)
  * (switch drawing to the shown page for the scroll).
  *
  *   C:01A8A  tw_init          set up the window, then clear it
@@ -469,7 +470,8 @@ VOID tw_more()
 /*
  * txtwin3: the message window's line buffer: rules, redrawing, printing a piece of a line, paging, scrolling, word wrap.
  *
- * Original: STARFLT.AGO hunk 0, C:0x2142..0x262E (the last 90 bytes are the string constants of racename).  Window globals: see txtwin.c.
+ * Original: STARFLT.AGO hunk 0, C:0x2142..0x262E (the last 90 bytes are the string constants of racename).  Window
+ * globals: see txtwin.c.
  * linebuf (D:917A) holds 6 rows of 39 bytes (38 columns + terminator) - the text of the window; a row whose first byte
  * is 1 is a rule (drawn as a one-pixel line instead of text).
  *

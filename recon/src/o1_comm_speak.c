@@ -37,7 +37,8 @@ BYTE *text;
 	BYTE *out;
 	WORD len, idx, w, t, sum;
 
-	garble = (comm_flags.alien_has_syllables && comm_flags.alien_speaking && (enc_get_race() != RACE_SPEMIN || !cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB))) ? 1 : 0;
+	garble = (comm_flags.alien_has_syllables && comm_flags.alien_speaking && (enc_get_race() != RACE_SPEMIN
+	    || !cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB))) ? 1 : 0;
 	memset(buf, sizeof(buf), 0);
 	out = buf;
 	p = text;

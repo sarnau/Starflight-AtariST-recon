@@ -78,7 +78,8 @@ WORD gy, gx, orbit, type;
 		artifact_iter++;
 	}
 	if (artifact_iter->ar_gy)
-		memmove_src2dest(artifact_iter + 1, artifact_iter, (WORD) ((BYTE *) &gs.artifacts_end - (BYTE *) (artifact_iter + 1)));
+		memmove_src2dest(artifact_iter + 1, artifact_iter,
+		    (WORD) ((BYTE *) &gs.artifacts_end - (BYTE *) (artifact_iter + 1)));
 }
 
 BYTE artifact_table_find_simple(gy, gx, orbit, type, pkind)

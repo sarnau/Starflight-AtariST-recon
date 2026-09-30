@@ -2,7 +2,8 @@
  * comm_msg.c - the alien reply helper and the four race-specific "aboard"/"ally" greeting messages.
  * Game code (special-alien scripted dialogue).
  *
- * Original: STARFLT.AGO hunk 0, C:0xC4EE..0xC5B0 (194 bytes).  The `bsr.b' calls of the greetings to comm_alien_break_off prove one file.
+ * Original: STARFLT.AGO hunk 0, C:0xC4EE..0xC5B0 (194 bytes).  The `bsr.b' calls of the greetings to
+ * comm_alien_break_off prove one file.
  * The message strings are global `char *' variables initialised in the data hunk (pointer followed by its text).
  *
  *   C:0C4EE  comm_alien_break_off                say msg, end the talk (CS_DONE), attitude +100: a hostile break-off

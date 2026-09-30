@@ -1,6 +1,7 @@
 /*
  * o1_combat.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: o1_enc_alien, o1_combat_shot, o1_combat_dmg, o1_combat_hit, o1_enc_move, o1_enc_ai, o1_combat_fire.
+ * its data one block).  Its parts, in address order: o1_enc_alien, o1_combat_shot, o1_combat_dmg, o1_combat_hit,
+ * o1_enc_move, o1_enc_ai, o1_combat_fire.
  */
 #include "enc.h"
 #include "snd.h"
@@ -292,7 +293,8 @@ BYTE combat_shot_collide()
 	} else
 		for (i = 1; !hit && i <= nalien; i++)
 			if (aliens[i].al_hp > 0)
-				if (combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[i].al_x, aliens[i].al_y) <= 6) {
+				if (combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[i].al_x,
+				    aliens[i].al_y) <= 6) {
 					combat_shot_explode();
 					hit = -1;
 				}
@@ -304,7 +306,8 @@ BYTE combat_shot_collide()
  * crew and shields, and the base damage of the weapon classes.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x5228..0x5942 (1818 bytes).  Every damage function takes a pointer to the damage still
- * to be distributed, takes some of it (at least 10 points, a random amount up to the damage) and reports "destroyed" / "disabled".
+ * to be distributed, takes some of it (at least 10 points, a random amount up to the damage) and reports "destroyed" /
+ * "disabled".
  *
  *   5228  combat_damage_hull      'SHIP DESTROYED!!!' ends the game (end code 5)
  *   52B2  combat_damage_engines   537C sensors, 5446 comm, 551E missile, 55EA laser, 5840 shield: same shape
@@ -664,7 +667,8 @@ BYTE div;
 					combat_damage_shield(&dmg);
 					break;
 				}
-				if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_PEARL) && ship_damage_percent() > 40 && !end_code && !enc_hyper) {
+				if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_PEARL) && ship_damage_percent() > 40
+				    && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
 					hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 2 <= rand(100));
@@ -710,7 +714,8 @@ VOID combat_step_projectiles()
 					combat_delete_projectile();
 					i = 6;
 				}
-				if (shots[cur_shot].sh_x == shots[cur_shot].sh_tx && shots[cur_shot].sh_y == shots[cur_shot].sh_ty)
+				if (shots[cur_shot].sh_x == shots[cur_shot].sh_tx
+				    && shots[cur_shot].sh_y == shots[cur_shot].sh_ty)
 					combat_shot_extend_target();
 				combat_shot_advance();
 			}
@@ -829,7 +834,8 @@ VOID enc_alien_wander()
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x677C..0x6AFA (894 bytes).
  *
- *   677C  enc_alien_ai_step      decide for cur_alien: 0 fire missile, 1 laser, 2 flee (enc_alien_flee), 3 close in (enc_alien_close_in), else wander
+ *   677C  enc_alien_ai_step      decide for cur_alien: 0 fire missile, 1 laser, 2 flee (enc_alien_flee), 3 close in
+ *                                (enc_alien_close_in), else wander
  *   69E8  enc_alien_ai_all       run it for every live alien slot
  *   6A9A  combat_acquire_target  target_slot = nearest alien in the firing arc
  *   6AB0  combat_aim_error_fine      random signed aim error scaled by the navigator's skill
@@ -976,7 +982,8 @@ VOID combat_player_fire()
 				else if (mis && shot_count[1] < 10) {
 					tx = aliens[target_slot].al_x + combat_aim_error();
 					ty = aliens[target_slot].al_y + combat_aim_error();
-					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs.missile_class);
+					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER,
+					    gs.missile_class);
 					target_slot = -1;
 					fire_time = timer_fires(TIMER_A);
 				} else if (las)

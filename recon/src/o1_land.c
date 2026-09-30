@@ -1,6 +1,7 @@
 /*
  * o1_land.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: o1_land_b, o1_land_c, o1_land_d, o1_land_e, o1_land_f, o1_land_g, o1_land_anim, o1_land_view.
+ * its data one block).  Its parts, in address order: o1_land_b, o1_land_c, o1_land_d, o1_land_e, o1_land_f, o1_land_g,
+ * o1_land_anim, o1_land_view.
  */
 #include "sf.h"
 #include "gfx.h"
@@ -512,7 +513,8 @@ UBYTE *grid;
 		px = xs;
 		q = grid;
 		for (j = 0; j < NET_CELLS; j++) {
-			land_quad(py[0] + yoff, px[0], py[1] + yoff, px[1], py[NET_ROW + 1] + yoff, px[NET_ROW + 1], py[NET_ROW] + yoff, px[NET_ROW], *q);
+			land_quad(py[0] + yoff, px[0], py[1] + yoff, px[1], py[NET_ROW + 1] + yoff, px[NET_ROW + 1],
+			    py[NET_ROW] + yoff, px[NET_ROW], *q);
 			q++;
 			py++;
 			px++;
@@ -525,7 +527,8 @@ UBYTE *grid;
 }
 
 /*
- * o1_land_anim: the landing and take-off animation of the topography net (the terrain mesh around the landing site) (overlay O01, the bridge/planet overlay).
+ * o1_land_anim: the landing and take-off animation of the topography net (the terrain mesh around the landing site)
+ * (overlay O01, the bridge/planet overlay).
  *
  * Original: O01.OVL hunk 3, O1:0xCE9C..0xD3A6 (1290 bytes, seven functions).
  *
@@ -721,7 +724,8 @@ WORD y, x;
  * Original: O01.OVL hunk 3, O1:0xD3A6..0xD94A (1444 bytes, seven functions).
  * The globe view has a position (viewy: the map row, ACRE_H = 48 planet units each, MAP_H = 24 rows; viewx: the map column,
  * ACRE_W = 24 units each, MAP_W = 48 columns that wrap around) and a zoom
- * step (0..10 from the gravity, 15 after zooming in) whose size comes from zoomdiv[].  Zoom clamps are written as a macro that repeats its argument.
+ * step (0..10 from the gravity, 15 after zooming in) whose size comes from zoomdiv[].  Zoom clamps are written as a
+ * macro that repeats its argument.
  *
  *   O1:0D3A6  zoomin_steps    from the current view: the frame count and the steps towards (y, x)
  *   O1:0D490  zoomin     render frames while approaching the target view ("Locking in topography net.")

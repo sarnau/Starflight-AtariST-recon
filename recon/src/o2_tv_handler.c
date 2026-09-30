@@ -64,12 +64,17 @@ BYTE land;
 		abtwait();
 		setshow(0);
 		dlgnew();
-		dlgadd(DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL, tv_request_options_menu, DS_EXIT, DA_KEY, '#',
-		    DI_BUTTON, AT_MID(19), AT(27), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_BAR), DA_CALL, tv_embark_button, DS_EXIT, DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, AT(9), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_OUT), DA_CALL, tv_zoom_out, DS_EXIT, DA_KEY, '>',
+		dlgadd(DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL,
+		    tv_request_options_menu, DS_EXIT, DA_KEY, '#',
+		    DI_BUTTON, AT_MID(19), AT(27), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_BAR), DA_CALL, tv_embark_button,
+		    DS_EXIT, DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, AT(9), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_OUT), DA_CALL, tv_zoom_out, DS_EXIT,
+		    DA_KEY, '>',
 		    0);
-		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_KEY), DA_CALL, tv_icon_key_button, DS_EXIT, DA_KEY, '?',
-		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_IN), DA_CALL, tv_zoom_in, DS_EXIT, DA_KEY, '<',
+		dlgadd(DI_BUTTON, AT(33), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_KEY), DA_CALL, tv_icon_key_button,
+		    DS_EXIT, DA_KEY, '?',
+		    DI_BUTTON, AT(16), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_ZOOM_IN), DA_CALL, tv_zoom_in, DS_EXIT,
+		    DA_KEY, '<',
 		    0);
 		dlgadd(DI_AREA, PAD_NE, DA_CALL, tv_direction_command, DA_KEY, K_KP9, DA_CURSOR, AL_ARROW_NE,
 		    DI_AREA, PAD_E, DA_CALL, tv_direction_command, DA_KEY, K_RIGHT, DA_CURSOR, AL_ARROW_E,
@@ -90,8 +95,10 @@ BYTE land;
 		    DI_RADIO, AT_FAR(-6), AT_MID(-70), "Laser", DA_KEY, 'l', DS_HIDDEN,
 		    DI_RADIO, AT_FAR(-6), AT_MID(-38), "Stunner", DA_KEY, 's', DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL, tv_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
-		dlgadd(DI_CHECK, AT(50), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_PICKUP), DA_CALL, tv_autopickup_toggle, DS_EXIT, DA_KEY, 'a', 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL,
+		    tv_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
+		dlgadd(DI_CHECK, AT(50), AT_MID(-4), NULL, DA_IMG, IMG(TG_MAP, IC_PICKUP), DA_CALL,
+		    tv_autopickup_toggle, DS_EXIT, DA_KEY, 'a', 0);
 		tv_enter_mode(prev);
 		planet_set_scan_msg_flag(-1);
 		setshow(0);

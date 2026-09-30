@@ -10,7 +10,8 @@
  *   O2:08F8A  creature_species_count_get   O2:08F96 tv_shot_fired_get   O2:08FA4 tv_shot_fired_clear
  *   O2:08FB0  tv_set_target_cell           O2:08FC4 tv_set_shot_flags
  *   O2:08FE4  creature_obj_set_moved / O2:08FFA creature_obj_clear_moved   (AOF_MOVED)
- *   O2:09018  creature_set_flying / 09038 _floating / 09058 creature_set_walking   set the movement, redraw the cell (planet_redraw_cell_at)
+ *   O2:09018  creature_set_flying / 09038 _floating / 09058 creature_set_walking   set the movement, redraw the cell
+ *                                 (planet_redraw_cell_at)
  *   O2:09076  creature_kill                "You have killed the creature."
  *   O2:090D0..09630  the predicates (walks, within3_of_tv, tv_shot_is_laser/stunner, dumb/smart, mood levels, hit_by_*,
  *                    at_target, adjacent_to_tv, near_tv, notices_tv, niche bits, flag bits, has_hp/stamina, can_fly/float,

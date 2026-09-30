@@ -4,7 +4,8 @@
  * midpoints and the centre are set (only where still empty) to the average of their neighbours plus a random offset, the range
  * of which shrinks with the recursion depth (table spread, D:2A96), then the four sub-rectangles are treated the same way.
  *
- * Original: STARFLT.AGO hunk 0, C:0xF7B0..0xFC1C (1132 bytes).  The recursion carries (y, x, height, width, four corner values, depth).
+ * Original: STARFLT.AGO hunk 0, C:0xF7B0..0xFC1C (1132 bytes).  The recursion carries (y, x, height, width, four corner
+ * values, depth).
  *
  *   C:0F7B0  setcell     *p = clamp(v, 1, 255) if the cell is still 0; returns the cell
  *   C:0F7F2  midcell     same with v = (a + b) / 2 + lrange(-r, r), r = spread[depth]; when the

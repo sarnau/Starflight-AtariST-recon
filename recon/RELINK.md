@@ -1840,6 +1840,15 @@ nine areas of the direction pad, which bridge.c and o2_tv_handler.c both build (
 grouping of the `dlgadd` calls, kept). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
 --all` 204 modules, 0 mismatches.
 
+**Long lines wrapped (done).** The 308 lines of code and comments over 130 columns are wrapped to 120: comments at a
+space with their own spacing kept (a function list's continuation under its description), trailing comments continued
+under their `/*`, code after a comma or before `&&` / `||` / `?` / `:` with a four-space continuation. Left long (95):
+string literals and initialised data (splitting a literal needs string concatenation, not tried with this
+K&R compiler), and `#define` lines, whose
+trailing comment ghidra_sync reads on the same line (a wrapped one drops the constant from its enum). Layout only:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches;
+`ghidra_sync.py --dry-run` writes the same tables as before.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

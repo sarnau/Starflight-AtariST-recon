@@ -1,6 +1,7 @@
 /*
  * mouse.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: mouplot, mousvec, mouvbl, mouinit, mouhide, moudraw, mourimg, mouschk, mouclik, mouse.
+ * its data one block).  Its parts, in address order: mouplot, mousvec, mouvbl, mouinit, mouhide, moudraw, mourimg,
+ * mouschk, mouclik, mouse.
  */
 #include "sf.h"
 #include "gfx.h"
@@ -429,7 +430,8 @@ WORD *mp;
  * Original: STARFLT.AGO hunk 0, C:0x1808A..0x18154 (202 bytes, one function).  Omega's mouschk.c, with the polarity of the
  * button flags inverted (Omega's gmldown/gmrdown are gmlup/gmrup here: 0 while the button is held).
  *
- *   C:1808A  mouschk   mask 1 = left, 2 = right: take a pending press, return 1/2 and its position, else the current position and 0
+ *   C:1808A  mouschk   mask 1 = left, 2 = right: take a pending press, return 1/2 and its position, else the current
+ *                      position and 0
  */
 WORD mouschk(mask, yp, xp)
 BYTE mask;

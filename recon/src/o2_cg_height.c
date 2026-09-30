@@ -8,7 +8,8 @@
  *
  *   O2:4AB0  creature_gen_height          sp_height = random height of the size class; sp_volume = max(1, height / sp_volume)
  *   O2:4B88  creature_gen_part_size_word  (size, part, &out): a random size word up to `size' for an existing part, else ""
- *   O2:4BC2  creature_gen_part_size_words the size words of the four parts (+0x22 -> +0x9E, +0x1C -> +0x86, +0x18 -> +0x56, +0x14 -> +0x6E)
+ *   O2:4BC2  creature_gen_part_size_words the size words of the four parts (+0x22 -> +0x9E, +0x1C -> +0x86, +0x18 ->
+ *                                         +0x56, +0x14 -> +0x6E)
  *   O2:4C56  creature_gen_intelligence    sp_intelligence by niche (2 4 6 8 10 12 14); message otherwise
  *   O2:4D4E  creature_gen_body_sizeword    sp_body_sizeword = cg_sizeword[size - 1]
  */

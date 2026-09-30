@@ -2,7 +2,8 @@
  * o0_ship_buy.c - Ship Configuration, part 2: buying / selling a part and the ship sheet.
  *
  * Original: O00.OVL code hunk, O0:0x3882..0x3C70 (1006 bytes, three functions; strings and the class name table in the data
- * hunk: +s).  ship_transaction ends with a `bsr.b' to ship_draw_stats, which starts with a `bsr.b' to ship_show_balance (one file).
+ * hunk: +s).  ship_transaction ends with a `bsr.b' to ship_draw_stats, which starts with a `bsr.b' to ship_show_balance
+ * (one file).
  *
  *   O0:3882  ship_transaction   the action button of the chooser: buy or sell the selected part / class, update credits,
  *                               class, condition (100), armor points and shield energy; redraw
@@ -50,7 +51,8 @@ WORD item;
 	if (part <= 1)
 		game_state_byte_add(GS_PODS, shipbuying ? 1 : -1);
 	else {
-		part += part - 4;		/* the dialog's parts 2..6 are PART_ENGINE..PART_LASER: now the offset from GS_ENGINE */
+		part += part - 4;		/* the dialog's parts 2..6 are PART_ENGINE..PART_LASER: now the offset
+						   from GS_ENGINE */
 		if (shipbuying) {
 			GSB(part + GS_ENGINE) = cls;
 			if (part == 2 * PART_ARMOR)
@@ -87,13 +89,15 @@ VOID ship_draw_stats()
 	WORD i;
 
 	ship_show_balance();
-	prntat(AT_MID(-34), AT_MID(24), TX_INVERSE, "%0s%( %)", game_state_ptr(GS_SHIPNAME), 13 - strlen(game_state_ptr(GS_SHIPNAME)));
+	prntat(AT_MID(-34), AT_MID(24), TX_INVERSE, "%0s%( %)", game_state_ptr(GS_SHIPNAME),
+	    13 - strlen(game_state_ptr(GS_SHIPNAME)));
 	prntat(AT_MID(-28), AT_MID(56), TX_INVERSE, "%d ", gs.pods);
 	for (i = 0; i < 2 * NPARTS; i += 2)
 		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[GSB(i + GS_ENGINE)]);
 	prntat(AT_MID(26), AT_MID(32), TX_INVERSE, "%3d", shipmass());
 	prntat(AT_MID(30), AT_MID(60), TX_INVERSE, "%2d", shipaccel());
-	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) / 10, cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) % 10);
+	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) / 10,
+	    cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) % 10);
 	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), CLR_WHITE);
 	Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP);
 	if (gs.shield_class)

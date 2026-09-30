@@ -3,7 +3,8 @@
  *
  * Original: O02.OVL code, O2:0xC6AC..0xC9CE (802 bytes, inline strings: compiled without +S).  crew slot i: gs.post_slot[i]
  * (GS_POSTS + 2 * i) is the offset of the crew member's record; CREW_NAME, CREW_VITALITY (0..VITALITY_FULL) and, of the
- * doctor's record, CREW_MEDICINE from it.  The module's initialised data is injured (D:910A: six words -1, a seventh 0 that no code reads): the
+ * doctor's record, CREW_MEDICINE from it.  The module's initialised data is injured (D:910A: six words -1, a seventh 0
+ * that no code reads): the
  * record offsets of the crew members that still have to heal.  bsr.b: check_all_dead -> get_vitality.
  *
  *   O2:0C6AC  crew_random_slot_offset  offset (GS_POSTS + 2 * rand(NPOSTS)) of a random crew slot        ENTRY

@@ -25,7 +25,8 @@
  * CREW_VITALITY from it); the seven ship components keep their condition (0..COND_FULL) at the offsets of
  * ship_component_eff_offset.
  *
- *   O1:2CE4  ship_repair_heal_reset       clear the repair / heal targets (repair_target D:5214, heal_target D:5216) and the selection
+ *   O1:2CE4  ship_repair_heal_reset       clear the repair / heal targets (repair_target D:5214, heal_target D:5216)
+ *                                         and the selection
  *   O1:2CFC  ship_any_crew_injured        true if any of the six crew has 0 < health < VITALITY_FULL
  *   O1:2D52  ship_any_component_damaged   true if any of the seven components has 0 < efficiency < 100
  *   O1:2D9A  ship_component_name          index 0..6 -> "Hull" "Engine" "Sensor" "Comm" "Shield" "Missile" "Laser"
@@ -228,7 +229,8 @@ WORD who;
  * reach ship_show_selection_status with a bsr.b, so this range is one file (the HEAL panel functions of the next file
  * share the small select helpers, see o1_ship.c).
  * Repair state: repair_target (D:5214) = component being repaired + 1 (0 none).  gs (D:A1CC) is the ship's game-state record;
- * for repair_target t the material asked for is kept in GSB(GS_REPAIR + 2t) (element id) and GSB(GS_REPAIR + 2t + 1) (amount, 0.1 m^3),
+ * for repair_target t the material asked for is kept in GSB(GS_REPAIR + 2t) (element id) and GSB(GS_REPAIR + 2t + 1)
+ * (amount, 0.1 m^3),
  * comp_offflag[c] (D:5218) is the gs offset of the component's "switched off" byte (engine_off .. sensor_off), cleared when
  * it is repaired; the repair screen shows a switched-off component in colour 2.
  *
@@ -442,7 +444,8 @@ VOID ship_repair_tick()
  *
  *   O1:3A30  ship_heal_screen   the HEAL panel: six health bars, redrawn at most every 0x48 ticks
  *   O1:3C4C  ship_heal_begin    start treating the selected crew member
- *   O1:3DBE  ship_heal_tick     heal the target and, at half rate, every other injured crew member (each record once), by the doctor's skill
+ *   O1:3DBE  ship_heal_tick     heal the target and, at half rate, every other injured crew member (each record once),
+ *                               by the doctor's skill
  */
 /* data moved here from the data-only modules of the relink */
 /* D:5230 4 bytes */

@@ -372,7 +372,8 @@ BYTE *desctext;		/* D:BEAA */
 BYTE enc_hyper;		/* D:BEAE */
 BYTE enc_hyper_pad;		/* D:BEAF alignment */
 WORD bridge_unused_word;		/* D:BEB0 */
-UBYTE elevmap[(MAP_H + 1) * MAP_W];		/* D:BEB2 one row more than the map: the fractal's column MAP_W runs past the last row */
+UBYTE elevmap[(MAP_H + 1) * MAP_W];		/* D:BEB2 one row more than the map: the fractal's column MAP_W runs
+						   past the last row */
 WORD comm_alien_lines;		/* D:C362 */
 WORD comm_unanswered_calls;		/* D:C364 */
 UBYTE comm_race_id;		/* D:C366 */

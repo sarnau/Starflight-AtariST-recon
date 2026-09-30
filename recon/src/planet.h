@@ -16,7 +16,8 @@
 
 #define NORBITS		8		/* the orbits of a star system */
 
-struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:D35C); D:A1A8 curstar points at one */
+struct star {			/* 12 bytes: one record of the galaxy's star table (hy_stars, D:D35C); D:A1A8 curstar
+				   points at one */
 	UBYTE st_y;		/* +00 galaxy y (the generator's seed byte) */
 	UBYTE st_x;		/* +01 galaxy x */
 	BYTE st_class;		/* +02 spectral class / colour letter 'A' 'B' 'F' 'G' 'K' 'M' 'O' */
@@ -37,21 +38,27 @@ struct galplanet {		/* 12 bytes: a planet's record in GALAXY.DAT (hyper_planets)
 	UBYTE gp_specchance;	/* +0B pl_specchance */
 };
 
-struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the current one */
-	UBYTE pl_kind;		/* +00 mass kind: 0 small, 1 medium, 2 large, 3 huge, 4 gas giant; 5 the Crystal Planet, 6 Earth (templates);
+struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the
+				   current one */
+	UBYTE pl_kind;		/* +00 mass kind: 0 small, 1 medium, 2 large, 3 huge, 4 gas giant; 5 the Crystal Planet,
+				   6 Earth (templates);
 				   index of the mass range tables kind_mass_min / kind_mass_max */
 	UBYTE pl_class;		/* +01 planet class, CLASS_*: the surface type (crystal: smooth, gas: no surface, liquid: oceans,
-				   frozen: plains and snow, molten: volcanic, rock: sand); selects the atmosphere / hydrosphere rules
+				   frozen: plains and snow, molten: volcanic,
+				    rock: sand); selects the atmosphere / hydrosphere rules
 				   of the generator */
-	WORD pl_mass;		/* +02 surface gravity x 100, also the mass (the scan: x 6 = 10^19 tons); random in the range of pl_kind;
+	WORD pl_mass;		/* +02 surface gravity x 100, also the mass (the scan: x 6 = 10^19 tons); random in the
+				   range of pl_kind;
 				   / 70 gives the atmospheric density, / 15 and / 100 the creatures' size and flight */
 	WORD pl_seed;		/* +04 seed of the private random sequence (the star's x and the orbit) */
 	WORD pl_mapseed;	/* +06 seed of the elevation map and the acres, random non-zero (0 would mean earth.dat) */
-	UBYTE pl_bio;		/* +08 biological density 0..255 (template planets only; cleared after the flare); non-zero: life */
+	UBYTE pl_bio;		/* +08 biological density 0..255 (template planets only; cleared after the flare);
+				   non-zero: life */
 	UBYTE pl_min;		/* +09 mineral density, readout 0..255 (the generator: rand2(225) + 30) */
 	UBYTE pl_ruins;		/* +0A chance of ruins of the ancient kind (cleared by the generator) */
 	UBYTE pl_specchance;	/* +0B chance of special objects (cleared by the generator) */
-	UBYTE pl_type;		/* +0C the planet's number in the galaxy (cur_planet_num, PLANET_*); >= PLANET_TEMPLATE hand-made */
+	UBYTE pl_type;		/* +0C the planet's number in the galaxy (cur_planet_num, PLANET_*); >= PLANET_TEMPLATE
+				   hand-made */
 	UBYTE pl_comp0;		/* +0D lithosphere: three minerals MIN_*, never MIN_ENDURIUM unless forced (mineralname[]) */
 	UBYTE pl_comp1;		/* +0E */
 	UBYTE pl_comp2;		/* +0F */
@@ -62,7 +69,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 	WORD pl_nspecies;	/* +14 number of species */
 	BYTE pl_carpet;		/* +16 the carpet lifeform's word (lifeword[] "moss-like" ...); < 0 none */
 	BYTE pl_ocean;		/* +17 ocean colour 0..4 (oceancolor[]), ocean worlds only */
-	BYTE pl_color1;		/* +18 surface colour (surfcolor[]), of class 3 the snow colour (snowcolor[]); < 0 no atmosphere */
+	BYTE pl_color1;		/* +18 surface colour (surfcolor[]), of class 3 the snow colour (snowcolor[]); < 0 no
+				   atmosphere */
 	BYTE pl_color2;		/* +19 ground (sandcolor[]): 0..3 sands, 4 rock and dirt, 5 cratered rock (no atmosphere) */
 	BYTE pl_atmos;		/* +1A atmosphere composition (chemname[]); 0 none (no weather); 15 / 16 breathable */
 	BYTE pl_hydro;		/* +1B hydrosphere substance (chemname[]); 0 none, 5 water */
@@ -196,7 +204,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
  * Other templates: 0x13 Mardan 2 (217,88 orbit 2), 0x16 recent ruins with a Black Egg (238,189 / 6), 0x18 New Scotland
  * (180,124 / 3: MSGTEXT [21..25], the Rod Device), 0x19 the Old Empire base, the Staff's downspin ice planet (180,120 / 4:
  * MSGTEXT [26], the Institute report), 0x1B the Tesseract (18,50 / 8), 0x1F Arth's orbit 5, the system's third planet (OPTEXT
- * 10-01-4620: "some ruins on the third planet of our own system"; MSGTEXT [31], the Black Egg microfilm), 0x20 (123,101 / 2: the Starport notice's "second planet of the neighboring K-class system", MSGTEXT [32]),
+ * 10-01-4620: "some ruins on the third planet of our own system"; MSGTEXT [31], the Black Egg microfilm), 0x20 (123,101
+ * / 2: the Starport notice's "second planet of the neighboring K-class system", MSGTEXT [32]),
  * 0x23 the Old Empire base in Veloxi territory (143,115 / 5, 28N X 4E: a Black Egg, MSGTEXT [34] the reconnaissance report
  * to Mardan 2), 0x26 the City of the Ancients (56,144 / 3: the innermost planet, in a nebula in Spemin space, 15 ruins),
  * 0x29 (164,85 / 7), 0x2A Gaal (164,85 / 8: MSGTEXT [38] "Gaal Memorial Research Station"), 0x2B Akteron 6, the Institute
@@ -218,7 +227,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define PLANET_CRYSTAL	0x17		/* the Crystal Planet (192,152 orbit 5, the Veloxi's Great Egg): hull heat in orbit without the
 					   Crystal Orb, the Egg's target; the Crystal Cone shows its control nexus */
 #define PLANET_ELOWAN_HOME 0x1a		/* the Elowan's former homeworld, 129,33 orbit 2: "The orange star of our birth, at 129,33 ...
-					   upon the second planet did we dwell, and they upon the fourth" (the Thrynn: their homeworld
+					   upon the second planet did we dwell,
+					    and they upon the fourth" (the Thrynn: their homeworld
 					   and fixed encounter are orbit 4 of the same star) */
 #define PLANET_HARRISON	0x1c		/* Harrison's secondary base, 81,98 orbit 1: "relocated at 44S X 137W on the first planet of
 					   System 81,98" (MSGTEXT [22]), the Ellipsoid there */
@@ -266,13 +276,16 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define MOVE_FLY	1		/* flying (two steps a move), */
 #define MOVE_FLOAT	2		/* floating */
 
-struct boxobj {		/* 12 bytes: an object of an object-database box (mineral deposit, item, message, ruin, creature ...), from the
-				   resident box lists (creature_record_alloc, creature_box_first / _more / creature_record_next) */
+struct boxobj {		/* 12 bytes: an object of an object-database box (mineral deposit, item, message, ruin, creature
+			   ...), from the
+				   resident box lists (creature_record_alloc,
+				    creature_box_first / _more / creature_record_next) */
 	UBYTE ao_type;		/* +00 OBJ_* */
 	UBYTE ao_kind;		/* +01 kind / item id / species number */
 	UBYTE ao_x;		/* +02 x in the box 0..47, drawn at XPOS ("X" in the game's own "BAD ICON" message) */
 	UBYTE ao_y;		/* +03 y in the box 0..95 */
-	WORD ao_amount;		/* +04 a mineral's quantity, an artifact's or a creature's volume, a specimen's (volume / 2) << 8 | value / 10 */
+	WORD ao_amount;		/* +04 a mineral's quantity, an artifact's or a creature's volume, a specimen's (volume
+				   / 2) << 8 | value / 10 */
 	BYTE ao_creature_spare;
 	UBYTE ao_hp;		/* +07 creature hit points, 0 = dead */
 	BYTE ao_mode;		/* +08 a creature's movement (MOVE_*) */
@@ -293,7 +306,8 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (NPLOG of 
 	WORD pg_score;		/* +02 colonisation rating (<= 8: suitable, more: optimal) */
 	BYTE pg_name[16];	/* +04 name given by the player (12 characters) */
 	WORD pg_time;		/* +14 game date of the entry */
-	UBYTE pg_sx;		/* +16 star position, compared with / set from D:A731 gal_x; 0 = entry unused (Operations prints it
+	UBYTE pg_sx;		/* +16 star position, compared with / set from D:A731 gal_x; 0 = entry unused
+				   (Operations prints it
 				   first, "SYSTEM: %d %d") */
 	UBYTE pg_sy;		/* +17 star position, compared with / set from D:A730 gal_y */
 	UBYTE pg_orbit;		/* +18 orbit number (D:AD25 planet_orbit) */
@@ -391,7 +405,8 @@ extern BYTE *acrecache;		/* D:C37A  the allocated block */
 extern UBYTE *acregrid;		/* D:932C, the 49 x 25 grid being generated */
 extern WORD contour_w;		/* D:D424 a quarter of a view cell in device pixels: a contour segment's thickness */
 extern WORD contour_h;		/* D:D426 */
-extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship, minus 20 when >= 20) */
+extern WORD backdrop;		/* D:9FCE  the colour/elevation of the globe backdrop (terrain byte under the ship,
+				   minus 20 when >= 20) */
 extern WORD kbdx;		/* D:2A52 cursor key offset, columns */
 extern WORD kbdy;		/* D:2A54 cursor key offset, rows */
 extern WORD land_starfield_seed;		/* D:9FCC */

@@ -6,7 +6,8 @@
  *   O2:0B642  pick_flight_organ  wing / float sac words and the flying class (uses roll_flyer)
  *   O2:0B7D8  pick_mobility      mobile / sessile by niche and a roll (the limit uses rand, the roll rand2)
  *   O2:0B864  pick_limb          limb word by body shape and roll (leg tentacle pseudopod cilia)
- *   O2:0BA60  pick_limb_type     limb word: animals pick_limb by body shape; mobile plants tentacles or (35 %) sessile, sessile plants none
+ *   O2:0BA60  pick_limb_type     limb word: animals pick_limb by body shape; mobile plants tentacles or (35 %) sessile,
+ *                                sessile plants none
  *
  * pick_limb falls off its end (no return value) for a shape that is none of the five words.
  */

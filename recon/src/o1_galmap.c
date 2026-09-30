@@ -78,7 +78,8 @@ BYTE flag;
 			continue;
 		if (vx + GMAP_COLS < x1 && vx + GMAP_COLS < x2)
 			continue;
-		drwline(AT(GMAP_BOTTOM) - (y1 - vy), x1 - vx + AT(GMAP_LEFT), AT(GMAP_BOTTOM) - (y2 - vy), x2 - vx + AT(GMAP_LEFT), CLR_WHITE);
+		drwline(AT(GMAP_BOTTOM) - (y1 - vy), x1 - vx + AT(GMAP_LEFT), AT(GMAP_BOTTOM) - (y2 - vy),
+		    x2 - vx + AT(GMAP_LEFT), CLR_WHITE);
 	}
 	q = hy_stars;
 	for (n = 0; q->st_y < vy; n++, q++)
@@ -123,7 +124,8 @@ BYTE flag;
 		gfx_fill_ellipse_v(AT(GMAP_BOTTOM) - (y - vy), x - vx + AT(GMAP_LEFT), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
 	if (flag && vy <= hy_py && hy_py < vy + GMAP_ROWS && vx <= hy_px && hy_px < vx + GMAP_COLS)
-		Tblit(AT(GMAP_BOTTOM) - min(hy_py - vy, GMAP_ROWS - 1), max(hy_px - vx, 1) + AT(GMAP_LEFT), TG_MAP, STARS_SHIP_S + 2, TB_MASKED);
+		Tblit(AT(GMAP_BOTTOM) - min(hy_py - vy, GMAP_ROWS - 1), max(hy_px - vx, 1) + AT(GMAP_LEFT), TG_MAP,
+		    STARS_SHIP_S + 2, TB_MASKED);
 	scrfull();
 	x = AT(GMAP_LEFT);
 	n = AT(GMAP_BOTTOM);

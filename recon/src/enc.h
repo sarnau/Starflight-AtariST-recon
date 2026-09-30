@@ -3,14 +3,16 @@
  * Layouts are recovered from the offsets the code uses.
  *
  * One struct each for the ship slot (struct alien) and the vessel type (struct vtype).  Two further views stay, because the
- * code reads the same bytes through them in a way one struct cannot express: struct ship (arena[], the slots seen from D:D0AC, two
+ * code reads the same bytes through them in a way one struct cannot express: struct ship (arena[], the slots seen from
+ * D:D0AC, two
  * bytes in) and struct vrec (a record of vessels.dat as read, whose +5 is read as a byte although +4 is a WORD).
  */
 #ifndef ENC_H
 #define ENC_H
 #include "sf.h"
 
-struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 0 is the player, 1..nalien the aliens */
+struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 0 is the player,
+				   1..nalien the aliens */
 	UBYTE al_type;		/* +00 index into the encounter's vessel type table vtypes[] */
 	BYTE al_race;		/* +01 race (RACE_*), from the vessel type */
 	WORD al_x;		/* +02 position */
@@ -24,7 +26,8 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 	LONG al_time;		/* +14 time of the next action */
 };
 
-struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[] + 2 bytes), as the arena, wreck and
+struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[] + 2 bytes), as the
+				   arena, wreck and
 				   salvage code addresses them: every offset here is the struct alien offset - 2 */
 	WORD ar_x;		/* +00 (al_x) */
 	WORD ar_y;		/* +02 (al_y) */
@@ -49,7 +52,8 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
 	WORD vs_mass;		/* +00 mass in metric tons (the scan's MASS; relative size = shipmass() / it) */
 	WORD vs_hp;		/* +02 maximum hit points (the PC data sheets: "Armor Points") */
-	WORD vs_shield;		/* +04 maximum shield points; grows by 5 per AI step while an alien of the type is below it (the aliens adapt:
+	WORD vs_shield;		/* +04 maximum shield points; grows by 5 per AI step while an alien of the type is below
+				   it (the aliens adapt:
 				   reinforcements built from vtypes[] arrive stronger; vtypes[] is reloaded from vessels.dat per encounter) */
 	BYTE vs_race;		/* +06 race (-> al_race) */
 	BYTE vs_type;		/* +07 vessel type (-> al_type), VT_*; also its slot in vtypes[] */
@@ -57,7 +61,8 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 	BYTE vs_speed;		/* +09 movement step; shots fly at speed + 6 */
 	BYTE vs_delay;		/* +0A action delay in COMBAT_TICKs */
 	BYTE vs_missile_vuln;	/* +0B vulnerable to missiles */
-	BYTE vs_laser_vuln;		/* +0C vulnerable to lasers (VESSELS.DAT: 0 only in records whose +0B is 0 too); never tested on the ST */
+	BYTE vs_laser_vuln;		/* +0C vulnerable to lasers (VESSELS.DAT: 0 only in records whose +0B is 0 too);
+					   never tested on the ST */
 	BYTE vs_laser;		/* +0D laser class */
 	BYTE vs_missile_class;		/* +0E the class of missile the alien fires (0 none) */
 	BYTE vs_endurium;		/* +0F Endurium it carries, in tenths of a cubic metre (-> al_qty[0]) */
@@ -68,7 +73,8 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (the same bytes as struct vessel, but
 				   read bytewise: +5 is read as a flag byte although struct vessel's +4 is a WORD) */
 	WORD vr_mass, vr_hp;
-	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 the low byte of the shield points, read as a "has shields" flag (no record's
+	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 the low byte of the shield points, read as a "has
+								   shields" flag (no record's
 							   shield is a multiple of 256), +6 race (vs_race), +7 type (vs_type) */
 	UBYTE vr_str;		/* +08 strength (vs_str) */
 	BYTE vr_speed, vr_delay, vr_missile_vuln, vr_laser_vuln, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
@@ -160,7 +166,8 @@ extern BYTE ship_cloak;		/* D:D36C */
 extern BYTE cur_alien;		/* D:D36D slot the AI is working on */
 extern BYTE shot_done[];	/* D:D36E [SHOT_SLOTS] shot has exploded */
 extern WORD alien_str;		/* D:D382 total strength of the aliens */
-extern BYTE al_state[];		/* D:D384 [NSHIPSLOTS + 1] per slot: 1 fired its laser at the player, a cloaked miss (the beam is drawn jittered),
+extern BYTE al_state[];		/* D:D384 [NSHIPSLOTS + 1] per slot: 1 fired its laser at the player, a cloaked miss
+				   (the beam is drawn jittered),
 				   2 laser hit (drawn without jitter) */
 extern WORD target_slot;	/* D:D39E target of the player's last shot; > 0 draws the laser beam */
 

@@ -2,7 +2,8 @@
  * cargo.h - the cargo inventory buffers and record cursor shared by the cargo engine and the cargo / trade UI.
  *
  * An inventory is a buffer: header of three words {cap, used, vol} followed by `used` words of packed, type-sorted records:
- * the first byte of a record is its type (1 mineral, 2 artifact, 3 message, 6 creature, 8 bio data, 9 specimen), the second the item.
+ * the first byte of a record is its type (1 mineral, 2 artifact, 3 message, 6 creature, 8 bio data, 9 specimen), the
+ * second the item.
  * cap = capacity in words, used = words in use, vol = the used volume (tenths of m^3).
  * Four inventories (INV_*): the ship's hold, the Starport depot, the terrain vehicle, the ground under it.
  */
@@ -99,7 +100,8 @@ struct cshort {
 	WORD cs_amount;		/* +0x02 mineral: the amount (its volume); message: the day it was found */
 };
 
-/* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a creature) */
+/* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a
+   creature) */
 struct crec {
 	BYTE type;		/* +0x00 */
 	BYTE item;		/* +0x01 */

@@ -56,7 +56,8 @@ VOID sysload()
 
 	sy = gs.gal_y;
 	sx = gs.gal_x;
-	for (hyper_star_iter_first(&star, &planet, &e, &n); hyper_star_iter_valid(&star, &planet, &e, &n) && (star->st_y != sy || star->st_x != sx); hyper_star_iter_next(&star, &planet, &e, &n))
+	for (hyper_star_iter_first(&star, &planet, &e, &n); hyper_star_iter_valid(&star, &planet, &e, &n)
+	    && (star->st_y != sy || star->st_x != sx); hyper_star_iter_next(&star, &planet, &e, &n))
 		;
 	starclass = hyper_star_class(star);
 	if (gs.in_nebula)
@@ -66,7 +67,8 @@ VOID sysload()
 	memset(planets, sizeof(planets), 0);
 	if (n < 1)
 		hyper_star_next_planet(&star, &planet, &e, &n);
-	for (; hyper_star_iter_valid(&star, &planet, &e, &n) && star->st_y == sy && star->st_x == sx; hyper_star_next_planet(&star, &planet, &e, &n))
+	for (; hyper_star_iter_valid(&star, &planet, &e, &n) && star->st_y == sy
+	    && star->st_x == sx; hyper_star_next_planet(&star, &planet, &e, &n))
 		planets[n - 1] = sys_planet_color(planet);
 	key = (sy << 8) + sx;
 	if (key == gs.oblit_pos[0])
@@ -201,7 +203,8 @@ BYTE full, show;
 		scrcopy();
 		setshow(0);
 	}
-	if (hour_changed() && enc_move_and_detect(gs.gal_y, gs.gal_x, shipy * 8 / SYSMAP_H, shipx * 8 / SYSMAP_W, ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+	if (hour_changed() && enc_move_and_detect(gs.gal_y, gs.gal_x, shipy * 8 / SYSMAP_H, shipx * 8 / SYSMAP_W,
+	    ENC_MOVE_SYSTEM, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 		tw_printf_sel(show, "Scanners Indicate Unidentified Object!\n");
 		enc_begin();
 		bridge_refresh_panel_and_menu(show);

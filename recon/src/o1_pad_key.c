@@ -125,7 +125,8 @@ WORD key, y, x;
 			} else
 				padcursor(padblink, oldrow, oldcol, padrow, padcol);
 			if (key == K_BACKSPACE) {
-				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_WHITE);
+				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30),
+				    padcol * 4 + AT(8), CLR_WHITE);
 				padblink = 0;
 				prntat(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), TX_INVERSE, " ");
 				notepad[padline][padcol] = ' ';
@@ -175,7 +176,8 @@ WORD key, y, x;
 				}
 			}
 			if (padblink)
-				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30), padcol * 4 + AT(8), CLR_INVERT);
+				fillrec(padrow * 4 + AT_MID(26), padcol * 4 + AT(4), padrow * 4 + AT_MID(30),
+				    padcol * 4 + AT(8), CLR_INVERT);
 			break;
 		}
 		padtime = timrd();

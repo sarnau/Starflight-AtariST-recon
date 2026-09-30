@@ -4,11 +4,15 @@
  *
  * Original: O02.OVL, O2:0x2FEA..0x3518 (1326 bytes).
  *
- *   O2:2FEA  creature_shape_to_index         body shape word (" amorphous" ... " bilateral") -> CT_AMORPHOUS .. CT_BILATERAL; Error "bad shape"
- *   O2:30B4  creature_resemblance_to_index   resemblance word (" tree-like" ... " anemone-like") -> CT_TREE .. CT_ANEMONE; Error "Bad Resem"
- *   O2:33A6  creature_species_kind_index     species -> body type (CT_*): CT_PLANT for bilateral + niche test, else the shape / resemblance index
+ *   O2:2FEA  creature_shape_to_index         body shape word (" amorphous" ... " bilateral") -> CT_AMORPHOUS ..
+ *                                            CT_BILATERAL; Error "bad shape"
+ *   O2:30B4  creature_resemblance_to_index   resemblance word (" tree-like" ... " anemone-like") -> CT_TREE ..
+ *                                            CT_ANEMONE; Error "Bad Resem"
+ *   O2:33A6  creature_species_kind_index     species -> body type (CT_*): CT_PLANT for bilateral + niche test, else the
+ *                                            shape / resemblance index
  *   O2:342C  creature_specimen_mass          mass of a specimen from niche, intelligence, size and the distance from Arth,
- *                                            reduced at Arth / with reduce (/ 8) / for dead ones unless keep_dead (the caller passes 0, 0)
+ *                                            reduced at Arth / with reduce (/ 8) / for dead ones unless keep_dead (the
+ *                                            caller passes 0, 0)
  * kind_index calls niche_is_plant of the creature description module (o2_cg_body.c).
  */
 #include "sf.h"

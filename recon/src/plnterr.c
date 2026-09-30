@@ -2,7 +2,8 @@
  * plnterr.c - terrain lookup at a planet position through the acre cache.
  * Starflight specific.
  *
- * Original: STARFLT.AGO hunk 0, C:0x11264..0x11582 (798 bytes, one inline error string).  bsr.b: slotin -> rangecmp, loadslot -> nextslot.
+ * Original: STARFLT.AGO hunk 0, C:0x11264..0x11582 (798 bytes, one inline error string).  bsr.b: slotin -> rangecmp,
+ * loadslot -> nextslot.
  *
  *   C:11264  rangecmp       -1 / 0 / 1: v below lo / inside / above hi
  *   C:1128A  slotin     does position (py, px) lie inside the acre of cache slot k (48 x 24 units)

@@ -10,8 +10,10 @@
  *
  * Original: O02.OVL, O2:0x4D86..0x5174 (1006 bytes, one function).
  *
- *   O2:4D86  creature_gen_part_descriptors   sp_flight: " float sac" -> sp_flight_form = cg_floatsac[..] else cg_wing[..];  sp_limb: tentacle ->
- *            sp_limb_form = cg_tentacle, leg -> cg_leg;  sp_weapon: tusk -> sp_weapon_form = cg_tusk, beak -> cg_beak, horn -> cg_horn;
+ *   O2:4D86  creature_gen_part_descriptors   sp_flight: " float sac" -> sp_flight_form = cg_floatsac[..] else
+ *                                            cg_wing[..];  sp_limb: tentacle ->
+ *            sp_limb_form = cg_tentacle, leg -> cg_leg;  sp_weapon: tusk -> sp_weapon_form = cg_tusk, beak -> cg_beak,
+ *            horn -> cg_horn;
  *            sp_head: snout, feeler, shell, projection / protrusion, crest, ear, eye, flowers, fruits, leaves, head, mouth ->
  *            sp_head_form = the table of that kind
  */

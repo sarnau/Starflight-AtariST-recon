@@ -9,7 +9,8 @@
  *   O2:3A94  planet_draw_objects   ENTRY: planet_draw_objects(y0, x0, hy, wx, sy0, sx0, dy, dx, mode): draw the TV marker (icon
  *                                  0x19) and every object of the box that lies in the window [y0, y0 + hy) x [x0, x0 + wx).
  *                                  Icon numbers: creature 0x13 dead / species icon / 0x11 / 0x12 (by mode), item 0x15 / 0x1b,
- *                                  ruin 0x17 / 0x18, 0x16 (type 2; type 7 is never made), specimen 0x14; +0x20 when mode is non-zero.
+ *                                  ruin 0x17 / 0x18, 0x16 (type 2; type 7 is never made), specimen 0x14; +0x20 when
+ *                                  mode is non-zero.
  */
 #include "sf.h"
 #include "planet.h"

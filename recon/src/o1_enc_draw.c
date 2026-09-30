@@ -2,7 +2,8 @@
  * o1_enc_draw.c - drawing the encounter arena: the ships, the plasma bolts and the laser beams.
  *
  * Original: O01.OVL hunk 3, O1:0x1041E..0x109AC (1422 bytes, seven functions, two jump tables).
- * The ship sprites are tiles of group 2 chosen by the zoom (1, 2, 4): the player's ship shows frame heading + 1 / + 0x1f / + 0x30,
+ * The ship sprites are tiles of group 2 chosen by the zoom (1, 2, 4): the player's ship shows frame heading + 1 / +
+ * 0x1f / + 0x30,
  * an alien frame + 0xa / + 0x28 / + 0x39; a plasma bolt is tile 0x43 / 0x45 / 0x47, erased with 0x42 / 0x44 / 0x46.
  *
  *   O1:1041E  shipblink   draw the player's ship (skipped every other call while the cloak mode ship_cloak (D:D36C) blinks it)
@@ -11,7 +12,8 @@
  *   O1:10628  eraseshot   the burst (STARS_ERASE) where a finished projectile of any class ends
  *   O1:106AE  drawships   draw the player and all alien ships
  *   O1:1073E  stepdir     move (x, y) by 2 / zoom in a heading 1..8 (1 = up right, clockwise)
- *   O1:1082A  beams       laser beams: the player's shot at the target (target_slot, D:D39E) and the flagged aliens' shots (al_state[i], D:D384)
+ *   O1:1082A  beams       laser beams: the player's shot at the target (target_slot, D:D39E) and the flagged aliens'
+ *                         shots (al_state[i], D:D384)
  */
 #include "sf.h"
 #include "enc.h"

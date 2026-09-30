@@ -6,7 +6,8 @@
  *   C:0148C  file_read    GEMDOS Fread(handle, count, buffer): gemdos(G_FREAD, ...)
  *   C:014AC  ovl_read_cb  fileproc callback: skip the hunk long, read the size (longs), read the body into ovbuf
  *   C:01512  ovl_load     called by the manager: returns the address of the overlay buffer.  fh >= 0: seek into the open
- *                         load file (dead in the shipping tree); else read "O%02d.OVL" (disk A for overlay 0, else B) through fileproc.
+ *                         load file (dead in the shipping tree); else read "O%02d.OVL" (disk A for overlay 0, else B)
+ *                         through fileproc.
  *
  * ovl_read_cb -> file_read is a bsr.b (same file).  The inline string "O%02d.OVL" ends the module.
  */

@@ -2,20 +2,24 @@
  * names.c - names and small tables: crew races, planet gases, minerals, artifacts, creature body shapes.
  *
  * Original: STARFLT.AGO hunk 0, C:0x25D4..0x2ECA (2294 bytes).  The tables are initialised
- * global data (the race name table racename D:0CAE, whose strings start at C:25D4, is declared at the end of txtwin.c); the compiler puts their string constants into the code, in front of the next function (so the order of
+ * global data (the race name table racename D:0CAE, whose strings start at C:25D4, is declared at the end of txtwin.c);
+ * the compiler puts their string constants into the code, in front of the next function (so the order of
  * the strings in the code is the order of the declarations here).  Data offsets: racestat D:0CD6, chemname D:0D04,
  * mineralname D:0D60, mineralprice D:0DBC, artname D:0DEA, arttab D:0EBA, creaturename D:0F8A.  The creature body-shape names
  * end the module; their accessor (creature_type_name, C:2ECA) is the first function of the next module.
  *
- *   C:0262E  crew_race_of      race id of a crew member: idx >= 0x248 is the offset of a crew slot word (crew record offset), idx > 5 a
+ *   C:0262E  crew_race_of      race id of a crew member: idx >= 0x248 is the offset of a crew slot word (crew record
+ *                              offset), idx > 5 a
  *                              crew record offset; byte +0x37 of the block is the race (0 Human .. 4 Android)
  *   C:02680  crew_race_string  racename[race][n]: name (n = 0) or type (n = 1)
  *   C:026A8  crew_race_stat    racestat[race * 9 + n]
  *   C:028FA  mineral_name      mineralname[n]
- *   C:02914  mineral_price     unit price mineralprice[item][kind]; Endurium (6) by date: 1500 from day 49 (20-02-4620), 2000 from day 134 (15-05-4620),
+ *   C:02914  mineral_price     unit price mineralprice[item][kind]; Endurium (6) by date: 1500 from day 49
+ *                              (20-02-4620), 2000 from day 134 (15-05-4620),
  *                               as the Operations notices of those days announce (OPTEXT)
  *   C:02C6E  artifact_name     artname[n]
- *   C:02C88  artifact_attr     arttab[item][attr - 1] (1 volume, 2 value); attr 0: its entry in ARTTEXT.BTX (0 the generic curio text)
+ *   C:02C88  artifact_attr     arttab[item][attr - 1] (1 volume, 2 value); attr 0: its entry in ARTTEXT.BTX (0 the
+ *                              generic curio text)
  *
  * crew_race_string -> crew_race_of is a bsr.b (same file).
  */

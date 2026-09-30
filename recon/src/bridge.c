@@ -1,6 +1,7 @@
 /*
  * bridge.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: game_vars, bridge_land, bridge_sci, bridge_nav, bridge_stat, bridge_panel, bridge_enc, bridge_enter, bridge_idle, bridge_init, bridge_main, bridge_menu.
+ * its data one block).  Its parts, in address order: game_vars, bridge_land, bridge_sci, bridge_nav, bridge_stat,
+ * bridge_panel, bridge_enc, bridge_enter, bridge_idle, bridge_init, bridge_main, bridge_menu.
  */
 #include "sf.h"
 #include "bridge.h"
@@ -67,7 +68,8 @@
  *   C:0880E  bridge_crew_name(slot)     name of the crew member of a station (state block word 0x248 + 2 * slot, + 0x22)
  *   C:08834  bridge_ship_name           the ship name (state block +0x10) or " --- "
  *   C:08896  lib_copy_string(dst, src, terminate)   memmove of strlen bytes; optionally NUL; returns the length
- *   C:088D4  bridge_hide_pad / C:088EE bridge_show_pad   the direction pad (items BRI_PAD_FIRST..BRI_PAD_STOP, 9..17) hidden / shown
+ *   C:088D4  bridge_hide_pad / C:088EE bridge_show_pad   the direction pad (items BRI_PAD_FIRST..BRI_PAD_STOP, 9..17)
+ *                            hidden / shown
  *   C:08908..08A1A  bridge_station_captain / science / navigator / engineer / comm / doctor    (station button handlers)
  *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet at 0xB6C
  */
@@ -84,7 +86,8 @@ BYTE log_active = 0;
 /* D:1063 1 bytes - Options requested */
 BYTE want_options = 0;
 
-/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site / Descend refuse) */
+/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site /
+   Descend refuse) */
 BYTE heat_level = 0;
 
 /* D:1065 1 bytes - counts 0..3 between the heat messages */
@@ -520,7 +523,8 @@ VOID bridge_cmd_bridge()
  * Original: STARFLT.AGO hunk 0, C:0x8F44..0x9376 (1074 bytes, 15 functions).  Starflight game code.
  *
  *   C:08F44  bridge_get_sensor_target / 08F52 bridge_set_sensor_target
- *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill = GSB(POST_CREW(POST_SCIENCE) + CREW_SCIENCE)]
+ *   C:08F60  crew_sci_skill_high (science skill > 150) / 08F86 crew_sci_skill_roll (skill > rnd(200))   [skill =
+ *                                GSB(POST_CREW(POST_SCIENCE) + CREW_SCIENCE)]
  *   C:08FBA  bridge_cmd_sensors / 0902A bridge_cmd_analysis / 09060 bridge_cmd_status (a switch whose cases are all empty)
  *   C:090C6  bridge_cmd_leave_orbit / 09102 bridge_cmd_starmap / 09110 bridge_show_starmap
  *   C:0914A  bridge_log_clear_panel, 09184 bridge_cmd_ships_log (bsr.b to the former: same module), 091FE bridge_log_exit,
@@ -707,10 +711,12 @@ WORD item, key;
  *
  * Original: STARFLT.AGO hunk 0, C:0x9376..0x9970 (1530 bytes, 32 functions).  Starflight game code.
  *
- *   C:09376  bridge_cmd_raise_shield / lower_shield / refresh_nav_menu / shields_drop_magnetic / refresh_nav_menu2 (identical twin)
+ *   C:09376  bridge_cmd_raise_shield / lower_shield / refresh_nav_menu / shields_drop_magnetic / refresh_nav_menu2
+ *                                    (identical twin)
  *   C:09478  bridge_cmd_arm_weapon / disarm_weapon / fire_weapon
  *   C:09566  comm_cmd_hail, respond (same code), distress
- *   C:095BC  land_store_site, 095DE bridge_cmd_select_site (bsr.b to the former: same module), 09670 bridge_cmd_descend, 097A6 abort
+ *   C:095BC  land_store_site, 095DE bridge_cmd_select_site (bsr.b to the former: same module), 09670
+ *                             bridge_cmd_descend, 097A6 abort
  *   C:097C0  the conversation menu entries: each stores (comm_kind, comm_arg) - 8 statement/question/posture/terminate,
  *            10 topics, 9 postures, 11 yes/no
  *   C:098E4  bridge_pad_center, 098F2 bridge_cmd_cruise_toggle, 0992A bridge_mode_is_flight, 0994A bridge_request_options
@@ -1018,20 +1024,25 @@ VOID bridge_request_options()
  * bridge_stat: ship condition percentages and the STATUS side panel of the Bridge (damage %, cargo %, shield and power bars,
  * ENERGY line with the fuel warnings, DATE/DAMAGE/CARGO/ENERGY/SHIELDS/WEAP panel).
  *
- * Original: STARFLT.AGO hunk 0, C:0x9970..0x9F08 (1432 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ * Original: STARFLT.AGO hunk 0, C:0x9970..0x9F08 (1432 bytes).  Starflight game code (nothing to port); strings are in
+ * the data hunk (+S).
  *
- *   C:09970  ship_damage_percent            100 - mean condition of armor, engines, sensors, communications and the installed shield / missile / laser
+ *   C:09970  ship_damage_percent            100 - mean condition of armor, engines, sensors, communications and the
+ *                                           installed shield / missile / laser
  *   C:099F0  cargo_used_percent             used cargo of the hold in percent of the pod capacity
  *   C:09A18  bridge_draw_shield_bar         14-step bar of the shield energy (0 when down, in a nebula or without shields)
  *   C:09AAC  bridge_draw_armor_bar          14-step bar of armor condition and armor points
  *   C:09B24  bridge_shields_up              getter (shields_up)
  *   C:09B32  bridge_weapons_armed           getter (weapons_armed)
- *   C:09B40  bridge_draw_energy_line        ENERGY: fuel amount (%3d.%1d) or NONE; "Fuel Supply Low!/Critical!/You are Out of Fuel!" once each
+ *   C:09B40  bridge_draw_energy_line        ENERGY: fuel amount (%3d.%1d) or NONE; "Fuel Supply Low!/Critical!/You are
+ *                                           Out of Fuel!" once each
  *   C:09C92  bridge_draw_status_values      the values of the STATUS panel (date, damage, cargo, energy, shields, weapons, bars)
  *   C:09E10  bridge_draw_status_panel       the STATUS panel labels; sets panel_kind = PANEL_STATUS
  *
- * The module defines fuel_low_warned / fuel_crit_warned (D:1549 / D:154A, initialised 0, between the strings of bridge_cmd_cruise_toggle
- * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is day.hour-month-year.
+ * The module defines fuel_low_warned / fuel_crit_warned (D:1549 / D:154A, initialised 0, between the strings of
+ * bridge_cmd_cruise_toggle
+ * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is
+ * day.hour-month-year.
  */
 
 WORD ship_damage_percent()
@@ -1206,13 +1217,17 @@ BYTE flip;
 }
 
 /*
- * bridge_panel: the side panel refresh of the Bridge, with the Crystal Cone the flashing of the Crystal Planet's control nexus, the Red Cylinder's finds on the planet map, the race
+ * bridge_panel: the side panel refresh of the Bridge, with the Crystal Cone the flashing of the Crystal Planet's
+ * control nexus, the Red Cylinder's finds on the planet map, the race
  * table and the alien tile libraries and music of an encounter, the start and end of a conversation.
  *
- * Original: STARFLT.AGO hunk 0, C:0x9F08..0xA474 (1388 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ * Original: STARFLT.AGO hunk 0, C:0x9F08..0xA474 (1388 bytes).  Starflight game code (nothing to port); strings are in
+ * the data hunk (+S).
  *
- *   C:09F08  planet_artifact_flash          planet map: with the Crystal Cone in the hold flash the Crystal Planet's control nexus (275,720) (the game's message names
- *                                           the Orb); with the Red Cylinder flash the artifacts it finds by scanning the surface items
+ *   C:09F08  planet_artifact_flash          planet map: with the Crystal Cone in the hold flash the Crystal Planet's
+ *                                           control nexus (275,720) (the game's message names
+ *                                           the Orb); with the Red Cylinder flash the artifacts it finds by scanning
+ *                                           the surface items
  *   C:0A094  bridge_update_side_panel       per-tick refresh of the side panel according to mode and panel_kind
  *   C:0A15E  bridge_reload_alien_tiles      reload and draw the tile library of the current alien race (TLB group 4)
  *   C:0A1DA  bridge_load_alien_race         load the race tile library, start the music of the race (switch 0..14)
@@ -1318,7 +1333,8 @@ VOID bridge_reload_alien_tiles()
 {
 	abtwait();
 	if (alien_race >= 0) {
-		TLoad(alien_race == RACE_MYSTERIO - 1 || alien_race == RACE_POLICE - 1 ? 'A' : 'B', racetlb[alien_race], TG_PICTURE);
+		TLoad(alien_race == RACE_MYSTERIO - 1 || alien_race == RACE_POLICE - 1 ? 'A' : 'B', racetlb[alien_race],
+		    TG_PICTURE);
 		Tdraw(AT(6), AT(4), TG_PICTURE, PIC_IMAGE);
 		TPallette(TG_PICTURE, PIC_PALETTE, -1, 0);
 		Tfree(TG_PICTURE);
@@ -1439,19 +1455,25 @@ BYTE flag;
  * bridge_enc: leaving an encounter, hull heat, the per-tick handler of the Bridge modes, the result of a system-flight step, the
  * direction pad step and the cruise button helpers.
  *
- * Original: STARFLT.AGO hunk 0, C:0xA474..0xAB3E (1738 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ * Original: STARFLT.AGO hunk 0, C:0xA474..0xAB3E (1738 bytes).  Starflight game code (nothing to port); strings are in
+ * the data hunk (+S).
  *
- *   C:0A474  bridge_leave_encounter         "Leaving Encounter...": cloak off, back to hyperspace (random position) or the saved mode
- *   C:0A5B6  ship_hull_heat_damage          escalating hull heat messages in orbit around the Crystal Planet without the Crystal Orb (temperature increasing / glowing red / melting / death)
+ *   C:0A474  bridge_leave_encounter         "Leaving Encounter...": cloak off, back to hyperspace (random position) or
+ *                                           the saved mode
+ *   C:0A5B6  ship_hull_heat_damage          escalating hull heat messages in orbit around the Crystal Planet without
+ *                                           the Crystal Orb (temperature increasing / glowing red / melting / death)
  *   C:0A640  bridge_poll_mode               per-tick handler of the current mode (switch on 0..10)
- *   C:0A804  sys_step_result                result of a system-flight step: leaving the system, docking at the starport, orbiting a planet
+ *   C:0A804  sys_step_result                result of a system-flight step: leaving the system, docking at the
+ *                                           starport, orbiting a planet
  *   C:0A950  bridge_disable_cruise_btn      dialog item 0x12 disabled
  *   C:0A966  bridge_enable_cruise_btn       dialog item 0x12 enabled
- *   C:0A97C  bridge_move_step               one ship step: dir = pad item BRI_PAD_FIRST..BRI_PAD_LAST, 9..16 (8 + heading); engines, fuel, mode 2/3/6 specific
+ *   C:0A97C  bridge_move_step               one ship step: dir = pad item BRI_PAD_FIRST..BRI_PAD_LAST, 9..16 (8 +
+ *                                           heading); engines, fuel, mode 2/3/6 specific
  *   C:0AAC0  bridge_pad_button_cb           callback of the 8 direction pad buttons (item, y, x)
  *   C:0AB02  planet_setup_current           clear the scratch records, current star / planet pointers, generate the planet
  *
- * The module defines leave_enc (D:17B4, initialised 0, between the strings of ship_hull_heat_damage and those of the mode handler).
+ * The module defines leave_enc (D:17B4, initialised 0, between the strings of ship_hull_heat_damage and those of the
+ * mode handler).
  */
 VOID bridge_leave_encounter()
 {
@@ -1722,7 +1744,8 @@ VOID planet_setup_current()
 
 /*
  * bridge_enter: the Bridge mode switch handlers: entering system flight (2), orbit (4), landed (5), hyperspace (3), the orbit of
- * the home planet after launch (9) and the docked pad (10).  Each gets the previous mode (PREV_REDRAW back from the Options or the star map, PREV_NEW from init).
+ * the home planet after launch (9) and the docked pad (10).  Each gets the previous mode (PREV_REDRAW back from the
+ * Options or the star map, PREV_NEW from init).
  *
  * Original: STARFLT.AGO hunk 0, C:0xAB3E..0xB0F2 (1460 bytes, 6 functions).  Starflight game code.
  *
@@ -1949,14 +1972,17 @@ WORD prev;
 /*
  * bridge_idle: the Bridge mode dispatcher and the dialog idle callback of the Bridge.
  *
- * Original: STARFLT.AGO hunk 0, C:0xB0F2..0xB494 (930 bytes, 5 functions).  Starflight game code.  Defines tick_last (D:19B2, LONG,
+ * Original: STARFLT.AGO hunk 0, C:0xB0F2..0xB494 (930 bytes, 5 functions).  Starflight game code.  Defines tick_last
+ * (D:19B2, LONG,
  * initialised 0) between the strings of bridge_switch_mode and those of bridge_init.
  *
- *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then last_mode = mode
+ *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then
+ *                                        last_mode = mode
  *   C:0B286  bridge_tick_always          always true: sets redraw_pass
  *   C:0B290  bridge_tick_timer           true every 60 ticks (0.3 s) of the timer: sets redraw_hyper (the star blink)
  *   C:0B2B8  bridge_reset_to_home        galaxy position x 125, y 100, orbit 3
- *   C:0B2D2  bridge_idle_cb              the dialog idle callback of the Bridge (mode change, log mode, cruise, pad repeat, refresh,
+ *   C:0B2D2  bridge_idle_cb              the dialog idle callback of the Bridge (mode change, log mode, cruise, pad
+ *                                        repeat, refresh,
  *                                        per-mode tick); returns 8 to leave the dialog (game over), else bridge_ret
  */
 VOID bridge_switch_mode(mode)
@@ -2105,11 +2131,14 @@ WORD bridge_idle_cb()
 }
 
 /*
- * bridge_init: initialisation of the Bridge from the previous main state (BINIT_OPTIONS back from the Options; else the GM_* mode it comes from).
+ * bridge_init: initialisation of the Bridge from the previous main state (BINIT_OPTIONS back from the Options; else the
+ * GM_* mode it comes from).
  *
- * Original: STARFLT.AGO hunk 0, C:0xB494..0xB7C6 (818 bytes).  Starflight game code (nothing to port); strings are in the data hunk (+S).
+ * Original: STARFLT.AGO hunk 0, C:0xB494..0xB7C6 (818 bytes).  Starflight game code (nothing to port); strings are in
+ * the data hunk (+S).
  *
- *   C:0B494  bridge_init                    set the mode (gs.sub), last_mode and side panel from the state we come from; titles; refresh flags; enter the mode
+ *   C:0B494  bridge_init                    set the mode (gs.sub), last_mode and side panel from the state we come
+ *                                           from; titles; refresh flags; enter the mode
  */
 VOID bridge_init(prev)
 WORD prev;
@@ -2231,7 +2260,8 @@ WORD prev;
  *
  *   C:0B7C6  bridge_main  bridge_main(prev, from_planet): the handler of main states 2/5.  Loads the tile
  *                         libraries "stars" and "ship", builds the dialog, runs it until a request flag is set (Cargo, Options,
- *                         StarMap) or the return code bridge_ret (D:930C) changes, handles the request, repeats while the code is -2.
+ *                         StarMap) or the return code bridge_ret (D:930C) changes, handles the request, repeats while
+ *                         the code is -2.
  *
  * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see analysis/30-game-architecture.md.
  * Strings are compiled into the data hunk (cflags +S).
@@ -2253,16 +2283,23 @@ BYTE from_planet;
 	do {
 		setshow(0);
 		dlgnew();
-		dlgadd(DI_BUTTON, AT(40), AT_MID(8), "Captain", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'c', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_captain,
-		    DI_BUTTON, AT(46), AT_MID(8), "Science Officer", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 's', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_science,
-		    DI_BUTTON, AT(52), AT_MID(8), "Navigator", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'n', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_navigator,
-		    DI_BUTTON, AT(58), AT_MID(8), "Engineer", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'e', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_engineer,
+		dlgadd(DI_BUTTON, AT(40), AT_MID(8), "Captain", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'c', DS_ALT,
+		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_captain,
+		    DI_BUTTON, AT(46), AT_MID(8), "Science Officer", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 's',
+		    DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_science,
+		    DI_BUTTON, AT(52), AT_MID(8), "Navigator", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'n', DS_ALT,
+		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_navigator,
+		    DI_BUTTON, AT(58), AT_MID(8), "Engineer", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'e', DS_ALT,
+		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_engineer,
 		    0);
-		dlgadd(DI_BUTTON, AT(64), AT_MID(8), "Communications", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'o', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_comm,
-		    DI_BUTTON, AT(70), AT_MID(8), "Doctor", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'd', DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_doctor,
+		dlgadd(DI_BUTTON, AT(64), AT_MID(8), "Communications", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'o',
+		    DS_ALT, DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_comm,
+		    DI_BUTTON, AT(70), AT_MID(8), "Doctor", DA_IMG, IMG(TG_MAP, STARS_STATION), DA_KEY, 'd', DS_ALT,
+		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DS_EXIT, DA_CALL, bridge_station_doctor,
 		    DI_TEXT, AT_MID(17), AT(20), "ISS", DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
 		    DI_TEXT, AT_MID(21), AT(20), game_state_ptr(GS_SHIPNAME), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL, bridge_request_options, DS_EXIT, DA_KEY, '#',
+		    DI_BUTTON, AT_MID(24), AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_CALL,
+		    bridge_request_options, DS_EXIT, DA_KEY, '#',
 		    0);
 		dlgadd(DI_AREA, PAD_NE, DA_CALL, bridge_pad_button_cb, DA_KEY, K_KP9, DA_CURSOR, AL_ARROW_NE, DS_HIDDEN,
 		    DI_AREA, PAD_E, DA_CALL, bridge_pad_button_cb, DA_KEY, K_RIGHT, DA_CURSOR, AL_ARROW_E, DS_HIDDEN,
@@ -2276,10 +2313,12 @@ BYTE from_planet;
 		    DI_AREA, PAD_N, DA_CALL, bridge_pad_button_cb, DA_KEY, K_UP, DA_CURSOR, AL_ARROW_N, DS_HIDDEN,
 		    DI_AREA, PAD_CENTRE, DA_CALL, bridge_pad_center, DA_KEY, K_KP5, DA_CURSOR, AL_CENTRE, DS_HIDDEN,
 		    0);
-		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL, bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
+		dlgadd(DI_CHECK, AT(57), AT_MID(-4), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_CHECK), DA_CALL,
+		    bridge_cmd_cruise_toggle, DS_EXIT, DA_KEY, K_TAB, 0);
 		if (cruise_on)
 			DLItem(BRI_CRUISE, DS_ON);
-		dlgadd(DI_BUTTON, AT_MID(19), AT(25), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_BAR), DA_TEXT, "  Exit Log", DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
+		dlgadd(DI_BUTTON, AT_MID(19), AT(25), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_BAR), DA_TEXT, "  Exit Log",
+		    DA_CALL, bridge_log_exit, DS_EXIT, DS_HIDDEN, DS_ALT,
 		    DA_COLOR, INK(CLR_BLACK, CLR_BLUE), DA_KEY, '#', 0);
 		dlgadd(DI_KEY, bridge_log_key, DS_HIDDEN, 0);
 		dlgadd(DI_AREA, AT_MID(26), AT(4), AT_MID(30), AT(8), DA_CALL, bridge_log_click, DS_HIDDEN, 0);
@@ -2331,7 +2370,8 @@ BYTE from_planet;
  *
  * Original: STARFLT.AGO hunk 0, C:0xBDCA..0xC3F0 (1574 bytes).
  *
- *   C:0BDCA  bridge_set_station_title  clear the name/title strip and set text items BRI_STATION_TXT (6, name) and BRI_CREW_TXT (7, title)
+ *   C:0BDCA  bridge_set_station_title  clear the name/title strip and set text items BRI_STATION_TXT (6, name) and
+ *                                      BRI_CREW_TXT (7, title)
  *   C:0BE18  bridge_set_menu           bridge_menu_select(id, redraw both)
  *   C:0BE32  bridge_menu_item_enable   menu->rec[idx].state = flag ? 0 : 2
  *   C:0BE5C  bridge_menu_item_pair     show item i (flag) or its alternative j (hidden)
@@ -2572,8 +2612,10 @@ WORD id;
 		break;
 	case MENU_SCIENCE:
 		menu = &menu_science;
-		bridge_menu_item_enable(menu, MI_SENSORS, (gs.sub == BM_ORBIT || gs.sub == BM_ENCOUNTER || gs.sub == BM_LANDED) && !gs.sens_off);
-		bridge_menu_item_enable(menu, MI_ANALYSIS, (gs.sub == BM_ORBIT || gs.sub == BM_ENCOUNTER || gs.sub == BM_LANDED) && !gs.sens_off);
+		bridge_menu_item_enable(menu, MI_SENSORS, (gs.sub == BM_ORBIT || gs.sub == BM_ENCOUNTER
+		    || gs.sub == BM_LANDED) && !gs.sens_off);
+		bridge_menu_item_enable(menu, MI_ANALYSIS, (gs.sub == BM_ORBIT || gs.sub == BM_ENCOUNTER
+		    || gs.sub == BM_LANDED) && !gs.sens_off);
 		bridge_menu_item_enable(menu, MI_STATUS, panel_kind != PANEL_STATUS);
 		break;
 	case MENU_NAVIGATOR:
@@ -2592,12 +2634,14 @@ WORD id;
 		}
 		bridge_menu_item_pair(menu, MI_ARM, MI_DISARM, !gs.weapons_armed);
 		if (!gs.weapons_armed)
-			bridge_menu_item_enable(menu, MI_ARM, (gs.laser_class && !gs.laser_off) || (gs.missile_class && !gs.miss_off));
+			bridge_menu_item_enable(menu, MI_ARM, (gs.laser_class && !gs.laser_off) || (gs.missile_class
+			    && !gs.miss_off));
 		bridge_menu_item_enable(menu, MI_FIRE, (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && gs.weapons_armed);
 		break;
 	case MENU_COMM:
 		menu = &menu_comm;
-		bridge_menu_item_pair(menu, MI_HAIL, MI_RESPOND, !((comm_alien_lines || comm_unanswered_calls) && (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM)));
+		bridge_menu_item_pair(menu, MI_HAIL, MI_RESPOND, !((comm_alien_lines || comm_unanswered_calls)
+		    && (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM)));
 		if (comm_alien_lines || comm_unanswered_calls)
 			bridge_menu_item_enable(menu, MI_RESPOND, gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM);
 		else

@@ -3,7 +3,8 @@
  * Game code.  Original: STARFLT.AGO hunk 0, C:0xC7BA..0xC89C (226 bytes).  The two demands chain into each other through
  * comm_handler (the stone answer continues with the tribute demand of comm_veloxi2.c).
  *
- *   C:0C7BA  comm_veloxi_ask_focusing_stone   if the Ellipsoid (ART_ELLIPSOID) is aboard and the alien is not obsequious: demand it
+ *   C:0C7BA  comm_veloxi_ask_focusing_stone   if the Ellipsoid (ART_ELLIPSOID) is aboard and the alien is not
+ *                                             obsequious: demand it
  *   C:0C7FA  comm_veloxi_stone_answer         yes: take the item; then go on with the tribute
  *   C:0C82C  comm_veloxi_ask_egg              same for the Crystal Orb (ART_CRYSTAL_ORB, the Veloxi's "small egg")
  *   C:0C86A  comm_veloxi_egg_answer           yes: take it; then back to the stone demand

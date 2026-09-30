@@ -43,7 +43,8 @@ WORD bank_screen()
 		} else
 			sign = '+';
 		date_decode(GSW(off + GS_TRANS + TR_DATE), &y, &m, &d);
-		prntat(i * 6 + AT_MID(-26), AT_MID(-76), TX_INVERSE, "%02d-%02d-%4d %s%7l%c", d, m, y, banktype[GSB(off + GS_TRANS + TR_TYPE)], amt, sign);
+		prntat(i * 6 + AT_MID(-26), AT_MID(-76), TX_INVERSE, "%02d-%02d-%4d %s%7l%c", d, m, y,
+		    banktype[GSB(off + GS_TRANS + TR_TYPE)], amt, sign);
 	}
 	prntat(AT_MID(28), AT_MID(-44), TX_INVERSE, "( Interest Rate: %2d%% )", 12);
 	prntat(AT_MID(34), AT_MID(-32), TX_INVERSE, "Account Balance....%7l", game_state_get_long(GS_CREDITS));

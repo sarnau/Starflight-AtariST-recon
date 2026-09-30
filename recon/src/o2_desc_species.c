@@ -66,7 +66,8 @@ WORD w;
 	desc_append_part(desctext, ".");
 	if (strlen(desctext) > DESC_MAX)
 		Error("Desc string %d long", strlen(desctext));
-	hasparts = (s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head) || (s->sp_weapon && *s->sp_weapon);
+	hasparts = (s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head)
+	    || (s->sp_weapon && *s->sp_weapon);
 	if (hasparts)
 		desc_append_part(desctext, "  It has");
 	memset(buf, sizeof(buf), 0);

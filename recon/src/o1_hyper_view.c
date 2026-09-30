@@ -134,7 +134,8 @@ BYTE all, unused, flip;
 {
 	hyper_local_view(all, flip);
 	if (hour_changed()) {
-		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, ENC_MOVE_HYPER, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
+		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, ENC_MOVE_HYPER,
+		    cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
 			enc_begin();
 			bridge_refresh_panel_and_menu(-1);
@@ -374,7 +375,8 @@ WORD r0, c0, r1, c1, oy, ox;
 			continue;
 		dy = r->nb_y - r0;
 		dx = r->nb_x - c0;
-		gfx_fill_ellipse_v(oy + AT(6) - dy * HY_SUB - HY_SUB / 2, dx * HY_SUB + ox + AT(18), rad * HY_SUB + EX_HALF, rad * HY_SUB + EX_HALF, CLR_LTGREEN);
+		gfx_fill_ellipse_v(oy + AT(6) - dy * HY_SUB - HY_SUB / 2, dx * HY_SUB + ox + AT(18),
+		    rad * HY_SUB + EX_HALF, rad * HY_SUB + EX_HALF, CLR_LTGREEN);
 	}
 	scrfull();
 }
@@ -400,7 +402,8 @@ WORD r0, c0, r1, c1, oy, ox;
 			continue;
 		if (q->st_x > c1)
 			continue;
-		Tblit(oy + AT(-8) - (q->st_y - r0) * HY_SUB, (q->st_x - c0) * HY_SUB + ox + AT(18), TG_MAP, hy_blink + STARS_BLINK, TB_MASKED);
+		Tblit(oy + AT(-8) - (q->st_y - r0) * HY_SUB, (q->st_x - c0) * HY_SUB + ox + AT(18), TG_MAP,
+		    hy_blink + STARS_BLINK, TB_MASKED);
 	}
 	Tnoclip();
 }
@@ -411,7 +414,8 @@ WORD r0, c0, r1, c1, oy, ox;
  * Original: O01.OVL O1:0xB210..0xB5A4.
  *
  *   O1:B210  hyper_flux_gates     shimmering dots at the flux gate ends in view
- *   O1:B372  hyper_flux_dots      number of dots: 21 with the Ring Device or if the gate is known, else from the navigator's skill
+ *   O1:B372  hyper_flux_dots      number of dots: 21 with the Ring Device or if the gate is known, else from the
+ *                                 navigator's skill
  *   O1:B3FC  hyper_in_nebula      -1 if the ship is inside a nebula disc (radius * 28)
  */
 VOID hyper_flux_gates(r0, c0, r1, c1, oy, ox)

@@ -1,6 +1,7 @@
 /*
  * screen.c - one source file of the original (one object: the calls between its parts are short branches,
- * its data one block).  Its parts, in address order: fillrec, cpyrect, scrlrec, scrflip, scrcopy, scrdiss, scrback, setpal, scrsize, scrwide, numplan.
+ * its data one block).  Its parts, in address order: fillrec, cpyrect, scrlrec, scrflip, scrcopy, scrdiss, scrback,
+ * setpal, scrsize, scrwide, numplan.
  */
 #include "sf.h"
 #include "gfx.h"

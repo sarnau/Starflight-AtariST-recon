@@ -7,7 +7,8 @@
  *   C:0DC7C  gfx_ellipse_plot4  gfx_ellipse_plot4(x, y, cx, cy, ytop, ybot, xl, xr, topout, botout, color): the four pixels
  *            (cy+y, cx+x) (cy+y, cx-x) (cy-y, cx+x) (cy-y, cx-x), y <= 0; `topout' / `botout' (bytes) skip the pair at row
  *            ytop / ybot (rows outside the clip); (ytop, ybot, xl, xr) are the precomputed cy+y, cy-y, cx-x, cx+x
- *   C:0DD24  gfx_ellipse_span2  gfx_ellipse_span2(ytop, ybot, xl, xr, topout, botout, color): the spans xl..xr at rows ytop and ybot,
+ *   C:0DD24  gfx_ellipse_span2  gfx_ellipse_span2(ytop, ybot, xl, xr, topout, botout, color): the spans xl..xr at rows
+ *                               ytop and ybot,
  *            each unless its flag is set
  * Both draw with clprec (the clipped rectangle fill of drwline.c).
  */

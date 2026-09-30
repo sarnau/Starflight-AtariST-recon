@@ -19,8 +19,10 @@
  *   C:06CAA  save_save_game      same names, FA_UPDATE
  *   C:06D08  game_state_ptr         address of a byte offset in the block
  *   C:06D1C  game_state_set_string      copy a string to an offset, NUL at offset+max-1
- *   C:06D54  game_state_get_long / game_state_set_long / game_state_set_word                                              (game_state_get_long ...)
- *   C:06D96  game_state_bit_test / game_state_bit_set / game_state_bit_clear  bit n of the block starting at offset (n >= 8 moves the byte)
+ *   C:06D54  game_state_get_long / game_state_set_long / game_state_set_word
+ *                                (game_state_get_long ...)
+ *   C:06D96  game_state_bit_test / game_state_bit_set / game_state_bit_clear  bit n of the block starting at offset (n
+ *                                >= 8 moves the byte)
  *   C:06E3A  game_state_byte_add     block byte += delta, clamped to 0..255
  *
  * The state block itself is gs (D:A1CC, GS_SIZE bytes, struct gamestate in gs.h).

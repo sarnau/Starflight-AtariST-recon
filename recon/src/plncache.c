@@ -114,7 +114,8 @@ VOID drawmap()
 	for (row = 0; row < MAP_H; row++) {
 		for (col = 0; col < MAP_W; col++) {
 			v = elevmap[row * 48L + col];
-			v = palrow[(v - ELEV_BASE) / ELEV_STEP <= 0 ? 0 : ((v - ELEV_BASE) / ELEV_STEP >= 7 ? 7 : (v - ELEV_BASE) / ELEV_STEP)];
+			v = palrow[(v - ELEV_BASE) / ELEV_STEP <= 0 ? 0 : ((v - ELEV_BASE) / ELEV_STEP >= 7 ? 7
+			    : (v - ELEV_BASE) / ELEV_STEP)];
 			fillrec(row + AT(4), col + AT_MID(10), row + AT(5), col + AT_MID(11), v);
 		}
 	}

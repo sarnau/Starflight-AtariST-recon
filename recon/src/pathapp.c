@@ -3,7 +3,8 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x1A23C..0x1A2B0.
  *
- *   C:1A23C  fs_replace_filename    fs_replace_filename(dir, name): add a backslash to dir unless it is empty or already ends in '/' or
+ *   C:1A23C  fs_replace_filename    fs_replace_filename(dir, name): add a backslash to dir unless it is empty or
+ *                                   already ends in '/' or
  *                       '\\', then strcpy(name) after it
  *   C:1A29C  fs_internal_replace_filename   fs_replace_filename(dir, name) again, through a bsr.b [dead: no caller]
  *

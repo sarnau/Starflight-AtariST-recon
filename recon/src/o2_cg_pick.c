@@ -4,7 +4,8 @@
  *
  * Original: O02.OVL, O2:0x5174..0x53A8 (564 bytes).  Both return a word (starts with a blank) or "" (the last literal, D:796C).
  *
- *   O2:5174  creature_pick_plant_body    plants: " plant-like" / " tree-like" (leaves), " balloon-like" (float sac), " anemone-like"
+ *   O2:5174  creature_pick_plant_body    plants: " plant-like" / " tree-like" (leaves), " balloon-like" (float sac), "
+ *                                        anemone-like"
  *                                        (tentacles), else 80 % " fungoid"
  *   O2:5220  creature_pick_animal_body  " rock-like" (irregular, hard covering), " starfish-like", " insectoid" (exoskeleton),
  *                                        " spider-like", " humanoid", else ""

@@ -107,7 +107,8 @@ WORD cargo_free_tv()
  *
  * Original: STARFLT.AGO hunk 0, C:0x3054..0x343A.  The record cursor is a WORD pointer (the compiled code scales by 2 and the
  * pointer differences are divided by 2), records are packed: type byte, item byte, then per type
- *   1 mineral (2 words: volume), 2 artifact (1 word), 3 message (2 words: date word), 6 creature / 9 specimen (8 words), 8 bio data (7 words).
+ *   1 mineral (2 words: volume), 2 artifact (1 word), 3 message (2 words: date word), 6 creature / 9 specimen (8
+ *   words), 8 bio data (7 words).
  *
  *   C:03054  cargo_cur_type       type byte of the current record
  *   C:03064  cargo_type_name      name of the current record's type
@@ -304,7 +305,8 @@ BYTE v;
  *
  * Original: STARFLT.AGO hunk 0, C:0x343A..0x370C.
  *
- *   C:0343A  cargo_get_no_merge  the flag cargo_add consults for minerals (whether a new mineral record is made instead of merging)
+ *   C:0343A  cargo_get_no_merge  the flag cargo_add consults for minerals (whether a new mineral record is made instead
+ *                                of merging)
  *   C:03448  cargo_add            add (type, item, qty) to the current inventory: merge into an existing mineral record or insert
  *                                 a new one in sorted place; fails (0) when the buffer is full; returns -1
  *   C:0360C  cargo_remove_cur     delete the current record, close the gap, subtract its volume
@@ -327,7 +329,8 @@ WORD qty;
 	if (type == OBJ_MINERAL && qty == 0 && cargo_cur != INV_DEPOT)
 		return 0;
 	vol = 0;
-	if (!cargo_find(type, item) || (type != OBJ_MINERAL && type != OBJ_MESSAGE) || (type == OBJ_MINERAL && cargo_get_no_merge())) {
+	if (!cargo_find(type, item) || (type != OBJ_MINERAL && type != OBJ_MESSAGE) || (type == OBJ_MINERAL
+	    && cargo_get_no_merge())) {
 		n = cargo_record_end(type) - cargo_cursor;
 		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
 			return 0;
@@ -388,7 +391,8 @@ WORD vol;
  *
  * Original: STARFLT.AGO hunk 0, C:0x370C..0x382A (data: invname[] at D:0FFA, its strings follow the function).
  *
- *   C:0370C  cargo_cur_name  mineral / artifact name; message: its date as dd-mm-yy; creature, specimen, bio data: the body-type name
+ *   C:0370C  cargo_cur_name  mineral / artifact name; message: its date as dd-mm-yy; creature, specimen, bio data: the
+ *                            body-type name
  */
 
 BYTE *cargo_cur_name()

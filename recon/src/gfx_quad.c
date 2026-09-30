@@ -4,7 +4,8 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0xD60E..0xDC7C (1646 bytes, one function).
  *
- *   C:0D60E  gfx_fill_quad_v(y0, x0, y1, x1, y2, x2, y3, x3, color)  scale the four vertices to pixels (scalexy), find the topmost
+ *   C:0D60E  gfx_fill_quad_v(y0, x0, y1, x1, y2, x2, y3, x3, color)  scale the four vertices to pixels (scalexy), find
+ *                                the topmost
  *            vertex s and walk the outline t0..t3 = s, s+1, s+2, s+3 (mod 4); the left edge goes t0 -> t3 (-> t2), the right edge
  *            t0 -> t1 (-> t2); the edge arrays left[] / right[] are filled by gfx_edge_trace and the bands between vertex
  *            heights by gfx_fill_scanlines.  Degenerate cases: three vertices on one scanline is a horizontal line (drwline).

@@ -1,5 +1,6 @@
 /*
- * o1_comm_update.c - alien contact: officer announcements, the alien's turn to speak and the per-frame update (Starflight overlay O1).
+ * o1_comm_update.c - alien contact: officer announcements, the alien's turn to speak and the per-frame update
+ * (Starflight overlay O1).
  *
  * Original: O01.OVL O1:0x8D68..0x9248.
  *
@@ -28,19 +29,22 @@ VOID cm_announce()
 		flag = 1;
 	else
 		flag = 0;
-	if (comm_flags.aliens_shielded && !comm_alien_shields_raised && mood != MOOD_FRIENDLY && !flag && comm_race_id != COMM_SPEMIN) {
+	if (comm_flags.aliens_shielded && !comm_alien_shields_raised && mood != MOOD_FRIENDLY && !flag
+	    && comm_race_id != COMM_SPEMIN) {
 		comm_alien_shields_raised = -1;
 		ev = 1;
 	} else if (comm_alien_shields_raised && (mood == MOOD_FRIENDLY || flag)) {
 		comm_alien_shields_raised = 0;
 		ev = 2;
-	} else if (comm_flags.aliens_armed && !comm_alien_weapons_armed && mood != MOOD_FRIENDLY && mood != MOOD_NEUTRAL && mood != MOOD_OBSEQUIOUS && !flag) {
+	} else if (comm_flags.aliens_armed && !comm_alien_weapons_armed && mood != MOOD_FRIENDLY && mood != MOOD_NEUTRAL
+	    && mood != MOOD_OBSEQUIOUS && !flag) {
 		comm_alien_weapons_armed = -1;
 		ev = 3;
 	} else if (comm_alien_weapons_armed && (flag || mood == MOOD_FRIENDLY || mood == MOOD_NEUTRAL)) {
 		comm_alien_weapons_armed = 0;
 		ev = 4;
-	} else if ((!rand(1500) || comm_phrase_mask == PM_SPECIAL) && comm_alien_ships > 0 && !comm_flags.alien_distress && cm_fleet_race()
+	} else if ((!rand(1500) || comm_phrase_mask == PM_SPECIAL) && comm_alien_ships > 0 && !comm_flags.alien_distress
+	    && cm_fleet_race()
 	    && comm_alien_ships < 3 && (mood == MOOD_ATTACK || mood == MOOD_HOSTILE) && !flag) {
 		comm_flags.alien_distress = -1;
 		ev = 5;

@@ -1,7 +1,8 @@
 /*
  * o2_weather.c - weather on a planet surface: fronts, the vehicle's efficiency, storm damage to the crew.
  * Strings and tables in the data hunk (+Q).  Data: wtimer D:6436, wtype D:6438, wefficiency D:643A (initialised 0, 2, 100),
- * wmsg[] D:643C (14 messages), hitname[] D:656C, storm_chance[] D:6664 (byte table: percent chance that a new front is stormy, by pl_weather).
+ * wmsg[] D:643C (14 messages), hitname[] D:656C, storm_chance[] D:6664 (byte table: percent chance that a new front is
+ * stormy, by pl_weather).
  *
  * Original: O02.OVL, O2:0x247A..0x2AAC (1586 bytes).
  * Weather types: 0 none, 1..5 calm (hazy, clear, overcast, light snow, mist), 6 electrical storm, 7 thunder, 8 earthquake
@@ -14,7 +15,8 @@
  *   O2:251A  weather_report_crew_hit      "Lightning strikes the Terrain Vehicle!" / "<name> is injured!"
  *   O2:25BE  weather_strike_crew_or_tv    damage a random crew member by the weather damage
  *   O2:26A6  weather_set_efficiency        vehicle efficiency 50 (storms 6..11) / 75 (4, 5, 12, 13) / 100 (0..3)
- *   O2:26DC  weather_pick_type            new weather type from surf_storm (planet class * 2 + stormy: odd rows are storms) and dice
+ *   O2:26DC  weather_pick_type            new weather type from surf_storm (planet class * 2 + stormy: odd rows are
+ *                                         storms) and dice
  *   O2:2894  weather_new_front            (stormy): timer 1..12 hours and a calm or stormy type
  *   O2:2918  weather_clear                type 0, timer 12
  *   O2:292A  weather_print_current        print the message of the current type unless 0

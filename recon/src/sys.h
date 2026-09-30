@@ -220,7 +220,8 @@ extern WORD _ungotc;
 extern WORD nflops;
 extern BYTE *glbdest;			/* D:96FE  destination buffer of glb_load */
 extern WORD glbpart;			/* D:9702  part number wanted */
-extern WORD glbsize;			/* D:9704  size of that part; the bss run ends right before dlgbtn.c's dlgitems (D:9706) */
+extern WORD glbsize;			/* D:9704  size of that part; the bss run ends right before dlgbtn.c's dlgitems
+					   (D:9706) */
 extern WORD wrslot;
 extern BYTE *arenaptr;		/* D:915C */
 extern BYTE *grpend;

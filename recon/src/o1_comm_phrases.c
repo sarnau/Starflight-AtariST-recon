@@ -1,11 +1,13 @@
 /*
  * o1_comm_phrases.c - load the phrase controller of an originator from PHRSCTRL.DAT and its text file.
- * Compiled with +S (string constants in the data segment); owns the data comm_text (D:54BC, the text pointer), comm_names (D:54C0, the name table),
+ * Compiled with +S (string constants in the data segment); owns the data comm_text (D:54BC, the text pointer),
+ * comm_names (D:54C0, the name table),
  * the names after it and the strings up to D:55B8.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x851C..0x88DE (962 bytes).
  *
- *   851C  comm_load_phrases  comm_load_phrases(id, ppool): find originator id in PHRSCTRL.DAT (group GRP_PHRASES), build the record
+ *   851C  comm_load_phrases  comm_load_phrases(id, ppool): find originator id in PHRSCTRL.DAT (group GRP_PHRASES),
+ *                            build the record
  *                            (13 header bytes, strings, phrase lists and their entries) in the memory at *ppool; returns the
  *                            record or 0 ('Orig #%d not found!'); then loads the BTX text file of the originator
  *   88B2  comm_free_text     free that text

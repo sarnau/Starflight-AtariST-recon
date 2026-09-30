@@ -3,7 +3,8 @@
  *
  * Original: O02.OVL, O2:0x2AAC..0x2FEA (1342 bytes).  Inline strings "DelP : ..." and "AddP ...".  Cells are map coordinates:
  * the object records the position inside its box (column x % 48, row y % 96).  Box list walk (resident): creature_box_first(box)
- * first, creature_box_more(p) valid, creature_record_next(p) next, creature_record_delete(box, p) delete, creature_record_alloc(box, 0) new object.
+ * first, creature_box_more(p) valid, creature_record_next(p) next, creature_record_delete(box, p) delete,
+ * creature_record_alloc(box, 0) new object.
  * The object types are described in planet.h (struct boxobj).
  *
  *   O2:2AAC  planet_object_remove_exact  remove the mineral (OBJ_MINERAL) with this kind and exact quantity
@@ -59,7 +60,8 @@ WORD y, x, type, kind, qty;
 	cx = x % BOX_W;
 	cy = y % BOX_H;
 	for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
-		if (p->ao_x == cx && p->ao_y == cy && (p->ao_type == type || (p->ao_type == OBJ_SPECIAL && type == OBJ_MESSAGE))) {
+		if (p->ao_x == cx && p->ao_y == cy && (p->ao_type == type || (p->ao_type == OBJ_SPECIAL
+		    && type == OBJ_MESSAGE))) {
 			if (type == OBJ_CREATURE) {
 				if (p->ao_kind == kind) {
 					creature_record_delete(box, p);

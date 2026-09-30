@@ -19,12 +19,16 @@
  *
  * Original: O01.OVL (unit O1), 0x1BDE..0x1F18.  No strings, so +Q (strings in the data hunk, as in every module from 0x0000 to
  * here) cannot be told from plain +x3; the next module (0x1F18) is the first with inline strings.
- * The encounter instances (ENCNTRS.DAT: 4 bytes each, 318 of them, base pointer encinst, D:BE98) are grouped by type; the type records
- * (enctypes, D:BDCC, 4 bytes each) hold the number of instances per type.  Types 0..0x1A own the instances from 0, types 0x1B..0x26
- * the instances from 0xB1 (byte offset 0x2C4).  enc_cur_type (D:BE9C) is the "current type" and enc_cur_inst (D:BE9E) the "current instance" of the
+ * The encounter instances (ENCNTRS.DAT: 4 bytes each, 318 of them, base pointer encinst, D:BE98) are grouped by type;
+ * the type records
+ * (enctypes, D:BDCC, 4 bytes each) hold the number of instances per type.  Types 0..0x1A own the instances from 0,
+ * types 0x1B..0x26
+ * the instances from 0xB1 (byte offset 0x2C4).  enc_cur_type (D:BE9C) is the "current type" and enc_cur_inst (D:BE9E)
+ * the "current instance" of the
  * encounter code (enc_get_race reads them); the loops here borrow enc_cur_type (D:BE9C) as their loop variable and restore it.
  *
- *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet (PLANET_HEAVEN: Mechan, PLANET_UHLEK_BRAIN: Uhlek)
+ *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet
+ *                                      (PLANET_HEAVEN: Mechan, PLANET_UHLEK_BRAIN: Uhlek)
  *   O1:1D2E  enc_end                   leaving an encounter: comm finish, clear the combat state, top up the shield energy
  *   O1:1D76  enc_scatter_at_star       new random sub-cell position for the active zone-B encounters at the current star
  *   O1:1E5E  enc_fixed_row_orbit_match true if the current orbit equals the orbit of fixed encounter type 39..50 (ET_FIXED..)
@@ -199,7 +203,8 @@ BYTE enc_check_fixed()
 	for (; !found && idx < lim; idx++, q++) {
 		cnt += q->et_count;
 		for (; !found && i < cnt; i++, p++) {
-			if (!found && (p->ei_flags & EIF_ACTIVE) && p->ei_y == sy && p->ei_x == sx && enc_fixed_row_orbit_match(idx)) {
+			if (!found && (p->ei_flags & EIF_ACTIVE) && p->ei_y == sy && p->ei_x == sx
+			    && enc_fixed_row_orbit_match(idx)) {
 				enc_cur_inst = i;
 				enc_cur_type = idx;
 				found = -1;
@@ -223,9 +228,12 @@ BYTE enc_check_fixed()
  *
  *   O1:205C  enc_set_move_delay     byte enc_move_delay (D:5212) counts down; no encounter moves while it is non-zero
  *   O1:206A  enc_move_and_detect    move every roaming encounter one step toward the ship (ENC_MOVE_HYPER = hyperspace map cells,
- *                                   ENC_MOVE_SYSTEM = inside a star system), report "Motion detected", returns true if one reached
- *                                   the target position (its instance goes to enc_cur_inst); lure (the Dodecahedron in the hold, whose
- *                                   transmitter "attracts the attention of anyone in the area") makes them close in faster (two sub-cells a step
+ *                                   ENC_MOVE_SYSTEM = inside a star system), report "Motion detected", returns true if
+ *                                   one reached
+ *                                   the target position (its instance goes to enc_cur_inst); lure (the Dodecahedron in
+ *                                   the hold, whose
+ *                                   transmitter "attracts the attention of anyone in the area") makes them close in
+ *                                   faster (two sub-cells a step
  *                                   in a system; in hyperspace four fifths of the distance instead of half, as the police do)
  */
 /* data moved here from the data-only modules of the relink */
@@ -378,10 +386,12 @@ BYTE lure;
  * Original: O01.OVL (unit O1), 0x253E..0x28C0.  This file keeps its string inline in the code (no +Q).
  * An encounter instance word: bit 15 active, bits 11..14 the ships of that encounter destroyed so far;
  * the type record word (enctypes[], D:BDCC): bits 0..3 race, 0x10/0x20/0x40/0x80 which vessel types come (special,
- * transports, warships, scouts: vtypes[3], [0], [2], [1]), 0x700 size class (see enc_fleet_size), 0x800 the homeworld fleets.  The ship slots are aliens (D:D0AA, 24 bytes each,
+ * transports, warships, scouts: vtypes[3], [0], [2], [1]), 0x700 size class (see enc_fleet_size), 0x800 the homeworld
+ * fleets.  The ship slots are aliens (D:D0AA, 24 bytes each,
  * slot 0 the player); nalien (D:D35A) is the number of alien slots in use, comm_alien_ships (D:5274) the number of alien ships.
  *
- *   O1:253E  enc_spawn_reinforcements          create alien ship slots (enc_create_ship) for the current encounter; true if new ships arrived
+ *   O1:253E  enc_spawn_reinforcements          create alien ship slots (enc_create_ship) for the current encounter;
+ *                                              true if new ships arrived
  *   O1:26A8  enc_count_losses    add n to the ships destroyed; clears the active bit when the fleet is used up (returns that)
  *   O1:2754  enc_ship_count           the number of ships present when the encounter opens
  *   O1:27B8  enc_get_race             race nibble of the current encounter type (0 if none)

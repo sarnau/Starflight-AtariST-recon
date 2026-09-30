@@ -1,7 +1,8 @@
 /*
  * o2_creature_cd.c - the creature generator: the weapon organ, the head part, part counts, the "can fly" roll.
  *
- * Original: O02.OVL code, O2:0xADA6..0xB642 (2204 bytes, string constants in the data segment: +S).  One module because of the DATA:
+ * Original: O02.OVL code, O2:0xADA6..0xB642 (2204 bytes, string constants in the data segment: +S).  One module because
+ * of the DATA:
  * the word tables grav_mod / dens_mod (D:8444, D:8450) start at an even address after 52 bytes of strings that begin at the odd
  * address D:840F; the assembler's alignment is relative to the start of the object, so an object that started at D:840F would
  * not have the pad byte at D:8443.  The strings of pick_part_count therefore belong to a file that began before them.

@@ -106,11 +106,13 @@ LONG now;
  *   C:12A64  sndstep     sequencer step, called through idletim with the 200 Hz count
  *
  * The song library (STARFLT.SLB): 10-byte header (byte 8 = number of songs), (n+1) word offsets, the song data.  A song is
- * { WORD tempo (bpm * 128); BYTE vol; UBYTE nvoice; WORD voiceoff[5]; } (14 bytes) followed by the voices' event streams, two bytes per event
+ * { WORD tempo (bpm * 128); BYTE vol; UBYTE nvoice; WORD voiceoff[5]; } (14 bytes) followed by the voices' event
+ * streams, two bytes per event
  * (note or command, argument); 0x80 = rest, 0x81 = voice mode, 0x84 = volume, 0xFF = end of voice, bit 6 of the argument = tie.
  * A voice slot (14 bytes): due time (200 Hz count; 0 = free), event pointer, rate (note-length units per tick), frac,
  * volume, state (VS_GAP the one-tick gap before a repeated note, VS_SOUNDING, VS_TIED, VS_SILENT; snd.h).
- * sndstep is guarded by the byte counter sndguard (D:2AD2) against reentrancy.  The slot array and cursong/clickon/idleptr are used by
+ * sndstep is guarded by the byte counter sndguard (D:2AD2) against reentrancy.  The slot array and
+ * cursong/clickon/idleptr are used by
  * sndseq.c and defined here.
  */
 /* data moved here from the data-only modules of the relink */

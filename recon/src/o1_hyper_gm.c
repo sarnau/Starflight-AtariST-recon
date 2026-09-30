@@ -12,7 +12,8 @@
  *   O1:4482  hyper_star_iter_valid    the star pointer is still inside the 270 records
  *   O1:44A6  hyper_star_next_planet   advance (star, planet iterator) to the next planet of the star, else to the next star
  *   O1:454E  hyper_star_iter_next     advance to the next star
- *   O1:4574  hyper_star_class          spectral class letter -> its colour in the manual's Spectral Chart (M red, K orange, G yellow, F white,
+ *   O1:4574  hyper_star_class          spectral class letter -> its colour in the manual's Spectral Chart (M red, K
+ *                                      orange, G yellow, F white,
  *                                  A green, B light blue, O dark blue); the colour doubles as the class code 1..7
  *   O1:45DC  sys_planet_color          planet class -> its colour on the system map
  *   O1:4626  hyper_gm_read_cb         disk callback reading the four sections of galaxy.dat

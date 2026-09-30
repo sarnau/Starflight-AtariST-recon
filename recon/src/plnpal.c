@@ -5,7 +5,8 @@
  * Original: STARFLT.AGO hunk 0, C:0xF544..0xF740 (508 bytes).
  *
  *   C:0F544  planet_generate     create the planet record of an orbit slot: type >= 0x12 copies a fixed
- *                                12-byte GALAXY.DAT record (src), other types are made from the star position, slot and the random sequence
+ *                                12-byte GALAXY.DAT record (src), other types are made from the star position, slot and
+ *                                the random sequence
  *   C:0F648  elev_color          terrain colour of an elevation byte: palette[(e - ELEV_BASE) / ELEV_STEP clamped 0..7]
  *   C:0F67E  elev_level          the level 0..7 alone
  *   C:0F6BE  level_color         palette[level]

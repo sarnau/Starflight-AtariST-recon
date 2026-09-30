@@ -148,13 +148,15 @@ VOID sys_star_flare_kills_ship()
  *
  *   C:07534  planet_lat_zone       zone 0..n of the terrain vehicle's map position, symmetric about 576, from the
  *                                  planet's zone range (record bytes +0x10/+0x11)
- *   C:07628  ship_fuel_tick        hourly: in space burn 0.01 m^3 of Endurium (cargo_hold_amount(1, 6)) while the shields are up, else
+ *   C:07628  ship_fuel_tick        hourly: in space burn 0.01 m^3 of Endurium (cargo_hold_amount(1, 6)) while the
+ *                                  shields are up, else
  *                                  "You are Out of Fuel!"; on a planet the crew replacement check
  *   C:076DE  planet_get_gravity_raw / C:076EE planet_get_class / C:0794C planet_get_map_seed   record getters
  *   C:07700  lib_isqrt_long        Newton iteration on a long (n < 4 -> 1)
  *   C:07772  lib_isqrt_word        Newton iteration on a word, register variables
  *   C:077C2  hyper_dist_from_home isqrt((a-100)^2 + (b-125)^2)
- *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 8.0 G (GRAV_SOFT) only the
+ *   C:0782E  planet_print_gravity  "GRAVITY: n.n G" if rand(200) < the science skill, else "Not Certain"; above 8.0 G
+ *                                  (GRAV_SOFT) only the
  *                                  square root of the excess is shown (x10)
  *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)
  *   C:07940  sys_get_planet_num     cur_planet_num (D:A1B0)
@@ -346,7 +348,8 @@ VOID sys_locate_current_star()
 		;
 	if (cur_planet_orbit < 1)
 		hyper_star_next_planet(&star, &planet, &cur_planet_num, &cur_planet_orbit);
-	for (; hyper_star_iter_valid(&star, &planet, &cur_planet_num, &cur_planet_orbit) && star->st_y == y && star->st_x == x && cur_planet_orbit != orb;
+	for (; hyper_star_iter_valid(&star, &planet, &cur_planet_num, &cur_planet_orbit) && star->st_y == y
+	    && star->st_x == x && cur_planet_orbit != orb;
 	    hyper_star_next_planet(&star, &planet, &cur_planet_num, &cur_planet_orbit))
 		;
 	memmove_src2dest(planet, &curplanet_rec, sizeof(struct galplanet));

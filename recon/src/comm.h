@@ -11,30 +11,37 @@
 #define COMM_H
 #include "sf.h"
 
-struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of an entry (the text actually said) is a
+struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of an entry (the text
+				   actually said) is a
 				   10-byte record of the same shape up to +09: +02 its text number, +06 the next alternative; the
 				   alternatives of a question (SUBJ_QUESTION) carry the attitude change of a "no" / "yes" at +00 / +01 */
 	UBYTE ph_subj;		/* +00 subject (SUBJ_*); the lists are grouped by it */
 	UBYTE ph_enc_mask;		/* +01 the encounters it is used in, against comm_phrase_mask (1 normal, 2 special) */
-	UBYTE ph_mood_or_text_id;		/* +02 mood mask against cur_mood; of an alternative: its 1-based text number, also its usage counter */
+	UBYTE ph_mood_or_text_id;		/* +02 mood mask against cur_mood; of an alternative: its 1-based text
+						   number, also its usage counter */
 	UBYTE ph_count;		/* +03 number of alternatives */
 	UBYTE ph_eff;		/* +04 effect after speaking, PE_* */
 	BYTE ph_arg;		/* +05 attitude change */
 	struct phrase *ph_alt;	/* +06 first alternative; of an alternative: the next one */
-	struct phrase *ph_cur;	/* +0A the alternative to say: the first after loading, cm_pick_used the least used, cm_speak the next */
+	struct phrase *ph_cur;	/* +0A the alternative to say: the first after loading, cm_pick_used the least used,
+				   cm_speak the next */
 	struct phrase *ph_next;	/* +0E next entry of the list */
 };
 #define PH_ALT_SIZE	10		/* an alternative: struct phrase up to ph_alt */
 
 struct commrec {		/* 0x56 bytes: the communication record of one race */
-	UBYTE cr_str;		/* +00 the alien's base chance in percent to speak on a tick (-> comm_talk_pct, scaled by the phase) */
+	UBYTE cr_str;		/* +00 the alien's base chance in percent to speak on a tick (-> comm_talk_pct, scaled
+				   by the phase) */
 	UBYTE cr_hdr_unused[3];
-	UBYTE cr_attitude;	/* +04 initial attitude (0 friendly .. 100 hostile), base of the race's saved attitude (comm_finish); the
+	UBYTE cr_attitude;	/* +04 initial attitude (0 friendly .. 100 hostile), base of the race's saved attitude
+				   (comm_finish); the
 				   scripts force 100 (the Elowan, Elan destroyed) or 0 (the police, the code accepted) */
-	BYTE cr_flag;		/* +05 non-zero: obsequious, it keeps talking and stands down (cm_flagged); 0: falls silent, closes in */
+	BYTE cr_flag;		/* +05 non-zero: obsequious, it keeps talking and stands down (cm_flagged); 0: falls
+				   silent, closes in */
 	UBYTE cr_nsyl;		/* +06 syllables of a babbled word or name: rand2(cr_nsyl) + 1 (cm_babble) */
 	UBYTE cr_mood[3];	/* +07 ascending attitude thresholds of MOOD_NEUTRAL / MOOD_HOSTILE / MOOD_ATTACK */
-	BYTE cr_att[3];		/* +0A attitude change for the player's posture: [0] obsequious / none, [1] friendly, [2] hostile */
+	BYTE cr_att[3];		/* +0A attitude change for the player's posture: [0] obsequious / none, [1] friendly,
+				   [2] hostile */
 	UBYTE cr_align_pad;		/* +0D (the file's header is +00..+0C) */
 	BYTE *cr_text;		/* +0E the race's 32 syllables (NUL-separated); 0: none, no babbled names */
 	struct phrase *cr_first;	/* +12 first entry of the phrase lists; 0: the race has none */
@@ -57,7 +64,8 @@ extern BYTE reply_no;			/* D:9323 ... for the "no" reply */
 extern WORD orbit_number;		/* D:9326 also a scratch quantity of the Thrynn plutonium offer */
 extern WORD trade_pay;			/* D:9328 payment of the Thrynn plutonium offer */
 extern struct cdesc *comm_desc;	/* D:9FB0 */
-extern WORD comm_alien_lines;		/* D:C362 alien lines since the greeting (re-greets, remarks, answers); limit comm_alien_line_limit */
+extern WORD comm_alien_lines;		/* D:C362 alien lines since the greeting (re-greets, remarks, answers); limit
+					   comm_alien_line_limit */
 extern WORD comm_unanswered_calls;	/* D:C364 greetings / questions the player has not answered yet */
 extern UBYTE comm_race_id;		/* D:C366 alien race / comm id */
 extern BYTE comm_state;			/* D:C367 the state of a race's dialogue script (CS_*) */
@@ -120,7 +128,8 @@ extern WORD comm_phrase_mask;		/* D:D3AC 2 or 1 from encounter flag 0x800, ANDed
 extern WORD comm_talk_pct;		/* D:D3AE the alien's chance in percent to speak on a tick (strength * numer / denom) */
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */
 extern WORD cur_mood;		/* D:D3B2 */
-extern WORD comm_subjects_closed;	/* D:D3B4 bit per subject the alien no longer talks about (SUBJ_OLD_EMPIRE / SUBJ_ANCIENTS close with 20%); cm_prep then uses SUBJ_FALLBACK */
+extern WORD comm_subjects_closed;	/* D:D3B4 bit per subject the alien no longer talks about (SUBJ_OLD_EMPIRE /
+					   SUBJ_ANCIENTS close with 20%); cm_prep then uses SUBJ_FALLBACK */
 extern struct commrec *player_rec;	/* D:D400 the player's race record */
 extern struct commrec *cm_tab;	/* D:D404 phrase table of the current side's race */
 extern struct phrase *player_list, *alien_list;	/* D:D408, D:D40C current phrase of the two sides */

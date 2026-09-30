@@ -3,7 +3,8 @@
  *
  * Original: STARFLT.AGO hunk 0, C:0x6234..0x6BDE (2474 bytes, 13 functions, inline strings).  Starflight game code.
  *
- *   C:06234  artifact_set_egg_armed / artifact_get_egg_armed / artifact_get_egg_prompt / artifact_set_egg_prompt   two byte flags (artifact_*_egg_*)
+ *   C:06234  artifact_set_egg_armed / artifact_get_egg_armed / artifact_get_egg_prompt / artifact_set_egg_prompt   two
+ *                                   byte flags (artifact_*_egg_*)
  *   C:0626C  artifact_black_egg_arm         asks "Arm the Black Egg?"; armed if within 10 of the control nexus (NEXUS_Y, NEXUS_X)
  *   C:06334  trade_buy       price = volume * unit value / 10; funds and hold checks
  *   C:06464  trade_sell      artifacts must be analysed first; half the value for non-minerals
@@ -13,7 +14,8 @@
  *   C:06A88  cargo_screen    cargo transfer screen (mode 1 hold, 3 surface)
  *   C:06BAE  cargo_screen_open  clear and run cargo_screen(CARGO_SHIP)
  *
- * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag / value lists; the tags used here:
+ * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag /
+ * value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.
  * The items of cargo_ui_run_dialog are named CGI_* (cargo.h); dlgrun returns the closing item (CGI_EXIT / CGI_OPTIONS).
  * cargo_top / cargo_bot / cargo_left / cargo_right / cargo_y3 (D:92C0..92C8) are the screen rectangle of the cargo panel.
@@ -185,22 +187,27 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 56, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 56, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN,
+		    SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
 		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 28, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
 	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_UP), DA_CALL, cargo_ui_page, DA_KEY, K_UP,
 	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_DOWN), DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
 	    DI_AREA, cargo_top, cargo_left, (cargo_lastrow << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
+		dlgadd(DI_BUTTON, cargo_top - 6, AT(4), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
+		    DS_DISABLED, 0);
 	else
-		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE, DS_DISABLED, 0);
+		dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_CLOSE,
+		    DS_DISABLED, 0);
 	switch (cargo_action) {
 	case CA_CARGO:
 	case CA_DEBRIS:
 	case CA_GROUND:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 16, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, cargo_y3, cargo_left + 36, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG, IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
+		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 16, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG,
+		    IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
+		    DI_BUTTON, cargo_y3, cargo_left + 36, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG,
+		    IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
 	case CA_BUY:
 		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);

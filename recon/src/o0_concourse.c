@@ -5,10 +5,12 @@
  * are linker padding and not part of the module).
  *
  *   O0:4462  starport_concourse   draw the concourse, then loop every 8 ticks: the walker (pose tile 0x1f + direction, +9 in the
- *                                 second half of the step cycle) takes one step towards the mouse pointer (or stays when the pointer
+ *                                 second half of the step cycle) takes one step towards the mouse pointer (or stays
+ *                                 when the pointer
  *                                 has not moved yet) if the walk polygon allows it; the moving picture, the fixed foreground and
  *                                 the animated windows are redrawn inside the clip rectangle of the walker's old and new
- *                                 place; the name of the building under the walker is shown; ends on a click or key with a building
+ *                                 place; the name of the building under the walker is shown; ends on a click or key
+ *                                 with a building
  *                                 number (see building_at, o0_walk.c); the walker position is saved in GS+2 / GS+3
  * The argument says the walker starts at (8, 0) (in front of the Docking Bay ...); otherwise it resumes from GS+2/GS+3.
  * Coordinates: wy / wx are the walker's logical offsets from the screen centre (AT_MID(0)), first / second coordinate of the walk

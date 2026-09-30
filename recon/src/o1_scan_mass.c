@@ -59,7 +59,7 @@ BYTE v;
 	scan_valid = v;
 }
 
-WORD scan_split_pow10(val, exp)
+VOID scan_split_pow10(val, exp)
 UWORD *val, *exp;
 {
 	UWORD p, n, q;

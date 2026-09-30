@@ -34,9 +34,9 @@ struct {
 BYTE comm_thrynn2_pad = 0;
 
 
-WORD comm_thrynn_artifact_answer();
+VOID comm_thrynn_artifact_answer();
 
-WORD comm_thrynn_offer_buy_artifact()
+VOID comm_thrynn_offer_buy_artifact()
 {
 	BYTE *name;
 	WORD price;
@@ -81,7 +81,7 @@ WORD comm_thrynn_offer_buy_artifact()
 	}
 }
 
-WORD comm_thrynn_artifact_answer(reply)
+VOID comm_thrynn_artifact_answer(reply)
 WORD reply;
 {
 	if (reply == REPLY_YES) {

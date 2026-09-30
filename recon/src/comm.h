@@ -48,7 +48,7 @@ struct cdesc {			/* encounter descriptor handed to the communication code (D:546
 	WORD cd_spare_tail;
 };
 
-extern WORD (*comm_handler)();	/* D:1F7C answer handler of the pending question (dialogue scripts) */
+extern VOID (*comm_handler)();	/* D:1F7C answer handler of the pending question (dialogue scripts) */
 extern WORD player_posture;	/* D:5270 */
 extern BYTE comm_ended;		/* D:527F conversation is over */
 extern struct cdesc enc_desc;	/* D:5468 */
@@ -137,25 +137,26 @@ extern VOID comm_script_ask(), comm_alien_break_off(), comm_give_artifact();
 /* cargo_util.c */
 extern BYTE txt_is_vowel();
 /* comm_elowan.c */
-extern WORD comm_elowan_ask_fuel_need(), comm_elowan_msg_elan_destroyed();
+extern VOID comm_elowan_ask_fuel_need(), comm_elowan_msg_elan_destroyed();
 /* comm_msg.c */
-extern WORD comm_elowan_msg_thrynn_aboard(), comm_elowan_msg_thrynn_ally(), comm_thrynn_msg_elowan_aboard(),
+extern VOID comm_elowan_msg_thrynn_aboard(), comm_elowan_msg_thrynn_ally(), comm_thrynn_msg_elowan_aboard(),
 	comm_thrynn_msg_elowan_ally();
 extern VOID comm_msg_no_human_aboard();
 /* comm_orbit.c */
-extern WORD comm_orbit_permission_ask(), comm_script_poll_answer();
+extern WORD comm_script_poll_answer();
+extern VOID comm_orbit_permission_ask();
 /* comm_police.c */
-extern WORD comm_police_security_check(), comm_police_seize_assets();
+extern VOID comm_police_security_check(), comm_police_seize_assets();
 /* comm_script.c */
 extern VOID comm_script_poll();
 /* comm_thrynn1.c */
-extern WORD comm_thrynn_offer_buy_plutonium(), comm_thrynn_offer_shield_device();
+extern VOID comm_thrynn_offer_buy_plutonium(), comm_thrynn_offer_shield_device();
 /* comm_thrynn2.c */
-extern WORD comm_thrynn_offer_buy_artifact();
+extern VOID comm_thrynn_offer_buy_artifact();
 /* comm_veloxi1.c */
-extern WORD comm_veloxi_ask_focusing_stone(), comm_veloxi_ask_egg();
+extern VOID comm_veloxi_ask_focusing_stone(), comm_veloxi_ask_egg();
 /* comm_veloxi2.c */
-extern WORD comm_veloxi_demand_tribute();
+extern VOID comm_veloxi_demand_tribute();
 /* o1_comm.c */
 extern VOID comm_set_mem_active(), comm_update_mood(), comm_select_player_side(), comm_end_if_comm_off(), comm_print_yes_no(),
 	comm_finish();

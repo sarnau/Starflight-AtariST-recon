@@ -2483,7 +2483,7 @@ struct menurec menu_yesno_items[] = {
 struct menu menu_yesno = { NITEMS(menu_yesno_items), 0, menu_yesno_items };
 
 /* D:1F7C 4 bytes */
-WORD (*comm_handler)() = 0;
+VOID (*comm_handler)() = 0;
 
 VOID bridge_set_station_title(name, title)
 BYTE *name;

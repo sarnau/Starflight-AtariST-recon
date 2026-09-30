@@ -154,7 +154,7 @@ LONG code;
 	return -1;
 }
 
-BYTE readcode(place, artifact, race, out)
+VOID readcode(place, artifact, race, out)
 WORD place, artifact, race;
 LONG *out;
 {

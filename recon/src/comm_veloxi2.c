@@ -19,9 +19,9 @@ BYTE *veloxi_msg_tribute = "The you aliens trespassing in ours the space. Most g
 /* D:2775 1 bytes - alignment */
 BYTE comm_veloxi2_pad = 0;
 
-WORD comm_veloxi_tribute_answer();
+VOID comm_veloxi_tribute_answer();
 
-WORD comm_veloxi_demand_tribute()
+VOID comm_veloxi_demand_tribute()
 {
 	WORD have;
 	BYTE buf[256];
@@ -37,7 +37,7 @@ WORD comm_veloxi_demand_tribute()
 	}
 }
 
-WORD comm_veloxi_tribute_answer(reply)
+VOID comm_veloxi_tribute_answer(reply)
 WORD reply;
 {
 	WORD have;

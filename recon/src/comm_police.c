@@ -24,9 +24,9 @@ BYTE *police_msg_assets = "All your assets at starport have been seized. Your sh
 
 extern struct police_msg police_msg_code;	/* D:2938  the "may go" reply used to be a separate name (police_msg_ok) for the tail of this same array, D:293C */
 
-WORD comm_police_arrest_answer();
+VOID comm_police_arrest_answer();
 
-WORD comm_police_seize_assets()
+VOID comm_police_seize_assets()
 {
 	reply_yes = 0;
 	reply_no = 100;
@@ -36,7 +36,7 @@ WORD comm_police_seize_assets()
 	comm_script_ask(police_msg_assets);
 }
 
-WORD comm_police_arrest_answer(reply)
+VOID comm_police_arrest_answer(reply)
 WORD reply;
 {
 	if (reply == REPLY_YES) {
@@ -50,7 +50,7 @@ WORD reply;
 	comm_state = CS_DONE;
 }
 
-WORD comm_police_security_check()
+VOID comm_police_security_check()
 {
 	comm_select_alien_side();
 	comm_print_speaker_header(1);

@@ -19,7 +19,7 @@
 #include "bridge.h"
 
 
-WORD comm_orbit_permission_step();
+VOID comm_orbit_permission_step();
 
 VOID comm_script_ask(text)
 BYTE *text;
@@ -51,7 +51,7 @@ WORD ans;
 	return (r);
 }
 
-WORD comm_orbit_permission_ask()
+VOID comm_orbit_permission_ask()
 {
 	BYTE buf[8];
 
@@ -65,7 +65,7 @@ WORD comm_orbit_permission_ask()
 		comm_handler = 0;
 }
 
-WORD comm_orbit_permission_step(reply)
+VOID comm_orbit_permission_step(reply)
 WORD reply;
 {
 	BYTE buf[30];

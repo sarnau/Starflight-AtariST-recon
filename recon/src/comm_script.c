@@ -14,33 +14,33 @@
 /* data moved here from the data-only modules of the relink */
 
 /* D:29C6 16 bytes - race 1: Elowan */
-WORD (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };
+VOID (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };
 
 /* D:29D6 4 bytes */
 BYTE comm_script_elowan_end[4] = { 0, 0, 0, 0 };
 
 /* D:29DA 20 bytes - race 7: Thrynn */
-WORD (*script_thrynn[])() = { comm_thrynn_msg_elowan_aboard, comm_thrynn_msg_elowan_ally, comm_thrynn_offer_buy_plutonium, comm_thrynn_offer_buy_artifact, comm_thrynn_offer_shield_device };
+VOID (*script_thrynn[])() = { comm_thrynn_msg_elowan_aboard, comm_thrynn_msg_elowan_ally, comm_thrynn_offer_buy_plutonium, comm_thrynn_offer_buy_artifact, comm_thrynn_offer_shield_device };
 
 /* D:29EE 4 bytes */
 BYTE comm_script_thrynn_end[4] = { 0, 0, 0, 0 };
 
 /* D:29F2 12 bytes - race 8: Veloxi */
-WORD (*script_veloxi[])() = { comm_veloxi_ask_egg, comm_veloxi_ask_focusing_stone, comm_veloxi_demand_tribute };
+VOID (*script_veloxi[])() = { comm_veloxi_ask_egg, comm_veloxi_ask_focusing_stone, comm_veloxi_demand_tribute };
 
 /* D:29FE 4 bytes */
 BYTE comm_script_veloxi_end[4] = { 0, 0, 0, 0 };
 
 /* D:2A02 8 bytes - race 20: police */
-WORD (*script_police[])() = { comm_police_security_check, comm_police_seize_assets };
+VOID (*script_police[])() = { comm_police_security_check, comm_police_seize_assets };
 
 /* D:2A0A 4 bytes */
 BYTE comm_script_police_end[4] = { 0, 0, 0, 0 };
 
 VOID comm_script_dispatch()
 {
-	WORD (**list)();
-	WORD (**p)();
+	VOID (**list)();
+	VOID (**p)();
 
 	list = 0;
 	switch (comm_race_id) {

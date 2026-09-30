@@ -46,13 +46,13 @@ BYTE *msg;
 	}
 }
 
-WORD comm_elowan_msg_thrynn_aboard()
+VOID comm_elowan_msg_thrynn_aboard()
 {
 	if (crew_races.rm_byte[1] & (1 << CRACE_THRYNN))
 		comm_alien_break_off(elowan_msg_thrynn_aboard);
 }
 
-WORD comm_elowan_msg_thrynn_ally()
+VOID comm_elowan_msg_thrynn_ally()
 {
 	if ((UBYTE) gs.attitude[RACE_THRYNN] & 0x80)
 		comm_alien_break_off(elowan_msg_thrynn_ally);
@@ -64,13 +64,13 @@ VOID comm_msg_no_human_aboard()
 		comm_alien_break_off(msg_no_human_aboard);
 }
 
-WORD comm_thrynn_msg_elowan_aboard()
+VOID comm_thrynn_msg_elowan_aboard()
 {
 	if (crew_races.rm_byte[1] & (1 << CRACE_ELOWAN))
 		comm_alien_break_off(thrynn_msg_elowan_aboard);
 }
 
-WORD comm_thrynn_msg_elowan_ally()
+VOID comm_thrynn_msg_elowan_ally()
 {
 	if ((UBYTE) gs.attitude[RACE_ELOWAN] & 0x80)
 		comm_alien_break_off(thrynn_msg_elowan_ally);

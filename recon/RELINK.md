@@ -1639,6 +1639,12 @@ another loop). The attack delay of `comm_update_mood` stays `cur_alien <= 15`, c
 `nalien` may reach `NSHIPSLOTS - 1`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
 --all` 204 modules, 0 mismatches.
 
+**The dialogue-script handlers VOID (done).** The 24 `comm_*` script steps and answer handlers (comm_elowan.c,
+comm_msg.c, comm_orbit.c, comm_police.c, comm_thrynn1/2.c, comm_veloxi1/2.c) return nothing and nobody reads a result;
+they, the four `script_*` tables, `comm_handler` and `comm_script_dispatch`'s pointers are `VOID` (were `WORD`), as are
+`readcode` (was `BYTE`) and `scan_split_pow10` (was `WORD`). Checks: `asmcheck.py` 203 identical, 1 public-order; the
+relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -24,9 +24,9 @@ BYTE *veloxi_msg_egg = "Our scanner is show you are have most precious small egg
 /* D:232F 1 bytes - ends the data of this file (alignment of the next pointer) */
 BYTE comm_veloxi1_pad = 0;
 
-WORD comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
+VOID comm_veloxi_stone_answer(), comm_veloxi_egg_answer();
 
-WORD comm_veloxi_ask_focusing_stone()
+VOID comm_veloxi_ask_focusing_stone()
 {
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_ELLIPSOID) && mood != MOOD_OBSEQUIOUS) {
 		comm_handler = comm_veloxi_stone_answer;
@@ -36,7 +36,7 @@ WORD comm_veloxi_ask_focusing_stone()
 	}
 }
 
-WORD comm_veloxi_stone_answer(reply)
+VOID comm_veloxi_stone_answer(reply)
 WORD reply;
 {
 	comm_state = CS_RUN;
@@ -47,7 +47,7 @@ WORD reply;
 	comm_handler = comm_veloxi_demand_tribute;
 }
 
-WORD comm_veloxi_ask_egg()
+VOID comm_veloxi_ask_egg()
 {
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_CRYSTAL_ORB) && mood != MOOD_OBSEQUIOUS) {
 		comm_handler = comm_veloxi_egg_answer;
@@ -57,7 +57,7 @@ WORD comm_veloxi_ask_egg()
 	}
 }
 
-WORD comm_veloxi_egg_answer(reply)
+VOID comm_veloxi_egg_answer(reply)
 WORD reply;
 {
 	comm_state = CS_RUN;

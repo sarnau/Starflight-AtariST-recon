@@ -199,7 +199,7 @@ extern VOID scan_draw_sensor_box(), scan_set_target_alive();
 extern VOID scan_planet_screen();
 /* o1_scan_mass.c */
 extern VOID scan_planet_mass_sci(), scan_print_composition();
-extern WORD scan_split_pow10();
+extern VOID scan_split_pow10();
 extern VOID ovl1_load_trigger();		/* O1's first entry stub (D:0774): main passes it to ovunload */
 /* o1_scan_screen.c */
 extern VOID scan_print_sensor_reading();

@@ -17,9 +17,9 @@
 /* D:24CA 244 bytes */
 BYTE *elowan_msg_elan = "Thou hast done a deed most unthinkably foul. Thou hast destroyed Elan, the sacred planet of our young and thereby hast thou all but destroyed the Elowan. Truly art thou more vile even than the Thrynn. We are now and forever mortal enemies.";
 
-WORD comm_elowan_fuel_answer();
+VOID comm_elowan_fuel_answer();
 
-WORD comm_elowan_msg_elan_destroyed()
+VOID comm_elowan_msg_elan_destroyed()
 {
 	if (gs.egg_fired) {
 		comm_alien_break_off(elowan_msg_elan);
@@ -27,7 +27,7 @@ WORD comm_elowan_msg_elan_destroyed()
 	}
 }
 
-WORD comm_elowan_ask_fuel_need()
+VOID comm_elowan_ask_fuel_need()
 {
 	if (mood == MOOD_FRIENDLY) {
 		reply_no = 0;
@@ -50,7 +50,7 @@ BYTE *elowan_fuel_msgs[] = {
 /* D:26B7 1 bytes - alignment */
 BYTE comm_elowan_msgs_pad = 0;
 
-WORD comm_elowan_fuel_answer(reply)
+VOID comm_elowan_fuel_answer(reply)
 WORD reply;
 {
 	WORD idx;

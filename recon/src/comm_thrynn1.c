@@ -25,9 +25,9 @@ BYTE *thrynn_msg_shield = "To demonsstratte our good willl we willl sssell you a
 /* D:247E 62 bytes */
 BYTE *thrynn_msg_too_poor = "You do nott have enoughhh. Do nnot tryy to deceivve usss.";
 
-WORD comm_thrynn_plutonium_answer(), comm_thrynn_shield_device_answer();
+VOID comm_thrynn_plutonium_answer(), comm_thrynn_shield_device_answer();
 
-WORD comm_thrynn_offer_buy_plutonium()
+VOID comm_thrynn_offer_buy_plutonium()
 {
 	LONG l;
 	WORD cnt;
@@ -47,7 +47,7 @@ WORD comm_thrynn_offer_buy_plutonium()
 	}
 }
 
-WORD comm_thrynn_plutonium_answer(reply)
+VOID comm_thrynn_plutonium_answer(reply)
 WORD reply;
 {
 	comm_state = CS_RUN;
@@ -60,7 +60,7 @@ WORD reply;
 	comm_handler = comm_thrynn_offer_buy_artifact;
 }
 
-WORD comm_thrynn_offer_shield_device()
+VOID comm_thrynn_offer_shield_device()
 {
 	if (mood == MOOD_FRIENDLY && !cargo_hold_amount(OBJ_ARTIFACT, ART_BLACK_BOX)) {
 		reply_no = 0;
@@ -70,7 +70,7 @@ WORD comm_thrynn_offer_shield_device()
 	}
 }
 
-WORD comm_thrynn_shield_device_answer(reply)
+VOID comm_thrynn_shield_device_answer(reply)
 WORD reply;
 {
 	WORD have;

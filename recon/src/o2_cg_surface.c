@@ -31,7 +31,7 @@ struct species *sp;
 	}
 }
 
-char *surface_pat[] = {
+BYTE *surface_pat[] = {
 	" soft", " waxy", " downy", " filmy", " dull", " shivering", " metallic", " serrated", " bristly",
 	" fuzzy", " hairy", " warty", " rubbery", " plastic-like", " hard", " fleshy", " leathery",
 	" spongy", " fibrous", " oily", " thorny", " veined", " pocked", " bumpy", " jagged", " dripping",
@@ -39,42 +39,42 @@ char *surface_pat[] = {
 	" soft", " glassy", " crystalline", " gnarly"
 };
 
-char *skin_pat[] = {
+BYTE *skin_pat[] = {
 	" waxy", " filmy", " dull", " leafy", " mucousy", " hairy", " warty", " horny", " plastic-like",
 	" hard", " fleshy", " dry", " spongy", " oily", " veined", " pocked", " coarse", " bumpy",
 	" crusty", " slick", " cracked", " shiny", " wet", " rough", " soft", " dripping", " sticky",
 	" gooey", " gummy", " chitinous", " leathery", " rubbery"
 };
 
-char *hair_pat[] = {
+BYTE *hair_pat[] = {
 	" flowing", " wiry", " tangled", " matted", " bristly", " fuzzy", " oily", " curly", " shiny",
 	" smooth", " soft", " coarse"
 };
 
-char *fur_pat[] = {
+BYTE *fur_pat[] = {
 	" wiry", " tangled", " curly", " matted", " bristly", " fuzzy", " oily", " coarse", " shiny",
 	" smooth", " soft"
 };
 
-char *feather_pat[] = {
+BYTE *feather_pat[] = {
 	" soft", " curly", " matted", " downy", " bristly", " bristly", " fuzzy", " fleshy", " leathery",
 	" coarse", " shiny", " soft", " leafy"
 };
 
-char *scales_pat[] = {
+BYTE *scales_pat[] = {
 	" soft", " filmy", " dull", " boney", " chitenous", " leafy", " serrated", " fuzzy", " rubbery",
 	" horny", " plastic-like", " hard", " fleshy", " leathery", " dry", " spongy", " oily", " gnarly",
 	" striated", " bumpy", " crusty", " slick", " jagged", " glassy", " shiny", " crystalline",
 	" rough", " soft", " smooth"
 };
 
-char *armor_pat[] = {
+BYTE *armor_pat[] = {
 	" soft", " filmy", " dull", " boney", " chitenous", " horny", " plastic-like", " hard",
 	" leathery", " dry", " thorny", " gnarly", " striated", " pocked", " bumpy", " crusty", " shiny",
 	" crystalline", " rocky", " rough", " smooth"
 };
 
-char *exoskel_pat[] = {
+BYTE *exoskel_pat[] = {
 	" soft", " filmy", " dull", " boney", " chitenous", " horny", " plastic-like", " hard",
 	" leathery", " dry", " thorny", " gnarly", " striated", " pocked", " bumpy", " crusty", " shiny",
 	" crystalline", " rough", " smooth"

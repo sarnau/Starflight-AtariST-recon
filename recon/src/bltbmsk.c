@@ -12,14 +12,14 @@
 #include "gfx.h"
 
 VOID bltbmsk(image, mask, high, wide, skip)
-register char *image;
-register char *mask;
+register BYTE *image;
+register BYTE *mask;
 WORD high;
 WORD wide;
 WORD skip;
 {
-	register char *p;
-	register char *q;
+	register BYTE *p;
+	register BYTE *q;
 	register BYTE m;
 	register WORD n;
 

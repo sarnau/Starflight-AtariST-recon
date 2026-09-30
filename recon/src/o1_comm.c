@@ -225,7 +225,7 @@ BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
 /* D:5288 16 bytes - the alien's lines before it signs off, min / max per mood (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
 WORD mood_line_limits[8] = { 10, 20, 10, 15, 5, 10, 4, 7 };
 
-char *speaker_name[] = { "TRANSMITTING", "RECEIVING" };
+BYTE *speaker_name[] = { "TRANSMITTING", "RECEIVING" };
 
 VOID comm_print_speaker_header(who)
 BYTE who;
@@ -236,7 +236,7 @@ BYTE who;
 	ticwait(5);
 }
 
-char *yesno_text[] = { "YES", "NO" };
+BYTE *yesno_text[] = { "YES", "NO" };
 
 VOID comm_print_yes_no(v)
 WORD v;

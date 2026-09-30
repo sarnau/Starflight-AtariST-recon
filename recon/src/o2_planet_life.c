@@ -81,8 +81,8 @@ VOID gen_shapes_covering(n)
 WORD n;
 {
 	struct species *sp;
-	char *shape;
-	char *cover;
+	BYTE *shape;
+	BYTE *cover;
 	WORD i;
 	BYTE k;
 	BYTE cnt;

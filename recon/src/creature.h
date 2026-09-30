@@ -204,7 +204,7 @@ extern BYTE creature_obj_walks(), creature_is_enraged(), creature_adjacent_to_tv
 	creature_obj_attacking(), creature_obj_wandering(), creature_obj_moved();
 /* o2_cg_body.c */
 extern BYTE niche_is_plant();
-extern char *pick_body_shape(), *pick_covering();
+extern BYTE *pick_body_shape(), *pick_covering();
 /* o2_cg_descr.c */
 extern VOID creature_gen_part_descriptors();
 /* o2_cg_gait.c */
@@ -230,7 +230,7 @@ extern VOID tv_resolve_shot_at_target();
 extern VOID roll_flyer(), pick_weapon_organ(), gen_head_count();
 extern WORD pick_part_count();
 #define PARTS_MANY	0x7fff		/* pick_part_count: "many" (255 in the UBYTE sp_headn / sp_limbn) */
-extern char *pick_head_part();
+extern BYTE *pick_head_part();
 /* o2_creature_idx.c */
 extern WORD creature_specimen_mass(), creature_species_kind_index();
 /* o2_crt_cover.c */
@@ -262,7 +262,7 @@ extern VOID eco_reset_levels(), eco_seed_capacity(), eco_roll_flags_all(), eco_a
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o2_cg_gen.c */
-extern char *cg_sizeword[];		/* D:666C */
+extern BYTE *cg_sizeword[];		/* D:666C */
 /* o2_crt_life.c */
 extern UBYTE ndeposits;
 /* o2_desc_look.c */

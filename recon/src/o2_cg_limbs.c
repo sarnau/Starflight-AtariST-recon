@@ -81,8 +81,8 @@ struct species *sp;
 		sp->sp_loco = " mobile";
 }
 
-char *pick_limb(shape)
-char *shape;
+BYTE *pick_limb(shape)
+BYTE *shape;
 {
 	BYTE roll;
 

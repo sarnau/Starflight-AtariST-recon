@@ -25,9 +25,9 @@ WORD fhandle;
 
 VOID ldfont(disk, filename)
 BYTE disk;
-char *filename;
+BYTE *filename;
 {
-	char path[79];
+	BYTE path[79];
 
 	strcpy(path, filename);
 	addext(path, "FON", (BYTE) -1);

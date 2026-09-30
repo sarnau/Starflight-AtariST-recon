@@ -20,89 +20,89 @@
 #include "sys.h"
 
 
-char *cg_leg[] = {
+BYTE *cg_leg[] = {
 	" stalk-like", " long", " multi-jointed", " jointed", " muscular", " powerful looking", " stubby",
 	" short"
 };
 
-char *cg_tentacle[] = {
+BYTE *cg_tentacle[] = {
 	" gelatinous", " whip-like", " sinewy", " gnarled", " spiny", " membranous", " branched", " muscular",
 	" stubby"
 };
 
-char *cg_wing[] = {
+BYTE *cg_wing[] = {
 	" bat", " butterfly", " vestigial", " fin-like", " floppy", " fan-shaped", " webbed", " sweeping",
 	" curved", " leaf-like", " feathery", " rigid", " irregularly-shaped", " membranous", " jointed",
 	" muscular", " intricate", " powerful looking", " stubby"
 };
 
-char *cg_floatsac[] = {
+BYTE *cg_floatsac[] = {
 	" sphere-shaped", " globular", " dome-shaped", " tear-shaped", " bulbous", " rigid",
 	" irregularly-shaped", " spiny", " membranous", " feathery", " bulging", " leaf-like"
 };
 
-char *cg_horn[] = {
+BYTE *cg_horn[] = {
 	" spiral-shaped", " spiked", " blunt", " conical", " hooked", " razor sharp", " sharp", " pronged",
 	" pointed", " intricate", " needle-shaped", " sweeping", " curved", " irregularly-shaped", " gnarled",
 	" stubby"
 };
 
-char *cg_beak[] = {
+BYTE *cg_beak[] = {
 	" blunt", " conical", " hooked", " razor-sharp", " sharp", " pointed", " curved", " gnarled",
 	" powerful-looking", " stubby"
 };
 
-char *cg_tusk[] = {
+BYTE *cg_tusk[] = {
 	" protruding", " fang-like", " hooked", " pronged", " pointed", " sweeping", " curved", " gnarled",
 	" spiral-shaped", " pointed"
 };
 
-char *cg_snout[] = {
+BYTE *cg_snout[] = {
 	" protruding", " blunt", " conical", " pointed", " bulbous", " prehensile", " membranous",
 	" muscular", " stubby"
 };
 
-char *cg_feeler[] = {
+BYTE *cg_feeler[] = {
 	" protruding", " blunt", " conical", " pointed", " bulbous", " prehensile", " membranous", " stubby"
 };
 
-char *cg_shell[] = {
+BYTE *cg_shell[] = {
 	" scalloped", " cuboid", " round", " octagonal", " oval", " bowl-shaped", " dish-shaped",
 	" disk-shaped", " saucer-shaped", " gnarled", " spiral-shaped", " conical", " dome-shaped",
 	" intricate", " irregularly-shaped", " spiked", " tear-shaped", " spiny", " jointed"
 };
 
-char *cg_projection[] = {
+BYTE *cg_projection[] = {
 	" globular", " bulging", " bulbous", " fin-like", " leaf-like", " feathery", " gelatinous", " spiny",
 	" membranous", " stalk-like", " gnarled", " branched", " stubby"
 };
 
-char *cg_crest[] = {
+BYTE *cg_crest[] = {
 	" finely sculpted", " armored", " spiked", " fin-like", " leaf-like", " spiny", " membranous",
 	" feathery"
 };
 
-char *cg_ear[] = {
+BYTE *cg_ear[] = {
 	" hole-like", " bowl-shaped", " cupped", " pointed", " floppy", " fan-shaped", " feathery",
 	" membranous", " protruding"
 };
 
-char *cg_eye[] = {
+BYTE *cg_eye[] = {
 	" deep set", " pupil-less", " hole-like", " oval", " protruding", " saucer-shaped", " bulging"
 };
 
-char *cg_flower[] = {
+BYTE *cg_flower[] = {
 	" heart-shaped", " hexagonal", " octagonal", " bowl-shaped", " cupped", " disk-shaped",
 	" retractable", " saucer-shaped", " spherical", " tear-shaped", " fan-shaped", " finely sculpted",
 	" membranous", " dish-shaped", " feathery", " spiral-shaped"
 };
 
-char *cg_fruit[] = {
+BYTE *cg_fruit[] = {
 	" cuboid", " round", " oval", " disk-shaped", " saucer-shaped", " spherical", " globular",
 	" tear-shaped", " bulbous", " curved", " rod-shaped", " gelatinous", " gnarled", " spiny"
 };
 
-char *cg_leaf[] = {
+BYTE *cg_leaf[] = {
 	" diamond-shaped", " square", " hexagonal", " circular", " triangular", " scalloped", " round",
 	" octagonal", " oval", " bowl-shaped", " cupped", " dish-shaped", " spiral-shaped", " razor sharp",
 	" spear-shaped", " rod-shaped", " pointed", " globular", " floppy", " intricate", " curved",
@@ -110,12 +110,12 @@ char *cg_leaf[] = {
 	" disk-shaped", " needle-shaped", " tear-shaped", " fan-shaped", " rigid"
 };
 
-char *cg_head[] = {
+BYTE *cg_head[] = {
 	" triangular", " oval", " retractable", " conical", " globular", " dome-shaped", " bulbous",
 	" gnarled"
 };
 
-char *cg_mouth[] = {
+BYTE *cg_mouth[] = {
 	" cavernous", " gaping", " slash-like", " circular", " triangular"
 };
 

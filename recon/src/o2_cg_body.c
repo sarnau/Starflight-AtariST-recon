@@ -23,7 +23,7 @@ BYTE niche;
 	return 0;
 }
 
-char *pick_body_shape(niche)
+BYTE *pick_body_shape(niche)
 BYTE niche;
 {
 	BYTE roll;
@@ -51,9 +51,9 @@ BYTE niche;
 	return " bilateral";
 }
 
-char *pick_covering(niche, shape)
+BYTE *pick_covering(niche, shape)
 BYTE niche;
-char *shape;
+BYTE *shape;
 {
 	BYTE roll;
 

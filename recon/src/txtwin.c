@@ -636,7 +636,7 @@ WORD mode;
 	setshow(saved);
 }
 
-char *racename[5][2] = {
+BYTE *racename[5][2] = {
 	{ "Human  ", "Mammalian" },
 	{ "Velox  ", "Insectoid" },
 	{ "Thrynn ", "Reptilian" },

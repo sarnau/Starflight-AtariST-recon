@@ -53,7 +53,7 @@ extern BYTE sndbusy();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* console.c */
-extern char sndtab[];
+extern BYTE sndtab[];
 /* uninitialised (globals.c) */
 extern BYTE vblidle;
 extern BYTE snd_on;			/* enable flag */
@@ -62,7 +62,7 @@ extern WORD vmode[4];			/* voice modes */
 extern WORD noisev;			/* voice assigned to the noise generator, -1 none */
 extern LONG ghz200;			/* counter at timinit */
 extern ULONG snd_size;
-extern char *snd_data;
+extern BYTE *snd_data;
 extern BYTE snd_period;
 extern WORD cursong;
 extern BYTE clickon;

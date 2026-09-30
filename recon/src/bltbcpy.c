@@ -11,13 +11,13 @@
 #include "gfx.h"
 
 VOID bltbcpy(image, high, wide, skip)
-register char *image;
+register BYTE *image;
 WORD high;
 WORD wide;
 WORD skip;
 {
-	register char *p;
-	register char *q;
+	register BYTE *p;
+	register BYTE *q;
 	register WORD n;
 
 	p = drwbyte();

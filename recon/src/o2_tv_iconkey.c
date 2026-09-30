@@ -19,7 +19,7 @@
 #define ICONS_PAGE1	15		/* the icons on the first page of the key */
 
 
-char *iconname[] = {
+BYTE *iconname[] = {
 	"Large Producer", "Large Producer", "Medium Size Producer", "Medium Size Producer", "Small Producer",
 	"Small Producer", "Worm/Snake-Like", "Bilateral No Legs/Tentacles", "Bilateral Monopedal",
 	"Bilateral Bipedal", "Bilateral Tri/Quadrupedal", "Bilateral Multipedal", "Radial No Legs/Tentacles",

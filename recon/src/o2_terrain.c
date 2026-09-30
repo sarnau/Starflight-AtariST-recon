@@ -137,7 +137,7 @@ BYTE tv_nav_lost()
  * planet_direction_name: the inner switch of `case 1' has no return for a value outside -1..1 and falls into `case -1'.
  */
 
-char *planet_direction_name(dx, dy)
+BYTE *planet_direction_name(dx, dy)
 WORD dx, dy;
 {
 	switch (dx) {

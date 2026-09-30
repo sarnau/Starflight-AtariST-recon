@@ -88,7 +88,7 @@ struct species *sp;
 		sp->sp_weaponn = 0;
 }
 
-char *pick_head_part(sp)
+BYTE *pick_head_part(sp)
 struct species *sp;
 {
 	BYTE roll;
@@ -162,7 +162,7 @@ struct species *sp;
 }
 
 WORD pick_part_count(shape)
-char *shape;
+BYTE *shape;
 {
 	BYTE roll;
 

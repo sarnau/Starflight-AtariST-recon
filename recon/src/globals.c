@@ -216,7 +216,7 @@ WORD mask3;		/* D:9D9C */
 WORD xorv3;		/* D:9D9E */
 WORD stpal[NCOLOURS];		/* D:9DA0 */
 ULONG snd_size;		/* D:9DC0 */
-char *snd_data;		/* D:9DC4 */
+BYTE *snd_data;		/* D:9DC4 */
 BYTE snd_period;		/* D:9DC8 */
 BYTE snd_period_pad;		/* D:9DC9 alignment */
 WORD nflops;		/* D:9DCA */

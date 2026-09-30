@@ -30,7 +30,7 @@ BYTE gray;
 	register UWORD w;
 	register UWORD gmask;
 	register WORD cnt;
-	char *dp;
+	BYTE *dp;
 	BYTE hid;
 
 	if (hid = scrshow)

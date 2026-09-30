@@ -24,21 +24,21 @@ VOID snd_playback()
 	register WORD vol_b;
 	register WORD vol_c;
 	register WORD n;
-	register char *port;
-	register char *p;
-	char *tab;
+	register BYTE *port;
+	register BYTE *p;
+	BYTE *tab;
 
 	vol_a = YM_VOL << 8;	/* the volume registers of channel A / B / C, in the high byte */
 	vol_b = YM_VOL + 1 << 8;
 	vol_c = YM_VOL + 2 << 8;
 	n = snd_size - 1;
-	port = (char *) 0xfffa1fL;
+	port = (BYTE *) 0xfffa1fL;
 	p = snd_data;
 	tab = sndtab;
 }
 
 VOID snd_do_playback(data, size, speed, count)
-char *data;
+BYTE *data;
 UWORD size;
 WORD speed;
 WORD count;

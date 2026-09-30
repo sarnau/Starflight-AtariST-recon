@@ -37,7 +37,7 @@
 WORD wtimer = 0;
 WORD wtype = WT_CLEAR;
 WORD wefficiency = 100;
-char *wmsg[] = { "None.", "It is hazy.", "It is clear.", "It is overcast.", "It is snowing lightly.", "It is misty.",
+BYTE *wmsg[] = { "None.", "It is hazy.", "It is clear.", "It is overcast.", "It is snowing lightly.", "It is misty.",
     "You are in an electrical storm.", "It is thundering.", "The ground is shaking and rumbling.", "It is hailing.",
     "It is windy.", "It is snowing heavily.", "It is foggy.", "It is raining." };
 
@@ -66,7 +66,7 @@ WORD slot_off;
 	return GSB(GSW(slot_off) + CREW_VITALITY);
 }
 
-char *hitname[] = { "Lightning strikes", "Lightning strikes", "A boulder strikes", "Hail bombards", "Gale winds rock",
+BYTE *hitname[] = { "Lightning strikes", "Lightning strikes", "A boulder strikes", "Hail bombards", "Gale winds rock",
     "Snow pounds down on" };
 
 VOID weather_report_crew_hit(slot_off, was_injured)

@@ -31,7 +31,7 @@
 #include "gs.h"
 
 
-char *surfcolor[] = { "grey", "yellowish", "reddish", "brownish", "black" },
+BYTE *surfcolor[] = { "grey", "yellowish", "reddish", "brownish", "black" },
     *sandcolor[] = { "rocky sand", "pebbly sand", "coarse sand", "powdery sand", "rock and dirt",
     "cratered rock and dust" };
 
@@ -42,7 +42,7 @@ VOID planet_desc_surface_color()
 	tw_printf("%s", sandcolor[curplanet->pl_color2]);
 }
 
-char *oceancolor[] = { "black", "dark blue", "turquoise", "green", "muddy brown" };
+BYTE *oceancolor[] = { "black", "dark blue", "turquoise", "green", "muddy brown" };
 
 VOID planet_desc_oceans()
 {
@@ -55,7 +55,7 @@ VOID planet_desc_smooth()
 	tw_printf("smooth and featureless");
 }
 
-char *snowcolor[] = { "white", "blue tinted", "green tinted", "red tinted", "yellow tinted" };
+BYTE *snowcolor[] = { "white", "blue tinted", "green tinted", "red tinted", "yellow tinted" };
 
 VOID planet_desc_plains_snow()
 {
@@ -68,7 +68,7 @@ VOID planet_desc_volcanic()
 	tw_printf("volcanic rock, steaming vents, boiling pools and flowing lava");
 }
 
-char *lifeword[] = { "moss-like", "grass-like", "fungoid", "lichen-like", "gelatinous", "fibrous", "leafy", "spongy" };
+BYTE *lifeword[] = { "moss-like", "grass-like", "fungoid", "lichen-like", "gelatinous", "fibrous", "leafy", "spongy" };
 
 VOID planet_desc_carpet_lifeform()
 {
@@ -109,7 +109,7 @@ VOID planet_desc_weather()
 	weather_print_conditions();
 }
 
-char *tempname_planet[] = { "subfreezing", "arctic", "temperate", "tropical", "searing", "furnace" };
+BYTE *tempname_planet[] = { "subfreezing", "arctic", "temperate", "tropical", "searing", "furnace" };
 
 VOID planet_desc_temperature()
 {

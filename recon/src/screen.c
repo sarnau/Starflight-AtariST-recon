@@ -109,14 +109,14 @@ BYTE colour;
  * pointers to the end of the row (whole plane groups plus, for an odd wds, one more byte).
  */
 VOID cpyrect(src, dest, ht, wds, lwds)
-char *src;
-char *dest;
+BYTE *src;
+BYTE *dest;
 WORD ht;
 WORD wds;
 WORD lwds;
 {
-	register char *sp;
-	register char *dp;
+	register BYTE *sp;
+	register BYTE *dp;
 	register WORD cnt;
 
 	lwds <<= 1;
@@ -203,7 +203,7 @@ WORD dy;
 WORD dx;
 WORD color;
 {
-	char *src;
+	BYTE *src;
 	WORD sy;
 	WORD sx;
 	WORD dsty;
@@ -284,7 +284,7 @@ VOID scrfcpy()
 
 VOID scrflip()
 {
-	char *old;
+	BYTE *old;
 	WORD msave[128];
 
 	mouhide(-1, -1, -1, -1);
@@ -346,7 +346,7 @@ VOID scrdiss()
 VOID setshow(show)
 BYTE show;
 {
-	char *tmp;
+	BYTE *tmp;
 
 	if (show)
 		show = -1;

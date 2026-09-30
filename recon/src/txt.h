@@ -34,7 +34,7 @@ extern WORD confirm_at();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* txtwin.c */
-extern char *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
+extern BYTE *racename[5][2];	/* D:0CAE, defined at the end of txtwin.c */
 /* uninitialised (globals.c) */
 extern WORD msgclr[];
 extern WORD msgdepth;

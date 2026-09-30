@@ -1645,6 +1645,11 @@ they, the four `script_*` tables, `comm_handler` and `comm_script_dispatch`'s po
 `readcode` (was `BYTE`) and `scan_split_pow10` (was `WORD`). Checks: `asmcheck.py` 203 identical, 1 public-order; the
 relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**BYTE for char (done).** The 91 `char` in code (the name tables of names.c, `iconname`, `racename`, the creature
+generator's word tables and `pick_*` functions, `snd_data`, the blitter stubs' parameters, `drwchar`, `rdfont` ...)
+are `BYTE` like the rest of the sources (sf.h: `typedef char BYTE`); `char` is left only in comments and strings.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

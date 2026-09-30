@@ -56,7 +56,7 @@ WORD who, n;
 	return racestat[(LONG) crew_race_of(who) * NRSTAT + n];
 }
 
-char *chemname[23] = {
+BYTE *chemname[23] = {
 	"None",
 	"Nitrogen",
 	"Oxygen",
@@ -82,7 +82,7 @@ char *chemname[23] = {
 	"Hydrogen"
 };
 
-char *mineralname[23] = {
+BYTE *mineralname[23] = {
 	"Nothing",
 	"Aluminum",
 	"Antimony",
@@ -144,7 +144,7 @@ WORD item, kind;
 	return mineralprice[item][kind];
 }
 
-char *artname[52] = {
+BYTE *artname[52] = {
 	"Nothing",
 	"Crystal Orb",
 	"Crystal Cone",
@@ -277,7 +277,7 @@ WORD item, attr;
 	return item;
 }
 
-char *creaturename[28] = {
+BYTE *creaturename[28] = {
 	"Nothing.........",
 	"Amorphous.......",
 	"Irregular.......",

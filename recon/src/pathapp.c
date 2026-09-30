@@ -13,10 +13,10 @@
 #include "sys.h"
 
 VOID fs_replace_filename(dir, name)
-register char *dir;
-register char *name;
+register BYTE *dir;
+register BYTE *name;
 {
-	char *p;
+	BYTE *p;
 
 	p = dir + strlen(dir);
 	if (p > dir && p[-1] != '/' && p[-1] != '\\')
@@ -25,8 +25,8 @@ register char *name;
 }
 
 VOID fs_internal_replace_filename(dir, name)
-char *dir;
-char *name;
+BYTE *dir;
+BYTE *name;
 {
 	fs_replace_filename(dir, name);
 }

@@ -41,11 +41,11 @@
 #include "bridge.h"
 
 
-char *cg_sizeword[] = {
+BYTE *cg_sizeword[] = {
 	" tiny", " small", " big", " large", " very large", " huge", " massive", " humongous", " gargantuan"
 };
 
-char *cg_buildword[] = {
+BYTE *cg_buildword[] = {
 	" flattened", " flat", " wide", " thick", " squat", " elongated", " narrow", " slender", " graceful",
 	" thin", " spindly", " willowy", " delicate"
 };
@@ -222,11 +222,11 @@ BYTE *s;
 	return 0;
 }
 
-char *cg_shade[] = {
+BYTE *cg_shade[] = {
 	" dark", " bright", " light"
 };
 
-char *cg_glow[] = {
+BYTE *cg_glow[] = {
 	" blinding", " bright", " glowing", " luminescent", " translucent", " shimmering"
 };
 
@@ -245,7 +245,7 @@ BYTE **out;
 		*out = "";
 }
 
-char *cg_colour[] = {
+BYTE *cg_colour[] = {
 	" red", " maroon", " rust-colored", " pink", " reddish orange", " brown", " beige", " copper-colored",
 	" orange", " yellowish orange", " yellow", " lemon yellow", " yellowish green", " brownish green",
 	" green", " lime green", " blue-green", " turquoise", " blue", " lavender", " violet", " purple",

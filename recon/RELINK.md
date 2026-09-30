@@ -1810,6 +1810,10 @@ name buffer, bounds its input (`inpline`) and store (was 14 / 15), and pads the 
 personnel record (was `14 - strlen`). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
 --all` 204 modules, 0 mismatches; `ghidra_sync.structs` keeps `struct crew` at 22 bytes.
 
+**The encounter spawn distance named (done).** o1_enc.c `SPAWN_DIST` (75): `enc_create_ship` places a ship of a ring
+`SPAWN_DIST` .. `2 * SPAWN_DIST` from the player on each axis, else within ±`SPAWN_DIST` (were 75 / 150). Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

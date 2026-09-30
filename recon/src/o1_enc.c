@@ -553,6 +553,9 @@ WORD *ptotal, *patonce;
 	}
 }
 
+#define SPAWN_DIST	75		/* enc_create_ship: a ring places a ship SPAWN_DIST .. 2 * SPAWN_DIST from the player on each
+				   axis, else it lies within +-SPAWN_DIST */
+
 VOID enc_create_ship(slot, vt, ring)
 BYTE slot;
 struct vessel *vt;
@@ -561,11 +564,11 @@ BYTE ring;
 	aliens[slot].al_type = vt->vs_type;
 	aliens[slot].al_race = vt->vs_race;
 	if (ring) {
-		aliens[slot].al_x = aliens[0].al_x + (rand(75) + 75) * (rand(2) ? 1 : -1);
-		aliens[slot].al_y = aliens[0].al_y + (rand(75) + 75) * (rand(2) ? 1 : -1);
+		aliens[slot].al_x = aliens[0].al_x + (rand(SPAWN_DIST) + SPAWN_DIST) * (rand(2) ? 1 : -1);
+		aliens[slot].al_y = aliens[0].al_y + (rand(SPAWN_DIST) + SPAWN_DIST) * (rand(2) ? 1 : -1);
 	} else {
-		aliens[slot].al_x = rand(150) + aliens[0].al_x - 75;
-		aliens[slot].al_y = rand(150) + aliens[0].al_y - 75;
+		aliens[slot].al_x = rand(2 * SPAWN_DIST) + aliens[0].al_x - SPAWN_DIST;
+		aliens[slot].al_y = rand(2 * SPAWN_DIST) + aliens[0].al_y - SPAWN_DIST;
 	}
 	aliens[slot].al_frame = rand(8);
 	aliens[slot].al_hp = vt->vs_hp;

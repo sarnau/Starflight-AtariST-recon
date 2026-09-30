@@ -1778,6 +1778,10 @@ past the galaxy), and the nebula search margin `GMAP_NEB_MARGIN` (10). `hyper_sh
 them for the bare numbers. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204
 modules, 0 mismatches.
 
+**The surface map cell by its constants (done).** o1_land_surf.c looks up the map cell under the ship as
+`mapptr + y / ACRE_H * MAP_W + x / ACRE_W` (was `y / 48 * 48 + x / 24`, three times). Checks: `asmcheck.py` 204 modules
+identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

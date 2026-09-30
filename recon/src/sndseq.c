@@ -175,7 +175,7 @@ VOID MLoad(disk, name)
 BYTE disk;
 BYTE *name;
 {
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	strcpy(path, name);
 	addext(path, "slb", -1);

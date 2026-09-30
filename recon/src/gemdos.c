@@ -36,7 +36,7 @@ WORD Fopen(fname, mode)
 BYTE *fname;
 WORD mode;
 {
-	BYTE name[79];
+	BYTE name[PATH_LEN];
 
 	strcpy(name, fname);
 	strupper(name);
@@ -46,7 +46,7 @@ WORD mode;
 WORD Fcreate(fname)
 BYTE *fname;
 {
-	BYTE name[79];
+	BYTE name[PATH_LEN];
 
 	strcpy(name, fname);
 	strupper(name);
@@ -78,7 +78,7 @@ WORD handle;
 WORD Fdelete(fname)
 BYTE *fname;
 {
-	BYTE name[79];
+	BYTE name[PATH_LEN];
 
 	strcpy(name, fname);
 	strupper(name);
@@ -89,8 +89,8 @@ WORD Frename(oldname, newname)
 BYTE *oldname;
 BYTE *newname;
 {
-	BYTE name1[79];
-	BYTE name2[79];
+	BYTE name1[PATH_LEN];
+	BYTE name2[PATH_LEN];
 
 	strcpy(name1, oldname);
 	strupper(name1);

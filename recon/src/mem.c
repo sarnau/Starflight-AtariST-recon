@@ -23,7 +23,7 @@
  * Data (defined here in Omega; addresses in Starflight's data hunk as D:xxxx = a4 offset - 0x1FFE):
  *   grpaddr D:95B2 LONG[17] fill pointer per slot, grpname D:95F6 BYTE[16][14], grpslot D:96D6 BYTE[16] group -> slot,
  *   grplru D:96E6 BYTE[16], grpnum D:96F6, grpend D:96F8, (wrslot D:96FC belongs to grpwcb.c).
- * Differences from Omega: NGROUPS 16; grpappf zeroes the pad byte of an odd read; fname is BYTE[79].
+ * Differences from Omega: NGROUPS 16; grpappf zeroes the pad byte of an odd read; fname is BYTE[PATH_LEN].
  * Strings after their functions: "Insufficient FAR Memory!" (grpsetup), "Invalid group (%d)", "Group %d in use for '%s'",
  * "FCLoad: too many file groups" (grpresrv), "Out of FAR memory!" (grpskip), "Invalid group number (%d)" and
  * "Refrencing a non-loaded group (%d)" (group_get_ptr).
@@ -102,10 +102,10 @@ BYTE *name;
 WORD group;
 {
 	WORD i;
-	BYTE fname[79];
+	BYTE fname[PATH_LEN];
 
 	getfilename(name, fname);
-	fname[13] = 0;
+	fname[GRPNAME_LEN - 1] = 0;
 	if (group < 0 || group >= NGROUPS)
 		Error("Invalid group (%d)", group);
 	if (grpslot[group] >= 0)
@@ -177,14 +177,14 @@ VOID grpdrop(name)
 BYTE *name;
 {
 	WORD i;
-	BYTE fname[79];
+	BYTE fname[PATH_LEN];
 
 	if (!name) {
 		grpnum = 0;
 		memset(grpslot, NGROUPS, -1);
 	} else {
 		getfilename(name, fname);
-		fname[13] = 0;
+		fname[GRPNAME_LEN - 1] = 0;
 		for (i = 0; i < grpnum; i++)
 			if (stricmp(grpname[i], fname))
 				grpdel(i--);

@@ -53,7 +53,7 @@ BYTE disk;
 BYTE *name;
 BYTE group;
 {
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	if ((tsavgrp = group) < 0) {
 		Error("No such group (%d) '%s'", group, name);

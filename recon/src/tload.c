@@ -22,7 +22,7 @@ BYTE group;
 	UWORD sizes[TLB_MAXTILES + 1];	/* the count, then the tiles' sizes */
 	WORD i;
 	WORD n;
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	strcpy(path, filename);
 	addext(path, "TLB", (BYTE) -1);

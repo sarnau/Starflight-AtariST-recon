@@ -43,7 +43,7 @@ WORD fh;
 VOID save_load_game(slot)
 WORD slot;
 {
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	if (slot)
 		sprintf(path, "game%d.dat", slot);
@@ -61,7 +61,7 @@ WORD fh;
 VOID save_save_game(slot)
 WORD slot;
 {
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	if (slot)
 		sprintf(path, "game%d.dat", slot);

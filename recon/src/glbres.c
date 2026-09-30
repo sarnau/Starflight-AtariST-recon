@@ -67,7 +67,7 @@ BYTE *filename;
 WORD part;
 BYTE *dest;
 {
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	glbpart = part;
 	glbdest = dest;

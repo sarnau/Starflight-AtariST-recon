@@ -34,7 +34,7 @@ BYTE disk;
 BYTE *filename;
 WORD group;
 {
-	BYTE path[79];
+	BYTE path[PATH_LEN];
 
 	strcpy(path, filename);
 	addext(path, "btx", (BYTE) -1);

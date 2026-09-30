@@ -78,7 +78,7 @@ BYTE *path;
 BYTE *dir;
 BYTE force;
 {
-	BYTE buf[79];
+	BYTE buf[PATH_LEN];
 
 	if (!force && haspath(path))
 		return;

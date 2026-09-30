@@ -22,7 +22,7 @@ WORD mode;
 BYTE type;
 BYTE *resolved;
 {
-	BYTE name[79];
+	BYTE name[PATH_LEN];
 	BYTE paths[256];
 	BYTE *q;
 	WORD h;

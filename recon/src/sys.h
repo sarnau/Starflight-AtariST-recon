@@ -6,6 +6,9 @@
 #define SYS_H
 #include "sf.h"
 
+#define PATH_LEN	79		/* a file name buffer (the toolkit's, as in Omega) */
+#define DPATH_LEN	41		/* fileproc's: the drive "X:" and the name */
+
 /* functions (moved here from the declarations repeated in the C sources) */
 /* ctype.c */
 extern WORD isalpha(), isdigit(), tolower(), toupper();

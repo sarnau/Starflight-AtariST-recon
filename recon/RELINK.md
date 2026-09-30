@@ -1782,6 +1782,11 @@ modules, 0 mismatches.
 `mapptr + y / ACRE_H * MAP_W + x / ACRE_W` (was `y / 48 * 48 + x / 24`, three times). Checks: `asmcheck.py` 204 modules
 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The file name buffers sized by name (done).** sys.h `PATH_LEN` (79, the toolkit's file name buffer) sizes the 17 path
+buffers of btxres.c, fileio.c, gemdos.c, glbres.c, ldfont.c, mem.c, path.c, save_state.c, sndseq.c, tload.c and tsave.c;
+`DPATH_LEN` (41) fileproc's drive-and-name path. mem.c cuts a group's file name at `GRPNAME_LEN - 1` (was 13). Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -40,7 +40,7 @@ WORD mode;
 BYTE (*proc)();
 {
 	WORD fh, key;
-	BYTE path[41];
+	BYTE path[DPATH_LEN];
 	BYTE tries, show;
 	WORD i;
 

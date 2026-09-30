@@ -65,8 +65,10 @@ def sources(ext):
 def defines():
     order, raw, vals = [], {}, {}
     for f, t in sources('.h').items():
-        for m in re.finditer(r'^#define\s+([A-Z][A-Z0-9_]*)\s+([^\n]*)$', t, re.M):
-            v = re.sub(r'/\*.*?\*/', '', m.group(2)).strip()
+        # comments blanked first (newlines kept): a #define's trailing comment may run on over several lines
+        t = re.sub(r'/\*.*?\*/', lambda c: re.sub(r'[^\n]', ' ', c.group(0)), t, flags=re.S)
+        for m in re.finditer(r'^#define[ \t]+([A-Z][A-Z0-9_]*)[ \t]+([^\n]*)$', t, re.M):
+            v = m.group(2).strip()
             if v:
                 raw[m.group(1)] = v
                 order.append(m.group(1))
@@ -270,10 +272,16 @@ def file_scope(t):
     return ''.join(out)
 
 
+def knr_blank(t):
+    """the K&R parameter declarations between a function header and its '{' blanked (newlines kept): they are no globals"""
+    return FN.sub(lambda m: m.group(0)[:m.start(4) - m.start()] + re.sub(r'[^\n]', ' ', m.group(4))
+                  + m.group(0)[m.end(4) - m.start():], t)
+
+
 def globals_types(vals, ssize, syms):
     decl = {}
     for f, t in sources('.c').items():
-        ft = file_scope(mask(t))
+        ft = file_scope(knr_blank(mask(t)))
         for m in re.finditer(r'^(?:static\s+)?(' + TYPE + r')\s+([^;=(]*?(?:\(\s*\*\s*\w+\s*\)\s*(?:\[[^\]]*\])?|\**\s*\w+(?:\s*\[[^\]]*\])*))\s*(=|;)', ft, re.M):
             base, rest = norm(m.group(1)), m.group(2).strip()
             fp = re.match(r'\(\s*\*\s*(\w+)\s*\)\s*(\[[^\]]*\])?$', rest)

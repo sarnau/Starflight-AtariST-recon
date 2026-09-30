@@ -15,6 +15,12 @@
 #include "sf.h"
 #include "gfx.h"
 
+/* an opcode of the shape stream (mp) */
+#define RL_SP		0x80	/* the pixels come from the pixel stream sp */
+#define RL_EACH		0x40	/* each of the run's bytes has its own: literal bytes (with RL_SP) or masked bytes, the mask
+				   inline in mp; without it one byte repeats (with RL_SP) or the run is transparent */
+#define RL_COUNT	0x3f	/* the run length n; 0 without RL_SP / RL_EACH ends the row */
+
 VOID rleplot(skip, rows, left, wide, mp, sp)
 WORD skip;
 WORD rows;
@@ -35,18 +41,18 @@ register BYTE *sp;
 		while ((BYTE) -1)
 		{
 			c = *mp++;
-			if (c & 0x80)
+			if (c & RL_SP)
 			{
-				if (c & 0x40)
-					sp += c & 0x3f;
+				if (c & RL_EACH)
+					sp += c & RL_COUNT;
 				else
 					sp++;
 			}
 			else
 			{
-				if (c & 0x40)
+				if (c & RL_EACH)
 				{
-					c &= 0x3f;
+					c &= RL_COUNT;
 					mp += c;
 					sp += c;
 				}
@@ -63,10 +69,10 @@ register BYTE *sp;
 		while ((BYTE) -1)
 		{
 			c = *mp++;
-			n = c & 0x3f;
-			if (c & 0x80)
+			n = c & RL_COUNT;
+			if (c & RL_SP)
 			{
-				if (c & 0x40)
+				if (c & RL_EACH)
 				{
 					if (n > w)
 					{
@@ -96,7 +102,7 @@ register BYTE *sp;
 			}
 			else
 			{
-				if (c & 0x40)
+				if (c & RL_EACH)
 				{
 					if (n > w)
 					{
@@ -129,9 +135,9 @@ register BYTE *sp;
 		w = wide;
 		while ((BYTE) -1)
 		{
-			if (c & 0x80)
+			if (c & RL_SP)
 			{
-				if (c & 0x40)
+				if (c & RL_EACH)
 				{
 					if (n > w)
 					{
@@ -183,7 +189,7 @@ register BYTE *sp;
 			}
 			else
 			{
-				if (c & 0x40)
+				if (c & RL_EACH)
 				{
 					if (n > w)
 					{
@@ -233,23 +239,23 @@ register BYTE *sp;
 				}
 			}
 			c = *mp++;
-			n = c & 0x3f;
+			n = c & RL_COUNT;
 		}
 		while ((BYTE) -1)
 		{
 			c = *mp++;
-			if (c & 0x80)
+			if (c & RL_SP)
 			{
-				if (c & 0x40)
-					sp += c & 0x3f;
+				if (c & RL_EACH)
+					sp += c & RL_COUNT;
 				else
 					sp++;
 			}
 			else
 			{
-				if (c & 0x40)
+				if (c & RL_EACH)
 				{
-					c &= 0x3f;
+					c &= RL_COUNT;
 					mp += c;
 					sp += c;
 				}

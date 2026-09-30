@@ -1666,6 +1666,10 @@ Each was tried alone with `asmcheck.py` on its users; the functions with a calle
 and their casts. Checks: `asmcheck.py` 203 identical, 1 public-order; the relink IDENTICAL; `verify.py --all` 204
 modules, 0 mismatches.
 
+**rleplot's opcode bits named (done).** `RL_SP` (0x80, the pixels come from the pixel stream), `RL_EACH` (0x40, each byte
+of the run its own: literal or masked) and `RL_COUNT` (0x3f, the run length) replace the 18 bare masks of rleplot.c.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

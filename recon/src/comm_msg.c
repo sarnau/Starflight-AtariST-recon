@@ -54,7 +54,7 @@ VOID comm_elowan_msg_thrynn_aboard()
 
 VOID comm_elowan_msg_thrynn_ally()
 {
-	if ((UBYTE) gs.attitude[RACE_THRYNN] & 0x80)
+	if ((UBYTE) gs.attitude[RACE_THRYNN] & ATT_SIGN)
 		comm_alien_break_off(elowan_msg_thrynn_ally);
 }
 
@@ -72,6 +72,6 @@ VOID comm_thrynn_msg_elowan_aboard()
 
 VOID comm_thrynn_msg_elowan_ally()
 {
-	if ((UBYTE) gs.attitude[RACE_ELOWAN] & 0x80)
+	if ((UBYTE) gs.attitude[RACE_ELOWAN] & ATT_SIGN)
 		comm_alien_break_off(thrynn_msg_elowan_ally);
 }

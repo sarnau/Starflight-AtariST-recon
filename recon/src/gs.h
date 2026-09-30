@@ -191,7 +191,7 @@ struct gamestate {
 	struct encinst encounters[NENCINST];	/* +0xCF6 the encounter instances (ENCNTRS.DAT, enc.h) */
 	BYTE spare_11ee[3];	/* +0x11EE */
 	BYTE attitude[17];	/* +0x11F1 the saved attitude offset per race, a signed byte, indexed by race 1..; bit 7 of the
-				   Thrynn's and the Elowan's is their alliance (comm_ally_*) */
+				   Thrynn's and the Elowan's is their alliance (comm_msg.c) */
 	BYTE fluxgates[8];	/* +0x1202 bit array: flux gate segments discovered */
 	WORD phrase_uses[516];	/* +0x120A usage counter of each phrase alternative */
 	BYTE ships_log[LOG_LINES][LOG_LINE];	/* +0x1612 the Ship's Log (the Bridge's notepad) */
@@ -212,6 +212,8 @@ struct gamestate {
 	BYTE egg_fired;		/* +0x1A75 */
 	BYTE unused[394];	/* +0x1A76 never addressed */
 };
+#define ATT_SIGN	0x80		/* gs.attitude[]: bit 7, the sign of the saved offset; of the Thrynn and the Elowan it is
+				   also read as the alliance with them (comm_msg.c) */
 #define ENDDATE_NONE	0x7fff		/* gs.enddate: the Crystal Planet is not destroyed yet */
 #define GS_SIZE		0x1c00		/* sizeof(struct gamestate) */
 

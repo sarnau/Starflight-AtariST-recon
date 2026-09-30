@@ -1676,6 +1676,12 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 of a creature (o2_tv_cells.c) packs by them (was 0x300 / 0x400), the cargo screen (cargo_ui.c) unpacks by them.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The attitude offset's sign bit named (done).** gs.h `ATT_SIGN` (0x80): bit 7 of a `gs.attitude[]` offset, its sign,
+which the Elowan's and the Thrynn's greetings (comm_msg.c) read of the other race as an alliance, and which
+`comm_load_alien` / `comm_finish` test to extend the signed byte. The gs.h comment named `comm_ally_*`, gone since
+the ally flags became `gs.attitude`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all`
+204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

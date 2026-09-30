@@ -606,7 +606,7 @@ BYTE comm_load_alien()
 	comm_talk_pct = comm_alien->cr_str;
 	attitude = comm_alien->cr_attitude;
 	tmp = GSB(enc_get_race() + GS_ATTITUDE);
-	if (tmp & 0x80)			/* the saved offset is a signed byte */
+	if (tmp & ATT_SIGN)		/* the saved offset is a signed byte */
 		tmp -= 0x100;
 	comm_change_attitude(tmp);
 	if (cm_shields_noticed = gs.shields_up)
@@ -905,7 +905,7 @@ VOID comm_finish()
 	BYTE u;
 
 	t = GSB(enc_get_race() + GS_ATTITUDE);
-	if (t & 0x80)			/* the saved offset is a signed byte */
+	if (t & ATT_SIGN)		/* the saved offset is a signed byte */
 		t -= 0x100;
 	u = max(0, comm_alien->cr_attitude + t);
 	u = min(100, u);

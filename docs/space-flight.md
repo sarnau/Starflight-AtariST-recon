@@ -871,13 +871,14 @@ The stars flare because of the Crystal Planet (192 x 152, orbit 5; the Veloxi's 
   overheated").
 * **The Crystal Cone** shows where to strike: on the Crystal Planet's map it flashes the control nexus at 275, 720 (the
   message says "The Crystal Orb is flashing.", [bugs.md](bugs.md)).
-* **The Black Egg** is the bomb. Dropped from the terrain vehicle's cargo it asks "Arm the Black Egg?"; it is armed for
-  the Crystal Planet only if dropped within 10 units (row + column distance) of the nexus. When the ship next launches,
+* **The Black Egg** is the bomb. Dropped from the terrain vehicle's cargo it asks "Arm the Black Egg?"; a yes starts the
+  countdown for the next launch wherever the Egg lies, but it is armed for the Crystal Planet only if dropped less than 10
+  units (row + column distance) from the nexus. Picking the Egg up again cancels the yes. When the ship next launches,
   `bridge_black_egg_blast` runs `game_black_egg_sequence`: a message from the egg, a countdown 5..1 and the flare flash.
 
 ```mermaid
 flowchart TD
-    L[Launch with the Black Egg armed] --> S[countdown 5..1, flash]
+    L[Launch after answering yes to Arm the Black Egg?] --> S[countdown 5..1, flash]
     S --> P{which planet?}
     P -- Crystal Planet, egg at the nexus --> W[medal message, gs_sunstable, enddate = today]
     P -- Crystal Planet, egg elsewhere --> F["Crystal Planet damaged, but not destroyed."]

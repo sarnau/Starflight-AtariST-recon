@@ -338,9 +338,9 @@ WORD nbbox0;		/* D:A166 */
 WORD nbbox1;		/* D:A168 */
 WORD nbbox2;		/* D:A16A */
 WORD nbbox3;		/* D:A16C */
-WORD nbtodo1;		/* D:A16E */
-WORD nbtodo2;		/* D:A170 */
-WORD nbtodo3;		/* D:A172 */
+WORD nbleft1;		/* D:A16E the neighbouring boxes: still to run (1), done (0) or none (-1) */
+WORD nbleft2;		/* D:A170 */
+WORD nbleft3;		/* D:A172 */
 BYTE nbval3_spare[2];		/* D:A174 never referenced */
 WORD heal_rate;		/* D:A176 */
 BYTE on_foot;		/* D:A178 */

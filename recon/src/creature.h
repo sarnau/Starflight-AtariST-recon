@@ -285,9 +285,9 @@ extern BYTE *desctext;		/* D:BEAA */
 extern WORD nbbox1;
 extern WORD nbbox2;
 extern WORD nbbox3;
-extern WORD nbtodo1;
-extern WORD nbtodo2;
-extern WORD nbtodo3;
+extern WORD nbleft1;
+extern WORD nbleft2;
+extern WORD nbleft3;
 extern WORD shotr;
 extern WORD shotc;
 extern WORD tvr;

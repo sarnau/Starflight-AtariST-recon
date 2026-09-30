@@ -1551,6 +1551,11 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 the same shift. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
 mismatches.
 
+**nbtodo1..3 renamed nbleft1..3 (done).** The three words beside `nbbox1..3` (D:A16E..A172) say whether each
+neighbouring box of the vehicle is still to run (1), done (0) or not there (-1): `planet_calc_neighbour_boxes` sets
+them, `creature_ai_tick_neighbourhood` counts them down. Checks: `asmcheck.py` 204 modules identical with
+`--as _nbtodo1=_nbleft1` (and 2, 3); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

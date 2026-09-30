@@ -21,9 +21,9 @@ VOID planet_calc_neighbour_boxes()
 {
 	register WORD r0, c0, r1, c1;
 
-	nbtodo3 = -1;
-	nbtodo2 = -1;
-	nbtodo1 = -1;
+	nbleft3 = -1;
+	nbleft2 = -1;
+	nbleft1 = -1;
 	tv_get_pos(&tvr, &tvc);
 	r0 = tvr - 18;
 	r1 = tvr + 18;
@@ -37,11 +37,11 @@ VOID planet_calc_neighbour_boxes()
 		c1 -= SURF_W;
 	if ((BYTE) creature_box_from_xy(r0, c0, &nbbox0)) {
 		if ((BYTE) creature_box_from_xy(r0, c1, &nbbox1))
-			nbtodo1 = 1;
+			nbleft1 = 1;
 		if ((BYTE) creature_box_from_xy(r1, c0, &nbbox2))
-			nbtodo2 = 1;
+			nbleft2 = 1;
 		if ((BYTE) creature_box_from_xy(r1, c1, &nbbox3))
-			nbtodo3 = 1;
+			nbleft3 = 1;
 		cur_box = nbbox0;
 	}
 }

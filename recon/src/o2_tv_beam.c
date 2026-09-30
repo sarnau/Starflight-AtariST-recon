@@ -32,7 +32,7 @@ UBYTE icon;
 	Tdraw(y + dy_, x, TG_MAP, icon + (mode ? IC_SMALL : 0));
 }
 
-WORD tv_next_marker_icon(which)
+BYTE tv_next_marker_icon(which)
 BYTE which;
 {
 	if (which) {

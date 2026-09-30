@@ -44,7 +44,7 @@ WORD stubb()
 	return (0);
 }
 
-WORD stubc()
+BYTE stubc()
 {
 	return (0);
 }

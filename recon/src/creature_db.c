@@ -289,7 +289,7 @@ register UBYTE *p;
 	return (struct boxobj *) (p + BOX_UNIT_BYTES);
 }
 
-WORD creature_box_from_xy(y, x, pbox)
+BYTE creature_box_from_xy(y, x, pbox)
 WORD y, x;
 WORD *pbox;
 {

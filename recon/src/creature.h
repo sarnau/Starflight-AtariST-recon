@@ -180,7 +180,7 @@ struct zenv {
 extern VOID creature_record_delete(), creature_box_to_xy(), creature_box_mark();
 extern struct boxobj *creature_record_alloc(), *creature_box_first(), *creature_record_next();
 extern BYTE creature_box_more(), creature_box_is_marked();
-extern WORD creature_box_from_xy();
+extern BYTE creature_box_from_xy();
 extern struct species *creature_species_ptr();
 extern struct zlife *creature_zone_ptr();
 extern struct zenv *creature_zone_env_ptr();
@@ -224,7 +224,7 @@ extern VOID gen_size_class(), gen_colour_range();
 /* o2_cg_surface.c */
 extern VOID gen_limb_count(), pick_surface_pattern();
 /* o2_creature_ai.c */
-extern WORD creature_ai_tick_neighbourhood();
+extern BYTE creature_ai_tick_neighbourhood();
 extern VOID tv_resolve_shot_at_target();
 /* o2_creature_cd.c */
 extern VOID roll_flyer(), pick_weapon_organ(), gen_head_count();
@@ -238,7 +238,7 @@ extern BYTE *creature_pick_animal_likeness();
 /* o2_crt_life.c */
 extern VOID creature_spawn_for_box();
 extern BYTE creature_obj_mode_zero();
-extern WORD creature_obj_collectable();
+extern BYTE creature_obj_collectable();
 /* o2_desc_life.c */
 extern VOID creature_print_life_summary();
 /* o2_desc_look.c */

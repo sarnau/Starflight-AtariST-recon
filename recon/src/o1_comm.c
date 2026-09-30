@@ -55,7 +55,7 @@ BYTE comm_link_ended()
 	return (comm_alien_lines || comm_phase == PH_CONTACT) && (comm_player_spoke || comm_phase == PH_HAILED) && comm_ended;
 }
 
-WORD comm_bridge_link_active()
+BYTE comm_bridge_link_active()
 {
 	return comm_link_active();
 }
@@ -589,7 +589,7 @@ WORD *psub;
  *   7D5E  comm_calc_translate_skill     the player's translation skill @D3B6 (garbles alien words) from the communications officer
  */
 
-WORD comm_load_alien()
+BYTE comm_load_alien()
 {
 	WORD x, seed, tmp;
 
@@ -629,7 +629,7 @@ WORD comm_load_alien()
 	return -1;
 }
 
-WORD comm_init_player()
+BYTE comm_init_player()
 {
 	WORD i;
 
@@ -862,8 +862,8 @@ BYTE comm_init_encounter()
 	comm_flags.aliens_armed = 0;
 	enc_load_vessel_types();
 	comm_calc_player_strength();
-	if (ok = (BYTE) comm_load_alien()) {
-		if (ok = (BYTE) comm_init_player()) {
+	if (ok = comm_load_alien()) {
+		if (ok = comm_init_player()) {
 			comm_calc_translate_skill();
 			comm_start_patience_timer();
 			comm_schedule_next_line();

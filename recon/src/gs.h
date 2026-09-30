@@ -306,7 +306,8 @@ extern BYTE isplanet();
 /* main.c */
 extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode(), bridgedirty_clear(), bridgedirty_set(),
 	tiletext();
-extern WORD timer_fires(), hour_changed(), menu_options();
+extern WORD timer_fires(), menu_options();
+extern BYTE hour_changed();
 extern LONG timer_remaining();
 extern BYTE timer_poll();
 /* names.c */
@@ -325,7 +326,8 @@ extern VOID crew_check_all_dead(), crew_heal_tick(), crew_calc_heal_rate();
 extern VOID crew_draw_vitality_panel(), tv_activate(), cargo_take_egg_and_device_to_tv(), tv_select_default_weapon(),
 	tv_enter_mode(), tv_zoom_in(), tv_zoom_out(), tv_request_options_menu(), tv_icon_key_button(), tv_weapon_mode_enter(),
 	tv_scan_mode_enter(), tv_look_mode_enter(), tv_direction_command(), tv_cargo_button(), tv_cruise_toggle();
-extern WORD crew_draw_vitality_value(), tv_is_busy(), tv_idle_callback();
+extern WORD crew_draw_vitality_value(), tv_idle_callback();
+extern BYTE tv_is_busy();
 /* planet_sys.c */
 extern BYTE crew_fill_vacant_posts();
 /* save_state.c */

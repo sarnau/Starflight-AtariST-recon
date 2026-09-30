@@ -108,7 +108,7 @@ WORD flags, row, col;
  *                              by the flags QUAD_RIGHT / QUAD_LOWER.  Returns 0 if interrupted, -1 when done.
  */
 
-WORD land_draw_patch(src, div, flags, row, col)
+BYTE land_draw_patch(src, div, flags, row, col)
 UBYTE *src;
 UWORD div;
 WORD flags, row, col;
@@ -123,7 +123,7 @@ WORD flags, row, col;
 	if (flags & QUAD_RIGHT) {
 		if (flags & QUAD_LOWER) {
 			for (i = 0; i < PATCH; i++) {
-				if ((BYTE) check_abort(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < PATCH; j++) {
@@ -137,7 +137,7 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < PATCH; i++) {
-				if ((BYTE) check_abort(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < PATCH; j++) {
@@ -153,7 +153,7 @@ WORD flags, row, col;
 	} else {
 		if (flags & QUAD_LOWER) {
 			for (i = 0; i < PATCH; i++) {
-				if ((BYTE) check_abort(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < PATCH; j++) {
@@ -167,7 +167,7 @@ WORD flags, row, col;
 			}
 		} else {
 			for (i = 0; i < PATCH; i++) {
-				if ((BYTE) check_abort(2))
+				if (check_abort(2))
 					return 0;
 				rb = land_tab9[i];
 				for (j = 0; j < PATCH; j++) {
@@ -210,7 +210,7 @@ UWORD sy, sx, div;
 	gfx_draw_ellipse_v(y, x, land_row9[8] * sy / div, land_tab9[0][8] * sx / div, land_space_color());
 }
 
-WORD land_globe(lat, lon, zoom)
+BYTE land_globe(lat, lon, zoom)
 WORD lat, lon, zoom;
 {
 	UBYTE *base;
@@ -223,7 +223,7 @@ WORD lat, lon, zoom;
 	lat -= 11;
 	land_clip(-1);
 	for (k = 0; k < 4; k++) {
-		if ((BYTE) check_abort(2) || !(BYTE) land_draw_patch(base, zoom, k, lat, lon)) {
+		if (check_abort(2) || !land_draw_patch(base, zoom, k, lat, lon)) {
 			land_clip(0);
 			return 0;
 		}
@@ -235,19 +235,19 @@ WORD lat, lon, zoom;
 		h -= x;
 		land_rim(y, x, k, h, zoom);
 		land_rim(y, x + 1, k, h, zoom);
-		if ((BYTE) check_abort()) {
+		if (check_abort()) {
 			land_clip(0);
 			return 0;
 		}
 		land_rim(y, x + 2, k, h, zoom);
 		land_rim(y + 1, x, k, h, zoom);
-		if ((BYTE) check_abort()) {
+		if (check_abort()) {
 			land_clip(0);
 			return 0;
 		}
 		land_rim(y, x - 1, k, h, zoom);
 		land_rim(y, x - 2, k, h, zoom);
-		if ((BYTE) check_abort()) {
+		if (check_abort()) {
 			land_clip(0);
 			return 0;
 		}
@@ -783,7 +783,7 @@ WORD y, x;
 	stop = n - 2;
 	for (i = 0; i < n; i++) {
 		Tmouse(TG_ALWAYS, AL_BUSY);
-		if ((BYTE) land_globe(py / ACRE_H, px / ACRE_W, sz / 16))
+		if (land_globe(py / ACRE_H, px / ACRE_W, sz / 16))
 			scrflip();
 		else {
 			setshow(-1);
@@ -803,7 +803,7 @@ WORD y, x;
 	viewx = x / ACRE_W;
 	zoomstep = 15;
 	zoomsize = zoomdiv[zoomstep];
-	if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, zoomsize))
+	if (land_globe(y / ACRE_H, x / ACRE_W, zoomsize))
 		scrflip();
 	setshow(-1);
 }
@@ -831,7 +831,7 @@ WORD y, x;
 	zoomout_steps(y, &dy, &dz, &n);
 	sz = 16;
 	for (i = 0; i < n; i++) {
-		if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, sz / 16))
+		if (land_globe(y / ACRE_H, x / ACRE_W, sz / 16))
 			scrflip();
 		else {
 			setshow(-1);
@@ -858,7 +858,7 @@ WORD y, x;
 	else
 		mainview_fill(CLR_BLACK);
 	land_starfield(land_starfield_seed);
-	if ((BYTE) land_globe(y / ACRE_H, x / ACRE_W, zoomsize))
+	if (land_globe(y / ACRE_H, x / ACRE_W, zoomsize))
 		scrflip();
 	viewx = x / ACRE_W;
 	setshow(-1);
@@ -871,7 +871,7 @@ BYTE show;
 		scrcopy();
 		setshow(0);
 	}
-	if (!(BYTE) land_globe(viewy, viewx, zoomsize)) {
+	if (!land_globe(viewy, viewx, zoomsize)) {
 		if (show)
 			setshow(-1);
 		return;

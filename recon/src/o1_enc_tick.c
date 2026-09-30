@@ -28,7 +28,7 @@ LONG t_shots = 0;
 /* D:526C 4 bytes - enc_tick timer: shield regeneration */
 LONG t_regen = 0;
 
-WORD enc_tick()
+BYTE enc_tick()
 {
 	if (end_code) {
 		over_set(end_code);

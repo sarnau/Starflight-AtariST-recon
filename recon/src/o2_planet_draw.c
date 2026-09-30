@@ -51,13 +51,13 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 		x0 += SURF_W;
 	else if (x0 >= SURF_W)
 		x0 -= SURF_W;
-	if (!(BYTE) creature_box_from_xy(y0, x0, &box))
+	if (!creature_box_from_xy(y0, x0, &box))
 		return;
 	x0 = x0 % BOX_W;
 	y0 = y0 % BOX_H;
 	mainview_clip();
 	ship_get_map_pos(&ty, &tx);
-	if (!(BYTE) creature_box_from_xy(ty, tx, &tvbox)) {
+	if (!creature_box_from_xy(ty, tx, &tvbox)) {
 		Tnoclip();
 		return;
 	}

@@ -167,7 +167,7 @@ BYTE on;
 	ship_cloak = on;
 }
 
-WORD ship_get_cloak()
+BYTE ship_get_cloak()
 {
 	return ship_cloak;
 }

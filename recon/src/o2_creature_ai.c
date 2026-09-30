@@ -22,7 +22,7 @@ VOID tv_resolve_shot_at_target()
 	WORD box;
 
 	tv_get_pos(&tvr, &tvc);
-	if ((BYTE) creature_box_from_xy(shotr, shotc, &box)) {
+	if (creature_box_from_xy(shotr, shotc, &box)) {
 		creature_box_to_xy(box, &ro, &co);
 		for (p = creature_box_first(box); creature_box_more(p); p = creature_record_next(p)) {
 			if (p->ao_type == OBJ_CREATURE) {
@@ -37,7 +37,7 @@ VOID tv_resolve_shot_at_target()
 	}
 }
 
-WORD creature_ai_tick_neighbourhood()
+BYTE creature_ai_tick_neighbourhood()
 {
 	register struct boxobj *p;
 	WORD co;

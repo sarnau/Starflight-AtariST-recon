@@ -491,7 +491,7 @@ BYTE v;
 	abortflag = v;
 }
 
-WORD check_abort(n)
+BYTE check_abort(n)
 WORD n;
 {
 	savrect();
@@ -499,7 +499,7 @@ WORD n;
 	dlghit();
 	resrect();
 	if (abortflag) {
-		if (kbchk() || (n == 3 && (BYTE) tv_is_busy()))
+		if (kbchk() || (n == 3 && tv_is_busy()))
 			return -1;
 		return 0;
 	}
@@ -686,7 +686,7 @@ WORD n;
 	game_state_set_word(GS_GAMETIME, gs.game_time + n);
 }
 
-WORD clock_tick(m)
+BYTE clock_tick(m)
 WORD m;
 {
 	if (timer_poll(0)) {
@@ -702,7 +702,7 @@ WORD m;
 	return -1;
 }
 
-WORD hour_changed()
+BYTE hour_changed()
 {
 	if (gs.clock_hour > lasthour || gs.game_time > lastdate) {
 		lasthour = gs.clock_hour;

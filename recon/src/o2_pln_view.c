@@ -35,12 +35,12 @@ VOID planet_calc_neighbour_boxes()
 		c0 += SURF_W;
 	else if (c1 >= SURF_W)
 		c1 -= SURF_W;
-	if ((BYTE) creature_box_from_xy(r0, c0, &nbbox0)) {
-		if ((BYTE) creature_box_from_xy(r0, c1, &nbbox1))
+	if (creature_box_from_xy(r0, c0, &nbbox0)) {
+		if (creature_box_from_xy(r0, c1, &nbbox1))
 			nbleft1 = 1;
-		if ((BYTE) creature_box_from_xy(r1, c0, &nbbox2))
+		if (creature_box_from_xy(r1, c0, &nbbox2))
 			nbleft2 = 1;
-		if ((BYTE) creature_box_from_xy(r1, c1, &nbbox3))
+		if (creature_box_from_xy(r1, c1, &nbbox3))
 			nbleft3 = 1;
 		cur_box = nbbox0;
 	}
@@ -71,19 +71,19 @@ VOID tv_flash_item_markers()
 	todo_br = -1;
 	todo_bl = -1;
 	todo_tr = -1;
-	if ((BYTE) creature_box_from_xy(r0, c0, &box_tl)) {
-		if ((BYTE) creature_box_from_xy(r0, c1, &box_tr))
+	if (creature_box_from_xy(r0, c0, &box_tl)) {
+		if (creature_box_from_xy(r0, c1, &box_tr))
 			todo_tr = 1;
-		if ((BYTE) creature_box_from_xy(r1, c0, &box_bl))
+		if (creature_box_from_xy(r1, c0, &box_bl))
 			todo_bl = 1;
-		if ((BYTE) creature_box_from_xy(r1, c1, &box_br))
+		if (creature_box_from_xy(r1, c1, &box_br))
 			todo_br = 1;
 	} else
 		return;
 	scrcopy();
 	setshow(0);
-	icon_item = (BYTE) tv_next_marker_icon(-1);
-	icon_endurium = (BYTE) tv_next_marker_icon(0);
+	icon_item = tv_next_marker_icon(-1);
+	icon_endurium = tv_next_marker_icon(0);
 	tv_toggle_marker_color();
 	phase = tv_get_view_mode();
 	cur = box_tl;
@@ -94,7 +94,7 @@ VOID tv_flash_item_markers()
 				cnt++;
 				if (cnt > 40) {
 					cnt = 0;
-					if ((BYTE) check_abort(3)) {
+					if (check_abort(3)) {
 						scrflip();
 						setshow(-1);
 						return;

@@ -24,7 +24,7 @@ extern VOID tv_update_embark_button(), tv_out_of_fuel(), tv_cruise_suspend(), tv
 extern BYTE tv_draw_energy_gauge(), tv_is_targeting_mode();
 /* o2_tv_beam.c */
 extern VOID gfx_draw_object_icon(), tv_fire_weapon_beam();
-extern WORD tv_next_marker_icon();
+extern BYTE tv_next_marker_icon();
 /* o2_tv_cells.c */
 extern WORD minerals_pickup_at_cell();
 extern VOID tv_cursor_get_cell(), tv_cursor_reset(), tv_look_scan_at_cell(), tv_pickup_objects_at_cell(), tv_cursor_track(),

@@ -55,5 +55,5 @@ WORD kbget()
 
 BYTE joychk()
 {
-	return ((BYTE) stubc());
+	return (stubc());
 }

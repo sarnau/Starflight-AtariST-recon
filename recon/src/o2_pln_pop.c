@@ -334,7 +334,7 @@ WORD by, bx;
 			bx += SURF_W;
 		else if (bx >= SURF_W)
 			bx -= SURF_W;
-		if ((BYTE) creature_box_from_xy(by, bx, &box)) {
+		if (creature_box_from_xy(by, bx, &box)) {
 			if (!creature_box_is_marked(box)) {
 				creature_box_mark(box);
 				planet_fill_box(box);

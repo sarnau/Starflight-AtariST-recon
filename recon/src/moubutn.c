@@ -12,7 +12,7 @@
 #include "sf.h"
 #include "gfx.h"
 
-WORD moubutn()
+BYTE moubutn()
 {
 	if (!gmlup)
 		return (1);

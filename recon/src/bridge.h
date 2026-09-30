@@ -10,7 +10,7 @@
 #include "gs.h"			/* the saved-game block and the globals inside it */
 
 /* ---------------------------------------------------------------- toolkit */
-extern WORD moubutn();
+extern BYTE moubutn();
 
 /* ---------------------------------------------------------------- resident game code of other modules */
 extern BYTE bridge_get_from_surface(), bridge_get_menu_id(), enc_get_alien_present(), artifact_get_egg_prompt();
@@ -20,7 +20,7 @@ extern VOID bridge_hide_pad(), bridge_show_pad();
 extern WORD planet_get_gravity_raw();			/* C:76DE planet_get_gravity_raw: no arguments, word +2 of the current planet */
 extern WORD artifact_table_find();
 extern BYTE over_get(), underway(), curidle();
-extern WORD clock_tick();
+extern BYTE clock_tick();
 extern VOID galcoords();
 extern VOID arena_init(), tw_setup();
 extern VOID artifact_set_egg_prompt(), ship_set_map_pos(), tv_set_pos(), sys_star_flare_kills_ship();
@@ -37,12 +37,12 @@ extern BYTE bridge_shields_up(), bridge_weapons_armed(), bridge_tick_always(), b
 
 /* ---------------------------------------------------------------- overlay 1 entries */
 extern BYTE scan_get_reading_valid(), game_black_egg_sequence(), ship_any_component_damaged();
-extern WORD ship_get_cloak();
-extern WORD enc_tick();
+extern BYTE ship_get_cloak();
+extern BYTE enc_tick();
 extern WORD enc_get_saved_mode();
-extern WORD comm_bridge_link_active();
+extern BYTE comm_bridge_link_active();
 extern BYTE comm_starport_reachable(), comm_can_leave(), enc_check_fixed();
-extern WORD landsurf();
+extern BYTE landsurf();
 extern WORD ship_get_fuel_burn(), comm_poll(), sysmove();
 extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization();
 extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(), ship_set_cloak(), combat_player_fire(), enc_move_player();

@@ -32,7 +32,7 @@ WORD y, x, kind, qty;
 	WORD cx;
 	WORD cy;
 
-	if (!(BYTE) creature_box_from_xy(y, x, &box))
+	if (!creature_box_from_xy(y, x, &box))
 		return 0;
 	cx = x % BOX_W;
 	cy = y % BOX_H;
@@ -54,7 +54,7 @@ WORD y, x, type, kind, qty;
 	WORD cx;
 	WORD cy;
 
-	if (!(BYTE) creature_box_from_xy(y, x, &box))
+	if (!creature_box_from_xy(y, x, &box))
 		return 0;
 	cx = x % BOX_W;
 	cy = y % BOX_H;

@@ -447,7 +447,7 @@ VOID tv_cruise_clear_direction()
 	cruisedir = TV_NODIR;
 }
 
-WORD tv_is_busy()
+BYTE tv_is_busy()
 {
 	if (cruiseon || tv_is_targeting_mode() || tvmode == TVM_WALK)
 		return -1;
@@ -813,7 +813,7 @@ VOID tv_walk_step_to_ship()
 
 VOID tv_creature_tick()
 {
-	if ((BYTE) creature_ai_tick_neighbourhood())
+	if (creature_ai_tick_neighbourhood())
 		planet_calc_neighbour_boxes();
 }
 
@@ -834,7 +834,7 @@ WORD tv_idle_callback()
 	tw_reset_line_count();
 	do {
 		setshow(-1);
-		if (!(BYTE) clock_tick(-1)) {
+		if (!clock_tick(-1)) {
 			sys_star_flare_kills_ship();
 			tvexit = GM_OPTIONS;
 			return 0;
@@ -847,7 +847,7 @@ WORD tv_idle_callback()
 		}
 		if (!cruiseon && !tv_is_targeting_mode() && tv_tick_delay_elapsed(180))
 			tv_flash_item_markers();
-		if ((BYTE) hour_changed())
+		if (hour_changed())
 			weather_tick();
 		if (tvmode == TVM_WALK) {
 			if (!tv_at_ship())
@@ -871,7 +871,7 @@ WORD tv_idle_callback()
 					tvatship = 0;
 				}
 			}
-		} else if (tvrepeat && (BYTE) moubutn() && !mouclik(&y, &x)) {
+		} else if (tvrepeat && moubutn() && !mouclik(&y, &x)) {
 			y = dlghit();
 			if (y >= TVI_PAD_NE && y <= TVI_PAD_N)
 				tvdir = y;

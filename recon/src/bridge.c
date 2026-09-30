@@ -273,7 +273,7 @@ VOID bridge_station_comm()
 	bridge_set_station_title("Communications", bridge_crew_name(POST_COMM));
 	comm_kind = MENU_CREW;
 	comm_arg = POST_COMM;
-	if ((BYTE) comm_bridge_link_active())
+	if (comm_bridge_link_active())
 		bridge_set_menu(MENU_TALK);
 	else
 		bridge_set_menu(MENU_COMM);
@@ -778,7 +778,7 @@ VOID bridge_cmd_disarm_weapon()
 {
 	gs.weapons_armed = 0;
 	tw_printf("Weapons disarmed.\n");
-	if ((BYTE) ship_get_cloak()) {
+	if (ship_get_cloak()) {
 		tw_printf("Cloaking device now inactive.\n");
 		ship_set_cloak(0);
 	}
@@ -861,7 +861,7 @@ VOID bridge_cmd_descend()
 		lon = gs.site_lon;
 		loadblock(planet_get_map_seed(), lat, lon, 0);
 		if (confirm("Open Viewport?")) {
-			if ((BYTE) landsurf(0))
+			if (landsurf(0))
 				gs.sub = BM_LANDED;
 			else {
 				DLItem(BRI_OPTIONS, DC_DISABLED);
@@ -872,7 +872,7 @@ VOID bridge_cmd_descend()
 				land_leave_surface_data();
 			}
 		} else {
-			if ((BYTE) landsurf(-1)) {
+			if (landsurf(-1)) {
 				gs.sub = BM_LANDED;
 				Tmouse(TG_ALWAYS, AL_BUSY);
 			} else {
@@ -1397,7 +1397,7 @@ VOID bridge_load_alien_race()
 
 VOID bridge_start_comm()
 {
-	if ((BYTE) comm_bridge_link_active()) {
+	if (comm_bridge_link_active()) {
 		gs.sub = BM_COMM;
 		bridge_load_alien_race();
 		bridge_hide_pad();
@@ -1456,7 +1456,7 @@ BYTE flag;
 VOID bridge_leave_encounter()
 {
 	tw_printf("Leaving Encounter...\n");
-	if ((BYTE) ship_get_cloak()) {
+	if (ship_get_cloak()) {
 		tw_printf("Cloaking device now inactive.\n");
 		ship_set_cloak(0);
 	}
@@ -1556,7 +1556,7 @@ WORD mode;
 		alien = ship_any_component_damaged();
 		if (enc_any_alien_alive())
 			comm_pending = comm_poll(comm_kind, &comm_arg);
-		if ((BYTE) enc_tick() && !leave_enc)
+		if (enc_tick() && !leave_enc)
 			bridge_start_comm();
 		else {
 			enc_end();
@@ -2055,14 +2055,14 @@ WORD bridge_idle_cb()
 		else if (log_active)
 			padkey(-1, 0, 0);
 		else {
-			if (underway() && !(BYTE) clock_tick(mode)) {
+			if (underway() && !clock_tick(mode)) {
 				sys_star_flare_kills_ship();
 				DLItem(BRI_OPTIONS, DM_RUN);
 			}
 			timer_poll(-1);
 			if (cruise_on && cruise_dir != -1)
 				bridge_move_step(cruise_dir);
-			if (pad_repeat && (BYTE) moubutn() && !mouclik(&x, &y)) {
+			if (pad_repeat && moubutn() && !mouclik(&x, &y)) {
 				x = dlghit();
 				if (x >= BRI_PAD_FIRST && x <= BRI_PAD_LAST)
 					pad_item = x;

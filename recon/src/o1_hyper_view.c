@@ -133,7 +133,7 @@ VOID hyper_step_check(all, unused, flip)
 BYTE all, unused, flip;
 {
 	hyper_local_view(all, flip);
-	if ((BYTE) hour_changed()) {
+	if (hour_changed()) {
 		if (enc_move_and_detect(hy_cy, hy_cx, hy_sy * 10 / 35, hy_sx * 10 / 35, ENC_MOVE_HYPER, cargo_hold_amount(OBJ_ARTIFACT, ART_DODECAHEDRON))) {
 			tw_printf("Scanners Indicate Unidentified Object!\n");
 			enc_begin();
@@ -465,7 +465,7 @@ WORD gate;
 	return n * 3;
 }
 
-WORD hyper_in_nebula()
+BYTE hyper_in_nebula()
 {
 	WORD n, k, i, rad;
 	LONG dy, dx;
@@ -602,7 +602,7 @@ WORD dir;
 			hidecoords(0);
 		break;
 	}
-	gs.in_nebula = (BYTE) hyper_in_nebula();
+	gs.in_nebula = hyper_in_nebula();
 	if (gs.in_nebula != hy_prev_neb) {
 		hy_prev_neb = gs.in_nebula;
 		if (hy_prev_neb) {

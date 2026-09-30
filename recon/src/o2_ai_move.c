@@ -77,7 +77,7 @@ WORD y, x;
 	WORD box;
 	BYTE unused[12];
 
-	if (!(BYTE) creature_box_from_xy(y, x, &box))
+	if (!creature_box_from_xy(y, x, &box))
 		return;
 	if (box != cur_box)
 		return;

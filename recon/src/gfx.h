@@ -77,7 +77,7 @@ extern LONG Random();
 extern VOID ldfont();
 /* main.c */
 extern VOID tickbeep(), screen_title(), palette_reset(), abort_enable();
-extern WORD check_abort();
+extern BYTE check_abort();
 /* mouse.c */
 extern BYTE mouclik(), mouflag();
 extern VOID moupos(), moudraw(), mouhide(), mourest(), mourimg(), moudef(), mousave(), mouinit(), mouexit();
@@ -100,7 +100,7 @@ extern VOID scrquit();
 extern VOID scrinit();
 /* scrsave.c */
 extern VOID savrect(), resrect();
-extern WORD stubc();
+extern BYTE stubc();
 /* tblit.c */
 extern BYTE Tblit();
 /* tdraw.c */

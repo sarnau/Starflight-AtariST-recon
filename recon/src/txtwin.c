@@ -175,7 +175,7 @@ BYTE *s;
 
 VOID tw_redraw_all();
 VOID tw_print_chars();
-WORD tw_wrap_scan();
+BYTE tw_wrap_scan();
 
 VOID tw_init(y0, x0, rows, cols, colour, buffered)
 WORD y0, x0, rows, cols, colour;
@@ -318,7 +318,7 @@ BYTE *s;
 	setshow(-1);
 	while (n > 0) {
 		tw_check_more();
-		brk = (BYTE) tw_wrap_scan(s, &len);
+		brk = tw_wrap_scan(s, &len);
 		tw_print_chars(s, len);
 		if (brk) {
 			tw_newline(-1);
@@ -342,7 +342,7 @@ BYTE *s;
 	n = strlen(s);
 	while (n > 0) {
 		tw_check_more();
-		brk = (BYTE) tw_wrap_scan(s, &len);
+		brk = tw_wrap_scan(s, &len);
 		tw_print_chars(s, len);
 		if (brk) {
 			tw_newline(0);
@@ -589,7 +589,7 @@ BYTE onshown;
 		setshow(shown);
 }
 
-WORD tw_wrap_scan(s, plen)
+BYTE tw_wrap_scan(s, plen)
 BYTE *s;
 WORD *plen;
 {

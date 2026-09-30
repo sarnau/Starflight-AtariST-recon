@@ -1656,6 +1656,16 @@ named a variable only by its address (from build/ghidra/syms.tsv) carry its name
 ("table laser_dmg_tab, D:5242", "player_str (D:9FAA)"). Addresses that end a range or are a list stay as they were.
 Comments only: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**BYTE functions for the byte-tested results (done).** Twenty functions declared `WORD` whose callers all cast the
+result to `(BYTE)` (the original tests the low byte) are `BYTE` functions, without the casts: `check_abort`,
+`creature_box_from_xy`, `land_globe`, `land_draw_patch`, `landsurf`, `hour_changed`, `clock_tick`, `moubutn`,
+`tw_wrap_scan`, `comm_bridge_link_active`, `comm_load_alien`, `comm_init_player`, `ship_get_cloak`, `hyper_in_nebula`,
+`tv_next_marker_icon`, `tv_is_busy`, `stubc`, `creature_obj_collectable`, `creature_ai_tick_neighbourhood`, `enc_tick`.
+Each was tried alone with `asmcheck.py` on its users; the functions with a caller that reads the whole word (`rand2`,
+`min`, `toupper`, `mouschk`, `crew_race_stat`, `pick_part_count`, `enc_ship_count`, `enc_get_saved_mode`) keep `WORD`
+and their casts. Checks: `asmcheck.py` 203 identical, 1 public-order; the relink IDENTICAL; `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

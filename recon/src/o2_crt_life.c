@@ -46,7 +46,7 @@ struct boxobj *o;
 	return (o->ao_mode == MOVE_WALK);
 }
 
-WORD creature_obj_collectable(o)
+BYTE creature_obj_collectable(o)
 struct boxobj *o;
 {
 	if (creature_obj_stamina_zero(o) || !creature_obj_mood_high(o))

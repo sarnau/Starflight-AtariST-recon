@@ -36,7 +36,7 @@ WORD y, x;
 	WORD box;
 	WORD t;
 
-	if (!(BYTE) creature_box_from_xy(y, x, &box))
+	if (!creature_box_from_xy(y, x, &box))
 		return;
 	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
@@ -57,7 +57,7 @@ WORD y, x;
 					q->cc_lat = ((box & 0x400) >> 3) | y;
 					q->cc_value = creature_specimen_mass(p, (BYTE) p->ao_kind, 0, 0);
 					q->cc_volume = p->ao_amount;
-					q->cc_collect = (BYTE) creature_obj_collectable(p);
+					q->cc_collect = creature_obj_collectable(p);
 					q->cc_species = creature_species_kind_index(p->ao_kind);
 				}
 			} else {
@@ -86,7 +86,7 @@ WORD y, x;
 	WORD kind;
 
 	kind = 0;
-	if (!(BYTE) creature_box_from_xy(y, x, &box))
+	if (!creature_box_from_xy(y, x, &box))
 		return 0;
 	cargo_select(INV_GROUND);
 	cargo_set_no_merge(-1);
@@ -125,7 +125,7 @@ WORD y, x;
 	WORD box;
 
 	planet_pixel_to_map_cell(&y, &x);
-	if (!(BYTE) creature_box_from_xy(y, x, &box)) {
+	if (!creature_box_from_xy(y, x, &box)) {
 		tv_look_describe(0, NULL, box);
 		return;
 	}

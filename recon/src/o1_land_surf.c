@@ -20,7 +20,7 @@
 #include "bridge.h"
 #include "tiles.h"
 
-WORD landsurf(manual)
+BYTE landsurf(manual)
 BYTE manual;
 {
 	WORD y, x;

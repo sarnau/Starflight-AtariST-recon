@@ -226,46 +226,50 @@ as `latlong` does. Terrain 125 or less is water, and 185 or more is high ground.
 | 215 x 86 | 3 | message: iridium invoice, Mardan 2 | 11N x 104W | 149 (midland) |
 | 215 x 86 | 3 | message: log of the flares | 11N x 104W | 149 (midland) |
 | 215 x 86 | 3 | message: Academy cornerstone | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, royal celebration | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, cancer cure | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, tax hike | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: magazine, brain transplant | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: church sign | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: history textbook | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, lunar homes | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, android rights | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, last animal | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object: newspaper, space missionaries | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, royal celebration | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: newspaper, cancer cure | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: newspaper, tax hike | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: magazine, brain transplant | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: church sign | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: history textbook | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: newspaper, lunar homes | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: newspaper, android rights | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: newspaper, last animal | beside a recent ruin, 255/256 per area | – |
+| 215 x 86 | 3 | special object: newspaper, space missionaries | beside a recent ruin, 255/256 per area | – |
 | 215 x 86 | 4 | message: navigational research station sign | 89N x 0 | 185 (high) |
 | 217 x 88 | 2 | message: letter to Mars station | 55N x 16W | 243 (high) |
 | 217 x 88 | 2 | message: Earth Base One quarantine | 55N x 16W | 243 (high) |
 | 217 x 88 | 2 | message: mining stations need supplies | 55N x 16W | 243 (high) |
 | 217 x 88 | 4 | message: mining station 82 sign | 0 x 0 | 211 (high) |
-| 217 x 88 | 4 | special object: mining station 17 sign | 0 x 0 | 211 (high) |
-| 217 x 88 | 4 | special object: mining station 244 sign | 0 x 0 | 211 (high) |
+| 217 x 88 | 4 | special object: mining station 17 sign | beside a recent ruin, 51/256 per area | – |
+| 217 x 88 | 4 | special object: mining station 244 sign | beside a recent ruin, 51/256 per area | – |
 | 234 x 20 | 4 | message: indecipherable Phlegmak writing | 34S x 99E | 227 (high) |
 | 180 x 124 | 3 | message: coordinates of two bases | 59N x 23E | 233 (high) |
 | 180 x 124 | 3 | message: Harrison relocated | 53N x 13E | 222 (high) |
-| 180 x 124 | 3 | special object: orders from Harrison | 53N x 13E | 222 (high) |
-| 180 x 124 | 3 | special object: Harrison's latest raid | 53N x 13E | 222 (high) |
-| 180 x 124 | 3 | special object: newspaper, Harrison's hideout | 53N x 13E | 222 (high) |
+| 180 x 124 | 3 | special object: orders from Harrison | beside a recent ruin, 179/256 per area | – |
+| 180 x 124 | 3 | special object: Harrison's latest raid | beside a recent ruin, 179/256 per area | – |
+| 180 x 124 | 3 | special object: newspaper, Harrison's hideout | beside a recent ruin, 179/256 per area | – |
 | 180 x 120 | 4 | message: Elowan report, Dead Zone | 34N x 28E | 221 (high) |
 | 129 x 33 | 2 | message: Tesseract and Red Cylinder | 60S x 45E | 185 (high) |
-| 81 x 98 | 1 | special object: Harrison's structures | 60S x 45E | 175 (midland) |
-| 68 x 66 | 1 | special object: coordinates 12N x 32E | 60S x 45E | 49 (water) |
-| 68 x 66 | 1 | special object: Pythagoras Constellation 216,87 | 60S x 45E | 49 (water) |
-| 125 x 100 | 5 | special object: Black Egg at 238,189 | 60S x 45E | 182 (midland) |
+| 81 x 98 | 1 | special object: Harrison's structures | beside a recent ruin, 153/256 per area | – |
+| 68 x 66 | 1 | special object: coordinates 12N x 32E | beside a recent ruin, 179/256 per area | – |
+| 68 x 66 | 1 | special object: Pythagoras Constellation 216,87 | beside a recent ruin, 179/256 per area | – |
+| 125 x 100 | 5 | special object: Black Egg at 238,189 | beside a recent ruin, 102/256 per area | – |
 | 123 x 101 | 2 | message: furry creature infestation | 17N x 162E | 202 (high) |
 | 118 x 146 | 5 | message: Cloaking Device stolen | 15S x 20W | 211 (high) |
 | 143 x 115 | 5 | message: Velox-Gazurtoid fighting | 27N x 5E | 205 (high) |
 | 175 x 94 | 3 | message: Noah 9 captain's log | 22N x 97W | 229 (high) |
-| 164 x 85 | 8 | special object: Gaal research station sign | 22N x 97W | 181 (midland) |
+| 164 x 85 | 8 | special object: Gaal research station sign | beside a recent ruin, 45/256 per area | – |
 | 165 x 84 | 8 | message: Project Teleport report | 74S x 66E | 209 (high) |
 | 192 x 152 | 5 | message: McConnell's teleport log | 46N x 45E | 193 (high) |
 
 Every story artifact and message lies on land. This includes the Crystal Cone: it lies at 29S x 55W on high ground
 (terrain 199), exactly where the cluebook places it. A later PC version had to move the Cone out of the water
-([bugs.md](bugs.md)), but on the ST it was never underwater. The only records on water are two special objects of the Gazurtoid
-nebula planet (68 x 66). Like most special objects they carry the position 60S x 45E. The game never places special
-objects from the table: they appear only in chance ruins ([planets-and-surface.md](planets-and-surface.md) §8.3), so
-their table positions do not matter.
+([bugs.md](bugs.md)), but on the ST it was never underwater.
+
+A special object has no place of its own. `planet_load_table_objects` skips its record; it appears only beside a chance
+recent ruin, rolled against the planet's `pl_specchance` (the table gives the chance out of 256) each time an area is
+populated, in table order and with a 50 % chance per ruin ([planets-and-surface.md](planets-and-surface.md) §8.3). The
+positions in these records are leftovers: each copies the record before it. The four on 81 x 98, 68 x 66 and 125 x 100
+therefore read 60S x 45E, the place of message 28 on 129 x 33, and the two of the Gazurtoid nebula planet (68 x 66) fall
+on water there.

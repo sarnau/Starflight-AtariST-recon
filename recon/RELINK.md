@@ -1926,6 +1926,13 @@ from 1, and a zero has no letter. That moved 22 positions in the story table of 
 now named by what their MSGTEXT entry says instead of by number. A comment in bridge.c gave 60 ticks as 0.3 s; it is
 0.8 s. Comment and documentation only: the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+The story table of docs/planet-survey.md no longer gives special objects a position. `planet_load_table_objects`
+skips their records; `planet_place_ruins` puts them beside chance recent ruins, so the table now shows each planet's
+`pl_specchance` instead. Their stored positions only copy the record before each of them, which is why four of them
+read 60S × 45E (message 28's place on 129 × 33). The closeup log of planet_survey.py says the same; the closeup images
+are unchanged. planets-and-surface.md §8.3 now gives the Black Egg's arming distance as below 10. Documentation and
+tool only: no source changed.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

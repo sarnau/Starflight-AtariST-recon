@@ -385,7 +385,11 @@ def story_objects(s):
                 4: lambda k: 'special object: ' + MSGTEXT.get(k, 'entry %d' % (k - 1)),
                 5: lambda k: 'ancient ruin' if k % 2 == 0 else 'recent ruin'}.get(r[6], lambda k: 'type %d' % r[6])(r[7])
         cls = 'water' if e <= 125 else ('high' if e >= 185 else 'midland')
-        print('| %d x %d | %d | %s | %s | %d (%s) |' % (r[1], r[0], orbit, what, latlong(py, px), e, cls))
+        if r[6] == 4:       # planet_load_table_objects skips the record's place: planet_place_ruins puts it beside a recent ruin
+            print('| %d x %d | %d | %s | beside a recent ruin, %d/256 per area | – |'
+                  % (r[1], r[0], orbit, what, s.rd(s.cur() + 11, 1)[0]))   # pl_specchance
+        else:
+            print('| %d x %d | %d | %s | %s | %d (%s) |' % (r[1], r[0], orbit, what, latlong(py, px), e, cls))
 
 
 def cmd_closeup(s, out):
@@ -406,7 +410,10 @@ def cmd_closeup(s, out):
         print('\n## %s: TV at row %d, column %d; %d objects in the populated boxes' % (title, py, px, len(objs)))
         print(collections.Counter(OBJ.get(o[2], o[2]) for o in objs))
         for o in arts:
-            print('story object', OBJ.get(o[2], o[2]), 'kind', o[3], 'at', o[0], o[1], 'terrain', terrain(s, o[0], o[1]))
+            if o[2] == 4:   # the record's place is unused: the game puts a special object beside a recent ruin
+                print('story object special kind', o[3], 'beside a recent ruin')
+            else:
+                print('story object', OBJ.get(o[2], o[2]), 'kind', o[3], 'at', o[0], o[1], 'terrain', terrain(s, o[0], o[1]))
         # the picture: 36 rows x 24 columns around the TV, one terrain unit per 16 x 8 cell as in the near view
         H, W, CW, CH = 30, 18, 16, 8
         y0, x0 = py - H // 2, px - W // 2

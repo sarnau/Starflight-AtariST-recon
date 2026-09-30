@@ -486,7 +486,7 @@ by the story:
 
 Picking up a story artifact or message removes its record. Because of an original bug, the record removed is the first
 one of that type on the planet, whatever its kind ([bugs.md](bugs.md)). Dropping the Black Egg from the TV asks
-"Arm the Black Egg?". It arms only within a Manhattan distance of 10 of the nexus (275, 720) (`artifact_black_egg_arm`,
+"Arm the Black Egg?". It arms only at a Manhattan distance below 10 from the nexus (275, 720) (`artifact_black_egg_arm`,
 [cargo_screen.c](../recon/src/cargo_screen.c)). What each artifact does is covered in [space-flight.md](space-flight.md).
 
 ### 8.4 Artifact volumes and values (`arttab`, [names.c](../recon/src/names.c))

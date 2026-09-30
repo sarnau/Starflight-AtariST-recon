@@ -54,7 +54,7 @@ BYTE hide;
 		scrfull();
 }
 
-#define PATCH		8		/* the landing view's patch: 8 x 8 cells (land_patch, land_draw_patch) */
+#define PATCH		(PATCH_CORNERS - 1)	/* the landing view's patch: 8 x 8 cells (land_patch, land_draw_patch) */
 #define NET_N		11		/* the topography net: 11 x 11 points (altrange, land_grid) */
 #define NET_CELLS	(NET_N - 1)	/* and the cells between them (land_mesh) */
 
@@ -118,19 +118,19 @@ WORD flags, row, col;
 	register UBYTE *ra, *rb, *rc;
 
 	land_patch(src, buf, flags, row, col);
-	ra = land_row9;
+	ra = land_patch_y;
 	rc = buf;
 	if (flags & QUAD_RIGHT) {
 		if (flags & QUAD_LOWER) {
 			for (i = 0; i < PATCH; i++) {
 				if (check_abort(2))
 					return 0;
-				rb = land_tab9[i];
+				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(ra[0] / div + AT(36), rb[0] / div + AT(40),
 					    ra[0] / div + AT(36), rb[1] / div + AT(40),
-					    ra[1] / div + AT(36), rb[10] / div + AT(40),
-					    ra[1] / div + AT(36), rb[9] / div + AT(40), *rc++);
+					    ra[1] / div + AT(36), rb[PATCH_CORNERS + 1] / div + AT(40),
+					    ra[1] / div + AT(36), rb[PATCH_CORNERS] / div + AT(40), *rc++);
 					rb++;
 				}
 				ra++;
@@ -139,11 +139,11 @@ WORD flags, row, col;
 			for (i = 0; i < PATCH; i++) {
 				if (check_abort(2))
 					return 0;
-				rb = land_tab9[i];
+				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(AT(36) - ra[0] / div, rb[0] / div + AT(40),
-					    AT(36) - ra[1] / div, rb[9] / div + AT(40),
-					    AT(36) - ra[1] / div, rb[10] / div + AT(40),
+					    AT(36) - ra[1] / div, rb[PATCH_CORNERS] / div + AT(40),
+					    AT(36) - ra[1] / div, rb[PATCH_CORNERS + 1] / div + AT(40),
 					    AT(36) - ra[0] / div, rb[1] / div + AT(40), *rc++);
 					rb++;
 				}
@@ -155,11 +155,11 @@ WORD flags, row, col;
 			for (i = 0; i < PATCH; i++) {
 				if (check_abort(2))
 					return 0;
-				rb = land_tab9[i];
+				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(ra[0] / div + AT(36), AT(40) - rb[0] / div,
-					    ra[1] / div + AT(36), AT(40) - rb[9] / div,
-					    ra[1] / div + AT(36), AT(40) - rb[10] / div,
+					    ra[1] / div + AT(36), AT(40) - rb[PATCH_CORNERS] / div,
+					    ra[1] / div + AT(36), AT(40) - rb[PATCH_CORNERS + 1] / div,
 					    ra[0] / div + AT(36), AT(40) - rb[1] / div, *rc++);
 					rb++;
 				}
@@ -169,12 +169,12 @@ WORD flags, row, col;
 			for (i = 0; i < PATCH; i++) {
 				if (check_abort(2))
 					return 0;
-				rb = land_tab9[i];
+				rb = land_patch_x[i];
 				for (j = 0; j < PATCH; j++) {
 					gfx_fill_quad_v(AT(36) - ra[0] / div, AT(40) - rb[0] / div,
 					    AT(36) - ra[0] / div, AT(40) - rb[1] / div,
-					    AT(36) - ra[1] / div, AT(40) - rb[10] / div,
-					    AT(36) - ra[1] / div, AT(40) - rb[9] / div, *rc++);
+					    AT(36) - ra[1] / div, AT(40) - rb[PATCH_CORNERS + 1] / div,
+					    AT(36) - ra[1] / div, AT(40) - rb[PATCH_CORNERS] / div, *rc++);
 					rb++;
 				}
 				ra++;
@@ -207,7 +207,7 @@ VOID land_rim(y, x, sy, sx, div)
 WORD y, x;
 UWORD sy, sx, div;
 {
-	gfx_draw_ellipse_v(y, x, land_row9[8] * sy / div, land_tab9[0][8] * sx / div, land_space_color());
+	gfx_draw_ellipse_v(y, x, land_patch_y[PATCH] * sy / div, land_patch_x[0][PATCH] * sx / div, land_space_color());
 }
 
 BYTE land_globe(lat, lon, zoom)
@@ -740,11 +740,11 @@ WORD zoomgrav = -9;
 /* D:575A 2 bytes */
 BYTE land_view_spare[2] = { 0, 0 };
 
-/* D:575C 81 bytes - 9x9 projected corner table of a surface patch */
-UBYTE land_tab9[9][9] = { { 0, 25, 74, 119, 159, 193, 217, 233, 238 }, { 0, 24, 73, 118, 158, 192, 217, 232, 238 }, { 0, 22, 69, 112, 150, 183, 206, 221, 227 }, { 0, 19, 61, 100, 134, 164, 185, 198, 204 }, { 0, 15, 51, 84, 113, 138, 156, 167, 172 }, { 0, 11, 40, 67, 90, 110, 124, 133, 136 }, { 0, 7, 28, 46, 63, 76, 86, 92, 95 }, { 0, 4, 15, 27, 36, 44, 49, 53, 55 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0 } };
+/* D:575C 81 bytes - the projected x of each corner of a surface patch */
+UBYTE land_patch_x[PATCH_CORNERS][PATCH_CORNERS] = { { 0, 25, 74, 119, 159, 193, 217, 233, 238 }, { 0, 24, 73, 118, 158, 192, 217, 232, 238 }, { 0, 22, 69, 112, 150, 183, 206, 221, 227 }, { 0, 19, 61, 100, 134, 164, 185, 198, 204 }, { 0, 15, 51, 84, 113, 138, 156, 167, 172 }, { 0, 11, 40, 67, 90, 110, 124, 133, 136 }, { 0, 7, 28, 46, 63, 76, 86, 92, 95 }, { 0, 4, 15, 27, 36, 44, 49, 53, 55 }, { 0, 0, 0, 0, 0, 0, 0, 0, 0 } };
 
-/* D:57AD 9 bytes - 9 projected row positions of a patch */
-UBYTE land_row9[9] = { 0, 20, 58, 94, 125, 151, 171, 183, 187 };
+/* D:57AD 9 bytes - the projected y of each corner row of a patch */
+UBYTE land_patch_y[PATCH_CORNERS] = { 0, 20, 58, 94, 125, 151, 171, 183, 187 };
 
 /* D:57B6 36 bytes - globe sizes per zoom step */
 WORD zoomdiv[] = { 21, 19, 17, 15, 13, 11, 10, 9, 8, 7, 6, 5, 4, 3, 2, 1, 1, 1 };

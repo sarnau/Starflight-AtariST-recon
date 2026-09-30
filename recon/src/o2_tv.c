@@ -749,7 +749,7 @@ VOID tv_idle_nop()
  *
  *   O2:1388  tv_walk_step_to_ship   out of fuel, on foot: one step from the TV towards the ship (K_KP* command)
  *   O2:147C  tv_creature_tick        creature pass, then recompute the neighbouring acres
- *   O2:1490  tv_tick_delay_elapsed   TRUE and restamp when more than n ticks have passed (static stamp tmr0c92, D:0C92)
+ *   O2:1490  tv_tick_delay_elapsed   TRUE and restamp when more than n ticks have passed (static stamp tv_delay_stamp, D:0C92)
  *   O2:14B8  tv_idle_callback        per frame: game events, creatures, marker blink, weather, walking / cruise / click
  *                                    movement, cursor, status panel, out of fuel; returns 0 to leave the loop
  */
@@ -820,8 +820,8 @@ VOID tv_creature_tick()
 BYTE tv_tick_delay_elapsed(n)
 WORD n;
 {
-	if (timrd() > (LONG) n + tmr0c92) {
-		tmr0c92 = timrd();
+	if (timrd() > (LONG) n + tv_delay_stamp) {
+		tv_delay_stamp = timrd();
 		return -1;
 	}
 	return 0;

@@ -534,7 +534,7 @@ WORD n;
  */
 /* data moved here from the data-only modules of the relink */
 /* D:0C92 4 bytes - timer stamp of tv_tick_delay_elapsed */
-LONG tmr0c92 = 0;
+LONG tv_delay_stamp = 0;
 
 /* D:0C96 2 bytes - last hour reported by hour_changed (init -1) */
 BYTE lasthour = -1;
@@ -567,7 +567,7 @@ VOID date_advance();
 
 VOID timers_clear()
 {
-	tmr0c92 = 0L;
+	tv_delay_stamp = 0L;
 	lasthour = (BYTE) -1;
 	lastdate = -1;
 	fireA = 0;
@@ -585,7 +585,7 @@ VOID timers_clear()
 VOID timers_init(pa, la, pb, lb)
 WORD pa, la, pb, lb;
 {
-	tmr0c92 = 0L;
+	tv_delay_stamp = 0L;
 	lasthour = (BYTE) -1;
 	lastdate = -1;
 	fireA = 0;

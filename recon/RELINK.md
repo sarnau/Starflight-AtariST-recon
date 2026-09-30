@@ -1692,6 +1692,14 @@ NICHE_CARNIVORE`, 0xe: a slot's niche without `NICHE_CARPET`) replaces the three
 is commented. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
 mismatches.
 
+**Address- and size-named variables renamed (done).** `tmr0c92` (D:0C92) is `tv_delay_stamp`, the time stamp of
+`tv_tick_delay_elapsed`; `land_tab9` / `land_row9` (D:575C / D:57AD) are `land_patch_x[PATCH_CORNERS][PATCH_CORNERS]` /
+`land_patch_y[PATCH_CORNERS]`, the projected corners of a landing-view patch (planet.h `PATCH_CORNERS` 9; o1_land.c's
+`PATCH` is `PATCH_CORNERS - 1`, and `land_draw_patch` reads the next corner row as `rb[PATCH_CORNERS]` /
+`rb[PATCH_CORNERS + 1]`, was 9 / 10). Checks: `asmcheck.py` with `--as` for the three: 203 identical, o1_land.c only
+`_land_tab9+8` / `_land_row9+8` under their new names; the relink IDENTICAL, no dummies; `verify.py --all` 204 modules,
+0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

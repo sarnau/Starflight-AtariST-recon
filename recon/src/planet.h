@@ -374,8 +374,9 @@ extern UBYTE *terrainptr();
 
 /* variables (moved here from the declarations repeated in the C sources) */
 /* o1_land.c */
-extern UBYTE land_row9[];		/* D:57AD 9 projected row positions */
-extern UBYTE land_tab9[9][9];		/* D:575C 9 x 9 projected corner table */
+#define PATCH_CORNERS	9		/* a landing-view patch's corners per row and column (its 8 cells + 1) */
+extern UBYTE land_patch_y[];		/* D:57AD the projected y of each corner row */
+extern UBYTE land_patch_x[PATCH_CORNERS][PATCH_CORNERS];	/* D:575C the projected x of each corner */
 /* o2_terrain.c */
 extern WORD acrewin[][2];		/* D:9126 9128 */
 extern BYTE cellsize[3][2];		/* D:9120  the pixel size of a view cell per view mode */

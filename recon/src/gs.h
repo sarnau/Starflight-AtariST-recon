@@ -348,7 +348,7 @@ extern BYTE *creaturename[];
 /* uninitialised (globals.c) */
 extern WORD gameover;		/* D:0C8E */
 extern WORD saveslot;		/* D:914C current save slot (Game 1..5) */
-extern LONG tmr0c92;		/* D:0C92 cleared with the timers */
+extern LONG tv_delay_stamp;		/* D:0C92 tv_tick_delay_elapsed's time stamp, cleared with the timers */
 extern WORD curstate;		/* D:915A the main loop's GM_* state (setstate) */
 extern WORD fireA, fireB;	/* D:914E, D:9150 */
 extern WORD periodA, periodB;	/* D:9152, D:9154 */

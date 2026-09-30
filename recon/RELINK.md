@@ -1670,6 +1670,12 @@ modules, 0 mismatches.
 of the run its own: literal or masked) and `RL_COUNT` (0x3f, the run length) replace the 18 bare masks of rleplot.c.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The packed position codes named (done).** artifact.h: `AR_OX` (0x3f, the object's x in `ar_ox`) beside `AR_BOX8`;
+`artifact_table_add` / `_find` test the box's bit 8 as `AR_BOX8 << 2` (was 0x100). cargo.h: `CC_LON_BOX` / `CC_LAT_BOX`
+(0xc0 / 0x80: bits 9-8 and 10 of the box in `cc_lon` / `cc_lat`) and `CC_LON_POS` / `CC_LAT_POS` (63 / 127): the pickup
+of a creature (o2_tv_cells.c) packs by them (was 0x300 / 0x400), the cargo screen (cargo_ui.c) unpacks by them.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -33,7 +33,7 @@ WORD gy, gx, orbit, box, oy, ox, type, kind;
 		p->ar_orbit = orbit;
 		p->ar_box = box;
 		p->ar_oy = oy;
-		if (box & 0x100)
+		if (box & (AR_BOX8 << 2))
 			ox += AR_BOX8;
 		p->ar_ox = ox;
 		p->ar_type = type;
@@ -55,14 +55,14 @@ WORD *poy, *pox;
 	while (artifact_iter->ar_gy) {
 		if (artifact_iter->ar_gy == gy && artifact_iter->ar_gx == gx && artifact_iter->ar_orbit == orbit
 		    && artifact_iter->ar_box == (box & 0xff)
-		    && ((artifact_iter->ar_ox & AR_BOX8) << 2) == (box & 0x100))
+		    && ((artifact_iter->ar_ox & AR_BOX8) << 2) == (box & (AR_BOX8 << 2)))
 			break;
 		artifact_iter++;
 	}
 	*ptype = artifact_iter->ar_type;
 	*pkind = &artifact_iter->ar_kind;
 	*poy = artifact_iter->ar_oy;
-	*pox = artifact_iter->ar_ox & 0x3f;
+	*pox = artifact_iter->ar_ox & AR_OX;
 	if (gy = artifact_iter->ar_gy)
 		artifact_iter++;
 	return gy;

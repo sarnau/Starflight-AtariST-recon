@@ -13,7 +13,8 @@ struct artrec {
 	BYTE ar_type;		/* +6  the object's type (OBJ_*) */
 	BYTE ar_kind;		/* +7  its kind; + AR_DROPPED for an object the player put down */
 };
-#define AR_BOX8	0x40		/* ar_ox: the box is >= 0x100 */
+#define AR_OX		0x3f		/* ar_ox: the object's ao_x */
+#define AR_BOX8		0x40		/* ar_ox: bit 8 of the box (AR_BOX8 << 2 = 0x100) */
 #define ARTIFAX_RECS	82		/* records in ARTIFAX.DAT */
 #define ARTIFACT_SLOTS	87		/* the table in the saved game (gs.artifacts) has room for this many */
 #define AR_DROPPED	0x33		/* ar_kind above this: put down by the player (kind + AR_DROPPED), no ruin next to it */

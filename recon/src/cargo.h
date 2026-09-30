@@ -111,6 +111,11 @@ struct crec {
 	BYTE cc_collect;	/* +0x0D can be collected (creature_obj_collectable) */
 	WORD cc_volume;		/* +0x0E volume (creature, specimen; not bio data) */
 };
+/* the position code (the object-database box, 11 bits) spread over cc_box, cc_lon and cc_lat */
+#define CC_LON_BOX	0xc0		/* cc_lon: bits 9-8 of the box, shifted down by 2 */
+#define CC_LON_POS	63		/* cc_lon: the longitude part */
+#define CC_LAT_BOX	0x80		/* cc_lat: bit 10 of the box, shifted down by 3 */
+#define CC_LAT_POS	127		/* cc_lat: the latitude part */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* cargo.c */

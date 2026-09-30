@@ -20,12 +20,10 @@
  * Original: O01.OVL (unit O1), 0x1BDE..0x1F18.  No strings, so +Q (strings in the data hunk, as in every module from 0x0000 to
  * here) cannot be told from plain +x3; the next module (0x1F18) is the first with inline strings.
  * The encounter instances (ENCNTRS.DAT: 4 bytes each, 318 of them, base pointer encinst, D:BE98) are grouped by type;
- * the type records
- * (enctypes, D:BDCC, 4 bytes each) hold the number of instances per type.  Types 0..0x1A own the instances from 0,
- * types 0x1B..0x26
- * the instances from 0xB1 (byte offset 0x2C4).  enc_cur_type (D:BE9C) is the "current type" and enc_cur_inst (D:BE9E)
- * the "current instance" of the
- * encounter code (enc_get_race reads them); the loops here borrow enc_cur_type (D:BE9C) as their loop variable and restore it.
+ * the type records (enctypes, D:BDCC, 4 bytes each) hold the number of instances per type. Types ET_HYPER..26 own the
+ * instances from 0, types ET_SYSTEM..38 those from EI_SYSTEM (177, byte offset 0x2C4). enc_cur_type (D:BE9C) is the
+ * "current type" and enc_cur_inst (D:BE9E) the "current instance" of the encounter code (enc_get_race reads them); the
+ * loops here borrow enc_cur_type (D:BE9C) as their loop variable and restore it.
  *
  *   O1:1BDE  enc_clear_race            clear the active bit of every encounter of the race of a destroyed planet
  *                                      (PLANET_HEAVEN: Mechan, PLANET_UHLEK_BRAIN: Uhlek)

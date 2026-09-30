@@ -2078,6 +2078,10 @@ Stale comments corrected: mode, menu, item and state numbers are named (`GM_*`, 
 data (the rest is in globals.c); cargo_y3 is the button row, not part of the rectangle; an unexplained "(a46a / aec0)"
 is gone. Comments only: asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
 
+planet.h's comment block on the planet numbers is in decimal like the `PLANET_*` defines below it (32 numbers), and
+o1_enc.c's header gives the encounter type and instance ranges by `ET_HYPER`, `ET_SYSTEM` and `EI_SYSTEM` (the comment
+refilled). Comments only: asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

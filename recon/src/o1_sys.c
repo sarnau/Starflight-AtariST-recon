@@ -38,6 +38,8 @@
 #define SYSMAP_H		(35 * SYSMAP_UNIT)	/* 1575 */
 #define VIEW_HW		72		/* the flight view: +-72 x +-60 units around the ship; the background stars */
 #define VIEW_HH		60		/* come in cells of the same size, three to a cell */
+#define SYSMAP_ENTRY_S	(SYSMAP_H - 2 * SYSMAP_UNIT)	/* the ship enters at y SYSMAP_UNIT (north) .. this (south), */
+							/* at x SYSMAP_UNIT .. SYSMAP_W - SYSMAP_UNIT */
 #define SYSMAP_STEP_X	48		/* one move (sysmove) */
 #define SYSMAP_STEP_Y	24
 
@@ -112,23 +114,23 @@ WORD dir;
 		break;
 	case HEAD_W:
 		shipx = SYSMAP_UNIT;
-		shipy = 33 * SYSMAP_UNIT / 2;
+		shipy = SYSMAP_ENTRY_S / 2;
 		break;
 	case HEAD_SW:
 		shipx = SYSMAP_UNIT;
-		shipy = 33 * SYSMAP_UNIT;
+		shipy = SYSMAP_ENTRY_S;
 		break;
 	case HEAD_S:
 		shipx = SYSMAP_W / 2;
-		shipy = 33 * SYSMAP_UNIT;
+		shipy = SYSMAP_ENTRY_S;
 		break;
 	case HEAD_SE:
 		shipx = SYSMAP_W - SYSMAP_UNIT;
-		shipy = 33 * SYSMAP_UNIT;
+		shipy = SYSMAP_ENTRY_S;
 		break;
 	case HEAD_E:
 		shipx = SYSMAP_W - SYSMAP_UNIT;
-		shipy = 33 * SYSMAP_UNIT / 2;
+		shipy = SYSMAP_ENTRY_S / 2;
 		break;
 	case HEAD_NE:
 		shipx = SYSMAP_W - SYSMAP_UNIT;

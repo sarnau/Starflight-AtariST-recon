@@ -1801,6 +1801,10 @@ window around the vehicle) in `planet_calc_neighbour_boxes` and the marker scan 
 left and right of the ship) in the view's cell range and origin (o1_hyper_view.c, were 30 / 36). Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The system map's southern entry row named (done).** o1_sys.c `SYSMAP_ENTRY_S` (`SYSMAP_H - 2 * SYSMAP_UNIT`, 1485): where
+the ship enters a system from the south, and half of it the middle row (were `33 * SYSMAP_UNIT` and `/ 2`). Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

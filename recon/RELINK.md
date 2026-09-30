@@ -1624,6 +1624,12 @@ IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.structs` 71
 remaining `GSB` / `GSW` / `GSL` uses compute their offsets (a crew record, a part pair, a post). Checks: `asmcheck.py`
 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**crew_races as a union (done).** The crew's race mask (D:5276) was a `WORD` whose low byte comm_msg.c read through the
+macro `crew_races_low`, `*((BYTE *) &crew_races + 1)`. It is `union racemask` (comm.h): `rm_mask`, the word, and
+`rm_byte[2]`; comm_msg.c tests `crew_races.rm_byte[1] & (1 << CRACE_*)` (was `& 4` / `& 1` / `& 8`). Checks:
+`asmcheck.py` 203 identical, o1_comm.c only a `ds.b 0` (zero bytes) after the initialised union's label; the relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

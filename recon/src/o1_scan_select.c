@@ -99,6 +99,8 @@ WORD n;
 	}
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
-/* D:4F33 1 bytes */
+/* D:4F33 1 bytes - alignment */
 BYTE scan_f_pad = 0;
+
+/* D:4F34 2 bytes - the tenths of a fuel unit burnt, carried to the next burn */
+WORD fuel_tenths = 0;

@@ -19,10 +19,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-/* data moved here from the data-only modules of the relink */
-/* D:4F34 2 bytes */
-WORD fuel_tenths = 0;
-
 VOID planet_rate_colonization();
 
 WORD planet_global_index(y, x, c)

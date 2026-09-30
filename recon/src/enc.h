@@ -91,7 +91,7 @@ struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *enc
 #define EIF_SUB_Y_SHIFT	5
 
 /* the combat step: 36 ticks of timrd() (75 Hz), about half a second (vs_delay counts in these) */
-#define COMBAT_TICK	0x24
+#define COMBAT_TICK	36
 
 /* the three groups of encounter types (enctypes[]) and the first instance (encinst[]) of each */
 #define ET_HYPER	0		/* types 0..26: the roamers of hyperspace, instances 0..176 (type 26, instance 176: the
@@ -135,7 +135,8 @@ struct shot {			/* 20 bytes: one shot in flight; NSHOTS of them (shots, D:9DFA) 
 extern WORD end_code;		/* D:5236 non-zero: the encounter is over (5 ship destroyed, 2 crew dead) */
 extern UBYTE shot_count[];	/* D:9DF0 live shots per owner */
 extern BYTE shots_exchanged;	/* D:9DF2 an alien fired, or the player fired and the alien is hostile */
-extern WORD fire_time;		/* D:9DF4 */
+extern WORD fire_time;		/* D:9DF4 timer_fires(-1) when a shot was last fired */
+#define FLEE_FIRINGS	200		/* timer A firings without a shot after which the aliens flee (not the police) */
 extern UBYTE nshot;		/* D:9DF6 highest used shot slot */
 extern UWORD cur_shot;		/* D:9DF8 shot being processed */
 #define NSHOTS		21		/* shots[]: SHOT_SLOTS and one more, which the free-slot search reads at shots[nshot] */

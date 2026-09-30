@@ -2024,11 +2024,12 @@ BYTE bridge_tick_always()
 	return -1;
 }
 
+#define BRIDGE_TICK	60		/* bridge_tick_timer's period in timrd() ticks */
 LONG tick_last = 0;			/* D:19B2 */
 
 BYTE bridge_tick_timer()
 {
-	if (timrd() > tick_last + 60) {
+	if (timrd() > tick_last + BRIDGE_TICK) {
 		tick_last = timrd();
 		return -1;
 	}
@@ -2248,7 +2249,7 @@ BYTE from_planet;
 	TLoad('B', "ship", TG_SCREEN);
 	bridge_set_from_surface(from_planet);
 	sys_set_flare_date(FLARE_DAY(gs.gal_x));
-	timers_init(5, 1, 720, 1000);
+	timers_init(5, 1, 10 * TICKS_SECOND, 1000);
 	do {
 		setshow(0);
 		dlgnew();

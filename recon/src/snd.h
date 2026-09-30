@@ -31,6 +31,7 @@ extern VOID sndwreg();
 /* snd.c */
 extern VOID snd_keyclick_off(), snd_mute_all(), sndfrq(), snd_enable(), sndreset(), snd_all_off(), sndnote(),
 	snd_set_voice_mode(), timinit(), timterm();
+#define TICKS_SECOND	72		/* the game's second in timrd() ticks (75 Hz) */
 extern LONG rhz200(), timrd(), shz200();
 extern WORD tim60s();
 /* sndseq.c */

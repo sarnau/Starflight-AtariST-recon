@@ -869,7 +869,7 @@ VOID enc_alien_ai_step()
 	if (mood >= MOOD_HOSTILE && ((has_missiles && !in_missile_range) || (has_laser && !in_laser_range)))
 		action = AI_CLOSE_IN;
 	if (too_close || (mood == MOOD_OBSEQUIOUS && !comm_alien->cr_flag) || (comm_get_ended() && mood == MOOD_FRIENDLY) ||
-	    (timer_fires(-1) > fire_time + 200 && enc_get_race() != RACE_POLICE))
+	    (timer_fires(-1) > fire_time + FLEE_FIRINGS && enc_get_race() != RACE_POLICE))
 		action = AI_FLEE;
 	switch (action) {
 	case AI_MISSILE:

@@ -1705,6 +1705,13 @@ mismatches.
 1). `main`'s `menu_options(-1) < 0` stays a sign test with a `MO_QUIT` comment: `== MO_QUIT` compiles differently.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Timer values named (done).** snd.h `TICKS_SECOND` (72 ticks of `timrd()`, which runs at 75 Hz): the repair and heal
+steps (o1_ship.c), the Black Egg's countdown (o1_endgame.c), and the 720-tick timer periods of the Bridge and the
+terrain vehicle (`10 * TICKS_SECOND`). `COMBAT_TICK` is decimal (36, was 0x24: a duration). `BRIDGE_TICK` (60) is
+`bridge_tick_timer`'s period; enc.h `FLEE_FIRINGS` (200) is how many timer-A firings after the last shot the aliens
+flee. The 72 of the orbit-permission deadline (timer-A firings, not ticks) and the slot spread of `enc_create_ship`
+stay. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

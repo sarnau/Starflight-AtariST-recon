@@ -1613,6 +1613,12 @@ part's or component's undamaged condition). `comm_calc_player_strength` walks th
 game, the repairs of the Starport, the purchase and the in-flight repair use `COND_FULL` for the 100s of a condition.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The ship parts' members named alike (done).** In `struct gamestate`: `engine` / `eng_hp` are `engine_class` /
+`engine_cond`, `shield` is `shield_class`, `missile` is `missile_class`, `comm_hp` is `comm_cond`: every part is now
+`<part>_class` / `<part>_cond` (the armor's condition stays `hull_cond`, the hull of the REPAIR panel). `gs` is one
+symbol, so no linked name changes; docs/data-files.md follows. Checks: `asmcheck.py` 204 modules identical; the relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.structs` 7168 bytes.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

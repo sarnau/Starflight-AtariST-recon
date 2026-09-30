@@ -65,7 +65,7 @@ WORD dock_docking_bay_screen()
 		dock_report_requirement(2, 2);
 		return SP_CONCOURSE;
 	}
-	if (gs.engine == 0) {
+	if (gs.engine_class == 0) {
 		dock_report_requirement(2, 3);
 		return SP_CONCOURSE;
 	}

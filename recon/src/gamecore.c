@@ -61,21 +61,21 @@ WORD shipmass()
 	WORD mass, n;
 
 	mass = 50;
-	if (gs.engine)
+	if (gs.engine_class)
 		mass += 50;
 	n = (gs.armor + ARMOR_PER_CLASS - 1) / ARMOR_PER_CLASS;	/* the armor class, rounded up */
 	mass += n * n * 9;
 	mass += (UBYTE) gs.pods * 10;
-	if (gs.missile)
+	if (gs.missile_class)
 		mass += 5;
-	if (gs.shield)
+	if (gs.shield_class)
 		mass += 5;
 	return mass;
 }
 
 WORD shipaccel()
 {
-	return (UBYTE) gs.engine * 500 / shipmass();
+	return (UBYTE) gs.engine_class * 500 / shipmass();
 }
 
 VOID setstate(s)

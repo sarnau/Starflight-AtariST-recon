@@ -27,7 +27,7 @@ LONG ship_repair_cost()
 			total += (LONG) partprice[(k - GS_ENGINE) >> 1][cls - 1] * (LONG) (COND_FULL - GSB(k + 1)) * 105 / 100;
 	}
 	total += (LONG) (COND_FULL - gs.hull_cond) * 250;
-	total += (LONG) (2 * COND_FULL - gs.sensor_cond - gs.comm_hp) * 100;
+	total += (LONG) (2 * COND_FULL - gs.sensor_cond - gs.comm_cond) * 100;
 	if (gs.armor_class)
 		total += (LONG) max(0, gs.armor_class * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2;
 	return total;
@@ -38,16 +38,16 @@ LONG total;
 {
 	prntat(AT_MID(-34), AT_MID(-64), TX_INVERSE, "Cost to Repair");
 	prntat(AT_MID(-26), AT_MID(-72), TX_INVERSE, "Engines:  %6l",
-	    gs.engine ? (LONG) partprice[PART_ENGINE][gs.engine - 1] * (COND_FULL - gs.eng_hp) * 105 / 100 : 0);
+	    gs.engine_class ? (LONG) partprice[PART_ENGINE][gs.engine_class - 1] * (COND_FULL - gs.engine_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-22), AT_MID(-72), TX_INVERSE, "Shields:  %6l",
-	    gs.shield ? (LONG) partprice[PART_SHIELD][gs.shield - 1] * (COND_FULL - gs.shield_cond) * 105 / 100 : 0);
+	    gs.shield_class ? (LONG) partprice[PART_SHIELD][gs.shield_class - 1] * (COND_FULL - gs.shield_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-18), AT_MID(-72), TX_INVERSE, "Armor:    %6d", max(0, gs.armor_class * ARMOR_PER_CLASS - GSW(GS_ARMORPTS)) << 2);
 	prntat(AT_MID(-14), AT_MID(-72), TX_INVERSE, "Missiles: %6l",
-	    gs.missile ? (LONG) partprice[PART_MISSILE][gs.missile - 1] * (COND_FULL - gs.missile_cond) * 105 / 100 : 0);
+	    gs.missile_class ? (LONG) partprice[PART_MISSILE][gs.missile_class - 1] * (COND_FULL - gs.missile_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-10), AT_MID(-72), TX_INVERSE, "Lasers:   %6l",
 	    gs.laser_class ? (LONG) partprice[PART_LASER][gs.laser_class - 1] * (COND_FULL - gs.laser_cond) * 105 / 100 : 0);
 	prntat(AT_MID(-6), AT_MID(-72), TX_INVERSE, "Sensors:  %6d", (COND_FULL - gs.sensor_cond) * 100);
-	prntat(AT_MID(-2), AT_MID(-72), TX_INVERSE, "Comm:     %6d", (COND_FULL - gs.comm_hp) * 100);
+	prntat(AT_MID(-2), AT_MID(-72), TX_INVERSE, "Comm:     %6d", (COND_FULL - gs.comm_cond) * 100);
 	prntat(AT_MID(2), AT_MID(-72), TX_INVERSE, "Hull:     %6d", (COND_FULL - gs.hull_cond) * 250);
 	prntat(AT_MID(6), AT_MID(-32), TX_INVERSE, "------");
 	prntat(AT_MID(10), AT_MID(-72), TX_INVERSE, "Total:    %6l", total);

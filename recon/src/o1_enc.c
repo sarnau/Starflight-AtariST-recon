@@ -91,7 +91,7 @@ VOID enc_end()
 	comm_finish();
 	enc_clear_combat_state();
 	bridgedirty_clear();
-	cap = SHIELD_ENERGY(gs.shield);
+	cap = SHIELD_ENERGY(gs.shield_class);
 	if (gs.shield_energy < cap && !gs.shield_off)
 		game_state_set_word(GS_SHIELDEN, cap);
 }

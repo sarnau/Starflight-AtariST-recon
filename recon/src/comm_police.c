@@ -30,7 +30,7 @@ WORD comm_police_seize_assets()
 {
 	reply_yes = 0;
 	reply_no = 100;
-	gs.eng_hp = 0;
+	gs.engine_cond = 0;
 	gs.engine_off = -1;
 	comm_handler = comm_police_arrest_answer;
 	comm_script_ask(police_msg_assets);

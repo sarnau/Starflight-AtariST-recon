@@ -56,7 +56,7 @@ WORD item;
 			if (part == 2 * PART_ARMOR)
 				game_state_set_word(GS_ARMORPTS, cls * ARMOR_PER_CLASS);
 			else if (part == 2 * PART_SHIELD)
-				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield));
+				game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield_class));
 			GSB(part + GS_ENGINE_COND) = COND_FULL;
 		} else {
 			GSB(part + GS_ENGINE) = 0;
@@ -96,9 +96,9 @@ VOID ship_draw_stats()
 	prntat(AT_MID(36), AT_MID(44), TX_INVERSE, "%3d.%01d", cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) / 10, cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM) % 10);
 	fillrec(AT_MID(-2), AT_MID(8), AT_MID(26), AT_MID(76), CLR_WHITE);
 	Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP);
-	if (gs.shield)
+	if (gs.shield_class)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_SHIELD);
-	if (gs.missile)
+	if (gs.missile_class)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_MISSILES);
 	if (gs.laser_class)
 		Tdraw(AT_MID(-2), AT_MID(8), TG_SCREEN, PORT_SHIP_LASER);

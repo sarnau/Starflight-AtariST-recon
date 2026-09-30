@@ -133,18 +133,18 @@ struct gamestate {
 	UBYTE sub;		/* +0x001 sub-screen: the Bridge mode (BM_*) or the Starport screen (SP_*) */
 	BYTE walk_y;		/* +0x002 Starport walker y (the Bridge stores the encounter race here) */
 	BYTE walk_x;		/* +0x003 Starport walker x */
-	UBYTE engine;		/* +0x004 engine class (0 = none); the class / condition pairs of the five parts start here */
-	UBYTE eng_hp;		/* +0x005 its condition (percent) */
-	UBYTE shield;		/* +0x006 shield class */
+	UBYTE engine_class;	/* +0x004 engine class (0 = none); the class / condition pairs of the five parts start here */
+	UBYTE engine_cond;	/* +0x005 its condition (percent) */
+	UBYTE shield_class;	/* +0x006 shield class */
 	UBYTE shield_cond;	/* +0x007 */
 	UBYTE armor_class;	/* +0x008 armor (hull) class */
 	UBYTE hull_cond;	/* +0x009 */
-	UBYTE missile;		/* +0x00A missile class */
+	UBYTE missile_class;	/* +0x00A missile class */
 	UBYTE missile_cond;	/* +0x00B */
 	UBYTE laser_class;	/* +0x00C laser class; classes 0..5, conditions 0..100 */
 	UBYTE laser_cond;	/* +0x00D */
 	UBYTE pods;		/* +0x00E cargo pods (max 16) */
-	UBYTE comm_hp;		/* +0x00F communications condition */
+	UBYTE comm_cond;	/* +0x00F communications condition */
 	BYTE shipname[14];	/* +0x010 */
 	LONG credits;		/* +0x01E */
 	struct crew crew[NCREW];	/* +0x022 the crew roster */
@@ -225,14 +225,14 @@ extern struct gamestate gs;		/* D:A1CC */
 
 /* the offsets of the fields (the accessors game_state_ptr / _get_* / _set_* take them) */
 #define GS_OFF(m)	offsetof(struct gamestate, m)
-#define GS_ENGINE	GS_OFF(engine)
-#define GS_ENGINE_COND	GS_OFF(eng_hp)
+#define GS_ENGINE	GS_OFF(engine_class)
+#define GS_ENGINE_COND	GS_OFF(engine_cond)
 #define GS_SHIELD_COND	GS_OFF(shield_cond)
 #define GS_HULL_COND	GS_OFF(hull_cond)
 #define GS_MISSILE_COND	GS_OFF(missile_cond)
 #define GS_LASER_COND	GS_OFF(laser_cond)
 #define GS_PODS		GS_OFF(pods)
-#define GS_COMM_COND	GS_OFF(comm_hp)
+#define GS_COMM_COND	GS_OFF(comm_cond)
 #define GS_SHIPNAME	GS_OFF(shipname)
 #define GS_CREDITS	GS_OFF(credits)
 #define GS_CREW		GS_OFF(crew)

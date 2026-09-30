@@ -516,9 +516,9 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0x000 | 1 | `gs.mode` | main mode `GM_*`: 1 Starport, 2 Bridge, 3 surface, 4 Starport after NEW, 6 back on the surface; 0x7F none |
 | 0x001 | 1 | `gs.sub` | the Bridge mode `BM_*` (2 system, 3 hyperspace, 4 orbit, 5 landed, 6 encounter, 7 comm, 9 home orbit, 10 docked) or the Starport screen `SP_*` (8 concourse) |
 | 0x002 | 2 | `gs.walk_y`, `gs.walk_x` | Starport walker position (new game 6, 194). On the Bridge, +2 holds the encounter race |
-| 0x004 | 10 | `gs.engine`/`gs.eng_hp`, `gs.shield`/`gs.shield_cond`, `gs.armor_class`/`gs.hull_cond`, `gs.missile`/`gs.missile_cond`, `gs.laser_class`/`gs.laser_cond` | class (0 none, up to 5) and condition % of each component |
+| 0x004 | 10 | `gs.engine_class`/`gs.engine_cond`, `gs.shield_class`/`gs.shield_cond`, `gs.armor_class`/`gs.hull_cond`, `gs.missile_class`/`gs.missile_cond`, `gs.laser_class`/`gs.laser_cond` | class (0 none, up to 5) and condition % of each component |
 | 0x00E | 1 | `gs.pods` | cargo pods (max 16) |
-| 0x00F | 1 | `gs.comm_hp` | communications condition % |
+| 0x00F | 1 | `gs.comm_cond` | communications condition % |
 | 0x010 | 14 | `GS_SHIPNAME` | ship name, NUL-terminated |
 | 0x01E | 4 | `GS_CREDITS` | credits (MU); new game 12,000 |
 | 0x022 | 550 | `GS_CREW` | `NCREW` 25 crew records of `CR_SIZE` 22 (§13.2) |

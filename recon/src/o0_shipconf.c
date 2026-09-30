@@ -98,11 +98,11 @@ WORD shipcfg_screen()
 					for (k = GS_DISABLED; k <= GS_DISABLED + NDISABLED - 1; k++)
 						GSB(k) = 0;
 					gs.sensor_cond = COND_FULL;
-					gs.comm_hp = COND_FULL;
+					gs.comm_cond = COND_FULL;
 					if (gs.armor_class)
 						game_state_set_word(GS_ARMORPTS, gs.armor_class * ARMOR_PER_CLASS);
-					if (gs.shield)
-						game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield));
+					if (gs.shield_class)
+						game_state_set_word(GS_SHIELDEN, SHIELD_ENERGY(gs.shield_class));
 				}
 			}
 			ship_show_balance();

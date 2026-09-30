@@ -357,14 +357,14 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs.eng_hp;
+	hp = gs.engine_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Engines destroyed!\n");
 	}
-	gs.eng_hp = hp - dmg;
+	gs.engine_cond = hp - dmg;
 	if (!gs.engine_off) {
 		if (rand(100) >= hp - dmg) {
 			gs.engine_off = -1;
@@ -409,14 +409,14 @@ WORD *pdmg;
 	dmg = rand(*pdmg) + 1;
 	if (dmg < 10)
 		dmg = 10;
-	hp = gs.comm_hp;
+	hp = gs.comm_cond;
 	if (!hp)
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
 		tw_printf("Communications destroyed!\n");
 	}
-	gs.comm_hp = hp - dmg;
+	gs.comm_cond = hp - dmg;
 	if (!gs.comm_off) {
 		if (rand(100) >= hp - dmg) {
 			gs.comm_off = -1;
@@ -627,7 +627,7 @@ BYTE div;
 		if (laser_deflect)
 			tw_printf("Laser partially deflected.\n");
 	}
-	if (gs.shield && gs.shield_energy && gs.shields_up && !gs.shield_off && !gs.in_nebula) {
+	if (gs.shield_class && gs.shield_energy && gs.shields_up && !gs.shield_off && !gs.in_nebula) {
 		if (dmg >= gs.shield_energy)
 			game_state_set_word(GS_SHIELDEN, 0);
 		else
@@ -961,7 +961,7 @@ VOID combat_player_fire()
 	WORD tx, ty;
 
 	r = FIRE_DONE;
-	mis = gs.missile && !gs.miss_off;
+	mis = gs.missile_class && !gs.miss_off;
 	las = gs.laser_class && !gs.laser_off;
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
@@ -976,7 +976,7 @@ VOID combat_player_fire()
 				else if (mis && shot_count[1] < 10) {
 					tx = aliens[target_slot].al_x + combat_aim_error();
 					ty = aliens[target_slot].al_y + combat_aim_error();
-					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs.missile);
+					combat_spawn_projectile(aliens[0].al_x, aliens[0].al_y, tx, ty, SHOT_PLAYER, gs.missile_class);
 					target_slot = -1;
 					fire_time = timer_fires(-1);
 				} else if (las)

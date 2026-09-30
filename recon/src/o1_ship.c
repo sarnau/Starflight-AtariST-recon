@@ -135,10 +135,10 @@ WORD comp;
 		tw_printf("Armor Points: %d\n", gs.armor);
 		break;
 	case COMP_ENGINE:
-		tw_printf("Class: %d\n", gs.engine);
+		tw_printf("Class: %d\n", gs.engine_class);
 		if (gs.engine_off)
 			res = 0;
-		if (gs.eng_hp <= 0)
+		if (gs.engine_cond <= 0)
 			res = -1;
 		break;
 	case COMP_SENSOR:
@@ -150,25 +150,25 @@ WORD comp;
 	case COMP_COMM:
 		if (gs.comm_off)
 			res = 0;
-		if (gs.comm_hp <= 0)
+		if (gs.comm_cond <= 0)
 			res = -1;
 		break;
 	case COMP_SHIELD:
-		tw_printf("Class: %d\n", gs.shield);
+		tw_printf("Class: %d\n", gs.shield_class);
 		if (gs.shield_off)
 			res = 0;
 		if (gs.shield_cond <= 0)
 			res = -1;
-		if (gs.shield == 0)
+		if (gs.shield_class == 0)
 			res = -2;
 		break;
 	case COMP_MISSILE:
-		tw_printf("Class: %d\n", gs.missile);
+		tw_printf("Class: %d\n", gs.missile_class);
 		if (gs.miss_off)
 			res = 0;
 		if (gs.missile_cond <= 0)
 			res = -1;
-		if (gs.missile == 0)
+		if (gs.missile_class == 0)
 			res = -2;
 		break;
 	case COMP_LASER:

@@ -38,7 +38,7 @@ UWORD numer, denom;
 
 VOID cm_greet()
 {
-	if (!gs.comm_hp || gs.comm_off)
+	if (!gs.comm_cond || gs.comm_off)
 		return;
 	comm_set_ended(0);
 	tw_clear();

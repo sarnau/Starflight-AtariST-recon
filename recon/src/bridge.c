@@ -721,7 +721,7 @@ VOID bridge_cmd_raise_shield()
 		tw_printf("Captain, we can't raise the shields in a nebula.\n");
 		return;
 	}
-	if (gs.shield) {
+	if (gs.shield_class) {
 		gs.shields_up = 1;
 		tw_printf("Shields raised.\n");
 		bridge_menu_select(-1, -1, MENU_NAVIGATOR);
@@ -1038,13 +1038,13 @@ WORD ship_damage_percent()
 {
 	WORD sum, count;
 
-	sum = gs.hull_cond + gs.eng_hp + gs.sensor_cond + gs.comm_hp;
+	sum = gs.hull_cond + gs.engine_cond + gs.sensor_cond + gs.comm_cond;
 	count = 4;
-	if (gs.shield) {
+	if (gs.shield_class) {
 		sum += gs.shield_cond;
 		count++;
 	}
-	if (gs.missile) {
+	if (gs.missile_class) {
 		sum += gs.missile_cond;
 		count++;
 	}
@@ -1069,7 +1069,7 @@ VOID bridge_draw_shield_bar()
 	LONG t;
 	WORD n;
 
-	if (!gs.in_nebula && bridge_shields_up() && gs.shield) {
+	if (!gs.in_nebula && bridge_shields_up() && gs.shield_class) {
 		t = (LONG) gs.shield_energy * BAR_H;
 		t = t / 12500;
 		n = t;
@@ -1159,14 +1159,14 @@ BYTE flip;
 	prntat(AT(16), AT_MID(56), TX_INVERSE, "%3d%%", ship_damage_percent());
 	prntat(AT(20), AT_MID(56), TX_INVERSE, "%3d%%", cargo_used_percent());
 	bridge_draw_energy_line(AT(24), AT_MID(56));
-	if (gs.shield) {
+	if (gs.shield_class) {
 		if (bridge_shields_up())
 			prntat(AT(28), AT_MID(60), TX_INVERSE, "UP  ");
 		else
 			prntat(AT(28), AT_MID(60), TX_INVERSE, "DOWN");
 	} else
 		prntat(AT(28), AT_MID(60), TX_INVERSE, "NONE");
-	if ((gs.laser_class && !gs.laser_off) || (gs.missile && !gs.miss_off)) {
+	if ((gs.laser_class && !gs.laser_off) || (gs.missile_class && !gs.miss_off)) {
 		if (bridge_weapons_armed())
 			prntat(AT(32), AT_MID(48), TX_INVERSE, "ARMED  ");
 		else
@@ -1664,7 +1664,7 @@ WORD dir;
 {
 	timer_event(-1);
 	timer_event(0);
-	if (!gs.engine || gs.engine_off)
+	if (!gs.engine_class || gs.engine_off)
 		return;
 	if (!cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM)) {
 		if (dir)
@@ -2212,7 +2212,7 @@ WORD prev;
 		tw_clear_nh();
 		alien_race = -1;
 		gs.walk_y = -1;
-		ship_set_fuel_burn(7 - gs.engine);
+		ship_set_fuel_burn(7 - gs.engine_class);
 		cargo_select(INV_HOLD);
 		if (cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT))
 			ship_set_fuel_burn(ship_get_fuel_burn() / 2);
@@ -2587,11 +2587,11 @@ WORD id;
 			bridge_menu_item_enable(menu, MI_RAISE_SHIELD, -1);
 			bridge_menu_item_pair(menu, MI_RAISE_SHIELD, MI_LOWER_SHIELD, !gs.shields_up);
 			if (!gs.shields_up)
-				bridge_menu_item_enable(menu, MI_RAISE_SHIELD, gs.shield_cond && gs.shield);
+				bridge_menu_item_enable(menu, MI_RAISE_SHIELD, gs.shield_cond && gs.shield_class);
 		}
 		bridge_menu_item_pair(menu, MI_ARM, MI_DISARM, !gs.weapons_armed);
 		if (!gs.weapons_armed)
-			bridge_menu_item_enable(menu, MI_ARM, (gs.laser_class && !gs.laser_off) || (gs.missile && !gs.miss_off));
+			bridge_menu_item_enable(menu, MI_ARM, (gs.laser_class && !gs.laser_off) || (gs.missile_class && !gs.miss_off));
 		bridge_menu_item_enable(menu, MI_FIRE, (gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && gs.weapons_armed);
 		break;
 	case MENU_COMM:

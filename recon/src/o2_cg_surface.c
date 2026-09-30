@@ -87,20 +87,20 @@ struct species *sp;
 	if (stricmp(sp->sp_cover, " patterned surface")) {
 		sp->sp_pattern = "";
 	} else if (stricmp(sp->sp_cover, " exoskeleton")) {
-		sp->sp_pattern = exoskel_pat[rand2(20)];
+		sp->sp_pattern = exoskel_pat[rand2(NITEMS(exoskel_pat))];
 	} else if (stricmp(sp->sp_cover, " armor")) {
-		sp->sp_pattern = armor_pat[rand2(21)];
+		sp->sp_pattern = armor_pat[rand2(NITEMS(armor_pat))];
 	} else if (stricmp(sp->sp_cover, " scales")) {
-		sp->sp_pattern = scales_pat[rand2(29)];
+		sp->sp_pattern = scales_pat[rand2(NITEMS(scales_pat))];
 	} else if (stricmp(sp->sp_cover, " feathered surface")) {
-		sp->sp_pattern = feather_pat[rand2(13)];
+		sp->sp_pattern = feather_pat[rand2(NITEMS(feather_pat))];
 	} else if (stricmp(sp->sp_cover, " fur")) {
-		sp->sp_pattern = fur_pat[rand2(11)];
+		sp->sp_pattern = fur_pat[rand2(NITEMS(fur_pat))];
 	} else if (stricmp(sp->sp_cover, " hair")) {
-		sp->sp_pattern = hair_pat[rand2(12)];
+		sp->sp_pattern = hair_pat[rand2(NITEMS(hair_pat))];
 	} else if (stricmp(sp->sp_cover, " skin")) {
-		sp->sp_pattern = skin_pat[rand2(32)];
+		sp->sp_pattern = skin_pat[rand2(NITEMS(skin_pat))];
 	} else if (stricmp(sp->sp_cover, " surface")) {
-		sp->sp_pattern = surface_pat[rand2(39)];
+		sp->sp_pattern = surface_pat[rand2(NITEMS(surface_pat))];
 	}
 }

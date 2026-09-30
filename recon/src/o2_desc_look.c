@@ -38,7 +38,7 @@ WORD h;
 		if (h < 10)
 			tw_printf(" less than 10 cm.");
 		else {
-			tw_printf("%s ", roundtbl[rand(4)]);
+			tw_printf("%s ", roundtbl[rand(NITEMS(roundtbl))]);
 			if (m > 10) {
 				m = m / 10 * 10;
 				tw_printf("%d m.", m);

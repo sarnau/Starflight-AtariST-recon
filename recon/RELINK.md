@@ -2088,6 +2088,14 @@ Out-of-date names: the padding bytes are named after the variables they now foll
 `pl_zone1`/`pl_zone2` are `pl_temp_cold`/`pl_temp_hot` (also in planets-and-surface.md). asmcheck with `--as` for the
 eight globals: 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+Typed access where it compiles the same: the inventory headers are read by word index (`CH_CAP`, `CH_USED`,
+`CH_VOL`, `CH_WORDS`, cargo.h) instead of `[0]`..`[2]` and `+ 3`; the song offset table is read as `(nsongs + 1) *
+sizeof(WORD)`; `NITEMS` moves from bridge.h to sf.h and sizes 39 of the 42 `rand()`/`rand2()` table picks (the pattern,
+description and planet tables, `repair_items` as `NITEMS - 1` before its terminator), the other four use the new
+`NADJ` (creature.h, now included by o2_desc_words.c), as `adjtbl[]` is declared without a size. Tried and kept as it is:
+the song data pointer as `(UBYTE *) (p + 1)`, which reuses `p` where the original recomputes `songbuf + songoff[n]`.
+asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

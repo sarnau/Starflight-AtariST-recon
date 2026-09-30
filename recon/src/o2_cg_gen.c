@@ -74,7 +74,7 @@ BYTE *part;
 BYTE **out;
 {
 	if (*part && !stricmp(part, " tail"))
-		*out = cg_buildword[rand(13)];
+		*out = cg_buildword[rand(NITEMS(cg_buildword))];
 }
 
 VOID creature_gen_part_builds(sp)
@@ -238,9 +238,9 @@ BYTE **out;
 {
 	if (creature_is_colour_word(colour)) {
 		if (rand(2))
-			*out = cg_shade[rand(3)];
+			*out = cg_shade[rand(NITEMS(cg_shade))];
 		else if (rand(2))
-			*out = cg_glow[rand(6)];
+			*out = cg_glow[rand(NITEMS(cg_glow))];
 		else
 			*out = "";
 	} else

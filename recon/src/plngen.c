@@ -225,19 +225,19 @@ BYTE pg_zone_average()
 BYTE pg_pick_hydro()
 {
 	if (pg_zone_average() == TEMP_SUBFREEZING)
-		return plngen_hydro_cold[rand2(5)];
+		return plngen_hydro_cold[rand2(NITEMS(plngen_hydro_cold))];
 	if (pg_zone_average() == TEMP_FURNACE)
-		return plngen_hydro_hot[rand2(7)];
-	return plngen_hydro_mid[rand2(7)];
+		return plngen_hydro_hot[rand2(NITEMS(plngen_hydro_hot))];
+	return plngen_hydro_mid[rand2(NITEMS(plngen_hydro_mid))];
 }
 
 BYTE pg_pick_atmos()
 {
 	if (pg_zone_average() == TEMP_SUBFREEZING)
-		return plngen_atmos_cold[rand2(5)];
+		return plngen_atmos_cold[rand2(NITEMS(plngen_atmos_cold))];
 	if (pg_zone_average() == TEMP_FURNACE)
-		return plngen_atmos_hot[rand2(7)];
-	return plngen_atmos_mid[rand2(9)];
+		return plngen_atmos_hot[rand2(NITEMS(plngen_atmos_hot))];
+	return plngen_atmos_mid[rand2(NITEMS(plngen_atmos_mid))];
 }
 
 VOID pg_set_atmos()

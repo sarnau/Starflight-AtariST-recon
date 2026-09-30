@@ -388,7 +388,7 @@ BYTE ship_repair_use_material()
 		item = GSB(repair_target * 2 + GS_REPAIR);
 		need = GSB(repair_target * 2 + (GS_REPAIR + 1));
 		if (!item) {
-			item = repair_items[rand(5)];
+			item = repair_items[rand(NITEMS(repair_items) - 1)];
 			need = rand(90) + 1;
 		}
 		nm = mineral_name(item);

@@ -51,14 +51,14 @@ UWORD sizeb;
 {
 	cargo_inv[INV_TV] = bufa;
 	memset(bufa, sizea, 0);
-	bufa[0] = CARGO_CAPACITY(sizea);
-	bufa[1] = 0;
-	bufa[2] = 0;
+	bufa[CH_CAP] = CARGO_CAPACITY(sizea);
+	bufa[CH_USED] = 0;
+	bufa[CH_VOL] = 0;
 	cargo_inv[INV_GROUND] = bufb;
 	memset(bufb, sizeb, 0);
-	bufb[0] = CARGO_CAPACITY(sizeb);
-	bufb[1] = 0;
-	bufb[2] = 0;
+	bufb[CH_CAP] = CARGO_CAPACITY(sizeb);
+	bufb[CH_USED] = 0;
+	bufb[CH_VOL] = 0;
 }
 
 VOID game_noop_hook()
@@ -67,7 +67,7 @@ VOID game_noop_hook()
 
 VOID cargo_rewind()
 {
-	cargo_cursor = cargo_inv[cargo_cur] + 3;
+	cargo_cursor = cargo_inv[cargo_cur] + CH_WORDS;
 }
 
 VOID cargo_select(n)
@@ -77,28 +77,28 @@ BYTE n;
 		return;
 	cargo_cur = n;
 	cargo_rewind();
-	cargo_end = cargo_cursor + cargo_inv[cargo_cur][1];
+	cargo_end = cargo_cursor + cargo_inv[cargo_cur][CH_USED];
 }
 
 WORD cargo_used_volume_cur()
 {
-	return cargo_inv[cargo_cur][2];
+	return cargo_inv[cargo_cur][CH_VOL];
 }
 
 WORD cargo_used_volume(n)
 BYTE n;
 {
-	return cargo_inv[n][2];
+	return cargo_inv[n][CH_VOL];
 }
 
 WORD cargo_free_ship_hold()
 {
-	return gs.pods * POD_VOLUME + HOLD_VOLUME - cargo_inv[INV_HOLD][2];
+	return gs.pods * POD_VOLUME + HOLD_VOLUME - cargo_inv[INV_HOLD][CH_VOL];
 }
 
 WORD cargo_free_tv()
 {
-	return TV_VOLUME - cargo_inv[INV_TV][2];
+	return TV_VOLUME - cargo_inv[INV_TV][CH_VOL];
 }
 
 /*
@@ -332,7 +332,7 @@ WORD qty;
 	if (!cargo_find(type, item) || (type != OBJ_MINERAL && type != OBJ_MESSAGE) || (type == OBJ_MINERAL
 	    && cargo_get_no_merge())) {
 		n = cargo_record_end(type) - cargo_cursor;
-		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
+		if (cargo_end + n > cargo_inv[cargo_cur] + cargo_inv[cargo_cur][CH_CAP] + CH_WORDS)
 			return 0;
 		memmove_src2dest(cargo_cursor, cargo_record_end(type), (cargo_end - cargo_cursor) * 2);
 		CUR->cc_type = type;
@@ -354,20 +354,20 @@ WORD qty;
 			break;
 		}
 		cargo_end += n;
-		cargo_inv[cargo_cur][1] += n;
+		cargo_inv[cargo_cur][CH_USED] += n;
 	} else {
 		if (type == OBJ_MINERAL)
 			CURS->cs_amount += vol = qty;
 	}
-	cargo_inv[cargo_cur][2] += vol;
+	cargo_inv[cargo_cur][CH_VOL] += vol;
 	return -1;
 }
 
 VOID cargo_remove_cur()
 {
-	cargo_inv[cargo_cur][2] -= cargo_cur_volume();
+	cargo_inv[cargo_cur][CH_VOL] -= cargo_cur_volume();
 	cargo_end += cargo_cursor - cargo_record_end(cargo_cur_type());
-	cargo_inv[cargo_cur][1] += cargo_cursor - cargo_record_end(cargo_cur_type());
+	cargo_inv[cargo_cur][CH_USED] += cargo_cursor - cargo_record_end(cargo_cur_type());
 	memmove_src2dest(cargo_record_end(cargo_cur_type()), cargo_cursor, (cargo_end - cargo_cursor) * 2);
 }
 
@@ -381,7 +381,7 @@ WORD vol;
 		cargo_remove_cur();
 	else {
 		p[1] -= vol;
-		cargo_inv[cargo_cur][2] -= vol;
+		cargo_inv[cargo_cur][CH_VOL] -= vol;
 	}
 }
 

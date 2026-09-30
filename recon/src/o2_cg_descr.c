@@ -125,41 +125,41 @@ VOID creature_gen_part_descriptors(sp)
 struct species *sp;
 {
 	if (stricmp(sp->sp_flight, " float sac"))
-		sp->sp_flight_form = cg_floatsac[rand(12)];
+		sp->sp_flight_form = cg_floatsac[rand(NITEMS(cg_floatsac))];
 	else
-		sp->sp_flight_form = cg_wing[rand(19)];
+		sp->sp_flight_form = cg_wing[rand(NITEMS(cg_wing))];
 	if (stricmp(sp->sp_limb, " tentacle"))
-		sp->sp_limb_form = cg_tentacle[rand(9)];
+		sp->sp_limb_form = cg_tentacle[rand(NITEMS(cg_tentacle))];
 	else if (stricmp(sp->sp_limb, " leg"))
-		sp->sp_limb_form = cg_leg[rand(8)];
+		sp->sp_limb_form = cg_leg[rand(NITEMS(cg_leg))];
 	if (stricmp(sp->sp_weapon, " tusk"))
-		sp->sp_weapon_form = cg_tusk[rand(10)];
+		sp->sp_weapon_form = cg_tusk[rand(NITEMS(cg_tusk))];
 	else if (stricmp(sp->sp_weapon, " beak"))
-		sp->sp_weapon_form = cg_beak[rand(10)];
+		sp->sp_weapon_form = cg_beak[rand(NITEMS(cg_beak))];
 	else if (stricmp(sp->sp_weapon, " horn"))
-		sp->sp_weapon_form = cg_horn[rand(16)];
+		sp->sp_weapon_form = cg_horn[rand(NITEMS(cg_horn))];
 	if (stricmp(sp->sp_head, " snout"))
-		sp->sp_head_form = cg_snout[rand(9)];
+		sp->sp_head_form = cg_snout[rand(NITEMS(cg_snout))];
 	else if (stricmp(sp->sp_head, " feeler"))
-		sp->sp_head_form = cg_feeler[rand(8)];
+		sp->sp_head_form = cg_feeler[rand(NITEMS(cg_feeler))];
 	else if (stricmp(sp->sp_head, " shell"))
-		sp->sp_head_form = cg_shell[rand(19)];
+		sp->sp_head_form = cg_shell[rand(NITEMS(cg_shell))];
 	else if (stricmp(sp->sp_head, " projection") || stricmp(sp->sp_head, " protrusion"))
-		sp->sp_head_form = cg_projection[rand(13)];
+		sp->sp_head_form = cg_projection[rand(NITEMS(cg_projection))];
 	else if (stricmp(sp->sp_head, " crest"))
-		sp->sp_head_form = cg_crest[rand(8)];
+		sp->sp_head_form = cg_crest[rand(NITEMS(cg_crest))];
 	else if (stricmp(sp->sp_head, " ear"))
-		sp->sp_head_form = cg_ear[rand(9)];
+		sp->sp_head_form = cg_ear[rand(NITEMS(cg_ear))];
 	else if (stricmp(sp->sp_head, " eye"))
-		sp->sp_head_form = cg_eye[rand(7)];
+		sp->sp_head_form = cg_eye[rand(NITEMS(cg_eye))];
 	else if (stricmp(sp->sp_head, " flowers"))
-		sp->sp_head_form = cg_flower[rand(16)];
+		sp->sp_head_form = cg_flower[rand(NITEMS(cg_flower))];
 	else if (stricmp(sp->sp_head, " fruits"))
-		sp->sp_head_form = cg_fruit[rand(14)];
+		sp->sp_head_form = cg_fruit[rand(NITEMS(cg_fruit))];
 	else if (stricmp(sp->sp_head, " leaves"))
-		sp->sp_head_form = cg_leaf[rand(32)];
+		sp->sp_head_form = cg_leaf[rand(NITEMS(cg_leaf))];
 	else if (stricmp(sp->sp_head, " head"))
-		sp->sp_head_form = cg_head[rand(8)];
+		sp->sp_head_form = cg_head[rand(NITEMS(cg_head))];
 	else if (stricmp(sp->sp_head, " mouth"))
-		sp->sp_head_form = cg_mouth[rand(5)];
+		sp->sp_head_form = cg_mouth[rand(NITEMS(cg_mouth))];
 }

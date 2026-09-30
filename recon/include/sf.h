@@ -12,4 +12,6 @@ typedef unsigned long ULONG;
 /* a flag is true as -1 (all bits set) and false as 0, the original's convention: no TRUE / FALSE */
 /* the offset of member m in struct t; the (LONG) keeps Aztec from folding the address to 0 */
 #define offsetof(t, m)	((WORD) (LONG) &((t *) 0)->m)
+/* the number of entries of an array */
+#define NITEMS(a)	(sizeof(a) / sizeof(a[0]))
 #endif

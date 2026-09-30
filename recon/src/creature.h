@@ -271,7 +271,8 @@ extern UBYTE ndeposits;
 /* o2_desc_look.c */
 extern BYTE *nichetbl[];
 /* o2_desc_words.c */
-extern BYTE *adjtbl[];
+#define NADJ		20		/* the slang adjectives of adjtbl[] */
+extern BYTE *adjtbl[NADJ];
 /* o2_eco_zones.c */
 extern WORD eco_consumer_group_size;
 extern WORD eco_consumer_groups;

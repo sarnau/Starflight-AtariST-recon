@@ -73,7 +73,7 @@ WORD w;
 	memset(buf, sizeof(buf), 0);
 	if (s->sp_limb && *s->sp_limb) {
 		if (rand(100) < 3)
-			desc_append_part(buf, adjtbl[rand(20)]);
+			desc_append_part(buf, adjtbl[rand(NADJ)]);
 		desc_append_part(buf, s->sp_limb_sizeword);
 		desc_append_part(buf, s->sp_limb_build);
 		if (rand(100) > 50) {
@@ -100,7 +100,7 @@ WORD w;
 		}
 		memset(buf, sizeof(buf), 0);
 		if (rand(100) < 3)
-			desc_append_part(buf, adjtbl[rand(20)]);
+			desc_append_part(buf, adjtbl[rand(NADJ)]);
 		desc_append_part(buf, s->sp_flight_sizeword);
 		desc_append_part(buf, s->sp_flight_build);
 		if (rand(100) > 50) {
@@ -126,7 +126,7 @@ WORD w;
 		}
 		memset(buf, sizeof(buf), 0);
 		if (rand(100) < 3)
-			desc_append_part(buf, adjtbl[rand(20)]);
+			desc_append_part(buf, adjtbl[rand(NADJ)]);
 		desc_append_part(buf, s->sp_head_sizeword);
 		desc_append_part(buf, s->sp_head_build);
 		if (rand(100) > 50) {
@@ -151,7 +151,7 @@ WORD w;
 			desc_append_part(desctext, ", and");
 		memset(buf, sizeof(buf), 0);
 		if (rand(100) < 3)
-			desc_append_part(buf, adjtbl[rand(20)]);
+			desc_append_part(buf, adjtbl[rand(NADJ)]);
 		desc_append_part(buf, s->sp_weapon_sizeword);
 		desc_append_part(buf, s->sp_weapon_build);
 		if (rand(100) > 50) {

@@ -162,7 +162,7 @@ BYTE mlibread(fh)
 WORD fh;
 {
 	Fread(fh, &songhdr, sizeof(songhdr));
-	Fread(fh, songoff, (songhdr.nsongs + 1) * 2);
+	Fread(fh, songoff, (songhdr.nsongs + 1) * sizeof(WORD));
 	if (!songbuf) {
 		if (!(songbuf = alloc(songoff[songhdr.nsongs]))) {
 			Error("Insufficient memory in MLoad");

@@ -155,7 +155,6 @@ extern BYTE cur_menu;			/* D:931A current command menu id (MENU_*) */
 #define CMD_NO		1
 #define CMD_ANSWER_TERMINATE 2
 
-#define NITEMS(a)	(sizeof(a) / sizeof(a[0]))	/* the number of entries of an array */
 
 /* item positions in the station menus (menu_*_items[], bridge.c), as bridge_set_menu enables them */
 #define MI_CREW_COMM	4		/* the crew menu: Communications */

@@ -19,6 +19,7 @@
  */
 #include "sf.h"
 #include "sys.h"
+#include "creature.h"
 
 
 BYTE creature_weapon_uncounted(w)
@@ -138,7 +139,7 @@ BYTE *buf, *w;
 	}
 }
 
-BYTE *adjtbl[20] = {
+BYTE *adjtbl[NADJ] = {
 	" bitchin'", " mondo", " groovy", " grody", " nauseating", " outrageous", " totally radical",
 	" wicked excellent", " awesome", " edifying", " uplifting", " bodacious", " funkadelic",
 	" gorgeous", " seductive", " beautiful", " incredible", " righteous", " mod", " grotesque"

@@ -22,6 +22,10 @@ struct cargohdr {
 #define CL_CAP		offsetof(struct cargohdr, cl_cap)
 #define CL_USED		offsetof(struct cargohdr, cl_used)
 #define CL_VOL		offsetof(struct cargohdr, cl_vol)
+#define CH_CAP		0		/* the same header by word index, for the WORD * of cargo_inv[]: capacity, */
+#define CH_USED		1		/* words in use, */
+#define CH_VOL		2		/* used volume, */
+#define CH_WORDS	3		/* and the records after it */
 #define DEPOT_ROOM	61		/* the words of records the depot's list has room for (cl_cap) */
 #define HOLD_ROOM	689		/* the hold's */
 #define CARGO_CAPACITY(bytes)	(((bytes) - (WORD) sizeof(struct cargohdr)) >> 1)	/* cl_cap of an inventory buffer

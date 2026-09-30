@@ -1978,7 +1978,7 @@ WORD prev;
  *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then
  *                                        last_mode = mode
  *   C:0B286  bridge_tick_always          always true: sets redraw_pass
- *   C:0B290  bridge_tick_timer           true every 60 ticks (0.3 s) of the timer: sets redraw_hyper (the star blink)
+ *   C:0B290  bridge_tick_timer           true every 60 ticks (0.8 s) of the timer: sets redraw_hyper (the star blink)
  *   C:0B2B8  bridge_reset_to_home        galaxy position x 125, y 100, orbit 3
  *   C:0B2D2  bridge_idle_cb              the dialog idle callback of the Bridge (mode change, log mode, cruise, pad
  *                                        repeat, refresh,

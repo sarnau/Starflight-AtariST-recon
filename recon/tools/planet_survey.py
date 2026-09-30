@@ -263,6 +263,20 @@ def cmd_life(s, out):
 
 
 OBJ = {1: 'mineral', 2: 'artifact', 3: 'message', 4: 'special', 5: 'ruin', 6: 'creature', 9: 'specimen'}
+
+# what MSGTEXT entry k - 1 says, for the messages the story table lists (a message and a special object of kind k show it)
+MSGTEXT = {1: 'iridium invoice, Mardan 2', 2: 'log of the flares', 3: 'Academy cornerstone', 4: 'newspaper, royal celebration',
+           5: 'newspaper, cancer cure', 6: 'newspaper, tax hike', 7: 'magazine, brain transplant', 8: 'church sign',
+           9: 'history textbook', 10: 'newspaper, lunar homes', 11: 'newspaper, android rights', 12: 'newspaper, last animal',
+           13: 'newspaper, space missionaries', 14: 'navigational research station sign', 15: 'letter to Mars station',
+           16: 'Earth Base One quarantine', 17: 'mining stations need supplies', 18: 'mining station 82 sign',
+           19: 'mining station 17 sign', 20: 'mining station 244 sign', 21: 'indecipherable Phlegmak writing',
+           22: 'coordinates of two bases', 23: 'Harrison relocated', 24: 'orders from Harrison', 25: "Harrison's latest raid",
+           26: "newspaper, Harrison's hideout", 27: 'Elowan report, Dead Zone', 28: 'Tesseract and Red Cylinder',
+           29: "Harrison's structures", 30: 'coordinates 12N x 32E', 31: 'Pythagoras Constellation 216,87',
+           32: 'Black Egg at 238,189', 33: 'furry creature infestation', 34: 'Cloaking Device stolen',
+           35: 'Velox-Gazurtoid fighting', 36: "Noah 9 captain's log", 39: 'Gaal research station sign', 40: 'Project Teleport report',
+           49: "McConnell's teleport log"}
 SITES = [  # (planet number, file name, title, surface row py, column px) -- the TV's landing position
     (0x3D, 'crystal-cone', 'the Crystal Cone planet (20 x 198, orbit 3)', None, None),
     (0x1E, 'gazurtoid-ruins', 'the Gazurtoid nebula planet (68 x 66, orbit 1)', None, None),
@@ -327,6 +341,17 @@ def box_objects(s):
     return out
 
 
+def latlong(py, px):
+    """the game's latlong (plncache.c) and its "%2d%c x %3d%c" readout: the south and east halves count from 1, a zero
+    has no letter"""
+    t1, t2 = py - 576, px - 576
+    north, west = t1 < 0, t2 < 0
+    t1 = -t1 if north else t1 + 1
+    t2 = -t2 if west else t2 + 1
+    lat, lon = min(90, t1 * 5 // 32), min(180, t2 * 5 // 16)
+    return '%d%s x %d%s' % (lat, '' if lat == 0 else 'N' if north else 'S', lon, '' if lon == 0 else 'W' if west else 'E')
+
+
 def terrain(s, py, px):
     a = s.acre(py // 48, (px % 1152) // 24)
     return a[py % 48][(px % 1152) % 24]
@@ -356,12 +381,11 @@ def story_objects(s):
         py, px = box // 24 * 96 + r[4], box % 24 * 48 + (r[5] & 0x3f)
         e = terrain(s, py, px)
         what = {2: lambda k: arts[k] if 0 <= k < len(arts) else 'artifact %d' % k,     # artifact_name(n) = artname[n]
-                3: lambda k: 'message %d' % k, 4: lambda k: 'special object (message %d)' % k,
+                3: lambda k: 'message: ' + MSGTEXT.get(k, 'entry %d' % (k - 1)),
+                4: lambda k: 'special object: ' + MSGTEXT.get(k, 'entry %d' % (k - 1)),
                 5: lambda k: 'ancient ruin' if k % 2 == 0 else 'recent ruin'}.get(r[6], lambda k: 'type %d' % r[6])(r[7])
-        lat, lon = min(90, abs(py - 576) * 5 // 32), min(180, abs(px - 576) * 5 // 16)
         cls = 'water' if e <= 125 else ('high' if e >= 185 else 'midland')
-        print('| %d x %d | %d | %s | %d%s x %d%s | %d (%s) |' % (r[1], r[0], orbit, what, lat, 'N' if py < 576 else 'S',
-                                                             lon, 'W' if px < 576 else 'E', e, cls))
+        print('| %d x %d | %d | %s | %s | %d (%s) |' % (r[1], r[0], orbit, what, latlong(py, px), e, cls))
 
 
 def cmd_closeup(s, out):

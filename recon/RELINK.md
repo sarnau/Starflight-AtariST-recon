@@ -1909,6 +1909,23 @@ naming sweeps now use the current ones (tblit.c, strspan.c, tfill.c, tsave.c, gf
 o2_crew_heal.c, o2_cg_height.c, o2_planet_desc.c, o0_intro.c, o0_walk.c, comm_police.c). Comments only: the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+The Crystal Planet Run guide (docs/crystal-planet-run.html) checked against the code and corrected. The step counts
+come from a simulation of the game's movement code: 57 / 291 / 443 / 444 steps, 1,235 in all, 74.0 m³ of Endurium
+with the Class 1 engine (the hold runs 28.0, 24.6, 7.2, 46.5, 19.9, 43.5, 16.9 m³). The Flat Device and the Whining
+Orb are the depot's stock and cannot be sold; the distress fee is the distance to Arth ÷ 5 × the Endurium price (at least
+15,000 MU) and any alien ships jam the call; only 6.5 m³ of the spare deposit fit the 50 m³ hold. New in the guide:
+the Crystal Planet's star flares on day 32 (800 − 4 × 192), the hull melts without the Orb, arming away from the nexus
+destroys the planet, a first step back at a gate exit re-enters the gate, the deposits hold for the landing windows given,
+Veloxi tribute, an untrained navigator losing the coordinates, and one re-entry of the security code. The timing: the
+clock ticks an hour per timer B firing (720 × 1/75 s = 9.6 s, a day in 3.84 minutes) while underway; a hyperspace step
+is bounded by the Bridge's redraw and Vsync (43–53k instructions in the emulator, 8–16 steps a second), so the flight
+out takes one to two minutes and the ship reaches the Crystal Planet around day 5–10, far from day 32.
+planet_survey.py now converts row and column with the game's `latlong` (plncache.c): the south and east halves count
+from 1, and a zero has no letter. That moved 22 positions in the story table of docs/planet-survey.md (the Black Egg
+27N × 5E, the Crystal Orb 45N × 15E) and the Shimmering Ball in docs/gallery.md (11N × 32E). The table's messages are
+now named by what their MSGTEXT entry says instead of by number. A comment in bridge.c gave 60 ticks as 0.3 s; it is
+0.8 s. Comment and documentation only: the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

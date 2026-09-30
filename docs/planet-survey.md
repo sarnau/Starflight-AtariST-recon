@@ -195,73 +195,73 @@ as `latlong` does. Terrain 125 or less is water, and 185 or more is high ground.
 | 56 x 144 | 3 | ancient ruin | 28N x 12W | 150 (midland) |
 | 56 x 144 | 3 | ancient ruin | 28N x 12W | 166 (midland) |
 | 56 x 144 | 3 | ancient ruin | 29N x 13W | 148 (midland) |
-| 132 x 165 | 1 | ancient ruin | 46N x 14E | 202 (high) |
+| 132 x 165 | 1 | ancient ruin | 46N x 15E | 202 (high) |
 | 132 x 165 | 1 | ancient ruin | 46N x 15E | 209 (high) |
 | 132 x 165 | 1 | ancient ruin | 45N x 15E | 221 (high) |
-| 132 x 165 | 1 | ancient ruin | 45N x 14E | 227 (high) |
+| 132 x 165 | 1 | ancient ruin | 45N x 15E | 227 (high) |
 | 132 x 165 | 1 | ancient ruin | 45N x 14E | 237 (high) |
 | 132 x 165 | 1 | ancient ruin | 46N x 14E | 210 (high) |
-| 154 x 62 | 4 | ancient ruin | 41S x 15W | 126 (midland) |
+| 154 x 62 | 4 | ancient ruin | 42S x 15W | 126 (midland) |
 | 154 x 62 | 4 | ancient ruin | 40S x 13W | 133 (midland) |
 | 145 x 107 | 6 | ancient ruin | 36N x 90E | 219 (high) |
 | 192 x 152 | 5 | ancient ruin | 46N x 45E | 193 (high) |
-| 192 x 152 | 5 | ancient ruin | 46N x 44E | 192 (high) |
+| 192 x 152 | 5 | ancient ruin | 46N x 45E | 192 (high) |
 | 192 x 152 | 5 | ancient ruin | 46N x 45E | 184 (midland) |
 | 192 x 152 | 5 | ancient ruin | 46N x 45E | 184 (midland) |
 | 192 x 152 | 5 | ancient ruin | 47N x 45E | 182 (midland) |
 | 215 x 86 | 3 | Hypercube | 11N x 104W | 149 (midland) |
-| 215 x 86 | 4 | Ring Device | 89N x 0E | 185 (high) |
-| 234 x 20 | 4 | Black Egg | 34S x 98E | 227 (high) |
+| 215 x 86 | 4 | Ring Device | 89N x 0 | 185 (high) |
+| 234 x 20 | 4 | Black Egg | 34S x 99E | 227 (high) |
 | 238 x 189 | 6 | Black Egg | 51N x 16E | 206 (high) |
-| 180 x 124 | 3 | Rod Device | 59N x 22E | 233 (high) |
+| 180 x 124 | 3 | Rod Device | 59N x 23E | 233 (high) |
 | 18 x 50 | 8 | Tesseract | 15N x 44W | 235 (high) |
 | 81 x 98 | 1 | Ellipsoid | 44S x 137W | 255 (high) |
 | 112 x 200 | 5 | Red Cylinder | 59N x 64W | 181 (midland) |
-| 68 x 66 | 1 | Shimmering Ball | 11N x 31E | 182 (midland) |
+| 68 x 66 | 1 | Shimmering Ball | 11N x 32E | 182 (midland) |
 | 118 x 146 | 5 | Dodecahedron | 15S x 20W | 211 (high) |
-| 143 x 115 | 5 | Black Egg | 27N x 4E | 205 (high) |
+| 143 x 115 | 5 | Black Egg | 27N x 5E | 205 (high) |
 | 56 x 144 | 3 | Crystal Pearl | 28N x 14W | 161 (midland) |
 | 20 x 198 | 3 | Crystal Cone | 29S x 55W | 199 (high) |
-| 132 x 165 | 1 | Crystal Orb | 45N x 14E | 229 (high) |
-| 215 x 86 | 3 | message 1 | 11N x 104W | 149 (midland) |
-| 215 x 86 | 3 | message 2 | 11N x 104W | 149 (midland) |
-| 215 x 86 | 3 | message 3 | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 4) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 5) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 6) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 7) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 8) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 9) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 10) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 11) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 12) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 3 | special object (message 13) | 21N x 112W | 135 (midland) |
-| 215 x 86 | 4 | message 14 | 89N x 0E | 185 (high) |
-| 217 x 88 | 2 | message 15 | 55N x 16W | 243 (high) |
-| 217 x 88 | 2 | message 16 | 55N x 16W | 243 (high) |
-| 217 x 88 | 2 | message 17 | 55N x 16W | 243 (high) |
-| 217 x 88 | 4 | message 18 | 0S x 0W | 211 (high) |
-| 217 x 88 | 4 | special object (message 19) | 0S x 0W | 211 (high) |
-| 217 x 88 | 4 | special object (message 20) | 0S x 0W | 211 (high) |
-| 234 x 20 | 4 | message 21 | 34S x 98E | 227 (high) |
-| 180 x 124 | 3 | message 22 | 59N x 22E | 233 (high) |
-| 180 x 124 | 3 | message 23 | 53N x 12E | 222 (high) |
-| 180 x 124 | 3 | special object (message 24) | 53N x 12E | 222 (high) |
-| 180 x 124 | 3 | special object (message 25) | 53N x 12E | 222 (high) |
-| 180 x 124 | 3 | special object (message 26) | 53N x 12E | 222 (high) |
-| 180 x 120 | 4 | message 27 | 34N x 28E | 221 (high) |
-| 129 x 33 | 2 | message 28 | 60S x 45E | 185 (high) |
-| 81 x 98 | 1 | special object (message 29) | 60S x 45E | 175 (midland) |
-| 68 x 66 | 1 | special object (message 30) | 60S x 45E | 49 (water) |
-| 68 x 66 | 1 | special object (message 31) | 60S x 45E | 49 (water) |
-| 125 x 100 | 5 | special object (message 32) | 60S x 45E | 182 (midland) |
-| 123 x 101 | 2 | message 33 | 17N x 162E | 202 (high) |
-| 118 x 146 | 5 | message 34 | 15S x 20W | 211 (high) |
-| 143 x 115 | 5 | message 35 | 27N x 4E | 205 (high) |
-| 175 x 94 | 3 | message 36 | 22N x 97W | 229 (high) |
-| 164 x 85 | 8 | special object (message 39) | 22N x 97W | 181 (midland) |
-| 165 x 84 | 8 | message 40 | 74S x 65E | 209 (high) |
-| 192 x 152 | 5 | message 49 | 46N x 45E | 193 (high) |
+| 132 x 165 | 1 | Crystal Orb | 45N x 15E | 229 (high) |
+| 215 x 86 | 3 | message: iridium invoice, Mardan 2 | 11N x 104W | 149 (midland) |
+| 215 x 86 | 3 | message: log of the flares | 11N x 104W | 149 (midland) |
+| 215 x 86 | 3 | message: Academy cornerstone | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, royal celebration | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, cancer cure | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, tax hike | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: magazine, brain transplant | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: church sign | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: history textbook | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, lunar homes | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, android rights | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, last animal | 21N x 112W | 135 (midland) |
+| 215 x 86 | 3 | special object: newspaper, space missionaries | 21N x 112W | 135 (midland) |
+| 215 x 86 | 4 | message: navigational research station sign | 89N x 0 | 185 (high) |
+| 217 x 88 | 2 | message: letter to Mars station | 55N x 16W | 243 (high) |
+| 217 x 88 | 2 | message: Earth Base One quarantine | 55N x 16W | 243 (high) |
+| 217 x 88 | 2 | message: mining stations need supplies | 55N x 16W | 243 (high) |
+| 217 x 88 | 4 | message: mining station 82 sign | 0 x 0 | 211 (high) |
+| 217 x 88 | 4 | special object: mining station 17 sign | 0 x 0 | 211 (high) |
+| 217 x 88 | 4 | special object: mining station 244 sign | 0 x 0 | 211 (high) |
+| 234 x 20 | 4 | message: indecipherable Phlegmak writing | 34S x 99E | 227 (high) |
+| 180 x 124 | 3 | message: coordinates of two bases | 59N x 23E | 233 (high) |
+| 180 x 124 | 3 | message: Harrison relocated | 53N x 13E | 222 (high) |
+| 180 x 124 | 3 | special object: orders from Harrison | 53N x 13E | 222 (high) |
+| 180 x 124 | 3 | special object: Harrison's latest raid | 53N x 13E | 222 (high) |
+| 180 x 124 | 3 | special object: newspaper, Harrison's hideout | 53N x 13E | 222 (high) |
+| 180 x 120 | 4 | message: Elowan report, Dead Zone | 34N x 28E | 221 (high) |
+| 129 x 33 | 2 | message: Tesseract and Red Cylinder | 60S x 45E | 185 (high) |
+| 81 x 98 | 1 | special object: Harrison's structures | 60S x 45E | 175 (midland) |
+| 68 x 66 | 1 | special object: coordinates 12N x 32E | 60S x 45E | 49 (water) |
+| 68 x 66 | 1 | special object: Pythagoras Constellation 216,87 | 60S x 45E | 49 (water) |
+| 125 x 100 | 5 | special object: Black Egg at 238,189 | 60S x 45E | 182 (midland) |
+| 123 x 101 | 2 | message: furry creature infestation | 17N x 162E | 202 (high) |
+| 118 x 146 | 5 | message: Cloaking Device stolen | 15S x 20W | 211 (high) |
+| 143 x 115 | 5 | message: Velox-Gazurtoid fighting | 27N x 5E | 205 (high) |
+| 175 x 94 | 3 | message: Noah 9 captain's log | 22N x 97W | 229 (high) |
+| 164 x 85 | 8 | special object: Gaal research station sign | 22N x 97W | 181 (midland) |
+| 165 x 84 | 8 | message: Project Teleport report | 74S x 66E | 209 (high) |
+| 192 x 152 | 5 | message: McConnell's teleport log | 46N x 45E | 193 (high) |
 
 Every story artifact and message lies on land. This includes the Crystal Cone: it lies at 29S x 55W on high ground
 (terrain 199), exactly where the cluebook places it. A later PC version had to move the Cone out of the water

@@ -166,7 +166,7 @@ Cone lies on a ruin, on high rock (terrain 199). Nothing else is there: this is 
 
 ![The Crystal Cone's site](images/closeup-crystal-cone.png)
 
-**The Shimmering Ball** on the Gazurtoid nebula planet (68 x 66, orbit 1, at 11N x 31E). The four boxes around it hold
+**The Shimmering Ball** on the Gazurtoid nebula planet (68 x 66, orbit 1, at 11N x 32E). The four boxes around it hold
 86 objects: 42 creatures, 34 mineral deposits, 7 ruins, the Shimmering Ball and another artifact from a chance ruin, and
 one special object. The ancient ruin to the left has its Endurium deposit one diagonal step away.
 

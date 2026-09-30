@@ -25,7 +25,7 @@ VOID comm_script_ask(text)
 BYTE *text;
 {
 	comm_select_alien_side();
-	comm_print_speaker_header(1);
+	comm_print_speaker_header(SPK_ALIEN);
 	cm_expand(text);
 	comm_reply_deadline = timer_fires(TIMER_A) + (comm_handler == comm_orbit_permission_step ? 15 : 10) * 72;
 	comm_state = CS_WAIT;
@@ -83,7 +83,7 @@ WORD reply;
 	if (deny || orbit_tries >= 5) {
 		comm_state = CS_DONE;
 		sprintf(buf, "Permission to orbit %s", deny ? "denied." : "granted.");
-		comm_print_speaker_header(1);
+		comm_print_speaker_header(SPK_ALIEN);
 		cm_expand(buf);
 		comm_set_ended(-1);
 		if (!deny) {

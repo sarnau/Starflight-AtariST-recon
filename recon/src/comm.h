@@ -222,6 +222,9 @@ struct commflags {
 	BYTE alien_has_syllables;	/* D:D3FF */
 };
 extern struct commflags comm_flags;	/* D:D3F6 */
+/* comm_print_speaker_header's speaker: the index into speaker_name[] */
+#define SPK_PLAYER	0
+#define SPK_ALIEN	1
 extern BYTE comm_ship_name[];
 extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group GRP_ALIEN_TEXT */
 extern WORD comm_time;

@@ -67,7 +67,7 @@ WORD reply;
 			cargo_add(OBJ_MINERAL, MIN_ENDURIUM, min(150, cargo_free_space()));
 			bridge_draw_status_values(-1);
 		}
-		comm_print_speaker_header(1);
+		comm_print_speaker_header(SPK_ALIEN);
 		cm_expand(elowan_fuel_msgs[idx]);
 	} else
 		comm_state = CS_DONE;

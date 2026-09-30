@@ -132,7 +132,7 @@ VOID cm_speak()
 
 	if (cm_cur) {
 		x = comm_flags.alien_speaking ? 1 : 0;
-		comm_print_speaker_header(comm_flags.alien_speaking ? 1 : 0);
+		comm_print_speaker_header(comm_flags.alien_speaking ? SPK_ALIEN : SPK_PLAYER);
 		btx_text(x + GRP_TEXT, cm_cur->ph_cur->ph_mood_or_text_id - 1, buf);
 		cm_expand(buf);
 		comm_last_spoken_alt = cm_cur->ph_cur;

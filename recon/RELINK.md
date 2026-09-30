@@ -1739,6 +1739,10 @@ them. `land_globe`'s three calls without an argument stay (the original's), comm
 docs/bugs.md. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
 mismatches.
 
+**The speakers named (done).** comm.h `SPK_PLAYER` (0, "TRANSMITTING") and `SPK_ALIEN` (1, "RECEIVING"), the index into
+`speaker_name[]` that `comm_print_speaker_header` takes: the dialogue scripts and `cm_speak` pass them (were 1 / 0).
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

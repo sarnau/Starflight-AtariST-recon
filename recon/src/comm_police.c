@@ -53,12 +53,12 @@ WORD reply;
 VOID comm_police_security_check()
 {
 	comm_select_alien_side();
-	comm_print_speaker_header(1);
+	comm_print_speaker_header(SPK_ALIEN);
 	cm_expand(police_msg_code.challenge);
 	ticwait(25);
 	comm_state = CS_RUN;
 	if (seccheck()) {
-		comm_print_speaker_header(1);
+		comm_print_speaker_header(SPK_ALIEN);
 		cm_expand(police_msg_code.ok);
 		ticwait(25);
 		comm_state = CS_DONE;

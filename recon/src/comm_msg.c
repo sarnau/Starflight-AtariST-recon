@@ -41,7 +41,7 @@ BYTE *msg;
 	comm_change_attitude(100);
 	if (msg) {
 		comm_select_alien_side();
-		comm_print_speaker_header(1);
+		comm_print_speaker_header(SPK_ALIEN);
 		cm_expand(msg);
 	}
 }

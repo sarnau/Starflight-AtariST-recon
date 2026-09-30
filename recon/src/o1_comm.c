@@ -241,7 +241,7 @@ BYTE *yesno_text[] = { "YES", "NO" };
 VOID comm_print_yes_no(v)
 WORD v;
 {
-	comm_print_speaker_header(0);
+	comm_print_speaker_header(SPK_PLAYER);
 	tw_printf("%s.\n", yesno_text[v]);
 }
 

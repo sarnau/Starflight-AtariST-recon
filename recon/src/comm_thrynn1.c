@@ -81,12 +81,12 @@ WORD reply;
 			cargo_add(OBJ_ARTIFACT, ART_BLACK_BOX);
 			bridge_draw_status_values(-1);
 		} else {
-			comm_print_speaker_header(1);
+			comm_print_speaker_header(SPK_ALIEN);
 			cm_expand(thrynn_msg_too_poor);
 			comm_change_attitude(5);
 		}
 	} else {
-		comm_print_speaker_header(1);
+		comm_print_speaker_header(SPK_ALIEN);
 		cm_expand("Very wellll.");
 	}
 	comm_handler = 0;

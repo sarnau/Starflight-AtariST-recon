@@ -309,6 +309,10 @@ extern BYTE isplanet();
 extern VOID timers_init(), timer_set_deadline(), timer_event(), date_decode(), bridgedirty_clear(), bridgedirty_set(),
 	tiletext();
 extern WORD timer_fires(), menu_options();
+/* menu_options' result */
+#define MO_QUIT		(-1)		/* QUIT */
+#define MO_LOADED	0		/* LOAD or NEW: a game was loaded or created */
+#define MO_RESUME	1		/* RESUME or SAVE: go on */
 extern BYTE hour_changed();
 extern LONG timer_remaining();
 extern BYTE timer_poll();

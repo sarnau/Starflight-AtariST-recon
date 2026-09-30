@@ -68,7 +68,7 @@ BYTE **argv;
 		switch (state) {
 		case GM_OPTIONS:
 			gs.mode = prev;
-			if (menu_options(-1) < 0)
+			if (menu_options(-1) < 0)	/* MO_QUIT */
 				next = GM_QUIT;
 			else
 				next = (UBYTE) gs.mode;
@@ -266,7 +266,7 @@ BYTE cansave;
 			choice = dlgrun(0L, NULL);
 			if (!choice) {
 				timer_set_deadline(0, timrd() + t);
-				return 1;
+				return MO_RESUME;
 			}
 		} else
 			choice = OPT_LOAD;
@@ -349,13 +349,13 @@ BYTE cansave;
 	timer_set_deadline(0, timrd() + t);
 	switch (choice) {
 	case OPT_SAVE:
-		return 1;
+		return MO_RESUME;
 	case OPT_LOAD:
-		return 0;
+		return MO_LOADED;
 	case OPT_NEW:
-		return 0;
+		return MO_LOADED;
 	case OPT_QUIT:
-		return -1;
+		return MO_QUIT;
 	}
 }
 

@@ -2299,13 +2299,13 @@ BYTE from_planet;
 			else
 				cruise = -1;
 			switch (menu_options(cruise)) {
-			case -1:
+			case MO_QUIT:
 				bridge_ret = GM_QUIT;
 				break;
-			case 0:
+			case MO_LOADED:
 				bridge_ret = gs.mode + GM_LOADED;
 				break;
-			case 1:
+			case MO_RESUME:
 				prev = BINIT_OPTIONS;
 				break;
 			default:

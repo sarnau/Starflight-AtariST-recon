@@ -1700,6 +1700,11 @@ mismatches.
 `_land_tab9+8` / `_land_row9+8` under their new names; the relink IDENTICAL, no dummies; `verify.py --all` 204 modules,
 0 mismatches.
 
+**menu_options' results named (done).** gs.h `MO_QUIT` (-1), `MO_LOADED` (0: a game was loaded or created),
+`MO_RESUME` (1): `menu_options` returns them and the Bridge's and the terrain vehicle's switches test them (were -1 / 0 /
+1). `main`'s `menu_options(-1) < 0` stays a sign test with a `MO_QUIT` comment: `== MO_QUIT` compiles differently.
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

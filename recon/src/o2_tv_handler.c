@@ -111,13 +111,13 @@ BYTE land;
 			break;
 		if (tvexit == TV_OPTIONS) {
 			switch (menu_options(0)) {
-			case -1:
+			case MO_QUIT:
 				tvexit = GM_QUIT;
 				break;
-			case 0:
+			case MO_LOADED:
 				tvexit = gs.mode + GM_LOADED;
 				break;
-			case 1:
+			case MO_RESUME:
 				prev = TV_OPTIONS;
 				tvexit = GM_STAY;
 				break;

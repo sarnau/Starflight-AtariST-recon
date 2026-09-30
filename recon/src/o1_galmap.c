@@ -29,8 +29,8 @@ BYTE mark;
 	hy_py = py;
 	hy_px = px;
 	hy_mark = mark;
-	hy_vy = min(157, max(0, hy_py - 34));
-	hy_vx = min(115, max(0, hy_px - 70));
+	hy_vy = min(GMAP_MAX_VY, max(0, hy_py - GMAP_ROWS / 2));
+	hy_vx = min(GMAP_MAX_VX, max(0, hy_px - GMAP_COLS / 2));
 	hy_vy -= hy_vy % 5;
 	hy_vx -= hy_vx % 5;
 	hyper_map_frame(hy_vy, hy_vx, mark);
@@ -46,7 +46,7 @@ BYTE mark;
 {
 	screen_title("Galactic Map");
 	fillrec(AT(12), AT(4), AT_FAR(-4), AT_FAR(-4), CLR_WHITE);
-	fillrec(AT(12), AT(16), AT(80), AT(156), CLR_GREY);
+	fillrec(AT(GMAP_TOP), AT(GMAP_LEFT), AT(GMAP_BOTTOM), AT(GMAP_LEFT + GMAP_COLS), CLR_GREY);
 	hyper_map_view(vy, vx, mark);
 }
 
@@ -61,8 +61,8 @@ BYTE flag;
 	struct flux *p;
 	BYTE rem;
 
-	fillrec(AT(13), AT(17), AT(79), AT(155), CLR_BLACK);
-	setclip(AT(13), AT(17), AT(79), AT(155));
+	fillrec(AT(GMAP_TOP + 1), AT(GMAP_LEFT + 1), AT(GMAP_BOTTOM - 1), AT(GMAP_LEFT + GMAP_COLS - 1), CLR_BLACK);
+	setclip(AT(GMAP_TOP + 1), AT(GMAP_LEFT + 1), AT(GMAP_BOTTOM - 1), AT(GMAP_LEFT + GMAP_COLS - 1));
 	for (i = 0, p = hy_flux; i < NFLUX; i++, p++) {
 		if (!game_state_bit_test(GS_FLUXGATES, i))
 			continue;
@@ -72,39 +72,39 @@ BYTE flag;
 		x2 = p->fx_x2;
 		if (y1 < vy && y2 < vy)
 			continue;
-		if (vy + 68 < y1 && vy + 68 < y2)
+		if (vy + GMAP_ROWS < y1 && vy + GMAP_ROWS < y2)
 			continue;
 		if (x1 < vx && x2 < vx)
 			continue;
-		if (vx + 140 < x1 && vx + 140 < x2)
+		if (vx + GMAP_COLS < x1 && vx + GMAP_COLS < x2)
 			continue;
-		drwline(AT(80) - (y1 - vy), x1 - vx + AT(16), AT(80) - (y2 - vy), x2 - vx + AT(16), CLR_WHITE);
+		drwline(AT(GMAP_BOTTOM) - (y1 - vy), x1 - vx + AT(GMAP_LEFT), AT(GMAP_BOTTOM) - (y2 - vy), x2 - vx + AT(GMAP_LEFT), CLR_WHITE);
 	}
 	q = hy_stars;
 	for (n = 0; q->st_y < vy; n++, q++)
 		;
-	for (k = n; k < NSTARS && q->st_y < vy + 68; k++, q++)
+	for (k = n; k < NSTARS && q->st_y < vy + GMAP_ROWS; k++, q++)
 		;
 	i = n;
 	q = hy_stars + n;
 	for (; i < k; i++, q++) {
 		if (vx > q->st_x)
 			continue;
-		if (q->st_x >= vx + 140)
+		if (q->st_x >= vx + GMAP_COLS)
 			continue;
 		s = hyper_star_class(q);
-		gfx_fill_ellipse_v(AT(80) - (q->st_y - vy), q->st_x - vx + AT(16), 1, 1, s);
+		gfx_fill_ellipse_v(AT(GMAP_BOTTOM) - (q->st_y - vy), q->st_x - vx + AT(GMAP_LEFT), 1, 1, s);
 	}
 	r = hy_neb;
-	if (vy <= 10)
+	if (vy <= GMAP_NEB_MARGIN)
 		n = 0;
 	else
-		for (n = 0; r->nb_y + 10 < vy; n++, r++)
+		for (n = 0; r->nb_y + GMAP_NEB_MARGIN < vy; n++, r++)
 			;
-	if (vy == 157)
+	if (vy == GMAP_MAX_VY)
 		k = NNEBULAE;
 	else
-		for (k = n; k < NNEBULAE && (WORD) r->nb_y - 10 < (WORD) vy + 68; k++, r++)
+		for (k = n; k < NNEBULAE && (WORD) r->nb_y - GMAP_NEB_MARGIN < (WORD) vy + GMAP_ROWS; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;
@@ -113,29 +113,29 @@ BYTE flag;
 		y = r->nb_y;
 		if (y + rad <= vy)
 			continue;
-		if (y - rad >= vy + 68)
+		if (y - rad >= vy + GMAP_ROWS)
 			continue;
 		x = r->nb_x;
 		if (vx >= x + rad)
 			continue;
-		if (x - rad >= vx + 140)
+		if (x - rad >= vx + GMAP_COLS)
 			continue;
-		gfx_fill_ellipse_v(AT(80) - (y - vy), x - vx + AT(16), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
+		gfx_fill_ellipse_v(AT(GMAP_BOTTOM) - (y - vy), x - vx + AT(GMAP_LEFT), rad + EX_HALF, rad + EX_HALF, CLR_LTGREEN);
 	}
-	if (flag && vy <= hy_py && hy_py < vy + 68 && vx <= hy_px && hy_px < vx + 140)
-		Tblit(AT(80) - min(hy_py - vy, 67), max(hy_px - vx, 1) + AT(16), TG_MAP, STARS_SHIP_S + 2, TB_MASKED);
+	if (flag && vy <= hy_py && hy_py < vy + GMAP_ROWS && vx <= hy_px && hy_px < vx + GMAP_COLS)
+		Tblit(AT(GMAP_BOTTOM) - min(hy_py - vy, GMAP_ROWS - 1), max(hy_px - vx, 1) + AT(GMAP_LEFT), TG_MAP, STARS_SHIP_S + 2, TB_MASKED);
 	scrfull();
-	x = AT(16);
-	n = AT(80);
-	for (t = 5, s = 1; t < 68; t += 5, s++) {
+	x = AT(GMAP_LEFT);
+	n = AT(GMAP_BOTTOM);
+	for (t = GMAP_TICK, s = 1; t < GMAP_ROWS; t += GMAP_TICK, s++) {
 		y = n - t;
 		fillrec(y, x, y + 1, (rem = s % 5) ? x + 2 : x + 4, CLR_GREY);
 		if (!rem)
 			prntat(y - 2, x - 12, TX_INVERSE, "%3d", vy + t);
 	}
-	y = AT(80);
-	n = AT(16);
-	for (t = 5, s = 1; t < 140; t += 5, s++) {
+	y = AT(GMAP_BOTTOM);
+	n = AT(GMAP_LEFT);
+	for (t = GMAP_TICK, s = 1; t < GMAP_COLS; t += GMAP_TICK, s++) {
 		x = n + t;
 		fillrec((rem = s % 5) ? y - 2 : y - 4, x, y, x + 1, CLR_GREY);
 		if (!rem)

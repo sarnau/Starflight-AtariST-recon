@@ -90,14 +90,14 @@ WORD hyper_map_click_cb()
 BYTE hyper_map_in_bounds(y, x)
 WORD y, x;
 {
-	return (12 < y && y < 80 && 16 < x && x < 156) ? 1 : 0;
+	return (GMAP_TOP < y && y < GMAP_BOTTOM && GMAP_LEFT < x && x < GMAP_LEFT + GMAP_COLS) ? 1 : 0;
 }
 
 VOID hyper_map_coords(py, px)
 WORD *py, *px;
 {
-	*py = hy_vy + (68 - (*py - 12));
-	*px = hy_vx + *px - 16;
+	*py = hy_vy + (GMAP_ROWS - (*py - GMAP_TOP));
+	*px = hy_vx + *px - GMAP_LEFT;
 }
 
 VOID hyper_map_print_coords(col, y, x)
@@ -125,20 +125,20 @@ WORD item;
 {
 	switch (item) {
 	case GMI_UP:
-		hy_vy = min(hy_vy + 40, 157);
+		hy_vy = min(hy_vy + GMAP_STEP_Y, GMAP_MAX_VY);
 		break;
 	case GMI_DOWN:
-		hy_vy = max(hy_vy - 40, 0);
+		hy_vy = max(hy_vy - GMAP_STEP_Y, 0);
 		break;
 	case GMI_LEFT:
-		hy_vx = max(hy_vx - 70, 0);
+		hy_vx = max(hy_vx - GMAP_STEP_X, 0);
 		break;
 	case GMI_RIGHT:
-		hy_vx = min(hy_vx + 70, 115);
+		hy_vx = min(hy_vx + GMAP_STEP_X, GMAP_MAX_VX);
 		break;
 	}
-	hy_vy -= hy_vy % 5;
-	hy_vx -= hy_vx % 5;
+	hy_vy -= hy_vy % GMAP_TICK;
+	hy_vx -= hy_vx % GMAP_TICK;
 	scrcopy();
 	setshow(0);
 	hyper_map_view(hy_vy, hy_vx, hy_mark);

@@ -1770,6 +1770,14 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 `snd_playback` stub loads into its port register. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The Galactic Map's geometry named (done).** hyper.h: the view `GMAP_ROWS` x `GMAP_COLS` (68 x 140 galaxy units) at
+`GMAP_TOP` / `GMAP_LEFT` (12 / 16 half cells, `GMAP_BOTTOM` 80), the axis tick and origin grid `GMAP_TICK` (5), the scroll
+steps `GMAP_STEP_Y` / `GMAP_STEP_X` (40 / 70) and limits `GMAP_MAX_VY` / `GMAP_MAX_VX` (157 / 115: the view then reaches
+past the galaxy), and the nebula search margin `GMAP_NEB_MARGIN` (10). `hyper_show_map` centres by `GMAP_ROWS / 2` /
+`GMAP_COLS / 2` (were 34 / 70); `hyper_map_view`, `hyper_map_in_bounds`, `hyper_map_coords` and `hyper_map_scroll_cb` use
+them for the bare numbers. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

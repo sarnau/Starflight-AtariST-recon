@@ -35,6 +35,19 @@ extern struct nebula *hy_neb;	/* D:D360 nebula records, sorted by y */
 extern struct flux *hy_flux;	/* D:D364 flux gate records: 64 one-way records, 32 gates listed from both ends; sorted by fx_y1 */
 extern UBYTE hy_py;		/* D:9FB8 map position y of the ship (the "Start Pos") */
 extern UBYTE hy_px;		/* D:9FB9 map position x */
+/* the Galactic Map (o1_galmap.c, o1_galmap_ui.c): a view of GMAP_ROWS x GMAP_COLS galaxy units, one per half cell, its
+   bottom-left corner at half cell (GMAP_BOTTOM, GMAP_LEFT); the view origin (hy_vy, hy_vx) is its bottom-left unit */
+#define GMAP_ROWS	68
+#define GMAP_COLS	140
+#define GMAP_TOP	12		/* half cells: the row above the view */
+#define GMAP_LEFT	16		/* half cells: the column left of the view */
+#define GMAP_BOTTOM	(GMAP_TOP + GMAP_ROWS)
+#define GMAP_TICK	5		/* the axis ticks, and the grid the view origin snaps to */
+#define GMAP_STEP_Y	40		/* a scroll up or down */
+#define GMAP_STEP_X	70		/* a scroll left or right */
+#define GMAP_MAX_VY	157		/* the highest view origin (the view then reaches y 224, past the galaxy) */
+#define GMAP_MAX_VX	115		/* (x 254) */
+#define GMAP_NEB_MARGIN	10		/* the nebulae are searched this far beyond the view (their radius) */
 extern UBYTE hy_vy;		/* D:9FBA map view origin y */
 extern UBYTE hy_vx;		/* D:9FBB map view origin x */
 extern BYTE hy_mark;		/* D:9FBC show the position marker */

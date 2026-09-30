@@ -54,31 +54,28 @@ BYTE (*proc)();
 			strcpy(path + 2, name);
 		} else
 			strcpy(path, name);
-		if (mode != FA_CREATE) {
-			if ((fh = Fopen(path, mode == FA_DELETE ? 0 : mode)) < 0)
-				goto fail;
+		if (mode == FA_CREATE || (fh = Fopen(path, mode == FA_DELETE ? 0 : mode)) >= 0) {
+			if (mode == FA_RECREATE) {
+				Fclose(fh);
+				fh = Fcreate(path, 512);
+			} else if (mode == FA_CREATE)
+				fh = Fcreate(path, 512);
+			if (fh >= 0 && (!proc || (*proc)(fh))) {
+				Fclose(fh);
+				if (mode == FA_DELETE)
+					Fdelete(path);
+				setshow(show);
+				return;
+			}
+			if (fh >= 0)
+				Fclose(fh);
+			if (mode == FA_READ)
+				msgfront("Disk read error");
+			else
+				msgfront("Disk write error");
+			bonk();
+			kbwait();
 		}
-		if (mode == FA_RECREATE) {
-			Fclose(fh);
-			fh = Fcreate(path, 512);
-		} else if (mode == FA_CREATE)
-			fh = Fcreate(path, 512);
-		if (fh >= 0 && (!proc || (*proc)(fh))) {
-			Fclose(fh);
-			if (mode == FA_DELETE)
-				Fdelete(path);
-			setshow(show);
-			return;
-		}
-		if (fh >= 0)
-			Fclose(fh);
-		if (mode == FA_READ)
-			msgfront("Disk read error");
-		else
-			msgfront("Disk write error");
-		bonk();
-		kbwait();
-fail:
 		if (tries >= 2) {
 			mourest();
 			scrcopy();

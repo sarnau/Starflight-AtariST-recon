@@ -1600,6 +1600,12 @@ Amiga startup linked in as dead code, writes: a `LONG` (the saved stack pointer)
 203 modules identical, globals.c only `_DOSBase,56` split into `_DOSBase,4` and `_DOSBase_spare,52`; the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Fewer gotos (done).** `fileproc`'s `goto fail` (a failed `Fopen`: past the error report to the retry) is an `if`
+around the create / process / report part. In `doprnt` the arithmetic escapes' 13 `goto again` are `continue` of a
+`while (1)` around the parse, ended by `done: break;` (Omega's doprint.c has the same shape). Four gotos stay, each
+explained in the file: `done`, `sw`, `sel`, `fill`. Checks: `asmcheck.py` shows only the compiler's local labels
+renumbered in the two modules; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

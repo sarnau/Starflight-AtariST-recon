@@ -13,6 +13,11 @@
  *   C:1B854  putnum    value.w in a base, recursing per digit
  *   C:1B8E8  putlnum   the same for an unsigned long                   (uses .uldiv / .ulrem)
  *   C:1B97E  doprnt    the formatter
+ *
+ * The arithmetic escapes re-read the format with the new argument: `continue` of the `while (1)` around the parse (as in
+ * Omega).  Four gotos stay, as no structured statement gives the original's branch targets: `done` (the parse-table
+ * escape lands on the loop's own break, not past it), `sw` ('*' dispatches the next format letter again), `sel` (out
+ * of the select's scan loop to its break) and `fill` ('z' joins the default arm, which case 0 already falls into).
  */
 #include "sf.h"
 #include "sys.h"
@@ -88,210 +93,211 @@ BYTE *parsetab;
 	while (c = *fmt++) {
 		if (c == '%') {
 			arg = *bp;
-again:
-			c = *fmt++;
-			if (c >= '0' && c <= '9') {
-				zeropad = (c == '0');
-				num = c - '0';
-				while ((c = *fmt++) >= '0' && c <= '9')
-					num = c + num * 10 - '0';
-				width = num;
-			} else {
-				num = 0;
-				zeropad = 0;
-				width = 1;
-			}
-			if (parsetab && (n = fmtchr(parsetab, c))) {
-				(*(WORD (*)()) *(&parsetab + n))(arg, num, addchar, &bp, &fmt);
-				goto done;
-			}
-sw:
-			switch (c) {
-			case 'd':
-				if (arg < 0) {
-					(*addchar)('-');
-					num--;
-					arg = -arg;
+			while (1) {
+				c = *fmt++;
+				if (c >= '0' && c <= '9') {
+					zeropad = (c == '0');
+					num = c - '0';
+					while ((c = *fmt++) >= '0' && c <= '9')
+						num = c + num * 10 - '0';
+					width = num;
+				} else {
+					num = 0;
+					zeropad = 0;
+					width = 1;
 				}
-			case 'u':
-				putnum(arg, num, zeropad, 10, addchar);
-				bp++;
-				break;
-			case 's':
-				s = *((BYTE **) bp)++;
-				if (s)
-					while (*s) {
-						(*addchar)(*s++);
+				if (parsetab && (n = fmtchr(parsetab, c))) {
+					(*(WORD (*)()) *(&parsetab + n))(arg, num, addchar, &bp, &fmt);
+					goto done;
+				}
+sw:
+				switch (c) {
+			case 'd':
+					if (arg < 0) {
+						(*addchar)('-');
 						num--;
+						arg = -arg;
 					}
-				while (num-- > 0)
-					(*addchar)(' ');
-				break;
+			case 'u':
+					putnum(arg, num, zeropad, 10, addchar);
+					bp++;
+					break;
+			case 's':
+					s = *((BYTE **) bp)++;
+					if (s)
+						while (*s) {
+							(*addchar)(*s++);
+							num--;
+						}
+					while (num-- > 0)
+						(*addchar)(' ');
+					break;
 			case 'c':
-				if (num > 1) {
+					if (num > 1) {
+						while (num > 2) {
+							(*addchar)(0);
+							num--;
+						}
+						(*addchar)(arg >> 8);
+					}
+					(*addchar)(arg);
+					bp++;
+					break;
+			case 'w':
 					while (num > 2) {
 						(*addchar)(0);
 						num--;
 					}
+					(*addchar)(arg);
 					(*addchar)(arg >> 8);
-				}
-				(*addchar)(arg);
-				bp++;
-				break;
-			case 'w':
-				while (num > 2) {
-					(*addchar)(0);
-					num--;
-				}
-				(*addchar)(arg);
-				(*addchar)(arg >> 8);
-				bp++;
-				break;
+					bp++;
+					break;
 			case 'X':
 			case 'x':
-				putnum(arg, num, zeropad, 16, addchar);
-				bp++;
-				break;
+					putnum(arg, num, zeropad, 16, addchar);
+					bp++;
+					break;
 			case 'o':
-				putnum(arg, num, zeropad, 8, addchar);
-				bp++;
-				break;
+					putnum(arg, num, zeropad, 8, addchar);
+					bp++;
+					break;
 			case 'l':
-				lp = (LONG *) bp;
-				n = 11;
-				switch (*fmt++) {
+					lp = (LONG *) bp;
+					n = 11;
+					switch (*fmt++) {
 				case 'd':
-					break;
+						break;
 				case 'u':
-					n = 10;
-					break;
+						n = 10;
+						break;
 				case 'x':
-					n = 16;
-					break;
+						n = 16;
+						break;
 				case 'o':
-					n = 8;
-					break;
+						n = 8;
+						break;
 				default:
-					fmt--;
-				}
-				if ((n & 1) && *lp < 0) {
-					(*addchar)('-');
-					num--;
-					*lp = -*lp;
-				}
-				putlnum(*lp++, num, zeropad, n & ~1, addchar);
-				bp = (WORD *) lp;
-				break;
+						fmt--;
+					}
+					if ((n & 1) && *lp < 0) {
+						(*addchar)('-');
+						num--;
+						*lp = -*lp;
+					}
+					putlnum(*lp++, num, zeropad, n & ~1, addchar);
+					bp = (WORD *) lp;
+					break;
 			case 'r':
-				s = *((BYTE **) bp)++;
-				doprnt(s, *((LONG *) bp)++, addchar, parsetab, *(&parsetab + 1));
-				break;
+					s = *((BYTE **) bp)++;
+					doprnt(s, *((LONG *) bp)++, addchar, parsetab, *(&parsetab + 1));
+					break;
 			case '+':
-				arg += width;
-				goto again;
+					arg += width;
+					continue;
 			case '>':
-				arg >>= width;
-				goto again;
+					arg >>= width;
+					continue;
 			case '<':
-				arg <<= width;
-				goto again;
+					arg <<= width;
+					continue;
 			case '(':
-				rep = arg;
-				save = fmt;
-				bp++;
-				if (rep == 0) {
-					while (*fmt && (*fmt++ != '%' || *fmt != ')'))
+					rep = arg;
+					save = fmt;
+					bp++;
+					if (rep == 0) {
+						while (*fmt && (*fmt++ != '%' || *fmt != ')'))
+							;
+						if (*fmt)
+							fmt++;
+					}
+					break;
+			case ')':
+					if (--rep > 0)
+						fmt = save;
+					break;
+			case '[':
+					save2 = bp + 1;
+					while (*fmt && arg > 0) {
+						if (*fmt++ == '%')
+							switch (*fmt++) {
+						case ';':
+								arg--;
+								break;
+						case ':':
+								goto sel;
+						case ']':
+								bp = save2;
+								goto sel;
+							}
+					}
+sel:
+					break;
+			case ']':
+					bp = save2;
+					break;
+			case ':':
+			case ';':
+					while (*fmt && (*fmt++ != '%' || *fmt != ']'))
 						;
 					if (*fmt)
 						fmt++;
-				}
-				break;
-			case ')':
-				if (--rep > 0)
-					fmt = save;
-				break;
-			case '[':
-				save2 = bp + 1;
-				while (*fmt && arg > 0) {
-					if (*fmt++ == '%')
-						switch (*fmt++) {
-						case ';':
-							arg--;
-							break;
-						case ':':
-							goto sel;
-						case ']':
-							bp = save2;
-							goto sel;
-						}
-				}
-sel:
-				break;
-			case ']':
-				bp = save2;
-				break;
-			case ':':
-			case ';':
-				while (*fmt && (*fmt++ != '%' || *fmt != ']'))
-					;
-				if (*fmt)
-					fmt++;
-				bp = save2;
-				break;
+					bp = save2;
+					break;
 			case 'g':
-				bp = argp + num;
-				break;
+					bp = argp + num;
+					break;
 			case '&':
-				arg &= width;
-				goto again;
+					arg &= width;
+					continue;
 			case '*':
-				if (num == 0) {
-					num = width = arg;
-					bp++;
-					arg = *bp;
-					c = *fmt++;
-					goto sw;
-				}
-				arg *= width;
-				goto again;
+					if (num == 0) {
+						num = width = arg;
+						bp++;
+						arg = *bp;
+						c = *fmt++;
+						goto sw;
+					}
+					arg *= width;
+					continue;
 			case '-':
-				arg -= width;
-				goto again;
+					arg -= width;
+					continue;
 			case '^':
-				arg ^= width;
-				goto again;
+					arg ^= width;
+					continue;
 			case '/':
-				arg /= width;
-				goto again;
+					arg /= width;
+					continue;
 			case '#':
-				arg %= width;
-				goto again;
+					arg %= width;
+					continue;
 			case '|':
-				arg |= width;
-				goto again;
+					arg |= width;
+					continue;
 			case '~':
-				arg = ~arg;
-				goto again;
+					arg = ~arg;
+					continue;
 			case '\\':
-				arg = (UWORD) arg / (UWORD) width;
-				goto again;
+					arg = (UWORD) arg / (UWORD) width;
+					continue;
 			case '=':
-				arg = num;
-				goto again;
+					arg = num;
+					continue;
 			case 'z':
-				c = 0;
-				goto fill;
+					c = 0;
+					goto fill;
 			case 0:
-				fmt--;
-				c = '%';
+					fmt--;
+					c = '%';
 			default:
 fill:
-				while (--width >= 0)
-					(*addchar)(c);
+					while (--width >= 0)
+						(*addchar)(c);
+					break;
+				}
+done:
 				break;
 			}
-done:
-			;
 		} else
 			(*addchar)(c);
 	}

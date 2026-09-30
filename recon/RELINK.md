@@ -1933,6 +1933,16 @@ read 60S × 45E (message 28's place on 129 × 33). The closeup log of planet_sur
 are unchanged. planets-and-surface.md §8.3 now gives the Black Egg's arming distance as below 10. Documentation and
 tool only: no source changed.
 
+The Crystal Planet Run guide gained a section "Beyond the win". The only deadline is day 300, after which the Starport
+cannot be reached unless the game was won. Money comes from colony recommendations (score × 5,000 MU), selling minerals,
+artifacts and bio data, and the Endurium price, which the victory freezes: `mineral_price` (names.c) uses `gs.enddate`,
+so a win before day 49 keeps it at 1,000 MU. A table lists the artifacts that act from the hold, with their places. The
+Shimmering Ball is a cloak only while weapons are armed in an encounter (`bridge_cmd_arm_weapon`, `enc_init_combat`):
+3 alien laser shots in 4 miss (`combat_alien_fire_laser`), missiles are aimed within ±45 instead of ±15, and Plasma
+Bolts home on a point up to ±45 off; space-flight.md now says so for the Plasma Bolt. The Dodecahedron and the
+Ellipsoid are marked as drawbacks; the Veloxi note says a refused Orb demand makes them hostile. starport.md's game
+hour is 9.6 s (720 ticks of the 75 Hz `timrd`), not 3.6 s. Documentation only.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

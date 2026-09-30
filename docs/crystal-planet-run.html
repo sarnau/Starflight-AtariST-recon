@@ -132,6 +132,12 @@
   .risk { border-left: 3px solid var(--warn); padding: 4px 0 4px 12px; }
   .risk h3 { font-size: 0.98rem; margin-bottom: 4px; }
   .risk p { font-size: 0.9rem; color: var(--muted); }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .goal { border-left: 3px solid var(--ok); padding: 4px 0 4px 12px; }
+  .goal h3 { font-size: 0.98rem; margin-bottom: 4px; }
+  .goal p { font-size: 0.9rem; color: var(--muted); }
+  td.drawback { color: var(--warn); }
+  td.where { white-space: nowrap; }
   footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
   @media (prefers-reduced-motion: no-preference) { .checklist li { transition: background 0.15s; } }
 </style>
@@ -649,13 +655,41 @@
     </div>
   </section>
 
+  <section aria-labelledby="h-beyond">
+    <h2 id="h-beyond">Beyond the win</h2>
+    <p>The destroyed Crystal Planet is the only goal the code checks: there is no score, no rank and no second ending, and play goes on after the medal. What is left is one deadline, money, and a few artifacts that make flying safer.</p>
+    <div class="goals">
+      <div class="goal"><h3>Win before day 300</h3><p>Arth's sun flares on day 300 (01-01-4621). From then on the Starport cannot be reached: no "Dock With Starport?" and no answer to a distress call. A win before that day keeps it open for good. This run wins around day 5–10.</p></div>
+      <div class="goal"><h3>Colony recommendations</h3><p>Captain → Log Planet, in orbit or landed: up to 10 planets per trip, each once. A planet without hazards pays its score × 5,000 MU at once; each hazard costs 10,000 MU, except a 100 MU warning before your first Operations report. 56 planets pass; the best, 7 × 118 orbit 7, scores 11: 55,000 MU (<a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/planet-survey.md">planet-survey.md</a>).</p></div>
+      <div class="goal"><h3>The Endurium price freezes</h3><p>Endurium costs 1,000 MU per m³, 1,500 from day 49 and 2,000 from day 134, but the victory freezes the price at that day's level: win before day 49 and fuel stays at 1,000 MU for good, and so does the distress fee. Endurium sells for what it costs, so without a win, buying before a rise and selling after it pays.</p></div>
+      <div class="goal"><h3>Selling finds</h3><p>Minerals other than Endurium sell at half price. Artifacts sell only once analysed, and then for a quarter of their value (an original bug; they go into the depot's stock). Bio data and specimens pay the value stored with them.</p></div>
+    </div>
+    <h3 style="margin-top:6px">Artifacts worth carrying</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Artifact</th><th>Where</th><th>What it does in the hold</th></tr></thead>
+        <tbody>
+          <tr><td>Tesseract</td><td class="mono where">18 × 50, orbit 8<br>15N × 44W</td><td>halves the Endurium of every hyperspace step</td></tr>
+          <tr><td>Rod Device</td><td class="mono where">180 × 124, orbit 3<br>59N × 23E</td><td>alien lasers do a quarter of their damage</td></tr>
+          <tr><td>Crystal Pearl</td><td class="mono where">56 × 144, orbit 3<br>28N × 14W</td><td>above 40 % damage, an emergency jump out of combat to a random point in hyperspace</td></tr>
+          <tr><td>Shimmering Ball</td><td class="mono where">68 × 66, orbit 1<br>11N × 32E</td><td>a cloak, but only with weapons armed in an encounter: 3 of 4 alien laser shots miss, missiles are aimed within ±45 instead of ±15, Plasma Bolts home on a point up to ±45 off. It needs a weapon, which this run's ship lacks, and armed weapons make aliens 10 points more hostile in a conversation</td></tr>
+          <tr><td>Ring Device</td><td class="mono where">215 × 86, orbit 4<br>89N × 0</td><td>shows every flux gate, known or not</td></tr>
+          <tr><td>Red Cylinder</td><td class="mono where">112 × 200, orbit 5<br>59N × 64W</td><td>flashes the planet's artifacts on the landing map</td></tr>
+          <tr><td>Dodecahedron</td><td class="mono where">118 × 146, orbit 5<br>15S × 20W</td><td class="drawback">a drawback: fleets close in four fifths of the distance per move instead of half, and two cells an hour in a system</td></tr>
+          <tr><td>Ellipsoid</td><td class="mono where">81 × 98, orbit 1<br>44S × 137W</td><td class="drawback">the Veloxi demand it: giving it makes them 40 points friendlier (on 0–100), refusing makes them 50 points more hostile and they break off</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
   <section aria-labelledby="h-risks">
     <h2 id="h-risks">Risks</h2>
     <div class="risks">
-      <div class="risk"><h3>Encounters</h3><p>The ship has no shields or weapons, and no armor unless you buy it. Fleets react only within 8 units on both axes. The legs through Veloxi space near Sphexi are the exposed part: keep moving and flee rather than talk. With 40 m³ of Endurium or more aboard, the Veloxi demand a tribute, and they demand the Crystal Orb.</p></div>
+      <div class="risk"><h3>Encounters</h3><p>The ship has no shields or weapons, and no armor unless you buy it. Fleets react only within 8 units on both axes. The legs through Veloxi space near Sphexi are the exposed part: keep moving and flee rather than talk. With 40 m³ of Endurium or more aboard, Veloxi who are not friendly demand a tribute. Carrying the Crystal Orb, they demand it back: answer no (they turn hostile and break off), or it returns to Sphexi.</p></div>
       <div class="risk"><h3>Endurium amounts</h3><p>Every ruin gets its deposit, but its size (1.0–9.9 m³) and its cell come from the planet's random sequence, which runs on through the map's areas in the order you first reach them. The listed deposits hold for a landing inside the window given at each stop; landing far off changes them. A ruin's deposit appears only once per game. Keep 2 m³ spare before leaving Sphexi.</p></div>
+      <div class="risk"><h3>Fines</h3><p>Losing the terrain vehicle costs 10,000 MU at Operations, and so does every hazard of a planet logged for colonization after the first warning.</p></div>
       <div class="risk"><h3>Landing precision</h3><p>Select Site picks a spot on the map, so expect to drive a few cells at each stop. The landing fuel check (0.25 m³ per G, twice that for relaunch) is small at all three planets.</p></div>
-      <div class="risk"><h3>Time and flares</h3><p>The clock runs with play time whenever you are away from the Starport (conversations stop it): a game hour every 9.6 s, a day every 3.8 minutes. A hyperspace step takes about a tenth of a second, so the whole flight to the Crystal Planet is one to two minutes; with the stops you arrive around day 5–10. Each star flares on one day, 800 − 4 × its x: the Crystal Planet's on <b>day 32</b>. Being in its system or on the planet on that day before the win ends the game, which only happens after about two hours of play. Arth flares on day 300, and the victory stops every flare. Endurium gets dearer from day 49.</p></div>
+      <div class="risk"><h3>Time and flares</h3><p>The clock runs with play time whenever you are away from the Starport (conversations stop it): a game hour every 9.6 s, a day every 3.8 minutes. A hyperspace step takes about a tenth of a second, so the whole flight to the Crystal Planet is one to two minutes; with the stops you arrive around day 5–10. Each star flares on one day, 800 − 4 × its x: the Crystal Planet's on <b>day 32</b>. Being in its system or on the planet on that day before the win ends the game, which only happens after about two hours of play. Arth flares on day 300, and the victory stops every flare.</p></div>
       <div class="risk"><h3>Flux gates</h3><p>After a jump you appear close to the exit gate. A first step back towards it jumps you straight back: at 173 × 88, arriving heading south, step west before turning north.</p></div>
       <div class="risk"><h3>Arming</h3><p>Answer yes to "Arm the Black Egg?" only at the nexus. Armed anywhere else, the launch destroys that planet instead; on the Crystal Planet away from the nexus it is only damaged. On foot there is no prompt: drop the Egg from inside the vehicle.</p></div>
       <div class="risk"><h3>An untrained crew</h3><p>With navigation 30, the galaxy coordinates are often hidden after a gate jump, and in storms the vehicle's position readout shows random numbers. Steer by the map, and drive to 47N × 45E in calm weather.</p></div>

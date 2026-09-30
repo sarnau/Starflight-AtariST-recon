@@ -624,9 +624,10 @@ in this order and a later one overrides an earlier:
 | within 30 without a laser; or obsequious (race without the talkative flag); or friendly after the talk ended; or 200 timer-A events (about 13 s) without anyone firing (not the police) | move away by `vs_speed` |
 | otherwise | wander |
 
-The Plasma Bolt starts slowly, accelerates to about 24 units a step and homes on the player. While an alien is below
-its type's maximum shield, the type's maximum grows by 5 each step, so reinforcements arrive stronger
-([bugs.md](bugs.md)); the aliens' own shields never recharge during the fight.
+The Plasma Bolt starts slowly, accelerates to about 24 units a step and homes on the player (on a point up to ±45 off a
+cloaked ship, drawn anew every move). While an alien is below its type's maximum shield, the type's maximum grows by 5
+each step, so reinforcements arrive stronger ([bugs.md](bugs.md)); the aliens' own shields never recharge during the
+fight.
 
 Reinforcements come when the aliens call for help (section 5.2): `enc_spawn_reinforcements` adds ships up to the fleet
 size, 75..150 units from the player.

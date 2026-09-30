@@ -269,7 +269,7 @@ VOID tv_look_mode_enter()
 	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DA_CURSOR, AL_BLANK);
 	tvmode = TVM_LOOK;
 	tw_reset_line_count();
-	tw_set_rows_nh(6);
+	tw_set_rows_nh(TW_ROWS);
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
 	tv_ui_hide_action_buttons();
@@ -292,7 +292,7 @@ VOID tv_scan_mode_enter()
 	dlgeach(TVI_PAD_FIRST, TVI_PAD_LAST, DA_CURSOR, AL_BLANK);
 	tvmode = TVM_SCAN;
 	tw_reset_line_count();
-	tw_set_rows_nh(6);
+	tw_set_rows_nh(TW_ROWS);
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
 	tv_ui_hide_action_buttons();
@@ -316,7 +316,7 @@ VOID tv_weapon_mode_enter()
 	tvmode = TVM_WEAPON;
 	tw_reset_line_count();
 	tv_draw_weapon_frame();
-	tw_set_rows_nh(4);
+	tw_set_rows_nh(TW_ROWS_SHORT);
 	tw_clear_nh();
 	tw_printf_sel(0, "Select Target With Cursor\n");
 	tv_ui_hide_action_buttons();
@@ -933,7 +933,7 @@ VOID tv_update_buttons(erase)
 BYTE erase;
 {
 	if (!tviconkey) {
-		tw_set_rows_nh(4);
+		tw_set_rows_nh(TW_ROWS_SHORT);
 		DLItem(TVI_EMBARK, DA_TEXT, "   Embark   ");
 		if (!tv_at_ship())
 			DLItem(TVI_EMBARK, DS_DISABLED);
@@ -968,27 +968,27 @@ BYTE erase;
 	} else {
 		switch (tvmode) {
 		case TVM_DRIVE:
-			tw_set_rows_nh(4);
+			tw_set_rows_nh(TW_ROWS_SHORT);
 			tv_zoom_button_states();
 			break;
 		case TVM_WEAPON:
-			tw_set_rows_nh(6);
+			tw_set_rows_nh(TW_ROWS);
 			dlgeach(TVI_WEAPONS, TVI_LASER, DC_HIDDEN);
 			tv_ui_disable_zoom_buttons();
 			DLItem(TVI_WEAPON, DM_RUN);
 			break;
 		case TVM_LOOK:
-			tw_set_rows_nh(6);
+			tw_set_rows_nh(TW_ROWS);
 			tv_ui_disable_zoom_buttons();
 			DLItem(TVI_LOOK, DM_RUN);
 			break;
 		case TVM_SCAN:
-			tw_set_rows_nh(6);
+			tw_set_rows_nh(TW_ROWS);
 			tv_ui_disable_zoom_buttons();
 			DLItem(TVI_SCAN, DM_RUN);
 			break;
 		case TVM_WALK:
-			tw_set_rows_nh(4);
+			tw_set_rows_nh(TW_ROWS_SHORT);
 			DLItem(TVI_CRUISE, DS_DISABLED);
 			break;
 		default:

@@ -1748,6 +1748,10 @@ private copy) size the list and pane arrays and replace the 38 bare 2s of `cargo
 `cargo_panelist[2]` and `cargo_ui_select_pane(2)`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**The terrain vehicle's window heights named (done).** `tw_set_rows_nh` gets `TW_ROWS` (6) or txt.h's new
+`TW_ROWS_SHORT` (4: driving, walking, the weapon frame shown) in o2_tv.c (were 6 / 4). Comment and constant only:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

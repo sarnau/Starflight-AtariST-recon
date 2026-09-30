@@ -59,6 +59,7 @@ extern WORD prompty, promptx;	/* D:9266, D:9268 */
 extern WORD winh0, twmark;	/* D:9168, D:916A */
 #define TW_ROWS		6		/* the text window's lines (linebuf) */
 #define TW_LINE		39		/* bytes per line in linebuf: 38 columns and a NUL */
+#define TW_ROWS_SHORT	4		/* the terrain vehicle's short window: driving, walking, the weapon frame shown */
 extern BYTE linebuf[];		/* D:917A TW_ROWS lines of TW_LINE */
 
 /* keyget()'s codes above the characters: the eight directions and the centre as on the numeric keypad (the arrow keys give

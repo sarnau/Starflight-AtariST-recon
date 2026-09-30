@@ -1793,6 +1793,10 @@ repair prices' `* 105 / 100` (five) and the resale's `/ 105 * 100`; o1_pad_atara
 o1_land.c `LAND_CLIP_Y` / `LAND_CLIP_X` (8116 / 8240) for `land_quad`'s clip test. Checks: `asmcheck.py` 204 modules
 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The terrain vehicle's view window named (done).** o2_pln_view.c `VIEW_HALF_H` / `VIEW_HALF_W` (18 / 12: the 37 x 25
+window around the vehicle) in `planet_calc_neighbour_boxes` and the marker scan (were `tvr ± 18`, `tvc ± 12`). Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

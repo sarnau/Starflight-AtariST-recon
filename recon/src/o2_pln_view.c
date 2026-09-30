@@ -16,6 +16,9 @@
 #include "items.h"
 #include "planet.h"
 
+#define VIEW_HALF_H	18		/* the view window around the vehicle: 2 * 18 + 1 = 37 rows, */
+#define VIEW_HALF_W	12		/* 2 * 12 + 1 = 25 columns */
+
 
 VOID planet_calc_neighbour_boxes()
 {
@@ -25,10 +28,10 @@ VOID planet_calc_neighbour_boxes()
 	nbleft2 = -1;
 	nbleft1 = -1;
 	tv_get_pos(&tvr, &tvc);
-	r0 = tvr - 18;
-	r1 = tvr + 18;
-	c0 = tvc - 12;
-	c1 = tvc + 12;
+	r0 = tvr - VIEW_HALF_H;
+	r1 = tvr + VIEW_HALF_H;
+	c0 = tvc - VIEW_HALF_W;
+	c1 = tvc + VIEW_HALF_W;
 	if (r0 < 0 || r1 >= SURF_H)
 		return;
 	if (c0 < 0)
@@ -58,10 +61,10 @@ VOID tv_flash_item_markers()
 
 	cnt = 0;
 	tv_get_pos(&tvr, &tvc);
-	r0 = tvr - 18;
-	r1 = tvr + 18;
-	c0 = tvc - 12;
-	c1 = tvc + 12;
+	r0 = tvr - VIEW_HALF_H;
+	r1 = tvr + VIEW_HALF_H;
+	c0 = tvc - VIEW_HALF_W;
+	c1 = tvc + VIEW_HALF_W;
 	if (r0 < 0 || r1 >= SURF_H)
 		return;
 	if (c0 < 0)

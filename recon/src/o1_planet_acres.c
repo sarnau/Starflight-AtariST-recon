@@ -13,7 +13,6 @@
 #include "planet.h"
 #include "coords.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:5946 2 bytes - the block is allocated */
 BYTE acreflag = 0;
 

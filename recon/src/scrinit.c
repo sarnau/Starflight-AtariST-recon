@@ -16,7 +16,6 @@
 #include "sys.h"
 #include "colours.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:2F9C 2 bytes */
 BYTE scrgem = 1;
 

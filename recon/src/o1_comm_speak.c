@@ -20,7 +20,6 @@
 #include "race.h"
 #include "items.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:574D 3 bytes - string appended to every phrase text */
 BYTE cm_s574d[] = { 10, 0, 0 };
 

@@ -295,6 +295,5 @@ WORD weather_get_efficiency()
 	return wefficiency;
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:6669 1 bytes */
 BYTE weather_pad = 0;

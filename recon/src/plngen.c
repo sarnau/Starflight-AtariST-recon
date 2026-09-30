@@ -35,7 +35,6 @@
 #include "txt.h"
 #include "bridge.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:2A0E 14 bytes - minimum mass (gravity x 100) per planet kind */
 WORD kind_mass_min[] = { 1, 50, 90, 110, 1000, 101, 100 };
 

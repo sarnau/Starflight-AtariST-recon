@@ -236,7 +236,6 @@ BYTE enc_check_fixed()
  *                                   faster (two sub-cells a step
  *                                   in a system; in hyperspace four fifths of the distance instead of half, as the police do)
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5212 1 bytes */
 BYTE enc_move_delay = 0;
 

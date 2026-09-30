@@ -31,7 +31,6 @@
 #include "tv.h"
 #include "txt.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:105E 2 bytes - creature database arena allocated */
 BYTE creature_db_ready = 0;
 

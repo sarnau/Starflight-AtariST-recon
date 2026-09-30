@@ -106,6 +106,5 @@ BYTE *path;
 	}
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:37F5 1 bytes */
 BYTE fileio_pad = 0;

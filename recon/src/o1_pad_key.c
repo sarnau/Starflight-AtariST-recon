@@ -24,7 +24,6 @@
 #include "coords.h"
 #include "colours.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:5E54 4 bytes */
 LONG padtime = 0;
 

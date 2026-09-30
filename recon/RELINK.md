@@ -1864,6 +1864,18 @@ string literals, initialised data, and lines the wrapper finds no break for. Lay
 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.py --dry-run` writes the
 same tables.
 
+**The initialised data checked against its users (done).** Of the 193 items the data mover had placed (marked "data moved
+here from the data-only modules of the relink"), 150 are used by the file that holds them, 31 are unreferenced pads and
+spares, and 12 were used only by another file. Moved where link order allows it: `fuel_tenths` into o1_scan_select.c (right
+after its data, D:4F34) and `fontdat` into drwchar.c (behind `fontext`, D:2FC0; no module between drwchar.c and console.c
+has data). The rest stay, each with the reason in a comment: `lastclr` (drwchar.c's; a word behind drwchar.c's odd-sized
+data needs a `ds 0` our assembler places relative to the object -- the relink's fix-up then takes vidinit.c's `stkdone`
+too, `_stkdone multiply defined`) and so `sndtab` (snddo.c's, behind it); mouse.c's `fllmask` / `flrmask` (screen.c's:
+three modules' data lie between); plncache.c's `lseed`, `paltab`, `spread`, `acrespread` (all four users link before
+plncache.c, with other data in front). The 64 history comments are gone. The uninitialised globals stay in globals.c in
+memory order: that is how the original must have had them (see above). Checks: `asmcheck.py` 204 modules identical (the
+two moves: the definition changes files); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

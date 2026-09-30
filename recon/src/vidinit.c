@@ -12,7 +12,6 @@
 #include "sys.h"
 #include "gfx.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:2FBE 1 bytes */
 BYTE stkdone = 0;
 

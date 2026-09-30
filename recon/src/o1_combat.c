@@ -316,7 +316,6 @@ BYTE combat_shot_collide()
  *   5926  combat_missile_damage   base damage of a missile class  (table missile_dmg_tab, D:524E)
  *   5942  combat_hit_alien        the player's weapon hits an alien slot
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5236 the GAME OVER cause of an encounter (OVER_SHIP_DESTROYED, OVER_CREW_COMBAT), 0 while it goes on: it stops
    the combat loops, enc_tick passes it to over_set, and menu_options clears it */
 WORD end_code = 0;
@@ -929,7 +928,6 @@ WORD combat_aim_error_fine()
  *   6DD6  enc_init_combat          set-up for a new encounter: laser deflection, cloak
  *   6E6E  enc_move_player          one drift step of the player's slot in direction 0..8, at most every 0x24 ticks
  */
-/* data moved here from the data-only modules of the relink */
 /* D:525C 4 bytes - enc_move_player: next allowed step */
 LONG next_move_time = 0;
 

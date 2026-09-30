@@ -13,7 +13,6 @@
 #include "sys.h"
 #include "items.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:24CA 244 bytes */
 BYTE *elowan_msg_elan = "Thou hast done a deed most unthinkably foul. Thou hast destroyed Elan, the sacred planet of our young and thereby hast thou all but destroyed the Elowan. Truly art thou more vile even than the Thrynn. We are now and forever mortal enemies.";
 
@@ -37,7 +36,6 @@ VOID comm_elowan_ask_fuel_need()
 	}
 }
 
-/* data moved here from the data-only modules of the relink */
 /* D:25DD 1 bytes */
 BYTE comm_elowan_pad = 0;
 

@@ -45,6 +45,5 @@ BYTE n;
 	return "";
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:7A27 1 bytes */
 BYTE crt_cover_pad = 0;

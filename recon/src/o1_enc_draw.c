@@ -25,7 +25,6 @@
 #include "colours.h"
 #include "tiles.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:5E58 2 bytes */
 BYTE blinktog = -1;
 
@@ -191,6 +190,5 @@ VOID beams()
 	}
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:5E59 1 bytes */
 BYTE enc_draw_pad = 0;

@@ -186,7 +186,6 @@ WORD delta;
  *   77B6  comm_no_alien_contact
  *   77E4  comm_end_if_comm_off
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5270 2 bytes */
 WORD player_posture = MOOD_NONE;
 

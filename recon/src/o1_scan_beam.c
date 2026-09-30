@@ -84,6 +84,5 @@ WORD mass;
 	Tfree(TG_PICTURE);
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:4D85 1 bytes */
 BYTE scan_d_pad = 0;

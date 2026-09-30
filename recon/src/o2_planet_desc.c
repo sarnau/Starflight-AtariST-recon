@@ -164,6 +164,5 @@ VOID planet_describe()
 	planet_desc_terrain_header();
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:6435 1 bytes */
 BYTE planet_desc_pad = 0;

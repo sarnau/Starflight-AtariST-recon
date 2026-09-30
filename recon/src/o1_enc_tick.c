@@ -15,7 +15,6 @@
 #include "snd.h"
 #include "bridge.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:5260 4 bytes - enc_tick timer: laser flag reset */
 LONG t_laser = 0;
 

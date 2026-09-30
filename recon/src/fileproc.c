@@ -28,7 +28,6 @@
  * any other key retries with the next drive (drvmap[i] cycles 0,1,2; 2 = drive B only if drive_is_available(1)).
  * The saved scrback() page is restored on the way out.
  */
-/* data moved here from the data-only modules of the relink */
 /* D:2AAA 4 bytes */
 BYTE drvmap[] = { 0, 0, 0, 0 };
 
@@ -131,7 +130,6 @@ BYTE (*proc)();
  *
  * Data (defined here, D:2AAE..2AD2, and D:C384): msgdepth, msggrp, msgy[5], msgx[5], msgclr[5], msgbeepf, msgtile.
  */
-/* data moved here from the data-only modules of the relink */
 /* D:2AAE 2 bytes */
 WORD msgdepth = 0;
 

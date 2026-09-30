@@ -23,7 +23,6 @@
 #include "colours.h"
 #include "race.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:4B9D 1 bytes */
 BYTE scan_target_alive = 0;
 

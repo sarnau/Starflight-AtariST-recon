@@ -27,7 +27,6 @@
  * The toggle shows " Yes" in colour 23 and " No " in colour 18 at the prompt position and switches the mouse tile
  * (0x3F when yes, 0x40 when no).  A click toggles when it lands inside the cell.
  */
-/* data moved here from the data-only modules of the relink */
 /* D:0CA8 2 bytes - current answer of the Yes/No toggle (0 no / -1 yes) */
 BYTE yesno = 0;
 
@@ -487,7 +486,6 @@ VOID tw_more()
  *   C:02590  tw_redraw_all    redraw every row from the buffer
  *   C:025D4  racename[5][2]   race names {name, type} of Human Velox Thrynn Elowan Android (D:0CAE); only the strings are code
  */
-/* data moved here from the data-only modules of the relink */
 /* D:0CAA 4 bytes - tick of the last scroll step in tw_newline */
 LONG lasttick = 0;
 

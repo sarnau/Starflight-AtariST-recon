@@ -15,7 +15,6 @@
 #include "planet.h"
 #include "items.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:222A 110 bytes */
 BYTE *veloxi_msg_stone = "Our scanner are show you is have focusing stone of Veloxi. You is immediately giving to Veloxi. Agreeing?";
 

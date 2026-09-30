@@ -18,7 +18,6 @@ struct police_msg {
 	BYTE *ok;
 };
 
-/* data moved here from the data-only modules of the relink */
 /* D:284E 208 bytes */
 BYTE *police_msg_assets = "All your assets at starport have been seized. Your ship will be impounded. We have remotely disabled your engines. Any attempt at resistance will be met with force. Do you agree to come along peacefully?";
 
@@ -71,7 +70,6 @@ VOID comm_police_security_check()
 	}
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:2938 8 bytes (+ 141 bytes of string data after the code, pooled separately, +S) */
 struct police_msg police_msg_code = {
 	"Okay, buddy. Let's see your security code.",

@@ -26,7 +26,6 @@
 #define STRINGS_MAX	224		/* the bytes read for them (the most they take) */
 #define PH_FILE_BYTES	offsetof(struct phrase, ph_alt)	/* the bytes of a list entry in the file: its fields up to ph_alt */
 
-/* data moved here from the data-only modules of the relink */
 /* D:54BC 4 bytes - name of the loaded text file */
 BYTE *comm_text = 0;
 
@@ -179,11 +178,9 @@ UBYTE id;
 		comm_text = 0;
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:55B7 1 bytes */
 BYTE comm_phrases_pad = 0;
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:55B8 2 bytes - length of the last line */
 WORD comm_line_len = 0;
 

@@ -161,7 +161,6 @@ VOID sys_star_flare_kills_ship()
  *   C:07906  sys_set_planet_palette  the planet class's palette (SHIP_PALETTE + class - 1)
  *   C:07940  sys_get_planet_num     cur_planet_num (D:A1B0)
  */
-/* data moved here from the data-only modules of the relink */
 /* D:105C 1 byte (D:105D pad) - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */
 BYTE fuel_counter = 0;
 

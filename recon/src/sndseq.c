@@ -115,7 +115,6 @@ LONG now;
  * cursong/clickon/idleptr are used by
  * sndseq.c and defined here.
  */
-/* data moved here from the data-only modules of the relink */
 /* D:2AD2 2 bytes */
 BYTE sndguard = 2;
 

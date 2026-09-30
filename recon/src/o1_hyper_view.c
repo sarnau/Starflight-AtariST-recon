@@ -27,7 +27,6 @@
  *   O1:AB0A  hyper_step_check   after a step: redraw, roll for a roaming alien encounter
  *   O1:ABC0  hyper_move_ship    one step in direction 1..8; returns 1 star reached, 2 flux gate entered, 0 blocked, -1 else
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5750 1 bytes - toggles 0/1 at every local-view redraw (star blink) */
 BYTE hy_blink = 0;
 

@@ -18,7 +18,6 @@
 #include "gs.h"
 #include "race.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:1F80 133 bytes */
 BYTE *elowan_msg_thrynn_aboard = "We dost detect the presence of accursed Thrynn aboard thy vessel. We wouldst have no dealings with thee, friends of our enemies.";
 

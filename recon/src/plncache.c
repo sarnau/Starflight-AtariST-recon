@@ -210,7 +210,6 @@ BYTE curidle()
  * Globals: kbdx/kbdy key offsets (D:2A52/2A54), oldx/oldy the cursor cell drawn last (D:2A56/2A58), newx/newy the cell now
  * (D:2A5A/2A5C), scalea/scaleb the screen size (D:9334/9336).
  */
-/* data moved here from the data-only modules of the relink */
 /* D:2A52 2 bytes - site cursor: keyboard offset in map columns (Right/Left keys); cleared at the start of the selection */
 WORD kbdx = 0;
 
@@ -229,6 +228,8 @@ WORD newx = MAP_W / 2;
 /* D:2A5C 2 bytes - site cursor: map cell row now (scratch) */
 WORD newy = MAP_H / 2;
 
+/* the tables of plnrand.c (lseed), plnpal.c (paltab), plnfrac.c (spread) and plnacre.c (acrespread): all four link before
+   plncache.c, plngen.c's data and plncache.c's own lie in front of these, so only plncache.c can hold them */
 /* D:2A5E 2 bytes - seed of the local LCG lseed = lseed*0x7abd+0x1b0f (initial 0xFFFB) */
 UWORD lseed = 65531;
 /* D:2A60 6 bytes never referenced */

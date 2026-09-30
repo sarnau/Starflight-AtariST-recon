@@ -12,7 +12,6 @@
 #include "cargo.h"
 #include "race.h"
 
-/* data moved here from the data-only modules of the relink */
 
 /* D:29C6 16 bytes - race 1: Elowan */
 VOID (*script_elowan[])() = { comm_elowan_msg_elan_destroyed, comm_elowan_msg_thrynn_aboard, comm_elowan_msg_thrynn_ally, comm_elowan_ask_fuel_need };

@@ -73,7 +73,6 @@
  *   C:08908..08A1A  bridge_station_captain / science / navigator / engineer / comm / doctor    (station button handlers)
  *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet at 0xB6C
  */
-/* data moved here from the data-only modules of the relink */
 /* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
 BYTE flash_state = 0;
 
@@ -2380,7 +2379,6 @@ BYTE from_planet;
  *                                      6 Engineer, 7 Landing, 8 Statement/Question, 9 Posture, 10 Topics, 11 Yes/No), enable
  *                                      its items from ship mode and flags, redraw
  */
-/* data moved here from the data-only modules of the relink */
 
 /* D:1A90 137 bytes */
 struct menurec menu_crew_items[] = {

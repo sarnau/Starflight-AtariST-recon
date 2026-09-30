@@ -217,7 +217,6 @@ BYTE *buf;
  *                                0 inventory heading, 3 "[End of Inventory]".  Two leading blanks in the screen modes
  *                                >= 3, one otherwise.
  */
-/* data moved here from the data-only modules of the relink */
 /* D:100E 12 bytes - [mode][list] -> invname index */
 BYTE cargo_invtab[][2] = {
 	{ 0, 0 },
@@ -575,7 +574,6 @@ BYTE mode;
  *
  * Evidence of one file: cargo_ui_redraw -> cargo_ui_draw_buttons is `bsr.b`.
  */
-/* data moved here from the data-only modules of the relink */
 /* D:101A 60 bytes */
 BYTE cargo_show[][10] = {
 	{ 1, 1, 1, 1, 0, 0, 0, 0, 1, 1 },

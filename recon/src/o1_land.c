@@ -735,7 +735,6 @@ WORD y, x;
  *   O1:0D89C  setmap     select the planet map, its zoom and the initial view; optional backdrop redraw
  *   O1:0D942  land_nop       empty
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5754 2 bytes - zoomdiv[zoomstep] */
 WORD zoomsize = 2;
 

@@ -102,6 +102,5 @@ WORD item;
 	DLItem(SPI_ACTION, ok ? DC_DISABLED : DS_DISABLED);
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:45D5 1 bytes */
 BYTE ship_a_pad = 0;

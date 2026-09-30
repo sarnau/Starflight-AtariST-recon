@@ -33,7 +33,6 @@
  *   O1:0DF40  codehash    the expected code for three indices
  *   O1:0DFAA  seccheck    ask twice at most; -1 if the code is right
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5948 442 bytes */
 BYTE *artiname[] = {
 	" Dodecahedron",
@@ -90,7 +89,6 @@ BYTE *placename[] = {
 	" Votiputox"
 };
 
-/* data moved here from the data-only modules of the relink */
 /* D:5C6C 117 bytes */
 BYTE *code_racename[] = {
 	" Velox",

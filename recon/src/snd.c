@@ -38,7 +38,6 @@
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 
-/* data moved here from the data-only modules of the relink */
 /* D:2B38 2 bytes */
 BYTE vblidle = 0;
 

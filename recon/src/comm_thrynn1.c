@@ -15,7 +15,6 @@
 #include "sys.h"
 #include "items.h"
 
-/* data moved here from the data-only modules of the relink */
 /* D:2330 140 bytes - format with the quantity / 10 . quantity % 10 */
 BYTE *thrynn_msg_plutonium = "We dettect you are carrrying ssome plllutonium. We willl payy welll for thisss. Let uss ssay %d.%d unitss of energy crystalsss. Agreed?";
 
@@ -93,6 +92,5 @@ WORD reply;
 	comm_state = CS_DONE;
 }
 
-/* data moved here from the data-only modules of the relink (it follows the data of this file) */
 /* D:24C9 1 bytes */
 BYTE comm_thrynn1_pad = 0;

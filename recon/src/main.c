@@ -137,7 +137,6 @@ BYTE **argv;
  * flushbridge -> bridgedirty_clear is a bsr.b (same file).  menu_options' two switches over the GAME OVER cause and over the
  * dialog kind are compiled as jump tables (word offsets in the code after the case bodies).
  */
-/* data moved here from the data-only modules of the relink */
 /* D:0C8E 2 bytes - GAME OVER cause 1..8 (0 = none); set by over_set (C:142E) shown by menu_options */
 WORD gameover = 0;
 
@@ -538,7 +537,6 @@ WORD n;
  *
  * clock_tick -> date_advance is a bsr.b (same file).
  */
-/* data moved here from the data-only modules of the relink */
 /* D:0C92 4 bytes - timer stamp of tv_tick_delay_elapsed */
 LONG tv_delay_stamp = 0;
 

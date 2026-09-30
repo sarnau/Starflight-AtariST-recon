@@ -32,7 +32,6 @@
  *   O1:2D9A  ship_component_name          index 0..6 -> "Hull" "Engine" "Sensor" "Comm" "Shield" "Missile" "Laser"
  *   O1:2E30  ship_component_eff_offset    component -> offset of its efficiency byte in the game-state record
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5214 2 bytes */
 WORD repair_target = 0;
 
@@ -243,7 +242,6 @@ WORD who;
  *   O1:36EA  ship_repair_use_material  ask for / take the material of a repair step
  *   O1:3914  ship_repair_tick          raise the efficiency; "Repairing %s" / "%s repaired"
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5218 14 bytes */
 WORD comp_offflag[] = { 0, GS_DISABLED + 0, GS_DISABLED + 5, GS_DISABLED + 4, GS_DISABLED + 1, GS_DISABLED + 2, GS_DISABLED + 3 };	/* engine, sensors, comms, shield, missile, laser */
 
@@ -447,7 +445,6 @@ VOID ship_repair_tick()
  *   O1:3DBE  ship_heal_tick     heal the target and, at half rate, every other injured crew member (each record once),
  *                               by the doctor's skill
  */
-/* data moved here from the data-only modules of the relink */
 /* D:5230 4 bytes */
 LONG heal_next = 0;
 

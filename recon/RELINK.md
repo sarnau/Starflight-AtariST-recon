@@ -1564,6 +1564,13 @@ cleared with `memset(&comm_flags, sizeof(comm_flags), 0)`; `NCOMM_FLAGS` is gone
 `--as _comm_<flag>=_comm_flags+n`: 197 identical, 6 renamed, globals.c one 10-byte `global` for the ten; the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The object database's sizes named (done).** creature.h: `BOX_BITMAP_BYTES` (`NBOXES / 8`, the bitmap of the boxes)
+and `BOX_UNIT_BYTES` (6, the unit of the object records; a creature takes two). creature_db.c lays out the block and
+moves, finds and steps records by them instead of the bare 6 / 12. `creature_db_fini` clears `2 * BOX_BITMAP_BYTES`:
+twice the bitmap, so also the first 18 words of `box_index` after it in the same block (harmless: nothing outside the
+block, and the next init clears it all). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

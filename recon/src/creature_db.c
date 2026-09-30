@@ -60,9 +60,9 @@ VOID creature_db_init()
 	creature_species = creature_zone_env_tab + NZONES * sizeof(struct zenv);
 	desctext = (BYTE *) (creature_species + NSPECIES * sizeof(struct species));
 	box_bitmap = (BYTE *) (desctext + DESCTEXT_SIZE);
-	box_index = (WORD *) (box_bitmap + NBOXES / 8);
+	box_index = (WORD *) (box_bitmap + BOX_BITMAP_BYTES);
 	box_records = (UBYTE *) box_index + (NBOXES + 1) * sizeof(WORD);	/* the last entry counts the records */
-	size = box_records + BOX_UNITS * 6 - creature_zone_tab;
+	size = box_records + BOX_UNITS * BOX_UNIT_BYTES - creature_zone_tab;
 	p = creature_zone_tab;
 	while (size > 0) {
 		if (size > 32000)
@@ -79,7 +79,7 @@ VOID creature_db_init()
 
 VOID creature_db_fini()
 {
-	memset(box_bitmap, 2 * (NBOXES / 8), 0);	/* the bitmap and, past it, the first 18 words of box_index */
+	memset(box_bitmap, 2 * BOX_BITMAP_BYTES, 0);	/* twice the bitmap: also the first 18 words of box_index after it */
 	arena_reset(creature_zone_tab, "dsfini");
 	creature_db_set_ready(0);
 }
@@ -150,7 +150,7 @@ BYTE big;
 		unit = 2;
 	else
 		unit = 1;
-	lmove(box_records + (LONG) first * 6, box_records + (LONG) first * 6 + (LONG) unit * 6, (LONG) ((UWORD) (end - first) * 6));
+	lmove(box_records + (LONG) first * BOX_UNIT_BYTES, box_records + (LONG) first * BOX_UNIT_BYTES + (LONG) unit * BOX_UNIT_BYTES, (LONG) ((UWORD) (end - first) * BOX_UNIT_BYTES));
 }
 
 VOID creature_index_shift(box, up, sign)
@@ -206,7 +206,7 @@ UBYTE *rec;
 		sign = 0;
 	}
 	total = box_index[NBOXES];
-	lmove(rec + (LONG) unit * 6, rec, (LONG) ((UWORD) ((LONG) (box_records + (LONG) total * 6 - (rec + (LONG) unit * 6)) / 6) * 6));
+	lmove(rec + (LONG) unit * BOX_UNIT_BYTES, rec, (LONG) ((UWORD) ((LONG) (box_records + (LONG) total * BOX_UNIT_BYTES - (rec + (LONG) unit * BOX_UNIT_BYTES)) / BOX_UNIT_BYTES) * BOX_UNIT_BYTES));
 	creature_index_shift(box, sign, 0);
 }
 
@@ -218,7 +218,7 @@ WORD box;
 	total = box_index[NBOXES];
 	next = box_index[box + 1];
 	n = next - box_index[box];
-	lmove(box_records + (LONG) next * 6, box_records + (LONG) box_index[box] * 6, (LONG) ((UWORD) (total - next) * 6));
+	lmove(box_records + (LONG) next * BOX_UNIT_BYTES, box_records + (LONG) box_index[box] * BOX_UNIT_BYTES, (LONG) ((UWORD) (total - next) * BOX_UNIT_BYTES));
 	for (i = box + 1; i <= NBOXES; i++)
 		box_index[i] -= n;
 	creature_box_unmark(box);
@@ -242,7 +242,7 @@ BYTE big;
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
 	creature_index_shift(box, big, -1);
-	return (struct boxobj *) (box_records + (LONG) pos * 6);
+	return (struct boxobj *) (box_records + (LONG) pos * BOX_UNIT_BYTES);
 }
 
 VOID creature_record_add(box, src, big)
@@ -265,14 +265,14 @@ BYTE big;
 	pos = box_index[box];
 	creature_mem_move(pos, total, big);
 	creature_index_shift(box, big, -1);
-	memmove_src2dest(src, box_records + (LONG) pos * 6, big ? 12 : 6);
+	memmove_src2dest(src, box_records + (LONG) pos * BOX_UNIT_BYTES, big ? sizeof(struct boxobj) : BOX_UNIT_BYTES);
 }
 
 struct boxobj *creature_box_first(box)
 WORD box;
 {
-	box_end = box_records + (LONG) box_index[box + 1] * 6 - 6;
-	return (struct boxobj *) (box_records + (LONG) box_index[box] * 6);
+	box_end = box_records + (LONG) box_index[box + 1] * BOX_UNIT_BYTES - BOX_UNIT_BYTES;
+	return (struct boxobj *) (box_records + (LONG) box_index[box] * BOX_UNIT_BYTES);
 }
 
 BYTE creature_box_more(p)
@@ -285,8 +285,8 @@ struct boxobj *creature_record_next(p)
 register UBYTE *p;
 {
 	if (*p == OBJ_CREATURE)
-		return (struct boxobj *) (p + 12);
-	return (struct boxobj *) (p + 6);
+		return (struct boxobj *) (p + 2 * BOX_UNIT_BYTES);
+	return (struct boxobj *) (p + BOX_UNIT_BYTES);
 }
 
 WORD creature_box_from_xy(y, x, pbox)

@@ -113,6 +113,8 @@ struct species {
 #define CT_STARFISH	26
 #define CT_ANEMONE	27
 
+#define BOX_UNIT_BYTES	6		/* the unit of the object records: a record takes one, a creature two (struct boxobj) */
+#define BOX_BITMAP_BYTES (NBOXES / 8)	/* box_bitmap: a bit per box */
 #define BOX_UNITS	2000		/* the object records' area in 6-byte units; a creature takes two, so it is full from
 					   BOX_UNITS - 1 units on */
 #define DESCTEXT_SIZE	500		/* desctext, the description buffer after the species */

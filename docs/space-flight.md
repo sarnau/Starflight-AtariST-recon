@@ -608,8 +608,13 @@ A part's condition falls by the chunk. A hull chunk at least as large as the hul
 DESTROYED!!!", game over 5). Every other part may also be disabled: when `rand(100) >= remaining condition` its
 `GS_DISABLED` flag is set ("Engines disabled!") and it stays off until repaired. A crew chunk wounds each crew member
 with a 69 % chance by `chunk / durability` (at least 5) vitality; if the dead cannot be replaced, "CREW DECEASED!!"
-(game over 2). With the Crystal Pearl in the hold, damage above 40 % triggers an emergency jump: the encounter ends and
-the ship reappears at a random point of hyperspace with the coordinates probably lost.
+(game over 2). With the Crystal Pearl in the hold, damage above 40 % (`ship_damage_percent`: 100 minus the average
+condition of hull, engines, sensors, communications and the fitted shield, missile and laser) triggers an emergency
+jump, checked after each part a hit damages once shields and armor are down: "Captain, I'm reading a massive energy
+surge from the Crystal Pearl!" The encounter ends and `bridge_leave_encounter` puts the ship at a random point of the
+whole galaxy in hyperspace, even when the encounter began in a system, and takes one step on its heading. The
+coordinates are hidden when `rand(100)` is at least navigation / 2, a chance of 1 - navigation / 200 (none from skill
+200). The Pearl is not used up.
 
 **The aliens' AI** (`enc_alien_ai_step`, every combat step for each live alien). The alien is *engaged* when shots have
 been exchanged (it has fired, or the player has fired and its mood is hostile or worse) or its mood is `MOOD_ATTACK`.

@@ -19,7 +19,7 @@ BYTE disk;
 BYTE *filename;
 BYTE group;
 {
-	UWORD sizes[97];
+	UWORD sizes[TLB_MAXTILES + 1];	/* the count, then the tiles' sizes */
 	WORD i;
 	WORD n;
 	BYTE path[79];

@@ -193,8 +193,11 @@ struct tlbh {
 	LONG tl_len;
 	WORD tl_count;
 };
-extern struct tlbh tlbhdr[8];
-extern LONG toffset[8][97];
+#define TLB_MAGIC	0x544c4252L	/* tl_magic: "TLBR" */
+#define NTLBGROUPS	8		/* the groups a tile library can be loaded into (tlbhdr, toffset) */
+#define TLB_MAXTILES	96		/* the tiles of a library at most (toffset has one offset more: the end) */
+extern struct tlbh tlbhdr[NTLBGROUPS];
+extern LONG toffset[NTLBGROUPS][TLB_MAXTILES + 1];
 /* tlib.c */
 extern WORD tcurgrp;
 extern WORD lftmask[], rgtmask[];

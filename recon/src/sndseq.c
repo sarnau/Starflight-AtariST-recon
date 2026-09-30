@@ -160,7 +160,7 @@ WORD code;
 BYTE mlibread(fh)
 WORD fh;
 {
-	Fread(fh, &songhdr, 10);
+	Fread(fh, &songhdr, sizeof(songhdr));
 	Fread(fh, songoff, (songhdr.nsongs + 1) * 2);
 	if (!songbuf) {
 		if (!(songbuf = alloc(songoff[songhdr.nsongs]))) {

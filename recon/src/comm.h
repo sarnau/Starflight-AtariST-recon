@@ -198,6 +198,7 @@ extern BYTE *cm_ann_txt[];		/* D:55DA */
 extern BYTE cm_shields_noticed;		/* D:D418 */
 extern BYTE cm_weapons_noticed;		/* D:D419 */
 extern WORD comm_alien_line_limit;
+#define COMM_NAME_LEN	15		/* the names of a conversation (comm_*_name): 14 characters and a NUL */
 extern BYTE comm_alien_name[];
 extern BYTE comm_alien_ship_name[];
 extern WORD comm_alien_ships;		/* D:5274 */

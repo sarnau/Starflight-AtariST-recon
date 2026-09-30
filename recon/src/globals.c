@@ -12,6 +12,7 @@
 
 #include "bridge.h"
 #include "cargo.h"
+#include "colours.h"
 #include "comm.h"
 #include "creature.h"
 #include "dlgitem.h"
@@ -134,7 +135,7 @@ BYTE txtgray_pad;		/* D:9343 alignment */
 LONG rseed2;		/* D:9344 */
 BYTE *songbuf;		/* D:9348 */
 struct songhdr songhdr;		/* D:934C */
-UWORD songoff[37];		/* D:9356 */
+UWORD songoff[MAXSONGS + 1];		/* D:9356 */
 WORD tcurgrp;		/* D:93A0 */
 WORD tsavgrp;		/* D:93A2 */
 BYTE *tdtable;		/* D:93A4 */
@@ -213,7 +214,7 @@ WORD mask2;		/* D:9D98 */
 WORD xorv2;		/* D:9D9A */
 WORD mask3;		/* D:9D9C */
 WORD xorv3;		/* D:9D9E */
-WORD stpal[16];		/* D:9DA0 */
+WORD stpal[NCOLOURS];		/* D:9DA0 */
 ULONG snd_size;		/* D:9DC0 */
 char *snd_data;		/* D:9DC4 */
 BYTE snd_period;		/* D:9DC8 */
@@ -227,7 +228,7 @@ WORD bldg_hover;		/* D:9DD6 */
 WORD pers_cur;		/* D:9DD8 */
 BYTE pers_tall;		/* D:9DDA */
 BYTE pers_wide_pad;		/* D:9DDB alignment */
-WORD skilldone[6];		/* D:9DDC */
+WORD skilldone[PTR_SKILL5 + 1];		/* D:9DDC */
 BYTE shipbuying;		/* D:9DE8 */
 BYTE shipbuying_pad;		/* D:9DE9 alignment */
 BYTE scan_valid;		/* D:9DEA */
@@ -394,8 +395,8 @@ WORD cursong;		/* D:C3CC */
 BYTE clickon;		/* D:C3CE */
 BYTE clickon_pad;		/* D:C3CF alignment */
 LONG (*idleptr)();		/* D:C3D0 */
-struct tlbh tlbhdr[8];		/* D:C3D4 */
-LONG toffset[8][97];		/* D:C424 */
+struct tlbh tlbhdr[NTLBGROUPS];		/* D:C3D4 */
+LONG toffset[NTLBGROUPS][TLB_MAXTILES + 1];		/* D:C424 */
 struct dlgitem *dlgbase;		/* D:D044 */
 BYTE *scrdraw;		/* D:D048 */
 BYTE *scralt;		/* D:D04C */
@@ -434,10 +435,10 @@ WORD cur_mood;		/* D:D3B2 */
 WORD comm_subjects_closed;		/* D:D3B4 */
 WORD comm_translate_skill;		/* D:D3B6 */
 WORD comm_time;		/* D:D3B8 */
-BYTE comm_alien_name[15];		/* D:D3BA */
-BYTE comm_alien_ship_name[15];		/* D:D3C9 */
-BYTE comm_captain_name[15];		/* D:D3D8 */
-BYTE comm_ship_name[15];		/* D:D3E7 */
+BYTE comm_alien_name[COMM_NAME_LEN];		/* D:D3BA */
+BYTE comm_alien_ship_name[COMM_NAME_LEN];		/* D:D3C9 */
+BYTE comm_captain_name[COMM_NAME_LEN];		/* D:D3D8 */
+BYTE comm_ship_name[COMM_NAME_LEN];		/* D:D3E7 */
 struct commflags comm_flags;		/* D:D3F6 the conversation flags (comm.h) */
 struct commrec *player_rec;		/* D:D400 */
 struct commrec *cm_tab;		/* D:D404 */

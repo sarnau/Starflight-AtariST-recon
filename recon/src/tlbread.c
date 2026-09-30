@@ -23,12 +23,12 @@ WORD fd;
 {
 	WORD nbytes;
 	WORD i;
-	WORD sizes[97];
+	WORD sizes[TLB_MAXTILES + 1];
 	WORD n;
 	BYTE ok;
 
 	if (Fread(fd, &tlbhdr[tcurgrp], sizeof(struct tlbh)) < sizeof(struct tlbh)
-	    || tlbhdr[tcurgrp].tl_magic != 0x544c4252L) {
+	    || tlbhdr[tcurgrp].tl_magic != TLB_MAGIC) {
 		Error("Tile library invalid at header.");
 		return 0;
 	}

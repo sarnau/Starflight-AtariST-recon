@@ -68,7 +68,8 @@ extern WORD cursong;
 extern BYTE clickon;
 extern LONG (*idleptr)();
 extern BYTE *songbuf;
-extern UWORD songoff[37];
+#define MAXSONGS	36		/* the songs of a song library at most */
+extern UWORD songoff[MAXSONGS + 1];	/* the songs' offsets and the end */
 
 /* one of the five voice slots of the song sequencer, 14 bytes (sndseq.c); when != 0: the slot is in use */
 struct slot {

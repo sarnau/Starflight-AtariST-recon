@@ -619,8 +619,8 @@ WORD comm_load_alien()
 		comm_flags.alien_has_syllables = comm_alien->cr_text ? 1 : 0;
 		if (comm_flags.alien_has_syllables) {
 			seed = (WORD) (LONG) comm_desc;
-			cm_babble(seed, comm_alien_ship_name, 2, 14);
-			cm_babble(seed + 1, comm_alien_name, 2, 14);
+			cm_babble(seed, comm_alien_ship_name, 2, COMM_NAME_LEN - 1);
+			cm_babble(seed + 1, comm_alien_name, 2, COMM_NAME_LEN - 1);
 		}
 	} else
 		comm_set_ended(-1);

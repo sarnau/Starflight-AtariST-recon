@@ -62,7 +62,7 @@ WORD fd;
 	WORD cnt;
 	WORD len;
 	WORD i;
-	WORD lens[97];
+	WORD lens[TLB_MAXTILES + 1];
 	BYTE *src;
 
 	if (!dbbase)

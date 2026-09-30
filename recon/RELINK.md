@@ -1587,6 +1587,13 @@ NUL) size `linebuf` and replace the `* 39` and the scroll's 195 (`(TW_ROWS - 1) 
 of the last row lies past it; plnfrac.c steps rows by `MAP_W` (was 48). Checks: `asmcheck.py` 204 modules identical;
 the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The tile-library, song, name and palette sizes named (done).** gfx.h: `NTLBGROUPS` (8), `TLB_MAXTILES` (96) and
+`TLB_MAGIC` size `tlbhdr[]`, `toffset[][TLB_MAXTILES + 1]` and the size tables of `Tlbread` / `Tload` / `Thuffrd` (were 97)
+and replace `Tlbread`'s magic number. snd.h: `MAXSONGS` (36), `songoff[MAXSONGS + 1]`; the song header is read with
+`sizeof(songhdr)` (was 10). comm.h: `COMM_NAME_LEN` (15) sizes the four conversation names and bounds `cm_babble` (was 14).
+`skilldone` is `[PTR_SKILL5 + 1]`, `stpal` `[NCOLOURS]` (globals.c now includes colours.h). Checks: `asmcheck.py` 204
+modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

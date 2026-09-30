@@ -17,7 +17,7 @@ can be followed into the code.
 | [toolkit.md](toolkit.md) | MicroMagic's ST toolkit, shared with Origin's *Omega*: memory and files, screens, drawing, tiles, the mouse and keyboard, dialogs, text windows, the sound driver and the song sequencer. |
 | [copy-protection.md](copy-protection.md) | The security code check at launch, disk-level protection, and the hidden features. |
 | [code-wheel.html](code-wheel.html) | The security code wheel as an interactive page: pick the place, artifact and race, and it shows the code, computed with the game's own check. |
-| [crystal-planet-run.html](crystal-planet-run.html) | The fastest verified way to win and fly home: the route over the flux gates, the fuel on board after every leg, what to do at each landing, and where the Endurium lies at Sphexi and at the Crystal Planet's nexus. |
+| [crystal-planet-run.html](crystal-planet-run.html) | The fastest verified way to win and fly home: the crew and purchases, the route over the flux gates, the fuel on board after every leg, what to do at each landing (including two colony logs worth 80,000 MU), and where the Endurium lies at Sphexi and at the Crystal Planet's nexus. Then what counts beyond the win (the day-300 deadline, money from colonies, minerals, creatures and artifacts, upgrades, training), what every artifact actually does, the risks and the fallbacks when fuel runs short. |
 | [bugs.md](bugs.md) | The bugs and oddities of the original game found during the reconstruction. |
 
 The pages below show what the game itself produces: the tools run the shipped program in a 68000 emulator

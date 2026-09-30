@@ -101,14 +101,14 @@ rest of the game. Its palette 0 is the base palette (`palette_reset`).
 | Tile | Name | Use |
 |---|---|---|
 | 0 | `AL_PALETTE` | the base palette |
-| 1 | `AL_POINTER` | mouse pointer over a dialog item (`dlgrun`, `dlghit`, [dlglist.c](../recon/src/dlglist.c)); inside the message strip while it asks (`msgask`, [fileproc.c](../recon/src/fileproc.c)) |
-| 2 | `AL_GRAB` | mouse pointer elsewhere; while a message waits for a click (`msgwait`) |
+| 1 | `AL_POINTER` | mouse pointer over a dialog item (`dlgrun`, `dlghit`, [dlglist.c](../recon/src/dlglist.c)); (`msgask` in [fileproc.c](../recon/src/fileproc.c) would also set it inside the message strip, but it has no callers) |
+| 2 | `AL_GRAB` | mouse pointer elsewhere (`msgwait` would also use it while a message waits, but it has no callers) |
 | 3 | `AL_BUSY` | the hourglass while the game works, and at `--more--` in the text window ([txtwin.c](../recon/src/txtwin.c)); 12 calls |
 | 4 | `AL_BLANK` | an empty pointer: site selection (`bridge_cmd_select_site`), the surface's targeting modes ([o2_tv.c](../recon/src/o2_tv.c)) |
 | 5 | `AL_CENTRE` | pointer over the centre of a direction pad (Bridge, terrain vehicle) |
 | 6..13 | `AL_ARROW_NE` .. `AL_ARROW_N` | pointers over the pad's eight directions (`bridge_main`, `tv_handler`) and the Galactic Map's scroll areas (`hyper_map_dialog`, [o1_galmap_ui.c](../recon/src/o1_galmap_ui.c)) |
 | 14, 15 | `IMG_BUTTON` ([dlgitem.h](../recon/src/dlgitem.h)) | the default push button, and the same highlighted or disabled (`dlgbtn` adds 1): every button without an image of its own |
-| 16..20 | `IMG_RADIO` | the default square radio button in its five states: off, on, disabled, highlighted, highlighted and on (`dlgbox` adds `IMG_ON` 1, `IMG_DIM` 2, `IMG_LIT` 3). Used by the radio buttons without an image of their own: the crew positions of `crew_assignment_screen` ([o0_crew.c](../recon/src/o0_crew.c)) and the surface's hidden Laser / Stunner choice (`tv_handler`) |
+| 16..20 | `IMG_RADIO` | the default square radio button in its five states: off, on, disabled, highlighted, highlighted and on (`dlgbox` adds `IMG_ON` 1, `IMG_DIM` 2, `IMG_LIT` 3). Used by the radio buttons without an image of their own: the crew positions of `crew_assignment_screen` ([o0_crew.c](../recon/src/o0_crew.c)), the race of a new crew member (`personnel_screen`), the part and class lists of `ship_parts_dialog`, and the surface's hidden Laser / Stunner choice (`tv_handler`) |
 | 21..25 | `AL_ROUND`, `IMG_CHECK` | the round button in the same five states: the default check box ("SOUND ON" in `menu_options`) and the radio buttons that name it: the save slots (`menu_options`) and the skill to train (`personnel_screen`, [o0_personnel.c](../recon/src/o0_personnel.c)) |
 | 26..51 | `AL_A` .. | the letters A..Z of `tiletext` ([main.c](../recon/src/main.c)): the screen titles (`screen_title`) and "Interstel" on the Operations page |
 | 52, 53 | `AL_OPTIONS` | the Options button and its lit state, on nearly every screen (key `#`) |
@@ -391,7 +391,7 @@ next to its name.
 | 25 | `IC_TV` | Ship | the landed ship, at the ship's map position (`planet_draw_objects`, `planet_redraw_view_cell` in [o2_terrain.c](../recon/src/o2_terrain.c)) |
 | 26 | `IC_TV_CREW` | Terrain Vehicle | the terrain vehicle with the crew in it, at the centre of the view (`tv_draw_center_marker`) |
 | 27 | `IC_ENDURIUM` | – | an Endurium deposit (mineral kind 6) |
-| 28, 29 | – | – | two more shapes: not drawn by any code |
+| 28, 29 | – | – | the second blink frames of the item and Endurium markers (`tv_flash_item_markers` alternates 22 / 28 and 27 / 29) |
 | 30 | `IC_CREW` | – | the crew on foot, at the centre of the view |
 | 31 | – | – | a crosshair-like shape: not drawn by any code |
 | 32..63 | `IC_SMALL` + *n* | – | tile *n* at the smaller scale, for the middle and far zooms (`VM_MID`, `VM_FAR`, [planet.h](../recon/src/planet.h)); at the far zoom `planet_draw_objects` draws most objects as single pixels and keeps the small icon for the ship and the ruins |
@@ -435,7 +435,7 @@ lowercase letter is a small capital: it begins one row lower than the capital an
 | ALWAYS | 59..62 (left and right arrow buttons) |
 | STARPORT | 62 (unlit Docking Bay floor), 63, 64 (Interstel signs) |
 | STARS | 1 (large star), 21..31 (black strips) |
-| ICONS | 28, 29, 31, and their small versions 60, 61, 63 |
+| ICONS | 31 and its small version 63 |
 | SCAN | 3..16 (beam dots) |
 | JUNK | 1, 4 (placeholders) |
 | MECHAN | 3, 4 (placeholders for a transport and a warship) |

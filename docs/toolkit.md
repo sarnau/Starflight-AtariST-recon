@@ -165,8 +165,8 @@ the VBL handler runs.
 
 **Interrupt glue.** The IKBD mouse handler and the VBL handler run where A4 is not the small-data base. Each opens with
 `a4enter()` and closes with `a4leave()` ([a4glue.a68](../recon/src/a4glue.a68)): these save D2-D3/A4 and load A4 through
-`_geta4`, the interrupt-handler recipe of the Manx manual. The header comment of a4glue.a68 calls the pair dead code,
-but the disassembly shows `jsr $1c1d4` / `jsr $1c1e2` in `mousvec` (C:17CA2) and `mouvbl` (C:17E26), so both are in use.
+`_geta4`, the interrupt-handler recipe of the Manx manual. Both are in use: the disassembly shows `jsr $1c1d4` /
+`jsr $1c1e2` in `mousvec` (C:17CA2) and `mouvbl` (C:17E26).
 
 ### 2.3 The C library
 
@@ -196,7 +196,7 @@ chunks of 32,766 bytes. The callers are few:
 
 | Block | Size | Allocated by | Use |
 |---|---|---|---|
-| the tile database pool (`dbbase`) | 40,000 | `DBInit` ([tlib.c](../recon/src/tlib.c)) from `main` | Base of the game's **arena**: `arena_init` / `arena_alloc` / `arena_reset` in [main.c](../recon/src/main.c) are a second bump allocator inside it, with no bounds check. It would also be the Huffman decode buffer (`Thuffrd`, dead). tlib.c's header marks `DBInit`/`DBaddr` dead, but `main` and `arena_init` call them. |
+| the tile database pool (`dbbase`) | 40,000 | `DBInit` ([tlib.c](../recon/src/tlib.c)) from `main` | Base of the game's **arena**: `arena_init` / `arena_alloc` / `arena_reset` in [main.c](../recon/src/main.c) are a second bump allocator inside it, with no bounds check. It would also be the Huffman decode buffer (`Thuffrd`, dead). `main` and `arena_init` call `DBInit` and `DBaddr`. |
 | the song library (`songbuf`) | the SLB body | `mlibread` ([sndseq.c](../recon/src/sndseq.c)) | stays loaded |
 | group memory | from 58 KB up to 400,000 bytes | `grpsetup(58)` via `grpinit` | every file-backed resource (§3.2) |
 
@@ -267,8 +267,9 @@ BYTE (*proc)();   /* called with the handle; must return true */
 (the current drive), 1 means `A:` and 2 means `B:`. When an open fails, the next drive is tried; B is skipped when
 `drive_is_available(1)` says so, which needs Drvmap bit 1 **and** `_nflops ≥ 2`, because TOS fakes a drive B on
 single-drive machines. A file that opens but whose callback (or `Fcreate`) fails shows "Disk read error" / "Disk write
-error" on the message strip, rings the refusal tone and waits for a key. A file that does not open moves on to the
-next drive silently. After two failed attempts the strip asks "Please put disk %c in the drive" and waits:
+error" on the message strip, rings the refusal tone and waits for a key. A file that does not open moves on to the next
+drive silently. After three failed attempts (one full round of the drive choices) the strip asks "Please put disk %c in
+the drive" and waits:
 
 | Key | Effect |
 |---|---|
@@ -341,7 +342,7 @@ or `CELLS(n)` (2000 + n), otherwise pixels. A character is `CHR` = 4 half cells,
 |---|---|
 | `scalexy(y, x, &py, &px)` | logical point to pixels |
 | `scalrel(y, x, dy, dx, &py, &px)` | logical corner plus logical extent: the pixel far corner |
-| `unscale(y, x, py, px, &dy, &dx)` | pixel point back to an extent in (half) cells from a logical corner, rounded away from zero |
+| `unscale(y, x, py, px, &dy, &dx)` | pixel point back to an extent in (half) cells from a logical corner, rounded down (floor) |
 
 ### 4.4 Clipping
 
@@ -357,7 +358,7 @@ AT(66), AT(76)`.
 
 All pixels are drawn by software on the interleaved ST bitplanes. `drwmove(y, x)` computes `drawadr` for the current
 plane, `setplan(p)` moves it to another plane, and `drwaddr()`/`drwbyte()` read it back
-([drwmove.c](../recon/src/drwmove.c), [drwaddr.c](../recon/src/drwaddr.c)).
+([drwmove.c](../recon/src/drwmove.c), [drwaddr.c](../recon/src/drwaddr.c), [screen.c](../recon/src/screen.c)).
 
 | Function | Purpose | File |
 |---|---|---|
@@ -370,7 +371,7 @@ plane, `setplan(p)` moves it to another plane, and `drwaddr()`/`drwbyte()` read 
 | `drwpat`, `drwfill`, `bltbcpy`, `bltbmsk`, `blt_copy`, `blt_mask`, `boxfill`, `bltshift` | one-plane block primitives under the tile and fill code | [drwpat.c](../recon/src/drwpat.c), [wrdfill.c](../recon/src/wrdfill.c), [bltbcpy.c](../recon/src/bltbcpy.c), [bltbmsk.c](../recon/src/bltbmsk.c), [gfxasm.a68](../recon/src/gfxasm.a68) |
 | `filltri(y0, x0, y1, x1, y2, x2, c)` | filled triangle in logical coordinates (landing sequence) | [gfx_tri.c](../recon/src/gfx_tri.c) (game code) |
 | `gfx_fill_quad_v(...)` | filled quadrilateral from four logical vertices (the landing sequence) | [gfx_quad.c](../recon/src/gfx_quad.c) (game code) |
-| `gfx_fill_ellipse_v(cy, cx, ry, rx, c)`, `gfx_draw_ellipse_v(...)` | filled / outlined midpoint ellipse, clipped (the Galactic Map; the landing sequence) | [gfx_ella.c](../recon/src/gfx_ella.c), [gfx_ellb.c](../recon/src/gfx_ellb.c) (game code) |
+| `gfx_fill_ellipse_v(cy, cx, ry, rx, c)`, `gfx_draw_ellipse_v(...)` | filled / outlined midpoint ellipse, clipped (the system view, the hyperspace view, the Galactic Map, the landing sequence) | [gfx_ella.c](../recon/src/gfx_ella.c), [gfx_ellb.c](../recon/src/gfx_ellb.c) (game code) |
 
 The polygon and ellipse fillers rasterise into per-scanline edge arrays (`gfx_edge_trace`, `gfx_fill_scanlines`) and
 draw each span with `fillrec`. They are Starflight's code and are not in the toolkit region.
@@ -393,9 +394,10 @@ names where they are Omega's colours:
 | 3 | `CLR_ORANGE` (Omega: light red) | 8 | `CLR_DKGREY` |
 | 4 | `CLR_YELLOW` | 9 | `CLR_GREY` |
 
-Colours 10..15 belong to each screen's picture. The concourse palette (STARPORT.TLB tile 29) and the credits palette
-(CREDITS.TLB tile 5) change colours 2..15. A text **ink** is `INK(fg, bg)` = `bg << 4 | fg`, with three special values
-for `txtcolr`: `TX_NORMAL` (-1, white on black), `TX_INVERSE` (-2, black on white) and `TX_GREY` (-3, half-tone).
+Colours 10..15 belong to each screen's picture. The concourse palette (STARPORT.TLB tile 29) and the title palette
+(CREDITS.TLB tile 5) change colours 2..15; the credit slides' palette (CREDITS.TLB tile 0) changes 4, 5 and 10..15. A
+text **ink** is `INK(fg, bg)` = `bg << 4 | fg`, with three special values for `txtcolr`: `TX_NORMAL` (-1, white on
+black), `TX_INVERSE` (-2, black on white) and `TX_GREY` (-3, half-tone).
 
 ### 4.7 Fonts and text
 
@@ -608,9 +610,9 @@ choice = dlgrun(0L, NULL);     /* index of the item that closed the dialog */
 
 | Modifier tags | Meaning |
 |---|---|
-| `DS_*` 16..22 / `DC_*` 24..30 | Set / clear a flag bit: `DISABLED` 0x01, `HIDDEN` 0x02, `ON` 0x04, `HILITE` 0x08, `EXIT` 0x10 (return from `dlgrun`), `CLOSE` 0x20 (return and end the dialog), `ALT` 0x40. `DF_DRAWN` 0x80 is internal. |
+| `DS_*` 16..22 / `DC_*` 24..27, 30 (no clear tags for EXIT and CLOSE) | Set / clear a flag bit: `DISABLED` 0x01, `HIDDEN` 0x02, `ON` 0x04, `HILITE` 0x08, `EXIT` 0x10 (return from `dlgrun`), `CLOSE` 0x20 (return and end the dialog), `ALT` 0x40. `DF_DRAWN` 0x80 is internal. |
 | `DA_KEY`, `DA_KEY2` | shortcut keys. `keymatch`: a letter matches either case; 1..31 means the special code 0x100 + n; `'*'` any key; `'#'` Esc or `` ` ``; `'@'` Return or LF. |
-| `DA_CALL`, `DA_VAR`, `DA_W`, `DA_H`, `DA_IMG`, `DA_COLOR`, `DA_TEXT`, `DA_POS`, `DA_CURSOR`, `DA_TYPE`, `DA_PROC` | store a field |
+| `DA_CALL`, `DA_VAR`, `DA_W`, `DA_H`, `DA_IMG`, `DA_COLOR`, `DA_TEXT`, `DA_POS`, `DA_CURSOR` | store a field (`DA_TYPE` and `DA_PROC` work only as `DLItem` messages, not in a `dlgadd` list) |
 
 The same tags work as **messages** after the dialog is built. `DLItem(i, msg, args)` sends one to item i, `dlgeach(first,
 last, msg)` to a range, and `DLGet(i, tag)` reads a flag or `di_w` back. For example, `DLItem(BRI_OPTIONS, DC_DISABLED)`
@@ -628,8 +630,9 @@ procedures also receive the toolkit's own messages:
 | `DM_END` 6 | `dlgend` |
 | `DM_HOLD` 7 | repeatedly while the button is held |
 
-`dlgrun(arg, idle)` loops `dlgpoll` and, between polls, calls `idle()`; a result ≥ 0 from either ends the loop. Only
-the Bridge passes an idle function (`bridge_idle_cb`); the other screens pass NULL. One `dlgpoll` runs these steps:
+`dlgrun(arg, idle)` loops `dlgpoll` and, between polls, calls `idle()`; a result ≥ 0 from either ends the loop. Only the
+Bridge (`bridge_idle_cb`), the Galactic Map (`hyper_map_click_cb`) and the terrain vehicle (`tv_idle_callback`) pass an
+idle function; the other screens pass NULL. One `dlgpoll` runs these steps:
 
 1. Switch to the shown page and draw the items not yet drawn.
 2. Take a pending click and hit-test the items in order.
@@ -638,9 +641,8 @@ the Bridge passes an idle function (`bridge_idle_cb`); the other screens pass NU
 5. If a key is waiting, offer it to each item (`DM_KEY`). On a match, flash the item's highlight and run it; with no
    match, ring the bell.
 
-`dlghit()` is the same hit test without a click; the Bridge, the dock and the terrain vehicle call it to update the
-pointer. The dlglist.c header says `dlghit` has no callers, which is wrong. The error strings are Omega's: "To many
-dialog items", "DLItem index %d/%d invalid".
+`dlghit()` is the same hit test without a click; the Bridge, the dock, the terrain vehicle and `check_abort` call it to
+update the pointer. The error strings are Omega's: "To many dialog items", "DLItem index %d/%d invalid".
 
 An oddity in `dlgadd`: its `DC_*` case clears `1 << (tag - DS_BASE)`, a bit above the byte-wide flag, so a clear tag
 **inside a `dlgadd` list** does nothing. No list in the game uses one; `DLItem`/`dlgeach` (through `dlgproc`) clear
@@ -657,7 +659,7 @@ default is `AT_FAR(-4)`, the bottom line.
 | `msgopen(y, x)` / `msgclose()` | push / pop a strip at row y, x cells in from both sides |
 | `msgcolr(ink)` | its colour (`TX_NORMAL` draws on black, anything else on white) |
 | `msgfront(fmt, ...)` | switch to the shown page and print the text centred (at most 40 − x characters) |
-| `msg`, `msgwait`, `msgask`, `msgbeep` | print without switching; print and wait; a Y/N question: all linked, no callers |
+| `msg`, `msgwait`, `msgask`, `msgbeep` | `msg` prints without switching to the shown page (Crew Assignment, Docking Bay, Ship Configuration, the concourse); `msgwait` (print and wait), `msgask` (a Y/N question) and `msgbeep` are linked but have no callers |
 | `inpline(prompt, buf, max, xoff)` | Line editor on the strip ([txtinp.c](../recon/src/txtinp.c)). Accepts 0x20..0x7E and Backspace; the cursor blinks with `timrd() & 0x20`. Return gives -1, Esc or `` ` `` gives 0. A string in `buf` followed by a byte 1 is a default that the first key replaces. |
 | `inpnum(min, max, fmt, ...)` | a number between min and max through `inpline` (no caller) |
 
@@ -724,6 +726,9 @@ There is no effect library. The effects are direct `sndfrq` calls from the game 
   and a sweep in [o1_dock.c](../recon/src/o1_dock.c).
 - A click of one `timrd` tick (about 13 ms) on voice C, `tickbeep` in [main.c](../recon/src/main.c).
 - `Bell()`, which rings the TOS bell (`Crawio(7)`).
+- The scan sound: random periods 284..1135 on voice A ([o1_scan_screen.c](../recon/src/o1_scan_screen.c),
+  [o1_scan_beam.c](../recon/src/o1_scan_beam.c)).
+- The terrain vehicle's weapon beam: period 3216 on voice A ([o2_tv_beam.c](../recon/src/o2_tv_beam.c)).
 
 `sndclik(flag)` switches the sequencer's output on or off (`clickon`); off mutes the chip.
 
@@ -779,7 +784,7 @@ No song uses the fifth slot. Modes other than 0, 4 and 7 occur in the songs, but
 | `VS_SILENT` 3 | a rest, a mode change, or the end |
 
 When every voice has ended, the current song `cursong` restarts if there is one, otherwise the chip is muted.
-`play_song(n)` makes n the current, **looping** song; its only caller is the title screen's `SONG_TITLE`.
+`play_song(n)` makes n the current, **looping** song; its only caller is the intro (`credits_slides`), with `SONG_TITLE`.
 `start_song(n)` plays n **once** and then goes back to whatever was current. Every other song is a one-shot:
 
 - the race themes, when a race's portrait comes up on the Bridge (`SONG_VELOXI`, `SONG_THRYNN`, `SONG_ELOWAN`,
@@ -801,8 +806,6 @@ loop. But that loop, `snd_playback`, is a compiled stub that only loads register
 
 - Mono: whether the game works in 640 × 400 at all (§4.1).
 - Why the sequencer's "noise" voice plays tones (§8.3): a leftover of a design that was changed, or intended.
-- The header comments of a few source files are out of date against the code: a4glue.a68 ("dead"), tlib.c
-  (`DBInit`/`DBaddr` "dead") and dlglist.c (`dlghit` "no callers") (§2.2, §3.1, §6.1).
 - The older research note [analysis/20-runtime-platform.md](../analysis/20-runtime-platform.md) predates the
   reconstruction. Its compiler (Lattice) and many of its names are superseded by this page and the source.
 

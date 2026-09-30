@@ -179,7 +179,7 @@ WORD *rx;
  *
  * Original: STARFLT.AGO hunk 0, C:0x18698..0x1873C (164 bytes, one function).  Omega's unscale.c.
  *
- *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded away from zero
+ *   C:18698  unscale   (y,x) logical corner, (y2,x2) pixel corner: the extent in logical units (cells), rounded down (floor)
  */
 VOID unscale(y, x, y2, x2, ry, rx)
 WORD y;

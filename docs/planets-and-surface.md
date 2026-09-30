@@ -224,10 +224,10 @@ Maps and surfaces made this way by the game's own code are in [gallery.md](galle
 ## 3. Landing, site and take-off
 
 In orbit the site is chosen on the 48 x 24 overview map (`sitechoose` / `cursel`, [plncache.c](../recon/src/plncache.c)),
-with the mouse or the arrow keys. The default site is 576, 576. While the cursor rests there, `planet_artifact_flash`
+with the mouse or the arrow keys. The default site is 576, 576. While the cursor stands still (checked every 36 ticks), `planet_artifact_flash`
 ([bridge.c](../recon/src/bridge.c)) flashes the Crystal Planet's control nexus (275, 720) if the Crystal Cone is in the
-hold. The text calls it the Crystal Orb. With the Red Cylinder in the hold, it flashes every artifact and message of
-the artifact table on the current planet. `tv_set_pos` puts the TV one row away from the ship.
+hold and this is the Crystal Planet; the text calls it the Crystal Orb. With the Red Cylinder in the hold it flashes
+every artifact and message of the artifact table on any other planet. `tv_set_pos` puts the TV one row away from the ship.
 
 The landing checks, the descent, the fuel for landing and relaunch, and the crashes are covered in
 [space-flight.md](space-flight.md). On the way down, `land_enter_surface_data` allocates the acre cache, the object
@@ -298,7 +298,8 @@ laser shot   = 620 fuel, stunner shot = 310
 ```
 
 A step pays the cost computed for the cell just left. With a full tank, calm weather and low land, the TV has about
-1230 steps (1230 km). In water or on the highest peaks it has only 160..180. Two beeps sound when the gauge first
+1,310 steps (the gauge reads RESERVE after about 1,230), and it drives on until the fuel reaches 0. In water or on the
+highest peaks it has 169..193. Two beeps sound when the gauge first
 drops to 50 %.
 
 Cruise control moves one step per idle frame in the chosen direction, and is suspended in the targeting modes and at
@@ -428,7 +429,7 @@ Each box is populated in order with creatures (§9.3), minerals, table objects a
 
 **Minerals** (`minerals_populate_box`):
 
-- There are `rand2((pl_min * 3 + 5) / 10)` tries (at most 75), each at a random cell. A deposit is placed only if the
+- There are `rand2((pl_min * 3 + 5) / 10)` tries (at most 75, 76 on the templates with density 255), each at a random cell. A deposit is placed only if the
   cell is high (>= 185). On the Crystal Planet every cell qualifies.
 - The kind (`minerals_pick_kind`) is `pl_comp0` 50 %, `pl_comp1` 25 %, `pl_comp2` 15 %, and a random non-Endurium
   mineral 10 %.
@@ -556,7 +557,8 @@ For each inhabited zone (habitability > 0):
 3. **Niches** 2..14 (`eco_choose_niche`) fill up to eight slots by weighted draws. Bit 1 is a producer (plant), bit 2 a
    herbivore and bit 3 a carnivore; the names come from `nichetbl[]`, e.g. 12 omnivore, 10 carnivorous producer.
 4. **Counts** (`eco_init_slot_counts`, `eco_apportion_species`): each slot gets 1..min(capacity/10, 5) species. The
-   zone's **abundance** is how many variants each species gets and how often it spawns.
+   zone's **abundance** (the apportioned count) is how many variants each species gets. After generation
+    `eco_set_zone_abundance` resets it to max(capacity / (species + 10), 2), the value that sets how often each species spawns.
 5. **Species** (`eco_generate_species`): 2..6 consumer groups and 2..6 producer groups (2..4 when the largest
    capacity exceeds 80). A species takes a random
    zone and slot, and variants are added according to the abundance. There are at most 79 species.
@@ -582,13 +584,13 @@ words. The main rolls:
 | size class | `rand2(max(1, (54 - mass / 15) / 6)) + 1`: 1..8 at 1 G, only 1 from about 6.45 G (`gen_size_class`) |
 | colours | animals any of 26 colours. Plants use a range by the star's colour or 23..26 (`gen_colour_range`) |
 | build | `rand(13 - b) + b`, `b = 6 - clamp(mass / 100, 1, 6)`: slender forms on light planets (`creature_gen_body_build`) |
-| height | a random height (cm) of the size class. Plants use a taller table: up to 170 m against 21 m (`creature_gen_height`) |
+| height | a random height (cm) of the size class. Plants use a taller table (`creature_gen_height`): its top entries (170 m against 21 m, class 10) are never reached; size class 9 (only below 0.15 G) reaches about 124 m against 17 m, class 8 about 87 m against 13.7 m |
 | aggression | by niche: producer and herbivorous producer 0..15, herbivore and omnivorous producer 16..45, carnivorous producer 32..45, carnivore and omnivore 46..99 (`creature_gen_aggression`) |
 | intelligence | by niche: producer 0..12, herbivore 13..31, herbivorous producer 0..31, carnivorous and omnivorous producer 20..60, carnivore 33..76, omnivore 76..99 (`creature_gen_intelligence`) |
-| hit points, stamina | `(rand(85) + 18 * size + aggression / 2) / 3` each (`creature_calc_stat`) |
+| hit points, stamina | `(rand(85) + 18 * size + aggression / 2) / 3` each (`creature_calc_stat`); the sum is kept in a byte before the division, so big, aggressive species can wrap to almost nothing |
 | flight | chance `grav_mod + dens_mod` %, with gravity <1 G +30, 1-2 G +10, 2-3 G 0, 3-4 G -30, heavier -100, and density very thin -50 .. very thick +50 (`roll_flyer`) |
 | locomotion | plants mobile or sessile. Animals by limb: tentacle crawling, pseudopod oozing, cilia creeping, legs walking/hopping/jumping/leaping by gravity, no limbs rolling/slithering/moving (`o2_cg_gait.c`) |
-| specimen volume | `max(1, height / build index)` tenths of m³ |
+| specimen volume | `max(1, height / build index)` tenths of m³, kept in a byte (mod 256) |
 
 The words (shape, covering, pattern, head part, weapon organ, limbs, likeness such as "insectoid" or "bear-like")
 build the Look text and the LIFE SUMMARY line. The speed class (0..10) matters to the AI only as zero or non-zero: a
@@ -596,7 +598,7 @@ species with speed 0 never moves.
 
 ### 9.3 Spawning (`creature_spawn_for_box`, [o2_crt_life.c](../recon/src/o2_crt_life.c))
 
-When a box is populated, each species of the TV's current zone spawns `rand2(3 * abundance + 1)` times. Each spawn
+When a box is populated, each species of the TV's current zone spawns `rand2(3 * abundance + 1)` times, with the abundance reset after generation. Each spawn
 gets one random cell of the box and is placed only if the cell is midland. A creature starts walking, with its
 species' hit points, stamina and aggression. The zone comes from the TV's position, not the box's own latitude, which
 is harmless because new boxes lie next to the TV.
@@ -608,7 +610,7 @@ within 18 rows and 12 columns of the TV and more than 2 rows from a pole gets an
 
 ```mermaid
 flowchart TD
-    U[creature_ai_update] --> M[mood drift: calm species near TV calm down,<br/>aggressive species 10%: provoke, else 10%: calm]
+    U[creature_ai_update] --> M[mood drift: calm species near TV calm down,<br/>aggressive species 10%: provoke,<br/>any creature not enraged 10%: calm]
     M --> R[stunned: stamina +1]
     R --> N{moves at all, not stunned,<br/>noticed the TV?}
     N -->|hostile, aggression >= 46| A{adjacent?}
@@ -634,9 +636,10 @@ flowchart TD
   - A creature never leaves its box: `creature_move_to` ignores steps into another box.
 - **Attacking** (`creature_attack_crew`):
   - Rounds: 1, or when enraged 1 (75 %), 2 (23 %) or 3 (2 %).
-  - Each round picks a random officer and hits if `(aggression + intelligence) / 2 > rand(100)`. With the Flat Device
+  - Each round picks a random officer and hits if `(aggression + intelligence) / 2 > rand(100)`, the species' base values. With the Flat Device
     in the TV the roll is multiplied by 10.
-  - A hit costs `(2 * hit points + aggression) / 3 / durability` vitality.
+  - A hit costs `(2 * hit points + aggression) / 3 / durability` vitality, again from the species' base values: wounding
+     or calming a creature changes neither.
 
 ### 9.5 Weapons against creatures (`creature_apply_weapon_effects`)
 

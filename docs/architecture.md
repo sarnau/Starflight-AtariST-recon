@@ -21,8 +21,8 @@ The game directory (`STARFLIG.HT`, the volume label of the disk) holds 50 files.
 | `STARFLT.AGO` (158,464 B) | the program: resident code and data in AmigaDOS hunk format | LOADAGO |
 | `O00.OVL`, `O01.OVL`, `O02.OVL` | the three code overlays: Starport, space flight, planet surface | disk A / B / B |
 | `STARFLT.FON`, `STARFLT.SLB` | the text font; the song library | disk A |
-| `*.TLB` (22 files) | tile libraries (pictures, sprites, palettes). `ALWAYS`, `CREDITS`, `STARPORT`, `MEDAL`, `MYSTERIO` and `POLICE` are read from disk A, the others from disk B | A / B |
-| `*.BTX` (12 files) | text resources: alien conversation texts, messages, artifact texts, Operations texts | A / B |
+| `*.TLB` (21 files) | tile libraries (pictures, sprites, palettes). `ALWAYS`, `CREDITS`, `STARPORT`, `MEDAL`, `MYSTERIO` and `POLICE` are read from disk A, the others from disk B | A / B |
+| `*.BTX` (11 files) | text resources: alien conversation texts, messages, artifact texts, Operations texts | A / B |
 | `GALAXY.DAT`, `VESSELS.DAT`, `EARTH.DAT`, `PHRSCTRL.DAT` | galaxy, alien ship types, Earth's surface map, conversation phrase controller | disk B |
 | `ARTIFAX.DAT`, `ENCNTRS.DAT` | artifact placements and encounters, copied into a new game | disk A |
 | `GAME.DAT`, `GAME1.DAT` … `GAME4.DAT` | the five save slots, 7,168 bytes each (`game%d.dat`; slot 0 is `game.dat`) | disk A |
@@ -59,8 +59,8 @@ sequenceDiagram
    allocated with a bump pointer that starts right after the loader's own BSS; the loader does not call `Malloc`, so the
    game owns all free RAM. The loader applies the `HUNK_RELOC32` relocations, copies the `HUNK_OVERLAY` table into its own
    data, and allocates **one overlay buffer** whose size comes from the file's private trailer. Finally it closes the
-   file and calls the start of the code hunk. The loader was analysed in `analysis/00-foundation.md` and is not part of
-   the reconstruction.
+   file and calls the start of the code hunk. The loader was first analysed in `analysis/00-foundation.md`; it is
+   reconstructed separately in recon/loader (Alcyon C, rebuilt byte-identical by build.py), outside the Aztec relink.
 2. **The 24-byte header** at C:0000 is a `bra.w` to C:0018, the marker `$ABCD`, and slots that LOADAGO fills: the file
    handle (−1 after it closed the file), a pointer to its copy of the overlay table, and a pointer to its hunk table.
    The Aztec linker `ln` writes this header in front of any program that has overlays.
@@ -71,10 +71,11 @@ sequenceDiagram
 4. **Manx's start-up is dead code.** `crt0.a68` (C:1C1EA; its Amiga code opens `dos.library`) is linked only because it
    defines `_geta4`, and its `.begin` is renamed so that it does not clash with init.a68's. The command-line splitter
    `_main` in [startup.c](../recon/src/startup.c) (C:1B50E), which crt0 would call, is dead as well. `a4enter`/`a4leave`
-   ([a4glue.a68](../recon/src/a4glue.a68)) are also never called.
+   ([a4glue.a68](../recon/src/a4glue.a68)) are live: the IKBD handler `mousvec` and the VBL handler `mouvbl`
+   ([mouse.c](../recon/src/mouse.c)) bracket their bodies with them.
 5. **`main` runs twice.** `sysinit` ([sysinit.c](../recon/src/sysinit.c)) starts the toolkit subsystems. Its first
    step, `vidinit` ([vidinit.c](../recon/src/vidinit.c)), calls the empty copy-protection hook `chkorig()` the first
-   time and then `stkmain(Physbase() - 32768, argc, argv)`. `stkmain` recurses (64-byte frames) until its frame lies
+   time and then `stkmain(Physbase() - 32768, argc, argv)`. `stkmain` recurses (a 64-byte local pad per call, 82 bytes of stack per level) until its frame lies
    below that limit and then calls `main` again, so the game runs with its stack under the second screen page. The inner
    `main` finishes with `Pterm(0)`, and the outer one never resumes. On its second call `vidinit` takes over the screen
    (`scrinit`).
@@ -149,7 +150,8 @@ within 2,040 bytes of the stack. Nothing is ever freed; the toolkit reuses its g
 | C:1628–175D | the overlay manager | [ovlmgr.a68](../recon/src/ovlmgr.a68) |
 | C:175E–11581 | the rest of the resident game code | section 11 |
 | C:11582–1C1D3 | MicroMagic's ST toolkit and C library | section 11, [toolkit.md](toolkit.md) |
-| C:1C1D4–1C263 | dead glue and Manx start-up | a4glue.a68, crt0.a68 |
+| C:1C1D4–1C1E9 | interrupt glue (live) | a4glue.a68 |
+| C:1C1EA–1C263 | dead Manx start-up, with the live `_geta4` | crt0.a68 |
 | C:1C264–1C32F | long multiply/divide helpers (`.mulu`, `.divs`, `.mods`, `.modu`, `.divu`) | Aztec `c.lib` |
 
 ### The data segment

@@ -164,10 +164,11 @@ therefore about 190 and 90 hyperspace steps' worth of fuel. The read-out is mean
 5. after a distress-call rescue (`debt_get() != 0`), put the ship at Arth (`bridge_reset_to_home`) and return
    `GM_STARPORT`; after a game over return 8 so the dialog fires the Options item.
 
-The game clock is timer channel B: one game hour every 720 ticks (9.6 s), 24 hours a day (a day is under four minutes), 300 days a year.
-Each hour `clock_tick` calls `ship_fuel_tick`: with the shields up it burns 0.01 m^3 (and drops the shields when the
-fuel is gone), every 8th hour the Doctor heals (`ship_heal_tick`), and every hour the Engineer repairs
-(`ship_repair_tick`). The clock stops while docked and during a conversation (`BM_COMM`).
+The game clock is timer channel B: one game hour every 720 ticks (9.6 s) or 1,000 ship steps, whichever comes first, 24
+hours a day (a day is under four minutes), 300 days a year. Each hour `clock_tick` calls `ship_fuel_tick`: with the
+shields up it burns 0.01 m^3 (and drops the shields when the fuel is gone), every 8th hour the Doctor heals
+(`ship_heal_tick`), and every hour the Engineer repairs (`ship_repair_tick`). The clock stops while docked and during a
+conversation (`BM_COMM`).
 
 `bridge_move_step(dir)` is one step of the ship in the current mode. It does nothing without an engine or with the
 engines disabled, and says "You are Out of Fuel!" with an empty hold. In system flight it calls `sysmove`, in
@@ -236,11 +237,11 @@ burn = burn / 2  with the Tesseract in the hold
 | per galaxy unit, straight (m^3) | 0.42 | 0.35 | 0.28 | 0.21 | 0.14 |
 | with the Tesseract | 3 | 2 | 2 | 1 | 1 |
 
-The rate is set in `bridge_init`, so the Tesseract counts from the next time the Bridge is set up: after the Starport, a
-landing or embarking, the Cargo screen or a loaded game, but not after the Options menu or the Galactic Map. A Tesseract
-given away on the Bridge (the Thrynn buy it) leaves the halved burn in force until then ([bugs.md](bugs.md)). Only
-hyperspace steps use this rate: shields, missiles and lasers burn their own amounts, and flight inside a system burns
-nothing.
+The rate is set in `bridge_init`, so the Tesseract counts from the next time the Bridge is set up: after the Starport,
+the return from the planet surface (embarking), the Cargo screen or a loaded game, but not after the Options menu, the
+Galactic Map or the Bridge's re-entry after a launch from the surface. A Tesseract given away on the Bridge (the Thrynn
+buy it) leaves the halved burn in force until then ([bugs.md](bugs.md)). Only hyperspace steps use this rate: shields,
+missiles and lasers burn their own amounts, and flight inside a system burns nothing.
 
 After the move `hyper_move_ship` checks, in this order:
 
@@ -298,16 +299,17 @@ That is 0.08 m^3 per unit and engine step, slightly above the straight-line burn
 
 ### 2.6 Time and the flares
 
-The sun of Arth, and every star in turn, is going to flare. The flare day of a star depends on its x coordinate only
-(set by `bridge_main` and by `sysload` whenever a system is loaded):
+The sun of Arth, and every star west of x = 200 in turn, is going to flare. The flare day of a star depends on its x
+coordinate only (set by `bridge_main` and by `sysload` whenever a system is loaded):
 
 ```
 flare_date = 800 - 4 * x          (days since 01-01-4620)
 ```
 
-So the flares sweep from the galactic core at x = 200 (day 0) outwards by one column every 4 days; Arth's is day 300,
-01-01-4621. `clock_tick` returns 0, and `sys_star_flare_kills_ship` ends the game ("Star System x y Flared on
-Stardate ...", game over 1), when all of these hold:
+So the flares sweep westward from x = 200 (day 0) towards x = 0 (day 800), one column every 4 days. Stars east of x =
+200 get a negative day and never flare: they read "Stable (POST-FLARE)" from the start, and their hand-made planets are
+lifeless. Arth's is day 300, 01-01-4621. `clock_tick` returns 0, and `sys_star_flare_kills_ship` ends the game ("Star
+System x y Flared on Stardate ...", game over 1), when all of these hold:
 
 * today is the flare day of the current star (`flare_date - game_time == 0`: only that one day);
 * the ship is not in hyperspace, and not in an encounter or conversation that began in hyperspace;
@@ -390,8 +392,8 @@ first docking, the stability (section 2.6). Scanning an encounter is described i
 
 **Log Planet** (Captain, in orbit or landed; `planet_log_colonization`) recommends the planet for colonization: at most
 10 per trip, each planet once. `planet_rate_colonization` scores it and flags the defects, and `planet_log_pay` pays
-5000 MU per score point, or fines 10,000 MU per defect (100 MU for the first bad recommendation, a warning). The rules
-are in [planets-and-surface.md](planets-and-surface.md).
+5000 MU per score point, or fines 10,000 MU per defect (only 100 MU each until Operations has issued its warning). The
+rules are in [planets-and-surface.md](planets-and-surface.md).
 
 ### 3.4 Landing
 
@@ -414,15 +416,15 @@ needed  = g / 40 cargo units, g = pl_mass (gravity x 100), above 8.00 G:  g = 10
 
 Any failed check asks "OK to land anyway?". The fuel is only checked, never taken, and launching burns none either.
 With the viewport open the autopilot zooms in on the globe ("Entering atmosphere. Locking in topography net.",
-`zoomin`) and runs `descend`: 15 frames of the topography net (the 11 x 11 terrain heights around the site as a
+`zoomin`) and runs `descend`: 17 frames of the topography net (the 11 x 11 terrain heights around the site as a
 perspective mesh, `netdraw`) spinning and closing in. Without the viewport the animation is skipped. Then a landing
 without fuel ends in the emergency locator message ("There were no survivors", game over 6), one on a crushing planet
 in game over 7; otherwise the mode becomes `BM_LANDED`: shields lowered, weapons disarmed, "Safe landing, Captain."
 Disembark hands over to the planet surface (see [planets-and-surface.md](planets-and-surface.md)).
 
 **Launch** from the surface asks "Open Viewport?" and "Confirm Launch?", plays the take-off (`leavesurf`: `ascend`,
-"Leaving atmosphere...", `zoomout`) and returns to orbit. If the Black Egg was armed on this planet, the blast follows
-(section 7).
+"Leaving atmosphere..." on planets with an atmosphere, `zoomout`) and returns to orbit. If the Black Egg was armed on
+this planet, the blast follows (section 7).
 
 ### 3.5 Docking and launching at Arth
 
@@ -479,8 +481,9 @@ The home fleets (flag 0x800) are "special" encounters: their conversation uses t
 (`comm_phrase_mask` 2), the player's strength counts as 0 and the ship cannot simply leave (section 5.6).
 
 A fleet's losses count up in bits 11..14 of the instance (`enc_count_losses`); when they reach the fleet total the
-instance is cleared for good. An endless fleet resets the count instead. Destroying Heaven or the Uhlek Brain World
-with the Black Egg deactivates every Mechan or Uhlek encounter (`enc_clear_race`).
+instance is cleared for good. An endless fleet resets the count instead. Destroying Heaven or the Uhlek Brain World with
+the Black Egg deactivates every roaming Mechan or Uhlek encounter (`enc_clear_race`); the fixed Mechan at Heaven is only
+unreachable, with the planet gone from the system map.
 
 ### 4.2 Movement and detection
 
@@ -585,7 +588,8 @@ WEAPON STATUS. Each line needs its own skill roll.
 aims at the nearest live ship in the firing arc of the heading (`nearest`, `inarc`), or the nearest anywhere. The arc
 test is off by one heading ([bugs.md](bugs.md)).
 
-* **Laser** if the ship has one and the target is within 60 units: an instant hit, 0.01 m^3 of fuel.
+* **Laser** if the ship has one and the target is within 60 units: an instant hit, 0.01 m^3 of fuel. When no missile
+  can be launched, the laser fires anyway, at any range (it does no damage from 90 units on).
 * **Missile** otherwise, if the ship has a launcher and fewer than 10 of its missiles fly: a shot of the missile class
   at the target plus an aim error `rand((250 - nav) / 25 + 1)` on each axis, flying at `shipaccel() + 6`, 0.05 m^3 of
   fuel. It explodes within 6 units of a live alien.
@@ -611,7 +615,7 @@ hold ("Laser partially deflected."). Then:
 1. with the shields up (and energy left, not disabled, not in a nebula) the shield energy absorbs the whole hit; a hit
    larger than the energy left empties it and the rest is lost;
 2. otherwise the armor points absorb it; what exceeds them is dealt out in random chunks (`rand(rest) + 1`, at least
-   10) to a random part: hull, engine, sensors, communications, missiles, lasers, crew or shields.
+   10, 5 for a crew hit) to a random part: hull, engine, sensors, communications, missiles, lasers, crew or shields.
 
 A part's condition falls by the chunk. A hull chunk at least as large as the hull condition destroys the ship ("SHIP
 DESTROYED!!!", game over 5). Every other part may also be disabled: when `rand(100) >= remaining condition` its
@@ -626,9 +630,10 @@ coordinates are hidden when `rand(100)` is at least navigation / 2, a chance of 
 200). The Pearl is not used up.
 
 **The aliens' AI** (`enc_alien_ai_step`, every combat step for each live alien). The alien is *engaged* when shots have
-been exchanged (it has fired, or the player has fired and its mood is hostile or worse) or its mood is `MOOD_ATTACK`.
-"Ready" means its action delay has run out; each shot resets it to `vs_delay` combat steps. The conditions are tested
-in this order and a later one overrides an earlier:
+been exchanged (by either side) and its mood is hostile or worse, or when its mood is `MOOD_ATTACK`. "Ready" means its
+action delay has run out; each shot resets it to `vs_delay` combat steps. The laser is preferred over the missile;
+"close in" and then "move away" override a shot, so an alien with both weapons closes in whenever it is out of laser
+range (60 or more), even inside missile range:
 
 | Condition | Action |
 |---|---|
@@ -638,10 +643,10 @@ in this order and a later one overrides an earlier:
 | within 30 without a laser; or obsequious (race without the talkative flag); or friendly after the talk ended; or 200 timer-A events (about 13 s) without anyone firing (not the police) | move away by `vs_speed` |
 | otherwise | wander |
 
-The Plasma Bolt starts slowly, accelerates to about 24 units a step and homes on the player (on a point up to ±45 off a
-cloaked ship, drawn anew every move). While an alien is below its type's maximum shield, the type's maximum grows by 5
-each step, so reinforcements arrive stronger ([bugs.md](bugs.md)); the aliens' own shields never recharge during the
-fight.
+The Plasma Bolt starts slowly, accelerates to a speed value of 24–26, about 32 units per combat step, and homes on the
+player (on a point up to ±45 off a cloaked ship, drawn anew every move). While an alien is below its type's maximum
+shield, the type's maximum grows by 5 each step, so reinforcements arrive stronger ([bugs.md](bugs.md)); the aliens' own
+shields never recharge during the fight.
 
 Reinforcements come when the aliens call for help (section 5.2): `enc_spawn_reinforcements` adds ships up to the fleet
 size, 75..150 units from the player.
@@ -706,7 +711,7 @@ d = 0 friendly, 1 neutral, 2 hostile (3 % chance: attack), 3 attack (ends the ta
 `player_str` (`comm_calc_player_strength`) is the sum of the classes of the working shield, armor, missile launcher and
 laser, doubled if the captain's five skills add up to 1000 or more, and 0 in a special encounter; `alien_str` the sum
 of the aliens' strength values. So a hostile alien that is clearly outgunned turns obsequious. The mood also sets how
-many lines the alien says before it signs off: obsequious 10..20, friendly 10..15, neutral 5..10, hostile 4..7.
+many lines the alien says before it signs off: obsequious 10..19, friendly 10..14, neutral 5..9, hostile 4..6.
 Friendly and obsequious aliens reveal the ship's coordinates again (`hidecoords(0)`).
 
 What changes the attitude (`comm_change_attitude`, clamped to 0..100):
@@ -759,7 +764,7 @@ every ship step: at most 48 s; 1080 for the orbit riddle) and changes the attitu
 
 | Race | Script | Effect |
 |---|---|---|
-| Elowan | Elan destroyed (the Black Egg fired there) | "most unthinkably foul": break off, base attitude 100 for good |
+| Elowan | Elan destroyed (the Black Egg fired there) | "most unthinkably foul": break off, and every Elowan conversation from then on (`gs.egg_fired`) |
 | | a Thrynn in the crew, or allied with the Thrynn | break off |
 | | friendly: "Is thine need for energy dire?" | Yes with 20 m^3 or more: refused, +8; with less: 15 m^3 of Endurium as a gift |
 | Thrynn | an Elowan in the crew, or allied with the Elowan | break off |
@@ -770,7 +775,7 @@ every ship step: at most 48 s; 1080 for the orbit riddle) and changes the attitu
 | | the Ellipsoid (focusing stone) aboard | demand it: Yes -40 and give it; No +50, break off |
 | | neutral or hostile, 40 m^3 or more | demand a tribute of 3 m^3 (9 m^3 when hostile); No +100, break off |
 | Mechan | no human in the crew | break off |
-| Veloxi probe | "Permission to orbit" | up to six numbers "n?": the right answer is Yes if n is divisible by 6, else No; a wrong answer or silence: "denied", +100; five right answers: "granted" |
+| Veloxi probe | "Permission to orbit" | up to six numbers "n?": the right answer is Yes if n is divisible by 6, else No; a wrong answer or silence: "denied", +100; all six answered right: "granted" |
 | Police | "Let's see your security code." | the code check again (`seccheck`); right: apology, friendly, `gs.police_alert` cleared |
 | | wrong code | engines destroyed ("remotely disabled"); "come along peacefully?": Yes = "CREW ARRESTED. GAME OVER."; No = break off and fight |
 
@@ -915,5 +920,5 @@ Kept by the byte-identical reconstruction; details in [bugs.md](bugs.md):
 * The vessel types' maximum shield grows during a fight (probably intended).
 * `planet_print_gravity` prints the hundredths as tenths; the crash report prints only the x coordinate.
 * `zoomout` never wraps the longitude, so leaving from the far east stops the globe turning.
-* `hyper_star_reached` tests one star record too many; `hyper_flux_entered` scans all gates.
+* `hyper_star_reached` tests one star record too many; `hyper_flux_entered` ignores its range end and scans to the end of the list.
 * The fuel read-out's red colour (`fuel < burn / 9`) can never trigger.

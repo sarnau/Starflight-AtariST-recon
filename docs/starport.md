@@ -1,7 +1,7 @@
 # The Starport and the frame of the game
 
 This page covers everything outside the ship: the intro, the Options menu with the save slots and the game-over screen,
-and the Starport on Arth. The Starport is overlay 0 (`O00.OVL`, 18,760 bytes), with the concourse the player walks across
+and the Starport on Arth. The Starport is overlay 0 (`O00.OVL`, 18,768 bytes; 18,760 of code), with the concourse the player walks across
 and seven buildings: Personnel, Crew Assignment, Ship Configuration, Trade Depot, Bank, Operations and the Docking Bay.
 Everything is taken from the reconstructed source in [`recon/src`](../recon/src). It compiles back to the shipped program
 byte for byte, so the formulas below are the game's own. Quotations from the game's texts are kept short; the notices are
@@ -22,8 +22,8 @@ overlay 0 once for the intro, `intro_screens` ([o0_intro.c](../recon/src/o0_intr
 
 1. `credits_slides`: the title song, then three credit slides from the tile library `credits` over a starfield:
    Electronic Arts, MicroMagic, Binary Systems. Any key or click skips the rest.
-2. `title_animation`: the title picture with a turning planet. There are eight frames, one every 40 ticks of the 200 Hz
-   timer, for up to 4,500 ticks (22.5 s) or until a key is pressed.
+2. `title_animation`: the title picture with a turning planet. There are eight frames, one every 40 ticks of the 75 Hz
+   game timer (about 0.53 s), for up to 4,500 ticks (60 s) or until a key is pressed.
 3. `legal_notice`: the *Interstel Police Warning*, a joke copyright page in the game's own fiction. It names Binary
    Systems as the authors and threatens "the destruction of the offending being". The game waits for a key, then stops the
    music.
@@ -72,7 +72,7 @@ of the next one:
 
 A screen returns 8 when its Exit (or Quit) button is used, and 0 when the Options button in its top left corner (key Esc)
 is used. The concourse returns a building number, or -1 for the Options menu. The Docking Bay returns 10 when the ship
-launches. Any value outside 1..8 ends the loop: 10 gives `GM_BRIDGE`, anything else gives `GM_OPTIONS`. The last screen
+launches. Any value outside 1..8 ends the loop: a positive value (only 10 occurs) gives `GM_BRIDGE`, anything else gives `GM_OPTIONS`. The last screen
 shown is stored in `gs.sub`, so RESUME and loading a saved game return to the same building. Arriving from the Bridge
 always starts on the concourse.
 
@@ -141,7 +141,7 @@ Bank's yearly interest uses this 300-day year.
 ## 2. The concourse
 
 `starport_concourse` ([o0_concourse.c](../recon/src/o0_concourse.c)) draws the concourse and moves the astronaut
-towards the mouse pointer, one step every 8 ticks (25 steps per second). The walker's position (`gs.walk_y`,
+towards the mouse pointer, one step every 8 ticks of the 75 Hz timer (about 9.4 steps per second). The walker's position (`gs.walk_y`,
 `gs.walk_x`, bytes 2 and 3 of the block) is kept in half cells from the screen centre. A step moves at most 1 vertically
 and 2 horizontally. `walk_direction` picks one of eight poses (tile 0x1F + heading, +9 for the second half of the stride)
 and a footstep beep sounds every fourth frame. The lights on the concourse blink every 8 frames.
@@ -279,7 +279,7 @@ What each officer's skill does elsewhere in the game (details in [space-flight.m
 | `POST_NAVIGATOR` | Navigation | The aim error in combat is `rand(250 - skill) / 50` (`combat_aim_error_fine`). Flux gates show dots above 150 (`hyper_flux_dots`). The terrain vehicle loses its bearings in bad weather below 200 (`tv_nav_lost`). |
 | `POST_ENGINEER` | Engineering | Repair time and progress in space (`ship_repair_begin`, [o1_ship.c](../recon/src/o1_ship.c)). Below 25 the repair time divides by zero, which crashes the game (see [bugs.md](bugs.md)). |
 | `POST_COMM` | Communications | Translation quality: `min(250, isqrt(skill + bonus) * 167 / 10)`. The bonus is +50 if a crew member is of the alien's race, +50 if the officer is, and +250 with the Whining Orb against the Spemin (`comm_calc_translate_skill`). |
-| `POST_DOCTOR` | Medicine | Healing rate: `(max(1, (skill + 25) * 2 / 50) + 1) / 2` per tick on the surface (`crew_calc_heal_rate`), and the doctor's healing in space (`ship_heal_tick`). |
+| `POST_DOCTOR` | Medicine | Healing rate: `(max(1, (skill + 25) * 2 / 50) + 1) / 2` per game hour on the surface, in calm weather (`crew_calc_heal_rate`), and the doctor's healing in space (`ship_heal_tick`). |
 
 When an officer dies, `crew_fill_vacant_posts` ([planet_sys.c](../recon/src/planet_sys.c)) gives the post to the living
 officer with the highest value in that skill ("%s has been replaced by %s."). This is why the manual advises training

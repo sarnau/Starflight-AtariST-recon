@@ -1964,6 +1964,22 @@ point to GitHub. The reference docs follow: space-flight.md gives the coordinate
 Pearl's rules, starport.md the analysis cost against the Thrynn's price, bugs.md what `combat_damage_crew` means for a
 one-person crew. Documentation only.
 
+A sweep of the documentation's figures against the code. starport.md timed the title animation and the concourse
+walk with a 200 Hz timer (they use `timrd`, 75 Hz: 40 ticks is 0.53 s, 4,500 ticks 60 s, a walk step 9.4 a second), gave
+the Doctor's healing per tick (it is per game hour) and O00.OVL's code size as its file size. space-flight.md: only the
+stars west of x = 200 flare (FLARE_DAY is negative east of it); the alien AI is engaged only while hostile, prefers the
+laser, and closes in out of laser range; the probe's riddle needs six right answers; the sign-off line counts exclude the
+upper bound; the Tesseract rate is recomputed on embarking, not on landing; the game hour also ends after 1,000 steps;
+and smaller points (Plasma Bolt speed, the laser fallback, the colonization warning, the 17-frame descent, the 5-point
+crew chunk, "Leaving atmosphere" only with an atmosphere, Heaven's fixed Mechan). planets-and-surface.md: the vehicle's
+range runs to an empty tank, the zone abundance is reset after generation, hit points and specimen volume wrap in a byte,
+the tallest plants are unreachable, attacks use the species' base values. architecture.md: 21 TLB and 11 BTX files,
+`a4enter`/`a4leave` are live, the loader is reconstructed. data-files.md: ":RESPOND:" is the Veloxi probe's, items 4 and 5
+start in the depot. toolkit.md and assets.md: `msg` has callers, three screens pass an idle function, ICONS 28/29 are
+marker blink frames, the disk prompt comes after three tries, `unscale` floors. The guide took the vehicle's range, the
+flare rule and the corrected Tesseract and Egg notes. Two stale source comments (keyget.c `unscale`, fileproc.c `msg`)
+fixed: asmcheck 204 identical, the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -274,7 +274,7 @@ All 82 records lie at an occupied orbit of a real star. By type:
 
 | `ar_type` | Records | `ar_kind` |
 |---|---:|---|
-| 2 `OBJ_ARTIFACT` | 14 | the story artifacts 1..14 (`ART_*`, [items.h](../recon/src/items.h)); 3 `ART_BLACK_EGG` three times |
+| 2 `OBJ_ARTIFACT` | 14 | the story artifacts 1–3 and 6–14 (`ART_*`, [items.h](../recon/src/items.h); 4 and 5, the Whining Orb and the Flat Device, start in the Starport depot); 3 `ART_BLACK_EGG` three times |
 | 3 `OBJ_MESSAGE` | 19 | a message at a fixed place: MSGTEXT entry `kind - 1` |
 | 4 `OBJ_SPECIAL` | 20 | a message that `planet_place_special_object` ([o2_pln_pop.c](../recon/src/o2_pln_pop.c)) puts beside a random recent ruin; it is found as a message |
 | 5 `OBJ_RUIN` | 29 | all `RUIN_ANCIENT_STORY` (4): ancient ruins |
@@ -335,8 +335,8 @@ file (stored at +02). For subject 14 (questions) an alternative takes **4 bytes*
 | 20 | `COMM_POLICE` | GAZRTOID | – | 2 / 2 |
 
 `GAZRTOID.BTX` therefore also holds the texts of the small originators: the distress beacon and the derelict's recorded
-message (entries 14–17), the Mysterion's ":RESPOND:" and binary line (18–19), and the police challenge (20). Each alternative
-that is said increments a usage counter in the saved game (`GS_PHRASE_USES`, §13).
+message (entries 14–17), the Veloxi probe's ":RESPOND:" (18), the Mysterion's binary line (19), and the police challenge
+(20). Each alternative that is said increments a usage counter in the saved game (`GS_PHRASE_USES`, §13).
 
 ## 9. BTX text resources
 
@@ -556,7 +556,7 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0x11F2 | 15 | `GS_ATTITUDE` + race | attitude per race 1..15: a signed offset added to the race's `cr_attitude`. For the Thrynn (0x11F4, `gs.attitude[RACE_THRYNN]`) and the Elowan (0x11F5, `gs.attitude[RACE_ELOWAN]`), bit 7 (`ATT_SIGN`, the offset's sign) marks an ally ([comm_msg.c](../recon/src/comm_msg.c)) |
 | 0x1201 | 1 | – | not used |
 | 0x1202 | 8 | `GS_FLUXGATES` | 64 bits: flux records discovered (§3.2) |
-| 0x120A | 1,032 | `GS_PHRASE_USES` | 516 word counters, one per conversation text: the text number plus the file's base (ELOWAN 0, GAZRTOID 71, MECHAN 92, SPEMIN 174, THRYNN 273, VELOX 363, MINSTREL 463, COMMOFF 480; [o1_comm_pick.c](../recon/src/o1_comm_pick.c)). The least-used alternative is said next |
+| 0x120A | 1,032 | `GS_PHRASE_USES` | 516 word counters, almost one per conversation text: the 1-based text number plus the file's base (ELOWAN 0, GAZRTOID 71, MECHAN 92, SPEMIN 174, THRYNN 273, VELOX 363, MINSTREL 463, COMMOFF 480; the Nomad shares MINSTREL's base, the Mysterion and the police use GAZRTOID's; [o1_comm_pick.c](../recon/src/o1_comm_pick.c)). MECHAN's text 83 and SPEMIN's text 1 share counter 175. The least-used alternative is said next |
 | 0x1612 | 1,092 | `GS_SHIPS_LOG` | the Ship's Log notepad: `LOG_LINES` 28 lines of `LOG_LINE` 39 bytes (38 characters and a NUL) |
 | 0x1A56 | 4 | `GS_DEBT` | towing fee of a distress-call rescue: already charged, shown and cleared at Operations |
 | 0x1A5A | 4 | `gs.site_lon`, `gs.site_lat` | landing site |

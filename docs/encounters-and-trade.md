@@ -112,10 +112,11 @@ An encounter makes its ships with `enc_ship_count` and `enc_load_vessel_types`, 
 `comm_init_encounter` do. Then the tool ends the encounter at once, without a fight, and sets the 3-hour move delay as
 the Bridge does. The fleets are never destroyed, so they keep moving through the whole flight.
 
-The code does not fix how many steps the ship makes per game hour. The game hour is timer channel B, 720 ticks of the
-75 Hz timer (9.6 s; [space-flight.md](space-flight.md) section 1.5). Cruise control makes one step per pass of the
-Bridge's idle loop (`bridge_idle_cb`), as fast as the machine redraws the view. The map uses 56 steps (8 units) an hour.
-Section 1.5 shows that the rate is about the same for every speed from 5 units an hour up.
+The code does not fix how many steps the ship makes per game hour. The game hour is timer channel B, 720 ticks of the 75
+Hz timer (9.6 s) or 1,000 ship steps, whichever comes first (the step cap is never reached in practice;
+[space-flight.md](space-flight.md) section 1.5). Cruise control makes one step per pass of the Bridge's idle loop
+(`bridge_idle_cb`), as fast as the machine redraws the view. The map uses 56 steps (8 units) an hour. Section 1.5 shows
+that the rate is about the same for every speed from 5 units an hour up.
 
 ![Encounters per 100 hours of flight, by region](images/enc-rate.png)
 
@@ -238,8 +239,9 @@ The Trade Depot has no market. Its prices come from fixed tables, and only one o
   (section 2.4).
 
 Supply plays no part. On every redraw of the list, `trade_sync_depot_stock` ([cargo_ui.c](../recon/src/cargo_ui.c))
-rewrites the depot's mineral stock with the ship's own hold amounts, and `trade_buy` limits a purchase only by money and
-hold space. Nothing reads the amounts bought or sold before, and no price uses `rand`.
+rewrites the depot's stock of six minerals (Aluminum, Cobalt, Endurium, Molybdenum, Promethium, Titanium) with the
+hold's amounts, and `trade_buy` limits a purchase only by money and hold space. Nothing reads the amounts bought or sold
+before, and no price uses `rand`.
 
 The transactions (`trade_buy`, `trade_sell`, [cargo_screen.c](../recon/src/cargo_screen.c)):
 

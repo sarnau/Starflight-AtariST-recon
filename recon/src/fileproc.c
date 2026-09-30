@@ -123,7 +123,7 @@ BYTE (*proc)();
  *   C:12332  msgbeep   flag: beep when a message is shown (dead code)
  *   C:12340  msgclose  pop one level
  *   C:12352  msgdraw   sprintf "%r" into a buffer, clear the strip, draw the text centred
- *   C:12450  msg       show a message (dead code)
+ *   C:12450  msg       show a message without switching to the shown page
  *   C:12466  msgfront  setshow(-1), then msgdraw
  *   C:12486  msgwait   msgfront + optional beep + wait for a key with the message mouse tile (dead)
  *   C:124E0  msgask    message with a Y/N answer or a click test (dead)

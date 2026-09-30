@@ -217,7 +217,7 @@ extern WORD cliptop;		/* D:C372 */
 extern WORD curplan;
 extern BYTE *drawadr;
 extern BYTE fontdat[];
-/* the font (fontdat, console.c): glyphs of GLYPH_BYTES (8 x 16 pixels), from ' ' on; FONT.DAT may add FONT_EXT_GLYPHS for
+/* the font (fontdat, drwchar.c): glyphs of GLYPH_BYTES (8 x 16 pixels), from ' ' on; FONT.DAT may add FONT_EXT_GLYPHS for
    the codes 0 .. 31 after them (fontext) */
 #define GLYPH_BYTES	16
 #define FONT_GLYPHS	96		/* ' ' .. 0x7F */

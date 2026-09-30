@@ -1858,6 +1858,12 @@ header and its `{` (`knr_blank`), which it took for globals. Effect on `--dry-ru
 uses gone (`t`, `kind`, `race`, `mode`, ...: no such data symbols), `enc_clear_race`'s argument typed `PLANET`; the
 symbols, signatures, struct types and thunks unchanged.
 
+**The long #define comments wrapped (done).** With ghidra_sync reading multi-line comments, the 27 `#define` lines
+whose trailing comment ran past 130 columns are wrapped like the others (the value stays on its line). Left long (68):
+string literals, initialised data, and lines the wrapper finds no break for. Layout only: `asmcheck.py` 204 modules
+identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.py --dry-run` writes the
+same tables.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

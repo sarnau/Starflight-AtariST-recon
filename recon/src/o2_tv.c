@@ -26,7 +26,8 @@
  * for tv_move_step().
  */
 #define TVI_OPTIONS	0		/* the Options button ('#') */
-#define TVI_EMBARK	1		/* the Embark button ('e'), "Exit Look" / "Exit Scan" / "Exit Weapons" in a targeting mode */
+#define TVI_EMBARK	1		/* the Embark button ('e'), "Exit Look" / "Exit Scan" / "Exit Weapons" in a
+					   targeting mode */
 #define TVI_ZOOM_OUT	2		/* the zoom out button ('>') */
 #define TVI_ICON_KEY	3		/* the icon key button ('?') */
 #define TVI_ZOOM_IN	4		/* the zoom in button ('<') */
@@ -52,7 +53,8 @@
 #define TVI_STUNNER	20		/* its radio button "Stunner" ('s'), hidden until the Weapon mode */
 #define TVI_CRUISE	21		/* the cruise control check box (K_TAB) */
 #define TVI_PICKUP	22		/* the auto-pickup check box ('a') */
-#define TV_PAD_KEY	252		/* pad item index + TV_PAD_KEY = its direction key: TVI_PAD_NE + 252 = K_KP9 .. TVI_PAD_N + 252 = K_UP */
+#define TV_PAD_KEY	252		/* pad item index + TV_PAD_KEY = its direction key: TVI_PAD_NE + 252 = K_KP9 ..
+					   TVI_PAD_N + 252 = K_UP */
 
 /*
  * o2_tv_util: terrain vehicle (TV) small helpers: date, energy gauge, activation, cargo unload.

@@ -563,7 +563,8 @@ WORD *ptotal, *patonce;
 	}
 }
 
-#define SPAWN_DIST	75		/* enc_create_ship: a ring places a ship SPAWN_DIST .. 2 * SPAWN_DIST from the player on each
+#define SPAWN_DIST	75		/* enc_create_ship: a ring places a ship SPAWN_DIST .. 2 * SPAWN_DIST from the
+					   player on each
 				   axis, else it lies within +-SPAWN_DIST */
 
 VOID enc_create_ship(slot, vt, ring)

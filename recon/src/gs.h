@@ -293,7 +293,8 @@ extern struct gamestate gs;		/* D:A1CC */
 #define TRT_SHIPCONF	3		/* "Ship Configuration": buying, selling and repairing ship parts */
 #define TRT_TRADE	4		/* "Trade Depot": buying and selling cargo */
 #define TRT_INTEREST	5		/* "Interest": bank_apply_interest */
-#define TRT_OPERATIONS	6		/* "Operations": the Operations report, planet log rewards and fines, the distress-call towing fee */
+#define TRT_OPERATIONS	6		/* "Operations": the Operations report, planet log rewards and fines, the
+					   distress-call towing fee */
 #define TR_DATE		offsetof(struct trans, tr_date)
 #define TR_AMOUNT	offsetof(struct trans, tr_amount)
 

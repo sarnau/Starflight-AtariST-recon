@@ -24,7 +24,8 @@ struct cargohdr {
 #define CL_VOL		offsetof(struct cargohdr, cl_vol)
 #define DEPOT_ROOM	61		/* the words of records the depot's list has room for (cl_cap) */
 #define HOLD_ROOM	689		/* the hold's */
-#define CARGO_CAPACITY(bytes)	(((bytes) - (WORD) sizeof(struct cargohdr)) >> 1)	/* cl_cap of an inventory buffer of that size */
+#define CARGO_CAPACITY(bytes)	(((bytes) - (WORD) sizeof(struct cargohdr)) >> 1)	/* cl_cap of an inventory buffer
+											   of that size */
 
 extern WORD *cargo_inv[];		/* D:9272 four inventory buffers: [0] cap, [1] used, [2] vol, then the records */
 extern WORD *cargo_cursor;		/* D:926A current record (WORD pointer: the code scales by 2) */

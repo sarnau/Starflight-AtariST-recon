@@ -65,7 +65,7 @@ VOID cargo_ui_layout_depot()
 	cargo_rows = 12;
 	cargo_top = AT(26);
 	cargo_bot = cargo_rows * 4 + cargo_top;
-	cargo_y3 = cargo_bot + 6;
+	cargo_btn_y = cargo_bot + 6;
 }
 
 VOID cargo_ui_layout_transfer()
@@ -73,7 +73,7 @@ VOID cargo_ui_layout_transfer()
 	cargo_rows = 5;
 	cargo_top = AT(80);
 	cargo_bot = cargo_rows * 4 + cargo_top;
-	cargo_y3 = cargo_top - 11;
+	cargo_btn_y = cargo_top - 11;
 }
 
 VOID cargo_ui_layout_columns()

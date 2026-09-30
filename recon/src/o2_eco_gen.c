@@ -100,8 +100,8 @@ WORD eco_generate_planet_life()
 	BYTE n, lo, hi;
 
 	eco_reset_levels();
-	lo = (BYTE) curplanet->pl_zone1;
-	hi = (BYTE) curplanet->pl_zone2;
+	lo = (BYTE) curplanet->pl_temp_cold;
+	hi = (BYTE) curplanet->pl_temp_hot;
 	eco_init_levels_base(lo, hi);
 	n = hi - lo + 1;
 	if (curplanet->pl_bio) {

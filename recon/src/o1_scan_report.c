@@ -50,9 +50,9 @@ VOID scan_print_temperature()
 {
 	tw_printf("TEMPERATURE: ");
 	if (crew_sci_skill_roll()) {
-		tw_printf("%s", tempname[curplanet->pl_zone1]);
-		if (curplanet->pl_zone2 != curplanet->pl_zone1)
-			tw_printf(" to %s\n", tempname[curplanet->pl_zone2]);
+		tw_printf("%s", tempname[curplanet->pl_temp_cold]);
+		if (curplanet->pl_temp_hot != curplanet->pl_temp_cold)
+			tw_printf(" to %s\n", tempname[curplanet->pl_temp_hot]);
 		else
 			tw_printf("\n");
 	} else

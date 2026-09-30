@@ -173,7 +173,7 @@ WORD planet_lat_zone()
 
 	tv_get_pos(&row, &col);
 	row = max(0, min(row, SURF_H));
-	span = curplanet->pl_zone2 - curplanet->pl_zone1 + 1;
+	span = curplanet->pl_temp_hot - curplanet->pl_temp_cold + 1;
 	step = SURF_H / span;
 	if (row < SURF_H / 2) {
 		beyond = SURF_H / 2 - row - (step >> 1);

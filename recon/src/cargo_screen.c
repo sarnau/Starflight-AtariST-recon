@@ -18,7 +18,7 @@
  * value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.
  * The items of cargo_ui_run_dialog are named CGI_* (cargo.h); dlgrun returns the closing item (CGI_EXIT / CGI_OPTIONS).
- * cargo_top / cargo_bot / cargo_left / cargo_right (D:92C0..92C6) are the screen rectangle of the cargo panel, cargo_y3 (D:92C8)
+ * cargo_top / cargo_bot / cargo_left / cargo_right (D:92C0..92C6) are the screen rectangle of the cargo panel, cargo_btn_y (D:92C8)
  * its button row.
  */
 #include "sf.h"
@@ -188,10 +188,10 @@ BYTE cargo_ui_run_dialog()
 {
 	dlgnew();
 	if (cargo_dlgmode)
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 56, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN,
+		dlgadd(DI_BUTTON, cargo_btn_y, cargo_left + 56, "Exit", DS_CLOSE, DA_KEY, 'e', DA_IMG, IMG(TG_SCREEN,
 		    SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 	else
-		dlgadd(DI_BUTTON, cargo_y3, cargo_right - 28, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
+		dlgadd(DI_BUTTON, cargo_btn_y, cargo_right - 28, "Exit", DS_CLOSE, DA_KEY, 'e', 0);
 	dlgadd(DI_BUTTON, cargo_top, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_UP), DA_CALL, cargo_ui_page, DA_KEY, K_UP,
 	    DI_BUTTON, cargo_bot - 6, cargo_right, NULL, DA_IMG, IMG(TG_ALWAYS, AL_DOWN), DA_CALL, cargo_ui_page, DA_KEY, K_DOWN,
 	    DI_AREA, cargo_top, cargo_left, (cargo_lastrow << 2) + 3, cargo_cols << 2, DA_CALL, cargo_ui_click, 0);
@@ -205,19 +205,19 @@ BYTE cargo_ui_run_dialog()
 	case CA_CARGO:
 	case CA_DEBRIS:
 	case CA_GROUND:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 16, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG,
+		dlgadd(DI_BUTTON, cargo_btn_y, cargo_left + 16, "Drop", DA_CALL, cargo_ui_action, DA_KEY, 'p', DA_IMG,
 		    IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE),
-		    DI_BUTTON, cargo_y3, cargo_left + 36, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG,
+		    DI_BUTTON, cargo_btn_y, cargo_left + 36, "Scan", DA_CALL, cargo_ui_read_item, DA_KEY, 's', DA_IMG,
 		    IMG(TG_SCREEN, SHIP_BUTTON), DA_COLOR, INK(CLR_BLACK, CLR_BLUE), 0);
 		break;
 	case CA_BUY:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
+		dlgadd(DI_BUTTON, cargo_btn_y, cargo_left + 12, "Buy", DA_CALL, trade_buy, DA_KEY, 'b', 0);
 		break;
 	case CA_SELL:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Sell", DA_CALL, trade_sell, DA_KEY, 's', 0);
+		dlgadd(DI_BUTTON, cargo_btn_y, cargo_left + 12, "Sell", DA_CALL, trade_sell, DA_KEY, 's', 0);
 		break;
 	case CA_ANALYZE:
-		dlgadd(DI_BUTTON, cargo_y3, cargo_left + 12, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
+		dlgadd(DI_BUTTON, cargo_btn_y, cargo_left + 12, "Scan", DA_CALL, trade_scan_artifact, DA_KEY, 's', 0);
 		break;
 	}
 	DLItem(CGI_ACTION, DS_DISABLED);

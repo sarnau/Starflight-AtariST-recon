@@ -150,11 +150,11 @@ WORD *flags, *score;
 {
 	*flags = 0;
 	*score = 0;
-	if (curplanet->pl_zone1 > TEMP_TROPICAL)
+	if (curplanet->pl_temp_cold > TEMP_TROPICAL)
 		*flags |= PGF_HEAT;
 	else
 		(*score)++;
-	if (curplanet->pl_zone2 < TEMP_TEMPERATE)
+	if (curplanet->pl_temp_hot < TEMP_TEMPERATE)
 		*flags |= PGF_COLD;
 	else
 		(*score)++;

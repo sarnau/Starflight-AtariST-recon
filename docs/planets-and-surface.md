@@ -75,7 +75,7 @@ whole star table confirms it for all 24 such groups ([planet-survey.md](planet-s
 | +0B | `pl_specchance` | chance of recent ruins with special objects (templates only) |
 | +0C | `pl_type` | the planet number |
 | +0D..0F | `pl_comp0..2` | lithosphere: three mineral numbers (§8) |
-| +10, +11 | `pl_zone1`, `pl_zone2` | coldest and hottest temperature class 0..5 |
+| +10, +11 | `pl_temp_cold`, `pl_temp_hot` | coldest and hottest temperature class 0..5 |
 | +12 | `pl_weather` | weather class 0..4 |
 | +13 | `pl_density` | atmospheric density 0..5 (none, very thin, thin, moderate, thick, very thick) |
 | +14 | `pl_nspecies` | number of species (set by the life generator, §9) |
@@ -107,8 +107,8 @@ violent and very violent.
 **Temperature zones** (`pg_zone_classes`). The star colour gives `c` = M 1, K 2, G 3, F 4, A 5, B 6, O 7. Then
 `T(v) = 5 if v < -2, 0 if v > 1, else 2 - v`, and:
 
-- `pl_zone1 = T(orbit - c)` (coldest);
-- `pl_zone2 = T(orbit - c - 2)` with an atmosphere, `T(orbit - c - 4)` without (hottest).
+- `pl_temp_cold = T(orbit - c)` (coldest);
+- `pl_temp_hot = T(orbit - c - 2)` with an atmosphere, `T(orbit - c - 4)` without (hottest).
 
 The classes are named by `tempname_planet[]`: 0 subfreezing, 1 arctic, 2 temperate, 3 tropical, 4 searing,
 5 furnace. The manual's chart says sub-arctic and inferno for the two ends.
@@ -675,8 +675,8 @@ and a score:
 
 | Test | Flag (fails) | Score +1 |
 |---|---|---|
-| coldest zone `pl_zone1` > 3 (searing or furnace) | 1 heat | otherwise |
-| hottest zone `pl_zone2` < 2 (subfreezing or arctic) | 2 cold | otherwise |
+| coldest zone `pl_temp_cold` > 3 (searing or furnace) | 1 heat | otherwise |
+| hottest zone `pl_temp_hot` < 2 (subfreezing or arctic) | 2 cold | otherwise |
 | gravity > 2.00 G | 4 gravity | >= 0.70 G, and again <= 1.30 G |
 | `pl_weather` > 2 (violent) | 8 storms | < 3, and again < 2 |
 | atmosphere not Nitrogen/Oxygen or Oxygen/CO2, or hydrosphere Oxygen | 0x10 no oxygen | |

@@ -61,8 +61,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 	UBYTE pl_comp0;		/* +0D lithosphere: three minerals MIN_*, never MIN_ENDURIUM unless forced (mineralname[]) */
 	UBYTE pl_comp1;		/* +0E */
 	UBYTE pl_comp2;		/* +0F */
-	UBYTE pl_zone1;		/* +10 the coldest temperature class, TEMP_*; the first latitude zone of the ecology */
-	UBYTE pl_zone2;		/* +11 the hottest temperature class, TEMP_* */
+	UBYTE pl_temp_cold;		/* +10 the coldest temperature class, TEMP_*; the first latitude zone of the ecology */
+	UBYTE pl_temp_hot;		/* +11 the hottest temperature class, TEMP_* */
 	UBYTE pl_weather;	/* +12 global weather, WEATHER_*, from the density; the storm chance index */
 	BYTE pl_density;	/* +13 atmospheric density, DENS_*, from the mass; DENS_NONE: no atmosphere */
 	WORD pl_nspecies;	/* +14 number of species */
@@ -154,7 +154,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define STAR_B		6
 #define STAR_O		7
 
-/* temperature classes (tempname_planet[]): pl_zone1 the coldest zone, pl_zone2 the hottest, ze_temp a zone's own */
+/* temperature classes (tempname_planet[]): pl_temp_cold the coldest zone, pl_temp_hot the hottest, ze_temp a zone's own */
 #define TEMP_SUBFREEZING 0
 #define TEMP_ARCTIC	1
 #define TEMP_TEMPERATE	2

@@ -100,7 +100,7 @@ WORD n;
 }
 
 /* D:4F33 1 bytes - alignment */
-BYTE scan_f_pad = 0;
+BYTE scan_select_pad = 0;
 
 /* D:4F34 2 bytes - the tenths of a fuel unit burnt, carried to the next burn */
 WORD fuel_tenths = 0;

@@ -103,4 +103,4 @@ WORD item;
 }
 
 /* D:45D5 1 bytes */
-BYTE ship_a_pad = 0;
+BYTE ship_parts_pad = 0;

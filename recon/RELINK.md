@@ -2082,6 +2082,12 @@ planet.h's comment block on the planet numbers is in decimal like the `PLANET_*`
 o1_enc.c's header gives the encounter type and instance ranges by `ET_HYPER`, `ET_SYSTEM` and `EI_SYSTEM` (the comment
 refilled). Comments only: asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
 
+Out-of-date names: the padding bytes are named after the variables they now follow (`pers_tall_pad`,
+`shots_exchanged_pad`, `tvrepeat_pad`, `cm_weapons_noticed_spare`) and the module pads after their modules
+(`ship_parts_pad`, `scan_beam_pad`, `scan_select_pad`); `cargo_y3` is `cargo_btn_y`, the button row; the planet record's
+`pl_zone1`/`pl_zone2` are `pl_temp_cold`/`pl_temp_hot` (also in planets-and-surface.md). asmcheck with `--as` for the
+eight globals: 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

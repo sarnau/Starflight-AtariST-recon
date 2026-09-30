@@ -88,4 +88,4 @@ WORD mass;
 }
 
 /* D:4D85 1 bytes */
-BYTE scan_d_pad = 0;
+BYTE scan_beam_pad = 0;

@@ -52,7 +52,7 @@ extern WORD cargo_top;		/* D:92C0 y of the first row */
 extern WORD cargo_bot;		/* D:92C2 y below the last row: rows * 4 + top */
 extern WORD cargo_left;		/* D:92C4 x of the list */
 extern WORD cargo_right;	/* D:92C6 x right of the list: cols * 4 + left */
-extern WORD cargo_y3;		/* D:92C8 y of the line under (depot) or above (transfer) the list */
+extern WORD cargo_btn_y;		/* D:92C8 y of the line under (depot) or above (transfer) the list */
 extern BYTE cargo_action;	/* D:BEA0 the cargo screen's mode (CA_*): which two inventories it lists */
 #define CARGO_SHIP	1		/* cargo_screen(): opened from the ship, */
 #define CARGO_TV	3		/* from the terrain vehicle */

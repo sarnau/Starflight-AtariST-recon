@@ -210,16 +210,16 @@ VOID pg_zone_classes()
 	BYTE c;
 
 	c = star_color_index(curstar->st_class);
-	curplanet->pl_zone1 = pg_temp_zone(curplanet->pl_orbit - c);
+	curplanet->pl_temp_cold = pg_temp_zone(curplanet->pl_orbit - c);
 	if (curplanet->pl_density)
-		curplanet->pl_zone2 = pg_temp_zone(curplanet->pl_orbit - 2 - c);
+		curplanet->pl_temp_hot = pg_temp_zone(curplanet->pl_orbit - 2 - c);
 	else
-		curplanet->pl_zone2 = pg_temp_zone(curplanet->pl_orbit - 4 - c);
+		curplanet->pl_temp_hot = pg_temp_zone(curplanet->pl_orbit - 4 - c);
 }
 
 BYTE pg_zone_average()
 {
-	return ((BYTE) curplanet->pl_zone2 + (BYTE) curplanet->pl_zone1) >> 1;
+	return ((BYTE) curplanet->pl_temp_hot + (BYTE) curplanet->pl_temp_cold) >> 1;
 }
 
 BYTE pg_pick_hydro()

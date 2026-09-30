@@ -76,7 +76,7 @@ WORD cargo_top;		/* D:92C0 */
 WORD cargo_bot;		/* D:92C2 */
 WORD cargo_left;		/* D:92C4 */
 WORD cargo_right;		/* D:92C6 */
-WORD cargo_y3;		/* D:92C8 */
+WORD cargo_btn_y;		/* D:92C8 */
 BYTE egg_prompt;		/* D:92CA */
 BYTE egg_armed;		/* D:92CB */
 struct artrec *artifact_iter;		/* D:92CC */
@@ -227,7 +227,7 @@ WORD bldg_shown;		/* D:9DD4 */
 WORD bldg_hover;		/* D:9DD6 */
 WORD pers_cur;		/* D:9DD8 */
 BYTE pers_tall;		/* D:9DDA */
-BYTE pers_wide_pad;		/* D:9DDB alignment */
+BYTE pers_tall_pad;		/* D:9DDB alignment */
 WORD skilldone[PTR_SKILL5 + 1];		/* D:9DDC */
 BYTE shipbuying;		/* D:9DE8 */
 BYTE shipbuying_pad;		/* D:9DE9 alignment */
@@ -237,7 +237,7 @@ WORD fuel_burn;		/* D:9DEC */
 WORD saved_mode;		/* D:9DEE */
 UBYTE shot_count[SHOT_PLAYER + 1];		/* D:9DF0 */
 BYTE shots_exchanged;		/* D:9DF2 */
-BYTE fire_flag_pad;		/* D:9DF3 alignment */
+BYTE shots_exchanged_pad;		/* D:9DF3 alignment */
 WORD fire_time;		/* D:9DF4 */
 UBYTE nshot;		/* D:9DF6 */
 BYTE nshot_pad;		/* D:9DF7 alignment */
@@ -317,7 +317,7 @@ WORD tv_unused_word;		/* D:A138 never referenced */
 WORD tvexit;		/* D:A13A */
 WORD tvmode;		/* D:A13C */
 BYTE tvrepeat;		/* D:A13E */
-BYTE tvwalking_pad;		/* D:A13F alignment */
+BYTE tvrepeat_pad;		/* D:A13F alignment */
 WORD tvdir;		/* D:A140 */
 WORD cruisesave;		/* D:A142 */
 WORD curx;		/* D:A144 */
@@ -451,7 +451,7 @@ struct phrase *cm_cur;		/* D:D410 */
 BYTE *comm_question_alt;		/* D:D414 */
 BYTE cm_shields_noticed;		/* D:D418 */
 BYTE cm_weapons_noticed;		/* D:D419 */
-BYTE cm_weapon_warned_spare[2];		/* D:D41A never referenced */
+BYTE cm_weapons_noticed_spare[2];		/* D:D41A never referenced */
 UBYTE hy_cy;		/* D:D41C */
 UBYTE hy_cx;		/* D:D41D */
 BYTE hy_sy;		/* D:D41E */

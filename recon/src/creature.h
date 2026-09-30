@@ -172,7 +172,7 @@ struct zlife {
 struct zenv {
 	BYTE ze_spare[8];	/* +00 never used */
 	WORD ze_cap;		/* +08 population capacity */
-	BYTE ze_temp;		/* +0A temperature class of the zone (tempname_planet[]): pl_zone2 - i */
+	BYTE ze_temp;		/* +0A temperature class of the zone (tempname_planet[]): pl_temp_hot - i */
 };
 
 /* globals of the creature / TV shot state (data hunk); see notes/w19_data.csv */

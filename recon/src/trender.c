@@ -45,9 +45,9 @@ UBYTE type;
 	planes = (type & TT_ONEPLANE) ? 1 : numplan();
 	type &= TT_KIND;
 	if (type == TT_TALL) {
-		if (rows > 36)
-			Trender(data, rows - 36, width, y, x, TT_ONEPLANE | TT_MASKED);
-		Trender(data + 2 * width * (rows - 36), 36, width, y + rows - 36, x, TT_ONEPLANE | TT_PLAIN);
+		if (rows > TALL_ROWS)
+			Trender(data, rows - TALL_ROWS, width, y, x, TT_ONEPLANE | TT_MASKED);
+		Trender(data + 2 * width * (rows - TALL_ROWS), TALL_ROWS, width, y + rows - TALL_ROWS, x, TT_ONEPLANE | TT_PLAIN);
 		return;
 	}
 	if (type == TT_SPLIT) {

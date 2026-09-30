@@ -43,7 +43,7 @@ WORD w;
 		strcat(desctext, " creature");
 	if (s->sp_cover && *s->sp_cover) {
 		strcat(desctext, ", with");
-		memset(buf, 400, 0);
+		memset(buf, sizeof(buf), 0);
 		if (s->sp_pattern && *s->sp_pattern) {
 			desc_append_separator(buf);
 			strcat(buf, s->sp_pattern);
@@ -67,7 +67,7 @@ WORD w;
 	hasparts = (s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head) || (s->sp_weapon && *s->sp_weapon);
 	if (hasparts)
 		desc_append_part(desctext, "  It has");
-	memset(buf, 400, 0);
+	memset(buf, sizeof(buf), 0);
 	if (s->sp_limb && *s->sp_limb) {
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
@@ -95,7 +95,7 @@ WORD w;
 			else
 				strcat(desctext, ", and");
 		}
-		memset(buf, 400, 0);
+		memset(buf, sizeof(buf), 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_flight_sizeword);
@@ -121,7 +121,7 @@ WORD w;
 			else
 				strcat(desctext, ", and");
 		}
-		memset(buf, 400, 0);
+		memset(buf, sizeof(buf), 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_head_sizeword);
@@ -146,7 +146,7 @@ WORD w;
 	if (s->sp_weapon && *s->sp_weapon) {
 		if ((s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head))
 			desc_append_part(desctext, ", and");
-		memset(buf, 400, 0);
+		memset(buf, sizeof(buf), 0);
 		if (rand(100) < 3)
 			desc_append_part(buf, adjtbl[rand(20)]);
 		desc_append_part(buf, s->sp_weapon_sizeword);

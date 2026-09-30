@@ -1787,6 +1787,12 @@ buffers of btxres.c, fileio.c, gemdos.c, glbres.c, ldfont.c, mem.c, path.c, save
 `DPATH_LEN` (41) fileproc's drive-and-name path. mem.c cuts a group's file name at `GRPNAME_LEN - 1` (was 13). Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The last small numbers named (done).** `creature_describe_species`' buffer is cleared with `sizeof(buf)` (was
+400, five times); gfx.h `TALL_ROWS` (36, the plain bottom of a `TT_TALL` tile) in `Trender`; port.h `SHIP_MARGIN_PCT` (105) for the
+repair prices' `* 105 / 100` (five) and the resale's `/ 105 * 100`; o1_pad_ataraxia.c `NTRAIL` (8) for the triangle trail;
+o1_land.c `LAND_CLIP_Y` / `LAND_CLIP_X` (8116 / 8240) for `land_quad`'s clip test. Checks: `asmcheck.py` 204 modules
+identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

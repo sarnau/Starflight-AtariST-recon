@@ -178,7 +178,8 @@ struct tilehdr {
 #define TT_PALETTE	10	/* a palette: 64 bytes for setpal / newpal (TPallette); one in most libraries */
 #define TT_COMPOSITE6	13	/* composite of 6-byte records {UBYTE tile; UBYTE pad; WORD dy; WORD dx} (Tdraw13; Omega's
 				   TY_COMP6).  No Starflight library has a composite tile */
-#define TT_TALL		14	/* a tall tile: a masked top and a plain bottom of 36 rows, one plane each */
+#define TT_TALL		14	/* a tall tile: a masked top and a plain bottom of TALL_ROWS rows, one plane each */
+#define TALL_ROWS	36	/* the plain bottom of a TT_TALL tile */
 #define TT_SPLIT	15	/* a split tile: a masked top and a plain bottom of splitrows rows */
 
 /* Tblit's mode */

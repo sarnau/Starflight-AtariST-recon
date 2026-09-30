@@ -406,16 +406,19 @@ WORD y0, x0, y1, x1, y2, x2, colour;
  *   O1:CDC4  land_mesh      draw the 10 x 10 cells, shifted down by yoff, through land_quad
  */
 
+#define LAND_CLIP_Y	8116		/* land_quad: a projected corner beyond this skips the cell */
+#define LAND_CLIP_X	8240
+
 VOID land_quad(y0, x0, y1, x1, y2, x2, y3, x3, elev)
 WORD y0, x0, y1, x1, y2, x2, y3, x3, elev;
 {
 	WORD lvl, c;
 
-	if (!(y0 <= 8116 && y0 >= -8116 && y1 <= 8116 && y1 >= -8116 &&
-	    y2 <= 8116 && y2 >= -8116 && y3 <= 8116 && y3 >= -8116))
+	if (!(y0 <= LAND_CLIP_Y && y0 >= -LAND_CLIP_Y && y1 <= LAND_CLIP_Y && y1 >= -LAND_CLIP_Y &&
+	    y2 <= LAND_CLIP_Y && y2 >= -LAND_CLIP_Y && y3 <= LAND_CLIP_Y && y3 >= -LAND_CLIP_Y))
 		return;
-	if (!(x0 <= 8240 && x0 >= -8240 && x1 <= 8240 && x1 >= -8240 &&
-	    x2 <= 8240 && x2 >= -8240 && x3 <= 8240 && x3 >= -8240))
+	if (!(x0 <= LAND_CLIP_X && x0 >= -LAND_CLIP_X && x1 <= LAND_CLIP_X && x1 >= -LAND_CLIP_X &&
+	    x2 <= LAND_CLIP_X && x2 >= -LAND_CLIP_X && x3 <= LAND_CLIP_X && x3 >= -LAND_CLIP_X))
 		return;
 	c = elev_color(elev);
 	if (tri_front(y1, x1, y2, x2, y3, x3))

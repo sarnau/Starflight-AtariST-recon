@@ -8,6 +8,8 @@
 #include "gs.h"			/* NPARTS, NCLASSES: partprice */
 
 #define TRAIN_COST	300		/* MU per training session (one skill step) */
+#define SHIP_MARGIN_PCT	105		/* Ship Configuration's margin: a repair costs 105 % of the damage, a used part
+				   sells for price * condition / 105 */
 
 /* the items of the dialogs shared by several starport files (numbered in the order of the dlgadd calls) */
 /* Personnel main dialog (o0_personnel.c; Train button also in pers_show_record) */

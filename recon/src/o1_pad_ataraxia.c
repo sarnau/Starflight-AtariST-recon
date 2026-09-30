@@ -19,6 +19,8 @@
 #include "coords.h"
 #include "colours.h"
 
+#define NTRAIL		8		/* the triangle and its trail */
+
 struct tri {
 	WORD t_y[3];
 	WORD t_x[3];
@@ -36,7 +38,7 @@ BYTE isataraxia()
 
 VOID ataraxia()
 {
-	struct tri tri[8];
+	struct tri tri[NTRAIL];
 	struct tri *cur;
 	struct tri *prev;
 	LONG t;
@@ -59,7 +61,7 @@ VOID ataraxia()
 			dy[i] = rand(5) - 2;
 		} while (dx[i] == 0 || dy[i] == 0);
 	}
-	for (j = 1; j < 8; j++)
+	for (j = 1; j < NTRAIL; j++)
 		for (i = 0; i < 3; i++) {
 			tri[j].t_y[i] = AT(6);
 			tri[j].t_x[i] = AT(4);
@@ -94,7 +96,7 @@ VOID ataraxia()
 		drwline(cur->t_y[2], cur->t_x[2], cur->t_y[0], cur->t_x[0], cur->t_colour);
 		prev = cur;
 		cur++;
-		if (cur >= &tri[8])
+		if (cur >= &tri[NTRAIL])
 			cur = tri;
 	}
 	abtwait();

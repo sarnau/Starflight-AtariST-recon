@@ -44,7 +44,7 @@ WORD item;
 		price = (LONG) partprice[part - 2][cls - 1] * 100;
 	else {
 		cls = GSB(part + part);	/* the dialog's part n: 2 * n is its class byte */
-		price = (LONG) partprice[part - 2][cls - 1] * GSB(part + part + 1) / 105 * 100;
+		price = (LONG) partprice[part - 2][cls - 1] * GSB(part + part + 1) / SHIP_MARGIN_PCT * 100;
 	}
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + (shipbuying ? -price : price));
 	if (part <= 1)

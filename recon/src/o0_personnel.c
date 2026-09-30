@@ -31,7 +31,7 @@ WORD personnel_screen()
 	screen_title("Personnel");
 	pers_tall = -1;
 	pers_draw_frame();
-	if (GSB(GS_CREW))
+	if (gs.crew[0].cr_name[0])
 		pers_cur = 0;
 	else
 		pers_cur = -1;

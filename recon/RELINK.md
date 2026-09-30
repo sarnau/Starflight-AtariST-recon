@@ -1619,6 +1619,11 @@ Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --
 symbol, so no linked name changes; docs/data-files.md follows. Checks: `asmcheck.py` 204 modules identical; the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.structs` 7168 bytes.
 
+**The last constant offsets as members (done).** `ship_repair_cost` / `ship_show_repairs` read `gs.armor` (was
+`GSW(GS_ARMORPTS)`), the Crew Assignment and Personnel screens test `gs.crew[0].cr_name[0]` (was `GSB(GS_CREW)`). The
+remaining `GSB` / `GSW` / `GSL` uses compute their offsets (a crew record, a part pair, a post). Checks: `asmcheck.py`
+204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

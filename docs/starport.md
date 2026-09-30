@@ -376,7 +376,7 @@ artifact's value is the second column of `arttab[]` ([names.c](../recon/src/name
 | Buy a mineral | `volume × unit / 10`. The prompt suggests what the money and the hold allow; a larger amount is cut to the free space. Nothing can be bought with a balance of 0 or less (`trade_buy`). |
 | Buy an artifact | Its full value; it must fit in the hold. It leaves the depot. |
 | Sell a mineral | `volume × unit / 10`, **halved** for everything except Endurium, which sells at the buying price (`trade_sell`). |
-| Sell an artifact | It must be analysed first. The code halves the value twice, so it sells for **a quarter** of its value, and it goes into the depot, where it can be bought back at the full value. This is a bug; the PC version paid half ([bugs.md](bugs.md)). |
+| Sell an artifact | It must be analysed first. The code halves the value twice, so it sells for **a quarter** of its value, and it goes into the depot, where it can be bought back at the full value. This is a bug; the PC version paid half ([bugs.md](bugs.md)). With the 500 MU analysis, anything worth less than 2,000 MU loses money. The Thrynn pay `value / 33` tenths of a m³ of Endurium instead (at least 1 m³), about 12 times as much at 1,000 MU per m³ ([space-flight.md](space-flight.md) section 5). |
 | Sell bio data or a specimen | The value stored in the record. |
 | Scan an artifact | 500 MU, then its analysed bit (`GS_ANALYSED`, `GS+0x55B`) is set and its text from `ARTTEXT` is shown. An analysed artifact is shown free (`trade_scan_artifact`). The Scan list shows the hold and the depot together. |
 

@@ -1947,6 +1947,23 @@ copy-protection.md ties the "ataraxia" notepad easter egg to its only in-game hi
 (ARTTEXT entry 8). No code tests `ART_HYPERCUBE`: the artifact has no effect, and the easter egg works without it.
 Documentation only.
 
+The Crystal Planet Run guide, checked item by item against the code. Every artifact's effect was traced: the Ring
+Device (gates in the hyperspace view only), the Red Cylinder (story artifacts and messages on the planet map, never on
+the Crystal Planet), the Crystal Pearl (after shields and armor, a jump anywhere in the galaxy), the Ellipsoid and the
+Orb (Veloxi demands; a refused one ends fully hostile), the Black Box (no effect; a slow Thrynn buy-back profit), the
+Tesseract (its halved burn is set with the Bridge, so a Tesseract sold to the Thrynn keeps working until the next set-up:
+a new bugs.md entry), the Rod Device (cut before shields and armor), the Whining Orb (a fully trained communications
+officer, for the Spemin), the Crystal Cone, the Black Egg (a yes starts the countdown wherever the Egg lies;
+space-flight.md's flowchart corrected; the spare Eggs), the Flat Device (fewer creature hits for the whole landing
+party) and the vehicle debris; all 36 ordinary artifacts have no code behind them. The guide gained the colony logs on
+the route (the Egg planet score 6 and Sphexi score 10: 80,000 MU), the crew choice (an Android: Navigation 150 keeps
+the coordinates after a gate jump three times in four; never an Elowan as the only engineer, whose Engineering 10 makes
+a repair divide by zero), fuel from the Elowan and the Thrynn, the lost-vehicle risk, and cards on selling (analysis
+costs 500 MU; the Thrynn pay about 12 times the depot), minerals, creatures, upgrades and training; its footer links now
+point to GitHub. The reference docs follow: space-flight.md gives the coordinate odds after a gate jump and the Crystal
+Pearl's rules, starport.md the analysis cost against the Thrynn's price, bugs.md what `combat_damage_crew` means for a
+one-person crew. Documentation only.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

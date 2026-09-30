@@ -274,7 +274,10 @@ A distress-call rescue clears the flag.
 The 64 flux records are 32 gates listed from both ends: `{y1, x1, y2, x2}`. A ship within 11 sub-cells of an entry
 (`fx_x1`, `fx_y1`) on both axes jumps to the other end (`gal_x = fx_x2`, `gal_y = fx_y2`), and bit n of `GS_FLUXGATES`
 marks record n as known. `hyper_travel_step` then plays the warp (`streakview`, `warpfx`) and hides the coordinates
-unless the navigator passes a roll: hidden when `navigation / 2 <= rand(100)`.
+unless the navigator passes a roll: hidden when `navigation / 2 <= rand(100)`. That is a chance of 1 - navigation / 200:
+85 % for a Human's starting 30, 25 % for an Android's 150, none from 200. Each later step brings them back with a chance
+of navigation / 10 % (3 % and 15 %: about 33 and 7 steps), friendly aliens reveal them (section 5), and until then the
+Galactic Map refuses to open.
 
 A gate is drawn as shimmering dots (`hyper_flux_dots`): 21 dots when the gate is known or the Ring Device is in the hold;
 otherwise `3 * ((nav - 150) * 6 / 100 + 1)` dots for a navigator above skill 150, and none below. So an ordinary

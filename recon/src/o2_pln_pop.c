@@ -18,7 +18,7 @@
  *   O2:05E58  planet_roll_chance          rand(256) <= percent-ish value
  *   O2:05E82  planet_place_ruins          three tries each for the two ruin chances
  *   O2:05F34  planet_create_recent_ruin    create type 5 object of kind 3
- *   O2:05F72  tv_abandon_cargo_at_cell    drop the TV (item 0x33) and its artifact cargo at a cell
+ *   O2:05F72  tv_abandon_cargo_at_cell    drop the TV (ART_TV_DEBRIS) and its artifact cargo at a cell
  *   O2:06000  planet_load_table_objects import the persistent planet objects as box objects
  *   O2:0612C  planet_fill_box        creatures, minerals, special objects, ruins
  *   O2:06162  planet_populate_box         ENTRY: populate a map box once ("illegal box %d %d")

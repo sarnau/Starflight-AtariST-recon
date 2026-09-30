@@ -129,9 +129,9 @@ BYTE **argv;
  *   C:004A4  sndtoggle    SOUND ON check box callback
  *   C:004CA  menuexit_set / C:004D8 menuexit_clear   flag "leave the slot dialog"
  *   C:004E4  bridgedirty_set / C:004F2 bridgedirty_clear   the Bridge state needs a flush before save/load
- *   C:004FE  flushbridge  before save/load: unless in mode 1/3/4/6/0x7f tell the encounter code to close down
+ *   C:004FE  flushbridge  before save/load: unless in GM_STARPORT / GM_SURFACE / GM_STARPORT_NEW / GM_SURFACE_RETURN / GM_NONE tell the encounter code to close down
  *   C:00548  menu_options the Options dialog: RESUME SAVE LOAD NEW QUIT SOUND ON, GAME OVER cause text, the game slot dialog
- *                         (Game 1..5, DON'T SAVE GAME) used by SAVE / LOAD / NEW / QUIT, and at boot (mode 0x7F) directly.
+ *                         (Game 1..5, DON'T SAVE GAME) used by SAVE / LOAD / NEW / QUIT, and at boot (GM_NONE) directly.
  *                         Returns 1 RESUME, 0 a game was loaded/created, -1 QUIT.
  *   C:00D46  artifax_cb   file callback: ARTIFAX.DAT (ARTIFAX_RECS records) into gs.artifacts
  *   C:00D76  encntrs_cb   file callback: ENCNTRS.DAT from offset 0xCC, NENCINST records into gs.encounters

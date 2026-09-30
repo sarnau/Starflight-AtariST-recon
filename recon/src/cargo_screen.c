@@ -11,14 +11,15 @@
  *   C:06604  trade_scan_artifact      500 MU charge, then the analysed bit 0x55b+item is set
  *   C:066DA  cargo_ui_run_dialog    builds the button / click-area dialog for the current mode and runs it
  *   C:06A16  trade_depot_screen    the Trade Depot screen
- *   C:06A88  cargo_screen    cargo transfer screen (mode 1 hold, 3 surface)
+ *   C:06A88  cargo_screen    cargo transfer screen (CARGO_SHIP from the ship, CARGO_TV from the terrain vehicle)
  *   C:06BAE  cargo_screen_open  clear and run cargo_screen(CARGO_SHIP)
  *
  * The artifact_black_egg_arm -> artifact_set_egg_prompt call is a `bsr.b' (same source file).  dlgadd() takes tag /
  * value lists; the tags used here:
  * 1 button, 5 click area, 0x15 DS_CLOSE, 0x10 DS_DISABLED, 0x20 DA_KEY, 0x22 DA_CALL, 0x25 DA_IMG, 0x26 DA_COLOR.
  * The items of cargo_ui_run_dialog are named CGI_* (cargo.h); dlgrun returns the closing item (CGI_EXIT / CGI_OPTIONS).
- * cargo_top / cargo_bot / cargo_left / cargo_right / cargo_y3 (D:92C0..92C8) are the screen rectangle of the cargo panel.
+ * cargo_top / cargo_bot / cargo_left / cargo_right (D:92C0..92C6) are the screen rectangle of the cargo panel, cargo_y3 (D:92C8)
+ * its button row.
  */
 #include "sf.h"
 #include "cargo.h"

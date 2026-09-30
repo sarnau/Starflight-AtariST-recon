@@ -2072,6 +2072,12 @@ The last comments that used a data address as a name now name the variable: `com
 `price_suffix`; o2_terrain.c's header gives the name before the address like the rest. Comments only: asmcheck 204
 identical, the relink IDENTICAL, verify 204/0.
 
+Stale comments corrected: mode, menu, item and state numbers are named (`GM_*`, `BM_*`, `BRI_CRUISE`, `CARGO_SHIP`/
+`CARGO_TV`, `MENU_*`, `COMM_*`, `CS_RUN`, `ART_TV_DEBRIS`, `TV_FUEL_FULL`, `VM_NEAR`, `SE_*`, `NVOICES`, `VOICE_NOISE`);
+`cargo_inv[]` is described as the inventories by `INV_*`, each a `struct cargohdr`; o2_tv.c claims only its initialised
+data (the rest is in globals.c); cargo_y3 is the button row, not part of the rectangle; an unexplained "(a46a / aec0)"
+is gone. Comments only: asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

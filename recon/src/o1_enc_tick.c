@@ -5,7 +5,7 @@
  *
  *   6F78  enc_tick        shield regeneration every 0x2d0 ticks, laser flag reset, alien AI and shot movement every 0x24
  *                         ticks; returns 0 when the encounter is over, -1 to go on
- *   7050  game_return_to_starport dead code: put the ship at the home star, sub mode 1 (no callers)
+ *   7050  game_return_to_starport dead code: put the ship at the home star, BM_STARPORT (no callers)
  */
 #include "enc.h"
 #include "gfx.h"

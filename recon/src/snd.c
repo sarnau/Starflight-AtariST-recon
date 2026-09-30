@@ -13,7 +13,7 @@
  *   C:17590  sndreset       key click off, enable sound, mute, mixer $f8, clear modes
  *   C:175CA  snd_all_off    mute, mixer $ff, key click on
  *   C:175EA  snd_keyclick_off  empty
- *   C:175F2  snd_set_voice_mode  voice mode word 0..3; mode 7 marks the noise voice
+ *   C:175F2  snd_set_voice_mode  voice mode word 0..3; VOICE_NOISE (7) marks the noise voice
  *   C:1763A  snd_stub1      empty (two dead stubs)
  *   C:17642  snd_stub2      empty
  *   C:1764A  snd_mute_all   volume registers 8,9,10 = 0

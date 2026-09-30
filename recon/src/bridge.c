@@ -1233,8 +1233,8 @@ BYTE flip;
  *   C:0A094  bridge_update_side_panel       per-tick refresh of the side panel according to mode and panel_kind
  *   C:0A15E  bridge_reload_alien_tiles      reload and draw the tile library of the current alien race (TLB group 4)
  *   C:0A1DA  bridge_load_alien_race         load the race tile library, start the music of the race (switch 0..14)
- *   C:0A386  bridge_start_comm              if a conversation is available: mode 7, load the race, hide the pad
- *   C:0A3A4  bridge_end_comm                conversation over: back to encounter mode 6
+ *   C:0A386  bridge_start_comm              if a conversation is available: BM_COMM, load the race, hide the pad
+ *   C:0A3A4  bridge_end_comm                conversation over: back to BM_ENCOUNTER
  *   C:0A40E  bridge_refresh_panel_and_menu  redraw the STATUS panel unless a special panel is up, re-select the current menu
  *
  * The module defines racetlb[] (D:164C, 15 pointers, strings follow at D:1688; the alien tile library names -- not
@@ -1467,10 +1467,10 @@ BYTE flag;
  *   C:0A640  bridge_poll_mode               per-tick handler of the current mode (switch on 0..10)
  *   C:0A804  sys_step_result                result of a system-flight step: leaving the system, docking at the
  *                                           starport, orbiting a planet
- *   C:0A950  bridge_disable_cruise_btn      dialog item 0x12 disabled
- *   C:0A966  bridge_enable_cruise_btn       dialog item 0x12 enabled
+ *   C:0A950  bridge_disable_cruise_btn      dialog item BRI_CRUISE disabled
+ *   C:0A966  bridge_enable_cruise_btn       dialog item BRI_CRUISE enabled
  *   C:0A97C  bridge_move_step               one ship step: dir = pad item BRI_PAD_FIRST..BRI_PAD_LAST, 9..16 (8 +
- *                                           heading); engines, fuel, mode 2/3/6 specific
+ *                                           heading); engines, fuel, BM_SYSTEM / BM_HYPER / BM_ENCOUNTER specific
  *   C:0AAC0  bridge_pad_button_cb           callback of the 8 direction pad buttons (item, y, x)
  *   C:0AB02  planet_setup_current           clear the scratch records, current star / planet pointers, generate the planet
  *

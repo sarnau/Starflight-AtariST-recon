@@ -523,7 +523,7 @@ WORD x, y;
  *   O1:29A4  enc_create_ship       fill ship slot n from vessel type record vt; near the player (flag) or at random
  *   O1:2C38  enc_save_mode         remember the bridge sub-mode (saved_mode, D:9DEE)
  *   O1:2C46  enc_get_saved_mode
- *   O1:2C52  enc_begin             start an encounter: beeps, redraw, save the mode, set sub-mode 6, pick the number of ships,
+ *   O1:2C52  enc_begin             start an encounter: beeps, redraw, save the mode, set BM_ENCOUNTER, pick the number of ships,
  *                                  initialise communication and combat
  */
 

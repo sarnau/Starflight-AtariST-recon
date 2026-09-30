@@ -63,15 +63,15 @@
  *
  *   O2:01E6  tv_print_date            print the game date dd-mm-yyyy at (y,x)
  *   O2:0236  tv_draw_energy_gauge     print NONE / RESERVE / n% of the TV fuel; returns 0 when no fuel
- *   O2:0326  tv_activate              "Activating Terrain Vehicle.": fuel 0x7fff, view mode 0, on-foot flag 0
+ *   O2:0326  tv_activate              "Activating Terrain Vehicle.": fuel TV_FUEL_FULL, view mode VM_NEAR, on-foot flag 0
  *   O2:037A  tv_select_default_weapon weapon = TVW_STUNNER
  *   O2:0388  tv_is_targeting_mode     tvmode TVM_WEAPON, TVM_SCAN or TVM_LOOK
  *   O2:03B0  cargo_unload_tv_to_ship  move every item of the TV hold (list 2) into the ship hold (list 0)
  */
 /*
- * The globals of the terrain vehicle screen (used by all the o2_tv_* modules), defined here in address order.  It is a guess that
- * they belong to this module: the bytes only show that they are defined somewhere in the run o2_tv_util .. o2_tv_handler.
- * Initialised data D:613A..6143, bss D:A136..A142; the cursor cell (D:A144..A14A) is defined in o2_tv_cells.c.
+ * The initialised globals of the terrain vehicle screen (used by all the o2_tv_* modules), D:613A..6143, defined here in address
+ * order.  It is a guess that they belong to this module: the bytes only show that they are defined somewhere in the run
+ * o2_tv_util .. o2_tv_handler.  Its uninitialised variables (D:A136..A14A) are in globals.c.
  */
 BYTE tviconkey = 0;			/* D:613A  the icon key screen is being shown */
 BYTE tvatship = 0;			/* D:613B  the Embark button shows "TV at the ship" */

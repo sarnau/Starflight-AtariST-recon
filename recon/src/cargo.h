@@ -27,7 +27,7 @@ struct cargohdr {
 #define CARGO_CAPACITY(bytes)	(((bytes) - (WORD) sizeof(struct cargohdr)) >> 1)	/* cl_cap of an inventory buffer
 											   of that size */
 
-extern WORD *cargo_inv[];		/* D:9272 four inventory buffers: [0] cap, [1] used, [2] vol, then the records */
+extern WORD *cargo_inv[];		/* D:9272 the four inventories by INV_*: each a struct cargohdr (cap, used, vol), then its records */
 extern WORD *cargo_cursor;		/* D:926A current record (WORD pointer: the code scales by 2) */
 extern WORD *cargo_end;			/* D:926E end of the current inventory's records */
 extern BYTE cargo_cur;			/* D:9282 the selected inventory (INV_*) */

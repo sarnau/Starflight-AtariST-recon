@@ -1980,6 +1980,16 @@ marker blink frames, the disk prompt comes after three tries, `unscale` floors. 
 flare rule and the corrected Tesseract and Egg notes. Two stale source comments (keyget.c `unscale`, fileproc.c `msg`)
 fixed: asmcheck 204 identical, the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+Bare numbers that had a name already: `bridge_init`'s `prev != BINIT_OPTIONS && prev != GM_BRIDGE_EMBARK`; the
+Starport screens return `SP_CONCOURSE`; `tw_btx(GRP_TEXT, ...)`; the new game's analysed items by `ART_*`; the energy
+gauge's `INK(CLR_RED, CLR_WHITE)`; o1_ship.c's `COND_FULL`, `VITALITY_FULL`, `COMP_HULL` and colour names; the scan
+beam's colours; `TRAIN_COST`, `SHIP_MARGIN_PCT` in the part price; the hyperspace view's `2 * HY_VIEW_H` / `2 *
+HY_VIEW_W` and nebula margin (`GMAP_NEB_MARGIN`, `GAL_H - 1 - GMAP_NEB_MARGIN`); `SURF_H / 2, SURF_W / 2` as the default
+site; the status bars' `SHIELD_ENERGY(NCLASSES)` and `2 * COND_FULL + NCLASSES * ARMOR_PER_CLASS`; `NSHIPSLOTS - 1`;
+the text windows' `TW_ROWS`, `TW_ROWS_SHORT`, `TW_LINE - 1` and the log's `TW_ROWS * 4` / `LOG_COLS * 4`; `GAL_W + 1`,
+`GAL_H + 1`; `NBUILDINGS`; the map's `(LONG) MAP_W`, `ELEV_LEVELS`; and `NET_N`, moved to planet.h so orbitdraw's grid is
+`NET_N * NET_N`. Names only: asmcheck 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

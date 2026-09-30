@@ -56,7 +56,6 @@ BYTE hide;
 }
 
 #define PATCH		(PATCH_CORNERS - 1)	/* the landing view's patch: 8 x 8 cells (land_patch, land_draw_patch) */
-#define NET_N		11		/* the topography net: 11 x 11 points (altrange, land_grid) */
 #define NET_CELLS	(NET_N - 1)	/* and the cells between them (land_mesh) */
 #define NET_ROW		(NET_N + 1)	/* the projected net's row stride (ys, xs: NET_ROW x NET_ROW words) */
 
@@ -521,7 +520,7 @@ UBYTE *grid;
 		}
 		ys += NET_ROW;
 		xs += NET_ROW;
-		grid += 11;
+		grid += NET_N;
 	}
 	land_clip(0);
 }

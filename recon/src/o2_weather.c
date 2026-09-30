@@ -105,7 +105,7 @@ VOID weather_strike_crew_or_tv()
 	v = max(1, v / max(1, wefficiency));
 	dmg = dmg * v;
 	v = crew_get_vitality_by_offset(slot_off);
-	if (v < 100)
+	if (v < VITALITY_FULL)
 		was_injured = -1;
 	else
 		was_injured = 0;

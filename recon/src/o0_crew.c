@@ -122,5 +122,5 @@ WORD crew_assignment_screen()
 		r = 1;
 	}
 	msgclose();
-	return r ? 8 : 0;
+	return r ? SP_CONCOURSE : 0;
 }

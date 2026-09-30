@@ -332,7 +332,7 @@ WORD i, j, y0, x0;
 	for (n = 0; n < cnt; n++) {
 		y = y0 - rand2(HY_SUB);
 		x = rand2(HY_SUB) + x0;
-		if (y >= 0 && y < 60 && x >= 0 && x < 72) {
+		if (y >= 0 && y < 2 * HY_VIEW_H && x >= 0 && x < 2 * HY_VIEW_W) {
 			scalexy(y + AT(6), x + AT(4), &y, &x);
 			fillrec(y, x, y + 1, x + 1, CLR_WHITE);
 		}
@@ -347,17 +347,17 @@ WORD r0, c0, r1, c1, oy, ox;
 	register WORD i, n, k, rad;
 
 	r = hy_neb;
-	if (r0 <= 10)
+	if (r0 <= GMAP_NEB_MARGIN)
 		n = 0;
 	else
-		for (n = 0; n < NNEBULAE && r->nb_y + 10 <= r0; n++, r++)
+		for (n = 0; n < NNEBULAE && r->nb_y + GMAP_NEB_MARGIN <= r0; n++, r++)
 			;
 	if (n == NNEBULAE)
 		return;
-	if (r1 >= 209)
+	if (r1 >= GAL_H - 1 - GMAP_NEB_MARGIN)
 		k = NNEBULAE;
 	else
-		for (k = n; k < NNEBULAE && (WORD) r->nb_y - 10 <= r1; k++, r++)
+		for (k = n; k < NNEBULAE && (WORD) r->nb_y - GMAP_NEB_MARGIN <= r1; k++, r++)
 			;
 	mainview_clip();
 	i = n;
@@ -444,7 +444,7 @@ WORD r0, c0, r1, c1, oy, ox;
 		for (m = 0; m < cnt; m++) {
 			y = rand(21) + y0;
 			x = rand(21) + x0;
-			if (y >= 0 && y < 60 && x >= 0 && x < 72) {
+			if (y >= 0 && y < 2 * HY_VIEW_H && x >= 0 && x < 2 * HY_VIEW_W) {
 				scalexy(y + AT(6), x + AT(4), &y, &x);
 				fillrec(y, x, y + 1, x + 1, CLR_WHITE);
 			}
@@ -475,17 +475,17 @@ BYTE hyper_in_nebula()
 	register struct nebula *r;
 
 	r = hy_neb;
-	if (hy_cy <= 10)
+	if (hy_cy <= GMAP_NEB_MARGIN)
 		n = 0;
 	else
-		for (n = 0; n < NNEBULAE && r->nb_y + 10 < hy_cy; n++, r++)
+		for (n = 0; n < NNEBULAE && r->nb_y + GMAP_NEB_MARGIN < hy_cy; n++, r++)
 			;
 	if (n == NNEBULAE)
 		return 0;
-	if (hy_cy >= 209)
+	if (hy_cy >= GAL_H - 1 - GMAP_NEB_MARGIN)
 		k = NNEBULAE;
 	else
-		for (k = n; k < NNEBULAE && (WORD) r->nb_y - 10 <= (WORD) hy_cy; k++, r++)
+		for (k = n; k < NNEBULAE && (WORD) r->nb_y - GMAP_NEB_MARGIN <= (WORD) hy_cy; k++, r++)
 			;
 	i = n;
 	r = hy_neb + n;

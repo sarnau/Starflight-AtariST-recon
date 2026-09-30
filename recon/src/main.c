@@ -327,7 +327,7 @@ BYTE cansave;
 				case OPT_NEW:
 					flushbridge();
 					setshow(-1);
-					tw_init(AT_MID(38), AT(4), 2, 38, 1, -1);
+					tw_init(AT_MID(38), AT(4), 2, TW_LINE - 1, 1, -1);
 					tw_setcursor(0, 10);
 					if (confirm("Discard Game %d?", saveslot))
 						new_game(saveslot - SLT_GAME1);
@@ -397,10 +397,10 @@ WORD slot;
 	bank_log_transaction(TRT_PURCHASE, -200L);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2)
 		game_state_set_word(i, -1);
-	game_state_bit_set(GS_ANALYSED, 4);
-	game_state_bit_set(GS_ANALYSED, 5);
-	game_state_bit_set(GS_ANALYSED, 50);
-	game_state_bit_set(GS_ANALYSED, 51);
+	game_state_bit_set(GS_ANALYSED, ART_WHINING_ORB);
+	game_state_bit_set(GS_ANALYSED, ART_FLAT_DEVICE);
+	game_state_bit_set(GS_ANALYSED, ART_RED_HERRING);
+	game_state_bit_set(GS_ANALYSED, ART_TV_DEBRIS);
 	gs.gal_y = HOME_Y;
 	gs.gal_x = HOME_X;
 	gs.planet_orbit = HOME_ORBIT;

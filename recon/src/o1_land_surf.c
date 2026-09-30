@@ -85,7 +85,7 @@ VOID leavesurf()
 VOID orbitdraw(show)
 BYTE show;
 {
-	BYTE grid[121];
+	BYTE grid[NET_N * NET_N];
 	WORD pitch, lo, hi, y, x;
 
 	if (show) {

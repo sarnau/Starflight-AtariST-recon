@@ -902,9 +902,9 @@ VOID cargo_ui_read_item()
 		} else
 			tw_init(cargo_top + 4, cargo_left, cargo_rows - 1, cargo_cols, 1, 0);
 		if (cargo_cur_type() == OBJ_ARTIFACT)
-			tw_btx(8, artifact_attr(cargo_cur_item(), 0));
+			tw_btx(GRP_TEXT, artifact_attr(cargo_cur_item(), 0));
 		if (cargo_cur_type() == OBJ_MESSAGE)
-			tw_btx(8, cargo_cur_item() - 1);
+			tw_btx(GRP_TEXT, cargo_cur_item() - 1);
 		btx_release(GRP_TEXT);
 		if (comm_text) {
 			btx_load('B', comm_text, GRP_ALIEN_TEXT);

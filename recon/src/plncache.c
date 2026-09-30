@@ -51,10 +51,10 @@ WORD py, px;
 	if (col >= MAP_W)
 		col -= MAP_W;
 	col2 = (col + 1) % MAP_W;
-	c0 = acregrid[0] = elevmap[row * 48L + col];
-	c1 = acregrid[ACRE_W] = elevmap[row * 48L + col2];
-	c2 = acregrid[ACRE_H * ACREGRID_W] = elevmap[row2 * 48L + col];
-	c3 = acregrid[ACRE_H * ACREGRID_W + ACRE_W] = elevmap[row2 * 48L + col2];
+	c0 = acregrid[0] = elevmap[row * (LONG) MAP_W + col];
+	c1 = acregrid[ACRE_W] = elevmap[row * (LONG) MAP_W + col2];
+	c2 = acregrid[ACRE_H * ACREGRID_W] = elevmap[row2 * (LONG) MAP_W + col];
+	c3 = acregrid[ACRE_H * ACREGRID_W + ACRE_W] = elevmap[row2 * (LONG) MAP_W + col2];
 	acreedges(py, px, c0, c1, c2, c3);
 	acregrid[ACRE_H / 2 * ACREGRID_W + ACRE_W / 2] = (acregrid[ACRE_W / 2] + acregrid[ACRE_H / 2 * ACREGRID_W] +
 	    acregrid[ACRE_H * ACREGRID_W + ACRE_W / 2] + acregrid[ACRE_H / 2 * ACREGRID_W + ACRE_W]) >> 2;
@@ -113,8 +113,8 @@ VOID drawmap()
 	select_palette();
 	for (row = 0; row < MAP_H; row++) {
 		for (col = 0; col < MAP_W; col++) {
-			v = elevmap[row * 48L + col];
-			v = palrow[(v - ELEV_BASE) / ELEV_STEP <= 0 ? 0 : ((v - ELEV_BASE) / ELEV_STEP >= 7 ? 7
+			v = elevmap[row * (LONG) MAP_W + col];
+			v = palrow[(v - ELEV_BASE) / ELEV_STEP <= 0 ? 0 : ((v - ELEV_BASE) / ELEV_STEP >= ELEV_LEVELS - 1 ? ELEV_LEVELS - 1
 			    : (v - ELEV_BASE) / ELEV_STEP)];
 			fillrec(row + AT(4), col + AT_MID(10), row + AT(5), col + AT_MID(11), v);
 		}

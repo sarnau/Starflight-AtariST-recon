@@ -126,5 +126,5 @@ WORD shipcfg_screen()
 	} while (choice < SCF_EXIT);
 	msgclose();
 	bank_log_transaction(TRT_SHIPCONF, game_state_get_long(GS_CREDITS) - credits0);
-	return choice == SCF_EXIT ? 8 : 0;
+	return choice == SCF_EXIT ? SP_CONCOURSE : 0;
 }

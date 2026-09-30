@@ -131,7 +131,7 @@ BYTE land;
 			}
 		} else if (tvexit == TV_CARGO) {
 			cargo_screen(CARGO_TV);
-			tw_init(AT_MID(26), AT(4), 6, 38, 1, -1);
+			tw_init(AT_MID(26), AT(4), TW_ROWS, TW_LINE - 1, 1, -1);
 			tw_set_rows(4);
 			scrcopy();
 			prev = TV_CARGO;

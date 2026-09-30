@@ -90,7 +90,7 @@ VOID select_palette()
 	c = planet_get_class();
 	if (!c)
 		c = 6;
-	palrow = paltab + (c - 1) * 8L;
+	palrow = paltab + (c - 1) * (LONG) ELEV_LEVELS;
 }
 
 WORD palette_entry(i)
@@ -101,5 +101,5 @@ WORD i;
 	c = planet_get_class();
 	if (!c)
 		c = 6;
-	return paltab[(c - 1) * 8L + i];
+	return paltab[(c - 1) * (LONG) ELEV_LEVELS + i];
 }

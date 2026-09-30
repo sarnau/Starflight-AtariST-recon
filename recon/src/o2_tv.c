@@ -109,14 +109,14 @@ WORD y, x;
 		prntat(y, x, INK(CLR_RED, CLR_WHITE), "RESERVE");
 	else {
 		if (pct <= 25)
-			col = 18;
+			col = INK(CLR_RED, CLR_WHITE);
 		else if (pct <= 50) {
 			if (!gaugelow) {
 				bonk();
 				bonk();
 				gaugelow = -1;
 			}
-			col = 18;
+			col = INK(CLR_RED, CLR_WHITE);
 		} else
 			col = TX_INVERSE;
 		prntat(y, x, col, "%3l%%    ", pct);
@@ -462,7 +462,7 @@ VOID tv_icon_key_button()
 	tviconkey = -1;
 	Tmouse(TG_ALWAYS, AL_BLANK);
 	tv_show_icon_key_screen();
-	tw_init(AT_MID(26), AT(4), 4, 38, 1, -1);
+	tw_init(AT_MID(26), AT(4), TW_ROWS_SHORT, TW_LINE - 1, 1, -1);
 	setshow(0);
 	tv_redraw_screen(2);
 	if (scrback()) {
@@ -698,7 +698,7 @@ VOID tv_planet_palette()
 WORD crew_draw_vitality_value(y, v)
 WORD y, v;
 {
-	if (v >= 100)
+	if (v >= VITALITY_FULL)
 		prntat(y, AT_MID(60), TX_INVERSE, "100%%");
 	else if (v >= 10)
 		prntat(y, AT_MID(60), TX_INVERSE, ".%2d%%", v);

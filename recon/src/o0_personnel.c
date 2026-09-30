@@ -143,5 +143,5 @@ WORD personnel_screen()
 	} while (choice < PSI_EXIT);
 	msgclose();
 	bank_log_transaction(TRT_PERSONNEL, game_state_get_long(GS_CREDITS) - credits0);
-	return choice == PSI_EXIT ? 8 : 0;
+	return choice == PSI_EXIT ? SP_CONCOURSE : 0;
 }

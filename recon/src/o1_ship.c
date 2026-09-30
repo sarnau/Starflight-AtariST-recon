@@ -273,12 +273,12 @@ VOID ship_repair_screen()
 			col = TX_INVERSE;
 		prntat(i * 4 + AT(8), AT_MID(36) - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
 		eff = GSB(ship_component_eff_offset(i));
-		if (eff == 100)
-			col = 5;
-		else if (i == 0 || GSB(comp_offflag[i]) == 0)
-			col = 4;
+		if (eff == COND_FULL)
+			col = CLR_LTGREEN;
+		else if (i == COMP_HULL || GSB(comp_offflag[i]) == 0)
+			col = CLR_YELLOW;
 		else
-			col = 2;
+			col = CLR_RED;
 		fillrec(i * 4 + AT(9), AT_MID(45), i * 4 + AT(11), eff * 2 / 7 + AT_MID(45), col);
 	}
 	txtfgbg(CLR_BLACK, CLR_BLUE);
@@ -347,7 +347,7 @@ VOID ship_repair_begin()
 	tw_clear();
 	comp = ui_get_list_sel();
 	eff = GSB(ship_component_eff_offset(comp));
-	if (eff >= 100) {
+	if (eff >= COND_FULL) {
 		tw_printf("%s is not damaged\n", ship_component_name(comp));
 		return;
 	}
@@ -355,7 +355,7 @@ VOID ship_repair_begin()
 		tw_printf("%s is destroyed\n", ship_component_name(comp));
 		return;
 	}
-	if (eff < 100) {
+	if (eff < COND_FULL) {
 		repair_target = comp + 1;
 		item = GSB(repair_target * 2 + GS_REPAIR);
 		need = GSB(repair_target * 2 + (GS_REPAIR + 1));
@@ -368,7 +368,7 @@ VOID ship_repair_begin()
 				return;
 			}
 		}
-		hours = (100 - eff) / (ship_engineer_skill() / 25) + 1;
+		hours = (COND_FULL - eff) / (ship_engineer_skill() / 25) + 1;
 		tw_printf("Beginning repairs on %s\n", ship_component_name(comp));
 		tw_printf("Estimated Repair Time: %d hours\n", hours);
 	}
@@ -480,12 +480,12 @@ VOID ship_heal_screen()
 				prntat(i * 4 + AT(12), AT_MID(4), col, "%s:", buf);
 			}
 			eff = GSB(POST_CREW(i) + CREW_VITALITY);
-			if (eff == 100)
-				col = 5;
+			if (eff == VITALITY_FULL)
+				col = CLR_LTGREEN;
 			else if (eff >= 50)
-				col = 4;
+				col = CLR_YELLOW;
 			else
-				col = 2;
+				col = CLR_RED;
 			fillrec(i * 4 + AT(13), AT_MID(45), i * 4 + AT(15), eff * 2 / 7 + AT_MID(45), col);
 		}
 	}

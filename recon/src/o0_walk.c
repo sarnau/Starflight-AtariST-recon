@@ -134,7 +134,7 @@ WORD y, x;
 		if (y >= p->b_y1 && y <= p->b_y2 && x >= p->b_x1 && x <= p->b_x2)
 			break;
 	}
-	if (i > 8)
+	if (i > NBUILDINGS)
 		i = 0;
 	if (i != bldg_hover) {
 		bldg_hover = i;
@@ -147,7 +147,7 @@ WORD y, x;
 			msg("");
 		bldg_shown++;
 	}
-	if (bldg_hover == 8)
+	if (bldg_hover == NBUILDINGS)
 		bldg_hover = -1;
 	return bldg_hover;
 }

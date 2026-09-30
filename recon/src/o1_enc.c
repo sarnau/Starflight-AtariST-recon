@@ -435,7 +435,7 @@ BYTE enc_spawn_reinforcements()
 				n++;
 			}
 		}
-		nalien = 24;
+		nalien = NSHIPSLOTS - 1;
 	}
 	return (comm_alien_ships > save) ? 1 : 0;
 }

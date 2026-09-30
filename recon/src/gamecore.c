@@ -53,7 +53,7 @@ VOID galcoords()
 	if (!gs.hidecoords)
 		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", gs.gal_x, gs.gal_y);
 	else
-		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", rand(251), rand(221));	/* made-up coordinates */
+		prntat(AT(1), AT(24), TX_INVERSE, "%3d  %3d", rand(GAL_W + 1), rand(GAL_H + 1));	/* made-up coordinates */
 }
 
 WORD shipmass()

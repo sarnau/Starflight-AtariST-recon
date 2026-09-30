@@ -91,7 +91,7 @@ WORD item;
 			} else {
 				DLItem(SPI_CLASSES, DS_DISABLED);
 				if (GSB(part + part + GS_ENGINE) == k + 1) {
-					price = (LONG) partprice[part][k] * GSB(part + part + GS_ENGINE_COND) / 105;
+					price = (LONG) partprice[part][k] * GSB(part + part + GS_ENGINE_COND) / SHIP_MARGIN_PCT;
 					ok = -1;
 				} else
 					price = 0;

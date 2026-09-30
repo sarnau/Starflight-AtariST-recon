@@ -45,9 +45,9 @@ WORD y, x, r, bio_dots, min_dots;
 		}
 		if (rand(bio_dots + min_dots) >= bio_dots) {
 			min_dots--;
-			colour = rand(2) ? 8 : 9;
+			colour = rand(2) ? CLR_DKGREY : CLR_GREY;
 		} else {
-			colour = rand(2) ? 5 : 6;
+			colour = rand(2) ? CLR_LTGREEN : CLR_BLUE;
 			bio_dots--;
 		}
 		fillrec(y + ry, x + rx, y + ry + 1, x + rx + 1, colour);

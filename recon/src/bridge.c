@@ -685,7 +685,7 @@ VOID bridge_log_click()
 
 	moupos(&y, &x);
 	unscale(AT_MID(26), AT(4), y, x, &y, &x);
-	if (y >= 0 && y < 24 && x >= 0 && x < 152)
+	if (y >= 0 && y < TW_ROWS * 4 && x >= 0 && x < LOG_COLS * 4)
 		padkey(0, y, x);
 	else
 		bonk();
@@ -1081,7 +1081,7 @@ VOID bridge_draw_shield_bar()
 
 	if (!gs.in_nebula && bridge_shields_up() && gs.shield_class) {
 		t = (LONG) gs.shield_energy * BAR_H;
-		t = t / 12500;
+		t = t / SHIELD_ENERGY(NCLASSES);
 		n = t;
 		n = min(n, BAR_H);
 	} else
@@ -1094,7 +1094,7 @@ VOID bridge_draw_armor_bar()
 {
 	WORD n;
 
-	n = (gs.hull_cond * 2 * BAR_H + gs.armor * BAR_H) / 1700;	/* the hull counts double */
+	n = (gs.hull_cond * 2 * BAR_H + gs.armor * BAR_H) / (2 * COND_FULL + NCLASSES * ARMOR_PER_CLASS);	/* the hull counts double */
 	n = min(n, BAR_H);
 	fillrec(AT(17), AT_MID(20), AT(31), AT_MID(22), CLR_WHITE);
 	fillrec(AT(29) - n + 2, AT_MID(20), AT(31), AT_MID(22), CLR_RED);
@@ -1811,7 +1811,7 @@ WORD prev;
 	bridge_disable_cruise_btn();
 	bridge_hide_pad();
 	if (prev == BM_SYSTEM || prev == BM_ENCOUNTER)
-		land_store_site(576, 576);
+		land_store_site(SURF_H / 2, SURF_W / 2);
 	ship_set_map_pos(gs.site_lat, gs.site_lon);
 	switch (prev) {
 	case BM_SYSTEM:
@@ -2236,8 +2236,8 @@ WORD prev;
 	}
 	bridge_unused_word = 0;
 	bridge_ret = GM_STAY;
-	if (prev != -2 && prev != 5) {
-		tw_setup(AT_MID(26), AT(4), 6, 38, 1, -1);
+	if (prev != BINIT_OPTIONS && prev != GM_BRIDGE_EMBARK) {
+		tw_setup(AT_MID(26), AT(4), TW_ROWS, TW_LINE - 1, 1, -1);
 		tw_clear_nh();
 		alien_race = -1;
 		gs.walk_y = -1;
@@ -2327,7 +2327,7 @@ BYTE from_planet;
 		dlgend();
 		if (want_cargo) {
 			cargo_screen_open();
-			tw_init(AT_MID(26), AT(4), 6, 38, 1, -1);
+			tw_init(AT_MID(26), AT(4), TW_ROWS, TW_LINE - 1, 1, -1);
 			want_cargo = 0;
 			prev = BINIT_CARGO;
 		} else if (want_options) {

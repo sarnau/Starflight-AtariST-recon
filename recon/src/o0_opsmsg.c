@@ -164,7 +164,7 @@ WORD ops_messages_screen()
 	date_decode(-1, &y, &m, &d);
 	prntat(AT(1), AT_MID(4), INK(CLR_BLACK, CLR_BLUE), "%02d-%02d-%04d", d, m, y);
 	palette_reset();
-	tw_init(AT(14), AT(4), 18, 38, 1, 0);
+	tw_init(AT(14), AT(4), 18, TW_LINE - 1, 1, 0);
 	btx_load('A', "optext", GRP_TEXT);
 	dlgnew();
 	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL,

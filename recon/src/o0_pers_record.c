@@ -97,7 +97,7 @@ BYTE trainbtn;
 		    CLR_GREY), "KG ");
 		if (trainbtn)
 			DLItem(PSI_TRAIN, DS_DISABLED);
-		if (game_state_get_long(GS_CREDITS) >= 300) {
+		if (game_state_get_long(GS_CREDITS) >= TRAIN_COST) {
 			k = CREW_SCIENCE;
 			do {
 				if (GSB(k + off) < pers_skill_cap(race, k - CREW_SCIENCE)) {

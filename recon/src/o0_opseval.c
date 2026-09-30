@@ -32,7 +32,7 @@ VOID ops_evaluations_header()
 	prntat(AT(1), AT_MID(24), INK(CLR_BLACK, CLR_BLUE), "%02d-%02d-%04d", d, m, y);
 	palette_reset();
 	setshow(-1);
-	tw_init(AT(14), AT(4), 18, 38, 1, 0);
+	tw_init(AT(14), AT(4), 18, TW_LINE - 1, 1, 0);
 }
 
 VOID ops_pop_message_window()

@@ -103,6 +103,7 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
  */
 #define MAP_W		48		/* planet map columns (a row of elevmap is 48 bytes) */
 #define MAP_H		24		/* planet map rows */
+#define NET_N		11		/* the landing's topography net: 11 x 11 points (o1_land.c altrange, land_grid; o1_land_surf.c) */
 #define ACRE_H		48		/* terrain rows of an acre: planet y units per map row */
 #define ACRE_W		24		/* terrain columns of an acre: planet x units per map column */
 #define ACRE_SIZE	(ACRE_H * ACRE_W)	/* 1152 bytes: one single-acre slot 4..7 */

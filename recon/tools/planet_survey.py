@@ -187,7 +187,7 @@ def cmd_table(s, out):
     print('|---|---|---|---|---|---|---|---|---|---|---|---|')
     for r in ok:
         print('| %d x %d | %d | %s | %s | %.2f G | %s .. %s | %s | %s | %d | %s | %d | %s MU |' % (
-            r['x'], r['y'], r['orbit'], ('template 0x%02X' % r['number']) if r['template'] else 'generic', r['class'],
+            r['x'], r['y'], r['orbit'], ('template %d' % r['number']) if r['template'] else 'generic', r['class'],
             r['gravity'], r['coldest'], r['hottest'], r['weather'], r['atmosphere'], r['minerals'],
             r['species'] or '-', r['score'], format(r['score'] * 5000, ',')))
     # the generic seed uses only the star's y and the orbit: check that equal (y, orbit, number) give equal planets

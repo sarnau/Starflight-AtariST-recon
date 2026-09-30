@@ -30,7 +30,7 @@ the data files (`GALAXY.DAT`, `ARTIFAX.DAT`, `EARTH.DAT`, `ICONS.TLB`) in [data-
 
 - **1..17 are generic kinds.** 1-4 molten, 5-8 rock, 9-12 liquid, 13-16 frozen (each small, medium, large, huge), 17
   a gas giant. Only the kind and class bytes of these records are set. The rest of the planet is derived.
-- **18..63 (`PLANET_TEMPLATE` 0x12 .. 0x3F) are hand-made templates**, each used by one orbit of one star: Earth,
+- **18..63 (from `PLANET_TEMPLATE`) are hand-made templates**, each used by one orbit of one star: Earth,
   Mardan 2 and 4, the Crystal Planet, Arth, Elan, Heaven, Sphexi, the Uhlek Brain World and the others named in
   `planet.h`. 64..66 are unused copies of 62 (0x3E).
 
@@ -39,7 +39,7 @@ the data files (`GALAXY.DAT`, `ARTIFAX.DAT`, `EARTH.DAT`, `ICONS.TLB`) in [data-
 
 ```mermaid
 flowchart TD
-    A[planet number n] -->|n >= 0x12| T[copy the 12 template bytes<br/>kind class mass seed mapseed bio min ruins specchance]
+    A[planet number n] -->|n >= 18| T[copy the 12 template bytes<br/>kind class mass seed mapseed bio min ruins specchance]
     T --> TS[rand2seed pl_seed]
     TS --> F{star's flare date passed?}
     F -->|yes| B0[pl_bio = 0]

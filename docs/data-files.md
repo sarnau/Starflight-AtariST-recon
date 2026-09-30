@@ -103,8 +103,8 @@ have the details.
 | +04 | 8 | `st_planet[8]` | planet number (1..66) of orbits 1..8, 0 = none |
 
 The 270 stars have 811 planets in total. The iterator `hyper_star_next_planet` finds a planet's record at
-`hyper_planets + n*12 - 12`. The home star Arth is at 125,100 (record 125). Its planets are 0x3F, 0x3A (Arth itself, orbit 3),
-0x1F, 0x10 and 0x0F, at orbits 1, 3, 5, 6 and 7.
+`hyper_planets + n*12 - 12`. The home star Arth is at 125,100 (record 125). Its planets are 63, 58 (Arth itself, orbit 3),
+31, 16 and 15, at orbits 1, 3, 5, 6 and 7.
 
 ### 3.2 `struct nebula` and `struct flux`
 
@@ -134,33 +134,33 @@ A planet record holds the first 12 bytes of the generator's `struct planet` ([pl
 | +0A | 1 | `pl_ruins` | 0 | chance of ancient ruins |
 | +0B | 1 | `pl_specchance` | 0 | chance of special objects (messages beside recent ruins) |
 
-A generic record uses only `pl_kind` and `pl_class`. A hand-made record (`>= PLANET_TEMPLATE`, 0x12) is copied as it is.
+A generic record uses only `pl_kind` and `pl_class`. A hand-made record (`>= PLANET_TEMPLATE`, 18) is copied as it is.
 `pl_type` (+0C, the planet number) and `pl_orbit` (+1C) are set by the code.
 
 | Numbers | Kind / class | Occurrences |
 |---|---|---:|
-| 0x01–0x04 | small … huge, class 4 (volcanic / "molten") | 18, 18, 14, 5 |
-| 0x05–0x08 | small … huge, class 5 ("rock") | 59, 64, 42, 36 |
-| 0x09–0x0C | small … huge, class 2 (oceans / "liquid") | 12, 22, 17, 18 |
-| 0x0D–0x10 | small … huge, class 3 ("frozen") | 72, 66, 50, 97 |
-| 0x11 | gas giant (kind 4, class 1) | 155 |
-| 0x12–0x3F | the 46 hand-made planets | one each |
-| 0x40–0x42 | unused copies of 0x3E | 0 |
+| 1–4 | small … huge, class 4 (volcanic / "molten") | 18, 18, 14, 5 |
+| 5–8 | small … huge, class 5 ("rock") | 59, 64, 42, 36 |
+| 9–12 | small … huge, class 2 (oceans / "liquid") | 12, 22, 17, 18 |
+| 13–16 | small … huge, class 3 ("frozen") | 72, 66, 50, 97 |
+| 17 | gas giant (kind 4, class 1) | 155 |
+| 18–63 | the 46 hand-made planets | one each |
+| 64–66 | unused copies of 62 | 0 |
 
 The hand-made planets are identified in the comment block of [planet.h](../recon/src/planet.h), for example:
 
 | Number | Constant | Star x,y / orbit | Notes |
 |---|---|---|---|
-| 0x12 | `PLANET_EARTH` | 215,86 / 3 | kind 6, map seed 0: the map is `EARTH.DAT` |
-| 0x13 | – | 217,88 / 2 | Mardan 2 |
-| 0x17 | `PLANET_CRYSTAL` | 192,152 / 5 | the Crystal Planet, kind 5 |
-| 0x1A | `PLANET_ELOWAN_HOME` | 129,33 / 2 | the Elowan's former homeworld |
-| 0x22 | `PLANET_HEAVEN` | 145,107 / 4 | the Mechans' colony; destroying it ends their encounters |
-| 0x24 | `PLANET_NOAH9_WRECK` | 175,94 / 3 | Lasthope, the wreck site |
-| 0x25 | `PLANET_ELAN` | 148,63 / 4 | Elan, the Elowan homeworld |
-| 0x28 | `PLANET_UHLEK_BRAIN` | 55,32 / 4 | the Uhlek Brain World |
-| 0x3A | – | 125,100 / 3 | Arth, the Starport |
-| 0x3E | – | 215,86 / 4 | Mars |
+| 18 | `PLANET_EARTH` | 215,86 / 3 | kind 6, map seed 0: the map is `EARTH.DAT` |
+| 19 | – | 217,88 / 2 | Mardan 2 |
+| 23 | `PLANET_CRYSTAL` | 192,152 / 5 | the Crystal Planet, kind 5 |
+| 26 | `PLANET_ELOWAN_HOME` | 129,33 / 2 | the Elowan's former homeworld |
+| 34 | `PLANET_HEAVEN` | 145,107 / 4 | the Mechans' colony; destroying it ends their encounters |
+| 36 | `PLANET_NOAH9_WRECK` | 175,94 / 3 | Lasthope, the wreck site |
+| 37 | `PLANET_ELAN` | 148,63 / 4 | Elan, the Elowan homeworld |
+| 40 | `PLANET_UHLEK_BRAIN` | 55,32 / 4 | the Uhlek Brain World |
+| 58 | – | 125,100 / 3 | Arth, the Starport |
+| 62 | – | 215,86 / 4 | Mars |
 
 ## 4. ENCNTRS.DAT: encounter types and instances
 
@@ -196,7 +196,7 @@ The types form three groups:
 |---|---|---|---|
 | `ET_HYPER` | 0..26 | 0..176 (177) | roam hyperspace. By race: Veloxi 0–3 (37 instances), Spemin 4–7 (29), Thrynn 8–11 (14), Elowan 12–14 (8), Mechan 15 (4), Gazurtoid 16–18 (19), Uhlek 19–21 (44), Nomad 22 (7), Mysterion 23 (4), Enterprize 24 (1), Minstrel 25 (9). Type 26 (`0x071F`) is the Interstel Police with one placeholder instance at 255,255 |
 | `ET_SYSTEM` | 27..38 | 177..305 (129) | inside star systems. All 129 instances sit on a star. Two types each for Veloxi, Spemin, Thrynn, Mechan and Gazurtoid, one each for Elowan and Uhlek. All have size class 3 |
-| `ET_FIXED` | 39..50 | 306..317 (12) | at one orbit of one star: Veloxi probes guarding 0x27 Sphexi, 0x23, 0x05, 0x30 and 0x11 (39–43); the homeworld fleets of the Veloxi 150,148/3, Thrynn 129,33/4, Gazurtoid 86,55/4 and Spemin 82,148/6 (44–47); the Mechans at Heaven (48); the Gazurtoid at the nebula planet 0x1E (49); the derelict at Lasthope (50) |
+| `ET_FIXED` | 39..50 | 306..317 (12) | at one orbit of one star: Veloxi probes guarding 39 Sphexi, 35, 5, 48 and 17 (39–43); the homeworld fleets of the Veloxi 150,148/3, Thrynn 129,33/4, Gazurtoid 86,55/4 and Spemin 82,148/6 (44–47); the Mechans at Heaven (48); the Gazurtoid at the nebula planet 30 (49); the derelict at Lasthope (50) |
 
 `ei_flags`: bit 15 means active; bits 11..14 count the ships of this instance destroyed so far (`enc_count_losses`); bits 8..10 and
 5..7 are the random sub-cell offsets that `enc_scatter_at_star` rolls again. All 318 instances are active in the file.
@@ -283,7 +283,7 @@ All 82 records lie at an occupied orbit of a real star. By type:
 
 The file holds 1,152 bytes: the elevation map of one planet, `MAP_H` 24 rows of `MAP_W` 48 bytes, one byte per map cell
 (= one acre). `mapbuild(seed)` ([plnmap.c](../recon/src/plnmap.c)) usually builds the map by midpoint displacement from the
-planet's `pl_mapseed`. With seed 0, which only planet 0x12 `PLANET_EARTH` has, it reads this file into `elevmap` instead.
+planet's `pl_mapseed`. With seed 0, which only planet 18, `PLANET_EARTH`, has, it reads this file into `elevmap` instead.
 The file uses six values: 70 (sea, 726 cells), 126, 146, 166 and 206 (land rising above `ELEV_SEA` 125), and 250 (the polar
 rows). Drawn with one pixel per cell, Earth's continents are recognisable
 ([gallery.md](gallery.md#earth): the map as the orbit view draws it).

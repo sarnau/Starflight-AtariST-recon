@@ -50,41 +50,41 @@ when its star's flare date passes (`planet_generate` clears `pl_bio`). No templa
 
 | Star | Orbit | Template | Class | Gravity | Temperature | Atmosphere | Bio density | Species |
 |---|---|---|---|---|---|---|---|---|
-| 165 x 84 | 8 | 0x2B | liquid | 1.15 G | arctic .. tropical | Methane, Ammonia, Argon | 255 | 79 |
-| 144 x 44 | 1 | 0x31 | liquid | 0.99 G | temperate .. searing | Fluorine, Chlorine | 255 | 74 |
-| 81 x 98 | 1 | 0x1C | liquid | 1.09 G | temperate .. searing | Oxygen, Carbon Dioxide | 179 | 72 |
-| 118 x 146 | 5 | 0x21 | rock | 1.05 G | arctic .. tropical | Oxygen, Carbon Dioxide | 64 | 70 |
-| 105 x 165 | 5 | 0x38 | liquid | 2.00 G | arctic .. tropical | Oxygen, Carbon Dioxide | 204 | 69 |
-| 125 x 100 | 3 | 0x3A | rock | 1.08 G | temperate .. searing | Methane, Hydrogen Cyanide | 255 | 69 |
-| 7 x 118 | 7 | 0x3B | liquid | 0.85 G | arctic .. tropical | Oxygen, Carbon Dioxide | 255 | 68 |
-| 164 x 85 | 7 | 0x29 | rock | 2.80 G | arctic .. tropical | Nitrogen, Oxygen | 85 | 68 |
-| 123 x 101 | 2 | 0x20 | liquid | 2.50 G | temperate .. searing | Methane, Hydrogen Cyanide | 89 | 67 |
-| 112 x 200 | 5 | 0x1D | liquid | 1.40 G | arctic .. tropical | Oxygen, Carbon Dioxide | 230 | 64 |
-| 129 x 33 | 2 | 0x1A | liquid | 0.60 G | temperate .. searing | Oxygen, Carbon Dioxide | 204 | 62 |
-| 148 x 63 | 4 | 0x25 | liquid | 0.72 G | arctic .. tropical | Nitrogen, Oxygen | 255 | 62 |
-| 149 x 133 | 4 | 0x2E | liquid | 0.50 G | temperate .. searing | Oxygen, Carbon Dioxide | 160 | 62 |
-| 132 x 165 | 1 | 0x27 | liquid | 1.25 G | temperate .. searing | Oxygen, Carbon Dioxide | 255 | 60 |
-| 45 x 151 | 2 | 0x37 | rock | 0.65 G | temperate .. searing | Fluorine, Chlorine | 153 | 58 |
-| 177 x 11 | 3 | 0x33 | liquid | 0.95 G | arctic .. tropical | Methane, Ammonia, Argon | 125 | 54 |
-| 55 x 32 | 4 | 0x28 | frozen | 4.00 G | subfreezing .. temperate | Fluorine, Chlorine | 70 | 42 |
-| 56 x 144 | 3 | 0x26 | frozen | 0.94 G | subfreezing .. temperate | Methane, Ammonia, Argon | 89 | 42 |
-| 78 x 123 | 3 | 0x32 | frozen | 0.77 G | subfreezing .. temperate | Nitrogen, Oxygen | 150 | 42 |
-| 163 x 119 | 4 | 0x30 | liquid | 2.10 G | arctic .. tropical | Ammonia, Hydrogen | 255 | 42 |
-| 94 x 42 | 5 | 0x34 | frozen | 3.70 G | subfreezing .. temperate | Nitrogen, Oxygen | 135 | 41 |
-| 145 x 107 | 4 | 0x22 | liquid | 1.00 G | temperate .. searing | Nitrogen, Oxygen | 153 | 38 |
-| 163 x 46 | 6 | 0x35 | liquid | 1.78 G | arctic .. tropical | Nitrogen, Oxygen | 77 | 32 |
-| 180 x 124 | 3 | 0x18 | liquid | 0.95 G | temperate .. searing | Ammonia, Hydrogen | 255 | 32 |
-| 68 x 66 | 1 | 0x1E | liquid | 0.76 G | temperate .. searing | Oxygen, Carbon Dioxide | 255 | 31 |
-| 180 x 120 | 4 | 0x19 | frozen | 2.50 G | subfreezing .. temperate | Nitrogen, Oxygen | 77 | 31 |
-| 52 x 56 | 1 | 0x36 | liquid | 1.00 G | temperate .. searing | Methane, Hydrogen Cyanide | 190 | 30 |
-| 164 x 85 | 8 | 0x2A | frozen | 0.88 G | subfreezing .. temperate | Nitrogen, Oxygen | 145 | 30 |
-| 18 x 50 | 8 | 0x1B | frozen | 0.80 G | subfreezing .. temperate | Methane, Ammonia, Argon | 51 | 28 |
-| 143 x 115 | 5 | 0x23 | liquid | 0.55 G | subfreezing .. temperate | Nitrogen, Oxygen | 230 | 28 |
-| 179 x 195 | 6 | 0x39 | frozen | 1.40 G | subfreezing .. temperate | Ammonia, Hydrogen | 130 | 28 |
-| 125 x 100 | 5 | 0x1F | frozen | 1.80 G | subfreezing .. temperate | Methane, Ammonia, Argon | 20 | 20 |
-| 149 x 133 | 5 | 0x2F | liquid | 0.89 G | arctic .. tropical | Oxygen, Carbon Dioxide | 220 | 20 |
-| 17 x 213 | 3 | 0x3C | liquid | 7.90 G | arctic .. tropical | Methane, Ammonia, Argon | 255 | 19 |
-| 175 x 94 | 3 | 0x24 | frozen | 1.80 G | subfreezing .. temperate | Oxygen, Carbon Dioxide | 38 | 2 |
+| 165 x 84 | 8 | 43 | liquid | 1.15 G | arctic .. tropical | Methane, Ammonia, Argon | 255 | 79 |
+| 144 x 44 | 1 | 49 | liquid | 0.99 G | temperate .. searing | Fluorine, Chlorine | 255 | 74 |
+| 81 x 98 | 1 | 28 | liquid | 1.09 G | temperate .. searing | Oxygen, Carbon Dioxide | 179 | 72 |
+| 118 x 146 | 5 | 33 | rock | 1.05 G | arctic .. tropical | Oxygen, Carbon Dioxide | 64 | 70 |
+| 105 x 165 | 5 | 56 | liquid | 2.00 G | arctic .. tropical | Oxygen, Carbon Dioxide | 204 | 69 |
+| 125 x 100 | 3 | 58 | rock | 1.08 G | temperate .. searing | Methane, Hydrogen Cyanide | 255 | 69 |
+| 7 x 118 | 7 | 59 | liquid | 0.85 G | arctic .. tropical | Oxygen, Carbon Dioxide | 255 | 68 |
+| 164 x 85 | 7 | 41 | rock | 2.80 G | arctic .. tropical | Nitrogen, Oxygen | 85 | 68 |
+| 123 x 101 | 2 | 32 | liquid | 2.50 G | temperate .. searing | Methane, Hydrogen Cyanide | 89 | 67 |
+| 112 x 200 | 5 | 29 | liquid | 1.40 G | arctic .. tropical | Oxygen, Carbon Dioxide | 230 | 64 |
+| 129 x 33 | 2 | 26 | liquid | 0.60 G | temperate .. searing | Oxygen, Carbon Dioxide | 204 | 62 |
+| 148 x 63 | 4 | 37 | liquid | 0.72 G | arctic .. tropical | Nitrogen, Oxygen | 255 | 62 |
+| 149 x 133 | 4 | 46 | liquid | 0.50 G | temperate .. searing | Oxygen, Carbon Dioxide | 160 | 62 |
+| 132 x 165 | 1 | 39 | liquid | 1.25 G | temperate .. searing | Oxygen, Carbon Dioxide | 255 | 60 |
+| 45 x 151 | 2 | 55 | rock | 0.65 G | temperate .. searing | Fluorine, Chlorine | 153 | 58 |
+| 177 x 11 | 3 | 51 | liquid | 0.95 G | arctic .. tropical | Methane, Ammonia, Argon | 125 | 54 |
+| 55 x 32 | 4 | 40 | frozen | 4.00 G | subfreezing .. temperate | Fluorine, Chlorine | 70 | 42 |
+| 56 x 144 | 3 | 38 | frozen | 0.94 G | subfreezing .. temperate | Methane, Ammonia, Argon | 89 | 42 |
+| 78 x 123 | 3 | 50 | frozen | 0.77 G | subfreezing .. temperate | Nitrogen, Oxygen | 150 | 42 |
+| 163 x 119 | 4 | 48 | liquid | 2.10 G | arctic .. tropical | Ammonia, Hydrogen | 255 | 42 |
+| 94 x 42 | 5 | 52 | frozen | 3.70 G | subfreezing .. temperate | Nitrogen, Oxygen | 135 | 41 |
+| 145 x 107 | 4 | 34 | liquid | 1.00 G | temperate .. searing | Nitrogen, Oxygen | 153 | 38 |
+| 163 x 46 | 6 | 53 | liquid | 1.78 G | arctic .. tropical | Nitrogen, Oxygen | 77 | 32 |
+| 180 x 124 | 3 | 24 | liquid | 0.95 G | temperate .. searing | Ammonia, Hydrogen | 255 | 32 |
+| 68 x 66 | 1 | 30 | liquid | 0.76 G | temperate .. searing | Oxygen, Carbon Dioxide | 255 | 31 |
+| 180 x 120 | 4 | 25 | frozen | 2.50 G | subfreezing .. temperate | Nitrogen, Oxygen | 77 | 31 |
+| 52 x 56 | 1 | 54 | liquid | 1.00 G | temperate .. searing | Methane, Hydrogen Cyanide | 190 | 30 |
+| 164 x 85 | 8 | 42 | frozen | 0.88 G | subfreezing .. temperate | Nitrogen, Oxygen | 145 | 30 |
+| 18 x 50 | 8 | 27 | frozen | 0.80 G | subfreezing .. temperate | Methane, Ammonia, Argon | 51 | 28 |
+| 143 x 115 | 5 | 35 | liquid | 0.55 G | subfreezing .. temperate | Nitrogen, Oxygen | 230 | 28 |
+| 179 x 195 | 6 | 57 | frozen | 1.40 G | subfreezing .. temperate | Ammonia, Hydrogen | 130 | 28 |
+| 125 x 100 | 5 | 31 | frozen | 1.80 G | subfreezing .. temperate | Methane, Ammonia, Argon | 20 | 20 |
+| 149 x 133 | 5 | 47 | liquid | 0.89 G | arctic .. tropical | Oxygen, Carbon Dioxide | 220 | 20 |
+| 17 x 213 | 3 | 60 | liquid | 7.90 G | arctic .. tropical | Methane, Ammonia, Argon | 255 | 19 |
+| 175 x 94 | 3 | 36 | frozen | 1.80 G | subfreezing .. temperate | Oxygen, Carbon Dioxide | 38 | 2 |
 
 The six best-known of these are in the [bestiary](bestiary.md).
 
@@ -104,22 +104,22 @@ when logged; the Operations report calls it suitable at a score of 8 or less and
 
 | Star | Orbit | Planet | Class | Gravity | Temperature | Weather | Atmosphere | Minerals | Life | Score | Reward |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| 7 x 118 | 7 | template 0x3B | liquid | 0.85 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 255 | 68 | 11 | 55,000 MU |
-| 132 x 165 | 1 | template 0x27 | liquid | 1.25 G | temperate .. searing | calm | Oxygen, Carbon Dioxide | 185 | 60 | 10 | 50,000 MU |
-| 68 x 66 | 1 | template 0x1E | liquid | 0.76 G | temperate .. searing | moderate | Oxygen, Carbon Dioxide | 204 | 31 | 9 | 45,000 MU |
+| 7 x 118 | 7 | template 59 | liquid | 0.85 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 255 | 68 | 11 | 55,000 MU |
+| 132 x 165 | 1 | template 39 | liquid | 1.25 G | temperate .. searing | calm | Oxygen, Carbon Dioxide | 185 | 60 | 10 | 50,000 MU |
+| 68 x 66 | 1 | template 30 | liquid | 0.76 G | temperate .. searing | moderate | Oxygen, Carbon Dioxide | 204 | 31 | 9 | 45,000 MU |
 | 68 x 66 | 2 | generic | rock | 0.96 G | arctic .. tropical | calm | Oxygen, Carbon Dioxide | 198 | - | 9 | 45,000 MU |
 | 70 x 102 | 4 | generic | liquid | 0.32 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 251 | - | 9 | 45,000 MU |
-| 81 x 98 | 1 | template 0x1C | liquid | 1.09 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 153 | 72 | 9 | 45,000 MU |
+| 81 x 98 | 1 | template 28 | liquid | 1.09 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 153 | 72 | 9 | 45,000 MU |
 | 87 x 204 | 3 | generic | liquid | 1.53 G | temperate .. searing | calm | Nitrogen, Oxygen | 254 | - | 9 | 45,000 MU |
 | 91 x 86 | 3 | generic | rock | 0.89 G | tropical .. furnace | calm | Oxygen, Carbon Dioxide | 191 | - | 9 | 45,000 MU |
 | 94 x 118 | 4 | generic | rock | 0.75 G | temperate .. searing | none | Nitrogen, Oxygen | 210 | - | 9 | 45,000 MU |
-| 145 x 107 | 4 | template 0x22 | liquid | 1.00 G | temperate .. searing | none | Nitrogen, Oxygen | 166 | 38 | 9 | 45,000 MU |
+| 145 x 107 | 4 | template 34 | liquid | 1.00 G | temperate .. searing | none | Nitrogen, Oxygen | 166 | 38 | 9 | 45,000 MU |
 | 149 x 173 | 4 | generic | rock | 0.76 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 195 | - | 9 | 45,000 MU |
 | 151 x 173 | 4 | generic | liquid | 0.76 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 195 | - | 9 | 45,000 MU |
-| 164 x 85 | 8 | template 0x2A | frozen | 0.88 G | subfreezing .. temperate | calm | Nitrogen, Oxygen | 153 | 30 | 9 | 45,000 MU |
+| 164 x 85 | 8 | template 42 | frozen | 0.88 G | subfreezing .. temperate | calm | Nitrogen, Oxygen | 153 | 30 | 9 | 45,000 MU |
 | 179 x 173 | 4 | generic | rock | 0.76 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 195 | - | 9 | 45,000 MU |
-| 217 x 88 | 4 | template 0x14 | frozen | 0.70 G | subfreezing .. temperate | none | Nitrogen, Oxygen | 204 | - | 9 | 45,000 MU |
-| 249 x 0 | 2 | template 0x2C | rock | 0.03 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 255 | - | 9 | 45,000 MU |
+| 217 x 88 | 4 | template 20 | frozen | 0.70 G | subfreezing .. temperate | none | Nitrogen, Oxygen | 204 | - | 9 | 45,000 MU |
+| 249 x 0 | 2 | template 44 | rock | 0.03 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 255 | - | 9 | 45,000 MU |
 | 7 x 114 | 3 | generic | rock | 0.89 G | temperate .. searing | none | Nitrogen, Oxygen | 175 | - | 8 | 40,000 MU |
 | 50 x 193 | 7 | generic | liquid | 0.74 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 165 | - | 8 | 40,000 MU |
 | 82 x 148 | 6 | generic | liquid | 1.08 G | temperate .. searing | none | Nitrogen, Oxygen | 138 | - | 8 | 40,000 MU |
@@ -127,36 +127,36 @@ when logged; the Operations report calls it suitable at a score of 8 or less and
 | 98 x 82 | 2 | generic | rock | 0.96 G | arctic .. tropical | calm | Nitrogen, Oxygen | 157 | - | 8 | 40,000 MU |
 | 114 x 138 | 3 | generic | rock | 0.01 G | tropical .. furnace | none | Nitrogen, Oxygen | 226 | - | 8 | 40,000 MU |
 | 145 x 168 | 3 | generic | frozen | 0.90 G | subfreezing .. temperate | calm | Nitrogen, Oxygen | 178 | - | 8 | 40,000 MU |
-| 148 x 63 | 4 | template 0x25 | liquid | 0.72 G | arctic .. tropical | calm | Nitrogen, Oxygen | 85 | 62 | 8 | 40,000 MU |
-| 149 x 133 | 5 | template 0x2F | liquid | 0.89 G | arctic .. tropical | calm | Oxygen, Carbon Dioxide | 70 | 20 | 8 | 40,000 MU |
+| 148 x 63 | 4 | template 37 | liquid | 0.72 G | arctic .. tropical | calm | Nitrogen, Oxygen | 85 | 62 | 8 | 40,000 MU |
+| 149 x 133 | 5 | template 47 | liquid | 0.89 G | arctic .. tropical | calm | Oxygen, Carbon Dioxide | 70 | 20 | 8 | 40,000 MU |
 | 162 x 156 | 1 | generic | rock | 0.79 G | tropical .. furnace | none | Oxygen, Carbon Dioxide | 175 | - | 8 | 40,000 MU |
 | 199 x 181 | 3 | generic | rock | 0.02 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 186 | - | 8 | 40,000 MU |
 | 238 x 189 | 4 | generic | rock | 1.03 G | tropical .. furnace | none | Oxygen, Carbon Dioxide | 154 | - | 8 | 40,000 MU |
 | 23 x 152 | 4 | generic | liquid | 0.76 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 94 | - | 7 | 35,000 MU |
 | 24 x 95 | 1 | generic | liquid | 0.77 G | temperate .. searing | calm | Nitrogen, Oxygen | 65 | - | 7 | 35,000 MU |
 | 67 x 208 | 4 | generic | rock | 0.77 G | temperate .. searing | calm | Nitrogen, Oxygen | 63 | - | 7 | 35,000 MU |
-| 78 x 123 | 3 | template 0x32 | frozen | 0.77 G | subfreezing .. temperate | none | Nitrogen, Oxygen | 25 | 42 | 7 | 35,000 MU |
+| 78 x 123 | 3 | template 50 | frozen | 0.77 G | subfreezing .. temperate | none | Nitrogen, Oxygen | 25 | 42 | 7 | 35,000 MU |
 | 83 x 67 | 4 | generic | rock | 0.31 G | temperate .. searing | calm | Nitrogen, Oxygen | 158 | - | 7 | 35,000 MU |
 | 90 x 69 | 2 | generic | rock | 0.96 G | temperate .. searing | moderate | Nitrogen, Oxygen | 148 | - | 7 | 35,000 MU |
 | 103 x 185 | 7 | generic | liquid | 1.02 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 73 | - | 7 | 35,000 MU |
-| 118 x 146 | 5 | template 0x21 | rock | 1.05 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 51 | 70 | 7 | 35,000 MU |
+| 118 x 146 | 5 | template 33 | rock | 1.05 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 51 | 70 | 7 | 35,000 MU |
 | 121 x 158 | 5 | generic | frozen | 0.96 G | subfreezing .. temperate | none | Nitrogen, Oxygen | 96 | - | 7 | 35,000 MU |
-| 129 x 33 | 2 | template 0x1A | liquid | 0.60 G | temperate .. searing | calm | Oxygen, Carbon Dioxide | 64 | 62 | 7 | 35,000 MU |
+| 129 x 33 | 2 | template 26 | liquid | 0.60 G | temperate .. searing | calm | Oxygen, Carbon Dioxide | 64 | 62 | 7 | 35,000 MU |
 | 136 x 158 | 5 | generic | rock | 0.96 G | tropical .. furnace | none | Nitrogen, Oxygen | 96 | - | 7 | 35,000 MU |
 | 144 x 22 | 5 | generic | liquid | 0.94 G | arctic .. tropical | calm | Nitrogen, Oxygen | 107 | - | 7 | 35,000 MU |
-| 149 x 133 | 4 | template 0x2E | liquid | 0.50 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 115 | 62 | 7 | 35,000 MU |
+| 149 x 133 | 4 | template 46 | liquid | 0.50 G | temperate .. searing | none | Oxygen, Carbon Dioxide | 115 | 62 | 7 | 35,000 MU |
 | 219 x 177 | 2 | generic | liquid | 0.20 G | arctic .. tropical | none | Oxygen, Carbon Dioxide | 152 | - | 7 | 35,000 MU |
 | 229 x 22 | 1 | generic | rock | 0.76 G | tropical .. furnace | moderate | Nitrogen, Oxygen | 153 | - | 7 | 35,000 MU |
 | 77 x 54 | 3 | generic | frozen | 1.09 G | subfreezing .. temperate | calm | Nitrogen, Oxygen | 48 | - | 6 | 30,000 MU |
-| 105 x 165 | 5 | template 0x38 | liquid | 2.00 G | arctic .. tropical | moderate | Oxygen, Carbon Dioxide | 75 | 69 | 6 | 30,000 MU |
-| 143 x 115 | 5 | template 0x23 | liquid | 0.55 G | subfreezing .. temperate | calm | Nitrogen, Oxygen | 55 | 28 | 6 | 30,000 MU |
-| 163 x 46 | 6 | template 0x35 | liquid | 1.78 G | arctic .. tropical | moderate | Nitrogen, Oxygen | 77 | 32 | 6 | 30,000 MU |
+| 105 x 165 | 5 | template 56 | liquid | 2.00 G | arctic .. tropical | moderate | Oxygen, Carbon Dioxide | 75 | 69 | 6 | 30,000 MU |
+| 143 x 115 | 5 | template 35 | liquid | 0.55 G | subfreezing .. temperate | calm | Nitrogen, Oxygen | 55 | 28 | 6 | 30,000 MU |
+| 163 x 46 | 6 | template 53 | liquid | 1.78 G | arctic .. tropical | moderate | Nitrogen, Oxygen | 77 | 32 | 6 | 30,000 MU |
 | 168 x 148 | 5 | generic | frozen | 0.96 G | subfreezing .. temperate | none | Nitrogen, Oxygen | 37 | - | 6 | 30,000 MU |
 | 174 x 200 | 3 | generic | rock | 1.51 G | temperate .. searing | none | Nitrogen, Oxygen | 96 | - | 6 | 30,000 MU |
-| 175 x 94 | 3 | template 0x24 | frozen | 1.80 G | subfreezing .. temperate | calm | Oxygen, Carbon Dioxide | 38 | 2 | 6 | 30,000 MU |
+| 175 x 94 | 3 | template 36 | frozen | 1.80 G | subfreezing .. temperate | calm | Oxygen, Carbon Dioxide | 38 | 2 | 6 | 30,000 MU |
 | 211 x 93 | 1 | generic | rock | 0.35 G | temperate .. searing | calm | Nitrogen, Oxygen | 98 | - | 6 | 30,000 MU |
-| 215 x 86 | 3 | template 0x12 | liquid | 1.00 G | temperate .. searing | calm | Nitrogen, Oxygen | 13 | - | 6 | 30,000 MU |
-| 234 x 20 | 4 | template 0x15 | rock | 0.65 G | temperate .. furnace | none | Nitrogen, Oxygen | 77 | - | 6 | 30,000 MU |
+| 215 x 86 | 3 | template 18 | liquid | 1.00 G | temperate .. searing | calm | Nitrogen, Oxygen | 13 | - | 6 | 30,000 MU |
+| 234 x 20 | 4 | template 21 | rock | 0.65 G | temperate .. furnace | none | Nitrogen, Oxygen | 77 | - | 6 | 30,000 MU |
 | 2 x 34 | 2 | generic | rock | 0.96 G | arctic .. tropical | moderate | Nitrogen, Oxygen | 55 | - | 5 | 25,000 MU |
 | 143 x 82 | 3 | generic | rock | 1.09 G | tropical .. furnace | moderate | Oxygen, Carbon Dioxide | 32 | - | 5 | 25,000 MU |
 | 182 x 170 | 2 | generic | rock | 0.19 G | arctic .. tropical | none | Nitrogen, Oxygen | 44 | - | 5 | 25,000 MU |
@@ -164,7 +164,7 @@ when logged; the Operations report calls it suitable at a score of 8 or less and
 Some results a player would not expect:
 
 * **Arth itself is not colonizable.** Its atmosphere is Methane and Hydrogen Cyanide, so it gets the "no oxygen" flag.
-* **The best planet in the galaxy** is template 0x3B at 7 x 118, orbit 7. It scores the maximum of 11 and pays
+* **The best planet in the galaxy** is template 59 at 7 x 118, orbit 7. It scores the maximum of 11 and pays
   55,000 MU. It is the former Uhlek homeworld of the notes in `planet.h`.
 * **Weightless worlds pass.** The rating has no lower gravity limit, so the rocks of 0.01 G at 114 x 138 and of 0.03 G
   at the galaxy's corner (249 x 0) are colonizable. They only miss the score point for 0.70 G or more.

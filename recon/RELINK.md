@@ -2046,6 +2046,10 @@ acre cache (`8 * ACRE_SIZE + 24`), gemdos.c's `STACK_RESERVE`, the YM mixer sett
 `YM_MIX_OFF`) and the IKBD mouse vector's index (`KBV_MOUSE`). Names only: asmcheck 204 identical, the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches.
 
+The documentation follows the headers' decimal planet numbers: data-files.md's number table and named planets,
+planet-survey.md's template columns (planet_survey.py now prints them in decimal) and planets-and-surface.md.
+Documentation and tool only.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -13,7 +13,7 @@
 #include "gfx.h"
 #include "sys.h"
 
-/* D:2FBF 1 bytes - the font has FONT_EXT_GLYPHS more glyphs (rdfont) */
+/* D:2FBF 1 byte - the font has FONT_EXT_GLYPHS more glyphs (rdfont) */
 BYTE fontext = 0;
 
 /* D:2FC0 2048 bytes */

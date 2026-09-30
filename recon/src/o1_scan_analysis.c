@@ -23,7 +23,7 @@
 #include "colours.h"
 #include "race.h"
 
-/* D:4B9D 1 bytes */
+/* D:4B9D 1 byte */
 BYTE scan_target_alive = 0;
 
 VOID scan_set_target_alive(v)

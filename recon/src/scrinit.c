@@ -19,7 +19,7 @@
 /* D:2F9C 2 bytes */
 BYTE scrgem = 1;
 
-/* D:2F9D 1 bytes */
+/* D:2F9D 1 byte */
 BYTE scrinit_pad = 0;
 
 /* D:2F9E 32 bytes */

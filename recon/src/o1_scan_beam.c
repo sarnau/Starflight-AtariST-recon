@@ -87,5 +87,5 @@ WORD mass;
 	Tfree(TG_PICTURE);
 }
 
-/* D:4D85 1 bytes */
+/* D:4D85 1 byte */
 BYTE scan_beam_pad = 0;

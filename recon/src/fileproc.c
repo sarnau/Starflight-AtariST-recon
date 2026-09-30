@@ -148,7 +148,7 @@ WORD msgclr[5] = { TX_NORMAL, 0, 0, 0, 0 };
 /* D:2AD0 2 bytes */
 BYTE msgbeepf = -1;
 
-/* D:2AD1 1 bytes */
+/* D:2AD1 1 byte */
 BYTE msg_pad = 0;
 
 VOID msgcur(g, t)

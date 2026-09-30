@@ -75,5 +75,5 @@ struct police_msg police_msg_code = {
 	"Our apologies captain, there's been some kind of mistake. You may go. Have a safe voyage."
 };
 
-/* D:29C5 1 bytes */
+/* D:29C5 1 byte */
 BYTE comm_police_pad = 0;

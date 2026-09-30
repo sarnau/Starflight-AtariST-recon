@@ -55,5 +55,5 @@ WORD bank_screen()
 	return SP_CONCOURSE;
 }
 
-/* D:40A1 1 bytes */
+/* D:40A1 1 byte */
 BYTE bank_pad = 0;

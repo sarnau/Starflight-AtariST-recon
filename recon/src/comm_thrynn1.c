@@ -94,5 +94,5 @@ WORD reply;
 	comm_state = CS_DONE;
 }
 
-/* D:24C9 1 bytes */
+/* D:24C9 1 byte */
 BYTE comm_thrynn1_pad = 0;

@@ -2096,6 +2096,12 @@ description and planet tables, `repair_items` as `NITEMS - 1` before its termina
 the song data pointer as `(UBYTE *) (p + 1)`, which reuses `p` where the original recomputes `songbuf + songoff[n]`.
 asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
 
+Layout: 14 comment paragraphs that broke a line after a few words are refilled (bridge.c, cargo_ui.c, o0_walk.c,
+o1_comm_phrases.c, o1_ship.c, o2_crew_heal.c, o2_terrain.c, o2_tv_handler.c, txtwin.c); gfx.h's screen names move out of
+the `GRP_*` group under their own heading; the 55 placement comments of one byte say "1 byte"; dlgitem.h's field
+offsets are hex like every other header's. Comments and layout only: asmcheck 204 identical, the relink IDENTICAL,
+verify 204/0; ghidra_sync unchanged.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

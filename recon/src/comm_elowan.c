@@ -36,7 +36,7 @@ VOID comm_elowan_ask_fuel_need()
 	}
 }
 
-/* D:25DD 1 bytes */
+/* D:25DD 1 byte */
 BYTE comm_elowan_pad = 0;
 
 /* D:25DE 217 bytes - {refusal, gift} */
@@ -45,7 +45,7 @@ BYTE *elowan_fuel_msgs[] = {
 	"We give unto thee, friends of the Elowan, 15 Arth units of fuel."
 };
 
-/* D:26B7 1 bytes - alignment */
+/* D:26B7 1 byte - alignment */
 BYTE comm_elowan_msgs_pad = 0;
 
 VOID comm_elowan_fuel_answer(reply)

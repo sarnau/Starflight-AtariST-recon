@@ -1,8 +1,7 @@
 /*
- * o1_comm_phrases.c - load the phrase controller of an originator from PHRSCTRL.DAT and its text file.
- * Compiled with +S (string constants in the data segment); owns the data comm_text (D:54BC, the text pointer),
- * comm_names (D:54C0, the name table),
- * the names after it and the strings up to D:55B8.
+ * o1_comm_phrases.c - load the phrase controller of an originator from PHRSCTRL.DAT and its text file.  Compiled with
+ * +S (string constants in the data segment); owns the data comm_text (D:54BC, the text pointer), comm_names (D:54C0,
+ * the name table), the names after it and the strings up to D:55B8.
  *
  * Original: O01.OVL hunk 4 (O1), offsets 0x851C..0x88DE (962 bytes).
  *
@@ -178,7 +177,7 @@ UBYTE id;
 		comm_text = 0;
 }
 
-/* D:55B7 1 bytes */
+/* D:55B7 1 byte */
 BYTE comm_phrases_pad = 0;
 
 /* D:55B8 2 bytes - length of the last line */
@@ -210,7 +209,7 @@ BYTE cm_ann_pre2[] = "they've ";
 /* D:56C2 2 bytes - announcement suffix */
 BYTE cm_ann_post[2] = { 10, 0 };
 
-/* D:56C4 1 bytes - attitude byte last displayed */
+/* D:56C4 1 byte - attitude byte last displayed */
 BYTE cm_att_shown = 0;
 
 /* D:56C5 26 bytes - Error format: no phrases for subject %d */

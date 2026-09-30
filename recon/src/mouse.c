@@ -299,7 +299,7 @@ WORD y;
 /* D:2B52 2 bytes */
 BYTE gmouok = 0;
 
-/* D:2B53 1 bytes */
+/* D:2B53 1 byte */
 BYTE mouinit_pad = 0;
 
 VOID mouvbl();

@@ -189,5 +189,5 @@ VOID beams()
 	}
 }
 
-/* D:5E59 1 bytes */
+/* D:5E59 1 byte */
 BYTE enc_draw_pad = 0;

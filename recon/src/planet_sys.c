@@ -164,7 +164,7 @@ VOID sys_star_flare_kills_ship()
 /* D:105C 1 byte (D:105D pad) - ship_fuel_tick hour counter: every 8th tick calls ship_heal_tick */
 BYTE fuel_counter = 0;
 
-/* D:105D 1 bytes */
+/* D:105D 1 byte */
 BYTE planet_sys_pad = 0;
 
 WORD planet_lat_zone()

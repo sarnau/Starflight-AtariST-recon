@@ -106,5 +106,5 @@ BYTE *path;
 	}
 }
 
-/* D:37F5 1 bytes */
+/* D:37F5 1 byte */
 BYTE fileio_pad = 0;

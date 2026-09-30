@@ -295,5 +295,5 @@ WORD weather_get_efficiency()
 	return wefficiency;
 }
 
-/* D:6669 1 bytes */
+/* D:6669 1 byte */
 BYTE weather_pad = 0;

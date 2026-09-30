@@ -12,7 +12,7 @@
 #include "sys.h"
 #include "gfx.h"
 
-/* D:2FBE 1 bytes */
+/* D:2FBE 1 byte */
 BYTE stkdone = 0;
 
 

@@ -143,10 +143,10 @@ BYTE **argv;
 /* D:0C8E 2 bytes - GAME OVER cause 1..8 (0 = none); set by over_set (C:142E) shown by menu_options */
 WORD gameover = 0;
 
-/* D:0C90 1 bytes - SOUND ON flag (sndtoggle) */
+/* D:0C90 1 byte - SOUND ON flag (sndtoggle) */
 BYTE soundon = -1;
 
-/* D:0C91 1 bytes - flag: leave the slot dialog (CANCEL button) */
+/* D:0C91 1 byte - flag: leave the slot dialog (CANCEL button) */
 BYTE menuexit = 0;
 
 extern BYTE bridgedirty;	/* D:0CA6 */
@@ -546,7 +546,7 @@ LONG tv_delay_stamp = 0;
 /* D:0C96 2 bytes - last hour reported by hour_changed (init -1) */
 BYTE lasthour = -1;
 
-/* D:0C97 1 bytes */
+/* D:0C97 1 byte */
 BYTE gametime_pad = 0;
 
 /* D:0C98 2 bytes - last date reported by hour_changed/day_changed (init -1) */
@@ -564,10 +564,10 @@ WORD cntA = 0;
 /* D:0CA4 2 bytes - timer channel B event counter */
 WORD cntB = 0;
 
-/* D:0CA6 1 bytes - Bridge state must be flushed before save/load (set by O1) */
+/* D:0CA6 1 byte - Bridge state must be flushed before save/load (set by O1) */
 BYTE bridgedirty = 0;
 
-/* D:0CA7 1 bytes - abort-by-input check enabled (abort_enable / check_abort) */
+/* D:0CA7 1 byte - abort-by-input check enabled (abort_enable / check_abort) */
 BYTE abortflag = 255;
 
 VOID date_advance();

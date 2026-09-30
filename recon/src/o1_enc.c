@@ -234,10 +234,10 @@ BYTE enc_check_fixed()
  *                                   faster (two sub-cells a step
  *                                   in a system; in hyperspace four fifths of the distance instead of half, as the police do)
  */
-/* D:5212 1 bytes */
+/* D:5212 1 byte */
 BYTE enc_move_delay = 0;
 
-/* D:5213 1 bytes */
+/* D:5213 1 byte */
 BYTE enc_move_phase = 0;
 
 VOID enc_set_move_delay(n)

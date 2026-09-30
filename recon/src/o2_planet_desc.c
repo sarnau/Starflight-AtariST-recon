@@ -165,5 +165,5 @@ VOID planet_describe()
 	planet_desc_terrain_header();
 }
 
-/* D:6435 1 bytes */
+/* D:6435 1 byte */
 BYTE planet_desc_pad = 0;

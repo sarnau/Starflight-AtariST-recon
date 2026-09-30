@@ -208,22 +208,22 @@ WORD crew_races = 0;
 /* D:5278 2 bytes - never referenced */
 BYTE crew_races_spare[2] = { 0, 0 };
 
-/* D:527A 1 bytes */
+/* D:527A 1 byte */
 BYTE comm_alien_shields_raised = 0;
 
-/* D:527B 1 bytes */
+/* D:527B 1 byte */
 BYTE comm_alien_weapons_armed = 0;
 
-/* D:527C 1 bytes - set when the player fired */
+/* D:527C 1 byte - set when the player fired */
 BYTE comm_player_fired = 0;
 
-/* D:527D 1 bytes - set after a successful distress call */
+/* D:527D 1 byte - set after a successful distress call */
 BYTE comm_distress_rescued = 0;
 
-/* D:527E 1 bytes - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_line_limits hiding the gap) */
+/* D:527E 1 byte - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_line_limits hiding the gap) */
 BYTE comm_talk_pad = 0;
 
-/* D:527F 1 bytes - conversation is over */
+/* D:527F 1 byte - conversation is over */
 BYTE comm_ended = 0;
 
 /* D:5280 4 bytes - the vessel records read from vessels.dat (arena block 'iapwr') */

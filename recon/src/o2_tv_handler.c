@@ -10,12 +10,12 @@
  *                         changes; TV_OPTIONS opens the Options menu (menu_options), TV_CARGO the cargo screen, GM_BRIDGE
  *                         leaves.  Returns the exit code tvexit.
  *
- * The dlgadd() lists (see dlglist.c) add the items 0..22 in the order of the TVI_* names of o2_tv.c: TVI_OPTIONS, TVI_EMBARK,
- * TVI_ZOOM_OUT, TVI_ICON_KEY, TVI_ZOOM_IN, the pad areas TVI_PAD_NE .. TVI_PAD_CENTRE (DA_CURSOR: their mouse pointer tiles),
- * TVI_LOOK, TVI_SCAN, TVI_CARGO, TVI_WEAPON, the radio group TVI_WEAPONS with TVI_LASER and TVI_STUNNER, TVI_CRUISE and
- * TVI_PICKUP.  The address D:0BE4 is the overlay
- * entry stub of tv_autopickup_toggle (the call-back of the last check box; its code is in another module), declared as data here
- * because the verifier stubs a declared function as a code symbol.
+ * The dlgadd() lists (see dlglist.c) add the items 0..22 in the order of the TVI_* names of o2_tv.c: TVI_OPTIONS,
+ * TVI_EMBARK, TVI_ZOOM_OUT, TVI_ICON_KEY, TVI_ZOOM_IN, the pad areas TVI_PAD_NE ..  TVI_PAD_CENTRE (DA_CURSOR: their
+ * mouse pointer tiles), TVI_LOOK, TVI_SCAN, TVI_CARGO, TVI_WEAPON, the radio group TVI_WEAPONS with TVI_LASER and
+ * TVI_STUNNER, TVI_CRUISE and TVI_PICKUP.  The address D:0BE4 is the overlay entry stub of tv_autopickup_toggle (the
+ * call-back of the last check box; its code is in another module), declared as data here because the verifier stubs a
+ * declared function as a code symbol.
  */
 #include "sf.h"
 #include "bridge.h"

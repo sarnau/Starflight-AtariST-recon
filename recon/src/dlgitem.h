@@ -81,20 +81,20 @@
 
 
 struct dlgitem {
-	WORD	(*di_proc)();		/* +0  */
-	WORD	(*di_call)();		/* +4  */
-	WORD	*di_var;		/* +8  */
-	BYTE	*di_text;		/* +12 */
-	WORD	di_y;			/* +16 */
-	WORD	di_x;			/* +18 */
-	WORD	di_cursor;		/* +20 */
-	WORD	di_h;			/* +22 */
-	WORD	di_w;			/* +24 */
-	WORD	di_img;			/* +26 */
-	BYTE	di_flag;		/* +28 */
-	BYTE	di_key;			/* +29 */
-	BYTE	di_key2;			/* +30 */
-	BYTE	di_color;		/* +31 */
+	WORD	(*di_proc)();		/* +0x00 */
+	WORD	(*di_call)();		/* +0x04 */
+	WORD	*di_var;		/* +0x08 */
+	BYTE	*di_text;		/* +0x0C */
+	WORD	di_y;			/* +0x10 */
+	WORD	di_x;			/* +0x12 */
+	WORD	di_cursor;		/* +0x14 */
+	WORD	di_h;			/* +0x16 */
+	WORD	di_w;			/* +0x18 */
+	WORD	di_img;			/* +0x1A */
+	BYTE	di_flag;		/* +0x1C */
+	BYTE	di_key;			/* +0x1D */
+	BYTE	di_key2;			/* +0x1E */
+	BYTE	di_color;		/* +0x1F */
 };
 
 

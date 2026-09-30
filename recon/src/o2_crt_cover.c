@@ -45,5 +45,5 @@ BYTE n;
 	return "";
 }
 
-/* D:7A27 1 bytes */
+/* D:7A27 1 byte */
 BYTE crt_cover_pad = 0;

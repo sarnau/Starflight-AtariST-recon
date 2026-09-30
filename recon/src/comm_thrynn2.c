@@ -30,7 +30,7 @@ struct {
 	{ "", "s" }
 };
 
-/* D:284D 1 bytes - alignment */
+/* D:284D 1 byte - alignment */
 BYTE comm_thrynn2_pad = 0;
 
 

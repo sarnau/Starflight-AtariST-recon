@@ -16,7 +16,7 @@
 /* D:5946 2 bytes - the block is allocated */
 BYTE acreflag = 0;
 
-/* D:5947 1 bytes */
+/* D:5947 1 byte */
 BYTE planet_acres_pad = 0;
 
 WORD acresready()

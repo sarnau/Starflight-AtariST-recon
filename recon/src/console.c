@@ -112,5 +112,5 @@ VOID tick()
 		;
 }
 
-/* D:37F3 1 bytes */
+/* D:37F3 1 byte */
 BYTE console_pad = 0;

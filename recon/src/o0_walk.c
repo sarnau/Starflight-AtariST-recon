@@ -17,10 +17,10 @@
  * 7 Docking Bay, 8 the concourse; a screen returns the next number.  starport_main_loop returns 2 when it ends with a
  * launch (sub > 0).
  *
- * Data defined here: walkpoly (D:4192), the walkable polygon of the concourse: a WORD vertex count and {BYTE y, x; WORD c}
- * records; c is the row where the edge starting at that vertex crosses column 0 (used by edge_test).  starport_bldg[]
- * (D:41D8), the eight
- * building hotspots {BYTE y1, x1, y2, x2; BYTE *name} in the concourse's own coordinates; hover state bldg_shown / bldg_hover.
+ * Data defined here: walkpoly (D:4192), the walkable polygon of the concourse: a WORD vertex count and {BYTE y, x; WORD
+ * c} records; c is the row where the edge starting at that vertex crosses column 0 (used by edge_test).
+ * starport_bldg[] (D:41D8), the eight building hotspots {BYTE y1, x1, y2, x2; BYTE *name} in the concourse's own
+ * coordinates; hover state bldg_shown / bldg_hover.
  */
 #include "sf.h"
 #include "gs.h"

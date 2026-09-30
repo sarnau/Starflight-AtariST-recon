@@ -102,5 +102,5 @@ WORD item;
 	DLItem(SPI_ACTION, ok ? DC_DISABLED : DS_DISABLED);
 }
 
-/* D:45D5 1 bytes */
+/* D:45D5 1 byte */
 BYTE ship_parts_pad = 0;

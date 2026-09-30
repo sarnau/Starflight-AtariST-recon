@@ -118,7 +118,7 @@ LONG now;
 /* D:2AD2 2 bytes */
 BYTE sndguard = 2;
 
-/* D:2AD3 1 bytes */
+/* D:2AD3 1 byte */
 BYTE sndseq_pad = 0;
 
 struct song {

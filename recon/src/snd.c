@@ -41,7 +41,7 @@
 /* D:2B38 2 bytes */
 BYTE vblidle = 0;
 
-/* D:2B39 1 bytes */
+/* D:2B39 1 byte */
 BYTE snd_pad = 0;
 
 /* D:2B3A 24 bytes */

@@ -242,17 +242,13 @@ VOID tv_autopickup_toggle()
  * o2_terr_cell: the terrain view of the Terrain Vehicle: terrain classes of a cell and view <-> map <-> pixel conversions.
  *
  * Original: O02.OVL code, O2:0xCEB8..0xD1EE (822 bytes, no strings).  The view shows a window of viewdim[viewmode]
- * cells centred on the
- * TV position (tv_y, tv_x); viewmode VM_NEAR / VM_MID / VM_FAR = zoom levels 0..2 (15x9, 30x18, 60x36 cells of 4x8,
- * 2x4, 1x2 pixels, cellsize[]).  The map is
- * 1152 columns wide and wraps horizontally (rows are the latitude, columns the longitude).  Module data (initialised):
- *              viewdim D:911A, cellsize D:9120, acrewin D:9126 (the origins of the terrain
- * windows of the eight acre-cache slots, 0x7FFF = empty; slot 0 is the loaded view, the O2 code reads only that one).  The
- * initialised globals of the whole vehicle file (C6AC..F92A: injured D:910A, terrain_cost D:9118, viewdim ... box_x
- * D:914A) are one run
- * of the data hunk in this order; the ones used by other modules (autopickup, scan_msg, box_y, box_x) are defined here
- * so that the
- * order is kept.
+ * cells centred on the TV position (tv_y, tv_x); viewmode VM_NEAR / VM_MID / VM_FAR = zoom levels 0..2 (15x9, 30x18,
+ * 60x36 cells of 4x8, 2x4, 1x2 pixels, cellsize[]).  The map is 1152 columns wide and wraps horizontally (rows are the
+ * latitude, columns the longitude).  Module data (initialised): viewdim D:911A, cellsize D:9120, acrewin D:9126 (the
+ * origins of the terrain windows of the eight acre-cache slots, 0x7FFF = empty; slot 0 is the loaded view, the O2 code
+ * reads only that one).  The initialised globals of the whole vehicle file (C6AC..F92A: injured D:910A, terrain_cost
+ * D:9118, viewdim ... box_x D:914A) are one run of the data hunk in this order; the ones used by other modules
+ * (autopickup, scan_msg, box_y, box_x) are defined here so that the order is kept.
  *
  *   O2:0CEB8  planet_cell_is_land         terrain byte above 125
  *   O2:0CEDC  planet_cell_is_high         terrain byte at least 185
@@ -496,10 +492,10 @@ WORD tv_get_view_mode()
  * o2_terr_contour: drawing the terrain view (zoom level 0, VM_NEAR): cell colours, elevation contour lines and block borders.
  *
  * Original: O02.OVL code, O2:0xD5A8..0xDE84 (2268 bytes, no strings).  The terrain window is a byte array with 48 bytes
- * (CACHE_ROW) per
- * row; a cell's elevation byte is turned into a level 0..7 (elev_level) and each level has a palette colour
- * (level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels differ.
- * D:D424 / D:D426 (contour_w / contour_h) hold a quarter of a view cell in device pixels (the segments' thickness).
+ * (CACHE_ROW) per row; a cell's elevation byte is turned into a level 0..7 (elev_level) and each level has a palette
+ * colour (level_color).  Contours are one-cell-wide line segments along the cell edges where neighbouring levels
+ * differ.  D:D424 / D:D426 (contour_w / contour_h) hold a quarter of a view cell in device pixels (the segments'
+ * thickness).
  *
  *   O2:0D5A8  gfx_draw_contour_segment  fill a thin rectangle on one edge of a cell (dir bit 1 / 0 = far side)
  *   O2:0D658  planet_edge_mask          which edges of a 2x2 block carry a contour (1 2 4 8, diagonals 6 and 9)
@@ -802,10 +798,9 @@ WORD vy, vx;
  * o2_terr_load: the terrain window buffer: moving blocks of acres and loading new terrain when the window scrolls.
  *
  * Original: O02.OVL code, O2:0xDE84..0xE2B4 (1072 bytes, inline strings).  The window buffer acrecache (D:C37A) holds
- * 2x2 blocks of
- * acres, each 48 rows of 24 bytes (block offsets 0, 24, 2304, 2328); block numbers are 0..3 (bit 1 = lower, bit 0 = right).
- * The loaders shift the blocks the scroll keeps and fill the new ones (acreblockw loads an acre, planet_populate_box
- * populates it).
+ * 2x2 blocks of acres, each 48 rows of 24 bytes (block offsets 0, 24, 2304, 2328); block numbers are 0..3 (bit 1 =
+ * lower, bit 0 = right).  The loaders shift the blocks the scroll keeps and fill the new ones (acreblockw loads an
+ * acre, planet_populate_box populates it).
  *
  *   O2:0DE84  planet_copy_acre   copy one 48 x 24 acre to another ("Invalid MoveAcre %d %d")
  *   O2:0DF64  planet_copy_acre_row  copy one row of two acres, CACHE_LOWER bytes ("Invalid Move2Acre %d %d")
@@ -927,12 +922,10 @@ BYTE f;
 /*
  * o2_terr_scroll: scrolling the terrain view: window scroll, visible strips, redraw of the exposed edges.
  *
- * Original: O02.OVL code, O2:0xE2B4..0xEA22 (1902 bytes, no strings).  bsr.b: planet_redraw_after_scroll -> gfx_clear_view_rect.
- * acrewin[0] (D:9126 / 9128: row, column) is the origin of the loaded terrain window in map cells (the map wraps at
- * 1152 columns); the view shows
- * the part around the TV (tv_y, tv_x).  planet_draw_objects draws the objects of a range of cells (row, column, rows,
- * columns, top, left, cell size,
- * zoom level).
+ * Original: O02.OVL code, O2:0xE2B4..0xEA22 (1902 bytes, no strings).  bsr.b: planet_redraw_after_scroll ->
+ * gfx_clear_view_rect.  acrewin[0] (D:9126 / 9128: row, column) is the origin of the loaded terrain window in map cells
+ * (the map wraps at 1152 columns); the view shows the part around the TV (tv_y, tv_x).  planet_draw_objects draws the
+ * objects of a range of cells (row, column, rows, columns, top, left, cell size, zoom level).
  *
  *   O2:0E2B4  planet_scroll_window          move the window by dy acres (ACRE_H rows) and dx acres (ACRE_W columns),
  *                                           load the new terrain
@@ -1160,11 +1153,9 @@ WORD y0, x0;
  * o2_terr_redraw: complete redraw of the terrain view, block by block.
  *
  * Original: O02.OVL code, O2:0xEA22..0xF08C (1642 bytes, no strings).  The view is drawn in pieces that follow the
- * window's 48 x 24
- * acres (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per
- * direction, ny / nx);
- * zoom level 2 (VM_FAR, the widest view) uses planet_redraw_far_blocks, VM_NEAR and VM_MID draw every cell, then the
- * objects with planet_redraw_block_objects.
+ * window's 48 x 24 acres (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of
+ * pieces per direction, ny / nx); zoom level 2 (VM_FAR, the widest view) uses planet_redraw_far_blocks, VM_NEAR and
+ * VM_MID draw every cell, then the objects with planet_redraw_block_objects.
  *
  *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)
  *   O2:0EB5C  planet_redraw_far_blocks     up to 3 x 3 pieces (VM_FAR)

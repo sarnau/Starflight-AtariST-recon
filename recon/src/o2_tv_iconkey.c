@@ -76,5 +76,5 @@ VOID tv_show_icon_key_screen()
 	kbwait();
 }
 
-/* D:6139 1 bytes */
+/* D:6139 1 byte */
 BYTE tv_iconkey_pad = 0;

@@ -30,7 +30,7 @@
 /* D:0CA8 2 bytes - current answer of the Yes/No toggle (0 no / -1 yes) */
 BYTE yesno = 0;
 
-/* D:0CA9 1 bytes */
+/* D:0CA9 1 byte */
 BYTE yesno_pad = 0;
 
 VOID tw_setcursor(r, c)
@@ -157,8 +157,7 @@ BYTE *s;
  *   wincol         background colour (D:9174)    twclr  pen colour (D:9176)   twbuf  window keeps a line buffer (D:9178)
  *   winh0 (D:9168) rows at set-up, twmark (D:916A) = -1.  One row = 4 screen units, one column = 4 units.
  * The "nohide" variants are copies of the same code that call tw_newline(0) (scroll on the page being drawn) instead of
- * tw_newline(-1)
- * (switch drawing to the shown page for the scroll).
+ * tw_newline(-1) (switch drawing to the shown page for the scroll).
  *
  *   C:01A8A  tw_init          set up the window, then clear it
  *   C:01AD8  tw_setup         set up without clearing

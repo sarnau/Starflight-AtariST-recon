@@ -76,23 +76,23 @@
  *   C:08908..08A1A  bridge_station_captain / science / navigator / engineer / comm / doctor    (station button handlers)
  *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet in gs.oblit_pos
  */
-/* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
+/* D:1060 1 byte - artifact flash phase toggled by planet_artifact_flash (0/1) */
 BYTE flash_state = 0;
 
-/* D:1061 1 bytes - Cargo requested from the Bridge */
+/* D:1061 1 byte - Cargo requested from the Bridge */
 BYTE want_cargo = 0;
 
-/* D:1062 1 bytes - Ship's Log mode active */
+/* D:1062 1 byte - Ship's Log mode active */
 BYTE log_active = 0;
 
-/* D:1063 1 bytes - Options requested */
+/* D:1063 1 byte - Options requested */
 BYTE want_options = 0;
 
-/* D:1064 1 bytes - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site /
+/* D:1064 1 byte - hull heat escalation 0..4 (ship_hull_heat_damage); non-zero = "computer overheated" (Select Site /
    Descend refuse) */
 BYTE heat_level = 0;
 
-/* D:1065 1 bytes - counts 0..3 between the heat messages */
+/* D:1065 1 byte - counts 0..3 between the heat messages */
 BYTE heat_wait = 0;
 
 /* D:1066 1 byte - the side panel shown (PANEL_*) */
@@ -110,7 +110,7 @@ WORD comm_pending = -1;
 /* D:106C 2 bytes - its entry (CMD_*; of MENU_CREW the crew post) */
 WORD comm_arg = -1;
 
-/* D:106E 1 bytes - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free) */
+/* D:106E 1 byte - terrain vehicle cargo buffers allocated (cargo_tv_init/cargo_tv_free) */
 BYTE cargo_tv_ready = 0;
 
 VOID ship_heat_reset()
@@ -1042,9 +1042,8 @@ VOID bridge_request_options()
  *   C:09E10  bridge_draw_status_panel       the STATUS panel labels; sets panel_kind = PANEL_STATUS
  *
  * The module defines fuel_low_warned / fuel_crit_warned (D:1549 / D:154A, initialised 0, between the strings of
- * bridge_cmd_cruise_toggle
- * and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words; the print order is
- * day.hour-month-year.
+ * bridge_cmd_cruise_toggle and those of bridge_draw_energy_line).  The date decoder (date_decode) fills three words;
+ * the print order is day.hour-month-year.
  */
 
 WORD ship_damage_percent()
@@ -1975,8 +1974,7 @@ WORD prev;
  * bridge_idle: the Bridge mode dispatcher and the dialog idle callback of the Bridge.
  *
  * Original: STARFLT.AGO hunk 0, C:0xB0F2..0xB494 (930 bytes, 5 functions).  Starflight game code.  Defines tick_last
- * (D:19B2, LONG,
- * initialised 0) between the strings of bridge_switch_mode and those of bridge_init.
+ * (D:19B2, LONG, initialised 0) between the strings of bridge_switch_mode and those of bridge_init.
  *
  *   C:0B0F2  bridge_switch_mode(mode)    run the enter handler of the new mode (previous mode in last_mode), then
  *                                        last_mode = mode

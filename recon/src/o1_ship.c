@@ -226,12 +226,11 @@ WORD who;
  *
  * Original: O01.OVL (unit O1), 0x324C..0x3A30.  Strings inline in the code (no +Q).  The two select_prev/next functions
  * reach ship_show_selection_status with a bsr.b, so this range is one file (the HEAL panel functions of the next file
- * share the small select helpers, see o1_ship.c).
- * Repair state: repair_target (D:5214) = component being repaired + 1 (0 none).  gs (D:A1CC) is the ship's game-state record;
- * for repair_target t the material asked for is kept in GSB(GS_REPAIR + 2t) (element id) and GSB(GS_REPAIR + 2t + 1)
- * (amount, 0.1 m^3),
- * comp_offflag[c] (D:5218) is the gs offset of the component's "switched off" byte (engine_off .. sensor_off), cleared when
- * it is repaired; the repair screen shows a switched-off component in colour 2.
+ * share the small select helpers, see o1_ship.c).  Repair state: repair_target (D:5214) = component being repaired + 1
+ * (0 none).  gs (D:A1CC) is the ship's game-state record; for repair_target t the material asked for is kept in
+ * GSB(GS_REPAIR + 2t) (element id) and GSB(GS_REPAIR + 2t + 1) (amount, 0.1 m^3), comp_offflag[c] (D:5218) is the gs
+ * offset of the component's "switched off" byte (engine_off ..  sensor_off), cleared when it is repaired; the repair
+ * screen shows a switched-off component in colour 2.
  *
  *   O1:324C  ship_repair_screen        the REPAIR panel: seven gauges, redrawn at most every 0x48 ticks
  *   O1:33E4  ship_show_selection_status   status of the selected component (panel 0) or crew member

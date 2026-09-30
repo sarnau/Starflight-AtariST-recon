@@ -34,7 +34,7 @@
 /* D:105E 2 bytes - creature database arena allocated */
 BYTE creature_db_ready = 0;
 
-/* D:105F 1 bytes */
+/* D:105F 1 byte */
 BYTE creature_db_pad = 0;
 
 VOID creature_box_clear(), creature_box_purge(), creature_box_unmark(), creature_index_shift();

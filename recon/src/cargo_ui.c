@@ -40,8 +40,7 @@
  *   C:03CC8  cargo_msg_capture_failed   "Capture Attempt Unsuccessful"
  *
  * Evidence of one file: cargo_tv_print_percent_full -> cargo_tv_percent_full is `bsr.b`.  The calls to the engine
- * (cargo_used_volume ...)
- * go through the a4 stub table, i.e. this code is not in the engine's source file.
+ * (cargo_used_volume ...) go through the a4 stub table, i.e. this code is not in the engine's source file.
  */
 
 VOID cargo_ui_set_view(v)
@@ -584,10 +583,10 @@ BYTE cargo_show[][10] = {
 	{ 1, 1, 1, 1, 0, 0, 1, 0, 1, 1 }
 };
 
-/* D:1056 1 bytes - initial 0; if set the two scroll dialog items CGI_PGUP..CGI_PGDOWN are disabled in the cargo screens */
+/* D:1056 1 byte - initial 0; if set the two scroll dialog items CGI_PGUP..CGI_PGDOWN are disabled in the cargo screens */
 BYTE cargo_onepage = 0;
 
-/* D:1057 1 bytes - cargo screen layout flag: -1 transfer screen / 0 trade depot (initial 0) */
+/* D:1057 1 byte - cargo screen layout flag: -1 transfer screen / 0 trade depot (initial 0) */
 BYTE cargo_dlgmode = 0;
 
 /* D:1058 2 bytes */

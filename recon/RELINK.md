@@ -2066,6 +2066,12 @@ MAP_W`; `shot_count[SHOT_ALIEN]` / `[SHOT_PLAYER]` with the per-side limit `SHOT
 asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches; ghidra_sync still types the
 arrays with the same sizes.
 
+The last comments that used a data address as a name now name the variable: `comm_flags.awaiting_answer`,
+`bldg_shown`/`bldg_hover`, `backdrop`, `land_rot_*`/`land_eye_dist`, `notepad`, `nbbox0..3`/`nbleft1..3`/`cur_box`,
+`tvexit`, `creature_zone_tab`, `desctext`, the police message's member `ok` and the Thrynn message's `article` and
+`price_suffix`; o2_terrain.c's header gives the name before the address like the rest. Comments only: asmcheck 204
+identical, the relink IDENTICAL, verify 204/0.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -20,9 +20,8 @@
  * o2_tv_fuel: the Terrain Vehicle's fuel, terrain cost and navigation state.
  *
  * Original: O02.OVL code, O2:0xC9CE..0xCBD0 (514 bytes, inline strings).  bsr.b: tv_nav_lost -> tv_nav_skill_high.
- * D:9118 terrain_cost = fuel units per step and terrain factor; D:A17A tv_fuel; D:A178 on_foot (crew out of the TV);
- * D:BEA2 / BEA4
- * the TV position (tv_y, tv_x), D:BEA6 / BEA8 the ship position (shipmy, shipmx).
+ * terrain_cost (D:9118) the fuel units per step and terrain factor; tv_fuel (D:A17A); on_foot (D:A178) the crew out of
+ * the TV; tv_y / tv_x (D:BEA2 / BEA4) the TV position and shipmy / shipmx (D:BEA6 / BEA8) the ship position.
  *
  *   O2:0C9CE  tv_fuel_get           ENTRY
  *   O2:0C9DA  tv_terrain_cost_get   ENTRY

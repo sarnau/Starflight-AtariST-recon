@@ -400,7 +400,7 @@ WORD y0, x0, y1, x1, y2, x2, colour;
  *
  *   O1:C9A4  land_quad      clip-test a projected quadrilateral against y +-8116 / x +-8240, fill its two triangles
  *                           when they face front and outline one of them
- *   O1:CB12  land_rotation  build the 3 x 3 rotation matrix (D:9FD0..9FF0, scaled 512) from yaw and pitch and the
+ *   O1:CB12  land_rotation  build the 3 x 3 rotation matrix (land_rot_* and land_eye_dist, scaled 512) from yaw and pitch and the
  *                           viewing distance (<< 9)
  *   O1:CBC8  land_project   rotate and perspective-project a point; c = depth, screen = 180 * v / c
  *   O1:CCCC  land_grid      project an 11 x 11 grid of terrain heights (scaled by the height range)

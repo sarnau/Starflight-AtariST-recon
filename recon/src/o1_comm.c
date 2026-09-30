@@ -182,7 +182,7 @@ WORD delta;
  *   7498  comm_player_topic           topic menu -> conversation subject
  *   74C2  comm_player_answer          YES (0) / NO (1) change the attitude by the alien's answer bytes; other: leave
  *   751C  comm_talk_menu_action             menu choice -> result code (8/9/10) and side switches
- *   75AC  comm_talk_menu_select             dispatch (D:D3FA set: back to the player's side)
+ *   75AC  comm_talk_menu_select             dispatch (comm_flags.awaiting_answer set: back to the player's side)
  *   75E2  comm_hail                   start contact
  *   763A  comm_send_hail
  *   766C  comm_starport_reachable             -1 while game_time or enddate is below 300, Arth's flare day (800 - 4 * 125):

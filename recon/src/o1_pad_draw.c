@@ -2,7 +2,7 @@
  * o1_pad_draw.c - the bridge notepad: drawing the six visible lines, the cursor rectangles and the cursor movement.
  *
  * Original: O01.OVL hunk 3, O1:0xF51A..0xF6A4 (394 bytes, four functions).
- * The notepad is a 28 x 39 character buffer in the game state (a pointer to it in D:A0C6); six lines (rows 0..5) are on
+ * The notepad is a 28 x 39 character buffer in the game state (the pointer notepad); six lines (rows 0..5) are on
  * the screen (4 logical units per character cell, origin y AT_MID(26), x AT(4)), the line number of the top row is
  * padline - padrow.  A cursor is an xor rectangle (colour 0x81).
  *

@@ -18,8 +18,8 @@
 #include "items.h"
 
 /* D:2776 20 bytes (the format string, the "a"/"an" article and the "unit"/"units" plural suffix are one array in the
- * original, not three separate ones: the article and the suffix are its tail, D:277A and D:2782); the string bytes
- * themselves (215 bytes) are pooled separately, after the code (+S) */
+ * original, not three separate ones: the article and the suffix are its members article (D:277A) and price_suffix
+ * (D:2782)); the string bytes themselves (215 bytes) are pooled separately, after the code (+S) */
 struct {
 	BYTE *fmt;
 	BYTE *article[2];

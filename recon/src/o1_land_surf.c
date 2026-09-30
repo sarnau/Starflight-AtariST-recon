@@ -9,7 +9,7 @@
  *   O1:0DBD8  orbitdraw  draw the topography net (sky and ground) at the ship position
  *
  * The ship position comes from tv_get_pos(&y, &x); the terrain byte under it (map mapptr, D:9FC4, 24 rows of 48) selects the
- * backdrop colour D:9FCE (a value >= 20 has 20 taken off).
+ * backdrop colour `backdrop` (a value >= 20 has 20 taken off).
  */
 #include "sf.h"
 #include "planet.h"

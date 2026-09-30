@@ -5,8 +5,8 @@
  * Original: STARFLT.AGO hunk 0, C:0x7DB8..0x871C (2404 bytes, 30 functions, inline strings).  Starflight game code
  * (planet surface creature bookkeeping).  creature_box_purge -> creature_record_delete is a `bsr.b' (same source file).
  *
- * Arena layout (offsets from the base, D:92D2):  class table 6 x 28 bytes; class aux 6 x 12 (+0xA8); species 79 x 182 (+0xF0);
- * area D:BEAA (+0x3A1A, 500 bytes, unused here); box bitmap 288 bits = 36 bytes; box index 289 words (start record of each
+ * Arena layout (offsets from the base, creature_zone_tab):  class table 6 x 28 bytes; class aux 6 x 12 (+0xA8); species 79 x 182 (+0xF0);
+ * desctext (+0x3A1A, 500 bytes, unused here); box bitmap 288 bits = 36 bytes; box index 289 words (start record of each
  * box, index[288] = number of records); records.  The map is 12 x 24 boxes (96 x 48 map units); box = y/96*24 + x/48
  * (row = latitude, column = longitude).
  *

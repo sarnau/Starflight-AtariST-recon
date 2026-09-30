@@ -1004,7 +1004,7 @@ BYTE inpanel, ask_all;
 		txtpos(cargo_top, cargo_left);
 		cargo_ui_draw_row(1, RP_HERE, 2);
 		msgopen(cargo_top + 8, 3);
-		msgcolr(-2);
+		msgcolr(TX_INVERSE);
 		y = cargo_top + 8;
 		col = 12;
 	} else {

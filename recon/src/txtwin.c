@@ -433,7 +433,7 @@ WORD maxlen;
 	if (twcol + maxlen >= winw)
 		tw_newline(-1);
 	msgopen(twrow * 4 + winy, (winx - CO_HALF) / 2);
-	msgcolr(-2);
+	msgcolr(TX_INVERSE);
 	r = inpline(NULL, buf, maxlen, twcol * 2);
 	msgclose();
 	tw_reset_line_count();

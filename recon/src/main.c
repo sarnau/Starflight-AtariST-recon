@@ -472,7 +472,7 @@ BYTE *s;
 	Tdraw(AT(8), AT_MID(-80), TG_ALWAYS, AL_OPTIONS);
 	tiletext(AT(8), AT_MID(-64), s);
 	msgopen(AT_FAR(-7), 2);
-	msgcolr(-2);
+	msgcolr(TX_INVERSE);
 }
 
 VOID palette_reset()

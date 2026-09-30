@@ -268,9 +268,9 @@ VOID ship_repair_screen()
 	txtfgbg(CLR_BLACK, CLR_WHITE);
 	for (i = 0; i <= COMP_LASER; i++) {
 		if (ui_get_list_sel() == i)
-			col = -1;
+			col = TX_NORMAL;
 		else
-			col = -2;
+			col = TX_INVERSE;
 		prntat(i * 4 + AT(8), AT_MID(36) - strlen(ship_component_name(i)) * 4, col, "%s:", ship_component_name(i));
 		eff = GSB(ship_component_eff_offset(i));
 		if (eff == 100)
@@ -467,9 +467,9 @@ VOID ship_heal_screen()
 	for (i = 0; i <= POST_DOCTOR; i++) {
 		if (GSB(POST_CREW(i) + CREW_VITALITY)) {
 			if (ui_get_list_sel() - 1 == i)
-				col = -1;
+				col = TX_NORMAL;
 			else
-				col = -2;
+				col = TX_INVERSE;
 			name = game_state_ptr(POST_CREW(i) + CREW_NAME);
 			if (strlen(name) <= (WORD) sizeof(buf) - 1)
 				prntat(i * 4 + AT(12), AT_MID(40) - strlen(name) * 4, col, "%s:", name);

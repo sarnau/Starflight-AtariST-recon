@@ -111,7 +111,7 @@ WORD crew_assignment_screen()
 		r = (dlgrun(0L, NULL) == CRW_QUIT);
 	} else {
 		msgopen(AT_FAR(-11), 2);
-		msgcolr(-2);
+		msgcolr(TX_INVERSE);
 		msg("Please report to Personnel: There are");
 		msgclose();
 		msg("no living crew members on file!");

@@ -115,7 +115,7 @@ WORD y, x;
 			}
 			col = 18;
 		} else
-			col = -2;
+			col = TX_INVERSE;
 		prntat(y, x, col, "%3l%%    ", pct);
 	}
 	return -1;

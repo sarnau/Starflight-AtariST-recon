@@ -67,7 +67,7 @@ WORD personnel_screen()
 			off = pers_cur * CR_SIZE;
 			pers_clear_buttons();
 			msgopen(AT_FAR(-8), 4);
-			msgcolr(-2);
+			msgcolr(TX_INVERSE);
 			name[1] = 0;
 			name[0] = 0;
 			if (inpline("Crew member's Name:", name, 14)) {
@@ -123,7 +123,7 @@ WORD personnel_screen()
 		case PSI_DELETE:
 			pers_clear_buttons();
 			msgopen(AT_FAR(-8), 4);
-			msgcolr(-2);
+			msgcolr(TX_INVERSE);
 			if (confirm_at(AT_FAR(-8), AT(8), "Delete this crew member?")) {
 				crew_delete_record(pers_cur);
 				if (!GSB(pers_cur * CR_SIZE + GS_CREW))

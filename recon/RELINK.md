@@ -1725,6 +1725,10 @@ adds `sizeof(hdr)` to the group (was 12). Checks: `asmcheck.py` 204 modules iden
 orbit reached. `sysmove` returns them and `sys_step_result`'s switch tests them (were 0 / -1). Checks: `asmcheck.py` 204
 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The special inks by name (done).** The eleven bare -1 / -2 inks are `TX_NORMAL` / `TX_INVERSE` (colours.h): the six
+`msgcolr(-2)` and the row inks of the REPAIR and crew panels (o1_ship.c) and the terrain vehicle's gauge (o2_tv.c).
+Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

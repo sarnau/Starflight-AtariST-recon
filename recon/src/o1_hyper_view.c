@@ -55,18 +55,18 @@ BYTE all, flip;
 	hy_blink = 1 - hy_blink;
 	ay = hy_cy * HY_SUB + hy_sy;
 	ax = hy_cx * HY_SUB + hy_sx;
-	if (ay <= 30)
+	if (ay <= HY_VIEW_H)
 		r0 = 0;
 	else
-		r0 = (ay - 30) / HY_SUB;
-	if (ax <= 36)
+		r0 = (ay - HY_VIEW_H) / HY_SUB;
+	if (ax <= HY_VIEW_W)
 		c0 = 0;
 	else
-		c0 = (ax - 36) / HY_SUB;
-	r1 = (ay + 30) / HY_SUB;
-	c1 = (ax + 36) / HY_SUB;
-	oy = 30 - r0 * HY_SUB + ay;
-	ox = c0 * HY_SUB + 36 - ax;
+		c0 = (ax - HY_VIEW_W) / HY_SUB;
+	r1 = (ay + HY_VIEW_H) / HY_SUB;
+	c1 = (ax + HY_VIEW_W) / HY_SUB;
+	oy = HY_VIEW_H - r0 * HY_SUB + ay;
+	ox = c0 * HY_SUB + HY_VIEW_W - ax;
 	hyper_nebulae(r0, c0, r1, c1, oy, ox);
 	for (i = r0; i <= r1; i++)
 		for (j = c0; j <= c1; j++)

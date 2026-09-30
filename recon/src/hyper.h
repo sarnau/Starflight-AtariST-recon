@@ -8,6 +8,8 @@
 #include "gs.h"				/* heading, in_nebula, gal_x / gal_y ...: the saved-game block */
 
 #define HY_SUB		28		/* sub-cells of a galaxy unit in hyperspace (hy_sx, hy_sy 0..27) */
+#define HY_VIEW_H	30		/* the hyperspace view reaches this many sub-cells above and below the ship, */
+#define HY_VIEW_W	36		/* and this many left and right */
 
 /* hyper_move_ship's result (o1_hyper_view.c) */
 #define HM_MOVED	(-1)		/* the ship moved one step */

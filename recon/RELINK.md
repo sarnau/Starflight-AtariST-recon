@@ -1797,6 +1797,10 @@ identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 window around the vehicle) in `planet_calc_neighbour_boxes` and the marker scan (were `tvr ± 18`, `tvc ± 12`). Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The hyperspace view's extent named (done).** hyper.h `HY_VIEW_H` / `HY_VIEW_W` (30 / 36 sub-cells above and below,
+left and right of the ship) in the view's cell range and origin (o1_hyper_view.c, were 30 / 36). Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

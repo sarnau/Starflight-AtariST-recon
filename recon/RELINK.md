@@ -2039,6 +2039,13 @@ Decimal where the convention asks for it: the 21 `PLANET_*` numbers (18..56), `O
 o1_enc_draw.c. asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches; ghidra_sync's
 dry run unchanged.
 
+The last unnamed numbers: the colonization rating's gravity bounds (`COL_MASS_LOW`, `COL_MASS_HIGH`,
+`COL_MASS_CRUSH`), the scan picture's mass bounds (`SCAN_PIC_SMALL`, `SCAN_PIC_MEDIUM`), the TV inventory buffers
+(`TV_INV_BYTES`, `GROUND_INV_BYTES`), the new game's walker (`WALK_START_Y`/`_X`) and ledger entry (`GAME_PURCHASE`), the
+acre cache (`8 * ACRE_SIZE + 24`), gemdos.c's `STACK_RESERVE`, the YM mixer settings (`YM_MIX_TONES`, `YM_MIX_NOISE_A`,
+`YM_MIX_OFF`) and the IKBD mouse vector's index (`KBV_MOUSE`). Names only: asmcheck 204 identical, the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -19,6 +19,10 @@
 #include "txt.h"
 #include "bridge.h"
 
+#define COL_MASS_LOW	69		/* pl_mass above this (0.70 G and more) scores a point, */
+#define COL_MASS_HIGH	131		/* below this (1.30 G and less) another; */
+#define COL_MASS_CRUSH	200		/* above this (over 2 G) is the gravity hazard */
+
 VOID planet_rate_colonization();
 
 WORD planet_global_index(y, x, c)
@@ -154,11 +158,11 @@ WORD *flags, *score;
 		*flags |= PGF_COLD;
 	else
 		(*score)++;
-	if (curplanet->pl_mass > 69)
+	if (curplanet->pl_mass > COL_MASS_LOW)
 		(*score)++;
-	if (curplanet->pl_mass < 131)
+	if (curplanet->pl_mass < COL_MASS_HIGH)
 		(*score)++;
-	if (curplanet->pl_mass > 200)
+	if (curplanet->pl_mass > COL_MASS_CRUSH)
 		*flags |= PGF_GRAVITY;
 	if (curplanet->pl_weather < WEATHER_VIOLENT)
 		(*score)++;

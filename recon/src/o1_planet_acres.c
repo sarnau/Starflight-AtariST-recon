@@ -31,7 +31,7 @@ VOID acresinit()
 	scalexy(cellsize[viewmode][0] + CO_HALF, cellsize[viewmode][1] + CO_HALF, &contour_h, &contour_w);
 	contour_h /= 4;
 	contour_w /= 4;
-	acrecache = arena_alloc(9240, "InitAcres");	/* the eight acre slots (9216) and 24 more */
+	acrecache = arena_alloc(8 * ACRE_SIZE + 24, "InitAcres");	/* the eight acre slots and 24 more */
 	acreflag = -1;
 }
 

@@ -22,6 +22,9 @@
 #include "port.h"
 #include "sndfrq.h"
 
+#define WALK_START_Y	6		/* a new game's walker on the concourse */
+#define WALK_START_X	(-62)
+
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
  * "starflt" (font), "starflt" (sound library), "main" (arena tag), "always" (tile library)).
@@ -386,15 +389,15 @@ WORD slot;
 	cargo_init_holds();
 	gs.mode = GM_STARPORT_NEW;
 	gs.sub = SP_CONCOURSE;
-	gs.walk_y = 6;
-	gs.walk_x = -62;
+	gs.walk_y = WALK_START_Y;
+	gs.walk_x = WALK_START_X;
 	gs.engine_class = 1;
 	gs.engine_cond = COND_FULL;
 	gs.hull_cond = COND_FULL;
 	gs.comm_cond = COND_FULL;
 	gs.sensor_cond = COND_FULL;
 	game_state_set_long(GS_CREDITS, NEWGAME_CREDITS);
-	bank_log_transaction(TRT_PURCHASE, -200L);
+	bank_log_transaction(TRT_PURCHASE, -GAME_PURCHASE);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2)
 		game_state_set_word(i, -1);
 	game_state_bit_set(GS_ANALYSED, ART_WHINING_ORB);

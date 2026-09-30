@@ -19,6 +19,9 @@
 #include "colours.h"
 #include "sndfrq.h"
 
+#define SCAN_PIC_SMALL	89		/* the scan shows the small planet picture up to this pl_mass, */
+#define SCAN_PIC_MEDIUM	109		/* the medium one up to this, else the large one */
+
 VOID scan_draw_beam_anim(y, x, r, bio_dots, min_dots)
 WORD y, x, r, bio_dots, min_dots;
 {
@@ -64,9 +67,9 @@ WORD mass;
 	WORD unused3;
 	BYTE mant, ex;
 
-	if (mass <= 89)
+	if (mass <= SCAN_PIC_SMALL)
 		k = 0;
-	else if (mass <= 109)
+	else if (mass <= SCAN_PIC_MEDIUM)
 		k = 1;
 	else
 		k = 2;

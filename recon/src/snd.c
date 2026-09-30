@@ -35,6 +35,10 @@
 #include "snd.h"
 #include "sys.h"
 
+#define YM_MIX_TONES	0xf8		/* the YM mixer: the three tones on, no noise */
+#define YM_MIX_NOISE_A	0xf1		/* tone B and C, noise A */
+#define YM_MIX_OFF	0xff		/* all off */
+
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 
@@ -81,7 +85,7 @@ VOID sndreset()
 	set_keyclick(0);
 	snd_on = -1;
 	snd_mute_all();
-	snd_set_register(0xf8, YM_WRITE | YM_MIXER);	/* the three tones on, no noise */
+	snd_set_register(YM_MIX_TONES, YM_WRITE | YM_MIXER);
 	vmode[3] = VOICE_NORMAL;
 	vmode[2] = VOICE_NORMAL;
 	vmode[1] = VOICE_NORMAL;
@@ -92,7 +96,7 @@ VOID sndreset()
 VOID snd_all_off()
 {
 	snd_mute_all();
-	snd_set_register(0xff, YM_WRITE | YM_MIXER);	/* all off */
+	snd_set_register(YM_MIX_OFF, YM_WRITE | YM_MIXER);
 	set_keyclick(-1);
 }
 
@@ -139,11 +143,11 @@ BYTE vol;
 	else
 		vol = ((vol >> 4) & 7) + 6;
 	if (chan == 3) {
-		snd_set_register(0xf1, YM_WRITE | YM_MIXER);	/* tone B and C, noise A */
+		snd_set_register(YM_MIX_NOISE_A, YM_WRITE | YM_MIXER);
 		snd_set_register(freq, YM_WRITE | YM_NOISE);
 		snd_set_register(vol, YM_WRITE | YM_VOL);
 	} else {
-		snd_set_register(0xf8, YM_WRITE | YM_MIXER);	/* the three tones on, no noise */
+		snd_set_register(YM_MIX_TONES, YM_WRITE | YM_MIXER);
 		snd_set_register(freq, (YM_WRITE | YM_TONE) + chan * 2);
 		snd_set_register(freq >> 8, (YM_WRITE | YM_TONE + 1) + chan * 2);
 		snd_set_register(vol, (YM_WRITE | YM_VOL) + chan);

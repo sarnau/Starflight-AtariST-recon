@@ -8,6 +8,8 @@
 #include "sys.h"
 #include "snd.h"
 
+#define KBV_MOUSE	4		/* Kbdvbase(): the index of mousevec */
+
 /*
  * mouplot: drawing the mouse cursor into the screen and lifting it off again.
  *
@@ -309,11 +311,11 @@ VOID mouinst()
 	gmleft = gmright = gmrup = gmlup = gmldbl = gmrdbl = (BYTE) -1;
 	gmclick = 0;
 	kbdvbas = Kbdvbase();
-	oldmvec = kbdvbas[4];
+	oldmvec = kbdvbas[KBV_MOUSE];
 	gmdrawn = 0;
 	gmhide = 0;
 	moudef(NULL);
-	kbdvbas[4] = moustub;
+	kbdvbas[KBV_MOUSE] = moustub;
 	mvsaved = setvbl(-2, mouvbl);
 	gmouok = (BYTE) -1;
 }
@@ -339,7 +341,7 @@ VOID mouinit()
 VOID mouexit()
 {
 	if (gmouok) {
-		kbdvbas[4] = oldmvec;
+		kbdvbas[KBV_MOUSE] = oldmvec;
 		mourest();
 		setvbl(mvsaved);
 		gmouok = 0;

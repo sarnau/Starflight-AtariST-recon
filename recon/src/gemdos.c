@@ -22,6 +22,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#define STACK_RESERVE	2036		/* alloc keeps this many bytes below the stack free */
+
 BYTE *get_BSS_top();
 
 VOID Pterm(retcode)
@@ -137,7 +139,7 @@ WORD size;
 
 	if (allocTop == NULL)
 		allocTop = get_BSS_top();
-	if (allocTop + size > (BYTE *) &p - 2036)
+	if (allocTop + size > (BYTE *) &p - STACK_RESERVE)
 		return (NULL);
 	p = allocTop;
 	allocTop += size;

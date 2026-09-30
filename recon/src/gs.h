@@ -299,7 +299,8 @@ extern struct gamestate gs;		/* D:A1CC */
 #define TR_TYPE		offsetof(struct trans, tr_type)
 /* the kinds of an entry (tr_type) */
 #define TRT_PERSONNEL	1		/* "Personnel": the Personnel office (crew training) */
-#define TRT_PURCHASE	2		/* "Game Purchase": the -200 of a new game */
+#define TRT_PURCHASE	2		/* "Game Purchase": the -GAME_PURCHASE of a new game */
+#define GAME_PURCHASE	200L		/* MU: the ledger's first entry, the game's price */
 #define TRT_SHIPCONF	3		/* "Ship Configuration": buying, selling and repairing ship parts */
 #define TRT_TRADE	4		/* "Trade Depot": buying and selling cargo */
 #define TRT_INTEREST	5		/* "Interest": bank_apply_interest */

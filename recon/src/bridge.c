@@ -24,6 +24,9 @@
 #include "race.h"
 #include "items.h"
 
+#define TV_INV_BYTES	1000		/* the arena buffer of the terrain vehicle's inventory (INV_TV) */
+#define GROUND_INV_BYTES 200		/* and of what lies under it (INV_GROUND) */
+
 /*
  * The items of the Bridge dialog (built in bridge_main), in the order they are added.  Only bridge.c refers to them.
  * The six command buttons show the current command menu (bridge_menu_draw); they are created with the crew stations.
@@ -139,9 +142,9 @@ BYTE cargo_tv_inited()
 
 VOID cargo_tv_init()
 {
-	tv_inv_buf = arena_alloc(1000, "inittvinven1");
-	ground_inv_buf = arena_alloc(200, "initTVinven2");
-	cargo_init_buffers(tv_inv_buf, 1000, ground_inv_buf, 200);
+	tv_inv_buf = arena_alloc(TV_INV_BYTES, "inittvinven1");
+	ground_inv_buf = arena_alloc(GROUND_INV_BYTES, "initTVinven2");
+	cargo_init_buffers(tv_inv_buf, TV_INV_BYTES, ground_inv_buf, GROUND_INV_BYTES);
 	cargo_tv_ready = -1;
 }
 

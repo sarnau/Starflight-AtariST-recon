@@ -15,6 +15,7 @@
 #include "coords.h"
 #include "colours.h"
 #include "tiles.h"
+#include "sndfrq.h"
 
 /*
  * o1_dock_code: the security code of the launch procedure (the copy protection: a code-sheet lookup).
@@ -318,7 +319,7 @@ WORD y, x;
 	for (i = 4; i >= 0; i--) {
 		Tdraw(y, x, TG_LAUNCH, i + LAUNCH_DIGIT);
 		scrflip();
-		sndfrq(0, 0x218, 0x7f);
+		sndfrq(SV_A, 536, SND_FULL);
 		ticwait(4);
 		snd_mute_all();
 		Tdraw(y, x, TG_LAUNCH, i + LAUNCH_DIGIT_S);
@@ -349,7 +350,7 @@ VOID warpfx()
 	f = rand(536) + 1072;
 	end = timrd() + 360;		/* 4.8 s */
 	while (timrd() <= end) {
-		sndfrq(0, (WORD) f, 0x7f);
+		sndfrq(SV_A, (WORD) f, SND_FULL);
 		f = f * 63 >> 6;
 		mainview_fill(col);
 		for (i = 0; i <= LAST_STREAK; i += STREAK_WORDS)
@@ -397,7 +398,7 @@ VOID dockanim()
 	scrflip();
 	scrcopy();
 	scrflip();
-	sndfrq(0, 0xc90, 0x7f);
+	sndfrq(SV_A, 3216, SND_FULL);
 	TPallette(TG_LAUNCH, LAUNCH_PALETTE, 0);
 	mainview_clip();
 	t = timrd();
@@ -491,7 +492,7 @@ VOID launchdoors()
 {
 	tw_clear();
 	tw_printf("Opening Docking Bay Doors\n");
-	sndfrq(0, 0xc90, 0x7f);
+	sndfrq(SV_A, 3216, SND_FULL);
 	doorsopen();
 	snd_mute_all();
 	tw_printf("Commencing Launch Sequence\n");

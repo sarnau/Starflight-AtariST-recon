@@ -20,6 +20,7 @@
 #include "tiles.h"
 #include "creature.h"
 #include "tv.h"
+#include "sndfrq.h"
 
 BYTE marker1 = IC_ITEM;
 BYTE marker2 = IC_ENDURIUM;
@@ -72,7 +73,7 @@ WORD y, x;
 		tv_fuel_consume_weapon(stun ? 1 : 2);
 		planet_view_cell_to_pixel(&y, &x);
 		scrcopy();
-		sndfrq(0, 0xc90, 0x7f);
+		sndfrq(SV_A, 3216, SND_FULL);
 		if (!stun) {
 			drwline(by, bx, y, x, CLR_ORANGE);
 			kbtime(1);

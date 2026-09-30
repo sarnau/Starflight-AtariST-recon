@@ -20,6 +20,7 @@
 #include "items.h"
 #include "bridge.h"
 #include "port.h"
+#include "sndfrq.h"
 
 /*
  * main: the top-level state machine (C:0x029C..0x04A4, 520 bytes; one function, inline strings
@@ -447,10 +448,10 @@ VOID tickbeep()
 	t = timrd();
 	while (timrd() == t)
 		idle_tick();
-	sndfrq(2, 0x47, 0x7f);
+	sndfrq(SV_C, 71, SND_FULL);
 	while (timrd() == t + 1)
 		idle_tick();
-	sndfrq(2, 0, 0);
+	sndfrq(SV_C, 0, SND_OFF);
 	sndclik((BYTE) -1);
 }
 

@@ -1756,6 +1756,12 @@ private copy) size the list and pane arrays and replace the 38 bare 2s of `cargo
 as -1, as the original compiled (`setshow(-1)` ...). sf.h now says so in a comment instead. Checks: `asmcheck.py` 204
 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.py --dry-run` runs.
 
+**The sndfrq calls by name (done).** The twelve `sndfrq` calls of main.c, o0_dock.c, o1_dock.c, o1_scan_beam.c,
+o1_scan_screen.c and o2_tv_beam.c use sndfrq.h's `SV_A` / `SV_C` and `SND_FULL` / `SND_OFF` (were 0 / 2 and 0x7f / 0)
+and write the tone periods in decimal (536, 142, 71, 3216; were 0x218, 0x8e, 0x47, 0xc90), as sysinit.c's `NOTE_E5`;
+the six files include sndfrq.h. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all`
+204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -21,6 +21,7 @@
 #include "colours.h"
 #include "tiles.h"
 #include "items.h"
+#include "sndfrq.h"
 
 BYTE *dockbldg[] = {
 	"Operations", "Crew Assignment.", "Ship Configuration", "Trade Depot", ""
@@ -95,10 +96,10 @@ WORD dock_docking_bay_screen()
 	t = timrd();
 	while ((LONG) w + t >= timrd()) {
 		if ((LONG) ws + t <= timrd()) {
-			sndfrq(0, 0x8e, 0x7f);
+			sndfrq(SV_A, 142, SND_FULL);
 			while ((LONG) ws + t + 1 > timrd())
 				;
-			sndfrq(0, 0, 0);
+			sndfrq(SV_A, 0, SND_OFF);
 			ws += rand(4);
 		}
 	}

@@ -23,6 +23,7 @@
 #include "colours.h"
 #include "race.h"
 #include "tiles.h"
+#include "sndfrq.h"
 
 BYTE *racetile[] = {
 	"VELOXI", "SPEMIN", "THRYNN", "ELOWAN", "MECHAN", "GAZURTOI", "UHLEK", "NOMAD",
@@ -127,7 +128,7 @@ BYTE slot;
 	t = timrd();
 	i = 0;
 	do {
-		sndfrq(0, rand(852) + 284, 0x7f);
+		sndfrq(SV_A, rand(852) + 284, SND_FULL);
 		while (timrd() <= t)
 			;
 		t++;

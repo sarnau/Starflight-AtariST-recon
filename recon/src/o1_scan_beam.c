@@ -17,6 +17,7 @@
 #include "txt.h"
 #include "coords.h"
 #include "colours.h"
+#include "sndfrq.h"
 
 VOID scan_draw_beam_anim(y, x, r, bio_dots, min_dots)
 WORD y, x, r, bio_dots, min_dots;
@@ -37,7 +38,7 @@ WORD y, x, r, bio_dots, min_dots;
 		if (ry * ry + rx * rx > r2)
 			continue;
 		if (((bio_dots + min_dots) & 7) == 0) {
-			sndfrq(0, rand(852) + 284, 0x7f);
+			sndfrq(SV_A, rand(852) + 284, SND_FULL);
 			while (timrd() <= t)
 				;
 			t++;
@@ -51,7 +52,7 @@ WORD y, x, r, bio_dots, min_dots;
 		}
 		fillrec(y + ry, x + rx, y + ry + 1, x + rx + 1, colour);
 	}
-	sndfrq(0, 0, 0);
+	sndfrq(SV_A, 0, SND_OFF);
 }
 
 VOID scan_planet_screen(mass)

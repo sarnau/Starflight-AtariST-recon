@@ -1717,6 +1717,10 @@ stay. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify
 1 / 0 / -1 / -2). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
 mismatches.
 
+**The text resource's magic named (done).** txtres.c `TXT_MAGIC` ("TEXT") like `GLB_MAGIC` / `TLB_MAGIC`; `txt_header`
+adds `sizeof(hdr)` to the group (was 12). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -16,6 +16,7 @@ typedef struct {
 	WORD th_flags;
 	WORD th_count;
 } TEXTHDR;
+#define TXT_MAGIC	0x54455854L	/* th_magic: "TEXT" */
 
 BYTE txt_header(fhandle)
 WORD fhandle;
@@ -24,9 +25,9 @@ WORD fhandle;
 	BYTE offsets[560];
 	WORD n;
 
-	if (Fread(fhandle, &hdr, sizeof(hdr)) != sizeof(hdr) || hdr.th_magic != 0x54455854L)
+	if (Fread(fhandle, &hdr, sizeof(hdr)) != sizeof(hdr) || hdr.th_magic != TXT_MAGIC)
 		return (0);
-	if (!group_add_to_group_memory(&hdr, 12))
+	if (!group_add_to_group_memory(&hdr, sizeof(hdr)))
 		return (0);
 	n = hdr.th_count << 2;
 	if (Fread(fhandle, offsets, n) != n)

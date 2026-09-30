@@ -205,7 +205,7 @@ LONG amount;
 		memmove_src2dest(&gs.trans[1], &gs.trans[0], (NTRANS - 1) * TR_SIZE);
 	else
 		game_state_byte_add(GS_NTRANS, 1);
-	off = (gs.ntrans - 1) << 3;
+	off = (gs.ntrans - 1) * TR_SIZE;
 	GSB(off + (GS_TRANS + TR_TYPE)) = type;
 	game_state_set_word(off + (GS_TRANS + TR_DATE), gs.game_time);
 	game_state_set_long(off + (GS_TRANS + TR_AMOUNT), amount);

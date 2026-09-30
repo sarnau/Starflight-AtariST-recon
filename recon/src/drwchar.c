@@ -43,7 +43,7 @@ BYTE gray;
 			c = 0;
 	} else
 		c -= ' ';
-	fp = &fontdat[(LONG) c << 4];
+	fp = &fontdat[(LONG) c * GLYPH_BYTES];
 	if (ismono) {
 		dp = scrdraw;
 		dp += y * 80 + (x >> 3);

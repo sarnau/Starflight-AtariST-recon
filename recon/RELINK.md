@@ -1546,6 +1546,11 @@ by the new game; `FLEET_ENDLESS` (enc.h, 0x7fff): the total `enc_fleet_size` giv
 `enc_count_losses`; `PARTS_MANY` (creature.h, 0x7fff): `pick_part_count`'s "many" (255 once stored in the UBYTE counts).
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**Record offsets as multiplications (done).** `bank_log_transaction`'s entry offset is `(gs.ntrans - 1) * TR_SIZE`
+(was `<< 3`) and `drwchar`'s glyph `(LONG) c * GLYPH_BYTES` (was `<< 4`): Aztec turns the multiplication by 8 / 16 into
+the same shift. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
+mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

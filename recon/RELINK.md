@@ -2034,6 +2034,11 @@ mouse.c as CODE, but the only differences are data directives (the header as fou
 before each struct, the zero runs as `ds.b`); every instruction is the same, and the relink is IDENTICAL; `verify.py
 --all` 204 modules, 0 mismatches.
 
+Decimal where the convention asks for it: the 21 `PLANET_*` numbers (18..56), `OBJ_TV` 98 and `OBJ_SHIP` 99,
+`WHOLE_NOTE` 26880, and the ids and tile numbers in the comments of o2_pln_pop.c, o2_planet_draw.c, o0_concourse.c and
+o1_enc_draw.c. asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches; ghidra_sync's
+dry run unchanged.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

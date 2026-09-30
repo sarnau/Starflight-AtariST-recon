@@ -2,9 +2,8 @@
  * o1_enc_draw.c - drawing the encounter arena: the ships, the plasma bolts and the laser beams.
  *
  * Original: O01.OVL hunk 3, O1:0x1041E..0x109AC (1422 bytes, seven functions, two jump tables).
- * The ship sprites are tiles of group 2 chosen by the zoom (1, 2, 4): the player's ship shows frame heading + 1 / +
- * 0x1f / + 0x30,
- * an alien frame + 0xa / + 0x28 / + 0x39; a plasma bolt is tile 0x43 / 0x45 / 0x47, erased with 0x42 / 0x44 / 0x46.
+ * The ship sprites are tiles of group 2 chosen by the zoom (1, 2, 4): the player's ship shows frame heading + 1 / + 31 / + 48,
+ * an alien frame + 10 / + 40 / + 57; a plasma bolt is tile 67 / 69 / 71, erased with 66 / 68 / 70.
  *
  *   O1:1041E  shipblink   draw the player's ship (skipped every other call while the cloak mode ship_cloak (D:D36C) blinks it)
  *   O1:104CC  alienspr    draw one alien ship sprite by zoom and frame

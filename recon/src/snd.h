@@ -21,7 +21,7 @@
 #define SL_DOTTED	8		/* dotted: the length * 3 / 2 */
 #define SL_TUPLET	0x30		/* a tuplet: x = (code & SL_TUPLET) >> 3 (2, 4 or 6), the length * x / (x + 1) */
 #define SL_TIE		0x40		/* a length code: the note is tied to the next one */
-#define WHOLE_NOTE	0x6900		/* the length units of a whole note; a length code halves it (notelen) */
+#define WHOLE_NOTE	26880		/* the length units of a whole note; a length code halves it (notelen) */
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* console.c */

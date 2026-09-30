@@ -4,7 +4,7 @@
  * Original: O00.OVL code hunk, O0:0x4462..0x4946 (1252 bytes, one function; the last two bytes of the hunk, 0x4946..0x4948,
  * are linker padding and not part of the module).
  *
- *   O0:4462  starport_concourse   draw the concourse, then loop every 8 ticks: the walker (pose tile 0x1f + direction, +9 in the
+ *   O0:4462  starport_concourse   draw the concourse, then loop every 8 ticks: the walker (pose tile 31 + direction, +9 in the
  *                                 second half of the step cycle) takes one step towards the mouse pointer (or stays
  *                                 when the pointer
  *                                 has not moved yet) if the walk polygon allows it; the moving picture, the fixed foreground and

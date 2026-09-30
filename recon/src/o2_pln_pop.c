@@ -9,7 +9,7 @@
  *   O2:05ABE  endurium_place_near         random walk to a cell inside the box, then an Endurium deposit (beside an ancient ruin)
  *   O2:05B3C  minerals_populate_box      up to rand((richness*3+5)/10) deposits on high cells (anywhere on the Crystal Planet)
  *   O2:05BF4  planet_box_has_ruin_at     is there a type 5 object at the cell
- *   O2:05C44  artifact_random_id          item id 0x10..0x2e, rarely 0x2f..0x32
+ *   O2:05C44  artifact_random_id          item id 16..46 (ART_ORDINARY..ART_WEE_GREEN_BLOBBIE), rarely 47..50
  *   O2:05C7C  artifact_maybe_place        30%: an item lies at the cell
  *   O2:05CCA  ruin_try_place              pick a land cell, maybe an item there, create a ruin of the given kind
  *   O2:05D7C  planet_reset_special_count  forget how many special objects were handed out

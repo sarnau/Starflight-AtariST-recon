@@ -75,6 +75,7 @@ extern BYTE cargo_dlgmode;	/* D:1057 message goes into a dialog panel instead of
 extern WORD *cargo_first[];	/* D:9290 [list] first record of list 0 / 1 */
 extern WORD *cargo_last[];	/* D:9298 [list] end position of list 0 / 1 */
 extern WORD *cargo_pcur[];	/* D:92A0 [pane 0..2] cursor of the pane's current row */
+#define PANE_CREC(pane)	((struct crec *) cargo_pcur[pane])	/* the pane's current record, read as a struct crec */
 extern BYTE cargo_listinv[];	/* D:92AC [list] inventory shown by list 0 / 1 */
 extern BYTE cargo_panelist[];	/* D:92AE [pane 0..2] which list the pane shows; [2], the highlighted row's list, also says
 				   which way a transfer goes: 1 hold -> TV / drop, 0 TV -> hold / take */

@@ -1830,6 +1830,11 @@ its three message buffers; o2_desc_species.c `DESC_MAX` (300) is the longest des
 `DESCTEXT_SIZE` buffer). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204
 modules, 0 mismatches.
 
+**The pane's record cast named (done).** cargo.h `PANE_CREC(pane)` (`(struct crec *) cargo_pcur[pane]`, beside cargo.c's
+`CUR` / `CURS`) replaces the seven casts of cargo_ui.c's record details; `cargo_pcur` stays `WORD *` (the records vary
+in length and are stepped in words). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
+--all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

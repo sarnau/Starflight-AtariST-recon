@@ -942,9 +942,9 @@ VOID cargo_ui_read_item()
 		break;
 	case OBJ_BIODATA:
 	case OBJ_SPECIMEN:
-		pos = ((struct crec *) cargo_pcur[PANE_HILITE])->cc_box;
-		lon = ((struct crec *) cargo_pcur[PANE_HILITE])->cc_lon;
-		lat = ((struct crec *) cargo_pcur[PANE_HILITE])->cc_lat;
+		pos = PANE_CREC(PANE_HILITE)->cc_box;
+		lon = PANE_CREC(PANE_HILITE)->cc_lon;
+		lat = PANE_CREC(PANE_HILITE)->cc_lat;
 		pos = ((lon & CC_LON_BOX) << 2) | ((lat & CC_LAT_BOX) << 3) | (pos & 0xff);
 		lon &= CC_LON_POS;
 		lat &= CC_LAT_POS;
@@ -953,16 +953,16 @@ VOID cargo_ui_read_item()
 		lat += latsgn;
 		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 		txtpos(cargo_top + 4, cargo_left);
-		txtprnt("Star location: %3d,%3d", ((struct crec *) cargo_pcur[PANE_HILITE])->cc_gx, ((struct crec *) cargo_pcur[PANE_HILITE])->cc_gy);
+		txtprnt("Star location: %3d,%3d", PANE_CREC(PANE_HILITE)->cc_gx, PANE_CREC(PANE_HILITE)->cc_gy);
 		txtpos(cargo_top + 8, cargo_left);
-		txtprnt("Planetary orbit: %1d", ((struct crec *) cargo_pcur[PANE_HILITE])->cc_orbit);
+		txtprnt("Planetary orbit: %1d", PANE_CREC(PANE_HILITE)->cc_orbit);
 		txtpos(cargo_top + 12, cargo_left);
 		latlong(&lat, &lon, &latsgn, &lonsgn);
 		txtprnt("Latitude: %d%s  Longitude: %d%s",
 		    lat, lat == 0 ? " " : (latsgn == 0 ? "S" : "N"),
 		    lon, lon == 0 ? " " : (lonsgn == 0 ? "E" : "W"));
 		txtpos(cargo_top + 16, cargo_left);
-		date_decode(((struct crec *) cargo_pcur[PANE_HILITE])->cc_date, &year, &month, &day);
+		date_decode(PANE_CREC(PANE_HILITE)->cc_date, &year, &month, &day);
 		txtprnt("Date: %2d-%2d-%2d", day, month, year);
 		break;
 	}

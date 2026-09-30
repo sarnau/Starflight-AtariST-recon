@@ -1885,6 +1885,12 @@ o1_enc_draw.c, o1_enc_view.c and o1_enc_target.c read `aliens[i].al_*` (`ar_kind
 `ext.w`, the other users compile the same either way). `struct ship` and the macro are gone. Checks: `asmcheck.py` 204
 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; ghidra_sync 42 structs (one less).
 
+**The vessel record view dropped (done).** `struct vrec` read vessels.dat's records bytewise because
+`enc_load_vessel_types` ORs the low byte of the shield points (+05) into `comm_flags.aliens_shielded`. `(BYTE)
+recs[pick]->vs_shield` compiles to the same byte load, so `vbuf` and `recs` are `struct vessel *`, the `vtypes[]` copy
+needs no cast, and `struct vrec` is gone (docs/data-files.md follows). Checks: `asmcheck.py` 204 modules identical; the
+relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; ghidra_sync 41 structs.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

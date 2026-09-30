@@ -206,7 +206,7 @@ first record of the PC data's encounter sheet.
 ## 5. VESSELS.DAT: ship types
 
 The file holds 25 records of 22 bytes. Records of one race are consecutive. `enc_load_vessel_types` ([o1_comm.c](../recon/src/o1_comm.c))
-reads records until `vr_race` matches the race of the encounter, then reads the next two records whatever their race. Among those
+reads records until `vs_race` matches the race of the encounter, then reads the next two records whatever their race. Among those
 three records it keeps the ones of the right race, in slot `vs_type % 3`, and copies them to `vtypes[0..3]` (D:D302). `vtypes[3]` is
 `recs[0]` again.
 
@@ -228,8 +228,7 @@ three records it keeps the ones of the right race, in slot `vs_type % 3`, and co
 | +10 | 3 | `vs_item[3]` | cargo element numbers (`MIN_*`, [items.h](../recon/src/items.h)) |
 | +13 | 3 | `vs_qty[3]` | their amounts, in tenths of a m³ |
 
-`struct vrec` is the same record as the loader reads it: +05, the low byte of `vs_shield`, is ORed into `comm_aliens_shielded`
-as a "has shields" flag.
+The loader ORs +05, the low byte of `vs_shield`, into `comm_flags.aliens_shielded` as a "has shields" flag.
 
 | # | Race | Type | Mass | HP | Shield | Str | Spd | Dly | M/L vuln | Laser | Missile | End. | Items (qty) |
 |---:|---|---|---:|---:|---:|---:|---:|---:|:-:|---:|---:|---:|---|

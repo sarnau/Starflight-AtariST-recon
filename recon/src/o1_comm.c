@@ -220,7 +220,7 @@ BYTE comm_talk_pad = 0;
 BYTE comm_ended = 0;
 
 /* D:5280 4 bytes - the vessel records read from vessels.dat (arena block 'iapwr') */
-struct vrec *vbuf = 0;
+struct vessel *vbuf = 0;
 
 /* D:5284 4 bytes - never referenced */
 BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
@@ -703,12 +703,12 @@ WORD fh;
 
 	i = 0;
 	do {
-		if (Fread(fh, vbuf, sizeof(struct vrec)) != sizeof(struct vrec))
+		if (Fread(fh, vbuf, sizeof(struct vessel)) != sizeof(struct vessel))
 			return 0;
-	} while (enc_get_race() != vbuf->vr_race);
+	} while (enc_get_race() != vbuf->vs_race);
 	i++;
 	while (i <= RACE_VESSELS - 1) {
-		Fread(fh, vbuf + i, sizeof(struct vrec));
+		Fread(fh, vbuf + i, sizeof(struct vessel));
 		i++;
 	}
 	return -1;
@@ -717,18 +717,18 @@ WORD fh;
 VOID enc_load_vessel_types()
 {
 	WORD total;
-	struct vrec *recs[RACE_VESSELS];
+	struct vessel *recs[RACE_VESSELS];
 	WORD vsum, j;
 	BYTE pick, i, count, flags[NVTYPES];
 
 	count = 0;
-	vbuf = arena_alloc(RACE_VESSELS * sizeof(struct vrec), "iapwr");
+	vbuf = arena_alloc(RACE_VESSELS * sizeof(struct vessel), "iapwr");
 	fileproc('B', "vessels.dat", FA_READ, enc_read_vessel_records_cb);
 	for (i = 0; i < RACE_VESSELS; i++)
 		recs[i] = 0;
 	for (i = 0; i <= RACE_VESSELS - 1; i++)
-		if (enc_get_race() == vbuf[i].vr_race)
-			recs[vbuf[i].vr_type % RACE_VESSELS] = &vbuf[i];
+		if (enc_get_race() == vbuf[i].vs_race)
+			recs[vbuf[i].vs_type % RACE_VESSELS] = &vbuf[i];
 	enc_get_flags(&flags[VT_SCOUT], &flags[VT_WARSHIP], &flags[VT_TRANSPORT], &flags[VT_OTHER]);
 	for (i = 0; i <= VT_OTHER; i++)
 		if (flags[i])
@@ -737,7 +737,7 @@ VOID enc_load_vessel_types()
 		Error("no ship types");
 	for (i = 0; i <= VT_OTHER; i++)
 		if (recs[i % RACE_VESSELS])
-			vtypes[i] = *(struct vessel *) recs[i % RACE_VESSELS];
+			vtypes[i] = *recs[i % RACE_VESSELS];
 	for (j = 0, total = 0; j < nalien; j++) {
 		pick = -1;
 		do {
@@ -745,10 +745,10 @@ VOID enc_load_vessel_types()
 		} while (!flags[pick]);
 		pick = pick % RACE_VESSELS;
 		enc_create_ship(j + 1, recs[pick], 0);
-		comm_flags.aliens_shielded |= recs[pick]->vr_shield_lo;
-		vsum = recs[pick]->vr_laser + recs[pick]->vr_missile_class;
+		comm_flags.aliens_shielded |= (BYTE) recs[pick]->vs_shield;
+		vsum = recs[pick]->vs_laser + recs[pick]->vs_missile_class;
 		comm_flags.aliens_armed |= vsum;
-		total += recs[pick]->vr_str;
+		total += recs[pick]->vs_str;
 	}
 	alien_str = total;
 }

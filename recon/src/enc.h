@@ -2,9 +2,7 @@
  * enc.h - the encounter of overlay O1: ship slots, vessel types, encounter records and shots, and the combat globals.
  * Layouts are recovered from the offsets the code uses.
  *
- * One struct each for the ship slot (struct alien) and the vessel type (struct vtype).  One further view stays, because the
- * code reads the same bytes through it in a way one struct cannot express: struct vrec (a record of vessels.dat as read,
- * whose +5 is read as a byte although +4 is a WORD).
+ * One struct each for the ship slot (struct alien) and the vessel type (struct vessel, also the record of vessels.dat).
  */
 #ifndef ENC_H
 #define ENC_H
@@ -36,7 +34,8 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
 	WORD vs_mass;		/* +00 mass in metric tons (the scan's MASS; relative size = shipmass() / it) */
 	WORD vs_hp;		/* +02 maximum hit points (the PC data sheets: "Armor Points") */
-	WORD vs_shield;		/* +04 maximum shield points; grows by 5 per AI step while an alien of the type is below
+	WORD vs_shield;		/* +04 maximum shield points (its low byte, +05, is enc_load_vessel_types' "has shields" flag:
+				   no record's shield is a multiple of 256); grows by 5 per AI step while an alien of the type is below
 				   it (the aliens adapt:
 				   reinforcements built from vtypes[] arrive stronger; vtypes[] is reloaded from vessels.dat per encounter) */
 	BYTE vs_race;		/* +06 race (-> al_race) */
@@ -52,19 +51,6 @@ struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.
 	BYTE vs_endurium;		/* +0F Endurium it carries, in tenths of a cubic metre (-> al_qty[0]) */
 	BYTE vs_item[3];	/* +10 cargo element ids (-> al_item) */
 	BYTE vs_qty[3];		/* +13 amounts of the items it carries, tenths of a cubic metre (-> al_qty[1..3]) */
-};
-
-struct vrec {			/* 22 bytes: a record of vessels.dat as read into the buffer (the same bytes as struct vessel, but
-				   read bytewise: +5 is read as a flag byte although struct vessel's +4 is a WORD) */
-	WORD vr_mass, vr_hp;
-	BYTE vr_shield_hi, vr_shield_lo, vr_race, vr_type;	/* +5 the low byte of the shield points, read as a "has
-								   shields" flag (no record's
-							   shield is a multiple of 256), +6 race (vs_race), +7 type (vs_type) */
-	UBYTE vr_str;		/* +08 strength (vs_str) */
-	BYTE vr_speed, vr_delay, vr_missile_vuln, vr_laser_vuln, vr_laser, vr_missile_class;	/* +0D laser class (vs_laser), +0E missile class (vs_missile_class) */
-	BYTE vr_endurium;	/* +0F (vs_endurium) */
-	BYTE vr_item[3];	/* +10 (vs_item) */
-	BYTE vr_qty[3];		/* +13 (vs_qty) */
 };
 
 struct encinst {		/* 4 bytes: an encounter instance (ENCNTRS.DAT), array at *encinst (D:BE98) */

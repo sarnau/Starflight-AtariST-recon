@@ -2050,6 +2050,11 @@ The documentation follows the headers' decimal planet numbers: data-files.md's n
 planet-survey.md's template columns (planet_survey.py now prints them in decimal) and planets-and-surface.md.
 Documentation and tool only.
 
+The seven `extern` declarations of data defined later in the same file were tried the other way: each definition moved
+up in place of its declaration. asmcheck shows every file as CODE, as the data then moves within the file (and
+o2_terrain.c no longer compiles cleanly), so all seven stay; recon/README.md lists them under the data placement the
+linker dictates. No source changed.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

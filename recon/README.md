@@ -137,10 +137,14 @@ tried the idiomatic way (`tools/asmcheck.py`, the relink) and the alternative co
 * **Spellings the code depends on**: `(WORD) sizeof(...)` in compares (plain `sizeof` is unsigned), `dist -= -95`
   (`sub #-n`), `menu_options(-1) < 0`, hand-written sign extensions of a saved byte, the accessor calls
   `game_state_ptr(GS_...)` with their casts, doprnt's four `goto`s (the arithmetic escapes are a loop, as in Omega).
-* **Data placement the linker dictates**: the uninitialised variables are in `globals.c` in memory order (the linker places
-  one where its name is first mentioned, so the original must have defined them first too); `_pad` / `_spare` variables
-  hold the bytes the program never names; four initialised items stay in a file that does not use them because other
-  modules' data lies between them and their users (`lastclr` and `sndtab` in console.c, mouse.c's masks, plncache.c's tables).
+* **Data placement the linker dictates**: the uninitialised variables are in `globals.c` in memory order (the linker
+  places one where its name is first mentioned, so the original must have defined them first too); `_pad` / `_spare`
+  variables hold the bytes the program never names; four initialised items stay in a file that does not use them because
+  other modules' data lies between them and their users (`lastclr` and `sndtab` in console.c, mouse.c's masks,
+  plncache.c's tables). Seven variables are declared `extern` above their users and defined later in the same file
+  (main.c's `bridgedirty` and `abortflag`, o1_comm.c's `mood_line_limits`, o1_combat.c's `dir_frame_tab`, o1_land.c's
+  `sintab`, o2_terrain.c's `autopickup`, comm_police.c's `police_msg_code`): defined where they are used, each would
+  move within the file's data.
 * **Locals that only size the stack frame**: a few functions declare variables they never use (`unused` in main.c,
   o1_ship.c, o1_hyper_view.c, startup.c, o1_scan_beam.c, o2_ai_move.c and snddo.c, vidinit.c's `pad[64]`). The original's
   `link` instruction reserves their space, so they stay, each with a comment.

@@ -1630,6 +1630,15 @@ macro `crew_races_low`, `*((BYTE *) &crew_races + 1)`. It is `union racemask` (c
 `asmcheck.py` 203 identical, o1_comm.c only a `ds.b 0` (zero bytes) after the initialised union's label; the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The last literal counts named (done).** `sndstep` loops `NVOICES`; enc.h `NVTYPES` (4, `vtypes[]`) and `RACE_VESSELS`
+(3, a race's records in VESSELS.DAT) bound the vessel loading of `enc_read_vessel_records_cb` / `enc_load_vessel_types`
+(the `<= 2` / `<= 3` stay as `<= RACE_VESSELS - 1` / `<= VT_OTHER`); comm.h `COMM_MEM_BYTES` (12000) for `commmem`;
+gfx.h `MC_ROWS` (16) for the mask rows `moudef` inverts; o2_tv_iconkey.c `NICONS` (27) and `ICONS_PAGE1` (15); the
+Ship's crew panel bounds a long name by `(WORD) sizeof(buf) - 1` (was 9; unsigned `sizeof` alone gives `bhi` and
+another loop). The attack delay of `comm_update_mood` stays `cur_alien <= 15`, commented: only the first 15 slots, although
+`nalien` may reach `NSHIPSLOTS - 1`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
+--all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

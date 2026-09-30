@@ -15,6 +15,9 @@
 #include "coords.h"
 #include "colours.h"
 
+#define NICONS		27		/* iconname[]: the map icons, tiles 0 .. NICONS - 1 of TG_MAP */
+#define ICONS_PAGE1	15		/* the icons on the first page of the key */
+
 
 char *iconname[] = {
 	"Large Producer", "Large Producer", "Medium Size Producer", "Medium Size Producer", "Small Producer",
@@ -33,7 +36,7 @@ VOID tv_show_icon_key_screen()
 
 	screen_title("ICON KEY");
 	y = AT(14);
-	for (i = 0; i < 15; i++) {
+	for (i = 0; i < ICONS_PAGE1; i++) {
 		Tdraw(y + 4, AT_MID(-60), TG_MAP, i);
 		prntat(y, AT_MID(-48), TX_INVERSE, iconname[i]);
 		y += 5;
@@ -43,7 +46,7 @@ VOID tv_show_icon_key_screen()
 	kbwait();
 	screen_title("ICON KEY");
 	y = AT(14);
-	for (i = 15; i <= 26; i++) {
+	for (i = ICONS_PAGE1; i <= NICONS - 1; i++) {
 		Tdraw(y + 4, AT_MID(-44), TG_MAP, i);
 		prntat(y, AT_MID(-32), TX_INVERSE, iconname[i]);
 		y += 5;

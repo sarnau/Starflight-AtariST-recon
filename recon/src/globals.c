@@ -412,7 +412,7 @@ BYTE *SysBase;		/* D:D06E Exec's library base */
 BYTE *DOSBase;		/* D:D072 dos.library's base */
 BYTE DOSBase_spare[52];		/* D:D076 never referenced */
 struct alien aliens[NSHIPSLOTS];		/* D:D0AA */
-struct vessel vtypes[4];		/* D:D302 */
+struct vessel vtypes[NVTYPES];		/* D:D302 */
 WORD nalien;		/* D:D35A */
 struct star *hy_stars;		/* D:D35C */
 struct nebula *hy_neb;		/* D:D360 */

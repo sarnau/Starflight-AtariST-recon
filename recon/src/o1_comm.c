@@ -138,7 +138,7 @@ VOID comm_update_mood()
 	}
 	comm_alien_line_limit = range ? rand(range[1] - range[0]) + range[0] : 0;
 	if (mood == MOOD_ATTACK)
-		for (cur_alien = 1; cur_alien <= 15; cur_alien++)
+		for (cur_alien = 1; cur_alien <= 15; cur_alien++)	/* the first 15 slots only, although nalien may reach NSHIPSLOTS - 1 */
 			enc_delay_next_action();
 }
 
@@ -687,7 +687,7 @@ VOID comm_calc_translate_skill()
  *
  *   7E4A  enc_read_vessel_records_cb  disk callback: read 22-byte records until the race matches, then the next two
  *   7EB4  enc_load_vessel_types       vessels.dat -> up to 4 ship types (vtypes[]) for the encounter race, creates the ships
- *                                     of the alien slots, sets D:D3FE / D:D3FD flags and the alien strength D:D382
+ *                                     of the alien slots, sets comm_flags.aliens_shielded / aliens_armed and the alien strength D:D382
  */
 
 WORD enc_read_vessel_records_cb(fh)
@@ -701,7 +701,7 @@ WORD fh;
 			return 0;
 	} while (enc_get_race() != vbuf->vr_race);
 	i++;
-	while (i <= 2) {
+	while (i <= RACE_VESSELS - 1) {
 		Fread(fh, vbuf + i, sizeof(struct vrec));
 		i++;
 	}
@@ -711,33 +711,33 @@ WORD fh;
 VOID enc_load_vessel_types()
 {
 	WORD total;
-	struct vrec *recs[3];
+	struct vrec *recs[RACE_VESSELS];
 	WORD vsum, j;
-	BYTE pick, i, count, flags[4];
+	BYTE pick, i, count, flags[NVTYPES];
 
 	count = 0;
-	vbuf = arena_alloc(3 * sizeof(struct vrec), "iapwr");	/* the race's three vessel types */
+	vbuf = arena_alloc(RACE_VESSELS * sizeof(struct vrec), "iapwr");
 	fileproc('B', "vessels.dat", FA_READ, enc_read_vessel_records_cb);
-	for (i = 0; i < 3; i++)
+	for (i = 0; i < RACE_VESSELS; i++)
 		recs[i] = 0;
-	for (i = 0; i <= 2; i++)
+	for (i = 0; i <= RACE_VESSELS - 1; i++)
 		if (enc_get_race() == vbuf[i].vr_race)
-			recs[vbuf[i].vr_type % 3] = &vbuf[i];
+			recs[vbuf[i].vr_type % RACE_VESSELS] = &vbuf[i];
 	enc_get_flags(&flags[VT_SCOUT], &flags[VT_WARSHIP], &flags[VT_TRANSPORT], &flags[VT_OTHER]);
-	for (i = 0; i <= 3; i++)
+	for (i = 0; i <= VT_OTHER; i++)
 		if (flags[i])
 			count++;
 	if (!count)
 		Error("no ship types");
-	for (i = 0; i <= 3; i++)
-		if (recs[i % 3])
-			vtypes[i] = *(struct vessel *) recs[i % 3];
+	for (i = 0; i <= VT_OTHER; i++)
+		if (recs[i % RACE_VESSELS])
+			vtypes[i] = *(struct vessel *) recs[i % RACE_VESSELS];
 	for (j = 0, total = 0; j < nalien; j++) {
 		pick = -1;
 		do {
-			pick = rand(4);
+			pick = rand(NVTYPES);
 		} while (!flags[pick]);
-		pick = pick % 3;
+		pick = pick % RACE_VESSELS;
 		enc_create_ship(j + 1, recs[pick], 0);
 		comm_flags.aliens_shielded |= recs[pick]->vr_shield_lo;
 		vsum = recs[pick]->vr_laser + recs[pick]->vr_missile_class;
@@ -758,7 +758,7 @@ VOID enc_load_vessel_types()
  *   812E  comm_calc_player_strength     D:9FAA = the player's strength: sum of the weapon/shield component levels, doubled in a normal encounter when the captain's five skills sum to >= 1000
  *   81CE  comm_set_mem_active     set D:544F
  *   81DC  comm_get_mem_active     read D:544F
- *   81EA  comm_mem_init       allocate 0x2ee0 bytes 'commmem' for the phrase data
+ *   81EA  comm_mem_init       allocate COMM_MEM_BYTES 'commmem' for the phrase data
  *   8210  enc_race_comm_id    encounter race -> comm originator id (table D:5458)
  *   822A  comm_reset_state    clear the comm state, redraw
  *   8262  comm_reset_session     same, and ended = 0
@@ -797,7 +797,7 @@ WORD comm_get_mem_active()
 
 VOID comm_mem_init()
 {
-	commmem = arena_alloc(12000, "commmem");
+	commmem = arena_alloc(COMM_MEM_BYTES, "commmem");
 	commmem2 = commmem;
 	comm_set_mem_active(-1);
 }

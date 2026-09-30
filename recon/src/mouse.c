@@ -546,7 +546,7 @@ struct mcursor *mp;
 		memmove_src2dest(mp, &mouse, sizeof(mouse));
 		i = 0;
 		dp = mouse.mc_mask;
-		for (; i < 16; i++)
+		for (; i < MC_ROWS; i++)	/* the first mask row words */
 			*dp++ ^= -1;
 		dp = (WORD *) &gmouse;
 		sp = (WORD *) &mouse;

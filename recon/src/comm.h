@@ -225,6 +225,7 @@ extern BYTE comm_ship_name[];
 extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group GRP_ALIEN_TEXT */
 extern WORD comm_time;
 extern WORD comm_translate_skill;
+#define COMM_MEM_BYTES	12000		/* commmem: the phrase data of both sides (comm_mem_init) */
 extern BYTE *commmem;
 extern BYTE *commmem2;
 extern UBYTE orbit_tries;		/* D:9324 */

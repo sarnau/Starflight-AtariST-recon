@@ -43,6 +43,8 @@ struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[]
 #define VT_SCOUT	1
 #define VT_WARSHIP	2
 #define VT_OTHER	3		/* a special vessel */
+#define NVTYPES		4
+#define RACE_VESSELS	3		/* a race's records in VESSELS.DAT (the special vessel reuses one: type % RACE_VESSELS) */
 
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
 	WORD vs_mass;		/* +00 mass in metric tons (the scan's MASS; relative size = shipmass() / it) */

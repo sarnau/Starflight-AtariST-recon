@@ -132,6 +132,7 @@ extern VOID vidinit();
 extern VOID drwfill();
 
 /* a mouse cursor form (516 bytes): moudef copies one into gmouse; mouplot draws it (mouse.c) */
+#define MC_ROWS		16		/* a cursor is 16 by 16 pixels */
 struct mcursor {
 	BYTE mc_hoty;		/* +0x000 the hotspot, subtracted from the pointer position */
 	BYTE mc_hotx;		/* +0x001 */

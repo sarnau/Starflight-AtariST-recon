@@ -465,12 +465,12 @@ VOID ship_heal_screen()
 			else
 				col = -2;
 			name = game_state_ptr(POST_CREW(i) + CREW_NAME);
-			if (strlen(name) <= 9)
+			if (strlen(name) <= (WORD) sizeof(buf) - 1)
 				prntat(i * 4 + AT(12), AT_MID(40) - strlen(name) * 4, col, "%s:", name);
 			else {
-				for (k = 0; k < 9; k++)
+				for (k = 0; k < (WORD) sizeof(buf) - 1; k++)
 					buf[k] = name[k];
-				buf[9] = 0;
+				buf[(WORD) sizeof(buf) - 1] = 0;
 				prntat(i * 4 + AT(12), AT_MID(4), col, "%s:", buf);
 			}
 			eff = GSB(POST_CREW(i) + CREW_VITALITY);

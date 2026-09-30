@@ -244,7 +244,7 @@ LONG now;
 		return;
 	}
 	done = 0;
-	for (v = 0, s = sndslot; v < 5; v++, s++) {
+	for (v = 0, s = sndslot; v < NVOICES; v++, s++) {
 		if (s->when && s->when <= now) {
 			if (s->state == VS_GAP) {
 				if (clickon)

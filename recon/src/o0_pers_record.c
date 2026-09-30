@@ -70,7 +70,7 @@ BYTE trainbtn;
 	race = GSB(off + CREW_RACE);
 	if (race >= NCRACE)
 		race = -1;
-	prntat(y0 + 6, AT_MID(-68), INK(CLR_DKBLUE, CLR_GREY), "%s%( %)", game_state_ptr(off + CREW_NAME), 14 - strlen(game_state_ptr(off + CREW_NAME)));
+	prntat(y0 + 6, AT_MID(-68), INK(CLR_DKBLUE, CLR_GREY), "%s%( %)", game_state_ptr(off + CREW_NAME), CREW_NAME_LEN - strlen(game_state_ptr(off + CREW_NAME)));
 	prntat(y0 + 14, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_SCIENCE));
 	prntat(y0 + 18, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_NAVIGATION));
 	prntat(y0 + 22, AT_MID(-4), INK(CLR_DKBLUE, CLR_GREY), "%3d", GSB(off + CREW_ENGINEERING));

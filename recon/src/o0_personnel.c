@@ -25,7 +25,7 @@ WORD personnel_screen()
 {
 	LONG credits0;
 	WORD choice, off;
-	BYTE name[15];
+	BYTE name[CREW_NAME_LEN + 1];
 
 	credits0 = game_state_get_long(GS_CREDITS);
 	screen_title("Personnel");
@@ -70,8 +70,8 @@ WORD personnel_screen()
 			msgcolr(TX_INVERSE);
 			name[1] = 0;
 			name[0] = 0;
-			if (inpline("Crew member's Name:", name, 14)) {
-				game_state_set_string(off + GS_CREW, 15, name);
+			if (inpline("Crew member's Name:", name, CREW_NAME_LEN)) {
+				game_state_set_string(off + GS_CREW, CREW_NAME_LEN + 1, name);
 				pers_clear_buttons();
 				pers_init_new_crew(PSR_HUMAN);
 				dlgnew();

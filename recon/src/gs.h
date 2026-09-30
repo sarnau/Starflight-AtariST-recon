@@ -89,8 +89,9 @@
 #define NPOSTS		6
 
 /* a crew record of the roster gs.crew (0x16 bytes) */
+#define CREW_NAME_LEN	14		/* the characters of a crew member's name */
 struct crew {
-	BYTE cr_name[15];	/* +0x00 the name; an empty name ends the roster */
+	BYTE cr_name[CREW_NAME_LEN + 1];	/* +0x00 the name; an empty name ends the roster */
 	UBYTE cr_science;	/* +0x0F the five skills */
 	UBYTE cr_navigation;	/* +0x10 */
 	UBYTE cr_engineering;	/* +0x11 */

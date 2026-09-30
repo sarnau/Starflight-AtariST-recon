@@ -1805,6 +1805,11 @@ left and right of the ship) in the view's cell range and origin (o1_hyper_view.c
 the ship enters a system from the south, and half of it the middle row (were `33 * SYSMAP_UNIT` and `/ 2`). Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The crew name length named (done).** gs.h `CREW_NAME_LEN` (14) sizes `cr_name[CREW_NAME_LEN + 1]` and the Personnel
+name buffer, bounds its input (`inpline`) and store (was 14 / 15), and pads the names of the Crew Assignment and the
+personnel record (was `14 - strlen`). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
+--all` 204 modules, 0 mismatches; `ghidra_sync.structs` keeps `struct crew` at 22 bytes.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

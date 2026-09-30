@@ -46,7 +46,7 @@ VOID crew_show_assignments()
 		rec = POST_CREW_AT(i + i);
 		if (rec >= 0) {
 			name = game_state_ptr(rec + GS_CREW);
-			prntat(i * 6 + AT_MID(-36), AT_MID(16), TX_INVERSE, "%s%( %)", name, 14 - strlen(name));
+			prntat(i * 6 + AT_MID(-36), AT_MID(16), TX_INVERSE, "%s%( %)", name, CREW_NAME_LEN - strlen(name));
 		}
 	}
 }

@@ -125,4 +125,16 @@ extern BYTE dlgdrwn;			/* D:9A09 */
 extern LONG btntime;			/* D:9A0A auto-repeat deadline of a held button */
 extern WORD (*dlgtype[])();
 
+/* the direction pad of the Bridge and the terrain vehicle (bridge.c, o2_tv_handler.c): the position and size of each of
+   its nine DI_AREA items, for the argument lists of dlgadd (AT, coords.h) */
+#define PAD_NW		AT(6), AT(4), 22, 28
+#define PAD_N		AT(6), AT(32), 22, 18
+#define PAD_NE		AT(6), AT(50), 22, 26
+#define PAD_W		AT(28), AT(4), 14, 28
+#define PAD_CENTRE	AT(28), AT(32), 14, 18
+#define PAD_E		AT(28), AT(50), 14, 26
+#define PAD_SW		AT(42), AT(4), 24, 28
+#define PAD_S		AT(42), AT(32), 24, 18
+#define PAD_SE		AT(42), AT(50), 24, 26
+
 #endif

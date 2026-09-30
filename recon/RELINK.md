@@ -1835,6 +1835,11 @@ modules, 0 mismatches.
 in length and are stepped in words). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
 --all` 204 modules, 0 mismatches.
 
+**The direction pad's layout shared (done).** dlgitem.h `PAD_NW` .. `PAD_SE`, `PAD_CENTRE`: the position and size of the
+nine areas of the direction pad, which bridge.c and o2_tv_handler.c both build (with their own callbacks and their own
+grouping of the `dlgadd` calls, kept). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py
+--all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -13,6 +13,8 @@
 #include "sys.h"
 #include "txt.h"
 
+#define DESC_MAX	300		/* the longest description; a longer one is an Error (desctext holds DESCTEXT_SIZE) */
+
 
 BYTE *creature_describe_species(o, w)
 struct boxobj *o;
@@ -62,7 +64,7 @@ WORD w;
 		desc_append_part(desctext, s->sp_cover);
 	}
 	desc_append_part(desctext, ".");
-	if (strlen(desctext) > 300)
+	if (strlen(desctext) > DESC_MAX)
 		Error("Desc string %d long", strlen(desctext));
 	hasparts = (s->sp_limb && *s->sp_limb) || (s->sp_flight && *s->sp_flight) || (s->sp_head && *s->sp_head) || (s->sp_weapon && *s->sp_weapon);
 	if (hasparts)
@@ -167,7 +169,7 @@ WORD w;
 	}
 	if (hasparts)
 		strcat(desctext, ".");
-	if (strlen(desctext) > 300)
+	if (strlen(desctext) > DESC_MAX)
 		Error("Desc string %d long", strlen(desctext));
 	strcat(desctext, "  It appears to be");
 	if (o->ao_hp <= 0)
@@ -203,7 +205,7 @@ WORD w;
 		}
 	}
 	strcat(desctext, ".\n");
-	if (strlen(desctext) > 300)
+	if (strlen(desctext) > DESC_MAX)
 		Error("Desc string %d long", strlen(desctext));
 	return desctext;
 }

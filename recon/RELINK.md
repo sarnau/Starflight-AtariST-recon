@@ -1824,6 +1824,12 @@ topography net, so `land_grid` / `land_mesh` step `ys` / `xs` by it and read the
 code) replace the bare numbers of `seccheck`, `codehash` and `readcode`. Checks: `asmcheck.py` 204 modules identical;
 the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The last buffer sizes named (done).** `grpwcb` writes a group in chunks of `sizeof(buf)` (`(WORD) sizeof(buf)` in the
+compare: the unsigned `sizeof` alone makes it an unsigned compare, one byte off); o0_opsmsg.c `OPS_MSG_BYTES` (300) sizes
+its three message buffers; o2_desc_species.c `DESC_MAX` (300) is the longest description before the `Error` (inside the
+`DESCTEXT_SIZE` buffer). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204
+modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

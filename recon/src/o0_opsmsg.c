@@ -25,6 +25,8 @@
 #include "tiles.h"
 #include "port.h"
 
+#define OPS_MSG_BYTES	300		/* the buffer of one Operations message (btx_text) */
+
 /* the items of the Messages dialog */
 #define OMI_OPTIONS	0	/* the image button (leave) */
 #define OMI_PREV	1	/* Prev. button (first of the four buttons) */
@@ -47,7 +49,7 @@ BYTE flag;
 WORD ops_find_prev_header(n)
 WORD n;
 {
-	BYTE buf[300];
+	BYTE buf[OPS_MSG_BYTES];
 
 	while (n > 0) {
 		n--;
@@ -62,7 +64,7 @@ WORD ops_print_message(n)
 WORD n;
 {
 	WORD nonew;
-	BYTE buf[300];
+	BYTE buf[OPS_MSG_BYTES];
 	BYTE key;
 	BYTE more;
 
@@ -125,7 +127,7 @@ VOID ops_repeat_cb()
 VOID ops_update_buttons()
 {
 	WORD idx, flag, y, m, d, cy, cm, cd;
-	BYTE buf[300];
+	BYTE buf[OPS_MSG_BYTES];
 
 	idx = gs.msgnext;
 	flag = ((ops_curmsg < 0 && idx > 0) || ops_find_prev_header(idx) > 0) ? 0 : 1;

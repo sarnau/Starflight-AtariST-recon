@@ -27,8 +27,8 @@ WORD fh;
 	p = grpaddr[wrslot];
 	size = (LONG) grpaddr[wrslot + 1] - (LONG) grpaddr[wrslot];
 	for (left = size; left > 0; left -= n) {
-		if (left >= 512)
-			n = 512;
+		if (left >= (WORD) sizeof(buf))
+			n = sizeof(buf);
 		else
 			n = left;
 		memmove_src2dest(p, buf, n);

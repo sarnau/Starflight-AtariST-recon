@@ -18,6 +18,8 @@
 #include "sys.h"
 #include "snd.h"
 
+#define MFP_TADR	0xfffa1fL	/* the MFP's timer A data register */
+
 VOID snd_playback()
 {
 	register WORD vol_a;
@@ -32,7 +34,7 @@ VOID snd_playback()
 	vol_b = YM_VOL + 1 << 8;
 	vol_c = YM_VOL + 2 << 8;
 	n = snd_size - 1;
-	port = (BYTE *) 0xfffa1fL;
+	port = (BYTE *) MFP_TADR;
 	p = snd_data;
 	tab = sndtab;
 }

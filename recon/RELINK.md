@@ -1766,6 +1766,10 @@ the six files include sndfrq.h. Checks: `asmcheck.py` 204 modules identical; the
 form stays, now commented: `+=` compiles to `add` where the original has `sub #-n` (tried with `asmcheck.py`).
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The MFP register named (done).** snddo.c `MFP_TADR` (0xfffa1f, the MFP's timer A data register), which the dead
+`snd_playback` stub loads into its port register. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

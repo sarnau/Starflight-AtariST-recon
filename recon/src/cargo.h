@@ -69,6 +69,9 @@ extern BYTE cargo_dlgmode;	/* D:1057 message goes into a dialog panel instead of
 #define CGI_ACTION	5		/* the mode's action: Drop / Take (transfer), Buy, Sell or Scan (trade depot) */
 #define CGI_SCAN	6		/* transfer screen only: Scan / Read (cargo_ui_read_item) */
 /* the two list panes of the cargo / trade screen; index 2 is the highlighted row's private copy (pane 2) */
+#define NLISTS		2		/* the two lists of the screen */
+#define NPANES		3		/* the panes: one per list, and */
+#define PANE_HILITE	2		/* the highlighted row's private copy */
 extern WORD *cargo_first[];	/* D:9290 [list] first record of list 0 / 1 */
 extern WORD *cargo_last[];	/* D:9298 [list] end position of list 0 / 1 */
 extern WORD *cargo_pcur[];	/* D:92A0 [pane 0..2] cursor of the pane's current row */

@@ -79,9 +79,9 @@ VOID trade_buy()
 	WORD vol;
 	LONG price, funds;
 
-	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
+	if (cargo_rowkind[PANE_HILITE] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
-	cargo_ui_select_pane(2);
+	cargo_ui_select_pane(PANE_HILITE);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	price = (UWORD) cargo_cur_value();
@@ -123,9 +123,9 @@ VOID trade_sell()
 	WORD vol;
 	LONG price;
 
-	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
+	if (cargo_rowkind[PANE_HILITE] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
-	cargo_ui_select_pane(2);
+	cargo_ui_select_pane(PANE_HILITE);
 	type = cargo_cur_type();
 	item = cargo_cur_item();
 	if (type == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
@@ -160,9 +160,9 @@ VOID trade_sell()
 
 VOID trade_scan_artifact()
 {
-	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
+	if (cargo_rowkind[PANE_HILITE] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
-	cargo_ui_select_pane(2);
+	cargo_ui_select_pane(PANE_HILITE);
 	if (game_state_bit_test(GS_ANALYSED, cargo_cur_item())) {
 		cargo_ui_read_item();
 		return;

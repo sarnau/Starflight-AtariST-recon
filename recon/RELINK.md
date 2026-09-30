@@ -1743,6 +1743,11 @@ mismatches.
 `speaker_name[]` that `comm_print_speaker_header` takes: the dialogue scripts and `cm_speak` pass them (were 1 / 0).
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The cargo screen's panes named (done).** cargo.h `NLISTS` (2), `NPANES` (3) and `PANE_HILITE` (2, the highlighted row's
+private copy) size the list and pane arrays and replace the 38 bare 2s of `cargo_pcur[2]`, `cargo_rowkind[2]`,
+`cargo_panelist[2]` and `cargo_ui_select_pane(2)`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
+`verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

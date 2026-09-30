@@ -323,18 +323,18 @@ VOID cargo_ui_unhilite()
 		return;
 	if (cargo_hilrow > cargo_lastrow)
 		return;
-	cargo_set_cursor(cargo_pcur[2]);
+	cargo_set_cursor(cargo_pcur[PANE_HILITE]);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
 	cargo_ui_draw_row(1, RP_HERE, 2);
-	cargo_pcur[2] = cargo_pcur[0];
+	cargo_pcur[PANE_HILITE] = cargo_pcur[0];
 	cargo_set_cursor(cargo_pcur[0]);
-	cargo_panelist[2] = cargo_panelist[0];
+	cargo_panelist[PANE_HILITE] = cargo_panelist[0];
 	cargo_hilrow = 0;
 }
 
 VOID cargo_ui_draw_cur_row_hilite()
 {
-	cargo_set_cursor(cargo_pcur[2]);
+	cargo_set_cursor(cargo_pcur[PANE_HILITE]);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
 	cargo_ui_draw_row(0, RP_HERE, 2);
 }
@@ -656,10 +656,10 @@ VOID cargo_ui_redraw()
 		cargo_ui_next_item(1);
 	cargo_get_cursor(&cargo_pcur[0]);
 	cargo_rowkind[0] = cargo_rowkind[1];
-	cargo_rowkind[2] = cargo_rowkind[1];
+	cargo_rowkind[PANE_HILITE] = cargo_rowkind[1];
 	cargo_panelist[0] = cargo_panelist[1];
-	cargo_panelist[2] = cargo_panelist[1];
-	cargo_pcur[2] = cargo_pcur[0];
+	cargo_panelist[PANE_HILITE] = cargo_panelist[1];
+	cargo_pcur[PANE_HILITE] = cargo_pcur[0];
 	txtfgbg(CLR_WHITE, CLR_BLACK);
 	cargo_ui_draw_row(0, RP_FIRST, 1);
 	txtfgbg(CLR_BLACK, CLR_WHITE);
@@ -680,7 +680,7 @@ VOID cargo_ui_redraw()
 		cargo_ui_click(0);
 	if (!cargo_dlgmode) {
 		trade_show_balance();
-		if (cargo_rowkind[2] == ROW_ITEM)
+		if (cargo_rowkind[PANE_HILITE] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
 		else
 			DLItem(CGI_ACTION, DS_DISABLED);
@@ -690,8 +690,8 @@ VOID cargo_ui_redraw()
 
 VOID cargo_ui_draw_buttons()
 {
-	cargo_set_cursor(cargo_pcur[2]);
-	if (cargo_rowkind[2] != ROW_ITEM) {
+	cargo_set_cursor(cargo_pcur[PANE_HILITE]);
+	if (cargo_rowkind[PANE_HILITE] != ROW_ITEM) {
 		DLItem(CGI_SCAN, DS_DISABLED);
 		DLItem(CGI_ACTION, DS_DISABLED);
 		return;
@@ -711,7 +711,7 @@ VOID cargo_ui_draw_buttons()
 		break;
 	}
 	if (cargo_action == CA_DEBRIS || cargo_action == CA_GROUND) {
-		if (!cargo_panelist[2]) {
+		if (!cargo_panelist[PANE_HILITE]) {
 			DLItem(CGI_ACTION, DA_TEXT, "Take");
 			DLItem(CGI_ACTION, DA_KEY, 't');
 		} else {
@@ -743,11 +743,11 @@ BYTE dir;
 		if (cargo_scroll < 0)
 			cargo_scroll = cargo_nrows;
 	}
-	cargo_pcur[2] = cargo_pcur[0];
-	cargo_rowkind[2] = cargo_rowkind[0];
-	cargo_panelist[2] = cargo_panelist[0];
+	cargo_pcur[PANE_HILITE] = cargo_pcur[0];
+	cargo_rowkind[PANE_HILITE] = cargo_rowkind[0];
+	cargo_panelist[PANE_HILITE] = cargo_panelist[0];
 	if (!cargo_dlgmode) {
-		if (cargo_rowkind[2] == ROW_ITEM)
+		if (cargo_rowkind[PANE_HILITE] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
 		else
 			DLItem(CGI_ACTION, DS_DISABLED);
@@ -782,17 +782,17 @@ BYTE dbl;
 		cargo_ui_unhilite();
 		cargo_hilrow = my >> 2;
 	}
-	cargo_select(cargo_listinv[cargo_panelist[2] = cargo_panelist[0]]);
-	cargo_pcur[2] = cargo_pcur[0];
+	cargo_select(cargo_listinv[cargo_panelist[PANE_HILITE] = cargo_panelist[0]]);
+	cargo_pcur[PANE_HILITE] = cargo_pcur[0];
 	cargo_set_cursor(cargo_pcur[0]);
-	cargo_rowkind[2] = cargo_rowkind[0];
+	cargo_rowkind[PANE_HILITE] = cargo_rowkind[0];
 	cargo_ui_draw_row(1, RP_FIRST, 2);
 	for (mx = 1; mx <= cargo_hilrow; mx++)
 		cargo_ui_next_item(2);
 	txtpos(cargo_hilrow * 4 + cargo_top, cargo_left);
 	cargo_ui_draw_row(0, RP_HERE, 2);
 	if (!cargo_dlgmode) {
-		if (cargo_rowkind[2] == ROW_ITEM)
+		if (cargo_rowkind[PANE_HILITE] == ROW_ITEM)
 			DLItem(CGI_ACTION, DC_DISABLED);
 		else
 			DLItem(CGI_ACTION, DS_DISABLED);
@@ -867,8 +867,8 @@ VOID cargo_ui_read_item()
 	WORD pos, lon, lat, latsgn, lonsgn;
 	WORD year, month, day;
 
-	cargo_ui_select_pane(2);
-	if (cargo_rowkind[2] != ROW_ITEM)
+	cargo_ui_select_pane(PANE_HILITE);
+	if (cargo_rowkind[PANE_HILITE] != ROW_ITEM)
 		return;
 	if (cargo_cur_type() == OBJ_ARTIFACT && !game_state_bit_test(GS_ANALYSED, cargo_cur_item()))
 		return;
@@ -942,9 +942,9 @@ VOID cargo_ui_read_item()
 		break;
 	case OBJ_BIODATA:
 	case OBJ_SPECIMEN:
-		pos = ((struct crec *) cargo_pcur[2])->cc_box;
-		lon = ((struct crec *) cargo_pcur[2])->cc_lon;
-		lat = ((struct crec *) cargo_pcur[2])->cc_lat;
+		pos = ((struct crec *) cargo_pcur[PANE_HILITE])->cc_box;
+		lon = ((struct crec *) cargo_pcur[PANE_HILITE])->cc_lon;
+		lat = ((struct crec *) cargo_pcur[PANE_HILITE])->cc_lat;
 		pos = ((lon & CC_LON_BOX) << 2) | ((lat & CC_LAT_BOX) << 3) | (pos & 0xff);
 		lon &= CC_LON_POS;
 		lat &= CC_LAT_POS;
@@ -953,16 +953,16 @@ VOID cargo_ui_read_item()
 		lat += latsgn;
 		fillrec(cargo_top + 4, cargo_left, cargo_bot, cargo_right, CLR_WHITE);
 		txtpos(cargo_top + 4, cargo_left);
-		txtprnt("Star location: %3d,%3d", ((struct crec *) cargo_pcur[2])->cc_gx, ((struct crec *) cargo_pcur[2])->cc_gy);
+		txtprnt("Star location: %3d,%3d", ((struct crec *) cargo_pcur[PANE_HILITE])->cc_gx, ((struct crec *) cargo_pcur[PANE_HILITE])->cc_gy);
 		txtpos(cargo_top + 8, cargo_left);
-		txtprnt("Planetary orbit: %1d", ((struct crec *) cargo_pcur[2])->cc_orbit);
+		txtprnt("Planetary orbit: %1d", ((struct crec *) cargo_pcur[PANE_HILITE])->cc_orbit);
 		txtpos(cargo_top + 12, cargo_left);
 		latlong(&lat, &lon, &latsgn, &lonsgn);
 		txtprnt("Latitude: %d%s  Longitude: %d%s",
 		    lat, lat == 0 ? " " : (latsgn == 0 ? "S" : "N"),
 		    lon, lon == 0 ? " " : (lonsgn == 0 ? "E" : "W"));
 		txtpos(cargo_top + 16, cargo_left);
-		date_decode(((struct crec *) cargo_pcur[2])->cc_date, &year, &month, &day);
+		date_decode(((struct crec *) cargo_pcur[PANE_HILITE])->cc_date, &year, &month, &day);
 		txtprnt("Date: %2d-%2d-%2d", day, month, year);
 		break;
 	}
@@ -1285,9 +1285,9 @@ WORD cargo_xfer_take_surface()
 
 VOID cargo_ui_action()
 {
-	if (cargo_rowkind[2] != ROW_ITEM)	/* the highlighted row is no item */
+	if (cargo_rowkind[PANE_HILITE] != ROW_ITEM)	/* the highlighted row is no item */
 		return;
-	cargo_ui_select_pane(2);
+	cargo_ui_select_pane(PANE_HILITE);
 	switch (cargo_action) {
 	case CA_CARGO:
 		cargo_ui_drop_item();
@@ -1295,7 +1295,7 @@ VOID cargo_ui_action()
 			bridge_draw_status_values();
 		break;
 	case CA_DEBRIS:
-		if (cargo_panelist[2])
+		if (cargo_panelist[PANE_HILITE])
 			cargo_xfer_from_ship_hold();
 		else
 			cargo_xfer_to_ship_hold();
@@ -1303,7 +1303,7 @@ VOID cargo_ui_action()
 			bridge_draw_status_values();
 		break;
 	case CA_GROUND:
-		if (cargo_panelist[2])
+		if (cargo_panelist[PANE_HILITE])
 			cargo_xfer_drop_surface();
 		else
 			cargo_xfer_take_surface();

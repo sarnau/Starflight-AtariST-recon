@@ -438,16 +438,7 @@ BYTE comm_alien_name[15];		/* D:D3BA */
 BYTE comm_alien_ship_name[15];		/* D:D3C9 */
 BYTE comm_captain_name[15];		/* D:D3D8 */
 BYTE comm_ship_name[15];		/* D:D3E7 */
-BYTE comm_question_react[1];		/* D:D3F6 the first of NCOMM_FLAGS bytes, cleared together (comm.h) */
-BYTE comm_response_react;		/* D:D3F7 */
-BYTE comm_alien_distress;		/* D:D3F8 */
-BYTE comm_scan_announced;		/* D:D3F9 */
-BYTE comm_awaiting_answer;		/* D:D3FA */
-BYTE comm_obsequious_stood_down;		/* D:D3FB */
-BYTE comm_alien_speaking;		/* D:D3FC */
-BYTE comm_aliens_armed;		/* D:D3FD */
-BYTE comm_aliens_shielded;		/* D:D3FE */
-BYTE comm_alien_has_syllables;		/* D:D3FF */
+struct commflags comm_flags;		/* D:D3F6 the conversation flags (comm.h) */
 struct commrec *player_rec;		/* D:D400 */
 struct commrec *cm_tab;		/* D:D404 */
 struct phrase *player_list;		/* D:D408 */

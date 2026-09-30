@@ -1556,6 +1556,14 @@ neighbouring box of the vehicle is still to run (1), done (0) or not there (-1):
 them, `creature_ai_tick_neighbourhood` counts them down. Checks: `asmcheck.py` 204 modules identical with
 `--as _nbtodo1=_nbleft1` (and 2, 3); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The conversation flags as a struct (done).** `comm_question_react[1]` was a one-element array whose `memset(...,
+NCOMM_FLAGS, 0)` at the start of a conversation also cleared the nine flag bytes after it. The ten bytes (D:D3F6..D3FF)
+are `struct commflags comm_flags` (comm.h: `question_react`, `response_react`, `alien_distress`, `scan_announced`,
+`awaiting_answer`, `obsequious_stood_down`, `alien_speaking`, `aliens_armed`, `aliens_shielded`, `alien_has_syllables`),
+cleared with `memset(&comm_flags, sizeof(comm_flags), 0)`; `NCOMM_FLAGS` is gone. Checks: `asmcheck.py` with
+`--as _comm_<flag>=_comm_flags+n`: 197 identical, 6 renamed, globals.c one 10-byte `global` for the ten; the relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

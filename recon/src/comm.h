@@ -121,7 +121,6 @@ extern WORD comm_talk_pct;		/* D:D3AE the alien's chance in percent to speak on 
 extern WORD cm_subject;		/* D:D3B0 subject chosen by the phrase picker */
 extern WORD cur_mood;		/* D:D3B2 */
 extern WORD comm_subjects_closed;	/* D:D3B4 bit per subject the alien no longer talks about (SUBJ_OLD_EMPIRE / SUBJ_ANCIENTS close with 20%); cm_prep then uses SUBJ_FALLBACK */
-extern BYTE comm_alien_speaking;		/* D:D3FC -1 alien is the speaker, 0 player */
 extern struct commrec *player_rec;	/* D:D400 the player's race record */
 extern struct commrec *cm_tab;	/* D:D404 phrase table of the current side's race */
 extern struct phrase *player_list, *alien_list;	/* D:D408, D:D40C current phrase of the two sides */
@@ -198,26 +197,30 @@ extern BYTE *cm_ann_txt[];		/* D:55DA */
 /* uninitialised (globals.c) */
 extern BYTE cm_shields_noticed;		/* D:D418 */
 extern BYTE cm_weapons_noticed;		/* D:D419 */
-extern BYTE comm_alien_distress;
-extern BYTE comm_alien_has_syllables;
 extern WORD comm_alien_line_limit;
 extern BYTE comm_alien_name[];
 extern BYTE comm_alien_ship_name[];
 extern WORD comm_alien_ships;		/* D:5274 */
-extern BYTE comm_aliens_armed;
-extern BYTE comm_aliens_shielded;
 extern WORD comm_asked_topic;
-extern BYTE comm_awaiting_answer;
 extern BYTE comm_awaiting_posture;
 extern BYTE comm_captain_name[];
-extern BYTE comm_obsequious_stood_down;
 extern struct phrase *comm_last_spoken_alt;
 extern BYTE *comm_question_alt;
-extern BYTE comm_question_react[];	/* D:D3F6, the first of the ten conversation flags: */
-#define NCOMM_FLAGS	10		/* comm_question_react .. comm_alien_has_syllables (D:D3F6..D3FF), cleared with one
-					   memset at the start of a conversation: hence the one-element array */
+/* the conversation flags (D:D3F6..D3FF), cleared with one memset at the start of a conversation */
+struct commflags {
+	BYTE question_react;	/* D:D3F6 the reaction to the question just asked: -1 pending */
+	BYTE response_react;	/* D:D3F7 */
+	BYTE alien_distress;	/* D:D3F8 */
+	BYTE scan_announced;	/* D:D3F9 */
+	BYTE awaiting_answer;	/* D:D3FA */
+	BYTE obsequious_stood_down;	/* D:D3FB */
+	BYTE alien_speaking;	/* D:D3FC -1 alien is the speaker, 0 player */
+	BYTE aliens_armed;	/* D:D3FD */
+	BYTE aliens_shielded;	/* D:D3FE */
+	BYTE alien_has_syllables;	/* D:D3FF */
+};
+extern struct commflags comm_flags;	/* D:D3F6 */
 extern BYTE comm_ship_name[];
-extern BYTE comm_response_react;
 extern BYTE *comm_text;		/* D:54BC name of the resource the comm screen keeps loaded in group GRP_ALIEN_TEXT */
 extern WORD comm_time;
 extern WORD comm_translate_skill;
@@ -227,7 +230,6 @@ extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD player_str;
 extern BYTE comm_just_hailed;
 extern WORD comm_officer_race;
-extern BYTE comm_scan_announced;
 
 extern WORD crew_races;			/* D:5276 bit mask of the races in the crew (1 << race) */
 #define crew_races_low	(*((BYTE *) &crew_races + 1))	/* D:5277 its low byte: 0 human, 2 Thrynn, 3 Elowan */

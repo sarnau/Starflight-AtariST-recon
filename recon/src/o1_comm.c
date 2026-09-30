@@ -65,7 +65,7 @@ VOID comm_select_alien_side()
 	cm_tab = comm_alien;
 	cur_mood = mood;
 	cm_subject = alien_word;
-	comm_alien_speaking = -1;
+	comm_flags.alien_speaking = -1;
 	cm_cur = alien_list;
 }
 
@@ -74,7 +74,7 @@ VOID comm_select_player_side()
 	cm_tab = player_rec;
 	cur_mood = player_posture;
 	cm_subject = player_word;
-	comm_alien_speaking = 0;
+	comm_flags.alien_speaking = 0;
 	cm_cur = player_list;
 }
 
@@ -265,7 +265,7 @@ BYTE topic_result[] = { SUBJ_THEMSELVES, SUBJ_OTHER_RACES, SUBJ_OLD_EMPIRE, SUBJ
 VOID comm_player_topic(t)
 WORD t;
 {
-	comm_question_react[0] = -1;
+	comm_flags.question_react = -1;
 	comm_asked_topic = topic_result[t];
 	player_word = SUBJ_QUESTION;
 	comm_player_say();
@@ -322,7 +322,7 @@ WORD choice;
 {
 	WORD r;
 
-	if (comm_awaiting_answer) {
+	if (comm_flags.awaiting_answer) {
 		if (choice >= 0)
 			tickbeep();
 		comm_select_player_side();
@@ -359,7 +359,7 @@ WORD comm_send_hail()
 	r = MENU_COMM;
 	comm_player_say();
 	if (comm_phase == PH_CONTACT) {
-		comm_response_react = -1;
+		comm_flags.response_react = -1;
 		comm_unanswered_calls = 0;
 		r = MENU_TALK;
 	}
@@ -392,7 +392,7 @@ WORD comm_distress_call()
 		tw_printf("Call Cancelled.\n");
 	} else if (confirm("Confirm Transmission of Emergency Distress Call?")) {
 		if (comm_starport_reachable()) {
-			if ((gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && comm_alien_ships > 0 && !comm_alien_distress)
+			if ((gs.sub == BM_ENCOUNTER || gs.sub == BM_COMM) && comm_alien_ships > 0 && !comm_flags.alien_distress)
 				tw_printf("Transmission is being jammed!\n");
 			else {
 				tw_printf("Initiating Cryogenic Stasis\n");
@@ -525,12 +525,12 @@ WORD *psub;
 	case MENU_TALK:
 		if (sub < 0 && !comm_state) {
 			comm_script_poll(sub);
-			comm_awaiting_answer = comm_state == CS_WAIT;
+			comm_flags.awaiting_answer = comm_state == CS_WAIT;
 		}
 		r = comm_talk_menu_select(sub);
 		break;
 	case MENU_TOPICS:
-		if (comm_awaiting_answer) {
+		if (comm_flags.awaiting_answer) {
 			if (sub >= 0)
 				tickbeep();
 			comm_select_player_side();
@@ -545,7 +545,7 @@ WORD *psub;
 			if (comm_state == CS_WAIT) {
 				comm_script_poll(sub);
 				if (comm_state == CS_WAIT) {
-					comm_awaiting_answer = -1;
+					comm_flags.awaiting_answer = -1;
 					r = MENU_YESNO;
 					break;
 				}
@@ -555,11 +555,11 @@ WORD *psub;
 				r = MENU_TALK;
 			}
 			comm_unanswered_calls = 0;
-			comm_awaiting_answer = 0;
+			comm_flags.awaiting_answer = 0;
 			comm_awaiting_posture = 0;
 		} else if (comm_reply_deadline < timer_fires(-1) && comm_unanswered_calls >= 3) {
 			comm_change_attitude((BYTE) mood * 2);
-			comm_awaiting_answer = 0;
+			comm_flags.awaiting_answer = 0;
 			r = MENU_TALK;
 			comm_awaiting_posture = 0;
 		}
@@ -616,16 +616,16 @@ WORD comm_load_alien()
 	comm_update_mood();
 	comm_select_alien_side();
 	if (comm_alien->cr_first || comm_alien->cr_text) {
-		comm_alien_has_syllables = comm_alien->cr_text ? 1 : 0;
-		if (comm_alien_has_syllables) {
+		comm_flags.alien_has_syllables = comm_alien->cr_text ? 1 : 0;
+		if (comm_flags.alien_has_syllables) {
 			seed = (WORD) (LONG) comm_desc;
 			cm_babble(seed, comm_alien_ship_name, 2, 14);
 			cm_babble(seed + 1, comm_alien_name, 2, 14);
 		}
 	} else
 		comm_set_ended(-1);
-	comm_alien_weapons_armed = (x = mood == MOOD_HOSTILE || mood == MOOD_ATTACK) && comm_aliens_armed;
-	comm_alien_shields_raised = (x || mood == MOOD_NEUTRAL) && comm_race_id != COMM_SPEMIN && comm_aliens_shielded;
+	comm_alien_weapons_armed = (x = mood == MOOD_HOSTILE || mood == MOOD_ATTACK) && comm_flags.aliens_armed;
+	comm_alien_shields_raised = (x || mood == MOOD_NEUTRAL) && comm_race_id != COMM_SPEMIN && comm_flags.aliens_shielded;
 	return -1;
 }
 
@@ -739,9 +739,9 @@ VOID enc_load_vessel_types()
 		} while (!flags[pick]);
 		pick = pick % 3;
 		enc_create_ship(j + 1, recs[pick], 0);
-		comm_aliens_shielded |= recs[pick]->vr_shield_lo;
+		comm_flags.aliens_shielded |= recs[pick]->vr_shield_lo;
 		vsum = recs[pick]->vr_laser + recs[pick]->vr_missile_class;
-		comm_aliens_armed |= vsum;
+		comm_flags.aliens_armed |= vsum;
 		total += recs[pick]->vr_str;
 	}
 	alien_str = total;
@@ -853,13 +853,13 @@ BYTE comm_init_encounter()
 	enc_desc.cd_zero_before_ships = 0;
 	enc_desc.cd_zero_after_ships = 0;
 	enc_desc.cd_ship_count_copy = enc_desc.cd_ship_count;
-	memset(comm_question_react, NCOMM_FLAGS, 0);	/* comm_question_react .. comm_alien_has_syllables */
+	memset(&comm_flags, sizeof(comm_flags), 0);
 	comm_desc = &enc_desc;
 	comm_mem_init();
 	comm_phrase_mask = comm_desc->cd_special_enc ? PM_SPECIAL : PM_NORMAL;
 	comm_race_id = comm_desc->cd_race_id;
-	comm_aliens_shielded = 0;
-	comm_aliens_armed = 0;
+	comm_flags.aliens_shielded = 0;
+	comm_flags.aliens_armed = 0;
 	enc_load_vessel_types();
 	comm_calc_player_strength();
 	if (ok = (BYTE) comm_load_alien()) {

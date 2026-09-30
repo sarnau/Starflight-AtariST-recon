@@ -16,7 +16,7 @@ VOID comm_schedule_next_line()
 	WORD len;
 
 	len = comm_line_len;
-	comm_time = timer_fires(-1) + (comm_alien_speaking ? len * 3 : len / 3);
+	comm_time = timer_fires(-1) + (comm_flags.alien_speaking ? len * 3 : len / 3);
 }
 
 VOID comm_start_patience_timer()

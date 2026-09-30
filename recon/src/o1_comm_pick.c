@@ -194,7 +194,7 @@ BYTE cm_pick_used()
 		cm_use(cm_cur->ph_cur);
 	} else
 		cm_cur = 0;
-	if (comm_alien_speaking)
+	if (comm_flags.alien_speaking)
 		alien_list = cm_cur;
 	else
 		player_list = cm_cur;
@@ -213,9 +213,9 @@ VOID cm_prep()
 		x = 1;
 	else
 		x = 0;
-	if (comm_alien_speaking && comm_phrase_mask == PM_SPECIAL)
+	if (comm_flags.alien_speaking && comm_phrase_mask == PM_SPECIAL)
 		x |= (cm_subject != SUBJ_GREETING && cm_subject != SUBJ_HAIL_ANSWER && cm_subject != SUBJ_FALLBACK) ? 1 : 0;
-	if (comm_alien_speaking && x)
+	if (comm_flags.alien_speaking && x)
 		cm_subject = SUBJ_FALLBACK;
 }
 

@@ -1686,6 +1686,12 @@ the ally flags became `gs.attitude`. Checks: `asmcheck.py` 204 modules identical
 `SL_DOTTED` (8, * 3 / 2) and `SL_TUPLET` (0x30: x = 2, 4, 6, * x / (x + 1)); `notelen` decodes by them. Checks:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The niche bits of a slot named (done).** creature.h `NICHE_SPECIES` (`NICHE_PRODUCER | NICHE_HERBIVORE |
+NICHE_CARNIVORE`, 0xe: a slot's niche without `NICHE_CARPET`) replaces the three `& 0xe` of o2_eco_slots.c;
+`eco_pick_niche` draws its slot with `rand2(NSLOTS)` (was 8), and its `bits % 4` (the producer bit of an even niche)
+is commented. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
+mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -128,6 +128,7 @@ struct species {
 #define NICHE_CARN_PRODUCER 10		/* " carnivorous producer" (producer | carnivore) */
 #define NICHE_OMNIVORE	12		/* herbivore | carnivore */
 #define NICHE_OMNI_PRODUCER 14		/* " omnivorous producer" (all three) */
+#define NICHE_SPECIES	(NICHE_PRODUCER | NICHE_HERBIVORE | NICHE_CARNIVORE)	/* the bits of a species' niche (not NICHE_CARPET) */
 
 /* sp_speed, the movement class; each goes with the locomotion word sp_loco (o2_cg_gait.c).  0 never moves */
 #define GAIT_SESSILE		0

@@ -74,7 +74,7 @@ BYTE n;
 		if (z->zl_habitability > 0) {
 			for (j = 0; j <= NSLOTS - 1; j++) {
 				bits = z->zl_slot[j];
-				if (bits & 0xe) {
+				if (bits & NICHE_SPECIES) {
 					m = min(a->ze_cap / 10, 5);
 					z->zl_cnt[j] = rand2(m) + 1;
 				} else
@@ -133,7 +133,7 @@ BYTE n;
 		if (z->zl_habitability > 0) {
 			z->zl_has_carpet = 0;
 			for (j = 0; j <= NSLOTS - 1; j++) {
-				bits = z->zl_slot[j] & 0xe;
+				bits = z->zl_slot[j] & NICHE_SPECIES;
 				if (bits) {
 					if (niche_is_plant(bits)) {
 						z->zl_producers_left += z->zl_cnt[j];
@@ -187,10 +187,10 @@ struct zlife *z;
 	BYTE idx, bits, cnt, ok;
 
 	do {
-		idx = rand2(8);
-		bits = z->zl_slot[idx] & 0xe;
+		idx = rand2(NSLOTS);
+		bits = z->zl_slot[idx] & NICHE_SPECIES;
 		cnt = z->zl_cnt[idx];
-		if (bits % 4) {
+		if (bits % 4) {			/* NICHE_PRODUCER: the niche is even */
 			if (!flag)
 				ok = -1;
 			else

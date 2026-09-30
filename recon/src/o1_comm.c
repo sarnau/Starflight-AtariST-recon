@@ -196,7 +196,7 @@ WORD comm_postures_reacted = 0;
 WORD comm_alien_ships = 1;
 
 /* D:5276 2 bytes - bit mask of the races in the crew (1 << CRACE_*); comm_msg.c reads its low byte */
-union racemask crew_races = { 0 };
+WORD crew_races = 0;
 
 /* D:5278 2 bytes - never referenced */
 BYTE crew_races_spare[2] = { 0, 0 };
@@ -639,7 +639,7 @@ BYTE comm_init_player()
 	WORD i;
 
 	comm_officer_race = CRACE_HUMAN;
-	crew_races.rm_mask = 0;
+	crew_races = 0;
 	comm_player_spoke = 0;
 	comm_subjects_closed = comm_postures_reacted = comm_player_fired = 0;
 	comm_asked_topic = 0;
@@ -648,7 +648,7 @@ BYTE comm_init_player()
 	player_posture = MOOD_NONE;
 	strcpy(comm_captain_name, game_state_ptr(gs.post_slot[POST_CAPTAIN] + CREW_NAME));
 	for (i = 0; i < NPOSTS; i++)
-		crew_races.rm_mask |= 1 << GSB(POST_CREW_AT(i + i) + CREW_RACE);
+		crew_races |= 1 << GSB(POST_CREW_AT(i + i) + CREW_RACE);
 	strcpy(comm_ship_name, game_state_ptr(GS_SHIPNAME));
 	if (!(player_rec = comm_load_phrases(COMM_OFFICER, &commmem))) {
 		Error("initpcomm returning FALSE");
@@ -679,7 +679,7 @@ VOID comm_calc_translate_skill()
 		r = -1;
 	}
 	/* +50 if any crew member is of the race, +50 more if the officer is (the manual says 25 / 50) */
-	b = ((((1 << r) & crew_races.rm_mask) > 0) + (comm_officer_race == r)) * 50;
+	b = ((((1 << r) & crew_races) > 0) + (comm_officer_race == r)) * 50;
 	b += (comm_race_id == COMM_SPEMIN && cargo_hold_amount(OBJ_ARTIFACT, ART_WHINING_ORB)) * SKILL_MAX;
 	comm_translate_skill = min(SKILL_MAX, lib_isqrt_word(b + comm_translate_skill) * 167 / 10);
 }

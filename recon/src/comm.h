@@ -246,11 +246,6 @@ extern WORD player_str;
 extern BYTE comm_just_hailed;
 extern WORD comm_officer_race;
 
-/* the races in the crew as a bit mask (1 << CRACE_*); comm_msg.c tests them in its low byte */
-union racemask {
-	WORD rm_mask;
-	UBYTE rm_byte[2];	/* [1] the low byte (D:5277) */
-};
-extern union racemask crew_races;	/* D:5276 */
+extern WORD crew_races;			/* D:5276 bit mask of the races in the crew (1 << CRACE_*); comm_msg.c tests its low byte */
 
 #endif

@@ -48,7 +48,7 @@ BYTE *msg;
 
 VOID comm_elowan_msg_thrynn_aboard()
 {
-	if (crew_races.rm_byte[1] & (1 << CRACE_THRYNN))
+	if ((BYTE) crew_races & (1 << CRACE_THRYNN))
 		comm_alien_break_off(elowan_msg_thrynn_aboard);
 }
 
@@ -60,13 +60,13 @@ VOID comm_elowan_msg_thrynn_ally()
 
 VOID comm_msg_no_human_aboard()
 {
-	if (!(crew_races.rm_byte[1] & (1 << CRACE_HUMAN)))
+	if (!((BYTE) crew_races & (1 << CRACE_HUMAN)))
 		comm_alien_break_off(msg_no_human_aboard);
 }
 
 VOID comm_thrynn_msg_elowan_aboard()
 {
-	if (crew_races.rm_byte[1] & (1 << CRACE_ELOWAN))
+	if ((BYTE) crew_races & (1 << CRACE_ELOWAN))
 		comm_alien_break_off(thrynn_msg_elowan_aboard);
 }
 

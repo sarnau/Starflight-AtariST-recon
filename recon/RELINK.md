@@ -1891,6 +1891,11 @@ recs[pick]->vs_shield` compiles to the same byte load, so `vbuf` and `recs` are 
 needs no cast, and `struct vrec` is gone (docs/data-files.md follows). Checks: `asmcheck.py` 204 modules identical; the
 relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; ghidra_sync 41 structs.
 
+**crew_races a plain word again (done).** The `union racemask` of above is not needed: `(BYTE) crew_races` compiles to
+the same byte load of the low byte (as `(BYTE) vs_shield` does), so `crew_races` is a `WORD` and comm_msg.c tests
+`(BYTE) crew_races & (1 << CRACE_*)`; the union and the zero-length `ds.b 0` it added are gone. Checks: `asmcheck.py` 203
+identical, o1_comm.c only without that `ds.b 0`; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -280,7 +280,9 @@ timing tricks or self-modifying code. The few `Error("illegal mode ...")` calls 
 
 * **The "ataraxia" easter egg** ([o1_pad_ataraxia.c](../recon/src/o1_pad_ataraxia.c), O1:F01E/F062). When you leave the Ship's Log
   notepad (`bridge_log_exit` calls `ataraxia()`), the game checks whether the log starts with "ataraxia" or "ATARAXIA". Ataraxia
-  is Greek for tranquility.
+  is Greek for tranquility. The game's only pointer to it is the analysis of the Hypercube (ARTTEXT entry 8: "Its use produces
+  an overwhelming feeling of ataraxia."). The cube itself is never checked: no code tests `ART_HYPERCUBE`, and the word
+  works without it.
 
   ```c
   BYTE isataraxia()

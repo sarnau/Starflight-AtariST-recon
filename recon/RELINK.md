@@ -1943,6 +1943,10 @@ Bolts home on a point up to ±45 off; space-flight.md now says so for the Plasma
 Ellipsoid are marked as drawbacks; the Veloxi note says a refused Orb demand makes them hostile. starport.md's game
 hour is 9.6 s (720 ticks of the 75 Hz `timrd`), not 3.6 s. Documentation only.
 
+copy-protection.md ties the "ataraxia" notepad easter egg to its only in-game hint, the Hypercube's analysis text
+(ARTTEXT entry 8). No code tests `ART_HYPERCUBE`: the artifact has no effect, and the easter egg works without it.
+Documentation only.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

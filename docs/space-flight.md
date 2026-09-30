@@ -236,6 +236,12 @@ burn = burn / 2  with the Tesseract in the hold
 | per galaxy unit, straight (m^3) | 0.42 | 0.35 | 0.28 | 0.21 | 0.14 |
 | with the Tesseract | 3 | 2 | 2 | 1 | 1 |
 
+The rate is set in `bridge_init`, so the Tesseract counts from the next time the Bridge is set up: after the Starport, a
+landing or embarking, the Cargo screen or a loaded game, but not after the Options menu or the Galactic Map. A Tesseract
+given away on the Bridge (the Thrynn buy it) leaves the halved burn in force until then ([bugs.md](bugs.md)). Only
+hyperspace steps use this rate: shields, missiles and lasers burn their own amounts, and flight inside a system burns
+nothing.
+
 After the move `hyper_move_ship` checks, in this order:
 
 * **a star** (`hyper_star_reached`): the ship is within 12 sub-cells of a star's centre (cell centre + 14). The Bridge

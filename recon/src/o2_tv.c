@@ -348,9 +348,9 @@ VOID tv_weapon_mode_enter()
  *   O2:0BF4  tv_icon_key_button        ICON KEY button callback
  *   O2:0C70  tv_zoom_out
  *   O2:0CE8  tv_zoom_in
- *   O2:0D62  tv_check_cargo_overload   hold mass against 500 * (D:A1DA + 1); message
- *   O2:0E08  tv_embark_button          embark: overload check, refuel, unload all cargo, exit code 5
- *   O2:0E86  tv_request_options_menu   exit code -3
+ *   O2:0D62  tv_check_cargo_overload   hold mass against POD_VOLUME * (gs.pods + 1); message
+ *   O2:0E08  tv_embark_button          embark: overload check, refuel, unload all cargo, exit code GM_BRIDGE_EMBARK
+ *   O2:0E86  tv_request_options_menu   exit code TV_OPTIONS
  */
 
 VOID cargo_unload_tv_to_ship();

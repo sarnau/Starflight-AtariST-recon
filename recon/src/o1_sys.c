@@ -2,7 +2,7 @@
  * o1_sys.c - the star system view (the ship flying inside a system): planets, orbits, ship marker, flight tick.
  *
  * Original: O01.OVL hunk 3, O1:0xF6A4..0x101E6 (2882 bytes, six functions, inline strings, one jump table).
- * The current star is looked up in the star list by its two coordinate bytes (D:A730/A731); up to 8 planets have a colour in
+ * The current star is looked up in the star list by its two coordinate bytes (gs.gal_y, gs.gal_x); up to 8 planets have a colour in
  * planets[] (0 = none), an orbit (orba/orbb: the two semi-axes) and a position on it (orbx/orby).  The ship position
  * shipx/shipy is in SYSMAP_UNIT (45) units per pixel of the system map: 0..SYSMAP_W by 0..SYSMAP_H (3240 x 1575).
  *

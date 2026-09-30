@@ -11,10 +11,10 @@
 #define COMM_H
 #include "sf.h"
 
-struct phrase {			/* 0x12 bytes: one entry of a phrase list.  An ALTERNATIVE of an entry (the text
-				   actually said) is a
-				   10-byte record of the same shape up to +09: +02 its text number, +06 the next alternative; the
-				   alternatives of a question (SUBJ_QUESTION) carry the attitude change of a "no" / "yes" at +00 / +01 */
+struct phrase {			/* 0x12 bytes: one entry of a phrase list. An ALTERNATIVE of an entry (the text actually
+				   said) is a 10-byte record of the same shape up to +09: +02 its text number, +06 the
+				   next alternative; the alternatives of a question (SUBJ_QUESTION) carry the attitude
+				   change of a "no" / "yes" at +00 / +01 */
 	UBYTE ph_subj;		/* +00 subject (SUBJ_*); the lists are grouped by it */
 	UBYTE ph_enc_mask;		/* +01 the encounters it is used in, against comm_phrase_mask (1 normal, 2 special) */
 	UBYTE ph_mood_or_text_id;		/* +02 mood mask against cur_mood; of an alternative: its 1-based text
@@ -34,8 +34,8 @@ struct commrec {		/* 0x56 bytes: the communication record of one race */
 				   by the phase) */
 	UBYTE cr_hdr_unused[3];
 	UBYTE cr_attitude;	/* +04 initial attitude (0 friendly .. 100 hostile), base of the race's saved attitude
-				   (comm_finish); the
-				   scripts force 100 (the Elowan, Elan destroyed) or 0 (the police, the code accepted) */
+				   (comm_finish); the scripts force 100 (the Elowan, Elan destroyed) or 0 (the police,
+				   the code accepted) */
 	BYTE cr_flag;		/* +05 non-zero: obsequious, it keeps talking and stands down (cm_flagged); 0: falls
 				   silent, closes in */
 	UBYTE cr_nsyl;		/* +06 syllables of a babbled word or name: rand2(cr_nsyl) + 1 (cm_babble) */

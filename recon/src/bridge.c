@@ -66,12 +66,12 @@
  *   C:0875E  cargo_tv_inited / C:0876C cargo_tv_init (1000 and 200 byte buffers from the arena) / C:087B2 cargo_tv_free
  *   C:087E8  ui_set_list_sel / ui_get_list_sel / C:08802 bridge_get_panel_list_kind
  *   C:0880E  bridge_crew_name(slot)     name of the crew member of a station (state block word 0x248 + 2 * slot, + 0x22)
- *   C:08834  bridge_ship_name           the ship name (state block +0x10) or " --- "
+ *   C:08834  bridge_ship_name           the ship name (gs.shipname) or " --- "
  *   C:08896  lib_copy_string(dst, src, terminate)   memmove of strlen bytes; optionally NUL; returns the length
  *   C:088D4  bridge_hide_pad / C:088EE bridge_show_pad   the direction pad (items BRI_PAD_FIRST..BRI_PAD_STOP, 9..17)
  *                            hidden / shown
  *   C:08908..08A1A  bridge_station_captain / science / navigator / engineer / comm / doctor    (station button handlers)
- *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet at 0xB6C
+ *   C:08A70  bridge_planet_destroyed_event   tremor / communications-ceased message, record the destroyed planet in gs.oblit_pos
  */
 /* D:1060 1 bytes - artifact flash phase toggled by planet_artifact_flash (0/1) */
 BYTE flash_state = 0;

@@ -188,8 +188,7 @@ struct gamestate {
 	struct plog eval[NPLOG];	/* +0xB76 the planet log: the planet evaluation records (planet.h) */
 	BYTE evaldone[102];	/* +0xC8E bit array: planets already evaluated */
 	WORD enddate;		/* +0xCF4 the day the Crystal Planet was destroyed (ENDDATE_NONE: not yet); stops the
-				   flares and the
-				   Endurium price rises */
+				   flares and the Endurium price rises */
 	struct encinst encounters[NENCINST];	/* +0xCF6 the encounter instances (ENCNTRS.DAT, enc.h) */
 	BYTE spare_11ee[3];	/* +0x11EE */
 	BYTE attitude[17];	/* +0x11F1 the saved attitude offset per race, a signed byte, indexed by race 1..; bit 7 of the

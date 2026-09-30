@@ -41,15 +41,14 @@ struct galplanet {		/* 12 bytes: a planet's record in GALAXY.DAT (hyper_planets)
 struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1AC curplanet points at the
 				   current one */
 	UBYTE pl_kind;		/* +00 mass kind: 0 small, 1 medium, 2 large, 3 huge, 4 gas giant; 5 the Crystal Planet,
-				   6 Earth (templates);
-				   index of the mass range tables kind_mass_min / kind_mass_max */
+				   6 Earth (templates); index of the mass range tables kind_mass_min / kind_mass_max */
 	UBYTE pl_class;		/* +01 planet class, CLASS_*: the surface type (crystal: smooth, gas: no surface, liquid: oceans,
 				   frozen: plains and snow, molten: volcanic,
 				    rock: sand); selects the atmosphere / hydrosphere rules
 				   of the generator */
 	WORD pl_mass;		/* +02 surface gravity x 100, also the mass (the scan: x 6 = 10^19 tons); random in the
-				   range of pl_kind;
-				   / 70 gives the atmospheric density, / 15 and / 100 the creatures' size and flight */
+				   range of pl_kind; / 70 gives the atmospheric density, / 15 and / 100 the creatures'
+				   size and flight */
 	WORD pl_seed;		/* +04 seed of the private random sequence (the star's x and the orbit) */
 	WORD pl_mapseed;	/* +06 seed of the elevation map and the acres, random non-zero (0 would mean earth.dat) */
 	UBYTE pl_bio;		/* +08 biological density 0..255 (template planets only; cleared after the flare);
@@ -226,40 +225,34 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define PLANET_EARTH	0x12		/* 215,86 orbit 3 (Sol): map seed 0, the map is earth.dat; MSGTEXT [0..12] lie there */
 #define PLANET_MARDAN4	0x14		/* 217,88 orbit 4: the "Mardan 4 Mining Station" signs (MSGTEXT [17..19]) lie there */
 #define PLANET_PHLEGMAK_BASE 0x15	/* 234,20 orbit 4, the 2nd planet: a Black Egg at 35S X 99E, the Veloxi's
-					   "Phlegmak base at
-					   35S X 99E on second planet in handle of Axe" */
+					   "Phlegmak base at 35S X 99E on second planet in handle of Axe" */
 #define PLANET_CRYSTAL	0x17		/* the Crystal Planet (192,152 orbit 5, the Veloxi's Great Egg): hull heat in
-					   orbit without the
-					   Crystal Orb, the Egg's target; the Crystal Cone shows its control nexus */
+					   orbit without the Crystal Orb, the Egg's target; the Crystal Cone shows its
+					   control nexus */
 #define PLANET_ELOWAN_HOME 0x1a		/* the Elowan's former homeworld, 129,33 orbit 2: "The orange star of our birth,
-					   at 129,33 ...
-					   upon the second planet did we dwell,
-					    and they upon the fourth" (the Thrynn: their homeworld
-					   and fixed encounter are orbit 4 of the same star) */
+					   at 129,33 ... upon the second planet did we dwell, and they upon the fourth"
+					   (the Thrynn: their homeworld and fixed encounter are orbit 4 of the same
+					   star) */
 #define PLANET_HARRISON	0x1c		/* Harrison's secondary base, 81,98 orbit 1: "relocated at 44S X 137W on the
-					   first planet of
-					   System 81,98" (MSGTEXT [22]), the Ellipsoid there */
+					   first planet of System 81,98" (MSGTEXT [22]), the Ellipsoid there */
 #define PLANET_KOANN3	0x1d		/* Koann-3, 112,200 orbit 5 (3rd planet): the Red Cylinder at 59N X 64W (Thrynn,
 					   MSGTEXT [27]) */
 #define PLANET_GAZ_NEBULA 0x1e		/* 68,66 orbit 1, in a nebula: ancient and recent ruins, the Gazurtoid's fixed
-					   encounter, the
-					   Shimmering Ball ("in a Gazurtoid nebula"), the stolen cloak's trail (MSGTEXT [33]) */
+					   encounter, the Shimmering Ball ("in a Gazurtoid nebula"), the stolen cloak's
+					   trail (MSGTEXT [33]) */
 #define PLANET_COLONY_CTRL 0x21		/* 118,146 orbit 5: "Colony Control at 16S X 20W, Planet 4, System 118,146"
-					   (MSGTEXT [32]);
-					   recent ruins, the Dodecahedron at 16S X 20W */
+					   (MSGTEXT [32]); recent ruins, the Dodecahedron at 16S X 20W */
 #define PLANET_HEAVEN	0x22		/* Heaven, 145,107 orbit 4: the Mechans' terraformed "colony world of Heaven,
-					   the 4th planet";
-					   destroying it ends their encounters */
+					   the 4th planet"; destroying it ends their encounters */
 #define PLANET_NOAH9_WRECK 0x24		/* Lasthope, the Noah 9 wreck site, 175,94 orbit 3: the derelict's fixed encounter, the
 					   distress call, the Noah 9 log (MSGTEXT [35..37]) at 22N X 97W */
 #define PLANET_ELAN	0x25		/* Elan, the Elowan homeworld, 148,63 orbit 4: "millions of voices ... suddenly
 					   silenced" */
 #define PLANET_SPHEXI	0x27		/* Sphexi, 132,165 orbit 1, the Veloxi's sacred planet (the Crystal Orb, the
-					   Most Magnificent
-					   Hexagon): destroyed without a message */
+					   Most Magnificent Hexagon): destroyed without a message */
 #define PLANET_UHLEK_BRAIN 0x28		/* the Uhlek Brain World (the Uhl Mind Ganglion), 55,32 orbit 4 (Spemin: "the
-					   life-bearing planet
-					   in the system 55,32"): "all alien communications in the vicinity have ceased" */
+					   life-bearing planet in the system 55,32"): "all alien communications in the
+					   vicinity have ceased" */
 #define PLANET_CORNER	0x2c		/* 249,0 orbit 2, the galaxy's corner: tiny (0.03 G), mineral density and ruins
 					   255; no text */
 #define PLANET_VELOXI_STUDY4 0x2e	/* 149,133 orbit 4 and 5: "many interesting lifes on planets in 149,133 system.
@@ -295,9 +288,8 @@ struct planet {			/* 0x1D bytes: the planet record the generator fills in; D:A1A
 #define MOVE_FLOAT	2		/* floating */
 
 struct boxobj {		/* 12 bytes: an object of an object-database box (mineral deposit, item, message, ruin, creature
-			   ...), from the
-				   resident box lists (creature_record_alloc,
-				    creature_box_first / _more / creature_record_next) */
+			   ...), from the resident box lists (creature_record_alloc, creature_box_first / _more /
+			   creature_record_next) */
 	UBYTE ao_type;		/* +00 OBJ_* */
 	UBYTE ao_kind;		/* +01 kind / item id / species number */
 	UBYTE ao_x;		/* +02 x in the box 0..47, drawn at XPOS ("X" in the game's own "BAD ICON" message) */
@@ -324,11 +316,10 @@ struct plog {			/* 28 bytes: one planet evaluation / planet log entry (NPLOG of 
 	WORD pg_score;		/* +02 colonisation rating (<= 8: suitable, more: optimal) */
 	BYTE pg_name[16];	/* +04 name given by the player (12 characters) */
 	WORD pg_time;		/* +14 game date of the entry */
-	UBYTE pg_sx;		/* +16 star position, compared with / set from D:A731 gal_x; 0 = entry unused
-				   (Operations prints it
-				   first, "SYSTEM: %d %d") */
-	UBYTE pg_sy;		/* +17 star position, compared with / set from D:A730 gal_y */
-	UBYTE pg_orbit;		/* +18 orbit number (D:AD25 planet_orbit) */
+	UBYTE pg_sx;		/* +16 star position, compared with / set from gs.gal_x; 0 = entry unused
+				   (Operations prints it first, "SYSTEM: %d %d") */
+	UBYTE pg_sy;		/* +17 star position, compared with / set from gs.gal_y */
+	UBYTE pg_orbit;		/* +18 orbit number (gs.planet_orbit) */
 	BYTE pg_align_pad;
 	WORD pg_index;		/* +1A global planet index (its bit in GS_EVALDONE) */
 };

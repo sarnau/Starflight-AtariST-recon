@@ -148,7 +148,7 @@ WORD off, delta;
  * Original: STARFLT.AGO hunk 0, C:0x6E7C..0x705A (478 bytes, three functions).  Starflight game code.
  *
  *   C:06E7C  crew_delete_record  crew_delete_record(idx): the roster is gs.crew, NCREW records of CR_SIZE bytes; shift the
- *                                rest down, clear the last one, and fix the six station words at 0x248..0x252 (-1 for the
+ *                                rest down, clear the last one, and fix the six station words gs.post_slot (-1 for the
  *                                deleted record, minus 22 for later ones)
  *   C:06F32  bank_apply_interest 12% per 300-day year on gs.credits for the days since gs.bank_date;
  *                                logged as transaction TRT_INTEREST
@@ -156,7 +156,7 @@ WORD off, delta;
  *                                gs.trans, the count gs.ntrans (max NTRANS: then the log scrolls)
  *
  * bank_apply_interest -> bank_log_transaction is a `bsr.b': one source file.  stardate is gs.game_time,
- * bank_date the word at 0x562 (last interest date), gs.ntrans the byte at 0x29c.
+ * gs.bank_date the last interest date, gs.ntrans the ledger count.
  */
 
 

@@ -3,7 +3,7 @@
  *
  * Original: O02.OVL (hunk 5) code offsets 0x9C96..0xA2EC (1622 bytes, 16 functions, six inline strings).
  * gs (D:A1CC) is the saved-game block; crew records are found through its word table (offset of a crew member's
- * record) and the vitality byte of a crew member is at record + 0x36.
+ * record) and the vitality of a crew member is its record's CREW_VITALITY byte.
  *
  *   O2:09C96  creature_attack_crew        rounds of attacks on a random crew member: hit -> vitality down, else "misses"
  *   O2:09E12  creature_react_to_shot    mood change after a shot that hit

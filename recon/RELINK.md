@@ -1990,6 +1990,14 @@ the text windows' `TW_ROWS`, `TW_ROWS_SHORT`, `TW_LINE - 1` and the log's `TW_RO
 `GAL_H + 1`; `NBUILDINGS`; the map's `(LONG) MAP_W`, `ELEV_LEVELS`; and `NET_N`, moved to planet.h so orbitdraw's grid is
 `NET_N * NET_N`. Names only: asmcheck 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+Comments: the data addresses still quoted in prose now name the data (`gs.attitude[RACE_THRYNN]`'s `ATT_SIGN`,
+`gs.police_alert`, `gs.gal_y`/`gs.gal_x`, `gs.planet_orbit`, `gs.pods`, `gs.shipname`, `gs.oblit_pos`, `gs.post_slot`,
+`gs.bank_date`, `gs.ntrans`, `CREW_VITALITY`), the Thrynn script's items are `MIN_PLUTONIUM`, `MIN_ENDURIUM` and
+`ART_BLACK_BOX`, the TV's exit codes `GM_BRIDGE_EMBARK` and `TV_OPTIONS`, the cursor colour `CLR_XOR | CLR_RED`; two
+comments that told the history of a name now describe the data; 19 trailing comments that had been wrapped twice
+(gs.h, comm.h, enc.h, o1_enc.c, planet.h) are refilled. Comments only: asmcheck 204 identical, the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches; ghidra_sync's dry run still finds 41 structs and 51 enums.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

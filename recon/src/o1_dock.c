@@ -383,7 +383,7 @@ VOID warpfx()
  *   O1:0E7CE  prelaunch    "Pre-Launch procedures complete." "Standing by to initiate launch."
  *   O1:0E812  launchdoors  Opening Docking Bay Doors, Commencing Launch Sequence, Leaving Starport
  *   O1:0E874  dock_nop         empty
- *   O1:0E87C  dock_launch  the launch sequence; with the flag it runs the security check first (D:AD22 = check failed)
+ *   O1:0E87C  dock_launch  the launch sequence; with the flag it runs the security check first (gs.police_alert set: check failed)
  */
 VOID streakview_inset();
 

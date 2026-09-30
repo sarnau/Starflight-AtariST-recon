@@ -8,10 +8,10 @@
  *
  *   C:0C4EE  comm_alien_break_off                say msg, end the talk (CS_DONE), attitude +100: a hostile break-off
  *   C:0C52A  comm_elowan_msg_thrynn_aboard Elowan: Thrynn aboard (crew race bit 2)
- *   C:0C542  comm_elowan_msg_thrynn_ally   Elowan: player allied with Thrynn (bit 7 of D:B3C0)
+ *   C:0C542  comm_elowan_msg_thrynn_ally   Elowan: player allied with Thrynn (`ATT_SIGN` of gs.attitude[RACE_THRYNN])
  *   C:0C55E  comm_msg_no_human_aboard      no human aboard (crew race bit 0 clear)
  *   C:0C578  comm_thrynn_msg_elowan_aboard Thrynn: Elowan aboard (bit 3)
- *   C:0C592  comm_thrynn_msg_elowan_ally   Thrynn: player allied with Elowan (bit 7 of D:B3C1)
+ *   C:0C592  comm_thrynn_msg_elowan_ally   Thrynn: player allied with Elowan (`ATT_SIGN` of gs.attitude[RACE_ELOWAN])
  */
 #include "sf.h"
 #include "comm.h"

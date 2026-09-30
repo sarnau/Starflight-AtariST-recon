@@ -328,7 +328,7 @@ WORD planet_get_map_seed()
  * Original: STARFLT.AGO hunk 0, C:0x795C..0x7A90 (308 bytes, one function).  Starflight game code.
  *
  *   C:0795C  sys_locate_current_star  walks the star list (overlay 1 iterator: 04456 start, 04482 valid, 0454e next) until the
- *            record matches the galaxy coordinates (D:A730/A731), then the planet list of the star until the orbit (D:AD25)
+ *            record matches the galaxy coordinates (gs.gal_y, gs.gal_x), then the planet list of the star until the orbit (gs.planet_orbit)
  *            matches; copies the two records to curplanet_rec (D:A1B4) and curstar_rec (D:A1C0)
  */
 
@@ -361,7 +361,7 @@ VOID sys_locate_current_star()
  * Original: STARFLT.AGO hunk 0, C:0x7A90..0x7DB8 (808 bytes, five functions, inline strings).  Starflight game code.  The error
  * text names "heal-ov.c" (the doctor's overlay has a copy of the skill lookup).
  *
- * The state block holds six station words at 0x248 (Captain, Science, Navigator, Engineer, Comm, Doctor; the value is the byte
+ * The state block holds six station words, gs.post_slot (Captain, Science, Navigator, Engineer, Comm, Doctor; the value is the byte
  * offset of that officer's 22-byte crew record, relative to the block), so a station is addressed here by its byte offset
  * 0, 2, ..., 10.  Each crew record: +0x22 name, +0x31..+0x35 the five skills, +0x36 the health (0 = dead).
  *

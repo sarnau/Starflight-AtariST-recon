@@ -95,11 +95,11 @@ WORD py, px, slot, seed;
  *
  *   C:1078A  drawmap    every map cell as one coloured cell through the palette row, then a frame
  *   C:10870  drawlegend frame and eight colour bars (palette row reversed)
- *   C:108E6  curcross   a cross: one full-height line at x and one full-width line at y (colour 0x82)
+ *   C:108E6  curcross   a cross: one full-height line at x and one full-width line at y (colour CLR_XOR | CLR_RED)
  *   C:10936  curbox     two crosses (old and new position)
  *   C:109CA  curmouse   mouse position -> planet coordinates (0..1151), plus keyboard offsets
  *   C:10AA2  coordmap   planet coordinates -> map cell position
- *   C:10ADA  curidle    true once every 0x24 ticks
+ *   C:10ADA  curidle    true once every 36 ticks
  * The colour index of drawmap is the elevation macro (e - ELEV_BASE) / ELEV_STEP clamped to 0..7 expanded in place.
  */
 

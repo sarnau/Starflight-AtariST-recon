@@ -34,10 +34,10 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 struct vessel {			/* 22 bytes: one vessel type of the encounter's race (VESSELS.DAT), vtypes[] at D:D302 */
 	WORD vs_mass;		/* +00 mass in metric tons (the scan's MASS; relative size = shipmass() / it) */
 	WORD vs_hp;		/* +02 maximum hit points (the PC data sheets: "Armor Points") */
-	WORD vs_shield;		/* +04 maximum shield points (its low byte, +05, is enc_load_vessel_types' "has shields" flag:
-				   no record's shield is a multiple of 256); grows by 5 per AI step while an alien of the type is below
-				   it (the aliens adapt:
-				   reinforcements built from vtypes[] arrive stronger; vtypes[] is reloaded from vessels.dat per encounter) */
+	WORD vs_shield;		/* +04 maximum shield points (its low byte, +05, is enc_load_vessel_types' "has shields"
+				   flag: no record's shield is a multiple of 256); grows by 5 per AI step while an alien
+				   of the type is below it (the aliens adapt: reinforcements built from vtypes[] arrive
+				   stronger; vtypes[] is reloaded from vessels.dat per encounter) */
 	BYTE vs_race;		/* +06 race (-> al_race) */
 	BYTE vs_type;		/* +07 vessel type (-> al_type), VT_*; also its slot in vtypes[] */
 	UBYTE vs_str;		/* +08 strength points (the PC data sheets call +08 "Energy" and +09 "Bio") */
@@ -137,8 +137,7 @@ extern BYTE cur_alien;		/* D:D36D slot the AI is working on */
 extern BYTE shot_done[];	/* D:D36E [SHOT_SLOTS] shot has exploded */
 extern WORD alien_str;		/* D:D382 total strength of the aliens */
 extern BYTE al_state[];		/* D:D384 [NSHIPSLOTS + 1] per slot: 1 fired its laser at the player, a cloaked miss
-				   (the beam is drawn jittered),
-				   2 laser hit (drawn without jitter) */
+				   (the beam is drawn jittered), 2 laser hit (drawn without jitter) */
 extern WORD target_slot;	/* D:D39E target of the player's last shot; > 0 draws the laser beam */
 
 extern VOID combat_spawn_projectile(), enc_alien_face_motion();

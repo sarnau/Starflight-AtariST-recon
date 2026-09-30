@@ -2,10 +2,9 @@
  * enc.h - the encounter of overlay O1: ship slots, vessel types, encounter records and shots, and the combat globals.
  * Layouts are recovered from the offsets the code uses.
  *
- * One struct each for the ship slot (struct alien) and the vessel type (struct vtype).  Two further views stay, because the
- * code reads the same bytes through them in a way one struct cannot express: struct ship (arena[], the slots seen from
- * D:D0AC, two
- * bytes in) and struct vrec (a record of vessels.dat as read, whose +5 is read as a byte although +4 is a WORD).
+ * One struct each for the ship slot (struct alien) and the vessel type (struct vtype).  One further view stays, because the
+ * code reads the same bytes through it in a way one struct cannot express: struct vrec (a record of vessels.dat as read,
+ * whose +5 is read as a byte although +4 is a WORD).
  */
 #ifndef ENC_H
 #define ENC_H
@@ -18,27 +17,12 @@ struct alien {			/* 24 bytes: one encounter ship slot, aliens[] at D:D0AA; slot 
 	WORD al_x;		/* +02 position */
 	WORD al_y;		/* +04 */
 	WORD al_spare_after_y;		/* +06 */
-	WORD al_hp;		/* +08 hit points now; <= 0 is dead */
+	WORD al_hp;		/* +08 hit points now; <= 0 is dead, 0 a wreck (salvage) */
 	WORD al_shield;		/* +0A shield points now */
-	BYTE al_item[3];	/* +0C cargo element ids */
-	BYTE al_qty[4];		/* +0F cargo amounts: [0] Endurium, [1..3] of al_item[0..2] */
+	BYTE al_item[3];	/* +0C cargo element ids, 0 = empty */
+	UBYTE al_qty[4];	/* +0F cargo amounts: [0] Endurium, [1..3] of al_item[0..2] */
 	BYTE al_frame;		/* +13 heading / sprite frame; AL_WRECK when destroyed */
 	LONG al_time;		/* +14 time of the next action */
-};
-
-struct ship {			/* 24 bytes: the same slots seen from D:D0AC (arena[] = aliens[] + 2 bytes), as the
-				   arena, wreck and
-				   salvage code addresses them: every offset here is the struct alien offset - 2 */
-	WORD ar_x;		/* +00 (al_x) */
-	WORD ar_y;		/* +02 (al_y) */
-	WORD ar_spare_after_y;		/* +04 (al_spare_after_y) */
-	WORD ar_hp;		/* +06 hit points; 0 = wreck (al_hp) */
-	WORD ar_shield;		/* +08 (al_shield) */
-	BYTE ar_kind[3];	/* +0A cargo kind of the three cargo slots, 0 = empty (al_item) */
-	UBYTE ar_endurium;	/* +0D Endurium carried (al_qty[0]) */
-	UBYTE ar_qty[3];	/* +0E quantity of the three cargo slots (al_qty[1..3]) */
-	BYTE ar_dir;		/* +11 heading / sprite frame (al_frame) */
-	BYTE ar_time_overlap[6];		/* +12 (al_time, and the first two bytes of the next slot) */
 };
 
 /* vessel types (vs_type, al_type): a race's records sit in vtypes[] in this order */
@@ -160,7 +144,6 @@ extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view
 #define MISSILE_PLASMA	6		/* the missile class of the Plasma Bolt (drawn as a tile, the others as a dot) */
 #define NSHIPSLOTS	25		/* aliens[]: the player and up to 24 aliens */
 extern struct alien aliens[];	/* D:D0AA the ship slots */
-#define arena	((struct ship *) &aliens[0].al_x)	/* D:D0AC the same slots seen two bytes in, as struct ship */
 extern struct vessel vtypes[];	/* D:D302 the vessel types of the encounter's race */
 extern WORD nalien;		/* D:D35A number of ships besides the player */
 extern BYTE ship_cloak;		/* D:D36C */

@@ -54,8 +54,8 @@ BYTE seltarget()
 	BYTE key;
 
 	moudef(NULL);
-	x = arena[1].ar_x;
-	y = arena[1].ar_y;
+	x = aliens[1].al_x;
+	y = aliens[1].al_y;
 	enc2scr(&x, &y);
 	cross(y, x);
 	sel = 1;
@@ -70,8 +70,8 @@ BYTE seltarget()
 		unscale(AT(36), AT(40), my, mx, &my, &mx);
 		best = 10;
 		for (i = 1; i <= nalien; i++) {
-			x = (arena[i].ar_x - arena[0].ar_x) * 2 / 3 / zoom;
-			y = (arena[i].ar_y - arena[0].ar_y) * 2 / 3 / zoom;
+			x = (aliens[i].al_x - aliens[0].al_x) * 2 / 3 / zoom;
+			y = (aliens[i].al_y - aliens[0].al_y) * 2 / 3 / zoom;
 			d = max(abs(x - mx), abs(y - my));
 			if (d < best) {
 				best = d;
@@ -82,8 +82,8 @@ BYTE seltarget()
 			sel = cur % nalien + 1;
 		if (sel != cur) {
 			cross(oy, ox);
-			x = arena[sel].ar_x;
-			y = arena[sel].ar_y;
+			x = aliens[sel].al_x;
+			y = aliens[sel].al_y;
 			enc2scr(&x, &y);
 			cross(y, x);
 			cur = sel;
@@ -104,8 +104,8 @@ BYTE slot;
 {
 	WORD dx, dy;
 
-	dx = arena[slot].ar_x - arena[0].ar_x;
-	dy = arena[slot].ar_y - arena[0].ar_y;
+	dx = aliens[slot].al_x - aliens[0].al_x;
+	dy = aliens[slot].al_y - aliens[0].al_y;
 	if (dx == 0 && dy == 0)
 		return -1;
 	switch (gs.heading) {		/* one below the real headings: the original's slip (bugs.md) */
@@ -154,7 +154,7 @@ BYTE want;
 	sel = 0;
 	best = 250;
 	for (i = 1; i <= nalien; i++) {
-		if (arena[i].ar_hp > 0 && inarc(i) && combat_dist_to_player(i) < best) {
+		if (aliens[i].al_hp > 0 && inarc(i) && combat_dist_to_player(i) < best) {
 			best = combat_dist_to_player(i);
 			sel = i;
 		}
@@ -162,7 +162,7 @@ BYTE want;
 	if (sel)
 		return want ? sel : best;
 	for (i = 1; i <= nalien; i++) {
-		if (arena[i].ar_hp > 0 && combat_dist_to_player(i) < best) {
+		if (aliens[i].al_hp > 0 && combat_dist_to_player(i) < best) {
 			best = combat_dist_to_player(i);
 			sel = i;
 		}

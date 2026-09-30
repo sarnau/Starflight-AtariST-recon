@@ -31,23 +31,23 @@ BYTE debristo()
 	cargo_select(INV_TV);
 	cargo_set_no_merge(-1);
 	for (i = 1; i <= nalien; i++) {
-		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
-			if (arena[i].ar_endurium)
-				cargo_add(OBJ_MINERAL, MIN_ENDURIUM, arena[i].ar_endurium);
-			if (c = arena[i].ar_kind[0]) {
+		if (aliens[i].al_hp == 0 && combat_dist_to_player(i) < 15) {
+			if (aliens[i].al_qty[0])
+				cargo_add(OBJ_MINERAL, MIN_ENDURIUM, aliens[i].al_qty[0]);
+			if (c = aliens[i].al_item[0]) {
 				any = -1;
-				if (arena[i].ar_qty[0])
-					cargo_add(OBJ_MINERAL, c, arena[i].ar_qty[0]);
+				if (aliens[i].al_qty[1])
+					cargo_add(OBJ_MINERAL, c, aliens[i].al_qty[1]);
 			}
-			if (c = arena[i].ar_kind[1]) {
+			if (c = aliens[i].al_item[1]) {
 				any = -1;
-				if (arena[i].ar_qty[1])
-					cargo_add(OBJ_MINERAL, c, arena[i].ar_qty[1]);
+				if (aliens[i].al_qty[2])
+					cargo_add(OBJ_MINERAL, c, aliens[i].al_qty[2]);
 			}
-			if (c = arena[i].ar_kind[2]) {
+			if (c = aliens[i].al_item[2]) {
 				any = -1;
-				if (arena[i].ar_qty[2])
-					cargo_add(OBJ_MINERAL, c, arena[i].ar_qty[2]);
+				if (aliens[i].al_qty[3])
+					cargo_add(OBJ_MINERAL, c, aliens[i].al_qty[3]);
 			}
 		}
 	}
@@ -62,31 +62,31 @@ VOID debrisfrom()
 
 	cargo_select(INV_TV);
 	for (i = 1; i <= nalien; i++) {
-		if (arena[i].ar_hp == 0 && combat_dist_to_player(i) < 15) {
+		if (aliens[i].al_hp == 0 && combat_dist_to_player(i) < 15) {
 			if (cargo_find(OBJ_MINERAL, MIN_ENDURIUM)) {
-				arena[i].ar_endurium = n = cargo_cur_volume();
+				aliens[i].al_qty[0] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
-				arena[i].ar_endurium = 0;
-			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[0])) {
-				arena[i].ar_qty[0] = n = cargo_cur_volume();
+				aliens[i].al_qty[0] = 0;
+			if (cargo_find(OBJ_MINERAL, aliens[i].al_item[0])) {
+				aliens[i].al_qty[1] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
-				arena[i].ar_qty[0] = 0;
-			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[1])) {
-				arena[i].ar_qty[1] = n = cargo_cur_volume();
+				aliens[i].al_qty[1] = 0;
+			if (cargo_find(OBJ_MINERAL, aliens[i].al_item[1])) {
+				aliens[i].al_qty[2] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
-				arena[i].ar_qty[1] = 0;
-			if (cargo_find(OBJ_MINERAL, arena[i].ar_kind[2])) {
-				arena[i].ar_qty[2] = n = cargo_cur_volume();
+				aliens[i].al_qty[2] = 0;
+			if (cargo_find(OBJ_MINERAL, aliens[i].al_item[2])) {
+				aliens[i].al_qty[3] = n = cargo_cur_volume();
 				if (n)
 					cargo_remove_cur();
 			} else
-				arena[i].ar_qty[2] = 0;
+				aliens[i].al_qty[3] = 0;
 		}
 	}
 	arena_reset(debrisbuf, "restdeb");

@@ -1876,6 +1876,15 @@ plncache.c, with other data in front). The 64 history comments are gone. The uni
 memory order: that is how the original must have had them (see above). Checks: `asmcheck.py` 204 modules identical (the
 two moves: the definition changes files); the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The arena view dropped: one struct for the ship slots (done).** `arena` (a macro, `(struct ship *) &aliens[0].al_x`) and
+`struct ship` described the ship slots two bytes in, as the encounter's debris, drawing, view and targeting files
+address them; enc.h said one struct could not express that. It can: Aztec folds the two bytes into the symbol's address,
+so `aliens[i].al_x` compiles to the same instruction as `arena[i].ar_x`. The 52 accesses of o1_enc_debris.c,
+o1_enc_draw.c, o1_enc_view.c and o1_enc_target.c read `aliens[i].al_*` (`ar_kind[k]` = `al_item[k]`, `ar_endurium` =
+`al_qty[0]`, `ar_qty[k]` = `al_qty[k + 1]`, `ar_dir` = `al_frame`); `al_qty` is `UBYTE` (the view's type: `BYTE` added an
+`ext.w`, the other users compile the same either way). `struct ship` and the macro are gone. Checks: `asmcheck.py` 204
+modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; ghidra_sync 42 structs (one less).
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

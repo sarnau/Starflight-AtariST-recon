@@ -110,10 +110,10 @@ VOID drawships()
 
 	shipblink();
 	for (i = 1; i <= nalien; i++) {
-		x = arena[i].ar_x;
-		y = arena[i].ar_y;
+		x = aliens[i].al_x;
+		y = aliens[i].al_y;
 		enc2scr(&x, &y);
-		dir = arena[i].ar_dir;
+		dir = aliens[i].al_frame;
 		alienspr(x, y, dir);
 	}
 }
@@ -163,8 +163,8 @@ VOID beams()
 	WORD x, y, sx, sy;
 
 	if (target_slot > 0) {
-		x = arena[target_slot].ar_x;
-		y = arena[target_slot].ar_y;
+		x = aliens[target_slot].al_x;
+		y = aliens[target_slot].al_y;
 		enc2scr(&x, &y);
 		sx = AT(40);
 		sy = AT(36);
@@ -174,8 +174,8 @@ VOID beams()
 	}
 	for (i = 1; i <= nalien; i++) {
 		if (al_state[i]) {
-			x = arena[i].ar_x;
-			y = arena[i].ar_y;
+			x = aliens[i].al_x;
+			y = aliens[i].al_y;
 			sx = AT(40);
 			sy = AT(36);
 			if (al_state[i] == 1) {
@@ -183,7 +183,7 @@ VOID beams()
 				sy += (rand(3) - 1) * 5;
 			}
 			enc2scr(&x, &y);
-			stepdir(&x, &y, arena[i].ar_dir);
+			stepdir(&x, &y, aliens[i].al_frame);
 			drwline(y, x, sy, sx, CLR_RED);
 			al_state[i] = 0;
 		}

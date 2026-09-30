@@ -15,15 +15,15 @@
 VOID enc2scr(px, py)
 WORD *px, *py;
 {
-	*px = (*px - arena[0].ar_x) * 2 / 3 / zoom + AT(40);
-	*py = (*py - arena[0].ar_y) * 2 / 3 / zoom + AT(36);
+	*px = (*px - aliens[0].al_x) * 2 / 3 / zoom + AT(40);
+	*py = (*py - aliens[0].al_y) * 2 / 3 / zoom + AT(36);
 }
 
 BYTE inview(x, y)
 WORD x, y;
 {
-	x = (x - arena[0].ar_x) * 2 / 3 / zoom;
-	y = (y - arena[0].ar_y) * 2 / 3 / zoom;
+	x = (x - aliens[0].al_x) * 2 / 3 / zoom;
+	y = (y - aliens[0].al_y) * 2 / 3 / zoom;
 	if (x >= -33 && x <= 33 && y >= -27 && y <= 27)
 		return -1;
 	else
@@ -40,14 +40,14 @@ BYTE calczoom()
 	nx = 1000;
 	ny = 1000;
 	for (i = 1; i <= nalien; i++) {
-		mx = max(mx, abs(arena[i].ar_x - arena[0].ar_x));
-		my = max(my, abs(arena[i].ar_y - arena[0].ar_y));
-		nx = min(nx, abs(arena[i].ar_x - arena[0].ar_x));
-		ny = min(ny, abs(arena[i].ar_y - arena[0].ar_y));
+		mx = max(mx, abs(aliens[i].al_x - aliens[0].al_x));
+		my = max(my, abs(aliens[i].al_y - aliens[0].al_y));
+		nx = min(nx, abs(aliens[i].al_x - aliens[0].al_x));
+		ny = min(ny, abs(aliens[i].al_y - aliens[0].al_y));
 	}
 	zoom = ZOOM_NEAR;
-	cx = arena[0].ar_x;
-	cy = arena[0].ar_y;
+	cx = aliens[0].al_x;
+	cy = aliens[0].al_y;
 	if (!inview(mx + cx, my + cy))
 		zoom = ZOOM_MID;
 	if (!inview(mx + cx, my + cy))

@@ -2055,6 +2055,9 @@ up in place of its declaration. asmcheck shows every file as CODE, as the data t
 o2_terrain.c no longer compiles cleanly), so all seven stay; recon/README.md lists them under the data placement the
 linker dictates. No source changed.
 
+Correction: the notepad's click area in bridge.c is `PAD_ROWS * 4` rows (the notepad's lines), not `TW_ROWS * 4` as
+written in the earlier batch (both are 6). asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

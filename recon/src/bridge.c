@@ -688,7 +688,7 @@ VOID bridge_log_click()
 
 	moupos(&y, &x);
 	unscale(AT_MID(26), AT(4), y, x, &y, &x);
-	if (y >= 0 && y < TW_ROWS * 4 && x >= 0 && x < LOG_COLS * 4)
+	if (y >= 0 && y < PAD_ROWS * 4 && x >= 0 && x < LOG_COLS * 4)
 		padkey(0, y, x);
 	else
 		bonk();

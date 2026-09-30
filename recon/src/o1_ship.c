@@ -121,12 +121,18 @@ WORD n;
  *   O1:2E7E  ship_print_component_status  name; armor class / points or class; efficiency; "Current Functionality: ..."
  *   O1:312C  ship_print_crew_status       name is injured / not injured / dead, vitality, durability
  */
+/* ship_print_component_status: the state of a component */
+#define CS_OPERATIVE	1
+#define CS_INOPERATIVE	0		/* switched off by damage (gs.engine_off ..) */
+#define CS_DESTROYED	(-1)		/* its condition is 0 */
+#define CS_NONE		(-2)		/* not fitted (class 0) */
+
 VOID ship_print_component_status(comp)
 WORD comp;
 {
 	BYTE res;
 
-	res = 1;
+	res = CS_OPERATIVE;
 	tw_clear();
 	tw_printf("%s\n", ship_component_name(comp));
 	switch (comp) {
@@ -137,60 +143,60 @@ WORD comp;
 	case COMP_ENGINE:
 		tw_printf("Class: %d\n", gs.engine_class);
 		if (gs.engine_off)
-			res = 0;
+			res = CS_INOPERATIVE;
 		if (gs.engine_cond <= 0)
-			res = -1;
+			res = CS_DESTROYED;
 		break;
 	case COMP_SENSOR:
 		if (gs.sens_off)
-			res = 0;
+			res = CS_INOPERATIVE;
 		if (gs.sensor_cond <= 0)
-			res = -1;
+			res = CS_DESTROYED;
 		break;
 	case COMP_COMM:
 		if (gs.comm_off)
-			res = 0;
+			res = CS_INOPERATIVE;
 		if (gs.comm_cond <= 0)
-			res = -1;
+			res = CS_DESTROYED;
 		break;
 	case COMP_SHIELD:
 		tw_printf("Class: %d\n", gs.shield_class);
 		if (gs.shield_off)
-			res = 0;
+			res = CS_INOPERATIVE;
 		if (gs.shield_cond <= 0)
-			res = -1;
+			res = CS_DESTROYED;
 		if (gs.shield_class == 0)
-			res = -2;
+			res = CS_NONE;
 		break;
 	case COMP_MISSILE:
 		tw_printf("Class: %d\n", gs.missile_class);
 		if (gs.miss_off)
-			res = 0;
+			res = CS_INOPERATIVE;
 		if (gs.missile_cond <= 0)
-			res = -1;
+			res = CS_DESTROYED;
 		if (gs.missile_class == 0)
-			res = -2;
+			res = CS_NONE;
 		break;
 	case COMP_LASER:
 		tw_printf("Class: %d\n", gs.laser_class);
 		if (gs.laser_off)
-			res = 0;
+			res = CS_INOPERATIVE;
 		if (gs.laser_cond <= 0)
-			res = -1;
+			res = CS_DESTROYED;
 		if (gs.laser_class == 0)
-			res = -2;
+			res = CS_NONE;
 		break;
 	}
-	if (res != -2)
+	if (res != CS_NONE)
 		tw_printf("Efficiency: %3d%\n", GSB(ship_component_eff_offset(comp)));
 	switch (res) {
-	case 1:
+	case CS_OPERATIVE:
 		tw_printf("Current Functionality: Operative\n");
 		break;
-	case 0:
+	case CS_INOPERATIVE:
 		tw_printf("Current Functionality: INOPERATIVE\n");
 		break;
-	case -1:
+	case CS_DESTROYED:
 		tw_printf("Current Functionality: DESTROYED\n");
 		break;
 	}

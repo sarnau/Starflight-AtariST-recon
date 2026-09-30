@@ -1712,6 +1712,11 @@ terrain vehicle (`10 * TICKS_SECOND`). `COMBAT_TICK` is decimal (36, was 0x24: a
 flee. The 72 of the orbit-permission deadline (timer-A firings, not ticks) and the slot spread of `enc_create_ship`
 stay. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The component states named (done).** o1_ship.c `CS_OPERATIVE` (1), `CS_INOPERATIVE` (0, switched off by damage),
+`CS_DESTROYED` (-1, condition 0), `CS_NONE` (-2, not fitted): `ship_print_component_status` sets and prints them (were
+1 / 0 / -1 / -2). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0
+mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

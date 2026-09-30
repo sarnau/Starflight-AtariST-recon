@@ -9,8 +9,7 @@ typedef unsigned int UWORD;
 typedef unsigned long ULONG;
 #define VOID void
 #define NULL 0L		/* as Aztec's stdio.h: a pointer is 4 bytes, an int 2 */
-#define TRUE 1
-#define FALSE 0
+/* a flag is true as -1 (all bits set) and false as 0, the original's convention: no TRUE / FALSE */
 /* the offset of member m in struct t; the (LONG) keeps Aztec from folding the address to 0 */
 #define offsetof(t, m)	((WORD) (LONG) &((t *) 0)->m)
 #endif

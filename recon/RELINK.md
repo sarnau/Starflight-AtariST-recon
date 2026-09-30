@@ -1752,6 +1752,10 @@ private copy) size the list and pane arrays and replace the 38 bare 2s of `cargo
 `TW_ROWS_SHORT` (4: driving, walking, the weapon frame shown) in o2_tv.c (were 6 / 4). Comment and constant only:
 `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**TRUE / FALSE dropped (done).** sf.h defined `TRUE` 1 and `FALSE` 0, which no code used: the sources write a true flag
+as -1, as the original compiled (`setshow(-1)` ...). sf.h now says so in a comment instead. Checks: `asmcheck.py` 204
+modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.py --dry-run` runs.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

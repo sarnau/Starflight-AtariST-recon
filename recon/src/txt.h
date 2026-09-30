@@ -57,7 +57,9 @@ extern WORD txtx;
 extern WORD txty;
 extern WORD prompty, promptx;	/* D:9266, D:9268 */
 extern WORD winh0, twmark;	/* D:9168, D:916A */
-extern BYTE linebuf[];		/* D:917A 6 x 39 */
+#define TW_ROWS		6		/* the text window's lines (linebuf) */
+#define TW_LINE		39		/* bytes per line in linebuf: 38 columns and a NUL */
+extern BYTE linebuf[];		/* D:917A TW_ROWS lines of TW_LINE */
 
 /* keyget()'s codes above the characters: the eight directions and the centre as on the numeric keypad (the arrow keys give
  * the codes of 8, 4, 6 and 2), keypad 0, Delete, and the function keys K_F1 .. K_F1 + 9 */

@@ -48,7 +48,7 @@ WORD wincol;		/* D:9174 */
 WORD twclr;		/* D:9176 */
 BYTE twbuf;		/* D:9178 */
 BYTE twbuf_pad;		/* D:9179 alignment */
-BYTE linebuf[234];		/* D:917A */
+BYTE linebuf[TW_ROWS * TW_LINE];		/* D:917A */
 WORD twlines;		/* D:9264 */
 WORD prompty;		/* D:9266 */
 WORD promptx;		/* D:9268 */
@@ -371,7 +371,7 @@ BYTE *desctext;		/* D:BEAA */
 BYTE enc_hyper;		/* D:BEAE */
 BYTE enc_hyper_pad;		/* D:BEAF alignment */
 WORD bridge_unused_word;		/* D:BEB0 */
-UBYTE elevmap[1200];		/* D:BEB2 */
+UBYTE elevmap[(MAP_H + 1) * MAP_W];		/* D:BEB2 one row more than the map: the fractal's column MAP_W runs past the last row */
 WORD comm_alien_lines;		/* D:C362 */
 WORD comm_unanswered_calls;		/* D:C364 */
 UBYTE comm_race_id;		/* D:C366 */

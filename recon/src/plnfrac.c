@@ -51,7 +51,7 @@ WORD depth;
 
 	if (h >= 3) {
 		hh = h / 2;
-		ma = midcell(p = &elevmap[(y + hh) * 48L + x], c0, c2, depth);
+		ma = midcell(p = &elevmap[(y + hh) * (LONG) MAP_W + x], c0, c2, depth);
 		mc = midcell(p + w - 1, c1, c3, depth);
 	} else {
 		hh = 1;
@@ -60,10 +60,10 @@ WORD depth;
 	}
 	if (w >= 3) {
 		ww = w / 2;
-		m9 = midcell(p = &elevmap[y * 48L + ww + x], c0, c1, depth);
-		mb = midcell(p + (h - 1) * 48, c2, c3, depth);
+		m9 = midcell(p = &elevmap[y * (LONG) MAP_W + ww + x], c0, c1, depth);
+		mb = midcell(p + (h - 1) * MAP_W, c2, c3, depth);
 		if (h >= 3) {
-			md = midcell(p + hh * 48, mb, m9, depth);
+			md = midcell(p + hh * MAP_W, mb, m9, depth);
 			if (h == 3) {
 				hh = 2;
 				md = mb;

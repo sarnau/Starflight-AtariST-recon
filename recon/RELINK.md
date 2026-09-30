@@ -1581,6 +1581,12 @@ sizes `aliens[]` and `al_state[NSHIPSLOTS + 1]` and bounds the slot loops of `en
 + 1]`, `grpname[NGROUPS][GRPNAME_LEN]`, `grpslot[]`, `grplru[]` and replace the bare 16s of mem.c, grpkill.c and grpwcb.c.
 Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The text window's and the elevation map's sizes named (done).** txt.h: `TW_ROWS` (6) and `TW_LINE` (39: 38 columns and a
+NUL) size `linebuf` and replace the `* 39` and the scroll's 195 (`(TW_ROWS - 1) * TW_LINE`) in txtwin.c. `elevmap` is
+`[(MAP_H + 1) * MAP_W]` (1200): one row more than the map, since `fractal` runs over `MAP_W + 1` columns and the last one
+of the last row lies past it; plnfrac.c steps rows by `MAP_W` (was 48). Checks: `asmcheck.py` 204 modules identical;
+the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -508,7 +508,7 @@ VOID tw_rule()
 	tw_check_more();
 	y = twrow * 4 + winy + 1;
 	if (twbuf)
-		linebuf[(LONG) twrow * 39] = 1;
+		linebuf[(LONG) twrow * TW_LINE] = 1;
 	fillrec(y, winx, y + 1, winw * 4 + winx, wincol ^ 1);
 	tw_newline(-1);
 	setshow(shown);
@@ -518,8 +518,8 @@ VOID tw_buf_clear_from(row, col)
 WORD row, col;
 {
 	if (twbuf) {
-		memset(&linebuf[(LONG) row * 39 + col], winw - col, ' ');
-		linebuf[(LONG) row * 39 + winw] = 0;
+		memset(&linebuf[(LONG) row * TW_LINE + col], winw - col, ' ');
+		linebuf[(LONG) row * TW_LINE + winw] = 0;
 	}
 }
 
@@ -528,14 +528,14 @@ WORD row;
 {
 	WORD y;
 
-	if (linebuf[(LONG) row * 39] == 1) {
+	if (linebuf[(LONG) row * TW_LINE] == 1) {
 		y = row * 4 + winy + 1;
 		fillrec(row * 4 + winy, winx, (row + 1) * 4 + winy, winw * 4 + winx, wincol);
 		fillrec(y, winx, y + 1, winw * 4 + winx, CLR_BLACK);
 	} else {
-		linebuf[(LONG) row * 39 + winw] = 0;
+		linebuf[(LONG) row * TW_LINE + winw] = 0;
 		fillrec(row * 4 + winy, winx, (row + 1) * 4 + winy, winw * 4 + winx, wincol);
-		prntat(row * 4 + winy, winx, twclr, "%s", &linebuf[(LONG) row * 39]);
+		prntat(row * 4 + winy, winx, twclr, "%s", &linebuf[(LONG) row * TW_LINE]);
 	}
 }
 
@@ -547,7 +547,7 @@ WORD n;
 		return;
 	n = min(n, winw - twcol);
 	if (twbuf)
-		memmove_src2dest(s, &linebuf[(LONG) twrow * 39 + twcol], n);
+		memmove_src2dest(s, &linebuf[(LONG) twrow * TW_LINE + twcol], n);
 	s[n] = 0;
 	prntat(twrow * 4 + winy, twcol * 4 + winx, twclr, "%s", s);
 }
@@ -574,7 +574,7 @@ BYTE onshown;
 		setshow(-1);
 	}
 	if (twbuf) {
-		memmove_src2dest(&linebuf[39], &linebuf[0], 195);
+		memmove_src2dest(&linebuf[TW_LINE], &linebuf[0], (TW_ROWS - 1) * TW_LINE);
 		tw_buf_clear_from(winh - 1, 0);
 	}
 	i = 0;

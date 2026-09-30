@@ -144,13 +144,13 @@ WORD code;
 
 	c = code;
 	len = WHOLE_NOTE;
-	len >>= c & 7;
-	if (c & 8) {
+	len >>= c & SL_HALVINGS;
+	if (c & SL_DOTTED) {
 		len >>= 1;
 		len *= 3;
 	}
-	if (c & 0x30) {
-		x = (c & 0x30) >> 3;
+	if (c & SL_TUPLET) {
+		x = (c & SL_TUPLET) >> 3;
 		len /= x + 1;
 		len *= x;
 	}

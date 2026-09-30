@@ -1682,6 +1682,10 @@ which the Elowan's and the Thrynn's greetings (comm_msg.c) read of the other rac
 the ally flags became `gs.attitude`. Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all`
 204 modules, 0 mismatches.
 
+**The note-length code named (done).** snd.h, beside `SL_TIE`: `SL_HALVINGS` (7, how often the whole note is halved),
+`SL_DOTTED` (8, * 3 / 2) and `SL_TUPLET` (0x30: x = 2, 4, 6, * x / (x + 1)); `notelen` decodes by them. Checks:
+`asmcheck.py` 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -17,6 +17,9 @@
 #define SE_VOICE	0x81		/* the voice mode (snd_set_voice_mode) */
 #define SE_VOLUME	0x84
 #define SE_END		0xff		/* the end of the voice's events */
+#define SL_HALVINGS	7		/* a length code: how often the whole note is halved */
+#define SL_DOTTED	8		/* dotted: the length * 3 / 2 */
+#define SL_TUPLET	0x30		/* a tuplet: x = (code & SL_TUPLET) >> 3 (2, 4 or 6), the length * x / (x + 1) */
 #define SL_TIE		0x40		/* a length code: the note is tied to the next one */
 #define WHOLE_NOTE	0x6900		/* the length units of a whole note; a length code halves it (notelen) */
 

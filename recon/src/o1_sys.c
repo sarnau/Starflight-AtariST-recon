@@ -257,9 +257,9 @@ WORD dir;
 		shipy -= SYSMAP_STEP_Y;
 	if (dir == HEAD_S || dir == HEAD_SE || dir == HEAD_SW)
 		shipy += SYSMAP_STEP_Y;
-	hit = 0;
+	hit = SYS_STAY;
 	if (shipx < 0 || shipx > SYSMAP_W || shipy < 0 || shipy > SYSMAP_H)
-		hit = -1;
+		hit = SYS_LEAVE;
 	for (i = 0; i < NORBITS; i++) {
 		if (planets[i]) {
 			ax = orbx[i] * SYSMAP_UNIT - 2;

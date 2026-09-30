@@ -44,6 +44,9 @@ extern BYTE comm_bridge_link_active();
 extern BYTE comm_starport_reachable(), comm_can_leave(), enc_check_fixed();
 extern BYTE landsurf();
 extern WORD ship_get_fuel_burn(), comm_poll(), sysmove();
+/* sysmove's result: SYS_STAY, SYS_LEAVE or the orbit (1 ..) of the planet the ship reached */
+#define SYS_STAY	0
+#define SYS_LEAVE	(-1)		/* out of the system map: back to hyperspace */
 extern VOID scan_set_reading_valid(), scan_stellar_parameters(), scan_planet_analysis(), scan_encounter_analysis(), scan_planet(), scan_select_target(), ship_set_fuel_burn(), planet_log_colonization();
 extern VOID enc_set_move_delay(), ship_repair_screen(), ship_heal_screen(), hyper_gm_init(), hyper_gm_fini(), ship_set_cloak(), combat_player_fire(), enc_move_player();
 extern WORD comm_distress_call();

@@ -1721,6 +1721,10 @@ mismatches.
 adds `sizeof(hdr)` to the group (was 12). Checks: `asmcheck.py` 204 modules identical; the relink IDENTICAL;
 `verify.py --all` 204 modules, 0 mismatches.
 
+**sysmove's result named (done).** bridge.h `SYS_STAY` (0) and `SYS_LEAVE` (-1, off the system map); otherwise the
+orbit reached. `sysmove` returns them and `sys_step_result`'s switch tests them (were 0 / -1). Checks: `asmcheck.py` 204
+modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

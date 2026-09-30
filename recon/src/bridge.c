@@ -1602,9 +1602,9 @@ WORD dir;
 
 	res = sysmove(dir - 8);
 	switch (res) {
-	case 0:
+	case SYS_STAY:
 		break;
-	case -1:
+	case SYS_LEAVE:
 		tw_printf("Leaving system...\n");
 		tw_redraw_buffer();
 		gs.sub = BM_HYPER;

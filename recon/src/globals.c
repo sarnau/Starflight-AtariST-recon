@@ -91,7 +91,7 @@ UBYTE *box_end;		/* D:92EA */
 BYTE box_end_spare[8];		/* D:92EE never referenced */
 WORD panel_list_kind;		/* D:92F6 */
 WORD list_sel;		/* D:92F8 */
-WORD list_sel2;		/* D:92FA */
+WORD list_sel_unused;		/* D:92FA set to -1 by the Bridge, never read */
 BYTE want_starmap;		/* D:92FC */
 BYTE want_starmap_pad;		/* D:92FD alignment */
 WORD last_mode;		/* D:92FE */
@@ -109,8 +109,8 @@ WORD bridge_ret;		/* D:930C */
 WORD alien_race;		/* D:930E */
 BYTE alien_present;		/* D:9310 */
 BYTE bridge_from_surface;		/* D:9311 */
-UBYTE *tv_buf1;		/* D:9312 */
-UBYTE *tv_buf2;		/* D:9316 */
+UBYTE *tv_inv_buf;		/* D:9312 */
+UBYTE *ground_inv_buf;		/* D:9316 */
 BYTE cur_menu;		/* D:931A */
 BYTE sensor_target;		/* D:931B */
 BYTE fuel_out;		/* D:931C */
@@ -248,7 +248,7 @@ BYTE laser_deflect;		/* D:9F9F */
 BYTE combat_flag_unused;		/* D:9FA0 */
 BYTE combat_flag_unused_pad;		/* D:9FA1 alignment */
 BYTE *commmem;		/* D:9FA2 */
-BYTE *commmem2;		/* D:9FA6 */
+BYTE *comm_arena_mark;		/* D:9FA6 */
 WORD player_str;		/* D:9FAA */
 WORD comm_officer_race;		/* D:9FAC */
 BYTE comm_just_hailed;		/* D:9FAE */

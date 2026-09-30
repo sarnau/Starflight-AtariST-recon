@@ -247,9 +247,9 @@ extern BYTE alien_present;	/* D:9310 */
 extern BYTE bridge_from_surface;		/* D:9311 */
 extern WORD panel_list_kind;	/* D:92F6 */
 extern WORD list_sel;		/* D:92F8 */
-extern WORD list_sel2;		/* D:92FA */
-extern UBYTE *tv_buf1;		/* D:9312 */
-extern UBYTE *tv_buf2;		/* D:9316 */
+extern WORD list_sel_unused;		/* D:92FA */
+extern UBYTE *tv_inv_buf;		/* D:9312 */
+extern UBYTE *ground_inv_buf;		/* D:9316 */
 extern WORD padrow;		/* D:A0CA */
 extern WORD padcol;		/* D:A0CC */
 extern WORD padline;		/* D:A0CE */

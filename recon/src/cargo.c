@@ -127,7 +127,7 @@ WORD cargo_free_tv()
  */
 BYTE cargo_cur_type()
 {
-	return CUR->type;
+	return CUR->cc_type;
 }
 
 BYTE *cargo_type_name()
@@ -150,7 +150,7 @@ BYTE *cargo_type_name()
 
 BYTE cargo_cur_item()
 {
-	return CUR->item;
+	return CUR->cc_item;
 }
 
 WORD cargo_cur_shape()
@@ -244,7 +244,7 @@ BYTE cargo_next()
 VOID cargo_skip_cur()
 {
 	if (cargo_cursor < cargo_end)
-		cargo_cursor = cargo_record_end(CUR->type);
+		cargo_cursor = cargo_record_end(CUR->cc_type);
 }
 
 BYTE cargo_has_more()
@@ -256,13 +256,13 @@ BYTE cargo_find(type, item)
 BYTE type, item;
 {
 	cargo_rewind();
-	while (cargo_cursor < cargo_end && CUR->type < type)
+	while (cargo_cursor < cargo_end && CUR->cc_type < type)
 		cargo_skip_cur();
 	if (cargo_cursor >= cargo_end)
 		return 0;
-	while (cargo_cursor < cargo_end && CUR->item < item && CUR->type == type)
+	while (cargo_cursor < cargo_end && CUR->cc_item < item && CUR->cc_type == type)
 		cargo_skip_cur();
-	if (!(cargo_cursor < cargo_end && CUR->type == type && CUR->item <= item))
+	if (!(cargo_cursor < cargo_end && CUR->cc_type == type && CUR->cc_item <= item))
 		return 0;
 	return -1;
 }
@@ -335,8 +335,8 @@ WORD qty;
 		if (cargo_end + n > cargo_inv[cargo_cur] + *cargo_inv[cargo_cur] + 3)
 			return 0;
 		memmove_src2dest(cargo_cursor, cargo_record_end(type), (cargo_end - cargo_cursor) * 2);
-		CUR->type = type;
-		CUR->item = item;
+		CUR->cc_type = type;
+		CUR->cc_item = item;
 		switch (cargo_cur_type()) {
 		case OBJ_MINERAL:
 			vol = qty;

@@ -97,16 +97,16 @@ extern BYTE cargo_onepage;		/* D:1056 every row fits on the page: the scroll but
 
 /* the 4-byte records: 1 mineral, 3 message */
 struct cshort {
-	BYTE type;		/* +0x00 */
-	BYTE item;		/* +0x01 */
+	BYTE cs_type;		/* +0x00 */
+	BYTE cs_item;		/* +0x01 */
 	WORD cs_amount;		/* +0x02 mineral: the amount (its volume); message: the day it was found */
 };
 
 /* the creature-derived records: 6 creature, 8 bio data, 9 specimen (record types 8 and 9 hold what was scanned about a
    creature) */
 struct crec {
-	BYTE type;		/* +0x00 */
-	BYTE item;		/* +0x01 */
+	BYTE cc_type;		/* +0x00 */
+	BYTE cc_item;		/* +0x01 */
 	UBYTE cc_gy;		/* +0x02 star location y (printed second) */
 	UBYTE cc_gx;		/* +0x03 star location x (printed first) */
 	UBYTE cc_orbit;		/* +0x04 planetary orbit */

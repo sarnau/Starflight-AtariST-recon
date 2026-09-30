@@ -2007,6 +2007,13 @@ port.h `HULL_REPAIR_PCT`, `SYS_REPAIR_PCT`; cargo.h `MAX_PODS`; enc.h `ALS_MISSE
 Endurium price days and prices (names.c) and `NFLOPS` (drvavail.c). Names only: asmcheck 204 identical; the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+Placeholder names: `cm_s574d` → `cm_line_end`, `cm_s5748` → `cm_ship_prefix`, `list_sel2` → `list_sel_unused` (set,
+never read), `commmem2` → `comm_arena_mark`, `tv_buf1`/`tv_buf2` → `tv_inv_buf`/`ground_inv_buf` (the INV_TV and
+INV_GROUND inventories), `planet_redraw_blocks_a`/`_b` → `planet_redraw_far_blocks`/`planet_redraw_block_objects`; the
+locals `level_is_2` → `two_reached` and `fuel2` → `fuel_now`; the cargo records' members `type`/`item` → `cs_type`/
+`cs_item` and `cc_type`/`cc_item` like their siblings; `songhdr.w[4]` → `sh_unused[4]`. asmcheck with `--as` for the
+eight globals: 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

@@ -199,7 +199,7 @@ extern WORD comm_line_len;
 extern BYTE cm_err_none[], cm_err_tab[];	/* D:56C5, D:56DF */
 extern WORD comm_talk_pct_numer[], comm_talk_pct_denom[];	/* D:55BA, D:55CA */
 extern BYTE cm_esc[];			/* D:56FE the seven escape characters */
-extern BYTE cm_s5748[];
+extern BYTE cm_ship_prefix[];
 extern BYTE *cm_topic_names[];		/* D:5706 */
 extern BYTE cm_att_shown;		/* D:56C4 */
 extern BYTE cm_ann_pre[], cm_ann_pre2[], cm_ann_post[];	/* D:56AF, D:56B9, D:56C2 */
@@ -240,7 +240,7 @@ extern WORD comm_time;
 extern WORD comm_translate_skill;
 #define COMM_MEM_BYTES	12000		/* commmem: the phrase data of both sides (comm_mem_init) */
 extern BYTE *commmem;
-extern BYTE *commmem2;
+extern BYTE *comm_arena_mark;
 extern UBYTE orbit_tries;		/* D:9324 */
 extern WORD player_str;
 extern BYTE comm_just_hailed;

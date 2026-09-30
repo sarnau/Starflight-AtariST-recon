@@ -231,4 +231,4 @@ BYTE *cm_topic_names[] = {
 };
 
 /* D:5748 5 bytes - string (prefix of the ship name escape) */
-BYTE cm_s5748[] = "ISS ";
+BYTE cm_ship_prefix[] = "ISS ";

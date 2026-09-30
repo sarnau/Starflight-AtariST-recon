@@ -1164,12 +1164,12 @@ WORD y0, x0;
  * window's 48 x 24
  * acres (planet_calc_visible_blocks gives the sizes of the first strip, ph / pw, and the number of pieces per
  * direction, ny / nx);
- * zoom level 2 (VM_FAR, the widest view) uses planet_redraw_blocks_a, VM_NEAR and VM_MID draw every cell, then the
- * objects with planet_redraw_blocks_b.
+ * zoom level 2 (VM_FAR, the widest view) uses planet_redraw_far_blocks, VM_NEAR and VM_MID draw every cell, then the
+ * objects with planet_redraw_block_objects.
  *
  *   O2:0EA22  planet_redraw_block_at     draw the cells and objects of the piece at map cell (y, x) placed at view cell (oy, ox)
- *   O2:0EB5C  planet_redraw_blocks_a     up to 3 x 3 pieces (VM_FAR)
- *   O2:0ED1E  planet_redraw_blocks_b     the objects of up to 2 x 2 pieces
+ *   O2:0EB5C  planet_redraw_far_blocks     up to 3 x 3 pieces (VM_FAR)
+ *   O2:0ED1E  planet_redraw_block_objects     the objects of up to 2 x 2 pieces
  *   O2:0EEFC  planet_redraw_all_cells    every cell of the view, then the contours
  *   O2:0EFB6  planet_redraw_view         ENTRY: full redraw of the terrain view
  */
@@ -1201,7 +1201,7 @@ WORD oy, ox;
 	planet_draw_objects(y, x, a, b, oy * h + AT(6), ox * w + AT(4), h, w, viewmode);
 }
 
-VOID planet_redraw_blocks_a(y, x, ph, pw, ny, nx)
+VOID planet_redraw_far_blocks(y, x, ph, pw, ny, nx)
 WORD y, x;
 WORD ph, pw;
 WORD ny, nx;
@@ -1226,7 +1226,7 @@ WORD ny, nx;
 	}
 }
 
-VOID planet_redraw_blocks_b(y, x, pw, ph, ny, nx)
+VOID planet_redraw_block_objects(y, x, pw, ph, ny, nx)
 WORD y, x;
 WORD pw, ph;
 WORD ny, nx;
@@ -1291,9 +1291,9 @@ VOID planet_redraw_view()
 	setshow(0);
 	if (viewmode != VM_FAR) {
 		planet_redraw_all_cells(cy, cx);
-		planet_redraw_blocks_b(cy, cx, pw, ph, ny, nx);
+		planet_redraw_block_objects(cy, cx, pw, ph, ny, nx);
 	} else
-		planet_redraw_blocks_a(cy, cx, ph, pw, ny, nx);
+		planet_redraw_far_blocks(cy, cx, ph, pw, ny, nx);
 	setshow(-1);
 }
 

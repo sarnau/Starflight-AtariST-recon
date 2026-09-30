@@ -94,7 +94,7 @@ extern WORD mood_line_limits[];
 
 VOID comm_update_mood()
 {
-	WORD base_level, outmatched, level_is_2, mood_level;	/* thresholds reached; + 2 (obsequious) when the player
+	WORD base_level, outmatched, two_reached, mood_level;	/* thresholds reached; + 2 (obsequious) when the player
 								   is far stronger */
 	WORD *range;
 
@@ -103,8 +103,8 @@ VOID comm_update_mood()
 		outmatched = 1;
 	else
 		outmatched = 0;
-	level_is_2 = base_level == 2;
-	mood_level = ((player_str - alien_str > 15 && level_is_2) || outmatched ? 2 : 0) + base_level;
+	two_reached = base_level == 2;
+	mood_level = ((player_str - alien_str > 15 && two_reached) || outmatched ? 2 : 0) + base_level;
 	switch (mood_level) {
 	case 0:
 		mood = MOOD_FRIENDLY;
@@ -808,7 +808,7 @@ WORD comm_get_mem_active()
 VOID comm_mem_init()
 {
 	commmem = arena_alloc(COMM_MEM_BYTES, "commmem");
-	commmem2 = commmem;
+	comm_arena_mark = commmem;
 	comm_set_mem_active(-1);
 }
 
@@ -931,6 +931,6 @@ VOID comm_finish()
 	comm_free_text(COMM_OFFICER);
 	enc_set_alien_present(0);
 	comm_reset_state();
-	arena_reset(commmem2, "finicomm");
+	arena_reset(comm_arena_mark, "finicomm");
 	comm_set_mem_active(0);
 }

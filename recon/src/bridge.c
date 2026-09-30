@@ -139,15 +139,15 @@ BYTE cargo_tv_inited()
 
 VOID cargo_tv_init()
 {
-	tv_buf1 = arena_alloc(1000, "inittvinven1");
-	tv_buf2 = arena_alloc(200, "initTVinven2");
-	cargo_init_buffers(tv_buf1, 1000, tv_buf2, 200);
+	tv_inv_buf = arena_alloc(1000, "inittvinven1");
+	ground_inv_buf = arena_alloc(200, "initTVinven2");
+	cargo_init_buffers(tv_inv_buf, 1000, ground_inv_buf, 200);
 	cargo_tv_ready = -1;
 }
 
 VOID cargo_tv_free()
 {
-	arena_reset(tv_buf1, "finitvinven");
+	arena_reset(tv_inv_buf, "finitvinven");
 	cargo_tv_ready = 0;
 }
 
@@ -267,7 +267,7 @@ VOID bridge_station_engineer()
 	panel_list_kind = 0;
 	list_sel = -1;
 	ship_repair_select_next();
-	list_sel2 = -1;
+	list_sel_unused = -1;
 }
 
 VOID bridge_station_comm()
@@ -291,7 +291,7 @@ VOID bridge_station_doctor()
 	panel_list_kind = 1;
 	list_sel = 0;
 	ship_heal_select_next();
-	list_sel2 = -1;
+	list_sel_unused = -1;
 }
 
 VOID bridge_planet_destroyed_event()
@@ -1116,7 +1116,7 @@ BYTE fuel_crit_warned = 0;		/* D:154A */
 VOID bridge_draw_energy_line(y, x)
 WORD y, x;
 {
-	WORD fuel2, fuel, colour, cap;
+	WORD fuel_now, fuel, colour, cap;
 
 	cap = ship_get_fuel_burn();
 	cargo_select(INV_HOLD);
@@ -1128,21 +1128,21 @@ WORD y, x;
 	if (fuel) {
 		fuel_out = 0;
 		prntat(y, x, colour, "%3d.%1d", fuel / 10, fuel % 10);
-		fuel2 = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
-		if (!fuel_low_warned && fuel2 < cap * 19) {
+		fuel_now = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
+		if (!fuel_low_warned && fuel_now < cap * 19) {
 			bonk();
 			fuel_low_warned = -1;
 			tw_printf("Fuel Supply Low!\n");
 			tw_redraw_buffer();
-		} else if (!fuel_crit_warned && fuel2 < cap * 9) {
+		} else if (!fuel_crit_warned && fuel_now < cap * 9) {
 			bonk();
 			fuel_crit_warned = -1;
 			tw_printf("Fuel Supply Critical!\n");
 			tw_redraw_buffer();
 		} else {
-			if (fuel2 > cap * 19)
+			if (fuel_now > cap * 19)
 				fuel_low_warned = 0;
-			if (fuel2 > cap * 9)
+			if (fuel_now > cap * 9)
 				fuel_crit_warned = 0;
 		}
 	} else {

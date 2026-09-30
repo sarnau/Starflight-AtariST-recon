@@ -103,7 +103,7 @@ extern struct slot sndslot[];		/* the NVOICES voice slots (sndseq.c) */
 
 /* the header of the song library file, 10 bytes (sndseq.c) */
 struct songhdr {
-	WORD w[4];
+	WORD sh_unused[4];	/* the first 8 bytes of the header: not read */
 	UBYTE nsongs;
 	BYTE pad;
 };

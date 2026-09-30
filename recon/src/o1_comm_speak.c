@@ -21,7 +21,7 @@
 #include "items.h"
 
 /* D:574D 3 bytes - string appended to every phrase text */
-BYTE cm_s574d[] = { 10, 0, 0 };
+BYTE cm_line_end[] = { 10, 0, 0 };
 
 
 VOID cm_expand(text)
@@ -52,7 +52,7 @@ BYTE *text;
 			rep = comm_captain_name;
 			break;
 		case ESC_SHIP:
-			strcpy(word, cm_s5748);
+			strcpy(word, cm_ship_prefix);
 			strcat(word, comm_ship_name);
 			rep = word;
 			break;
@@ -112,12 +112,12 @@ BYTE *text;
 				}
 			}
 		}
-		if (out - buf + len < (WORD) sizeof(buf) - 2) {	/* room for the line end cm_s574d */
+		if (out - buf + len < (WORD) sizeof(buf) - 2) {	/* room for the line end cm_line_end */
 			memmove_src2dest(start, out, len);
 			out += len;
 		}
 	}
-	strcat(buf, cm_s574d);
+	strcat(buf, cm_line_end);
 	setshow(-1);
 	comm_line_len = strlen(buf);
 	tw_puts(buf);

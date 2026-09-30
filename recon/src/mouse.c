@@ -513,48 +513,24 @@ WORD *xp;
  *   C:18212  moudef    install a 516-byte cursor shape; NULL selects a built-in one by resolution
  *
  * A caller's shape is copied to a frame buffer, its first sixteen image words inverted, and compared with the shape already
- * installed; an identical shape is left alone.  msarrow/mshand are the two built-in cursors (data at D:2B54 / D:2D58).
+ * installed; an identical shape is left alone.  msarrow/mshand are the two built-in cursors (struct mcursor, data at D:2B54 / D:2D58).
  */
 /* D:2B54 516 bytes */
-WORD msarrow[258] = {
-	0, 0x1002,
-	0xc000, 0xe000, 0xf000, 0xf800, 0xfc00, 0xfe00, 0xff00, 0xff80, 0xffc0, 0xffc0, 0xfe00, 0xef00, 0xcf00, 0x0780, 0x0780, 0x0300,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0x4000, 0x6000, 0x7000, 0x7800, 0x7c00, 0x7e00, 0x7f00, 0x7f80, 0x7c00, 0x6c00, 0x4600, 0x0600, 0x0300, 0x0300, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+struct mcursor msarrow = {
+	0, 0, 16, 2,
+	{ 0xc000, 0xe000, 0xf000, 0xf800, 0xfc00, 0xfe00, 0xff00, 0xff80,
+	  0xffc0, 0xffc0, 0xfe00, 0xef00, 0xcf00, 0x0780, 0x0780, 0x0300 },
+	{ { 0, 0x4000, 0x6000, 0x7000, 0x7800, 0x7c00, 0x7e00, 0x7f00,
+	    0x7f80, 0x7c00, 0x6c00, 0x4600, 0x0600, 0x0300, 0x0300 } }
 };
 
 /* D:2D58 516 bytes */
-WORD mshand[258] = {
-	0, 0x1002,
-	0xc000, 0xf000, 0xfc00, 0xff00, 0xffc0, 0xfff0, 0xfffc, 0xffc0, 0xf7c0, 0xc3f0, 0x01f0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0x3000, 0x3c00, 0x3f00, 0x3fc0, 0x3f00, 0x2300, 0x0180, 0x00c0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-	0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+struct mcursor mshand = {
+	0, 0, 16, 2,
+	{ 0xc000, 0xf000, 0xfc00, 0xff00, 0xffc0, 0xfff0, 0xfffc, 0xffc0,
+	  0xf7c0, 0xc3f0, 0x01f0 },
+	{ { 0, 0, 0x3000, 0x3c00, 0x3f00, 0x3fc0, 0x3f00, 0x2300,
+	    0x0180, 0x00c0 } }
 };
 
 /* the masks screen.c fills with: its data cannot hold them, as scrinit.c's, vidinit.c's and drwchar.c's data lie between
@@ -597,9 +573,9 @@ struct mcursor *mp;
 		memmove_src2dest(&mouse, &gmouse, sizeof(gmouse));
 	} else {
 		if (ismono || iscolor)
-			memmove_src2dest(msarrow, &gmouse, sizeof(gmouse));
+			memmove_src2dest(&msarrow, &gmouse, sizeof(gmouse));
 		else
-			memmove_src2dest(mshand, &gmouse, sizeof(gmouse));
+			memmove_src2dest(&mshand, &gmouse, sizeof(gmouse));
 	}
 	mourest();
 	moudraw();

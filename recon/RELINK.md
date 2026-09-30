@@ -2028,6 +2028,12 @@ and recon/README.md's "not idiomatic" list gains them and the creature database'
 declaration `LONG _ldiv();`, never used, is gone. asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204
 modules, 0 mismatches.
 
+The built-in mouse cursors `msarrow` and `mshand` are `struct mcursor` (gfx.h) instead of `WORD [258]`: the hotspot and
+size bytes, the 16 mask words and the image rows, with the zeros after them left to the initializer. asmcheck shows
+mouse.c as CODE, but the only differences are data directives (the header as four `dc.b` for two `dc.w`, a `ds.b 0`
+before each struct, the zero runs as `ds.b`); every instruction is the same, and the relink is IDENTICAL; `verify.py
+--all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

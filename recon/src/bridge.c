@@ -542,12 +542,12 @@ BYTE t;
 
 WORD crew_sci_skill_high()
 {
-	return GSB(gs.post_slot[POST_SCIENCE] + CREW_SCIENCE) > 150;
+	return POST_SKILL(POST_SCIENCE, CREW_SCIENCE) > 150;
 }
 
 BYTE crew_sci_skill_roll()
 {
-	return GSB(gs.post_slot[POST_SCIENCE] + CREW_SCIENCE) > rand(200);
+	return POST_SKILL(POST_SCIENCE, CREW_SCIENCE) > rand(200);
 }
 
 VOID bridge_cmd_sensors()
@@ -1696,14 +1696,14 @@ WORD dir;
 	case BM_SYSTEM:
 		sys_step_result(dir);
 		if (gs.hidecoords)
-			hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 10 <= rand(100));
+			hidecoords(POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION) / 10 <= rand(100));
 		if (panel_kind == PANEL_SHIP)
 			sysdraw(0, -1);
 		galcoords();
 		break;
 	case BM_HYPER:
 		if (gs.hidecoords)
-			hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 10 <= rand(100));
+			hidecoords(POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION) / 10 <= rand(100));
 		hyper_travel_step(dir);
 		galcoords();
 		break;
@@ -2241,7 +2241,7 @@ WORD prev;
 		tw_clear_nh();
 		alien_race = -1;
 		gs.walk_y = -1;
-		ship_set_fuel_burn(7 - gs.engine_class);
+		ship_set_fuel_burn(BURN_BASE - gs.engine_class);
 		cargo_select(INV_HOLD);
 		if (cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT))
 			ship_set_fuel_burn(ship_get_fuel_burn() / 2);

@@ -127,6 +127,8 @@ extern BYTE zoom;		/* D:A130 the arena's scale: arena units per step of the view
 #define AL_WRECK	8		/* al_frame of a destroyed ship */
 #define SHOT_ALIEN	0
 #define SHOT_PLAYER	1
+#define ALS_MISSED	1		/* al_state[]: fired its laser, a cloaked miss */
+#define ALS_HIT		2		/* al_state[]: its laser hit */
 #define MISSILE_PLASMA	6		/* the missile class of the Plasma Bolt (drawn as a tile, the others as a dot) */
 #define NSHIPSLOTS	25		/* aliens[]: the player and up to 24 aliens */
 extern struct alien aliens[];	/* D:D0AA the ship slots */

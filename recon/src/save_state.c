@@ -181,7 +181,7 @@ VOID bank_apply_interest()
 	LONG amount;
 
 	if (gs.game_time > gs.bank_date) {
-		amount = game_state_get_long(GS_CREDITS) * 12;	/* 12 % a year */
+		amount = game_state_get_long(GS_CREDITS) * INTEREST_PCT;
 		amount /= 100;
 		amount *= (LONG) (gs.game_time - gs.bank_date);
 		amount /= YEAR_DAYS;

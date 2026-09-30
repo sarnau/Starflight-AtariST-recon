@@ -76,7 +76,7 @@ VOID ops_evaluations_report()
 				tw_printf("Good Work!  You have located an optimal planet.\n");
 				start_song(SONG_FANFARE);
 			}
-			amt = (LONG) rec->pg_score * 5000;
+			amt = (LONG) rec->pg_score * PLOG_PAY_POINT;
 			tw_printf("You have earned a bonus of %l MU's for this recommendation.\n", amt);
 		} else {
 			tw_printf("Due to ");
@@ -121,7 +121,7 @@ VOID ops_evaluations_report()
 				tw_printf("You have been fined 100 MU's.  ");
 				tw_printf("This is only a warning; your next fine will be heavy!\n");
 			} else {
-				amt = (LONG) nreason * 10000;
+				amt = (LONG) nreason * PLOG_FINE_HAZARD;
 				tw_printf("You have been fined %l MU's.\n", amt);
 			}
 		}
@@ -139,7 +139,7 @@ VOID ops_evaluations_report()
 		tw_printf("SUBJECT: Loss of Terrain Vehicle\n");
 		tw_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
 		tw_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
-		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 10000);
+		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - TV_LOST_FINE);
 		gs.tv_lost = 0;
 		msgfront("Click mouse to continue");
 		kbwait();

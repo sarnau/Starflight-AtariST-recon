@@ -22,7 +22,7 @@ VOID comm_elowan_msg_elan_destroyed()
 {
 	if (gs.egg_fired) {
 		comm_alien_break_off(elowan_msg_elan);
-		comm_alien->cr_attitude = 100;
+		comm_alien->cr_attitude = ATT_MAX;
 	}
 }
 

@@ -88,7 +88,7 @@ struct plog *e;
 
 	old = game_state_get_long(GS_CREDITS);
 	if (e->pg_flags == 0) {
-		v = (LONG) e->pg_score * 5000;
+		v = (LONG) e->pg_score * PLOG_PAY_POINT;
 		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) + v);
 	} else {
 		n = 0;
@@ -107,7 +107,7 @@ struct plog *e;
 		if (!gs.warned)
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - 100);
 		else {
-			v = (LONG) n * 10000;
+			v = (LONG) n * PLOG_FINE_HAZARD;
 			game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - v);
 		}
 	}

@@ -457,7 +457,7 @@ WORD gate;
 {
 	WORD n;
 
-	n = GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION);
+	n = POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION);
 	cargo_select(INV_HOLD);
 	if (cargo_hold_amount(OBJ_ARTIFACT, ART_RING_DEVICE) || game_state_bit_test(GS_FLUXGATES, gate))
 		n = 7;
@@ -594,7 +594,7 @@ WORD dir;
 		warpfx();
 		bridge_enable_cruise_btn();
 		hyper_place_ship();
-		hidecoords((GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) >> 1) <= rand(100) ? 1 : 0);
+		hidecoords((POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION) >> 1) <= rand(100) ? 1 : 0);
 		break;
 	case HM_STAR:
 		tw_reset_line_count();

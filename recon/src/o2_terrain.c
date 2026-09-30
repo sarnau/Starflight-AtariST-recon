@@ -121,7 +121,7 @@ BYTE tv_at_ship()
 
 BYTE tv_nav_skill_high()
 {
-	return GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) > 199;
+	return POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION) > 199;
 }
 
 BYTE tv_nav_lost()

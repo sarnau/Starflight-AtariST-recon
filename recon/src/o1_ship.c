@@ -328,7 +328,7 @@ VOID ship_heal_select_next()
 
 WORD ship_engineer_skill()
 {
-	return GSB(gs.post_slot[POST_ENGINEER] + CREW_ENGINEERING);
+	return POST_SKILL(POST_ENGINEER, CREW_ENGINEERING);
 }
 
 VOID ship_repair_begin()
@@ -530,7 +530,7 @@ VOID ship_heal_tick()
 	WORD off, amt, i, j;
 	BYTE *name;
 
-	amt = GSB(gs.post_slot[POST_DOCTOR] + CREW_MEDICINE);
+	amt = POST_SKILL(POST_DOCTOR, CREW_MEDICINE);
 	amt = (amt + 25) * 2 / 50;
 	if (heal_target) {
 		off = GSW(heal_target * 2 + (GS_POSTS - 2)) + CREW_VITALITY;

@@ -29,6 +29,12 @@
 #include "race.h"
 #include "txt.h"
 
+#define ENDURIUM_DAY2	49		/* 20-02-4620: the Endurium price rises to ENDURIUM_PRICE2 (OPTEXT) */
+#define ENDURIUM_DAY3	134		/* 15-05-4620: and to ENDURIUM_PRICE3 */
+#define ENDURIUM_PRICE1	1000		/* MU per m^3 */
+#define ENDURIUM_PRICE2	1500
+#define ENDURIUM_PRICE3	2000
+
 BYTE racestat[NCRACE * NRSTAT] = {
 	50, 30, 30, 30, 30, 32, 80, 6, 9,
 	30, 50, 50, 0, 0, 16, 60, 8, 6,
@@ -131,19 +137,19 @@ WORD item, kind;
 	if (item == MIN_ENDURIUM && kind == 0) {
 		d = gs.game_time;
 		e = gs.enddate;
-		if (d >= 134) {		/* 15-05-4620: "now 2,000 M.U. per cubic meter" (OPTEXT) */
-			if (e >= 134)
-				return 2000;
-			if (e >= 49)
-				return 1500;
-			return 1000;
+		if (d >= ENDURIUM_DAY3) {		/* 15-05-4620: "now 2,000 M.U. per cubic meter" (OPTEXT) */
+			if (e >= ENDURIUM_DAY3)
+				return ENDURIUM_PRICE3;
+			if (e >= ENDURIUM_DAY2)
+				return ENDURIUM_PRICE2;
+			return ENDURIUM_PRICE1;
 		}
-		if (d >= 49) {		/* 20-02-4620: "raised to 1500 M.U. per cubic meter" (OPTEXT) */
-			if (e >= 49)
-				return 1500;
-			return 1000;
+		if (d >= ENDURIUM_DAY2) {		/* 20-02-4620: "raised to 1500 M.U. per cubic meter" (OPTEXT) */
+			if (e >= ENDURIUM_DAY2)
+				return ENDURIUM_PRICE2;
+			return ENDURIUM_PRICE1;
 		}
-		return 1000;
+		return ENDURIUM_PRICE1;
 	}
 	return mineralprice[item][kind];
 }

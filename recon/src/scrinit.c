@@ -42,7 +42,7 @@ VOID scrinit()
 	lafonts = (*lainit)();
 	xbios(X_CURSCONF, 0);
 	scrrez = Getrez();
-	ismono = (scrrez == 2);
+	ismono = (scrrez == REZ_HIGH);
 	scrdraw = Logbase();
 	drawadr = scrdraw;
 	scralt = scrdraw - 32768L;
@@ -50,10 +50,10 @@ VOID scrinit()
 	for (i = 0; i < NCOLOURS; i++)
 		scrpal[i] = Setcolor(i, scrpal[i]);
 	iscolor = (ismono == 0);
-	if (scrrez == 1)
+	if (scrrez == REZ_MEDIUM)
 		Setscreen(-1L, -1L, 0);
-	memset(scrdraw, 32000, 0);
-	memset(scralt, 32000, 0);
+	memset(scrdraw, SCREEN_BYTES, 0);
+	memset(scralt, SCREEN_BYTES, 0);
 	if (ismono) {
 		nplanes = 1;
 		linewds = 40;

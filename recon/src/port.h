@@ -8,6 +8,8 @@
 #include "gs.h"			/* NPARTS, NCLASSES: partprice */
 
 #define TRAIN_COST	300		/* MU per training session (one skill step) */
+#define HULL_REPAIR_PCT	250		/* MU per missing percent of the hull */
+#define SYS_REPAIR_PCT	100		/* MU per missing percent of the sensors or the communications */
 #define SHIP_MARGIN_PCT	105		/* Ship Configuration's margin: a repair costs 105 % of the damage, a used part
 				   sells for price * condition / 105 */
 

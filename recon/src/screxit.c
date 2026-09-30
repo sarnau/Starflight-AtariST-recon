@@ -15,8 +15,8 @@ VOID screxit()
 {
 	register WORD i;
 
-	memset(scrdraw, 32000, 0);
-	memset(scralt, 32000, 0);
+	memset(scrdraw, SCREEN_BYTES, 0);
+	memset(scralt, SCREEN_BYTES, 0);
 	for (i = 0; i < NCOLOURS; i++)
 		scrpal[i] = (WORD) Setcolor(i, scrpal[i]);
 	if (scrdraw < scralt)

@@ -12,9 +12,11 @@
 #include "sf.h"
 #include "sys.h"
 
+#define NFLOPS		(*(WORD *) 0x4a6L)	/* the TOS system variable _nflops: floppy drives attached */
+
 VOID get_nflops()
 {
-	nflops = *(WORD *) 0x4a6L;
+	nflops = NFLOPS;
 }
 
 WORD drive_is_available(drive)

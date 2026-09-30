@@ -16,6 +16,12 @@
 #include "race.h"
 #include "items.h"
 
+#define LASER_RANGE	60		/* a laser reaches this far; its damage falls to half at the edge */
+#define MISSILE_RANGE	90		/* an alien fires missiles within this distance */
+#define CLOSE_RANGE	30		/* an alien without a laser backs off inside this */
+#define BLAST_CORE	9		/* a missile's explosion: full hit within this, */
+#define BLAST_RADIUS	15		/* a glancing hit within this */
+
 /*
  * o1_enc_alien: accessors of the encounter's ship slots (struct alien, aliens, D:D0AA, 24 bytes each) and the vessel type table.
  *
@@ -232,10 +238,10 @@ BYTE owner, class;
 		shots[i].sh_dy = ty - y;
 		shots[i].sh_x = x;
 		shots[i].sh_y = y;
-		if (owner == 1)
+		if (owner == SHOT_PLAYER)
 			shots[i].sh_speed = shipaccel() + 6;
 		else
-			shots[i].sh_speed = class == 6 ? 0 : vtypes[aliens[cur_alien].al_type].vs_speed + 6;
+			shots[i].sh_speed = class == MISSILE_PLASMA ? 0 : vtypes[aliens[cur_alien].al_type].vs_speed + 6;
 		shot_count[shots[i].sh_owner]++;
 		if (i >= nshot)
 			nshot++;
@@ -271,9 +277,9 @@ VOID combat_shot_explode()
 	for (i = 0; i <= nalien; i++)
 		if (!i || (i && enc_slot_alive(i))) {
 			d = combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[i].al_x, aliens[i].al_y);
-			if (d <= 9)
+			if (d <= BLAST_CORE)
 				combat_apply_hit(1, i);
-			else if (d <= 15)
+			else if (d <= BLAST_RADIUS)
 				combat_apply_hit(2, i);
 		}
 	shot_done[cur_shot] = -1;
@@ -286,7 +292,7 @@ BYTE combat_shot_collide()
 
 	hit = 0;
 	if (!shots[cur_shot].sh_owner) {
-		if (combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[0].al_x, aliens[0].al_y) <= 15) {
+		if (combat_dist(shots[cur_shot].sh_x, shots[cur_shot].sh_y, aliens[0].al_x, aliens[0].al_y) <= BLAST_RADIUS) {
 			combat_shot_explode();
 			hit = -1;
 		}
@@ -564,7 +570,7 @@ BYTE div, slot;
 		else
 			tw_printf("Alien hit by class %d missile!\n", shots[cur_shot].sh_class);
 	} else {
-		dmg = (60 - combat_dist_to_player(slot)) * combat_laser_damage(gs.laser_class) / 60 + combat_laser_damage(gs.laser_class) / 2;
+		dmg = (LASER_RANGE - combat_dist_to_player(slot)) * combat_laser_damage(gs.laser_class) / LASER_RANGE + combat_laser_damage(gs.laser_class) / 2;
 		dmg = max(dmg, 0);
 		tw_reset_line_count();
 		tw_printf("Alien hit by class %d laser!\n", gs.laser_class);
@@ -615,13 +621,13 @@ BYTE div;
 		cls = shots[cur_shot].sh_class;
 		dmg = combat_missile_damage(cls) / div;
 		tw_reset_line_count();
-		if (cls == 6)
+		if (cls == MISSILE_PLASMA)
 			tw_printf("Plasma Bolt Hit!\n", dmg);
 		else
 			tw_printf("Class %d Missile Hit!\n", cls);
 	} else {
 		cls = vtypes[aliens[cur_alien].al_type].vs_laser;
-		dmg = (60 - combat_dist_to_player(cur_alien)) * combat_laser_damage(cls) / 60 + combat_laser_damage(cls) / 2;
+		dmg = (LASER_RANGE - combat_dist_to_player(cur_alien)) * combat_laser_damage(cls) / LASER_RANGE + combat_laser_damage(cls) / 2;
 		dmg = dmg / (laser_deflect ? 4 : 1);
 		dmg = max(dmg, 0);
 		tw_reset_line_count();
@@ -670,7 +676,7 @@ BYTE div;
 				    && !end_code && !enc_hyper) {
 					tw_printf("Captain, I'm reading a massive energy surge from the Crystal Pearl!\n");
 					enc_hyper = -1;
-					hidecoords(GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION) / 2 <= rand(100));
+					hidecoords(POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION) / 2 <= rand(100));
 					return;
 				}
 			}
@@ -762,10 +768,10 @@ VOID combat_alien_fire_missile()
 VOID combat_alien_fire_laser()
 {
 	if (ship_cloak && rand(4))
-		al_state[cur_alien] = 1;
+		al_state[cur_alien] = ALS_MISSED;
 	else
-		al_state[cur_alien] = 2;
-	if (al_state[cur_alien] == 2)
+		al_state[cur_alien] = ALS_HIT;
+	if (al_state[cur_alien] == ALS_HIT)
 		combat_apply_hit(0, 0);
 	enc_delay_next_action();
 	shots_exchanged = -1;
@@ -862,9 +868,9 @@ VOID enc_alien_ai_step()
 	fire_when_hostile = 0;		/* never set: the "|| (fire_when_hostile && hostile)" branch is dead */
 	missile_ready = shot_count[0] < 10 && aliens[cur_alien].al_time <= timrd();
 	laser_ready = aliens[cur_alien].al_time <= timrd();
-	too_close = combat_dist_to_player(cur_alien) <= 30 && !has_laser;
-	in_laser_range = combat_dist_to_player(cur_alien) < 60;
-	in_missile_range = combat_dist_to_player(cur_alien) < 90;
+	too_close = combat_dist_to_player(cur_alien) <= CLOSE_RANGE && !has_laser;
+	in_laser_range = combat_dist_to_player(cur_alien) < LASER_RANGE;
+	in_missile_range = combat_dist_to_player(cur_alien) < MISSILE_RANGE;
 	if (shots_exchanged || mood == MOOD_ATTACK || (fire_when_hostile && mood == MOOD_HOSTILE)) {
 		if (has_laser && laser_ready && in_laser_range)
 			action = AI_LASER;
@@ -912,7 +918,7 @@ VOID combat_acquire_target()
 
 WORD combat_aim_error_fine()
 {
-	return rand(SKILL_MAX - GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION)) / 50 * (rand(2) ? -1 : 1);
+	return rand(SKILL_MAX - POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION)) / 50 * (rand(2) ? -1 : 1);
 }
 
 /*
@@ -944,7 +950,7 @@ BYTE combat_aim_error()
 {
 	WORD e;
 
-	e = GSB(gs.post_slot[POST_NAVIGATOR] + CREW_NAVIGATION);
+	e = POST_SKILL(POST_NAVIGATOR, CREW_NAVIGATION);
 	e = (SKILL_MAX - e) / 25;
 	e = rand(e + 1);
 	e = rand(2) ? e : -e;
@@ -975,7 +981,7 @@ VOID combat_player_fire()
 			combat_acquire_target();
 			if (target_slot) {
 				comm_player_fired = -1;
-				if (las && combat_dist_to_player(target_slot) < 60)
+				if (las && combat_dist_to_player(target_slot) < LASER_RANGE)
 					combat_fire_laser();
 				else if (mis && shot_count[1] < 10) {
 					tx = aliens[target_slot].al_x + combat_aim_error();

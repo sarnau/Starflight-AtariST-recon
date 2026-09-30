@@ -393,7 +393,7 @@ WORD slot;
 	gs.hull_cond = COND_FULL;
 	gs.comm_cond = COND_FULL;
 	gs.sensor_cond = COND_FULL;
-	game_state_set_long(GS_CREDITS, 12000L);
+	game_state_set_long(GS_CREDITS, NEWGAME_CREDITS);
 	bank_log_transaction(TRT_PURCHASE, -200L);
 	for (i = GS_POSTS; i <= GS_POSTS + 2 * POST_DOCTOR; i += 2)
 		game_state_set_word(i, -1);
@@ -414,7 +414,7 @@ WORD slot;
 	game_state_set_word(GS_HOLD + CL_USED, 0);
 	game_state_set_word(GS_HOLD + CL_VOL, 0);
 	cargo_select(INV_HOLD);
-	cargo_add(OBJ_MINERAL, MIN_ENDURIUM, 200);
+	cargo_add(OBJ_MINERAL, MIN_ENDURIUM, NEWGAME_ENDURIUM);
 	cargo_select(INV_DEPOT);
 	cargo_add(OBJ_ARTIFACT, ART_WHINING_ORB);
 	cargo_add(OBJ_ARTIFACT, ART_FLAT_DEVICE);
@@ -696,7 +696,7 @@ WORD m;
 	if (timer_poll(TIMER_B)) {
 		gs.clock_hour++;
 		ship_fuel_tick(m);
-		if (gs.clock_hour >= 24) {
+		if (gs.clock_hour >= HOURS_PER_DAY) {
 			gs.clock_hour = 0;
 			date_advance(1);
 		}

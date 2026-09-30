@@ -32,7 +32,7 @@ VOID cm_react()
 	} else if (comm_flags.response_react) {
 		comm_change_attitude(comm_posture_att_change());
 		comm_flags.response_react = 0;
-	} else if (comm_player_fired && mood != MOOD_ATTACK && attitude != 100) {
+	} else if (comm_player_fired && mood != MOOD_ATTACK && attitude != ATT_MAX) {
 		enc_stagger_alien_actions();
 		comm_change_attitude(100);
 	}

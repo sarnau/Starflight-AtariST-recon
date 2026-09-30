@@ -90,7 +90,7 @@ VOID ship_draw_stats()
 
 	ship_show_balance();
 	prntat(AT_MID(-34), AT_MID(24), TX_INVERSE, "%0s%( %)", game_state_ptr(GS_SHIPNAME),
-	    13 - strlen(game_state_ptr(GS_SHIPNAME)));
+	    SHIPNAME_LEN - strlen(game_state_ptr(GS_SHIPNAME)));
 	prntat(AT_MID(-28), AT_MID(56), TX_INVERSE, "%d ", gs.pods);
 	for (i = 0; i < 2 * NPARTS; i += 2)
 		prntat(i + i + AT_MID(-22), AT_MID(48), TX_INVERSE, classname[GSB(i + GS_ENGINE)]);

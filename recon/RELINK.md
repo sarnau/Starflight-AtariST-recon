@@ -1998,6 +1998,15 @@ comments that told the history of a name now describe the data; 19 trailing comm
 (gs.h, comm.h, enc.h, o1_enc.c, planet.h) are refilled. Comments only: asmcheck 204 identical, the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches; ghidra_sync's dry run still finds 41 structs and 51 enums.
 
+New names for numbers that had none. gs.h: `HOURS_PER_DAY`, `BURN_BASE` (7 − engine class), `SHIPNAME_LEN` (13; the
+state block's `shipname[SHIPNAME_LEN + 1]`), `NEWGAME_CREDITS`, `NEWGAME_ENDURIUM`, `INTEREST_PCT`, `PLOG_PAY_POINT`,
+`PLOG_FINE_HAZARD`, `TV_LOST_FINE`, `ATT_MAX` and `POST_SKILL(post, field)` for the 17 reads of an officer's byte;
+port.h `HULL_REPAIR_PCT`, `SYS_REPAIR_PCT`; cargo.h `MAX_PODS`; enc.h `ALS_MISSED`/`ALS_HIT` for `al_state[]`; gfx.h
+`SCREEN_BYTES`, `REZ_MEDIUM`, `REZ_HIGH`; local `DISTRESS_FEE_MIN` (o1_comm.c), `LASER_RANGE`, `MISSILE_RANGE`,
+`CLOSE_RANGE`, `BLAST_CORE`, `BLAST_RADIUS` (o1_combat.c, which also uses `MISSILE_PLASMA` and `SHOT_PLAYER` now), the
+Endurium price days and prices (names.c) and `NFLOPS` (drvavail.c). Names only: asmcheck 204 identical; the relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

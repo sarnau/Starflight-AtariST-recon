@@ -32,7 +32,7 @@ WORD shipcfg_screen()
 {
 	LONG credits0, cost;
 	WORD choice, k;
-	BYTE name[14];
+	BYTE name[SHIPNAME_LEN + 1];
 
 	credits0 = game_state_get_long(GS_CREDITS);
 	screen_title("Ship Construction");
@@ -110,8 +110,8 @@ WORD shipcfg_screen()
 			ship_show_balance();
 			break;
 		case SCF_NAME:
-			if (inpline("Name: ISS", name, 13))
-				game_state_set_string(GS_SHIPNAME, 14, name);
+			if (inpline("Name: ISS", name, SHIPNAME_LEN))
+				game_state_set_string(GS_SHIPNAME, SHIPNAME_LEN + 1, name);
 			scrcopy();
 			setshow(0);
 			ship_draw_stats();

@@ -286,7 +286,7 @@ VOID planet_print_gravity()
 	WORD g, frac;
 
 	tw_printf("GRAVITY: ");
-	if (GSB(gs.post_slot[POST_SCIENCE] + CREW_SCIENCE) > rand(200)) {
+	if (POST_SKILL(POST_SCIENCE, CREW_SCIENCE) > rand(200)) {
 		if (curplanet->pl_mass > GRAV_SOFT) {
 			g = curplanet->pl_mass - GRAV_SOFT;
 			g = lib_isqrt_word(g);
@@ -450,7 +450,7 @@ BYTE crew_fill_vacant_posts()
 		}
 		off += 2;
 	}
-	if (GSB(gs.post_slot[POST_CAPTAIN] + CREW_VITALITY) <= 0 && !flag)
+	if (POST_SKILL(POST_CAPTAIN, CREW_VITALITY) <= 0 && !flag)
 		crew_replace_officer(0, 2);
 	return flag;
 }

@@ -137,7 +137,7 @@ VOID crew_check_all_dead()
 
 VOID crew_calc_heal_rate()
 {
-	heal_rate = GSB(gs.post_slot[POST_DOCTOR] + CREW_MEDICINE);
+	heal_rate = POST_SKILL(POST_DOCTOR, CREW_MEDICINE);
 	heal_rate = max(1, (heal_rate + 25) * 2 / 50);
 	heal_rate = (heal_rate + 1) / 2;
 }

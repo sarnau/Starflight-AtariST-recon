@@ -16,6 +16,8 @@
 #include "items.h"
 #include "bridge.h"			/* struct menu (menu_comm) */
 
+#define DISTRESS_FEE_MIN 15000		/* the least a distress call's towing costs, MU */
+
 /*
  * o1_comm_state: small state predicates of the communication screen and the speaker (side) switches.
  *
@@ -148,7 +150,7 @@ VOID comm_update_mood()
 VOID comm_change_attitude(delta)
 WORD delta;
 {
-	attitude = min(max(attitude + delta, 0), 100);
+	attitude = min(max(attitude + delta, 0), ATT_MAX);
 	comm_update_mood();
 	if (comm_race_id == COMM_MECHAN) {
 		if (mood == MOOD_FRIENDLY) {
@@ -256,8 +258,8 @@ VOID comm_distress_fee()
 	dist = hyper_dist_from_home(gs.gal_y, gs.gal_x);
 	fee = dist / 5;
 	fee *= mineral_price(MIN_ENDURIUM, 0);
-	if (fee < 15000)
-		fee = 15000;
+	if (fee < DISTRESS_FEE_MIN)
+		fee = DISTRESS_FEE_MIN;
 	game_state_set_long(GS_DEBT, fee);
 	game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - fee);
 	bank_log_transaction(TRT_OPERATIONS, -fee);
@@ -663,8 +665,8 @@ VOID comm_calc_translate_skill()
 {
 	WORD r, b;
 
-	comm_translate_skill = GSB(gs.post_slot[POST_COMM] + CREW_COMMUNICATION);
-	comm_officer_race = GSB(gs.post_slot[POST_COMM] + CREW_RACE);
+	comm_translate_skill = POST_SKILL(POST_COMM, CREW_COMMUNICATION);
+	comm_officer_race = POST_SKILL(POST_COMM, CREW_RACE);
 	switch (comm_race_id) {
 	case COMM_VELOXI:
 		r = CRACE_VELOX;
@@ -916,7 +918,7 @@ VOID comm_finish()
 	if (t & ATT_SIGN)		/* the saved offset is a signed byte */
 		t -= 0x100;
 	u = max(0, comm_alien->cr_attitude + t);
-	u = min(100, u);
+	u = min(ATT_MAX, u);
 	u = attitude - u;
 	u = u / 2;
 	u += t;
@@ -924,7 +926,7 @@ VOID comm_finish()
 	if (enc_get_race() == RACE_POLICE && gs.police_alert)
 		GSB(enc_get_race() + GS_ATTITUDE) = u + 6;
 	if (enc_get_race() == RACE_GAZURTOI && mood == MOOD_ATTACK)
-		GSB(enc_get_race() + GS_ATTITUDE) = 100;
+		GSB(enc_get_race() + GS_ATTITUDE) = ATT_MAX;
 	comm_free_text(comm_race_id);
 	comm_free_text(COMM_OFFICER);
 	enc_set_alien_present(0);

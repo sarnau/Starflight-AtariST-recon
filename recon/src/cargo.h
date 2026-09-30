@@ -42,6 +42,7 @@ extern BYTE cargo_cur;			/* D:9282 the selected inventory (INV_*) */
 #define TV_VOLUME	500		/* the terrain vehicle's hold */
 #define SCAN_FEE	500		/* MU: scanning an artifact at the Trade Depot */
 #define POD_PRICE	500		/* MU: a cargo pod, bought or sold */
+#define MAX_PODS	16		/* cargo pods a ship can carry */
 extern BYTE cargo_no_merge;		/* D:9283 flag consulted by cargo_add for types 1 (merge) */
 
 /* layout of the cargo / trade list on the screen (units of the 8000-wide coordinate space) */

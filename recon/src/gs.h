@@ -114,6 +114,15 @@ struct crew {
 #define NSKILLS		5		/* the skills CR_SCIENCE .. CR_MEDICINE */
 #define SKILL_MAX	250		/* the top of the skill scale (the best aptitude's cap) */
 #define VITALITY_FULL	100		/* a crew member's full vitality */
+#define HOURS_PER_DAY	24		/* gs.clock_hour runs 0 .. HOURS_PER_DAY - 1 */
+#define BURN_BASE	7		/* a hyperspace step burns BURN_BASE - engine class hundredths of a m^3 */
+#define SHIPNAME_LEN	13		/* characters of the ship's name (gs.shipname holds one more, the NUL) */
+#define NEWGAME_CREDITS	12000L		/* a new game's balance */
+#define NEWGAME_ENDURIUM 200		/* a new game's Endurium in the hold, tenths of a m^3 */
+#define INTEREST_PCT	12		/* the Bank's interest per 300-day year */
+#define PLOG_PAY_POINT	5000		/* a logged planet without hazards pays this per score point */
+#define PLOG_FINE_HAZARD 10000		/* a logged planet with hazards costs this per hazard, once warned */
+#define TV_LOST_FINE	10000		/* Operations' fine for a lost terrain vehicle */
 
 /* a bank ledger entry of gs.trans (8 bytes) */
 struct trans {
@@ -146,7 +155,7 @@ struct gamestate {
 	UBYTE laser_cond;	/* +0x00D */
 	UBYTE pods;		/* +0x00E cargo pods (max 16) */
 	UBYTE comm_cond;	/* +0x00F communications condition */
-	BYTE shipname[14];	/* +0x010 */
+	BYTE shipname[SHIPNAME_LEN + 1];	/* +0x010 */
 	LONG credits;		/* +0x01E */
 	struct crew crew[NCREW];	/* +0x022 the crew roster */
 	WORD post_slot[NPOSTS];	/* +0x248 crew record offset of each post (into crew; -1 vacant) */
@@ -221,9 +230,11 @@ struct gamestate {
 extern struct gamestate gs;		/* D:A1CC */
 
 /* the block's bytes by offset (a computed one: a crew record, an array element) */
+#define ATT_MAX		100		/* the attitude scale: 0 friendly .. ATT_MAX hostile */
 #define GSB(o)		(((UBYTE *) &gs)[o])
 #define GSSB(o)		(*(BYTE *) &GSB(o))
 #define GSW(o)		(*(WORD *) &GSB(o))
+#define POST_SKILL(post, field)	GSB(gs.post_slot[post] + (field))	/* a byte of the officer at that post: a skill, ... */
 #define GSL(o)		(*(LONG *) &GSB(o))
 
 /* the offsets of the fields (the accessors game_state_ptr / _get_* / _set_* take them) */

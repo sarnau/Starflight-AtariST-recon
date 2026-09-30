@@ -274,7 +274,8 @@ whole views of the planet record for it), the field has the type most reads use 
   vessel type (22 bytes; `vtypes[i] = *(struct vessel *) rec` copies whole records, so the size had to stay). Two views stay
   because no single struct can express how the code reads the bytes: w17's `struct ship` (`arena[]` = the slots seen from
   D:D0AC, two bytes in — the code addresses `_arena` itself) and `struct vrec` (a vessels.dat record, whose +5 is read as a byte
-  although +4 is the shield WORD).
+  although +4 is the shield WORD). *Later both went: one struct can express them after all, see "The arena view dropped" and
+  "The vessel record view dropped" below.*
 * **Planet** (`planet.h`) — six workers, seven views of the planet record, five of the star record (one a local struct in
   `o1_hyper_gm.c`), two of the acre object: one each. Names follow the evidence: the scan prints +1A / +1B through the atmosphere /
   hydrosphere name tables (w12 had called them life / special); the game's own `"BAD ICON: %d;BOX:%d,X:%d,Y:%d"` calls an acre
@@ -493,7 +494,7 @@ still had (`tlbhdr`, the `grp*` tables, the sound driver's slots ...) are `exter
 longer rewrites a module's `global` lines into references (`strip_global` is gone from `prep.py` / `symmap.py`), and `prep.py`
 generates no `bssmaster`. Three things came out on the way: `aliens` / `arena` (D:D0AA / D:D0AC) were two symbols over one
 600-byte array of 25 slots -- `aliens[25]` is the storage and `arena` a view macro in `enc.h` (`(struct ship *) &aliens[0].al_x`,
-the same addresses, tested module by module); `struct hdr` of the song library is `struct songhdr` in `snd.h`; and two module
+the same addresses, tested module by module; dropped later, see "The arena view dropped" below); `struct hdr` of the song library is `struct songhdr` in `snd.h`; and two module
 "definitions" were not bss at all: `plnrand.c`'s `lseed` is `plnsite.c`'s initialised word (now `extern`), `o2_tv_util.c`'s
 `tv_unused_word` the never-referenced word at D:A138 (now in `globals.c`). Verified: every module's code identical (the `global`
 lines aside); relink from an empty build dir IDENTICAL; `verify.py --all` 325 modules, 0 mismatches; diagnostics unchanged.
@@ -1624,7 +1625,7 @@ IDENTICAL; `verify.py --all` 204 modules, 0 mismatches; `ghidra_sync.structs` 71
 remaining `GSB` / `GSW` / `GSL` uses compute their offsets (a crew record, a part pair, a post). Checks: `asmcheck.py`
 204 modules identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
-**crew_races as a union (done).** The crew's race mask (D:5276) was a `WORD` whose low byte comm_msg.c read through the
+**crew_races as a union (done; superseded by "crew_races a plain word again" below).** The crew's race mask (D:5276) was a `WORD` whose low byte comm_msg.c read through the
 macro `crew_races_low`, `*((BYTE *) &crew_races + 1)`. It is `union racemask` (comm.h): `rm_mask`, the word, and
 `rm_byte[2]`; comm_msg.c tests `crew_races.rm_byte[1] & (1 << CRACE_*)` (was `& 4` / `& 1` / `& 8`). Checks:
 `asmcheck.py` 203 identical, o1_comm.c only a `ds.b 0` (zero bytes) after the initialised union's label; the relink
@@ -1896,13 +1897,25 @@ the same byte load of the low byte (as `(BYTE) vs_shield` does), so `crew_races`
 `(BYTE) crew_races & (1 << CRACE_*)`; the union and the zero-length `ds.b 0` it added are gone. Checks: `asmcheck.py` 203
 identical, o1_comm.c only without that `ds.b 0`; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
+**The documentation brought up to date (done).** docs/data-files.md describes the saved game by its structs and names
+(`gs.crew[NCREW]` of `struct crew`, `gs.trans[]` of `struct trans`, the cargo lists' `struct cargohdr`, `gs.eval[]`,
+`gs.encounters[]`, `ENDDATE_NONE`, `GM_NONE`, `ATT_SIGN`) and puts `fontdat` in drwchar.c; architecture.md / starport.md
+say `gs.mode`, copy-protection.md `gs.engine_cond`, space-flight.md `comm_translate_skill`; bugs.md and the list below
+quote the code as it reads now (`CR_SIZE`, `NCREW`, `ACRE_W` / `SURF_W`, `GS_POSTS + 14`, `zoomgrav == grav`). recon/README.md's
+header table names the structs of each header, its verify section says what the relink checks, and a new section lists
+where the source is not idiomatic C and why. The entries above that later work superseded (the `arena` view, `struct
+vrec`, the race-mask union) point to what replaced them. In the sources, comments that still used names from before the
+naming sweeps now use the current ones (tblit.c, strspan.c, tfill.c, tsave.c, gfx_tri.c, tmouse.c, o1_pad_ataraxia.c,
+o2_crew_heal.c, o2_cg_height.c, o2_planet_desc.c, o0_intro.c, o0_walk.c, comm_police.c). Comments only: the relink
+IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 
 * `planet_cell_is_land()` is called without its (y, x) arguments in `creature_ai_set_mode` (o2_ai_act.c, the wandering
   and attacking tests), so it tests whatever lies on the stack.
 * `planet_contour_block(p)` takes one argument; o2_terrain.c calls it with three (`p0, y, x`). The extra two are ignored.
-* `setmap` starts with `zoomgrav == alt;`, a comparison without effect (o1_land.c); the assignment follows a few lines later.
+* `setmap` starts with `zoomgrav == grav;`, a comparison without effect (o1_land.c); the assignment follows a few lines later.
 * The combat AI raises the vessel type's maximum shield (`vs_shield += 5`) whenever an alien of that type is below it
   (o1_combat.c `enc_alien_ai_all`), so every later ship of the type starts stronger. This is probably intended: players
   describe enemy ships that "increase in defensive power as you attack them" (starflt.com, unofficial). Against that, the player's own shield recharge makes the same
@@ -1913,10 +1926,10 @@ the name checks; each one was confirmed against the code.
 * The gravity read-out prints `"%d.%d G"` with the hundredths (planet_sys.c `planet_print_gravity`): 1.05 G shows as
   "1.5 G". The manual quotes every gravity with one
   decimal (0.7 .. 1.3, 2.0, 8.0), which supports tenths being meant.
-* `pers_next_record` (o0_pers_panel.c, o0_pers_train.c) steps on while `pers_cur < 25`, so from the last record (24) it
+* `pers_next_record` (o0_pers_panel.c, o0_pers_train.c) steps on while `pers_cur < NCREW` (25), so from the last record (24) it
   reads a record 25 past the end of the 25 crew records.
-* `ship_print_crew_status` (o1_ship.c) asks `crew_race_stat(who * 22, 7)` for the durability. `who` is a post number, and
-  `who * 22` addresses the crew record numbered `who`, not the officer at that post. This is the Doctor's Examine; durability is a racial
+* `ship_print_crew_status` (o1_ship.c) asks `crew_race_stat(who * CR_SIZE, RSTAT_DURABILITY)` for the durability. `who` is a post number, and
+  `who * CR_SIZE` addresses the crew record numbered `who`, not the officer at that post. This is the Doctor's Examine; durability is a racial
   stat in the manual. The combat crew damage (`combat_damage_crew`, o1_combat.c) makes the same mistake: it passes
   `i * CR_SIZE` for roster record `i`, so record 0 is read as race 0 (Human durability 6) whatever its race, and it
   walks the whole roster rather than the six posts.
@@ -1934,8 +1947,8 @@ the name checks; each one was confirmed against the code.
 * `trade_sell` (cargo_screen.c) halves an artifact's price twice, so it sells for a quarter of its value. The depot then
   asks the full value to buy it back. The PC version paid half (starflt.com: the Ellipsoid, worth
   30,000, sells for 15,000).
-* `zoomout` (o1_land.c) wraps the longitude with `x += 24; if (x < 0) x += 1152;`, a test that can never be true
-  (`x >= 1152` was meant). Leaving a planet from far east stops the globe from turning, and the start column can exceed
+* `zoomout` (o1_land.c) wraps the longitude with `x += ACRE_W; if (x < 0) x += SURF_W;`, a test that can never be true
+  (`x >= SURF_W` was meant). Leaving a planet from far east stops the globe from turning, and the start column can exceed
   47.
 * `inarc` (o1_enc_target.c) handles headings 0..7, but combat headings run 1..8 (1 = NE, 8 = N). Every firing arc is
   turned 45 degrees, and heading 8 has none, so target selection falls back to the nearest ship anywhere.

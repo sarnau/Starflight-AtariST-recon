@@ -12,7 +12,7 @@
  *
  * TSave is TLoad's inverse (the editor that wrote tile libraries is not in the game): tlbhdr, count+1 offsets, then the
  * tile bodies from group memory.  Error string "No such group (%d) '%s'" follows TSave.
- * tsavgrp is the group TSave hands to Twrite.  Tfree calls the a4 stub named grp_release by tools/stubs.csv (grpfree).
+ * tsavgrp is the group TSave hands to Twrite.  Tfree calls grpfree through its a4 stub.
  */
 #include "sf.h"
 #include "sys.h"

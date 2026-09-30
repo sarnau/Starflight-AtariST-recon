@@ -4,7 +4,7 @@
  * Height tables (cm, 10 size classes): cg_hmax0 D:6A0A, cg_hmin0 D:6A1E (niche & 3 == 0), cg_hmax1 D:6A32, cg_hmin1 D:6A46
  * (niche & 3 != 0).  cg_sizeword[] (D:666C, " tiny" ... " gargantuan") is defined in o2_cg_gen.c.
  *
- * Original: O02.OVL, O2:0x4AB0..0x4D86 (726 bytes).  bsr.b: part_size_words -> part_size_word.
+ * Original: O02.OVL, O2:0x4AB0..0x4D86 (726 bytes).  bsr.b: creature_gen_part_size_words -> creature_gen_part_size_word.
  *
  *   O2:4AB0  creature_gen_height          sp_height = random height of the size class; sp_volume = max(1, height / sp_volume)
  *   O2:4B88  creature_gen_part_size_word  (size, part, &out): a random size word up to `size' for an existing part, else ""

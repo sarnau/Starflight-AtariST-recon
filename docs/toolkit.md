@@ -484,7 +484,8 @@ page.
 
 ### 4.9 The mouse pointer
 
-The pointer is a software sprite: 16 × 16, a mask and an image, 516 bytes in `gmouse` ([mouse.c](../recon/src/mouse.c)).
+The pointer is a software sprite: 16 × 16, a mask and an image, 516 bytes in `gmouse` ([mouse.c](../recon/src/mouse.c); `struct mcursor`
+in gfx.h: hotspot, size, mask, image). `Tmouse` builds one from a tile in `tmform` and hands it to `moudef`.
 In low resolution the image goes into the first plane and the mask into all four. `mouplot` draws it and saves the 256
 bytes under it in `gmimage`, and `mourest` puts them back. The drawn state is a counter (`gmdrawn`), so hide and show
 nest.

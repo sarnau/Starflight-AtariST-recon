@@ -8,8 +8,8 @@
  *                    at each side, partial masks from lftmask/rgtmask for the edges), then draw plane by plane between
  *                    the mouse hide and show: copy, mask or hit-test according to mode
  *
- * The three blitters it draws through (blthit=gfx_blthit_stub, bltcopy=gfx_bltcopy_stub, bltmask=gfx_bltmask) are
- * empty stubs in Starflight as in Omega for the first two.  lftmask (D:2ADC) and rgtmask (D:2AFC) are tlib.c's mask
+ * Of the three blitters it draws through, blthit and bltcopy (bltstub.c) are empty stubs in Starflight as in Omega;
+ * bltshift (gfxasm.a68) draws through the mask.  lftmask (D:2ADC) and rgtmask (D:2AFC) are tlib.c's mask
  * tables; pixfrac is in tdraw.c.  Returns BYTE (the hit flag; `return 0' is a plain moveq).
  */
 #include "sf.h"

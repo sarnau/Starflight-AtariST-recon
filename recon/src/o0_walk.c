@@ -10,7 +10,7 @@
  *   O0:1A92  key_to_building   keyboard: first letter of a building name -> its number; ESC -1
  *   O0:1B02  walk_direction    eight-way heading from (y,x) to (ty,tx), 0 when standing still (dirto with 0)
  *   O0:1B7C  starport_main_loop   load TLB "starport", run the screens by number until one returns outside 1..8 (see below);
- *                              it is the overlay entry ov0_starport(prev, entry) (stub D:076C) of main(): the previous
+ *                              it is the overlay entry starport_main_loop(prev, entry) (stub D:076C) of main(): the previous
  *                              mode, GM_STARPORT(_NEW)
  *
  * The screen numbers (GS.sub): 1 Personnel, 2 Crew Assignment, 3 Ship Configuration, 4 Trade Depot, 5 Bank, 6 Operations,

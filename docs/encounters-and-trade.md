@@ -232,7 +232,7 @@ The Trade Depot has no market. Its prices come from fixed tables, and only one o
 * **Minerals.** `mineral_price(item, 0)` ([names.c](../recon/src/names.c)) returns `mineralprice[item]`, a constant per
   element, except for Endurium.
 * **Endurium.** 1,000 MU per m³; 1,500 from day 49 (20-02-4620); 2,000 from day 134 (15-05-4620). Each rise happens only
-  if the Crystal Planet was not destroyed before its day (`gs.enddate`, `GS_ENDDATE`, 0x7fff while the planet stands).
+  if the Crystal Planet was not destroyed before its day (`gs.enddate`, `GS_ENDDATE`, `ENDDATE_NONE` 0x7FFF while the planet stands).
 * **Artifacts.** The value column of `arttab[]` (`artifact_attr(item, 2)`).
 * **Bio data and specimens.** The value stored in the cargo record when it was taken. It depends on the star
   (section 2.4).

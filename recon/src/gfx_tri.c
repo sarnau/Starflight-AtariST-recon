@@ -1,6 +1,6 @@
 /*
  * gfx_tri.c - the filled triangle in virtual coordinates.
- * Starflight specific; uses gfx_edge_trace / gfx_fill_scanlines (gfx_edge.c, gfx_fill.c) and order_pair (C:E6E2).
+ * Starflight specific; uses gfx_edge_trace / gfx_fill_scanlines (gfx_edge.c, gfx_fill.c) and lib_order_pair (C:E6E2).
  *
  * Original: STARFLT.AGO hunk 0, C:0xE716..0xED88 (1650 bytes, one function).
  *
@@ -13,7 +13,7 @@
  *            vertices on one
  *            scanline is a single horizontal line (drwline from the minimum to the maximum x).  Nothing is drawn when the top
  *            vertex lies below the clip rectangle (clipbot, D:C374).
- * order_pair(a, b, c, d, &p, &q): if (a < b) { *p = c; *q = d; } else { *p = d; *q = c; }
+ * lib_order_pair(a, b, c, d, &p, &q): if (a < b) { *p = c; *q = d; } else { *p = d; *q = c; }
  */
 #include "sf.h"
 #include "gfx.h"

@@ -11,7 +11,7 @@
  * further plane up to numplan() is 32 more; a type with bit 0x80 is a one-plane cursor (only plane 0 copied, others
  * cleared).  tmform (D:93AE, a struct mcursor: the header, the mask at D:93B2, the planes at D:94B2) is bss defined by tlib.c
  * in Omega (there three arrays tmform, tmmask, tmplane).
- * The mask copy uses n = 32 as in Omega.  memset_n is memset(ptr, count, value) as in Omega's mem.c.
+ * The mask copy uses n = 32 as in Omega.  memset is memset(ptr, count, value) as in Omega's mem.c.
  */
 #include "sf.h"
 #include "gfx.h"

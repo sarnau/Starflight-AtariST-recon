@@ -291,8 +291,8 @@ do {
     setstate(state);                /* curstate D:915A, read by isplanet() */
     switch (state) {
     case GM_OPTIONS:                /* 0 */
-        gs_mode = prev;
-        if (menu_options(-1) < 0) next = GM_QUIT; else next = (UBYTE) gs_mode;
+        gs.mode = prev;
+        if (menu_options(-1) < 0) next = GM_QUIT; else next = (UBYTE) gs.mode;
         break;
     case GM_STARPORT: case GM_STARPORT_NEW:              /* 1, 4 */
         ovl0_load_trigger();
@@ -301,7 +301,7 @@ do {
         state = GM_STARPORT;
         break;
     case GM_BRIDGE: case GM_BRIDGE_EMBARK:               /* 2, 5 */
-        gs_mode = GM_BRIDGE;
+        gs.mode = GM_BRIDGE;
         ovl1_load_trigger();
         next = bridge_main(prev, state == GM_BRIDGE_EMBARK);
         ovunload(ovl1_load_trigger);
@@ -334,7 +334,7 @@ stateDiagram-v2
     state "Starport (1 / 4)" as SP
     state "Bridge (2 / 5)" as BR
     state "Planet surface (3 / 6)" as SU
-    [*] --> OPT : boot, gs_mode = 0x7F, load or new game
+    [*] --> OPT : boot, gs.mode = GM_NONE, load or new game
     OPT --> SP : RESUME, or LOAD / NEW (new game = 4)
     OPT --> BR : RESUME, or LOAD
     OPT --> SU : RESUME, or LOAD

@@ -4,7 +4,8 @@
  * hunk shows (each table directly followed by its strings, then the function's literals).
  *
  * Original: O02.OVL, O2:0x215A..0x23EC (658 bytes).  bsr.b calls inside the module (oceans -> surface_color, terrain -> volcanic,
- * atmosphere / hydrosphere -> print_chem, planet_describe -> hydrosphere / terrain_header) prove one file.
+ * atmosphere / hydrosphere -> planet_desc_print_chem, planet_describe -> planet_desc_hydrosphere /
+ * planet_desc_terrain_header) prove one file.
  * Data (D:xxxx): surfcolor 6144, sandcolor 6158, oceancolor 61F2, snowcolor 6258, lifeword 630E, tempname_planet 63A0;
  * chemname (D:0D04) is the resident table of atmosphere / hydrosphere class names.
  *

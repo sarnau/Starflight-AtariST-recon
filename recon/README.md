@@ -12,7 +12,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
 | Reconstructed modules verified against the original | **204 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`, `modules.d/w*.csv`) + the 5 assembly modules of `link_extra.csv` via `python3 recon/tools/asmverify.py --all`; and the whole program by the relink below |
 | Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
-| Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that own them. The uninitialised variables are defined in `src/globals.c`, in memory order, linked first (the linker places them in the order their names first appear) |
+| Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that use them (except four items the link order keeps elsewhere: [below](#where-the-source-is-not-idiomatic-c-and-why)). The uninitialised variables are defined in `src/globals.c`, in memory order, linked first (the linker places them in the order their names first appear) |
 | Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table is now empty (from 1,381 entries): every function, variable and uninitialised variable is spelled canonically in the source itself (`tools/funcsweep.py`, each batch verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
@@ -64,13 +64,14 @@ The linker-decided operands that are masked: the target of a `jsr`/`bsr` to anot
 `jmp` stub table), absolute addresses. Everything else — every branch, every immediate, the inline strings, the module length — must be
 identical.
 
-### What "verified" does not cover yet
+### What `verify.py` leaves to the relink
 
-* **Initialized data** and BSS layout of the module (its global tables and variables): only code and inline strings are compared. Data is
-  checked in a later phase (the data hunk in link order, as Omega's `omega_data.py` does).
-* **Cross-module facts** the linker decides: which calls go through the `a4` jump table, the stub order, symbol names. These matter for the
-  final relink, not for function bodies.
-* **Function boundaries between modules.** A wrong split can still verify; it shows up at relink time.
+`verify.py` compares one module's code and inline strings. What it cannot see, the full relink checks (`relink.sh`, the
+four files byte-identical):
+
+* **Initialised data and the BSS layout**: every table and variable at its original address, the data hunk in link order.
+* **Cross-module facts** the linker decides: which calls go through the `a4` jump table, the stub order, symbol names.
+* **Function boundaries between modules**: a wrong split can still verify one module; the relink would not come out identical.
 
 ### Manifests and parallel work
 
@@ -94,18 +95,18 @@ includes the headers of what it uses, and declares locally only what no other mo
 
 | header | what it declares | users |
 |---|---|---|
-| `gs.h` | the saved-game block (GS, D:A1CC, 0x1C00 bytes): every field the linker knows by name, in offset order, and the names of the rest of its layout (`GS_*` regions, posts, crew record `CR_*` / `CREW_*`, bank ledger `TR_*`) | resident game code, the Starport (O0), the Bridge |
-| `planet.h` | `struct star` (the star table), `struct planet` (the current planet), `struct boxobj` (an object of an object-database box) and the object / cargo types `OBJ_*`, `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
+| `gs.h` | the saved-game block `struct gamestate gs` (D:A1CC, `GS_SIZE` 0x1C00 bytes) with its records (`struct crew`, `struct trans`; the planet log, artifacts, encounters and cargo lists as the structs of their headers), the `GS_*` offsets (`offsetof`) and the byte views `GSB` / `GSW` / `GSL` for computed offsets; the game modes `GM_*` / `BM_*` / `SP_*`, posts, ship parts (`PART_*`, `COND_FULL`), the timers (`TIMER_A` / `TIMER_B`) and `menu_options`' results (`MO_*`) | resident game code, the Starport (O0), the Bridge |
+| `planet.h` | `struct star` (the star table), `struct galplanet` (a planet record of GALAXY.DAT), `struct planet` (the current planet), `struct boxobj` (an object of an object-database box) and the object / cargo types `OBJ_*`, `struct plog` (planet evaluations) | planet generator, scan, landing, surface, creatures |
 | `bridge.h` | the Bridge: its functions, overlay entries, its globals, the command menu records and ids (`MENU_*`, the conversation commands `CMD_*`), the ship status and notepad (includes `gs.h`) | `bridge.c` and its callers |
-| `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state, the script states `CS_*`, the answers `REPLY_*` and the moods / postures `MOOD_*` | the O1 conversation code, the resident dialogue scripts |
-| `enc.h` | the encounter: ship slots (`struct alien`), vessel types, encounter records, shots | O1 encounter and combat |
+| `comm.h` | the alien conversation: `struct commrec` (a race's record), `struct phrase`, the conversation state and its flags (`struct commflags comm_flags`), the script states `CS_*`, the answers `REPLY_*` and the moods / postures `MOOD_*` | the O1 conversation code, the resident dialogue scripts |
+| `enc.h` | the encounter: ship slots (`struct alien aliens[]`), vessel types (`struct vessel`, also the record of VESSELS.DAT), encounter records, shots | O1 encounter and combat |
 | `creature.h` | `struct species`, the ecology's zone records (includes `planet.h`) | O2 creatures and ecology |
 | `hyper.h` | hyperspace: nebulae, flux gates, the map state (includes `planet.h`, `gs.h`) | `o1_hyper_*.c` (`o1_hyper_view.c` ...) |
-| `cargo.h` | the cargo inventories (`INV_*`), the record cursor, the cargo screen's modes (`CA_*`) | cargo engine, cargo / trade UI |
+| `cargo.h` | the cargo inventories (`INV_*`, the list header `struct cargohdr`, the records `struct cshort` / `struct crec`), the record cursor, the cargo screen's modes (`CA_*`) and panes (`PANE_HILITE`) | cargo engine, cargo / trade UI |
 | `dlgitem.h` | the dialog toolkit's item, messages, tags and flags (as Omega's `dialog.h`), and its functions | the dialog toolkit, dialog users |
 | `artifact.h`, `sndfrq.h` | the artifact placement table entry (an object on a planet: star, orbit, acre, place, type, kind); the sound driver's voices and periods | one module each |
 | `sys.h` | the toolkit runtime: memory, groups, files and paths, strings, `rand` / `min` / `max`, the GEMDOS / BIOS / XBIOS traps, startup, overlays | nearly every module |
-| `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse, palette, fonts; the five tile-library groups `TG_*` | drawing code, every screen |
+| `gfx.h` | the toolkit graphics: screens, drawing, blits, tiles, the mouse (`struct mcursor`), palette, fonts; the five tile-library groups `TG_*` | drawing code, every screen |
 | `items.h` | the minerals `MIN_*` and the artifacts `ART_*` by number, named as the game's own `mineralname[]` / `artname[]` (`MIN_ENDURIUM`, `ART_BLACK_EGG` ...) | cargo, trade, conversations, the surface |
 | `race.h` | the races in the game's three numberings: `RACE_*` (an alien race, `enc_get_race()`; the Bridge's tables count from 0), `COMM_*` (a conversation's originator), `CRACE_*` (a crew member's race) | encounters, conversations, scans, the crew |
 | `tiles.h` | the tiles the code draws, named per library (`AL_*` ALWAYS, `CRED_*`, `SHIP_*`, `STARS_*`, `IC_*` ICONS, `PORT_*` STARPORT, `LAUNCH_*`, `PIC_*`); `DA_IMG` values as `IMG(group, tile)` (dlgitem.h) | every call that draws a tile |
@@ -122,6 +123,26 @@ field is compared with), the other readings kept in the comments. A byte some co
 most reads use, and the other reads cast it (a cast compiles exactly like a field of that type). Every merge was checked module by
 module (the compiler's assembly unchanged: `tools/asmcheck.py`) and by the relink with the compiler diagnostics of every affected
 source (`tools/changecheck.py`); `tools/dupdecl.py` lists declarations that repeat or contradict a shared header.
+
+## Where the source is not idiomatic C, and why
+
+The C says what the original's source must have said, so that Aztec C 3.6a compiles it to the same bytes. Each of these was
+tried the idiomatic way (`tools/asmcheck.py`, the relink) and the alternative compiles differently; each place has a comment:
+
+* **Fields by computed byte offset.** Crew records and other parts of the saved game are read as `GSB(off + CREW_VITALITY)`
+  with a record offset from `gs.post_slot[]`: the original adds the whole offset to the index register, where a struct
+  member access folds the field into the base address. Fixed fields are read by name (`gs.crew[0].cr_name`, `gs.armor`).
+* **Declarations that disagree with their definitions**: `nearest()` (defined `BYTE`, called as a `WORD`), main.c's own
+  declarations of `starport_main_loop` and `dlgrun`; eight `WORD` functions that some callers read through a `(BYTE)` cast.
+* **Spellings the code depends on**: `(WORD) sizeof(...)` in compares (plain `sizeof` is unsigned), `dist -= -95`
+  (`sub #-n`), `menu_options(-1) < 0`, hand-written sign extensions of a saved byte, the accessor calls
+  `game_state_ptr(GS_...)` with their casts, doprnt's four `goto`s (the arithmetic escapes are a loop, as in Omega).
+* **Data placement the linker dictates**: the uninitialised variables are in `globals.c` in memory order (the linker places
+  one where its name is first mentioned, so the original must have defined them first too); `_pad` / `_spare` variables
+  hold the bytes the program never names; four initialised items stay in a file that does not use them because other
+  modules' data lies between them and their users (`lastclr` and `sndtab` in console.c, mouse.c's masks, plncache.c's tables).
+* **The original's own code**: its duplicated functions (the two ellipse fills, the personnel and scan-beam twins) and its bugs
+  (calls with missing arguments, loose bounds, dead code), listed in [docs/bugs.md](../docs/bugs.md).
 
 ## Layout
 

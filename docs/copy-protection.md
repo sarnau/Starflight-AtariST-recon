@@ -219,7 +219,7 @@ WORD comm_police_security_check()          /* C:CE48 */
 
 If the code is wrong, `comm_police_seize_assets` (C:CDDE) runs next:
 
-* `eng_hp = 0` and `engine_off = -1`: engine condition 0 and the engine marked disabled. `bridge_move_step` refuses to move while
+* `gs.engine_cond = 0` and `gs.engine_off = -1`: engine condition 0 and the engine marked disabled. `bridge_move_step` refuses to move while
   `gs.engine_off` is set, so the ship cannot flee.
 * The police say that all assets at the Starport are seized, the ship will be impounded and the engines have been disabled,
   and ask whether you will come along peacefully.

@@ -8,7 +8,8 @@
  *                                     leaves at the first key or click
  *   O0:016E  title_animation          eight animation frames (tiles 7..14) every 40 ticks for 4500 ticks or until a key
  *   O0:023C  legal_notice             prints the INTERSTEL POLICE WARNING page and waits
- *   O0:071A  intro_screens            load "credits", slides, animation, free, warning; entry ov0_intro
+ *   O0:071A  intro_screens            load "credits", slides, animation, free, warning; an overlay entry (main calls it
+ *                                  through its stub)
  */
 #include "sf.h"
 #include "gfx.h"

@@ -4,7 +4,7 @@
  * Original: O01.OVL hunk 3, O1:0xF01E..0xF51A (1276 bytes, two functions, inline strings).
  * When the first characters of the notepad spell "ataraxia" or "ATARAXIA" (prefixmatch compares a string with the buffer) the
  * word is wiped and eight triangles are kept: each frame the oldest one is erased, the newest is moved by its per-vertex
- * velocity (bouncing off the screen area) and drawn in a rotating colour, until a key is pressed.  is_ataraxia is called
+ * velocity (bouncing off the screen area) and drawn in a rotating colour, until a key is pressed.  isataraxia is called
  * from the screensaver with a bsr.b, which proves that both are one source file.
  *
  *   O1:0F01E  isataraxia   true if the notepad starts with the word

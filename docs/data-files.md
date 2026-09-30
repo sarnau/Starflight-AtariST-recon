@@ -444,7 +444,7 @@ game draws it with: [assets.md](assets.md).
 ## 11. STARFLT.FON: the font
 
 The file holds 1,536 bytes: 96 glyphs × 16 rows × 1 byte for the characters 0x20..0x7F, bit 7 = leftmost pixel
-([ldfont.c](../recon/src/ldfont.c)). `rdfont` reads it into `fontdat` ([console.c](../recon/src/console.c)). A further 512
+([ldfont.c](../recon/src/ldfont.c)). `rdfont` reads it into `fontdat` ([drwchar.c](../recon/src/drwchar.c)). A further 512
 bytes would add 32 more glyphs and set `fontext`, but this file has no such block. The file replaces the program's built-in font
 (`fontdat` differs from it in 591 of the 1,536 bytes). The lowercase letters are small capitals.
 Renderings: [assets.md](assets.md) §9.
@@ -512,7 +512,7 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 
 | Offset | Size | Name | Meaning |
 |---|---:|---|---|
-| 0x000 | 1 | `gs.mode` | main mode `GM_*`: 1 Starport, 2 Bridge, 3 surface, 4 Starport after NEW, 6 back on the surface; 0x7F none |
+| 0x000 | 1 | `gs.mode` | main mode `GM_*`: 1 Starport, 2 Bridge, 3 surface, 4 Starport after NEW, 6 back on the surface; 0x7F `GM_NONE` |
 | 0x001 | 1 | `gs.sub` | the Bridge mode `BM_*` (2 system, 3 hyperspace, 4 orbit, 5 landed, 6 encounter, 7 comm, 9 home orbit, 10 docked) or the Starport screen `SP_*` (8 concourse) |
 | 0x002 | 2 | `gs.walk_y`, `gs.walk_x` | Starport walker position (new game 6, 194). On the Bridge, +2 holds the encounter race |
 | 0x004 | 10 | `gs.engine_class`/`gs.engine_cond`, `gs.shield_class`/`gs.shield_cond`, `gs.armor_class`/`gs.hull_cond`, `gs.missile_class`/`gs.missile_cond`, `gs.laser_class`/`gs.laser_cond` | class (0 none, up to 5) and condition % of each component |
@@ -520,14 +520,14 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0x00F | 1 | `gs.comm_cond` | communications condition % |
 | 0x010 | 14 | `GS_SHIPNAME` | ship name, NUL-terminated |
 | 0x01E | 4 | `GS_CREDITS` | credits (MU); new game 12,000 |
-| 0x022 | 550 | `GS_CREW` | `NCREW` 25 crew records of `CR_SIZE` 22 (§13.2) |
+| 0x022 | 550 | `gs.crew[NCREW]` | 25 × `struct crew` of `CR_SIZE` 22 (§13.2) |
 | 0x248 | 12 | `GS_POSTS` / `gs.post_slot[6]` | per post (`POST_CAPTAIN`, `_SCIENCE`, `_NAVIGATOR`, `_ENGINEER`, `_COMM`, `_DOCTOR`): the crew record's offset from `GS_CREW` (record × 22), −1 vacant |
-| 0x254 | 72 | `GS_TRANS` | bank ledger, `NTRANS` 9 entries (§13.3) |
+| 0x254 | 72 | `gs.trans[NTRANS]` | bank ledger, 9 × `struct trans` (§13.3) |
 | 0x29C | 1 | `GS_NTRANS` / `gs.ntrans` | ledger entries in use |
 | 0x29D | 1 | `gs.tv_lost` | terrain vehicle lost: a fine is pending at Operations |
 | 0x29E | 2 | `GS_GAMETIME` / `gs.game_time` | game date in days |
 | 0x2A0 | 2 | `gs.msgnext`, `gs.msghigh` | Operations: next OPTEXT entry, highest shown |
-| 0x2A2 | 696 | `GS_ARTIFACTS` | 87 × `struct artrec` (§6); the first 82 come from `ARTIFAX.DAT` |
+| 0x2A2 | 696 | `gs.artifacts[ARTIFACT_SLOTS]` | 87 × `struct artrec` (§6); the first 82 (`ARTIFAX_RECS`) come from `ARTIFAX.DAT` |
 | 0x55A | 1 | `GS_ARTIFACTS_END` | end of the table (0) |
 | 0x55B | 7 | `GS_ANALYSED` | bit *n*: artifact *n* analysed (may be read / sold). A new game sets 4, 5, 50, 51 |
 | 0x562 | 2 | `GS_BANKDATE` / `gs.bank_date` | day of the last interest payment |
@@ -536,8 +536,8 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0x568 | 2 | `GS_SHIELDEN` / `gs.shield_energy` | shield energy, full = class² × 500 |
 | 0x56A | 1 | `gs.sensor_cond` | sensors condition % |
 | 0x56B | 1 | `gs.warned` | the first colonisation fine was only a warning |
-| 0x56C | 128 | `GS_DEPOT` | the Starport depot's cargo list, capacity 61 words (§13.4) |
-| 0x5EC | 1,384 | `GS_HOLD` | the ship's hold cargo list, capacity 689 words |
+| 0x56C | 128 | `gs.depot`, `gs.depot_rec[DEPOT_ROOM]` | the Starport depot's cargo list: `struct cargohdr`, then room for 61 words (§13.4) |
+| 0x5EC | 1,384 | `gs.hold`, `gs.hold_rec[HOLD_ROOM]` | the ship's hold cargo list: `struct cargohdr`, then room for 689 words |
 | 0xB54 | 3 | `gs.weapons_armed`, `gs.shields_up`, `gs.police_alert` | |
 | 0xB57 | 1 | `gs.clock_hour` | hour of the day |
 | 0xB58 | 1 | `gs.heading` | ship heading 1..8 |
@@ -548,12 +548,12 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0xB6C | 6 | `GS_OBLITERATED` | 3 words: galaxy position `y << 8 \| x` of each planet destroyed with the Black Egg, 0 = none |
 | 0xB72 | 3 | `GS_OBLIT_ORBIT` | their orbits |
 | 0xB75 | 1 | `gs.sunstable` | Crystal Planet destroyed: Operations pays the 500,000 MU bonus once |
-| 0xB76 | 280 | `GS_EVAL` | 10 × `struct plog`: the planets logged for colonisation (§13.5) |
+| 0xB76 | 280 | `gs.eval[NPLOG]` | 10 × `struct plog`: the planets logged for colonisation (§13.5) |
 | 0xC8E | 102 | `GS_EVALDONE` | one bit per planet of the galaxy (811 planets, 816 bits): already evaluated |
-| 0xCF4 | 2 | `GS_ENDDATE` / `gs.enddate` | day the Crystal Planet was destroyed; 0x7FFF = not yet. It stops the flares and the Endurium price rises |
-| 0xCF6 | 1,272 | `GS_ENCOUNTERS` | 318 × `struct encinst` (§4) |
+| 0xCF4 | 2 | `GS_ENDDATE` / `gs.enddate` | day the Crystal Planet was destroyed; 0x7FFF (`ENDDATE_NONE`) = not yet. It stops the flares and the Endurium price rises |
+| 0xCF6 | 1,272 | `gs.encounters[NENCINST]` | 318 × `struct encinst` (§4) |
 | 0x11EE | 4 | – | not used |
-| 0x11F2 | 15 | `GS_ATTITUDE` + race | attitude per race 1..15: a signed offset added to the race's `cr_attitude`. For the Thrynn (0x11F4, `gs.attitude[RACE_THRYNN]`) and the Elowan (0x11F5, `gs.attitude[RACE_ELOWAN]`), bit 7 marks an ally ([comm_msg.c](../recon/src/comm_msg.c)) |
+| 0x11F2 | 15 | `GS_ATTITUDE` + race | attitude per race 1..15: a signed offset added to the race's `cr_attitude`. For the Thrynn (0x11F4, `gs.attitude[RACE_THRYNN]`) and the Elowan (0x11F5, `gs.attitude[RACE_ELOWAN]`), bit 7 (`ATT_SIGN`, the offset's sign) marks an ally ([comm_msg.c](../recon/src/comm_msg.c)) |
 | 0x1201 | 1 | – | not used |
 | 0x1202 | 8 | `GS_FLUXGATES` | 64 bits: flux records discovered (§3.2) |
 | 0x120A | 1,032 | `GS_PHRASE_USES` | 516 word counters, one per conversation text: the text number plus the file's base (ELOWAN 0, GAZRTOID 71, MECHAN 92, SPEMIN 174, THRYNN 273, VELOX 363, MINSTREL 463, COMMOFF 480; [o1_comm_pick.c](../recon/src/o1_comm_pick.c)). The least-used alternative is said next |
@@ -566,26 +566,28 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0x1A74 | 2 | `gs.hidecoords`, `gs.egg_fired` | galaxy coordinates hidden (random digits shown); the Black Egg fired |
 | 0x1A76 | 394 | – | never used (zero) |
 
-### 13.2 A crew record (`CR_SIZE` 22)
+### 13.2 A crew record (`struct crew`, `CR_SIZE` 22)
 
 | Off | Size | Field | Meaning |
 |---|---:|---|---|
-| +00 | 15 | `CR_NAME` | name, NUL-terminated (the rest is left over from earlier names) |
-| +0F | 5 | `CR_SCIENCE`, `CR_NAVIGATION`, `CR_ENGINEERING`, `CR_COMMUNICATION`, `CR_MEDICINE` | skills |
-| +14 | 1 | `CR_VITALITY` | 0 dead … 100 |
-| +15 | 1 | `CR_RACE` | `CRACE_*`: 0 human, 1 Velox, 2 Thrynn, 3 Elowan, 4 android |
+| +00 | 15 | `cr_name` | name of up to `CREW_NAME_LEN` 14 characters, NUL-terminated (the rest is left over from earlier names) |
+| +0F | 5 | `cr_science`, `cr_navigation`, `cr_engineering`, `cr_communication`, `cr_medicine` | skills |
+| +14 | 1 | `cr_vitality` | 0 dead … 100 (`VITALITY_FULL`) |
+| +15 | 1 | `cr_race` | `CRACE_*`: 0 human, 1 Velox, 2 Thrynn, 3 Elowan, 4 android |
 
-`crew_delete_record` moves the later records down and fixes `GS_POSTS` to match. In `GAME.DAT`, for example, the captain is
+The code addresses a field as a byte offset, record offset (the value of `gs.post_slot[]`, record × `CR_SIZE`) plus the
+field's `CR_*` (`offsetof(struct crew, …)`), through `GSB`: that is how the original computes it. `crew_delete_record` moves
+the later records down and fixes `GS_POSTS` to match. In `GAME.DAT`, for example, the captain is
 `peter` (human, skills 104/30/30/30/30), and `Z6PO` and `D2R2` are androids (50/150/100/0/20).
 
-### 13.3 A bank ledger entry (`TR_SIZE` 8)
+### 13.3 A bank ledger entry (`struct trans`, `TR_SIZE` 8)
 
 | Off | Size | Field | Meaning |
 |---|---:|---|---|
-| +0 | 1 | `TR_TYPE` | `TRT_*`, the index into the Bank screen's names ([o0_bank.c](../recon/src/o0_bank.c)): 1 Personnel, 2 Game Purchase (the −200 of a new game), 3 Ship Configuration, 4 Trade Depot, 5 Interest, 6 Operations |
-| +1 | 1 | – | pad |
-| +2 | 2 | `TR_DATE` | day |
-| +4 | 4 | `TR_AMOUNT` | signed amount |
+| +0 | 1 | `tr_type` | `TRT_*`, the index into the Bank screen's names ([o0_bank.c](../recon/src/o0_bank.c)): 1 Personnel, 2 Game Purchase (the −200 of a new game), 3 Ship Configuration, 4 Trade Depot, 5 Interest, 6 Operations |
+| +1 | 1 | `tr_pad` | pad |
+| +2 | 2 | `tr_date` | day |
+| +4 | 4 | `tr_amount` | signed amount |
 
 `bank_log_transaction` shifts the oldest entry out once all 9 are used. Before any other entry it pays interest
 (`bank_apply_interest`: 12 % per 300-day year on the credits since `GS_BANKDATE`). The manual says 10 entries; the code keeps 9.
@@ -593,7 +595,8 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 ### 13.4 Cargo lists
 
 `GS_DEPOT` and `GS_HOLD` are `cargo_inv[1]` and `cargo_inv[0]` ([cargo.h](../recon/src/cargo.h), [cargo.c](../recon/src/cargo.c)):
-3 words `{capacity in words, words used, volume used in tenths of a m³}`, then records packed and sorted by type:
+a `struct cargohdr` of 3 words (`cl_cap` capacity in words, `cl_used` words used, `cl_vol` volume used in tenths of a m³),
+then records packed and sorted by type:
 
 | Type | Words | Layout |
 |---|---:|---|

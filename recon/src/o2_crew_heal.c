@@ -5,7 +5,7 @@
  * (GS_POSTS + 2 * i) is the offset of the crew member's record; CREW_NAME, CREW_VITALITY (0..VITALITY_FULL) and, of the
  * doctor's record, CREW_MEDICINE from it.  The module's initialised data is injured (D:910A: six words -1, a seventh 0
  * that no code reads): the
- * record offsets of the crew members that still have to heal.  bsr.b: check_all_dead -> get_vitality.
+ * record offsets of the crew members that still have to heal.  bsr.b: crew_check_all_dead -> crew_get_vitality.
  *
  *   O2:0C6AC  crew_random_slot_offset  offset (GS_POSTS + 2 * rand(NPOSTS)) of a random crew slot        ENTRY
  *   O2:0C6C4  crew_clear_injured_list  all six entries = -1

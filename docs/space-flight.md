@@ -302,7 +302,7 @@ Stardate ...", game over 1), when all of these hold:
 
 * today is the flare day of the current star (`flare_date - game_time == 0`: only that one day);
 * the ship is not in hyperspace, and not in an encounter or conversation that began in hyperspace;
-* the Crystal Planet has not been destroyed yet (`enddate > game_time`; `gs.enddate` is 0x7FFF until the victory).
+* the Crystal Planet has not been destroyed yet (`enddate > game_time`; `gs.enddate` is 0x7FFF, `ENDDATE_NONE`, until the victory).
 
 Other effects of the flare:
 
@@ -728,10 +728,10 @@ limit is reached. Each spoken line delays the next by its length times 3 (alien)
 `cm_pick_phrase` takes, for the subject, the first entry that matches the encounter kind and the mood, and among its
 alternatives the least used one; the usage counters are saved (`GS_PHRASE_USES`), so the aliens rarely repeat
 themselves. `cm_expand` fills in the names (captain, ship, the alien's babbled name) and garbles the alien's words
-the translator cannot follow: a word is replaced by babble when `(its address * length) mod 250 > translate_skill`,
+the translator cannot follow: a word is replaced by babble when `(its address * length) mod 250 > comm_translate_skill`,
 
 ```
-translate_skill = min(250, isqrt(bonus + comm skill) * 167 / 10)
+comm_translate_skill = min(250, isqrt(bonus + comm skill) * 167 / 10)
 bonus = 50 if a crew member is of the alien's race, +50 if the communications officer is   (Velox, Thrynn, Elowan)
       + 250 for the Spemin with the Whining Orb in the hold (which also disables the garbling for them)
 ```

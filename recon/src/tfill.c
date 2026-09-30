@@ -5,7 +5,7 @@
  * (MicroMagic ST toolkit).
  *
  *   C:14470  Tfill   Tfill(y1, x1, y2, x2, group, tile): scale both corners, locate the tile, hide the mouse, then per
- *                    bit plane pattern-fill the rectangle (gfx_patfill = Omega's drwpat).  A tile of 16 rows or fewer is
+ *                    bit plane pattern-fill the rectangle (drwpat, as in Omega).  A tile of 16 rows or fewer is
  *                    one 16-word pattern per plane repeated down the whole height; a taller one is a cap of up to 16
  *                    rows followed by a repeating body.
  */

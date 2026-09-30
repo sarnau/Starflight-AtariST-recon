@@ -39,7 +39,7 @@ clears the saved-game block, selects save slot 1 and loads `ENCNTRS.DAT`. Then i
 
 ```mermaid
 stateDiagram-v2
-    [*] --> Options: boot (gs_mode = 0x7F, no game yet)
+    [*] --> Options: boot (gs.mode = GM_NONE, no game yet)
     Options --> Starport: LOAD / RESUME, mode 1
     Options --> StarportNew: NEW, mode 4
     Options --> Bridge: LOAD, mode 2
@@ -92,7 +92,7 @@ QUIT only). A slot is a raw copy of the 0x1C00-byte (7,168-byte) block `gs`. `sa
 | Game 1 | `GAME.DAT` |
 | Game 2 .. Game 5 | `GAME1.DAT` .. `GAME4.DAT` |
 
-At boot no game is loaded (`gs_mode = 0x7F`), so the menu goes straight to LOAD GAME with CANCEL disabled: the player
+At boot no game is loaded (`gs.mode = GM_NONE`, 0x7F), so the menu goes straight to LOAD GAME with CANCEL disabled: the player
 has to load a slot. On the disk in [`STARFLIG.HT`](../STARFLIG.HT), `GAME1.DAT` to `GAME4.DAT` are fresh games (mode 4,
 12,000 MU, day 0). `GAME.DAT`, which is Game 1, is a game in progress: on the Bridge on day 8, with the ship *explora ii*
 and a crew member *peter*. It is probably a tester's save left on the master disk.
@@ -103,7 +103,7 @@ NEW asks "Discard Game n?" and then `new_game(slot)` builds a fresh block and wr
 * 12,000 MU. A ledger entry *Game Purchase -200* is written, but nothing is deducted: it is only a line in the ledger;
 * a Class 1 engine at 100 %, hull, communications and sensors at 100 %, no other parts, no pods, no ship name;
 * all six posts vacant (-1), no crew;
-* the date is day 0 (01-01-4620), at Arth (125 x 100, orbit 3). The Crystal Planet date `GS_ENDDATE` is 0x7FFF (not
+* the date is day 0 (01-01-4620), at Arth (125 x 100, orbit 3). The Crystal Planet date `GS_ENDDATE` is 0x7FFF (`ENDDATE_NONE`: not
   yet);
 * `ARTIFAX.DAT` and the encounter part of `ENCNTRS.DAT` are read into the block;
 * 20 m³ of Endurium in the hold. The depot holds a Whining Orb and a Flat Device, both marked as analysed, as are the Red

@@ -121,6 +121,9 @@
   .stop dt { color: var(--muted); }
   .stop dd { margin: 0; font-variant-numeric: tabular-nums; }
   .stop ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.93rem; }
+  .runvideo { margin: 14px 0 4px; }
+  .runvideo video { display: block; width: 100%; max-width: 720px; aspect-ratio: 1280 / 888; background: #000; border-radius: 8px; }
+  .runvideo figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; max-width: 720px; }
   .fuelbox { font-size: 0.85rem; background: color-mix(in srgb, var(--ok) 10%, transparent); border-radius: 6px; padding: 8px 10px; }
   .fuelbox table { min-width: 0; font-size: 0.82rem; }
   .fuelbox td { padding: 2px 6px; border: 0; }
@@ -149,7 +152,13 @@
     <span class="eyebrow">Interstel mission orders · Starflight, Atari ST</span>
     <h1>Crystal Planet Run</h1>
     <p class="lede">The shortest way to stop the flares that the game's own code allows, and the flight home to collect the 500,000 MU bonus, plus 80,000 MU for logging two colony planets on the way. You need one crew member (an Android is best), the starting engine, the Crystal Orb and a Black Egg. The Crystal Cone isn't required, and you don't need a cargo pod: the Endurium for the way home lies at the nexus.</p>
-    <p class="lede" style="font-size:0.95rem"><b>Watch it:</b> <a href="https://github.com/sarnau/AtariST-Starflight/raw/main/docs/video/crystal-planet-run.mp4">the whole run in the Hatari emulator</a>, from boot to the bonus at Operations, in real time and uncut (25 minutes, MP4, 14 MB, with captions).</p>
+    <figure class="runvideo">
+      <video controls preload="metadata" playsinline>
+        <source src="/_blob/98de8090f3d805999bd57c1844700f83" type="video/mp4">
+        <source src="video/crystal-planet-run.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Watch it:</b> the whole run in the Hatari emulator, from boot to the bonus at Operations, in real time and uncut (25 minutes, with captions). Also in the repository as <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/video/crystal-planet-run.mp4">docs/video/crystal-planet-run.mp4</a>.</figcaption>
+    </figure>
     <div class="figures" aria-label="Route summary">
       <div class="fig"><b>3</b><span>landings</span></div>
       <div class="fig"><b>1,235</b><span>hyperspace steps, out and home</span></div>

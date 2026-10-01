@@ -1986,6 +1986,13 @@ function), `loader/build.py --usa` the USA `LOADAGO.PRG` (1,515 bytes) identical
 `asmcheck` (204 identical) and `loader/build.py` are unchanged, and `ghidra_sync.py --dry-run` writes the same files as before
 (it now blanks the USA branches when it reads the sources).
 
+**One check for both releases.** `recon/check.sh` (`tools/check.py`) runs every check of the rule in one go and prints one PASS /
+FAIL line per step: for the EOA release `asmcheck` of all 203 C modules against HEAD (it parses the summary line and needs 0
+CODE, 0 PUBLIC, 0 DIAGNOSTICS), the relink from a clean `build/` (each `.AGO` / `.OVL` line must say IDENTICAL), `verify.py
+--all`, `asmverify.py --all`, `loader/build.py`; for the USA release the relink from a clean `build_usa/`, `verify.py --usa
+--all`, `asmverify.py --usa --all`, `loader/build.py --usa`; last `ghidra_sync.py --dry-run`, which rewrites the `build/ghidra`
+the clean relink removed. `check.sh eoa` and `check.sh usa` run one release. First run: every step passed, in about 7 minutes.
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

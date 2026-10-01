@@ -71,7 +71,7 @@ python3 recon/tools/verify.py --all
 
 checks each of the 204 modules against the original code, and `recon/tools/asmcheck.py` compares a module's compiler
 output against a baseline, the check behind every rename. The rule of the project: no change may alter a single byte of the
-result.
+result. `recon/check.sh` runs all of these checks for both releases and prints one line per step.
 
 ## Updating Ghidra
 

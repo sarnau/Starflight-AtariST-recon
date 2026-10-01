@@ -1,0 +1,97 @@
+#!/usr/bin/env python3
+"""Check the reconstruction: both releases, byte for byte (recon/README.md, "Two releases").
+
+  check.sh            everything: the EOA release, then the USA release (about 7 minutes)
+  check.sh eoa        the EOA release only (STARFLIG.HT)
+  check.sh usa        the USA release only (star_flight_electronic_arts_usa.zip)
+
+Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any step failed):
+
+  EOA   asmcheck          every C module's compiler output equal to that of the committed source (HEAD): a change that
+                          must not change code leaves it identical (tools/asmcheck.py; CODE, PUBLIC, DIAGNOSTICS must be 0)
+        relink            relink.sh from a clean build/: STARFLT.AGO and O00..O02.OVL identical
+        modules           verify.py --all
+        assembly modules  asmverify.py --all
+        loader            loader/build.py: AUTO/LOADAGO.PRG identical
+  USA   relink            relink.sh usa from a clean build_usa/: STARFLT.AGO identical
+        modules           verify.py --usa --all
+        assembly modules  asmverify.py --usa --all
+        loader            loader/build.py --usa
+  then  ghidra_sync       ghidra_sync.py --dry-run: rewrites build/ghidra (the clean relink removed it; sfemu reads it)
+"""
+import os, re, shutil, subprocess, sys, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+RECON = os.path.abspath(os.path.join(HERE, '..'))
+sys.path.insert(0, HERE)
+
+
+def run(cmd, env=None):
+    r = subprocess.run(cmd, cwd=RECON, capture_output=True, text=True, env=dict(os.environ, **(env or {})))
+    return r.returncode, r.stdout + r.stderr
+
+
+def report(release, label, ok, summary, out, t0):
+    print('%-4s  %-4s %-17s %s  (%ds)' % ('PASS' if ok else 'FAIL', release, label, summary, time.time() - t0), flush=True)
+    if not ok:
+        for line in out.strip().splitlines()[-8:]:
+            print('            ' + line)
+    return ok
+
+
+def count(out, word):
+    return sum(1 for line in out.splitlines() if word in line)
+
+
+def release_steps(usa):
+    rel, env = ('USA', {'RELINK_USA': '1'}) if usa else ('EOA', {'RELINK_USA': '0'})
+    flag = ['--usa'] if usa else []
+    ok = True
+    if not usa:
+        import verify
+        srcs = sorted({r['src'] for r in verify.load_modules().values() if r['src'].endswith('.c')})
+        t0 = time.time()
+        rc, out = run([sys.executable, 'tools/asmcheck.py', 'baseline-head'] + srcs, env)
+        rc, out = run([sys.executable, 'tools/asmcheck.py', 'check'], env)
+        last = out.strip().splitlines()[-1] if out.strip() else ''
+        good = bool(re.search(r'\b0 CODE, 0 PUBLIC, 0 DIAGNOSTICS', last))
+        ok &= report(rel, 'asmcheck', good, last, out, t0)
+    t0 = time.time()
+    shutil.rmtree(os.path.join(RECON, 'build_usa' if usa else 'build'), ignore_errors=True)
+    rc, out = run(['./relink.sh'] + (['usa'] if usa else []), env)
+    lines = [l.strip() for l in out.splitlines() if re.match(r'\s*\S+\.(AGO|OVL)\s+\d+ bytes', l)]
+    ok &= report(rel, 'relink', rc == 0 and bool(lines) and all('IDENTICAL' in l for l in lines),
+                 '; '.join(re.sub(r'\s+', ' ', l) for l in lines), out, t0)
+    t0 = time.time()
+    rc, out = run([sys.executable, 'tools/verify.py'] + flag + ['--all'], env)
+    n, bad = count(out, 'IDENTICAL'), count(out, 'MISMATCH')
+    ok &= report(rel, 'modules', rc == 0 and bad == 0, '%d identical, %d mismatches' % (n, bad), out, t0)
+    t0 = time.time()
+    rc, out = run([sys.executable, 'tools/asmverify.py'] + flag + ['--all'], env)
+    n, bad = count(out, 'IDENTICAL'), count(out, 'MISMATCH')
+    ok &= report(rel, 'assembly modules', rc == 0 and bad == 0, '%d identical, %d mismatches' % (n, bad), out, t0)
+    t0 = time.time()
+    rc, out = run([sys.executable, 'loader/build.py'] + flag, env)
+    last = out.strip().splitlines()[-1] if out.strip() else ''
+    ok &= report(rel, 'loader', rc == 0 and 'IDENTICAL' in last, re.sub(r'\s+', ' ', last), out, t0)
+    return ok
+
+
+def main():
+    what = sys.argv[1] if len(sys.argv) > 1 else 'both'
+    if what not in ('both', 'eoa', 'usa'):
+        raise SystemExit(__doc__)
+    ok = True
+    if what in ('both', 'eoa'):
+        ok &= release_steps(False)
+    if what in ('both', 'usa'):
+        ok &= release_steps(True)
+    t0 = time.time()
+    rc, out = run([sys.executable, 'tools/ghidra_sync.py', '--dry-run'], {'RELINK_USA': '0'})
+    ok &= report('', 'ghidra_sync', rc == 0, out.strip().splitlines()[-1] if out.strip() else '', out, t0)
+    print('all checks passed' if ok else 'SOME CHECKS FAILED')
+    return 0 if ok else 1
+
+
+if __name__ == '__main__':
+    sys.exit(main())

@@ -33,6 +33,12 @@ to insert the disk. The game was shipped on two floppies: disk A has the program
 program needs at start-up, and disk B has everything for space flight and planets. The disk images, the two releases and
 the copy protection are covered in [copy-protection.md](copy-protection.md).
 
+This page describes the EOA release in `STARFLIG.HT`. The earlier **USA release** (`star_flight_electronic_arts_usa.zip`) is
+the same game built differently: its `STARFLT.AGO` (311,372 bytes) keeps the three overlays inline and there are no `.OVL`
+files; its code loads the game files from logical disk A and the saved games from B, and its disk prompt names no disk.
+The reconstruction builds both from one source, switched by `SF_USA` in `recon/include/sf.h`
+([recon/README.md](../recon/README.md), "Two releases"); `analysis/50-disk-and-protection.md` lists every difference.
+
 ## 2. How the game starts
 
 ```mermaid
@@ -61,6 +67,9 @@ sequenceDiagram
    data, and allocates **one overlay buffer** whose size comes from the file's private trailer. Finally it closes the
    file and calls the start of the code hunk. The loader was first analysed in `analysis/00-foundation.md`; it is
    reconstructed separately in recon/loader (Alcyon C, rebuilt byte-identical by build.py), outside the Aztec relink.
+   The USA release's loader (1,515 bytes, `build.py --usa`) has no trailer to read: it always allocates 0x11C00 bytes
+   (72,704) for the overlay buffer and leaves `STARFLT.AGO` open, so the game gets a valid handle and reads its overlays
+   from that file.
 2. **The 24-byte header** at C:0000 is a `bra.w` to C:0018, the marker `$ABCD`, and slots that LOADAGO fills: the file
    handle (−1 after it closed the file), a pointer to its copy of the overlay table, and a pointer to its hunk table.
    The Aztec linker `ln` writes this header in front of any program that has overlays.
@@ -114,7 +123,10 @@ An `.OVL` file is `long hunk number, long size in longwords, body`. The body is 
 relocations and no absolute jumps or calls. The file positions in the table are where the overlays would sit if they
 were still inside `STARFLT.AGO`, as they are in the earlier USA release (at slightly different positions there). The
 code keeps a dead `Fseek` path for that layout in `ovl_load` ([ovlload.c](../recon/src/ovlload.c)); it runs only when
-the loader leaves the file open.
+the loader leaves the file open. In the USA release that path is the only one: its `ovl_load(fh, filepos, hunktab)`
+seeks to the overlay's own `HUNK_HEADER` at `filepos`, reads the hunk number at +8 and the size at +28, and reads the
+body from the open file into the buffer (the EOA build's dead branch reads the same two fields through +12 and a 12-byte
+skip).
 
 The linker's symbol file `recon/build/out/STARFLT.sym` numbers the parts differently: `__H0` is the code, `__H1` the
 initialised data (D:0000–914B), `__H2` the uninitialised data that follows it in the same hunk (D:914C–D42F), and
@@ -256,8 +268,9 @@ branch cannot reach from one to the other. The stubs therefore `bsr` to one relo
 
 `_ovmgr` ([ovlmgr.a68](../recon/src/ovlmgr.a68), C:163A, Manx's `segload` adapted by MicroMagic) saves `d0-d2/a0-a4`
 and moves its own return address back 4 bytes to the start of the stub. It reads the overlay number, finds the node in
-the overlay table and calls `ovl_load` (C:1512, [ovlload.c](../recon/src/ovlload.c)). On the ST, `ovl_load` builds the
-name `O%02d.OVL` and reads the body into the buffer through `fileproc`, from disk A for O00 and disk B otherwise. The
+the overlay table and calls `ovl_load` (C:1512, [ovlload.c](../recon/src/ovlload.c)). In the EOA release, `ovl_load` builds the
+name `O%02d.OVL` and reads the body into the buffer through `fileproc`, from disk A for O00 and disk B otherwise; in the
+USA release it reads the overlay from the open `STARFLT.AGO` (section 3), and the manager passes one argument less. The
 manager then rewrites **all** stubs of that overlay into `jmp` form and returns into the stub, which now jumps into the
 overlay. The caller never sees the detour, and later calls cost one `jmp`. The manager ignores the result of the load.
 

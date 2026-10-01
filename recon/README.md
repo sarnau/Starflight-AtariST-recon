@@ -63,6 +63,18 @@ The USA relink skips the symbol and data preparation of the EOA relink (its tabl
 source and no data is generated). `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
 the EOA binary. `tools/build_diff.py` (repository root) compares the two releases function by function.
 
+One command checks both releases (about 7 minutes) and prints one line per step:
+
+```
+recon/check.sh            # both releases; `check.sh eoa` or `check.sh usa` for one
+```
+
+For the EOA release: `asmcheck` of every C module against the committed source (HEAD), a relink from a clean `build/`,
+`verify.py --all`, `asmverify.py --all` and `loader/build.py`; for the USA release the same from a clean `build_usa/` with
+`--usa` (no `asmcheck`: it compares compiler output, which the release switch does not change for a source edit that keeps the
+code); last `ghidra_sync.py --dry-run`, which writes `build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
+and a failed step shows the last lines of its output (`tools/check.py`).
+
 ## Compiler options that reproduce Starflight
 
 * `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see `analysis/80`). Default for every module.

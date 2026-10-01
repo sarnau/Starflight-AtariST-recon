@@ -750,9 +750,6 @@ VOID crew_draw_vitality_panel()
 
 VOID tv_idle_nop()
 {
-#ifdef AMIGA
-	scrfront();		/* the Amiga brings the game's screen back to the front (a disk requester may cover it) */
-#endif
 }
 
 /*

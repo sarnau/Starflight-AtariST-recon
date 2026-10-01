@@ -3,7 +3,8 @@
  *
  * Original: O01.OVL (unit O1, hunk 4), 0x0000..0x0212.  Strings live in the data hunk (module compiled with +Q).
  *
- *   O1:0000  ovl1_load_trigger        empty function main calls to force-load the overlay (O1 unit start)
+ *   O1:0000  ovl1_load_trigger        empty function main calls to force-load the overlay (O1 unit start; the Amiga's
+ *                                     brings its screen to the front)
  *   O1:0008  scan_planet_mass_sci     planet mass as byte mantissa + byte exponent
  *   O1:007E  scan_print_composition   ATMOSPHERE/HYDROSPHERE/LITHOSPHERE lines
  *   O1:0188  scan_get_reading_valid   the "reading valid" flag scan_valid (D:9DEA)
@@ -14,9 +15,13 @@
 #include "planet.h"
 #include "bridge.h"
 #include "txt.h"
+#include "gfx.h"
 
 VOID ovl1_load_trigger()
 {
+#ifdef AMIGA
+	scrfront();		/* the Amiga brings the game's screen back to the front (a disk requester may cover it) */
+#endif
 }
 
 VOID scan_planet_mass_sci(mant, exp)

@@ -56,7 +56,11 @@ WORD blk;
 	}
 	grpnum--;
 	for (i = blk; i < grpnum; i++) {
+#ifdef AMIGA
+		len = grpaddr[i + 2] - grpaddr[i + 1];
+#else
 		len = (LONG) grpaddr[i + 2] - (LONG) grpaddr[i + 1];
+#endif
 		lmove(grpaddr[i + 1], grpaddr[i], len);
 		grpaddr[i + 1] = grpaddr[i] + len;
 		strcpy(grpname[i], grpname[i + 1]);

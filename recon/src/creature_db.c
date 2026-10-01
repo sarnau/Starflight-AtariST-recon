@@ -308,7 +308,7 @@ BYTE big;
 	while (total >= BOX_UNITS - 1) {
 		victim = creature_box_pick_victim(box);
 #ifdef AMIGA
-		creature_box_clear(victim);
+		creature_record_delete(victim);	/* sic: the Amiga's passes no record (the ST clears the box) */
 #else
 		if (victim == box) {
 			Error("deleting crts from curr box");

@@ -25,6 +25,22 @@
 VOID putnum(), putlnum();
 WORD fmtchr();
 
+#ifdef AMIGA
+WORD fmtchr(s, ch)
+register BYTE *s;
+register BYTE ch;
+{
+	register WORD i;
+
+	i = 0;
+	while (*s) {
+		i++;
+		if (*s++ == ch)
+			return (i);
+	}
+	return (0);
+}
+#else
 WORD fmtchr(s, ch)
 BYTE *s;
 BYTE ch;
@@ -36,12 +52,20 @@ BYTE ch;
 			return (i);
 	return (0);
 }
+#endif
 
 VOID putnum(value, width, zeropad, base, addchar)
+#ifdef AMIGA				/* the Amiga's keeps the numbers in registers */
+register UWORD value;
+register WORD width;
+register BYTE zeropad;
+register UWORD base;
+#else
 UWORD value;
 WORD width;
 BYTE zeropad;
 UWORD base;
+#endif
 WORD (*addchar)();
 {
 	if (value >= base)
@@ -54,10 +78,17 @@ WORD (*addchar)();
 }
 
 VOID putlnum(value, width, zeropad, base, addchar)
+#ifdef AMIGA				/* the Amiga's keeps the numbers in registers */
+register ULONG value;
+register WORD width;
+register BYTE zeropad;
+register UWORD base;
+#else
 ULONG value;
 WORD width;
 BYTE zeropad;
 UWORD base;
+#endif
 WORD (*addchar)();
 {
 	if (value >= base)
@@ -69,6 +100,206 @@ WORD (*addchar)();
 	(*addchar)((base > 9 ? '7' : '0') + base);
 }
 
+#ifdef AMIGA
+/*
+ * The Amiga's doprnt is the older formatter, Omega's (doprint.c) with three changes: argp in a register, %l signed, and
+ * the select %[ counts while arg > 0.  It has no %c width, %w, %X, %= or %z-as-fill, and %z emits N nuls; %b packs BCD.
+ */
+VOID doprnt(fmt, argp, addchar, parsetab)
+BYTE *fmt;
+register WORD *argp;
+WORD (*addchar)();
+BYTE *parsetab;
+{
+	BYTE *s;
+	BYTE *save;
+	WORD *bp;
+	WORD n;
+	WORD width;
+	WORD arg;
+	WORD rep;
+	WORD *save2;
+	BYTE zeropad;
+	LONG *lp;
+	LONG lval;
+	BYTE **sp;
+
+	bp = argp;
+	rep = 0;
+	while (*fmt) {
+		if (*fmt == '%') {
+			arg = *bp;
+			fmt++;
+			while (1) {
+			width = 1;
+			zeropad = 0;
+			if (*fmt == '*') {
+				width = *bp++;
+				fmt++;
+			} else if (isdigit(*fmt)) {
+				zeropad = (*fmt == '0');
+				width = *fmt++ - '0';
+				while (isdigit(*fmt))
+					width = *fmt++ + width * 10 - '0';
+			}
+			if (parsetab && (n = fmtchr(parsetab, tolower(*fmt)))) {
+				fmt++;
+				(*(WORD (*)()) *(&parsetab + n))(arg, width, addchar, &bp, &fmt);
+				goto done;
+			}
+			switch (tolower(*fmt++)) {
+			case 'c':
+				(*addchar)(arg);
+				bp++;
+				break;
+			case 'd':
+				if (arg < 0) {
+					(*addchar)('-');
+					width--;
+					arg = -arg;
+				}
+			case 'u':
+				putnum(arg, width, zeropad, 10, addchar);
+				bp++;
+				break;
+			case 's':
+				sp = (BYTE **) bp;
+				s = *sp++;
+				bp = (WORD *) sp;
+				while (*s) {
+					(*addchar)(*s++);
+					width--;
+				}
+				while (width-- > 0)
+					(*addchar)(' ');
+				break;
+			case 'x':
+				putnum(arg, width, zeropad, 16, addchar);
+				bp++;
+				break;
+			case 'o':
+				putnum(arg, width, zeropad, 8, addchar);
+				bp++;
+				break;
+			case 'l':
+				lp = (LONG *) bp;
+				lval = *lp++;
+				if (lval < 0) {
+					(*addchar)('-');
+					width--;
+					lval = -lval;
+				}
+				putlnum(lval, width, zeropad, 10, addchar);
+				bp = (WORD *) lp;
+				break;
+			case 'r':
+				sp = (BYTE **) bp;
+				s = *sp++;
+				doprnt(s, *sp++, addchar, parsetab, *(&parsetab + 1));
+				bp = (WORD *) sp;
+				break;
+			case '+':
+				arg += width;
+				continue;
+			case '>':
+				arg >>= width;
+				continue;
+			case '<':
+				arg <<= width;
+				continue;
+			case 'z':
+				while (width--)
+					(*addchar)(0);
+				break;
+			case '(':
+				rep = arg;
+				save = fmt;
+				bp++;
+				if (rep == 0) {
+					while (*fmt && (*fmt++ != '%' || *fmt != ')'))
+						;
+					if (*fmt)
+						fmt++;
+				}
+				break;
+			case ')':
+				if (--rep > 0)
+					fmt = save;
+				break;
+			case '[':
+				save2 = bp + 1;
+				while (*fmt && arg > 0) {
+					if (*fmt++ == '%')
+						switch (*fmt++) {
+						case ';':
+							arg--;
+							break;
+						case ':':
+							goto sel;
+						case ']':
+							bp = save2;
+							goto sel;
+						}
+				}
+			sel:
+				break;
+			case ']':
+				bp = save2;
+				break;
+			case ':':
+			case ';':
+				while (*fmt && (*fmt++ != '%' || *fmt != ']'))
+					;
+				if (*fmt)
+					fmt++;
+				bp = save2;
+				break;
+			case 'g':
+				bp = argp + width;
+				break;
+			case '&':
+				arg &= width;
+				continue;
+			case '*':
+				arg *= width;
+				continue;
+			case '-':
+				arg -= width;
+				continue;
+			case '^':
+				arg ^= width;
+				continue;
+			case '/':
+				arg /= width;
+				continue;
+			case '#':
+				arg %= width;
+				continue;
+			case '|':
+				arg |= width;
+				continue;
+			case '~':
+				arg = ~arg;
+				continue;
+			case '\\':
+				arg = (UWORD) arg / (UWORD) width;
+				continue;
+			case 'b':
+				arg = ((arg / 10) << 4) + arg % 10;
+				continue;
+			default:
+				while (width--)
+					(*addchar)(fmt[-1]);
+				break;
+			}
+			done:
+			break;
+			}
+		} else
+			(*addchar)(*fmt++);
+	}
+}
+#else
 VOID doprnt(fmt, argp, addchar, parsetab)
 BYTE *fmt;
 WORD *argp;
@@ -302,3 +533,4 @@ done:
 			(*addchar)(c);
 	}
 }
+#endif

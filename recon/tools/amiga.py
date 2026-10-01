@@ -187,16 +187,17 @@ def map_functions():
         for x in csv.DictReader(open(NAMES)):
             names[(x['unit'], int(x['start'], 16))] = x['name']
     for k in UNITS:                                         # a named function is that function, whatever the matching said
+        ends = {a: e for a, e in left[k]}
+        ends.update({a: e for a, e, kind in res[k].values()})
         for n, (a, e, kind) in list(res[k].items()):
             if (k, a) in names and names[(k, a)] != n:
                 del res[k][n]
         for (u, a), n in names.items():
-            if u != k:
-                continue
-            hit = [x for x in left[k] if x[0] == a] or [(s, e) for nn, (s, e, kd) in res[k].items() if s == a]
-            if hit:
+            if u == k and a in ends:
                 left[k] = [x for x in left[k] if x[0] != a]
-                res[k][n] = (a, hit[0][1], 'named')
+                if n in res[k] and res[k][n][0] != a:      # the matching put this name elsewhere: that one is the Amiga's own
+                    left[k].append(res[k][n][:2])
+                res[k][n] = (a, ends[a], 'named')
     rows = []
     for k in UNITS:
         for n, (a, e, kind) in res[k].items():
@@ -214,9 +215,15 @@ def map_functions():
     return rows
 
 
+_FUNCS = {}
+
+
 def load_functions():
     """{name: row} of recon/amiga_functions.csv (functions only the ST has carry no range)"""
-    return {r['name']: r for r in csv.DictReader(open(FUNCS))}
+    t = os.path.getmtime(FUNCS)
+    if _FUNCS.get('t') != t:
+        _FUNCS.update(t=t, rows={r['name']: r for r in csv.DictReader(open(FUNCS))})
+    return _FUNCS['rows']
 
 
 def jump_target(disp):

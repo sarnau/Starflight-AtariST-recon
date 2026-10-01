@@ -40,12 +40,14 @@ WORD group;
 			data += rows * hdr.th_width;
 			Tconv(data, p, rows * hdr.th_width);
 			break;
+#ifdef ATARI				/* the ST's: split tiles came with splitrows */
 		case TT_SPLIT:
 			p = data;
 			n = hdr.th_width * (rows - splitrows);
 			data += n;
 			Tconv(data, p, n);
 			break;
+#endif
 		case TT_TALL:
 			p = data;
 			n = hdr.th_width * (rows - 36);

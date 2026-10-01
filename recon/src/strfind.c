@@ -18,14 +18,22 @@ register BYTE c2;
 {
 	register WORD i;
 
+#ifdef AMIGA				/* the Amiga's: one loop condition, steps past a c2 match */
+	for (i = 0; i < n && *s != c1 && *s++ != c2; i++)
+		;
+	return (i);
+#else
 	for (i = 0; i < n; i++) {
 		if (*s == c1 || *s == c2)
 			return (i);
 		s++;
 	}
 	return (n);
+#endif
 }
 
+#ifdef ATARI				/* not in the Amiga's */
 VOID nullproc()
 {
 }
+#endif

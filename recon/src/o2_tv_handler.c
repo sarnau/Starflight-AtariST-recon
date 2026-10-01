@@ -115,7 +115,7 @@ BYTE land;
 		dlgend();
 		Tmouse(TG_ALWAYS, AL_BUSY);
 #ifdef AMIGA
-		moushow();		/* the Amiga's: the pointer back on (after the dialog) */
+		moudraw();		/* the Amiga draws the pointer again after the dialog */
 #endif
 		if (tvexit == GM_BRIDGE)
 			break;

@@ -1988,3 +1988,25 @@ counts the empty records of every box (no effect), and `creature_box_unmark` cle
 eight boxes, as `(0 << bit) & ...`, a bug the ST fixed with `&= ~(1 << bit)`. `ghidra_sync.py` reads `#ifdef ATARI /*
 comment */` too (with the comment, both branches had stayed and 6 typed globals were lost). Checked: `check.sh` passes,
 `ghidra_sync.py --dry-run` gives the same counts as before.
+
+**The Amiga: the portable toolkit (done).** 35 of the 67 toolkit modules compile with `-DAMIGA` to the Amiga's functions
+(16 before); the 31 left are the hardware and C-library layer (screen, mouse, sound, drawing, blitter, GEMDOS, console,
+paths, strings, start), which get Amiga files of their own; `bltstub.c` and `strspan.c` are the ST's alone. What the Amiga
+has differently: one resolution, so no software pointer to hide around drawing (`Tfill`, `Tplane`, `Trender`, `Tblit`),
+`scalrel` with the fixed 4-pixel cell, the split tile's cap fixed in `Trender` (the ST's `Tsplit` / `splitrows` came
+later), `Tconv` as a plain inversion, 30 groups, `grpsetup` sizing its chip-memory block from `AvailMem`; `fileproc` has one
+drive (the name as given, the prompt every second failure, C cancels without restoring the page) and after a write reads
+the file "spindisk" through (`spinread`); `msgask`'s strip is 2 rows; `inpline` erases a character by printing the line
+with two trailing spaces; `dlgadd` reads a pointer argument, then steps over it; `sprintf` returns nothing, `printf` hands
+`putchar` (no CR) to `doprnt` as in Omega, and `conprintf` writes a formatted line to the CLI; `doprnt` is the older,
+Omega formatter (`isdigit` / `tolower`, `%b`, `%z` as nuls, `%l` signed, `fmtchr` in registers); `putnum` / `putlnum` keep
+their numbers in registers; `strfindchar` has one loop condition; `scrfcpy` sits in plncache's gfxframe part, not in the
+screen code; `Pterm` is Aztec's `exit()`. The comparison masks call operands, so `verify.py --amiga` now also checks every
+direct call: the callee the compiler's assembly names against the Amiga function the jump-table slot or pc-relative
+target reaches. That found wrong names in the map (`scrback` / `snd_is_enabled`, `Random`, `setpal`, the screen getters,
+`kbd_init` / `kbd_term`, `sndterm`, whose ATARI-only guard is gone again, `scrflip` / `scrcopy`, `vidinit`, `timinit` /
+`timterm`, `mouexit`, `exit`), `moushow`, which is the Amiga's `moudraw`, and three errors of the source: the Amiga's
+`isalpha` asks `islower` first, `creature_record_add` calls `creature_record_delete(victim)` (sic, one argument), and the
+overlays' screen-to-front call belongs to `ovl1_load_trigger` / `ovl2_load_trigger` (the first function of each overlay),
+not to `padnop` / `tv_idle_nop`. `amiga_names.csv` takes `amiga_<unit>_<offset>` to keep a function unpaired, and a
+function the names move keeps its old place as an Amiga-only one. Checked: `check.sh` passes (769 typed globals).

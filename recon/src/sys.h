@@ -33,7 +33,11 @@ extern VOID addext(), appendsep();
 /* fopensearch(name, mode, type, resolved): type = where to look after the name as given ("A:" and ...) */
 #define FSRCH_ETC	1		/* ... A:\etc */
 #define FSRCH_BIN	2		/* ... A:\bin (any other type: A: only) */
+#ifdef AMIGA
+extern WORD Fsize();		/* the Amiga's returns a WORD */
+#else
 extern LONG Fsize();
+#endif
 /* fileproc.c */
 extern VOID fileproc();
 /* fileproc(disk, name, mode, proc): mode (the names of Omega's fileact.h) */
@@ -43,6 +47,9 @@ extern VOID fileproc();
 #define FA_DELETE	3		/* Fopen to read; after proc, Fdelete the file */
 #define FA_CREATE	4		/* Fcreate (no Fopen) */
 /* gemdos.c */
+#ifdef AMIGA
+#define Pterm	exit			/* the Amiga's programs leave through Aztec's exit() */
+#endif
 extern VOID Pterm();
 extern VOID *alloc();
 extern WORD Fopen(), Fread(), Fwrite(), Fcreate(), Fclose(), Fdelete();
@@ -92,7 +99,9 @@ extern WORD strlen();
 extern BYTE *strchr();
 #ifdef AMIGA
 extern VOID movmem();		/* Aztec's c.lib (Amiga): movmem(src, dst, n) */
-extern LONG AvailMem();		/* exec.library (Aztec's stub) */
+extern LONG AvailMem();		/* exec.library (Aztec's stubs) */
+extern BYTE *AllocMem();
+#define MEMF_CHIP	2L
 #define MEMF_LARGEST	0x20000L
 extern VOID ovfclose(), ovfopen();	/* the Amiga's (assembly, before Aztec's segload): the program file's handle at C:0008 */
 #endif
@@ -227,7 +236,7 @@ extern BYTE fs_sep;
 /* init.a68 */
 extern BYTE *ldr_freemem;
 /* mem.c */
-#define NGROUPS		16		/* the loaded file groups (Omega's NGROUPS) */
+#define NGROUPS		PLAT(16, 30)	/* the loaded file groups (Omega's NGROUPS; the Amiga keeps 30) */
 #define GRPNAME_LEN	14		/* grpname[]: a group's file name and its NUL */
 extern BYTE *grpaddr[NGROUPS + 1];
 extern BYTE grpslot[NGROUPS];

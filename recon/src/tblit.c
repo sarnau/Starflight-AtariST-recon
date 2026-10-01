@@ -78,8 +78,10 @@ BYTE mode;
 	w -= rskip;
 	hdr.th_rows -= top;
 	if (hdr.th_rows > 0 && w > 0) {
+#ifdef ATARI				/* the ST hides its software pointer while drawing; the Amiga's is a sprite */
 		if (scrback())
 			mouhide(y, x, y + hdr.th_rows, x + (w << pixshft()));
+#endif
 		bitoff = pixfrac(x);
 		hit = 0;
 		if (mode && mode != TB_MASKED) {
@@ -102,8 +104,10 @@ BYTE mode;
 				data += rowsz;
 			}
 		}
+#ifdef ATARI
 		if (scrback())
 			moudraw();
+#endif
 	}
 	return hit;
 }

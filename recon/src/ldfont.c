@@ -30,6 +30,9 @@ BYTE *filename;
 	BYTE path[PATH_LEN];
 
 	strcpy(path, filename);
+#ifdef AMIGA
+	fontext = 0;
+#endif
 	addext(path, "FON", (BYTE) -1);
 	fileproc(disk, path, FA_READ, rdfont);
 }

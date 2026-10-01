@@ -22,7 +22,9 @@ WORD pages;
 {
 	grpsetup(pages);
 	Tnoclip();
+#ifdef ATARI
 	Tsplit(8);
+#endif
 }
 
 VOID grpterm()
@@ -79,7 +81,9 @@ LONG size;
 	dbbase = lalloc(size);
 	if (!dbbase)
 		Error("Out of memory in DBInit");
+#ifdef ATARI
 	dbsize = size;
+#endif
 }
 
 BYTE *DBaddr()
@@ -112,6 +116,20 @@ WORD *b;
 	return (p + 4);
 }
 
+#ifdef AMIGA
+/* the older form: a fixed 3072-byte read that counts as success from 512 bytes on */
+BYTE TDecode(fd)
+WORD fd;
+{
+	if (!tdtable) {
+		if (!(tdtable = alloc(Fsize(fd)))) {
+			Error("Out of memory on TDecode");
+			return (0);
+		}
+	}
+	return (Fread(fd, tdtable, 3072) >= 512);
+}
+#else
 BYTE TDecode(fd)
 WORD fd;
 {
@@ -126,6 +144,7 @@ WORD fd;
 	}
 	return (Fread(fd, tdtable, n) == n);
 }
+#endif
 
 VOID Ttable()
 {
@@ -165,4 +184,8 @@ register BYTE *src;
 register BYTE *dst;
 register WORD n;
 {
+#ifdef AMIGA
+	while (--n >= 0)
+		*dst++ ^= 0xff;		/* the Amiga's: the data inverted; the ST's hook is empty */
+#endif
 }

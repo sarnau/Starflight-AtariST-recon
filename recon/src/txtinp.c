@@ -89,7 +89,9 @@ WORD max, xoff;
 					first = 0;
 				}
 				if (n > 0) {
+#ifdef ATARI				/* the Amiga's erases with the line below */
 					prntat(msgy[msgdepth], x0 + n + n, msgclr[msgdepth], " ");
+#endif
 					n--;
 					p--;
 					*p = 0;
@@ -109,7 +111,7 @@ WORD max, xoff;
 					n++;
 				}
 			}
-			prntat(msgy[msgdepth], x0, msgclr[msgdepth], "%s ", buf);
+			prntat(msgy[msgdepth], x0, msgclr[msgdepth], PLAT("%s ", "%s  "), buf);
 		}
 	} while (run);
 	return ret;

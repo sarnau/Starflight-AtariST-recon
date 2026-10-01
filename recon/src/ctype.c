@@ -41,7 +41,7 @@ register WORD c;
 BYTE isalpha(c)
 register WORD c;
 {
-	return (isupper(c) || islower(c));
+	return (islower(c) || isupper(c));
 }
 
 BYTE isdigit(c)

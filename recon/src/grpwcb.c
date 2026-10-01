@@ -25,7 +25,11 @@ WORD fh;
 	BYTE buf[512];
 
 	p = grpaddr[wrslot];
+#ifdef AMIGA
+	size = grpaddr[wrslot + 1] - grpaddr[wrslot];
+#else
 	size = (LONG) grpaddr[wrslot + 1] - (LONG) grpaddr[wrslot];
+#endif
 	for (left = size; left > 0; left -= n) {
 		if (left >= (WORD) sizeof(buf))
 			n = sizeof(buf);

@@ -12,6 +12,7 @@
  * here.  The names blthit/bltcopy are Omega's; the game code passes them full argument lists that nothing reads.
  */#include "sf.h"
 
+#ifdef ATARI				/* the Amiga's blthit and bltcopy are real blitters (its hardware code) */
 BYTE blthit()
 {
 }
@@ -19,3 +20,4 @@ BYTE blthit()
 VOID bltcopy()
 {
 }
+#endif

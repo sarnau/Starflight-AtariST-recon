@@ -17,10 +17,22 @@
 
 VOID putc_cb(), sputc();
 
+#ifdef AMIGA
+extern LONG Output(), Write();		/* dos.library (Aztec's stubs) */
+extern VOID conputc();			/* the Amiga's console code */
+
+/* the Amiga's: the character as it is (its console takes a bare LF); printf's callback, as in Omega */
+VOID putchar(c)
+BYTE c;
+{
+	conputc(c);
+}
+#endif
+
 VOID printf(fmt)
 BYTE *fmt;
 {
-	doprnt(fmt, &fmt + 1, putc_cb, NULL);
+	doprnt(fmt, &fmt + 1, PLAT(putc_cb, putchar), NULL);
 }
 
 VOID sputc(c)
@@ -36,9 +48,25 @@ BYTE *fmt;
 	_sbufp = buf;
 	doprnt(fmt, &fmt + 1, sputc, NULL);
 	*_sbufp = '\0';
+#ifdef ATARI				/* the Amiga's returns nothing */
 	return (_sbufp - buf);
+#endif
 }
 
+#ifdef AMIGA
+/* the Amiga's: format into a line and write it to the CLI's output in one go */
+VOID conprintf(fmt, args)
+BYTE *fmt;
+WORD args;
+{
+	BYTE buf[256];
+
+	sprintf(buf, "%r", fmt, &args);
+	Write(Output(), buf, strlen(buf));
+}
+#endif
+
+#ifdef ATARI				/* the Amiga's putchar is above */
 VOID putchar(c)
 BYTE c;
 {
@@ -46,16 +74,23 @@ BYTE c;
 		Cconout('\r');
 	Cconout(c);
 }
+#endif
 
 VOID puts(s)
+#ifdef AMIGA
+register BYTE *s;
+#else
 BYTE *s;
+#endif
 {
 	while (*s)
 		putchar(*s++);
 }
 
+#ifdef ATARI				/* the Amiga's printf calls putchar itself */
 VOID putc_cb(c)
 BYTE c;
 {
 	putchar(c);
 }
+#endif

@@ -53,6 +53,7 @@ register LONG b;
 		return (b);
 }
 
+#ifdef ATARI				/* the ST's: the Amiga allocates its groups with AllocMem */
 VOID *lalloc(size)
 LONG size;
 {
@@ -74,6 +75,7 @@ LONG size;
 	}
 	return (base);
 }
+#endif
 
 VOID grpsetup(pages)
 WORD pages;
@@ -84,18 +86,32 @@ WORD pages;
 	grpnum = 0;
 	memset(grpslot, sizeof(grpslot), -1);
 	memset(grpname, sizeof(grpname), 0);
+#ifdef AMIGA				/* the Amiga's groups live in chip memory */
+	size = lmin(lmax((LONG) pages << 10, (BYTE *) AvailMem(MEMF_CHIP | MEMF_LARGEST) + 27648), 600000L);
+	if (!(base = AllocMem(size, MEMF_CHIP)))
+		base = AllocMem(size = (LONG) pages << 10, MEMF_CHIP);
+#else
 	size = lmin(lmax((LONG) pages << 10, (LONG) &size - (LONG) alloc(0) - 6144), 400000L);
 	base = lalloc(size);
+#endif
 	grpend = base + size;
 	grpaddr[0] = base;
 	if (size < (LONG) pages << 10)
 		Error("Insufficient FAR Memory!");
 }
 
+#ifdef AMIGA
+VOID grpclear(name)
+BYTE *name;		/* the Amiga's: no caller passes one, so grpdrop gets what lies on the stack */
+{
+	grpdrop(name);
+}
+#else
 VOID grpclear()
 {
 	grpdrop(NULL);
 }
+#endif
 
 BYTE grpresrv(name, group)
 BYTE *name;
@@ -138,7 +154,11 @@ WORD n;
 	BYTE *p;
 	LONG off;
 
+#ifdef AMIGA
+	off = grpaddr[grpnum] - grpaddr[grpnum - 1];
+#else
 	off = (LONG) grpaddr[grpnum] - (LONG) grpaddr[grpnum - 1];
+#endif
 	if (!grpskip(n))
 		return (0);
 	p = grpaddr[grpnum - 1] + off;
@@ -198,10 +218,15 @@ WORD fd;
 	BYTE buf[512];
 
 	while ((n = Fread(fd, buf, sizeof(buf))) > 0) {
+#ifdef AMIGA
+		if (n & 1)
+			n++;
+#else
 		if (n & 1) {
 			buf[n] = 0;
 			n++;
 		}
+#endif
 		if (!group_add_to_group_memory(buf, n)) {
 			n = -1;
 			break;

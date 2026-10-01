@@ -30,8 +30,10 @@ UBYTE mode;
 	BYTE *mask;
 	WORD plane;
 
+#ifdef ATARI				/* the ST hides its software pointer while drawing; the Amiga's is a sprite */
 	if (scrback())
 		mouhide(y, x, y + rows, x + (w << pixshft()));
+#endif
 	switch (mode) {
 	case TT_PLAIN:
 		if (!(w & 1)) {
@@ -72,8 +74,10 @@ UBYTE mode;
 		}
 		break;
 	}
+#ifdef ATARI
 	if (scrback())
 		moudraw();
+#endif
 }
 
 VOID Trle(y, x, rows, w, nplane, top, lskip, rskip, data)
@@ -97,8 +101,10 @@ BYTE *data;
 	wide = w - lskip - rskip;
 	while (--top >= 0)
 		data = unrle(data, row, n);
+#ifdef ATARI				/* the ST hides its software pointer while drawing; the Amiga's is a sprite */
 	if (scrback())
 		mouhide(y, x, y + rows, x + (wide << pixshft()));
+#endif
 	while (--rows >= 0) {
 		data = unrle(data, row, n);
 		drwmove(y, x);
@@ -109,6 +115,8 @@ BYTE *data;
 		}
 		y++;
 	}
+#ifdef ATARI
 	if (scrback())
 		moudraw();
+#endif
 }

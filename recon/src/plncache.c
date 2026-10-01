@@ -358,6 +358,15 @@ WORD y0, x0, y1, x1, colour;
 	fillrec(y0, x1, y1, x1 + 2, colour);
 }
 
+#ifdef AMIGA
+/* the Amiga's scrfcpy is here, not in its screen code: scrflip() then scrcopy() -- both pages identical */
+VOID scrfcpy()
+{
+	scrflip();
+	scrcopy();
+}
+#endif
+
 /*
  * plncache: the acre cache: 8 slots of 48 x 24 terrain bytes around the ship's planet position, loaded on demand.
  * Starflight specific.

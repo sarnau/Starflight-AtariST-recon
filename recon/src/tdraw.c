@@ -118,6 +118,7 @@ WORD tile;
 	Tdrawp(y, x, group, tile);
 }
 
+#ifdef ATARI				/* the ST's: neither exists in the Amiga build (Trender fixes the split rows itself) */
 VOID Tdraw_dup(y, x, group, tile)
 WORD y;
 WORD x;
@@ -136,6 +137,7 @@ WORD n;
 	else
 		splitrows = n;
 }
+#endif
 
 WORD pixfrac(n)
 WORD n;

@@ -102,7 +102,6 @@ extern VOID rleplot();
 extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), scrflip(), scrlrec(), setpal(), newpal();
 #ifdef AMIGA
 extern VOID scrfront();		/* the Amiga's: the shown screen to the front (ScreenToFront) */
-extern VOID moushow();		/* the Amiga's: show the pointer (counted; SetPointer in both windows) */
 extern VOID setpen();		/* the Amiga's: the RastPort's pen and drawing mode for a colour (bit 7: XOR) */
 #endif
 extern WORD numplan(), scrhigh(), scrwide(), pixshft();
@@ -228,7 +227,7 @@ extern BYTE *drawadr;
 extern BYTE fontdat[];
 /* the font (fontdat, drwchar.c): glyphs of GLYPH_BYTES (8 x 16 pixels), from ' ' on; FONT.DAT may add FONT_EXT_GLYPHS for
    the codes 0 .. 31 after them (fontext) */
-#define GLYPH_BYTES	16
+#define GLYPH_BYTES	PLAT(16, 8)	/* the ST's font is 8x16, the Amiga's 8x8 */
 #define FONT_GLYPHS	96		/* ' ' .. 0x7F */
 #define FONT_EXT_GLYPHS	32
 extern BYTE fontext;

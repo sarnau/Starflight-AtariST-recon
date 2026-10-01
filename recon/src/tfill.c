@@ -36,8 +36,10 @@ WORD tile;
 		return;
 	x2 -= x1;
 	y2 -= y1;
+#ifdef ATARI				/* the ST hides its software pointer while drawing; the Amiga's is a sprite */
 	if (scrback())
 		mouhide(y1, x1, y2, x2);
+#endif
 	if (hdr.th_rows > 16) {
 		rows = min(hdr.th_rows - 16, 16);
 		for (plane = 0; plane < numplan(); plane++) {
@@ -54,6 +56,8 @@ WORD tile;
 			drwpat(y2, x2 >> pixshft(), pat + plane * 32, 0);
 		}
 	}
+#ifdef ATARI
 	if (scrback())
 		moudraw();
+#endif
 }

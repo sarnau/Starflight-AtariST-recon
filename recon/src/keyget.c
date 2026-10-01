@@ -48,6 +48,7 @@
 #define SC_DOWN		0x50
 
 
+#ifdef ATARI				/* the Amiga's keyboard and scaling are its hardware code's */
 VOID kbd_init()
 {
 }
@@ -211,6 +212,8 @@ WORD *rx;
 	*rx = x2 / sx;
 }
 
+#endif
+
 /*
  * scalrel: a logical corner plus a logical extent, in pixels.
  *
@@ -227,9 +230,13 @@ WORD dx;
 WORD *ry;
 WORD *rx;
 {
+#ifdef AMIGA
+#define scale	CELLPX_LOW		/* the Amiga has the one resolution */
+#else
 	WORD scale;
 
 	scale = iscolor ? CELLPX_LOW : CELLPX;
+#endif
 	scalexy(y, x, &y, &x);
 	if (dy > EX_HALF - CO_SPAN)
 		*ry = (dy - EX_HALF) * (scale >> 1) + y;
@@ -244,6 +251,9 @@ WORD *rx;
 	else
 		*rx = x + dx;
 }
+#ifdef AMIGA
+#undef scale
+#endif
 
 /*
  * cprot: XBIOS Random, the bell, and the (empty) copy-protection check.
@@ -257,6 +267,7 @@ WORD *rx;
  *   C:18834  chkorig   empty
  */
 
+#ifdef ATARI				/* XBIOS and the VBL queue: the Amiga's are its hardware code's */
 LONG Random()
 {
 	return (xbios(X_RANDOM));
@@ -332,6 +343,7 @@ VOID (*fn)();
 	mvfunc = fn;
 	return (Supexec(svblvec));
 }
+#endif
 
 VOID setclip(y1, x1, y2, x2)
 WORD y1;

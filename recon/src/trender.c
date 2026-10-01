@@ -51,6 +51,23 @@ UBYTE type;
 		return;
 	}
 	if (type == TT_SPLIT) {
+#ifdef AMIGA				/* the bottom cap's height fixed here; the ST's splitrows (Tsplit) came later */
+		switch (planes) {
+		case 1:
+			if (pixshft() == 3)
+				top = 42;
+			else
+				top = 24;
+			size = 2 * width * (rows - top);
+			i = TT_ONEPLANE;
+			break;
+		case 4:
+			top = 24;
+			i = 0;
+			size = (rows - top) * width * 5;
+			break;
+		}
+#else
 		top = splitrows;
 		switch (planes) {
 		case 1:
@@ -62,6 +79,7 @@ UBYTE type;
 			size = (rows - top) * width * 5;
 			break;
 		}
+#endif
 		if (rows > top)
 			Trender(data, rows - top, width, y, x, i + TT_MASKED);
 		Trender(data + size, top, width, y + rows - top, x, i);
@@ -88,16 +106,20 @@ UBYTE type;
 	if (type == TT_PACKED) {
 		rle = Tdim(data, &hdr, &size);
 		data = rle + hdr;
+#ifdef ATARI				/* the ST hides its software pointer while drawing; the Amiga's is a sprite */
 		if (scrback())
 			mouhide(y, x, y + rows, x + ((width - skipl - skipr) << pixshft()));
+#endif
 		for (i = 0; i < planes; i++) {
 			setplan(i);
 			drwmove(y, x);
 			rleplot(top, rows, skipl, width - skipl - skipr, rle, data);
 			data += size;
 		}
+#ifdef ATARI
 		if (scrback())
 			moudraw();
+#endif
 		return;
 	}
 	if (type == TT_RLE) {

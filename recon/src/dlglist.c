@@ -86,6 +86,12 @@ VOID dlgnew()
 	dlgdrwn = 0;
 }
 
+#ifdef AMIGA				/* the Amiga's source reads a pointer argument, then steps over it */
+#define ARGPTR(lv, T)	(lv = *(T) ap, ap += 2)
+#else
+#define ARGPTR(lv, T)	(lv = *((T) ap)++)
+#endif
+
 VOID dlgadd(tag)
 WORD tag;
 {
@@ -112,13 +118,13 @@ WORD tag;
 			item++;
 			memset(item, sizeof(struct dlgitem), 0);
 			if (tag == DI_PROC)
-				item->di_proc = *((WORD (**)()) ap)++;
+				ARGPTR(item->di_proc, WORD (**)());
 			else {
 				item->di_proc = dlgtype[tag - 1];
 				if (tag == DI_RADIOGRP)
 					item->di_h = *ap++;
 				else if (tag == DI_KEY)
-					item->di_call = *((WORD (**)()) ap)++;
+					ARGPTR(item->di_call, WORD (**)());
 				else {
 					item->di_y = *ap++;
 					item->di_x = *ap++;
@@ -126,7 +132,7 @@ WORD tag;
 						item->di_h = *ap++;
 						item->di_w = *ap++;
 					} else
-						item->di_text = *((BYTE **) ap)++;
+						ARGPTR(item->di_text, BYTE **);
 				}
 			}
 			break;
@@ -153,10 +159,10 @@ WORD tag;
 			item->di_key2 = *ap++;
 			break;
 		case DA_CALL:
-			item->di_call = *((WORD (**)()) ap)++;
+			ARGPTR(item->di_call, WORD (**)());
 			break;
 		case DA_VAR:
-			item->di_var = *((WORD **) ap)++;
+			ARGPTR(item->di_var, WORD **);
 			break;
 		case DA_W:
 			item->di_w = *ap++;
@@ -168,7 +174,7 @@ WORD tag;
 			item->di_color = *ap++;
 			break;
 		case DA_TEXT:
-			item->di_text = *((BYTE **) ap)++;
+			ARGPTR(item->di_text, BYTE **);
 			break;
 		case DA_POS:
 			item->di_y = *ap++;

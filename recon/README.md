@@ -105,8 +105,11 @@ python3 recon/tools/verify.py --amiga --show M   # the functions of module M tha
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
 unit of comparison is the function: `amiga_functions.csv` lists every Amiga function with the ST function it matches (by
 instructions, the linker's operands aside; equal-looking functions placed by position and constants), and the Amiga-only
-ones as `amiga_<unit>_<offset>` until they are reconstructed. The Amiga program comes from `games/starflight_amiga.zip`
-(extracted into `recon/build_amiga/orig`).
+ones as `amiga_<unit>_<offset>` until they are reconstructed; `amiga_names.csv` names by hand what the matching cannot pair.
+As the comparison masks call operands, `--amiga` also checks each direct call: the callee in the compiler's assembly against
+the Amiga function its jump-table slot or pc-relative target reaches ("the Amiga calls X, the source Y"). Done: the game
+code, the overlays and the portable toolkit; left: the Amiga's hardware and C-library layer, its data segment and the link.
+The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight
 

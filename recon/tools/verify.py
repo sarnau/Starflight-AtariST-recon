@@ -317,6 +317,39 @@ def span(row):
     return start, end
 
 
+def asm_calls(path):
+    """{function: [callee, ...]} of the direct calls in a compiler .asm file, in order (library helpers keep their dot)"""
+    calls, cur = {}, None
+    for line in open(path):
+        m = re.match(r'^_(\w+):', line)
+        if m:
+            cur = calls.setdefault(m.group(1), [])
+            continue
+        m = re.match(r'^\s+(?:jsr|bsr)\s+([_.]\w+)#?\s*$', line)
+        if m and cur is not None:
+            cur.append(m.group(1)[1:] if m.group(1)[0] == '_' else m.group(1))
+    return calls
+
+
+def amiga_calls(unit, code, base, fmap):
+    """[callee, ...] of the direct calls in an Amiga function: jump-table slots and pc-relative targets, by the Amiga map"""
+    import amiga
+    starts = {(r['unit'], int(r['start'], 16)): n for n, r in fmap.items() if r['start']}
+    out = []
+    for i in md.disasm(code, base):
+        if i.mnemonic not in CALLS:
+            continue
+        m = re.match(r'^(-?)\$([0-9a-f]+)\(a4\)$', i.op_str)
+        if m:
+            t = amiga.jump_target(-int(m.group(2), 16) if m.group(1) else int(m.group(2), 16))
+            out.append(t[2] if t else '?')
+            continue
+        m = re.match(r'^\$([0-9a-f]+)(?:\(pc\))?$', i.op_str)
+        if m:
+            out.append(starts.get((unit, int(m.group(1), 16)), '?'))
+    return out
+
+
 def verify_amiga(row, verbose=True):
     """the module compiled with -DAMIGA, each function against its Amiga counterpart"""
     import amiga
@@ -333,9 +366,11 @@ def verify_amiga(row, verbose=True):
         if verbose:
             print('%-14s %-8s empty under AMIGA (not in the Amiga build)' % (row['module'], row['src']))
         return 'EMPTY'
+    calls = asm_calls(os.path.join(work, base + '.asm'))
     shutil.rmtree(work, ignore_errors=True)
     order = sorted((o, n[1:]) for n, o in funcs.items())
     good, bad, st_only, unknown = [], [], [], []
+    wrong = []                                                   # (function, nth call, Amiga callee, rebuilt callee)
     for i, (o, n) in enumerate(order):
         e = order[i + 1][0] if i + 1 < len(order) else len(mine)
         r = fmap.get(n)
@@ -352,6 +387,12 @@ def verify_amiga(row, verbose=True):
             # a zero word after the last function of an Amiga file: the alignment between two objects of the Amiga link
             v, det = compare(orig[:-2], mine[o:e], a0)
         (bad if v == 'MISMATCH' else good).append((n, v, det, r['unit'], a0, a1))
+        if v != 'MISMATCH':
+            # the comparison masks call operands: check that each call reaches the function of that name in the Amiga map
+            theirs = amiga_calls(r['unit'], orig, a0, fmap)
+            for j, (t, m) in enumerate(zip(theirs, calls.get(n, []))):
+                if t != m and not t.startswith(('amiga_', '?')) and not m.startswith('.'):
+                    wrong.append((n, j + 1, t, m))
     verdict = 'MISMATCH' if bad or st_only or unknown else 'IDENTICAL-MODULO-LINKER'
     if verbose:
         print('%-14s %-8s %d functions: %d identical, %d differ, %d only on the ST, %d unknown  %s' % (
@@ -362,6 +403,8 @@ def verify_amiga(row, verbose=True):
             print('   only on the ST (to leave out under AMIGA): ' + ' '.join(st_only))
         if unknown:
             print('   not in recon/amiga_functions.csv: ' + ' '.join(unknown))
+        for n, j, t, m in wrong:
+            print('   %-28s call %d: the Amiga calls %s, the source %s' % (n, j, t, m))
         for l in DIAG[:6]:
             print('   compiler: ' + l)
     return verdict

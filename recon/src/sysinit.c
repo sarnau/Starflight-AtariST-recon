@@ -31,7 +31,11 @@ WORD argc;
 BYTE **argv;
 {
 	vidinit(argc, argv);
+#ifdef AMIGA
+	sndinit();
+#else
 	sndinit(argc, argv);
+#endif
 	mouinit(argc, argv);
 	timinit();
 	kbd_init();

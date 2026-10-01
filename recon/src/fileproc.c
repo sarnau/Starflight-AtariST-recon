@@ -30,10 +30,95 @@
  * screen pages alone around the prompt.
  * The saved scrback() page is restored on the way out.
  */
+#ifdef AMIGA
+/* the Amiga's (in drvmap's place): never changed, it only sets the phase of the prompt (every second failure) */
+BYTE fileretry = 0;
+#else
 /* D:2AAA 4 bytes */
 BYTE drvmap[] = { 0, 0, 0, 0 };
+#endif
 
 
+#ifdef AMIGA
+/*
+ * The Amiga's: one drive (the name is used as given), the prompt every second failure, Q quits, C cancels without
+ * restoring the page.  After a write, the file "spindisk" on disk B is read through (spinread); the exit brings the
+ * shown screen to the front.
+ */
+BYTE spinread(fh)
+WORD fh;
+{
+	BYTE buf[512];
+
+	while (Fread(fh, buf, 512) > 0)
+		;
+	return -1;
+}
+
+VOID fileproc(disk, name, mode, proc)
+BYTE disk;
+BYTE *name;
+WORD mode;
+BYTE (*proc)();
+{
+	WORD fh, key;
+	BYTE path[DPATH_LEN];
+	BYTE tries, show;
+
+	tries = !fileretry;
+	show = scrback();
+	for (;;) {
+		strcpy(path, name);
+		if (mode == FA_CREATE || (fh = Fopen(path, mode == FA_DELETE ? 0 : mode)) >= 0) {
+			if (mode == FA_RECREATE) {
+				Fclose(fh);
+				fh = Fcreate(path, 512);
+			} else if (mode == FA_CREATE)
+				fh = Fcreate(path, 512);
+			if (fh >= 0 && (!proc || (*proc)(fh))) {
+				Fclose(fh);
+				if (mode == FA_DELETE)
+					Fdelete(path);
+				setshow(show);
+				if (mode)
+					fileproc('B', "spindisk", FA_READ, spinread);
+				scrfront();
+				return;
+			}
+			Fclose(fh);
+			if (mode == FA_READ)
+				msgfront("Disk read error");
+			else
+				msgfront("Disk write error");
+			bonk();
+			kbwait();
+		}
+		strcpy(path, "Please put the disk in the drive");
+		if (tries == fileretry) {
+			msgfront(path);
+			bonk();
+			abtwait();
+			while (!kbchk())
+				idle_tick();
+			key = 0;
+			if (kbd_stat())
+				key = keyget();
+			else
+				abtwait();
+			msgfront("");
+			if (key == 'Q') {
+				systerm();
+				Pterm(1);
+			} else if (key == 'C')
+				return;
+			else if (key == '?')
+				Error("Problem on '%s'", name);
+			tries = !fileretry;
+		} else
+			tries = fileretry;
+	}
+}
+#else
 VOID fileproc(disk, name, mode, proc)
 BYTE disk;
 BYTE *name;
@@ -118,6 +203,8 @@ BYTE (*proc)();
 		tries++;
 	}
 }
+
+#endif
 
 /*
  * msg: the message strip: a text line drawn centred into a strip of the screen, with a nesting level,
@@ -266,7 +353,7 @@ WORD args;
 		}
 		clicked = (BYTE) mouschk(7, &y, &x);
 		unscale(msgy[msgdepth], msgx[msgdepth] + CELL_MID(-40), y, x, &y, &x);
-		inside = y >= 0 && y < 4 && x >= 0 && x < 80 - 2 * msgx[msgdepth];
+		inside = y >= 0 && y < PLAT(4, 2) && x >= 0 && x < 80 - 2 * msgx[msgdepth];
 		if (clicked) {
 			key = inside;
 			break;

@@ -17,3 +17,26 @@ alternate dump).
 
 Not copied: the IBM PC original (Binary Systems' Forth program) and the Mega Drive port, which share no code with the ST
 version; the Commodore 64 version (8-bit); Starflight II (a different game); and unrelated titles of the same name.
+
+## How the Atari ST disks differ
+
+Compared file by file, on the boot sector, and in memory (each disk booted in Hatari to the title screen, the loaded program
+compared with STARFLT.AGO and with the USA disk's run, relocations taken out):
+
+* **Data files:** 40 files (`*.TLB`, `*.BTX`, `GALAXY.DAT`, `ENCNTRS.DAT`, `STARFLT.FON` ...) are identical on all five disks.
+* **The program:** EOA has STARFLT.AGO of 158,464 bytes plus `O00..O02.OVL` and LOADAGO.PRG of 1,645 bytes; USA has the
+  self-contained STARFLT.AGO of 311,372 bytes and LOADAGO.PRG of 1,515 bytes (the code differences: analysis/50, "What the code
+  changes between the builds do"). The three TOSEC disks carry the USA STARFLT.AGO with the same 25-byte data patch (above).
+* **Saved games:** `GAME1..4.DAT` are the same blank template on EOA, USA, TOSEC and Hotline; `GAME.DAT` is that template on
+  USA, TOSEC and Hotline, the developer's game (ISS Explora II) on EOA. MCA's are all used.
+* **The loader:** TOSEC keeps the USA LOADAGO.PRG; Hotline and MCA replace it with their own packed program, which shows an
+  intro (Hotline: a logo with a greetings scroller, Space to continue) and then loads STARFLT.AGO.
+* **Boot sector and format:** EOA 11 sectors per track, 83 tracks in the BPB (82 imaged), an executable boot sector of `4E4E`
+  filler; USA 9 sectors, not executable; TOSEC 10 sectors, an executable anti-virus boot sector ("Bootsector Protection
+  Version 1.0, WAZ Software Laboratories, Germany"); Hotline 10 sectors on 81 tracks, formatted with FastCopy III, not
+  executable; MCA 9 sectors, an executable boot sector that prints "Hi there is Bandit from the E.M.T Team!!" and an address.
+* **In memory:** none of the cracks patches the program. At the title screen the resident code equals STARFLT.AGO in all four
+  runs (USA, TOSEC, Hotline, MCA) but for the header slots every loader fills; no exception, trap or MFP vector and no VBL
+  queue entry differs from the USA run. So the code-wheel check (in overlay O1, read later from the unchanged file) runs as in
+  the original; the 25-byte data patch is the only change, and it leaves the player a prompt without the question.
+

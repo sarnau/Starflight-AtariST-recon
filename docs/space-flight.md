@@ -775,7 +775,7 @@ every ship step: at most 48 s; 1080 for the orbit riddle) and changes the attitu
 | | the Ellipsoid (focusing stone) aboard | demand it: Yes -40 and give it; No +50, break off |
 | | neutral or hostile, 40 m^3 or more | demand a tribute of 3 m^3 (9 m^3 when hostile); No +100, break off |
 | Mechan | no human in the crew | break off |
-| Veloxi probe | "Permission to orbit" | up to six numbers "n?": the right answer is Yes if n is divisible by 6, else No; a wrong answer or silence: "denied", +100; all six answered right: "granted" |
+| Veloxi probe | "Permission to orbit" | up to six numbers "n?": the right answer is Yes if n is divisible by 6, else No; a wrong answer or silence: "denied", +100; all six answered right: "granted". The grant (`gs.orbit_granted`) is kept for the rest of the game and cleared only by a denial, so a later probe encounter that ends with the probes flying off (`bridge_leave_encounter` -> `comm_can_leave`) puts the ship into orbit without a word; without it the ship drops back into system travel |
 | Police | "Let's see your security code." | the code check again (`seccheck`); right: apology, friendly, `gs.police_alert` cleared |
 | | wrong code | engines destroyed ("remotely disabled"); "come along peacefully?": Yes = "CREW ARRESTED. GAME OVER."; No = break off and fight |
 

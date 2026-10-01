@@ -146,6 +146,9 @@
   nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 600 0.85rem/1.3 var(--display); letter-spacing: 0.04em; }
   nav.toc a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
   .lead { color: var(--muted); max-width: 72ch; }
+  .runvideo { margin: 14px 0 4px; }
+  .runvideo video { display: block; width: 100%; max-width: 720px; aspect-ratio: 1280 / 888; background: #000; border-radius: 8px; }
+  .runvideo figcaption { font-size: 0.9rem; color: var(--muted); margin-top: 6px; max-width: 720px; }
   .tag-good { color: var(--ok); font-weight: 700; }
   .tag-bad { color: var(--warn); font-weight: 700; }
   td.why { color: var(--muted); font-size: 0.9rem; }
@@ -282,6 +285,13 @@
   <section aria-labelledby="winning">
     <h2 id="winning">Winning</h2>
     <p class="lead">The flares come from the Crystal Planet (192 × 152, orbit 5). Carry the Crystal Orb from Sphexi so the hull survives its orbit, take a Black Egg to its control nexus at 47N × 45E, answer yes to "Arm the Black Egg?" and launch. The medal promises 500,000 MU, paid at Operations on your next visit. The <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/crystal-planet-run.html">Crystal Planet Run</a> gives the fastest route, with every step and every cubic metre of Endurium on the way.</p>
+    <figure class="runvideo">
+      <video controls preload="metadata" playsinline>
+        <source src="/_blob/d7af34871d9c8d0b24f42dd6afc8cbfe" type="video/mp4">
+        <source src="video/crystal-planet-run.mp4" type="video/mp4">
+      </video>
+      <figcaption><b>Watch it:</b> that run played in the Hatari emulator, from a new game at the Starport to the bonus at Operations, in real time and uncut (25 minutes, with captions). Also in the repository as <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/video/crystal-planet-run.mp4">docs/video/crystal-planet-run.mp4</a>.</figcaption>
+    </figure>
   </section>
 
   <footer>

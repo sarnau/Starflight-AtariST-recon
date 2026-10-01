@@ -18,6 +18,10 @@
 #include "bridge.h"
 #include "coords.h"
 #include "colours.h"
+#if SF_USA
+#include "gs.h"
+#include "sys.h"
+#endif
 
 VOID paddraw()
 {
@@ -27,6 +31,28 @@ VOID paddraw()
 	for (i = 0; i < PAD_ROWS; i++)
 		prntat(i * 4 + AT_MID(26), AT(4), TX_INVERSE, notepad[i]);
 }
+
+#if SF_USA
+/*
+ * The USA build only: fileproc callbacks that read and write the notepad as a file of its own.  Nothing calls them (the
+ * notepad is part of the saved game); the EOA build dropped them.
+ */
+BYTE pad_read_cb(fh)
+WORD fh;
+{
+	if (Fread(fh, notepad, LOG_LINES * LOG_LINE) != LOG_LINES * LOG_LINE)
+		return 0;
+	return -1;
+}
+
+BYTE pad_write_cb(fh)
+WORD fh;
+{
+	if (Fwrite(fh, notepad, LOG_LINES * LOG_LINE) != LOG_LINES * LOG_LINE)
+		return 0;
+	return -1;
+}
+#endif
 
 VOID padcursor(blink, oldrow, oldcol, row, col)
 BYTE blink;

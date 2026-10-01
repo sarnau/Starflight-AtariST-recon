@@ -14,4 +14,30 @@ typedef unsigned long ULONG;
 #define offsetof(t, m)	((WORD) (LONG) &((t *) 0)->m)
 /* the number of entries of an array */
 #define NITEMS(a)	(sizeof(a) / sizeof(a[0]))
+
+/*
+ * The release this source builds (analysis/50-disk-and-protection.md, "What the code changes between the builds do"):
+ *   0  the EOA release, STARFLIG.HT: STARFLT.AGO of 1990-02-21 with the overlays in O00..O02.OVL
+ *   1  the USA release, star_flight_electronic_arts_usa.zip: STARFLT.AGO of 1990-01-23 with the overlays inline
+ * `relink.sh usa` builds 1 (it passes -DSF_USA=1); the assembly modules get the same value as an equ.
+ */
+#ifndef SF_USA
+#define SF_USA 0
+#endif
+
+/*
+ * The logical disk of a file (fileproc, TLoad, btx_load): a file not found makes fileproc ask for that disk.  The EOA build
+ * keeps the boot and Starport files on disk A and the space-flight files on disk B; the USA build loads them from A and the
+ * saved games from B.  Files that keep their letter in both builds are written as the letter itself (the conversation files
+ * of o1_comm_phrases.c are on B in both).
+ */
+#if SF_USA
+#define DISK_FLIGHT	'A'
+#define DISK_SAVE	'B'
+#define ALIEN_PIC_DISK(on_a)	'A'
+#else
+#define DISK_FLIGHT	'B'
+#define DISK_SAVE	'A'
+#define ALIEN_PIC_DISK(on_a)	((on_a) ? 'A' : 'B')	/* the Mysterion's and the police's pictures stay on disk A */
+#endif
 #endif

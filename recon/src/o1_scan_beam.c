@@ -73,7 +73,7 @@ WORD mass;
 		k = 1;
 	else
 		k = 2;
-	TLoad('B', "scan", TG_PICTURE);
+	TLoad(DISK_FLIGHT, "scan", TG_PICTURE);
 	scrcopy();
 	setshow(0);
 	panelfill(CLR_WHITE);

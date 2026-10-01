@@ -4,6 +4,7 @@
   asmverify.py --all                   the assembly modules of link_extra.csv (verify.py cannot verify them)
   asmverify.py MODULE [MODULE ...]   rows from modules.csv/modules.d/link_extra.csv (src *.a68)  [--show: side by side]
   asmverify.py --ad-hoc SRC UNIT START END [CFLAGS]   (same without a manifest row; module name = SRC basename)
+  asmverify.py --usa ...               against the USA build (see verify.py --usa): `SF_USA equ 0` set to 1
 
 Reuses verify.norm() and the original-bytes loader; replaces verify.build()/module_span()/compare():
   * build2(): `as` the source, then link  vstubs.o  module.o  vend.o  c.lib  with the real `ln -T`.  vstubs.o defines a stub for
@@ -38,6 +39,9 @@ def build2(row):
     shutil.copy(src, work)
     base = os.path.splitext(row['src'])[0]
     text = open(src).read()
+    if verify.USA:                                                 # --usa: the module's `SF_USA equ 0` line set to 1
+        text = re.sub(r'^(SF_USA\s+equ\s+)0', r'\g<1>1', text, flags=re.M)
+        open(os.path.join(work, row['src']), 'w').write(text)
     rc, out = az(work, 'as', *row['cflags'].split(), row['src'])
     if not os.path.exists(os.path.join(work, base + '.o')):
         raise RuntimeError('assembler failed:\n' + out)
@@ -129,7 +133,7 @@ def compare_asm(orig, mine, wild=()):
 
 def run(row, show=False):
     unit = row['unit']
-    start, end = int(row['start'], 16), int(row['end'], 16)
+    start, end = verify.span(row)
     orig = original(unit)[start:end]
     mine, funcs = build2(row)
     wild = set()
@@ -169,6 +173,9 @@ def extra_rows():
 
 
 def main():
+    if '--usa' in sys.argv:                                        # against the USA build (see verify.py --usa)
+        verify.USA = True
+        sys.argv.remove('--usa')
     args = [a for a in sys.argv[1:] if a != '--show']
     show = '--show' in sys.argv
     if args and args[0] == '--all':

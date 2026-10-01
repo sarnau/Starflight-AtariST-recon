@@ -891,9 +891,9 @@ VOID cargo_ui_read_item()
 			btx_release(GRP_TEXT);
 		}
 		if (cargo_cur_type() == OBJ_ARTIFACT)
-			btx_load('B', "arttext", GRP_TEXT);
+			btx_load(DISK_FLIGHT, "arttext", GRP_TEXT);
 		if (cargo_cur_type() == OBJ_MESSAGE)
-			btx_load('B', "msgtext", GRP_TEXT);
+			btx_load(DISK_FLIGHT, "msgtext", GRP_TEXT);
 		if (!cargo_dlgmode) {
 			txtpos(cargo_top + 4, cargo_left);
 			txtprnt("                                    ");
@@ -906,8 +906,8 @@ VOID cargo_ui_read_item()
 			tw_btx(GRP_TEXT, cargo_cur_item() - 1);
 		btx_release(GRP_TEXT);
 		if (comm_text) {
-			btx_load('B', comm_text, GRP_ALIEN_TEXT);
-			btx_load('B', "COMMOFF", GRP_TEXT);
+			btx_load(DISK_FLIGHT, comm_text, GRP_ALIEN_TEXT);
+			btx_load(DISK_FLIGHT, "COMMOFF", GRP_TEXT);
 		}
 		tw_printf("\nHit Any Key to Continue\n");
 		tw_noop();

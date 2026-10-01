@@ -1334,7 +1334,7 @@ VOID bridge_reload_alien_tiles()
 {
 	abtwait();
 	if (alien_race >= 0) {
-		TLoad(alien_race == RACE_MYSTERIO - 1 || alien_race == RACE_POLICE - 1 ? 'A' : 'B', racetlb[alien_race],
+		TLoad(ALIEN_PIC_DISK(alien_race == RACE_MYSTERIO - 1 || alien_race == RACE_POLICE - 1), racetlb[alien_race],
 		    TG_PICTURE);
 		Tdraw(AT(6), AT(4), TG_PICTURE, PIC_IMAGE);
 		TPallette(TG_PICTURE, PIC_PALETTE, -1, 0);
@@ -1355,7 +1355,7 @@ VOID bridge_load_alien_race()
 		gs.walk_y = -1;
 	} else if (race <= 20) {	/* always true: the race nibble is 1..15, racetlb[] has 15 names (bugs.md) */
 		gs.walk_y = race;
-		TLoad(race == RACE_MYSTERIO - 1 || race == RACE_POLICE - 1 ? 'A' : 'B', racetlb[race], TG_PICTURE);
+		TLoad(ALIEN_PIC_DISK(race == RACE_MYSTERIO - 1 || race == RACE_POLICE - 1), racetlb[race], TG_PICTURE);
 		scrcopy();
 		setshow(0);
 		Tdraw(AT(6), AT(4), TG_PICTURE, PIC_IMAGE);
@@ -1953,7 +1953,7 @@ WORD prev;
 		sysenter(SYS_AT_ORBIT);
 		hyper_place_ship();
 		galcoords();
-		TLoad('B', "launch", TG_LAUNCH);
+		TLoad(DISK_FLIGHT, "launch", TG_LAUNCH);
 		doorsclosed();
 		Tfree(TG_LAUNCH);
 		bridge_draw_status_panel(0);
@@ -1965,7 +1965,7 @@ WORD prev;
 		tw_printf_sel(0, "Standing by to launch, Captain.\n");
 	}
 	dlgdraw(-1);
-	TLoad('B', "launch", TG_LAUNCH);
+	TLoad(DISK_FLIGHT, "launch", TG_LAUNCH);
 	TPallette(TG_LAUNCH, LAUNCH_PALETTE, -1, 0);
 	Tfree(TG_LAUNCH);
 }
@@ -2275,8 +2275,8 @@ BYTE from_planet;
 	WORD mode;
 
 	abtwait();
-	TLoad('B', "stars", TG_MAP);
-	TLoad('B', "ship", TG_SCREEN);
+	TLoad(DISK_FLIGHT, "stars", TG_MAP);
+	TLoad(DISK_FLIGHT, "ship", TG_SCREEN);
 	bridge_set_from_surface(from_planet);
 	sys_set_flare_date(FLARE_DAY(gs.gal_x));
 	timers_init(5, 1, 10 * TICKS_SECOND, 1000);

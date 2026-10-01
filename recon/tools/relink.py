@@ -4,6 +4,11 @@
   relink.py build            compile/assemble every module -> recon/build/{asm,obj}/<module>.{asm,o}   (parallel)
   relink.py link             link the objects in original order (resident + overlays) -> recon/build/out/STARFLT.AGO
   relink.py                  both
+  relink.py which            print the release being built: eoa or usa
+
+The release (include/sf.h SF_USA): the environment RELINK_USA=0/1 if set, else the value include/sf.h defines.  For the USA release
+the C modules are compiled with -DSF_USA=1, the assembly modules get their `SF_USA equ 0` line set to 1, and the default build
+directory is recon/build_usa.
 
 Module order = the order in the original: resident modules by address (unit C), then the overlay segments +o1/+o2/+o3 =
 units O0/O1/O2, each by address.  Rows come from the verifier manifests (`recon/modules.csv`, `modules.d/*.csv`) plus
@@ -18,7 +23,18 @@ RECON = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import verify                                                        # noqa: E402
 
-BUILD = os.environ.get('RELINK_BUILD') or os.path.join(RECON, 'build')      # RELINK_BUILD: a private build directory (parallel work)
+
+
+def sf_usa():
+    """1 when building the USA release: RELINK_USA if set, else the default include/sf.h defines"""
+    if os.environ.get('RELINK_USA') is not None:
+        return int(os.environ['RELINK_USA'] or 0)
+    m = re.search(r'^#define\s+SF_USA\s+(\d+)', open(os.path.join(RECON, 'include', 'sf.h')).read(), re.M)
+    return int(m.group(1)) if m else 0
+
+
+USA = sf_usa()
+BUILD = os.environ.get('RELINK_BUILD') or os.path.join(RECON, 'build_usa' if USA else 'build')   # RELINK_BUILD: a private build directory
 AZ = os.path.join(HERE, 'az')
 UNIT_SEG = {'C': None, 'O0': 1, 'O1': 2, 'O2': 3}
 
@@ -93,7 +109,12 @@ def stage0_one(row, strict=False):
         flags = row['cflags'].split()
         if ext in ('.asm', '.a68', '.s'):
             asmname = row['src']
+            if USA:
+                t = open(os.path.join(work, asmname)).read()
+                open(os.path.join(work, asmname), 'w').write(re.sub(r'^(SF_USA\s+equ\s+)0', r'\g<1>1', t, flags=re.M))
         else:
+            if USA:
+                flags = flags + ['-DSF_USA=1']
             cc = subprocess.run([AZ, 'cc'] + flags + ['-A', row['src']], env=env, capture_output=True, text=True)
             if strict and re.search(r'\bERROR \d+', cc.stdout + cc.stderr):
                 return row['module'], 'compiler errors:\n' + '\n'.join(l for l in (cc.stdout + cc.stderr).splitlines() if 'ERROR' in l)
@@ -335,6 +356,9 @@ def dummies():
 
 def main():
     a = [x for x in sys.argv[1:] if not x.endswith('.o')] or ['build', 'link']
+    if 'which' in a:
+        print('usa' if USA else 'eoa')
+        return 0
     if 'build' in a:
         build()
     if 'build0' in a:

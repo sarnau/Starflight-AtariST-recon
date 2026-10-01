@@ -392,7 +392,7 @@ VOID dockanim()
 	LONG t;
 	WORD i;
 
-	TLoad('B', "launch", TG_LAUNCH);
+	TLoad(DISK_FLIGHT, "launch", TG_LAUNCH);
 	streakview_inset();
 	tw_clear();
 	tw_printf("Closing Docking Bay Doors\n");
@@ -515,7 +515,7 @@ VOID dock_nop()
 VOID dock_launch(check)
 WORD check;
 {
-	TLoad('B', "launch", TG_LAUNCH);
+	TLoad(DISK_FLIGHT, "launch", TG_LAUNCH);
 	if (check) {
 		prelaunch();
 		dlghit();

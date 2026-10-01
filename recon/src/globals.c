@@ -36,7 +36,9 @@ WORD limitA;		/* D:9156 */
 WORD limitB;		/* D:9158 */
 WORD curstate;		/* D:915A */
 BYTE *arenaptr;		/* D:915C */
-BYTE *ovbuf;		/* D:9160 */
+#if !SF_USA
+BYTE *ovbuf;		/* D:9160 (EOA only: the USA build's ovl_load keeps the buffer in a local) */
+#endif
 WORD twrow;		/* D:9164 */
 WORD twcol;		/* D:9166 */
 WORD winh0;		/* D:9168 */

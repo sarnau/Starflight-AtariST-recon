@@ -52,7 +52,7 @@ BYTE slot;
 			tw_printf("Can't scan starport!\n");
 			return;
 		case RACE_UHLEK:
-			TLoad('B', "junk", TG_PICTURE);
+			TLoad(DISK_FLIGHT, "junk", TG_PICTURE);
 			tile = enc_alien_type(bridge_get_sensor_target());
 			switch (tile) {		/* the vessel type */
 			case VT_SCOUT:
@@ -67,12 +67,12 @@ BYTE slot;
 			d = 3;
 			break;
 		case RACE_ENTERPRIZE:
-			TLoad('B', "junk", TG_PICTURE);
+			TLoad(DISK_FLIGHT, "junk", TG_PICTURE);
 			tile = JUNK_ENTERPRIZE;
 			d = 1;
 			break;
 		case RACE_DERELICT:
-			TLoad('B', "junk", TG_PICTURE);
+			TLoad(DISK_FLIGHT, "junk", TG_PICTURE);
 			tile = JUNK_DERELICT;
 			d = 1;
 			break;
@@ -82,7 +82,7 @@ BYTE slot;
 		case RACE_ELOWAN:
 		case RACE_MECHAN:
 		case RACE_GAZURTOI:
-			TLoad(race == RACE_MYSTERIO || race == RACE_POLICE ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
+			TLoad(ALIEN_PIC_DISK(race == RACE_MYSTERIO || race == RACE_POLICE), racetile[race - 1], TG_PICTURE);
 			type = enc_alien_type(bridge_get_sensor_target());
 			switch (type) {
 			case VT_TRANSPORT:
@@ -105,7 +105,7 @@ BYTE slot;
 		case RACE_MINSTREL:
 		case RACE_VPROBE:
 		case RACE_POLICE:
-			TLoad(race == RACE_MYSTERIO || race == RACE_POLICE ? 'A' : 'B', racetile[race - 1], TG_PICTURE);
+			TLoad(ALIEN_PIC_DISK(race == RACE_MYSTERIO || race == RACE_POLICE), racetile[race - 1], TG_PICTURE);
 			tile = PIC_SHIP;
 			d = 1;
 			break;

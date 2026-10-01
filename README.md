@@ -5,7 +5,8 @@ MicroMagic, released in 1990) and puts it back together:
 
 * **A complete C reconstruction** of the game program. [`recon/src`](recon/src) holds C and assembly source that the original
   compiler, **Aztec C 3.6a**, builds into `STARFLT.AGO` and the three overlays `O00.OVL`, `O01.OVL`, `O02.OVL` **byte for byte
-  identical** to the shipped files. Every function, global, struct field and constant has a name checked against what the code
+  identical** to the shipped files. One `#define` switches it to the earlier USA release, whose `STARFLT.AGO` (overlays inline)
+  and `LOADAGO.PRG` it also rebuilds byte for byte ([recon/README.md](recon/README.md), "Two releases"). Every function, global, struct field and constant has a name checked against what the code
   does, the game's own texts, the manuals and the PC version's data.
 * **Documentation of the game**: its architecture, file formats, copy protection, and how space flight, the planets and the
   Starport work, down to the formulas. Start at [docs/README.md](docs/README.md).

@@ -40,7 +40,7 @@ WORD seed;
 		setcell(&elevmap[13 * MAP_W], lrange(-8, 8) + mid);
 		fractal(0, 0, MAP_H, MAP_W + 1, c0, c1, c2, c3, 0);
 	} else
-		fileproc('B', "earth.dat", FA_READ, earthchk);
+		fileproc(DISK_FLIGHT, "earth.dat", FA_READ, earthchk);
 	select_palette();
 }
 

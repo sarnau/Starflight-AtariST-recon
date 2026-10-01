@@ -3,6 +3,9 @@
 
   verify.py MODULE [MODULE ...]        modules are rows of recon/modules.csv   (or: verify.py --all)
   verify.py --list
+  verify.py --usa MODULE ... | --all   the same against the USA build (star_flight_electronic_arts_usa.zip): compiled with
+                                       -DSF_USA=1 (assembly modules: their `SF_USA equ 0` line set to 1), each module's
+                                       range taken over from the EOA manifest through the word alignment of tools/build_diff.py
 
 What it does for one module:
   1. compiles recon/src/<src> with the Aztec C 3.6a `cc` (under vamos, tools/az) with the row's flags -> assembly + object,
@@ -36,9 +39,38 @@ CALLS = ('jsr', 'bsr', 'bsr.w', 'bsr.b')
 
 # ------------------------------------------------------------------ original bytes
 _orig = {}
+USA = False                                                      # --usa: the USA build is the original
+_usa = {}
+
+
+def usa_segments():
+    """{unit: (EOA bytes, USA bytes, matching blocks)} of the USA build, aligned word by word (tools/build_diff.py)"""
+    if not _usa:
+        import difflib, build_diff
+        seg = build_diff.segments(build_diff.usa_ago(os.path.join(ROOT, 'star_flight_electronic_arts_usa.zip')))
+        for unit in ('C', 'O0', 'O1', 'O2'):
+            (ed, er), (ud, ur) = seg[unit]
+            E, U = build_diff.words(ed, er), build_diff.words(ud, ur)
+            _usa[unit] = (ed, ud, difflib.SequenceMatcher(None, U, E, autojunk=False).get_matching_blocks())
+    return _usa
+
+
+def usa_offset(unit, off):
+    """the USA offset of EOA offset `off` (a module boundary) in `unit`"""
+    ed, ud, blocks = usa_segments()[unit]
+    if off >= len(ed):
+        return len(ud)
+    j = off // 2
+    for a, b, n in blocks:
+        if b <= j < b + n:
+            return 2 * (a + j - b)
+    a, b, n = min(blocks, key=lambda t: abs(t[1] - j))
+    return 2 * (a + j - b)
 
 
 def original(unit):
+    if USA:
+        return usa_segments()[unit][1]
     if not _orig:
         _, img, _ = relocated_image()
         _orig['C'] = bytes(img[0])
@@ -94,6 +126,12 @@ def build(row, keep=None):
     shutil.copy(src, work)
     base, ext = os.path.splitext(row['src'])
     flags = row['cflags'].split()
+    if USA:
+        if ext in ('.asm', '.a68', '.s'):
+            t = open(os.path.join(work, row['src'])).read()
+            open(os.path.join(work, row['src']), 'w').write(re.sub(r'^(SF_USA\s+equ\s+)0', r'\g<1>1', t, flags=re.M))
+        else:
+            flags = flags + ['-DSF_USA=1']
     if ext in ('.asm', '.a68', '.s'):                      # hand-written assembly module: no compiler pass
         asmname = row['src']
         asm = open(os.path.join(work, asmname)).read()
@@ -266,9 +304,17 @@ def load_modules():
     return out
 
 
+def span(row):
+    """[start, end) of the module in its unit of the original being compared"""
+    start, end = int(row['start'], 16), int(row['end'], 16)
+    if USA:
+        start, end = usa_offset(row['unit'], start), usa_offset(row['unit'], end)
+    return start, end
+
+
 def verify(row, verbose=True):
     unit = row['unit']
-    start, end = int(row['start'], 16), int(row['end'], 16)
+    start, end = span(row)
     orig = original(unit)[start:end]
     work, base, defined = build(row)
     try:
@@ -276,6 +322,21 @@ def verify(row, verbose=True):
     finally:
         pass
     verdict, detail = compare(orig, mine, start)
+    if USA and verdict == 'MISMATCH':
+        # the alignment can put a boundary next to a same-looking neighbour (the globals after ovbuf sit 4 bytes lower in the
+        # USA build, so one function's operands can equal another's): look for the module near the mapped place
+        full = original(unit)
+        for d in sorted(range(-256, 258, 2), key=abs):
+            for n in (len(mine), len(mine) - 2):
+                if 0 <= start + d and start + d + n <= len(full):
+                    v, det = compare(full[start + d:start + d + n], mine, start + d)
+                    if v != 'MISMATCH':
+                        verdict, detail = v, det + ' (USA range %05X..%05X: found %+d bytes from the mapped start)' % (
+                            start + d, start + d + n, d)
+                        start, end = start + d, start + d + n
+                        break
+            if verdict != 'MISMATCH':
+                break
     shutil.rmtree(work, ignore_errors=True)
     if verbose:
         print('%-14s %-8s %s:%05X..%05X (%4d B)  %s' % (row['module'], row['src'], unit, start, end, end - start, verdict))
@@ -298,7 +359,7 @@ def show(row):
     """side-by-side disassembly of original and rebuilt module, differing lines marked"""
     import difflib
     unit = row['unit']
-    start, end = int(row['start'], 16), int(row['end'], 16)
+    start, end = span(row)
     orig = original(unit)[start:end]
     work, base, defined = build(row)
     mine, funcs = module_span(work, base, defined)
@@ -330,7 +391,11 @@ def show(row):
 
 
 def main():
+    global USA
     args = sys.argv[1:]
+    if args and args[0] == '--usa':
+        USA = True
+        args = args[1:]
     mods = load_modules()
     if args and args[0] == '--show':
         show(mods[args[1]])

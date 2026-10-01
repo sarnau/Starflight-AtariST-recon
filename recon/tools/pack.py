@@ -6,6 +6,9 @@ them with the originals:
   O00/O01/O02.OVL   hunk number (3/4/5), size in longwords, the code of the overlay segment
 
 Output: recon/build/out/game/{STARFLT.AGO,O00.OVL,O01.OVL,O02.OVL}, a report, exit status 0 if all four are byte-identical.
+
+The USA release (relink.py USA, include/sf.h SF_USA) keeps the overlays inside STARFLT.AGO: `ln`'s output is the file as it is,
+compared with STARFLT.AGO of star_flight_electronic_arts_usa.zip -> recon/build_usa/out/game/STARFLT.AGO.
 """
 import os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -16,7 +19,26 @@ ROOT = os.path.abspath(os.path.join(HERE, '..', '..'))
 OUT = os.path.join(relink.BUILD, 'out')
 
 
+def usa():
+    sys.path.insert(0, os.path.join(ROOT, 'tools'))
+    import build_diff
+    d = open(os.path.join(OUT, 'STARFLT.AGO'), 'rb').read()
+    if struct.unpack('>I', d[:4])[0] == 0:                             # ln leaves the id word 0 after link errors
+        d = struct.pack('>I', 0x3f3) + d[4:]
+    os.makedirs(os.path.join(OUT, 'game'), exist_ok=True)
+    open(os.path.join(OUT, 'game', 'STARFLT.AGO'), 'wb').write(d)
+    orig = open(build_diff.usa_ago(os.path.join(ROOT, 'star_flight_electronic_arts_usa.zip')), 'rb').read()
+    if d == orig:
+        print('%-12s %7d bytes  IDENTICAL to the USA original' % ('STARFLT.AGO', len(d)))
+        return 0
+    diff = [j for j in range(min(len(d), len(orig))) if d[j] != orig[j]]
+    print('%-12s %7d bytes (USA original %d)  %d bytes differ %s' % ('STARFLT.AGO', len(d), len(orig), len(diff), [hex(x) for x in diff[:6]]))
+    return 1
+
+
 def main():
+    if relink.USA:
+        return usa()
     d = open(os.path.join(OUT, 'STARFLT.AGO'), 'rb').read()
     if struct.unpack('>I', d[:4])[0] == 0:                             # ln leaves the id word 0 after link errors
         d = struct.pack('>I', 0x3f3) + d[4:]

@@ -57,8 +57,34 @@ def norm(base):
             'unsigned': 'UWORD', 'int': 'WORD', 'short': 'WORD', 'long': 'LONG', 'char': 'BYTE'}.get(base, base)
 
 
+def eoa_only(text):
+    """the source as the EOA release compiles it (include/sf.h SF_USA 0, the binary Ghidra holds): the lines of an
+    `#if SF_USA` / `#if !SF_USA` branch that the EOA build skips are blanked (line numbers kept); other conditionals stay"""
+    out, stack = [], []                                    # stack: (kind, keep) per open #if; kind 'usa' or 'other'
+    for line in text.split('\n'):
+        m = re.match(r'\s*#\s*(if|ifdef|ifndef|else|endif)\b(.*)', line)
+        if m:
+            d, arg = m.group(1), m.group(2).strip()
+            if d == 'if' and re.fullmatch(r'!?\s*SF_USA', arg):
+                stack.append(('usa', arg.startswith('!')))
+                out.append('')
+                continue
+            if d in ('if', 'ifdef', 'ifndef'):
+                stack.append(('other', True))
+            elif d == 'else' and stack and stack[-1][0] == 'usa':
+                stack[-1] = ('usa', not stack[-1][1])
+                out.append('')
+                continue
+            elif d == 'endif' and stack:
+                if stack.pop()[0] == 'usa':
+                    out.append('')
+                    continue
+        out.append(line if all(keep for _, keep in stack) else '')
+    return '\n'.join(out)
+
+
 def sources(ext):
-    return {os.path.basename(f): open(f, encoding='latin-1').read() for f in sorted(glob.glob(SRC + '*' + ext))}
+    return {os.path.basename(f): eoa_only(open(f, encoding='latin-1').read()) for f in sorted(glob.glob(SRC + '*' + ext))}
 
 
 # ---------------------------------------------------------------- #defines

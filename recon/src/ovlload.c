@@ -14,7 +14,9 @@
 #include "sf.h"
 #include "sys.h"
 
+#if !SF_USA
 BYTE ovl_read_cb();
+#endif
 
 LONG file_read(fh, buf, count)
 WORD fh;
@@ -24,6 +26,34 @@ LONG count;
 	return gemdos(G_FREAD, fh, count, buf);
 }
 
+#if SF_USA
+/* the USA build: the overlays are hunks of STARFLT.AGO itself, read from the load file the loader keeps open */
+BYTE *ovl_load(fh, filepos, hunktab)
+LONG fh;
+LONG filepos;
+BYTE **hunktab;
+{
+	LONG size, hn;
+	BYTE *buf;
+	LONG pos;
+	WORD f;
+
+	f = fh;
+	if (Fseek(f, filepos + 8, 0) < 0)
+		return 0;
+	if (Fread(f, &hn, 4) != 4)
+		return 0;
+	if (Fseek(f, 16L, 1) < 0)
+		return 0;
+	if (Fread(f, &size, 4) != 4)
+		return 0;
+	size <<= 2;
+	buf = hunktab[hn];
+	if (file_read(f, buf, size) != size)
+		return 0;
+	return buf;
+}
+#else
 BYTE ovl_read_cb(fh)
 WORD fh;
 {
@@ -65,3 +95,4 @@ LONG n;
 	}
 	return ovbuf;
 }
+#endif

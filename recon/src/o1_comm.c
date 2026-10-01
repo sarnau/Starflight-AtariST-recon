@@ -730,7 +730,7 @@ VOID enc_load_vessel_types()
 
 	count = 0;
 	vbuf = arena_alloc(RACE_VESSELS * sizeof(struct vessel), "iapwr");
-	fileproc('B', "vessels.dat", FA_READ, enc_read_vessel_records_cb);
+	fileproc(DISK_FLIGHT, "vessels.dat", FA_READ, enc_read_vessel_records_cb);
 	for (i = 0; i < RACE_VESSELS; i++)
 		recs[i] = 0;
 	for (i = 0; i <= RACE_VESSELS - 1; i++)

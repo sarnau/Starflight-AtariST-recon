@@ -24,6 +24,12 @@
 #include "portab.h"
 #include "osbind.h"
 
+/* the release (recon/include/sf.h SF_USA): build.py --usa compiles this file with SF_USA 1 for the USA release, whose
+   STARFLT.AGO keeps its overlays inline (no trailer) and which leaves the file open for the game to read them from */
+#ifndef SF_USA
+#define SF_USA 0
+#endif
+
 EXTERN LONG _PSPVal;			/* basepage, set by crunts1.s */
 EXTERN LONG _endgbl;			/* end of BSS, set by crunts1.s */
 
@@ -169,7 +175,9 @@ BYTE *name;
 	xread(fh, &v, 4);			/* HUNK_BSS, its size, HUNK_END */
 	xread(fh, &v, 4);
 	xread(fh, &v, 4);
+#if !SF_USA
 	v = 0;
+#endif
 	if (xread(fh, &v, 4) == 4 && v == HUNK_OVERLAY) {
 		xread(fh, &v, 4);
 		v++;
@@ -179,6 +187,9 @@ BYTE *name;
 		*p++ = fh;
 		*p++ = ovltab;
 		*p++ = hunktab;
+#if SF_USA
+		hunktab[3] = alloc(0x11c00L);
+#else
 		xread(fh, &v, 4);
 		if (v == TRAILER) {
 			xread(fh, &v, 4);
@@ -190,13 +201,18 @@ BYTE *name;
 			*p++ = fh;
 		} else
 			hunktab[3] = alloc(0x11c00L);
+#endif
 		for (i = 4; i < 8; i++)
 			hunktab[i] = hunktab[3];
 	}
 	entry = hunktab[0];
 	(*entry)(fh, hunktab, alloc(0L), _PSPVal);
+#if SF_USA
+	xclose(fh);
+#else
 	if (fh >= 0)
 		xclose(fh);
+#endif
 }
 
 VOID print(s)

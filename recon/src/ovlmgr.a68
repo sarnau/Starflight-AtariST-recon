@@ -12,7 +12,7 @@
 ;   C:0163A  _ovmgr      target of every entry stub's bsr.w: load the overlay, patch its
 ;        stubs, re-execute
 ;   C:016B0  ovlcall     save d2/d3/a6/a4, call _geta4, then ovl_load(fh, filepos, hunktab,
-;        n), restore
+;        n), restore (the USA build: ovl_load(fh, filepos, hunktab))
 ;   C:016DC  _ovunload   turn the entry stubs of the overlay containing the given stub back
 ;        into bsr.w
 ;
@@ -21,6 +21,9 @@
 ; real link they are relocations (__H0_org+8, __H1_org, ...), written here as constants
 ;        because the verifier compares
 ; the raw bytes of an assembly module.  _geta4 is C:0x1C25C, _ovl_load is C:0x1512.
+; SF_USA: the release (include/sf.h); the build sets the 0 below to 1 for the USA release, whose ovl_load has no overlay
+; number argument (the overlays are read from STARFLT.AGO itself).
+SF_USA	equ	0
 	public	_segload,_ovmgr,_ovunload,.segload
 	public	__H0_org,__H1_org,_geta4,_ovl_load
 	far	code
@@ -81,14 +84,21 @@ done
 ovlcall
 	movem.l	d2/d3/a6,-(sp)
 	move.l	a4,-(sp)
+	if	SF_USA
+	else
 	move.l	d0,-(sp)
+	endc
 	move.l	8(a4),-(sp)
 	move.l	(a3),-(sp)
 	move.l	(a4),-(sp)
 	jsr	_geta4
 	jsr	_ovl_load
 	move.l	d0,d1
+	if	SF_USA
+	add.l	#$c,sp
+	else
 	add.l	#$10,sp
+	endc
 	move.l	(sp)+,a4
 	movem.l	(sp)+,d2/d3/a6
 	rts

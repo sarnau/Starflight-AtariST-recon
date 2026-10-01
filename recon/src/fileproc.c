@@ -26,6 +26,8 @@
  * On failure: "Disk read error"/"Disk write error" (msgfront), bonk, kbwait, and after two failed rounds a prompt
  * "Please put disk %c in the drive"; key Q quits (systerm, Pterm(1)), C cancels, ? reports Error("Problem on '%s'");
  * any other key retries with the next drive (drvmap[i] cycles 0,1,2; 2 = drive B only if drive_is_available(1)).
+ * The USA build (SF_USA) asks "Please put the disk in the drive" without the letter and leaves the mouse pointer and the
+ * screen pages alone around the prompt.
  * The saved scrback() page is restored on the way out.
  */
 /* D:2AAA 4 bytes */
@@ -76,9 +78,13 @@ BYTE (*proc)();
 			kbwait();
 		}
 		if (tries >= 2) {
+#if SF_USA
+			msgfront("Please put the disk in the drive");
+#else
 			mourest();
 			scrcopy();
 			msgfront("Please put disk %c in the drive", disk);
+#endif
 			bonk();
 			abtwait();
 			while (!kbchk())
@@ -89,8 +95,10 @@ BYTE (*proc)();
 			else
 				abtwait();
 			msgfront("");
+#if !SF_USA
 			scrfcpy();
 			moudraw();
+#endif
 			if (key == 'Q') {
 				systerm();
 				Pterm(1);

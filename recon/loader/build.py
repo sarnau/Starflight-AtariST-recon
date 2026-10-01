@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Rebuild AUTO/LOADAGO.PRG from loader/*.c/*.s with Alcyon C and compare it with the shipped file.
 
-    build.py [--alcyon DIR] [--keep]
+    build.py [--alcyon DIR] [--keep] [--usa]
 
 LOADAGO.PRG was built with Alcyon C, the Atari Developer's Kit compiler, not with Aztec C like the game. The toolchain
 (th-otto's native rebuild of the DRI tools, with the settings that reproduce Origin's revision) lives in the sister
@@ -13,8 +13,12 @@ Each module runs cp68 -> c068 -> c168 -> optimize -> as68 (assembly: as68 only) 
 link68 and relmod make the GEMDOS program.  The result must be byte-identical to STARFLIG.HT/AUTO/LOADAGO.PRG.
 link68 pads the text and the data segment to a longword each; the data's two zero bytes after the last string
 (74 -> 76) are that pad.  The program flags in the header are 0 (PRGFLAGS[0]).
+
+--usa builds the USA release's loader (1,515 bytes; recon/include/sf.h SF_USA, also chosen by RELINK_USA=1 or when sf.h itself
+defines SF_USA 1): loadago.c is compiled from a copy that starts with #define SF_USA 1 (cp68 takes no -D here), and the result
+is compared with AUTO/LOADAGO.PRG of star_flight_electronic_arts_usa.zip.
 """
-import argparse, os, pathlib, shutil, struct, subprocess, sys
+import argparse, os, pathlib, re, shutil, struct, subprocess, sys
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
@@ -58,6 +62,29 @@ def sections(d):
     return {'text': text, 'data': data, 'bss': bl, 'syms': sl, 'relocs': rel}
 
 
+def sf_usa():
+    """1 for the USA release: RELINK_USA if set, else the default recon/include/sf.h defines (as recon/tools/relink.py)"""
+    if os.environ.get('RELINK_USA') is not None:
+        return int(os.environ['RELINK_USA'] or 0)
+    m = re.search(r'^#define\s+SF_USA\s+(\d+)', (HERE.parent / 'include' / 'sf.h').read_text(), re.M)
+    return int(m.group(1)) if m else 0
+
+
+def usa_original():
+    """AUTO/LOADAGO.PRG of the USA image (star_flight_electronic_arts_usa.zip, a Pasti .stx inside)"""
+    import tempfile, zipfile
+    sys.path.insert(0, str(ROOT / 'tools'))
+    from stxfs import Disk
+    z = zipfile.ZipFile(ROOT / 'star_flight_electronic_arts_usa.zip')
+    tmp = tempfile.NamedTemporaryFile(suffix='.stx', delete=False)
+    tmp.write(z.read(next(n for n in z.namelist() if n.lower().endswith('.stx'))))
+    tmp.close()
+    for p, attr, start, size, dt, ch, data, deleted in Disk(tmp.name).walk():
+        if p.upper() == 'AUTO/LOADAGO.PRG' and data is not None:
+            return data
+    sys.exit('no AUTO/LOADAGO.PRG in the USA image')
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--alcyon', default=os.environ.get('ALCYON',
@@ -65,7 +92,9 @@ def main():
     for k in ('CFLAGS', 'CGFLAGS', 'OPTFLAGS', 'ASFLAGS'):  # experiments: override loadago.c's flags
         ap.add_argument('--' + k.lower(), dest=k)
     ap.add_argument('--quiet', action='store_true')
+    ap.add_argument('--usa', action='store_true', help='the USA release (SF_USA 1)')
     a = ap.parse_args()
+    usa = a.usa or sf_usa()
     for k in ('CFLAGS', 'CGFLAGS', 'OPTFLAGS', 'ASFLAGS'):
         if getattr(a, k) is not None:
             MODULES[1][1][k] = getattr(a, k)
@@ -75,10 +104,18 @@ def main():
         sys.exit('no Alcyon toolchain at %s (pass --alcyon or set ALCYON)' % alcyon)
     shutil.rmtree(BUILD, ignore_errors=True)
     BUILD.mkdir(parents=True)
+    srcdir = HERE
+    if usa:                                                 # a staged copy of the sources with SF_USA 1 in front of loadago.c
+        srcdir = BUILD / 'usa_src'
+        srcdir.mkdir()
+        for f in HERE.iterdir():
+            if f.suffix in ('.c', '.s', '.h'):
+                shutil.copy(f, srcdir / f.name)
+        (srcdir / 'loadago.c').write_text('#define SF_USA 1\n' + (HERE / 'loadago.c').read_text())
     for src, env in MODULES:
         e = dict(os.environ, ALCYON=str(alcyon), ASFLAGS='', CFLAGS='', CGFLAGS='', OPTFLAGS='')
         e.update(env)
-        r = subprocess.run([sys.executable, str(cc), str(HERE / src), str(BUILD)], env=e,
+        r = subprocess.run([sys.executable, str(cc), str(srcdir / src), str(BUILD)], env=e,
                            capture_output=True, text=True)
         if r.returncode:
             sys.exit(r.stdout + r.stderr)
@@ -89,9 +126,9 @@ def main():
         r = subprocess.run(cmd, cwd=BUILD, capture_output=True, text=True)
         if r.returncode:
             sys.exit(' '.join(cmd) + '\n' + r.stdout + r.stderr)
-    new, old = (BUILD / 'loadago.prg').read_bytes(), ORIG.read_bytes()
+    new, old = (BUILD / 'loadago.prg').read_bytes(), (usa_original() if usa else ORIG.read_bytes())
     if new == old:
-        print('LOADAGO.PRG    %d bytes  IDENTICAL to the original' % len(new))
+        print('LOADAGO.PRG    %d bytes  IDENTICAL to the %soriginal' % (len(new), 'USA ' if usa else ''))
         return
     n, o = sections(new), sections(old)
     print('LOADAGO.PRG    %d bytes, original %d: DIFFERENT' % (len(new), len(old)))

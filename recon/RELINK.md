@@ -1973,6 +1973,19 @@ as `(UBYTE *) (p + 1)` (the original recomputes `songbuf + songoff[n]`). `ATT_MA
 changes, which are changes, not the maximum. Every step of the day: asmcheck 204 identical, the relink IDENTICAL,
 `verify.py --all` 204 modules, 0 mismatches; ghidra_sync's dry run unchanged, and the Ghidra project synced (0 errors).
 
+**2026-10-01: both releases from one source.** The source now also builds the earlier USA release (`star_flight_electronic_arts_usa.zip`,
+`STARFLT.AGO` of 1990-01-23 with the overlays inline, and its `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`
+(default 0, the EOA release). What differs (found with `tools/build_diff.py`, documented in `analysis/50`): `ovlload.c` (the
+USA `ovl_load` reads the overlay from the open load file, with an unused 4-byte local that its frame needs; no `ovl_read_cb`),
+`ovlmgr.a68` (`if SF_USA` around the pushed overlay number), `globals.c` (`ovbuf` only in the EOA build: all later globals move 4
+bytes), `fileproc.c` (the prompt), `o1_pad_draw.c` (two dead notepad callbacks in the USA build), the disk letters of 21 calls
+(`DISK_FLIGHT`, `DISK_SAVE`) and the 4 alien-picture loads (`ALIEN_PIC_DISK`), and `loader/loadago.c` (no trailer). Checked:
+`relink.sh usa` gives the USA `STARFLT.AGO` (311,372 bytes) identical, `verify.py --usa --all` 204/204 and `asmverify.py --usa
+--all` 5/5 (`verify.py --usa` finds a module near its mapped range when the alignment puts a boundary next to a same-looking
+function), `loader/build.py --usa` the USA `LOADAGO.PRG` (1,515 bytes) identical; the EOA relink, `verify.py --all` (204),
+`asmcheck` (204 identical) and `loader/build.py` are unchanged, and `ghidra_sync.py --dry-run` writes the same files as before
+(it now blanks the USA branches when it reads the sources).
+
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.
 

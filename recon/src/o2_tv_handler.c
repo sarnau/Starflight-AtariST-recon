@@ -41,8 +41,8 @@ BYTE land;
 	WORD y, x;
 
 	timers_init(10 * TICKS_SECOND, 2, 10 * TICKS_SECOND, 1000);
-	TLoad('B', "ship", TG_SCREEN);
-	TLoad('B', "icons", TG_MAP);
+	TLoad(DISK_FLIGHT, "ship", TG_SCREEN);
+	TLoad(DISK_FLIGHT, "icons", TG_MAP);
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	cargo_ui_set_view(5);
 	tv_get_pos(&y, &x);

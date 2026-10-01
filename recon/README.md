@@ -16,6 +16,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table is now empty (from 1,381 entries): every function, variable and uninitialised variable is spelled canonically in the source itself (`tools/funcsweep.py`, each batch verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
+| **Both releases** | the same source also builds the earlier **USA release** (`star_flight_electronic_arts_usa.zip`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
 
 ## Setup
 
@@ -27,6 +28,40 @@ recon/tools/az cc +x3 foo.c          # run an Aztec tool:  cc, as, ln, lb, arcv 
 `tools/az` sets `AZ_WORK` to choose the directory the emulated program sees as `work:` (default `recon/work`; `verify.py` uses a private
 temporary directory per run, so parallel runs never collide). `tools/vamos_run.py` patches one vamos behaviour (Aztec's `cc` calls
 `OpenLibrary("environment")` and expects NULL).
+
+## Two releases
+
+Starflight for the ST exists in two builds (`analysis/50-disk-and-protection.md`, "What the code changes between the builds do"):
+the EOA release in `STARFLIG.HT` (`STARFLT.AGO` of 1990-02-21, overlays in `O00..O02.OVL`) and the earlier USA release in
+`star_flight_electronic_arts_usa.zip` (1990-01-23, the overlays inline in `STARFLT.AGO`, no `.OVL` files). The game is the same;
+they differ in loading only, and one switch in `include/sf.h` selects the release:
+
+```
+#define SF_USA 0        /* 0: the EOA release (the default), 1: the USA release */
+```
+
+| | EOA (`SF_USA 0`) | USA (`SF_USA 1`) |
+|---|---|---|
+| overlays | read from `O%02d.OVL` (`ovlload.c`: `ovl_read_cb`, the `fh < 0` branch of `ovl_load`, the global `ovbuf`; `ovlmgr.a68` passes the overlay number) | read from the open `STARFLT.AGO` (`ovl_load(fh, filepos, hunktab)`, the buffer a local) |
+| logical disks (`DISK_FLIGHT`, `DISK_SAVE`, `ALIEN_PIC_DISK` in `sf.h`) | game files on B (the Mysterion's and police's pictures on A), saved games on A | game files on A, saved games on B |
+| disk prompt (`fileproc.c`) | "Please put disk %c in the drive", pointer and screen restored around it | "Please put the disk in the drive" |
+| notepad file callbacks (`o1_pad_draw.c`) | — | `pad_read_cb`, `pad_write_cb` (never called) |
+| loader (`loader/loadago.c`) | reads the trailer (overlay buffer size), closes `STARFLT.AGO` | allocates 0x11C00 bytes, leaves the file open for the game |
+
+Building and checking the USA release:
+
+```
+recon/relink.sh usa                       # -DSF_USA=1 into recon/build_usa, link, compare STARFLT.AGO with the USA original
+python3 recon/tools/verify.py --usa --all # every module against the USA bytes (ranges taken over through the alignment)
+python3 recon/tools/asmverify.py --usa --all
+python3 recon/loader/build.py --usa       # LOADAGO.PRG (1,515 bytes)
+```
+
+`relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
+1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
+The USA relink skips the symbol and data preparation of the EOA relink (its tables are empty: every name is canonical in the
+source and no data is generated). `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
+the EOA binary. `tools/build_diff.py` (repository root) compares the two releases function by function.
 
 ## Compiler options that reproduce Starflight
 

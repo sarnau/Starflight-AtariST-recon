@@ -51,7 +51,7 @@ WORD slot;
 		sprintf(path, "game%d.dat", slot);
 	else
 		strcpy(path, "game.dat");
-	fileproc('A', path, FA_READ, save_read_state_cb);
+	fileproc(DISK_SAVE, path, FA_READ, save_read_state_cb);
 }
 
 BYTE save_write_state_cb(fh)
@@ -69,7 +69,7 @@ WORD slot;
 		sprintf(path, "game%d.dat", slot);
 	else
 		strcpy(path, "game.dat");
-	fileproc('A', path, FA_UPDATE, save_write_state_cb);
+	fileproc(DISK_SAVE, path, FA_UPDATE, save_write_state_cb);
 }
 
 BYTE *game_state_ptr(off)

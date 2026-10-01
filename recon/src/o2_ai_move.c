@@ -72,11 +72,36 @@ WORD *pa, *pb;
 	}
 }
 
+#ifdef AMIGA
+/* the Amiga's older form: a creature that walks into another box takes its record along */
 VOID creature_move_to(y, x)
 WORD y, x;
 {
 	WORD box;
-	BYTE unused[12];	/* never used: keeps the stack frame the original allocates */
+	BYTE rec[12];		/* the creature's record on its way to the new box */
+
+	if (!creature_box_from_xy(y, x, &box))
+		return;
+	curobj->ao_x = x % BOX_W;
+	curobj->ao_y = y % BOX_H;
+	if (box != cur_box) {
+		movmem(curobj, rec, 12);
+		creature_record_delete(cur_box, curobj);
+		cur_box = box;
+		creature_record_add(cur_box, rec, -1);
+		curobj = creature_box_first(cur_box);
+	}
+	planet_redraw_cell_at(crr, crc);
+	crc = x;
+	crr = y;
+	planet_redraw_cell_at(crr, crc);
+}
+#else
+VOID creature_move_to(y, x)
+WORD y, x;
+{
+	WORD box;
+	BYTE unused[12];	/* never used: the stack frame of the Amiga's form, whose record buffer it is */
 
 	if (!creature_box_from_xy(y, x, &box))
 		return;
@@ -89,6 +114,7 @@ WORD y, x;
 	crr = y;
 	planet_redraw_cell_at(crr, crc);
 }
+#endif
 
 VOID creature_step(dir, tgt)
 BYTE dir, tgt;
@@ -107,10 +133,12 @@ BYTE dir, tgt;
 		creature_pick_step(crr, crc, &dr, &dc);
 	c = crc + dc;
 	r = crr + dr;
+#ifdef ATARI				/* the ST added the wrap at the planet's seam */
 	if (c >= SURF_W)
 		c -= SURF_W;
 	else if (c < 0)
 		c += SURF_W;
+#endif
 	creature_move_to(r, c);
 }
 

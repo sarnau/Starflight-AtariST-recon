@@ -41,6 +41,9 @@ VOID padinit()
 
 VOID padnop()
 {
+#ifdef AMIGA
+	scrfront();		/* the Amiga brings the game's screen back to the front (a disk requester may cover it) */
+#endif
 }
 
 VOID padopen()

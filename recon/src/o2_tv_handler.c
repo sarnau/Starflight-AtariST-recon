@@ -114,6 +114,9 @@ BYTE land;
 			dlgrun(0L, tv_idle_callback);
 		dlgend();
 		Tmouse(TG_ALWAYS, AL_BUSY);
+#ifdef AMIGA
+		moushow();		/* the Amiga's: the pointer back on (after the dialog) */
+#endif
 		if (tvexit == GM_BRIDGE)
 			break;
 		if (tvexit == TV_OPTIONS) {

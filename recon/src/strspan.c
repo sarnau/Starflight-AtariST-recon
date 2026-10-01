@@ -17,6 +17,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI		/* the Amiga has none of these but prefixmatch, which its toolkit defines elsewhere */
+
 LONG strcspan(p, n, set, len)
 BYTE *p;
 WORD n;
@@ -75,3 +77,4 @@ BYTE *text;
 	}
 	return -1;
 }
+#endif

@@ -327,10 +327,12 @@ WORD *my, *mx;
 {
 	*my = vy + tv_y - viewdim[viewmode][0] / 2;
 	*mx = vx + tv_x - viewdim[viewmode][1] / 2;
+#ifdef ATARI				/* the ST added the wrap at the planet's seam */
 	if (*mx < 0)
 		*mx += SURF_W;
 	if (*mx >= SURF_W)
 		*mx -= SURF_W;
+#endif
 }
 
 VOID planet_map_to_view(my, mx, vy, vx)

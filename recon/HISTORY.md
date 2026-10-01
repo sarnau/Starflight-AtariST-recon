@@ -1951,3 +1951,23 @@ modules equal the Amiga as they stand. The sound periods, the first difference f
 (Paula against the YM2149), now `PLAT()` at the 8 call sites and in `NOTE_E5`; with them o0_dock, o1_dock, o1_scan_beam,
 o1_scan_screen and o2_tv_beam equal the Amiga. `ghidra_sync.py` blanks the `#ifdef AMIGA` branches as it does the USA ones.
 Checked: `check.sh` passes (the ST builds unchanged).
+
+**The Amiga: all three overlays (done).** Every O0, O1 and O2 module now compiles with `-DAMIGA` to the Amiga's functions
+(`verify.py --amiga`: 97 of 97), and with `ATARI` unchanged (`check.sh`). What the Amiga build does differently there, now
+in the source: the first function of each overlay calls `scrfront()` (the Amiga's: the game's screen back to the front, a
+disk requester may have covered it while the overlay loaded); the terrain vehicle's handler calls `moushow()` after its
+dialog; the Operations messages and the Starport's building keys also take <kbd>`</kbd> as Escape (the messages test it
+on the last key even when none is waiting); "Missles destroyed!"; `tv_resolve_shot_at_target` reports "bad weap pos" and
+`planet_draw_objects` "drawhigh" / "drawwide" through `Error()` (debug checks the ST dropped). And what the ST added
+since: the wrap at the planet's seam (`creature_step`, `planet_view_to_map`, `planet_populate_box`'s east edge, the corner
+boxes of `planet_calc_neighbour_boxes` and `tv_flash_item_markers`, which the Amiga computes in the calls), the bound on
+the species table (`eco_generate_species`, `gen_shapes_covering`), the endless-loop guard in `gen_all_species`, the key
+flush after a click in `tv_direction_command`, "illegal box". At the south pole they differ the other way round: the
+Amiga's `tv_out_of_fuel` walks to row 1151 above 1152, the ST's to row 1152 from 1152 on. `creature_move_to` shows what the
+ST's never-used `unused[12]` was: on the Amiga a creature walking into another box carries its record there (`movmem`,
+delete, add). The library side: the Amiga's `ctype.c` is the older file (BYTE classes with the character in a register,
+`toupper` / `tolower` with if / else, no `strlower` / `strupper` / `strigt`), its callers know `isdigit` as BYTE and
+`isalpha` as WORD; `stricmp` is a file of its own (`stricmp.c`, `amiga_modules.csv`), `strspan.c` the ST's alone, and
+`prefixmatch` returns a BYTE to its Amiga callers. `amiga_names.csv` names the Amiga functions the matching cannot pair
+(`toupper`, `tolower`, `scrfront`, `moushow`, the Amiga forms of `creature_move_to` and `planet_calc_neighbour_boxes`);
+`amiga.py jt` resolves a jump-table call. Checked: `check.sh` passes.

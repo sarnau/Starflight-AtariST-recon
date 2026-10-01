@@ -20,6 +20,25 @@
 #define VIEW_HALF_W	12		/* 2 * 12 + 1 = 25 columns */
 
 
+#ifdef AMIGA
+/* the Amiga's older form: the corners straight into the calls, no stop at the poles, no wrap at the seam */
+VOID planet_calc_neighbour_boxes()
+{
+	nbleft3 = -1;
+	nbleft2 = -1;
+	nbleft1 = -1;
+	tv_get_pos(&tvr, &tvc);
+	if (creature_box_from_xy(tvr - VIEW_HALF_H, tvc - VIEW_HALF_W, &nbbox0)) {
+		if (creature_box_from_xy(tvr - VIEW_HALF_H, tvc + VIEW_HALF_W, &nbbox1))
+			nbleft1 = 1;
+		if (creature_box_from_xy(tvr + VIEW_HALF_H, tvc - VIEW_HALF_W, &nbbox2))
+			nbleft2 = 1;
+		if (creature_box_from_xy(tvr + VIEW_HALF_H, tvc + VIEW_HALF_W, &nbbox3))
+			nbleft3 = 1;
+		cur_box = nbbox0;
+	}
+}
+#else
 VOID planet_calc_neighbour_boxes()
 {
 	register WORD r0, c0, r1, c1;
@@ -48,10 +67,13 @@ VOID planet_calc_neighbour_boxes()
 		cur_box = nbbox0;
 	}
 }
+#endif
 
 VOID tv_flash_item_markers()
 {
+#ifdef ATARI
 	register WORD r0, c0, r1, c1;
+#endif
 	register struct boxobj *o;
 	WORD cy, cx, co, ro;
 	WORD box_tl, box_tr, box_bl, box_br;	/* the object boxes at the view's four corners */
@@ -61,6 +83,20 @@ VOID tv_flash_item_markers()
 
 	cnt = 0;
 	tv_get_pos(&tvr, &tvc);
+#ifdef AMIGA				/* the older form, as planet_calc_neighbour_boxes */
+	todo_br = -1;
+	todo_bl = -1;
+	todo_tr = -1;
+	if (creature_box_from_xy(tvr - VIEW_HALF_H, tvc - VIEW_HALF_W, &box_tl)) {
+		if (creature_box_from_xy(tvr - VIEW_HALF_H, tvc + VIEW_HALF_W, &box_tr))
+			todo_tr = 1;
+		if (creature_box_from_xy(tvr + VIEW_HALF_H, tvc - VIEW_HALF_W, &box_bl))
+			todo_bl = 1;
+		if (creature_box_from_xy(tvr + VIEW_HALF_H, tvc + VIEW_HALF_W, &box_br))
+			todo_br = 1;
+	} else
+		return;
+#else
 	r0 = tvr - VIEW_HALF_H;
 	r1 = tvr + VIEW_HALF_H;
 	c0 = tvc - VIEW_HALF_W;
@@ -83,6 +119,7 @@ VOID tv_flash_item_markers()
 			todo_br = 1;
 	} else
 		return;
+#endif
 	scrcopy();
 	setshow(0);
 	icon_item = tv_next_marker_icon(-1);

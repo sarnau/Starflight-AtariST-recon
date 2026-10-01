@@ -161,7 +161,11 @@ WORD key_to_building()
 	while (kbd_stat()) {
 		key = keyget();
 		key = (BYTE) toupper(key);
+#ifdef AMIGA
+		if (key == K_ESC || key == '`')	/* the Amiga takes ` as Escape here too */
+#else
 		if (key == K_ESC)
+#endif
 			return -1;
 		for (p = starport_bldg, i = 1; i <= NBUILDINGS; i++, p++) {
 			if (key == *p->b_name)

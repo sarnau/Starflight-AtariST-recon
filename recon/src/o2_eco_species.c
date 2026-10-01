@@ -117,13 +117,21 @@ BYTE n;
 		} else
 			break;
 	}
+#ifdef AMIGA				/* the ST added the bound checks on the producers */
+	if (nspecies && eco_producer_groups) {
+#else
 	if (nspecies && eco_producer_groups && nspecies < NSPECIES) {
+#endif
 		nspecies++;
 		sp = creature_species_ptr(nspecies);
 		creature_species_clear_range(sp);
 		creature_species_clear_links(sp);
 	}
+#ifdef AMIGA
+	for (k = 1; k <= eco_producer_groups; k++) {
+#else
 	for (k = 1; k <= eco_producer_groups && nspecies < NSPECIES; k++) {
+#endif
 		if (eco_count_slots(0, n)) {
 			if (k > 1)
 				nspecies++;

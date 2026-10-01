@@ -41,17 +41,32 @@ WORD y0, x0, hy, wx, sy0, sx0, dy, dx, mode;
 	WORD tx;
 	WORD ty;
 
+#ifdef AMIGA				/* the Amiga's debug checks: the area must stay inside one box */
+	if (y0 % BOX_H + hy > BOX_H)
+		Error("drawhigh %d %d %d %d", y0, x0, hy, wx);
+	if (x0 % BOX_W + wx > BOX_W)
+		Error("drawwide %d %d %d %d", y0, x0, hy, wx);
+#endif
 	if (y0 < 0) {
 		hy += y0;
 		if (hy < 0)
 			return;
 		y0 = 0;
+#ifdef AMIGA
+	} else if (y0 > SURF_H - 1)
+		return;
+	if (x0 < 0)
+		x0 += SURF_W;
+	else if (x0 >= SURF_W)
+		x0 = x0 % SURF_W;
+#else
 	} else if (y0 >= SURF_H)
 		return;
 	if (x0 < 0)
 		x0 += SURF_W;
 	else if (x0 >= SURF_W)
 		x0 -= SURF_W;
+#endif
 	if (!creature_box_from_xy(y0, x0, &box))
 		return;
 	x0 = x0 % BOX_W;

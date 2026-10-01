@@ -100,6 +100,10 @@ extern VOID plnmask();
 extern VOID rleplot();
 /* screen.c */
 extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), scrflip(), scrlrec(), setpal(), newpal();
+#ifdef AMIGA
+extern VOID scrfront();		/* the Amiga's: the shown screen to the front (ScreenToFront) */
+extern VOID moushow();		/* the Amiga's: show the pointer (counted; SetPointer in both windows) */
+#endif
 extern WORD numplan(), scrhigh(), scrwide(), pixshft();
 extern BYTE scrback();
 /* screxit.c */

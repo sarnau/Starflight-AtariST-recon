@@ -448,7 +448,7 @@ WORD *pdmg;
 		return;
 	if (hp <= dmg) {
 		dmg = hp;
-		tw_printf("Missiles destroyed!\n");
+		tw_printf(PLAT("Missiles destroyed!\n", "Missles destroyed!\n"));	/* the Amiga's spelling */
 	}
 	gs.missile_cond = hp - dmg;
 	if (!gs.miss_off) {

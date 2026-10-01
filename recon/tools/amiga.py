@@ -3,6 +3,7 @@
 
   amiga.py map        match every function of the ST USA build to the Amiga starflt.ago and write recon/amiga_functions.csv
   amiga.py status     the summary of recon/amiga_functions.csv
+  amiga.py jt 8524    the function an Amiga jump-table call jsr $8524(a4) (as the disassembly prints the word) reaches
 
 The Amiga program comes from games/starflight_amiga.zip (the plain ADF; the SPS IPF holds the same files), extracted with
 amitools' xdftool into recon/build_amiga/orig.  Functions are matched by their instructions with the operands the linker
@@ -14,6 +15,8 @@ amiga_functions.csv: unit, start, end (offsets in the Amiga unit, hex; the end i
 function belong to it), name, match, module (the module of recon/modules.csv that holds the function)
   same      the Amiga function is the ST function, operands the linker decides aside
   changed   it is the ST function with differences: the source needs #ifdef AMIGA
+  named     named by hand in recon/amiga_names.csv (unit, start, name): an Amiga function the matching cannot pair, once
+            reconstructed (Amiga-only functions, or versions too different to match)
   amiga     only the Amiga has it (named amiga_<unit>_<offset> until reconstructed)
   st_only   only the ST has it (no range)
 The Amiga link puts some source files elsewhere, or in pieces, so the functions are the unit of comparison
@@ -33,6 +36,7 @@ md = Cs(CS_ARCH_M68K, CS_MODE_M68K_000)
 ZIP = os.path.join(ROOT, 'games', 'starflight_amiga.zip')
 ORIG = os.path.join(RECON, 'build_amiga', 'orig')
 FUNCS = os.path.join(RECON, 'amiga_functions.csv')
+NAMES = os.path.join(RECON, 'amiga_names.csv')
 XDFTOOL = os.path.join(RECON, '.venv', 'bin', 'xdftool')
 UNITS = ('C', 'O0', 'O1', 'O2')
 
@@ -178,6 +182,21 @@ def map_functions():
             for a, b, n in funcs[r['unit']]:
                 if s <= a < e:
                     module_of[(r['unit'], n)] = r['module']
+    names = {}                                               # amiga_names.csv: Amiga functions named by hand
+    if os.path.exists(NAMES):
+        for x in csv.DictReader(open(NAMES)):
+            names[(x['unit'], int(x['start'], 16))] = x['name']
+    for k in UNITS:                                         # a named function is that function, whatever the matching said
+        for n, (a, e, kind) in list(res[k].items()):
+            if (k, a) in names and names[(k, a)] != n:
+                del res[k][n]
+        for (u, a), n in names.items():
+            if u != k:
+                continue
+            hit = [x for x in left[k] if x[0] == a] or [(s, e) for nn, (s, e, kd) in res[k].items() if s == a]
+            if hit:
+                left[k] = [x for x in left[k] if x[0] != a]
+                res[k][n] = (a, hit[0][1], 'named')
     rows = []
     for k in UNITS:
         for n, (a, e, kind) in res[k].items():
@@ -200,8 +219,26 @@ def load_functions():
     return {r['name']: r for r in csv.DictReader(open(FUNCS))}
 
 
+def jump_target(disp):
+    """(unit, offset, name) of the Amiga jump-table entry at displacement disp(a4) (a negative number, e.g. -0x7adc)"""
+    import struct
+    d = segments()['D'][0]
+    o = 0x7FFE + disp
+    if d[o:o + 2] != b'\x4e\xf9':
+        return None
+    t = struct.unpack('>I', d[o + 2:o + 6])[0]
+    for r in load_functions().values():
+        if r['unit'] == 'C' and r['start'] and int(r['start'], 16) <= t < int(r['end'], 16):
+            return 'C', t, r['name'] + ('' if int(r['start'], 16) == t else '+%X' % (t - int(r['start'], 16)))
+    return 'C', t, '?'
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
+    if cmd == 'jt':
+        for x in sys.argv[2:]:
+            print(x, jump_target(int(x, 16) - 0x10000 if int(x, 16) >= 0x8000 else int(x, 16)))
+        return
     if cmd == 'map':
         map_functions()
     elif cmd != 'status':
@@ -209,7 +246,7 @@ def main():
     rows = list(load_functions().values())
     c = collections.Counter((r['unit'], r['match']) for r in rows)
     for k in UNITS:
-        print('%-3s ' % k + '  '.join('%s %d' % (s, c[(k, s)]) for s in ('same', 'changed', 'amiga', 'st_only')))
+        print('%-3s ' % k + '  '.join('%s %d' % (s, c[(k, s)]) for s in ('same', 'changed', 'named', 'amiga', 'st_only')))
 
 
 if __name__ == '__main__':

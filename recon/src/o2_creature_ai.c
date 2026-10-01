@@ -36,6 +36,10 @@ VOID tv_resolve_shot_at_target()
 			}
 		}
 	}
+#ifdef AMIGA
+	else
+		Error("bad weap pos");	/* the Amiga's debug message: a shot off the map */
+#endif
 }
 
 BYTE creature_ai_tick_neighbourhood()

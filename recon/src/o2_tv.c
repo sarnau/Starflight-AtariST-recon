@@ -374,8 +374,13 @@ VOID tv_out_of_fuel()
 	tvmode = TVM_WALK;
 	tv_set_on_foot(-1);
 	if (ay != by || ax != bx) {
+#ifdef AMIGA
+		if (ay > SURF_H)
+			cy = SURF_H - 1;
+#else
 		if (ay >= SURF_H)
 			cy = SURF_H;
+#endif
 		else if (ay < 0)
 			cy = 1;
 		else
@@ -584,10 +589,13 @@ WORD cmd, arg;
 			if (arg >= 0) {
 				tvrepeat = -1;
 				tvdir = cmd;
-			} else {
+			}
+#ifdef ATARI				/* the ST added: a click drops the keys waiting */
+			else {
 				while (kbd_stat())
 					keyget();
 			}
+#endif
 			tv_update_embark_button();
 		}
 		break;
@@ -742,6 +750,9 @@ VOID crew_draw_vitality_panel()
 
 VOID tv_idle_nop()
 {
+#ifdef AMIGA
+	scrfront();		/* the Amiga brings the game's screen back to the front (a disk requester may cover it) */
+#endif
 }
 
 /*

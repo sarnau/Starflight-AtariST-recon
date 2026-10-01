@@ -20,6 +20,54 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef AMIGA
+/*
+ * The Amiga build (docs/amiga-version.md): the older form of the file, C:13F12..13FF6 there.  The classes return a BYTE, the
+ * character sits in a register, toupper / tolower are written with if / else, and the order differs; stricmp is a file of
+ * its own (stricmp.c), strlower / strupper / strigt do not exist.
+ */
+BYTE islower(c)
+register WORD c;
+{
+	return (c >= 'a' && c <= 'z');
+}
+
+BYTE isupper(c)
+register WORD c;
+{
+	return (c >= 'A' && c <= 'Z');
+}
+
+BYTE isalpha(c)
+register WORD c;
+{
+	return (isupper(c) || islower(c));
+}
+
+BYTE isdigit(c)
+register WORD c;
+{
+	return (c >= '0' && c <= '9');
+}
+
+WORD toupper(c)
+register WORD c;
+{
+	if (islower(c))
+		return (c - ' ');
+	else
+		return (c);
+}
+
+WORD tolower(c)
+register WORD c;
+{
+	if (isupper(c))
+		return (c + ' ');
+	else
+		return (c);
+}
+#else
 WORD isupper(), islower();
 
 WORD isalpha(c)
@@ -103,3 +151,4 @@ BYTE *s2;
 	}
 	return (0);
 }
+#endif

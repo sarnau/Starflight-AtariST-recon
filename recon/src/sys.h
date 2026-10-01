@@ -11,7 +11,15 @@
 
 /* functions (moved here from the declarations repeated in the C sources) */
 /* ctype.c */
+#ifdef AMIGA
+extern BYTE isdigit();			/* the Amiga's classes return a BYTE; its callers know it of isdigit only */
+#ifndef CTYPE_C
+extern WORD isalpha();
+#endif
+extern WORD tolower(), toupper();
+#else
 extern WORD isalpha(), isdigit(), tolower(), toupper();
+#endif
 #ifndef CTYPE_C
 extern WORD stricmp();		/* defined BYTE (ctype.c); its callers use it as a WORD */
 extern VOID strupper(), strlower();
@@ -82,8 +90,15 @@ extern VOID putchar();
 extern VOID strcat(), strcpy();
 extern WORD strlen();
 extern BYTE *strchr();
+#ifdef AMIGA
+extern VOID movmem();		/* Aztec's c.lib (Amiga): movmem(src, dst, n) */
+#endif
 /* strspan.c */
+#ifdef AMIGA
+extern BYTE prefixmatch();		/* the Amiga's (its toolkit, not strspan.c) */
+#else
 extern WORD prefixmatch();
+#endif
 /* sysinit.c */
 extern VOID bonk(), clrscrn(), txtfgbg(), systerm(), sysinit();
 extern WORD rand();

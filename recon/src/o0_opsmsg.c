@@ -85,12 +85,20 @@ WORD n;
 		}
 		if (kbchk()) {
 			tw_reset_line_count();
+#ifdef AMIGA
+			/* the Amiga also takes `, and tests it on the last key read even when none is waiting */
+			if (kbd_stat() && (key = keyget()) == K_ESC || key == '`') {
+				more = 0;
+				tw_printf("   *** Cancelled ***\n");
+			}
+#else
 			if (kbd_stat()) {
 				if ((key = keyget()) == K_ESC) {
 					more = 0;
 					tw_printf("   *** Cancelled ***\n");
 				}
 			}
+#endif
 		}
 		abtwait();
 		n++;

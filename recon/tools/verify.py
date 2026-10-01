@@ -326,10 +326,14 @@ def verify_amiga(row, verbose=True):
         return 'SKIPPED'
     fmap = amiga.load_functions()
     work, base, defined = build(row)
-    mine, funcs = module_span(work, base, defined)
+    try:
+        mine, funcs = module_span(work, base, defined)
+    except ValueError:                                           # no function left under AMIGA: not part of the Amiga build
+        shutil.rmtree(work, ignore_errors=True)
+        if verbose:
+            print('%-14s %-8s empty under AMIGA (not in the Amiga build)' % (row['module'], row['src']))
+        return 'EMPTY'
     shutil.rmtree(work, ignore_errors=True)
-    if len(mine) % 4 == 2 and mine[-2:] == b'\0\0':
-        mine = mine[:-2]
     order = sorted((o, n[1:]) for n, o in funcs.items())
     good, bad, st_only, unknown = [], [], [], []
     for i, (o, n) in enumerate(order):
@@ -342,7 +346,11 @@ def verify_amiga(row, verbose=True):
             st_only.append(n)
             continue
         a0, a1 = int(r['start'], 16), int(r['end'], 16)
-        v, det = compare(amiga.original(r['unit'])[a0:a1], mine[o:e], a0)
+        orig = amiga.original(r['unit'])[a0:a1]
+        v, det = compare(orig, mine[o:e], a0)
+        if v == 'MISMATCH' and len(orig) == e - o + 2 and orig[-2:] == b'\0\0':
+            # a zero word after the last function of an Amiga file: the alignment between two objects of the Amiga link
+            v, det = compare(orig[:-2], mine[o:e], a0)
         (bad if v == 'MISMATCH' else good).append((n, v, det, r['unit'], a0, a1))
     verdict = 'MISMATCH' if bad or st_only or unknown else 'IDENTICAL-MODULO-LINKER'
     if verbose:
@@ -475,6 +483,9 @@ def main():
         AMIGA = True
         args = args[1:]
     mods = load_modules()
+    if AMIGA:
+        for r in csv.DictReader(open(os.path.join(RECON, 'amiga_modules.csv'))):
+            mods[r['module']] = r
     if args and args[0] == '--show':
         (show_amiga if AMIGA else show)(mods[args[1]])
         return 0

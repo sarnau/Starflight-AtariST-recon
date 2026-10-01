@@ -331,6 +331,18 @@ WORD by, bx;
 
 	old = scrback();
 	setshow(-1);
+#ifdef AMIGA				/* older: no wrap past the east edge, no error for a box off the map */
+	if (by >= 0 && by <= SURF_H) {
+		if (bx < 0)
+			bx += SURF_W;
+		if (creature_box_from_xy(by, bx, &box)) {
+			if (!creature_box_is_marked(box)) {
+				creature_box_mark(box);
+				planet_fill_box(box);
+			}
+		}
+	}
+#else
 	if (by >= 0 && by < SURF_H) {
 		if (bx < 0)
 			bx += SURF_W;
@@ -344,5 +356,6 @@ WORD by, bx;
 		} else
 			Error("illegal box %d %d", bx, by);
 	}
+#endif
 	setshow(old);
 }

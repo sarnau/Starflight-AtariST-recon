@@ -1,0 +1,2 @@
+module,src,unit,start,end,cflags
+stricmp,stricmp.c,C,0,0,+x3

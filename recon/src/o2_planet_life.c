@@ -72,8 +72,10 @@ WORD n;
 		sp = creature_species_ptr(i);
 		gen_species_parts(sp);
 		i = sp->sp_variant_last + 1;
+#ifdef ATARI				/* the ST added: a species that does not advance i would loop for ever */
 		if (save == i)
 			break;
+#endif
 	}
 }
 
@@ -95,7 +97,11 @@ WORD n;
 		shape = sp->sp_shape;
 		cover = sp->sp_cover;
 		cnt = (UBYTE) sp->sp_group_last - (UBYTE) sp->sp_group_first + 1;
+#ifdef AMIGA				/* the ST added the bound on the species table */
+		for (k = 1; k <= cnt; k++) {
+#else
 		for (k = 1; k <= cnt && k + i < 79; k++) {
+#endif
 			sp = creature_species_ptr(k + i);
 			sp->sp_cover = cover;
 			sp->sp_shape = shape;

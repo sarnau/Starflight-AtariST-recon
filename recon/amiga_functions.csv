@@ -454,7 +454,7 @@ C,10D2C,10D3E,mouinit,same,mouse
 C,10D3E,10DA0,amiga_C_10D3E,amiga,
 C,10DA0,10DE2,amiga_C_10DA0,amiga,
 C,10DE2,10DEC,sndterm,changed,sndseq
-C,10DEC,10E4C,amiga_C_10DEC,amiga,
+C,10DEC,10E4C,moushow,named,
 C,10E4C,10E60,chkorig,changed,keyget
 C,10E60,10F10,mouschk,changed,mouse
 C,10F10,10F76,amiga_C_10F10,amiga,
@@ -478,7 +478,7 @@ C,11A72,11AC8,amiga_C_11A72,amiga,
 C,11AC8,11AD8,scrquit,changed,screxit
 C,11AD8,11AE2,scrswap,same,screen
 C,11AE2,11B28,amiga_C_11AE2,amiga,
-C,11B28,11B48,amiga_C_11B28,amiga,
+C,11B28,11B48,scrfront,named,
 C,11B48,11CE4,amiga_C_11B48,amiga,
 C,11CE4,11E48,amiga_C_11CE4,amiga,
 C,11E48,11E76,setshow,changed,screen
@@ -555,8 +555,8 @@ C,13F12,13F36,islower,changed,ctype
 C,13F36,13F5A,isupper,changed,ctype
 C,13F5A,13F86,isalpha,changed,ctype
 C,13F86,13FAA,isdigit,changed,ctype
-C,13FAA,13FD0,amiga_C_13FAA,amiga,
-C,13FD0,13FF6,amiga_C_13FD0,amiga,
+C,13FAA,13FD0,toupper,named,ctype
+C,13FD0,13FF6,tolower,named,ctype
 C,13FF6,1400A,putc_cb,same,stdio
 C,1400A,14028,amiga_C_1400A,amiga,
 C,14028,1406C,amiga_C_14028,amiga,
@@ -974,9 +974,7 @@ C,,,svblvec,st_only,keyget
 C,,,tick,st_only,console
 C,,,timinit,st_only,snd
 C,,,timrd,st_only,snd
-C,,,tolower,st_only,ctype
 C,,,toplane,st_only,gfxasm
-C,,,toupper,st_only,ctype
 C,,,unhuff,st_only,gfxasm
 C,,,unrle,st_only,gfxasm
 C,,,unscale,st_only,keyget
@@ -1667,7 +1665,7 @@ O2,09622,0963A,creature_obj_wandering,same,o2_ai_pred
 O2,0963A,09670,creature_calm,same,o2_ai_pred
 O2,09670,096A4,creature_provoke,same,o2_ai_pred
 O2,096A4,0983A,creature_pick_step,same,o2_ai_move
-O2,0983A,098F6,amiga_O2_0983A,amiga,
+O2,0983A,098F6,creature_move_to,named,o2_ai_move
 O2,098F6,099D4,creature_step,changed,o2_ai_move
 O2,099D4,09A42,creature_approach_step,same,o2_ai_move
 O2,09A42,09A98,creature_flee_step,same,o2_ai_move
@@ -1691,7 +1689,7 @@ O2,0A226,0A2B4,creature_ai_set_mode,same,o2_ai_act
 O2,0A2B4,0A2E6,creature_ai_update,same,o2_ai_act
 O2,0A2E6,0A306,creature_at_map_edge,same,o2_ai_act
 O2,0A306,0A35A,creature_in_active_range,same,o2_ai_act
-O2,0A35A,0A422,amiga_O2_0A35A,amiga,
+O2,0A35A,0A422,planet_calc_neighbour_boxes,named,o2_pln_view
 O2,0A422,0A6E8,tv_flash_item_markers,changed,o2_pln_view
 O2,0A6E8,0A7CC,tv_resolve_shot_at_target,changed,o2_creature_ai
 O2,0A7CC,0A900,creature_ai_tick_neighbourhood,same,o2_creature_ai
@@ -1818,5 +1816,3 @@ O2,0F5A8,0F68E,tv_draw_object_marker,same,o2_terrain
 O2,0F68E,0F724,planet_view_cell_to_pixel,same,o2_terrain
 O2,0F724,0F8A6,gfx_draw_cursor_box,same,o2_terrain
 O2,0F8A6,0F968,tv_update_cursor_box,changed,o2_terrain
-O2,,,creature_move_to,st_only,o2_ai_move
-O2,,,planet_calc_neighbour_boxes,st_only,o2_pln_view

@@ -13,6 +13,9 @@ MicroMagic, released in 1990) and puts it back together:
   ([gallery](docs/gallery.md)), all 811 planets and the colonizable ones ([planet survey](docs/planet-survey.md)), the
   creatures ([bestiary](docs/bestiary.md)), encounters and prices ([encounters and trade](docs/encounters-and-trade.md)),
   every tile ([assets](docs/assets.md)) and the music as MP3s ([music](docs/music.md)).
+* **Guides for players**, checked against the code: the basics for a new captain ([Captain's Primer](docs/captains-primer.html)),
+  the fastest way to win and fly home ([Crystal Planet Run](docs/crystal-planet-run.html)), and a video of that run played in
+  the Hatari emulator, real time and uncut ([crystal-planet-run.mp4](docs/video/crystal-planet-run.mp4), 25 minutes).
 * **A Ghidra project** (`StarflightST.gpr`) that [`recon/tools/ghidra_sync.py`](recon/tools/ghidra_sync.py) keeps in step with the
   reconstruction: names, types, globals, overlays and function signatures.
 

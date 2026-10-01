@@ -19,6 +19,7 @@ can be followed into the code.
 | [code-wheel.html](code-wheel.html) | The security code wheel as an interactive page: pick the place, artifact and race, and it shows the code, computed with the game's own check. |
 | [captains-primer.html](captains-primer.html) | A primer for a new captain: whom to hire and which races not to mix, the ship's parts and prices, flying (the clock, flares, gates, fleets), landing and the terrain vehicle, how each race behaves, where the money is, and the mistakes that end a game. |
 | [crystal-planet-run.html](crystal-planet-run.html) | The fastest verified way to win and fly home: the crew and purchases, the route over the flux gates, the fuel on board after every leg, what to do at each landing (including two colony logs worth 80,000 MU), and where the Endurium lies at Sphexi and at the Crystal Planet's nexus. Then what counts beyond the win (the day-300 deadline, money from colonies, minerals, creatures and artifacts, upgrades, training), what every artifact actually does, the risks and the fallbacks when fuel runs short. |
+| [video/crystal-planet-run.mp4](video/crystal-planet-run.mp4) | The Crystal Planet run played in the Hatari emulator, from boot to the 500,000 MU bonus: real time, uncut, with captions (25 minutes). |
 | [bugs.md](bugs.md) | The bugs and oddities of the original game found during the reconstruction. |
 
 The pages below show what the game itself produces: the tools run the shipped program in a 68000 emulator

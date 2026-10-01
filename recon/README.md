@@ -13,7 +13,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Reconstructed modules verified against the original | **204 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`) + the 5 assembly modules of `link_extra.csv` via `python3 recon/tools/asmverify.py --all`; and the whole program by the relink below |
 | Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
 | Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that use them (except four items the link order keeps elsewhere: [below](#where-the-source-is-not-idiomatic-c-and-why)). The uninitialised variables are defined in `src/globals.c`, in memory order, linked first (the linker places them in the order their names first appear) |
-| Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table emptied (from 1,381 entries) and is gone: every function, variable and uninitialised variable is spelled canonically in the source itself (each batch of renames verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
+| Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table emptied (from 1,381 entries) and is gone: every function, variable and uninitialised variable is spelled canonically in the source itself (each batch of renames verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `HISTORY.md` |
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
 | **Both releases** | the same source also builds the earlier **USA release** (`star_flight_electronic_arts_usa.zip`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
@@ -205,6 +205,8 @@ tried the idiomatic way (`tools/asmcheck.py`, the relink) and the alternative co
 
 ```
 recon/README.md          this file
+recon/RELINK.md          the relink: its steps, what it revealed about the original build, the original's bugs, the tools
+recon/HISTORY.md         the log of the reconstruction, one paragraph per batch
 recon/setup.sh           one-time toolchain setup
 recon/relink.sh          the full relink (`relink.sh usa`: the USA release)
 recon/check.sh           every check, both releases

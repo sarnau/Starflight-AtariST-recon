@@ -58,7 +58,7 @@ The pages below show what the game itself produces: the tools run the shipped pr
 
 ## How this was made
 
-The reconstruction and the long record of how each name was established are in [recon/README.md](../recon/README.md) and
-[recon/RELINK.md](../recon/RELINK.md). The research notes that came before the reconstruction are in
+The reconstruction is described in [recon/README.md](../recon/README.md) and [recon/RELINK.md](../recon/RELINK.md), the long
+record of how each name was established in [recon/HISTORY.md](../recon/HISTORY.md). The research notes that came before the reconstruction are in
 [`analysis/`](../analysis); their names are older, and where they disagree with these documents, these documents and the
 source are right.

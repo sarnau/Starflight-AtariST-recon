@@ -6,7 +6,8 @@
 
 The declarations considered are those of the named headers and of the local headers they include (recursively); the sources
 scanned are every C source whose include closure contains one of the named headers.  A declaration matches when its base
-type and its shape -- pointer, array, function `()` -- are identical.  Only `extern` declarations and function declarations are
+type and its shape -- pointer, array, function `()` -- are identical.  A variable defined in the file (no `extern`: globals.c)
+is what the header declares, not a repeat; the parameter declarations of a K&R function definition are not file-scope.  Only `extern` declarations and function declarations are
 ever removed: a plain `TYPE x;` at file scope is a tentative definition, and a K&R function definition `f(a) TYPE a; {`
 never has a declaration's shape.  From a list (`extern BYTE a, b, c;`) only the repeated names go; a line that becomes empty
 goes with its comment -- check that the header's comment says as much.  A DIFFERENT one is a conflict to resolve by hand
@@ -32,18 +33,21 @@ def mask(t):
 def top_decls(text):
     """[(start, end, base, [(declarator, name, shape, dstart, dend)])] of the file-scope declarations without initialiser"""
     m = mask(text)
-    out, depth, stmt = [], 0, 0
+    out, depth, stmt, params = [], 0, 0, False
     for i, c in enumerate(m):
         if c == '{':
             depth += 1
+            params = False
         elif c == '}':
             depth -= 1
             if depth == 0:
                 stmt = i + 1
         elif c == ';' and depth == 0:
             s = m[stmt:i]
+            if re.search(r'\)\s*(register\s+)?%s\s' % TYPE, s):         # `f(a, b) WORD a;`: a K&R definition's parameters follow
+                params = True
             k = re.match(r'(\s*)(extern\s+)?(%s)\s+' % TYPE, s)
-            if k and '=' not in s and '{' not in s:
+            if k and not params and '=' not in s and '{' not in s:
                 decls, pos = [], stmt + k.end()
                 for d in re.split(r'(,)', s[k.end():]):
                     if d == ',':
@@ -56,6 +60,11 @@ def top_decls(text):
                 out.append((stmt + len(k.group(1)), i + 1, re.sub(r'\s+', ' ', k.group(3)), decls))
             stmt = i + 1
     return out
+
+
+def is_func(shape):
+    """a function declaration `f()` / `*f()`, not a pointer to a function `(*f)()`"""
+    return shape.endswith('()') and '@)' not in shape
 
 
 def closure(name, seen=None):
@@ -103,11 +112,13 @@ def scan(names, remove=False):
             for x in decls:
                 if x[1] not in hdr:
                     continue
+                if not is_extern and not is_func(x[2]):                  # a definition (globals.c): what the header declares
+                    continue
                 hb, hs, hf = hdr[x[1]]
                 if (hb, hs) == (base, x[2]):
                     same += 1
                     print('SAME       %-20s %-24s %s' % (os.path.basename(p), x[1], hf))
-                    if is_extern or x[2].endswith('()'):
+                    if is_extern or is_func(x[2]):
                         drop.append(x)
                 elif not re.search(r'\(\w', x[2]):                     # a K&R definition f(a) is not a declaration
                     diff += 1

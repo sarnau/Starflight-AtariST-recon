@@ -19,6 +19,24 @@ original (`StarFlight.ipf`, SPS 0855) and a plain AmigaDOS image (`.adf`). Decod
   checks, drops a debug command and fixes a misspelling. What only the Amiga build has is its hardware layer, debug code,
   a disabled copy-protection hook and a low-memory check.
 
+## The compiler
+
+Both versions were built with the same compiler, Aztec C 3.6a (Manx), the one the reconstruction relinks the ST version with:
+
+* **The same code generator.** The functions the two builds share compile to the same instructions, down to the delayed
+  popping of call arguments (`+x3`) and the string placement (`+S`) of the game code: 96 % of the overlay functions and 574
+  resident functions match exactly once the linker's operands are taken out.
+* **The same runtime library.** The Amiga's start-up at C:17576 is Manx's `crt0` instruction for instruction (it clears the
+  BSS, saves the stack and `SysBase`, checks the CPU and calls `_main`), the same code the ST build links as dead weight
+  (`crt0.a68`). The multiply and divide helpers `.mulu`, `.divs` and `.divu` (36, 78 and 90 bytes) are in it byte for byte.
+* **The same linker.** Both are Aztec `ln` overlay programs: the 24-byte root header (`bra.w`, `$ABCD`), a jump table of
+  `jmp` stubs at the start of the data, globals addressed through A4, the overlays as Aztec overlay segments. On the Amiga
+  `ln` puts a `jmp .begin` behind the header (the first object is not the start-up); on the ST `init.a68` defines `.begin`
+  itself.
+
+So the ST version is an Amiga program by origin: MicroMagic compiled one source with the Amiga compiler for both machines,
+and on the ST a small loader (`LOADAGO.PRG`) stands in for AmigaDOS's `LoadSeg`.
+
 ## The disk
 
 | | Atari ST (USA) | Amiga |

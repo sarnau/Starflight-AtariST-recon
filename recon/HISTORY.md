@@ -1971,3 +1971,20 @@ delete, add). The library side: the Amiga's `ctype.c` is the older file (BYTE cl
 `prefixmatch` returns a BYTE to its Amiga callers. `amiga_names.csv` names the Amiga functions the matching cannot pair
 (`toupper`, `tolower`, `scrfront`, `moushow`, the Amiga forms of `creature_move_to` and `planet_calc_neighbour_boxes`);
 `amiga.py jt` resolves a jump-table call. Checked: `check.sh` passes.
+
+**The Amiga: the resident game code (done).** All game modules compile with `-DAMIGA` to the Amiga's functions (134 of
+135; the one left, `ovlload`, is the ST's overlay loader and belongs to the hardware layer), 1,320 functions, and the ST
+builds are unchanged. `main()` on the Amiga: `ovfclose()` first and `ovfopen()` before `Pterm` (its assembly: the program
+file's handle in the code header's slot C:0008, closed for the game and open again for the exit, which closes it), another
+order of the start (`grpinit` before `ldfont`, `MLoad` after `arena_init`), and the overlays unloaded only when exec's
+largest free block is under 138,240 bytes (`big`). `gfx_fill_scanlines` draws through the Amiga's RastPort: `setpen(color)`
+before (pen and drawing mode, XOR for bit 7) and `stubn()` after, the Amiga function that the ST's empty `stubn` in
+`scrsave.c` stands in for (the ST's `stub*` there are the Amiga's hardware calls, emptied). The ST's later additions now
+under `ATARI`: the key flush after a click on the Bridge's pad, the check of the typed volume in `parse_tenths` and its
+clamp in `cargo_prompt_volume`, the wrap of the columns in `creature_box_pick_victim`, the purge of the current box when it
+is the only victim (`creature_record_alloc` / `_add`, with "deleting crts from curr box"). The Amiga's own: `yesno_input`
+takes <kbd>`</kbd> as no, `creature_box_pick_victim` answers -1 rather than the current box, `creature_box_purge` only
+counts the empty records of every box (no effect), and `creature_box_unmark` clears the whole byte of the box bitmap,
+eight boxes, as `(0 << bit) & ...`, a bug the ST fixed with `&= ~(1 << bit)`. `ghidra_sync.py` reads `#ifdef ATARI /*
+comment */` too (with the comment, both branches had stayed and 6 typed globals were lost). Checked: `check.sh` passes,
+`ghidra_sync.py --dry-run` gives the same counts as before.

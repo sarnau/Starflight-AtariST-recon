@@ -45,7 +45,24 @@ WORD argc;
 BYTE **argv;
 {
 	WORD state, prev, next;
+#ifdef AMIGA
+	BYTE big;		/* memory enough to keep the intro overlay loaded */
 
+	ovfclose();		/* the Amiga's (assembly): close the program file whose handle the code header's slot C:0008 keeps */
+	sysinit(argc, argv);
+	DBInit(40000L);
+	grpinit(58);
+	ldfont('A', "starflt");
+	dlginit();
+	arena_init("main");
+	MLoad('A', "starflt");
+	ovl0_load_trigger();
+	intro_screens();
+	abtwait();
+	big = AvailMem(MEMF_LARGEST) >= 138240L;	/* the Amiga drops the intro overlay only when memory is short */
+	if (!big)
+		ovunload(ovl0_load_trigger);
+#else
 	sysinit(argc, argv);
 	DBInit(40000L);
 	ldfont('A', "starflt");
@@ -57,6 +74,7 @@ BYTE **argv;
 	intro_screens();
 	abtwait();
 	ovunload(ovl0_load_trigger);
+#endif
 	TLoad('A', "always", TG_ALWAYS);
 	save_clear_state();
 	timers_clear();
@@ -82,7 +100,12 @@ BYTE **argv;
 		case GM_STARPORT_NEW:
 			ovl0_load_trigger();
 			next = starport_main_loop(prev, state);
+#ifdef AMIGA
+			if (!big)
+				ovunload(ovl0_load_trigger);
+#else
 			ovunload(ovl0_load_trigger);
+#endif
 			state = GM_STARPORT;
 			break;
 		case GM_BRIDGE:
@@ -90,7 +113,12 @@ BYTE **argv;
 			gs.mode = GM_BRIDGE;
 			ovl1_load_trigger();
 			next = bridge_main(prev, state == GM_BRIDGE_EMBARK);
+#ifdef AMIGA
+			if (!big)
+				ovunload(ovl1_load_trigger);
+#else
 			ovunload(ovl1_load_trigger);
+#endif
 			if (next > GM_LOADED) {
 				state = GM_OPTIONS;
 				next -= GM_LOADED;
@@ -101,7 +129,12 @@ BYTE **argv;
 			gs.mode = GM_SURFACE;
 			ovl2_load_trigger();
 			next = tv_handler(prev, state == GM_SURFACE_RETURN);
+#ifdef AMIGA
+			if (!big)
+				ovunload(ovl2_load_trigger);
+#else
 			ovunload(ovl2_load_trigger);
+#endif
 			if (next > GM_LOADED) {
 				state = GM_OPTIONS;
 				next -= GM_LOADED;
@@ -118,6 +151,9 @@ BYTE **argv;
 	grpterm();
 	sndstop();
 	systerm();
+#ifdef AMIGA
+	ovfopen();		/* the Amiga's: the program file open again for the exit, which closes it */
+#endif
 	Pterm(0);
 }
 

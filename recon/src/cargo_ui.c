@@ -164,11 +164,19 @@ BYTE *s;
 	LONG v;
 
 	v = 0;
+#ifdef AMIGA				/* the older form: up to the point, digits or not */
+	while (*s != '.' && *s) {
+		v = v * 10 + *s - '0';
+		s++;
+	}
+	if (*s == '.') {
+#else
 	while (isdigit(*s)) {
 		v = v * 10 + *s - '0';
 		s++;
 	}
 	if (*s == '.' && isdigit(s[1])) {
+#endif
 		s++;
 		v = v * 10 + *s - '0';
 	} else
@@ -1031,10 +1039,12 @@ BYTE inpanel, ask_all;
 			vol = 0;
 		else
 			vol = parse_tenths(buf);
+#ifdef ATARI				/* the ST added the clamp of the typed volume */
 		if (vol < 0)
 			vol = 0;
 		else if (ask_all && vol > cargo_cur_volume())
 			vol = cargo_cur_volume();
+#endif
 	} else
 		vol = cargo_cur_volume();
 	if (inpanel)

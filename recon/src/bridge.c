@@ -1729,9 +1729,12 @@ WORD item, y, x;
 		if (y >= 0) {
 			pad_repeat = -1;
 			pad_item = item;
-		} else
+		}
+#ifdef ATARI				/* the ST added: a click drops the keys waiting */
+		else
 			while (kbd_stat())
 				keyget();
+#endif
 	}
 }
 

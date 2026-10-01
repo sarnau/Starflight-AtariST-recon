@@ -70,8 +70,9 @@ def eoa_only(text):
                 stack.append(('usa', arg.startswith('!')))
                 out.append('')
                 continue
-            if d in ('ifdef', 'ifndef') and arg in ('AMIGA', 'ATARI'):   # the machine: the ST build is ATARI
-                stack.append(('usa', (arg == 'ATARI') == (d == 'ifdef')))
+            word = arg.split()[0] if arg.split() else ''
+            if d in ('ifdef', 'ifndef') and word in ('AMIGA', 'ATARI'):  # the machine: the ST build is ATARI (a comment may follow)
+                stack.append(('usa', (word == 'ATARI') == (d == 'ifdef')))
                 out.append('')
                 continue
             if d in ('if', 'ifdef', 'ifndef'):

@@ -5,3 +5,5 @@ C,11B28,scrfront
 C,10DEC,moushow
 O2,0983A,creature_move_to
 O2,0A35A,planet_calc_neighbour_boxes
+C,122A8,setpen
+C,085E8,creature_box_unmark

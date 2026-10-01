@@ -103,6 +103,7 @@ extern VOID fillrec(), setplan(), scrcopy(), scrdiss(), setshow(), scrfcpy(), sc
 #ifdef AMIGA
 extern VOID scrfront();		/* the Amiga's: the shown screen to the front (ScreenToFront) */
 extern VOID moushow();		/* the Amiga's: show the pointer (counted; SetPointer in both windows) */
+extern VOID setpen();		/* the Amiga's: the RastPort's pen and drawing mode for a colour (bit 7: XOR) */
 #endif
 extern WORD numplan(), scrhigh(), scrwide(), pixshft();
 extern BYTE scrback();

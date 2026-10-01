@@ -237,7 +237,7 @@ C,08468,08476,creature_db_set_ready,same,creature_db
 C,08476,0856E,creature_db_init,same,creature_db
 C,0856E,085A2,creature_db_fini,same,creature_db
 C,085A2,085E8,creature_box_mark,changed,creature_db
-C,085E8,0862E,amiga_C_085E8,amiga,
+C,085E8,0862E,creature_box_unmark,named,creature_db
 C,0862E,0866A,creature_box_is_marked,same,creature_db
 C,0866A,087A0,creature_box_pick_victim,changed,creature_db
 C,087A0,087FC,creature_mem_move,same,creature_db
@@ -488,7 +488,7 @@ C,11EC8,11F0E,ldfont,changed,ldfont
 C,11F0E,11F70,amiga_C_11F0E,amiga,
 C,11F70,12186,amiga_C_11F70,amiga,
 C,12186,122A8,amiga_C_12186,amiga,
-C,122A8,12316,amiga_C_122A8,amiga,
+C,122A8,12316,setpen,named,
 C,12316,1234E,amiga_C_12316,amiga,
 C,1234E,12360,stubn,changed,scrsave
 C,12360,12484,amiga_C_12360,amiga,
@@ -854,7 +854,6 @@ C,,,conwait,st_only,console
 C,,,conwtim,st_only,console
 C,,,copylines,st_only,gfxasm
 C,,,cpyrect,st_only,screen
-C,,,creature_box_unmark,st_only,creature_db
 C,,,dblbits,st_only,gfxasm
 C,,,dblline,st_only,gfxasm
 C,,,dissolv,st_only,gfxasm

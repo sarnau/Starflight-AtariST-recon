@@ -86,6 +86,25 @@ VOID creature_db_fini()
 	creature_db_set_ready(0);
 }
 
+#ifdef AMIGA
+VOID creature_box_mark(n)
+WORD n;
+{
+	BYTE bit;
+
+	bit = 7 - n % 8;
+	box_bitmap[n >> 3] = (1 << bit) | box_bitmap[n >> 3];
+}
+
+VOID creature_box_unmark(n)
+WORD n;
+{
+	BYTE bit;
+
+	bit = 7 - n % 8;
+	box_bitmap[n >> 3] = (0 << bit) & box_bitmap[n >> 3];	/* the Amiga's bug: clears all eight boxes of the byte */
+}
+#else
 VOID creature_box_mark(n)
 WORD n;
 {
@@ -103,6 +122,7 @@ WORD n;
 	bit = 7 - n % 8;
 	box_bitmap[n >> 3] &= ~(1 << bit);
 }
+#endif
 
 BYTE creature_box_is_marked(n)
 WORD n;
@@ -130,8 +150,10 @@ WORD cur;
 			ibx = i % BOX_COLS;
 			dy = abs(cy - iby);
 			dx = abs(cx - ibx);
+#ifdef ATARI				/* the ST added the wrap */
 			if (dx >= BOX_COLS / 2)	/* the columns wrap */
 				dx = BOX_COLS - dx;
+#endif
 			score = (min(dy, dx) >> 1) + dy + dx;
 			if (score > best && i != box) {
 				res = i;
@@ -139,6 +161,10 @@ WORD cur;
 			}
 		}
 	}
+#ifdef AMIGA
+	if (res == cur)
+		res = -1;
+#endif
 	return res;
 }
 
@@ -173,6 +199,22 @@ BYTE up, sign;
 		box_index[i] += delta;
 }
 
+#ifdef AMIGA
+/* the Amiga's: counts the empty records of every box and does nothing with the count (the ST's purge came later) */
+VOID creature_box_purge(box)
+WORD box;
+{
+	UBYTE *p;
+	WORD c, n;
+
+	for (n = 0; n < NBOXES; n++) {
+		c = 0;
+		for (p = (UBYTE *) creature_box_first(n); creature_box_more(p); p = (UBYTE *) creature_record_next(p))
+			if (*p == OBJ_NONE)
+				c++;
+	}
+}
+#else
 VOID creature_box_purge(box)
 WORD box;
 {
@@ -191,6 +233,7 @@ WORD box;
 		n++;
 	} while (n < 40);
 }
+#endif
 
 VOID creature_record_delete(box, rec)
 WORD box;
@@ -238,10 +281,14 @@ BYTE big;
 	total = box_index[NBOXES];
 	while (total >= BOX_UNITS - 1) {
 		victim = creature_box_pick_victim(box);
+#ifdef AMIGA
+		creature_box_clear(victim);
+#else
 		if (victim == box)
 			creature_box_purge(box);
 		else
 			creature_box_clear(victim);
+#endif
 		total = box_index[NBOXES];
 	}
 	pos = box_index[box];
@@ -260,11 +307,15 @@ BYTE big;
 	total = box_index[NBOXES];
 	while (total >= BOX_UNITS - 1) {
 		victim = creature_box_pick_victim(box);
+#ifdef AMIGA
+		creature_box_clear(victim);
+#else
 		if (victim == box) {
 			Error("deleting crts from curr box");
 			creature_box_purge(box);
 		} else
 			creature_box_clear(victim);
+#endif
 		total = box_index[NBOXES];
 	}
 	pos = box_index[box];

@@ -34,6 +34,9 @@ register WORD *right;
 register WORD y;
 WORD color;
 {
+#ifdef AMIGA
+	setpen(color);		/* the Amiga draws through its RastPort: pen and mode first */
+#endif
 	if (mode == FS_ALIGNED) {
 		while (i <= end) {
 			if (y >= cliptop) {
@@ -95,5 +98,8 @@ WORD color;
 			}
 		}
 	}
+#ifdef AMIGA
+	stubn();		/* the Amiga's: the RastPort's pen back */
+#endif
 	return (y);
 }

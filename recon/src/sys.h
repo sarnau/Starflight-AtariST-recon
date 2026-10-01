@@ -92,6 +92,9 @@ extern WORD strlen();
 extern BYTE *strchr();
 #ifdef AMIGA
 extern VOID movmem();		/* Aztec's c.lib (Amiga): movmem(src, dst, n) */
+extern LONG AvailMem();		/* exec.library (Aztec's stub) */
+#define MEMF_LARGEST	0x20000L
+extern VOID ovfclose(), ovfopen();	/* the Amiga's (assembly, before Aztec's segload): the program file's handle at C:0008 */
 #endif
 /* strspan.c */
 #ifdef AMIGA

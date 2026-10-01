@@ -66,7 +66,11 @@ LONG unused;
 		if (kbd_stat()) {
 			key = keyget();
 			key = tolower(key);
+#ifdef AMIGA
+			if (key == K_ESC || key == '`' || key == 'n') {	/* the Amiga takes ` as Escape */
+#else
 			if (key == K_ESC || key == 'n') {
+#endif
 				yesno = 0;
 				done = -1;
 			} else if (key == 'y') {

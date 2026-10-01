@@ -181,3 +181,14 @@ the four boxes.
 artifact in the four boxes.
 
 ![A landing site on Arth](images/closeup-arth.png)
+
+## The game in motion
+
+Everything above was made by calling the game's functions directly. For the game as a player sees it,
+[video/crystal-planet-run.mp4](video/crystal-planet-run.mp4) records the [Crystal Planet Run](crystal-planet-run.html) played in
+the Hatari emulator, in real time and uncut, from a new game at the Starport to the 500,000 MU bonus at Operations
+(25 minutes, with captions). The stills below are from it: the Veloxi probe hailing at the Black Egg planet, a gale on its
+surface, the ring of ruins and Endurium around the Crystal Orb on Sphexi, and the Interstel medal after the Crystal Planet
+is gone.
+
+[![Four frames from the video of the Crystal Planet run](images/crystal-planet-run-video.png)](video/crystal-planet-run.mp4)

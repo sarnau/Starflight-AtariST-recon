@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Captain's Primer</title>
+<meta name="description" content="What a new Starflight (Atari ST) captain needs to know: crew, ship, flying, planets, the races, money and the mistakes that end a game.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+  /* Layout: a mission card; the to-scale star map beside the route summary, then orders in reading order */
+  :root {
+    --bg: #eef1f5;
+    --panel: #ffffff;
+    --ink: #172033;
+    --muted: #5a6478;
+    --line: #d5dbe5;
+    --accent: #b8620f;          /* Interstel amber */
+    --leg1: #2f6fd6;
+    --leg2: #7a4fd0;
+    --leg3: #c2410c;
+    --leg4: #1f8a5b;
+    --space: #0f1830;           /* the map is always night sky */
+    --space-grid: #22304f;
+    --star: #b9c4dc;
+    --neb: rgba(96, 196, 150, 0.16);
+    --ok: #1f7a4a;
+    --warn: #a15c07;
+    --display: "Chakra Petch", "Arial Narrow", system-ui, sans-serif;
+    --body: "Atkinson Hyperlegible", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0b1122; --panel: #131b31; --ink: #e6ebf5; --muted: #9aa6bf; --line: #26314d;
+      --accent: #f0a449; --leg1: #6aa1ff; --leg2: #b394ff; --leg3: #ff8a4c; --leg4: #4fd08f;
+      --space: #070c1b; --space-grid: #1a2440; --star: #c9d3ea; --neb: rgba(96, 196, 150, 0.18);
+      --ok: #5fcf8f; --warn: #f0b451; color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0b1122; --panel: #131b31; --ink: #e6ebf5; --muted: #9aa6bf; --line: #26314d;
+    --accent: #f0a449; --leg1: #6aa1ff; --leg2: #b394ff; --leg3: #ff8a4c; --leg4: #4fd08f;
+    --space: #070c1b; --space-grid: #1a2440; --star: #c9d3ea; --neb: rgba(96, 196, 150, 0.18);
+    --ok: #5fcf8f; --warn: #f0b451; color-scheme: dark;
+  }
+  body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--body); }
+  main { max-width: 1080px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; display: grid; gap: 28px; }
+  h1, h2, h3 { font-family: var(--display); line-height: 1.15; text-wrap: balance; margin: 0; }
+  h1 { font-size: clamp(2rem, 5vw, 3rem); font-weight: 700; letter-spacing: 0.01em; }
+  h2 { font-size: 1.35rem; font-weight: 600; }
+  h3 { font-size: 1.08rem; font-weight: 600; }
+  p { margin: 0; max-width: 68ch; }
+  .eyebrow { font: 600 0.78rem/1 var(--display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+  .mono, code { font-family: var(--mono); font-size: 0.9em; }
+  code { background: color-mix(in srgb, var(--line) 55%, transparent); padding: 0.05em 0.35em; border-radius: 4px; }
+  a { color: var(--accent); }
+  a:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  header { display: grid; gap: 10px; }
+  .lede { color: var(--muted); font-size: 1.05rem; }
+  .figures { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 6px; }
+  .fig { display: grid; gap: 2px; }
+  .fig b { font: 600 1.5rem/1.1 var(--display); font-variant-numeric: tabular-nums; }
+  .fig span { font-size: 0.82rem; color: var(--muted); }
+
+  .top { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+  @media (min-width: 821px) { .top .mapwrap { position: sticky; top: 16px; } }
+  @media (max-width: 820px) { .top { grid-template-columns: 1fr; } }
+  .mapwrap { background: var(--space); border-radius: 10px; padding: 8px; }
+  .map { display: block; width: 100%; height: auto; max-width: 100%; }
+  .m-bg { fill: var(--space); }
+  .m-grid { stroke: var(--space-grid); stroke-width: 1; }
+  .m-tick { fill: #7d8aa8; font: 9px var(--mono); }
+  .m-neb { fill: var(--neb); }
+  .m-star { fill: var(--star); opacity: 0.55; }
+  .m-leg { fill: none; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .m-l1 { stroke: var(--leg1); } .m-l2 { stroke: var(--leg2); } .m-l3 { stroke: var(--leg3); }
+  .m-l4 { stroke: var(--leg4); stroke-dasharray: 9 5; }
+  .m-jump { stroke: #e9eef8; stroke-width: 1.4; stroke-dasharray: 3 4; opacity: 0.8; }
+  .m-gate { fill: var(--space); stroke: #e9eef8; stroke-width: 1.5; }
+  .m-poi { stroke: var(--space); stroke-width: 2; }
+  .m-start { fill: #e9eef8; } .m-stop { fill: #f3c14b; } .m-goal { fill: #ff6b3d; }
+  .m-label { fill: #eef2fb; font: 600 11px var(--display); paint-order: stroke; stroke: var(--space); stroke-width: 3px; }
+  .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 0.82rem; color: var(--muted); margin-top: 8px; }
+  .legend i { display: inline-block; width: 18px; height: 3px; border-radius: 2px; vertical-align: middle; margin-right: 6px; }
+  .legend .ret { background: repeating-linear-gradient(90deg, var(--leg4) 0 7px, transparent 7px 11px); }
+  .legend .jump { background: none; border-top: 2px dashed var(--muted); height: 0; }
+
+  .needs { display: grid; gap: 12px; }
+  .need { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; padding: 12px 14px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  .need .tag { grid-row: span 2; align-self: start; font: 600 0.72rem/1 var(--display); letter-spacing: 0.1em; text-transform: uppercase; padding: 5px 7px; border-radius: 4px; }
+  .tag.req { background: color-mix(in srgb, var(--ok) 16%, transparent); color: var(--ok); }
+  .tag.skip { background: color-mix(in srgb, var(--muted) 16%, transparent); color: var(--muted); }
+  .need h3 { font-size: 1rem; }
+  .need p { font-size: 0.92rem; color: var(--muted); }
+
+  section { display: grid; gap: 14px; }
+  .checklist { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .checklist li { display: grid; grid-template-columns: auto 1fr; gap: 10px; align-items: start; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; }
+  .checklist input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); }
+  .checklist label { cursor: pointer; }
+  .checklist li.done label { color: var(--muted); text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--muted) 60%, transparent); }
+  .checklist .opt { font-size: 0.85rem; color: var(--muted); }
+
+  .tablewrap { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 0.93rem; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font: 600 0.75rem/1.2 var(--display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  tr:last-child td { border-bottom: 0; }
+  td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; font-family: var(--mono); white-space: nowrap; }
+  .legdot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 8px; vertical-align: 0; }
+  tfoot td { font-weight: 700; }
+
+  .stops { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  @media (max-width: 760px) { .stops { grid-template-columns: 1fr; } }
+  .stop { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; display: grid; gap: 10px; align-content: start; }
+  .stop .where { font: 0.85rem var(--mono); color: var(--muted); }
+  .stop dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 0.9rem; }
+  .stop dt { color: var(--muted); }
+  .stop dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .stop ol { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; font-size: 0.93rem; }
+  .fuelbox { font-size: 0.85rem; background: color-mix(in srgb, var(--ok) 10%, transparent); border-radius: 6px; padding: 8px 10px; }
+  .fuelbox table { min-width: 0; font-size: 0.82rem; }
+  .fuelbox td { padding: 2px 6px; border: 0; }
+  .fuelbox .opt { color: var(--muted); font-size: 0.8rem; }
+  .home { border-color: color-mix(in srgb, var(--leg4) 45%, var(--line)); }
+  .fuelrow td.num b { color: var(--ok); }
+  td.num.neg { color: var(--muted); }
+
+  .risks { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+  .risk { border-left: 3px solid var(--warn); padding: 4px 0 4px 12px; }
+  .risk h3 { font-size: 0.98rem; margin-bottom: 4px; }
+  .risk p { font-size: 0.9rem; color: var(--muted); }
+  .goals { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+  .goal { border-left: 3px solid var(--ok); padding: 4px 0 4px 12px; }
+  .goal h3 { font-size: 0.98rem; margin-bottom: 4px; }
+  .goal p { font-size: 0.9rem; color: var(--muted); }
+  td.drawback { color: var(--warn); }
+  td.where { white-space: nowrap; }
+  footer { font-size: 0.85rem; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; display: grid; gap: 6px; }
+  @media (prefers-reduced-motion: no-preference) { .checklist li { transition: background 0.15s; } }
+</style>
+<style>
+  nav.toc { display: flex; flex-wrap: wrap; gap: 6px 14px; font: 600 0.85rem/1.3 var(--display); letter-spacing: 0.04em; }
+  nav.toc a { text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); }
+  .lead { color: var(--muted); max-width: 72ch; }
+  .tag-good { color: var(--ok); font-weight: 700; }
+  .tag-bad { color: var(--warn); font-weight: 700; }
+  td.why { color: var(--muted); font-size: 0.9rem; }
+  table.crew { min-width: 780px; }
+  table.crew td:last-child { min-width: 15rem; }
+  .goal h3, .risk h3 { font-size: 0.98rem; }
+</style>
+</head>
+<body>
+
+<main>
+  <header>
+    <span class="eyebrow">Interstel field guide · Starflight, Atari ST</span>
+    <h1>Captain's Primer</h1>
+    <p class="lede">What a new captain needs to know before leaving Arth: whom to hire, what the ship can take, how to fly, land and talk, where the money is, and the handful of mistakes that end a game. Every rule here comes from the game's own code, as reconstructed byte for byte.</p>
+    <nav class="toc" aria-label="Sections">
+      <a href="#crew">Crew</a><a href="#ship">Ship</a><a href="#flying">Flying</a><a href="#surface">On a planet</a><a href="#races">The races</a><a href="#money">Money</a><a href="#mistakes">Mistakes that end a game</a><a href="#winning">Winning</a>
+    </nav>
+  </header>
+
+  <section aria-labelledby="crew">
+    <h2 id="crew">Crew</h2>
+    <p class="lead">You start with 12,000 MU, a Class 1 engine and 20 m³ of Endurium. Six posts must be filled before launch, and one person may hold all of them. A skill can be trained up to a cap set by its starting value: 0 caps at 100, 10 at 150, 30 at 200, 50 at 250. A session costs 300 MU and adds the race's learn rate.</p>
+    <div class="tablewrap">
+      <table class="crew">
+        <thead><tr><th>Race</th><th class="num">Sci</th><th class="num">Nav</th><th class="num">Eng</th><th class="num">Com</th><th class="num">Med</th><th class="num">Durability</th><th class="num">Learns</th><th>Best at</th></tr></thead>
+        <tbody>
+          <tr><td>Human</td><td class="num">50</td><td class="num">30</td><td class="num">30</td><td class="num">30</td><td class="num">30</td><td class="num">6</td><td class="num">9</td><td>Science, Captain; the Mechans talk only with a Human aboard</td></tr>
+          <tr><td>Velox</td><td class="num">30</td><td class="num">50</td><td class="num">50</td><td class="num">0</td><td class="num">0</td><td class="num">8</td><td class="num">6</td><td>Navigation, Engineering</td></tr>
+          <tr><td>Thrynn</td><td class="num">30</td><td class="num">30</td><td class="num">30</td><td class="num">50</td><td class="num">0</td><td class="num">6</td><td class="num">7</td><td>Communications</td></tr>
+          <tr><td>Elowan</td><td class="num">10</td><td class="num">30</td><td class="num">10</td><td class="num">50</td><td class="num">50</td><td class="num">2</td><td class="num">10</td><td>Medicine, Communications; fragile on planets</td></tr>
+          <tr><td>Android</td><td class="num">50</td><td class="num">150</td><td class="num">100</td><td class="num">0</td><td class="num">20</td><td class="num">10</td><td class="num">–</td><td>A whole crew in one, untrained; never learns</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="goals">
+      <div class="goal"><h3>What each post does</h3><p>Navigation keeps the galaxy coordinates after a gate jump (lost with a chance of 1 − skill ÷ 200), shows gates from 151 and keeps the vehicle's bearings in storms from 200. Communications sets how much alien speech you can read. Science reads sensors and analyses. Engineering repairs in flight. Medicine heals, once a game hour on the surface in calm weather. The Captain stands in when an officer dies.</p></div>
+      <div class="goal"><h3>Two crews that work</h3><p><b>Cheap and alone:</b> one Android in all six posts. Its Navigation 150 and Engineering 100 need no training; it can't read alien speech. <b>A full crew:</b> a Human captain and science officer, a Velox navigator and engineer, and a Thrynn or an Elowan on communications, each trained toward 250. Training someone from 50 to 250 costs 6,000–10,200 MU, so do it as money comes in.</p></div>
+      <div class="goal"><h3>Who must not serve together</h3><p>The Thrynn break off every conversation while an Elowan is in the crew, and the Elowan do the same with a Thrynn aboard. Pick one of the two if you want to deal with both races' best offers. An all-Android or Velox crew loses the Mechans, who want a Human aboard.</p></div>
+      <div class="goal"><h3>A crash to avoid</h3><p>An engineer with Engineering below 25 crashes the game the moment a repair starts (a division by zero in the original code). An Elowan starts at 10: give an Elowan engineer two training sessions before the first repair, or give the post to someone else.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="ship">
+    <h2 id="ship">The ship</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Part (MU)</th><th class="num">Class 1</th><th class="num">2</th><th class="num">3</th><th class="num">4</th><th class="num">5</th><th>What it gives</th></tr></thead>
+        <tbody>
+          <tr><td>Engine</td><td class="num">1,000</td><td class="num">8,000</td><td class="num">20,000</td><td class="num">40,000</td><td class="num">100,000</td><td class="why">a hyperspace step burns 7 − class hundredths of a m³; acceleration 500 × class ÷ tons</td></tr>
+          <tr><td>Shields</td><td class="num">4,000</td><td class="num">12,000</td><td class="num">32,000</td><td class="num">70,000</td><td class="num">125,000</td><td class="why">class² × 500 energy; burn 0.01 m³ an hour while up; useless in a nebula</td></tr>
+          <tr><td>Armor</td><td class="num">1,500</td><td class="num">3,100</td><td class="num">6,200</td><td class="num">12,500</td><td class="num">25,000</td><td class="why">class × 300 points; heavy (9 tons at class 1, 225 at class 5)</td></tr>
+          <tr><td>Missiles</td><td class="num">12,000</td><td class="num">28,000</td><td class="num">60,000</td><td class="num">120,000</td><td class="num">200,000</td><td class="why">0.05 m³ a shot</td></tr>
+          <tr><td>Laser</td><td class="num">8,000</td><td class="num">20,000</td><td class="num">54,000</td><td class="num">90,000</td><td class="num">150,000</td><td class="why">0.01 m³ a shot; full strength close, half at 60 units</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="lead">Cargo pods cost 500 MU each, up to 16, and add 50 m³ of hold each. Parts sell for about 95 % of their price, pods for the full 500. Repairs at the Starport cost the part's price × the damage × 1.05, 250 MU per hull percent and 100 per sensor or communications percent. Every 10 tons of pods, and armor, slows the ship: fleeing an encounter means flying out of view at the acceleration.</p>
+  </section>
+
+  <section aria-labelledby="flying">
+    <h2 id="flying">Flying</h2>
+    <div class="risks">
+      <div class="risk"><h3>The clock</h3><p>Away from the Starport a game hour passes every 9.6 s of play, a day every 3.8 minutes. Conversations and the Starport stop it. A year has 300 days.</p></div>
+      <div class="risk"><h3>The flares</h3><p>Each star west of x = 200 flares on day 800 − 4 × x; stars east of it never do. Being in a star's system on its day ends the game. Arth flares on day 300: after that the Starport cannot be reached unless you have already won.</p></div>
+      <div class="risk"><h3>Flux gates</h3><p>32 gates, each usable both ways. You jump when you come within 11 sub-cells of an entrance. Your first step back towards the exit throws you straight back through. A gate shows on the Galactic Map only after you have used it.</p></div>
+      <div class="risk"><h3>Lost coordinates</h3><p>After a jump the coordinates may be hidden. Each step brings them back with a chance of Navigation ÷ 10 %. While they are hidden the Galactic Map won't open. Friendly aliens reveal them.</p></div>
+      <div class="risk"><h3>Fleets</h3><p>Alien fleets only notice you within 8 units on both axes; every second game hour they close half the gap. The area around Arth and most of the east beyond x = 200 is quiet at the start. Raised shields make an alien 5 points less friendly, armed weapons 10.</p></div>
+      <div class="risk"><h3>Running dry</h3><p>Out of Endurium in space you are stranded, not dead: Communications → Distress tows you home for the distance to Arth ÷ 5 × the Endurium price, at least 15,000 MU, charged even into the red. It fails while any alien ship is in contact.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="surface">
+    <h2 id="surface">On a planet</h2>
+    <div class="risks">
+      <div class="risk"><h3>Landing</h3><p>Landing needs 0.25 m³ of Endurium per G in the hold (relaunching twice that), or the ship crashes. A planet of 8 G or more crushes it. Landing itself burns nothing.</p></div>
+      <div class="risk"><h3>The vehicle's tank</h3><p>It refills at every landing and lasts at least 168 cells even over the highest ground (about 1,300 over flat land); storms halve that. Run it dry away from the ship and it is lost: the crew walk back, story artifacts drop where it stood, the rest of its cargo is gone, and Operations fines you 10,000 MU for a new one.</p></div>
+      <div class="risk"><h3>Creatures</h3><p>A creature hits with a chance of the average of its aggression and intelligence, in percent. The Flat Device in the vehicle (30,000 MU at the depot) cuts that about tenfold. You can take a creature only once it is stunned or if its aggression is below 46.</p></div>
+      <div class="risk"><h3>Weather</h3><p>Storms strike a crew member, inside the vehicle or not, harder on rough ground and less with higher durability, and halve the vehicle's efficiency. Below Navigation 200 the position readout shows random numbers in a storm.</p></div>
+      <div class="risk"><h3>Picking things up</h3><p>Cargo lists everything in the 3 × 3 cells around the vehicle; auto pickup (<kbd>a</kbd>) takes the mineral of each cell you drive onto. The vehicle holds 50 m³. Ruins of the ancients have Endurium beside them, once per game.</p></div>
+      <div class="risk"><h3>Before leaving</h3><p>Captain → Log Planet recommends a planet for colonization; see Money. Never log a planet with hazards without checking: after your first Operations report each hazard costs 10,000 MU.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="races">
+    <h2 id="races">The races</h2>
+    <p class="lead">Attitude runs from 0 (friendly) to 100 (hostile), and each race remembers half of every conversation's change. Answering a demand with no, firing, or a script's refusal adds up to 100 at once.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Race</th><th>Where</th><th>What to know</th></tr></thead>
+        <tbody>
+          <tr><td>Elowan</td><td class="mono">around 150 × 60, south-east of Arth</td><td>Friendly Elowan give 15 m³ of Endurium to a ship with less than 20 m³ aboard, every time. They break off with a Thrynn in your crew. Never destroy Elan (148 × 63): they would never talk to you again.</td></tr>
+          <tr><td>Thrynn</td><td class="mono">around 129 × 33, south</td><td>The best traders: they buy any artifact for its value ÷ 33 tenths of a m³ of Endurium (at least 1 m³) and plutonium for 84 % of its volume. Their "invulnerability device" (the Black Box, 30 m³) does nothing. They break off with an Elowan aboard.</td></tr>
+          <tr><td>Veloxi</td><td class="mono">around 150 × 148, north-east</td><td>Unless they are at their friendliest they demand the Crystal Orb and the Ellipsoid; when neutral or hostile they also want a tribute of 3 m³ (9 when hostile) from a ship with 40 m³ or more. Refusing makes them hostile. Their probes guard planets with a riddle: six numbers, answer yes exactly when a number is divisible by 6.</td></tr>
+          <tr><td>Spemin</td><td class="mono">around 82 × 148, north-west</td><td>No shields. Their speech stays garbled unless your communications officer is well trained or you carry the Whining Orb (6,000 MU at the depot).</td></tr>
+          <tr><td>Mechans</td><td class="mono">Heaven, 145 × 107</td><td>They talk only with a Human aboard. Once their mood is friendly they are pacified and let the ship go.</td></tr>
+          <tr><td>Gazurtoi</td><td class="mono">around 68 × 66 and 86 × 55, south-west</td><td>A Gazurtoi that attacks stays at full hostility.</td></tr>
+          <tr><td>Uhlek</td><td class="mono">the western edge and corners</td><td>The most common fleets and no talk; some fire homing Plasma Bolts. Destroying their Brain World (55 × 32, orbit 4) with a Black Egg ends all roaming Uhlek.</td></tr>
+          <tr><td>Interstel Police</td><td class="mono">anywhere</td><td>They appear only after a wrong security code at launch, and then hunt you from any distance. Give the right code when they ask; a wrong one disables the engines, and surrendering ends the game.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="money">
+    <h2 id="money">Money</h2>
+    <div class="goals">
+      <div class="goal"><h3>Colony recommendations</h3><p>The best money early on. Up to 10 planets a trip, each once: a planet without hazards pays its score × 5,000 MU at once. 56 planets pass the test, paying 30,000–55,000 MU; the <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/planet-survey.md">planet survey</a> lists them all.</p></div>
+      <div class="goal"><h3>Endurium</h3><p>The only mineral that sells at its buying price: 1,000 MU per m³, 1,500 from day 49, 2,000 from day 134. Buy a full hold before a rise and sell after it. Winning the game freezes the price on that day.</p></div>
+      <div class="goal"><h3>Artifacts</h3><p>Sell them to the Thrynn, not at the Starport. The depot wants a 500 MU analysis first and then pays a quarter of the value; the Thrynn pay about 12 times as much in Endurium. Ordinary finds have no other use.</p></div>
+      <div class="goal"><h3>Minerals and creatures</h3><p>Other minerals sell for half their price (Rodnium, Plutonium, Platinum and Gold are the best). A specimen pays more the farther from Arth it was taken; bio data from Scan/Read pays an eighth of that but takes no hold space.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="mistakes">
+    <h2 id="mistakes">Mistakes that end a game</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>The game says</th><th>Because</th></tr></thead>
+        <tbody>
+          <tr><td>SHIP INCINERATED IN FLARE</td><td>you were in a star's system on its flare day</td></tr>
+          <tr><td>OUT OF FUEL</td><td>you landed with less than 0.25 m³ of Endurium per G</td></tr>
+          <tr><td>SHIP CRUSHED BY HIGH GRAVITY</td><td>you landed on a planet of 8 G or more</td></tr>
+          <tr><td>HULL MELTED</td><td>you stayed in orbit around the Crystal Planet without the Crystal Orb</td></tr>
+          <tr><td>CREW DIED ON PLANETSIDE / IN COMBAT</td><td>the last crew member fell; fragile Elowan go first</td></tr>
+          <tr><td>SHIP DESTROYED IN COMBAT</td><td>the hull gave out; flee early, the Crystal Pearl jumps you out above 40 % damage</td></tr>
+          <tr><td>CREW ARRESTED</td><td>you gave the police a wrong code and agreed to come along</td></tr>
+          <tr><td>(the game crashes)</td><td>an engineer below Engineering 25 started a repair</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section aria-labelledby="winning">
+    <h2 id="winning">Winning</h2>
+    <p class="lead">The flares come from the Crystal Planet (192 × 152, orbit 5). Carry the Crystal Orb from Sphexi so the hull survives its orbit, take a Black Egg to its control nexus at 47N × 45E, answer yes to "Arm the Black Egg?" and launch. The medal promises 500,000 MU, paid at Operations on your next visit. The <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/crystal-planet-run.html">Crystal Planet Run</a> gives the fastest route, with every step and every cubic metre of Endurium on the way.</p>
+  </section>
+
+  <footer>
+    <p>Worked out from the byte-identical C reconstruction of Starflight for the Atari ST. Details and sources: <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/starport.md">starport.md</a> (crew, ship, prices) · <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/space-flight.md">space-flight.md</a> (flying, combat, conversations) · <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/planets-and-surface.md">planets-and-surface.md</a> (planets, creatures) · <a href="https://github.com/sarnau/AtariST-Starflight/blob/main/docs/encounters-and-trade.md">encounters-and-trade.md</a> (fleets, prices).</p>
+  </footer>
+</main>
+
+</body>
+</html>

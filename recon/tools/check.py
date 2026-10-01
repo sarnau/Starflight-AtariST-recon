@@ -3,7 +3,7 @@
 
   check.sh            everything: the EOA and the USA release side by side (about 4 minutes)
   check.sh eoa        the EOA release only (STARFLIG.HT)
-  check.sh usa        the USA release only (star_flight_electronic_arts_usa.zip)
+  check.sh usa        the USA release only (games/star_flight_electronic_arts_usa.zip)
 
 Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any step failed):
 

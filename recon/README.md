@@ -16,7 +16,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table emptied (from 1,381 entries) and is gone: every function, variable and uninitialised variable is spelled canonically in the source itself (each batch of renames verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `HISTORY.md` |
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
-| **Both releases** | the same source also builds the earlier **USA release** (`star_flight_electronic_arts_usa.zip`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
+| **Both releases** | the same source also builds the earlier **USA release** (`games/star_flight_electronic_arts_usa.zip`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
 
 ## Setup
 
@@ -33,7 +33,7 @@ temporary directory per run, so parallel runs never collide). `tools/vamos_run.p
 
 Starflight for the ST exists in two builds (`analysis/50-disk-and-protection.md`, "What the code changes between the builds do"):
 the EOA release in `STARFLIG.HT` (`STARFLT.AGO` of 1990-02-21, overlays in `O00..O02.OVL`) and the earlier USA release in
-`star_flight_electronic_arts_usa.zip` (1990-01-23, the overlays inline in `STARFLT.AGO`, no `.OVL` files). The game is the same;
+`games/star_flight_electronic_arts_usa.zip` (1990-01-23, the overlays inline in `STARFLT.AGO`, no `.OVL` files). The game is the same;
 they differ in loading only, and one switch in `include/sf.h` selects the release:
 
 ```

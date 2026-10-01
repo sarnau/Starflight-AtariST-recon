@@ -15,7 +15,7 @@ Tools written for this note (both read-only on the images):
 
 ## 1. The two images
 
-| | `star_flight_electronic_arts_usa.zip` | `starflight_eoa.zip` |
+| | `games/star_flight_electronic_arts_usa.zip` | `games/starflight_eoa.zip` |
 |---|---|---|
 | file | `Star Flight - Electronic Arts (USA).stx`, 1,538,056 B, sha1 `1e0442c5...` | `Starflight.STX`, 1,983,074 B, sha1 `4da0500e...` |
 | zip date | 2023-05-21 | 2006-11-02 |

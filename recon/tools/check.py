@@ -7,6 +7,8 @@
 
 Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any step failed):
 
+  first dupdecl           dupdecl.py over every header: no declaration repeats or contradicts a shared header, but the known
+                          ones (KNOWN_DECLS)
   EOA   asmcheck          every C module's compiler output equal to that of the committed source (HEAD): a change that
                           must not change code leaves it identical (tools/asmcheck.py; CODE, PUBLIC, DIAGNOSTICS must be 0)
         relink            relink.sh from a clean build/: STARFLT.AGO and O00..O02.OVL identical
@@ -24,6 +26,9 @@ import os, re, shutil, subprocess, sys, time
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECON = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
+
+
+KNOWN_DECLS = {('main.c', 'dlgrun')}      # LONG on purpose: DLGRUN_LONG hides dlgitem.h's WORD declaration (dupdecl ignores #ifndef)
 
 
 def run(cmd, env=None):
@@ -48,9 +53,10 @@ def release_steps(usa):
     flag = ['--usa'] if usa else []
     ok = True
     if not usa:
-        import verify
-        srcs = sorted({r['src'] for r in verify.load_modules().values() if r['src'].endswith('.c')})
+        import relink
+        srcs = sorted(relink.c_sources())                              # every C source, globals.c included
         t0 = time.time()
+        shutil.rmtree(os.path.join(RECON, 'build', 'asmbase'), ignore_errors=True)
         rc, out = run([sys.executable, 'tools/asmcheck.py', 'baseline-head'] + srcs, env)
         rc, out = run([sys.executable, 'tools/asmcheck.py', 'check'], env)
         last = out.strip().splitlines()[-1] if out.strip() else ''
@@ -82,6 +88,13 @@ def main():
     if what not in ('both', 'eoa', 'usa'):
         raise SystemExit(__doc__)
     ok = True
+    t0 = time.time()
+    hdrs = sorted(f for d in ('src', 'include') for f in os.listdir(os.path.join(RECON, d)) if f.endswith('.h'))
+    rc, out = run([sys.executable, 'tools/dupdecl.py'] + hdrs)
+    found = [l.split()[:3] for l in out.splitlines() if l.startswith(('SAME', 'DIFFERENT'))]
+    new = [f for f in found if (f[1], f[2]) not in KNOWN_DECLS]
+    ok &= report('', 'dupdecl', rc == 0 and not new, '%d findings, %d known, %d new' % (len(found), len(found) - len(new), len(new)),
+                 '\n'.join(' '.join(f) for f in new) or out, t0)
     if what in ('both', 'eoa'):
         ok &= release_steps(False)
     if what in ('both', 'usa'):

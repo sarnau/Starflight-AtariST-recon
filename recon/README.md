@@ -55,7 +55,15 @@ recon/relink.sh usa                       # -DSF_USA=1 into recon/build_usa, lin
 python3 recon/tools/verify.py --usa --all # every module against the USA bytes (ranges taken over through the alignment)
 python3 recon/tools/asmverify.py --usa --all
 python3 recon/loader/build.py --usa       # LOADAGO.PRG (1,515 bytes)
+python3 recon/tools/disk_image.py --usa   # a bootable .ST: the release's disk with the rebuilt files (recon/build_usa/out/starflight.st)
 ```
+
+`tools/disk_image.py` (without `--usa` the EOA disk, all five program files) flattens the release's Pasti image to a plain `.ST`
+-- the disks have no copy protection -- and writes the rebuilt files over the shipped ones. The rebuilt USA disk was played in
+Hatari (TOS 1.04, 1 MB): it boots from drive A, the Starport, a launch with the code wheel, a landing on a planet of the home
+system with the terrain vehicle, and a save from orbit all work, so all three overlays load from the open `STARFLT.AGO`. With the
+one disk in drive A no disk prompt appears: `fileproc` tries the bare name on the current drive first, so the saved game (logical
+disk B) goes to drive A as well.
 
 `relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
 1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
@@ -68,7 +76,8 @@ One command checks both releases (about 7 minutes) and prints one line per step:
 recon/check.sh            # both releases; `check.sh eoa` or `check.sh usa` for one
 ```
 
-For the EOA release: `asmcheck` of every C module against the committed source (HEAD), a relink from a clean `build/`,
+First `dupdecl.py` over every header (no declaration may repeat or contradict a shared header but the known `dlgrun`). For the
+EOA release: `asmcheck` of every C module against the committed source (HEAD), a relink from a clean `build/`,
 `verify.py --all`, `asmverify.py --all` and `loader/build.py`; for the USA release the same from a clean `build_usa/` with
 `--usa` (no `asmcheck`: it compares compiler output, which the release switch does not change for a source edit that keeps the
 code); last `ghidra_sync.py --dry-run`, which writes `build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
@@ -216,7 +225,7 @@ recon/src/               reconstructed source, one .c per source file of the ori
 recon/include/           sf.h (the basic types)
 recon/loader/            AUTO/LOADAGO.PRG in C (Alcyon C, not Aztec); build.py rebuilds and compares it byte for byte
 recon/tools/             az, vamos_run.py, setup_aztec.py; the build relink.py, pack.py, relink_diff.py, stubcmp.py; the checks
-                         check.py, verify.py, asmverify.py, asmcheck.py, dupdecl.py; orig.py, omega_map.py, ghidra_sync.py,
+                         check.py, verify.py, asmverify.py, asmcheck.py, dupdecl.py; disk_image.py; orig.py, omega_map.py, ghidra_sync.py,
                          sfemu.py and the tools built on it (planet_render, planet_survey, sim_encounters_trade,
                          asset_gallery, song_render)
 recon/aztec36/  .venv/  work/     generated, not committed

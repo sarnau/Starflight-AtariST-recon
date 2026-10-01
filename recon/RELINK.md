@@ -181,11 +181,12 @@ the name checks; each one was confirmed against the code.
 
 The build: `relink.py` (compile, assemble, link; `which` names the release), `relink_diff.py [--details MODULE]` (per-module
 comparison of the linked code with the original), `stubcmp.py` (the jump table and overlay entries), `pack.py` (the packed files
-against the originals). The checks: `check.py` (`recon/check.sh`: every check, both releases), `verify.py` and `asmverify.py`
-(one module against the original), `asmcheck.py` (a module's assembly and diagnostics against a baseline: for changes that must
-not change code), `dupdecl.py` (declarations that repeat or contradict a shared header). Reading the original: `orig.py`,
-`omega_map.py`. The tools of the reconstruction's earlier steps (symbol reconciliation, data placement, the renaming sweeps) are
-retired: [HISTORY.md](HISTORY.md), "Retired scaffolding".
+against the originals), `disk_image.py` (the release's disk with the rebuilt files, bootable in an emulator). The checks:
+`check.py` (`recon/check.sh`: every check, both releases), `verify.py` and `asmverify.py` (one module against the original),
+`asmcheck.py` (a module's assembly and diagnostics against a baseline: for changes that must not change code), `dupdecl.py`
+(declarations that repeat or contradict a shared header). Reading the original: `orig.py`, `omega_map.py`. The tools of the
+reconstruction's earlier steps (symbol reconciliation, data placement, the renaming sweeps) are retired: [HISTORY.md](HISTORY.md),
+"Retired scaffolding".
 `ghidra_sync.py` brings the Ghidra program STARFLT.AGO up to date with the reconstruction. It runs the scripts in
 `tools/ghidra/` through the GhidraMCP plugin, and its inputs come from the relink's `build/out/STARFLT.sym` and the C
 sources. Each run replaces what the previous one made, and nothing is saved in Ghidra. What it sets up:

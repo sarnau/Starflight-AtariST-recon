@@ -1914,3 +1914,16 @@ RELINK.md had grown to 2,100 lines, nearly all of it this log: the log is this f
 steps, what the relink revealed about the original build, the data layout, the bugs of the original, the tools; 215 lines). Its
 outdated passages went with the retired tools: `file_groups.json`, `data_modules.csv`, the `gaps 0` line `relink.sh` no longer
 prints, the tool list naming deleted scripts, `RELINK_NOGEN`.
+
+**The rebuilt USA release played; dupdecl in check.sh (done).** `tools/disk_image.py` writes the rebuilt program files into a
+copy of the release's disk: the Pasti image flattened to a plain `.ST` (no copy protection to lose; the EOA disk's boot sector
+counts a track 82 that was never imaged, whose sectors belong to no file), the files replaced cluster by cluster, each reported
+identical to the shipped one. The USA disk built from the source was played in Hatari (TOS 1.04, 1 MB): it boots from drive A
+into the title, the Load Game dialog and the Starport (O0); a new crew member, the ship named, a launch with the code wheel
+(O1), the home system, an orbit, a landing and the terrain vehicle (O2); back to orbit and a save from the Options screen,
+which wrote `GAME1.DAT` (slot 2: slot 1 is `GAME.DAT`) on the same disk without a disk prompt, as `fileproc` predicts (the bare
+name on the current drive first; the logical disk only matters once that fails). The USA data hunk lies 4 bytes lower than
+the EOA one for everything behind `ovbuf` (the game state at 0x31462 with this loader and 1 MB). `check.sh` now starts with
+`dupdecl.py` over every header and fails on any finding but `main.c`'s known `LONG dlgrun();`; its `asmcheck` step takes the
+sources from `relink.c_sources()` (204 with `globals.c`, which the verifier's manifest leaves out) and clears the baseline
+directory first, so a stale baseline can no longer slip into the count. Checked: `check.sh` passes.

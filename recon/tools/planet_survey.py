@@ -302,6 +302,10 @@ def land(s, number):
     s.w8(s.g('gs.gal_y'), star[0])
     s.w8(s.g('gs.gal_x'), star[1])
     s.w8(s.g('gs.planet_orbit'), orbit)
+    # the planet the Bridge is at (sys_get_planet_num): minerals_populate_box puts the Crystal Planet's deposits anywhere,
+    # not only on high ground, and every deposit it places takes more rand2 draws, so this moves the whole sequence
+    s.w16(s.g('cur_planet_num'), number)
+    s.w16(s.g('cur_planet_orbit'), orbit)
     s.call('mapbuild', ('w', s.mapseed()))             # entering orbit builds the map; the acres grow from it
     s.w32(s.g('arenaptr'), s.acrearena)
     s.call('acresinit')

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Check the reconstruction: both releases, byte for byte (recon/README.md, "Two releases").
 
-  check.sh            everything: the EOA release, then the USA release (about 7 minutes)
+  check.sh            everything: the EOA and the USA release side by side (about 4 minutes)
   check.sh eoa        the EOA release only (STARFLIG.HT)
   check.sh usa        the USA release only (star_flight_electronic_arts_usa.zip)
 
@@ -20,8 +20,11 @@ Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any ste
         assembly modules  asmverify.py --usa --all
         loader            loader/build.py --usa
   then  ghidra_sync       ghidra_sync.py --dry-run: rewrites build/ghidra (the clean relink removed it; sfemu reads it)
+
+The two releases run in two threads: they share no files (build/ and build_usa/, the loader in build*/loader, verify.py's
+private work directories), and their lines print as their steps finish.
 """
-import os, re, shutil, subprocess, sys, time
+import os, re, shutil, subprocess, sys, threading, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECON = os.path.abspath(os.path.join(HERE, '..'))
@@ -36,7 +39,16 @@ def run(cmd, env=None):
     return r.returncode, r.stdout + r.stderr
 
 
+PRINT = threading.Lock()
+
+
 def report(release, label, ok, summary, out, t0):
+    with PRINT:
+        _report(release, label, ok, summary, out, t0)
+    return ok
+
+
+def _report(release, label, ok, summary, out, t0):
     print('%-4s  %-4s %-17s %s  (%ds)' % ('PASS' if ok else 'FAIL', release, label, summary, time.time() - t0), flush=True)
     if not ok:
         for line in out.strip().splitlines()[-8:]:
@@ -95,10 +107,14 @@ def main():
     new = [f for f in found if (f[1], f[2]) not in KNOWN_DECLS]
     ok &= report('', 'dupdecl', rc == 0 and not new, '%d findings, %d known, %d new' % (len(found), len(found) - len(new), len(new)),
                  '\n'.join(' '.join(f) for f in new) or out, t0)
-    if what in ('both', 'eoa'):
-        ok &= release_steps(False)
-    if what in ('both', 'usa'):
-        ok &= release_steps(True)
+    results = {}
+    threads = [threading.Thread(target=lambda u=u: results.__setitem__(u, release_steps(u)))
+               for u, name in ((False, 'eoa'), (True, 'usa')) if what in ('both', name)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join()
+    ok &= all(results.get(u, False) for u in results) and len(results) == len(threads)
     t0 = time.time()
     rc, out = run([sys.executable, 'tools/ghidra_sync.py', '--dry-run'], {'RELINK_USA': '0'})
     ok &= report('', 'ghidra_sync', rc == 0, out.strip().splitlines()[-1] if out.strip() else '', out, t0)

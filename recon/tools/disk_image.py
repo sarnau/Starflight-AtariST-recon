@@ -118,7 +118,7 @@ def main():
                        capture_output=True, text=True)
     if r.returncode:
         raise SystemExit('loader/build.py failed:\n' + r.stdout + r.stderr)
-    files = {'AUTO/LOADAGO.PRG': os.path.join(RECON, 'build', 'loader', 'loadago.prg'),
+    files = {'AUTO/LOADAGO.PRG': os.path.join(build, 'loader', 'loadago.prg'),
              'STARFLT.AGO': os.path.join(build, 'out', 'game', 'STARFLT.AGO')}
     if not a.usa:
         for n in ('O00.OVL', 'O01.OVL', 'O02.OVL'):

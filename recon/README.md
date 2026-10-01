@@ -59,18 +59,19 @@ python3 recon/tools/disk_image.py --usa   # a bootable .ST: the release's disk w
 ```
 
 `tools/disk_image.py` (without `--usa` the EOA disk, all five program files) flattens the release's Pasti image to a plain `.ST`
--- the disks have no copy protection -- and writes the rebuilt files over the shipped ones. The rebuilt USA disk was played in
-Hatari (TOS 1.04, 1 MB): it boots from drive A, the Starport, a launch with the code wheel, a landing on a planet of the home
-system with the terrain vehicle, and a save from orbit all work, so all three overlays load from the open `STARFLT.AGO`. With the
-one disk in drive A no disk prompt appears: `fileproc` tries the bare name on the current drive first, so the saved game (logical
-disk B) goes to drive A as well.
+-- the disks have no copy protection -- and writes the rebuilt files over the shipped ones. Both rebuilt disks were played in
+Hatari (TOS 1.04, 1 MB), booting from drive A. The USA disk: the Starport, a launch with the code wheel, a landing on a planet of
+the home system with the terrain vehicle, and a save from orbit, so all three overlays load from the open `STARFLT.AGO`; with the
+one disk in drive A no disk prompt appears (`fileproc` tries the bare name on the current drive first, so the saved game, logical
+disk B, goes to drive A as well). The EOA disk: the developer's leftover save in slot 1 (ISS Explora II, in the Arth system), a
+landing with the terrain vehicle, and docking at the Starport, so `O01.OVL`, `O02.OVL` and `O00.OVL` load from the disk.
 
 `relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
 1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
 Both releases build the same way: compile every module, link, compare. `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
 the EOA binary. `tools/build_diff.py` (repository root) compares the two releases function by function.
 
-One command checks both releases (about 7 minutes) and prints one line per step:
+One command checks both releases, side by side (about 4 minutes), and prints one line per step:
 
 ```
 recon/check.sh            # both releases; `check.sh eoa` or `check.sh usa` for one

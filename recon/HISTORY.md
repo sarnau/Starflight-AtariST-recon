@@ -1927,3 +1927,12 @@ the EOA one for everything behind `ovbuf` (the game state at 0x31462 with this l
 `dupdecl.py` over every header and fails on any finding but `main.c`'s known `LONG dlgrun();`; its `asmcheck` step takes the
 sources from `relink.c_sources()` (204 with `globals.c`, which the verifier's manifest leaves out) and clears the baseline
 directory first, so a stale baseline can no longer slip into the count. Checked: `check.sh` passes.
+
+**The rebuilt EOA disk played; check.sh runs both releases side by side (done).** `disk_image.py`'s EOA disk boots in Hatari
+too: slot 1 holds the developer's leftover save (ISS Explora II, captain Peter, in the Arth system), which loads straight into
+space (`O01.OVL`); a landing with the terrain vehicle (`O02.OVL`) and docking at the Starport (`O00.OVL`) followed. Booted from
+the floppy, the data hunk lies at 0x27416, not at 0x2EE52 as under GEMDOS emulation (another program layout in memory).
+`check.sh` now runs the EOA and the USA steps in two threads (`dupdecl.py` before, `ghidra_sync.py` after both): about 3 min
+45 s instead of 7. They share nothing once the loader builds into the release's own directory (`build/loader`,
+`build_usa/loader`; `loader/build.py` used `build/loader` for both, and the EOA relink deletes `build/`). Checked: `check.sh`
+passes.

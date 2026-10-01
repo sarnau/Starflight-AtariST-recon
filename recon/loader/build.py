@@ -23,7 +23,7 @@ import argparse, os, pathlib, re, shutil, struct, subprocess, sys
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 ORIG = ROOT / 'STARFLIG.HT' / 'AUTO' / 'LOADAGO.PRG'
-BUILD = HERE.parent / 'build' / 'loader'
+BUILD = HERE.parent / 'build' / 'loader'                   # build_usa/loader for the USA release (main)
 
 # module -> (environment for alcyon_cc.py).  Link order is this order.
 MODULES = [
@@ -95,6 +95,9 @@ def main():
     ap.add_argument('--usa', action='store_true', help='the USA release (SF_USA 1)')
     a = ap.parse_args()
     usa = a.usa or sf_usa()
+    global BUILD
+    if usa:
+        BUILD = HERE.parent / 'build_usa' / 'loader'
     for k in ('CFLAGS', 'CGFLAGS', 'OPTFLAGS', 'ASFLAGS'):
         if getattr(a, k) is not None:
             MODULES[1][1][k] = getattr(a, k)

@@ -33,7 +33,7 @@ to insert the disk. The game was shipped on two floppies: disk A has the program
 program needs at start-up, and disk B has everything for space flight and planets. The disk images, the two releases and
 the copy protection are covered in [copy-protection.md](copy-protection.md).
 
-This page describes the EOA release in `STARFLIG.HT`. The earlier **USA release** ([`games/star_flight_electronic_arts_usa.zip`](../games/star_flight_electronic_arts_usa.zip)) is
+This page describes the EOA release in `STARFLIG.HT`. The earlier **USA release** ([`games/Star Flight - Electronic Arts (USA).stx`](<../games/Star Flight - Electronic Arts (USA).stx>)) is
 the same game built differently: its `STARFLT.AGO` (311,372 bytes) keeps the three overlays inline and there are no `.OVL`
 files; its code loads the game files from logical disk A and the saved games from B, and its disk prompt names no disk.
 The reconstruction builds both from one source, switched by `SF_USA` in `recon/include/sf.h`

@@ -3,7 +3,7 @@
 
   verify.py MODULE [MODULE ...]        modules are rows of recon/modules.csv   (or: verify.py --all)
   verify.py --list
-  verify.py --usa MODULE ... | --all   the same against the USA build (games/star_flight_electronic_arts_usa.zip): compiled with
+  verify.py --usa MODULE ... | --all   the same against the USA build (games/Star Flight - Electronic Arts (USA).stx): compiled with
                                        -DSF_USA=1 (assembly modules: their `SF_USA equ 0` line set to 1), each module's
                                        range taken over from the EOA manifest through the word alignment of tools/build_diff.py
 
@@ -47,7 +47,7 @@ def usa_segments():
     """{unit: (EOA bytes, USA bytes, matching blocks)} of the USA build, aligned word by word (tools/build_diff.py)"""
     if not _usa:
         import difflib, build_diff
-        seg = build_diff.segments(build_diff.usa_ago(os.path.join(ROOT, 'games', 'star_flight_electronic_arts_usa.zip')))
+        seg = build_diff.segments(build_diff.usa_ago(os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx')))
         for unit in ('C', 'O0', 'O1', 'O2'):
             (ed, er), (ud, ur) = seg[unit]
             E, U = build_diff.words(ed, er), build_diff.words(ud, ur)

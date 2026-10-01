@@ -3,14 +3,14 @@
 
   disk_image.py [--usa] [-o OUT]     default OUT: recon/build[_usa]/out/starflight.st
 
-The release's Pasti image (games/starflight_eoa.zip or games/star_flight_electronic_arts_usa.zip) is flattened to a plain .ST: the disks
+The release's Pasti image (games/Starflight.STX or games/Star Flight - Electronic Arts (USA).stx) is flattened to a plain .ST: the disks
 carry no copy protection (docs/copy-protection.md), so nothing is lost.  Then the files the reconstruction builds replace the
 shipped ones, cluster by cluster: STARFLT.AGO (and O00..O02.OVL for the EOA release) from relink.sh's build/out/game, and
 AUTO/LOADAGO.PRG from loader/build.py, which this script runs.  A rebuilt file must have the size of the one it replaces; each
 is reported as identical to the shipped file or not (after relink.sh and loader/build.py passed, all are).  Run relink.sh
 (`relink.sh usa`) first.
 """
-import argparse, os, struct, subprocess, sys, tempfile, zipfile
+import argparse, os, struct, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 RECON = os.path.abspath(os.path.join(HERE, '..'))
 ROOT = os.path.abspath(os.path.join(RECON, '..'))
@@ -87,15 +87,11 @@ class Fat12:
 
 
 def flatten(zpath):
-    """the release's .stx (inside the zip) as a raw .ST image"""
-    z = zipfile.ZipFile(zpath)
-    with tempfile.NamedTemporaryFile(suffix='.stx') as t:
-        t.write(z.read(next(n for n in z.namelist() if n.lower().endswith('.stx'))))
-        t.flush()
-        stx = STX(t.name)
-        boot = stx.std_sector(0, 0, 1).data
-        spt, sides, total = struct.unpack('<H', boot[24:26])[0], struct.unpack('<H', boot[26:28])[0], struct.unpack('<H', boot[19:21])[0]
-        img, missing = stx.to_st(spt=spt, tracks=total // (spt * sides), sides=sides)
+    """the release's Pasti image (.stx) as a raw .ST image"""
+    stx = STX(zpath)
+    boot = stx.std_sector(0, 0, 1).data
+    spt, sides, total = struct.unpack('<H', boot[24:26])[0], struct.unpack('<H', boot[26:28])[0], struct.unpack('<H', boot[19:21])[0]
+    img, missing = stx.to_st(spt=spt, tracks=total // (spt * sides), sides=sides)
     img = bytearray(img)
     fs = Fat12(img)                                                    # a sector the image lacks (the EOA disk's BPB counts a
     for trk, side, sec in missing:                                     # track 82 that was never imaged) must belong to no file
@@ -112,7 +108,7 @@ def main():
     ap.add_argument('-o', '--out')
     a = ap.parse_args()
     build = os.path.join(RECON, 'build_usa' if a.usa else 'build')
-    zpath = os.path.join(ROOT, 'games', 'star_flight_electronic_arts_usa.zip' if a.usa else 'starflight_eoa.zip')
+    zpath = os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx' if a.usa else 'Starflight.STX')
     out = a.out or os.path.join(build, 'out', 'starflight.st')
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loader', 'build.py'), '--quiet'] + (['--usa'] if a.usa else []),
                        capture_output=True, text=True)

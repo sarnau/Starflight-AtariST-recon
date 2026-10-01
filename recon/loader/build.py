@@ -16,7 +16,7 @@ link68 pads the text and the data segment to a longword each; the data's two zer
 
 --usa builds the USA release's loader (1,515 bytes; recon/include/sf.h SF_USA, also chosen by RELINK_USA=1 or when sf.h itself
 defines SF_USA 1): loadago.c is compiled from a copy that starts with #define SF_USA 1 (cp68 takes no -D here), and the result
-is compared with AUTO/LOADAGO.PRG of games/star_flight_electronic_arts_usa.zip.
+is compared with AUTO/LOADAGO.PRG of games/Star Flight - Electronic Arts (USA).stx.
 """
 import argparse, os, pathlib, re, shutil, struct, subprocess, sys
 
@@ -71,15 +71,10 @@ def sf_usa():
 
 
 def usa_original():
-    """AUTO/LOADAGO.PRG of the USA image (games/star_flight_electronic_arts_usa.zip, a Pasti .stx inside)"""
-    import tempfile, zipfile
+    """AUTO/LOADAGO.PRG of the USA image (games/Star Flight - Electronic Arts (USA).stx, Pasti)"""
     sys.path.insert(0, str(ROOT / 'tools'))
     from stxfs import Disk
-    z = zipfile.ZipFile(ROOT / 'games' / 'star_flight_electronic_arts_usa.zip')
-    tmp = tempfile.NamedTemporaryFile(suffix='.stx', delete=False)
-    tmp.write(z.read(next(n for n in z.namelist() if n.lower().endswith('.stx'))))
-    tmp.close()
-    for p, attr, start, size, dt, ch, data, deleted in Disk(tmp.name).walk():
+    for p, attr, start, size, dt, ch, data, deleted in Disk(str(ROOT / 'games' / 'Star Flight - Electronic Arts (USA).stx')).walk():
         if p.upper() == 'AUTO/LOADAGO.PRG' and data is not None:
             return data
     sys.exit('no AUTO/LOADAGO.PRG in the USA image')

@@ -4,7 +4,7 @@ against the EOA release in STARFLIG.HT (1990-02-21, overlays in O00..O02.OVL).
 
   build_diff.py [USA_IMAGE] [-v]
 
-USA_IMAGE is star_flight_electronic_arts_usa.zip (the default, in games/), the .stx inside it, or an
+USA_IMAGE is the USA Pasti image (the default: games/Star Flight - Electronic Arts (USA).stx), a zip holding it, or an
 extracted STARFLT.AGO.  Function names come from recon/build/ghidra/syms.tsv (made by recon/tools/ghidra_sync.py
 --dry-run); they name the EOA addresses.
 
@@ -105,7 +105,7 @@ DISK = re.compile(r'#\$4[12], -\(a7\)|moveq +#\$4[12]')
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith('-')]
     verbose = '-v' in sys.argv
-    usa = usa_ago(args[0] if args else os.path.join(ROOT, 'games', 'star_flight_electronic_arts_usa.zip'))
+    usa = usa_ago(args[0] if args else os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx'))
     syms = []
     for l in open(SYMS):
         k, a, n = l.rstrip('\n').split('\t')

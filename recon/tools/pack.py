@@ -8,7 +8,7 @@ them with the originals:
 Output: recon/build/out/game/{STARFLT.AGO,O00.OVL,O01.OVL,O02.OVL}, a report, exit status 0 if all four are byte-identical.
 
 The USA release (relink.py USA, include/sf.h SF_USA) keeps the overlays inside STARFLT.AGO: `ln`'s output is the file as it is,
-compared with STARFLT.AGO of games/star_flight_electronic_arts_usa.zip -> recon/build_usa/out/game/STARFLT.AGO.
+compared with STARFLT.AGO of games/Star Flight - Electronic Arts (USA).stx -> recon/build_usa/out/game/STARFLT.AGO.
 """
 import os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -27,7 +27,7 @@ def usa():
         d = struct.pack('>I', 0x3f3) + d[4:]
     os.makedirs(os.path.join(OUT, 'game'), exist_ok=True)
     open(os.path.join(OUT, 'game', 'STARFLT.AGO'), 'wb').write(d)
-    orig = open(build_diff.usa_ago(os.path.join(ROOT, 'games', 'star_flight_electronic_arts_usa.zip')), 'rb').read()
+    orig = open(build_diff.usa_ago(os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx')), 'rb').read()
     if d == orig:
         print('%-12s %7d bytes  IDENTICAL to the USA original' % ('STARFLT.AGO', len(d)))
         return 0

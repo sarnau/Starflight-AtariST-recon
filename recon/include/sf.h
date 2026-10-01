@@ -18,7 +18,7 @@ typedef unsigned long ULONG;
 /*
  * The release this source builds (analysis/50-disk-and-protection.md, "What the code changes between the builds do"):
  *   0  the EOA release, STARFLIG.HT: STARFLT.AGO of 1990-02-21 with the overlays in O00..O02.OVL
- *   1  the USA release, games/star_flight_electronic_arts_usa.zip: STARFLT.AGO of 1990-01-23 with the overlays inline
+ *   1  the USA release, games/Star Flight - Electronic Arts (USA).stx: STARFLT.AGO of 1990-01-23 with the overlays inline
  * `relink.sh usa` builds 1 (it passes -DSF_USA=1); the assembly modules get the same value as an equ.
  */
 #ifndef SF_USA

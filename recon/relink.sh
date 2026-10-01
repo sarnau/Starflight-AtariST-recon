@@ -3,7 +3,7 @@
 # overlays.   See recon/README.md ("The relink").
 #   relink.sh            the release include/sf.h selects (SF_USA; the EOA release by default)
 #   relink.sh usa        the USA release: compiled with -DSF_USA=1 into build_usa, linked, and compared with STARFLT.AGO of
-#                        games/star_flight_electronic_arts_usa.zip
+#                        games/Star Flight - Electronic Arts (USA).stx
 set -e
 cd "$(dirname "$0")"
 T=tools

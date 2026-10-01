@@ -15,7 +15,7 @@ Tools written for this note (both read-only on the images):
 
 ## 1. The two images
 
-| | `games/star_flight_electronic_arts_usa.zip` | `games/starflight_eoa.zip` |
+| | `games/Star Flight - Electronic Arts (USA).stx` | `games/Starflight.STX` |
 |---|---|---|
 | file | `Star Flight - Electronic Arts (USA).stx`, 1,538,056 B, sha1 `1e0442c5...` | `Starflight.STX`, 1,983,074 B, sha1 `4da0500e...` |
 | zip date | 2023-05-21 | 2006-11-02 |
@@ -31,7 +31,7 @@ USA image (9 spt, 80 cylinders + 4 unformatted tracks 80-83); the EOA image is t
 ### Which image is STARFLIG.HT?
 
 `stxfs.py Starflight.STX cmp STARFLIG.HT` reports **every one of the 50 files identical (byte-for-byte)** and no file present on only one
-side (VERIFIED). STARFLIG.HT is therefore the extracted file tree of **`starflight_eoa.zip` / `Starflight.STX`**, including AUTO/LOADAGO.PRG
+side (VERIFIED). STARFLIG.HT is therefore the extracted file tree of **`games/Starflight.STX`**, including AUTO/LOADAGO.PRG
 (1645 bytes on disk; the 1456 quoted in 00-foundation.md is the TEXT segment size). The tree's Finder dates equal the FAT dates
 (STARFLT.AGO/O00.OVL 1990-02-21, LOADAGO 1989-12-07, GAME.DAT 1989-10-04, ...). Nothing on the disk is missing from the folder except
 what is listed below. `.DS_Store` in the folder is a macOS artefact.

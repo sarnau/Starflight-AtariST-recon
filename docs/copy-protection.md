@@ -263,8 +263,8 @@ penalty may include the destruction of the offending being.
 * **The loader is plain.** `AUTO/LOADAGO.PRG` (1645 bytes) prints "Loading...", opens `STARFLT.AGO` and hands control to it. It only
   uses GEMDOS (plus `Supexec` to clear `memvalid` for the "Please re-boot your system." exit). The entry `init.a68`
   ([init.a68](../recon/src/init.a68)) only stores the four loader arguments and calls `main`.
-* **The disk images are clean.** `tools/stx.py map` over both Pasti images (`games/starflight_eoa.zip`, 11 sectors per track, the source of
-  [STARFLIG.HT](../STARFLIG.HT); `games/star_flight_electronic_arts_usa.zip`, 9 sectors per track) shows no fuzzy bytes, no FDC error
+* **The disk images are clean.** `tools/stx.py map` over both Pasti images (`games/Starflight.STX`, 11 sectors per track, the source of
+  [STARFLIG.HT](../STARFLIG.HT); `games/Star Flight - Electronic Arts (USA).stx`, 9 sectors per track) shows no fuzzy bytes, no FDC error
   status, no duplicate or odd sector IDs and no timing records. The only anomalies are the unformatted tracks 80-82 of the USA disk
   and one long track (42/0) with ordinary sectors, checked again for this page. The EOA disk's 11-sector interleaved format is a
   capacity/speed format that no code checks.

@@ -1909,198 +1909,69 @@ naming sweeps now use the current ones (tblit.c, strspan.c, tfill.c, tsave.c, gf
 o2_crew_heal.c, o2_cg_height.c, o2_planet_desc.c, o0_intro.c, o0_walk.c, comm_police.c). Comments only: the relink
 IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
 
-The Crystal Planet Run guide (docs/crystal-planet-run.html) checked against the code and corrected. The step counts
-come from a simulation of the game's movement code: 57 / 291 / 443 / 444 steps, 1,235 in all, 74.0 m³ of Endurium
-with the Class 1 engine (the hold runs 28.0, 24.6, 7.2, 46.5, 19.9, 43.5, 16.9 m³). The Flat Device and the Whining
-Orb are the depot's stock and cannot be sold; the distress fee is the distance to Arth ÷ 5 × the Endurium price (at least
-15,000 MU) and any alien ships jam the call; only 6.5 m³ of the spare deposit fit the 50 m³ hold. New in the guide:
-the Crystal Planet's star flares on day 32 (800 − 4 × 192), the hull melts without the Orb, arming away from the nexus
-destroys the planet, a first step back at a gate exit re-enters the gate, the deposits hold for the landing windows given,
-Veloxi tribute, an untrained navigator losing the coordinates, and one re-entry of the security code. The timing: the
-clock ticks an hour per timer B firing (720 × 1/75 s = 9.6 s, a day in 3.84 minutes) while underway; a hyperspace step
-is bounded by the Bridge's redraw and Vsync (43–53k instructions in the emulator, 8–16 steps a second), so the flight
-out takes one to two minutes and the ship reaches the Crystal Planet around day 5–10, far from day 32.
-planet_survey.py now converts row and column with the game's `latlong` (plncache.c): the south and east halves count
-from 1, and a zero has no letter. That moved 22 positions in the story table of docs/planet-survey.md (the Black Egg
-27N × 5E, the Crystal Orb 45N × 15E) and the Shimmering Ball in docs/gallery.md (11N × 32E). The table's messages are
-now named by what their MSGTEXT entry says instead of by number. A comment in bridge.c gave 60 ticks as 0.3 s; it is
-0.8 s. Comment and documentation only: the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
+The Crystal Planet Run guide (docs/crystal-planet-run.html) checked against the code. Route: a simulation of the game's
+movement code gives 57 / 291 / 443 / 444 steps, 1,235 in all, 74.0 m³ of Endurium with the Class 1 engine. Timing: an
+hour per timer B firing (720 `timrd` ticks at 75 Hz, 9.6 s; a day in 3.84 minutes), a hyperspace step bounded by the
+Bridge's redraw (8–16 a second in the emulator), so the ship reaches the Crystal Planet around day 5–10, long before its
+star flares on day 32. Every artifact's effect was traced in the code (the 36 ordinary ones have none), and the guide
+gained the colony logs on the route (the Egg planet and Sphexi, 80,000 MU), the crew choice (an Android; never an Elowan
+as the only engineer, whose Engineering 10 makes a repair divide by zero), fuel from the Elowan and the Thrynn, the
+lost-vehicle risk and a "Beyond the win" section. planet_survey.py converts positions with the game's `latlong`, names
+each message by its MSGTEXT entry, and shows special objects by their chance instead of the position their records
+merely copy (`planet_load_table_objects` skips them). The reference docs follow: starport.md's game hour is 9.6 s, not
+3.6 s; space-flight.md has the Crystal Pearl's rules, the coordinate odds after a gate jump and the Plasma Bolt's cloak
+jitter; bugs.md the Tesseract's burn set only with the Bridge and what `combat_damage_crew` means for a one-person crew;
+copy-protection.md the Hypercube as the ataraxia easter egg's only hint. A bridge.c comment gave 60 ticks as 0.3 s; it
+is 0.8 s.
 
-The story table of docs/planet-survey.md no longer gives special objects a position. `planet_load_table_objects`
-skips their records; `planet_place_ruins` puts them beside chance recent ruins, so the table now shows each planet's
-`pl_specchance` instead. Their stored positions only copy the record before each of them, which is why four of them
-read 60S × 45E (message 28's place on 129 × 33). The closeup log of planet_survey.py says the same; the closeup images
-are unchanged. planets-and-surface.md §8.3 now gives the Black Egg's arming distance as below 10. Documentation and
-tool only: no source changed.
+A sweep of every documented figure against the code and the data files (four read-only checks, each finding checked
+before it was applied). starport.md timed the title animation and the concourse walk with a 200 Hz timer (both use
+`timrd`, 75 Hz) and the Doctor's healing per tick (per game hour); space-flight.md: only stars west of x = 200 flare,
+the alien AI is engaged only while hostile and prefers the laser, the probe's riddle needs six right answers, the
+Tesseract rate is recomputed on embarking, not landing, the game hour also ends after 1,000 steps, and smaller points;
+planets-and-surface.md: the vehicle drives to an empty tank, the zone abundance is reset after generation, hit points
+and specimen volume wrap in a byte, attacks use the species' base values; architecture.md: 21 TLB and 11 BTX files,
+`a4enter`/`a4leave` are live, the loader is reconstructed; data-files.md: ":RESPOND:" is the Veloxi probe's; toolkit.md
+and assets.md: `msg` has callers, three screens pass an idle function, ICONS 28/29 are blink frames, the disk prompt
+comes after three tries, `unscale` floors. The docs write planet numbers in decimal like the headers.
 
-The Crystal Planet Run guide gained a section "Beyond the win". The only deadline is day 300, after which the Starport
-cannot be reached unless the game was won. Money comes from colony recommendations (score × 5,000 MU), selling minerals,
-artifacts and bio data, and the Endurium price, which the victory freezes: `mineral_price` (names.c) uses `gs.enddate`,
-so a win before day 49 keeps it at 1,000 MU. A table lists the artifacts that act from the hold, with their places. The
-Shimmering Ball is a cloak only while weapons are armed in an encounter (`bridge_cmd_arm_weapon`, `enc_init_combat`):
-3 alien laser shots in 4 miss (`combat_alien_fire_laser`), missiles are aimed within ±45 instead of ±15, and Plasma
-Bolts home on a point up to ±45 off; space-flight.md now says so for the Plasma Bolt. The Dodecahedron and the
-Ellipsoid are marked as drawbacks; the Veloxi note says a refused Orb demand makes them hostile. starport.md's game
-hour is 9.6 s (720 ticks of the 75 Hz `timrd`), not 3.6 s. Documentation only.
+Source clean-up, names. Bare numbers use the names that existed (`BINIT_OPTIONS`/`GM_BRIDGE_EMBARK` in `bridge_init`,
+`SP_CONCOURSE`, `GRP_TEXT`, `ART_*`, `COND_FULL`, `VITALITY_FULL`, colour names and inks, `TRAIN_COST`,
+`SHIP_MARGIN_PCT`, `HY_VIEW_*`, `GMAP_NEB_MARGIN`, `SHIELD_ENERGY()`, `NSHIPSLOTS`, `TW_ROWS`/`TW_LINE`, `PAD_ROWS` for
+the notepad's click area, `NBUILDINGS`, `MAP_W`, `ELEV_LEVELS`, `BOX_W`/`BOX_H`, `ACRE_H`/`ACRE_W`, `SHOT_ALIEN`/
+`SHOT_PLAYER`, and globals.c's array sizes; `NET_N` moved to planet.h, the `YM_MIX_*` settings to snd.h). New names for
+the rest: gs.h `HOURS_PER_DAY`, `BURN_BASE`, `SHIPNAME_LEN`, `NEWGAME_CREDITS`/`_ENDURIUM`, `GAME_PURCHASE`,
+`INTEREST_PCT`, `PLOG_PAY_POINT`/`_FINE_HAZARD`/`PLOG_WARNING`, `TV_LOST_FINE`, `ATT_MAX` and `POST_SKILL()` for the 17
+reads of an officer's byte; `HULL_REPAIR_PCT`, `SYS_REPAIR_PCT`, `MAX_PODS`, `ALS_MISSED`/`ALS_HIT`, `SCREEN_BYTES`,
+`REZ_*`, `KBV_MOUSE`, `NFLOPS`, `STACK_RESERVE`; local `LASER_RANGE`, `MISSILE_RANGE`, `CLOSE_RANGE`, `BLAST_CORE`,
+`BLAST_RADIUS`, `SALVAGE_RANGE`, `DISTRESS_FEE_MIN`, `BLACK_BOX_PRICE`, `COL_MASS_*`, `SCAN_PIC_*`, the Endurium price
+days, the TV buffers and the walker's start. `PLANET_*`, `OBJ_TV`/`OBJ_SHIP` and `WHOLE_NOTE` are decimal.
 
-copy-protection.md ties the "ataraxia" notepad easter egg to its only in-game hint, the Hypercube's analysis text
-(ARTTEXT entry 8). No code tests `ART_HYPERCUBE`: the artifact has no effect, and the easter egg works without it.
-Documentation only.
+Source clean-up, comments and layout. Comments name the data instead of its address (`gs.*` fields, `comm_flags`,
+`notepad`, `tvexit`, the struct members of the police and Thrynn messages ...) and modes, menus, items and song events
+by their constants; stale descriptions are corrected (`cargo_inv[]`, o2_tv.c's data, the cargo button row), history
+notes describe the data; planet.h's planet-number block is decimal; 19 doubly wrapped trailing comments and 14 broken
+paragraphs are refilled; gfx.h's screen names have their own group; placement comments of one byte say "1 byte";
+dlgitem.h's offsets are hex. The unused locals that keep the original's stack frame carry a comment, and README's "not
+idiomatic" list gains them, the creature database's LONG arithmetic and the seven in-file externs.
 
-The Crystal Planet Run guide, checked item by item against the code. Every artifact's effect was traced: the Ring
-Device (gates in the hyperspace view only), the Red Cylinder (story artifacts and messages on the planet map, never on
-the Crystal Planet), the Crystal Pearl (after shields and armor, a jump anywhere in the galaxy), the Ellipsoid and the
-Orb (Veloxi demands; a refused one ends fully hostile), the Black Box (no effect; a slow Thrynn buy-back profit), the
-Tesseract (its halved burn is set with the Bridge, so a Tesseract sold to the Thrynn keeps working until the next set-up:
-a new bugs.md entry), the Rod Device (cut before shields and armor), the Whining Orb (a fully trained communications
-officer, for the Spemin), the Crystal Cone, the Black Egg (a yes starts the countdown wherever the Egg lies;
-space-flight.md's flowchart corrected; the spare Eggs), the Flat Device (fewer creature hits for the whole landing
-party) and the vehicle debris; all 36 ordinary artifacts have no code behind them. The guide gained the colony logs on
-the route (the Egg planet score 6 and Sphexi score 10: 80,000 MU), the crew choice (an Android: Navigation 150 keeps
-the coordinates after a gate jump three times in four; never an Elowan as the only engineer, whose Engineering 10 makes
-a repair divide by zero), fuel from the Elowan and the Thrynn, the lost-vehicle risk, and cards on selling (analysis
-costs 500 MU; the Thrynn pay about 12 times the depot), minerals, creatures, upgrades and training; its footer links now
-point to GitHub. The reference docs follow: space-flight.md gives the coordinate odds after a gate jump and the Crystal
-Pearl's rules, starport.md the analysis cost against the Thrynn's price, bugs.md what `combat_damage_crew` means for a
-one-person crew. Documentation only.
+Source clean-up, renames and types. Placeholder names replaced (`cm_line_end`, `cm_ship_prefix`, `list_sel_unused`,
+`comm_arena_mark`, `tv_inv_buf`/`ground_inv_buf`, `planet_redraw_far_blocks`/`planet_redraw_block_objects`,
+`cargo_btn_y`, the pads named after their neighbours or modules; the cargo records' `cs_`/`cc_` members, `pl_temp_cold`/
+`pl_temp_hot`, `sh_unused`), each global checked with `asmcheck --as`. Typed access where it compiles the same:
+`rec->cc_collect`, `voiceoff[NVOICES]` and `sizeof(struct song)`, `QALT_NO`/`QALT_YES`,
+`mood_line_limits[NLINELIMITS][2]`, the inventory header indices `CH_*`, `sizeof(WORD)` for the song offsets, `NITEMS`
+(moved to sf.h) for 38 table picks and `NADJ` for the other four, no casts of UBYTE fields; plncache.c's unused `_ldiv`
+declaration is gone. The built-in cursors `msarrow`/`mshand` are `struct mcursor`: asmcheck shows mouse.c as CODE, but
+only data directives differ (a `dc.b` header, `ds.b` zero runs), every instruction is the same and the relink is
+IDENTICAL.
 
-A sweep of the documentation's figures against the code. starport.md timed the title animation and the concourse
-walk with a 200 Hz timer (they use `timrd`, 75 Hz: 40 ticks is 0.53 s, 4,500 ticks 60 s, a walk step 9.4 a second), gave
-the Doctor's healing per tick (it is per game hour) and O00.OVL's code size as its file size. space-flight.md: only the
-stars west of x = 200 flare (FLARE_DAY is negative east of it); the alien AI is engaged only while hostile, prefers the
-laser, and closes in out of laser range; the probe's riddle needs six right answers; the sign-off line counts exclude the
-upper bound; the Tesseract rate is recomputed on embarking, not on landing; the game hour also ends after 1,000 steps;
-and smaller points (Plasma Bolt speed, the laser fallback, the colonization warning, the 17-frame descent, the 5-point
-crew chunk, "Leaving atmosphere" only with an atmosphere, Heaven's fixed Mechan). planets-and-surface.md: the vehicle's
-range runs to an empty tank, the zone abundance is reset after generation, hit points and specimen volume wrap in a byte,
-the tallest plants are unreachable, attacks use the species' base values. architecture.md: 21 TLB and 11 BTX files,
-`a4enter`/`a4leave` are live, the loader is reconstructed. data-files.md: ":RESPOND:" is the Veloxi probe's, items 4 and 5
-start in the depot. toolkit.md and assets.md: `msg` has callers, three screens pass an idle function, ICONS 28/29 are
-marker blink frames, the disk prompt comes after three tries, `unscale` floors. The guide took the vehicle's range, the
-flare rule and the corrected Tesseract and Egg notes. Two stale source comments (keyget.c `unscale`, fileproc.c `msg`)
-fixed: asmcheck 204 identical, the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
-
-Bare numbers that had a name already: `bridge_init`'s `prev != BINIT_OPTIONS && prev != GM_BRIDGE_EMBARK`; the
-Starport screens return `SP_CONCOURSE`; `tw_btx(GRP_TEXT, ...)`; the new game's analysed items by `ART_*`; the energy
-gauge's `INK(CLR_RED, CLR_WHITE)`; o1_ship.c's `COND_FULL`, `VITALITY_FULL`, `COMP_HULL` and colour names; the scan
-beam's colours; `TRAIN_COST`, `SHIP_MARGIN_PCT` in the part price; the hyperspace view's `2 * HY_VIEW_H` / `2 *
-HY_VIEW_W` and nebula margin (`GMAP_NEB_MARGIN`, `GAL_H - 1 - GMAP_NEB_MARGIN`); `SURF_H / 2, SURF_W / 2` as the default
-site; the status bars' `SHIELD_ENERGY(NCLASSES)` and `2 * COND_FULL + NCLASSES * ARMOR_PER_CLASS`; `NSHIPSLOTS - 1`;
-the text windows' `TW_ROWS`, `TW_ROWS_SHORT`, `TW_LINE - 1` and the log's `TW_ROWS * 4` / `LOG_COLS * 4`; `GAL_W + 1`,
-`GAL_H + 1`; `NBUILDINGS`; the map's `(LONG) MAP_W`, `ELEV_LEVELS`; and `NET_N`, moved to planet.h so orbitdraw's grid is
-`NET_N * NET_N`. Names only: asmcheck 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
-
-Comments: the data addresses still quoted in prose now name the data (`gs.attitude[RACE_THRYNN]`'s `ATT_SIGN`,
-`gs.police_alert`, `gs.gal_y`/`gs.gal_x`, `gs.planet_orbit`, `gs.pods`, `gs.shipname`, `gs.oblit_pos`, `gs.post_slot`,
-`gs.bank_date`, `gs.ntrans`, `CREW_VITALITY`), the Thrynn script's items are `MIN_PLUTONIUM`, `MIN_ENDURIUM` and
-`ART_BLACK_BOX`, the TV's exit codes `GM_BRIDGE_EMBARK` and `TV_OPTIONS`, the cursor colour `CLR_XOR | CLR_RED`; two
-comments that told the history of a name now describe the data; 19 trailing comments that had been wrapped twice
-(gs.h, comm.h, enc.h, o1_enc.c, planet.h) are refilled. Comments only: asmcheck 204 identical, the relink IDENTICAL,
-`verify.py --all` 204 modules, 0 mismatches; ghidra_sync's dry run still finds 41 structs and 51 enums.
-
-New names for numbers that had none. gs.h: `HOURS_PER_DAY`, `BURN_BASE` (7 − engine class), `SHIPNAME_LEN` (13; the
-state block's `shipname[SHIPNAME_LEN + 1]`), `NEWGAME_CREDITS`, `NEWGAME_ENDURIUM`, `INTEREST_PCT`, `PLOG_PAY_POINT`,
-`PLOG_FINE_HAZARD`, `TV_LOST_FINE`, `ATT_MAX` and `POST_SKILL(post, field)` for the 17 reads of an officer's byte;
-port.h `HULL_REPAIR_PCT`, `SYS_REPAIR_PCT`; cargo.h `MAX_PODS`; enc.h `ALS_MISSED`/`ALS_HIT` for `al_state[]`; gfx.h
-`SCREEN_BYTES`, `REZ_MEDIUM`, `REZ_HIGH`; local `DISTRESS_FEE_MIN` (o1_comm.c), `LASER_RANGE`, `MISSILE_RANGE`,
-`CLOSE_RANGE`, `BLAST_CORE`, `BLAST_RADIUS` (o1_combat.c, which also uses `MISSILE_PLASMA` and `SHOT_PLAYER` now), the
-Endurium price days and prices (names.c) and `NFLOPS` (drvavail.c). Names only: asmcheck 204 identical; the relink
-IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
-
-Placeholder names: `cm_s574d` → `cm_line_end`, `cm_s5748` → `cm_ship_prefix`, `list_sel2` → `list_sel_unused` (set,
-never read), `commmem2` → `comm_arena_mark`, `tv_buf1`/`tv_buf2` → `tv_inv_buf`/`ground_inv_buf` (the INV_TV and
-INV_GROUND inventories), `planet_redraw_blocks_a`/`_b` → `planet_redraw_far_blocks`/`planet_redraw_block_objects`; the
-locals `level_is_2` → `two_reached` and `fuel2` → `fuel_now`; the cargo records' members `type`/`item` → `cs_type`/
-`cs_item` and `cc_type`/`cc_item` like their siblings; `songhdr.w[4]` → `sh_unused[4]`. asmcheck with `--as` for the
-eight globals: 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
-
-Types instead of casts and offsets: the capture test reads `rec->cc_collect` through a `struct crec *` instead of
-`rec[13]`; `struct song` declares its `voiceoff[NVOICES]` and the event streams start at `sizeof(struct song)` instead of
-`+ 14`; the question's attitude bytes are `comm_question_alt[QALT_NO]` / `[QALT_YES]` (a `struct phrase *` would read
-them unsigned); `mood_line_limits` is `[NLINELIMITS][2]` with named rows; the built-in mouse cursors are written as hex
-bitmaps, 16 words a line; the `(UBYTE)` casts of UBYTE fields are gone. asmcheck 204 identical, the relink IDENTICAL,
-`verify.py --all` 204 modules, 0 mismatches. The creature database's byte pointers stay: typed ones would index with a
-16-bit multiply, where the original multiplies in LONG.
-
-The forced leftovers are now documented: the unused locals that keep the original's stack frame (main.c,
-o1_ship.c, o1_hyper_view.c, startup.c, o1_scan_beam.c, o2_ai_move.c, snddo.c, vidinit.c's `pad[64]`) carry a comment,
-and recon/README.md's "not idiomatic" list gains them and the creature database's LONG byte arithmetic. plncache.c's
-declaration `LONG _ldiv();`, never used, is gone. asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204
-modules, 0 mismatches.
-
-The built-in mouse cursors `msarrow` and `mshand` are `struct mcursor` (gfx.h) instead of `WORD [258]`: the hotspot and
-size bytes, the 16 mask words and the image rows, with the zeros after them left to the initializer. asmcheck shows
-mouse.c as CODE, but the only differences are data directives (the header as four `dc.b` for two `dc.w`, a `ds.b 0`
-before each struct, the zero runs as `ds.b`); every instruction is the same, and the relink is IDENTICAL; `verify.py
---all` 204 modules, 0 mismatches.
-
-Decimal where the convention asks for it: the 21 `PLANET_*` numbers (18..56), `OBJ_TV` 98 and `OBJ_SHIP` 99,
-`WHOLE_NOTE` 26880, and the ids and tile numbers in the comments of o2_pln_pop.c, o2_planet_draw.c, o0_concourse.c and
-o1_enc_draw.c. asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches; ghidra_sync's
-dry run unchanged.
-
-The last unnamed numbers: the colonization rating's gravity bounds (`COL_MASS_LOW`, `COL_MASS_HIGH`,
-`COL_MASS_CRUSH`), the scan picture's mass bounds (`SCAN_PIC_SMALL`, `SCAN_PIC_MEDIUM`), the TV inventory buffers
-(`TV_INV_BYTES`, `GROUND_INV_BYTES`), the new game's walker (`WALK_START_Y`/`_X`) and ledger entry (`GAME_PURCHASE`), the
-acre cache (`8 * ACRE_SIZE + 24`), gemdos.c's `STACK_RESERVE`, the YM mixer settings (`YM_MIX_TONES`, `YM_MIX_NOISE_A`,
-`YM_MIX_OFF`) and the IKBD mouse vector's index (`KBV_MOUSE`). Names only: asmcheck 204 identical, the relink IDENTICAL,
-`verify.py --all` 204 modules, 0 mismatches.
-
-The documentation follows the headers' decimal planet numbers: data-files.md's number table and named planets,
-planet-survey.md's template columns (planet_survey.py now prints them in decimal) and planets-and-surface.md.
-Documentation and tool only.
-
-The seven `extern` declarations of data defined later in the same file were tried the other way: each definition moved
-up in place of its declaration. asmcheck shows every file as CODE, as the data then moves within the file (and
-o2_terrain.c no longer compiles cleanly), so all seven stay; recon/README.md lists them under the data placement the
-linker dictates. No source changed.
-
-Correction: the notepad's click area in bridge.c is `PAD_ROWS * 4` rows (the notepad's lines), not `TW_ROWS * 4` as
-written in the earlier batch (both are 6). asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
-
-More bare numbers get their names: `COND_FULL - sum` in `ship_damage_percent`; the `YM_MIX_*` settings move to snd.h so
-snddo.c's `Giaccess` uses `YM_MIX_OFF`; `rand2(BOX_W)`, `rand2(BOX_H)`; `ACRE_H - 1`, `ACRE_W - 1`, `(MAP_H - 1) *
-MAP_W`; `shot_count[SHOT_ALIEN]` / `[SHOT_PLAYER]` with the per-side limit `SHOT_SLOTS / 2`; globals.c's array sizes
-(`cargo_inv[INV_GROUND + 1]`, `dlgitems[NDLGITEM]`, `shot_count[SHOT_PLAYER + 1]`, `enctypes[ET_END]`,
-`sndslot[NVOICES]`); new `SALVAGE_RANGE`, `PLOG_WARNING`, `BLACK_BOX_PRICE`; the Orb's return to Sphexi is commented.
-asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches; ghidra_sync still types the
-arrays with the same sizes.
-
-The last comments that used a data address as a name now name the variable: `comm_flags.awaiting_answer`,
-`bldg_shown`/`bldg_hover`, `backdrop`, `land_rot_*`/`land_eye_dist`, `notepad`, `nbbox0..3`/`nbleft1..3`/`cur_box`,
-`tvexit`, `creature_zone_tab`, `desctext`, the police message's member `ok` and the Thrynn message's `article` and
-`price_suffix`; o2_terrain.c's header gives the name before the address like the rest. Comments only: asmcheck 204
-identical, the relink IDENTICAL, verify 204/0.
-
-Stale comments corrected: mode, menu, item and state numbers are named (`GM_*`, `BM_*`, `BRI_CRUISE`, `CARGO_SHIP`/
-`CARGO_TV`, `MENU_*`, `COMM_*`, `CS_RUN`, `ART_TV_DEBRIS`, `TV_FUEL_FULL`, `VM_NEAR`, `SE_*`, `NVOICES`, `VOICE_NOISE`);
-`cargo_inv[]` is described as the inventories by `INV_*`, each a `struct cargohdr`; o2_tv.c claims only its initialised
-data (the rest is in globals.c); cargo_y3 is the button row, not part of the rectangle; an unexplained "(a46a / aec0)"
-is gone. Comments only: asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
-
-planet.h's comment block on the planet numbers is in decimal like the `PLANET_*` defines below it (32 numbers), and
-o1_enc.c's header gives the encounter type and instance ranges by `ET_HYPER`, `ET_SYSTEM` and `EI_SYSTEM` (the comment
-refilled). Comments only: asmcheck 204 identical, the relink IDENTICAL, verify 204/0.
-
-Out-of-date names: the padding bytes are named after the variables they now follow (`pers_tall_pad`,
-`shots_exchanged_pad`, `tvrepeat_pad`, `cm_weapons_noticed_spare`) and the module pads after their modules
-(`ship_parts_pad`, `scan_beam_pad`, `scan_select_pad`); `cargo_y3` is `cargo_btn_y`, the button row; the planet record's
-`pl_zone1`/`pl_zone2` are `pl_temp_cold`/`pl_temp_hot` (also in planets-and-surface.md). asmcheck with `--as` for the
-eight globals: 204 identical; the relink IDENTICAL; `verify.py --all` 204 modules, 0 mismatches.
-
-Typed access where it compiles the same: the inventory headers are read by word index (`CH_CAP`, `CH_USED`,
-`CH_VOL`, `CH_WORDS`, cargo.h) instead of `[0]`..`[2]` and `+ 3`; the song offset table is read as `(nsongs + 1) *
-sizeof(WORD)`; `NITEMS` moves from bridge.h to sf.h and sizes 39 of the 42 `rand()`/`rand2()` table picks (the pattern,
-description and planet tables, `repair_items` as `NITEMS - 1` before its terminator), the other four use the new
-`NADJ` (creature.h, now included by o2_desc_words.c), as `adjtbl[]` is declared without a size. Tried and kept as it is:
-the song data pointer as `(UBYTE *) (p + 1)`, which reuses `p` where the original recomputes `songbuf + songoff[n]`.
-asmcheck 204 identical, the relink IDENTICAL, `verify.py --all` 204 modules, 0 mismatches.
-
-Layout: 14 comment paragraphs that broke a line after a few words are refilled (bridge.c, cargo_ui.c, o0_walk.c,
-o1_comm_phrases.c, o1_ship.c, o2_crew_heal.c, o2_terrain.c, o2_tv_handler.c, txtwin.c); gfx.h's screen names move out of
-the `GRP_*` group under their own heading; the 55 placement comments of one byte say "1 byte"; dlgitem.h's field
-offsets are hex like every other header's. Comments and layout only: asmcheck 204 identical, the relink IDENTICAL,
-verify 204/0; ghidra_sync unchanged.
+Tried and kept as it is, because it compiles differently: defining the seven in-file `extern` variables where they are
+used (the data moves within the file), typed pointers in creature_db.c (a 16-bit multiply where the original multiplies
+in LONG), `comm_question_alt` as a `struct phrase *` (the attitude bytes would be read unsigned), the song data pointer
+as `(UBYTE *) (p + 1)` (the original recomputes `songbuf + songoff[n]`). `ATT_MAX` is not used for the +100 attitude
+changes, which are changes, not the maximum. Every step of the day: asmcheck 204 identical, the relink IDENTICAL,
+`verify.py --all` 204 modules, 0 mismatches; ghidra_sync's dry run unchanged, and the Ghidra project synced (0 errors).
 
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.

@@ -45,8 +45,8 @@ on facts rather than on the `forth_main` / `FORTH_PRIM_nnn` labels in the Ghidra
   helpers (setters/getters of a4 globals, a weighted-sum/mass-style calculation with `divs #300`, `mulu #500`), i.e. the `FORTH_PRIM_nnn`
   series is just a running number over "small functions", and the `FORTH_` prefix carries no meaning for the code it labels.
 * All 682 functions in the Ghidra project were renamed on 2026-09-25 from `tools/functions.csv` (374 high, 198 medium,
-  110 low confidence — the confidence column is kept in `analysis/renames.csv` next to the old→new mapping, so any label,
-  including `forth_main` → `main`, can be restored).
+  110 low confidence — the confidence column was kept in `analysis/renames.csv` next to the old→new mapping, now in the git history; the
+  reconstruction's names replaced them all).
 
 ## Where Forth heritage does show
 

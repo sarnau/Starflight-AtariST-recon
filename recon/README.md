@@ -10,10 +10,10 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 |---|---|
 | Toolchain runs on macOS (Aztec `cc`, `as`, `ln` under `vamos`) | done — `recon/setup.sh` |
 | Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
-| Reconstructed modules verified against the original | **204 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`, `modules.d/w*.csv`) + the 5 assembly modules of `link_extra.csv` via `python3 recon/tools/asmverify.py --all`; and the whole program by the relink below |
+| Reconstructed modules verified against the original | **204 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`) + the 5 assembly modules of `link_extra.csv` via `python3 recon/tools/asmverify.py --all`; and the whole program by the relink below |
 | Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
 | Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that use them (except four items the link order keeps elsewhere: [below](#where-the-source-is-not-idiomatic-c-and-why)). The uninitialised variables are defined in `src/globals.c`, in memory order, linked first (the linker places them in the order their names first appear) |
-| Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table is now empty (from 1,381 entries): every function, variable and uninitialised variable is spelled canonically in the source itself (`tools/funcsweep.py`, each batch verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
+| Naming | **one set of names**: the workers named things independently, and a build-time alias table used to rewrite a module's own guessed spelling to the canonical one. That table emptied (from 1,381 entries) and is gone: every function, variable and uninitialised variable is spelled canonically in the source itself (each batch of renames verified by a full relink and unchanged compiler diagnostics), a no-op for the compiled bytes. The conversation code two workers had reconstructed separately has one header, one set of structs (`src/comm.h`); `RELINK.md` |
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
 | **Both releases** | the same source also builds the earlier **USA release** (`star_flight_electronic_arts_usa.zip`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
@@ -59,8 +59,7 @@ python3 recon/loader/build.py --usa       # LOADAGO.PRG (1,515 bytes)
 
 `relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
 1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
-The USA relink skips the symbol and data preparation of the EOA relink (its tables are empty: every name is canonical in the
-source and no data is generated). `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
+Both releases build the same way: compile every module, link, compare. `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
 the EOA binary. `tools/build_diff.py` (repository root) compares the two releases function by function.
 
 One command checks both releases (about 7 minutes) and prints one line per step:
@@ -101,7 +100,7 @@ module structure (see below).
    know what you know. Shared basics: `recon/include/sf.h` (`BYTE`, `WORD`, `LONG`, `VOID`, ...). If the
    module belongs to a subsystem that has a header (see [Headers](#headers)), include it and declare locally only what it lacks: a
    global or record the header already declares is never declared a second time, or with another type.
-3. **Add a row** to your manifest: `module,src,unit,start,end,cflags` — `unit` is `C` (hunk 0) or `O0`/`O1`/`O2`, `start`/`end` are
+3. **Add a row** to `recon/modules.csv`: `module,src,unit,start,end,cflags` — `unit` is `C` (hunk 0) or `O0`/`O1`/`O2`, `start`/`end` are
    hex offsets in that unit covering the whole module including inline data after the last function.
 4. **Verify:** `python3 recon/tools/verify.py <module>`; `--show <module>` prints original and rebuilt disassembly side by side with the
    first difference marked. Iterate on types, statement forms, operator order, `register` declarations, `switch` versus `if`, etc.
@@ -120,10 +119,11 @@ four files byte-identical):
 * **Cross-module facts** the linker decides: which calls go through the `a4` jump table, the stub order, symbol names.
 * **Function boundaries between modules**: a wrong split can still verify one module; the relink would not come out identical.
 
-### Manifests and parallel work
+### Manifests
 
-`verify.py` reads `recon/modules.csv` and every `recon/modules.d/*.csv`. Workers each own one file in `modules.d/` and their own
-`src/<module>.c`, so nothing collides. A module name and a source file name are unique across the project.
+`verify.py` reads `recon/modules.csv`, one row per module. `recon/link_extra.csv` lists what the relink links besides: the assembly
+modules `verify.py` cannot check (`asmverify.py` does) and `globals.c`, which defines the uninitialised variables and no code (its
+`sub` column -2 links it first). A module name and a source file name are unique across the project.
 
 ## The ST toolkit is shared with Omega
 
@@ -168,8 +168,8 @@ They replace the headers each worker had written for its own modules. Where seve
 one struct now: fields named by the strongest evidence (a name table the code prints through, the game's own messages, the globals a
 field is compared with), the other readings kept in the comments. A byte some code reads signed and other code unsigned has the type
 most reads use, and the other reads cast it (a cast compiles exactly like a field of that type). Every merge was checked module by
-module (the compiler's assembly unchanged: `tools/asmcheck.py`) and by the relink with the compiler diagnostics of every affected
-source (`tools/changecheck.py`); `tools/dupdecl.py` lists declarations that repeat or contradict a shared header.
+module (the compiler's assembly and diagnostics unchanged: `tools/asmcheck.py`) and by the relink (`recon/check.sh` runs both);
+`tools/dupdecl.py` lists declarations that repeat or contradict a shared header.
 
 ## Where the source is not idiomatic C, and why
 
@@ -206,12 +206,15 @@ tried the idiomatic way (`tools/asmcheck.py`, the relink) and the alternative co
 ```
 recon/README.md          this file
 recon/setup.sh           one-time toolchain setup
-recon/modules.csv        manifest of verified/in-progress modules       (+ modules.d/*.csv: one manifest per worker)
+recon/relink.sh          the full relink (`relink.sh usa`: the USA release)
+recon/check.sh           every check, both releases
+recon/modules.csv        manifest of the modules (verify.py); link_extra.csv: the assembly modules and globals.c
 recon/src/               reconstructed source, one .c per source file of the original (K&R C for Aztec; .a68 hand-written assembly),
                          globals.c (the uninitialised variables) and the subsystem headers (*.h)
 recon/include/           sf.h (the basic types)
 recon/loader/            AUTO/LOADAGO.PRG in C (Alcyon C, not Aztec); build.py rebuilds and compares it byte for byte
-recon/tools/             az, vamos_run.py, verify.py, orig.py, omega_map.py, setup_aztec.py, ghidra_sync.py,
+recon/tools/             az, vamos_run.py, setup_aztec.py; the build relink.py, pack.py, relink_diff.py, stubcmp.py; the checks
+                         check.py, verify.py, asmverify.py, asmcheck.py, dupdecl.py; orig.py, omega_map.py, ghidra_sync.py,
                          sfemu.py and the tools built on it (planet_render, planet_survey, sim_encounters_trade,
                          asset_gallery, song_render)
 recon/aztec36/  .venv/  work/     generated, not committed

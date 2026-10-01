@@ -1,7 +1,0 @@
-module,src,unit,start,end,cflags
-sysinit,sysinit.c,C,0x11582,0x11A96,+x3
-fileproc,fileproc.c,C,0x11FEC,0x12642,+x3
-sndseq,sndseq.c,C,0x12642,0x12CC6,+x3
-tlib,tlib.c,C,0x12CC6,12EE4,+x3
-txtinp,txtinp.c,C,0x11A96,0x11F96,+x3
-rand2,rand2.c,C,0x11F96,0x11FEC,+x3

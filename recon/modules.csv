@@ -1,1 +1,205 @@
 module,src,unit,start,end,cflags
+syscall,syscall.a68,C,0x5A,0xAE,
+gamecore,gamecore.c,C,0xAE,0x29C,+x3
+main,main.c,C,0x29C,0x148C,+x3
+ovlload,ovlload.c,C,0x148C,0x1628,+x3
+txtwin,txtwin.c,C,0x175E,0x262E,+x3
+names,names.c,C,0x262E,0x2ECA,+x3
+cargo,cargo.c,C,0x2ECA,0x382A,+x3
+cargo_ui,cargo_ui.c,C,0x382A,0x6234,+x3
+cargo_screen,cargo_screen.c,C,0x6234,0x6BDE,+x3
+save_state,save_state.c,C,0x6BDE,0x705A,+x3
+artifact_table,artifact_table.c,C,0x705A,0x72AE,+x3
+planet_sys,planet_sys.c,C,0x72AE,0x7DB8,+x3
+creature_db,creature_db.c,C,0x7DB8,0x871C,+x3
+bridge,bridge.c,C,0x871C,0xC3F0,+x3 +S
+cargo_util,cargo_util.c,C,0xC3F0,0xC4EE,+x3 +S
+comm_msg,comm_msg.c,C,0xC4EE,0xC5B0,+x3 +S
+comm_orbit,comm_orbit.c,C,0xC5B0,0xC7BA,+x3 +S
+comm_veloxi1,comm_veloxi1.c,C,0xC7BA,0xC89C,+x3 +S
+comm_thrynn1,comm_thrynn1.c,C,0xC89C,0xCA52,+x3 +S
+comm_elowan,comm_elowan.c,C,0xCA52,0xCB38,+x3 +S
+comm_veloxi2,comm_veloxi2.c,C,0xCB38,0xCC10,+x3 +S
+comm_thrynn2,comm_thrynn2.c,C,0xCC10,0xCDDE,+x3 +S
+comm_police,comm_police.c,C,0xCDDE,0xCEBC,+x3 +S
+comm_script,comm_script.c,C,0xCEBC,0xCFE2,+x3 +S
+gfx_edge,gfx_edge.c,C,0xCFE2,0xD3E0,+x3 +S
+gfx_fill,gfx_fill.c,C,0xD3E0,0xD60E,+x3 +S
+gfx_quad,gfx_quad.c,C,0xD60E,0xDC7C,+x3 +S
+gfx_eplot,gfx_eplot.c,C,0xDC7C,0xDD84,+x3 +S
+gfx_ella,gfx_ella.c,C,0xDD84,0xE22E,+x3 +S
+gfx_ellb,gfx_ellb.c,C,0xE22E,0xE716,+x3 +S
+gfx_tri,gfx_tri.c,C,0xE716,0xED88,+x3
+strspan,strspan.c,C,0xED88,0xEECC,+x3
+plngen,plngen.c,C,0xEECC,0xF544,+x3
+plnpal,plnpal.c,C,0xF544,0xF740,+x3
+plnrand,plnrand.c,C,0xF740,0xF7B0,+x3
+plnfrac,plnfrac.c,C,0xF7B0,0xFC1C,+x3
+plnmap,plnmap.c,C,0xFC1C,0xFE1C,+x3
+plnacre,plnacre.c,C,0xFE1C,0x10558,+x3
+plncache,plncache.c,C,0x10558,0x11264,+x3
+plnterr,plnterr.c,C,0x11264,0x11582,+x3
+sysinit,sysinit.c,C,0x11582,0x11A96,+x3
+txtinp,txtinp.c,C,0x11A96,0x11F96,+x3
+rand2,rand2.c,C,0x11F96,0x11FEC,+x3
+fileproc,fileproc.c,C,0x11FEC,0x12642,+x3
+sndseq,sndseq.c,C,0x12642,0x12CC6,+x3
+tlib,tlib.c,C,0x12CC6,12EE4,+x3
+thuffrd,thuffrd.c,C,12EE4,1316C,+x3
+tlbread,tlbread.c,C,1316C,133A2,+x3
+tload,tload.c,C,133A2,134F6,+x3
+tsave,tsave.c,C,134F6,136BE,+x3
+tplane,tplane.c,C,136BE,13994,+x3
+trender,trender.c,C,13994,13D62,+x3
+tdraw,tdraw.c,C,13D62,14008,+x3
+tblit,tblit.c,C,14008,14364,+x3
+trect,trect.c,C,14364,14470,+x3
+tfill,tfill.c,C,14470,14626,+x3
+tmouse,tmouse.c,C,14626,147AA,+x3
+mem,mem.c,C,147AA,14D70,+x3
+grpwcb,grpwcb.c,C,14D70,14ED6,+x3
+grpkill,grpkill.c,C,14ED6,15176,+x3
+btxres,btxres.c,C,0x15176,0x15216,+x3
+btxtext,btxtext.c,C,0x15216,0x15316,+x3
+glbres,glbres.c,C,0x15316,0x155FA,+x3
+txtres,txtres.c,C,0x155FA,0x156A6,+x3
+msinput,msinput.c,C,0x156A6,0x1572A,+x3
+keymatch,keymatch.c,C,0x1572A,0x157D6,+x3
+dlgproc,dlgproc.c,C,0x157D6,0x15CDA,+x3
+dlgbtn,dlgbtn.c,C,0x15CDA,0x16246,+x3
+dlgradio,dlgradio.c,C,0x16246,0x167B2,+x3
+dlglist,dlglist.c,C,0x167B2,0x170CA,+x3
+drwline,drwline.c,C,170CA,174F2,+x3
+snd,snd.c,C,174F2,178C6,+x3
+mouse,mouse.c,C,178C6,182EE,+x3
+moubutn,moubutn.c,C,182EE,1830C,+x3
+keyget,keyget.c,C,1830C,189FE,+x3
+scrsave,scrsave.c,C,189FE,18A7A,+x3
+scrinit,scrinit.c,C,18A7A,18BAC,+x3
+vidinit,vidinit.c,C,18BAC,18C28,+x3
+screxit,screxit.c,C,0x18C28,0x18CDA,+x3
+ldfont,ldfont.c,C,0x18CDA,0x18D60,+x3
+drwchar,drwchar.c,C,0x18D60,0x19138,+x3
+plnmask,plnmask.c,C,0x19138,0x1918C,+x3
+screen,screen.c,C,0x1918C,0x19A7A,+x3
+drwmove,drwmove.c,C,0x19A7A,0x19B32,+x3
+drwaddr,drwaddr.c,C,0x19B32,0x19BF4,+x3
+wrdfill,wrdfill.c,C,0x19BF4,0x19C44,+x3
+drwpat,drwpat.c,C,0x19C44,0x19CB0,+x3
+bltbcpy,bltbcpy.c,C,0x19CB0,0x19D20,+x3
+bltbmsk,bltbmsk.c,C,0x19D20,0x19DB4,+x3
+rleplot,rleplot.c,C,0x19DB4,0x1A14A,+x3
+bltstub,bltstub.c,C,0x1A14A,0x1A15A,+x3
+strfind,strfind.c,C,0x1A15A,0x1A1A0,+x3
+snddo,snddo.c,C,0x1A1A0,0x1A23C,+x3
+pathapp,pathapp.c,C,0x1A23C,0x1A2B0,+x3
+drvavail,drvavail.c,C,0x1A2B0,0x1A30C,+x3
+memlib,memlib.c,C,1A898,1AA16,+x3
+fsdrive,fsdrive.c,C,1AA16,1AD0E,+x3
+path,path.c,C,1AD0E,1AF18,+x3
+minmax,minmax.c,C,1AF18,1AFA2,+x3
+stdio,stdio.c,C,1AFA2,1B06E,+x3
+string,string.c,C,1B06E,1B152,+x3
+console,console.c,C,1B152,1B2B6,+x3
+fileio,fileio.c,C,1B2B6,1B50E,+x3
+startup,startup.c,C,1B50E,1B61E,+x3
+gemdos,gemdos.c,C,1B61E,1B820,+x3
+doprnt,doprnt.c,C,1B820,1BFCC,+x3
+ctype,ctype.c,C,1BFCC,1C1D4,+x3
+o0_intro,o0_intro.c,O0,0x0,0x75A,+x3
+o0_opsmsg,o0_opsmsg.c,O0,0x75A,0xBFE,+x3 +s
+o0_opseval,o0_opseval.c,O0,0xBFE,0x119E,+x3 +s
+o0_trade,o0_trade.c,O0,0x119E,0x131E,+x3 +s
+o0_bank,o0_bank.c,O0,0x131E,0x14D0,+x3 +s
+o0_dock,o0_dock.c,O0,0x14D0,0x17C2,+x3 +s
+o0_walk,o0_walk.c,O0,0x17C2,0x1CAA,+x3 +s
+o0_pers_panel,o0_pers_panel.c,O0,0x1CAA,0x1FFA,+x3 +s
+o0_pers_record,o0_pers_record.c,O0,0x1FFA,0x25A4,+x3 +s
+o0_pers_train,o0_pers_train.c,O0,0x25A4,0x29F6,+x3 +s
+o0_personnel,o0_personnel.c,O0,0x29F6,0x30A8,+x3 +s
+o0_crew,o0_crew.c,O0,0x30A8,0x3452,+x3 +s
+o0_ship_parts,o0_ship_parts.c,O0,0x3452,0x3882,+x3 +s
+o0_ship_buy,o0_ship_buy.c,O0,0x3882,0x3C70,+x3 +s
+o0_ship_repair,o0_ship_repair.c,O0,0x3C70,0x3FA6,+x3 +s
+o0_shipconf,o0_shipconf.c,O0,0x3FA6,0x4462,+x3 +s
+o0_concourse,o0_concourse.c,O0,0x4462,0x4946,+x3
+o1_scan_mass,o1_scan_mass.c,O1,0x0,0x212,+x3 +Q
+o1_scan_report,o1_scan_report.c,O1,0x212,0x698,+x3 +Q
+o1_scan_analysis,o1_scan_analysis.c,O1,0x698,0xA80,+x3 +Q
+o1_scan_beam,o1_scan_beam.c,O1,0xA80,0xD36,+x3 +Q
+o1_scan_screen,o1_scan_screen.c,O1,0xD36,0x133A,+x3 +Q
+o1_scan_select,o1_scan_select.c,O1,0x133A,0x1504,+x3 +Q
+o1_planet_log,o1_planet_log.c,O1,0x1504,0x1A2A,+x3 +Q
+o1_endgame,o1_endgame.c,O1,0x1A2A,0x1BDE,+x3 +Q
+o1_enc,o1_enc.c,O1,0x1BDE,0x2CE4,+x3
+o1_ship,o1_ship.c,O1,0x2CE4,0x3FE4,+x3
+o1_ship_click,o1_ship_click.c,O1,0x3FE4,0x43B6,+x3
+o1_hyper_gm,o1_hyper_gm.c,O1,0x43B6,0x46B0,+x3
+o1_combat,o1_combat.c,O1,0x46B0,0x6F78,+x3
+o1_enc_tick,o1_enc_tick.c,O1,0x6F78,0x7086,+x3
+o1_comm,o1_comm.c,O1,0x7086,0x851C,+x3 +S
+o1_comm_phrases,o1_comm_phrases.c,O1,0x851C,0x88DE,+x3 +S
+o1_comm_misc,o1_comm_misc.c,O1,0x88DE,0x8998,+x3
+o1_comm_greet,o1_comm_greet.c,O1,0x8998,0x8b3e,+x3
+o1_comm_reply,o1_comm_reply.c,O1,0x8b3e,0x8d68,+x3
+o1_comm_update,o1_comm_update.c,O1,0x8d68,0x9248,+x3
+o1_comm_pick,o1_comm_pick.c,O1,0x9248,0x97be,+x3
+o1_comm_speak,o1_comm_speak.c,O1,0x97be,0x9c32,+x3
+o1_galmap,o1_galmap.c,O1,0x9c32,0xa34c,+x3
+o1_galmap_ui,o1_galmap_ui.c,O1,0xa34c,0xa858,+x3
+o1_hyper_view,o1_hyper_view.c,O1,0xa858,0xb966,+x3
+o1_land_check,o1_land_check.c,O1,0xb966,0xbd10,+x3
+o1_land,o1_land.c,O1,0xbd10,0xD94A,+x3
+o1_land_surf,o1_land_surf.c,O1,0xD94A,0xDC94,+x3
+o1_planet_acres,o1_planet_acres.c,O1,0xDC94,0xDD56,+x3
+o1_dock,o1_dock.c,O1,0xDD56,0xE8F0,+x3 +S
+o1_pad_key,o1_pad_key.c,O1,0xE8F0,0xF01E,+x3
+o1_pad_ataraxia,o1_pad_ataraxia.c,O1,0xF01E,0xF51A,+x3
+o1_pad_draw,o1_pad_draw.c,O1,0xF51A,0xF6A4,+x3
+o1_sys,o1_sys.c,O1,0xF6A4,0x101E6,+x3
+o1_enc_view,o1_enc_view.c,O1,0x101E6,0x1041E,+x3
+o1_enc_draw,o1_enc_draw.c,O1,0x1041E,0x109AC,+x3
+o1_enc_target,o1_enc_target.c,O1,0x109AC,0x10EC4,+x3
+o1_enc_debris,o1_enc_debris.c,O1,0x10EC4,0x11346,+x3
+o2_trigger,o2_trigger.c,O2,0x0,0x8,+x3
+o2_tv_iconkey,o2_tv_iconkey.c,O2,0x8,0x1E6,+x3 +Q
+o2_tv,o2_tv.c,O2,0x1E6,0x1AEE,+x3
+o2_tv_handler,o2_tv_handler.c,O2,0x1AEE,0x215A,+x3
+o2_planet_desc,o2_planet_desc.c,O2,0x215A,0x23EC,+x3 +Q
+o2_planet_dir,o2_planet_dir.c,O2,0x23EC,0x247A,+x3
+o2_weather,o2_weather.c,O2,0x247A,0x2AAC,+x3 +Q
+o2_planet_obj,o2_planet_obj.c,O2,0x2AAC,0x2FEA,+x3
+o2_creature_idx,o2_creature_idx.c,O2,0x2FEA,0x3518,+x3
+o2_tv_cells,o2_tv_cells.c,O2,0x3518,0x3A94,+x3
+o2_planet_draw,o2_planet_draw.c,O2,0x3A94,0x41D0,+x3
+o2_tv_beam,o2_tv_beam.c,O2,0x41D0,0x438C,+x3
+o2_cg_gen,o2_cg_gen.c,O2,0x438C,0x4AB0,+x3 +Q
+o2_cg_height,o2_cg_height.c,O2,0x4AB0,0x4D86,+x3 +Q
+o2_cg_descr,o2_cg_descr.c,O2,0x4D86,0x5174,+x3 +Q
+o2_cg_pick,o2_cg_pick.c,O2,0x5174,0x53A8,+x3 +Q
+o2_crt_cover,o2_crt_cover.c,O2,0x53A8,0x5534,+x3 +S
+o2_crt_life,o2_crt_life.c,O2,0x5534,0x59D4,+x3
+o2_pln_pop,o2_pln_pop.c,O2,0x59D4,0x6210,+x3
+o2_desc_words,o2_desc_words.c,O2,0x6210,0x65DE,+x3 +S
+o2_desc_species,o2_desc_species.c,O2,0x65DE,0x70F2,+x3 +S
+o2_desc_look,o2_desc_look.c,O2,0x70F2,0x775A,+x3 +S
+o2_desc_life,o2_desc_life.c,O2,0x775A,0x7B2C,+x3 +S
+o2_eco_zones,o2_eco_zones.c,O2,0x7B2C,0x8144,+x3
+o2_eco_slots,o2_eco_slots.c,O2,0x8144,0x8734,+x3
+o2_eco_clear,o2_eco_clear.c,O2,0x8734,0x89A8,+x3
+o2_eco_species,o2_eco_species.c,O2,0x89A8,0x8D00,+x3
+o2_eco_gen,o2_eco_gen.c,O2,0x8D00,0x8F8A,+x3
+o2_ai_pred,o2_ai_pred.c,O2,0x8F8A,0x965C,+x3
+o2_ai_move,o2_ai_move.c,O2,0x965C,0x9C96,+x3
+o2_ai_act,o2_ai_act.c,O2,0x9C96,0xA2EC,+x3
+o2_pln_view,o2_pln_view.c,O2,0xA2EC,0xA688,+x3
+o2_creature_ai,o2_creature_ai.c,O2,0xA688,0xA886,+x3
+o2_cg_body,o2_cg_body.c,O2,0xA886,0xAB9E,+x3 +S
+o2_cg_size,o2_cg_size.c,O2,0xAB9E,0xADA6,+x3 +S
+o2_creature_cd,o2_creature_cd.c,O2,0xADA6,0xB642,+x3 +S
+o2_cg_limbs,o2_cg_limbs.c,O2,0xB642,0xBB1E,+x3 +S
+o2_cg_gait,o2_cg_gait.c,O2,0xBB1E,0xC0BA,+x3 +S
+o2_cg_surface,o2_cg_surface.c,O2,0xC0BA,0xC33A,+x3 +S
+o2_planet_life,o2_planet_life.c,O2,0xC33A,0xC6AC,+x3 +S
+o2_crew_heal,o2_crew_heal.c,O2,0xC6AC,0xC9CE,+x3
+o2_terrain,o2_terrain.c,O2,0xC9CE,0xF92A,+x3

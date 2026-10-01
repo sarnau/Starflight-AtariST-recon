@@ -1,2 +1,0 @@
-module,src,unit,start,end,cflags,sub
-globals,globals.c,C,0,0,+x3,-2

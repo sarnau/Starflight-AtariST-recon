@@ -4,7 +4,7 @@ import csv, os, struct, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(HERE, '..', '..', 'tools'))
-import relink, relink_diff, symmap                                     # noqa: E402
+import relink, relink_diff                                             # noqa: E402
 
 prod = [h for h in relink_diff.hunks(os.path.join(relink.BUILD, 'out', 'STARFLT.AGO')) if h[0] == 0x3ea][0][1]
 n = 0
@@ -17,7 +17,7 @@ while prod[p:p + 2] == b'\x61\x00':
     p += 8
 tg = [struct.unpack('>I', prod[i * 6 + 2:i * 6 + 6])[0] for i in range(n)]
 orig, oovl = [], []
-for r in csv.DictReader(open(os.path.join(symmap.ROOT, 'tools', 'stubs.csv'))):
+for r in csv.DictReader(open(os.path.join(relink.RECON, '..', 'tools', 'stubs.csv'))):
     if r['kind'] == 'stub':
         orig.append(int(r['target'].split('+')[1], 16))
     else:

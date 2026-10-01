@@ -1,7 +1,0 @@
-module,src,unit,start,end,cflags
-cargo_screen,cargo_screen.c,C,0x6234,0x6BDE,+x3
-save_state,save_state.c,C,0x6BDE,0x705A,+x3
-artifact_table,artifact_table.c,C,0x705A,0x72AE,+x3
-planet_sys,planet_sys.c,C,0x72AE,0x7DB8,+x3
-creature_db,creature_db.c,C,0x7DB8,0x871C,+x3
-bridge,bridge.c,C,0x871C,0xC3F0,+x3 +S

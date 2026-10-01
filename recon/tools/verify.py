@@ -292,15 +292,13 @@ def compare(orig, mine, ostart):
 
 # ------------------------------------------------------------------ driver
 def load_modules():
-    """recon/modules.csv plus every recon/modules.d/*.csv (one file per worker, so parallel work never collides)"""
-    import glob
+    """{module: row} of recon/modules.csv"""
     out = {}
-    for path in [os.path.join(RECON, 'modules.csv')] + sorted(glob.glob(os.path.join(RECON, 'modules.d', '*.csv'))):
-        with open(path) as f:
-            for r in csv.DictReader(f):
-                if r['module'] in out:
-                    raise SystemExit('module %s defined twice (%s)' % (r['module'], path))
-                out[r['module']] = r
+    with open(os.path.join(RECON, 'modules.csv')) as f:
+        for r in csv.DictReader(f):
+            if r['module'] in out:
+                raise SystemExit('module %s defined twice' % r['module'])
+            out[r['module']] = r
     return out
 
 

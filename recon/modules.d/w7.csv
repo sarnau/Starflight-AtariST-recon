@@ -1,7 +1,0 @@
-module,src,unit,start,end,cflags
-gamecore,gamecore.c,C,0xAE,0x29C,+x3
-syscall,syscall.a68,C,0x5A,0xAE,
-main,main.c,C,0x29C,0x148C,+x3
-ovlload,ovlload.c,C,0x148C,0x1628,+x3
-txtwin,txtwin.c,C,0x175E,0x262E,+x3
-names,names.c,C,0x262E,0x2ECA,+x3

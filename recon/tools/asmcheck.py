@@ -25,7 +25,7 @@ import difflib, os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import relink, verify, funcsweep                                        # noqa: E402
+import relink, verify                                                   # noqa: E402
 
 RECON = relink.RECON
 BASE = os.path.join(relink.BUILD, 'asmbase')
@@ -36,7 +36,7 @@ def compile_in(work, src, files):
     """write `files` {name: bytes} into `work`, compile src there -> (assembly, sorted diagnostics)"""
     for name, data in files.items():
         open(os.path.join(work, name), 'wb').write(data)
-    rc, out = verify.az(work, 'cc', *funcsweep.c_sources()[src].split(), '-A', src)
+    rc, out = verify.az(work, 'cc', *relink.c_sources()[src].split(), '-A', src)
     a = os.path.join(work, src[:-2] + '.asm')
     return (open(a).read() if os.path.exists(a) else ''), sorted(DIAG.findall(out))
 

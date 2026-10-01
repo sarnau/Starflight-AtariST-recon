@@ -10,20 +10,22 @@ type and its shape -- pointer, array, function `()` -- are identical.  Only `ext
 ever removed: a plain `TYPE x;` at file scope is a tentative definition, and a K&R function definition `f(a) TYPE a; {`
 never has a declaration's shape.  From a list (`extern BYTE a, b, c;`) only the repeated names go; a line that becomes empty
 goes with its comment -- check that the header's comment says as much.  A DIFFERENT one is a conflict to resolve by hand
-(the compiler reports it as ERROR 49 when both are visible).  Afterwards: asmcheck.py, changecheck.py.
+(the compiler reports it as ERROR 49 when both are visible).  Afterwards: check.sh (asmcheck, the relink).
 """
 import glob, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import relink, funcsweep, bssnames                                      # noqa: E402
+import relink                                                           # noqa: E402
 
 SRC = os.path.join(relink.RECON, 'src')
+INCLUDE = os.path.join(relink.RECON, 'include')
+TOKENS = re.compile(r'/\*.*?\*/|//[^\n]*|"(?:\\.|[^"\\\n])*"|\'(?:\\.|[^\'\\\n])*\'|(?<![\w.])[A-Za-z_]\w*', re.S)
 TYPE = r'(?:struct\s+\w+|UBYTE|BYTE|UWORD|WORD|ULONG|LONG|VOID|char|int|long|short|unsigned)'
 
 
 def mask(t):
     """comments, strings and preprocessor lines blanked (same length)"""
-    t = funcsweep.TOKENS.sub(lambda m: ' ' * len(m.group(0)) if m.group(0)[0] in '/"\'' else m.group(0), t)
+    t = TOKENS.sub(lambda m: ' ' * len(m.group(0)) if m.group(0)[0] in '/"\'' else m.group(0), t)
     return re.sub(r'(?m)^[ \t]*#[^\n]*', lambda m: ' ' * len(m.group(0)), t)
 
 
@@ -56,9 +58,21 @@ def top_decls(text):
     return out
 
 
-def closure(name):
-    """a header and the local headers it includes, recursively: [(path, text)]"""
-    return bssnames.file_list(name)
+def closure(name, seen=None):
+    """a header and the local headers it includes, recursively: [(path, text)], the header itself first"""
+    if seen is None:
+        seen = set()
+    out = []
+    for d in (SRC, INCLUDE):
+        p = os.path.join(d, name)
+        if os.path.exists(p) and name not in seen:
+            seen.add(name)
+            text = open(p).read()
+            out.append((p, text))
+            for inc in re.findall(r'#include\s+"([^"]+)"', text):
+                out += closure(inc, seen)
+            break
+    return out
 
 
 def header_decls(names):

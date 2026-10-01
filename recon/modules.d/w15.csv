@@ -1,6 +1,0 @@
-module,src,unit,start,end,cflags
-o1_combat,o1_combat.c,O1,0x46B0,0x6F78,+x3
-o1_enc_tick,o1_enc_tick.c,O1,0x6F78,0x7086,+x3
-o1_comm,o1_comm.c,O1,0x7086,0x851C,+x3 +S
-o1_comm_phrases,o1_comm_phrases.c,O1,0x851C,0x88DE,+x3 +S
-o1_comm_misc,o1_comm_misc.c,O1,0x88DE,0x8998,+x3

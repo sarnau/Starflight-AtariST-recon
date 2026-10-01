@@ -1,3 +1,0 @@
-module,src,unit,start,end,cflags
-cargo,cargo.c,C,0x2ECA,0x382A,+x3
-cargo_ui,cargo_ui.c,C,0x382A,0x6234,+x3

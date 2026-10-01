@@ -10,25 +10,26 @@ O01.OVL        70480 bytes  IDENTICAL to the original
 O02.OVL        63796 bytes  IDENTICAL to the original
 ```
 
-(about 40 s on a laptop; `recon/relink.sh quick` repeats only the last steps; results in `recon/build/out/game/`).
+(about 20 s on a laptop; results in `recon/build/out/game/`; `recon/check.sh` runs it with every other check, for both releases).
 
-What the identity means and what it does not: every byte of code and data of the game is produced by the toolchain from the sources in
-`recon/src/` **plus generated glue** (below). The C in `recon/src/` is the reconstruction, including all initialised data (defined in
-the file that owns it, see "The initialised data is C source"); the glue that is left is the names and sizes of the
-uninitialised variables and what maps the workers' names and file splits onto the original. Nothing is copied into the output: `ln` writes every byte, and `tools/relink_diff.py`
-compares the linked code per module, `tools/pack.py` the packed files.
+What the identity means: every byte of code and data of the game is produced by the toolchain from the sources in `recon/src/`
+alone. The C in `recon/src/` is the reconstruction, including all initialised data (defined in the file that owns it, see "The
+initialised data is C source") and the uninitialised variables (`globals.c`). Nothing is copied into the output: `ln` writes every
+byte, and `tools/relink_diff.py` compares the linked code per module, `tools/pack.py` the packed files.
 
 ## Steps (`recon/relink.sh`)
 
 | step | tool | result |
 |---|---|---|
-| 1 | `relink.py build0` | every module: `cc +x3 [+S/+Q] -A`, `as` → `build/asm0`, `build/obj0` (no rewriting) |
-| 2 | `symmap.py obd`, `extract` | the relocations of every object (`obd` dump) resolved with the ORIGINAL bytes: every call / data reference of every module is paired with the place it really points to (`build/symmap/refs.json`, 15,187 references) |
-| 3 | `relink.py dummies` | a probe link with dummy definitions for everything still undefined, only to learn where the functions and the data blocks of the modules land |
-| 4 | `prep.py` | symbol aliases, gap objects, source-file groups (below) |
-| 5 | `relink.py build1` | the compiler assembly with the aliases applied, assembled; the objects of a source-file group merged into one; exact data sizes patched into the object headers |
-| 6 | `relink.py link` | `ln -o STARFLT.AGO  globals init syscall … +o1 <O00 modules> +o2 <O01> +o3 <O02>` with `c.lib` for the root |
-| 7 | `relink_diff.py`, `stubcmp.py`, `pack.py` | per-module comparison of the linked code, comparison of the jump table, packing into `STARFLT.AGO` + `O0n.OVL` |
+| 1 | `relink.py build` | every module: `cc +x3 [+S/+Q] -A`, `as` → `build/asm`, `build/obj`; the exact data size patched into the object header (the assembler rounds it up to even, the original's objects were not rounded) |
+| 2 | `relink.py link` | `ln -o STARFLT.AGO  globals init syscall … +o1 <O00 modules> +o2 <O01> +o3 <O02>` with `c.lib` for the root |
+| 3 | `relink_diff.py`, `stubcmp.py`, `pack.py` | per-module comparison of the linked code, comparison of the jump table, packing into `STARFLT.AGO` + `O0n.OVL` |
+
+While the reconstruction was incomplete, four more steps ran between 1 and 2: `symmap.py` paired every relocation of every object
+with the original bytes, a probe link with dummy definitions showed where each module's code and data landed, and `prep.py` built
+the alias table that rewrote the workers' names to the canonical ones, generated the data no module defined yet and merged the
+modules that were one source file. All of it emptied out as the source took over, and the tools are retired ("Retired
+scaffolding" below; they are in the git history).
 
 ## Discoveries about the original build (all verified by the identical result)
 
@@ -105,8 +106,8 @@ What the relink had to learn on the way (all verified by the identical result):
 | what | where | size |
 |---|---|---|
 | `bssmaster` | nothing any more: `src/globals.c` defines the uninitialised variables (see "The uninitialised variables in C" below) | 0 |
-| aliases | `build/symmap/aliases.json`: per module `old name → canonical name`, applied to the compiler assembly | 0 — every source says the canonical name |
-| file groups | `file_groups.json` | 24 groups |
+| aliases | nothing any more: every source says the canonical name (the alias table and `symmap.py` / `prep.py` are retired) | 0 |
+| file groups | nothing any more: every source file of the original is one source file here ("One C file per source file") | 0 |
 | the ST entry, the overlay manager, the trap wrappers | `src/init.a68`, `src/ovlmgr.a68`, `src/syscall.a68`, `src/gfxasm.a68`, `src/a4glue.a68`, `src/crt0.a68` (hand-written, not scaffolding; verified by `tools/asmverify.py --all`, `syscall.a68` by `verify.py`) | |
 
 **Moving the uninitialised variables (tried, not safe).** This is *not* the same move as for the initialised data, even though it
@@ -1992,6 +1993,20 @@ CODE, 0 PUBLIC, 0 DIAGNOSTICS), the relink from a clean `build/` (each `.AGO` / 
 --all`, `asmverify.py --all`, `loader/build.py`; for the USA release the relink from a clean `build_usa/`, `verify.py --usa
 --all`, `asmverify.py --usa --all`, `loader/build.py --usa`; last `ghidra_sync.py --dry-run`, which rewrites the `build/ghidra`
 the clean relink removed. `check.sh eoa` and `check.sh usa` run one release. First run: every step passed, in about 7 minutes.
+
+**Retired scaffolding (done).** With the alias table empty, no generated data and no file groups left, the relink no longer
+needs its preparation: `relink.sh` builds every module once, links and compares, for both releases the same way (the EOA relink
+from 40 s to 20 s). `relink.py` keeps the one step that still matters, the exact data size patched into each object
+(`extent_of_obj`, from `symmap.py`), and loses the second assembly pass, the probe link, the dummies, the markers, the gap objects and
+the groups; `relink.sh quick` is gone. Deleted, as their work is done (all in the git history): `symmap.py`, `prep.py`,
+`datamap.py`, `filegroups.py` and `file_groups.json`, `gap2c.py`, `mover.py`, `owners.py`, `datadiff.py`, the renaming tools
+`bssnames.py`, `codenames.py`, `datanames.py`, `funcsweep.py`, and `changecheck.py` (`check.sh` runs `asmcheck`, which compares
+the diagnostics of every module, and the relink). `asmcheck.py` takes the C sources from `relink.c_sources()`; `dupdecl.py`, still
+useful (372 repeats, 39 conflicts left), carries its own include closure. The manifests: the 20 per-worker files `modules.d/w*.csv`
+are one `modules.csv` (204 rows, in address order), and `data_modules.csv`'s one row, `globals.c`, is in `link_extra.csv` (a `sub`
+column added). The first round's working notes `recon/notes/` (36 files), `omega_map.csv` (an output of `omega_map.py`), and
+`analysis/lattice_fingerprint.hex`, `renames.csv`, `created_functions.csv` (records of the Ghidra work before the
+reconstruction) are deleted. Checked: `check.sh` passes, both releases identical.
 
 **Bugs and oddities of the original code.** The reconstruction keeps them: they are in the shipped binary. Found during
 the name checks; each one was confirmed against the code.

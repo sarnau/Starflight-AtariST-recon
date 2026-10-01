@@ -1,9 +1,0 @@
-module,src,unit,start,end,cflags
-drwline,drwline.c,C,170CA,174F2,+x3
-snd,snd.c,C,174F2,178C6,+x3
-mouse,mouse.c,C,178C6,182EE,+x3
-keyget,keyget.c,C,1830C,189FE,+x3
-moubutn,moubutn.c,C,182EE,1830C,+x3
-scrsave,scrsave.c,C,189FE,18A7A,+x3
-scrinit,scrinit.c,C,18A7A,18BAC,+x3
-vidinit,vidinit.c,C,18BAC,18C28,+x3

@@ -8,8 +8,8 @@ Applied through the GhidraMCP plugin on 2026-09-25/26. Nothing is saved to disk 
 
 | Step | Count | Record |
 |---|---:|---|
-| Existing functions renamed (all `FUN_*` / `FORTH_*` / `AGO_Init` / `forth_*`) | 682 | `renames.csv` (old name, new name, confidence) |
-| Functions created (resident code Ghidra had not found; mostly targets reached only through function pointers or `jsr -N(a4)` stubs) | 181 | `created_functions.csv` (address, name, analyst size, Ghidra body size) |
+| Existing functions renamed (all `FUN_*` / `FORTH_*` / `AGO_Init` / `forth_*`) | 682 | `renames.csv` (old name, new name, confidence; in the git history) |
+| Functions created (resident code Ghidra had not found; mostly targets reached only through function pointers or `jsr -N(a4)` stubs) | 181 | `created_functions.csv` (address, name, analyst size, Ghidra body size; in the git history) |
 | **Resident code functions now in the project** | **863** | all names equal `tools/functions.csv` (checked) |
 
 * Source of names: `tools/functions.csv` (confidence high / med / low per row; low names describe what the code does but are guesses).

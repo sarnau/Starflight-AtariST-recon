@@ -175,7 +175,7 @@ struct zenv {
 	BYTE ze_temp;		/* +0A temperature class of the zone (tempname_planet[]): pl_temp_hot - i */
 };
 
-/* globals of the creature / TV shot state (data hunk); see notes/w19_data.csv */
+/* globals of the creature / TV shot state (data hunk) */
 
 
 /* functions (moved here from the declarations repeated in the C sources) */

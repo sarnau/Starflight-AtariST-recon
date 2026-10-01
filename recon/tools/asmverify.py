@@ -2,7 +2,7 @@
 """asmverify.py - verify.py extension for hand-written assembly modules (no `link a5`).
 
   asmverify.py --all                   the assembly modules of link_extra.csv (verify.py cannot verify them)
-  asmverify.py MODULE [MODULE ...]   rows from modules.csv/modules.d/link_extra.csv (src *.a68)  [--show: side by side]
+  asmverify.py MODULE [MODULE ...]   rows from modules.csv/link_extra.csv (src *.a68)  [--show: side by side]
   asmverify.py --ad-hoc SRC UNIT START END [CFLAGS]   (same without a manifest row; module name = SRC basename)
   asmverify.py --usa ...               against the USA build (see verify.py --usa): `SF_USA equ 0` set to 1
 
@@ -167,7 +167,7 @@ def run(row, show=False):
 
 
 def extra_rows():
-    """the assembly modules of link_extra.csv (not in modules.d, because verify.py cannot verify them)"""
+    """the assembly modules of link_extra.csv (not in modules.csv, because verify.py cannot verify them)"""
     import csv
     return [r for r in csv.DictReader(open(os.path.join(RECON, 'link_extra.csv'))) if r['src'].endswith('.a68')]
 

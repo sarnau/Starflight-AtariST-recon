@@ -1,6 +1,7 @@
-module,src,unit,start,end,cflags
-gfxasm,gfxasm.a68,C,1A30C,1A898,
-a4glue,a4glue.a68,C,1C1D4,1C1EA,
-init,init.a68,C,0x18,0x5A,
-crt0,crt0.a68,C,1C1EA,1C264,
-ovlmgr,ovlmgr.a68,C,1628,175E,
+module,src,unit,start,end,cflags,sub
+gfxasm,gfxasm.a68,C,1A30C,1A898,,
+a4glue,a4glue.a68,C,1C1D4,1C1EA,,
+init,init.a68,C,0x18,0x5A,,
+crt0,crt0.a68,C,1C1EA,1C264,,
+ovlmgr,ovlmgr.a68,C,1628,175E,,
+globals,globals.c,C,0,0,+x3,-2

@@ -1,5 +1,11 @@
 # Starflight ST: runtime / platform layer
 
+> Research note of 25–26 September, written before the reconstruction. Names, the compiler attribution and some
+> conclusions are superseded; the current reference is [docs/toolkit.md](../docs/toolkit.md),
+> [docs/architecture.md](../docs/architecture.md) and `recon/src`. Where this note and docs/ disagree, docs/ is right.
+> The names in `tools/stubs.csv` are unreliable: for example the toolkit entries S219–S231 are shifted against their
+> targets (S219 `Tdim` is `Tdraw`, S231 `Tlocate` is `btx_text`); `recon/build/out/STARFLT.sym` has the real names.
+
 How the ported C game in `STARFLT.AGO` (+ `O00..O02.OVL`) talks to the Atari ST.
 Companion files: `tools/stubs.csv` (all 314 + 161 a4 call-table entries, classified), `tools/stubs.py`
 (regenerates it), `tools/agolib.py`, `tools/funcs.py`, `tools/mkdis.py` (offline helpers; capstone / m68k-elf-objdump).

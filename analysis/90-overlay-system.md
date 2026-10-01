@@ -1,5 +1,9 @@
 # The overlay system of Starflight ST
 
+> Research note of 25–26 September, written before the reconstruction. Names and some conclusions are superseded (the old
+> names are mapped in §0); the current reference is [docs/architecture.md](../docs/architecture.md) §6,
+> `recon/src/ovlmgr.a68` and `recon/src/ovlload.c`. Where this note and docs/ disagree, docs/ is right.
+
 How `STARFLT.AGO`, `O00.OVL`, `O01.OVL` and `O02.OVL` cooperate: memory layout, file formats, tables, the manager code,
 the way `main` drives it, and where the design comes from. Written from the disassembly of the manager and its helpers
 (hunk 0 offsets `0x1512`–`0x175C`), the loader `AUTO/LOADAGO.PRG`, and `tools/ago.py` / `tools/code_tables.py` output.
@@ -8,6 +12,22 @@ Evidence tags: **[V]** verified for this note from disassembly or tool output; *
 (`20-runtime-platform.md`, `30-game-architecture.md`, `50-disk-and-protection.md`) and not re-derived here; **[I]** inference.
 Addresses: `C:xxxx` = offset in hunk 0 (Ghidra = `0x20028 + xxxx`); `D:xxxx` = offset in the data hunk, reached as `d16(a4)` with
 `a4 = data + 0x7FFE`; `Onn:xxxx` = offset in the body of an overlay file.
+
+## 0. Old names and current names
+
+This note uses the names of the early Ghidra project (and `20-runtime-platform.md` its own). The reconstruction's names, from
+`recon/build/out/STARFLT.sym` and the sources:
+
+| Address | Name in this note (or in `20-runtime-platform.md`) | Current name | Source |
+|---|---|---|---|
+| `C:163A` | `ovl_manager_entry` | `_ovmgr` (also `.segload`) | `recon/src/ovlmgr.a68` |
+| `C:16B0` | `ovl_load_wrapper` (`ov_load_call`) | part of `_ovmgr` (+0x76, the local `ovlcall`) | `recon/src/ovlmgr.a68` |
+| `C:1628` | `ovload` | `_segload` | `recon/src/ovlmgr.a68` |
+| `C:16DC` | `ovl_unload` | `ovunload` | `recon/src/ovlmgr.a68` |
+| `C:1512` | `ovl_load` (`ov_read`) | `ovl_load` | `recon/src/ovlload.c` |
+| `C:14AC` | `ovl_read_cb` (`ov_read_cb`) | `ovl_read_cb` | `recon/src/ovlload.c` |
+| `C:148C` | (wrapper; `ov_fread`) | `file_read` | `recon/src/ovlload.c` |
+| `C:11FEC` | `file_proc` | `fileproc` | `recon/src/fileproc.c` (docs/toolkit.md §3.3) |
 
 ## 1. Summary
 
@@ -247,8 +267,9 @@ case 3: case 6:  /* Planet surface */ ovl2_load_trigger();  next = tv_handler(pr
 * The intro (credits, title animation, legal notice) is entry `O00:071A`, run once at start-up right after loading O00 and unloaded again before the first state runs.
 * Call topology [A]: 4 resident→O00, 159 resident→O01 and 14 resident→O02 call sites, and **no overlay→overlay** call; overlays call the resident code through the 314 resident stubs
   (about 3,500 `jsr d(a4)` sites in overlays against about 2,100 in the resident code).
-* One place needs both O01 and O02 code at once: the hourly upkeep routine `C:7628` (crew heal / "Crew Deceased!") calls entries in both. [A] Presumably it is only reached in a state where the
-  needed overlay is the resident one, but how the game avoids clobbering the buffer there was not analysed [I].
+* One place needs both O01 and O02 code at once: the hourly upkeep routine `C:7628` (crew heal / "Crew Deceased!") calls entries in both. [A] **Resolved since:** it is
+  `ship_fuel_tick` (`recon/src/planet_sys.c`), which tests `isplanet()` and calls only the overlay of the current mode: O01's `ship_heal_tick`/`ship_repair_tick` in space,
+  O02's `weather_is_calm`/`crew_heal_tick` on a planet (docs/architecture.md §6).
 
 ## 8. A worked example: leaving the Starport for space
 
@@ -265,7 +286,7 @@ case 3: case 6:  /* Planet surface */ ovl2_load_trigger();  next = tv_handler(pr
   (Metacomco's `ovs.a`, shipped with Lattice C, has the same header and a `bsr.w` + `DC.L` stub, but a 32-byte-per-entry table with levels and ordinates and a `LoadSeg`-based loader).
 * **Aztec `ln`.** The linker of Aztec C 3.6a writes exactly the header of §4.1 for a segmented program (`70-copyright-and-compiler.md`) [V]. The Aztec manual's description of segmentation
   (automatic load on first call, freed only by an explicit call, `segload`/`freeseg`) fits Starflight's behaviour. That the table layout of §4.3 and the 8-byte stubs are Aztec's own format
-  is likely but **not verified** (`ln`'s table-writing code was not disassembled) [I].
+  was likely but not verified here; **settled since** by the byte-identical relink with the real `ln`, which produces them unchanged.
 * **MicroMagic's part.** The loading step was replaced: no `LoadSeg`, no ordinate/level bookkeeping, whole-file reads through the game's ST file layer with logical disks, one shared buffer,
   and stubs that are rewritten in place. `main`'s explicit `ovl_unload` calls replace the Amiga's implicit "unload by loading over" handling.
 * **Not related to Omega.** Omega (also a MicroMagic port) loads its tile and text groups through the shared resource layer; it has no code overlays.
@@ -292,7 +313,10 @@ Disassembling the manager: `C:1512`–`C:175C` of the relocated hunk-0 image (`t
 
 ## 12. Open questions
 
-* Whether the table layout (§4.3) and stub format (§4.2) are Aztec `ln`'s own (compare with `ln`'s table writer).
-* How the upkeep routine that reaches both O01 and O02 code (`C:7628`) is protected against the one-overlay-at-a-time restriction.
-* The USA build's loader allocation for inline overlays (whether it too uses a single shared buffer) was not analysed.
-* Overlay contents are named only in `tools/functions.csv` (they are not in the Ghidra project; see `ghidra-project-notes.md`).
+* ~~Whether the table layout (§4.3) and stub format (§4.2) are Aztec `ln`'s own.~~ Settled: the byte-identical relink with Aztec 3.6a's `ln`
+  reproduces them (`70-copyright-and-compiler.md`, last section).
+* ~~How the upkeep routine that reaches both O01 and O02 code (`C:7628`) is protected against the one-overlay-at-a-time restriction.~~ Settled:
+  `ship_fuel_tick` tests `isplanet()` and calls only the resident mode's overlay (§7).
+* The USA build's loader allocation for inline overlays (whether it too uses a single shared buffer) was not analysed. **Still open.**
+* ~~Overlay contents are named only in `tools/functions.csv`.~~ Settled: `recon/tools/ghidra_sync.py` loads the overlays into the Ghidra project at
+  `0x80000` / `0x90000` / `0xB0000` with their names from the relink's symbol file.

@@ -1,5 +1,9 @@
 # Ghidra project changes (STARFLT.AGO)
 
+> Research note of 25–26 September, written before the reconstruction. Superseded: the Ghidra project is now brought up
+> to date from the relink's symbols and the C sources by `recon/tools/ghidra_sync.py`, which replaces the names, types
+> and overlays recorded here. Where this note and docs/ disagree, docs/ is right.
+
 Applied through the GhidraMCP plugin on 2026-09-25/26. Nothing is saved to disk until the project is saved in Ghidra (File → Save).
 
 | Step | Count | Record |

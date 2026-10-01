@@ -1,5 +1,9 @@
 # Starflight (Atari ST) — game-data `*.DAT` files
 
+> Research note of 25–26 September, written before the reconstruction. Names and some conclusions are superseded; the
+> current reference is [docs/data-files.md](../docs/data-files.md) (its §15 lists the corrections to this note) and
+> `recon/src`. Where this note and docs/ disagree, docs/ is right.
+
 Scope: `GAME.DAT`, `GAME1..4.DAT`, `GALAXY.DAT`, `ENCNTRS.DAT`, `VESSELS.DAT`, `PHRSCTRL.DAT`, `ARTIFAX.DAT`,
 `EARTH.DAT`. Everything is big-endian (68000). Reader/dumper: `tools/starflight_data.py`
 (`galaxy`, `galaxy-map`, `vessels`, `encounters`, `artifacts`, `phrases`, `earth`, `save`, `savediff`, `all`).

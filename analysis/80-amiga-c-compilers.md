@@ -1,5 +1,9 @@
 # Amiga C compilers of 1986–1990: how Lattice C, SAS/C and Manx Aztec C differ
 
+> Research note of 25–26 September, written before the reconstruction. It is still accurate in substance; the byte-identical
+> relink with Aztec C 3.6a settled the identification (see `70-copyright-and-compiler.md` and
+> [docs/architecture.md](../docs/architecture.md) §12). Where this note and docs/ disagree, docs/ is right.
+
 Written while identifying the compiler behind Starflight (`70-copyright-and-compiler.md`). It records what actually differs between the
 compilers, releases and runtimes that were examined, with the evidence for each statement.
 
@@ -21,6 +25,7 @@ Evidence tags used throughout:
   4. *`switch`.* Lattice 5.00/5.02: table of `bra.w`; Lattice 5.04/SAS/C 5.10: word offsets **after** the jump; Aztec: word offsets **before** the compare [B].
 * **What separates releases of the same compiler:** Aztec 3.4 → 3.6a: delayed stack cleanup (`+x3`); Aztec 3.6a → 5.0a: register variables widen to D2–D7 + A6, 16-bit `switch` form appears;
   Lattice 5.00 → 5.02: almost nothing in the code generator; Lattice 5.02 → 5.04: a new `switch` code generator; 5.04 → SAS/C 5.10: library largely recompiled, startup source changed [B][M][S].
+* **Confirmed later:** Aztec C 3.6a was run under the `vamos` emulator for the byte-identical relink (`recon/setup.sh`, `recon/relink.sh`), and every one of the game's C modules is compiled there with `+x3`.
 
 ## 2. What was examined
 

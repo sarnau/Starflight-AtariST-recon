@@ -1,5 +1,11 @@
 # Is there a Forth interpreter in Starflight ST?
 
+> Research note of 25–26 September, written before the reconstruction. Names and some conclusions are superseded; the
+> current reference is [docs/architecture.md](../docs/architecture.md) and `recon/src`. Where this note and docs/ disagree,
+> docs/ is right. The answer (no Forth, compiled C) stands. The Ghidra labels `FORTH_*` / `forth_main` discussed below are
+> gone: `main` is `main`, and the "named buffers" (`inittvinven1`, `initbridge`, `finicomm` …) are the tags passed to
+> `arena_alloc` / `arena_init` / `arena_reset` (`recon/src/main.c`).
+
 **Short answer: no.** The original Starflight (Binary Systems / Electronic Arts, 1986) was written in Forth,
 but the Atari ST program in `STARFLT.AGO` + `O00–O02.OVL` is **compiled C** with no Forth inner
 interpreter, no dictionary and no threaded code. The Forth heritage survives only in a few names and in

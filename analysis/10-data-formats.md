@@ -1,5 +1,10 @@
 # Starflight (Atari ST) - resource / asset file formats
 
+> Research note of 25–26 September, written before the reconstruction. Names and some conclusions are superseded; the
+> current reference is [docs/data-files.md](../docs/data-files.md) §9–12 (BTX, TLB, font, song library),
+> [docs/toolkit.md](../docs/toolkit.md) §8.3 (the song sequencer) and `recon/src`; data-files.md §15 lists corrections to
+> this note. Where this note and docs/ disagree, docs/ is right.
+
 Scope: `*.TLB` (TLBR tile libraries), `STARFLT.SLB` (SLBR), `*.BTX` (TEXT), `STARFLT.FON`.
 Tool: `tools/starflight_assets.py` (Python 3 + Pillow). Output: `extracted/` (tiles, sheets, font, text, sound).
 Omega reference: `Omega-Origin-Systems/Omega Game Code/FILEFORMATS.md` and `GRAPHICS.md` (+ `recon/omega/*.c`).

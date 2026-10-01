@@ -1,5 +1,9 @@
 # Copyright year, who built it, and which C compiler
 
+> Research note of 25–26 September, written before the reconstruction. It is still accurate in substance: the byte-identical
+> relink with Aztec C 3.6a settled the compiler question (the last section, formerly "Still open", records the result). Current reference:
+> [docs/architecture.md](../docs/architecture.md) §12 and `recon/README.md`. Where this note and docs/ disagree, docs/ is right.
+
 ## 1. Copyright year and credits
 
 | Fact | Evidence | Status |
@@ -75,7 +79,8 @@ Aztec C 3.6a's `ln` (`disk1/bin/ln`, code near file offset `0x2768`–`0x283C`) 
 **Aztec `ln` segmentation output**, not MicroMagic's tooling and not Blink's (it merely follows the AmigaDOS overlay-supervisor convention that Lattice/Blink also use).
 The Aztec manual's description of segmentation matches Starflight's design point for point: a segment is loaded automatically when the root calls a subroutine in it, it "remains in memory until the root segment explicitly frees the memory by calling a special library function"
 (the game's `ovunload`, called only from `main`), and library routines `segload()`/`freeseg()` exist (`lib/segload.o` is on the 3.6a disks). MicroMagic replaced the load step (whole `O%02d.OVL` files through the ST file layer, stubs rewritten in place); the header and the stub idea come from the linker. That the `HUNK_OVERLAY` block layout decoded in `60-code-tables.md`
-(`{file position, stub area, descriptor}`, 8-byte `bsr.w` stubs) is also Aztec's segment table is likely but not verified here: Blink's own overlay table has 32-byte entries, which Starflight's does not, and `ln`'s table-writing code was not disassembled.
+(`{file position, stub area, descriptor}`, 8-byte `bsr.w` stubs) is also Aztec's segment table was likely but not verified here: Blink's own overlay table has 32-byte entries, which Starflight's does not, and `ln`'s table-writing code was not disassembled.
+**Settled since:** the relink with the real `ln` reproduces the table and the stubs byte for byte (last section).
 
 ### Lattice packages examined (negative result; all from user-supplied zips or `archive.org`, nothing executed; all the disk images, user-supplied and downloaded, are in the repository folder `Amiga Compiler/`; the OCR text of the manuals is not kept)
 
@@ -114,12 +119,16 @@ Both releases compile the same utility sources (`cat`, `cmp`, `du`, `touch`, …
 * Pointer-plus-constant stores (3.4: `move.l a2,d0 ; add.l #14,d0 ; move.l d0,8(a2)`; 3.6a: `movea.l a2,a0 ; adda.l #14,a0 ; move.l a0,8(a2)`) — this idiom occurs only once in Starflight, in a different construct (`return p + 12`), so it is uninformative.
 
 Measured over every `call → {cleanup, use-of-result}` pair, the result-first form is **0 %** in 3.4, **78.3 %** in 3.6a and **78.0 %** in Starflight (41.9 % in 5.0a). The 22 % of Starflight sites that still have the cleanup first match 3.6a's 22 %.
-Starflight's `forth_main` shows it at once: `jsr … ; tst.w D0w ; addq.w #2,SP ; bge.b …`.
+Starflight's `main` shows it at once: `jsr … ; tst.w D0w ; addq.w #2,SP ; bge.b …`.
 Together with the register convention (rules out 5.0a) and the `ln` header (3.6a `ln` emits it), the compiler is **Aztec C 3.6a**. Caveat: the comparison uses each compiler's own utility programs, not a rebuild of Starflight's sources; the 0 % / ~80 % contrast is
 large and holds over ~1,350 and ~2,050 call sites, but a rebuild of a known Starflight function with 3.6a `cc` (needs an emulator) would be the definitive proof.
 
-### Still open
+### Settled by the relink (formerly "Still open")
 
-* A confirmation by actually compiling: Aztec 3.6a's `cc`/`as`/`ln` are 68000 Amiga programs; running them needs an Amiga emulator and Kickstart, which are not set up here. Compiling a small reconstructed function and comparing with the decompiled Starflight code would prove the version.
-* Minor Aztec 3.6a version numbers (3.6a versus later 3.6 point releases) cannot be separated from the disks.
-* To reproduce a build: Aztec C68K 3.6a (`cc`, `as`, `ln`, `lb`, `c.lib` 16-bit-int library, `segload`), small code and small data model (`ln` builds the a4 jump table and `_Dorg+32766`), segmentation (`+o`) for the three overlays.
+* **Confirmed by compiling.** Aztec C 3.6a's `cc`, `as` and `ln` run on the host under the `vamos` emulator (`recon/setup.sh`), and
+  `recon/relink.sh` rebuilds all four files (`STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL`) byte-identical from the reconstructed sources.
+  The linker identifies itself as `Aztec C68K Linker 3.6a  12-18-87` (`recon/build/out/STARFLT.log`).
+* **The overlay format is `ln`'s.** The `HUNK_OVERLAY` table and the 8-byte entry stubs come out of the real `ln` unchanged, so they are
+  Aztec's own segment format, not MicroMagic's.
+* **The overlay manager is Manx's `segload`, adapted** by MicroMagic to the ST's file I/O (`recon/src/ovlmgr.a68`, `_ovmgr` / `_segload` / `_ovunload`).
+* Build recipe, for reference: Aztec C68K 3.6a (`cc`, `as`, `ln`, `c.lib` 16-bit-int library), small code and small data model (`ln` builds the a4 jump table, A4 = data + 32766), `cc +x3` for every module, segmentation `+o1`/`+o2`/`+o3` for the three overlays (docs/architecture.md §3 and §12).

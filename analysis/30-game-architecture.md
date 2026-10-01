@@ -1,5 +1,9 @@
 # Starflight ST - architecture of the game program
 
+> Research note of 25–26 September, written before the reconstruction. Names and some conclusions are superseded; the
+> current reference is [docs/architecture.md](../docs/architecture.md), [docs/starport.md](../docs/starport.md),
+> [docs/space-flight.md](../docs/space-flight.md) and `recon/src`. Where this note and docs/ disagree, docs/ is right.
+
 Scope: `STARFLT.AGO` hunk 0 (resident code) and the three overlays `O00.OVL`, `O01.OVL`, `O02.OVL` (hunks 3, 4, 5).
 Method: static analysis of the relocated images with `tools/arch.py` (Python + capstone; helpers `tools/archdis.py`
 = annotated disassembly, `tools/archx.py` = callers), cross-checked with the Ghidra project. Companion table:

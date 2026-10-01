@@ -1,5 +1,9 @@
 # Starflight (Atari ST): disk images and copy protection
 
+> Research note of 25–26 September, written before the reconstruction. The disk-image and STX parts are still valid;
+> the copy-protection part is superseded by [docs/copy-protection.md](../docs/copy-protection.md) (see its "Corrections
+> to the older notes") and `recon/src`. Where this note and docs/ disagree, docs/ is right.
+
 Preservation research. Nothing here modifies the game or produces a cracked binary. "VERIFIED" = reproduced from the
 bytes with the scripts named below; "INFERRED" = reasoned from evidence but not executed/decoded to the end.
 

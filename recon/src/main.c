@@ -452,7 +452,7 @@ VOID tickbeep()
 	t = timrd();
 	while (timrd() == t)
 		idle_tick();
-	sndfrq(SV_C, 71, SND_FULL);
+	sndfrq(SV_C, PLAT(71, 113), SND_FULL);
 	while (timrd() == t + 1)
 		idle_tick();
 	sndfrq(SV_C, 0, SND_OFF);

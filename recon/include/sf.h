@@ -26,6 +26,30 @@ typedef unsigned long ULONG;
 #endif
 
 /*
+ * The machine (docs/amiga-version.md): ATARI, the default, or AMIGA (`cc -DAMIGA`; relink.sh amiga, verify.py --amiga): the
+ * Amiga version of 1989-10-31, an older build of the same source by the same compiler.  The Aztec compiler predefines
+ * MCH_AMIGA for both, so it cannot tell them apart.  The Amiga build loads its overlays as the USA release does (inline in
+ * starflt.ago), so it builds the SF_USA code paths too.
+ */
+#ifndef AMIGA
+#ifndef ATARI
+#define ATARI
+#endif
+#endif
+#ifdef AMIGA
+#undef SF_USA
+#define SF_USA 1
+#endif
+
+/* a value that differs between the machines: PLAT(atari, amiga) (the sound periods, for one: the YM2149's tone period on the
+ * ST, Paula's period, 1.59 times as large, on the Amiga) */
+#ifdef AMIGA
+#define PLAT(atari, amiga)	(amiga)
+#else
+#define PLAT(atari, amiga)	(atari)
+#endif
+
+/*
  * The logical disk of a file (fileproc, TLoad, btx_load): a file not found makes fileproc ask for that disk.  The EOA build
  * keeps the boot and Starport files on disk A and the space-flight files on disk B; the USA build loads them from A and the
  * saved games from B.  Files that keep their letter in both builds are written as the letter itself (the conversation files

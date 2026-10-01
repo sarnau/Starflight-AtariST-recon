@@ -41,7 +41,7 @@ WORD y, x, r, bio_dots, min_dots;
 		if (ry * ry + rx * rx > r2)
 			continue;
 		if (((bio_dots + min_dots) & 7) == 0) {
-			sndfrq(SV_A, rand(852) + 284, SND_FULL);
+			sndfrq(SV_A, rand(PLAT(852, 1356)) + PLAT(284, 452), SND_FULL);
 			while (timrd() <= t)
 				;
 			t++;

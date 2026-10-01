@@ -73,7 +73,7 @@ WORD y, x;
 		tv_fuel_consume_weapon(stun ? 1 : 2);
 		planet_view_cell_to_pixel(&y, &x);
 		scrcopy();
-		sndfrq(SV_A, 3216, SND_FULL);
+		sndfrq(SV_A, PLAT(3216, 5112), SND_FULL);
 		if (!stun) {
 			drwline(by, bx, y, x, CLR_ORANGE);
 			kbtime(1);

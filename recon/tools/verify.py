@@ -3,6 +3,10 @@
 
   verify.py MODULE [MODULE ...]        modules are rows of recon/modules.csv   (or: verify.py --all)
   verify.py --list
+  verify.py --amiga MODULE ... | --all the same against the Amiga version (games/starflight_amiga.zip, docs/amiga-version.md),
+                                       compiled with -DAMIGA, function by function: each function of the module is compared
+                                       with the Amiga function recon/amiga_functions.csv gives for its name (tools/amiga.py),
+                                       wherever the Amiga link put it
   verify.py --usa MODULE ... | --all   the same against the USA build (games/Star Flight - Electronic Arts (USA).stx): compiled with
                                        -DSF_USA=1 (assembly modules: their `SF_USA equ 0` line set to 1), each module's
                                        range taken over from the EOA manifest through the word alignment of tools/build_diff.py
@@ -40,6 +44,7 @@ CALLS = ('jsr', 'bsr', 'bsr.w', 'bsr.b')
 # ------------------------------------------------------------------ original bytes
 _orig = {}
 USA = False                                                      # --usa: the USA build is the original
+AMIGA = False                                                    # --amiga: the Amiga version is the original
 _usa = {}
 
 
@@ -126,7 +131,9 @@ def build(row, keep=None):
     shutil.copy(src, work)
     base, ext = os.path.splitext(row['src'])
     flags = row['cflags'].split()
-    if USA:
+    if AMIGA and ext not in ('.asm', '.a68', '.s'):
+        flags = flags + ['-DAMIGA']
+    elif USA:
         if ext in ('.asm', '.a68', '.s'):
             t = open(os.path.join(work, row['src'])).read()
             open(os.path.join(work, row['src']), 'w').write(re.sub(r'^(SF_USA\s+equ\s+)0', r'\g<1>1', t, flags=re.M))
@@ -310,7 +317,51 @@ def span(row):
     return start, end
 
 
+def verify_amiga(row, verbose=True):
+    """the module compiled with -DAMIGA, each function against its Amiga counterpart"""
+    import amiga
+    if os.path.splitext(row['src'])[1] in ('.asm', '.a68', '.s'):
+        if verbose:
+            print('%-14s %-8s (assembly: not compared with the Amiga build)' % (row['module'], row['src']))
+        return 'SKIPPED'
+    fmap = amiga.load_functions()
+    work, base, defined = build(row)
+    mine, funcs = module_span(work, base, defined)
+    shutil.rmtree(work, ignore_errors=True)
+    if len(mine) % 4 == 2 and mine[-2:] == b'\0\0':
+        mine = mine[:-2]
+    order = sorted((o, n[1:]) for n, o in funcs.items())
+    good, bad, st_only, unknown = [], [], [], []
+    for i, (o, n) in enumerate(order):
+        e = order[i + 1][0] if i + 1 < len(order) else len(mine)
+        r = fmap.get(n)
+        if r is None:
+            unknown.append(n)
+            continue
+        if r['match'] == 'st_only':
+            st_only.append(n)
+            continue
+        a0, a1 = int(r['start'], 16), int(r['end'], 16)
+        v, det = compare(amiga.original(r['unit'])[a0:a1], mine[o:e], a0)
+        (bad if v == 'MISMATCH' else good).append((n, v, det, r['unit'], a0, a1))
+    verdict = 'MISMATCH' if bad or st_only or unknown else 'IDENTICAL-MODULO-LINKER'
+    if verbose:
+        print('%-14s %-8s %d functions: %d identical, %d differ, %d only on the ST, %d unknown  %s' % (
+            row['module'], row['src'], len(order), len(good), len(bad), len(st_only), len(unknown), verdict))
+        for n, v, det, u, a0, a1 in bad:
+            print('   %-28s %s:%05X..%05X  ' % (n, u, a0, a1) + (det if isinstance(det, str) else '%d difference(s), first @%04X %s | orig %s | rebuilt %s' % ((len(det),) + tuple(det[0]))))
+        if st_only:
+            print('   only on the ST (to leave out under AMIGA): ' + ' '.join(st_only))
+        if unknown:
+            print('   not in recon/amiga_functions.csv: ' + ' '.join(unknown))
+        for l in DIAG[:6]:
+            print('   compiler: ' + l)
+    return verdict
+
+
 def verify(row, verbose=True):
+    if AMIGA:
+        return verify_amiga(row, verbose)
     unit = row['unit']
     start, end = span(row)
     orig = original(unit)[start:end]
@@ -353,15 +404,41 @@ def verify(row, verbose=True):
     return verdict
 
 
+def show_amiga(row):
+    """--amiga --show: each function of the module that differs from its Amiga counterpart, side by side"""
+    import amiga
+    fmap = amiga.load_functions()
+    work, base, defined = build(row)
+    mine, funcs = module_span(work, base, defined)
+    shutil.rmtree(work, ignore_errors=True)
+    order = sorted((o, n[1:]) for n, o in funcs.items())
+    for i, (o, n) in enumerate(order):
+        e = order[i + 1][0] if i + 1 < len(order) else len(mine)
+        r = fmap.get(n)
+        if not r or r['match'] == 'st_only':
+            print('== %s: only on the ST' % n)
+            continue
+        a0, a1 = int(r['start'], 16), int(r['end'], 16)
+        orig = amiga.original(r['unit'])[a0:a1]
+        if compare(orig, mine[o:e], a0)[0] != 'MISMATCH':
+            continue
+        print('== %s  Amiga %s:%05X..%05X' % (n, r['unit'], a0, a1))
+        side_by_side(orig, mine[o:e])
+
+
 def show(row):
     """side-by-side disassembly of original and rebuilt module, differing lines marked"""
-    import difflib
     unit = row['unit']
     start, end = span(row)
     orig = original(unit)[start:end]
     work, base, defined = build(row)
     mine, funcs = module_span(work, base, defined)
     shutil.rmtree(work, ignore_errors=True)
+    side_by_side(orig, mine)
+
+
+def side_by_side(orig, mine):
+    import difflib
 
     def lines(buf):
         out, pos = [], 0
@@ -389,14 +466,17 @@ def show(row):
 
 
 def main():
-    global USA
+    global USA, AMIGA
     args = sys.argv[1:]
     if args and args[0] == '--usa':
         USA = True
         args = args[1:]
+    if args and args[0] == '--amiga':
+        AMIGA = True
+        args = args[1:]
     mods = load_modules()
     if args and args[0] == '--show':
-        show(mods[args[1]])
+        (show_amiga if AMIGA else show)(mods[args[1]])
         return 0
     if not args or args[0] == '--list':
         for n, r in mods.items():

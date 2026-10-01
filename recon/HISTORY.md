@@ -1936,3 +1936,18 @@ the floppy, the data hunk lies at 0x27416, not at 0x2EE52 as under GEMDOS emulat
 45 s instead of 7. They share nothing once the loader builds into the release's own directory (`build/loader`,
 `build_usa/loader`; `loader/build.py` used `build/loader` for both, and the EOA relink deletes `build/`). Checked: `check.sh`
 passes.
+
+**The Amiga version: the switch, the function map, verify.py --amiga (started).** `include/sf.h` gains the machine:
+`ATARI` by default, `AMIGA` with `cc -DAMIGA` (neither is predefined: Aztec defines `MCH_AMIGA` for both), `AMIGA` setting
+`SF_USA 1`, and `PLAT(atari, amiga)` for values that differ. `tools/amiga.py` extracts the Amiga `starflt.ago` and matches
+every function of the USA build to it (`amiga_functions.csv`): exact matches where one function on each side is equal,
+equal stubs placed by the nearest certain match, the rest paired best-first by instruction similarity with the shared
+immediates and the expected place as tie-breaks (the classifiers `islower` / `isupper` / `isdigit` are the same shape and
+first came out crossed). Of the resident code's ST functions 574 are the Amiga's, 118 differ, 164 are the ST's alone; the
+overlays 803 equal, 30 differ, 2 the ST's; 130 functions are the Amiga's alone. `verify.py --amiga` compiles a module with
+`-DAMIGA` and compares it function by function with the Amiga functions the map names (the Amiga link moves files: the
+Bridge and the conversation modules come last in its resident code), `--show` side by side. First run: 116 of the 203 C
+modules equal the Amiga as they stand. The sound periods, the first difference fixed: the Amiga's are 1.59 times the ST's
+(Paula against the YM2149), now `PLAT()` at the 8 call sites and in `NOTE_E5`; with them o0_dock, o1_dock, o1_scan_beam,
+o1_scan_screen and o2_tv_beam equal the Amiga. `ghidra_sync.py` blanks the `#ifdef AMIGA` branches as it does the USA ones.
+Checked: `check.sh` passes (the ST builds unchanged).

@@ -84,6 +84,30 @@ EOA release: `asmcheck` of every C module against the committed source (HEAD), a
 code); last `ghidra_sync.py --dry-run`, which writes `build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
 and a failed step shows the last lines of its output (`tools/check.py`).
 
+## The Amiga version (in progress)
+
+The Amiga version is an older build of the same source by the same compiler ([docs/amiga-version.md](../docs/amiga-version.md)).
+The goal is the same: one source that also compiles to the Amiga's `starflt.ago` byte for byte. The approach is a hybrid:
+
+* **Shared files** for the game code and the portable toolkit, with the machine switched by `#ifdef AMIGA` / `#ifdef ATARI`
+  (`include/sf.h`: `ATARI` is the default, `cc -DAMIGA` builds the Amiga; `AMIGA` also sets `SF_USA 1`, as the Amiga loads
+  its overlays from its own file) and `PLAT(atari, amiga)` for a value that differs (the sound periods).
+* **Files of its own** for the Amiga's hardware layer (Intuition, graphics, the audio, timer and input devices, the music
+  task, the start), which has no counterpart on the ST; the ST's hardware modules are left out of the Amiga link.
+
+```
+python3 recon/tools/amiga.py map                 # match the ST functions to the Amiga program -> recon/amiga_functions.csv
+python3 recon/tools/amiga.py status              # same / changed / Amiga only / ST only, per unit
+python3 recon/tools/verify.py --amiga --all      # each module compiled -DAMIGA, function by function against the Amiga
+python3 recon/tools/verify.py --amiga --show M   # the functions of module M that differ, side by side
+```
+
+The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
+unit of comparison is the function: `amiga_functions.csv` lists every Amiga function with the ST function it matches (by
+instructions, the linker's operands aside; equal-looking functions placed by position and constants), and the Amiga-only
+ones as `amiga_<unit>_<offset>` until they are reconstructed. The Amiga program comes from `games/starflight_amiga.zip`
+(extracted into `recon/build_amiga/orig`).
+
 ## Compiler options that reproduce Starflight
 
 * `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see `analysis/80`). Default for every module.

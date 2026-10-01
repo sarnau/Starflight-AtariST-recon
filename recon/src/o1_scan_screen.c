@@ -129,7 +129,7 @@ BYTE slot;
 	t = timrd();
 	i = 0;
 	do {
-		sndfrq(SV_A, rand(852) + 284, SND_FULL);
+		sndfrq(SV_A, rand(PLAT(852, 1356)) + PLAT(284, 452), SND_FULL);
 		while (timrd() <= t)
 			;
 		t++;

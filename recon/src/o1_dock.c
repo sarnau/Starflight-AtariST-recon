@@ -324,7 +324,7 @@ WORD y, x;
 	for (i = 4; i >= 0; i--) {
 		Tdraw(y, x, TG_LAUNCH, i + LAUNCH_DIGIT);
 		scrflip();
-		sndfrq(SV_A, 536, SND_FULL);
+		sndfrq(SV_A, PLAT(536, 854), SND_FULL);
 		ticwait(4);
 		snd_mute_all();
 		Tdraw(y, x, TG_LAUNCH, i + LAUNCH_DIGIT_S);
@@ -352,7 +352,7 @@ VOID warpfx()
 	Tmouse(TG_ALWAYS, AL_BUSY);
 	setshow(0);
 	mainview_clip();
-	f = rand(536) + 1072;
+	f = rand(PLAT(536, 854)) + PLAT(1072, 1708);
 	end = timrd() + 360;		/* 4.8 s */
 	while (timrd() <= end) {
 		sndfrq(SV_A, (WORD) f, SND_FULL);
@@ -403,7 +403,7 @@ VOID dockanim()
 	scrflip();
 	scrcopy();
 	scrflip();
-	sndfrq(SV_A, 3216, SND_FULL);
+	sndfrq(SV_A, PLAT(3216, 5112), SND_FULL);
 	TPallette(TG_LAUNCH, LAUNCH_PALETTE, 0);
 	mainview_clip();
 	t = timrd();
@@ -497,7 +497,7 @@ VOID launchdoors()
 {
 	tw_clear();
 	tw_printf("Opening Docking Bay Doors\n");
-	sndfrq(SV_A, 3216, SND_FULL);
+	sndfrq(SV_A, PLAT(3216, 5112), SND_FULL);
 	doorsopen();
 	snd_mute_all();
 	tw_printf("Commencing Launch Sequence\n");

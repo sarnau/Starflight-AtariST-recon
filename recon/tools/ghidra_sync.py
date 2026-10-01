@@ -58,8 +58,9 @@ def norm(base):
 
 
 def eoa_only(text):
-    """the source as the EOA release compiles it (include/sf.h SF_USA 0, the binary Ghidra holds): the lines of an
-    `#if SF_USA` / `#if !SF_USA` branch that the EOA build skips are blanked (line numbers kept); other conditionals stay"""
+    """the source as the EOA release compiles it (include/sf.h SF_USA 0, ATARI, the binary Ghidra holds): the lines of an
+    `#if SF_USA` / `#if !SF_USA` / `#ifdef AMIGA` / `#ifdef ATARI` branch that the EOA build skips are blanked (line numbers
+    kept); other conditionals stay"""
     out, stack = [], []                                    # stack: (kind, keep) per open #if; kind 'usa' or 'other'
     for line in text.split('\n'):
         m = re.match(r'\s*#\s*(if|ifdef|ifndef|else|endif)\b(.*)', line)
@@ -67,6 +68,10 @@ def eoa_only(text):
             d, arg = m.group(1), m.group(2).strip()
             if d == 'if' and re.fullmatch(r'!?\s*SF_USA', arg):
                 stack.append(('usa', arg.startswith('!')))
+                out.append('')
+                continue
+            if d in ('ifdef', 'ifndef') and arg in ('AMIGA', 'ATARI'):   # the machine: the ST build is ATARI
+                stack.append(('usa', (arg == 'ATARI') == (d == 'ifdef')))
                 out.append('')
                 continue
             if d in ('if', 'ifdef', 'ifndef'):

@@ -96,7 +96,7 @@ WORD dock_docking_bay_screen()
 	t = timrd();
 	while ((LONG) w + t >= timrd()) {
 		if ((LONG) ws + t <= timrd()) {
-			sndfrq(SV_A, 142, SND_FULL);
+			sndfrq(SV_A, PLAT(142, 226), SND_FULL);
 			while ((LONG) ws + t + 1 > timrd())
 				;
 			sndfrq(SV_A, 0, SND_OFF);

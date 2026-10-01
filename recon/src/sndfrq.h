@@ -7,5 +7,5 @@
 #define SV_NOISE	3
 #define SND_OFF		0	/* volume: silent */
 #define SND_FULL	127	/* volume: loudest */
-#define NOTE_E5		189	/* 661 Hz, near E5's 659 */
+#define NOTE_E5		PLAT(189, 301)	/* 661 Hz, near E5's 659 */
 #endif

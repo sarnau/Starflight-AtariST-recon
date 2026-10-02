@@ -54,7 +54,8 @@ The toolchain runs on macOS (and other Unix systems) through the `vamos` Amiga e
 recon/setup.sh
 ```
 
-sets up a Python environment with amitools / vamos and installs Aztec C 3.6a from the compiler disks. Then
+sets up a Python environment with amitools / vamos and installs Aztec C 3.6a (and Lattice C 3.03, for the Amiga's
+`c/loop.ago`) from the compiler disks. Then
 
 ```bash
 cd recon && ./relink.sh
@@ -76,6 +77,9 @@ python3 recon/tools/verify.py --all
 checks each of the 204 modules against the original code, and `recon/tools/asmcheck.py` compares a module's compiler
 output against a baseline, the check behind every rename. The rule of the project: no change may alter a single byte of the
 result. `recon/check.sh` runs all of these checks for both releases and the Amiga version and prints one line per step.
+The Amiga build has its own commands (`recon/tools/amiga_link.py`, `recon/loop/build.py`, `recon/tools/amiga_disk.py`:
+[recon/README.md](recon/README.md), "The Amiga version"). `relink.sh nowheel` builds the optional version without the
+code-wheel question, which is not the original ([docs/copy-protection.md](docs/copy-protection.md)).
 
 ## Updating Ghidra
 

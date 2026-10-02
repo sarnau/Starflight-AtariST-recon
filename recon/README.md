@@ -17,11 +17,13 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | Headers | one per subsystem (`gs.h`, `planet.h`, `bridge.h`, `comm.h`, `enc.h`, `creature.h`, `hyper.h`, `cargo.h`, ...), no longer one per worker; records several workers had reconstructed separately are one struct each: [Headers](#headers) |
 | **Full relink** | **`recon/relink.sh` produces `STARFLT.AGO`, `O00.OVL`, `O01.OVL`, `O02.OVL` byte-identical to the originals** (the real `ln`; `RELINK.md`) |
 | **Both releases** | the same source also builds the earlier **USA release** (`games/Star Flight - Electronic Arts (USA).stx`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
+| **The Amiga version** | the same source with `-DAMIGA` and the Amiga's own hardware files (`src/am_*`) builds the Amiga's `starflt.ago` byte for byte; its `c/loop.ago` comes from `loop/` with Lattice C 3.03, and the rebuilt disk image is the original ADF: [The Amiga version](#the-amiga-version) |
+| Without the code wheel | an optional build, `SF_NO_CODEWHEEL` in `include/sf.h` (`relink.sh nowheel`, `amiga_link.py --nowheel`): not the original program, so never the default ([docs/copy-protection.md](../docs/copy-protection.md)) |
 
 ## Setup
 
 ```
-recon/setup.sh                       # venv + amitools/vamos + Aztec C 3.6a install tree (from "Amiga Compiler/*.zip") + smoke test
+recon/setup.sh                       # venv + amitools/vamos + Aztec C 3.6a and Lattice C 3.03 (from "Amiga Compiler/*.zip") + smoke test
 recon/tools/az cc +x3 foo.c          # run an Aztec tool:  cc, as, ln, lb, arcv ...   (volumes az: = recon/aztec36, work: = recon/work)
 ```
 
@@ -96,7 +98,7 @@ and a failed step shows the last lines of its output (`tools/check.py`).
 ## The Amiga version
 
 The Amiga version is an older build of the same source by the same compiler ([docs/amiga-version.md](../docs/amiga-version.md)).
-The goal is the same: one source that also compiles to the Amiga's `starflt.ago` byte for byte. The approach is a hybrid:
+The same source compiles to the Amiga's `starflt.ago` byte for byte (`check.sh` checks it). The approach is a hybrid:
 
 * **Shared files** for the game code and the portable toolkit, with the machine switched by `#ifdef AMIGA` / `#ifdef ATARI`
   (`include/sf.h`: `ATARI` is the default, `cc -DAMIGA` builds the Amiga; `AMIGA` also sets `SF_USA 1`, as the Amiga loads
@@ -112,17 +114,18 @@ python3 recon/tools/verify.py --amiga --all      # each module compiled -DAMIGA,
 python3 recon/tools/verify.py --amiga --show M   # the functions of module M that differ, side by side
 python3 recon/tools/amiga.py layout              # the Amiga's code as runs of source modules, in address order
 python3 recon/tools/amiga_link.py                # build, link and compare the Amiga's starflt.ago (build_amiga/link)
-python3 recon/tools/amiga.py bss                  # src/am_globals.c against the original's A4 references (--write: regenerate)
-python3 recon/tools/amiga.py sync                 # amiga_functions.csv's module column from the build (--check: compare)
-python3 recon/loop/build.py                       # the same for c/loop.ago (Lattice C 3.03)
-python3 recon/tools/amiga_disk.py                 # a bootable .adf: the Amiga disk with both rebuilt programs
-                                                  # (--nowheel for both: without the code-wheel question)
+python3 recon/loop/build.py                      # the same for c/loop.ago (Lattice C 3.03)
+python3 recon/tools/amiga.py bss                 # src/am_globals.c against the original's A4 references (--write: regenerate)
+python3 recon/tools/amiga.py sync                # amiga_functions.csv's module column from the build (--check: compare)
+python3 recon/tools/amiga_disk.py                # a bootable .adf: the Amiga disk with both rebuilt programs
+                                                 # (amiga_link.py / amiga_disk.py --nowheel: without the code-wheel question)
 ```
 
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
-unit of comparison is the function: `amiga_functions.csv` lists every Amiga function with the ST function it matches (by
-instructions, the linker's operands aside; equal-looking functions placed by position and constants), and the Amiga-only
-ones as `amiga_<unit>_<offset>` until they are reconstructed; `amiga_names.csv` names by hand what the matching cannot pair.
+unit of comparison is the function: `amiga_functions.csv` lists every Amiga function, its name, how it relates to the ST
+(`same`, `changed`, `named`: matched by instructions, the linker's operands aside, or named by hand in `amiga_names.csv`;
+`lib`; `st_only` for what only the ST has), the module of the build that holds it and the ST module it matches (`st`).
+`amiga.py map` made the first version by matching; `amiga.py sync` keeps the module column in step with the build.
 As the comparison masks call operands, `--amiga` also checks each direct call: the callee in the compiler's assembly against
 the Amiga function its jump-table slot or pc-relative target reaches ("the Amiga calls X, the source Y"). The library
 code (C:17488..1815E: string routines, lmul / ldiv, the segment loader and the glue of the exec, DOS, graphics, Intuition
@@ -287,11 +290,14 @@ recon/README.md          this file
 recon/RELINK.md          the relink: its steps, what it revealed about the original build, the original's bugs, the tools
 recon/HISTORY.md         the log of the reconstruction, one paragraph per batch
 recon/setup.sh           one-time toolchain setup
-recon/relink.sh          the full relink (`relink.sh usa`: the USA release)
+recon/relink.sh          the full relink (`relink.sh usa`: the USA release; `nowheel`: without the code-wheel question)
 recon/check.sh           every check, both releases and the Amiga
 recon/modules.csv        manifest of the modules (verify.py); link_extra.csv: the assembly modules and globals.c
+recon/amiga_*.csv        the Amiga build: amiga_modules.csv (its modules and parts), amiga_functions.csv (every Amiga
+                         function), amiga_names.csv (names given by hand), amiga_lib.csv (the c.lib members)
 recon/src/               reconstructed source, one .c per source file of the original (K&R C for Aztec; .a68 hand-written assembly),
-                         globals.c (the uninitialised variables) and the subsystem headers (*.h)
+                         globals.c (the uninitialised variables) and the subsystem headers (*.h); am_*.c / am_*.a68 /
+                         amiga.h: the Amiga's own files (its hardware layer, objects of several files, am_globals.c)
 recon/include/           sf.h (the basic types)
 recon/loader/            AUTO/LOADAGO.PRG in C (Alcyon C, not Aztec); build.py rebuilds and compares it byte for byte
 recon/loop/              the Amiga's c/loop.ago in C (Lattice C 3.03); build.py rebuilds and compares it, alink.py links
@@ -300,5 +306,5 @@ recon/tools/             az, vamos_run.py, setup_aztec.py, setup_lattice.py; the
                          the Amiga build amiga.py, amiga_link.py, amiga_disk.py; orig.py, omega_map.py, ghidra_sync.py,
                          sfemu.py and the tools built on it (planet_render, planet_survey, sim_encounters_trade,
                          asset_gallery, song_render)
-recon/aztec36/  lattice/  .venv/  work/     generated, not committed
+recon/aztec36/  lattice/  .venv/  work/  build*/     generated, not committed
 ```

@@ -10,7 +10,9 @@ O01.OVL        70480 bytes  IDENTICAL to the original
 O02.OVL        63796 bytes  IDENTICAL to the original
 ```
 
-(about 20 s on a laptop; results in `recon/build/out/game/`; `recon/check.sh` runs it with every other check, for both releases).
+(about 20 s on a laptop; results in `recon/build/out/game/`; `recon/check.sh` runs it with every other check, for both releases
+and the Amiga version). `relink.sh nowheel` builds the optional version without the code-wheel question (`include/sf.h`
+`SF_NO_CODEWHEEL`) into `recon/build_nowheel`; that one is not the original, and the comparison says so.
 
 What the identity means: every byte of code and data of the game is produced by the toolchain from the sources in `recon/src/`
 alone. The C in `recon/src/` is the reconstruction, including all initialised data (defined in the file that owns it, see "The
@@ -179,10 +181,10 @@ the name checks; each one was confirmed against the code.
 
 ## Tools (all under `recon/tools/`)
 
-The build: `relink.py` (compile, assemble, link; `which` names the release), `relink_diff.py [--details MODULE]` (per-module
+The build: `relink.py` (compile, assemble, link; `which` names the release, `builddir` the build directory), `relink_diff.py [--details MODULE]` (per-module
 comparison of the linked code with the original), `stubcmp.py` (the jump table and overlay entries), `pack.py` (the packed files
 against the originals), `disk_image.py` (the release's disk with the rebuilt files, bootable in an emulator). The checks:
-`check.py` (`recon/check.sh`: every check, both releases), `verify.py` and `asmverify.py` (one module against the original),
+`check.py` (`recon/check.sh`: every check, both releases and the Amiga), `verify.py` and `asmverify.py` (one module against the original),
 `asmcheck.py` (a module's assembly and diagnostics against a baseline: for changes that must not change code), `dupdecl.py`
 (declarations that repeat or contradict a shared header). Reading the original: `orig.py`, `omega_map.py`. The tools of the
 reconstruction's earlier steps (symbol reconciliation, data placement, the renaming sweeps) are retired: [HISTORY.md](HISTORY.md),

@@ -2223,3 +2223,12 @@ build_amiga/link_nowheel (312,064 bytes; compared function by function, again on
 with each block's data size and checksum and the header's file size set again; the rest of a last block keeps its old
 bytes, which keeps the normal image identical to the original (a first version that zeroed it did not). xdftool reads
 the file back as built. Checked: `check.sh` passes.
+
+**A consistency pass over the documentation.** After the Amiga build, loop.ago and the no-wheel option: recon/README's
+status table has rows for the Amiga version and the build without the code wheel, its setup line and the top-level
+README name Lattice C 3.03, the Amiga commands are in order (loop/build.py follows amiga_link.py, which it refers to),
+the description of amiga_functions.csv matches the table (every function placed, the module and st columns) instead of
+naming Amiga-only functions "until they are reconstructed", and the Layout lists the amiga_*.csv tables, the am_*
+sources and the build directories; RELINK.md and the README mention the Amiga in check.sh and `relink.sh nowheel`;
+games/README no longer calls the Amiga disk "for comparison"; the docs index and architecture.md point to the optional
+build and the Amiga version. Checked: `check.sh` passes.

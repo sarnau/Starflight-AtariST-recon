@@ -528,6 +528,8 @@ global used by more than one file is declared once, in the header of the subsyst
   `bridge_enter_system_mode`).
 * The objects of the original have odd data sizes, and its assembler aligned `ds 0` to an absolute even address. The
   relink reproduces both (RELINK.md).
+* The Amiga version was built with the same compiler; the program its disk runs after the game, `c/loop.ago`, with
+  Lattice C 3.03 ([amiga-version.md](amiga-version.md)).
 
 ## Related documents
 
@@ -538,4 +540,5 @@ global used by more than one file is declared once, in the header of the subsyst
 * [toolkit.md](toolkit.md): MicroMagic's ST toolkit.
 * [copy-protection.md](copy-protection.md): the disk images, the security code, `chkorig`.
 * [bugs.md](bugs.md): bugs of the original.
+* [amiga-version.md](amiga-version.md): the Amiga version, an older build of the same source.
 * [recon/README.md](../recon/README.md) and [recon/RELINK.md](../recon/RELINK.md): the reconstruction and the relink.

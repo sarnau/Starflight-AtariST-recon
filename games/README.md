@@ -1,8 +1,8 @@
 # games
 
-Disk images of Starflight for the Atari ST and the Amiga. The two Atari ST releases are the ones the
-reconstruction rebuilds; the Amiga version was added on 2026-10-01 from the TOSEC collection (2022-07-10 release), for
-comparison, with TOSEC's file names.
+Disk images of Starflight for the Atari ST and the Amiga. The reconstruction rebuilds all three: the two Atari ST
+releases, and the Amiga version, which was added on 2026-10-01 from the TOSEC collection (2022-07-10 release), with
+TOSEC's file names.
 
 | file | SHA-1 | notes |
 |---|---|---|

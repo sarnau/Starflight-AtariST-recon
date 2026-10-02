@@ -12,6 +12,8 @@
 #include "sf.h"
 #include "gfx.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_input.c */
+
 BYTE moubutn()
 {
 	if (!gmlup)
@@ -20,3 +22,4 @@ BYTE moubutn()
 		return (2);
 	return (0);
 }
+#endif

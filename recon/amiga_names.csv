@@ -173,3 +173,5 @@ C,175F0,_main
 C,17728,_cli_parse
 C,17960,_wb_parse
 O1,07074,testcomm
+C,153F0,stub1
+C,153F8,stub2

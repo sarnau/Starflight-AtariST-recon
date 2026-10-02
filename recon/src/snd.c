@@ -35,6 +35,8 @@
 #include "snd.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_snd.c and am_timer.c */
+
 #define CONTERM	(*(BYTE *) 0x484)
 #define HZ_200	(*(LONG *) 0x4ba)
 
@@ -228,3 +230,4 @@ WORD tim60s()
 {
 	return (12000);
 }
+#endif

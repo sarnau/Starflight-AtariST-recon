@@ -2064,3 +2064,14 @@ own `crt_src` (`+x3`) to the Amiga's bytes, so the Amiga build can take them fro
 source may now be a path under recon/); `_cli_parse` differs by inline string copies (an older Manx build), noted.
 `verify.py --amiga` compares assembly modules too (their routines as code throughout) and adds the Amiga's headers to
 every Amiga compile. Checked: `check.sh` passes (769 typed globals).
+
+**The Amiga: the ST's own hardware files marked, the font.** The 25 files that are the ST's alone (its screen, mouse,
+sound, drawing, GEMDOS, console, path and C-library code: `screen.c`, `mouse.c`, `snd.c`, `gemdos.c`, `path.c`,
+`memlib.c`, `string.c`, ...) have their bodies in `#ifdef ATARI` with the Amiga file that stands for them noted, so the
+Amiga build compiles none of them. `btxres`'s two stubs sit before `btx_load` on the Amiga too (the map had them one
+off), and `am_draw.c` defines the Amiga's own 8x8 font (`fontdat`, 1024 bytes at D:146A, which `ldfont` replaces with
+STARFLT.FON) and `lastclr` where its data lies. `verify.py --amiga --all`: every module compiled with `-DAMIGA` is the
+Amiga's (190), the ST's alone are empty there (28), and only Manx's `_cli_parse` differs (an older runtime). Left of the
+Amiga's code: the overlay manager's assembly (Manx's segment loader with the program file's handle), the start-up and a
+few routines of Manx's older library (`crt0`, `exit`, `close`, CreatePort / DeletePort and their neighbours); then the
+data segment and the link. Checked: `check.sh` passes (769 typed globals).

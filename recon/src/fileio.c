@@ -13,6 +13,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_path.c and am_dos.c */
+
 BYTE fs_sep = '\\';
 
 
@@ -108,3 +110,4 @@ BYTE *path;
 
 /* D:37F5 1 byte */
 BYTE fileio_pad = 0;
+#endif

@@ -16,6 +16,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: Manx's _main (aztec36/crt_src) */
+
 
 BYTE *allocTop = NULL;
 
@@ -54,3 +56,4 @@ WORD len;
 
 /* D:37FA 10 bytes */
 BYTE startup_data_tail[10] = { 0, 20, 0, 0, 0, 0, 0, 0, 0, 0 };
+#endif

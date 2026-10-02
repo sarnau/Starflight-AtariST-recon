@@ -14,6 +14,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: c.lib and am_path.c */
+
 VOID strcat(dst, src)
 BYTE *dst;
 BYTE *src;
@@ -73,3 +75,4 @@ VOID prninit()
 VOID prndone()
 {
 }
+#endif

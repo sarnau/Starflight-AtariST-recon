@@ -11,6 +11,8 @@
 #include "sf.h"
 #include "gfx.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_blit.c */
+
 VOID drwpat(rows, nbytes, pat, start)
 WORD rows;
 WORD nbytes;
@@ -38,3 +40,4 @@ WORD start;
 		p = q + linewds;
 	}
 }
+#endif

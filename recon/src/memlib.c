@@ -13,6 +13,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_dos.c, am_path.c and am_gfxasm.a68 */
+
 WORD atoi(s)
 BYTE *s;
 {
@@ -90,3 +92,4 @@ register BYTE c;
 		;
 	return (i - n);
 }
+#endif

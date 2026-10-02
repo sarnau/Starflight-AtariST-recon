@@ -9,6 +9,8 @@
 #include "sys.h"
 #include "colours.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_screen.c and am_draw.c */
+
 /*
  * fillrec: the clipped rectangle fill (MicroMagic ST toolkit; Omega's fillrec.c).
  *
@@ -465,3 +467,4 @@ WORD p;
 	curplan = p & (ismono ? 0 : (iscolor ? 3 : 1));
 	drawadr += curplan + curplan;
 }
+#endif

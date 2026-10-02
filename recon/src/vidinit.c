@@ -12,6 +12,8 @@
 #include "sys.h"
 #include "gfx.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_screen.c */
+
 /* D:2FBE 1 byte */
 BYTE stkdone = 0;
 
@@ -43,3 +45,4 @@ BYTE **argv;
 		scrinit();
 	}
 }
+#endif

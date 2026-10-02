@@ -10,6 +10,8 @@
  */
 #include "sf.h"
 
+#ifdef ATARI				/* the ST's alone (not in the Amiga build) */
+
 VOID plnmask(mask, xorv, colors, plane)
 register WORD *mask;
 register WORD *xorv;
@@ -28,3 +30,4 @@ register BYTE plane;
 		*xorv = colors ? 0 : -1;
 	}
 }
+#endif

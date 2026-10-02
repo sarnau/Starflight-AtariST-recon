@@ -22,6 +22,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_dos.c */
+
 #define STACK_RESERVE	2036		/* alloc keeps this many bytes below the stack free */
 
 BYTE *get_BSS_top();
@@ -145,3 +147,4 @@ WORD size;
 	allocTop += size;
 	return (p);
 }
+#endif

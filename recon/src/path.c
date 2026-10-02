@@ -17,6 +17,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_path.c */
+
 BYTE *basename(), haspath();
 
 VOID getdir(path, dest)
@@ -106,3 +108,4 @@ BYTE *s;
 {
 	return (*s == '/' || *s == '\\' || *s == '.' || (*s && s[1] == ':'));
 }
+#endif

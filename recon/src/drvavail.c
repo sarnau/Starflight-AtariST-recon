@@ -12,6 +12,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_path.c (devexists) */
+
 #define NFLOPS		(*(WORD *) 0x4a6L)	/* the TOS system variable _nflops: floppy drives attached */
 
 VOID get_nflops()
@@ -32,3 +34,4 @@ WORD drive;
 	}
 	return ((map & (1L << drive)) ? -1 : 0);
 }
+#endif

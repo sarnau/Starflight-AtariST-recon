@@ -13,6 +13,8 @@
 #include "gfx.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_draw.c */
+
 /* D:2FBF 1 byte - the font has FONT_EXT_GLYPHS more glyphs (rdfont) */
 BYTE fontext = 0;
 
@@ -277,3 +279,4 @@ BYTE gray;
 		moudraw();
 	return (iscolor ? 8 : 16);
 }
+#endif

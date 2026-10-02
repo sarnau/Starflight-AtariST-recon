@@ -18,6 +18,8 @@
 #include "gfx.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_dos.c */
+
 /* D:37C0 2 bytes - the colours drwchar's plane masks were last made for (drwchar.c's: it stays here, since as a word behind
    drwchar.c's odd-sized data it needs an alignment the relink cannot reproduce; sndtab, snddo.c's, must then follow it) */
 WORD lastclr = 0x0100;
@@ -114,3 +116,4 @@ VOID tick()
 
 /* D:37F3 1 byte */
 BYTE console_pad = 0;
+#endif

@@ -617,8 +617,8 @@ C,150DC,15118,dirnext,named,
 C,15118,15132,dirisdir,named,
 C,15132,15210,devname,named,
 C,15210,153F0,fs_current_path,named,fsdrive
-C,153F0,153F8,stub2,same,btxres
-C,153F8,15400,amiga_C_153F8,amiga,
+C,153F0,153F8,stub1,named,btxres
+C,153F8,15400,stub2,named,btxres
 C,15400,15456,btx_load,changed,btxres
 C,15456,15468,btx_release,same,btxres
 C,15468,15490,btx_size,same,btxres
@@ -990,7 +990,6 @@ C,,,strlen,st_only,string
 C,,,strlower,st_only,ctype
 C,,,strspan,st_only,strspan
 C,,,strupper,st_only,ctype
-C,,,stub1,st_only,btxres
 C,,,svblvec,st_only,keyget
 C,,,tick,st_only,console
 C,,,xbios,st_only,syscall

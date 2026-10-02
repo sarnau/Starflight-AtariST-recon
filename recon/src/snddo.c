@@ -18,6 +18,8 @@
 #include "sys.h"
 #include "snd.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_snd.c */
+
 #define MFP_TADR	0xfffa1fL	/* the MFP's timer A data register */
 
 VOID snd_playback()
@@ -55,3 +57,4 @@ WORD count;
 	while (--count >= 0)
 		Supexec(snd_playback);
 }
+#endif

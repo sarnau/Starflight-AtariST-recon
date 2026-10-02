@@ -15,6 +15,8 @@
 #include "sys.h"
 #include "txt.h"
 
+#ifdef ATARI				/* the ST's alone (not in the Amiga build) */
+
 typedef struct {
 	LONG gh_magic;
 	LONG gh_reserved;
@@ -116,3 +118,4 @@ WORD *sizep;
 	p = (BYTE *) group_get_ptr(group) + off;
 	return (p);
 }
+#endif

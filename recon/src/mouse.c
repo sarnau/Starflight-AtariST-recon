@@ -8,6 +8,8 @@
 #include "sys.h"
 #include "snd.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_input.c */
+
 #define KBV_MOUSE	4		/* Kbdvbase(): the index of mousevec */
 
 /*
@@ -582,3 +584,4 @@ struct mcursor *mp;
 	mourest();
 	moudraw();
 }
+#endif

@@ -16,6 +16,8 @@
 #include "sys.h"
 #include "colours.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_screen.c */
+
 /* D:2F9C 2 bytes */
 BYTE scrgem = 1;
 
@@ -64,3 +66,4 @@ VOID scrinit()
 	scrfull();
 	scrgem = 0;
 }
+#endif

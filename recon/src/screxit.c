@@ -11,6 +11,8 @@
 #include "gfx.h"
 #include "colours.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_screen.c */
+
 VOID screxit()
 {
 	register WORD i;
@@ -31,3 +33,4 @@ VOID scrquit()
 	if (!scrgem)
 		screxit();
 }
+#endif

@@ -8,6 +8,8 @@
 #include "sf.h"
 #include "gfx.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_draw.c */
+
 VOID drwmove(y, x)
 WORD y;
 WORD x;
@@ -24,3 +26,4 @@ WORD x;
 		drawadr = p + y * 160 + ((x & ~15) >> 2) + ((x & 8) >> 3)
 			+ curplan + curplan;
 }
+#endif

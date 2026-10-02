@@ -12,6 +12,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_path.c */
+
 VOID fs_current_path(dest)
 BYTE *dest;
 {
@@ -82,3 +84,4 @@ BYTE *out;
 	}
 	strcpy(out, in);
 }
+#endif

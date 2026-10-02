@@ -12,6 +12,8 @@
  */
 #include "sf.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_dos.c */
+
 WORD abs(val)
 WORD val;
 {
@@ -45,3 +47,4 @@ UWORD b;
 {
 	return (a < b ? a : b);
 }
+#endif

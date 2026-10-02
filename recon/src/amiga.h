@@ -12,6 +12,7 @@
 #include <graphics/gfx.h>
 #include <graphics/rastport.h>
 #include <intuition/intuition.h>
+#include <libraries/dos.h>
 
 /* exec, devices (c.lib) */
 extern struct MsgPort *CreatePort();

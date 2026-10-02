@@ -10,6 +10,8 @@
 #include "sf.h"
 #include "gfx.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_blit.c */
+
 VOID drwfill(ht, wide, word)
 register WORD ht;
 register WORD wide;
@@ -30,3 +32,4 @@ register WORD word;
 		p = q + linewds;
 	}
 }
+#endif

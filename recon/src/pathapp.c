@@ -13,6 +13,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#ifdef ATARI				/* the ST's alone; the Amiga's counterpart: am_path.c */
+
 VOID fs_replace_filename(dir, name)
 register BYTE *dir;
 register BYTE *name;
@@ -31,3 +33,4 @@ BYTE *name;
 {
 	fs_replace_filename(dir, name);
 }
+#endif

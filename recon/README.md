@@ -106,6 +106,7 @@ python3 recon/tools/verify.py --amiga --show M   # the functions of module M tha
 python3 recon/tools/amiga.py layout              # the Amiga's code as runs of source modules, in address order
 python3 recon/tools/amiga_link.py                # build, link and compare the Amiga's starflt.ago (build_amiga/link)
 python3 recon/loop/build.py                       # the same for c/loop.ago (Lattice C 3.03)
+python3 recon/tools/amiga_disk.py                 # a bootable .adf: the Amiga disk with both rebuilt programs
 ```
 
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
@@ -135,6 +136,8 @@ byte for byte with Lattice C 3.03 (`tools/setup_lattice.py` unpacks it from "Ami
 Lattice's `_main.c` cut down, and `loop/sysio.c`, an early revision of MicroMagic's toolkit (the files of
 `src/am_obj_dos.c`). ALink, which linked it, is BCPL and does not run under vamos; `loop/alink.py` lays the file out as
 ALink does, with the AmigaDOS 1.0 `amiga.lib` the original used (`loop/amiga10`).
+`tools/amiga_disk.py` writes both rebuilt programs into a copy of the disk's ADF (`recon/build_amiga/out/starflight.adf`),
+each in the blocks of the file it replaces, so the layout stays the disk's; with both programs identical, so is the image.
 The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight
@@ -278,9 +281,11 @@ recon/src/               reconstructed source, one .c per source file of the ori
                          globals.c (the uninitialised variables) and the subsystem headers (*.h)
 recon/include/           sf.h (the basic types)
 recon/loader/            AUTO/LOADAGO.PRG in C (Alcyon C, not Aztec); build.py rebuilds and compares it byte for byte
-recon/tools/             az, vamos_run.py, setup_aztec.py; the build relink.py, pack.py, relink_diff.py, stubcmp.py; the checks
-                         check.py, verify.py, asmverify.py, asmcheck.py, dupdecl.py; disk_image.py; orig.py, omega_map.py, ghidra_sync.py,
+recon/loop/              the Amiga's c/loop.ago in C (Lattice C 3.03); build.py rebuilds and compares it, alink.py links
+recon/tools/             az, vamos_run.py, setup_aztec.py, setup_lattice.py; the build relink.py, pack.py, relink_diff.py,
+                         stubcmp.py; the checks check.py, verify.py, asmverify.py, asmcheck.py, dupdecl.py; disk_image.py;
+                         the Amiga build amiga.py, amiga_link.py, amiga_disk.py; orig.py, omega_map.py, ghidra_sync.py,
                          sfemu.py and the tools built on it (planet_render, planet_survey, sim_encounters_trade,
                          asset_gallery, song_render)
-recon/aztec36/  .venv/  work/     generated, not committed
+recon/aztec36/  lattice/  .venv/  work/     generated, not committed
 ```

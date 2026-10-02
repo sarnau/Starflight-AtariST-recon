@@ -153,6 +153,9 @@ version"; `check.sh` checks it with the two ST releases):
   small script lays the file out as ALink did; the AmigaDOS 1.0 `amiga.lib` the original used differs from the Lattice
   disk's in two places it shows (the exec stubs, `OpenLibrary`'s offset), and the build applies them.
 
+`recon/tools/amiga_disk.py` writes both into a copy of the disk image, each in the blocks of the file it replaces: the
+result is the original ADF, byte for byte.
+
 ## Method
 
 `starflt.ago` and the other files come from the ADF (`xdftool unpack`); the IPF was decoded with a small reader for its

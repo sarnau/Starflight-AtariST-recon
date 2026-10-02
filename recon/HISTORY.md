@@ -2145,3 +2145,10 @@ uninitialised data in the Amiga's own order, `_cli_parse` from a later Manx comp
 files only the ST has (29 C files and six assembly modules; `drwline.c`, `keyget.c` and `ovlload.c` are shared) and
 `testcomm`, which loads 15 races' conversations, not 16. The top-level README and the docs index mention the Amiga
 build, and `Amiga Compiler/` lists the Lattice disks. Checked: `check.sh` passes.
+
+**The Amiga disk, rebuilt.** `tools/amiga_disk.py`, the Amiga's counterpart of `disk_image.py`, writes the rebuilt
+`starflt.ago` and `c/loop.ago` into a copy of the ADF in games/starflight_amiga.zip, each in the data blocks of the file
+it replaces (OFS: the data after each block's 24-byte header, the block's checksum set again), and reports every file
+and the image against the original: the image is the original ADF byte for byte
+(`recon/build_amiga/out/starflight.adf`). A test with one byte of starflt.ago changed reads back through amitools'
+xdftool with every data block's checksum valid. Checked: `check.sh` passes.

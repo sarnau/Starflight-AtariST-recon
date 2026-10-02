@@ -163,15 +163,19 @@ should the police ever ask (an alert set in an older saved game), their check pa
 program, so it is never the default:
 
 ```
-recon/relink.sh nowheel                       # the EOA release into recon/build_nowheel
-recon/relink.sh usa nowheel                   # the USA release into recon/build_usa_nowheel
-python3 recon/tools/disk_image.py --nowheel   # (or --usa --nowheel) a bootable .ST with that build
+recon/relink.sh nowheel                         # the EOA release into recon/build_nowheel
+recon/relink.sh usa nowheel                     # the USA release into recon/build_usa_nowheel
+python3 recon/tools/disk_image.py --nowheel     # (or --usa --nowheel) a bootable .ST with that build
+python3 recon/tools/amiga_link.py --nowheel     # the Amiga's starflt.ago into recon/build_amiga/link_nowheel
+python3 recon/tools/amiga_disk.py --nowheel     # a bootable .adf with it
 ```
 
 The relink reports the files as different. Compared function by function with the original build, only `seccheck` has
-changed: O1 is 192 bytes shorter and everything after `seccheck` moves; the root loses one jump-table stub (`.mods`, the
-long remainder only the check used), which moves every A4 offset of the jump table. This was checked in the build, not
-played in an emulator.
+changed, on the ST and on the Amiga alike: O1 is 192 bytes shorter and everything after `seccheck` moves; the root loses
+one jump-table stub (`.mods`, the long remainder only the check used), which moves every A4 offset of the jump table.
+Played in Hatari with the EOA disk: the developer's save in slot 1, docked at Arth, Captain → Launch → "Confirm Launch?"
+yes; the doors open and the ship leaves ("Starport Clear. Standing By To Leave Orbit.") without a code question, with
+`gs.police_alert` 0.
 
 ## 2. The consequence: the Interstel Police
 

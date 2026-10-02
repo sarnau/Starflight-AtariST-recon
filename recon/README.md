@@ -70,7 +70,8 @@ landing with the terrain vehicle, and docking at the Starport, so `O01.OVL`, `O0
 `SF_NO_CODEWHEEL`, docs/copy-protection.md) into `build_nowheel` (`build_usa_nowheel`); it is not the original program,
 so the comparison reports the differences. `disk_image.py --nowheel` writes that build into a disk image: a file whose
 size changed goes into the clusters it had, its directory entry gets the new size and clusters it no longer needs are
-freed. The Amiga build takes the switch from `sf.h` as well; `amiga_disk.py` does not write a changed size.
+freed. `amiga_link.py --nowheel` and `amiga_disk.py --nowheel` do the same for the Amiga (`build_amiga/link_nowheel`,
+`build_amiga/out/starflight_nowheel.adf`; its `starflt.ago` keeps its 640 data blocks).
 
 `relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
 1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
@@ -115,6 +116,7 @@ python3 recon/tools/amiga.py bss                  # src/am_globals.c against the
 python3 recon/tools/amiga.py sync                 # amiga_functions.csv's module column from the build (--check: compare)
 python3 recon/loop/build.py                       # the same for c/loop.ago (Lattice C 3.03)
 python3 recon/tools/amiga_disk.py                 # a bootable .adf: the Amiga disk with both rebuilt programs
+                                                  # (--nowheel for both: without the code-wheel question)
 ```
 
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the

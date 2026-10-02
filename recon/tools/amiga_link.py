@@ -6,6 +6,8 @@
   amiga_link.py compare      compare it with the original (the disk image's starflt.ago, amiga.py original_path)
   amiga_link.py order        print the link order
   amiga_link.py              build, link and compare
+  amiga_link.py --nowheel    the same without the code-wheel question (include/sf.h SF_NO_CODEWHEEL) into
+                             build_amiga/link_nowheel: not the original program
 
 The order is `amiga.py layout`: the resident code (unit C) and the overlays +o1/+o2/+o3 (O0/O1/O2) as runs of source modules
 by address, after am_globals.c (no code: the uninitialised variables in their order).  A file whose functions lie in more
@@ -23,7 +25,8 @@ RECON = os.path.abspath(os.path.join(HERE, '..'))
 sys.path.insert(0, HERE)
 import amiga, relink, verify                                        # noqa: E402
 
-BUILD = os.path.join(RECON, 'build_amiga', 'link')
+NOWHEEL = '--nowheel' in sys.argv[1:]                               # include/sf.h SF_NO_CODEWHEEL: not the original program
+BUILD = os.path.join(RECON, 'build_amiga', 'link_nowheel' if NOWHEEL else 'link')
 AZ = os.path.join(HERE, 'az')
 UNIT_SEG = {'C': None, 'O0': 1, 'O1': 2, 'O2': 3}
 # objects with data and no code, which the code's layout cannot place: linked after the module named.  c.lib's vars (the
@@ -66,6 +69,8 @@ def build_one(row):
             asmname = srcname
         else:
             flags = flags + ['-DAMIGA'] + ([] if '-Iaz:include' in flags else ['-Iaz:include'])
+            if NOWHEEL:
+                flags = flags + ['-DSF_NO_CODEWHEEL=1']
             r = subprocess.run([AZ, 'cc'] + flags + ['-A', srcname], env=env, capture_output=True, text=True)
             asmname = base + '.asm'
             if not os.path.exists(os.path.join(work, asmname)):
@@ -144,7 +149,7 @@ def compare():
 
 
 def main():
-    a = sys.argv[1:] or ['build', 'link', 'compare']
+    a = [x for x in sys.argv[1:] if x != '--nowheel'] or ['build', 'link', 'compare']
     if 'order' in a:
         for u, m in order():
             print(u, m)

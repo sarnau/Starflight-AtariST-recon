@@ -2213,3 +2213,13 @@ pad). `disk_image.py --nowheel` writes such a build into the disk image: a file 
 it had, with its directory entry's size set and the clusters it no longer needs freed in both FATs (the USA STARFLT.AGO,
 311,164 bytes, needs 304 of its 305); read back, every file is the build's. Not played in an emulator. The default build
 is unchanged: `check.sh` passes.
+
+**No code wheel, played; and on the Amiga.** In Hatari the EOA no-wheel disk loads the developer's save (slot 1, the
+Explora II in the Arth system); flown onto orbit 3 the ship docks ("Dock With Starport?" yes), and Captain → Launch →
+"Confirm Launch?" yes opens the doors and leaves the Starport without a code question, with gs.police_alert 0 and the
+ship in home orbit (gs.sub 9). `amiga_link.py --nowheel` builds the Amiga's starflt.ago without the question into
+build_amiga/link_nowheel (312,064 bytes; compared function by function, again only seccheck changed), and `amiga_disk.py
+--nowheel` writes it into the disk image: a file of another size that needs as many OFS data blocks (640) is written
+with each block's data size and checksum and the header's file size set again; the rest of a last block keeps its old
+bytes, which keeps the normal image identical to the original (a first version that zeroed it did not). xdftool reads
+the file back as built. Checked: `check.sh` passes.

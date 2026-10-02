@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the rebuilt Amiga programs into a copy of the Amiga disk: a bootable .adf for an emulator (WinUAE, FS-UAE, vAmiga).
 
-  amiga_disk.py [-o OUT]             default OUT: recon/build_amiga/out/starflight.adf
+  amiga_disk.py [--nowheel] [-o OUT]   default OUT: recon/build_amiga/out/starflight[_nowheel].adf
 
 The disk is the plain AmigaDOS image in games/starflight_amiga.zip (OFS; no copy protection: docs/amiga-version.md).  The
 files the reconstruction builds replace the shipped ones in their own blocks, so the disk's layout stays as it is:
@@ -9,6 +9,10 @@ starflt.ago from amiga_link.py (build_amiga/link/out) and c/loop.ago from loop/b
 file must have the size of the one it replaces; an OFS data block carries a checksum, which is set again for the new
 data.  Each file is reported as identical to the shipped one or not, and the image as a whole against the original
 (after amiga_link.py and loop/build.py passed, all are).  Run tools/amiga_link.py first.
+
+--nowheel takes starflt.ago from `amiga_link.py --nowheel` (build_amiga/link_nowheel: include/sf.h SF_NO_CODEWHEEL, no
+code-wheel question): not the original program.  A file whose size changed is written when it needs as many data blocks
+as the shipped one; the blocks' data sizes and the file header's size are set again.
 """
 import argparse, os, struct, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -55,25 +59,34 @@ class AdfImage(Adf):
     def read(self, path):
         return self.read_file(self.find(path))
 
+    def checksum(self, o, at):
+        """set the checksum longword at offset `at` of the block at image offset o: the block's longwords sum to 0"""
+        self.d[o + at:o + at + 4] = b'\0\0\0\0'
+        s = sum(struct.unpack('>128L', bytes(self.d[o:o + BS]))) & 0xffffffff
+        self.d[o + at:o + at + 4] = struct.pack('>L', -s & 0xffffffff)
+
     def write(self, path, data):
+        """overwrite the file's data blocks with data: of the file's size, or of another size that needs as many blocks
+        (a build that is not the original, sf.h SF_NO_CODEWHEEL): then the blocks' data sizes and the header's file size
+        are set again"""
         hdr = self.find(path)
         size = self.U(self.blk(hdr), 324)
+        blocks = self.data_blocks(hdr)
+        per = BS if self.ffs else BS - 24
         if len(data) != size:
-            raise SystemExit('%s: rebuilt %d bytes, the disk has %d' % (path, len(data), size))
-        pos = 0
-        for p in self.data_blocks(hdr):
+            if (len(data) + per - 1) // per != len(blocks):
+                raise SystemExit('%s: rebuilt %d bytes, the disk has %d in %d blocks' % (path, len(data), size, len(blocks)))
+            self.d[hdr * BS + 324:hdr * BS + 328] = struct.pack('>L', len(data))
+            self.checksum(hdr * BS, 20)
+        for i, p in enumerate(blocks):
             o = p * BS
+            part = data[i * per:(i + 1) * per]
             if self.ffs:
-                part = data[pos:pos + BS]
                 self.d[o:o + len(part)] = part
             else:                                                     # OFS: 24 bytes of header, then the data and its size
-                n = self.U(self.d[o:o + BS], 12)
-                self.d[o + 24:o + 24 + n] = data[pos:pos + n]
-                self.d[o + 20:o + 24] = b'\0\0\0\0'                   # the block's checksum: its longwords sum to 0
-                s = sum(struct.unpack('>128L', bytes(self.d[o:o + BS]))) & 0xffffffff
-                self.d[o + 20:o + 24] = struct.pack('>L', -s & 0xffffffff)
-                part = data[pos:pos + n]
-            pos += len(part)
+                self.d[o + 12:o + 16] = struct.pack('>L', len(part))
+                self.d[o + 24:o + 24 + len(part)] = part             # the rest of a last block keeps what it held
+                self.checksum(o, 20)
 
 
 def original():
@@ -84,18 +97,19 @@ def original():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('-o', '--out')
+    ap.add_argument('--nowheel', action='store_true', help='starflt.ago without the code-wheel question (amiga_link.py --nowheel)')
     a = ap.parse_args()
-    out = a.out or os.path.join(RECON, 'build_amiga', 'out', 'starflight.adf')
+    out = a.out or os.path.join(RECON, 'build_amiga', 'out', 'starflight_nowheel.adf' if a.nowheel else 'starflight.adf')
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loop', 'build.py')], capture_output=True, text=True)
     if r.returncode:
         raise SystemExit('loop/build.py failed:\n' + r.stdout + r.stderr)
-    files = {'starflt.ago': os.path.join(RECON, 'build_amiga', 'link', 'out', 'starflt.ago'),
+    files = {'starflt.ago': os.path.join(RECON, 'build_amiga', 'link_nowheel' if a.nowheel else 'link', 'out', 'starflt.ago'),
              'c/loop.ago': os.path.join(RECON, 'build_amiga', 'loop', 'loop.ago')}
     orig = original()
     img = AdfImage(orig)
     for path, src in files.items():
         if not os.path.exists(src):
-            raise SystemExit('%s: missing, run tools/amiga_link.py first' % src)
+            raise SystemExit('%s: missing, run tools/amiga_link.py%s first' % (src, ' --nowheel' if a.nowheel else ''))
         data = open(src, 'rb').read()
         same = img.read(path) == data
         img.write(path, data)

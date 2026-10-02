@@ -10,6 +10,8 @@
 #include "sf.h"
 #include "gfx.h"
 
+#ifdef ATARI				/* the Amiga's bltbcpy is in drwaddr.c */
+
 VOID bltbcpy(image, high, wide, skip)
 register BYTE *image;
 WORD high;
@@ -34,3 +36,4 @@ WORD skip;
 		p = q + ((LONG) linewds + linewds);
 	}
 }
+#endif

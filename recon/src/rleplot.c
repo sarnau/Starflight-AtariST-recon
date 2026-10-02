@@ -21,6 +21,14 @@
 				   inline in mp; without it one byte repeats (with RL_SP) or the run is transparent */
 #define RL_COUNT	0x3f	/* the run length n; 0 without RL_SP / RL_EACH ends the row */
 
+#ifdef AMIGA				/* the Amiga's planes lie apart: a row of one plane is contiguous */
+typedef UBYTE RLBYTE;
+#define NEXTBYTE(dp)
+#else
+typedef BYTE RLBYTE;
+#define NEXTBYTE(dp)	if (!((LONG)dp & 1)) dp += nplanes + nplanes - 2
+#endif
+
 VOID rleplot(skip, rows, left, wide, mp, sp)
 WORD skip;
 WORD rows;
@@ -29,11 +37,11 @@ WORD wide;
 register BYTE *mp;
 register BYTE *sp;
 {
-	register BYTE *dp;
-	register BYTE c;
-	register BYTE b;
+	register RLBYTE *dp;
+	register RLBYTE c;
+	register RLBYTE b;
 	register WORD w;
-	BYTE *save;
+	RLBYTE *save;
 	WORD n;
 
 	while (--skip >= 0)
@@ -61,7 +69,7 @@ register BYTE *sp;
 			}
 		}
 	}
-	dp = drwbyte();
+	dp = (RLBYTE *) drwbyte();
 	while (--rows >= 0)
 	{
 		save = dp;
@@ -145,8 +153,7 @@ register BYTE *sp;
 						while (--w >= 0)
 						{
 							*dp++ = *sp++;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
 						sp += n;
 						break;
@@ -157,8 +164,7 @@ register BYTE *sp;
 						while (--n >= 0)
 						{
 							*dp++ = *sp++;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
 					}
 				}
@@ -170,8 +176,7 @@ register BYTE *sp;
 						while (--w >= 0)
 						{
 							*dp++ = b;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
 						break;
 					}
@@ -181,8 +186,7 @@ register BYTE *sp;
 						while (--n >= 0)
 						{
 							*dp++ = b;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
 					}
 				}
@@ -198,8 +202,7 @@ register BYTE *sp;
 						{
 							b = *mp++;
 							*dp++ = *dp & ~b | *sp++ & b;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
 						sp += n;
 						mp += n;
@@ -212,8 +215,7 @@ register BYTE *sp;
 						{
 							b = *mp++;
 							*dp++ = *dp & ~b | *sp++ & b;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
 					}
 				}
@@ -229,12 +231,15 @@ register BYTE *sp;
 					else
 					{
 						w -= n;
+#ifdef AMIGA
+						dp += n;
+#else
 						while (--n >= 0)
 						{
 							dp++;
-							if (!((LONG)dp & 1))
-								dp += nplanes + nplanes - 2;
+							NEXTBYTE(dp);
 						}
+#endif
 					}
 				}
 			}

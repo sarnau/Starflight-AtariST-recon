@@ -35,10 +35,13 @@ WORD stuba()
 	return (0);
 }
 
+#ifdef ATARI				/* the Amiga's resets the RastPort's plane mask (am_draw.c) */
 VOID stubn()
 {
 }
+#endif
 
+#ifdef ATARI				/* the Amiga's three read its joystick (am_joy.c) */
 WORD stubb()
 {
 	return (0);
@@ -57,3 +60,4 @@ WORD *q;
 	*q = 0;
 	return (0);
 }
+#endif

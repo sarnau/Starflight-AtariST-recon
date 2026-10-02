@@ -318,7 +318,8 @@ def span(row):
 
 
 LIBSYMS = {'intman': ('int_start', 'int_end'), 'createst': ('CreateStdIO', 'DeleteStdIO'),
-           'freeseg': ('freeseg', 'ovunload')}       # c.lib members whose functions are not named after the file
+           'freeseg': ('freeseg', 'ovunload'), 'screen2f': ('ScreenToFront',), 'wbench2f': ('WBenchToFront',),
+           'screen2b': ('ScreenToBack',)}       # c.lib members whose functions are not named after the file
 SUGGEST = set()                                            # (amiga_C_x, name) pairs the call check found
 
 

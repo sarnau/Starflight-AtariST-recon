@@ -21,7 +21,11 @@ WORD y;
 WORD color;
 {
 	if (x0 < x1 + 1)
+#ifdef AMIGA				/* the Amiga fills in pixels with setpen's pen */
+		penfill(y, x0, y + 1, x1 + 1, color);
+#else
 		fillrec(y, x0, y + 1, x1 + 1, color);
+#endif
 }
 
 WORD gfx_fill_scanlines(mode, i, off, end, left, right, y, color)

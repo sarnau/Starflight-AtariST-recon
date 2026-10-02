@@ -2029,3 +2029,21 @@ keys come from a console read on each window (CSI sequences for the cursor and f
 digits read 0xB0 + digit), and `scalexy` / `unscale` are the ST's for the one 320 by 200 screen. `sf.h` leaves its types
 to `<exec/types.h>` when that comes first; `sys.h` its `MEMF_` values to `<exec/memory.h>`. Checked: `check.sh` passes
 (769 typed globals).
+
+**The Amiga: screen, drawing, timer, blitter, joystick.** Five more hardware files, every function identical:
+`am_screen.c` (12: the two pages are two Intuition screens, page 0 in the Workbench screen's two 16,000-byte planes reached
+through a backdrop window, page 1 a screen of its own; `scrflip` brings the other to the front and waits a tick; the ST's
+`chkorig`, the copy-protection check, is Omega's again, with the disk check compiled as `return 0`; the file's data, the
+screen and window definitions, sit after `chkorig` because Aztec emits an initializer's string where it is defined, so
+their literals "topaz.font", "GAME-SCREEN", "LOW-1", "LOW-2" follow its message), `am_draw.c` (18: characters straight
+into the four planes with an and / xor mask per plane, rectangles through the page screen's RastPort, the palette through
+LoadRGB4 on both screens, `setplan` / `drwmove` on the plane pointers), `am_timer.c` (6: timer.device's system time,
+72 Hz for `timrd`, 200 Hz for `rhz200`, `Random` the start's seconds), `am_blit.c` (10: the ST's assembly blits as C
+filling an image of the blitter's registers, which `bltgo` writes; `drwfill`, `boxfill` and a shifted mask blit are
+dead, as `fillrec` uses RectFill) and `am_joy.c` (7: gameport.device unit 1; what the ST keeps as the empty `stubb`,
+`stubc`, `stubcl` reads the joystick there, but nothing opens it). The shared files follow: the Amiga's `rleplot`,
+`bltread`, `bltbmsk` lack the ST's interleave stepping (`NEXTBYTE` in rleplot.c), `bltbcpy` sits in drwaddr.c (it
+reaches `drwbyte` with a `bsr.b`) where the ST has `blkclr`, `linewds` is signed, `gfx_fill_span` fills with the pen
+(`penfill`), and scrsave.c's `stubn` and the joystick stubs are the ST's alone. Map: the assembly at C:139F6 is split at
+its entries (`toplane`, `unhuff`, `unrle`, `movmem`, `memset`, `dissolv`, `mouhint`), C:13564 is the music task's stop,
+and `ghidra_sync.py` leaves the Amiga's files out. Checked: `check.sh` passes (769 typed globals, 41 structs).

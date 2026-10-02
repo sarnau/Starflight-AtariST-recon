@@ -262,7 +262,11 @@ extern WORD gmsavey;
 extern BYTE iscolor;
 extern BYTE ismono;
 extern VOID (**kbdvbas)();
+#ifdef AMIGA
+extern WORD linewds;			/* the Amiga's is signed */
+#else
 extern UWORD linewds;
+#endif
 extern VOID (*mvfunc)();
 extern WORD mvsaved;
 extern WORD mvslot;

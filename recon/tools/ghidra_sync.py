@@ -90,7 +90,9 @@ def eoa_only(text):
 
 
 def sources(ext):
-    return {os.path.basename(f): eoa_only(open(f, encoding='latin-1').read()) for f in sorted(glob.glob(SRC + '*' + ext))}
+    # the Amiga's own files (am_*, amiga.h) are not the ST's
+    return {os.path.basename(f): eoa_only(open(f, encoding='latin-1').read()) for f in sorted(glob.glob(SRC + '*' + ext))
+            if not os.path.basename(f).startswith(('am_', 'amiga.'))}
 
 
 # ---------------------------------------------------------------- #defines

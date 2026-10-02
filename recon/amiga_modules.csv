@@ -1,3 +1,8 @@
 module,src,unit,start,end,cflags
 stricmp,stricmp.c,C,0,0,+x3
 am_input,am_input.c,C,0,0,+x3 -Iaz:include
+am_screen,am_screen.c,C,0,0,+x3 -Iaz:include
+am_draw,am_draw.c,C,0,0,+x3 -Iaz:include
+am_timer,am_timer.c,C,0,0,+x3 -Iaz:include
+am_blit,am_blit.c,C,0,0,+x3 -Iaz:include
+am_joy,am_joy.c,C,0,0,+x3 -Iaz:include

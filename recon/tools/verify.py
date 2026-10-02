@@ -121,6 +121,13 @@ def declared_functions(text):
     return names
 
 
+def included_sources(src):
+    """the C files a source includes (`#include "x.c"`: src/am_obj_*.c, the Amiga's objects of several files)"""
+    if not src.endswith('.c'):
+        return []
+    return re.findall(r'^#include\s+"(\w+\.c)"', open(src).read(), re.M)
+
+
 def build(row, keep=None):
     # a source outside src/ (the Amiga's runtime from Aztec's own sources) is a path relative to recon/
     src = os.path.join(RECON, row['src']) if '/' in row['src'] else os.path.join(RECON, 'src', row['src'])
@@ -133,6 +140,8 @@ def build(row, keep=None):
         if h.endswith('.h'):
             shutil.copy(os.path.join(RECON, 'src', h), work)
     shutil.copy(src, work)
+    for f in included_sources(src):                     # an Amiga object of several files (src/am_obj_*.c) includes them
+        shutil.copy(os.path.join(RECON, 'src', f), work)
     base, ext = os.path.splitext(srcname)
     flags = row['cflags'].split()
     if AMIGA and ext not in ('.asm', '.a68', '.s'):

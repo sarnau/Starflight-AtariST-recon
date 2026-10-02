@@ -2090,3 +2090,28 @@ showed that `screxit` ends with RethinkDisplay, not WBenchToFront; a name may op
 object leaves to the linker (crt0's BSS size). Now every byte of the Amiga's code hunk is a function of the source, of
 Manx's runtime or of `c.lib`, except the linker's header; 196 modules identical, the 28 ST-only files empty there.
 Checked: `check.sh` passes (769 typed globals).
+
+**The Amiga: the data segment and the link; starflt.ago byte for byte.** `tools/amiga_link.py` builds every module with
+`-DAMIGA` and links the Amiga's `starflt.ago` with the real `ln`; it is identical to the original (312280 bytes). The
+order is `amiga.py layout` (the new command: the code as runs of source modules by address), with `c.lib`'s members
+taken out of the library and linked as objects in their places (the original had the library in the middle of the root;
+a library scan at the end would send the root's calls of `tolower` / `toupper` through the jump table) and c.lib's
+`vars` (data, no code) after sysio's `close`. A file whose functions lie in several places is compiled once per place:
+`sf.h`'s `PART(n)` marks the parts (`sndseq.c`, `keyget.c`, `stdio.c`, `am_dos.c`, `am_path.c`; rows `<module>_p<n>`
+with `-DAMIGA_PART=n`); the ST compiles the whole file as before. The jump table showed which files the Amiga compiled
+as one object: `ln` sends a call into another object through the table whenever the function has an entry there, and
+keeps a call inside one object pc-relative, so 27 pc-relative calls of the original join `sysinit` with sndseq's idle
+part, `am_input` with `scalrel`, `am_screen` / `ldfont` / `am_draw`, and the eleven pieces from `am_dos`'s file calls to
+`am_path`'s directory scan (with `stdio`, `ctype`, `doprnt`, `strfind`, `stricmp` between); `src/am_obj_*.c` include
+them as those four objects. The uninitialised data is `am_globals.c` (D:8BDC..CE80, 17060 bytes), linked first: the
+Amiga's order differs from the ST's in whole groups, so its addresses came from the code, every `d(a4)` operand of the
+Amiga program paired with the relink's; mostly the ST's variables and pads, the Amiga's own where the ST has its mouse
+and screen, Manx's runtime among them. The initialised data matched once `am_input.c` defined `gmouok`, the default
+pointer `defptr` and `kpcodes`, `chanmap` took two bytes, `fontext`, `joyopen` and `joydy` got their pad bytes,
+`o1_comm.c`'s conversation variables moved above `testcomm` (whose strings follow them) and testcomm sets
+`comm_race_id`. `creature_box_purge` is the last function of `creature_db.c` on the Amiga; `am_dos.c` has the Amiga's
+`prefixmatch` and calls its CLI question `conyesno` (txtwin.c has a `yesno`); Manx's `_cli_parse` is `am_cliparse.c`,
+the 3.6a source with the later compiler's inline `strcpy` / `strlen` as `#asm`, identical now. `asmcheck.py` sorts a
+module whose code and data segments are each unchanged, only interleaved otherwise, as `seg-order` (o1_comm.c).
+`verify.py --amiga --all`: 212 modules identical (the parts and the four objects among them), the ST's own 29 empty,
+none differing. Checked: `check.sh` passes.

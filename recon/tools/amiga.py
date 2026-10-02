@@ -5,6 +5,8 @@
   amiga.py status     the summary of recon/amiga_functions.csv
   amiga.py jt 8524    the function an Amiga jump-table call jsr $8524(a4) (as the disassembly prints the word) reaches
   amiga.py lib        find the members of Aztec's c.lib in the Amiga program -> recon/amiga_lib.csv
+  amiga.py layout     the Amiga units in address order as runs of source modules (compiled with -DAMIGA); SPLIT marks a
+                      module whose functions lie in more than one place
 
 The Amiga program comes from games/starflight_amiga.zip (the plain ADF; the SPS IPF holds the same files), extracted with
 amitools' xdftool into recon/build_amiga/orig.  Functions are matched by their instructions with the operands the linker
@@ -398,8 +400,106 @@ def jump_target(disp):
     return 'C', t, '?'
 
 
+def amiga_modules():
+    """{module: row} of the Amiga build: recon/modules.csv with recon/amiga_modules.csv's rows added or overriding"""
+    import verify
+    mods = verify.load_modules()
+    for r in csv.DictReader(open(os.path.join(RECON, 'amiga_modules.csv'))):
+        mods[r['module']] = r
+    return mods
+
+
+def module_functions():
+    """{module: [function names in object order]} of every module compiled with -DAMIGA (cached in build_amiga/functions.json,
+    rebuilt when a source or the manifest is newer)"""
+    import json, shutil, verify
+    from concurrent.futures import ThreadPoolExecutor
+    cache = os.path.join(RECON, 'build_amiga', 'functions.json')
+    mods = amiga_modules()
+    srcs = [os.path.join(RECON, r['src']) if '/' in r['src'] else os.path.join(RECON, 'src', r['src']) for r in mods.values()]
+    newest = max([os.path.getmtime(s) for s in srcs] + [os.path.getmtime(os.path.join(RECON, 'amiga_modules.csv'))] +
+                 [os.path.getmtime(h) for d in ('include', 'src') for h in
+                  [os.path.join(RECON, d, x) for x in os.listdir(os.path.join(RECON, d)) if x.endswith('.h')]])
+    if os.path.exists(cache) and os.path.getmtime(cache) > newest:
+        return json.load(open(cache))
+    verify.AMIGA = True
+
+    def one(r):
+        try:
+            work, base, defined = verify.build(r)
+            try:
+                mine, funcs = verify.module_span(work, base, defined)
+                return r['module'], [n[1:] for n, o in sorted(funcs.items(), key=lambda t: t[1])]
+            except ValueError:
+                return r['module'], []
+            finally:
+                shutil.rmtree(work, ignore_errors=True)
+        except Exception as e:
+            return r['module'], ['?error: %s' % e]
+    with ThreadPoolExecutor(8) as ex:
+        out = dict(ex.map(one, list(mods.values())))
+    os.makedirs(os.path.dirname(cache), exist_ok=True)
+    json.dump(out, open(cache, 'w'), indent=0)
+    return out
+
+
+def units():
+    """{module: [member modules]} of the Amiga's objects of several files (src/am_obj_*.c: `#include "x.c"`, each under the
+    AMIGA_PART defined before it): a member is the manifest row of that file and part"""
+    import verify
+    mods = amiga_modules()
+    out = {}
+    for m, r in mods.items():
+        src = os.path.join(RECON, 'src', r['src'])
+        if '/' in r['src'] or not verify.included_sources(src):
+            continue
+        part, members = '0', []
+        for line in open(src):
+            d = re.match(r'#define\s+AMIGA_PART\s+(\d+)', line)
+            if d:
+                part = d.group(1)
+            i = re.match(r'#include\s+"(\w+\.c)"', line)
+            if i:
+                flag = '-DAMIGA_PART=' + part
+                members += [n for n, x in mods.items() if x['src'] == i.group(1) and
+                            ((flag in x['cflags'].split()) if part != '0' else '-DAMIGA_PART' not in x['cflags'])]
+        out[m] = members
+    return out
+
+
+def layout():
+    """the Amiga's units in address order as runs of source modules: [(unit, start, end, module, [functions])]"""
+    fmods = module_functions()
+    owner = {}
+    inunit = {x for ms in units().values() for x in ms}
+    for m, fs in fmods.items():
+        if m + '_p1' in fmods or m in inunit:   # a file in parts (sf.h's PART): its parts own the functions; a part
+            continue                            # or file of an Amiga object of several files: the object does
+        for f in fs:
+            owner.setdefault(f, m)
+    runs = []
+    for r in sorted(load_functions().values(), key=lambda r: (r['unit'], int(r['start'] or '0', 16))):
+        if not r['start']:
+            continue
+        m = 'c.lib' if r['match'] == 'lib' else owner.get(r['name'], '?')
+        a, e = int(r['start'], 16), int(r['end'], 16)
+        if runs and runs[-1][0] == r['unit'] and runs[-1][3] == m:
+            runs[-1][2] = e
+            runs[-1][4].append(r['name'])
+        else:
+            runs.append([r['unit'], a, e, m, [r['name']]])
+    return runs
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
+    if cmd == 'layout':
+        runs = layout()
+        seen = collections.Counter(m for u, a, e, m, fs in runs if m not in ('c.lib', '?'))
+        for u, a, e, m, fs in runs:
+            mark = '  SPLIT' if seen[m] > 1 else ''
+            print('%-3s %05X..%05X  %-16s %3d  %s%s' % (u, a, e, m, len(fs), ' '.join(fs[:4]) + (' ...' if len(fs) > 4 else ''), mark))
+        return
     if cmd == 'jt':
         for x in sys.argv[2:]:
             print(x, jump_target(int(x, 16) - 0x10000 if int(x, 16) >= 0x8000 else int(x, 16)))

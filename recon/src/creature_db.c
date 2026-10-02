@@ -199,22 +199,7 @@ BYTE up, sign;
 		box_index[i] += delta;
 }
 
-#ifdef AMIGA
-/* the Amiga's: counts the empty records of every box and does nothing with the count (the ST's purge came later) */
-VOID creature_box_purge(box)
-WORD box;
-{
-	UBYTE *p;
-	WORD c, n;
-
-	for (n = 0; n < NBOXES; n++) {
-		c = 0;
-		for (p = (UBYTE *) creature_box_first(n); creature_box_more(p); p = (UBYTE *) creature_record_next(p))
-			if (*p == OBJ_NONE)
-				c++;
-	}
-}
-#else
+#ifdef ATARI				/* the Amiga's is the last function of the file (below) */
 VOID creature_box_purge(box)
 WORD box;
 {
@@ -397,3 +382,20 @@ WORD box;
 			break;
 	}
 }
+
+#ifdef AMIGA
+/* the Amiga's: counts the empty records of every box and does nothing with the count (the ST's purge came later) */
+VOID creature_box_purge(box)
+WORD box;
+{
+	UBYTE *p;
+	WORD c, n;
+
+	for (n = 0; n < NBOXES; n++) {
+		c = 0;
+		for (p = (UBYTE *) creature_box_first(n); creature_box_more(p); p = (UBYTE *) creature_record_next(p))
+			if (*p == OBJ_NONE)
+				c++;
+	}
+}
+#endif

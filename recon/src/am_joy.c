@@ -23,10 +23,12 @@
 
 /* D:186E.. */
 BYTE joyopen = 0;
+BYTE joyopen_pad = 0;		/* D:186F never referenced */
 /* the stick (x, y each -1, 0, 1) as a direction: 0 centre, 1 .. 8 from north-east on the right-hand side */
 BYTE joydirs[9] = { 7, 8, 1, 6, 0, 2, 5, 4, 3 };
 BYTE joydx[9] = { 0, -2, 0, 2, 2, 2, 0, -2, -2 };	/* by direction */
 BYTE joydy[9] = { 0, 2, 2, 2, 0, -2, -2, -2, 0 };
+BYTE joydy_pad = 0;		/* D:188B never referenced */
 
 
 VOID joyread()

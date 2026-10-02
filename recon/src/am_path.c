@@ -1,9 +1,10 @@
 /*
  * am_path.c - the Amiga's names, directories, devices and printer (the Amiga build only).
  *
- * Original: the Amiga starflt.ago, hunk 0, C:0x14AE8..0x153F0 (after doprnt.c; strfind.c's strfindchar and stricmp.c in
- * between).  The ST's path.c, fileio.c's addext, memlib.c's searches, fsdrive.c and the printer stubs of string.c in the
- * Amiga's terms: '/' and ':' separate a path, the devices come from AmigaDOS's device list, the printer is PAR:.
+ * Original: the Amiga starflt.ago, hunk 0, C:0x14AE8..0x153F0 (after doprnt.c), in three parts (sf.h's PART): strfind.c's
+ * strfindchar and stricmp.c lie between them.  The ST's path.c, fileio.c's addext, memlib.c's searches, fsdrive.c and the
+ * printer stubs of string.c in the Amiga's terms: '/' and ':' separate a path, the devices come from AmigaDOS's device
+ * list, the printer is PAR:.
  *
  *   C:14AE8  addext       append ".ext" unless there is one (or forced)
  *   C:14B52  getfilename  the name after the last '/' or ':'
@@ -39,6 +40,7 @@
 #include "gfx.h"
 #include "amiga.h"
 
+#if PART(1)
 
 VOID addext(name, ext, force)
 register BYTE *name;
@@ -171,7 +173,11 @@ register BYTE c;
 	return (-i);
 }
 
+#endif
+
 /* (C:14DB2: strfindchar, strfind.c) */
+
+#if PART(2)
 
 WORD findshort(p, n, v)
 register WORD *p;
@@ -185,7 +191,11 @@ register WORD v;
 	return (i);
 }
 
+#endif
+
 /* (C:14E20: stricmp, stricmp.c) */
+
+#if PART(3)
 
 BYTE strigt(a, b)
 register BYTE *a;
@@ -363,3 +373,4 @@ BYTE *buf;
 				UnLock(lock);
 		}
 }
+#endif

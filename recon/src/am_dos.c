@@ -1,14 +1,14 @@
 /*
  * am_dos.c - the Amiga's GEMDOS: the toolkit's file and memory calls on AmigaDOS and exec (the Amiga build only).
  *
- * Original: the Amiga starflt.ago, hunk 0, C:0x13CD2..0x13E64, C:0x13FF6..0x14184 and C:0x141D0..0x143A0.  The ST's
+ * Original: the Amiga starflt.ago, hunk 0, C:0x13CD2..0x13E64, C:0x13FF6..0x143A0 (two parts: sf.h's PART).  The ST's
  * gemdos.c in the Amiga's terms: a GEMDOS handle is a slot of fhtab, which holds the AmigaDOS file handle (-1: free);
  * Fseek takes GEMDOS's modes; memory comes from exec, refused when it would leave less than 48 bytes.
  *
  *   C:13CD2  fhfree     the first free slot, or -1
  *   C:13D02  Fcreate    open a new file (MODE_NEWFILE) into a free slot
  *   C:13D4A  Fdelete    DeleteFile: 0, or -1
- *   C:13D6C  yesno      a question on the CLI: Y, y or Space yes (-1), N, n, Backspace or Delete no (0)  (no caller)
+ *   C:13D6C  conyesno   a question on the CLI: Y, y or Space yes (-1), N, n, Backspace or Delete no (0)  (no caller)
  *   C:13DF0  alloc      n bytes of public memory, 0 when the largest block is not 48 bytes larger
  *   C:13E2C  lalloc     the same for a long size
  *   (C:13E64..13FF6 stdio.c and ctype.c)
@@ -19,7 +19,7 @@
  *   C:14098  Fseek128   to block blk (of 128 bytes) from the start                              (no caller)
  *   C:140C6  Fseek      GEMDOS's mode 0 / 1 / 2 as OFFSET_BEGINNING / CURRENT / END; the new position, or -1
  *   C:1413E  Fsize      the file's size: to the end and back
- *   (C:14184 prefixmatch)
+ *   C:14184  prefixmatch  is s (all of it) a case-insensitive prefix of t: -1, else 0
  *   C:141D0  atoi       counting down, as the ST's memlib.c
  *   C:14228  conrs      read a line from the CLI into s (at most maxlen - 1 characters, Backspace edits)
  *   C:142A2  min, C:142C4 max, C:142E6 abs
@@ -36,6 +36,7 @@
 
 #define NHANDLES	8
 
+#if PART(1)
 /* D:188C the AmigaDOS handle of each GEMDOS handle; -1: free */
 LONG fhtab[NHANDLES] = { -1, -1, -1, -1, -1, -1, -1, -1 };
 
@@ -73,7 +74,7 @@ register BYTE *name;
 	return (0);
 }
 
-WORD yesno(fmt, args)
+WORD conyesno(fmt, args)
 register BYTE *fmt;
 WORD args;
 {
@@ -110,7 +111,11 @@ register LONG n;
 	return (AllocMem(n, MEMF_PUBLIC));
 }
 
+#endif
+
 /* (C:13E64..13FF6: stdio.c, ctype.c) */
+
+#if PART(2)
 
 VOID conputc(c)
 BYTE c;
@@ -184,7 +189,17 @@ WORD fh;
 	return (Seek(fhtab[fh], pos, (LONG) OFFSET_BEGINNING));
 }
 
-/* (C:14184: prefixmatch) */
+BYTE prefixmatch(s, t)
+register BYTE *s, *t;
+{
+	while (*s) {
+		if (!*t || tolower(*s) != tolower(*t))
+			return (0);
+		s++;
+		t++;
+	}
+	return (-1);
+}
 
 WORD atoi(s)
 register BYTE *s;
@@ -290,3 +305,4 @@ WORD fh;
 	fhtab[fh] = -1L;
 	return (0);
 }
+#endif

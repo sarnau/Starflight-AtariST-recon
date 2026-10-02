@@ -84,7 +84,7 @@ EOA release: `asmcheck` of every C module against the committed source (HEAD), a
 code); last `ghidra_sync.py --dry-run`, which writes `build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
 and a failed step shows the last lines of its output (`tools/check.py`).
 
-## The Amiga version (in progress)
+## The Amiga version
 
 The Amiga version is an older build of the same source by the same compiler ([docs/amiga-version.md](../docs/amiga-version.md)).
 The goal is the same: one source that also compiles to the Amiga's `starflt.ago` byte for byte. The approach is a hybrid:
@@ -101,6 +101,8 @@ python3 recon/tools/amiga.py status              # same / changed / Amiga only /
 python3 recon/tools/amiga.py lib                 # find Aztec's c.lib members in the Amiga program -> recon/amiga_lib.csv
 python3 recon/tools/verify.py --amiga --all      # each module compiled -DAMIGA, function by function against the Amiga
 python3 recon/tools/verify.py --amiga --show M   # the functions of module M that differ, side by side
+python3 recon/tools/amiga.py layout              # the Amiga's code as runs of source modules, in address order
+python3 recon/tools/amiga_link.py                # build, link and compare the Amiga's starflt.ago (build_amiga/link)
 ```
 
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
@@ -114,9 +116,16 @@ and icon calls) is Aztec 3.6a's own `c.lib`, linked rather than reconstructed (`
 gets files of its own, `src/am_*.c` (rows of `amiga_modules.csv`, compiled with `-Iaz:include` for the Amiga's headers;
 `src/amiga.h` declares the system calls and the variables they share). Manx's runtime (`crt0`, `_main`, `exit`,
 CreatePort, ...) compiles from Aztec's own sources, which `setup_aztec.py` unpacks into `recon/aztec36/src` (rows of
-`amiga_modules.csv` with a path under recon/). Done: every function of the Amiga program is reconstructed or placed (the
-game code, the overlays, the toolkit, the hardware layer in `src/am_*`, Manx's runtime, `c.lib`); left: the data segment
-and the link.
+`amiga_modules.csv` with a path under recon/).
+
+The Amiga link (`tools/amiga_link.py`) relinks `starflt.ago` byte for byte. Its order is the code's layout: the objects
+by address, the overlays as `+o1`..`+o3`, `c.lib`'s members taken out of the library and linked in their places (the
+original had the library in the middle of the root), `am_globals.c` first (the uninitialised variables in the Amiga's
+order, as `globals.c` on the ST). Three things the ST does not have: a file whose functions lie in several places is
+compiled once per place (`sf.h`'s `PART(n)`, rows `<module>_p<n>` with `-DAMIGA_PART=n`); files the Amiga compiled as one
+object are one object (`src/am_obj_*.c` include them: the linker sends a call into another object through the jump table
+when the function has an entry there, and keeps a call inside one object pc-relative); and an object with data and no
+code (c.lib's `vars`) is placed by name (`DATA_ONLY`).
 The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight

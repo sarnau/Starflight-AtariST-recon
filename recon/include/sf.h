@@ -51,6 +51,14 @@ typedef unsigned long ULONG;
 #define PLAT(atari, amiga)	(atari)
 #endif
 
+/* A file whose functions lie in more than one place in the Amiga's program is compiled once per place, with
+ * -DAMIGA_PART=n, each part its own object; `#if PART(n)` marks part n.  Without AMIGA_PART (the ST, a check of the
+ * whole file) every part is compiled. */
+#ifndef AMIGA_PART
+#define AMIGA_PART 0
+#endif
+#define PART(n)		(AMIGA_PART == 0 || AMIGA_PART == (n))
+
 /*
  * The logical disk of a file (fileproc, TLoad, btx_load): a file not found makes fileproc ask for that disk.  The EOA build
  * keeps the boot and Starport files on disk A and the space-flight files on disk B; the USA build loads them from A and the

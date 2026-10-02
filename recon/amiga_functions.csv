@@ -558,7 +558,7 @@ C,13CAC,13CD2,libcall,named,
 C,13CD2,13D02,fhfree,named,
 C,13D02,13D4A,Fcreate,named,gemdos
 C,13D4A,13D6C,Fdelete,named,gemdos
-C,13D6C,13DF0,yesno,named,
+C,13D6C,13DF0,conyesno,named,
 C,13DF0,13E2C,alloc,named,gemdos
 C,13E2C,13E64,lalloc,named,mem
 C,13E64,13E7A,putchar,named,stdio
@@ -1336,7 +1336,7 @@ O1,0D618,0D6BC,zoomout_steps,same,o1_land
 O1,0D6BC,0D86E,zoomout,same,o1_land
 O1,0D86E,0D8D4,rotstep,same,o1_land
 O1,0D8D4,0D97A,setmap,same,o1_land
-O1,0D97A,0D982,padnop,named,o1_pad_key
+O1,0D97A,0D982,land_nop,named,o1_land
 O1,0D982,0DB14,landsurf,same,o1_land_surf
 O1,0DB14,0DC10,leavesurf,same,o1_land_surf
 O1,0DC10,0DCCC,orbitdraw,same,o1_land_surf
@@ -1361,10 +1361,10 @@ O1,0E776,0E7CA,streakview_inset,same,o1_dock
 O1,0E7CA,0E806,doorsclosed,same,o1_dock
 O1,0E806,0E84A,prelaunch,same,o1_dock
 O1,0E84A,0E8AC,launchdoors,changed,o1_dock
-O1,0E8AC,0E8B4,land_nop,same,o1_land
+O1,0E8AC,0E8B4,dock_nop,named,o1_dock
 O1,0E8B4,0E928,dock_launch,same,o1_dock
 O1,0E928,0E97A,padinit,same,o1_pad_key
-O1,0E97A,0E982,dock_nop,same,o1_dock
+O1,0E97A,0E982,padnop,named,o1_pad_key
 O1,0E982,0E9E0,padopen,same,o1_pad_key
 O1,0E9E0,0F056,padkey,same,o1_pad_key
 O1,0F056,0F09A,isataraxia,changed,o1_pad_ataraxia

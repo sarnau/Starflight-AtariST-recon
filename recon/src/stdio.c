@@ -15,6 +15,8 @@
 #include "sf.h"
 #include "sys.h"
 
+#if PART(1)				/* the Amiga links this file in two places (sf.h: PART) */
+
 VOID putc_cb(), sputc();
 
 #ifdef AMIGA
@@ -76,6 +78,9 @@ BYTE c;
 }
 #endif
 
+#endif
+
+#if PART(2)
 VOID puts(s)
 #ifdef AMIGA
 register BYTE *s;
@@ -86,6 +91,9 @@ BYTE *s;
 	while (*s)
 		putchar(*s++);
 }
+#endif
+
+#if PART(1)
 
 #ifdef ATARI				/* the Amiga's printf calls putchar itself */
 VOID putc_cb(c)
@@ -93,4 +101,5 @@ BYTE c;
 {
 	putchar(c);
 }
+#endif
 #endif

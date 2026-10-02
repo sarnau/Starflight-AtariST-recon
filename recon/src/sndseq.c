@@ -7,6 +7,8 @@
 #include "sys.h"
 #include "txt.h"
 
+#if PART(1)				/* the Amiga links this file in two places (sf.h: PART) */
+
 /*
  * sndidle: the sound driver's init/shutdown, the slot bookkeeping and the idle hook.
  *
@@ -89,6 +91,9 @@ LONG now;
 		(*idleptr)(now);
 }
 
+#endif
+
+#if PART(2)
 /*
  * sndseq: the song sequencer: song library loader and the idle-hook step that plays the five voice slots.
  * Starflight specific (Omega's ST toolkit has no song files).
@@ -313,3 +318,4 @@ LONG now;
 	}
 	sndguard++;
 }
+#endif

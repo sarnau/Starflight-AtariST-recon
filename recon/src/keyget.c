@@ -9,6 +9,8 @@
 #include "txt.h"
 #include "coords.h"
 
+#if PART(1)				/* the Amiga links this file in two places (sf.h: PART) */
+
 /*
  * keyget: the keyboard layer: status, reading a key, the shift test, and the logical-to-pixel coordinate scaler.
  *
@@ -345,6 +347,9 @@ VOID (*fn)();
 }
 #endif
 
+#endif
+
+#if PART(2)
 VOID setclip(y1, x1, y2, x2)
 WORD y1;
 WORD x1;
@@ -396,3 +401,4 @@ WORD x2;
 	if (cliptop >= clipbot || cliplft >= cliprgt)
 		cliptop = cliplft = clipbot = cliprgt = 0;
 }
+#endif

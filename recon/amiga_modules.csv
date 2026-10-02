@@ -13,7 +13,7 @@ ovlload,ovlload.c,C,0,0,
 am_snd,am_snd.c,C,0,0,+x3 -Iaz:include
 am_path,am_path.c,C,0,0,+x3 -Iaz:include
 am_rt_main,aztec36/crt_src/_main.c,C,0,0,+x3 -Iaz:include
-am_rt_cli,aztec36/crt_src/cliparse.c,C,0,0,+x3 -Iaz:include
+am_rt_cli,am_cliparse.c,C,0,0,+x3 -Iaz:include
 am_rt_wb,aztec36/crt_src/wbparse.c,C,0,0,+x3 -Iaz:include
 am_rt_exit,aztec36/crt_src/_exit.c,C,0,0,+x3 -Iaz:include
 am_ovlmgr,am_ovlmgr.a68,C,0,0,
@@ -22,3 +22,19 @@ am_rt_exit2,aztec36/src/sysio/exit.c,C,0,0,+x3 -Iaz:include
 am_rt_close,aztec36/src/sysio/close.c,C,0,0,+x3 -Iaz:include
 am_rt_port,aztec36/src/exec/createpo.c,C,0,0,+x3 -Iaz:include
 am_rt_extio,aztec36/src/exec/createex.c,C,0,0,+x3 -Iaz:include
+sndseq_p1,sndseq.c,C,0,0,+x3 -DAMIGA_PART=1
+sndseq_p2,sndseq.c,C,0,0,+x3 -DAMIGA_PART=2
+keyget_p1,keyget.c,C,0,0,+x3 -DAMIGA_PART=1
+keyget_p2,keyget.c,C,0,0,+x3 -DAMIGA_PART=2
+stdio_p1,stdio.c,C,0,0,+x3 -DAMIGA_PART=1
+stdio_p2,stdio.c,C,0,0,+x3 -DAMIGA_PART=2
+am_dos_p1,am_dos.c,C,0,0,+x3 -Iaz:include -DAMIGA_PART=1
+am_dos_p2,am_dos.c,C,0,0,+x3 -Iaz:include -DAMIGA_PART=2
+am_path_p1,am_path.c,C,0,0,+x3 -Iaz:include -DAMIGA_PART=1
+am_path_p2,am_path.c,C,0,0,+x3 -Iaz:include -DAMIGA_PART=2
+am_path_p3,am_path.c,C,0,0,+x3 -Iaz:include -DAMIGA_PART=3
+am_globals,am_globals.c,C,0,0,+x3 -Iaz:include
+am_obj_sysinit,am_obj_sysinit.c,C,0,0,+x3 -Iaz:include
+am_obj_input,am_obj_input.c,C,0,0,+x3 -Iaz:include
+am_obj_screen,am_obj_screen.c,C,0,0,+x3 -Iaz:include
+am_obj_dos,am_obj_dos.c,C,0,0,+x3 -Iaz:include

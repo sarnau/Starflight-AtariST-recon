@@ -119,6 +119,9 @@ VOID mouupd()
 {
 }
 
+/* D:1298 the handler is installed (mouinst; mouinit installs it only once) */
+BYTE gmouok = 0;
+
 VOID mouinst()
 {
 	struct MsgPort *port;
@@ -266,6 +269,14 @@ BYTE mouflag()
 	return (!gmleft || !gmright);
 }
 
+/* D:129A the default pointer: 16 rows of (plane 0, plane 1), an arrow */
+UWORD defptr[32] = {
+	0xC000, 0x0000, 0xE000, 0x4000, 0xF000, 0x6000, 0xF800, 0x7000,
+	0xFC00, 0x7800, 0xFE00, 0x7C00, 0xFF00, 0x7E00, 0xFF80, 0x7F00,
+	0xFFC0, 0x7F80, 0xFFC0, 0x7C00, 0xFE00, 0x6C00, 0xEF00, 0x4600,
+	0xCF00, 0x0600, 0x0780, 0x0300, 0x0780, 0x0300, 0x0300, 0x0000
+};
+
 VOID moudef(mp)
 struct mcursor *mp;
 {
@@ -399,6 +410,9 @@ WORD keyget()
 		return (K_DELETE);
 	return (k);
 }
+
+/* D:12DA the raw key codes of the keypad's 0..9 */
+BYTE kpcodes[10] = { 0x0F, 0x1D, 0x1E, 0x1F, 0x2D, 0x2E, 0x2F, 0x3D, 0x3E, 0x3F };
 
 VOID kbd_init()
 {

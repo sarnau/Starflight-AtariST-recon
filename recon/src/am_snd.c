@@ -41,8 +41,8 @@
 
 /* D:0D06 the period of each note of the octave from which sndnote shifts */
 WORD notefrq[12] = { 760, 717, 677, 639, 603, 569, 537, 507, 479, 452, 427, 403 };
-/* D:0D1E the channels audio.device is to allocate: all four */
-UBYTE chanmap[] = { 0x0f };
+/* D:0D1E the channels audio.device is to allocate: all four (one byte is passed; the array has two) */
+UBYTE chanmap[2] = { 0x0f };
 /* D:0D20.. the waveforms, copied into chip memory by sndreset */
 BYTE wave0d[WAVE0_BYTES] = { 7, 22, 37, 52, 67, 82, 97, 112, 127, -127, -112, -97, -82, -67, -52, -37, -22, -7 };
 BYTE wave1d[WAVE1_BYTES] = {

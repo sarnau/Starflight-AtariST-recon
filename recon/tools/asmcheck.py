@@ -14,6 +14,8 @@ not compile strictly (the compiler writes assembly after an error), so a new err
   public-order   the same instructions and the same names, only the `public` directives in another order -- this happens when a
                  header now declares a name before the module's own declaration did; the relink has shown it never matters
   renamed        the same instructions; the module refers to the names given with --as instead (as intended)
+  seg-order      the code segment and the data segment each the same, only their blocks interleaved otherwise -- data
+                 definitions moved between functions; the relink shows whether the data's order still holds
   CODE           the instructions differ (the first lines of the difference are shown)
   PUBLIC         the same instructions, but the module refers to other names than before
   DIAGNOSTICS    the compiler's warnings / errors changed
@@ -89,13 +91,23 @@ def check(srcs, aliases):
     def public(a):
         return re.findall(r'^\s*public\s+(\S+)', a, re.M)
 
+    def segs(a):
+        """the code and the data segment's lines apart (a cseg / dseg block's place among the other's does not matter)"""
+        out, seg = {'cseg': [], 'dseg': []}, 'cseg'
+        for l in code(a):
+            if l.strip() in out:
+                seg = l.strip()
+            else:
+                out[seg].append(l)
+        return out
+
     def normal(a):
         for x, y in aliases:
             a = re.sub(r'(?<![\w.])' + re.escape(x) + r'(?![\w+])', y, a)
         return a
     named = {re.match(r'[\w.]+', x).group(0) for x, y in aliases} | {y for x, y in aliases}
     srcs = srcs or sorted(f[:-4] for f in os.listdir(BASE) if f.endswith('.asm'))
-    counts = {'identical': 0, 'public-order': 0, 'renamed': 0, 'CODE': 0, 'PUBLIC': 0, 'DIAGNOSTICS': 0}
+    counts = {'identical': 0, 'public-order': 0, 'renamed': 0, 'seg-order': 0, 'CODE': 0, 'PUBLIC': 0, 'DIAGNOSTICS': 0}
     with ThreadPoolExecutor(8) as ex:
         for s, (a, d) in zip(srcs, ex.map(asm, srcs)):
             b = normal(open(os.path.join(BASE, s + '.asm')).read())
@@ -103,8 +115,10 @@ def check(srcs, aliases):
             verdicts = []
             if d != bd:
                 verdicts.append('DIAGNOSTICS')
-            if code(a) != code(b):
+            if code(a) != code(b) and segs(a) != segs(b):
                 verdicts.append('CODE')
+            elif code(a) != code(b) and set(public(a)) == set(public(b)):
+                verdicts.append('seg-order')
             elif a != b:
                 changed = set(public(a)) ^ set(public(b))
                 if not changed:

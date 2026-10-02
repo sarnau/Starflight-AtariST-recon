@@ -40,6 +40,7 @@
 
 /* D:1468 - the font has FONT_EXT_GLYPHS more glyphs (rdfont) */
 BYTE fontext = 0;
+BYTE fontext_pad = 0;		/* D:1469 never referenced */
 
 /* D:146A 1024 bytes: the Amiga's own 8x8 font, 96 glyphs from ' ' (0x20) on and 32 for the codes 0 .. 31; ldfont replaces
    it with STARFLT.FON */

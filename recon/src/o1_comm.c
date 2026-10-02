@@ -38,7 +38,50 @@ BYTE comm_ship_comm_ok()
 	return !gs.comm_off;
 }
 
+/* (o1_comm_talk's variables: defined before testcomm, whose strings follow them in the Amiga's data) */
+/* D:5270 2 bytes */
+WORD player_posture = MOOD_NONE;
+
+/* D:5272 2 bytes */
+WORD comm_postures_reacted = 0;
+
+/* D:5274 2 bytes - the number of alien ships (for the conversation) */
+WORD comm_alien_ships = 1;
+
+/* D:5276 2 bytes - bit mask of the races in the crew (1 << CRACE_*); comm_msg.c reads its low byte */
+WORD crew_races = 0;
+
+/* D:5278 2 bytes - never referenced */
+BYTE crew_races_spare[2] = { 0, 0 };
+
+/* D:527A 1 byte */
+BYTE comm_alien_shields_raised = 0;
+
+/* D:527B 1 byte */
+BYTE comm_alien_weapons_armed = 0;
+
+/* D:527C 1 byte - set when the player fired */
+BYTE comm_player_fired = 0;
+
+/* D:527D 1 byte - set after a successful distress call */
+BYTE comm_distress_rescued = 0;
+
+/* D:527E 1 byte - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_line_limits hiding the gap) */
+BYTE comm_talk_pad = 0;
+
+/* D:527F 1 byte - conversation is over */
+BYTE comm_ended = 0;
+
+/* D:5280 4 bytes - the vessel records read from vessels.dat (arena block 'iapwr') */
+struct vessel *vbuf = 0;
+
+/* D:5284 4 bytes - never referenced */
+BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
+
 #ifdef AMIGA
+extern VOID comm_mem_init();			/* below */
+extern BYTE comm_load_alien();
+
 /* the Amiga's debug command: after a confirmation, load the conversation of every race in turn (the ST dropped it) */
 VOID testcomm()
 {
@@ -48,7 +91,7 @@ VOID testcomm()
 		return;
 	for (race = 1; race <= 15; race++) {
 		comm_mem_init();
-		enc_desc.cd_race_id = enc_race_comm_id(race);
+		comm_race_id = enc_race_comm_id(race);
 		comm_load_alien();
 		comm_reset_state();
 		arena_reset(comm_arena_mark, "testcomm");
@@ -213,45 +256,6 @@ WORD delta;
  *   77B6  comm_no_alien_contact
  *   77E4  comm_end_if_comm_off
  */
-/* D:5270 2 bytes */
-WORD player_posture = MOOD_NONE;
-
-/* D:5272 2 bytes */
-WORD comm_postures_reacted = 0;
-
-/* D:5274 2 bytes - the number of alien ships (for the conversation) */
-WORD comm_alien_ships = 1;
-
-/* D:5276 2 bytes - bit mask of the races in the crew (1 << CRACE_*); comm_msg.c reads its low byte */
-WORD crew_races = 0;
-
-/* D:5278 2 bytes - never referenced */
-BYTE crew_races_spare[2] = { 0, 0 };
-
-/* D:527A 1 byte */
-BYTE comm_alien_shields_raised = 0;
-
-/* D:527B 1 byte */
-BYTE comm_alien_weapons_armed = 0;
-
-/* D:527C 1 byte - set when the player fired */
-BYTE comm_player_fired = 0;
-
-/* D:527D 1 byte - set after a successful distress call */
-BYTE comm_distress_rescued = 0;
-
-/* D:527E 1 byte - alignment (without it comm_ended and vbuf sit one byte early, the ds 0 of mood_line_limits hiding the gap) */
-BYTE comm_talk_pad = 0;
-
-/* D:527F 1 byte - conversation is over */
-BYTE comm_ended = 0;
-
-/* D:5280 4 bytes - the vessel records read from vessels.dat (arena block 'iapwr') */
-struct vessel *vbuf = 0;
-
-/* D:5284 4 bytes - never referenced */
-BYTE vbuf_spare[4] = { 0, 0, 0, 0 };
-
 /* D:5288 16 bytes - the alien's lines before it signs off, min / max per mood (10 20 | 10 15 | 5 10 | 4 7) (initialised) */
 WORD mood_line_limits[NLINELIMITS][2] = { { 10, 20 }, { 10, 15 }, { 5, 10 }, { 4, 7 } };
 

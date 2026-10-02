@@ -2177,3 +2177,10 @@ instead of a table of eight, sbrk instead of AllocMem, conyesno's 1 instead of -
 c.lib's, toupper's c - 'a' + 'A', printf's extra callback, doprnt's function table as a parameter and %l unsigned; the
 game's file adds conwrite, Fseek, Fsize, prefixmatch and the path, printer and directory routines. toolkit.md points
 there from its C library section.
+
+**The rebuilt Amiga disk, booted.** FS-UAE 3.2.35 (installed with Homebrew) runs build_amiga/out/starflight.adf as an
+A500 with Kickstart 1.3 (r34.005, from the TOSEC firmware set; not committed) and 512 KB of slow memory: the MicroMagic
+intro, the title, the Interstel police warning, the Load Game dialog, and with game 1 loaded the Starport's Operations
+screen, the overlay O0 read from starflt.ago by the Amiga's overlay manager. docs/amiga-version.md shows that screen
+(docs/images/amiga-rebuilt-starport.png). The image being the original byte for byte, this shows the toolchain's result
+runs, not more.

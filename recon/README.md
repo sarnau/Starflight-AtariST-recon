@@ -142,6 +142,7 @@ Lattice's `_main.c` cut down, and `loop/sysio.c`, an early revision of MicroMagi
 ALink does, with the AmigaDOS 1.0 `amiga.lib` the original used (`loop/amiga10`).
 `tools/amiga_disk.py` writes both rebuilt programs into a copy of the disk's ADF (`recon/build_amiga/out/starflight.adf`),
 each in the blocks of the file it replaces, so the layout stays the disk's; with both programs identical, so is the image.
+It boots in FS-UAE (A500, Kickstart 1.3, 1 MB): intro, title, Load Game, the Starport from a saved game.
 The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight

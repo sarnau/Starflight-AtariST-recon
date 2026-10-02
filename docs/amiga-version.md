@@ -178,7 +178,11 @@ version"; `check.sh` checks it with the two ST releases):
   disk's in two places it shows (the exec stubs, `OpenLibrary`'s offset), and the build applies them.
 
 `recon/tools/amiga_disk.py` writes both into a copy of the disk image, each in the blocks of the file it replaces: the
-result is the original ADF, byte for byte.
+result is the original ADF, byte for byte. Booted in FS-UAE (an A500 with Kickstart 1.3, 512 KB chip and 512 KB slow
+memory), the rebuilt disk shows the MicroMagic intro, the title, the Interstel warning and the Load Game dialog, and
+loading game 1 brings up the Starport, its overlay read from `starflt.ago`:
+
+![The rebuilt Amiga disk in FS-UAE: Operations at the Starport](images/amiga-rebuilt-starport.png)
 
 ## Method
 

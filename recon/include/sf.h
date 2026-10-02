@@ -28,6 +28,16 @@ typedef unsigned long ULONG;
 #endif
 
 /*
+ * SF_NO_CODEWHEEL 1 (docs/copy-protection.md): no code-wheel question.  seccheck (o1_dock.c) accepts without asking, so the
+ * launch from the Starport never raises a police alert and the police's own check passes.  This is not the original
+ * program: O1 changes, the build is no longer byte-identical, and relink.sh / check.sh report the difference.  `relink.sh
+ * nowheel` (or `relink.sh usa nowheel`) builds it into build_nowheel (build_usa_nowheel), leaving build/ as it is.
+ */
+#ifndef SF_NO_CODEWHEEL
+#define SF_NO_CODEWHEEL 0
+#endif
+
+/*
  * The machine (docs/amiga-version.md): ATARI, the default, or AMIGA (`cc -DAMIGA`; relink.sh amiga, verify.py --amiga): the
  * Amiga version of 1989-10-31, an older build of the same source by the same compiler.  The Aztec compiler predefines
  * MCH_AMIGA for both, so it cannot tell them apart.  The Amiga build loads its overlays as the USA release does (inline in

@@ -2201,3 +2201,15 @@ one-plane picture). toolkit.md §4.1 records that the game does not run in mono;
 80-amiga-c-compilers.md now adds what Lattice C 3.03 itself showed (link a6 frames, absolute data, the stack check LC2
 -v removes, ALink's three hunks per object), which its Lattice 3.x column, from a manual, does not describe. Checked:
 `check.sh` passes.
+
+**A build without the code wheel (not the original).** `include/sf.h` gets `SF_NO_CODEWHEEL` (0 by default): at 1,
+`seccheck` (o1_dock.c) is `return -1;`, so the launch never asks and never raises a police alert, and the police's own
+check passes. `relink.sh nowheel` / `relink.sh usa nowheel` (RELINK_NOWHEEL=1 in relink.py) compile with
+-DSF_NO_CODEWHEEL=1 into build_nowheel / build_usa_nowheel, so build/ and check.sh keep the original; `relink.py
+builddir` gives relink.sh the directory. Compared function by function with the original build (addresses and A4 offsets
+normalised), only seccheck changed: O1 is 192 bytes shorter, and the root has one jump-table stub fewer (.mods, the
+remainder only the check used), after which ln pads two bytes before the overlay entries (stubcmp.py now skips that
+pad). `disk_image.py --nowheel` writes such a build into the disk image: a file of another size goes into the clusters
+it had, with its directory entry's size set and the clusters it no longer needs freed in both FATs (the USA STARFLT.AGO,
+311,164 bytes, needs 304 of its 305); read back, every file is the build's. Not played in an emulator. The default build
+is unchanged: `check.sh` passes.

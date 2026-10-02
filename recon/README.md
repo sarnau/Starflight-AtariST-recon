@@ -66,6 +66,12 @@ one disk in drive A no disk prompt appears (`fileproc` tries the bare name on th
 disk B, goes to drive A as well). The EOA disk: the developer's leftover save in slot 1 (ISS Explora II, in the Arth system), a
 landing with the terrain vehicle, and docking at the Starport, so `O01.OVL`, `O02.OVL` and `O00.OVL` load from the disk.
 
+`relink.sh nowheel` (and `relink.sh usa nowheel`) builds the program without the code-wheel question (`include/sf.h`
+`SF_NO_CODEWHEEL`, docs/copy-protection.md) into `build_nowheel` (`build_usa_nowheel`); it is not the original program,
+so the comparison reports the differences. `disk_image.py --nowheel` writes that build into a disk image: a file whose
+size changed goes into the clusters it had, its directory entry gets the new size and clusters it no longer needs are
+freed. The Amiga build takes the switch from `sf.h` as well; `amiga_disk.py` does not write a changed size.
+
 `relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
 1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
 Both releases build the same way: compile every module, link, compare. `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds

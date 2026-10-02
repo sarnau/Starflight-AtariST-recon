@@ -11,6 +11,8 @@ n = 0
 while prod[n * 6:n * 6 + 2] == b'\x4e\xf9':
     n += 1
 p = n * 6
+if prod[p:p + 4] == b'\0\0\x61\x00':                                  # ln starts the overlay entries on a longword
+    p += 2
 ov = []
 while prod[p:p + 2] == b'\x61\x00':
     ov.append(prod[p:p + 8])

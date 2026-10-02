@@ -155,6 +155,24 @@ This result comes from reading the code (the relinked binary is identical), not 
 
 The answer for any place, artifact and race is computed interactively, with `codehash`'s formula, by [code-wheel.html](code-wheel.html).
 
+### Building without the check
+
+`include/sf.h` has a switch for it: with `SF_NO_CODEWHEEL` set to 1, `seccheck` is compiled as `return -1;`, an accepted
+code without a question. The launch then shows "Pre-Launch procedures complete." and goes ahead with `police_alert` 0, and
+should the police ever ask (an alert set in an older saved game), their check passes too. This is not the original
+program, so it is never the default:
+
+```
+recon/relink.sh nowheel                       # the EOA release into recon/build_nowheel
+recon/relink.sh usa nowheel                   # the USA release into recon/build_usa_nowheel
+python3 recon/tools/disk_image.py --nowheel   # (or --usa --nowheel) a bootable .ST with that build
+```
+
+The relink reports the files as different. Compared function by function with the original build, only `seccheck` has
+changed: O1 is 192 bytes shorter and everything after `seccheck` moves; the root loses one jump-table stub (`.mods`, the
+long remainder only the check used), which moves every A4 offset of the jump table. This was checked in the build, not
+played in an emulator.
+
 ## 2. The consequence: the Interstel Police
 
 ### The saved flag

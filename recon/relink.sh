@@ -4,16 +4,22 @@
 #   relink.sh            the release include/sf.h selects (SF_USA; the EOA release by default)
 #   relink.sh usa        the USA release: compiled with -DSF_USA=1 into build_usa, linked, and compared with STARFLT.AGO of
 #                        games/Star Flight - Electronic Arts (USA).stx
+#   relink.sh nowheel    (also `relink.sh usa nowheel`) without the code-wheel question (include/sf.h SF_NO_CODEWHEEL) into
+#                        build_nowheel / build_usa_nowheel: NOT the original program, so the comparison reports O1's changes
 set -e
 cd "$(dirname "$0")"
 T=tools
-if [ "$1" = usa ]; then
-  export RELINK_USA=1
-fi
+for a in "$@"; do
+  case "$a" in
+    usa) export RELINK_USA=1 ;;
+    nowheel) export RELINK_NOWHEEL=1 ;;
+    *) echo "relink.sh: unknown argument $a (usa, nowheel)"; exit 2 ;;
+  esac
+done
 python3 $T/relink.py build
 python3 $T/relink.py link
 if [ "$(python3 $T/relink.py which)" = eoa ]; then
-  B=${RELINK_BUILD:-build}
+  B=$(python3 $T/relink.py builddir)
   python3 $T/relink_diff.py > $B/out/diff.txt || true
   tail -1 $B/out/diff.txt
   python3 $T/stubcmp.py | head -1

@@ -202,6 +202,12 @@ WORD place, artifact, race;
 	return (n + CW_ADD) % CW_MOD;
 }
 
+#if SF_NO_CODEWHEEL
+BYTE seccheck()				/* sf.h: no code wheel; accepted without a question */
+{
+	return (-1);
+}
+#else
 BYTE seccheck()
 {
 	WORD place, artifact, race;
@@ -225,6 +231,7 @@ BYTE seccheck()
 	} else
 		return -1;
 }
+#endif
 
 /*
  * o1_dock_gfx: the star streak effect ("warp") of the launch, and the pulsing rectangles.

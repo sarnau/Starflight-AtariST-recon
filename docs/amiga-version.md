@@ -43,7 +43,7 @@ and on the ST a small loader (`LOADAGO.PRG`) stands in for AmigaDOS's `LoadSeg`.
 |---|---|---|
 | format | 720 KB, 9 sectors per track | 880 KB AmigaDOS (OFS), 11 sectors per track; tracks 80–83 unformatted |
 | start | `AUTO/LOADAGO.PRG` loads and relocates `STARFLT.AGO` | `s/startup-sequence`: `SetPatch`, "Loading Starflight...", `starflt.ago`, then `c/loop.ago` |
-| after the game | LOADAGO prints "Please re-boot your system." | `loop.ago` (a small Aztec program) opens a console window, prints "Please re-boot your system." and loops |
+| after the game | LOADAGO prints "Please re-boot your system." | `loop.ago` (a small Lattice C 3.03 program, with an early revision of MicroMagic's toolkit: `recon/loop`) clears the CLI window, prints "Please re-boot your system." and loops |
 | font | `STARFLT.FON` 1,536 bytes: 96 characters of 8×16 | `STARFLT.FON` 768 bytes: the same letters as 8×8 |
 | extra | – | `spindisk` (10,438 bytes): a tile library (`TLBR`) that `starflt.ago` loads by name; `c/echo`, `c/SetPatch`, `l/Disk-Validator`, `devs/system-configuration` |
 | copy protection | none on the disk | none on the disk: every track is a standard AmigaDOS track |

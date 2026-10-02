@@ -9,6 +9,7 @@ cd "$(dirname "$0")"
 # amitools 0.8.1 needs exactly machine68k 0.3.0 (0.4.x removed an API vamos uses)
 .venv/bin/pip install --quiet amitools "machine68k==0.3.0" capstone
 python3 tools/setup_aztec.py
+python3 tools/setup_lattice.py          # Lattice C 3.03 (and 4.00's asm) for the Amiga's c/loop.ago (loop/build.py)
 # library sources (Aztec .arc archives) for reference
 mkdir -p aztec36/libsrc
 for a in aztec36/srcarc/*.arc; do

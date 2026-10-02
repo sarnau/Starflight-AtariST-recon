@@ -2122,3 +2122,18 @@ two ST releases: the Amiga relink from a clean `build_amiga/link` (`amiga_link.p
 `check.sh amiga` the Amiga. A test with `fibbuf` four bytes short fails the relink (4439 bytes differ); without the one-byte
 `snd_on_pad` the file stays identical (`ln` puts `vmode` on D:8C02 all the same), so such a pad only records the gap.
 Checked: `check.sh` passes.
+
+**The Amiga's c/loop.ago, byte for byte.** The disk's second program (it clears the CLI window, asks for a reboot and
+loops after starflt.ago) is not Aztec's: its 33 hunks, every object with a code, data and bss hunk, are a Lattice C 3.03
+program linked by Metacomco's ALink. Lattice 3.03 (from the TOSEC set, zipped into "Amiga Compiler/" as the Aztec disks
+are; `tools/setup_lattice.py`) runs under vamos, and `loop/build.py` rebuilds the file identically (7128 bytes):
+`Lstartup.obj` and eight `lc.lib` units as they are, `loop/_main.c` (Lattice's example `_main.c` in its TINY form, cut
+down), `loop/loop.c` (`main` and an empty `keyget`), and `loop/sysio.c`, 36 functions that are an early revision of
+MicroMagic's own toolkit -- the files `src/am_obj_dos.c` gathers (am_dos, stdio, ctype, doprnt), in the same order and
+mostly the same code, before the handle table, with `%l` unsigned and doprnt's function table as a fifth parameter; all
+compile with `LC2 -v` to the original's bytes. ALink is BCPL, which vamos cannot run, and Lattice 4.00's BLink drops
+empty hunks, so `loop/alink.py` links: it lays the file out as ALink did (named hunks joined at the first unit of their
+name in a library, one relocation group per referenced hunk, offsets reversed), shown by the identical result. The
+original's `amiga.lib` is AmigaDOS 1.0's, older than the 3.03 disk's: its exec stubs load their arguments before SysBase
+(`loop/amiga10/*.asm`, assembled with Lattice 4.00's `asm`) and `_LVOOpenLibrary` is -408. `check.sh` checks it in the
+Amiga thread; docs/amiga-version.md no longer calls it an Aztec program. Checked: `check.sh` passes.

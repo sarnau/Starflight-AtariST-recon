@@ -81,7 +81,7 @@ First `dupdecl.py` over every header (no declaration may repeat or contradict a 
 EOA release: `asmcheck` of every C module against the committed source (HEAD), a relink from a clean `build/`,
 `verify.py --all`, `asmverify.py --all` and `loader/build.py`; for the USA release the same from a clean `build_usa/` with
 `--usa` (no `asmcheck`: it compares compiler output, which the release switch does not change for a source edit that keeps the
-code); for the Amiga `amiga_link.py` from a clean `build_amiga/link` and `verify.py --amiga --all` (shared files build
+code); for the Amiga `amiga_link.py` from a clean `build_amiga/link`, `loop/build.py` and `verify.py --amiga --all` (shared files build
 both machines, so an ST edit is checked against the Amiga too); last `ghidra_sync.py --dry-run`, which writes
 `build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
 and a failed step shows the last lines of its output (`tools/check.py`).
@@ -105,6 +105,7 @@ python3 recon/tools/verify.py --amiga --all      # each module compiled -DAMIGA,
 python3 recon/tools/verify.py --amiga --show M   # the functions of module M that differ, side by side
 python3 recon/tools/amiga.py layout              # the Amiga's code as runs of source modules, in address order
 python3 recon/tools/amiga_link.py                # build, link and compare the Amiga's starflt.ago (build_amiga/link)
+python3 recon/loop/build.py                       # the same for c/loop.ago (Lattice C 3.03)
 ```
 
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
@@ -128,6 +129,12 @@ compiled once per place (`sf.h`'s `PART(n)`, rows `<module>_p<n>` with `-DAMIGA_
 object are one object (`src/am_obj_*.c` include them: the linker sends a call into another object through the jump table
 when the function has an entry there, and keeps a call inside one object pc-relative); and an object with data and no
 code (c.lib's `vars`) is placed by name (`DATA_ONLY`).
+
+The disk's other program, `c/loop.ago` (it asks for a reboot after the game), is not Aztec's: `loop/build.py` rebuilds it
+byte for byte with Lattice C 3.03 (`tools/setup_lattice.py` unpacks it from "Amiga Compiler/"), from `loop/loop.c`,
+Lattice's `_main.c` cut down, and `loop/sysio.c`, an early revision of MicroMagic's toolkit (the files of
+`src/am_obj_dos.c`). ALink, which linked it, is BCPL and does not run under vamos; `loop/alink.py` lays the file out as
+ALink does, with the AmigaDOS 1.0 `amiga.lib` the original used (`loop/amiga10`).
 The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight

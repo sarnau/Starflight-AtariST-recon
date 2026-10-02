@@ -71,17 +71,19 @@ landing with the terrain vehicle, and docking at the Starport, so `O01.OVL`, `O0
 Both releases build the same way: compile every module, link, compare. `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
 the EOA binary. `tools/build_diff.py` (repository root) compares the two releases function by function.
 
-One command checks both releases, side by side (about 4 minutes), and prints one line per step:
+One command checks both releases and the Amiga version, side by side (about 5 minutes), and prints one line per step:
 
 ```
-recon/check.sh            # both releases; `check.sh eoa` or `check.sh usa` for one
+recon/check.sh            # both releases and the Amiga; `check.sh both`, `eoa`, `usa` or `amiga` for a part
 ```
 
 First `dupdecl.py` over every header (no declaration may repeat or contradict a shared header but the known `dlgrun`). For the
 EOA release: `asmcheck` of every C module against the committed source (HEAD), a relink from a clean `build/`,
 `verify.py --all`, `asmverify.py --all` and `loader/build.py`; for the USA release the same from a clean `build_usa/` with
 `--usa` (no `asmcheck`: it compares compiler output, which the release switch does not change for a source edit that keeps the
-code); last `ghidra_sync.py --dry-run`, which writes `build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
+code); for the Amiga `amiga_link.py` from a clean `build_amiga/link` and `verify.py --amiga --all` (shared files build
+both machines, so an ST edit is checked against the Amiga too); last `ghidra_sync.py --dry-run`, which writes
+`build/ghidra` again for `sfemu`. The exit status is 1 if any step failed,
 and a failed step shows the last lines of its output (`tools/check.py`).
 
 ## The Amiga version
@@ -263,7 +265,7 @@ recon/RELINK.md          the relink: its steps, what it revealed about the origi
 recon/HISTORY.md         the log of the reconstruction, one paragraph per batch
 recon/setup.sh           one-time toolchain setup
 recon/relink.sh          the full relink (`relink.sh usa`: the USA release)
-recon/check.sh           every check, both releases
+recon/check.sh           every check, both releases and the Amiga
 recon/modules.csv        manifest of the modules (verify.py); link_extra.csv: the assembly modules and globals.c
 recon/src/               reconstructed source, one .c per source file of the original (K&R C for Aztec; .a68 hand-written assembly),
                          globals.c (the uninitialised variables) and the subsystem headers (*.h)

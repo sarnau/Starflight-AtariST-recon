@@ -1,9 +1,12 @@
 #!/usr/bin/env python3
-"""Check the reconstruction: both releases, byte for byte (recon/README.md, "Two releases").
+"""Check the reconstruction: both releases and the Amiga version, byte for byte (recon/README.md, "Two releases", "The Amiga
+version").
 
-  check.sh            everything: the EOA and the USA release side by side (about 4 minutes)
+  check.sh            everything: the EOA and the USA release and the Amiga side by side (about 5 minutes)
+  check.sh both       the two ST releases only
   check.sh eoa        the EOA release only (STARFLIG.HT)
   check.sh usa        the USA release only (games/Star Flight - Electronic Arts (USA).stx)
+  check.sh amiga      the Amiga version only (games/starflight_amiga.zip)
 
 Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any step failed):
 
@@ -19,10 +22,12 @@ Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any ste
         modules           verify.py --usa --all
         assembly modules  asmverify.py --usa --all
         loader            loader/build.py --usa
+  AMIGA relink            amiga_link.py from a clean build_amiga/link: starflt.ago identical
+        modules           verify.py --amiga --all (the ST's own files are empty there)
   then  ghidra_sync       ghidra_sync.py --dry-run: rewrites build/ghidra (the clean relink removed it; sfemu reads it)
 
-The two releases run in two threads: they share no files (build/ and build_usa/, the loader in build*/loader, verify.py's
-private work directories), and their lines print as their steps finish.
+The three run in three threads: they share no files (build/, build_usa/ and build_amiga/, the loader in build*/loader,
+verify.py's private work directories), and their lines print as their steps finish.
 """
 import os, re, shutil, subprocess, sys, threading, time
 
@@ -95,9 +100,25 @@ def release_steps(usa):
     return ok
 
 
+def amiga_steps():
+    ok = True
+    t0 = time.time()
+    shutil.rmtree(os.path.join(RECON, 'build_amiga', 'link'), ignore_errors=True)
+    rc, out = run([sys.executable, 'tools/amiga_link.py'])
+    lines = [l.strip() for l in out.splitlines() if re.match(r'\s*starflt\.ago\s+\d+ bytes', l)]
+    ok &= report('AMI', 'relink', rc == 0 and bool(lines) and all('IDENTICAL' in l for l in lines),
+                 '; '.join(re.sub(r'\s+', ' ', l) for l in lines) or 'no starflt.ago', out, t0)
+    t0 = time.time()
+    rc, out = run([sys.executable, 'tools/verify.py', '--amiga', '--all'])
+    n, bad, empty = count(out, 'IDENTICAL'), count(out, 'MISMATCH'), count(out, 'empty under AMIGA')
+    ok &= report('AMI', 'modules', rc == 0 and bad == 0, '%d identical, %d mismatches, %d ST only (empty)' % (n, bad, empty),
+                 out, t0)
+    return ok
+
+
 def main():
-    what = sys.argv[1] if len(sys.argv) > 1 else 'both'
-    if what not in ('both', 'eoa', 'usa'):
+    what = sys.argv[1] if len(sys.argv) > 1 else 'all'
+    if what not in ('all', 'both', 'eoa', 'usa', 'amiga'):
         raise SystemExit(__doc__)
     ok = True
     t0 = time.time()
@@ -109,7 +130,9 @@ def main():
                  '\n'.join(' '.join(f) for f in new) or out, t0)
     results = {}
     threads = [threading.Thread(target=lambda u=u: results.__setitem__(u, release_steps(u)))
-               for u, name in ((False, 'eoa'), (True, 'usa')) if what in ('both', name)]
+               for u, name in ((False, 'eoa'), (True, 'usa')) if what in ('all', 'both', name)]
+    if what in ('all', 'amiga'):
+        threads.append(threading.Thread(target=lambda: results.__setitem__('amiga', amiga_steps())))
     for t in threads:
         t.start()
     for t in threads:

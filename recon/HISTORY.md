@@ -2115,3 +2115,10 @@ the 3.6a source with the later compiler's inline `strcpy` / `strlen` as `#asm`, 
 module whose code and data segments are each unchanged, only interleaved otherwise, as `seg-order` (o1_comm.c).
 `verify.py --amiga --all`: 212 modules identical (the parts and the four objects among them), the ST's own 29 empty,
 none differing. Checked: `check.sh` passes.
+
+**check.sh checks the Amiga too.** Shared files build both machines, so `check.sh` now runs a third thread beside the
+two ST releases: the Amiga relink from a clean `build_amiga/link` (`amiga_link.py`, starflt.ago identical) and
+`verify.py --amiga --all` (212 identical, the ST's own 29 empty). `check.sh both` checks the ST releases alone,
+`check.sh amiga` the Amiga. A test with `fibbuf` four bytes short fails the relink (4439 bytes differ); without the one-byte
+`snd_on_pad` the file stays identical (`ln` puts `vmode` on D:8C02 all the same), so such a pad only records the gap.
+Checked: `check.sh` passes.

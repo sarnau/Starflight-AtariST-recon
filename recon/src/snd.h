@@ -65,7 +65,11 @@ extern BYTE sndtab[];
 extern BYTE vblidle;
 extern BYTE snd_on;			/* enable flag */
 extern BYTE kclkflg;			/* key click flag */
+#ifdef AMIGA
+extern BYTE vmode[4];			/* voice modes (the Amiga's are bytes) */
+#else
 extern WORD vmode[4];			/* voice modes */
+#endif
 extern WORD noisev;			/* voice assigned to the noise generator, -1 none */
 extern LONG ghz200;			/* counter at timinit */
 extern ULONG snd_size;

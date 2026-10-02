@@ -2047,3 +2047,20 @@ reaches `drwbyte` with a `bsr.b`) where the ST has `blkclr`, `linewds` is signed
 (`penfill`), and scrsave.c's `stubn` and the joystick stubs are the ST's alone. Map: the assembly at C:139F6 is split at
 its entries (`toplane`, `unhuff`, `unrle`, `movmem`, `memset`, `dissolv`, `mouhint`), C:13564 is the music task's stop,
 and `ghidra_sync.py` leaves the Amiga's files out. Checked: `check.sh` passes (769 typed globals, 41 structs).
+
+**The Amiga: sound, files, paths, the overlay loader, assembly, Manx's runtime.** `am_snd.c` (16: audio.device only
+allocates the four channels; a tone is a looped waveform in chip memory picked by the period range, a triangle and two
+saw ramps, the noise voice 512 random bytes; the ST's `snd.c` interface and names, its YM divisors the Amiga's periods),
+`am_music.c` (3: the sequencer step runs in a task of its own, "Music.task", woken every 10 ms by timer.device),
+`am_dos.c` (21: GEMDOS handles as slots of an AmigaDOS handle table, `Fseek`'s modes translated, `Fsize` to the end and
+back, `alloc` from exec, the console `conrs`, `atoi` / `min` / `max` / `abs` / `strcmp`), `am_path.c` (22: '/' and ':'
+paths, the device list for `devexists` / `devname`, a FileInfoBlock directory scan, `fs_current_path` through
+ParentDir, the printer on PAR:), `am_joy.c`, and the assembly `am_gfxasm.a68` (9: `toplane`, `unhuff`, `unrle`,
+`dissolv` in the Amiga's forms, `movmem`, `memset`, the input handler's entry), all identical. Shared files: ovlload.c's
+`ovl_load` is the USA build's on AmigaDOS calls (compiled without `+x3`, which an `amiga_modules.csv` row now gives a
+shared file), o1_comm.c gets back the Amiga's debug command `testcomm` ("Test Comm?"), snd.h's `vmode` is bytes there,
+scrsave.c's `stuba` is in the Amiga's sound file. Manx's runtime: `_main`, `_wb_parse` and `_exit` compile from Aztec's
+own `crt_src` (`+x3`) to the Amiga's bytes, so the Amiga build can take them from the regenerated Aztec tree (a module's
+source may now be a path under recon/); `_cli_parse` differs by inline string copies (an older Manx build), noted.
+`verify.py --amiga` compares assembly modules too (their routines as code throughout) and adds the Amiga's headers to
+every Amiga compile. Checked: `check.sh` passes (769 typed globals).

@@ -11,8 +11,52 @@
  *
  * ovl_read_cb -> file_read is a bsr.b (same file).  The inline string "O%02d.OVL" ends the module.
  */
+#ifdef AMIGA
+#include <exec/types.h>
+#include <exec/memory.h>
+#include <libraries/dos.h>
+#endif
 #include "sf.h"
 #include "sys.h"
+#ifdef AMIGA
+#include "amiga.h"
+
+/*
+ * The Amiga's: called by Manx's segment loader with the program file it keeps open (ovfopen) and the BPTR of the
+ * segment table, positioned before an overlay's hunk: skip the hunk header, read the hunk number and its size, read the
+ * body into new memory laid out as an AmigaDOS segment (its size, the link to the next one, the code) and enter that
+ * segment's BPTR in the table.  The USA build's ovl_load on AmigaDOS calls.
+ */
+LONG ovl_load(fh, hunktab)
+LONG fh;
+LONG hunktab;
+{
+	LONG size, hn;
+	ULONG *mem;
+	LONG *tab;
+
+	if (Seek(fh, 8L, (LONG) OFFSET_CURRENT) < 0)
+		return (0);
+	if (Read(fh, &hn, 4L) != 4)
+		return (0);
+	if (Seek(fh, 16L, (LONG) OFFSET_CURRENT) < 0)
+		return (0);
+	if (Read(fh, &size, 4L) != 4)
+		return (0);
+	size <<= 2;
+	if (!(mem = (ULONG *) AllocMem(size + 8, MEMF_PUBLIC)))
+		return (0);
+	if (Read(fh, mem + 2, size) != size) {
+		FreeMem(mem, size + 8);
+		return (0);
+	}
+	mem[0] = size + 8;
+	mem[1] = 0;
+	tab = (LONG *) (hunktab << 2);
+	tab[hn] = ((LONG) mem + 4) >> 2;
+	return (((LONG) mem + 4) >> 2);
+}
+#else
 
 #if !SF_USA
 BYTE ovl_read_cb();
@@ -95,4 +139,5 @@ LONG n;
 	}
 	return ovbuf;
 }
+#endif
 #endif

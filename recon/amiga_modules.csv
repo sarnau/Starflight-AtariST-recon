@@ -6,3 +6,13 @@ am_draw,am_draw.c,C,0,0,+x3 -Iaz:include
 am_timer,am_timer.c,C,0,0,+x3 -Iaz:include
 am_blit,am_blit.c,C,0,0,+x3 -Iaz:include
 am_joy,am_joy.c,C,0,0,+x3 -Iaz:include
+am_gfxasm,am_gfxasm.a68,C,0,0,
+am_dos,am_dos.c,C,0,0,+x3 -Iaz:include
+am_music,am_music.c,C,0,0,+x3 -Iaz:include
+ovlload,ovlload.c,C,0,0,
+am_snd,am_snd.c,C,0,0,+x3 -Iaz:include
+am_path,am_path.c,C,0,0,+x3 -Iaz:include
+am_rt_main,aztec36/crt_src/_main.c,C,0,0,+x3 -Iaz:include
+am_rt_cli,aztec36/crt_src/cliparse.c,C,0,0,+x3 -Iaz:include
+am_rt_wb,aztec36/crt_src/wbparse.c,C,0,0,+x3 -Iaz:include
+am_rt_exit,aztec36/crt_src/_exit.c,C,0,0,+x3 -Iaz:include

@@ -24,6 +24,7 @@
  * Original: O01.OVL hunk 4 (O1), offsets 0x7086..0x7172 (236 bytes).
  *
  *   7086  comm_ship_comm_ok        the ship's communications are not disabled
+ *         testcomm                 the Amiga's "Test Comm?": every race's conversation loaded in turn (O1:7074 there)
  *   709C  comm_set_ended           conversation-ended flag
  *   70AA  comm_get_ended
  *   70B8  comm_link_active          a conversation is going on (state predicate), not ended
@@ -36,6 +37,25 @@ BYTE comm_ship_comm_ok()
 {
 	return !gs.comm_off;
 }
+
+#ifdef AMIGA
+/* the Amiga's debug command: after a confirmation, load the conversation of every race in turn (the ST dropped it) */
+VOID testcomm()
+{
+	BYTE race;
+
+	if (!confirm("Test Comm?", 0))
+		return;
+	for (race = 1; race <= 15; race++) {
+		comm_mem_init();
+		enc_desc.cd_race_id = enc_race_comm_id(race);
+		comm_load_alien();
+		comm_reset_state();
+		arena_reset(comm_arena_mark, "testcomm");
+		comm_set_mem_active(0);
+	}
+}
+#endif
 
 VOID comm_set_ended(v)
 BYTE v;

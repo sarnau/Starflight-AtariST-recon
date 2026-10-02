@@ -120,7 +120,9 @@ def declared_functions(text):
 
 
 def build(row, keep=None):
-    src = os.path.join(RECON, 'src', row['src'])
+    # a source outside src/ (the Amiga's runtime from Aztec's own sources) is a path relative to recon/
+    src = os.path.join(RECON, row['src']) if '/' in row['src'] else os.path.join(RECON, 'src', row['src'])
+    srcname = os.path.basename(row['src'])
     work = keep or tempfile.mkdtemp(prefix='sfv_')
     os.makedirs(work, exist_ok=True)
     for h in os.listdir(os.path.join(RECON, 'include')):
@@ -129,23 +131,23 @@ def build(row, keep=None):
         if h.endswith('.h'):
             shutil.copy(os.path.join(RECON, 'src', h), work)
     shutil.copy(src, work)
-    base, ext = os.path.splitext(row['src'])
+    base, ext = os.path.splitext(srcname)
     flags = row['cflags'].split()
     if AMIGA and ext not in ('.asm', '.a68', '.s'):
-        flags = flags + ['-DAMIGA']
+        flags = flags + ['-DAMIGA'] + ([] if '-Iaz:include' in flags else ['-Iaz:include'])    # the Amiga's headers
     elif USA:
         if ext in ('.asm', '.a68', '.s'):
-            t = open(os.path.join(work, row['src'])).read()
-            open(os.path.join(work, row['src']), 'w').write(re.sub(r'^(SF_USA\s+equ\s+)0', r'\g<1>1', t, flags=re.M))
+            t = open(os.path.join(work, srcname)).read()
+            open(os.path.join(work, srcname), 'w').write(re.sub(r'^(SF_USA\s+equ\s+)0', r'\g<1>1', t, flags=re.M))
         else:
             flags = flags + ['-DSF_USA=1']
     if ext in ('.asm', '.a68', '.s'):                      # hand-written assembly module: no compiler pass
-        asmname = row['src']
+        asmname = srcname
         asm = open(os.path.join(work, asmname)).read()
         rc, out = az(work, 'as', *flags, asmname)
         obj = os.path.join(work, base + '.o')
     else:
-        rc, out = az(work, 'cc', *flags, '-A', row['src'])
+        rc, out = az(work, 'cc', *flags, '-A', srcname)
         DIAG[:] = [l for l in out.splitlines() if l.strip() and not l.startswith('Aztec C68K')]     # compiler errors/warnings
         asmf = os.path.join(work, base + '.asm')
         if not os.path.exists(asmf):
@@ -252,8 +254,9 @@ def norm(i, span_lo, span_hi):
     return '%s %s' % (i.mnemonic, op), masked
 
 
-def compare(orig, mine, ostart):
-    """-> (verdict, detail).  orig/mine: bytes of the module; positions are module-relative"""
+def compare(orig, mine, ostart, code=False):
+    """-> (verdict, detail).  orig/mine: bytes of the module; positions are module-relative.  code: the bytes are code
+    throughout (an assembly routine, which has no `link a5` to start from)"""
     if len(mine) == len(orig) + 2 and mine[-2:] == b'\0\0':      # ln pads the hunk to a longword after the module
         mine = mine[:-2]
     if orig == mine:
@@ -263,7 +266,7 @@ def compare(orig, mine, ostart):
     # walk both streams in lock step at function granularity
     pos, masked_n, diffs = 0, 0, []
     while pos < len(orig):
-        if orig[pos:pos + 2] != b'\x4e\x55':
+        if orig[pos:pos + 2] != b'\x4e\x55' and not (code and pos == 0):
             # inline data between functions: exact
             nxt = orig.find(b'\x4e\x55', pos + 1)
             nxt = len(orig) if nxt < 0 else nxt
@@ -359,7 +362,8 @@ def amiga_calls(unit, code, base, fmap):
 def verify_amiga(row, verbose=True):
     """the module compiled with -DAMIGA, each function against its Amiga counterpart"""
     import amiga
-    if os.path.splitext(row['src'])[1] in ('.asm', '.a68', '.s'):
+    is_asm = os.path.splitext(row['src'])[1] in ('.asm', '.a68', '.s')
+    if is_asm and not row['module'].startswith('am_'):      # the ST's assembly modules are not in the Amiga build
         if verbose:
             print('%-14s %-8s (assembly: not compared with the Amiga build)' % (row['module'], row['src']))
         return 'SKIPPED'
@@ -372,7 +376,7 @@ def verify_amiga(row, verbose=True):
         if verbose:
             print('%-14s %-8s empty under AMIGA (not in the Amiga build)' % (row['module'], row['src']))
         return 'EMPTY'
-    calls = asm_calls(os.path.join(work, base + '.asm'))
+    calls = {} if is_asm else asm_calls(os.path.join(work, base + '.asm'))
     shutil.rmtree(work, ignore_errors=True)
     order = sorted((o, n[1:]) for n, o in funcs.items())
     good, bad, st_only, unknown = [], [], [], []
@@ -388,10 +392,10 @@ def verify_amiga(row, verbose=True):
             continue
         a0, a1 = int(r['start'], 16), int(r['end'], 16)
         orig = amiga.original(r['unit'])[a0:a1]
-        v, det = compare(orig, mine[o:e], a0)
+        v, det = compare(orig, mine[o:e], a0, is_asm)
         if v == 'MISMATCH' and len(orig) == e - o + 2 and orig[-2:] == b'\0\0':
             # a zero word after the last function of an Amiga file: the alignment between two objects of the Amiga link
-            v, det = compare(orig[:-2], mine[o:e], a0)
+            v, det = compare(orig[:-2], mine[o:e], a0, is_asm)
         (bad if v == 'MISMATCH' else good).append((n, v, det, r['unit'], a0, a1))
         if v != 'MISMATCH':
             # the comparison masks call operands: check that each call reaches the function of that name in the Amiga map
@@ -401,7 +405,8 @@ def verify_amiga(row, verbose=True):
                     t = t[4:].split('@')[0]
                     if m in LIBSYMS.get(t, ()):
                         continue
-                    if t.lstrip('_') == m.lower()[:len(t.lstrip('_'))] and len(t.lstrip('_')) >= min(8, len(m)) - 1:
+                    mm = m.lstrip('_').lower()
+                    if t.lstrip('_') == mm[:len(t.lstrip('_'))] and len(t.lstrip('_')) >= min(8, len(mm)) - 1:
                         continue
                 if t != m and not t.startswith(('amiga_', '?')) and not m.startswith('.'):
                     wrong.append((n, j + 1, t, m))

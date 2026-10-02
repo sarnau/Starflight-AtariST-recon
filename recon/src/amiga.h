@@ -25,6 +25,12 @@ extern VOID int_start(), int_end();	/* intman: a4 and the registers for C code r
 extern struct Library *OpenLibrary();
 extern VOID CloseLibrary();
 extern struct Task *FindTask();
+extern VOID AddTask(), RemTask(), SetTaskPri();
+/* dos */
+extern struct DosLibrary *DOSBase;
+extern LONG Open(), Read(), Write(), Seek(), Output(), DeleteFile(), Examine(), ExNext();
+extern BPTR Lock(), CreateDir(), ParentDir();
+extern VOID Close(), UnLock();
 /* graphics */
 extern VOID InitBitMap(), LoadRGB4(), SetAPen(), SetBPen(), SetDrMd(), RectFill(), ScrollRaster();
 /* intuition */
@@ -97,9 +103,36 @@ extern BYTE joyhit;			/* it was pressed */
 extern BYTE joyopen;
 extern BYTE joydirs[9], joydx[9], joydy[9];
 
+/* am_dos.c: the GEMDOS handles */
+extern LONG fhtab[8];			/* the AmigaDOS handle of each; -1 free */
+extern WORD fhfree();
+extern VOID conputc(), conwrite();
+
+/* am_snd.c: audio.device's channels and the waveforms */
+struct audchan {
+	struct IOAudio *req;		/* the channel's request (audalloc) */
+	LONG spare;
+};
+extern struct IOAudio *sndreq;		/* the allocating request, kept open */
+extern struct audchan audio[4];
+extern BYTE *wave0, *wave1, *wave2, *noise;	/* in chip memory */
+extern VOID audalloc(), snd_stub1(), snd_stub2(), BeginIO();
+
+/* am_path.c: the printer, the directory scan */
+extern LONG prnfh;			/* PAR: */
+extern WORD prnstat;			/* the last character written (1), not (0), none yet (-1) */
+extern BPTR dirlock;			/* the directory dirfirst scans */
+extern struct FileInfoBlock *fib;	/* in fibbuf, on a long-word boundary */
+extern BYTE fibbuf[];
+
 /* am_timer.c, the music task */
 extern struct timerequest *timreq;	/* TR_GETSYSTIME, read by timrd and rhz200 */
 extern ULONG timbase;			/* the seconds at timinit */
 extern VOID musstart(), musstop();
+extern struct Task *mustask;		/* am_music.c: the task, its stack, its timer */
+extern UBYTE *musstack;
+extern struct timerequest *mustreq;
+extern BYTE musrun;			/* the task is to go on */
+extern BYTE musalive;			/* the task still runs */
 
 #endif

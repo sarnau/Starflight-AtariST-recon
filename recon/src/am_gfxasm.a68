@@ -1,0 +1,353 @@
+; am_gfxasm.a68 - the hand-written assembly of the Amiga's graphics and system glue (the Amiga build only).
+;
+; Original: the Amiga starflt.ago, hunk 0, C:0x139F6..0x13CD2 (732 bytes, 9 routines), after scrsave.c's
+; savrect/resrect.  The counterpart of the ST's gfxasm.a68: toplane, unhuff, unrle and dissolv are variants
+; of the ST's routines (four separate planes; dissolv takes the eight plane pointers of the two pages);
+; movmem and memset are the Amiga's (the ST's memlib.c), mouhint is the input handler's entry and libcall
+; a library call through a register frame.  C calling convention (arguments on the stack, result in d0).
+;
+;   C:139F6  _dblbits    (dead)          halve a long bit by bit (asr.l / asr.w pairs)
+;   C:13A1C  _toplane    chunky nibbles -> four plane bytes: toplane(src, dst, planesize, n)
+;   C:13AD8  _unhuff     Huffman decode: unhuff(src, dst, len, table) -> the end of src
+;   C:13B4C  _unrle      byte run-length decode: unrle(src, dst, len) -> the end of src
+;   C:13B8E  _movmem     movmem(src, dst, n): the overlapping copy, either direction
+;   C:13BB6  _memset     memset(p, n, c): longs when p and n allow
+;   C:13BFA  _dissolv    dissolv(4 source planes, 4 destination planes): every pixel once, in the order of
+;                        a multiplier 0x141 sequence
+;   C:13CA0  _mouhint    is_Code of the input handler: mouhandler(a0 events, a1 data)
+;   C:13CAC  _libcall    (dead)          libcall(base, offset, d0, a1): jsr offset(base)
+;
+	public	_dblbits,_toplane,_unhuff,_unrle,_movmem,_memset,_dissolv,_mouhint,_libcall
+	public	_mouhandler
+;---- C:139F6 _dblbits
+_dblbits
+	move.l	4(sp),d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	asr.l	#1,d0
+	asr.w	#1,d0
+	rts
+;---- C:13A1C _toplane
+_toplane
+	movea.l	4(sp),a0
+	movea.l	8(sp),a1
+	moveq	#0,d0
+	move.w	12(sp),d0
+	moveq	#0,d1
+	move.w	14(sp),d1
+	movem.l	d2-d5/a2-a4,-(sp)
+	asr.w	#2,d1
+	subq.w	#1,d1
+	movea.l	a1,a2
+	adda.l	d0,a2
+	movea.l	a2,a3
+	adda.l	d0,a3
+	movea.l	a3,a4
+	adda.l	d0,a4
+L13A44
+	move.l	(a0)+,d0
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	asr.l	#1,d0
+	roxr.b	#1,d2
+	asr.l	#1,d0
+	roxr.b	#1,d3
+	asr.l	#1,d0
+	roxr.b	#1,d4
+	asr.l	#1,d0
+	roxr.b	#1,d5
+	move.b	d2,(a1)+
+	move.b	d3,(a2)+
+	move.b	d4,(a3)+
+	move.b	d5,(a4)+
+	dbra	d1,L13A44
+	movem.l	(sp)+,d2-d5/a2-a4
+	rts
+;---- C:13AD8 _unhuff
+_unhuff
+	link	a6,#0
+	movem.l	d2-d4/a2,-(sp)
+	movea.l	8(a6),a0
+	movea.l	12(a6),a1
+	moveq	#0,d1
+	move.w	16(a6),d1
+	movea.l	18(a6),a2
+	move.w	(a0)+,d2
+	moveq	#8,d3
+	moveq	#0,d4
+	subq.w	#1,d1
+L13AFA
+	move.w	d2,d0
+	lsr.w	#8,d0
+	move.b	d0,d4
+	move.b	0(a2,d4.w),d0
+	move.b	d0,(a1)+
+	add.w	#$100,d4
+	move.b	0(a2,d4.w),d0
+	bpl	L13B1E
+	subq.l	#1,a1
+	add.w	#$100,d4
+	addq.w	#1,d1
+	and.w	#$f,d0
+	bra	L13B20
+L13B1E
+	moveq	#0,d4
+L13B20
+	cmp.b	d3,d2
+	blt	L13B30
+	lsl.w	d3,d2
+	move.b	(a0)+,d2
+	sub.w	d3,d0
+	dbra	d1,L13AFA
+	bra	L13B38
+L13B30
+	lsl.w	d0,d2
+	sub.w	d0,d3
+	dbra	d1,L13AFA
+L13B38
+	move.l	a0,d0
+	subq.l	#1,d0
+	cmp.w	#8,d3
+	bne	L13B44
+	subq.l	#1,d0
+L13B44
+	movem.l	(sp)+,d2-d4/a2
+	unlk	a6
+	rts
+;---- C:13B4C _unrle
+_unrle
+	link	a6,#0
+	movem.l	d2-d3,-(sp)
+	movea.l	8(a6),a0
+	movea.l	12(a6),a1
+	moveq	#0,d0
+	move.w	16(a6),d0
+	moveq	#0,d1
+L13B64
+	move.b	(a0)+,d1
+	bpl	L13B76
+	neg.b	d1
+	move.w	d1,d3
+	move.b	(a0)+,d2
+L13B6E
+	move.b	d2,(a1)+
+	dbra	d3,L13B6E
+	bra	L13B7E
+L13B76
+	move.w	d1,d3
+L13B78
+	move.b	(a0)+,(a1)+
+	dbra	d3,L13B78
+L13B7E
+	sub.w	d1,d0
+	subq.w	#1,d0
+	bgt	L13B64
+	move.l	a0,d0
+	movem.l	(sp)+,d2-d3
+	unlk	a6
+	rts
+;---- C:13B8E _movmem
+_movmem
+	movea.l	4(sp),a0
+	movea.l	8(sp),a1
+	moveq	#0,d0
+	move.w	12(sp),d0
+	cmpa.l	a0,a1
+	bls	L13BB0
+	adda.l	d0,a0
+	adda.l	d0,a1
+	bra	L13BA8
+L13BA6
+	move.b	-(a0),-(a1)
+L13BA8
+	dbra	d0,L13BA6
+	bra	L13BB4
+L13BAE
+	move.b	(a0)+,(a1)+
+L13BB0
+	dbra	d0,L13BAE
+L13BB4
+	rts
+;---- C:13BB6 _memset
+_memset
+	movea.l	4(sp),a0
+	moveq	#0,d0
+	move.w	8(sp),d0
+	move.l	a0,d1
+	and.b	#1,d1
+	bne	L13BEC
+	move.b	d0,d1
+	and.b	#3,d1
+	bne	L13BEC
+	asr.l	#2,d0
+	move.w	10(sp),d1
+	asl.w	#8,d1
+	move.b	11(sp),d1
+	move.w	d1,-(sp)
+	swap	d1
+	move.w	(sp)+,d1
+	bra	L13BE6
+L13BE4
+	move.l	d1,(a0)+
+L13BE6
+	dbra	d0,L13BE4
+	rts
+L13BEC
+	move.b	11(sp),d1
+	bra	L13BF4
+L13BF2
+	move.b	d1,(a0)+
+L13BF4
+	dbra	d0,L13BF2
+	rts
+;---- C:13BFA _dissolv
+_dissolv
+	link	a6,#0
+	movem.l	d2-d7/a2-a4,-(sp)
+	movea.l	8(a6),a3
+	movea.l	24(a6),a4
+	move.l	12(a6),d2
+	move.l	28(a6),d3
+	move.l	16(a6),d4
+	move.l	32(a6),d5
+	move.l	20(a6),d6
+	move.l	36(a6),d7
+	move.w	#0,d0
+L13C26
+	move.w	d0,d1
+	lsr.w	#3,d1
+	movea.w	d1,a0
+	move.w	d0,d1
+	and.w	#7,d1
+	btst	d1,0(a3,a0.w)
+	beq	L13C3E
+	bset	d1,0(a4,a0.w)
+	bra	L13C42
+L13C3E
+	bclr	d1,0(a4,a0.w)
+L13C42
+	movea.l	d2,a1
+	movea.l	d3,a2
+	btst	d1,0(a1,a0.w)
+	beq	L13C52
+	bset	d1,0(a2,a0.w)
+	bra	L13C56
+L13C52
+	bclr	d1,0(a2,a0.w)
+L13C56
+	movea.l	d4,a1
+	movea.l	d5,a2
+	btst	d1,0(a1,a0.w)
+	beq	L13C66
+	bset	d1,0(a2,a0.w)
+	bra	L13C6A
+L13C66
+	bclr	d1,0(a2,a0.w)
+L13C6A
+	movea.l	d6,a1
+	movea.l	d7,a2
+	btst	d1,0(a1,a0.w)
+	beq	L13C7A
+	bset	d1,0(a2,a0.w)
+	bra	L13C7E
+L13C7A
+	bclr	d1,0(a2,a0.w)
+L13C7E
+	addq.w	#1,d0
+	mulu	#$141,d0
+	tst.w	d0
+	beq	L13C98
+	and.l	#$ffff,d0
+	cmp.l	#$fa00,d0
+	bge	L13C7E
+	bra	L13C26
+L13C98
+	movem.l	(sp)+,d2-d7/a2-a4
+	unlk	a6
+	rts
+;---- C:13CA0 _mouhint
+_mouhint
+	movem.l	a0-a1,-(sp)
+	jsr	_mouhandler
+	addq.l	#8,sp
+	rts
+;---- C:13CAC _libcall
+_libcall
+	link	a6,#0
+	movem.l	d1-d7/a0-a6,-(sp)
+	movea.l	8(a6),a0
+	move.l	12(a6),d1
+	move.l	16(a6),d0
+	movea.l	20(a6),a1
+	movea.l	a0,a6
+	jsr	0(a6,d1.l)
+	movem.l	(sp)+,d1-d7/a0-a6
+	unlk	a6
+	rts
+	end

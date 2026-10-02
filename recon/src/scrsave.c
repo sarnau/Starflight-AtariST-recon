@@ -30,10 +30,12 @@ VOID resrect()
 	cliprgt = svrgt;
 }
 
+#ifdef ATARI				/* the Amiga's is in its sound file (am_snd.c) */
 WORD stuba()
 {
 	return (0);
 }
+#endif
 
 #ifdef ATARI				/* the Amiga's resets the RastPort's plane mask (am_draw.c) */
 VOID stubn()

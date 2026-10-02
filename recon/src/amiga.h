@@ -124,7 +124,7 @@ extern LONG prnfh;			/* PAR: */
 extern WORD prnstat;			/* the last character written (1), not (0), none yet (-1) */
 extern BPTR dirlock;			/* the directory dirfirst scans */
 extern struct FileInfoBlock *fib;	/* in fibbuf, on a long-word boundary */
-extern BYTE fibbuf[];
+extern BYTE fibbuf[];			/* the FileInfoBlock of dirfirst / dirnext, on a long-word boundary in it (fib) */
 
 /* am_timer.c, the music task */
 extern struct timerequest *timreq;	/* TR_GETSYSTIME, read by timrd and rhz200 */

@@ -105,6 +105,7 @@ python3 recon/tools/verify.py --amiga --all      # each module compiled -DAMIGA,
 python3 recon/tools/verify.py --amiga --show M   # the functions of module M that differ, side by side
 python3 recon/tools/amiga.py layout              # the Amiga's code as runs of source modules, in address order
 python3 recon/tools/amiga_link.py                # build, link and compare the Amiga's starflt.ago (build_amiga/link)
+python3 recon/tools/amiga.py bss                  # src/am_globals.c against the original's A4 references (--write: regenerate)
 python3 recon/loop/build.py                       # the same for c/loop.ago (Lattice C 3.03)
 python3 recon/tools/amiga_disk.py                 # a bootable .adf: the Amiga disk with both rebuilt programs
 ```
@@ -125,7 +126,9 @@ CreatePort, ...) compiles from Aztec's own sources, which `setup_aztec.py` unpac
 The Amiga link (`tools/amiga_link.py`) relinks `starflt.ago` byte for byte. Its order is the code's layout: the objects
 by address, the overlays as `+o1`..`+o3`, `c.lib`'s members taken out of the library and linked in their places (the
 original had the library in the middle of the root), `am_globals.c` first (the uninitialised variables in the Amiga's
-order, as `globals.c` on the ST). Three things the ST does not have: a file whose functions lie in several places is
+order, as `globals.c` on the ST; `amiga.py bss` derives it from the original: a relink without it, with the ST's
+`globals.c` in its place, its A4 operands paired with the original's, the types from `amiga.h`, the headers' Amiga
+declarations and `globals.c`). Three things the ST does not have: a file whose functions lie in several places is
 compiled once per place (`sf.h`'s `PART(n)`, rows `<module>_p<n>` with `-DAMIGA_PART=n`); files the Amiga compiled as one
 object are one object (`src/am_obj_*.c` include them: the linker sends a call into another object through the jump table
 when the function has an entry there, and keeps a call inside one object pc-relative); and an object with data and no

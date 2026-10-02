@@ -162,5 +162,6 @@ result is the original ADF, byte for byte.
 AmigaDOS tracks (the CAPS records' data elements, odd and even halves interleaved) and gives the same files. The function
 matching normalises the instructions as `tools/build_diff.py` does, splits the Amiga code at its `link a5` instructions,
 pairs equal functions first and the rest by similarity (at least 60 % of the instructions). The Amiga's uninitialised
-data was placed by pairing every A4-relative operand of the original with the same operand of the relink; its object
+data was placed by pairing every A4-relative operand of the original with the same operand of a relink without it
+(`recon/tools/amiga.py bss`, which also checks `am_globals.c`); its object
 boundaries come from the jump-table rule above.

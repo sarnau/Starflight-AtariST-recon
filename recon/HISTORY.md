@@ -2152,3 +2152,13 @@ it replaces (OFS: the data after each block's 24-byte header, the block's checks
 and the image against the original: the image is the original ADF byte for byte
 (`recon/build_amiga/out/starflight.adf`). A test with one byte of starflt.ago changed reads back through amitools'
 xdftool with every data block's checksum valid. Checked: `check.sh` passes.
+
+**am_globals.c from a command.** `amiga.py bss` derives the Amiga's uninitialised data from the original instead of a
+scratch script: it links the built objects without am_globals.c (the ST's globals.c compiled for the Amiga in its place,
+a 128-byte common for each Amiga-only name), pairs every A4 operand of the original with the link's, keeps the addresses
+inside the data hunk (the jump table's are not variables: errno no longer needs placing by hand, nor does box_end now
+that creature_db's order is right), takes the types from amiga.h, the shared headers' Amiga declarations (vmode's bytes,
+linewds signed), globals.c and Manx's runtime, compiles them for their sizes and fills the gaps as <name>_pad. It
+reproduces every address and pad; `--write` regenerated the file (comments from the headers, a stray line of the first
+generation gone; amiga.h gives fibbuf its comment), and without it the command compares, in check.sh's Amiga thread
+after the relink (6 s). A swap of two variables fails it. Checked: `check.sh` passes.

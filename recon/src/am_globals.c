@@ -6,8 +6,9 @@
  * the order its name first appears in the link).  Mostly the ST's variables in the ST's order, with the Amiga's own (the
  * input handler's, the screens', the music task's, ...) where the ST has its mouse, screen and sound variables, a few
  * groups elsewhere, and Manx's runtime variables (vars.c, wbparse.c, _exit.c) among them.  The addresses come from the
- * code: every a4-relative operand of the Amiga program paired with the same operand of the relink.  Bytes no operand
- * names follow their variable as <name>_pad; on the ST some of them are variables the Amiga does not use.
+ * code: every a4-relative operand of the Amiga program paired with the same operand of a relink without this file.  Bytes
+ * no operand names follow their variable as <name>_pad; on the ST some of them are variables the Amiga does not use.
+ * Below this header the file is generated: `amiga.py bss --write` writes it, `amiga.py bss` (check.sh) checks it.
  */
 #include <exec/types.h>
 #include <exec/interrupts.h>
@@ -54,8 +55,7 @@ BYTE *wave2;		/* D:8BF8 in chip memory */
 BYTE *noise;		/* D:8BFC in chip memory */
 BYTE snd_on;		/* D:8C00 */
 BYTE snd_on_pad;		/* D:8C01 never referenced */
-BYTE vmode[4];		/* D:8C02 voice modes (bytes on the Amiga) */
-/* !!! vmode overlaps by 4 */
+BYTE vmode[4];		/* D:8C02 voice modes (the Amiga's are bytes) */
 WORD twrow;		/* D:8C06 */
 WORD twcol;		/* D:8C08 */
 WORD winh0;		/* D:8C0A */
@@ -408,7 +408,7 @@ BYTE gamewin_pad[12];		/* D:CA28 never referenced */
 BYTE *drawadr;		/* D:CA34 */
 BYTE iscolor;		/* D:CA38 */
 BYTE iscolor_pad;		/* D:CA39 never referenced */
-WORD linewds;		/* D:CA3A signed on the Amiga */
+WORD linewds;		/* D:CA3A the Amiga's is signed */
 struct Window *wbwin;		/* D:CA3C a backdrop window on Workbench, for its screen */
 struct Screen *wbscr;		/* D:CA40 Workbench: its two planes are page 0's four */
 struct Screen *gamescr[2];		/* D:CA44 */
@@ -416,8 +416,8 @@ PLANEPTR scrplane[2][4];		/* D:CA4C the planes of each page */
 BYTE scrplane_pad[8];		/* D:CA6C never referenced */
 struct bltregs bltr;		/* D:CA74 */
 struct dlgitem *dlgbase;		/* D:CA9C */
-LONG _savsp;		/* D:CAA0 Manx's runtime */
-VOID *SysBase;		/* D:CAA4 Manx's runtime */
+LONG _savsp;		/* D:CAA0 the saved stack pointer */
+BYTE *SysBase;		/* D:CAA4 Exec's library base */
 struct _dev *_devtab;		/* D:CAA8 Manx's runtime */
 LONG _stkbase;		/* D:CAAC Manx's runtime */
 WORD Enable_Abort;		/* D:CAB0 Manx's runtime */

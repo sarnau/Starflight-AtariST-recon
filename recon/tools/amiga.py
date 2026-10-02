@@ -7,6 +7,8 @@
   amiga.py lib        find the members of Aztec's c.lib in the Amiga program -> recon/amiga_lib.csv
   amiga.py layout     the Amiga units in address order as runs of source modules (compiled with -DAMIGA); SPLIT marks a
                       module whose functions lie in more than one place
+  amiga.py bss        compare src/am_globals.c with what the original's A4 references give (--write: write it); needs
+                      tools/amiga_link.py build
 
 The Amiga program comes from games/starflight_amiga.zip (the plain ADF; the SPS IPF holds the same files), extracted with
 amitools' xdftool into recon/build_amiga/orig.  Functions are matched by their instructions with the operands the linker
@@ -491,6 +493,190 @@ def layout():
     return runs
 
 
+# ------------------------------------------------------------------ the uninitialised data: src/am_globals.c
+# Manx's runtime variables among them (vars.c, wbparse.c, _exit.c, putc.c), as plain types: no header of the game declares them
+RUNTIME = {'_savsp': 'LONG _savsp', 'SysBase': 'VOID *SysBase', '_devtab': 'struct _dev *_devtab', '_stkbase': 'LONG _stkbase',
+           'Enable_Abort': 'WORD Enable_Abort', 'WBenchMsg': 'struct WBStartup *WBenchMsg', '_argv': 'BYTE **_argv',
+           '_argc': 'WORD _argc', '_arg_len': 'WORD _arg_len', '_arg_lin': 'BYTE *_arg_lin', 'IconBase': 'VOID *IconBase',
+           'cls_': 'WORD (*cls_)()', '_cln': 'VOID (*_cln)()', '_trapaddr': 'VOID **_trapaddr', '_oldtrap': 'VOID *_oldtrap',
+           'MathTransBase': 'VOID *MathTransBase', 'MathBase': 'VOID *MathBase', 'errno': 'WORD errno',
+           'MathIeeeDoubBasBase': 'VOID *MathIeeeDoubBasBase', 'MathIeeeDoubTransBase': 'VOID *MathIeeeDoubTransBase'}
+BSS_HEAD_END = '#include "amiga.h"\n'                                # the generated definitions follow the file's header
+
+
+def _compile(work, name, text):
+    """cc -DAMIGA a C text in work -> (assembly, object path)"""
+    import shutil
+    for d in ('include', 'src'):
+        for h in os.listdir(os.path.join(RECON, d)):
+            if h.endswith('.h'):
+                shutil.copy(os.path.join(RECON, d, h), work)
+    open(os.path.join(work, name + '.c'), 'w').write(text)
+    env = dict(os.environ, AZ_WORK=work)
+    r = subprocess.run([AZ, 'cc', '+x3', '-DAMIGA', '-Iaz:include', '-A', name + '.c'], env=env, capture_output=True, text=True)
+    if not os.path.exists(os.path.join(work, name + '.asm')):
+        raise SystemExit('%s.c does not compile:\n%s' % (name, r.stdout + r.stderr))
+    subprocess.run([AZ, 'as', name + '.asm'], env=env, capture_output=True)
+    return open(os.path.join(work, name + '.asm')).read(), os.path.join(work, name + '.o')
+
+
+def bss_addresses():
+    """{name: original address} of the variables the Amiga program addresses through A4, from a link without am_globals.c:
+    the ST's globals.c compiled for the Amiga and a 128-byte common for every name still undefined stand in for it, and
+    every A4-relative operand of the original is paired with the same operand of that link (the name below the link's
+    address, at the same offset).  Addresses past the data hunk (the jump table) are left out."""
+    import ago, bisect, shutil
+    import amiga_link
+    if not os.path.isdir(os.path.join(amiga_link.BUILD, 'obj')):
+        raise SystemExit('build_amiga/link/obj is missing: python3 recon/tools/amiga_link.py build')
+    work = tempfile.mkdtemp(prefix='sfb_')
+    try:
+        for d in ('obj', 'lib'):
+            shutil.copytree(os.path.join(amiga_link.BUILD, d), os.path.join(work, d))
+        os.makedirs(os.path.join(work, 'out'))
+        _compile(work, 'globals', open(os.path.join(RECON, 'src', 'globals.c')).read())
+        env = dict(os.environ, AZ_WORK=work)
+
+        def link(stub):
+            args, cur = ['ln', '-T', '-o', 'out/x.ago', 'globals.o'], None
+            for u, m in amiga_link.order():
+                if m == 'am_globals':
+                    continue
+                seg = amiga_link.UNIT_SEG[u]
+                if seg != cur and seg is not None:
+                    if cur is None and stub:
+                        args.append('stub.o')
+                    args.append('+o%d' % seg)
+                cur = seg
+                args.append('lib/%s.o' % m[4:] if m.startswith('lib:') else 'obj/%s.o' % m)
+            r = subprocess.run([AZ] + args, env=env, capture_output=True, text=True)
+            return r.stdout + r.stderr
+        und = sorted({l.split(':', 1)[1].strip() for l in link(False).splitlines() if 'Undefined symbol' in l})
+        open(os.path.join(work, 'stub.asm'), 'w').write(''.join('\tglobal\t%s,128\n' % n for n in und) + '\tend\n')
+        subprocess.run([AZ, 'as', 'stub.asm'], env=env, capture_output=True)
+        out = link(True)
+        if 'Undefined symbol' in out or not os.path.exists(os.path.join(work, 'out', 'x.ago')):
+            raise SystemExit('the link without am_globals.c failed:\n' + out[-2000:])
+        mine = segments(os.path.join(work, 'out', 'x.ago'))
+        syms, sec = [], None
+        for line in open(os.path.join(work, 'out', 'x.sym')):
+            if line.startswith('Segment'):
+                sec = line.split('Hunk')[1].strip()
+                continue
+            f = line.split()
+            if len(f) == 2 and sec in ('001', '002') and not f[1].startswith('__H'):
+                syms.append((int(f[0], 16), f[1]))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    syms.sort()
+    addrs = [a for a, n in syms]
+    top = ago.parse_ago(original_path())['hunks'][1].mem_longs * 4
+    rx = re.compile(r'(-?)\$([0-9a-f]+)\(a4\)')
+    votes = collections.defaultdict(collections.Counter)
+    for r in load_functions().values():
+        if not r['start']:
+            continue
+        a, e = int(r['start'], 16), int(r['end'], 16)
+        for x, y in zip(md.disasm(original(r['unit'])[a:e], a), md.disasm(mine[r['unit']][0][a:e], a)):
+            if x.mnemonic != y.mnemonic:
+                break
+            do, dm = rx.findall(x.op_str), rx.findall(y.op_str)
+            if len(do) != len(dm):
+                continue
+            for (so, ho), (sm, hm) in zip(do, dm):
+                oa = 0x7ffe + (-1 if so else 1) * int(ho, 16)
+                ma = 0x7ffe + (-1 if sm else 1) * int(hm, 16)
+                i = bisect.bisect_right(addrs, ma) - 1
+                if i >= 0 and 0 <= oa < top:
+                    votes[syms[i][1][1:]][oa - (ma - syms[i][0])] += 1
+    return {n: c.most_common(1)[0][0] for n, c in votes.items()}
+
+
+def _declarations():
+    """{name: (definition, comment)}: Manx's runtime, globals.c, the shared headers' Amiga-only declarations (#ifdef AMIGA
+    or the other branch of #ifdef ATARI), amiga.h -- the later ones win"""
+    out = dict((n, (t, "Manx's runtime")) for n, t in RUNTIME.items())
+    for m in re.finditer(r'^(\w[^;\n]*?);[ \t]*(?:/\*(.*?)\*/)?[ \t]*$', open(os.path.join(RECON, 'src', 'globals.c')).read(),
+                         re.M | re.S):
+        d, c = m.group(1), ' '.join((m.group(2) or '').split())
+        nm = re.match(r'^(?:struct\s+\w+|unsigned\s+\w+|\w+)\s+[\s*(]*(\w+)', d)
+        if nm and not d.startswith(('extern', 'typedef')):
+            out[nm.group(1)] = (d, re.sub(r'^D:[0-9A-F]+\s*', '', c))
+
+    def externs(path, amiga_only):
+        stack = []
+        for line in open(path):
+            t = line.strip()
+            if t.startswith('#if'):
+                stack.append({'#ifdef AMIGA': True, '#ifndef ATARI': True, '#ifdef ATARI': False,
+                              '#ifndef AMIGA': False}.get(' '.join(t.split()[:2])))
+            elif t.startswith('#else') and stack:
+                stack[-1] = None if stack[-1] is None else not stack[-1]
+            elif t.startswith('#endif') and stack:
+                stack.pop()
+            if False in stack or (amiga_only and True not in stack):
+                continue
+            m = re.match(r'^extern\s+((?:struct\s+\w+)|(?:\w+))\s+([^;(]*);\s*(?:/\*\s*(.*?)\s*\*/)?', line)
+            if m:
+                for dcl in m.group(2).split(','):
+                    dcl = dcl.strip()
+                    yield re.search(r'(\w+)\s*(?:\[[^\]]*\])*$', dcl).group(1), m.group(1) + ' ' + dcl, m.group(3) or ''
+    for h in sorted(os.listdir(os.path.join(RECON, 'src'))) + sorted(os.listdir(os.path.join(RECON, 'include'))):
+        path = os.path.join(RECON, 'src' if os.path.exists(os.path.join(RECON, 'src', h)) else 'include', h)
+        if h.endswith('.h') and h != 'amiga.h':
+            for n, d, c in externs(path, True):
+                if n in out:
+                    out[n] = (d if '[]' not in d else out[n][0], out[n][1] or c)
+    for n, d, c in externs(os.path.join(RECON, 'src', 'amiga.h'), False):
+        out[n] = (d, c)
+    return out
+
+
+def bss_source():
+    """the text of src/am_globals.c from the original's references: its header as it is, then every variable in memory
+    order, each with its address, and the bytes no operand names after it as <name>_pad"""
+    import ago, shutil
+    a = ago.parse_ago(original_path())['hunks'][1]
+    lo, hi = len(a.data), a.mem_longs * 4
+    addr = bss_addresses()
+    rows = sorted((v, n) for n, v in addr.items() if lo <= v < hi)
+    decl = _declarations()
+    missing = [n for v, n in rows if n not in decl]
+    if missing:
+        raise SystemExit('no declaration for: ' + ' '.join(missing))
+    cur = open(os.path.join(RECON, 'src', 'am_globals.c')).read()
+    head = cur[:cur.index(BSS_HEAD_END) + len(BSS_HEAD_END)] + '\n'
+
+    def text(sizes):
+        out = []
+        for i, (v, n) in enumerate(rows):
+            d, c = decl[n]
+            nxt = rows[i + 1][0] if i + 1 < len(rows) else hi
+            if '[]' in d:                                             # unsized in its header: the room up to the next one
+                d = d.replace('[]', '[%d]' % (nxt - v))
+            out.append('%s;\t\t/* D:%04X%s */' % (d, v, ' ' + c if c else ''))
+            pad = nxt - v - sizes.get(n, nxt - v)
+            if pad > 0:
+                out.append('BYTE %s_pad%s;\t\t/* D:%04X never referenced */' % (n, '[%d]' % pad if pad > 1 else '',
+                                                                                 v + sizes[n]))
+            elif pad < 0:
+                raise SystemExit('%s (D:%04X, %d bytes) runs into %s' % (n, v, sizes[n], rows[i + 1][1]))
+        return head + '\n'.join(out) + '\n'
+    work = tempfile.mkdtemp(prefix='sfb_')
+    try:
+        asm, obj = _compile(work, 'am_globals', text({}))
+        sizes = {m.group(1)[1:]: int(m.group(2)) for m in re.finditer(r'global\s+(\w+),(\d+)', asm)}
+        src = text(sizes)
+        asm, obj = _compile(work, 'am_globals', src)
+        total = sum(int(m.group(1)) for m in re.finditer(r'global\s+\w+,(\d+)', asm))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    if total != hi - lo:
+        raise SystemExit('the variables take %d bytes, the original %d' % (total, hi - lo))
+    return src
+
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else 'status'
     if cmd == 'layout':
@@ -499,6 +685,19 @@ def main():
         for u, a, e, m, fs in runs:
             mark = '  SPLIT' if seen[m] > 1 else ''
             print('%-3s %05X..%05X  %-16s %3d  %s%s' % (u, a, e, m, len(fs), ' '.join(fs[:4]) + (' ...' if len(fs) > 4 else ''), mark))
+        return
+    if cmd == 'bss':
+        src = bss_source()
+        path = os.path.join(RECON, 'src', 'am_globals.c')
+        if '--write' in sys.argv[2:]:
+            open(path, 'w').write(src)
+            print('wrote %s (%d variables and pads)' % (path, src.count(';')))
+        elif src == open(path).read():
+            print('src/am_globals.c is what the original\'s references give')
+        else:
+            sys.stdout.writelines(difflib.unified_diff(open(path).read().splitlines(True), src.splitlines(True),
+                                                       'src/am_globals.c', 'from the original'))
+            return 1
         return
     if cmd == 'jt':
         for x in sys.argv[2:]:
@@ -523,4 +722,4 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    sys.exit(main())

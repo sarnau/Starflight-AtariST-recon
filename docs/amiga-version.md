@@ -137,6 +137,30 @@ October 1989 and January 1990):
 The game's texts in the program (the alien messages, the menus, the descriptions of creatures and planets) are otherwise the
 same.
 
+## The toolkit, twice
+
+`c/loop.ago` carries an early revision of the file the game's Amiga build compiles as one object
+(`recon/src/am_obj_dos.c`: the DOS calls, `stdio`, `ctype`, `doprnt`), compiled with Lattice instead of Aztec:
+`recon/loop/sysio.c`, 36 functions, of which loop.ago calls only `printf`. The two revisions keep the same order and
+mostly the same code; what changed between them:
+
+| | loop.ago (Lattice C 3.03) | starflt.ago (Aztec C 3.6a) |
+|---|---|---|
+| `int` | 32 bits | 16 bits (`WORD`), more `register` declarations |
+| files | `Fcreate` / `Fopen` return the AmigaDOS handle (or -1) | a table of eight handles: `fhfree`, the slot is the handle |
+| memory | `alloc` takes Lattice's `sbrk` (freed at exit) | `alloc` and `lalloc` take exec's `AllocMem` |
+| yes/no | `conyesno` answers 1 or 0 | -1 or 0 |
+| strings | its own `strcpy`, `strcat`, `strlen` | Aztec's `c.lib` routines |
+| classes | `toupper(c)` as `c - 'a' + 'A'`, no `isalpha` | `c - ' '`; `isalpha` |
+| printf | `printf` passes a small callback (`pchar`), which calls `putchar` | `putchar` is the callback |
+| `doprnt` | the function table a fifth parameter; `%l` unsigned; `argp` on the stack | `%l` signed; `argp` in a register |
+| more | `exit` (to Lattice's `_exit`) | `conwrite`, `Fseek`, `Fsize`, `prefixmatch`, then the path, printer and directory routines (`addext` .. `fs_current_path`, with `strfind` and `stricmp` among them) |
+
+The width digits of a format are added up in another order (`width * 10 + c - '0'` against `c + width * 10 - '0'`), and
+two case labels of `doprnt`'s switch swapped places; the rest is the same source. The ST build's `doprnt` is a later
+revision still (`%w`, `%X`, `%=`; `recon/src/doprnt.c`), and its file calls are GEMDOS's ([toolkit.md](toolkit.md),
+section 2).
+
 ## The reconstruction
 
 The reconstruction's sources build the Amiga version as well ([recon/README.md](../recon/README.md), "The Amiga

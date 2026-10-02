@@ -185,6 +185,9 @@ helpers come from Aztec.
 | `rand2seed(v)`, `rand2(n)` | A second, reproducible sequence: it swaps its own seed with `rseed` around a call to `rand`. The planet, creature and ecology generators use it. | [rand2.c](../recon/src/rand2.c) |
 | `getfilename`, `basename`, `haspath`, `addext`, `appendsep`, `Fsize`, `fopensearch` | Path helpers (most of path.c and fsdrive.c is dead) | [path.c](../recon/src/path.c), [fileio.c](../recon/src/fileio.c) |
 
+An earlier revision of `doprnt`, `stdio`, `ctype` and the Amiga's file calls survives in the Amiga disk's `c/loop.ago`,
+compiled with Lattice C; what changed since is listed in [amiga-version.md](amiga-version.md), "The toolkit, twice".
+
 ## 3. Memory and files
 
 ### 3.1 The allocator

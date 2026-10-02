@@ -2137,3 +2137,11 @@ name in a library, one relocation group per referenced hunk, offsets reversed), 
 original's `amiga.lib` is AmigaDOS 1.0's, older than the 3.03 disk's: its exec stubs load their arguments before SysBase
 (`loop/amiga10/*.asm`, assembled with Lattice 4.00's `asm`) and `_LVOOpenLibrary` is -408. `check.sh` checks it in the
 Amiga thread; docs/amiga-version.md no longer calls it an Aztec program. Checked: `check.sh` passes.
+
+**The documentation of the Amiga version.** docs/amiga-version.md now covers the link and the reconstruction: the c.lib
+members in the middle of the root, the files the Amiga compiled as one object (shown by the jump-table rule), the
+uninitialised data in the Amiga's own order, `_cli_parse` from a later Manx compiler, and c/loop.ago as a Lattice C 3.03
+/ ALink program with an AmigaDOS 1.0 amiga.lib; a new section says how both programs are rebuilt. Corrected there: the
+files only the ST has (29 C files and six assembly modules; `drwline.c`, `keyget.c` and `ovlload.c` are shared) and
+`testcomm`, which loads 15 races' conversations, not 16. The top-level README and the docs index mention the Amiga
+build, and `Amiga Compiler/` lists the Lattice disks. Checked: `check.sh` passes.

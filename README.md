@@ -6,7 +6,10 @@ MicroMagic, released in 1990) and puts it back together:
 * **A complete C reconstruction** of the game program. [`recon/src`](recon/src) holds C and assembly source that the original
   compiler, **Aztec C 3.6a**, builds into `STARFLT.AGO` and the three overlays `O00.OVL`, `O01.OVL`, `O02.OVL` **byte for byte
   identical** to the shipped files. One `#define` switches it to the earlier USA release, whose `STARFLT.AGO` (overlays inline)
-  and `LOADAGO.PRG` it also rebuilds byte for byte ([recon/README.md](recon/README.md), "Two releases"). Every function, global, struct field and constant has a name checked against what the code
+  and `LOADAGO.PRG` it also rebuilds byte for byte ([recon/README.md](recon/README.md), "Two releases"). The same source,
+  with `#ifdef AMIGA` and the Amiga's own hardware files, also builds the **Amiga version** (1989) byte for byte: its
+  `starflt.ago` with Aztec C and the disk's `c/loop.ago` with Lattice C 3.03 ([docs/amiga-version.md](docs/amiga-version.md)).
+  Every function, global, struct field and constant has a name checked against what the code
   does, the game's own texts, the manuals and the PC version's data.
 * **Documentation of the game**: its architecture, file formats, copy protection, and how space flight, the planets and the
   Starport work, down to the formulas. Start at [docs/README.md](docs/README.md).
@@ -27,10 +30,10 @@ MicroMagic, released in 1990) and puts it back together:
 | [`docs/`](docs) | The documentation of the game ([index](docs/README.md)), the game's texts as plain text ([`docs/text`](docs/text)), the manual, an alternative manual edition, the cluebook and a data spreadsheet of the PC version (PDF / XLS). |
 | [`recon/`](recon) | The reconstruction: [`src/`](recon/src) (the C and assembly source, one file per original source file, and the subsystem headers), [`tools/`](recon/tools) (build, verification and naming tools), [`relink.sh`](recon/relink.sh), [`setup.sh`](recon/setup.sh). How it works: [recon/README.md](recon/README.md); the relink: [recon/RELINK.md](recon/RELINK.md); every naming decision: [recon/HISTORY.md](recon/HISTORY.md). |
 | [`analysis/`](analysis) | The research notes written before and during the reconstruction: foundation, data formats, runtime, architecture, disk and protection, the overlay system, how the compiler was identified. Their names predate the reconstruction; the docs and the source are current. |
-| [`games/`](games) | Disk images: the two Atari ST releases the reconstruction builds (`Starflight.STX`, whose files are `STARFLIG.HT/`, and `Star Flight - Electronic Arts (USA).stx`; `recon/tools/disk_image.py` writes the rebuilt files into a bootable copy), and for comparison the Amiga version ([games/README.md](games/README.md)). |
+| [`games/`](games) | Disk images: the two Atari ST releases the reconstruction builds (`Starflight.STX`, whose files are `STARFLIG.HT/`, and `Star Flight - Electronic Arts (USA).stx`; `recon/tools/disk_image.py` writes the rebuilt files into a bootable copy), and the Amiga version, which it builds too ([games/README.md](games/README.md)). |
 | [`STARFLIG.HT/`](STARFLIG.HT) | The game's files as shipped: the loader `AUTO/LOADAGO.PRG`, the program `STARFLT.AGO`, the overlays, the galaxy, encounter, vessel and artifact data, text resources (`*.BTX`), tile libraries (`*.TLB`), the song library, the saved games. |
 | [`tools/`](tools) | The analysis tools used before the reconstruction: a loader model of the AGO format, disassembly workbenches, disk-image readers, asset extractors. |
-| `Amiga Compiler/` | The disks of Aztec C 3.6a, the compiler that built Starflight; `recon/setup.sh` installs it from them. |
+| `Amiga Compiler/` | The disks of Aztec C 3.6a, the compiler that built Starflight, and of Lattice C 3.03 (with Lattice 4.00's first disk for its assembler), which built the Amiga's `c/loop.ago`; `recon/setup.sh` installs them. |
 | `StarflightST.gpr`, `StarflightST.rep/` | The Ghidra project. |
 
 ## The game in one paragraph
@@ -72,7 +75,7 @@ python3 recon/tools/verify.py --all
 
 checks each of the 204 modules against the original code, and `recon/tools/asmcheck.py` compares a module's compiler
 output against a baseline, the check behind every rename. The rule of the project: no change may alter a single byte of the
-result. `recon/check.sh` runs all of these checks for both releases and prints one line per step.
+result. `recon/check.sh` runs all of these checks for both releases and the Amiga version and prints one line per step.
 
 ## Updating Ghidra
 
@@ -96,6 +99,9 @@ Save the program in Ghidra afterwards.
 * It relinks byte-identical to the originals.
 * The boot loader `AUTO/LOADAGO.PRG` is reconstructed too ([`recon/loader`](recon/loader)): C built with Alcyon C, the
   Atari kit's compiler, byte-identical to the shipped file.
+* The Amiga version (1989) builds from the same source byte for byte: `starflt.ago` with Aztec C 3.6a (the shared files
+  with `#ifdef AMIGA`, the Amiga's hardware layer in `recon/src/am_*`) and `c/loop.ago` with Lattice C 3.03
+  ([`recon/loop`](recon/loop)).
 * Names were checked against the code more than once, and against the manuals, the cluebook, the PC version's data and
   the game's own texts.
 * Bugs of the original game found along the way are listed in [docs/bugs.md](docs/bugs.md).

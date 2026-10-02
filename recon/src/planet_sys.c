@@ -180,13 +180,21 @@ WORD planet_lat_zone()
 		if (beyond <= 0)
 			return 0;
 		band = beyond / step + 1;
+#if SF_FIX_LAT_ZONE
+		zone = min(span - 1, band * 2 - 1);	/* sf.h: zones 0..span-1 */
+#else
 		zone = min(span, band * 2 - 1);
+#endif
 	} else {
 		beyond = row - SURF_H / 2 - (step >> 1);
 		if (beyond <= 0)
 			return 0;
 		band = beyond / step + 1;
+#if SF_FIX_LAT_ZONE
+		zone = min(span - 1, band * 2);
+#else
 		zone = min(span, band * 2);
+#endif
 	}
 	return zone;
 }

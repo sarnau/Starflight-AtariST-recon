@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write the rebuilt Amiga programs into a copy of the Amiga disk: a bootable .adf for an emulator (WinUAE, FS-UAE, vAmiga).
 
-  amiga_disk.py [--fixed] [--nowheel] [-o OUT]   default OUT: recon/build_amiga/out/starflight[_fixed][_nowheel].adf
+  amiga_disk.py [--fixed] [--extra] [--nowheel] [-o OUT]
+                                 default OUT: recon/build_amiga/out/starflight[_fixed][_extra][_nowheel].adf
 
 The disk is the plain AmigaDOS image in games/starflight_amiga.zip (OFS; no copy protection: docs/amiga-version.md).  The
 files the reconstruction builds replace the shipped ones in their own blocks, so the disk's layout stays as it is:
@@ -149,8 +150,9 @@ def main():
     ap.add_argument('-o', '--out')
     ap.add_argument('--nowheel', action='store_true', help='starflt.ago without the code-wheel question (amiga_link.py --nowheel)')
     ap.add_argument('--fixed', action='store_true', help='starflt.ago with the fixes of the original\'s bugs (amiga_link.py --fixed)')
+    ap.add_argument('--extra', action='store_true', help='starflt.ago with the further fixes (amiga_link.py --extra)')
     a = ap.parse_args()
-    variant = ('_fixed' if a.fixed else '') + ('_nowheel' if a.nowheel else '')
+    variant = ('_fixed' if a.fixed else '') + ('_extra' if a.extra else '') + ('_nowheel' if a.nowheel else '')
     out = a.out or os.path.join(RECON, 'build_amiga', 'out', 'starflight%s.adf' % variant)
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loop', 'build.py')], capture_output=True, text=True)
     if r.returncode:
@@ -161,8 +163,9 @@ def main():
     img = AdfImage(orig)
     for path, src in files.items():
         if not os.path.exists(src):
-            raise SystemExit('%s: missing, run tools/amiga_link.py%s%s first' % (src, ' --fixed' if a.fixed else '',
-                                                                         ' --nowheel' if a.nowheel else ''))
+            raise SystemExit('%s: missing, run tools/amiga_link.py%s%s%s first' % (src, ' --fixed' if a.fixed else '',
+                                                                           ' --extra' if a.extra else '',
+                                                                           ' --nowheel' if a.nowheel else ''))
         data = open(src, 'rb').read()
         same = img.read(path) == data
         img.write(path, data)

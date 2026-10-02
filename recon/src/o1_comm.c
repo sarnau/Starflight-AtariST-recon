@@ -334,7 +334,11 @@ WORD choice;
 		}
 		break;
 	case CMD_QUESTION:
+#if SF_FIX_QUESTION_POSTURE
+		if (player_posture == MOOD_NONE)	/* sf.h: as Statement */
+#else
 		if (cur_mood == MOOD_NONE)
+#endif
 			r = MENU_POSTURE;
 		else
 			r = MENU_TOPICS;

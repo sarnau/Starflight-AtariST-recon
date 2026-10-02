@@ -534,7 +534,11 @@ BYTE hyper_star_reached()
 		;
 	i = n;
 	q = hy_stars + n;
+#if SF_FIX_HYPER_RANGE
+	for (; i < k; i++, q++) {		/* sf.h: the stars n..k-1 */
+#else
 	for (; i <= k; i++, q++) {
+#endif
 		if (q->st_x + 1 <= hy_cx)
 			continue;
 		if ((WORD) q->st_x - 1 > (WORD) hy_cx)
@@ -562,7 +566,11 @@ BYTE hyper_flux_entered()
 		;
 	i = n;
 	p = hy_flux + n;
+#if SF_FIX_HYPER_RANGE
+	for (; i < k; i++, p++) {		/* sf.h: the range it computed */
+#else
 	for (; i < NFLUX; i++, p++) {
+#endif
 		if (p->fx_x1 + 1 <= hy_cx)
 			continue;
 		if ((WORD) p->fx_x1 - 1 > (WORD) hy_cx)

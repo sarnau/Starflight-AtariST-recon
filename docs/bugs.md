@@ -72,8 +72,10 @@ The list is grouped by what a player would notice. Function names are the recons
 
 `recon/include/sf.h` has an optional fix for thirteen of these bugs, each under a switch of its own. `SF_FIXES 1` turns them
 all on, and a single `SF_FIX_...` can be set to 0 or 1 to override it. All are off by default: a build with a fix is not
-the original program, so it is never byte-identical. The bugs a player could take for a design choice are left as they
-are: the artifact price, the growing alien shields, and the harmless oddities.
+the original program, so it is never byte-identical. Three groups have switches of their own that `SF_FIXES` leaves off
+([Further fixes](#further-fixes)): the artifact price and the growing alien shields, which a player could take for the
+design, and the harmless oddities. Four bugs have no fix yet: the Tesseract's fuel burn (`bridge_init`),
+`planet_object_remove`, the surface view's seam and the bottom row of the close view's contours.
 
 | Switch | Fixes | How |
 |---|---|---|
@@ -111,6 +113,43 @@ first try did that, and the game ended at once with an address error. The fixed 
 on the disks. On the ST they fit into the files' last clusters. On the Amiga `starflt.ago` needs one more data block,
 which `amiga_disk.py` takes from the disk's free blocks. In Hatari the fixed EOA disk loads the developer's save, the
 Doctor shows each officer's own durability, and the ship docks at the Starport.
+
+## Further fixes
+
+`SF_FIXES_EXTRA 1` turns on fixes that `SF_FIXES` leaves off. Each has its own switch, and the oddities' switches follow
+`SF_FIX_ODDITIES`. All are 0 by default, even in the `fixed` build.
+
+| Switch | Fixes | How |
+|---|---|---|
+| `SF_FIX_ARTIFACT_PRICE` | `trade_sell` | an artifact is halved once: it sells for half its value, as on the PC |
+| `SF_FIX_ALIEN_SHIELDS` | the combat AI | an alien below its type's maximum shield recharges its own shield by 5, as the player's does by 20; the type's maximum stays |
+| `SF_FIX_CREATURE_LAND` | `creature_ai_set_mode` | `planet_cell_is_land(crr, crc)`: the creature's own cell, as `creature_attack_crew` tests it |
+| `SF_FIX_CONTOUR_ARGS` | `planet_contour_block` | called with its one argument |
+| `SF_FIX_SETMAP_COMPARE` | `setmap` | the comparison without effect is gone |
+| `SF_FIX_CREW_LAST` | `pers_next_record`, `pers_next_train` | step on only below record 24, the last |
+| `SF_FIX_HYPER_RANGE` | `hyper_star_reached`, `hyper_flux_entered` | both scan the range n..k-1 they computed |
+| `SF_FIX_PLANET_INDEX_ARGS` | `planet_global_index` | takes no arguments; it uses the ship's position, as it always did |
+| `SF_FIX_GALMAP_ARG` | the Galactic Map | the stray 57 is gone |
+| `SF_FIX_GLOBE_ABORT` | `land_globe` | `check_abort(ABORT_INPUT)`: pending input stops the drawing, as before |
+| `SF_FIX_LAUNCH_CHECK` | `bridge_cmd_launch` | `dock_launch(-1)`: the code question is asked, as the 8 read by accident made it |
+| `SF_FIX_QUESTION_POSTURE` | the conversation | Question tests `player_posture`, as Statement does |
+| `SF_FIX_LAT_ZONE` | `planet_lat_zone` | `min(span - 1, ...)`: the zones run 0..span-1 |
+| `SF_FIX_CARPET_PRODUCERS` | `eco_roll_carpet_producers` | below a capacity of 15 the producer flag is 0: carpet alone |
+| `SF_FIX_DOCK_POSTS` | the Docking Bay | the check covers the six posts |
+| `SF_FIX_BOX_BOUND` | `creature_box_from_xy`, `creature_ai_tick_neighbourhood` | boxes 0..287 |
+| `SF_FIX_RACE_TEST` | `bridge_load_alien_race` | the race must index one of `racetlb`'s 15 names |
+
+Left as they are, for want of a known intent: `TVM_NOPAD` (dead code), `vs_laser_vuln` (testing it would make some ships
+immune to everything), the two functions nothing calls, the game-over cause 8, the -200 MU in a new game's ledger
+(either the entry or the balance could be the slip), and `creature_obj_attacking_b`'s `rand(0)`. The terrain-vehicle
+typo is `SF_FIX_TYPO` above.
+
+`recon/relink.sh extra` builds them (with `fixed` for both groups: `relink.sh fixed extra`; also `usa`, `mono`,
+`nowheel`). `disk_image.py --extra`, `amiga_link.py --extra` and `amiga_disk.py --extra` follow it.
+
+Compared function by function with the original build, the code changes in the functions the table names and nowhere
+else. The planet log's `planet_is_logged` and `planet_log_colonization` change because they no longer pass arguments.
+The fixed and extra EOA disk loads a game in Hatari, flies into orbit, docks and asks for the code on launch.
 
 ## Data bugs fixed in a later PC version
 

@@ -59,7 +59,11 @@ VOID pers_next_record(arg)
 WORD arg;
 {
 	if (pers_cur >= 0) {
+#if SF_FIX_CREW_LAST
+		if (pers_cur < NCREW - 1 && GSB((pers_cur + 1) * CR_SIZE + GS_CREW))	/* sf.h: record 24 is the last */
+#else
 		if (pers_cur < NCREW && GSB((pers_cur + 1) * CR_SIZE + GS_CREW))
+#endif
 			pers_cur++;
 		else
 			pers_cur = 0;

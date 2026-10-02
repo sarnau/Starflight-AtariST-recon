@@ -61,7 +61,11 @@ WORD dock_docking_bay_screen()
 			return SP_CONCOURSE;
 		}
 		w += 2;
+#if SF_FIX_DOCK_POSTS
+	} while (w < GS_POSTS + 2 * NPOSTS);	/* sf.h: the six posts */
+#else
 	} while (w < GS_POSTS + 14);	/* seven words: one past the six posts (bugs.md) */
+#endif
 	if (*game_state_ptr(GS_SHIPNAME) == 0) {
 		dock_report_requirement(2, 2);
 		return SP_CONCOURSE;

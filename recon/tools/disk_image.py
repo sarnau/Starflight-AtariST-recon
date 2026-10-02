@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Write the rebuilt program files into a copy of the release's disk: a bootable .ST image for an emulator (Hatari, Steem).
 
-  disk_image.py [--usa] [--fixed] [--mono] [--nowheel] [-o OUT]
-                                  default OUT: recon/build[_usa][_fixed][_mono][_nowheel]/out/starflight.st
+  disk_image.py [--usa] [--fixed] [--extra] [--mono] [--nowheel] [-o OUT]
+                                  default OUT: recon/build[_usa][_fixed][_extra][_mono][_nowheel]/out/starflight.st
 
 The release's Pasti image (games/Starflight.STX or games/Star Flight - Electronic Arts (USA).stx) is flattened to a plain .ST: the disks
 carry no copy protection (docs/copy-protection.md), so nothing is lost.  Then the files the reconstruction builds replace the
@@ -11,9 +11,9 @@ AUTO/LOADAGO.PRG from loader/build.py, which this script runs.  A rebuilt file m
 is reported as identical to the shipped file or not (after relink.sh and loader/build.py passed, all are).  Run relink.sh
 (`relink.sh usa`) first.
 
---nowheel, --fixed and --mono take the program files from `relink.sh [usa] [fixed] [mono] [nowheel]` (include/sf.h
-SF_NO_CODEWHEEL: no code-wheel question; SF_FIXES: the fixes of the original's bugs; SF_MONO: the monochrome monitor
-too): not the original program.  A file whose size changed gets the new size in its directory entry; clusters it no
+--nowheel, --fixed, --extra and --mono take the program files from `relink.sh [usa] [fixed] [extra] [mono] [nowheel]`
+(include/sf.h SF_NO_CODEWHEEL: no code-wheel question; SF_FIXES: the fixes of the original's bugs; SF_FIXES_EXTRA: the
+further fixes; SF_MONO: the monochrome monitor too): not the original program.  A file whose size changed gets the new size in its directory entry; clusters it no
 longer needs are freed, and one that needs more (the mono build's STARFLT.AGO) takes free clusters of the FAT, chained
 after its last one.
 """
@@ -152,10 +152,12 @@ def main():
     ap.add_argument('--nowheel', action='store_true', help='the build without the code-wheel question (relink.sh nowheel)')
     ap.add_argument('--fixed', action='store_true', help='the build with the fixes of the original\'s bugs (relink.sh fixed)')
     ap.add_argument('--mono', action='store_true', help='the build that also runs in mono (relink.sh mono)')
+    ap.add_argument('--extra', action='store_true', help='the build with the further fixes (relink.sh extra)')
     ap.add_argument('-o', '--out')
     a = ap.parse_args()
     loader = os.path.join(RECON, 'build_usa' if a.usa else 'build')
-    build = loader + ('_fixed' if a.fixed else '') + ('_mono' if a.mono else '') + ('_nowheel' if a.nowheel else '')
+    build = (loader + ('_fixed' if a.fixed else '') + ('_extra' if a.extra else '') + ('_mono' if a.mono else '') +
+             ('_nowheel' if a.nowheel else ''))
     zpath = os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx' if a.usa else 'Starflight.STX')
     out = a.out or os.path.join(build, 'out', 'starflight.st')
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loader', 'build.py'), '--quiet'] + (['--usa'] if a.usa else []),
@@ -171,8 +173,9 @@ def main():
     fs = Fat12(img)
     for path, src in files.items():
         if not os.path.exists(src):
-            raise SystemExit('%s: missing, run relink.sh%s%s%s%s first' % (src, ' usa' if a.usa else '', ' fixed' if a.fixed else '',
-                                                                       ' mono' if a.mono else '', ' nowheel' if a.nowheel else ''))
+            raise SystemExit('%s: missing, run relink.sh%s%s%s%s%s first' % (src, ' usa' if a.usa else '', ' fixed' if a.fixed else '',
+                                                                         ' extra' if a.extra else '', ' mono' if a.mono else '',
+                                                                         ' nowheel' if a.nowheel else ''))
         data = open(src, 'rb').read()
         same = fs.read(path) == data
         fs.write(path, data)

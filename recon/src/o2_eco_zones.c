@@ -107,9 +107,12 @@ struct zlife *life;
 	BYTE fb, fa;
 
 	p = env->ze_cap;
-	if (p < 15)
+	if (p < 15) {
 		fa = -1;
-	else if (p < 50) {
+#if SF_FIX_CARPET_PRODUCERS
+		fb = 0;				/* sf.h: carpet alone */
+#endif
+	} else if (p < 50) {
 		if (p > rand2(50)) {
 			fb = -1;
 			fa = -1;

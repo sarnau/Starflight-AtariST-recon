@@ -335,7 +335,11 @@ WORD y, x;
 WORD *pbox;
 {
 	*pbox = y / BOX_H * BOX_COLS + x / BOX_W;
+#if SF_FIX_BOX_BOUND
+	if (*pbox < 0 || *pbox >= NBOXES)	/* sf.h: boxes 0..287 */
+#else
 	if (*pbox < 0 || *pbox > NBOXES)	/* lets NBOXES through: one past the last box (bugs.md) */
+#endif
 		return 0;
 	return -1;
 }

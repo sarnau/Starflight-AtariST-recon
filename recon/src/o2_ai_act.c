@@ -202,10 +202,17 @@ VOID creature_ai_set_mode()
 			else if (creature_species_can_float() && (creature_species_is_plant() || creature_roll_take_off_b()))
 				creature_set_floating();
 		}
+#if SF_FIX_CREATURE_LAND			/* sf.h: the creature's own cell, as creature_attack_crew tests it */
+	} else if (creature_obj_wandering() && creature_obj_attacking_b() && planet_cell_is_land(crr, crc))
+		creature_set_walking();
+	else if (creature_obj_attacking() && planet_cell_is_land(crr, crc))
+		creature_set_walking();
+#else
 	} else if (creature_obj_wandering() && creature_obj_attacking_b() && planet_cell_is_land())
 		creature_set_walking();
 	else if (creature_obj_attacking() && planet_cell_is_land())
 		creature_set_walking();
+#endif
 }
 
 VOID creature_ai_update()

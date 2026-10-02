@@ -429,7 +429,11 @@ VOID bridge_cmd_launch()
 		}
 		dlgeach(BRI_CMD1, BRI_CMD5, DS_DISABLED);
 		DLItem(BRI_OPTIONS, DS_DISABLED);
+#if SF_FIX_LAUNCH_CHECK
+		dock_launch(-1);		/* sf.h: ask for the code, as the 8 the original reads by accident does */
+#else
 		dock_launch();
+#endif
 		DLItem(BRI_OPTIONS, DC_DISABLED);
 		gs.mode = GM_BRIDGE;
 		gs.sub = BM_HOME_ORBIT;
@@ -1361,7 +1365,11 @@ VOID bridge_load_alien_race()
 	if (race == RACE_UHLEK - 1 || race == RACE_ENTERPRIZE - 1 || race == RACE_STARPORT - 1 || race == RACE_DERELICT - 1) {
 		alien_race = -1;
 		gs.walk_y = -1;
+#if SF_FIX_RACE_TEST
+	} else if (race >= 0 && race < (WORD) (sizeof(racetlb) / sizeof(racetlb[0]))) {	/* sf.h: the names there are */
+#else
 	} else if (race <= 20) {	/* always true: the race nibble is 1..15, racetlb[] has 15 names (bugs.md) */
+#endif
 		gs.walk_y = race;
 		TLoad(ALIEN_PIC_DISK(race == RACE_MYSTERIO - 1 || race == RACE_POLICE - 1), racetlb[race], TG_PICTURE);
 		scrcopy();

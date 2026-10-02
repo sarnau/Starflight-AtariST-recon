@@ -57,8 +57,12 @@ VOID hyper_map_dialog()
 	dlgnew();
 	dlgadd(DI_BUTTON, AT(8), AT_MID(-80), NULL, DA_IMG, IMG(TG_ALWAYS, AL_OPTIONS), DA_KEY, '#', DS_EXIT, DS_CLOSE,
 	    DI_AREA, AT(13), AT(57), 33, 59, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_UP, DA_CURSOR, AL_ARROW_N,
+#if SF_FIX_GALMAP_ARG
+	    DI_AREA, AT(46), AT(57), 33, 59, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_DOWN, DA_CURSOR, AL_ARROW_S, 0);	/* sf.h */
+#else
 	    DI_AREA, AT(46), AT(57), 33, 59, 57, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_DOWN, DA_CURSOR, AL_ARROW_S, 0);
 	/* the 57 after the size of the K_DOWN area is a stray argument: dlgadd skips it (no tag 57) */
+#endif
 	dlgadd(DI_AREA, AT(13), AT(17), 67, 69, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_LEFT, DA_CURSOR, AL_ARROW_W,
 	    DI_AREA, AT(13), AT(86), 67, 69, DA_CALL, hyper_map_scroll_cb, DA_KEY, K_RIGHT, DA_CURSOR, AL_ARROW_E,
 	    DI_BUTTON, AT_FAR(-24), AT_MID(-76), NULL, DA_IMG, IMG(TG_SCREEN, SHIP_DONE), DA_KEY, '*', DS_CLOSE, DS_EXIT, 0);

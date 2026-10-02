@@ -2301,3 +2301,23 @@ run whole and stops only once it reaches `n`, so rows are read out of step with 
 run from byte 33 ends at byte 161 and overwrites the high byte of the local just above the buffer: `wide`, 40 (0x0028),
 becomes 0x6628. The next `bltbcpy` copies 26,152 bytes from the stack into the second page, which is the smear seen
 before. toolkit.md §4.1 has the chain, and the open point is gone. Checked: `check.sh` passes.
+
+**Further fixes (`SF_FIXES_EXTRA`).** The three groups the fixes had left out now have switches. They stay off even with
+`SF_FIXES 1`. `SF_FIX_ARTIFACT_PRICE` halves an artifact's price once, as the PC version does. `SF_FIX_ALIEN_SHIELDS`
+recharges the alien's own shield by 5 below its type's maximum, as the player's recharges, instead of raising the type's
+maximum. Fifteen `SF_FIX_...` oddities follow `SF_FIX_ODDITIES`: the creature's land test gets its cell (`crr`, `crc`),
+the contour call, the Galactic Map's `dlgadd` and `planet_global_index` lose the arguments they never used, `setmap`
+loses its comparison, the crew records stop at record 24, the hyperspace scans keep to their range, `land_globe` and
+`bridge_cmd_launch` pass the arguments the late pops supplied by accident, Question tests `player_posture`,
+`planet_lat_zone` stays below `span`, the carpet-only zone clears its producer flag, the Docking Bay tests six posts,
+and the box and race bounds match their tables. Six oddities stay as they are, since their intent is not known.
+`relink.sh extra` (with `fixed`, `usa`, `mono`, `nowheel`), `disk_image.py --extra`, `amiga_link.py --extra` and
+`amiga_disk.py --extra` build them. The first extra build linked a broken `planet_global_index`: with its parameters
+removed, its assignments to `y`, `x` and `c` were undefined symbols. `cc` reported ERRORs but wrote the assembly anyway,
+and relink.py only checked that an object came out. Now relink.py and amiga_link.py count a module with a compiler ERROR
+as failed. All variant builds (fixed, extra, mono and their combinations, for both releases and the Amiga) compile
+without one; the default builds have none. Compared function by function, the extra build changes the functions the
+switches name and nowhere else. The immediates (25 to 24 for the crew records, 0x256 to 0x254 for the posts) and the
+Question's variable were checked in the instructions, since the usual normalisation hides them. The fixed and extra EOA
+disk loads a game in Hatari, flies into orbit, docks and asks for the code on launch. docs/bugs.md has a section
+"Further fixes", and its Fixes section now names the four bugs still without a fix. Checked: `check.sh` passes.

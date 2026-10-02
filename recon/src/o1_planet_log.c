@@ -25,9 +25,15 @@
 
 VOID planet_rate_colonization();
 
+#if SF_FIX_PLANET_INDEX_ARGS
+WORD planet_global_index()		/* sf.h: the ship's position; the arguments were never read */
+{
+	WORD y, x, c;
+#else
 WORD planet_global_index(y, x, c)
 WORD y, x, c;
 {
+#endif
 	WORD j, i;
 	BYTE *p8;
 	struct star *star;
@@ -64,7 +70,11 @@ BYTE planet_is_logged()
 		if (log->pg_sx == gs.gal_x && log->pg_sy == gs.gal_y && log->pg_orbit == gs.planet_orbit)
 			return -1;
 	}
-	if (game_state_bit_test(GS_EVALDONE, planet_global_index(gs.gal_y, gs.gal_x, gs.planet_orbit)))
+	if (game_state_bit_test(GS_EVALDONE, planet_global_index(
+#if !SF_FIX_PLANET_INDEX_ARGS
+	    gs.gal_y, gs.gal_x, gs.planet_orbit
+#endif
+	    )))
 		return -1;
 	return 0;
 }
@@ -132,7 +142,11 @@ VOID planet_log_colonization()
 		else {
 			tw_clear();
 			planet_rate_colonization(&e->pg_flags, &e->pg_score);
+#if SF_FIX_PLANET_INDEX_ARGS
+			e->pg_index = planet_global_index();
+#else
 			e->pg_index = planet_global_index(e->pg_sy, e->pg_sx, e->pg_orbit);
+#endif
 			e->pg_sx = gs.gal_x;
 			e->pg_sy = gs.gal_y;
 			e->pg_orbit = gs.planet_orbit;

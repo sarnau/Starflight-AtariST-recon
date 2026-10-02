@@ -50,7 +50,11 @@ BYTE creature_ai_tick_neighbourhood()
 
 	tv_get_pos(&tvr, &tvc);
 	if (nbleft1 > 0 || nbleft2 > 0 || nbleft3 > 0) {
+#if SF_FIX_BOX_BOUND
+		if (cur_box >= 0 && cur_box < NBOXES) {		/* sf.h */
+#else
 		if (cur_box >= 0 && cur_box <= NBOXES) {	/* one too many, never reached (bugs.md) */
+#endif
 			creature_box_to_xy(cur_box, &ro, &co);
 			for (p = creature_box_first(cur_box); creature_box_more(p); p = creature_record_next(p)) {
 				if (p->ao_type == OBJ_CREATURE) {

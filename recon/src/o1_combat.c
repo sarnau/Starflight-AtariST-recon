@@ -933,7 +933,11 @@ VOID enc_alien_ai_all()
 		if (enc_slot_alive(cur_alien)) {
 			enc_alien_ai_step();
 			if (aliens[cur_alien].al_shield < vtypes[aliens[cur_alien].al_type].vs_shield)
+#if SF_FIX_ALIEN_SHIELDS
+				aliens[cur_alien].al_shield += 5;	/* sf.h: the alien's shield recharges, as the player's */
+#else
 				vtypes[aliens[cur_alien].al_type].vs_shield += 5;
+#endif
 		}
 	cur_alien = -1;
 }

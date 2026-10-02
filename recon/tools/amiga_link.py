@@ -10,6 +10,8 @@
                              build_amiga/link_nowheel: not the original program
   amiga_link.py --fixed      with the fixes of the original's bugs (SF_FIXES; with --nowheel too) into
                              build_amiga/link_fixed[_nowheel]: not the original program
+  amiga_link.py --extra      with the further fixes (SF_FIXES_EXTRA; with --fixed, --nowheel) into
+                             build_amiga/link[_fixed]_extra[_nowheel]: not the original program
 
 The order is `amiga.py layout`: the resident code (unit C) and the overlays +o1/+o2/+o3 (O0/O1/O2) as runs of source modules
 by address, after am_globals.c (no code: the uninitialised variables in their order).  A file whose functions lie in more
@@ -19,7 +21,7 @@ original was linked with the library in the middle of the root): they are taken 
 one name the later, the AmigaDOS glue, is kept, as recon/amiga_lib.csv places them) and linked as objects in their places.
 Data sizes are made exact as in relink.py.
 """
-import os, shutil, subprocess, sys, tempfile
+import os, re, shutil, subprocess, sys, tempfile
 from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -29,7 +31,9 @@ import amiga, relink, verify                                        # noqa: E402
 
 NOWHEEL = '--nowheel' in sys.argv[1:]                               # include/sf.h SF_NO_CODEWHEEL: not the original program
 FIXED = '--fixed' in sys.argv[1:]                                   # include/sf.h SF_FIXES: not the original program
-BUILD = os.path.join(RECON, 'build_amiga', 'link' + ('_fixed' if FIXED else '') + ('_nowheel' if NOWHEEL else ''))
+EXTRA = '--extra' in sys.argv[1:]                                   # include/sf.h SF_FIXES_EXTRA: not the original program
+BUILD = os.path.join(RECON, 'build_amiga', 'link' + ('_fixed' if FIXED else '') + ('_extra' if EXTRA else '') +
+                     ('_nowheel' if NOWHEEL else ''))
 AZ = os.path.join(HERE, 'az')
 UNIT_SEG = {'C': None, 'O0': 1, 'O1': 2, 'O2': 3}
 # objects with data and no code, which the code's layout cannot place: linked after the module named.  c.lib's vars (the
@@ -76,17 +80,22 @@ def build_one(row):
                 flags = flags + ['-DSF_NO_CODEWHEEL=1']
             if FIXED:
                 flags = flags + ['-DSF_FIXES=1']
+            if EXTRA:
+                flags = flags + ['-DSF_FIXES_EXTRA=1']
             r = subprocess.run([AZ, 'cc'] + flags + ['-A', srcname], env=env, capture_output=True, text=True)
             asmname = base + '.asm'
             if not os.path.exists(os.path.join(work, asmname)):
                 return row['module'], 'compiler failed: ' + r.stdout + r.stderr
+            errors = re.findall(r'ERROR \d+: [^\n]*', r.stdout + r.stderr)
+            if errors:                         # as relink.py: cc writes its assembly even after an error
+                return row['module'], 'compiler: ' + '; '.join(errors[:3])
         asm = open(os.path.join(work, asmname)).read()
         r = subprocess.run([AZ, 'as', asmname], env=env, capture_output=True, text=True)
         obj = os.path.join(work, base + '.o')
         if not os.path.exists(obj):
             return row['module'], 'assembler failed: ' + r.stdout + r.stderr
         n = relink.extent_of_obj(obj)
-        if n > 0 and not FIXED:                # as relink.py: the fixed build keeps the assembler's even data sizes
+        if n > 0 and not (FIXED or EXTRA):     # as relink.py: the fixed builds keep the assembler's even data sizes
             relink.patch_data_size(obj, n)
         for d in ('obj', 'asm'):
             os.makedirs(os.path.join(BUILD, d), exist_ok=True)
@@ -154,7 +163,7 @@ def compare():
 
 
 def main():
-    a = [x for x in sys.argv[1:] if x not in ('--nowheel', '--fixed')] or ['build', 'link', 'compare']
+    a = [x for x in sys.argv[1:] if x not in ('--nowheel', '--fixed', '--extra')] or ['build', 'link', 'compare']
     if 'order' in a:
         for u, m in order():
             print(u, m)

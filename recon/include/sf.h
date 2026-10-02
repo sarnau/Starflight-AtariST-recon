@@ -86,6 +86,69 @@ typedef unsigned long ULONG;
 #endif
 
 /*
+ * SF_FIXES_EXTRA 1: further fixes (docs/bugs.md, "Further fixes"), off even with SF_FIXES 1.  The artifact price and the
+ * alien shields could be the design; the oddities (SF_FIX_ODDITIES) change nothing a player would notice.  Not the
+ * original program: `relink.sh extra` (with fixed, usa, nowheel; amiga_link.py --extra) builds them.
+ */
+#ifndef SF_FIXES_EXTRA
+#define SF_FIXES_EXTRA 0
+#endif
+#ifndef SF_FIX_ARTIFACT_PRICE		/* cargo_screen.c trade_sell: an artifact sells for a quarter of its value */
+#define SF_FIX_ARTIFACT_PRICE SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_ALIEN_SHIELDS		/* o1_combat.c enc_alien_ai_all: the vessel type's maximum shield grows */
+#define SF_FIX_ALIEN_SHIELDS SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_ODDITIES			/* the harmless code oddities below */
+#define SF_FIX_ODDITIES SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_CREATURE_LAND		/* o2_ai_act.c creature_ai_set_mode: planet_cell_is_land() without its cell */
+#define SF_FIX_CREATURE_LAND SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_CONTOUR_ARGS		/* o2_terrain.c: planet_contour_block called with three arguments */
+#define SF_FIX_CONTOUR_ARGS SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_SETMAP_COMPARE		/* o1_land.c setmap: `zoomgrav == grav;' */
+#define SF_FIX_SETMAP_COMPARE SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_CREW_LAST		/* o0_pers_panel.c, o0_pers_train.c: reading a 26th crew record */
+#define SF_FIX_CREW_LAST SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_HYPER_RANGE		/* o1_hyper_view.c: one star past the range, the flux range ignored */
+#define SF_FIX_HYPER_RANGE SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_PLANET_INDEX_ARGS	/* o1_planet_log.c planet_global_index: arguments it ignores */
+#define SF_FIX_PLANET_INDEX_ARGS SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_GALMAP_ARG		/* o1_galmap_ui.c: the stray 57 in a dlgadd */
+#define SF_FIX_GALMAP_ARG SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_GLOBE_ABORT		/* o1_land.c land_globe: check_abort() without its argument */
+#define SF_FIX_GLOBE_ABORT SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_LAUNCH_CHECK		/* bridge.c bridge_cmd_launch: dock_launch() without its argument */
+#define SF_FIX_LAUNCH_CHECK SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_QUESTION_POSTURE		/* o1_comm.c: Question tests cur_mood, Statement player_posture */
+#define SF_FIX_QUESTION_POSTURE SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_LAT_ZONE			/* planet_sys.c planet_lat_zone: one zone past the last near the poles */
+#define SF_FIX_LAT_ZONE SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_CARPET_PRODUCERS		/* o2_eco_zones.c: the producer flag unset below a capacity of 15 */
+#define SF_FIX_CARPET_PRODUCERS SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_DOCK_POSTS		/* o0_dock.c: seven words tested for six posts */
+#define SF_FIX_DOCK_POSTS SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_BOX_BOUND		/* creature_db.c, o2_creature_ai.c: box 288 let through */
+#define SF_FIX_BOX_BOUND SF_FIX_ODDITIES
+#endif
+#ifndef SF_FIX_RACE_TEST		/* bridge.c bridge_load_alien_race: race <= 20 for 15 names */
+#define SF_FIX_RACE_TEST SF_FIX_ODDITIES
+#endif
+
+/*
  * SF_MONO 1 (docs/toolkit.md, "In mono"): the ST version also runs on the monochrome monitor.  In high resolution the
  * toolkit draws into two low-resolution pages in memory as on a colour monitor, and the VBL shows the page on screen,
  * every colour as a 2 x 2 pattern of its brightness (scrinit.c); the drawing routines mark the rows they change.  The original does not run in mono.  Not the original

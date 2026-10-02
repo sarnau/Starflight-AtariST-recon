@@ -152,7 +152,9 @@ VOID trade_sell()
 			price = (UWORD) cargo_cur_value();
 		cargo_remove_cur();
 		if (type == OBJ_ARTIFACT) {
+#if !SF_FIX_ARTIFACT_PRICE			/* sf.h: halved once above, as the PC version pays */
 			price /= 2;
+#endif
 			cargo_select(INV_DEPOT);
 			cargo_add(type, item);
 		}

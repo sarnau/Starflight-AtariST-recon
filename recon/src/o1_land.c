@@ -236,19 +236,24 @@ WORD lat, lon, zoom;
 		h -= x;
 		land_rim(y, x, k, h, zoom);
 		land_rim(y, x + 1, k, h, zoom);
-		if (check_abort()) {		/* no argument, here and twice below: the original's slip (docs/bugs.md) */
+#if SF_FIX_GLOBE_ABORT
+#define GLOBE_ABORT	check_abort(ABORT_INPUT)	/* sf.h: pending input, as the row the original passes */
+#else
+#define GLOBE_ABORT	check_abort()		/* no argument, here and twice below: the original's slip (docs/bugs.md) */
+#endif
+		if (GLOBE_ABORT) {
 			land_clip(0);
 			return 0;
 		}
 		land_rim(y, x + 2, k, h, zoom);
 		land_rim(y + 1, x, k, h, zoom);
-		if (check_abort()) {
+		if (GLOBE_ABORT) {
 			land_clip(0);
 			return 0;
 		}
 		land_rim(y, x - 1, k, h, zoom);
 		land_rim(y, x - 2, k, h, zoom);
-		if (check_abort()) {
+		if (GLOBE_ABORT) {
 			land_clip(0);
 			return 0;
 		}
@@ -901,7 +906,9 @@ UBYTE *map;
 WORD grav;
 BYTE redraw;
 {
+#if !SF_FIX_SETMAP_COMPARE		/* sf.h: the assignment follows below */
 	zoomgrav == grav;
+#endif
 	viewy = MAP_H / 2;
 	if (viewx < 0 || viewx >= MAP_W)
 		viewx = 10;

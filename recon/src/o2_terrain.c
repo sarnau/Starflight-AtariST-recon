@@ -1265,7 +1265,11 @@ WORD y, x;
 			gfx_fill_cell(i, j, elev_color(*q++));
 		p1 += CACHE_ROW;
 	}
+#if SF_FIX_CONTOUR_ARGS
+	planet_contour_block(p0);		/* sf.h */
+#else
 	planet_contour_block(p0, y, x);
+#endif
 }
 
 VOID planet_redraw_view()

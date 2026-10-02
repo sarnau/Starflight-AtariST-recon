@@ -97,7 +97,8 @@ The goal is the same: one source that also compiles to the Amiga's `starflt.ago`
 
 ```
 python3 recon/tools/amiga.py map                 # match the ST functions to the Amiga program -> recon/amiga_functions.csv
-python3 recon/tools/amiga.py status              # same / changed / Amiga only / ST only, per unit
+python3 recon/tools/amiga.py status              # same / changed / Amiga only / c.lib / ST only, per unit
+python3 recon/tools/amiga.py lib                 # find Aztec's c.lib members in the Amiga program -> recon/amiga_lib.csv
 python3 recon/tools/verify.py --amiga --all      # each module compiled -DAMIGA, function by function against the Amiga
 python3 recon/tools/verify.py --amiga --show M   # the functions of module M that differ, side by side
 ```
@@ -107,8 +108,12 @@ unit of comparison is the function: `amiga_functions.csv` lists every Amiga func
 instructions, the linker's operands aside; equal-looking functions placed by position and constants), and the Amiga-only
 ones as `amiga_<unit>_<offset>` until they are reconstructed; `amiga_names.csv` names by hand what the matching cannot pair.
 As the comparison masks call operands, `--amiga` also checks each direct call: the callee in the compiler's assembly against
-the Amiga function its jump-table slot or pc-relative target reaches ("the Amiga calls X, the source Y"). Done: the game
-code, the overlays and the portable toolkit; left: the Amiga's hardware and C-library layer, its data segment and the link.
+the Amiga function its jump-table slot or pc-relative target reaches ("the Amiga calls X, the source Y"). The library
+code (C:17488..1815E: string routines, lmul / ldiv, the segment loader and the glue of the exec, DOS, graphics, Intuition
+and icon calls) is Aztec 3.6a's own `c.lib`, linked rather than reconstructed (`amiga_lib.csv`). The Amiga's hardware layer
+gets files of its own, `src/am_*.c` (rows of `amiga_modules.csv`, compiled with `-Iaz:include` for the Amiga's headers;
+`src/amiga.h` declares the system calls and the variables they share). Done: the game code, the overlays, the portable
+toolkit, the input (`am_input.c`); left: the rest of the hardware layer, its data segment and the link.
 The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight

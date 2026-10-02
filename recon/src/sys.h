@@ -80,10 +80,16 @@ extern VOID grpfree(), grpdrop(), grpload(), group_decr_slot_count(), grpsetup()
 extern VOID *group_get_ptr(), *lalloc();
 /* memlib.c */
 extern WORD atoi(), memchr();
+#ifdef AMIGA
+#define memmove_src2dest	movmem		/* the Amiga's is the assembly movmem (the same argument order) */
+#endif
 extern VOID memmove_src2dest(), memset();
 /* minmax.c */
 extern WORD abs(), max(), min();
 /* ovlmgr.a68 */
+#ifdef AMIGA
+#define ovunload	freeseg		/* the Amiga unloads an overlay through Aztec's freeseg() */
+#endif
 extern VOID ovunload();
 /* path.c */
 extern VOID getfilename();
@@ -101,8 +107,11 @@ extern BYTE *strchr();
 extern VOID movmem();		/* Aztec's c.lib (Amiga): movmem(src, dst, n) */
 extern LONG AvailMem();		/* exec.library (Aztec's stubs) */
 extern BYTE *AllocMem();
+extern VOID FreeMem();
+#ifndef EXEC_MEMORY_H			/* the hardware files have <exec/memory.h> */
 #define MEMF_CHIP	2L
 #define MEMF_LARGEST	0x20000L
+#endif
 extern VOID ovfclose(), ovfopen();	/* the Amiga's (assembly, before Aztec's segload): the program file's handle at C:0008 */
 #endif
 /* strspan.c */

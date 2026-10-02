@@ -100,18 +100,13 @@ WORD pages;
 		Error("Insufficient FAR Memory!");
 }
 
-#ifdef AMIGA
-VOID grpclear(name)
-BYTE *name;		/* the Amiga's: no caller passes one, so grpdrop gets what lies on the stack */
-{
-	grpdrop(name);
-}
-#else
 VOID grpclear()
 {
 	grpdrop(NULL);
-}
+#ifdef AMIGA
+	FreeMem(grpaddr[0], (LONG) grpend - (LONG) grpaddr[0]);	/* the Amiga gives its chip-memory block back */
 #endif
+}
 
 BYTE grpresrv(name, group)
 BYTE *name;

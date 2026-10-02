@@ -317,6 +317,11 @@ def span(row):
     return start, end
 
 
+LIBSYMS = {'intman': ('int_start', 'int_end'), 'createst': ('CreateStdIO', 'DeleteStdIO'),
+           'freeseg': ('freeseg', 'ovunload')}       # c.lib members whose functions are not named after the file
+SUGGEST = set()                                            # (amiga_C_x, name) pairs the call check found
+
+
 def asm_calls(path):
     """{function: [callee, ...]} of the direct calls in a compiler .asm file, in order (library helpers keep their dot)"""
     calls, cur = {}, None
@@ -391,8 +396,16 @@ def verify_amiga(row, verbose=True):
             # the comparison masks call operands: check that each call reaches the function of that name in the Amiga map
             theirs = amiga_calls(r['unit'], orig, a0, fmap)
             for j, (t, m) in enumerate(zip(theirs, calls.get(n, []))):
+                if t.startswith('lib:'):                 # a c.lib member: its file name is the function's, cut to 8
+                    t = t[4:].split('@')[0]
+                    if m in LIBSYMS.get(t, ()):
+                        continue
+                    if t.lstrip('_') == m.lower()[:len(t.lstrip('_'))] and len(t.lstrip('_')) >= min(8, len(m)) - 1:
+                        continue
                 if t != m and not t.startswith(('amiga_', '?')) and not m.startswith('.'):
                     wrong.append((n, j + 1, t, m))
+                elif t.startswith('amiga_') and not m.startswith('.') and (fmap.get(m) or {}).get('match') in (None, 'st_only'):
+                    SUGGEST.add((t, m))                  # an unnamed Amiga function the source calls by name
     verdict = 'MISMATCH' if bad or st_only or unknown else 'IDENTICAL-MODULO-LINKER'
     if verbose:
         print('%-14s %-8s %d functions: %d identical, %d differ, %d only on the ST, %d unknown  %s' % (
@@ -541,6 +554,10 @@ def main():
     for n in names:
         if verify(mods[n]) == 'MISMATCH':
             bad += 1
+    if SUGGEST:
+        print('Amiga functions the source calls by a name the map has not placed (add to amiga_names.csv when they hold):')
+        for t, m in sorted(SUGGEST):
+            print('   %s,%s' % (t.split('_')[1] + ',' + t.split('_')[2], m))
     return 1 if bad else 0
 
 

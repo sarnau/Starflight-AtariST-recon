@@ -2010,3 +2010,22 @@ target reaches. That found wrong names in the map (`scrback` / `snd_is_enabled`,
 overlays' screen-to-front call belongs to `ovl1_load_trigger` / `ovl2_load_trigger` (the first function of each overlay),
 not to `padnop` / `tv_idle_nop`. `amiga_names.csv` takes `amiga_<unit>_<offset>` to keep a function unpaired, and a
 function the names move keeps its old place as an Amiga-only one. Checked: `check.sh` passes (769 typed globals).
+
+**The Amiga: c.lib, and the input handler (`am_input.c`).** `amiga.py lib` finds Aztec 3.6a's `c.lib` members in the
+Amiga program (85 of them, C:17488..1815E: `strcpy` .. `ldiv`, `freeseg`, `intman`, and the glue of the system calls); the
+earlier match had missed the glue because `ln` sets the base register (a4) in the byte before a `SEGREL`, and a `SEGREL`
+with its symbol is one 2-byte displacement. Glue that differs only in its library base (`AvailMem` / `IsInteractive`,
+`LoadRGB4` / `Deallocate`, `OpenWindow` / `InitVPort`) is told apart by the bases' a4 displacements, decided by a vote. The
+map now ends a function where library code begins (`drwline` was only "changed" because the next `link` came after
+`strcpy`: it is the ST's), splits assembly at named entries (`movmem`, `memset`, `dissolv`), and `verify.py --amiga` lists
+the unnamed Amiga functions the source calls by name: 50 names in one pass (`mouinst`, `keyget`, `scalexy`, `fillrec`, the
+file layer `Fopen`..`Fsize`, ...). That also showed that the Amiga's `main` unloads an overlay with Aztec's `freeseg` (sys.h:
+`ovunload` is `freeseg` there), that its `memmove_src2dest` is the assembly `movmem`, and that `grpclear` is C:102CE, which
+also gives the chip memory back (`FreeMem`): the earlier pairing had matched it to `DeleteStdIO` in `createst.o`. The first
+hardware file, `am_input.c` (24 functions, all identical): an input handler on `input.device` (priority 49, through the
+assembly `mouhint` and Aztec's `int_start` / `int_end`) keeps the ST's press / release / click positions under the ST's
+names, the pointer is Intuition's sprite in both windows (`SetPointer`; `moudef` turns the form into sprite data), the
+keys come from a console read on each window (CSI sequences for the cursor and function keys, a keymap copy whose keypad
+digits read 0xB0 + digit), and `scalexy` / `unscale` are the ST's for the one 320 by 200 screen. `sf.h` leaves its types
+to `<exec/types.h>` when that comes first; `sys.h` its `MEMF_` values to `<exec/memory.h>`. Checked: `check.sh` passes
+(769 typed globals).

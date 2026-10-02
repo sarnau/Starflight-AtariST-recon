@@ -4,6 +4,7 @@
   amiga.py map        match every function of the ST USA build to the Amiga starflt.ago and write recon/amiga_functions.csv
   amiga.py status     the summary of recon/amiga_functions.csv
   amiga.py jt 8524    the function an Amiga jump-table call jsr $8524(a4) (as the disassembly prints the word) reaches
+  amiga.py lib        find the members of Aztec's c.lib in the Amiga program -> recon/amiga_lib.csv
 
 The Amiga program comes from games/starflight_amiga.zip (the plain ADF; the SPS IPF holds the same files), extracted with
 amitools' xdftool into recon/build_amiga/orig.  Functions are matched by their instructions with the operands the linker
@@ -18,6 +19,7 @@ function belong to it), name, match, module (the module of recon/modules.csv tha
   named     named by hand in recon/amiga_names.csv (unit, start, name): an Amiga function the matching cannot pair, once
             reconstructed (Amiga-only functions, or versions too different to match)
   amiga     only the Amiga has it (named amiga_<unit>_<offset> until reconstructed)
+  lib       a member of Aztec 3.6a's c.lib (recon/amiga_lib.csv), named after it: linked, not reconstructed
   st_only   only the ST has it (no range)
 The Amiga link puts some source files elsewhere, or in pieces, so the functions are the unit of comparison
 (verify.py --amiga), not the modules.
@@ -37,6 +39,8 @@ ZIP = os.path.join(ROOT, 'games', 'starflight_amiga.zip')
 ORIG = os.path.join(RECON, 'build_amiga', 'orig')
 FUNCS = os.path.join(RECON, 'amiga_functions.csv')
 NAMES = os.path.join(RECON, 'amiga_names.csv')
+LIB = os.path.join(RECON, 'amiga_lib.csv')
+AZ = os.path.join(HERE, 'az')
 XDFTOOL = os.path.join(RECON, '.venv', 'bin', 'xdftool')
 UNITS = ('C', 'O0', 'O1', 'O2')
 
@@ -106,6 +110,116 @@ def usa_functions():
     return out, usa
 
 
+OBD_REC = re.compile(r'^(Code|Data) \(\w+\) \(([0-9a-f]+)\): (.*)$')
+
+
+def obd_pattern(text):
+    """the code of an Aztec object (obd's dump) as a regex, its relocated operands as wildcards: a SEGREL and the symbol
+    after it are one 2-byte displacement, and ln sets the base register (a4) in the byte before it"""
+    seq, prev, bases = [], None, []
+    for line in text.splitlines():
+        m = OBD_REC.match(line)
+        if not m:
+            continue
+        if m.group(1) != 'Code':
+            break
+        head = m.group(3)
+        if head.startswith('Data'):
+            seq += list(bytes(int(x, 16) for x in head.split(')', 1)[1].split()))
+        elif head.startswith('SEGREL'):
+            if seq:
+                seq[-1] = None
+            seq += [None, None]
+        elif head.startswith('WREL'):
+            seq += [None, None]
+        elif head.startswith('Long'):
+            seq += [None] * 4
+        elif head.startswith(('Expr', 'GBLSYM', 'LCLSYM')):
+            if prev and prev.startswith('SEGREL') and head.startswith('GBLSYM'):
+                bases.append((len(seq) - 2, head.split(',')[-1].strip()))     # a library base, e.g. _SysBase
+            # otherwise the operand of the relocation before it
+        elif head.startswith(('TheEnd', 'Use')):
+            break
+        else:
+            return None
+        prev = head
+    if not seq:
+        return None
+    return b''.join(re.escape(bytes([b])) if b is not None else b'.' for b in seq), len(seq), bases
+
+
+def find_library():
+    """[(start, end, member)] of the c.lib members in the Amiga resident code.  Members found once are certain; the 4-byte
+    `jmp` entries of the system-call glue (the same bytes for every call) are placed by their target, the glue member they
+    jump to (allocmem -> _allocme)."""
+    from concurrent.futures import ThreadPoolExecutor
+    work = tempfile.mkdtemp(prefix='sfl_')
+    try:
+        import shutil
+        shutil.copy(os.path.join(RECON, 'aztec36', 'lib', 'c.lib'), work)
+        subprocess.run([AZ, 'lb', 'c.lib', '-x'], env=dict(os.environ, AZ_WORK=work), capture_output=True)
+        objs = sorted(f for f in os.listdir(work) if f.endswith('.o'))
+
+        def dump(o):
+            w = tempfile.mkdtemp(prefix='sfo_')
+            try:
+                shutil.copy(os.path.join(work, o), os.path.join(w, 'x.o'))
+                for _ in range(3):
+                    r = subprocess.run([AZ, 'obd', 'x.o'], env=dict(os.environ, AZ_WORK=w), capture_output=True, text=True)
+                    if r.stdout.count('\n') > 2:
+                        break
+                return o[:-2], r.stdout
+            finally:
+                shutil.rmtree(w, ignore_errors=True)
+        with ThreadPoolExecutor(8) as ex:
+            dumps = dict(ex.map(dump, objs))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+    import struct
+    c = original('C')
+    found, jmps, base_of = [], {}, {}
+    for o, t in sorted(dumps.items()):
+        p = obd_pattern(t)
+        if not p or p[1] < 4:
+            continue
+        hits = [m.start() for m in re.finditer(p[0], c, re.S) if m.start() % 2 == 0]
+        if len(hits) == 1:
+            found.append((hits[0], hits[0] + p[1], o, p[2]))
+        elif hits and p[1] == 4 and c[hits[0]:hits[0] + 2] == b'\x4e\xfa':
+            jmps[o] = hits
+    # glue that differs only in its library base (AvailMem and IsInteractive: the same offset in exec and dos) is told
+    # apart by the base's a4 displacement: each base gets the displacement most of its glue agrees on (one to one)
+    votes = collections.Counter((sym, c[s + off:s + off + 2]) for s, e, o, b in found for off, sym in b)
+    taken = set()
+    for (sym, disp), n in votes.most_common():
+        if sym not in base_of and disp not in taken:
+            base_of[sym] = disp
+            taken.add(disp)
+    found = [(s, e, o) for s, e, o, b in found if all(base_of.get(sym) == c[s + off:s + off + 2] for off, sym in b)]
+    at = {s: o for s, e, o in found}
+    for o, hits in jmps.items():
+        for h in hits:
+            t = h + 2 + struct.unpack('>h', c[h + 2:h + 4])[0]
+            g = at.get(t, '')
+            if g.startswith('_') and o.startswith(g[1:]) and (h, h + 4, o) not in found:
+                found.append((h, h + 4, o))
+    # a member found once can still be a short sequence inside another (disable inside createdi): keep the longest
+    found.sort(key=lambda t: (t[0], -(t[1] - t[0])))
+    out, end = [], 0
+    for s, e, o in found:
+        if s >= end:
+            out.append((s, e, o))
+            end = e
+    return out
+
+
+def library():
+    """[(start, end, member)] of recon/amiga_lib.csv"""
+    if not os.path.exists(LIB):
+        return []
+    return [(int(r['start'], 16), int(r['end'], 16), r['member']) for r in csv.DictReader(open(LIB))]
+
+
 def match():
     """{unit: {usa name: (amiga start, amiga end, 'same'|'changed')}}, {unit: [(s, e)] Amiga functions left over}"""
     funcs, usa = usa_functions()
@@ -114,6 +228,10 @@ def match():
         sd, ad = usa[k][0], original(k)
         starts = [m.start() for m in re.finditer(b'\x4e\x55', ad) if m.start() % 2 == 0]
         af = [(s, starts[i + 1] if i + 1 < len(starts) else len(ad)) for i, s in enumerate(starts)]
+        if k == 'C':                                     # a function ends where library code begins
+            libs = library()
+            af = [(s, min([e] + [ls for ls, le, o in libs if s < ls < e])) for s, e in af]
+            af = [(s, e) for s, e in af if not any(ls <= s < le for ls, le, o in libs)]
         ab = {s: body(ad, s, e) for s, e in af}
         end_of = dict(af)
         index = collections.defaultdict(list)
@@ -187,6 +305,13 @@ def map_functions():
         for x in csv.DictReader(open(NAMES)):
             names[(x['unit'], int(x['start'], 16))] = x['name']
     for k in UNITS:                                         # a named function is that function, whatever the matching said
+        cuts = sorted(a for u, a in names if u == k)        # a name inside a span (an entry of assembly code) splits it
+        spans = []
+        for s, e in left[k]:
+            inner = [a for a in cuts if s < a < e]
+            for a, b in zip([s] + inner, inner + [e]):
+                spans.append((a, b))
+        left[k] = spans
         ends = {a: e for a, e in left[k]}
         ends.update({a: e for a, e, kind in res[k].values()})
         for n, (a, e, kind) in list(res[k].items()):
@@ -207,6 +332,9 @@ def map_functions():
         for a, b, n in funcs[k]:
             if n not in res[k]:
                 rows.append(dict(unit=k, start='', end='', name=n, match='st_only', module=module_of.get((k, n), '')))
+        if k == 'C':
+            for a, e, o in library():
+                rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name='lib:%s@%05X' % (o, a), match='lib', module='c.lib'))
     rows.sort(key=lambda r: (UNITS.index(r['unit']), r['start'] == '', int(r['start'] or '0', 16), r['name']))
     with open(FUNCS, 'w', newline='') as f:
         w = csv.DictWriter(f, ['unit', 'start', 'end', 'name', 'match', 'module'], lineterminator='\n')
@@ -246,6 +374,14 @@ def main():
         for x in sys.argv[2:]:
             print(x, jump_target(int(x, 16) - 0x10000 if int(x, 16) >= 0x8000 else int(x, 16)))
         return
+    if cmd == 'lib':
+        with open(LIB, 'w', newline='') as f:
+            w = csv.writer(f, lineterminator='\n')
+            w.writerow(['start', 'end', 'member'])
+            for a, e, o in find_library():
+                w.writerow(['%05X' % a, '%05X' % e, o])
+        print(len(library()), 'c.lib members in the Amiga code')
+        return
     if cmd == 'map':
         map_functions()
     elif cmd != 'status':
@@ -253,7 +389,7 @@ def main():
     rows = list(load_functions().values())
     c = collections.Counter((r['unit'], r['match']) for r in rows)
     for k in UNITS:
-        print('%-3s ' % k + '  '.join('%s %d' % (s, c[(k, s)]) for s in ('same', 'changed', 'named', 'amiga', 'st_only')))
+        print('%-3s ' % k + '  '.join('%s %d' % (s, c[(k, s)]) for s in ('same', 'changed', 'named', 'amiga', 'lib', 'st_only')))
 
 
 if __name__ == '__main__':

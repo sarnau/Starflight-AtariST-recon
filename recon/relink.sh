@@ -6,6 +6,8 @@
 #                        games/Star Flight - Electronic Arts (USA).stx
 #   relink.sh nowheel    (also `relink.sh usa nowheel`) without the code-wheel question (include/sf.h SF_NO_CODEWHEEL) into
 #                        build_nowheel / build_usa_nowheel: NOT the original program, so the comparison reports O1's changes
+#   relink.sh fixed      (with usa and / or nowheel) the fixes of the original's bugs (include/sf.h SF_FIXES, docs/bugs.md) into
+#                        build[_usa]_fixed[_nowheel]: NOT the original program either
 set -e
 cd "$(dirname "$0")"
 T=tools
@@ -13,7 +15,8 @@ for a in "$@"; do
   case "$a" in
     usa) export RELINK_USA=1 ;;
     nowheel) export RELINK_NOWHEEL=1 ;;
-    *) echo "relink.sh: unknown argument $a (usa, nowheel)"; exit 2 ;;
+    fixed) export RELINK_FIXED=1 ;;
+    *) echo "relink.sh: unknown argument $a (usa, nowheel, fixed)"; exit 2 ;;
   esac
 done
 python3 $T/relink.py build

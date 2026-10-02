@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the rebuilt program files into a copy of the release's disk: a bootable .ST image for an emulator (Hatari, Steem).
 
-  disk_image.py [--usa] [--nowheel] [-o OUT]     default OUT: recon/build[_usa][_nowheel]/out/starflight.st
+  disk_image.py [--usa] [--fixed] [--nowheel] [-o OUT]     default OUT: recon/build[_usa][_fixed][_nowheel]/out/starflight.st
 
 The release's Pasti image (games/Starflight.STX or games/Star Flight - Electronic Arts (USA).stx) is flattened to a plain .ST: the disks
 carry no copy protection (docs/copy-protection.md), so nothing is lost.  Then the files the reconstruction builds replace the
@@ -10,8 +10,8 @@ AUTO/LOADAGO.PRG from loader/build.py, which this script runs.  A rebuilt file m
 is reported as identical to the shipped file or not (after relink.sh and loader/build.py passed, all are).  Run relink.sh
 (`relink.sh usa`) first.
 
---nowheel takes the program files from `relink.sh [usa] nowheel` (build_nowheel, build_usa_nowheel: include/sf.h
-SF_NO_CODEWHEEL, no code-wheel question): not the original program.  A file whose size changed is written when it needs as
+--nowheel and --fixed take the program files from `relink.sh [usa] [fixed] [nowheel]` (include/sf.h SF_NO_CODEWHEEL: no
+code-wheel question; SF_FIXES: the fixes of the original's bugs): not the original program.  A file whose size changed is written when it needs as
 many clusters as the shipped one, and its directory entry gets the new size.
 """
 import argparse, os, struct, subprocess, sys
@@ -132,10 +132,11 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--usa', action='store_true', help='the USA release')
     ap.add_argument('--nowheel', action='store_true', help='the build without the code-wheel question (relink.sh nowheel)')
+    ap.add_argument('--fixed', action='store_true', help='the build with the fixes of the original\'s bugs (relink.sh fixed)')
     ap.add_argument('-o', '--out')
     a = ap.parse_args()
     loader = os.path.join(RECON, 'build_usa' if a.usa else 'build')
-    build = loader + ('_nowheel' if a.nowheel else '')
+    build = loader + ('_fixed' if a.fixed else '') + ('_nowheel' if a.nowheel else '')
     zpath = os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx' if a.usa else 'Starflight.STX')
     out = a.out or os.path.join(build, 'out', 'starflight.st')
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loader', 'build.py'), '--quiet'] + (['--usa'] if a.usa else []),
@@ -151,7 +152,8 @@ def main():
     fs = Fat12(img)
     for path, src in files.items():
         if not os.path.exists(src):
-            raise SystemExit('%s: missing, run relink.sh%s%s first' % (src, ' usa' if a.usa else '', ' nowheel' if a.nowheel else ''))
+            raise SystemExit('%s: missing, run relink.sh%s%s%s first' % (src, ' usa' if a.usa else '', ' fixed' if a.fixed else '',
+                                                                     ' nowheel' if a.nowheel else ''))
         data = open(src, 'rb').read()
         same = fs.read(path) == data
         fs.write(path, data)

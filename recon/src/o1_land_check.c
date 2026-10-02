@@ -68,7 +68,11 @@ WORD type;
 			tw_reset_line_count();
 			tw_printf("Emergency Locator Transmission:\n");
 			tw_printf("Starship ISS %s crashed ", bridge_ship_name());
+#if SF_FIX_CRASH_REPORT
+			tw_printf("on planet %d in system %d %d.\n", gs.planet_orbit, gs.gal_x, gs.gal_y);	/* sf.h */
+#else
 			tw_printf("on planet %d in system %d.\n", gs.planet_orbit, gs.gal_x, gs.gal_y);
+#endif
 			tw_printf("There were no survivors.\n");
 			delay(1000);
 		}

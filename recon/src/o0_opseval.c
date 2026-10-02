@@ -137,7 +137,11 @@ VOID ops_evaluations_report()
 	if (gs.tv_lost) {
 		tw_printf("SUPPLEMENTAL EVALUATION\n");
 		tw_printf("SUBJECT: Loss of Terrain Vehicle\n");
+#if SF_FIX_TYPO
+		tw_printf("Due to your negligence, your ship is no longer equipped with a terrain vehicle.  ");	/* sf.h */
+#else
 		tw_printf("Due to your negligence, you ship is no longer equipped with a terrain vehicle.  ");
+#endif
 		tw_printf("A new one is currently being installed, for which you are being fined 10,000 MU.\n");
 		game_state_set_long(GS_CREDITS, game_state_get_long(GS_CREDITS) - TV_LOST_FINE);
 		gs.tv_lost = 0;

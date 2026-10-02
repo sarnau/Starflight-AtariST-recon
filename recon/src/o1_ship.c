@@ -217,8 +217,13 @@ WORD who;
 	if (health <= 0)
 		tw_printf("is dead, ");
 	tw_printf("has a vitality of %3d, ", health);
+#if SF_FIX_DOCTOR_DURABILITY
+	/* sf.h: the race of the officer at post who */
+	tw_printf("and a durability of %2d\n", crew_race_stat(GSB(POST_CREW(who) + CREW_RACE), RSTAT_DURABILITY));
+#else
 	/* who is a post, but who * CR_SIZE is the record of roster entry who (and post 0 gives race 0): the original's slip */
 	tw_printf("and a durability of %2d\n", crew_race_stat(who * CR_SIZE, RSTAT_DURABILITY));
+#endif
 }
 
 /*
@@ -367,7 +372,11 @@ VOID ship_repair_begin()
 				return;
 			}
 		}
+#if SF_FIX_REPAIR_TIME
+		hours = (COND_FULL - eff) / max(1, ship_engineer_skill() / 25) + 1;	/* sf.h: as the progress step guards it */
+#else
 		hours = (COND_FULL - eff) / (ship_engineer_skill() / 25) + 1;
+#endif
 		tw_printf("Beginning repairs on %s\n", ship_component_name(comp));
 		tw_printf("Estimated Repair Time: %d hours\n", hours);
 	}

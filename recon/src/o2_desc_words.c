@@ -68,6 +68,34 @@ BYTE *w;
 	return 0;
 }
 
+#if SF_FIX_PLURAL_S
+/*
+ * sf.h: the word is shared (a species' part names point into the word tables), so a plural "s" is taken off again when the
+ * word is next used for one: the words made plural are remembered.
+ */
+#define NPLURAL	40
+BYTE *plural_word[NPLURAL];
+WORD nplural = 0;
+
+VOID desc_append_plural_s(w, n)
+BYTE *w;
+UBYTE n;
+{
+	WORD i;
+
+	for (i = 0; i < nplural && plural_word[i] != w; i++)
+		;
+	if (i < nplural) {			/* made plural before: it ends in that "s" */
+		if (n == 1) {
+			w[strlen(w) - 1] = 0;
+			plural_word[i] = plural_word[--nplural];
+		}
+	} else if (!creature_part_needs_no_s(w) && n != 1 && nplural < NPLURAL) {
+		strcat(w, "s");
+		plural_word[nplural++] = w;
+	}
+}
+#else
 VOID desc_append_plural_s(w, n)
 BYTE *w;
 UBYTE n;
@@ -75,6 +103,7 @@ UBYTE n;
 	if (!creature_part_needs_no_s(w) && n != 1)
 		strcat(w, "s");
 }
+#endif
 
 VOID desc_append_separator(buf)
 BYTE *buf;

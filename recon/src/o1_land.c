@@ -846,8 +846,13 @@ WORD y, x;
 		sz = min(sz + dz, 240);
 		if (i > 2) {
 			x += ACRE_W;
+#if SF_FIX_TAKEOFF_WRAP
+			if (x >= SURF_W)		/* sf.h: the longitude wraps */
+				x -= SURF_W;
+#else
 			if (x < 0)
 				x += SURF_W;
+#endif
 			y = CLAMP(y - dy, 0, SURF_H - 1);
 			if (gs.in_nebula)
 				mainview_fill(CLR_LTGREEN);

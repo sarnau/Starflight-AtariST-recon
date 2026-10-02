@@ -99,6 +99,12 @@ BYTE seltarget()
 	return sel;
 }
 
+#if SF_FIX_FIRING_ARC
+#define ARC(h)	(h)			/* sf.h: the combat headings 1..8 */
+#else
+#define ARC(h)	((h) - 1)		/* one below the real headings: the original's slip (bugs.md) */
+#endif
+
 BYTE inarc(slot)
 BYTE slot;
 {
@@ -108,36 +114,36 @@ BYTE slot;
 	dy = aliens[slot].al_y - aliens[0].al_y;
 	if (dx == 0 && dy == 0)
 		return -1;
-	switch (gs.heading) {		/* one below the real headings: the original's slip (bugs.md) */
-	case HEAD_NE - 1:
+	switch (gs.heading) {
+	case ARC(HEAD_NE):
 		if (dx >= 0 && dy <= 0)
 			return -1;
 		break;
-	case HEAD_SE - 1:
+	case ARC(HEAD_SE):
 		if (dx >= 0 && dy >= 0)
 			return -1;
 		break;
-	case HEAD_SW - 1:
+	case ARC(HEAD_SW):
 		if (dx <= 0 && dy >= 0)
 			return -1;
 		break;
-	case HEAD_NW - 1:
+	case ARC(HEAD_NW):
 		if (dx <= 0 && dy <= 0)
 			return -1;
 		break;
-	case HEAD_E - 1:
+	case ARC(HEAD_E):
 		if (dx >= 0 && dx >= abs(dy))
 			return -1;
 		break;
-	case HEAD_W - 1:
+	case ARC(HEAD_W):
 		if (dx <= 0 && -dx >= abs(dy))
 			return -1;
 		break;
-	case HEAD_S - 1:
+	case ARC(HEAD_S):
 		if (dy >= 0 && dy >= abs(dx))
 			return -1;
 		break;
-	case HEAD_N - 1:
+	case ARC(HEAD_N):
 		if (dy <= 0 && -dy >= abs(dx))
 			return -1;
 		break;

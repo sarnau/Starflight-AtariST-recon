@@ -185,7 +185,11 @@ VOID creature_kill_if_hp_zero()
 
 VOID creature_regen_if_alive()
 {
+#if SF_FIX_STUN_RECOVERY
+	if (creature_has_hp() && curobj->ao_stamina < cursp->sp_stamina)	/* sf.h: up to the species' stamina */
+#else
 	if (creature_has_hp() && creature_stamina_depleted())
+#endif
 		creature_stamina_regen();
 }
 

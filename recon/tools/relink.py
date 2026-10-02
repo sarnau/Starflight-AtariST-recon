@@ -9,8 +9,9 @@
 
 The release (include/sf.h SF_USA): the environment RELINK_USA=0/1 if set, else the value include/sf.h defines.  For the USA release
 the C modules are compiled with -DSF_USA=1, the assembly modules get their `SF_USA equ 0` line set to 1, and the default build
-directory is recon/build_usa.  RELINK_NOWHEEL=1 compiles the C modules with -DSF_NO_CODEWHEEL=1 (sf.h: no code-wheel question, not
-the original program) into recon/build_nowheel or recon/build_usa_nowheel.
+directory is recon/build_usa.  RELINK_NOWHEEL=1 compiles the C modules with -DSF_NO_CODEWHEEL=1 (sf.h: no code-wheel question),
+RELINK_FIXED=1 with -DSF_FIXES=1 (sf.h: the fixes of the original's bugs); neither is the original program, and they build into
+recon/build[_usa][_fixed][_nowheel].
 
 Module order = the order in the original: resident modules by address (unit C), then the overlay segments +o1/+o2/+o3 =
 units O0/O1/O2, each by address.  Rows come from the verifier manifest `recon/modules.csv` plus `recon/link_extra.csv`.
@@ -35,8 +36,10 @@ def sf_usa():
 
 USA = sf_usa()
 NOWHEEL = bool(int(os.environ.get('RELINK_NOWHEEL') or 0))          # sf.h SF_NO_CODEWHEEL: not the original program
-BUILD = os.environ.get('RELINK_BUILD') or os.path.join(RECON, ('build_usa' if USA else 'build') +
-                                                       ('_nowheel' if NOWHEEL else ''))   # RELINK_BUILD: a private build directory
+FIXED = bool(int(os.environ.get('RELINK_FIXED') or 0))              # sf.h SF_FIXES: not the original program
+VARIANT = ('_fixed' if FIXED else '') + ('_nowheel' if NOWHEEL else '')
+BUILD = os.environ.get('RELINK_BUILD') or os.path.join(RECON, ('build_usa' if USA else 'build') + VARIANT)
+                                                                     # RELINK_BUILD: a private build directory
 AZ = os.path.join(HERE, 'az')
 UNIT_SEG = {'C': None, 'O0': 1, 'O1': 2, 'O2': 3}
 
@@ -131,6 +134,8 @@ def build_one(row):
                 flags = flags + ['-DSF_USA=1']
             if NOWHEEL:
                 flags = flags + ['-DSF_NO_CODEWHEEL=1']
+            if FIXED:
+                flags = flags + ['-DSF_FIXES=1']
             subprocess.run([AZ, 'cc'] + flags + ['-A', row['src']], env=env, capture_output=True, text=True)
             asmname = base + '.asm'
         asm = open(os.path.join(work, asmname)).read()
@@ -139,7 +144,7 @@ def build_one(row):
         if not os.path.exists(obj):
             return row['module'], 'assembler failed: ' + r.stdout + r.stderr
         n = extent_of_obj(obj)
-        if n > 0:
+        if n > 0 and not FIXED:                # the fixes change texts: odd sizes would put later objects' words on odd addresses
             patch_data_size(obj, n)
         for d in ('obj', 'asm'):
             os.makedirs(os.path.join(BUILD, d), exist_ok=True)

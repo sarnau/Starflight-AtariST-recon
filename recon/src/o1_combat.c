@@ -487,6 +487,20 @@ WORD *pdmg;
 	*pdmg -= dmg;
 }
 
+#if SF_FIX_COMBAT_CREW
+/* sf.h: the crew record rec holds a post (is on board) */
+BYTE combat_crew_on_board(rec)
+WORD rec;
+{
+	WORD p;
+
+	for (p = 0; p < NPOSTS; p++)
+		if (POST_CREW(p) == rec)
+			return -1;
+	return 0;
+}
+#endif
+
 VOID combat_damage_crew(pdmg)
 WORD *pdmg;
 {
@@ -496,9 +510,17 @@ WORD *pdmg;
 	dmg = max(5, dmg);
 	*pdmg -= dmg;
 	for (i = 0; GSB(i * CR_SIZE + CREW_NAME); i++) {
+#if SF_FIX_COMBAT_CREW
+		if (!combat_crew_on_board(i * CR_SIZE))		/* sf.h: only the officers at the posts are on board */
+			continue;
+#endif
 		if (rand(100) < 69) {
 			n = i * CR_SIZE + CREW_VITALITY;
+#if SF_FIX_COMBAT_CREW
+			wound = dmg / max(1, crew_race_stat(GSB(i * CR_SIZE + CREW_RACE), RSTAT_DURABILITY));
+#else
 			wound = dmg / max(1, crew_race_stat(i * CR_SIZE, RSTAT_DURABILITY));
+#endif
 			wound = max(5, wound);
 			if (GSB(n) <= wound) {
 				tw_printf("%s is dead!\n", game_state_ptr(i * CR_SIZE + CREW_NAME));
@@ -783,8 +805,13 @@ VOID enc_alien_flee()
 	WORD sx, sy, ox, oy;
 
 	if (aliens[cur_alien].al_x == aliens[0].al_x && aliens[cur_alien].al_y == aliens[0].al_y) {
+#if SF_FIX_FLEE_STEP
+		sx = rand(3) - 1;		/* sf.h: -1, 0 or 1 */
+		sy = rand(3) - 1;
+#else
 		sx = rand(3);
 		sy = rand(3);
+#endif
 	} else {
 		sx = combat_cmp_sign(aliens[0].al_x, aliens[cur_alien].al_x);
 		sy = combat_cmp_sign(aliens[0].al_y, aliens[cur_alien].al_y);

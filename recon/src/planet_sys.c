@@ -293,9 +293,14 @@ VOID planet_print_gravity()
 			g = g * 10 + GRAV_SOFT;
 		} else
 			g = curplanet->pl_mass;
+#if SF_FIX_GRAVITY_TEXT
+		g = (g + 5) / 10;		/* sf.h: tenths, rounded */
+		tw_printf("%d.%d G\n", g / 10, g % 10);
+#else
 		frac = g % 100;
 		g /= 100;
 		tw_printf("%d.%d G\n", g, frac);
+#endif
 	} else
 		tw_printf("Not Certain\n");
 }

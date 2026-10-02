@@ -2232,3 +2232,21 @@ naming Amiga-only functions "until they are reconstructed", and the Layout lists
 sources and the build directories; RELINK.md and the README mention the Amiga in check.sh and `relink.sh nowheel`;
 games/README no longer calls the Amiga disk "for comparison"; the docs index and architecture.md point to the optional
 build and the Amiga version. Checked: `check.sh` passes.
+
+**Optional fixes for the original's bugs (`SF_FIXES`).** `include/sf.h` has thirteen `SF_FIX_...` switches, all off by
+default and all on with `SF_FIXES 1`, for the bugs of docs/bugs.md a player would call bugs: the repair-time
+divide-by-zero, `inarc`'s firing arcs, the Doctor's durability, `combat_damage_crew` (only the officers at the posts,
+each with their own race), `enc_alien_flee`'s `rand(3) - 1`, `zoomout`'s longitude wrap, a stunned creature's stamina,
+the gravity in tenths, the fuel read-out's red, both coordinates in the crash report, the plural "s" (remembered and
+taken off again for a count of one), the Crystal Cone and "your ship". The artifact price, the growing alien shields and
+the harmless oddities stay as they are. `relink.sh fixed` (with `usa` and `nowheel`), `disk_image.py --fixed`,
+`amiga_link.py --fixed` and `amiga_disk.py --fixed` build them into directories of their own. Compared function by
+function with the original build, only the eleven fixed functions and the new `combat_crew_on_board` change in all three
+builds. The first fixed disk ended at once with an address error. Three texts grow by an odd number of bytes, and with
+the exact odd object sizes (`patch_data_size`) every later object, and its words, started at an odd address. The fixed
+build therefore keeps the assembler's even sizes. The programs grow by up to 324 bytes. The ST files fit into their last
+clusters; the Amiga's `starflt.ago` needs a 641st OFS block, so `amiga_disk.py` can now take free blocks from the
+bitmap: it chains each new block after the file's last one and enters it in the extension block's table. In Hatari the
+fixed EOA disk loads the developer's save. The Doctor shows each officer's own durability (Z6PO 10, Shinoby 8, Marcus 2,
+where the original shows the records numbered by post), and the ship docks at the Starport and asks for the code on
+launch. Checked: `check.sh` passes.

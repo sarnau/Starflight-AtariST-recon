@@ -3,7 +3,7 @@
 The reconstruction in [`recon/src`](../recon/src) compiles back to the shipped program byte for byte, so it keeps every bug of
 the Atari ST release. This page collects the ones found while naming the code. Each was confirmed against the machine code,
 and where possible against the manual, the cluebook, the PC version's data tables and the starflt.com fan site (unofficial:
-its claims are marked).
+its claims are marked). An optional build fixes thirteen of them ([Fixes](#fixes)).
 
 The list is grouped by what a player would notice. Function names are the reconstruction's; the files are in `recon/src/`.
 
@@ -67,6 +67,50 @@ The list is grouped by what a player would notice. Function names are the recons
 | `creature_box_from_xy` ([creature_db.c](../recon/src/creature_db.c)), `creature_ai_tick_neighbourhood` ([o2_creature_ai.c](../recon/src/o2_creature_ai.c)) | Accept box 288 (`> NBOXES`, `<= NBOXES`), one past the last of the 288 object boxes, whose records would end at `box_index[289]`, past the index. Never reached: the callers only pass rows and columns inside the 1152 x 1152 map, so the box is at most 287. |
 | `creature_obj_attacking_b` ([o2_ai_pred.c](../recon/src/o2_ai_pred.c)) | Tests `rand(0) || creature_obj_attacking()`. `rand(0)` returns 0 without touching the seed, so the call does nothing; the function is a copy of the attacking test, as three other predicates there have copies. |
 | `bridge_load_alien_race` ([bridge.c](../recon/src/bridge.c)) | Loads `racetlb[race - 1]` when `race - 1 <= 20`, but the table has only 15 names. The test is loose, not wrong: the race is the low nibble of the encounter type, 1..15 in `ENCNTRS.DAT`, so the index never passes 14. |
+
+## Fixes
+
+`recon/include/sf.h` has an optional fix for thirteen of these bugs, each under a switch of its own. `SF_FIXES 1` turns them
+all on, and a single `SF_FIX_...` can be set to 0 or 1 to override it. All are off by default: a build with a fix is not
+the original program, so it is never byte-identical. The bugs a player could take for a design choice are left as they
+are: the artifact price, the growing alien shields, and the harmless oddities.
+
+| Switch | Fixes | How |
+|---|---|---|
+| `SF_FIX_REPAIR_TIME` | `ship_repair_begin`'s divide-by-zero | `max(1, skill / 25)`, the guard the progress step has |
+| `SF_FIX_FIRING_ARC` | `inarc`'s arcs | the cases test the headings 1..8 |
+| `SF_FIX_DOCTOR_DURABILITY` | the Doctor's examination | the durability of the race of the officer at that post |
+| `SF_FIX_COMBAT_CREW` | `combat_damage_crew` | only the officers at the posts are wounded, each with their own race's durability |
+| `SF_FIX_FLEE_STEP` | `enc_alien_flee` | `rand(3) - 1`: a step of -1, 0 or 1 |
+| `SF_FIX_TAKEOFF_WRAP` | `zoomout`'s longitude | `if (x >= SURF_W) x -= SURF_W` |
+| `SF_FIX_STUN_RECOVERY` | `creature_regen_if_alive` | stamina comes back up to the species' `sp_stamina` |
+| `SF_FIX_GRAVITY_TEXT` | `planet_print_gravity` | tenths, rounded: 1.05 G reads "1.1 G" |
+| `SF_FIX_FUEL_COLOUR` | the fuel read-out's colour | red below `cap * 9`, the "Fuel Supply Critical!" level |
+| `SF_FIX_CRASH_REPORT` | the crash report | "in system %d %d", both coordinates, as the flare and the evaluation print them |
+| `SF_FIX_PLURAL_S` | `desc_append_plural_s` | the words made plural are remembered (at most 40), and a later use for one takes the "s" off again |
+| `SF_FIX_CRYSTAL_TEXT` | `planet_artifact_flash` | "The Crystal Cone is flashing." |
+| `SF_FIX_TYPO` | the terrain-vehicle fine | "your ship" |
+
+The plural fix keeps the original's design, which writes the "s" into the shared word, and undoes it when needed. The
+words are string literals in the resident data, as the list is, so the two cannot get out of step.
+
+To build them:
+
+```
+recon/relink.sh fixed                         # the EOA release into recon/build_fixed (also: usa fixed, fixed nowheel)
+python3 recon/tools/disk_image.py --fixed     # (--usa, --nowheel) a bootable .ST with that build
+python3 recon/tools/amiga_link.py --fixed     # the Amiga's starflt.ago into recon/build_amiga/link_fixed
+python3 recon/tools/amiga_disk.py --fixed     # a bootable .adf with it
+```
+
+Compared function by function with the original build, only the functions named above change; `combat_crew_on_board` is
+new. The rest of the code is the same apart from the moved addresses. The fixed build keeps the assembler's even data
+sizes instead of the original's exact odd ones (recon/RELINK.md, "Data"). Three of the fixed texts are longer by an odd
+number of bytes, so with the exact sizes every later object would start at an odd address, and its words with it. The
+first try did that, and the game ended at once with an address error. The fixed programs grow by up to 324 bytes and fit
+on the disks. On the ST they fit into the files' last clusters. On the Amiga `starflt.ago` needs one more data block,
+which `amiga_disk.py` takes from the disk's free blocks. In Hatari the fixed EOA disk loads the developer's save, the
+Doctor shows each officer's own durability, and the ship docks at the Starport.
 
 ## Data bugs fixed in a later PC version
 

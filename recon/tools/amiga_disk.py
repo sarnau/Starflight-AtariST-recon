@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Write the rebuilt Amiga programs into a copy of the Amiga disk: a bootable .adf for an emulator (WinUAE, FS-UAE, vAmiga).
 
-  amiga_disk.py [--nowheel] [-o OUT]   default OUT: recon/build_amiga/out/starflight[_nowheel].adf
+  amiga_disk.py [--fixed] [--nowheel] [-o OUT]   default OUT: recon/build_amiga/out/starflight[_fixed][_nowheel].adf
 
 The disk is the plain AmigaDOS image in games/starflight_amiga.zip (OFS; no copy protection: docs/amiga-version.md).  The
 files the reconstruction builds replace the shipped ones in their own blocks, so the disk's layout stays as it is:
@@ -10,9 +10,11 @@ file must have the size of the one it replaces; an OFS data block carries a chec
 data.  Each file is reported as identical to the shipped one or not, and the image as a whole against the original
 (after amiga_link.py and loop/build.py passed, all are).  Run tools/amiga_link.py first.
 
---nowheel takes starflt.ago from `amiga_link.py --nowheel` (build_amiga/link_nowheel: include/sf.h SF_NO_CODEWHEEL, no
-code-wheel question): not the original program.  A file whose size changed is written when it needs as many data blocks
-as the shipped one; the blocks' data sizes and the file header's size are set again.
+--nowheel / --fixed take starflt.ago from `amiga_link.py --nowheel / --fixed` (build_amiga/link[_fixed][_nowheel]:
+include/sf.h SF_NO_CODEWHEEL, no code-wheel question; SF_FIXES, the fixes of the original's bugs): not the original
+program.  A file whose size changed gets the blocks' data sizes and the file header's size set again; a file that needs
+more data blocks than the shipped one (amiga_link.py --fixed outgrows starflt.ago's last block) takes free blocks of
+the disk's bitmap, which are chained after its last block and entered in its block table.
 """
 import argparse, os, struct, subprocess, sys, zipfile
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +24,7 @@ sys.path.insert(0, os.path.join(ROOT, 'tools'))
 from adf import Adf, ST_DIR                                           # noqa: E402
 
 BS = 512
+T_DATA, T_LIST, ST_FILE = 8, 16, -3
 
 
 class AdfImage(Adf):
@@ -65,18 +68,65 @@ class AdfImage(Adf):
         s = sum(struct.unpack('>128L', bytes(self.d[o:o + BS]))) & 0xffffffff
         self.d[o + at:o + at + 4] = struct.pack('>L', -s & 0xffffffff)
 
+    def put(self, n, at, v):
+        self.d[n * BS + at:n * BS + at + 4] = struct.pack('>L', v & 0xffffffff)
+
+    def allocate(self, after):
+        """take a free block from the bitmap (the first one after block `after`, else the first one)"""
+        bm = self.U(self.blk(self.root), 316)
+        free = [n for n in range(2, 1760) if self.U(self.blk(bm), 4 + (n - 2) // 32 * 4) >> ((n - 2) % 32) & 1]
+        if not free:
+            raise SystemExit('the disk is full')
+        n = min([f for f in free if f > after] or free)
+        at = 4 + (n - 2) // 32 * 4
+        self.put(bm, at, self.U(self.blk(bm), at) & ~(1 << (n - 2) % 32))
+        self.checksum(bm * BS, 0)
+        self.d[n * BS:(n + 1) * BS] = bytes(BS)
+        return n
+
+    def grow(self, hdr, blocks, n):
+        """give the file n more data blocks: chained after its last one (OFS) and entered in the header's table or an
+        extension block's, a new extension block when the last table is full"""
+        tab = hdr
+        while self.U(self.blk(tab), 504):
+            tab = self.U(self.blk(tab), 504)
+        for _ in range(n):
+            if self.U(self.blk(tab), 8) == 72:
+                ext = self.allocate(blocks[-1])
+                self.put(ext, 0, T_LIST)
+                self.put(ext, 4, ext)
+                self.put(ext, 500, hdr)
+                self.put(ext, 508, ST_FILE)
+                self.put(tab, 504, ext)
+                self.checksum(tab * BS, 20)
+                tab = ext
+            p = self.allocate(blocks[-1])
+            cnt = self.U(self.blk(tab), 8)
+            self.put(tab, 24 + 4 * (71 - cnt), p)
+            self.put(tab, 8, cnt + 1)
+            self.checksum(tab * BS, 20)
+            if not self.ffs:
+                self.put(p, 0, T_DATA)
+                self.put(p, 4, hdr)
+                self.put(p, 8, len(blocks) + 1)
+                self.put(blocks[-1], 16, p)
+                self.checksum(blocks[-1] * BS, 20)
+            blocks.append(p)
+
     def write(self, path, data):
-        """overwrite the file's data blocks with data: of the file's size, or of another size that needs as many blocks
-        (a build that is not the original, sf.h SF_NO_CODEWHEEL): then the blocks' data sizes and the header's file size
-        are set again"""
+        """overwrite the file's data blocks with data: of the file's size, or of another size (a build that is not the
+        original, sf.h SF_NO_CODEWHEEL, SF_FIXES): then the blocks' data sizes and the header's file size are set again,
+        and a file that needs more blocks gets them from the bitmap"""
         hdr = self.find(path)
         size = self.U(self.blk(hdr), 324)
         blocks = self.data_blocks(hdr)
         per = BS if self.ffs else BS - 24
         if len(data) != size:
-            if (len(data) + per - 1) // per != len(blocks):
+            need = (len(data) + per - 1) // per
+            if need < len(blocks):
                 raise SystemExit('%s: rebuilt %d bytes, the disk has %d in %d blocks' % (path, len(data), size, len(blocks)))
-            self.d[hdr * BS + 324:hdr * BS + 328] = struct.pack('>L', len(data))
+            self.grow(hdr, blocks, need - len(blocks))
+            self.put(hdr, 324, len(data))
             self.checksum(hdr * BS, 20)
         for i, p in enumerate(blocks):
             o = p * BS
@@ -98,18 +148,21 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('-o', '--out')
     ap.add_argument('--nowheel', action='store_true', help='starflt.ago without the code-wheel question (amiga_link.py --nowheel)')
+    ap.add_argument('--fixed', action='store_true', help='starflt.ago with the fixes of the original\'s bugs (amiga_link.py --fixed)')
     a = ap.parse_args()
-    out = a.out or os.path.join(RECON, 'build_amiga', 'out', 'starflight_nowheel.adf' if a.nowheel else 'starflight.adf')
+    variant = ('_fixed' if a.fixed else '') + ('_nowheel' if a.nowheel else '')
+    out = a.out or os.path.join(RECON, 'build_amiga', 'out', 'starflight%s.adf' % variant)
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loop', 'build.py')], capture_output=True, text=True)
     if r.returncode:
         raise SystemExit('loop/build.py failed:\n' + r.stdout + r.stderr)
-    files = {'starflt.ago': os.path.join(RECON, 'build_amiga', 'link_nowheel' if a.nowheel else 'link', 'out', 'starflt.ago'),
+    files = {'starflt.ago': os.path.join(RECON, 'build_amiga', 'link' + variant, 'out', 'starflt.ago'),
              'c/loop.ago': os.path.join(RECON, 'build_amiga', 'loop', 'loop.ago')}
     orig = original()
     img = AdfImage(orig)
     for path, src in files.items():
         if not os.path.exists(src):
-            raise SystemExit('%s: missing, run tools/amiga_link.py%s first' % (src, ' --nowheel' if a.nowheel else ''))
+            raise SystemExit('%s: missing, run tools/amiga_link.py%s%s first' % (src, ' --fixed' if a.fixed else '',
+                                                                         ' --nowheel' if a.nowheel else ''))
         data = open(src, 'rb').read()
         same = img.read(path) == data
         img.write(path, data)

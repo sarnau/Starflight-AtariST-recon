@@ -1123,7 +1123,11 @@ WORD y, x;
 	cap = ship_get_fuel_burn();
 	cargo_select(INV_HOLD);
 	fuel = cargo_hold_amount(OBJ_MINERAL, MIN_ENDURIUM);
+#if SF_FIX_FUEL_COLOUR
+	if (fuel < cap * 9)		/* sf.h: below the "Fuel Supply Critical!" level */
+#else
 	if (fuel < cap / 9)
+#endif
 		colour = INK(CLR_RED, CLR_WHITE);
 	else
 		colour = TX_INVERSE;
@@ -1251,7 +1255,11 @@ VOID planet_artifact_flash()
 		coordmap(NEXUS_Y, NEXUS_X, &y, &x);
 		fillrec(y, x, y + 1, x + 1, flash_state ? CLR_RED : CLR_WHITE);
 		if (!flash_shown) {
+#if SF_FIX_CRYSTAL_TEXT
+			tw_printf("The Crystal Cone is flashing.\n");		/* sf.h */
+#else
 			tw_printf("The Crystal Orb is flashing.\n");
+#endif
 			flash_shown = -1;
 		}
 	}

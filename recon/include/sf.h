@@ -38,6 +38,54 @@ typedef unsigned long ULONG;
 #endif
 
 /*
+ * SF_FIXES 1: fixes for bugs of the original game (docs/bugs.md, "Fixes"), each also switchable on its own.  Like
+ * SF_NO_CODEWHEEL this is not the original program: never the default.  `relink.sh fixed` (`usa fixed`, `fixed nowheel`;
+ * amiga_link.py --fixed) builds it into a directory of its own.
+ */
+#ifndef SF_FIXES
+#define SF_FIXES 0
+#endif
+#ifndef SF_FIX_REPAIR_TIME		/* o1_ship.c ship_repair_begin: an engineer below skill 25 divided by 0 */
+#define SF_FIX_REPAIR_TIME SF_FIXES
+#endif
+#ifndef SF_FIX_FIRING_ARC		/* o1_enc_target.c inarc: the arcs one heading off, none for north */
+#define SF_FIX_FIRING_ARC SF_FIXES
+#endif
+#ifndef SF_FIX_DOCTOR_DURABILITY	/* o1_ship.c ship_print_crew_status: another crew member's durability */
+#define SF_FIX_DOCTOR_DURABILITY SF_FIXES
+#endif
+#ifndef SF_FIX_COMBAT_CREW		/* o1_combat.c combat_damage_crew: the whole roster hit, record 0 as a Human */
+#define SF_FIX_COMBAT_CREW SF_FIXES
+#endif
+#ifndef SF_FIX_FLEE_STEP		/* o1_combat.c enc_alien_flee: rand(3) for rand(3) - 1 */
+#define SF_FIX_FLEE_STEP SF_FIXES
+#endif
+#ifndef SF_FIX_TAKEOFF_WRAP		/* o1_land.c zoomout: the longitude never wraps */
+#define SF_FIX_TAKEOFF_WRAP SF_FIXES
+#endif
+#ifndef SF_FIX_STUN_RECOVERY		/* o2_ai_act.c creature_regen_if_alive: a stunned creature recovers to 1 stamina */
+#define SF_FIX_STUN_RECOVERY SF_FIXES
+#endif
+#ifndef SF_FIX_GRAVITY_TEXT		/* planet_sys.c planet_print_gravity: hundredths printed as tenths */
+#define SF_FIX_GRAVITY_TEXT SF_FIXES
+#endif
+#ifndef SF_FIX_FUEL_COLOUR		/* bridge.c bridge_draw_energy_line: the red low-fuel read-out never shows */
+#define SF_FIX_FUEL_COLOUR SF_FIXES
+#endif
+#ifndef SF_FIX_CRASH_REPORT		/* o1_land_check.c land_crash_message: one coordinate of two */
+#define SF_FIX_CRASH_REPORT SF_FIXES
+#endif
+#ifndef SF_FIX_PLURAL_S		/* o2_desc_words.c desc_append_plural_s: "a pseudopods" */
+#define SF_FIX_PLURAL_S SF_FIXES
+#endif
+#ifndef SF_FIX_CRYSTAL_TEXT		/* bridge.c planet_artifact_flash: "Crystal Orb" for the Cone */
+#define SF_FIX_CRYSTAL_TEXT SF_FIXES
+#endif
+#ifndef SF_FIX_TYPO			/* o0_opseval.c: "you ship" */
+#define SF_FIX_TYPO SF_FIXES
+#endif
+
+/*
  * The machine (docs/amiga-version.md): ATARI, the default, or AMIGA (`cc -DAMIGA`; relink.sh amiga, verify.py --amiga): the
  * Amiga version of 1989-10-31, an older build of the same source by the same compiler.  The Aztec compiler predefines
  * MCH_AMIGA for both, so it cannot tell them apart.  The Amiga build loads its overlays as the USA release does (inline in

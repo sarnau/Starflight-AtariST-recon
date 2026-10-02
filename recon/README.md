@@ -19,6 +19,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | **Both releases** | the same source also builds the earlier **USA release** (`games/Star Flight - Electronic Arts (USA).stx`: `STARFLT.AGO` with the overlays inline, `LOADAGO.PRG`) byte for byte, switched by `SF_USA` in `include/sf.h`: [Two releases](#two-releases) |
 | **The Amiga version** | the same source with `-DAMIGA` and the Amiga's own hardware files (`src/am_*`) builds the Amiga's `starflt.ago` byte for byte; its `c/loop.ago` comes from `loop/` with Lattice C 3.03, and the rebuilt disk image is the original ADF: [The Amiga version](#the-amiga-version) |
 | Without the code wheel | an optional build, `SF_NO_CODEWHEEL` in `include/sf.h` (`relink.sh nowheel`, `amiga_link.py --nowheel`): not the original program, so never the default ([docs/copy-protection.md](../docs/copy-protection.md)) |
+| With the original's bugs fixed | an optional build, `SF_FIXES` in `include/sf.h` with a switch per fix (`relink.sh fixed`, `amiga_link.py --fixed`): thirteen bugs, not the original program either ([docs/bugs.md](../docs/bugs.md), "Fixes") |
 
 ## Setup
 
@@ -75,6 +76,11 @@ size changed goes into the clusters it had, its directory entry gets the new siz
 freed. `amiga_link.py --nowheel` and `amiga_disk.py --nowheel` do the same for the Amiga (`build_amiga/link_nowheel`,
 `build_amiga/out/starflight_nowheel.adf`; its `starflt.ago` keeps its 640 data blocks).
 
+`relink.sh fixed` builds the program with the fixes of the original's bugs (`include/sf.h` `SF_FIXES` and its `SF_FIX_...`
+switches, docs/bugs.md "Fixes") into `build_fixed`; it combines with `usa` and `nowheel` (`build_usa_fixed_nowheel`).
+`disk_image.py --fixed`, `amiga_link.py --fixed` and `amiga_disk.py --fixed` follow it. The fixed Amiga `starflt.ago`
+needs a 641st data block, which `amiga_disk.py` takes from the disk's bitmap and chains after the file's last one.
+
 `relink.sh usa` sets `RELINK_USA=1`; without it the tools follow the value `include/sf.h` defines, so setting the `#define` to
 1 builds the USA release with the plain commands too. The assembly modules carry an `SF_USA equ 0` line that the tools set to 1.
 Both releases build the same way: compile every module, link, compare. `tools/ghidra_sync.py` reads the sources as the EOA build compiles them, since Ghidra holds
@@ -118,7 +124,8 @@ python3 recon/loop/build.py                      # the same for c/loop.ago (Latt
 python3 recon/tools/amiga.py bss                 # src/am_globals.c against the original's A4 references (--write: regenerate)
 python3 recon/tools/amiga.py sync                # amiga_functions.csv's module column from the build (--check: compare)
 python3 recon/tools/amiga_disk.py                # a bootable .adf: the Amiga disk with both rebuilt programs
-                                                 # (amiga_link.py / amiga_disk.py --nowheel: without the code-wheel question)
+                                                 # (amiga_link.py / amiga_disk.py --nowheel: without the code-wheel question;
+                                                 #  --fixed: with the original's bugs fixed)
 ```
 
 The Amiga link puts some source files elsewhere (the Bridge and the conversations at the end of the resident code), so the
@@ -290,7 +297,8 @@ recon/README.md          this file
 recon/RELINK.md          the relink: its steps, what it revealed about the original build, the original's bugs, the tools
 recon/HISTORY.md         the log of the reconstruction, one paragraph per batch
 recon/setup.sh           one-time toolchain setup
-recon/relink.sh          the full relink (`relink.sh usa`: the USA release; `nowheel`: without the code-wheel question)
+recon/relink.sh          the full relink (`relink.sh usa`: the USA release; `nowheel`: without the code-wheel question;
+                         `fixed`: with the original's bugs fixed)
 recon/check.sh           every check, both releases and the Amiga
 recon/modules.csv        manifest of the modules (verify.py); link_extra.csv: the assembly modules and globals.c
 recon/amiga_*.csv        the Amiga build: amiga_modules.csv (its modules and parts), amiga_functions.csv (every Amiga

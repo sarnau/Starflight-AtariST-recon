@@ -113,17 +113,27 @@ def usa_functions():
 OBD_REC = re.compile(r'^(Code|Data) \(\w+\) \(([0-9a-f]+)\): (.*)$')
 
 
+def obd_linked(text):
+    """the byte offsets of an Aztec object's code that the linker fills in (relocations and link-time expressions)"""
+    p = obd_pattern(text)
+    if not p:
+        return set()
+    seq = re.findall(rb'\\.|.', p[0], re.S)          # the regex: an escaped byte or the wildcard '.'
+    return {i for i, t in enumerate(seq) if t == b'.'}
+
+
 def obd_pattern(text):
     """the code of an Aztec object (obd's dump) as a regex, its relocated operands as wildcards: a SEGREL and the symbol
     after it are one 2-byte displacement, and ln sets the base register (a4) in the byte before it"""
     seq, prev, bases = [], None, []
+    recs = []
     for line in text.splitlines():
         m = OBD_REC.match(line)
-        if not m:
-            continue
-        if m.group(1) != 'Code':
+        if m:
+            recs.append((m.group(1), int(m.group(2), 16), m.group(3)))
+    for i, (kind, off, head) in enumerate(recs):
+        if kind != 'Code':
             break
-        head = m.group(3)
         if head.startswith('Data'):
             seq += list(bytes(int(x, 16) for x in head.split(')', 1)[1].split()))
         elif head.startswith('SEGREL'):
@@ -134,6 +144,11 @@ def obd_pattern(text):
             seq += [None, None]
         elif head.startswith('Long'):
             seq += [None] * 4
+        elif head.startswith('Start'):
+            pass                                        # the entry point: no bytes
+        elif head.startswith('Expr') and not (prev and prev.startswith(('WREL', 'Long'))):
+            nxt = recs[i + 1][1] if i + 1 < len(recs) else off
+            seq += [None] * (nxt - off)                 # a link-time expression filling the bytes up to the next record
         elif head.startswith(('Expr', 'GBLSYM', 'LCLSYM')):
             if prev and prev.startswith('SEGREL') and head.startswith('GBLSYM'):
                 bases.append((len(seq) - 2, head.split(',')[-1].strip()))     # a library base, e.g. _SysBase
@@ -177,7 +192,7 @@ def find_library():
         shutil.rmtree(work, ignore_errors=True)
     import struct
     c = original('C')
-    found, jmps, base_of = [], {}, {}
+    found, jmps, base_of, multi = [], {}, {}, {}
     for o, t in sorted(dumps.items()):
         p = obd_pattern(t)
         if not p or p[1] < 4:
@@ -187,6 +202,8 @@ def find_library():
             found.append((hits[0], hits[0] + p[1], o, p[2]))
         elif hits and p[1] == 4 and c[hits[0]:hits[0] + 2] == b'\x4e\xfa':
             jmps[o] = hits
+        elif hits and p[2]:
+            multi[o] = (hits, p[1], p[2])                  # glue whose bytes recur: placed below by its library base
     # glue that differs only in its library base (AvailMem and IsInteractive: the same offset in exec and dos) is told
     # apart by the base's a4 displacement: each base gets the displacement most of its glue agrees on (one to one)
     votes = collections.Counter((sym, c[s + off:s + off + 2]) for s, e, o, b in found for off, sym in b)
@@ -196,6 +213,11 @@ def find_library():
             base_of[sym] = disp
             taken.add(disp)
     found = [(s, e, o) for s, e, o, b in found if all(base_of.get(sym) == c[s + off:s + off + 2] for off, sym in b)]
+    for o, (hits, n, b) in multi.items():
+        for h in hits:
+            if all(base_of.get(sym) == c[h + off:h + off + 2] for off, sym in b) and \
+                    not any(s < h + n and h < e for s, e, x in found):
+                found.append((h, h + n, o))
     at = {s: o for s, e, o in found}
     for o, hits in jmps.items():
         for h in hits:
@@ -311,6 +333,14 @@ def map_functions():
             inner = [a for a in cuts if s < a < e]
             for a, b in zip([s] + inner, inner + [e]):
                 spans.append((a, b))
+        # a name where no span is (assembly between library code and the next `link a5`) opens one up to the next start
+        starts = sorted([s for s, e in spans] + [a for a, e, kind in res[k].values()] +
+                        ([ls for ls, le, o in library()] if k == 'C' else []) + cuts + [len(original(k))])
+        covered = lambda a: any(s <= a < e for s, e in spans) or any(s <= a < e for s, e, kind in res[k].values()) or \
+            (k == 'C' and any(ls <= a < le for ls, le, o in library()))
+        for a in cuts:
+            if not covered(a):
+                spans.append((a, min(x for x in starts if x > a)))
         left[k] = spans
         ends = {a: e for a, e in left[k]}
         ends.update({a: e for a, e, kind in res[k].values()})

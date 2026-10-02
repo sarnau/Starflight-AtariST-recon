@@ -8,7 +8,8 @@ The four ADFs of "Aztec C v3.6a (1987)" are unpacked (tools/adf.py) and merged t
   disk 2: library *sources* as Aztec .arc archives          -> srcarc/
   disk 3: bin (utilities, db), lib (large-model libs)
   disk 4: lib (32-bit-int libs, crt0.o, segload.o ...), crt_src (startup + C runtime sources), bin/lb
-The result is not committed (it is regenerated in seconds).
+The library sources are also unpacked, with Manx's own arcv, into src/<archive>/ (the Amiga build compiles some of them:
+recon/amiga_modules.csv).  The result is not committed (it is regenerated in seconds).
 """
 import glob, os, shutil, sys, zipfile, tempfile
 
@@ -46,7 +47,16 @@ def main():
                     continue
                 os.makedirs(os.path.dirname(dest), exist_ok=True)
                 open(dest, 'wb').write(data)
-    for sub in ('bin', 'lib', 'include', 'crt_src', 'srcarc'):
+    import subprocess
+    for arc in sorted(os.listdir(os.path.join(OUT, 'srcarc'))):
+        if arc.endswith('.arc'):
+            d = os.path.join(OUT, 'src', arc[:-4])
+            os.makedirs(d, exist_ok=True)
+            shutil.copy(os.path.join(OUT, 'srcarc', arc), d)
+            subprocess.run([os.path.join(HERE, 'az'), 'arcv', arc], env=dict(os.environ, AZ_WORK=d), capture_output=True)
+            os.remove(os.path.join(d, arc))
+            shutil.rmtree(os.path.join(d, '.vamos'), ignore_errors=True)
+    for sub in ('bin', 'lib', 'include', 'crt_src', 'srcarc', 'src'):
         n = sum(len(f) for _, _, f in os.walk(os.path.join(OUT, sub)))
         print('%-8s %3d files' % (sub, n))
 

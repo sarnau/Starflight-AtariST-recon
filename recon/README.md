@@ -112,8 +112,11 @@ the Amiga function its jump-table slot or pc-relative target reaches ("the Amiga
 code (C:17488..1815E: string routines, lmul / ldiv, the segment loader and the glue of the exec, DOS, graphics, Intuition
 and icon calls) is Aztec 3.6a's own `c.lib`, linked rather than reconstructed (`amiga_lib.csv`). The Amiga's hardware layer
 gets files of its own, `src/am_*.c` (rows of `amiga_modules.csv`, compiled with `-Iaz:include` for the Amiga's headers;
-`src/amiga.h` declares the system calls and the variables they share). Done: the game code, the overlays, the portable
-toolkit, the input (`am_input.c`); left: the rest of the hardware layer, its data segment and the link.
+`src/amiga.h` declares the system calls and the variables they share). Manx's runtime (`crt0`, `_main`, `exit`,
+CreatePort, ...) compiles from Aztec's own sources, which `setup_aztec.py` unpacks into `recon/aztec36/src` (rows of
+`amiga_modules.csv` with a path under recon/). Done: every function of the Amiga program is reconstructed or placed (the
+game code, the overlays, the toolkit, the hardware layer in `src/am_*`, Manx's runtime, `c.lib`); left: the data segment
+and the link.
 The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon/build_amiga/orig`).
 
 ## Compiler options that reproduce Starflight

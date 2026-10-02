@@ -16,6 +16,7 @@ start,end,member
 17C7A,17C7E,examine
 17C7E,17C8C,_examine
 17C8C,17C9A,exnext
+17C9A,17CA2,_input
 17CA2,17CA6,lock
 17CA6,17CB4,_lock
 17CB4,17CB8,open
@@ -64,6 +65,7 @@ start,end,member
 18002,18012,settaskp
 18012,1801E,wait
 1801E,1802A,_waitpor
+1802A,18032,disownbl
 18032,18044,initbitm
 18044,18056,loadrgb4
 18056,1805E,ownblitt
@@ -81,6 +83,7 @@ start,end,member
 18102,1810E,closewin
 1810E,1811A,openscre
 1811A,18126,openwind
+18126,1812E,rethinkd
 1812E,1813A,screen2f
 1813A,1814E,setpoint
 1814E,1815E,showtitl

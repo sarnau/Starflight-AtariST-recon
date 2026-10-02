@@ -2075,3 +2075,18 @@ Amiga's (190), the ST's alone are empty there (28), and only Manx's `_cli_parse`
 Amiga's code: the overlay manager's assembly (Manx's segment loader with the program file's handle), the start-up and a
 few routines of Manx's older library (`crt0`, `exit`, `close`, CreatePort / DeletePort and their neighbours); then the
 data segment and the link. Checked: `check.sh` passes (769 typed globals).
+
+**The Amiga: the overlay manager and Manx's runtime; every function placed.** `am_ovlmgr.a68` (6, identical) is the
+Amiga's overlay manager: Manx's `segload` (3.6a's `segload.o`) with its loader replaced, like the ST's `ovlmgr.a68`; the
+program file stays open in the code header's slot (`ovfopen` / `ovfclose`), the loader seeks to the overlay's hunk,
+calls `ovl_load` and, on an error, shows IoErr as an Alert and reopens the file. Manx's start-up `crt0.a68` and the
+library routines the Amiga links (`exit`, `close`, CreatePort / DeletePort, CreateExtIO / DeleteExtIO, besides `_main`,
+`_wb_parse`, `_exit`) compile from Aztec's own sources to the Amiga's bytes; `setup_aztec.py` now unpacks the library
+source archives with Manx's `arcv` into `recon/aztec36/src` (not committed). `_cli_parse` alone differs: the Amiga's
+has `strcpy` / `strlen` inlined, which 3.6a does not do, so it comes from a later Manx compiler. `amiga.py lib` places
+glue whose bytes recur by its library base too (88 members now: `Input`, `DisownBlitter`, `RethinkDisplay`), which
+showed that `screxit` ends with RethinkDisplay, not WBenchToFront; a name may open a span where no function was (crt0's
+`.begin`, `_geta4`). `verify.py --amiga` masks, in assembly, the longwords the original relocates and the bytes the
+object leaves to the linker (crt0's BSS size). Now every byte of the Amiga's code hunk is a function of the source, of
+Manx's runtime or of `c.lib`, except the linker's header; 196 modules identical, the 28 ST-only files empty there.
+Checked: `check.sh` passes (769 typed globals).

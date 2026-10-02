@@ -16,3 +16,9 @@ am_rt_main,aztec36/crt_src/_main.c,C,0,0,+x3 -Iaz:include
 am_rt_cli,aztec36/crt_src/cliparse.c,C,0,0,+x3 -Iaz:include
 am_rt_wb,aztec36/crt_src/wbparse.c,C,0,0,+x3 -Iaz:include
 am_rt_exit,aztec36/crt_src/_exit.c,C,0,0,+x3 -Iaz:include
+am_ovlmgr,am_ovlmgr.a68,C,0,0,
+am_rt_crt0,aztec36/crt_src/crt0.a68,C,0,0,
+am_rt_exit2,aztec36/src/sysio/exit.c,C,0,0,+x3 -Iaz:include
+am_rt_close,aztec36/src/sysio/close.c,C,0,0,+x3 -Iaz:include
+am_rt_port,aztec36/src/exec/createpo.c,C,0,0,+x3 -Iaz:include
+am_rt_extio,aztec36/src/exec/createex.c,C,0,0,+x3 -Iaz:include

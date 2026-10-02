@@ -175,3 +175,8 @@ C,17960,_wb_parse
 O1,07074,testcomm
 C,153F0,stub1
 C,153F8,stub2
+C,17576,begin
+C,175E8,geta4
+C,17BF6,close
+C,17E8E,CreateExtIO
+C,17ED2,DeleteExtIO

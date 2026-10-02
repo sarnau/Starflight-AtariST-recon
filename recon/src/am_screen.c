@@ -12,7 +12,7 @@
  *   C:11830  scrinit   open graphics and intuition, the backdrop window, both screens and their windows, the palette,
  *                      no system requesters (pr_WindowPtr -1)
  *   C:11A5C  vidinit   scrinit unless the screen is open, then the whole screen as the clip window
- *   C:11A72  screxit   close it all, Workbench to the front
+ *   C:11A72  screxit   close it all, Workbench to the front, the display rebuilt
  *   C:11AC8  scrquit   screxit unless scrgem says it ran
  *   C:11AD8  scrswap   scrflip (the ST's)
  *   C:11AE2  scrflip   swap the pages: the other screen to the front, then wait for the next timer tick
@@ -160,7 +160,7 @@ VOID screxit()
 	CloseWindow(wbwin);
 	CloseLibrary(GfxBase);
 	CloseLibrary(IntuitionBase);
-	WBenchToFront();
+	RethinkDisplay();
 	scrgem = (BYTE) -1;
 }
 

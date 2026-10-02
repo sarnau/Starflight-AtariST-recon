@@ -38,7 +38,7 @@ extern VOID InitBitMap(), LoadRGB4(), SetAPen(), SetBPen(), SetDrMd(), RectFill(
 extern VOID SetPointer();
 extern struct Window *OpenWindow();
 extern struct Screen *OpenScreen();
-extern VOID CloseWindow(), CloseScreen(), ShowTitle(), ClearMenuStrip(), ScreenToFront(), WBenchToFront();
+extern VOID CloseWindow(), CloseScreen(), ShowTitle(), ClearMenuStrip(), ScreenToFront(), RethinkDisplay();
 
 /* am_input.c: the input handler (on input.device), the pointer sprite, the console's keys */
 extern struct IOStdReq *inreq;		/* input.device: the handler's request */

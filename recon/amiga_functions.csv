@@ -660,6 +660,8 @@ C,17488,17498,lib:strcpy@17488,lib,c.lib
 C,17498,174AA,lib:strlen@17498,lib,c.lib
 C,174AA,17560,lib:freeseg@174AA,lib,c.lib
 C,17560,17576,lib:intman@17560,lib,c.lib
+C,17576,175E8,begin,named,
+C,175E8,175F0,geta4,named,crt0
 C,175F0,17728,_main,named,startup
 C,17728,178F0,_cli_parse,named,
 C,178F0,1791A,lib:strcat@178F0,lib,c.lib
@@ -669,7 +671,7 @@ C,17960,17A14,_wb_parse,named,
 C,17A14,17ABC,lib:ldiv@17A14,lib,c.lib
 C,17ABC,17ADA,exit,named,
 C,17ADA,17BF6,_exit,named,
-C,17BF6,17C42,amiga_C_17BF6,amiga,
+C,17BF6,17C42,close,named,
 C,17C42,17C46,lib:close@17C42,lib,c.lib
 C,17C46,17C52,lib:_close@17C46,lib,c.lib
 C,17C52,17C5E,lib:createdi@17C52,lib,c.lib
@@ -679,6 +681,7 @@ C,17C6E,17C7A,lib:_deletef@17C6E,lib,c.lib
 C,17C7A,17C7E,lib:examine@17C7A,lib,c.lib
 C,17C7E,17C8C,lib:_examine@17C7E,lib,c.lib
 C,17C8C,17C9A,lib:exnext@17C8C,lib,c.lib
+C,17C9A,17CA2,lib:_input@17C9A,lib,c.lib
 C,17CA2,17CA6,lib:lock@17CA2,lib,c.lib
 C,17CA6,17CB4,lib:_lock@17CA6,lib,c.lib
 C,17CB4,17CB8,lib:open@17CB4,lib,c.lib
@@ -706,8 +709,8 @@ C,17E08,17E4E,DeletePort,named,
 C,17E4E,17E5A,lib:addport@17E4E,lib,c.lib
 C,17E5A,17E66,lib:allocsig@17E5A,lib,c.lib
 C,17E66,17E8E,lib:createst@17E66,lib,c.lib
-C,17E8E,17ED2,amiga_C_17E8E,amiga,
-C,17ED2,17F0E,amiga_C_17ED2,amiga,
+C,17E8E,17ED2,CreateExtIO,named,
+C,17ED2,17F0E,DeleteExtIO,named,
 C,17F0E,17F12,lib:allocmem@17F0E,lib,c.lib
 C,17F12,17F20,lib:_allocme@17F12,lib,c.lib
 C,17F20,17F38,lib:addtask@17F20,lib,c.lib
@@ -731,6 +734,7 @@ C,17FF6,18002,lib:sendio@17FF6,lib,c.lib
 C,18002,18012,lib:settaskp@18002,lib,c.lib
 C,18012,1801E,lib:wait@18012,lib,c.lib
 C,1801E,1802A,lib:_waitpor@1801E,lib,c.lib
+C,1802A,18032,lib:disownbl@1802A,lib,c.lib
 C,18032,18044,lib:initbitm@18032,lib,c.lib
 C,18044,18056,lib:loadrgb4@18044,lib,c.lib
 C,18056,1805E,lib:ownblitt@18056,lib,c.lib
@@ -748,6 +752,7 @@ C,180F6,18102,lib:closescr@180F6,lib,c.lib
 C,18102,1810E,lib:closewin@18102,lib,c.lib
 C,1810E,1811A,lib:openscre@1810E,lib,c.lib
 C,1811A,18126,lib:openwind@1811A,lib,c.lib
+C,18126,1812E,lib:rethinkd@18126,lib,c.lib
 C,1812E,1813A,lib:screen2f@1812E,lib,c.lib
 C,1813A,1814E,lib:setpoint@1813A,lib,c.lib
 C,1814E,1815E,lib:showtitl@1814E,lib,c.lib
@@ -945,7 +950,6 @@ C,,,fs_set_path,st_only,fsdrive
 C,,,gemdos,st_only,syscall
 C,,,get_BSS_top,st_only,gemdos
 C,,,get_nflops,st_only,drvavail
-C,,,geta4,st_only,crt0
 C,,,glb_load,st_only,glbres
 C,,,glb_locate,st_only,glbres
 C,,,glb_read_cb,st_only,glbres

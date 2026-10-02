@@ -98,6 +98,8 @@ def symbols_from_asm(asm):
         m = re.match(r'^(_{0,2}[A-Za-z][A-Za-z0-9_.]*):?', line)
         if m and (line.rstrip().endswith(':') or re.match(r'^[A-Za-z_][A-Za-z0-9_.]*\s*(:|$)', line)):
             defined.add(m.group(1))
+        if AMIGA and re.match(r'^\.begin\s*:?\s*$', line):        # Manx's crt0: the program's entry (the Amiga build)
+            defined.add('.begin')
         m = re.match(r'^\s*(jsr|bsr)\s+(_[A-Za-z0-9_]+)', line)
         if m:
             called.add(m.group(2))
@@ -195,7 +197,7 @@ def module_span(work, base, defined):
         if m and in_code:
             sym.append((int(m.group(1), 16), m.group(2)))
     sym.sort()
-    mine = [(a, n) for a, n in sym if n in defined and n.startswith('_')]
+    mine = [(a, n) for a, n in sym if n in defined and (n.startswith('_') or (AMIGA and n == '.begin'))]   # crt0's entry
     first = min(a for a, _ in mine)
     last = max(a for a, _ in mine)
     nxt = min([a for a, n in sym if a > last and n not in defined] or [len(code)])
@@ -377,6 +379,11 @@ def verify_amiga(row, verbose=True):
             print('%-14s %-8s empty under AMIGA (not in the Amiga build)' % (row['module'], row['src']))
         return 'EMPTY'
     calls = {} if is_asm else asm_calls(os.path.join(work, base + '.asm'))
+    linked = set()
+    if is_asm:                                                  # the object's own link-time operands (e.g. crt0's BSS size)
+        r2 = subprocess.run([os.path.join(HERE, 'az'), 'obd', base + '.o'], env=dict(os.environ, AZ_WORK=work),
+                            capture_output=True, text=True)
+        linked = amiga.obd_linked(r2.stdout)
     shutil.rmtree(work, ignore_errors=True)
     order = sorted((o, n[1:]) for n, o in funcs.items())
     good, bad, st_only, unknown = [], [], [], []
@@ -392,10 +399,23 @@ def verify_amiga(row, verbose=True):
             continue
         a0, a1 = int(r['start'], 16), int(r['end'], 16)
         orig = amiga.original(r['unit'])[a0:a1]
-        v, det = compare(orig, mine[o:e], a0, is_asm)
+        part = mine[o:e]
+        if is_asm:
+            # assembly addresses data and code absolutely: a longword the original relocates is the linker's (zeroed on
+            # both sides; the instructions around it still have to agree)
+            orig, part = bytearray(orig), bytearray(part)
+            for x in amiga.segments()[r['unit']][1]:
+                if a0 <= x < a1:
+                    orig[x - a0:x - a0 + 4] = b'\0\0\0\0'
+                    part[x - a0:x - a0 + 4] = b'\0\0\0\0'
+            for x in linked:
+                if o <= x < e and x - o < len(orig):
+                    orig[x - o] = part[x - o] = 0
+            orig, part = bytes(orig), bytes(part)
+        v, det = compare(orig, part, a0, is_asm)
         if v == 'MISMATCH' and len(orig) == e - o + 2 and orig[-2:] == b'\0\0':
             # a zero word after the last function of an Amiga file: the alignment between two objects of the Amiga link
-            v, det = compare(orig[:-2], mine[o:e], a0, is_asm)
+            v, det = compare(orig[:-2], part, a0, is_asm)
         (bad if v == 'MISMATCH' else good).append((n, v, det, r['unit'], a0, a1))
         if v != 'MISMATCH':
             # the comparison masks call operands: check that each call reaches the function of that name in the Amiga map

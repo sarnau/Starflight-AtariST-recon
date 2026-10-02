@@ -2250,3 +2250,23 @@ bitmap: it chains each new block after the file's last one and enters it in the 
 fixed EOA disk loads the developer's save. The Doctor shows each officer's own durability (Z6PO 10, Shinoby 8, Marcus 2,
 where the original shows the records numbered by post), and the ship docks at the Starport and asks for the code on
 launch. Checked: `check.sh` passes.
+
+**Mono (`SF_MONO`).** The original does not run on the monochrome monitor. The toolkit's mono paths come from Omega and
+are written for one-plane tiles, and Starflight's are all 16-colour ones. So `include/sf.h`'s `SF_MONO 1` does not
+repair those paths but goes around them. In high resolution `scrinit` tells the toolkit it has a colour screen (`ismono`
+0, four planes), and the game draws in low resolution into two pages in memory, below a copy of the shown page that lies
+under the screen; `vidinit` moves the stack 64 KB further down. `scrflip` only chooses the page shown, `setpal` hands
+the palette to the converter, and `screxit` leaves TOS's screen and palette alone. The mouse's VBL handler calls
+`monoupd`. It converts the cursor's area and the next 16 rows of the shown page, skipping each group of 16 pixels that
+the copy still holds, and turns every other one into 32 x 2 pixels of the 640 x 400 screen, each colour a 2 x 2 pattern
+of its brightness (0 to 4 white pixels). The group converter is assembly in scrinit.c: the four plane bytes of 8 pixels
+through a 256-entry table give the colours as nibbles, and each pair of pixels through a second table gives its screen
+bits of both rows. `relink.sh mono` (with `usa`, `fixed` and `nowheel`) and `disk_image.py --mono` build it. The program
+grows by 1,308 bytes, so `disk_image.py` can now chain free FAT clusters onto a file that outgrows its own:
+`STARFLT.AGO` takes 2 more on the EOA disk and 1 on the USA disk. As with the fixes, the mono build keeps the
+assembler's even data sizes. In Hatari (TOS 1.04, 1 MB, the monochrome monitor) the EOA disk shows the intro, the title,
+the Interstel warning and the Load Game screen. It loads the developer's save, shows the Bridge and the Doctor, flies
+into Arth's orbit, docks and asks for the code on launch. The USA disk reaches the Load Game screen. On a colour monitor
+the mono build is the colour game. Two screenshots are in docs/images (mono-title.png, mono-bridge.png), and
+docs/toolkit.md §4.1 describes the build. The original's first wrong write in mono stays an open point. Checked:
+`check.sh` passes.

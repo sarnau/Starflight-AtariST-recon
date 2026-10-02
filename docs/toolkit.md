@@ -304,7 +304,7 @@ are read the same way, `O00.OVL` from disk A and `O01.OVL` and `O02.OVL` from di
 | Mode | Size | `numplan()` | A cell (§4.3) | Notes |
 |---|---|---|---|---|
 | low | 320 × 200, 16 colours | 4 | 4 px | the mode the game is made for |
-| high (mono) | 640 × 400 | 1 | 8 px | Every drawing routine has a mono path (inherited from Omega), but the game code never tests the resolution, and every tile library is a 16-colour one. **Starflight does not run in mono** (below). |
+| high (mono) | 640 × 400 | 1 | 8 px | Every drawing routine has a mono path (inherited from Omega), but the game code never tests the resolution, and every tile library is a 16-colour one. **Starflight does not run in mono** (below); the optional `SF_MONO` build does. |
 | medium | 640 × 200 | 2 | — | Switched to low at start; the 2-plane paths in `numplan`, `drwmove` and `drwchar` are unreachable. |
 
 `screxit` wipes both pages, swaps TOS's palette back and restores the resolution; `scrquit` runs it once.
@@ -316,6 +316,28 @@ renderer draws is still sound -- `Trle` with a 320-pixel, 200-row, one-plane pic
 later `bltbcpy` is found copying a "row" of 12,528 bytes inside the second page's memory ($F0000..$F7D00), smearing a
 repeating 20-byte pattern over it and on into the stack below, `Trle`'s own frame included. Where the first wrong write
 comes from was not traced further; the game is not playable in mono.
+
+**The mono build (`SF_MONO`).** `include/sf.h`'s `SF_MONO 1` makes the game run on the monochrome monitor. It does not
+use the toolkit's mono paths: those were written for Omega's one-plane tiles. Instead, in high resolution `scrinit` tells
+the toolkit it has a colour screen (`ismono` 0, four planes), and everything is drawn in low resolution into two pages in
+memory. The shifter keeps TOS's screen and palette, and the toolkit's palette goes to a converter instead (`setpal`).
+
+The VBL shows the page on the screen. The mouse's VBL handler calls `monoupd` ([scrinit.c](../recon/src/scrinit.c)), which
+compares the shown page with a copy of what it converted last. Each group of 16 pixels that changed becomes 32 × 2 pixels
+of the 640 × 400 screen, every colour a 2 × 2 pattern of its brightness: 0 to 4 white pixels, in the order top left,
+bottom right, top right, bottom left. Each VBL it does the cursor's area and the next 16 rows, so a change shows within
+13 VBLs (0.18 s). A new palette converts every row again.
+
+`scrflip` changes only which page the VBL shows. The copy and the two pages lie below the screen, and `vidinit` moves the
+stack 64 KB further down. By the instruction timings, the comparison costs about a quarter of the processor while nothing changes, and a changed
+screen more, so the game runs a little slower than in colour.
+
+`relink.sh mono` (with `usa`, `fixed` and `nowheel`) builds it, and `disk_image.py --mono` writes the disk. The program
+grows by 1,308 bytes, so `STARFLT.AGO` takes one or two more clusters of the disk. In Hatari (TOS 1.04, 1 MB, the
+monochrome monitor) both releases start; the EOA disk loads a game and docks at the Starport. On a colour monitor the
+build is the colour game.
+
+![The title in mono](images/mono-title.png) ![The Bridge in mono](images/mono-bridge.png)
 
 ### 4.2 Double buffering
 
@@ -820,7 +842,8 @@ loop. But that loop, `snd_playback`, is a compiled stub that only loads register
 
 ## 9. Open points
 
-- Mono (§4.1): which write first goes wrong. That the game does not run in 640 × 400 is established; the cause is not.
+- Mono (§4.1): which write of the original first goes wrong in 640 × 400. The `SF_MONO` build avoids the toolkit's mono
+  paths altogether, so it does not answer this.
 - Why the sequencer's voice 3 is called the noise voice (§8.3): it plays tones on the ST and on the Amiga alike, and
   both drivers carry a noise path nothing reaches. Whether some earlier version played noise there is not known.
 - The older research note [analysis/20-runtime-platform.md](../analysis/20-runtime-platform.md) predates the

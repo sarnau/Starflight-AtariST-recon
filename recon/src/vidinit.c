@@ -40,7 +40,12 @@ BYTE **argv;
 		if (!stkdone) {
 			stkdone = -1;
 			chkorig();
+#if SF_MONO
+			/* sf.h: in mono the copy and the two pages lie below the screen (scrinit) */
+			stkmain(Physbase() - (Getrez() == REZ_HIGH ? 98304L : 32768L), argc, argv);
+#else
 			stkmain(Physbase() - 32768L, argc, argv);
+#endif
 		}
 		scrinit();
 	}

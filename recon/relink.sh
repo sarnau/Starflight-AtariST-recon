@@ -8,6 +8,8 @@
 #                        build_nowheel / build_usa_nowheel: NOT the original program, so the comparison reports O1's changes
 #   relink.sh fixed      (with usa and / or nowheel) the fixes of the original's bugs (include/sf.h SF_FIXES, docs/bugs.md) into
 #                        build[_usa]_fixed[_nowheel]: NOT the original program either
+#   relink.sh mono       (with usa, fixed, nowheel) the version that also runs on the monochrome monitor (include/sf.h
+#                        SF_MONO) into build[_usa][_fixed]_mono[_nowheel]: NOT the original program either
 set -e
 cd "$(dirname "$0")"
 T=tools
@@ -16,7 +18,8 @@ for a in "$@"; do
     usa) export RELINK_USA=1 ;;
     nowheel) export RELINK_NOWHEEL=1 ;;
     fixed) export RELINK_FIXED=1 ;;
-    *) echo "relink.sh: unknown argument $a (usa, nowheel, fixed)"; exit 2 ;;
+    mono) export RELINK_MONO=1 ;;
+    *) echo "relink.sh: unknown argument $a (usa, nowheel, fixed, mono)"; exit 2 ;;
   esac
 done
 python3 $T/relink.py build

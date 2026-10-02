@@ -5,3 +5,5 @@ build_nowheel/
 build_usa_nowheel/
 build_fixed*/
 build_usa_fixed*/
+build_mono*/
+build_usa_mono*/

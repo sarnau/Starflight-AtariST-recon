@@ -86,6 +86,16 @@ typedef unsigned long ULONG;
 #endif
 
 /*
+ * SF_MONO 1 (docs/toolkit.md, "In mono"): the ST version also runs on the monochrome monitor.  In high resolution the
+ * toolkit draws into two low-resolution pages in memory as on a colour monitor, and the VBL shows the page on screen,
+ * every colour as a 2 x 2 pattern of its brightness (scrinit.c).  The original does not run in mono.  Not the original
+ * program: `relink.sh mono` (with usa, fixed, nowheel) builds it into a directory of its own.
+ */
+#ifndef SF_MONO
+#define SF_MONO 0
+#endif
+
+/*
  * The machine (docs/amiga-version.md): ATARI, the default, or AMIGA (`cc -DAMIGA`; relink.sh amiga, verify.py --amiga): the
  * Amiga version of 1989-10-31, an older build of the same source by the same compiler.  The Aztec compiler predefines
  * MCH_AMIGA for both, so it cannot tell them apart.  The Amiga build loads its overlays as the USA release does (inline in

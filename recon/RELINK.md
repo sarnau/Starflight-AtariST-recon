@@ -13,7 +13,9 @@ O02.OVL        63796 bytes  IDENTICAL to the original
 (about 20 s on a laptop; results in `recon/build/out/game/`; `recon/check.sh` runs it with every other check, for both releases
 and the Amiga version). `relink.sh nowheel` builds the optional version without the code-wheel question (`include/sf.h`
 `SF_NO_CODEWHEEL`) into `recon/build_nowheel`, `relink.sh fixed` the one with the original's bugs fixed (`SF_FIXES`,
-[docs/bugs.md](../docs/bugs.md), "Fixes") into `recon/build_fixed`; neither is the original, and the comparison says so.
+[docs/bugs.md](../docs/bugs.md), "Fixes") into `recon/build_fixed`, `relink.sh mono` the one that also runs on the
+monochrome monitor (`SF_MONO`, [docs/toolkit.md](../docs/toolkit.md) §4.1) into `recon/build_mono`; none is the original,
+and the comparison says so.
 
 What the identity means: every byte of code and data of the game is produced by the toolchain from the sources in `recon/src/`
 alone. The C in `recon/src/` is the reconstruction, including all initialised data (defined in the file that owns it, see "The
@@ -52,7 +54,8 @@ modules that were one source file. All of it emptied out as the source took over
   declaration, `n >= 2` aligned to an even address. `+S`/`+Q` (strings in the data hunk) is used for the game code, the toolkit keeps
   strings inline. **The objects of the original have odd sizes; the linker does not align objects** (our assembler rounds the data
   size up to even in the object header; the relink writes the exact size, `patch_data_size`, for 18 objects; not in the
-  build with the fixes, `relink.sh fixed`, whose longer texts would put later objects' words on odd addresses). That is the original
+  builds with the fixes or for mono, `relink.sh fixed` / `mono`, whose changed data would put later objects' words on odd
+  addresses). That is the original
   assembler's behaviour, not the source's: neither `as` (no option for it) nor `cc` without `-A` gives an odd size, and it is not a sign
   of objects that were one file (as an odd boundary inside one object would be) -- `drwchar.c`'s data ends odd in front of
   `console.c`'s with the assembly module `gfxasm` linked between them, which no C file can contain. **`ds 0` (alignment) was absolute in

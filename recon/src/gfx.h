@@ -110,6 +110,11 @@ extern BYTE scrback();
 extern VOID scrquit();
 /* scrinit.c */
 extern VOID scrinit();
+#if SF_MONO
+extern BYTE monoout;
+extern BYTE *monoscr, *monoshown;
+extern VOID monoset(), monoupd();
+#endif
 /* scrsave.c */
 extern VOID savrect(), resrect();
 extern BYTE stubc();

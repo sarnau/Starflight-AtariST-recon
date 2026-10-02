@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Write the rebuilt program files into a copy of the release's disk: a bootable .ST image for an emulator (Hatari, Steem).
 
-  disk_image.py [--usa] [--fixed] [--nowheel] [-o OUT]     default OUT: recon/build[_usa][_fixed][_nowheel]/out/starflight.st
+  disk_image.py [--usa] [--fixed] [--mono] [--nowheel] [-o OUT]
+                                  default OUT: recon/build[_usa][_fixed][_mono][_nowheel]/out/starflight.st
 
 The release's Pasti image (games/Starflight.STX or games/Star Flight - Electronic Arts (USA).stx) is flattened to a plain .ST: the disks
 carry no copy protection (docs/copy-protection.md), so nothing is lost.  Then the files the reconstruction builds replace the
@@ -10,9 +11,11 @@ AUTO/LOADAGO.PRG from loader/build.py, which this script runs.  A rebuilt file m
 is reported as identical to the shipped file or not (after relink.sh and loader/build.py passed, all are).  Run relink.sh
 (`relink.sh usa`) first.
 
---nowheel and --fixed take the program files from `relink.sh [usa] [fixed] [nowheel]` (include/sf.h SF_NO_CODEWHEEL: no
-code-wheel question; SF_FIXES: the fixes of the original's bugs): not the original program.  A file whose size changed is written when it needs as
-many clusters as the shipped one, and its directory entry gets the new size.
+--nowheel, --fixed and --mono take the program files from `relink.sh [usa] [fixed] [mono] [nowheel]` (include/sf.h
+SF_NO_CODEWHEEL: no code-wheel question; SF_FIXES: the fixes of the original's bugs; SF_MONO: the monochrome monitor
+too): not the original program.  A file whose size changed gets the new size in its directory entry; clusters it no
+longer needs are freed, and one that needs more (the mono build's STARFLT.AGO) takes free clusters of the FAT, chained
+after its last one.
 """
 import argparse, os, struct, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -49,6 +52,16 @@ class Fat12:
             w = self.img[o] | self.img[o + 1] << 8
             w = (w & 0x000F) | (v << 4) if c & 1 else (w & 0xF000) | v
             self.img[o], self.img[o + 1] = w & 0xFF, w >> 8
+
+    def nclusters(self):
+        return (len(self.img) - self.data) // self.csize + 2
+
+    def allocate(self, after):
+        """a free cluster: the first one after cluster `after`, else the first one"""
+        free = [c for c in range(2, self.nclusters()) if self.next(c) == 0]
+        if not free:
+            raise SystemExit('the disk is full')
+        return min([c for c in free if c > after] or free)
 
     def chain(self, c):
         out = []
@@ -91,15 +104,20 @@ class Fat12:
         return b''.join(bytes(self.img[self.data + (x - 2) * self.csize:][:self.csize]) for x in self.chain(c))[:size]
 
     def write(self, path, data):
-        """overwrite the file's clusters with data: of the file's size, or of another size that fits into its clusters
-        (a build that is not the original, sf.h SF_NO_CODEWHEEL): its directory entry gets the new size, and clusters
-        it no longer needs are freed"""
+        """overwrite the file's clusters with data: of the file's size, or of another size (a build that is not the
+        original, sf.h SF_NO_CODEWHEEL, SF_FIXES, SF_MONO): its directory entry gets the new size, clusters it no longer
+        needs are freed, and one that needs more gets free clusters chained after its last one"""
         _, _, c, size, entry = self.find(path)
         chain = self.chain(c)
         if len(data) != size:
             need = (len(data) + self.csize - 1) // self.csize
-            if need > len(chain) or need == 0:
+            if need == 0:
                 raise SystemExit('%s: rebuilt %d bytes, the disk has %d in %d clusters' % (path, len(data), size, len(chain)))
+            while need > len(chain):
+                c = self.allocate(chain[-1])
+                self.setnext(c, 0xFFF)
+                self.setnext(chain[-1], c)
+                chain.append(c)
             if need < len(chain):
                 self.setnext(chain[need - 1], 0xFFF)
                 for x in chain[need:]:
@@ -133,10 +151,11 @@ def main():
     ap.add_argument('--usa', action='store_true', help='the USA release')
     ap.add_argument('--nowheel', action='store_true', help='the build without the code-wheel question (relink.sh nowheel)')
     ap.add_argument('--fixed', action='store_true', help='the build with the fixes of the original\'s bugs (relink.sh fixed)')
+    ap.add_argument('--mono', action='store_true', help='the build that also runs in mono (relink.sh mono)')
     ap.add_argument('-o', '--out')
     a = ap.parse_args()
     loader = os.path.join(RECON, 'build_usa' if a.usa else 'build')
-    build = loader + ('_fixed' if a.fixed else '') + ('_nowheel' if a.nowheel else '')
+    build = loader + ('_fixed' if a.fixed else '') + ('_mono' if a.mono else '') + ('_nowheel' if a.nowheel else '')
     zpath = os.path.join(ROOT, 'games', 'Star Flight - Electronic Arts (USA).stx' if a.usa else 'Starflight.STX')
     out = a.out or os.path.join(build, 'out', 'starflight.st')
     r = subprocess.run([sys.executable, os.path.join(RECON, 'loader', 'build.py'), '--quiet'] + (['--usa'] if a.usa else []),
@@ -152,8 +171,8 @@ def main():
     fs = Fat12(img)
     for path, src in files.items():
         if not os.path.exists(src):
-            raise SystemExit('%s: missing, run relink.sh%s%s%s first' % (src, ' usa' if a.usa else '', ' fixed' if a.fixed else '',
-                                                                     ' nowheel' if a.nowheel else ''))
+            raise SystemExit('%s: missing, run relink.sh%s%s%s%s first' % (src, ' usa' if a.usa else '', ' fixed' if a.fixed else '',
+                                                                       ' mono' if a.mono else '', ' nowheel' if a.nowheel else ''))
         data = open(src, 'rb').read()
         same = fs.read(path) == data
         fs.write(path, data)

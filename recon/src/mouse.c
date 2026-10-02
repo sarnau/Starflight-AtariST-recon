@@ -265,6 +265,9 @@ VOID mouvbl()
 	vblidle = -1;
 	idletim(shz200());
 	vblidle = 0;
+#if SF_MONO
+	monoupd();			/* sf.h: show the page on the mono screen */
+#endif
 	a4leave();
 }
 

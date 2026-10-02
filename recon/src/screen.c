@@ -292,6 +292,11 @@ VOID scrflip()
 
 	mouhide(-1, -1, -1, -1);
 	mousave(msave);
+#if SF_MONO
+	if (monoout)			/* sf.h: the VBL shows the page (scrinit.c) */
+		monoshown = scrshow ? scralt : scrdraw;
+	else
+#endif
 	if (scrshow)
 		Setscreen(scralt, scralt, -1);
 	else
@@ -402,6 +407,11 @@ UBYTE *p;
 		stpal[i] += ((*p++) / 36) << 4;
 		stpal[i] += (*p++) / 36;
 	}
+#if SF_MONO
+	if (monoout)			/* sf.h: the colours the VBL converts with */
+		monoset(stpal);
+	else
+#endif
 	Setpalette(stpal);
 }
 

@@ -19,12 +19,21 @@ VOID screxit()
 
 	memset(scrdraw, SCREEN_BYTES, 0);
 	memset(scralt, SCREEN_BYTES, 0);
+#if SF_MONO
+	if (monoout) {			/* sf.h: the screen and the shifter's palette are still TOS's */
+		monoout = 0;
+		memset(monoscr, SCREEN_BYTES, 0);
+	} else {
+#endif
 	for (i = 0; i < NCOLOURS; i++)
 		scrpal[i] = (WORD) Setcolor(i, scrpal[i]);
 	if (scrdraw < scralt)
 		Setscreen(scralt, scralt, scrrez);
 	else
 		Setscreen(scrdraw, scrdraw, scrrez);
+#if SF_MONO
+	}
+#endif
 	scrgem = -1;
 }
 

@@ -7,6 +7,7 @@
   amiga.py lib        find the members of Aztec's c.lib in the Amiga program -> recon/amiga_lib.csv
   amiga.py layout     the Amiga units in address order as runs of source modules (compiled with -DAMIGA); SPLIT marks a
                       module whose functions lie in more than one place
+  amiga.py sync       set amiga_functions.csv's module column from the build (--check: only report the differences)
   amiga.py bss        compare src/am_globals.c with what the original's A4 references give (--write: write it); needs
                       tools/amiga_link.py build
 
@@ -17,7 +18,8 @@ functions are paired first, the rest by similarity (60 % of the instructions at 
 table (relink.sh usa) for the names.
 
 amiga_functions.csv: unit, start, end (offsets in the Amiga unit, hex; the end is the next `link a5`, so inline strings after a
-function belong to it), name, match, module (the module of recon/modules.csv that holds the function)
+function belong to it), name, match, module (the Amiga build's module that holds the function: amiga.py sync), st (the
+module of the ST function it matches)
   same      the Amiga function is the ST function, operands the linker decides aside
   changed   it is the ST function with differences: the source needs #ifdef AMIGA
   named     named by hand in recon/amiga_names.csv (unit, start, name): an Amiga function the matching cannot pair, once
@@ -360,21 +362,71 @@ def map_functions():
     rows = []
     for k in UNITS:
         for n, (a, e, kind) in res[k].items():
-            rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name=n, match=kind, module=module_of.get((k, n), '')))
+            rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name=n, match=kind, module='', st=module_of.get((k, n), '')))
         for a, e in left[k]:
-            rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name='amiga_%s_%05X' % (k, a), match='amiga', module=''))
+            rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name='amiga_%s_%05X' % (k, a), match='amiga', module='', st=''))
         for a, b, n in funcs[k]:
             if n not in res[k]:
-                rows.append(dict(unit=k, start='', end='', name=n, match='st_only', module=module_of.get((k, n), '')))
+                rows.append(dict(unit=k, start='', end='', name=n, match='st_only', module='', st=module_of.get((k, n), '')))
         if k == 'C':
             for a, e, o in library():
-                rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name='lib:%s@%05X' % (o, a), match='lib', module='c.lib'))
+                rows.append(dict(unit=k, start='%05X' % a, end='%05X' % e, name='lib:%s@%05X' % (o, a), match='lib', module='c.lib', st=''))
     rows.sort(key=lambda r: (UNITS.index(r['unit']), r['start'] == '', int(r['start'] or '0', 16), r['name']))
+    write_functions(rows)
+    return sync_functions()
+
+
+FIELDS = ['unit', 'start', 'end', 'name', 'match', 'module', 'st']
+
+
+def write_functions(rows):
     with open(FUNCS, 'w', newline='') as f:
-        w = csv.DictWriter(f, ['unit', 'start', 'end', 'name', 'match', 'module'], lineterminator='\n')
+        w = csv.DictWriter(f, FIELDS, lineterminator='\n')
         w.writeheader()
         w.writerows(rows)
-    return rows
+
+
+def sync_functions(check=False):
+    """set amiga_functions.csv's module column from the build: the module whose object holds each Amiga function
+    (amiga.py layout: a part <module>_p<n>, an Amiga object of several files am_obj_*, c.lib), '' for a function only the
+    ST has.  check: only report the rows that differ.  Names the relink's symbol file (amiga_link.py) gives another name
+    at the same address are reported (labels with two names: ovmgr / .segload).  Returns the rows that changed."""
+    rows = list(csv.DictReader(open(FUNCS)))
+    if rows and 'st' not in rows[0]:                       # the table before the st column: module held the ST module
+        for r in rows:
+            r['st'] = '' if r['match'] == 'lib' else r['module']
+    runs = layout()
+    changed = []
+    for r in rows:
+        if r['match'] == 'lib':
+            m = 'c.lib'
+        elif not r['start']:
+            m = ''
+        else:
+            a = int(r['start'], 16)
+            m = next((x for u, s, e, x, fs in runs if u == r['unit'] and s <= a < e), '?')
+        if m != r['module']:
+            changed.append((r['unit'], r['start'], r['name'], r['module'], m))
+            r['module'] = m
+    sym = os.path.join(RECON, 'build_amiga', 'link', 'out', 'starflt.sym')
+    if os.path.exists(sym):
+        names, sec = collections.defaultdict(set), None
+        seg = {'000': 'C', '003': 'O0', '004': 'O1', '005': 'O2'}
+        for line in open(sym):
+            if line.startswith('Segment'):
+                sec = line.split('Hunk')[1].strip()
+                continue
+            f = line.split()
+            if len(f) == 2 and sec in seg:
+                names[(seg[sec], int(f[0], 16))].add(f[1].lstrip('_.'))
+        for r in rows:
+            if r['start'] and r['match'] != 'lib':
+                n = names.get((r['unit'], int(r['start'], 16)), set())
+                if r['name'].lstrip('_.') not in n:
+                    print('%s:%s %s: the relink has %s' % (r['unit'], r['start'], r['name'], ' / '.join(sorted(n)) or 'no symbol'))
+    if not check:
+        write_functions(rows)
+    return changed
 
 
 _FUNCS = {}
@@ -686,6 +738,12 @@ def main():
             mark = '  SPLIT' if seen[m] > 1 else ''
             print('%-3s %05X..%05X  %-16s %3d  %s%s' % (u, a, e, m, len(fs), ' '.join(fs[:4]) + (' ...' if len(fs) > 4 else ''), mark))
         return
+    if cmd == 'sync':
+        ch = sync_functions('--check' in sys.argv[2:])
+        for u, a, n, old, new in ch:
+            print('%s:%s %-32s %s -> %s' % (u, a, n, old or "''", new or "''"))
+        print('%d rows %s' % (len(ch), 'differ' if '--check' in sys.argv[2:] else 'changed'))
+        return 1 if ch and '--check' in sys.argv[2:] else 0
     if cmd == 'bss':
         src = bss_source()
         path = os.path.join(RECON, 'src', 'am_globals.c')

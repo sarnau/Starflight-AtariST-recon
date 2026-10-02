@@ -106,6 +106,7 @@ python3 recon/tools/verify.py --amiga --show M   # the functions of module M tha
 python3 recon/tools/amiga.py layout              # the Amiga's code as runs of source modules, in address order
 python3 recon/tools/amiga_link.py                # build, link and compare the Amiga's starflt.ago (build_amiga/link)
 python3 recon/tools/amiga.py bss                  # src/am_globals.c against the original's A4 references (--write: regenerate)
+python3 recon/tools/amiga.py sync                 # amiga_functions.csv's module column from the build (--check: compare)
 python3 recon/loop/build.py                       # the same for c/loop.ago (Lattice C 3.03)
 python3 recon/tools/amiga_disk.py                 # a bootable .adf: the Amiga disk with both rebuilt programs
 ```

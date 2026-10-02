@@ -2162,3 +2162,18 @@ linewds signed), globals.c and Manx's runtime, compiles them for their sizes and
 reproduces every address and pad; `--write` regenerated the file (comments from the headers, a stray line of the first
 generation gone; amiga.h gives fibbuf its comment), and without it the command compares, in check.sh's Amiga thread
 after the relink (6 s). A swap of two variables fails it. Checked: `check.sh` passes.
+
+**amiga_functions.csv in step with the build.** Its module column named the ST function each Amiga function matched
+(from the first matching pass, before the Amiga's own files existed: sysinit for what am_obj_sysinit builds, mouse for
+am_obj_input, empty for the runtime). `amiga.py sync` sets it from the build's layout instead -- the module whose object
+holds the function (a part, an am_obj_* object, c.lib), empty for what only the ST has -- and keeps the old value as a
+new column, st; it also reports any name the relink's symbol file has not at that address (none). 309 rows changed.
+`amiga.py map` writes the new layout, and `sync --check` is a step of check.sh's Amiga thread. Checked: `check.sh`
+passes.
+
+**The toolkit, twice.** docs/amiga-version.md compares the toolkit revision c/loop.ago carries (loop/sysio.c) with the
+game's (am_obj_dos.c): the same order and mostly the same code, but Lattice's 32-bit int, the handle returned directly
+instead of a table of eight, sbrk instead of AllocMem, conyesno's 1 instead of -1, its own string routines instead of
+c.lib's, toupper's c - 'a' + 'A', printf's extra callback, doprnt's function table as a parameter and %l unsigned; the
+game's file adds conwrite, Fseek, Fsize, prefixmatch and the path, printer and directory routines. toolkit.md points
+there from its C library section.

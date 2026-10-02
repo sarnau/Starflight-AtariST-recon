@@ -23,6 +23,7 @@ Steps (each prints PASS or FAIL and its summary; the exit status is 1 if any ste
         assembly modules  asmverify.py --usa --all
         loader            loader/build.py --usa
   AMIGA relink            amiga_link.py from a clean build_amiga/link: starflt.ago identical
+        functions         amiga.py sync --check: amiga_functions.csv's modules are the build's, its names the relink's
         am_globals.c      amiga.py bss: the Amiga's uninitialised data as the original's A4 references place it
         loop.ago          loop/build.py: c/loop.ago identical (Lattice C 3.03)
         modules           verify.py --amiga --all (the ST's own files are empty there)
@@ -110,6 +111,11 @@ def amiga_steps():
     lines = [l.strip() for l in out.splitlines() if re.match(r'\s*starflt\.ago\s+\d+ bytes', l)]
     ok &= report('AMI', 'relink', rc == 0 and bool(lines) and all('IDENTICAL' in l for l in lines),
                  '; '.join(re.sub(r'\s+', ' ', l) for l in lines) or 'no starflt.ago', out, t0)
+    t0 = time.time()
+    rc, out = run([sys.executable, 'tools/amiga.py', 'sync', '--check'])
+    last = out.strip().splitlines()[-1] if out.strip() else ''
+    ok &= report('AMI', 'functions', rc == 0 and last == '0 rows differ' and len(out.strip().splitlines()) == 1,
+                 'amiga_functions.csv in step with the build' if rc == 0 else last, out, t0)
     t0 = time.time()
     rc, out = run([sys.executable, 'tools/amiga.py', 'bss'])
     last = out.strip().splitlines()[-1] if out.strip() else ''

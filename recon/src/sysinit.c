@@ -283,6 +283,9 @@ VOID txtputc(c)
 BYTE c;
 {
 	txtx += drwchar(txty, txtx, c, txtclr, txtgray);
+#if SF_MONO
+	monomarky(txty, 8);		/* sf.h: the rows for the mono screen */
+#endif
 }
 
 VOID txtprnt(fmt)

@@ -322,20 +322,30 @@ use the toolkit's mono paths: those were written for Omega's one-plane tiles. In
 the toolkit it has a colour screen (`ismono` 0, four planes), and everything is drawn in low resolution into two pages in
 memory. The shifter keeps TOS's screen and palette, and the toolkit's palette goes to a converter instead (`setpal`).
 
-The VBL shows the page on the screen. The mouse's VBL handler calls `monoupd` ([scrinit.c](../recon/src/scrinit.c)), which
-compares the shown page with a copy of what it converted last. Each group of 16 pixels that changed becomes 32 × 2 pixels
-of the 640 × 400 screen, every colour a 2 × 2 pattern of its brightness: 0 to 4 white pixels, in the order top left,
-bottom right, top right, bottom left. Each VBL it does the cursor's area and the next 16 rows, so a change shows within
-13 VBLs (0.18 s). A new palette converts every row again.
+The VBL shows the page on the screen. The mouse's VBL handler calls `monoupd` ([scrinit.c](../recon/src/scrinit.c)).
+It compares rows of the shown page with a copy of what it converted last. Each group of 16 pixels that changed becomes
+32 × 2 pixels of the 640 × 400 screen, every colour a 2 × 2 pattern of its brightness: 0 to 4 white pixels, in the order
+top left, bottom right, top right, bottom left. A new palette converts every row again.
 
-`scrflip` changes only which page the VBL shows. The copy and the two pages lie below the screen, and `vidinit` moves the
-stack 64 KB further down. By the instruction timings, the comparison costs about a quarter of the processor while nothing changes, and a changed
-screen more, so the game runs a little slower than in colour.
+Only rows that may have changed are compared. Each page keeps its own set of marked rows:
+
+- The drawing routines mark the rows they wrote, after writing: `fillrec`, `scrlrec`, the text (`txtputc`), `Tblit`,
+  `Tfill`, `Tplane`, `Trle`, the packed tiles of `Trender`, and the cursor's `mouplot` and `moudsp`.
+- When the VBL finds a row of the shown page changed, it marks that row on the other page too.
+- `scrcopy` hands the shown page's set to the hidden page, and `scrflip` only swaps the pages' roles.
+
+So a flip costs only the rows the game changed. The VBL does at most 24 marked rows each time, and compares one more row
+of a round as a net for a write no routine marks.
+
+The copy and the two pages lie below the screen, and `vidinit` moves the stack 64 KB further down. Measured in Hatari by
+sampling the program counter on the Bridge, where the game flips and copies its pages nine times a second, the converter
+takes about 15 % of the processor. A first version compared 16 rows on every VBL instead and took about half.
 
 `relink.sh mono` (with `usa`, `fixed` and `nowheel`) builds it, and `disk_image.py --mono` writes the disk. The program
-grows by 1,308 bytes, so `STARFLT.AGO` takes one or two more clusters of the disk. In Hatari (TOS 1.04, 1 MB, the
-monochrome monitor) both releases start; the EOA disk loads a game and docks at the Starport. On a colour monitor the
-build is the colour game.
+grows by about 1,850 bytes, so `STARFLT.AGO` takes one or two more clusters of the disk. In Hatari (TOS 1.04, 1 MB, the
+monochrome monitor) both releases start, and the EOA disk loads a game, flies, docks and walks the Starport. After each
+of those screens the shown page and the converter's copy were identical. On a colour monitor the build is the colour
+game.
 
 ![The title in mono](images/mono-title.png) ![The Bridge in mono](images/mono-bridge.png)
 

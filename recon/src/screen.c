@@ -95,6 +95,9 @@ BYTE colour;
 			boxfill(bits & rmask, (colour & CLR_XOR) ? -1 : ~rmask, y2, 2);
 		}
 	}
+#if SF_MONO
+	monomarky(y1, y2);		/* sf.h: the rows for the mono screen */
+#endif
 	if (hidden)
 		moudraw();
 }
@@ -246,6 +249,9 @@ WORD color;
 		drwmove(dsty, dstx);
 		cpyrect(src, drawadr, sy - y1 + 1, wds, -linewds);
 	}
+#if SF_MONO
+	monomarky(y1, y2 - y1);		/* sf.h */
+#endif
 	moudraw();
 	if (color >= 0) {
 		if (dy > 0)
@@ -304,6 +310,9 @@ VOID scrflip()
 	old = scrdraw;
 	scrdraw = scralt;
 	scralt = old;
+#if SF_MONO
+	monoany = -1;			/* sf.h: the other page's marked rows */
+#endif
 	Vsync();
 	mourimg(msave);
 	moudraw();
@@ -327,6 +336,9 @@ VOID scrcopy()
 		copylines(scrdraw, scralt, 800);
 	else
 		copylines(scralt, scrdraw, 800);
+#if SF_MONO
+	monocopy();			/* sf.h */
+#endif
 	mourimg(NULL);
 	moudraw();
 }
@@ -348,6 +360,9 @@ VOID scrdiss()
 		dissolv(scralt, scrdraw);
 	else
 		dissolv(scrdraw, scralt);
+#if SF_MONO
+	monomark(monoshown, 200);	/* sf.h */
+#endif
 	moudraw();
 }
 

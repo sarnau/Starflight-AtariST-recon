@@ -2270,3 +2270,24 @@ into Arth's orbit, docks and asks for the code on launch. The USA disk reaches t
 the mono build is the colour game. Two screenshots are in docs/images (mono-title.png, mono-bridge.png), and
 docs/toolkit.md §4.1 describes the build. The original's first wrong write in mono stays an open point. Checked:
 `check.sh` passes.
+
+**The fixed Amiga disk in FS-UAE.** `amiga_disk.py --fixed` gives the fixed `starflt.ago` a 641st block from the bitmap;
+until now only the reconstruction's own reader had read it. Booted in FS-UAE (A500, Kickstart 1.3), the disk shows the
+title, opens Load Game, loads game 1 and reaches the Starport's Operations screen, so AmigaDOS reads the grown file
+whole. The emulator's window is now captured by its window id (`screencapture -l`): a capture of its screen region
+picked up other windows lying over it.
+
+**Mono: only the marked rows.** The first mono build compared 16 rows of the shown page on every VBL. Sampling the
+program counter on the idle Bridge (40 samples) put 21 of them in the converter. Breakpoint counts showed why it never
+rests there: the game flips its pages about nine times a second and copies the shown page onto the hidden one each time.
+Now each page keeps a set of rows that may differ from the converter's copy. The drawing routines mark the rows they
+wrote, after writing (so a row converted in between comes again): `fillrec`, `scrlrec`, the text in `txtputc`, `Tblit`,
+`Tfill`, `Tplane`, `Trle`, the packed tiles of `Trender`, and the cursor's `mouplot` and `moudsp`. A row the VBL finds
+changed on the shown page is marked on the hidden one too, `scrcopy` hands the shown page's set to the hidden page, and
+a flip only swaps the roles. The VBL does at most 24 marked rows, plus one row of a round as a net, and `monoconv` now
+says whether a row had changed. Sampled the same way (80 samples), the converter takes 12, about 15 %; most of the rest
+is the game's own page copying. In Hatari the game was taken through the title, Load Game, the Bridge, the Doctor, a
+flight into orbit, docking, the code prompt and a walk on the Starport concourse. After each, with the game left alone
+for 60 frames, the shown page and the copy were identical, so no write went unmarked on those paths. The USA disk
+reaches Load Game. `SF_MONO` is forced to 0 in the Amiga build, since the marks sit in files both machines share.
+Checked: `check.sh` passes.

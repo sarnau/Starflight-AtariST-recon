@@ -113,7 +113,8 @@ extern VOID scrinit();
 #if SF_MONO
 extern BYTE monoout;
 extern BYTE *monoscr, *monoshown;
-extern VOID monoset(), monoupd();
+extern BYTE monoany;
+extern VOID monoset(), monoupd(), monomark(), monomarky(), monocopy();
 #endif
 /* scrsave.c */
 extern VOID savrect(), resrect();

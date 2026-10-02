@@ -56,6 +56,9 @@ register LONG *src;
 			dp += 36;
 		}
 	}
+#if SF_MONO
+	monomark(base + ((LONG) gmsvofs << 1), gmsvcnt);	/* sf.h: the rows for the mono screen */
+#endif
 }
 
 VOID mourest()
@@ -161,6 +164,9 @@ BYTE front;
 			sv += 72;
 		}
 	}
+#if SF_MONO
+	monomark((scrback() ? (front ? scrdraw : scralt) : (front ? scralt : scrdraw)) + ((LONG) gmsvofs << 1), gmsvcnt);
+#endif
 }
 
 /*

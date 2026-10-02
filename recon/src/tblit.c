@@ -104,6 +104,9 @@ BYTE mode;
 				data += rowsz;
 			}
 		}
+#if SF_MONO
+		monomarky(y, hdr.th_rows);	/* sf.h: the rows for the mono screen */
+#endif
 #ifdef ATARI
 		if (scrback())
 			moudraw();

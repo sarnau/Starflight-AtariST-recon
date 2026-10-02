@@ -31,26 +31,34 @@ WORD scrpal[16] = { 0, 1911, 305, 83, 865, 6, 839, 1792, 1856, 1889, 819, 1365, 
 /*
  * The mono screen (sf.h SF_MONO).  In high resolution the toolkit is told it has a colour screen (ismono 0, four planes)
  * and draws into two low-resolution pages in memory; the shifter keeps TOS's screen and palette.  monoupd(), called by
- * the mouse's VBL handler, shows the page on screen: it compares the page with a copy of what it converted last, and
- * converts each group of 16 pixels that changed into 32 x 2 pixels of the 640 x 400 screen, every colour as a 2 x 2
- * pattern of its brightness (0 to 4 pixels white, in the order top left, bottom right, top right, bottom left).  Each
- * VBL it does the cursor's area and the next MONO_ROWS rows.  Below the screen lie the copy, then the two pages (vidinit
- * puts the stack below them).
+ * the mouse's VBL handler, shows the page on screen: it compares rows of the page with a copy of what it converted last,
+ * and converts each group of 16 pixels that changed into 32 x 2 pixels of the 640 x 400 screen, every colour as a 2 x 2
+ * pattern of its brightness (0 to 4 pixels white, in the order top left, bottom right, top right, bottom left).
+ *
+ * Only marked rows are compared.  Each page has its rows that may differ from the copy (monodirty): the drawing routines
+ * mark the rows they changed (monomark, monomarky: after drawing, so that a row converted in between comes again), a
+ * row of the shown page the VBL found changed is marked on the other page too, scrcopy hands the shown page's marks to
+ * the hidden one, and a flip only swaps the roles.  A new palette converts every row (monoforce).  As a net for a write
+ * no routine marks, the VBL also compares one row of its round.  Below the screen lie the copy, then the two pages
+ * (vidinit puts the stack below them).
  */
-#define MONO_ROWS	16		/* rows compared per VBL: the whole page in 13 */
+#define MONO_ROWS	24		/* marked rows done per VBL at most */
 
 BYTE monoout;				/* the screen is the mono one */
 BYTE *monoscr;				/* the screen */
 BYTE *monocpy;				/* the page as converted last */
 BYTE *monoshown;			/* the page on the screen */
+BYTE *monopage[2];			/* the two pages: [0] the lower */
+BYTE monodirty[2][200];			/* rows of each page that may differ from the copy */
+BYTE monoforce[200];			/* rows to convert whatever the copy holds (after a new palette) */
+BYTE monoany;				/* rows of the shown page are marked */
 LONG monospread[256];			/* a plane byte's 8 bits, one in each nibble (bit 0 of nibble 7 - j: pixel j) */
 LONG monotab[256 * 4];			/* [v * 4 + k]: pixels 2k and 2k + 1 of the colours v >> 4 and v & 15, as screen bits
 					   (1 black) of rows 2y (high word) and 2y + 1 (low word) */
-BYTE monoforce[200];			/* rows to convert whatever the copy holds (after a new palette) */
-WORD monorow;				/* the next row of the round */
-WORD monocury, monocurx;		/* the cursor's area converted last: top row, first group */
+WORD monoscan;				/* where the next search for marked rows starts */
+WORD monorow;				/* the next row of the net's round */
 
-VOID monoconv();			/* below, in assembly */
+WORD monoconv();			/* below, in assembly */
 
 /* the colours: brightness 0..4 of each, its pattern for each of the 8 pixel positions, the table of pixel pairs */
 VOID monoset(pal)
@@ -81,6 +89,7 @@ WORD *pal;
 		for (j = 0; j < 4; j++)
 			monotab[v * 4 + j] = place[v >> 4][2 * j] | place[v & 15][2 * j + 1];
 	memset(monoforce, sizeof(monoforce), 1);
+	monoany = -1;
 }
 
 /* the high-resolution screen: the pages below it, the tables; the toolkit's palette goes to the converter */
@@ -94,6 +103,8 @@ VOID monoinit()
 	monocpy = scrdraw - 32768L;
 	scrdraw -= 65536L;
 	monoshown = scrdraw;
+	monopage[0] = scrdraw - 32768L;
+	monopage[1] = scrdraw;
 	for (v = 0; v < 256; v++) {
 		bits = 0;
 		for (j = 0; j < 8; j++)
@@ -101,56 +112,110 @@ VOID monoinit()
 				bits |= 1L << (28 - 4 * j);
 		monospread[v] = bits;
 	}
+	memset(monodirty, sizeof(monodirty), 1);
 	monoset(scrpal);
 }
 
-/* the cursor's area: 16 rows from y, the groups g and g + 1 */
-VOID monorect(y, g)
-register WORD y;
-WORD g;
+/* mark n rows of the page that holds p, from p's row */
+VOID monomark(p, n)
+BYTE *p;
+WORD n;
 {
-	register WORD n;
+	register WORD i, y;
 	LONG o;
-
-	if (g < 0)
-		g = 0;
-	if (g > 18)
-		g = 18;
-	for (n = 16; n > 0; n--, y++)
-		if (y >= 0 && y < 200) {
-			o = y * 160L + g * 8;
-			monoconv(monoshown + o, monocpy + o, monoscr + y * 160L + g * 4, 2, monoforce[y], monospread, monotab);
-		}
-}
-
-/* the VBL's share: the cursor where it was and where it is, then the next MONO_ROWS rows */
-VOID monoupd()
-{
-	register WORD n, y;
-	WORD cy, cx;
 
 	if (!monoout)
 		return;
-	cy = gmsavey;
-	cx = gmsavex >> 4;
-	monorect(monocury, monocurx);
-	if (cy != monocury || cx != monocurx)
-		monorect(cy, cx);
-	monocury = cy;
-	monocurx = cx;
-	for (n = MONO_ROWS; n > 0; n--) {
-		y = monorow;
-		monoconv(monoshown + y * 160L, monocpy + y * 160L, monoscr + y * 160L, 20, monoforce[y], monospread, monotab);
-		monoforce[y] = 0;
-		if (++monorow == 200)
-			monorow = 0;
+	for (i = 0; i < 2; i++) {
+		o = p - monopage[i];
+		if (o >= 0 && o < SCREEN_BYTES) {
+			for (y = o / 160; n > 0 && y < 200; n--, y++)
+				monodirty[i][y] = 1;
+			if (monopage[i] == monoshown)
+				monoany = -1;
+			return;
+		}
 	}
+}
+
+/* mark n rows of the draw page from row y (clipped to the page) */
+VOID monomarky(y, n)
+WORD y, n;
+{
+	if (y < 0) {
+		n += y;
+		y = 0;
+	}
+	if (n > 0)
+		monomark(scrdraw + y * 160L, n);
+}
+
+/* scrcopy made the hidden page the shown one's copy: it differs where the shown one does */
+VOID monocopy()
+{
+	register WORD y;
+	register BYTE *s, *h;
+
+	if (!monoout)
+		return;
+	s = monodirty[monoshown == monopage[1]];
+	h = monodirty[monoshown != monopage[1]];
+	for (y = 0; y < 200; y++)
+		h[y] = s[y];
+}
+
+/* compare and convert row y of the shown page; true when it had changed */
+WORD monoline(y, force)
+WORD y, force;
+{
+	LONG o;
+
+	o = y * 160L;
+	return (monoconv(monoshown + o, monocpy + o, monoscr + o, 20, force, monospread, monotab));
+}
+
+/* the VBL's share: the marked rows of the shown page (MONO_ROWS at most), then one row of the net's round */
+VOID monoupd()
+{
+	register WORD n, y;
+	register BYTE *ds, *dh;
+	WORD left;
+
+	if (!monoout)
+		return;
+	ds = monodirty[monoshown == monopage[1]];
+	dh = monodirty[monoshown != monopage[1]];
+	if (monoany) {
+		monoany = 0;
+		left = MONO_ROWS;
+		for (n = 200; n > 0; n--) {
+			y = monoscan;
+			if (ds[y] | monoforce[y]) {
+				if (--left < 0) {
+					monoany = -1;
+					break;
+				}
+				ds[y] = 0;
+				if (monoline(y, monoforce[y]))
+					dh[y] = 1;
+				monoforce[y] = 0;
+			}
+			if (++monoscan == 200)
+				monoscan = 0;
+		}
+	}
+	y = monorow;
+	if (++monorow == 200)
+		monorow = 0;
+	if (monoline(y, 0))
+		dh[y] = 1;
 }
 
 /*
  * monoconv(src, cpy, dst, n, force, spread, tab): n groups of a row of the page.  A group the copy holds (force 0) is
  * skipped; any other is copied and converted, its left and right 8 pixels in turn: the four plane bytes through
  * spread give the 8 colours as nibbles, and each pair of pixels through tab their two words of the rows dst and dst + 80.
+ * Returns 1 when a group differed from the copy.
  */
 #asm
 	cseg
@@ -161,23 +226,25 @@ _monoconv
 	move.w	52(sp),d7
 	move.w	54(sp),d5
 	movem.l	56(sp),a3-a4
-	bra	mc_next
+	moveq	#0,d4
+	bra.s	mc_next
 mc_group
-	tst.w	d5
-	bne.s	mc_conv
 	cmpm.l	(a0)+,(a1)+
 	bne.s	mc_diff1
 	cmpm.l	(a0)+,(a1)+
 	bne.s	mc_diff2
+	tst.w	d5
+	bne.s	mc_force
 	addq.l	#4,a2
 	bra.s	mc_next
 mc_diff1
 	addq.l	#4,a0
 	addq.l	#4,a1
 mc_diff2
+	moveq	#1,d4
+mc_force
 	subq.l	#8,a0
 	subq.l	#8,a1
-mc_conv
 	move.l	(a0),(a1)+
 	move.l	4(a0),(a1)+
 	moveq	#0,d3
@@ -187,6 +254,7 @@ mc_conv
 	addq.l	#8,a0
 mc_next
 	dbra	d7,mc_group
+	move.l	d4,d0
 	movem.l	(sp)+,d2-d7/a2-a4
 	rts
 mc_eight

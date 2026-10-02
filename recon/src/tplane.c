@@ -74,6 +74,9 @@ UBYTE mode;
 		}
 		break;
 	}
+#if SF_MONO
+	monomarky(y, rows);		/* sf.h: the rows for the mono screen */
+#endif
 #ifdef ATARI
 	if (scrback())
 		moudraw();
@@ -113,6 +116,9 @@ BYTE *data;
 			setplan(plane);
 			bltbcpy(&planes[plane][lskip], 1, wide, 0);
 		}
+#if SF_MONO
+		monomarky(y, 1);		/* sf.h */
+#endif
 		y++;
 	}
 #ifdef ATARI

@@ -116,6 +116,9 @@ UBYTE type;
 			rleplot(top, rows, skipl, width - skipl - skipr, rle, data);
 			data += size;
 		}
+#if SF_MONO
+		monomarky(y, rows);		/* sf.h: the rows for the mono screen */
+#endif
 #ifdef ATARI
 		if (scrback())
 			moudraw();

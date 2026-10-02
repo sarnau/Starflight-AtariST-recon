@@ -56,6 +56,9 @@ WORD tile;
 			drwpat(y2, x2 >> pixshft(), pat + plane * 32, 0);
 		}
 	}
+#if SF_MONO
+	monomarky(y1, y2);		/* sf.h: the rows for the mono screen */
+#endif
 #ifdef ATARI
 	if (scrback())
 		moudraw();

@@ -2291,3 +2291,13 @@ flight into orbit, docking, the code prompt and a walk on the Starport concourse
 for 60 frames, the shown page and the copy were identical, so no write went unmarked on those paths. The USA disk
 reaches Load Game. `SF_MONO` is forced to 0 in the Amiga build, since the marks sit in files both machines share.
 Checked: `check.sh` passes.
+
+**Why the original fails in mono.** The last open point of toolkit.md §4.1 is answered. Hatari breakpoints on the
+rebuilt EOA disk found two things. First, `bltbcpy` was called with a width of 26,152, from `Trle` drawing the title
+picture, in a frame where `wide` should be 40. A breakpoint at the end of `unrle`, set to fire when its write pointer
+had passed the 160-byte `row` buffer, fired before that call. In mono `numplan()` is 1, so `Trender` hands the 16-colour
+run-length title to `Trle` as one plane, and `Trle` decodes each row with `n` = 40 instead of 160. `unrle` copies every
+run whole and stops only once it reaches `n`, so rows are read out of step with the picture. In the third row a 128-byte
+run from byte 33 ends at byte 161 and overwrites the high byte of the local just above the buffer: `wide`, 40 (0x0028),
+becomes 0x6628. The next `bltbcpy` copies 26,152 bytes from the stack into the second page, which is the smear seen
+before. toolkit.md §4.1 has the chain, and the open point is gone. Checked: `check.sh` passes.

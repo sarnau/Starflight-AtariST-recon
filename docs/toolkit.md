@@ -311,11 +311,25 @@ are read the same way, `O00.OVL` from disk A and `O01.OVL` and `O02.OVL` from di
 
 **In mono.** Booted from the rebuilt disk in Hatari (TOS 1.04, 1 MB, the monochrome monitor), the game starts: the
 loader prints "Loading...", and the music sequencer runs from the VBL. But the screen stays black: the page shown, at
-$F8000, holds nothing but zeros (palette entry 0 is 0, so a mono screen with no pixels set is black). The first tile the
-renderer draws is still sound -- `Trle` with a 320-pixel, 200-row, one-plane picture at the top left -- but some time
-later `bltbcpy` is found copying a "row" of 12,528 bytes inside the second page's memory ($F0000..$F7D00), smearing a
-repeating 20-byte pattern over it and on into the stack below, `Trle`'s own frame included. Where the first wrong write
-comes from was not traced further; the game is not playable in mono.
+$F8000, holds nothing but zeros (palette entry 0 is 0, so a mono screen with no pixels set is black). The game is not
+playable in mono.
+
+The first wrong write is in the title picture. Traced with Hatari breakpoints on the rebuilt EOA disk:
+
+1. `Trender` takes the planes of a tile from `numplan()` unless the tile is marked one-plane. In mono that is 1, so the
+   title, a 16-colour run-length picture 320 pixels wide, goes to `Trle` with one plane.
+2. `Trle` ([tplane.c](../recon/src/tplane.c)) decodes each row with `unrle(data, row, n)`, where `n` = width × planes.
+   That is 40 bytes instead of the 160 the picture's rows were packed with. The row buffer is `row[160]` on the stack,
+   directly below the locals `wide`, `n` and `plane`.
+3. `unrle` (gfxasm) copies every run whole and stops only once it has reached `n`. In colour the runs end at the 160-byte
+   row, so a row decodes to exactly 160 bytes. With `n` 40, rows are read out of step with the picture, and a run that
+   starts before byte 40 can run past byte 160. In the third row a 128-byte run starts at byte 33 and ends at byte
+   161, writing over the high byte of `wide`.
+4. `wide`, 40 (0x0028), becomes 0x6628: 26,152 bytes. The next `bltbcpy` copies that many bytes from `Trle`'s stack
+   buffer into the second page, and so on through the stack: the smear found first.
+
+Even without the overflow the picture could not come out right: the toolkit's mono paths draw one plane, and every tile
+library holds four.
 
 **The mono build (`SF_MONO`).** `include/sf.h`'s `SF_MONO 1` makes the game run on the monochrome monitor. It does not
 use the toolkit's mono paths: those were written for Omega's one-plane tiles. Instead, in high resolution `scrinit` tells
@@ -852,8 +866,6 @@ loop. But that loop, `snd_playback`, is a compiled stub that only loads register
 
 ## 9. Open points
 
-- Mono (§4.1): which write of the original first goes wrong in 640 × 400. The `SF_MONO` build avoids the toolkit's mono
-  paths altogether, so it does not answer this.
 - Why the sequencer's voice 3 is called the noise voice (§8.3): it plays tones on the ST and on the Amiga alike, and
   both drivers carry a noise path nothing reaches. Whether some earlier version played noise there is not known.
 - The older research note [analysis/20-runtime-platform.md](../analysis/20-runtime-platform.md) predates the

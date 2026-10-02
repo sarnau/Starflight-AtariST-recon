@@ -2184,3 +2184,20 @@ intro, the title, the Interstel police warning, the Load Game dialog, and with g
 screen, the overlay O0 read from starflt.ago by the Amiga's overlay manager. docs/amiga-version.md shows that screen
 (docs/images/amiga-rebuilt-starport.png). The image being the original byte for byte, this shows the toolchain's result
 runs, not more.
+
+**The sequencer's noise voice, answered.** The Amiga build settles the open point of toolkit.md §8.3: its voice 3 also
+plays tones, on its own fourth channel (Paula has four, chanmap allocates them all), and a voice in mode 7 is silenced
+there instead of lending its channel; its driver's noise waveform, like the ST driver's YM noise path, is reached by
+nothing (the sound effects use channels A and C). So mode 7 means "this voice gives way to the fourth" on both machines:
+a shared design, not an ST porting slip. toolkit.md says so; the open point keeps only the name's origin.
+
+**Mono, tested.** The rebuilt EOA disk in Hatari with the monochrome monitor (TOS 1.04, 1 MB): the game starts and the
+sequencer runs from the VBL, but the screen stays black (the shown page at $F8000 is all zeros). Sampled, the program
+sits in `bltbcpy`, called from `Trle` with a 12,528-byte row inside the second page's memory, smearing a 20-byte pattern
+down into the stack, Trle's frame included; a breakpoint on Trle's first call shows that one sound (a 320 x 200
+one-plane picture). toolkit.md §4.1 records that the game does not run in mono; which write first goes wrong stays open.
+
+**The research notes.** Every note in analysis/ already says at its top that docs/ supersedes it;
+80-amiga-c-compilers.md now adds what Lattice C 3.03 itself showed (link a6 frames, absolute data, the stack check LC2
+-v removes, ALink's three hunks per object), which its Lattice 3.x column, from a manual, does not describe. Checked:
+`check.sh` passes.

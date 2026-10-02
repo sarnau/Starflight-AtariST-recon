@@ -3,6 +3,12 @@
 > Research note of 25–26 September, written before the reconstruction. It is still accurate in substance; the byte-identical
 > relink with Aztec C 3.6a settled the identification (see `70-copyright-and-compiler.md` and
 > [docs/architecture.md](../docs/architecture.md) §12). Where this note and docs/ disagree, docs/ is right.
+>
+> Added later: Lattice C **3.03** (1985) has since been run, for the Amiga disk's `c/loop.ago`, which it built
+> ([docs/amiga-version.md](../docs/amiga-version.md), `recon/loop`). Its code frames with **A6** (`link a6`), addresses its
+> data absolutely (no base register), and checks the stack on entry unless LC2 gets `-v`; ALink gives every object a
+> code, data and bss hunk. The Lattice 3.x column below (A5, base register A6) comes from a 3.x manual of 1986 and does
+> not describe 3.03's code.
 
 Written while identifying the compiler behind Starflight (`70-copyright-and-compiler.md`). It records what actually differs between the
 compilers, releases and runtimes that were examined, with the evidence for each statement.

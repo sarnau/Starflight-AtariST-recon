@@ -304,10 +304,18 @@ are read the same way, `O00.OVL` from disk A and `O01.OVL` and `O02.OVL` from di
 | Mode | Size | `numplan()` | A cell (§4.3) | Notes |
 |---|---|---|---|---|
 | low | 320 × 200, 16 colours | 4 | 4 px | the mode the game is made for |
-| high (mono) | 640 × 400 | 1 | 8 px | Every drawing routine has a mono path (inherited from Omega). The game code never tests the resolution, and every tile library is a 16-colour one. Whether Starflight is playable in mono is **not established**. |
+| high (mono) | 640 × 400 | 1 | 8 px | Every drawing routine has a mono path (inherited from Omega), but the game code never tests the resolution, and every tile library is a 16-colour one. **Starflight does not run in mono** (below). |
 | medium | 640 × 200 | 2 | — | Switched to low at start; the 2-plane paths in `numplan`, `drwmove` and `drwchar` are unreachable. |
 
 `screxit` wipes both pages, swaps TOS's palette back and restores the resolution; `scrquit` runs it once.
+
+**In mono.** Booted from the rebuilt disk in Hatari (TOS 1.04, 1 MB, the monochrome monitor), the game starts: the
+loader prints "Loading...", and the music sequencer runs from the VBL. But the screen stays black: the page shown, at
+$F8000, holds nothing but zeros (palette entry 0 is 0, so a mono screen with no pixels set is black). The first tile the
+renderer draws is still sound -- `Trle` with a 320-pixel, 200-row, one-plane picture at the top left -- but some time
+later `bltbcpy` is found copying a "row" of 12,528 bytes inside the second page's memory ($F0000..$F7D00), smearing a
+repeating 20-byte pattern over it and on into the stack below, `Trle`'s own frame included. Where the first wrong write
+comes from was not traced further; the game is not playable in mono.
 
 ### 4.2 Double buffering
 
@@ -771,13 +779,18 @@ length units per 200 Hz tick, `tempo2rate(tempo) = tempo * 105 / (2 * 12000)`. F
 0.56 × B, which is a quarter note (6,720 units) × B / 12,000 ticks. Each voice slot keeps the remainder in `frac`, so
 rounding does not drift.
 
-There are five voice slots (`struct slot`, 14 bytes: due time, event pointer, rate, frac, volume, state; [snd.h](../recon/src/snd.h)).
-Slots 0–2 play the tone channels A–C. Slot 3 has no channel of its own: `sndnote` hands its notes to the channel whose
-voice is in mode 7 (`noisev`), and drops them if there is none. It plays them as ordinary tones, despite the name "noise
-voice". No call passes channel 3 to `sndfrq`, so as far as the code shows the YM noise generator is never used. The 14
-songs of the shipped STARFLT.SLB have one to four voices and tempos of 55 to 240 beats per minute. Only the title and
-medal songs have four, and both give voice 1 mode 7, so their fourth voice is heard on channel B in place of voice 1.
-No song uses the fifth slot. Modes other than 0, 4 and 7 occur in the songs, but they act like 0. The slot states:
+There are five voice slots (`struct slot`, 14 bytes: due time, event pointer, rate, frac, volume, state;
+[snd.h](../recon/src/snd.h)). Slots 0–2 play the tone channels A–C. Slot 3 has no channel of its own: `sndnote` hands
+its notes to the channel whose voice is in mode 7 (`noisev`), and drops them if there is none. It plays them as ordinary
+tones, despite the name "noise voice". No call passes channel 3 to `sndfrq` (the sound effects use A and C), so the YM
+noise generator is never used. The Amiga build does the same in its own way: with four channels, the fourth voice plays
+as a tone on channel 3, and a voice in mode 7 is silenced (its notes get volume 0). Its driver has a noise waveform for
+a mode-7 channel, which only a direct `sndfrq` with a volume would sound, and nothing calls one. So on both machines
+mode 7 means "this voice gives way to the fourth", and the noise paths of both drivers are unused: a design both
+versions share, not a slip of the ST port. The 14 songs of the shipped STARFLT.SLB have one to four voices and tempos of
+55 to 240 beats per minute. Only the title and medal songs have four, and both give voice 1 mode 7, so their fourth
+voice is heard on channel B in place of voice 1. No song uses the fifth slot. Modes other than 0, 4 and 7 occur in the
+songs, but they act like 0. The slot states:
 
 | State | Meaning |
 |---|---|
@@ -807,8 +820,9 @@ loop. But that loop, `snd_playback`, is a compiled stub that only loads register
 
 ## 9. Open points
 
-- Mono: whether the game works in 640 × 400 at all (§4.1).
-- Why the sequencer's "noise" voice plays tones (§8.3): a leftover of a design that was changed, or intended.
+- Mono (§4.1): which write first goes wrong. That the game does not run in 640 × 400 is established; the cause is not.
+- Why the sequencer's voice 3 is called the noise voice (§8.3): it plays tones on the ST and on the Amiga alike, and
+  both drivers carry a noise path nothing reaches. Whether some earlier version played noise there is not known.
 - The older research note [analysis/20-runtime-platform.md](../analysis/20-runtime-platform.md) predates the
   reconstruction. Its compiler (Lattice) and many of its names are superseded by this page and the source.
 

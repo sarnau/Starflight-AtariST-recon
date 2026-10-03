@@ -20,7 +20,7 @@ Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compil
 | **The Amiga version** | the same source with `-DAMIGA` and the Amiga's own hardware files (`src/am_*`) builds the Amiga's `starflt.ago` byte for byte; its `c/loop.ago` comes from `loop/` with Lattice C 3.03, and the rebuilt disk image is the original ADF: [The Amiga version](#the-amiga-version) |
 | Without the code wheel | an optional build, `SF_NO_CODEWHEEL` in `include/sf.h` (`relink.sh nowheel`, `amiga_link.py --nowheel`): not the original program, so never the default ([docs/copy-protection.md](../docs/copy-protection.md)) |
 | On the monochrome monitor | an optional build, `SF_MONO` in `include/sf.h` (`relink.sh mono`): the game draws in low resolution into memory and the VBL converts the shown page to 640 x 400 with a 2 x 2 dither; the original does not run in mono ([docs/toolkit.md](../docs/toolkit.md), §4.1) |
-| With the original's bugs fixed | an optional build, `SF_FIXES` in `include/sf.h` with a switch per fix (`relink.sh fixed`, `amiga_link.py --fixed`): thirteen bugs, not the original program either ([docs/bugs.md](../docs/bugs.md), "Fixes"); `SF_FIXES_EXTRA` (`relink.sh extra`) the artifact price, the alien shields and the code oddities, off even in `fixed` |
+| With the original's bugs fixed | an optional build, `SF_FIXES` in `include/sf.h` with a switch per fix (`relink.sh fixed`, `amiga_link.py --fixed`): thirteen bugs, not the original program either ([docs/bugs.md](../docs/bugs.md), "Fixes"); `SF_FIXES_EXTRA` (`relink.sh extra`) the artifact price, the alien shields, four more bugs and the code oddities, off even in `fixed` |
 
 ## Setup
 
@@ -83,7 +83,7 @@ switches, docs/bugs.md "Fixes") into `build_fixed`; it combines with `usa` and `
 needs a 641st data block, which `amiga_disk.py` takes from the disk's bitmap and chains after the file's last one.
 
 `relink.sh extra` adds the further fixes (`SF_FIXES_EXTRA`, docs/bugs.md "Further fixes": the artifact price, the alien
-shields, the code oddities), which `fixed` leaves off; `relink.sh fixed extra` has both groups, in `build_fixed_extra`.
+shields, the Tesseract's burn, the pick-up, the surface seam, the bottom contour row, the code oddities), which `fixed` leaves off; `relink.sh fixed extra` has both groups, in `build_fixed_extra`.
 In every build a module whose compilation reports an ERROR counts as failed: `cc` writes its assembly even then.
 
 `relink.sh mono` builds the version that also runs on the monochrome monitor (`include/sf.h` `SF_MONO`, docs/toolkit.md

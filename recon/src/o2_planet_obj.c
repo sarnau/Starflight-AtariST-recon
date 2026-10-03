@@ -47,6 +47,28 @@ WORD y, x, kind, qty;
 	return 0;
 }
 
+#if SF_FIX_OBJECT_REMOVE
+/*
+ * sf.h: remove the placement record of the object at (box, oy, ox) of this planet, as artifact_table_add wrote it.  The
+ * original's artifact_table_remove takes the first record of the type on the planet, whatever its kind and place.
+ */
+VOID planet_artifact_unplace(box, oy, ox, type)
+WORD box, oy, ox, type;
+{
+	register struct artrec *a;
+
+	if (box & (AR_BOX8 << 2))
+		ox += AR_BOX8;
+	for (a = gs.artifacts; a < &gs.artifacts[ARTIFACT_SLOTS] && a->ar_gy; a++)
+		if (a->ar_gy == gs.gal_y && a->ar_gx == gs.gal_x && a->ar_orbit == gs.planet_orbit
+		    && a->ar_box == (box & 0xff) && a->ar_oy == oy && a->ar_ox == ox
+		    && (a->ar_type == type || (type == OBJ_MESSAGE && a->ar_type == OBJ_SPECIAL))) {
+			memmove_src2dest(a + 1, a, (WORD) ((BYTE *) &gs.artifacts_end - (BYTE *) (a + 1)));
+			return;
+		}
+}
+#endif
+
 BYTE planet_object_remove(y, x, type, kind, qty)
 WORD y, x, type, kind, qty;
 {
@@ -74,12 +96,20 @@ WORD y, x, type, kind, qty;
 					return -1;
 				}
 				if (type == OBJ_ARTIFACT && (p->ao_kind <= ART_BLACK_BOX || p->ao_kind >= ART_TV_DEBRIS)) {
+#if SF_FIX_OBJECT_REMOVE
+					planet_artifact_unplace(box, p->ao_y, p->ao_x, type);
+#else
 					artifact_table_rewind();
 					artifact_table_remove(gs.gal_y, gs.gal_x, gs.planet_orbit, type, p->ao_kind);
+#endif
 					if (kind == ART_BLACK_EGG)
 						artifact_set_egg_prompt(0);
 				} else if (type == OBJ_MESSAGE)
+#if SF_FIX_OBJECT_REMOVE
+					planet_artifact_unplace(box, p->ao_y, p->ao_x, type);
+#else
 					artifact_table_remove(gs.gal_y, gs.gal_x, gs.planet_orbit, type, p->ao_kind);
+#endif
 				creature_record_delete(box, p);
 				planet_redraw_cell_at(y, x);
 				return -1;

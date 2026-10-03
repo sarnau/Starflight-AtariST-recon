@@ -2321,3 +2321,16 @@ switches name and nowhere else. The immediates (25 to 24 for the crew records, 0
 Question's variable were checked in the instructions, since the usual normalisation hides them. The fixed and extra EOA
 disk loads a game in Hatari, flies into orbit, docks and asks for the code on launch. docs/bugs.md has a section
 "Further fixes", and its Fixes section now names the four bugs still without a fix. Checked: `check.sh` passes.
+
+**The last four bugs.** The four bugs that still had no fix now have switches in the further group, off by default and
+turned on by `SF_FIXES_EXTRA`. `SF_FIX_TESSERACT_BURN`: `hyper_move_ship` sets the burn from the hold at every step, as
+`bridge_init` does, so a Tesseract sold in a conversation stops halving it at once. `SF_FIX_OBJECT_REMOVE`:
+`planet_object_remove` removes the placement record of the very object picked up. The new `planet_artifact_unplace`
+matches box, row, column and type in the encoding of `artifact_table_add`, where the original took the first record of
+the type and ignored the kind it was passed. `SF_FIX_SURFACE_SEAM`: `planet_cell_out_of_view` and `planet_map_to_view`
+wrap the column difference at 1,152. `SF_FIX_BOTTOM_CONTOUR`: the close view's bottom row no longer reads the row below.
+Compared with the previous extra build, only those five functions and the new one change; `tv_update_cursor_box` differs
+only in the padding at the overlay's end. Every variant compiles without a compiler error. In Hatari the fixed, extra
+and no-wheel disk flies out of the Arth system and 40 steps into hyperspace, and ends in the same sector with the same
+fuel as the plain fixed disk given the same input. The four fixes themselves still need a Tesseract, a pick-up and the
+seam to be seen. Checked: `check.sh` passes.

@@ -74,8 +74,8 @@ The list is grouped by what a player would notice. Function names are the recons
 all on, and a single `SF_FIX_...` can be set to 0 or 1 to override it. All are off by default: a build with a fix is not
 the original program, so it is never byte-identical. Three groups have switches of their own that `SF_FIXES` leaves off
 ([Further fixes](#further-fixes)): the artifact price and the growing alien shields, which a player could take for the
-design, and the harmless oddities. Four bugs have no fix yet: the Tesseract's fuel burn (`bridge_init`),
-`planet_object_remove`, the surface view's seam and the bottom row of the close view's contours.
+design; four bugs whose fixes are newer (the Tesseract's fuel burn, `planet_object_remove`, the surface view's seam and the
+bottom row of the close view's contours); and the harmless oddities.
 
 | Switch | Fixes | How |
 |---|---|---|
@@ -123,6 +123,10 @@ Doctor shows each officer's own durability, and the ship docks at the Starport.
 |---|---|---|
 | `SF_FIX_ARTIFACT_PRICE` | `trade_sell` | an artifact is halved once: it sells for half its value, as on the PC |
 | `SF_FIX_ALIEN_SHIELDS` | the combat AI | an alien below its type's maximum shield recharges its own shield by 5, as the player's does by 20; the type's maximum stays |
+| `SF_FIX_TESSERACT_BURN` | the Tesseract's fuel burn | every hyperspace step sets the burn from the hold (`hyper_move_ship`), as `bridge_init` does |
+| `SF_FIX_OBJECT_REMOVE` | `planet_object_remove` | removes the placement record of the object picked up, matched by box, row, column and type (`planet_artifact_unplace`), instead of the first record of the type |
+| `SF_FIX_SURFACE_SEAM` | `planet_cell_out_of_view`, `planet_map_to_view` | the column difference wraps at 1,152, the nearer way round the planet |
+| `SF_FIX_BOTTOM_CONTOUR` | `planet_draw_block_borders` | `hasd = viewdim[0][0] - 1 != y`, as the column test |
 | `SF_FIX_CREATURE_LAND` | `creature_ai_set_mode` | `planet_cell_is_land(crr, crc)`: the creature's own cell, as `creature_attack_crew` tests it |
 | `SF_FIX_CONTOUR_ARGS` | `planet_contour_block` | called with its one argument |
 | `SF_FIX_SETMAP_COMPARE` | `setmap` | the comparison without effect is gone |
@@ -149,7 +153,10 @@ typo is `SF_FIX_TYPO` above.
 
 Compared function by function with the original build, the code changes in the functions the table names and nowhere
 else. The planet log's `planet_is_logged` and `planet_log_colonization` change because they no longer pass arguments.
-The fixed and extra EOA disk loads a game in Hatari, flies into orbit, docks and asks for the code on launch.
+The fixed and extra EOA disk loads a game in Hatari, flies into orbit, docks and asks for the code on launch. It also
+leaves the Arth system and takes 40 steps of hyperspace: the same input on the `fixed` disk ends in the same sector with
+the same fuel (49.0), as it must without a Tesseract on board. The Tesseract, the pick-up, the seam and the contour row
+have not yet been seen in play.
 
 ## Data bugs fixed in a later PC version
 

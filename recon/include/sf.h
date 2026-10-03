@@ -87,7 +87,8 @@ typedef unsigned long ULONG;
 
 /*
  * SF_FIXES_EXTRA 1: further fixes (docs/bugs.md, "Further fixes"), off even with SF_FIXES 1.  The artifact price and the
- * alien shields could be the design; the oddities (SF_FIX_ODDITIES) change nothing a player would notice.  Not the
+ * alien shields could be the design; four more bugs are fixed here while their fixes are new; the oddities
+ * (SF_FIX_ODDITIES) change nothing a player would notice.  Not the
  * original program: `relink.sh extra` (with fixed, usa, nowheel; amiga_link.py --extra) builds them.
  */
 #ifndef SF_FIXES_EXTRA
@@ -98,6 +99,18 @@ typedef unsigned long ULONG;
 #endif
 #ifndef SF_FIX_ALIEN_SHIELDS		/* o1_combat.c enc_alien_ai_all: the vessel type's maximum shield grows */
 #define SF_FIX_ALIEN_SHIELDS SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_TESSERACT_BURN		/* o1_hyper_view.c: the Tesseract's halved burn set only by bridge_init */
+#define SF_FIX_TESSERACT_BURN SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_OBJECT_REMOVE		/* o2_planet_obj.c planet_object_remove: the first record of the type removed */
+#define SF_FIX_OBJECT_REMOVE SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_SURFACE_SEAM		/* o2_terrain.c: cells across column 0 / 1151 out of the view */
+#define SF_FIX_SURFACE_SEAM SF_FIXES_EXTRA
+#endif
+#ifndef SF_FIX_BOTTOM_CONTOUR		/* o2_terrain.c planet_draw_block_borders: the row below the close view */
+#define SF_FIX_BOTTOM_CONTOUR SF_FIXES_EXTRA
 #endif
 #ifndef SF_FIX_ODDITIES			/* the harmless code oddities below */
 #define SF_FIX_ODDITIES SF_FIXES_EXTRA

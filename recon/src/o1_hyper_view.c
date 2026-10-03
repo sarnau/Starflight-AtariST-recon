@@ -299,6 +299,10 @@ WORD dir;
 		break;
 	}
 	if (dir) {
+#if SF_FIX_TESSERACT_BURN			/* sf.h: the hold tested at every step, as bridge_init does */
+		ship_set_fuel_burn(cargo_hold_amount(OBJ_ARTIFACT, ART_TESSERACT) ? (BURN_BASE - gs.engine_class) / 2
+		    : BURN_BASE - gs.engine_class);
+#endif
 		ship_burn_fuel(ship_get_fuel_burn());
 		gs.heading = dir;
 		hy_redraw = -1;

@@ -303,6 +303,12 @@ register WORD y, x;
 	if (y >= viewdim[viewmode][0] || y <= -1)
 		return -1;
 	x -= tv_x - viewdim[viewmode][1] / 2;
+#if SF_FIX_SURFACE_SEAM				/* sf.h: the columns wrap at 1152 */
+	if (x < 0)
+		x += SURF_W;
+	else if (x >= SURF_W)
+		x -= SURF_W;
+#endif
 	if (x >= viewdim[viewmode][1] || x <= -1)
 		return -1;
 	return 0;
@@ -340,7 +346,16 @@ WORD my, mx;
 WORD *vy, *vx;
 {
 	*vy = viewdim[viewmode][0] / 2 + (my - tv_y);
+#if SF_FIX_SURFACE_SEAM
+	mx -= tv_x;				/* sf.h: the nearer way round the planet */
+	if (mx < -SURF_W / 2)
+		mx += SURF_W;
+	else if (mx >= SURF_W / 2)
+		mx -= SURF_W;
+	*vx = viewdim[viewmode][1] / 2 + mx;
+#else
 	*vx = viewdim[viewmode][1] / 2 + (mx - tv_x);
+#endif
 }
 
 BYTE planet_pixel_to_view_cell(py, px)
@@ -717,7 +732,11 @@ UBYTE *p;
 	se = -9;
 	cur = elev_level(*p);
 	hasu = y != 0;
+#if SF_FIX_BOTTOM_CONTOUR
+	hasd = viewdim[VM_NEAR][0] - 1 != y;	/* sf.h: as the column test */
+#else
 	hasd = viewdim[VM_NEAR][0] != y;
+#endif
 	if (x) {
 		l = elev_level(p[-1]);
 		if (hasu)

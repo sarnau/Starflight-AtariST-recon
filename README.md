@@ -80,7 +80,8 @@ result. `recon/check.sh` runs all of these checks for both releases and the Amig
 The Amiga build has its own commands (`recon/tools/amiga_link.py`, `recon/loop/build.py`, `recon/tools/amiga_disk.py`:
 [recon/README.md](recon/README.md), "The Amiga version"). `relink.sh nowheel` builds the optional version without the
 code-wheel question, which is not the original ([docs/copy-protection.md](docs/copy-protection.md)), and `relink.sh fixed`
-the one with thirteen of the original's bugs fixed ([docs/bugs.md](docs/bugs.md), "Fixes"), and `relink.sh mono` one that
+the one with thirteen of the original's bugs fixed ([docs/bugs.md](docs/bugs.md), "Fixes"; `relink.sh extra` adds the
+further fixes, which `fixed` leaves off), and `relink.sh mono` one that
 also runs on the monochrome monitor, which the original does not ([docs/toolkit.md](docs/toolkit.md), §4.1).
 
 ## Updating Ghidra

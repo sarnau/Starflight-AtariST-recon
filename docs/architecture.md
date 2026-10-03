@@ -537,8 +537,9 @@ global used by more than one file is declared once, in the header of the subsyst
 * [starport.md](starport.md): the Options menu, saving, GAME OVER and the Starport screens (O00).
 * [space-flight.md](space-flight.md): the Bridge and everything in O01.
 * [planets-and-surface.md](planets-and-surface.md): the planet generator and everything in O02.
-* [toolkit.md](toolkit.md): MicroMagic's ST toolkit.
-* [copy-protection.md](copy-protection.md): the disk images, the security code, `chkorig`.
-* [bugs.md](bugs.md): bugs of the original.
+* [toolkit.md](toolkit.md): MicroMagic's ST toolkit; §4.1 why the original fails in mono, and the optional mono build.
+* [copy-protection.md](copy-protection.md): the disk images, the security code, `chkorig`; the optional build without
+  the code-wheel question.
+* [bugs.md](bugs.md): bugs of the original, and the optional builds that fix them.
 * [amiga-version.md](amiga-version.md): the Amiga version, an older build of the same source.
 * [recon/README.md](../recon/README.md) and [recon/RELINK.md](../recon/RELINK.md): the reconstruction and the relink.

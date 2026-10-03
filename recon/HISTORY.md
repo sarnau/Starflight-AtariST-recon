@@ -2334,3 +2334,6 @@ only in the padding at the overlay's end. Every variant compiles without a compi
 and no-wheel disk flies out of the Arth system and 40 steps into hyperspace, and ends in the same sector with the same
 fuel as the plain fixed disk given the same input. The four fixes themselves still need a Tesseract, a pick-up and the
 seam to be seen. Checked: `check.sh` passes.
+
+**Housekeeping.** The docs index, architecture.md's related documents and the top-level README now mention the further
+fixes and the mono build. Docs only; checked: `check.sh` passes.

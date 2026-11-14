@@ -18,12 +18,25 @@ version; the Commodore 64 version (8-bit); Starflight II (a different game); and
 
 * **Data files:** 40 files (`*.TLB`, `*.BTX`, `GALAXY.DAT`, `ENCNTRS.DAT`, `STARFLT.FON` ...) are identical.
 * **The program:** EOA has STARFLT.AGO of 158,464 bytes plus `O00..O02.OVL` and LOADAGO.PRG of 1,645 bytes; USA has the
-  self-contained STARFLT.AGO of 311,372 bytes and LOADAGO.PRG of 1,515 bytes (the code differences: analysis/50, "What the code
-  changes between the builds do").
+  self-contained STARFLT.AGO of 311,372 bytes and LOADAGO.PRG of 1,515 bytes (what the code changes amount to:
+  [recon/README.md](../recon/README.md), "Two releases"). The EOA program is the later build (1990-02-21 against
+  1990-01-23); both loaders are dated 1989-12-07.
 * **Saved games:** `GAME1..4.DAT` are the same blank template on both; `GAME.DAT` is that template on USA and the developer's
   game (ISS Explora II, captain Peter) on EOA.
-* **Boot sector and format:** EOA 11 sectors per track, 83 tracks in the BPB (82 imaged), an executable boot sector of `4E4E`
-  filler; USA 9 sectors, not executable.
+* **Format:** USA 80 tracks of 9 sectors (720 KB) plus three unformatted tracks, 112 root entries; EOA 82 tracks of 11
+  sectors, interleaved (track 0 side 0 holds sectors `1 7 2 8 3 9 4 10 5 11 6`, and each next track and side is rotated),
+  144 root entries. The EOA BPB claims 1,826 sectors (83 tracks) where 1,804 are imaged; the files use 681 clusters, so
+  the missing ones are never read. Pasti headers: tool field `0xAF` with 166 track records (USA, the same as the *Omega*
+  disk), `0x01` with 164 (EOA).
+* **Boot sector:** USA's is not executable (its word sum is `$1235`): a zero branch word, then the duplicator's
+  format-track buffer, byte for byte the same structure as *Omega*'s boot sector. EOA's branches to a single `rts` and
+  carries a fix-up word that makes the sum `$1234`, so TOS executes it and returns at once. Serial numbers `AF CD 2C` (USA)
+  and `F6 F6 AD` (EOA).
+* **File system:** both FATs agree on each disk, no cluster is orphaned or marked bad. Free clusters are filled with `E5`
+  on USA and `00` on EOA; FAT[0] is `FF7` (USA) and `FF9` (EOA). EOA's AUTO folder keeps a deleted `?OADAGO.PRG` of
+  1,645 bytes, an earlier copy of the loader whose clusters `ENCNTRS.DAT` reuses. The resource files are dated 1988-12-29
+  on USA; on EOA 31 of them are dated 1987-04-22 and the rest 1988 to 1990, with the same bytes. [`STARFLIG.HT/`](../STARFLIG.HT)
+  is the EOA disk's file tree: all 50 files equal the disk's.
 
 ## TOSEC's Atari ST images (not kept)
 

@@ -2,7 +2,7 @@
  * startup.c - the command-line splitter that calls main.
  *
  * Original: STARFLT.AGO hunk 0, C:0x1B50E..0x1B61E.  Same module as Omega's startup.c (MicroMagic ST toolkit).  The loader's
- * startup code (C:0x1C1EA, Aztec crt0 remnant, see analysis/70) ends by calling this.  It terminates the command line, folds
+ * startup code (C:0x1C1EA, Aztec crt0 remnant, see docs/compiler.md §3) ends by calling this.  It terminates the command line, folds
  * it to lower case, walks it into argv (double quotes, backslash escape inside them; at most 32 entries) and calls main.
  * argv[0] is "C" (the string sits after the function).  `allocTop` (D:37F6, zero) is the bump pointer of alloc() in gemdos.c.
  *

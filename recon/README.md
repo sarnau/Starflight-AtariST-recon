@@ -2,14 +2,14 @@
 
 Goal: recover C (and assembly) source that the **real Aztec C 3.6a toolchain** compiles back into the code of `STARFLT.AGO`
 and `O00/O01/O02.OVL`, verified against the original bytes — the method of the Omega reconstruction, with a different compiler.
-Why Aztec C 3.6a and how that was established: `analysis/70-copyright-and-compiler.md`, `analysis/80-amiga-c-compilers.md`.
+Why Aztec C 3.6a and how that was established: [docs/compiler.md](../docs/compiler.md).
 
 ## Status
 
 | | |
 |---|---|
 | Toolchain runs on macOS (Aztec `cc`, `as`, `ln` under `vamos`) | done — `recon/setup.sh` |
-| Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup (`analysis/70`) |
+| Startup and arithmetic helpers | done — Manx's `lmul.a68`/`ldiv.a68` assemble to Starflight's 204-byte helper block **byte for byte**; `crt0.a68` = the dead startup ([docs/compiler.md](../docs/compiler.md) §3) |
 | Reconstructed modules verified against the original | **204 modules, 0 mismatches** (`python3 recon/tools/verify.py --all`; rows in `modules.csv`) + the 5 assembly modules of `link_extra.csv` via `python3 recon/tools/asmverify.py --all`; and the whole program by the relink below |
 | Code coverage | the whole resident code C:0x0000–0x1C330 (the 24-byte header before `init.a68` is written by `ln`), O00, O01, O02: **complete, no gaps** (the 2 trailing bytes of an overlay hunk are linker padding) |
 | Data hunk (initialised data, strings, BSS) | reproduced byte for byte; all tables and texts are C, defined in the source files that use them (except four items the link order keeps elsewhere: [below](#where-the-source-is-not-idiomatic-c-and-why)). The uninitialised variables are defined in `src/globals.c`, in memory order, linked first (the linker places them in the order their names first appear) |
@@ -35,8 +35,7 @@ temporary directory per run, so parallel runs never collide). `tools/vamos_run.p
 
 ## Two releases
 
-Starflight for the ST exists in two builds (`analysis/50-disk-and-protection.md`, "What the code changes between the builds do"):
-the EOA release in `STARFLIG.HT` (`STARFLT.AGO` of 1990-02-21, overlays in `O00..O02.OVL`) and the earlier USA release in
+Starflight for the ST exists in two builds ([below](#what-the-changes-amount-to)): the EOA release in `STARFLIG.HT` (`STARFLT.AGO` of 1990-02-21, overlays in `O00..O02.OVL`) and the earlier USA release in
 `games/Star Flight - Electronic Arts (USA).stx` (1990-01-23, the overlays inline in `STARFLT.AGO`, no `.OVL` files). The game is the same;
 they differ in loading only, and one switch in `include/sf.h` selects the release:
 
@@ -51,6 +50,28 @@ they differ in loading only, and one switch in `include/sf.h` selects the releas
 | disk prompt (`fileproc.c`) | "Please put disk %c in the drive", pointer and screen restored around it | "Please put the disk in the drive" |
 | notepad file callbacks (`o1_pad_draw.c`) | — | `pad_read_cb`, `pad_write_cb` (never called) |
 | loader (`loader/loadago.c`) | reads the trailer (overlay buffer size), closes `STARFLT.AGO` | allocates 0x11C00 bytes, leaves the file open for the game |
+
+### What the changes amount to
+
+`tools/build_diff.py` (repository root) masks the relocations, matches every EOA function to its USA counterpart and
+compares the two after normalising what only moves with the layout. **Nothing in the game changed**: no rule, number,
+text or bug differs, so everything the reconstruction finds holds for the USA build too. Of 2,397 raw differences almost
+all are layout. The global `ovbuf` was inserted, so every A4-relative global after it sits 4 bytes later (and the BSS is 4
+bytes larger); no global moved by anything else. In the initialised data only the overlay entry table differs: 81
+offsets moved by +42 and 14 by -34.
+
+The changes in the table account for the sizes exactly (code hunk +256, O01 -32, O00 and O02 unchanged): loading the
+overlays from files +194 bytes, the logical disks +42 in the code and +42 in O01, the disk prompt +22, the dead notepad
+callbacks -76 in O01. Beyond that, `artifact_table_find_simple` -24 and `ship_get_map_pos` +24 is an artefact of word
+alignment, and `geta4` and `encredraw` differ by 2 bytes of padding.
+
+The disk letters: the USA build reads the game files from A (only `PHRSCTRL.DAT` and the races' conversation texts from B,
+as in both builds) and the saved games from B. The EOA build turns it round. Overlay 0, the Mysterion's and the police's
+pictures and the saved games come from A; overlays 1 and 2 and the space-flight files from B (`STARS`, `SHIP`, `ICONS`,
+`LAUNCH`, `SCAN`, `JUNK` and the other alien pictures, the texts, `VESSELS.DAT`, `GALAXY.DAT`, `EARTH.DAT`). The files
+both builds name the same way are all on A: `ALWAYS`, `CREDITS`, `STARPORT`, `MEDAL`, `OPTEXT`, `ARTIFAX.DAT`,
+`ENCNTRS.DAT`. So EOA's disk A is the boot and Starport disk and disk B the space-flight disk: a layout for two disks. The
+EOA release shipped on one 11-sector disk that holds every file, so the prompt never appears.
 
 Building and checking the USA release:
 
@@ -174,7 +195,7 @@ The Amiga program comes from `games/starflight_amiga.zip` (extracted into `recon
 
 ## Compiler options that reproduce Starflight
 
-* `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see `analysis/80`). Default for every module.
+* `cc +x3` — Aztec 3.6's *delayed popping of arguments* (78 % of call sites in the original show it; see [docs/compiler.md](../docs/compiler.md) §5). Default for every module.
 * 16-bit `int`, small code and data model, string constants in the code segment: the compiler defaults (`+L`, `+C`, `+D`, `+Q` are **not** used).
 * K&R C only (no prototypes; `void *` and `unsigned` are fine), `int` = 16 bits, `long` = 32 bits.
 * `+S` (string constants into the **data hunk**, not inline in the code; `+Q` gives identical output) for the **game code** from `game_vars` on

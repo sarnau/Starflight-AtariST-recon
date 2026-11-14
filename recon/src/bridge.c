@@ -2282,7 +2282,7 @@ WORD prev;
  *                         StarMap) or the return code bridge_ret (D:930C) changes, handles the request, repeats while
  *                         the code is -2.
  *
- * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see analysis/30-game-architecture.md.
+ * Codes returned in bridge_ret (D:930C): -2 keep looping, -1 quit, 7+mode after a load; see docs/space-flight.md §1.
  * Strings are compiled into the data hunk (cflags +S).
  */
 

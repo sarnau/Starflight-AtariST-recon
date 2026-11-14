@@ -6,7 +6,7 @@
 ; `entry .begin` line is gone and the label is `.begin_crt0` (Manx: `.begin`), so the two
 ; objects do not both define `.begin`.  Neither changes a byte.  Assembled by the same
 ; `as` it reproduces the original bytes
-; (analysis/70).  Two operands are computed by the linker (BSS length, address of the data
+; (docs/compiler.md §3).  Two operands are computed by the linker (BSS length, address of the data
 ; hunk); asmverify.py masks them.
 ; asm-mask: 0e
 ; Verified with tools/asmverify.py.

@@ -2337,3 +2337,19 @@ seam to be seen. Checked: `check.sh` passes.
 
 **Housekeeping.** The docs index, architecture.md's related documents and the top-level README now mention the further
 fixes and the mono build. Docs only; checked: `check.sh` passes.
+
+**analysis/ retired.** The research notes written before the reconstruction are folded into the documentation and
+removed; the git history keeps them. An audit compared each note with docs/ and the source, and the content still unique
+and correct was moved. The compiler identification (notes 70 and 80) becomes a new page, docs/compiler.md: the tests
+that separate Lattice from Aztec, Manx's `crt0.a68` in the dead startup, the overlay header that `ln` writes, the 3.4 /
+3.6a / 5.0a measurement, and a recipe for any hunk file. It also corrects the old claim that every compiler disk
+examined is in `Amiga Compiler/`; only those the reconstruction runs are kept there. architecture.md gains a paragraph
+on why there is no Forth (05), the count of calls into each overlay (30), and the limits and origin of the overlay
+scheme (90). recon/README.md "Two releases" gains "What the changes amount to" (50: the method of build_diff.py, the
+`ovbuf` shift, the byte accounting, the disk letters). games/README.md takes the two disks' formats, boot sectors and
+file systems, and copy-protection.md §3 the Pasti checks and Omega's track 79. data-files.md takes the palette levels,
+colour 5 as background, the doubled font rows, and the fact, checked again, that all five shipped saves hold
+`ARTIFAX.DAT` and `ENCNTRS.DAT`'s instances unchanged; its section of corrections to the old notes becomes "Points the
+code settled", and copy-protection.md's is dropped. The CSV tables of note 60 are output of tools/code_tables.py, which
+now writes them to the ignored extracted/tables. Every reference into analysis/ points to a page now: the READMEs, six
+docs pages, eight source comments (comment lines only) and four tools. Checked: `check.sh` passes.

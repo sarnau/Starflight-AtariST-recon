@@ -83,8 +83,7 @@ and `scrlrec` step byte columns, and `doprnt` has `%w` and `%=` but no `%b`. The
 `AUTO\LOADAGO.PRG` loads `STARFLT.AGO` and calls its entry with four arguments: the file handle, the hunk table, the
 first free byte and the basepage. The entry `.begin` ([init.a68](../recon/src/init.a68)) loads A4 through `_geta4`,
 saves those four arguments and SP/A6 in globals (`ldr_*`), and calls `main(0, 0)`. The Aztec startup `crt0`, which would
-open `dos.library`, is linked only for its `_geta4` and is dead code (see
-[analysis/70](../analysis/70-copyright-and-compiler.md)).
+open `dos.library`, is linked only for its `_geta4` and is dead code (see [compiler.md](compiler.md) §3).
 
 `main` ([main.c](../recon/src/main.c)) calls `sysinit(argc, argv)` first. Inside it, `vidinit` does something unusual
 the first time it runs: it moves the whole program onto a new stack below the second screen page, and it does so by
@@ -868,8 +867,6 @@ loop. But that loop, `snd_playback`, is a compiled stub that only loads register
 
 - Why the sequencer's voice 3 is called the noise voice (§8.3): it plays tones on the ST and on the Amiga alike, and
   both drivers carry a noise path nothing reaches. Whether some earlier version played noise there is not known.
-- The older research note [analysis/20-runtime-platform.md](../analysis/20-runtime-platform.md) predates the
-  reconstruction. Its compiler (Lattice) and many of its names are superseded by this page and the source.
 
 See also [architecture.md](architecture.md) (start-up, overlays, the main loop), [data-files.md](data-files.md) (TLB,
 BTX, SLB and FON layouts), [space-flight.md](space-flight.md) and [planets-and-surface.md](planets-and-surface.md) (the

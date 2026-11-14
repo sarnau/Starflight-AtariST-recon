@@ -23,8 +23,8 @@ Related documents: [architecture.md](architecture.md) (program, overlays, memory
 
 ## 1. The files
 
-The folder is a byte-exact copy of the disk. All 50 files are listed below (see
-[analysis/50-disk-and-protection.md](../analysis/50-disk-and-protection.md) for the disk images).
+The folder is a byte-exact copy of the disk. All 50 files are listed below (see [games/README.md](../games/README.md) for the
+disk images and how the two releases' disks differ).
 
 | File | Bytes | Disk | Read by | Contents |
 |---|---:|:-:|---|---|
@@ -65,8 +65,7 @@ The code also names `table.dec`, the decode table of Huffman-packed tile librari
 
 ## 2. Program files
 
-This is a summary only; [architecture.md](architecture.md) and [analysis/90-overlay-system.md](../analysis/90-overlay-system.md)
-have the details.
+This is a summary only; [architecture.md](architecture.md) §3 and §6 have the details.
 
 * **`STARFLT.AGO`** is an AmigaDOS load file (`HUNK_HEADER` `0x3F3`) with three resident hunks: code (115,504 bytes), data
   (54,320 bytes) and a 4-byte BSS hunk. It also has the `HUNK_OVERLAY` table of the original segmented program. That table's
@@ -418,6 +417,9 @@ The composite (8, 9, 12, 13), tall (14) and split (15) kinds and the Huffman pat
 
 **Palettes.** `TPallette(group, tile, …)` ([tmouse.c](../recon/src/tmouse.c)) requires kind 10. `setpal`
 ([screen.c](../recon/src/screen.c)) divides each component by 36 to get the ST's 0..7 levels and calls XBIOS `Setpalette`.
+The values in the files are multiples of 0x11, 4-bit levels in the Amiga's manner: 0xFF gives 7, 0xDD 6, 0xBB 5, 0x99 4,
+0x77 3, 0x55 2, 0x33 1, and 0x22, 0x11 and 0x00 give 0. In the 80 × 55 pictures of kind 5 (the ship and scanner pictures
+in `THRYNN`, `SCAN`, `STARS`), which have no mask plane, colour 5 fills the background around the silhouette.
 Palette 0 of ALWAYS is the base palette. Every alien library brings its own palette in tile 0.
 
 | Library | Tiles | Group | Contents (tile constants of [tiles.h](../recon/src/tiles.h)) |
@@ -446,7 +448,8 @@ game draws it with: [assets.md](assets.md).
 The file holds 1,536 bytes: 96 glyphs × 16 rows × 1 byte for the characters 0x20..0x7F, bit 7 = leftmost pixel
 ([ldfont.c](../recon/src/ldfont.c)). `rdfont` reads it into `fontdat` ([drwchar.c](../recon/src/drwchar.c)). A further 512
 bytes would add 32 more glyphs and set `fontext`, but this file has no such block. The file replaces the program's built-in font
-(`fontdat` differs from it in 591 of the 1,536 bytes). The lowercase letters are small capitals.
+(`fontdat` differs from it in 591 of the 1,536 bytes). The lowercase letters are small capitals. In 483 of the 768 pairs of
+rows both rows are equal: most glyphs are 8-row designs drawn twice as tall.
 Renderings: [assets.md](assets.md) §9.
 
 ## 12. STARFLT.SLB: the song library
@@ -527,7 +530,7 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0x29D | 1 | `gs.tv_lost` | terrain vehicle lost: a fine is pending at Operations |
 | 0x29E | 2 | `GS_GAMETIME` / `gs.game_time` | game date in days |
 | 0x2A0 | 2 | `gs.msgnext`, `gs.msghigh` | Operations: next OPTEXT entry, highest shown |
-| 0x2A2 | 696 | `gs.artifacts[ARTIFACT_SLOTS]` | 87 × `struct artrec` (§6); the first 82 (`ARTIFAX_RECS`) come from `ARTIFAX.DAT` |
+| 0x2A2 | 696 | `gs.artifacts[ARTIFACT_SLOTS]` | 87 × `struct artrec` (§6); the first 82 (`ARTIFAX_RECS`) come from `ARTIFAX.DAT`, and in all five shipped saves they equal the file |
 | 0x55A | 1 | `GS_ARTIFACTS_END` | end of the table (0) |
 | 0x55B | 7 | `GS_ANALYSED` | bit *n*: artifact *n* analysed (may be read / sold). A new game sets 4, 5, 50, 51 |
 | 0x562 | 2 | `GS_BANKDATE` / `gs.bank_date` | day of the last interest payment |
@@ -551,7 +554,7 @@ name (`gs.sub`, `gs.gal_x` ...), and where it computes an offset (a crew record,
 | 0xB76 | 280 | `gs.eval[NPLOG]` | 10 × `struct plog`: the planets logged for colonisation (§13.5) |
 | 0xC8E | 102 | `GS_EVALDONE` | one bit per planet of the galaxy (811 planets, 816 bits): already evaluated |
 | 0xCF4 | 2 | `GS_ENDDATE` / `gs.enddate` | day the Crystal Planet was destroyed; 0x7FFF (`ENDDATE_NONE`) = not yet. It stops the flares and the Endurium price rises |
-| 0xCF6 | 1,272 | `gs.encounters[NENCINST]` | 318 × `struct encinst` (§4) |
+| 0xCF6 | 1,272 | `gs.encounters[NENCINST]` | 318 × `struct encinst` (§4): the instances of `ENCNTRS.DAT` (from its byte 204); in all five shipped saves they equal the file |
 | 0x11EE | 4 | – | not used |
 | 0x11F2 | 15 | `GS_ATTITUDE` + race | attitude per race 1..15: a signed offset added to the race's `cr_attitude`. For the Thrynn (0x11F4, `gs.attitude[RACE_THRYNN]`) and the Elowan (0x11F5, `gs.attitude[RACE_ELOWAN]`), bit 7 (`ATT_SIGN`, the offset's sign) marks an ally ([comm_msg.c](../recon/src/comm_msg.c)) |
 | 0x1201 | 1 | – | not used |
@@ -629,10 +632,9 @@ A new game puts 20 m³ of Endurium in the hold (`01 06 00 C8`, 200 tenths) and t
 | [tools/starflight_data.py](../tools/starflight_data.py) | the `.DAT` files | dumps the galaxy, vessels, encounters, artifacts, phrases, Earth and saves; its field names predate the reconstruction |
 | [recon/tools/ghidra_sync.py](../recon/tools/ghidra_sync.py) | – | applies the reconstruction's names and struct layouts (`struct star`, `struct vessel`, …) to the Ghidra project |
 
-## 15. Corrections to the older notes
+## 15. Points the code settled
 
-[analysis/10-data-formats.md](../analysis/10-data-formats.md) and [analysis/40-game-data.md](../analysis/40-game-data.md) were
-written before the reconstruction. The source code now settles several of their open points and contradicts others:
+The research before the reconstruction read some of these fields differently or left them open. The source settles them:
 
 * **VESSELS.DAT race byte**: it is 1-based (`RACE_*`), so records 0–2 belong to the Spemin, not the Thrynn. The PC data agrees
   ("Spemin Transport, 800 t"). All fields are now named (§5).

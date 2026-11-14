@@ -2,7 +2,7 @@
 """Starflight (Atari ST) resource readers: TLBR tile libraries, TEXT (.BTX),
 STARFLT.FON font and STARFLT.SLB (SLBR) sound library.
 
-Formats are documented in analysis/10-data-formats.md.  Only Python 3 and
+Formats are documented in docs/data-files.md.  Only Python 3 and
 Pillow (for PNG output) are needed.
 
     starflight_assets.py info                 verify / summarise every file
@@ -308,7 +308,7 @@ def tile_image(tile, palette):
 
 def make_palettes():
     """Map library name -> the palette its tiles are shown in.  Libraries that carry their own palette
-    tile use it; all others use ALWAYS tile 0 (see analysis/10-data-formats.md for the evidence)."""
+    tile use it; all others use ALWAYS tile 0 (see docs/data-files.md §10)."""
     libs = {}
     for p in sorted(glob.glob(os.path.join(GAME, '*.TLB'))):
         lib = TileLibrary(p)
@@ -552,7 +552,7 @@ class SoundLibrary:
     """STARFLT.SLB ('SLBR').  Header: 'SLBR', size.l, count.b (=14), byte 9 (=0x14, meaning unknown),
     then (count+1) big-endian WORD offsets relative to the end of the table (=byte 40).
     The entries are NOT PCM samples but note sequences (songs / sound effects) for a 1..4 voice
-    sequencer - see analysis/10-data-formats.md."""
+    sequencer - see docs/data-files.md §12."""
     def __init__(self, path=os.path.join(GAME, 'STARFLT.SLB')):
         d = self.data = open(path, 'rb').read()
         magic, size, self.count, self.byte9 = struct.unpack('>4sLBB', d[:10])

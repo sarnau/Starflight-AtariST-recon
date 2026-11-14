@@ -35,7 +35,7 @@
  * group 0, a cleared game block, save slot 1, ENCNTRS.DAT.  Then the loop over the states
  *   0 Options menu, 1/4 Starport (overlay 0), 2/5 Bridge (overlay 1), 3/6 planet surface (overlay 2).
  * The switch is compiled as a jump table (seven consecutive cases 0..6, the table of word offsets sits in the code between the
- * case bodies and the dispatch: Aztec does that for dense switches).  See analysis/30-game-architecture.md 3.2.
+ * case bodies and the dispatch: Aztec does that for dense switches).  See docs/architecture.md §7.
  */
 VOID timers_clear();
 WORD starport_main_loop();	/* defined BYTE (o0_walk.c): main reads the result as a WORD */

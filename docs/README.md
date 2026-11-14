@@ -21,6 +21,7 @@ can be followed into the code.
 | [crystal-planet-run.html](crystal-planet-run.html) | The fastest verified way to win and fly home: the crew and purchases, the route over the flux gates, the fuel on board after every leg, what to do at each landing (including two colony logs worth 80,000 MU), and where the Endurium lies at Sphexi and at the Crystal Planet's nexus. Then what counts beyond the win (the day-300 deadline, money from colonies, minerals, creatures and artifacts, upgrades, training), what every artifact actually does, the risks and the fallbacks when fuel runs short. |
 | [video/crystal-planet-run.mp4](video/crystal-planet-run.mp4) | The Crystal Planet run played in the Hatari emulator, from boot to the 500,000 MU bonus: real time, uncut, with captions (25 minutes). |
 | [bugs.md](bugs.md) | The bugs and oddities of the original game found during the reconstruction, and the optional builds that fix them: thirteen in `fixed`, the rest behind further switches. |
+| [compiler.md](compiler.md) | How the compiler was identified as Manx Aztec C 3.6a: the tests that separate Lattice and Aztec, Manx's startup in the program, the overlay header from `ln`, the measurement that dates the release, and a recipe for any Amiga hunk file. |
 | [amiga-version.md](amiga-version.md) | The Amiga version: the same port and data, an older build of the same program; what its disk, program and link do differently, and how the reconstruction rebuilds both of its programs byte for byte. |
 
 The pages below show what the game itself produces: the tools run the shipped program in a 68000 emulator
@@ -60,6 +61,6 @@ The pages below show what the game itself produces: the tools run the shipped pr
 ## How this was made
 
 The reconstruction is described in [recon/README.md](../recon/README.md) and [recon/RELINK.md](../recon/RELINK.md), the long
-record of how each name was established in [recon/HISTORY.md](../recon/HISTORY.md). The research notes that came before the reconstruction are in
-[`analysis/`](../analysis); their names are older, and where they disagree with these documents, these documents and the
-source are right.
+record of how each name was established in [recon/HISTORY.md](../recon/HISTORY.md). How the compiler was identified is in
+[compiler.md](compiler.md). The research notes written before the reconstruction were folded into these pages and removed
+on 2026-11-14; they remain in the repository's history.

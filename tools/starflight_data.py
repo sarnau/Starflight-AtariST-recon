@@ -2,7 +2,7 @@
 """Readers / dumpers for the Starflight (Atari ST) game-data *.DAT files.
 
 Every layout below was derived from the game code (STARFLT.AGO + O00..O02.OVL);
-see analysis/40-game-data.md for the evidence (code offsets, verified vs. inferred).
+see docs/data-files.md for the layouts.
 
 Usage:  python3 tools/starflight_data.py <command> [args]
 

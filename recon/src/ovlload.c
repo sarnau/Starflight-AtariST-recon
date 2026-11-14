@@ -1,7 +1,7 @@
 /*
  * ovlload.c - the overlay file reader: GEMDOS read wrapper, the read callback and the loader.
  *
- * Original: STARFLT.AGO hunk 0, C:0x148C..0x1628.  See analysis/90-overlay-system.md.
+ * Original: STARFLT.AGO hunk 0, C:0x148C..0x1628.  See docs/architecture.md §6.
  *
  *   C:0148C  file_read    GEMDOS Fread(handle, count, buffer): gemdos(G_FREAD, ...)
  *   C:014AC  ovl_read_cb  fileproc callback: skip the hunk long, read the size (longs), read the body into ovbuf

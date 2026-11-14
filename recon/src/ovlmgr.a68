@@ -1,6 +1,6 @@
 ; ovlmgr.a68 - the overlay manager: segload (Manx's segment loader, adapted to ST file I/O),
 ;        the ovl_load call wrapper
-; and ovunload.  STARFLT.AGO hunk 0, C:0x1628..0x175E.  See analysis/90-overlay-system.md.
+; and ovunload.  STARFLT.AGO hunk 0, C:0x1628..0x175E.  See docs/architecture.md §6.
 ;
 ; Registers as in Manx's segload.a68:  d3 segment number, d2 symbols in hunk, d1 hunk address,
 ;        a4 loader table

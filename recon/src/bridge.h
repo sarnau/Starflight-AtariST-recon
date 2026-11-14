@@ -66,7 +66,7 @@ extern VOID sysenter(), sysdraw(), systick();
 /* ---------------------------------------------------------------- the command menus
  * A menu is { BYTE count; BYTE pad; struct menurec *rec; } (6 bytes, D:1B1A ...); its records are 12 bytes:
  * +0 text (LONG ptr), +4 key (BYTE), +6 state (WORD: 0 active, 2 greyed, -1 hidden), +8 callback (LONG ptr).
- * (analysis/tables/menu_command_records.csv lists the records.) */
+ * (the records are the menu_*_items tables in bridge.c; docs/space-flight.md lists the menus.) */
 struct menurec {
 	BYTE	*mr_text;		/* +0  */
 	BYTE	mr_key;			/* +4  */

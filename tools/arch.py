@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Workbench for the architecture analysis (analysis/30-game-architecture.md).
+"""Workbench for the architecture analysis (its results are in docs/architecture.md).
 Loads hunk0 (code, base 0x10000), hunk1 data (base 0x40000, a4 = 0x40000+0x7FFE)
 and the overlays O00..O02 (each linked at 0x80000 in this model), and offers a
 capstone disassembler + stub/overlay-entry resolution."""

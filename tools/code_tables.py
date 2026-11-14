@@ -1,19 +1,19 @@
 #!/usr/bin/env python3
 """Extract every table of code addresses from STARFLT.AGO and the overlays.
 
-Three kinds exist (see analysis/60-code-tables.md):
+Three kinds exist (docs/architecture.md §3 and §6; the menus in recon/src/bridge.c):
   1. call stubs at the start of the data hunk (resident `jmp abs.l`, then overlay `bsr.w mgr` entries)
      -- already enumerated with names in tools/stubs.csv; this tool re-derives the overlay table.
   2. code-pointer tables in the data hunk (callbacks, menu/dialog item records, handler arrays)
-  3. compiler-generated switch tables in the code (Lattice idiom: word offsets, `jmp pc@(d0.w)`)
+  3. compiler-generated switch tables in the code (Aztec's idiom: word offsets, `jmp pc@(d0.w)`)
 
-Usage: code_tables.py [outdir]     (default analysis/tables)
+Usage: code_tables.py [outdir]     (default extracted/tables, not kept in git)
 """
 import csv, os, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ago import parse_ago, parse_ovl, relocated_image
 
-OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'analysis', 'tables')
+OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'extracted', 'tables')
 os.makedirs(OUT, exist_ok=True)
 
 info, img, bases = relocated_image()

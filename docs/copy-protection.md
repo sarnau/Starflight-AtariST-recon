@@ -12,8 +12,6 @@ hidden features. In short:
 
 Sources: the reconstructed code in [recon/src](../recon/src), which relinks byte for byte to the shipped files (see
 [RELINK.md](../recon/RELINK.md)). Addresses are given as `C:` (resident code of STARFLT.AGO), `O1:` (O01.OVL) and `D:` (the data hunk).
-The older notes [50-disk-and-protection.md](../analysis/50-disk-and-protection.md) predate the reconstruction. Where
-they disagree with the code, the code is followed (see [the last section](#corrections-to-the-older-notes)).
 Related pages: [architecture.md](architecture.md), [data-files.md](data-files.md), [starport.md](starport.md),
 [space-flight.md](space-flight.md), [bugs.md](bugs.md).
 
@@ -279,17 +277,22 @@ penalty may include the destruction of the offending being.
 * **Nothing touches the floppy hardware or raw sectors.** All TOS access goes through three trap wrappers. The game uses
   GEMDOS file calls, BIOS console calls, `Drvmap`, `Kbshift`, and XBIOS screen, sound, timer and `Supexec` calls. There is no
   `Rwabs`, `Floprd`, `Flopwr`, `Getbpb` or `Mediach`, and no FDC/DMA register (`$FF8604..$FF860D`). The `Supexec` routines touch only
-  the key click, the 200 Hz timer, the VBL queue, `_nflops` and the sound chip. See
-  [50-disk-and-protection.md §5](../analysis/50-disk-and-protection.md) and [20-runtime-platform.md](../analysis/20-runtime-platform.md).
-  The reconstruction confirms this. The only direct BIOS calls in `recon/src` are 1, 2 (console), 10 (`Drvmap`) and 11 (`Kbshift`).
+  the key click, the 200 Hz timer, the VBL queue, `_nflops` and the sound chip
+  ([toolkit.md](toolkit.md) §2.2). The reconstruction confirms this. The only direct BIOS calls in `recon/src` are 1, 2 (console), 10 (`Drvmap`) and 11 (`Kbshift`).
 * **The loader is plain.** `AUTO/LOADAGO.PRG` (1645 bytes) prints "Loading...", opens `STARFLT.AGO` and hands control to it. It only
   uses GEMDOS (plus `Supexec` to clear `memvalid` for the "Please re-boot your system." exit). The entry `init.a68`
   ([init.a68](../recon/src/init.a68)) only stores the four loader arguments and calls `main`.
 * **The disk images are clean.** `tools/stx.py map` over both Pasti images (`games/Starflight.STX`, 11 sectors per track, the source of
   [STARFLIG.HT](../STARFLIG.HT); `games/Star Flight - Electronic Arts (USA).stx`, 9 sectors per track) shows no fuzzy bytes, no FDC error
   status, no duplicate or odd sector IDs and no timing records. The only anomalies are the unformatted tracks 80-82 of the USA disk
-  and one long track (42/0) with ordinary sectors, checked again for this page. The EOA disk's 11-sector interleaved format is a
-  capacity/speed format that no code checks.
+  and one long track (42/0) with ordinary sectors, checked again for this page. Track lengths (6,256 to 6,323 bytes) and
+  sector read times are nominal, and every cluster chain parses. In about half the sectors the copy inside the track
+  image differs from the sector data after the data mark, on both disks and on *Omega*'s too; the sector data reproduces
+  the files exactly, so the track image is only a record of gaps and splices. The EOA disk's 11-sector interleaved format
+  is a capacity/speed format that no code checks ([games/README.md](../games/README.md)).
+* **Track 79 is ordinary.** *Omega*'s protection reads its track 79 raw through the floppy controller and derives a key from
+  it. Starflight's track 79 is a standard 9-sector track with the same write-splice bytes at its head as every other
+  track, and no Starflight code reads a track.
 
 So the extracted file tree runs without the original floppy. Only the code wheel stands between a copy and a normal game.
 
@@ -320,19 +323,3 @@ timing tricks or self-modifying code. The few `Error("illegal mode ...")` calls 
   (`GAME1.DAT`). Its ship is "explora ii", its captain "peter", and its crew "shinoby", "yoda", "marcus", "Z6PO" and "D2R2".
 * **Dead debug code.** `creature_box_dump` (C:085FA, [creature_db.c](../recon/src/creature_db.c)) prints a creature-database box
   with a "More?" prompt and is never referenced.
-
-## Corrections to the older notes
-
-[50-disk-and-protection.md](../analysis/50-disk-and-protection.md) (written before the reconstruction) is right about the disk
-(§3 above) and about the formula. The code now shows the following points differently:
-
-* **It is a code wheel, not a printed table.** The note assumed a "printed table/reference card not in the repository". The wheel is
-  scanned in the manual, and its numbers match `codehash` (§1).
-* **The penalty is the Interstel Police.** The note found only that the flag gates objects whose "low nibble is 15" and "adds +6 on a
-  1-in-16 condition", and left the penalty open. 15 is the police race: the flag unfreezes the police encounter and makes it hunt
-  the ship, and the +6 is the police attitude added in `comm_finish`. The police re-check the code, and a second failure leads to
-  disabled engines and, if you give up, "GAME OVER".
-* **"C:CEB0 clears it at start"** is actually `comm_police_security_check` clearing the flag after an accepted code. Nothing clears it at start-up
-  except starting a new game. The flag is saved with the game.
-* **The missing argument.** An earlier version of [RELINK.md](../recon/RELINK.md) said it "depends on a stale stack word". In this
-  binary that word is always 8, because of Aztec's deferred argument pops (§1), so the check always runs.

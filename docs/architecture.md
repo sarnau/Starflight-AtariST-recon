@@ -10,6 +10,14 @@ compiled with Manx **Aztec C 3.6a** (an Amiga compiler) and linked into an Amiga
 loader runs that executable on bare TOS. Everything below comes from the reconstructed source in [`recon/src`](../recon/src),
 which rebuilds the four program files byte for byte ([recon/README.md](../recon/README.md), [recon/RELINK.md](../recon/RELINK.md)).
 
+**No Forth.** Nothing of the PC version's Forth survives as code. The program has 1,545 C functions with `link a5`
+frames and stack-passed arguments, one `jmp (An)` in 115 KB of code and no threaded dispatch, no register used as a data
+stack, no dictionary headers, no Forth words and no interpreter strings; `switch` statements compile the C way. The
+heritage shows only in the data and a few names: the arena tags (`inittvinven1`, `initbridge`, `finicomm`, the names
+passed to `arena_alloc`, [main.c](../recon/src/main.c)), resource names without extensions, fixed-size 16-bit records,
+and perhaps the many small functions, a style that suggests a function-per-word translation. The only table-driven
+logic is the alien dialogue (`PHRSCTRL.DAT`), and it is data, not an interpreter.
+
 ## 1. The files on the disk
 
 The game directory (`STARFLIG.HT`, the volume label of the disk) holds 50 files. The file formats are in
@@ -37,7 +45,7 @@ This page describes the EOA release in `STARFLIG.HT`. The earlier **USA release*
 the same game built differently: its `STARFLT.AGO` (311,372 bytes) keeps the three overlays inline and there are no `.OVL`
 files; its code loads the game files from logical disk A and the saved games from B, and its disk prompt names no disk.
 The reconstruction builds both from one source, switched by `SF_USA` in `recon/include/sf.h`
-([recon/README.md](../recon/README.md), "Two releases"); `analysis/50-disk-and-protection.md` lists every difference.
+([recon/README.md](../recon/README.md), "Two releases", which lists every difference).
 
 ## 2. How the game starts
 
@@ -65,7 +73,7 @@ sequenceDiagram
    allocated with a bump pointer that starts right after the loader's own BSS; the loader does not call `Malloc`, so the
    game owns all free RAM. The loader applies the `HUNK_RELOC32` relocations, copies the `HUNK_OVERLAY` table into its own
    data, and allocates **one overlay buffer** whose size comes from the file's private trailer. Finally it closes the
-   file and calls the start of the code hunk. The loader was first analysed in `analysis/00-foundation.md`; it is
+   file and calls the start of the code hunk. The loader is
    reconstructed separately in recon/loader (Alcyon C, rebuilt byte-identical by build.py), outside the Aztec relink.
    The USA release's loader (1,515 bytes, `build.py --usa`) has no trailer to read: it always allocates 0x11C00 bytes
    (72,704) for the overlay buffer and leaves `STARFLT.AGO` open, so the game gets a valid handle and reads its overlays
@@ -277,6 +285,17 @@ overlay. The caller never sees the detour, and later calls cost one `jmp`. The m
 `ovunload(stub)` (C:16DC) re-arms every stub of the overlay that contains `stub` and leaves the buffer as it is. Only
 `main` calls it, once after each mode. `_segload` (C:1628), a "load without calling" variant, has no caller.
 
+Some limits of the scheme: `ovl_read_cb` reads the hunk number of an `.OVL` file and throws it away, and does not check
+the size against the buffer, which LOADAGO makes as large as the largest overlay; a larger file would overrun the
+buffer. Entry offsets are 24 bits and overlay numbers 8 bits. A failed load is not reported to the manager; only the
+file layer's retry prompt guards it.
+
+The design is the AmigaDOS overlay convention as Aztec's `ln` writes it ([compiler.md](compiler.md) §4): the header, the
+`HUNK_OVERLAY` table and the "call the stub, load, patch, call again" scheme. Metacomco's overlay supervisor, which
+Lattice's Blink uses, has the same header but a table of 32-byte entries with levels and ordinates and loads with
+`LoadSeg`. MicroMagic replaced the loading: whole `.OVL` files through the game's file layer, one shared buffer, and the
+explicit `ovunload` in `main`. Omega has no code overlays.
+
 ### Why only one overlay is resident
 
 LOADAGO allocates one buffer and points hunk-table slots 3–7 at it. The manager has no residency check. If overlay B
@@ -290,7 +309,8 @@ construction:
 * Resident code that serves two modes checks the mode first. The hourly `ship_fuel_tick` ([planet_sys.c](../recon/src/planet_sys.c))
   calls O01's `ship_heal_tick`/`ship_repair_tick` in space, and O02's `weather_is_calm`/`crew_heal_tick` on a planet.
   It chooses with `isplanet()` ([gamecore.c](../recon/src/gamecore.c)), which tests the main state set by `setstate()`.
-  This answers an open question of `analysis/90-overlay-system.md`.
+
+The resident code calls into the overlays at 177 sites: 4 into O00, 159 into O01 and 14 into O02.
 
 A pointer to an overlay function is the address of its stub. For example, `tv_handler` passes the stub D:0BE4 of
 `tv_autopickup_toggle` as a dialog callback, and `main` passes `ovl0_load_trigger` to `ovunload`.
@@ -513,6 +533,9 @@ global used by more than one file is declared once, in the header of the subsyst
 
 ## 12. Compiler facts
 
+How the compiler was identified, and how it differs from Lattice C and from the other Aztec releases, is in
+[compiler.md](compiler.md).
+
 * **Aztec C 3.6a** (Manx, Amiga), run under the `vamos` emulator for the reconstruction. The linker banner is
   `Aztec C68K Linker 3.6a 12-18-87`. Manx's own `lmul`/`ldiv` sources assemble to the program's 204-byte helper block
   byte for byte.
@@ -541,5 +564,6 @@ global used by more than one file is declared once, in the header of the subsyst
 * [copy-protection.md](copy-protection.md): the disk images, the security code, `chkorig`; the optional build without
   the code-wheel question.
 * [bugs.md](bugs.md): bugs of the original, and the optional builds that fix them.
+* [compiler.md](compiler.md): how Aztec C 3.6a was identified.
 * [amiga-version.md](amiga-version.md): the Amiga version, an older build of the same source.
 * [recon/README.md](../recon/README.md) and [recon/RELINK.md](../recon/RELINK.md): the reconstruction and the relink.

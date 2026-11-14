@@ -3,7 +3,7 @@
  * The code reaches the fields by name (gs.sub, gs.gal_x ...), or, where it computes an offset (a crew record, a bit
  * array, the accessors game_state_ptr / game_state_get_long / game_state_set_long, C:6D08 / 6D54 / 6D6A), through the
  * GS_* offsets (offsetof) and the byte view GSB / GSW / GSL.  The block is saved and loaded whole.  See
- * analysis/30-game-architecture.md 7.2.
+ * docs/data-files.md §13.
  */
 #ifndef GS_H
 #define GS_H

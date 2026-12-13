@@ -247,7 +247,7 @@ modules `verify.py` cannot check (`asmverify.py` does) and `globals.c`, which de
 ## The ST toolkit is shared with Omega
 
 About 22 KB at the start of the toolkit region (`C:0x11582–0x170CA`, and more beyond) is MicroMagic's ST toolkit, the same source Omega
-was built from (`Omega-Origin-Systems/recon/omega/*.c`, reconstructed and byte-verified for Alcyon C). The module structure and link
+was built from (`Omega-AtariST-recon/recon/omega/*.c`, reconstructed and byte-verified for Alcyon C). The module structure and link
 order are the same; Omega's source ports with mostly cosmetic changes (types `BYTE` vs `WORD`, constants, the names of externals).
 `python3 recon/tools/omega_map.py` prints which Omega module lines up with which Starflight address range. Starflight-specific
 differences (for example `getmous` returns `WORD`, `txtgray` is a `BYTE`) are found by the verifier.

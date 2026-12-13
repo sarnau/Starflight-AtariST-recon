@@ -264,7 +264,7 @@ penalty may include the destruction of the offending being.
 
 * **Omega's hook is gutted.** The MicroMagic toolkit shared with *Omega* has `cprot.c` with `Random`, `Bell` and `chkorig`. In Omega,
   `chkorig` runs the raw track-79 reader `copyprot.s` and hangs with a "not a valid original disk" message when the checksum is
-  wrong (Omega-Origin-Systems `recon/omega/cprot.c`). In Starflight it is still called once, from `vidinit` before the stack is
+  wrong (Omega-AtariST-recon `recon/omega/cprot.c`). In Starflight it is still called once, from `vidinit` before the stack is
   moved, but its body is empty. It compiles to `link`/`movem`/`unlk`/`rts`:
 
   ```c

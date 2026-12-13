@@ -206,7 +206,7 @@ sources. Each run replaces what the previous one made, and nothing is saved in G
 - the enum types on the variables, fields, parameters and results that the C code uses only with one enum's constants.
 `loader/build.py` (next to `tools/`) rebuilds AUTO/LOADAGO.PRG from `loader/loadago.c` and compares it byte for byte.
 The loader was built with Alcyon C, the Atari kit's compiler, like Omega's COMMAND.PRG, whose start-up (`crunts1.s`,
-`initar.s`) it shares. The toolchain is the one of the sister project Omega-Origin-Systems (`recon/toolchain`, used by
+`initar.s`) it shares. The toolchain is the one of the sister project Omega-AtariST-recon (`recon/toolchain`, used by
 path; `--alcyon` or `$ALCYON` to point elsewhere). Omega's settings plus a flag search came within 20 instructions; the
 rest needed five new c168 flags there (`-@itlext`, `-@longsub`, `-@eqopadl`, `-@extlast`, `-@leapinc`, off by
 default), link68 padding the data segment to a longword as it does the text, and `[PRGFLAGS[0]]` for the header's

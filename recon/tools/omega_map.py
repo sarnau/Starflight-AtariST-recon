@@ -7,12 +7,12 @@ Omega's per-module source headers list their functions ("0xADDR name size ...");
 (tools/functions.csv) names many functions "Omega <name>" in its role/evidence text.  A module that has such functions is
 reported with the address span of those functions.  Spans are a starting point, not module boundaries: neighbouring functions
 that no analyst tagged belong to the same or an adjacent module.
-Set OMEGA_DIR if the Omega checkout is not at ../Omega-Origin-Systems next to this repository.
+Set OMEGA_DIR if the Omega checkout is not at ../Omega-AtariST-recon next to this repository.
 """
 import collections, csv, glob, os, re, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..'))
-OMEGA = os.environ.get('OMEGA_DIR', os.path.join(os.path.dirname(ROOT), 'Omega-Origin-Systems'))
+OMEGA = os.environ.get('OMEGA_DIR', os.path.join(os.path.dirname(ROOT), 'Omega-AtariST-recon'))
 
 
 def main():

@@ -8,7 +8,7 @@ toolkit, text output, the sound driver and the song sequencer, and the runtime u
 
 All names are the reconstruction's ([recon/src](../recon/src)), which compiles back to the shipped program byte for byte.
 Where Omega's source names a routine, Starflight's reconstruction uses Omega's name
-([Omega reconstruction](../../Omega-Origin-Systems/recon/omega), a sibling repository). Addresses are `C:xxxx` (resident
+([Omega reconstruction](../../Omega-AtariST-recon/recon/omega), a sibling repository). Addresses are `C:xxxx` (resident
 code) and `D:xxxx` (data segment), as in [README.md](README.md). The executable format, the A4 small-data model, the
 jump table and the overlay manager are covered in [architecture.md](architecture.md). The byte layouts of the files the
 toolkit reads (TLB, BTX, SLB, FON) are in [data-files.md](data-files.md).

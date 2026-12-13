@@ -2358,3 +2358,8 @@ The GitHub repository is renamed from `sarnau/AtariST-Starflight` to `sarnau/Sta
 forwards the old address, but the links into the repository in docs/captains-primer.html and
 docs/crystal-planet-run.html (the planet survey, the run's video and the source pages) now use the new name, and both
 published pages are republished. Checked: `check.sh` passes.
+
+The local checkout moved to `Starflight-AtariST-recon` with the repository, and the sister project Omega-Origin-Systems
+is now Omega-AtariST-recon. loader/build.py looked for the Alcyon toolchain under the old name, so the two loader checks
+failed; its default path, tools/omega_map.py's, and the mentions in RELINK.md, README.md, toolkit.md and
+copy-protection.md use the new name. Both loaders rebuild identically again. Checked: `check.sh` passes.

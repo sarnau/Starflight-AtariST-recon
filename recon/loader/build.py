@@ -5,8 +5,8 @@
 
 LOADAGO.PRG was built with Alcyon C, the Atari Developer's Kit compiler, not with Aztec C like the game. The toolchain
 (th-otto's native rebuild of the DRI tools, with the settings that reproduce Origin's revision) lives in the sister
-project Omega-Origin-Systems, which rebuilds Omega's AUTO/COMMAND.PRG the same way; this script uses it by path:
---alcyon (default ../../../Omega-Origin-Systems/recon/toolchain, or $ALCYON) and that project's tools/alcyon_cc.py
+project Omega-AtariST-recon, which rebuilds Omega's AUTO/COMMAND.PRG the same way; this script uses it by path:
+--alcyon (default ../../../Omega-AtariST-recon/recon/toolchain, or $ALCYON) and that project's tools/alcyon_cc.py
 next to it.
 
 Each module runs cp68 -> c068 -> c168 -> optimize -> as68 (assembly: as68 only) with its flags in MODULES, then
@@ -83,7 +83,7 @@ def usa_original():
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--alcyon', default=os.environ.get('ALCYON',
-                    str(ROOT.parent / 'Omega-Origin-Systems' / 'recon' / 'toolchain')))
+                    str(ROOT.parent / 'Omega-AtariST-recon' / 'recon' / 'toolchain')))
     for k in ('CFLAGS', 'CGFLAGS', 'OPTFLAGS', 'ASFLAGS'):  # experiments: override loadago.c's flags
         ap.add_argument('--' + k.lower(), dest=k)
     ap.add_argument('--quiet', action='store_true')

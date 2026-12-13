@@ -2353,3 +2353,8 @@ colour 5 as background, the doubled font rows, and the fact, checked again, that
 code settled", and copy-protection.md's is dropped. The CSV tables of note 60 are output of tools/code_tables.py, which
 now writes them to the ignored extracted/tables. Every reference into analysis/ points to a page now: the READMEs, six
 docs pages, eight source comments (comment lines only) and four tools. Checked: `check.sh` passes.
+
+The GitHub repository is renamed from `sarnau/AtariST-Starflight` to `sarnau/Starflight-AtariST-recon`. GitHub
+forwards the old address, but the links into the repository in docs/captains-primer.html and
+docs/crystal-planet-run.html (the planet survey, the run's video and the source pages) now use the new name, and both
+published pages are republished. Checked: `check.sh` passes.
